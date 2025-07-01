@@ -43,3 +43,8 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__completions__percentage") }}
 
+      - name: user_organization_id
+        description: |
+          {{ doc("dim_deel_engage_completions__user_organization_id") }}
+
+

@@ -112,6 +112,12 @@ view: dim_deel_engage_completions {
     description: "Auto generated updated at timestamp"
   }
 
+  dimension: user_organization_id {
+    type: string
+    sql: ${TABLE}.user_organization_id ;;
+    description: "The completing user's organization ID"
+  }
+
 #}
 
 
