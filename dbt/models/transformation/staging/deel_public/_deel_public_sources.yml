@@ -427,4 +427,6 @@ sources:
       - name: equity_tax_events
       - name: equity_payroll_cycles
       - name: payroll_calendar_change_requests
-      - name: payroll_calendar_changes
+      - name: payroll_calendar_changes      
+      - name: admin_tasks_assignments
+      - name: cycle_task_assignments

@@ -119,4 +119,17 @@ models:
       - name: overdue_justification
         description: |
           {{ doc("fact_pcc_tasks__overdue_justification") }}
+      
+      - name: assigned_profile_id
+        description: |
+          {{ doc("fact_pcc_tasks__assigned_profile_id") }}
+      
+      - name: assigned_to_name
+        description: |
+          {{ doc("fact_pcc_tasks__assigned_to_name") }}
+
+      - name: assigned_to_email
+        description: |
+          {{ doc("fact_pcc_tasks__assigned_to_email") }}
+
 

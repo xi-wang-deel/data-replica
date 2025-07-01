@@ -106,3 +106,15 @@ ETA of when the task is done if it is overdue
 {% docs fact_pcc_tasks__overdue_justification %}
 Task overdue justificiation description
 {% enddocs %}
+
+{% docs fact_pcc_tasks__assigned_profile_id %}
+Task assigned to profile id
+{% enddocs %}
+
+{% docs fact_pcc_tasks__assigned_to_name %}
+Task assigned to name
+{% enddocs %}
+
+{% docs fact_pcc_tasks__assigned_to_email %}
+Task assigned to email
+{% enddocs %}
