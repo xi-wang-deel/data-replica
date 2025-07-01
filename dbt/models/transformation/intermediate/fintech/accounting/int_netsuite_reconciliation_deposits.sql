@@ -635,7 +635,7 @@ final as ( /* add categorical fields and booleans descriptions */
         -- Dates
         invoice_updated_at,
         transacted_date,
-        money_received_at,
+        money_received_at::timestamp as money_received_at,
         ns_posting_date,
         ns_transaction_date,
         ns_reversal_date,
