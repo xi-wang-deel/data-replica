@@ -23,12 +23,12 @@ with final as (
         explore_label,
         team_owner,
         --team_owner_slack_group_id,
-        data_owner_email_ as data_owner_email,
+        data_owner_email,
         --data_owner_slack_id,
         explore_wiki,
         description,
-        use_case,
-        business_owner_email_ as business_owner_email,
+        -- use_case,
+        business_owner_email,
         slack_channel,
 
 
@@ -37,13 +37,13 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        _fivetran_synced
+        inserted_at::timestamp_tz as _fivetran_synced
 
     -- Semi-structured Data
 
 
     from
-        {{ source('google_sheets', 'looker_manual_explores_documentation_mapping') }}
+        {{ source('google_sheets_inhouse_ingestion', 'looker_manual_explores_documentation_mapping') }}
 )
 
 select * from final
