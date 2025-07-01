@@ -17,10 +17,10 @@ with raw as (
         primary_product as primary_product_code,
 
         -- Numerics
-        spend_budget,
+        nullif(spend_budget, '')::number as spend_budget,
         demo_occurred_target,
         download_target,
-        sqo_target
+        nullif(sqo_target, '')::float as sqo_target
 
     from {{ source('google_sheets', 'paid_channels_budget_target') }}
     where
@@ -31,8 +31,8 @@ with raw as (
 
 final as (
     select
-     {{ dbt_utils.generate_surrogate_key(['target_month','region_tier','channel', 'primary_product_code'] ) }} as unique_key,
-     *
+        {{ dbt_utils.generate_surrogate_key(['target_month','region_tier','channel', 'primary_product_code'] ) }} as unique_key,
+        *
     from raw
 )
 
