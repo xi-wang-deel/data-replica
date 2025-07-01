@@ -43,6 +43,7 @@ sources:
       - name: transactionline
       - name: account
       - name: accountingperiod
+      - name: approvalstatus
       - name: customer
       - name: currencyRate
       - name: currency

@@ -36,6 +36,7 @@ with final as (
         transaction_subsidiary_full_name,
         transaction_entity_name,
         vendor_entity_name,
+        approval_status_name,
         -- Numerics
         lc_amount,
         usd_amount,

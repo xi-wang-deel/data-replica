@@ -22,6 +22,7 @@ with final as (
         postingperiod as posting_period_id,
         entity as entity_id,
         reversal as reversal_transaction_id,
+        approvalstatus as approval_status_id,
         -- Strings
         custbody_deel_link_to_inv as link_to_inv,
         type,

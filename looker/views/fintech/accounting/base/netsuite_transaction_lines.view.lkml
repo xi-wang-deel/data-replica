@@ -207,6 +207,12 @@ view: netsuite_transaction_lines {
     description: "Transaction line vendor entity name"
   }
 
+  dimension: approval_status_name {
+    type: string
+    sql: ${TABLE}.approval_status_name ;;
+    description: "NetSuite approval status name"
+  }
+
   dimension: memo {
     type: string
     sql: ${TABLE}.memo ;;

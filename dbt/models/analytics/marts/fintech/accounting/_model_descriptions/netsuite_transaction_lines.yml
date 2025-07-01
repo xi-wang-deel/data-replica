@@ -181,6 +181,10 @@ models:
         description: |
           {{ doc("int_netsuite_transaction_lines__vendor_entity_name") }}
 
+      - name: approval_status_name
+        description: |
+          {{ doc("stg_netsuite_deel__approval_status__approval_status_name") }}
+
       - name: transaction_created_at
         description: |
           {{ doc("stg_netsuite_deel__transactions__created_at") }}

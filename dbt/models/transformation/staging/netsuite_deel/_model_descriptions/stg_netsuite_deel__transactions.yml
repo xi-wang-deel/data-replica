@@ -41,6 +41,10 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__reversal_transaction_id") }}          
 
+      - name: approval_status_id
+        description: |
+          {{ doc("stg_netsuite_deel__approval_status__approval_status_id") }}    
+
       - name: type
         description: |
           {{ doc("stg_netsuite_deel__transactions__type") }}

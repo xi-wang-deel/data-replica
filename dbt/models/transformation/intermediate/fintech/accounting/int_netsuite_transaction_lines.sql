@@ -69,6 +69,7 @@ final as (
         sub.subsidiary_full_name as transaction_subsidiary_full_name,
         ve_tr.entity_name as transaction_entity_name,
         ve.entity_name as vendor_entity_name,
+        ast.approval_status_name as approval_status_name,
 
         -- Numerics
         tl.net_amount * -1 as lc_amount,
@@ -97,6 +98,8 @@ final as (
         stg_netsuite_deel__transaction_lines as tl
         left join {{ ref('stg_netsuite_deel__transactions') }} as t
             on tl.transaction_id = t.transaction_id
+        left join {{ ref('stg_netsuite_deel__approval_status') }} as ast
+            on t.approval_status_id = ast.approval_status_id
         left join {{ ref('int_netsuite_accounts') }} as nsacc
             on tl.account_id = nsacc.account_id
         left join {{ ref('stg_netsuite_deel__currencies') }} as c
