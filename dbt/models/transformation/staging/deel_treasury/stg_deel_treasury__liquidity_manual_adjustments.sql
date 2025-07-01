@@ -19,21 +19,21 @@ with final as (
         manual_adjustment_reason,
 
         -- Numerics
-        amount_usd,
+        nullif(amount_usd, '')::number as amount_usd,
 
         -- Booleans
-        is_entry_valid,
+        nullif(is_entry_valid, '')::boolean as is_entry_valid,
 
         -- Dates
-        date as adjustment_date,
+        nullif(date, '')::date as adjustment_date,
 
         -- Timestamps
-        _fivetran_synced as saved_at
+        inserted_at::timestamp_tz as saved_at
 
         -- Semi-structured data
 
     from
-        {{ source('google_sheets', 'liquidity_manual_adjustments') }}
+        {{ source('google_sheets_inhouse_ingestion', 'liquidity_manual_adjustments') }}
 )
 
 select *
