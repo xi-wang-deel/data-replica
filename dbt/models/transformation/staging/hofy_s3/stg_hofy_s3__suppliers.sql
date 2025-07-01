@@ -19,7 +19,7 @@ final as (
     select
         "allowed_currencies" as allowed_currencies,
         "countries" as countries,
-        "created_at" as created_at,
+        "created_at"::timestamp as created_at,
         "credit_limit_amount" as credit_limit_amount,
         "id" as id,
         "legal_name" as legal_name,

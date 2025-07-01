@@ -19,7 +19,7 @@ renamed as (
     select
         "count_employees_added" as count_employees_added,
         "count_first_laptops_issued" as count_first_laptops_issued,
-        "date_month" as date_month,
+        "date_month"::date as date_month,
         "frac_new_employees_issued_with_laptops" as frac_new_employees_issued_with_laptops,
         "organization_id" as hofy_organization_id
 

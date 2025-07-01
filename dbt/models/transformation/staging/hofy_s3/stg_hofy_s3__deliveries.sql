@@ -29,7 +29,7 @@ final as (
         "days_from_order_date_to_with_courier_on" as days_from_order_date_to_with_courier_on,
         "delivered_on" as delivered_on,
         "delivery_elapsed_working_days" as delivery_elapsed_working_days,
-        "delivery_pending_at" as delivery_pending_at,
+        "delivery_pending_at"::timestamp as delivery_pending_at,
         "employee_start_date" as employee_start_date,
         "express_delivery_requested" as express_delivery_requested,
         "is_backorder" as is_backorder,
