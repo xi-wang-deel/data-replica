@@ -83,15 +83,15 @@ measure: count_activated_integration {
 
   measure: count_invoice_synced_within_first_week_integration {
     type: count_distinct
-    description: "count unique accounting integrations synced within for the first week"
+    description: "count unique accounting integrations synced within the first week"
     sql: ${integration_id};;
-    filters: [is_invoice_synced_within_first_week_since_created: "yes", is_activated: "yes",integration_category: "accounting"]
+    filters: [is_accounting_first_sync_within_first_week_since_connected: "yes", is_activated: "yes",integration_category: "accounting"]
     drill_fields: [detail*]
   }
 
   measure: perc_accounting_integrations_with_invoice_synced_within_first_week {
     type: number
-    description: "Perc of unique accounting integrations synced within for the first week"
+    description: "Perc of unique accounting integrations synced within the first week"
     sql:  iff(${count_activated_accounting_integration} > 0, ${count_invoice_synced_within_first_week_integration}/${count_activated_accounting_integration}, NULL);;
     value_format_name: percent_1
     drill_fields: [detail*]
@@ -99,15 +99,15 @@ measure: count_activated_integration {
 
   measure: count_invoice_synced_within_first_month_integration {
     type: count_distinct
-    description: "count unique accounting integrations synced within for the first month"
+    description: "count unique accounting integrations synced within the first month"
     sql: ${integration_id};;
-    filters: [is_invoice_synced_within_first_month_since_created: "yes", is_activated: "yes",integration_category: "accounting"]
+    filters: [is_accounting_first_sync_within_first_month_since_connected: "yes", is_activated: "yes",integration_category: "accounting"]
     drill_fields: [detail*]
   }
 
   measure: perc_accounting_integrations_with_invoice_synced_within_first_month {
     type: number
-    description: "Perc of unique accounting integrations synced within for the first month"
+    description: "Perc of unique accounting integrations synced within the first month"
     sql:  iff(${count_activated_accounting_integration} > 0, ${count_invoice_synced_within_first_month_integration}/${count_activated_accounting_integration}, NULL);;
     value_format_name: percent_1
     drill_fields: [detail*]

@@ -33,7 +33,7 @@ view: fact_integrations {
       build_method,
       is_activated,
       is_gp_synced,
-      is_invoice_synced_within_first_week_since_created,
+      is_accounting_first_sync_within_first_week_since_connected,
       integration_created_at_date,
       integration_activated_at_date,
       integration_deleted_at_date
@@ -132,16 +132,16 @@ view: fact_integrations {
     description: "Flag whether the integration is synced any GP item. Note that only hris integrations can sync GP items."
   }
 
-  dimension: is_invoice_synced_within_first_week_since_created {
+  dimension: is_accounting_first_sync_within_first_week_since_connected {
     type: yesno
-    sql: ${TABLE}.is_invoice_synced_within_first_week_since_created ;;
-    description: "Flag whether integration was synced an invoice within first week since it was created."
+    sql: ${TABLE}.is_accounting_first_sync_within_first_week_since_connected ;;
+    description: "True if the first invoice or GL sync occurred within 1 week of integration connection."
   }
 
-  dimension: is_invoice_synced_within_first_month_since_created {
+  dimension: is_accounting_first_sync_within_first_month_since_connected {
     type: yesno
-    sql: ${TABLE}.is_invoice_synced_within_first_month_since_created ;;
-    description: "Flag whether integration was synced an invoice within first month since it was created."
+    sql: ${TABLE}.is_accounting_first_sync_within_first_month_since_connected ;;
+    description: "True if the first invoice or GL sync occurred within 1 month of integration connection."
   }
 
   dimension_group: integration_created_at {
