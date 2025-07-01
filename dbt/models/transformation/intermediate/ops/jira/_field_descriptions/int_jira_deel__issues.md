@@ -3695,6 +3695,27 @@ Source: JIRA - customfield_14897 -
 Business Owner: jakub.lupa@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_21069_root_cause %}
+POST Project: -  Root Cause
+label: Onboarding -Root Cause
+Source: JIRA - customfield_21069 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_21071_solution_category %}
+POST Project: -  Solution Category
+label: Onboarding - Solution Category
+Source: JIRA - customfield_21071_ -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_21072_proposed_improvements %}
+POST Project: -  Proposed Improvements
+label:  Onboarding - Proposed Improvements
+Source: JIRA - customfield_21072 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_16944_onboarding_escalations_category %}
 POST Project: -  Escalation category for issues in onboarding
 label: Onboarding - Escalations Category.

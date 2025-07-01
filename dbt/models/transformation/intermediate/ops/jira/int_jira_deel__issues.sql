@@ -1213,6 +1213,9 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_16812_onboarding_timeline_update_type,
         aifhf.customfield_16944_onboarding_escalations_category,
         aifhf.customfield_14897_product_vertical_system,
+        aifhf.customfield_21069_root_cause,
+        aifhf.customfield_21071_solution_category,
+        aifhf.customfield_21072_proposed_improvements,
 
         -----data_team_project
         aifhf.data_action_taken,

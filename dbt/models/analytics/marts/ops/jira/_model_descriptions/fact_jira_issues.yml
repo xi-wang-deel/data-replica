@@ -2642,6 +2642,18 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_14897_product_vertical_system") }}
 
+      - name: customfield_21069_root_cause
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_21069_root_cause") }}
+
+      - name: customfield_21071_solution_category
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_21071_solution_category") }}
+
+      - name: customfield_21072_proposed_improvements
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_21072_proposed_improvements") }}
+
       - name: customfield_16944_onboarding_escalations_category
         description: |
           {{ doc("int_jira_deel_issues__customfield_16944_onboarding_escalations_category") }}
