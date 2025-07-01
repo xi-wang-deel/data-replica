@@ -10,7 +10,7 @@ with final as (
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['month','amount_usd','transaction_type','sub_type','provider','type','description']) }} as unique_key,
-        tms_transaction_id as transaction_id,
+        nullif(tms_transaction_id, '')::number as transaction_id,
         -- Strings
         transaction_type,
         sub_type,
@@ -19,15 +19,15 @@ with final as (
         description,
         currency,
         -- Numerics
-        amount_usd,
+        nullif(amount_usd, '')::number as amount_usd,
         -- Booleans
-        is_updated,
+        nullif(is_updated, '')::boolean as is_updated,
         -- Dates
         month,
         -- Timestamps
-        _fivetran_synced
+        inserted_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
-    from {{ source('google_sheets', 'manual_margins_fintech_monthly') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'manual_margins_fintech_monthly') }}
     where is_updated = false
 )
 
