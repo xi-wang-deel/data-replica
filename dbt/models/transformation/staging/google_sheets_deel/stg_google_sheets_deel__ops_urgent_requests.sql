@@ -11,7 +11,7 @@ with final as (
     select
 
         -- IDs
-        "_ROW" as urgent_request_id,
+        _row as urgent_request_id,
 
         -- Strings
         escalation_reason as urgent_request_escalation_reason,
@@ -30,22 +30,22 @@ with final as (
 
 
         -- Timestamps
-        try_to_timestamp("DATE") as urgent_request_created_at,
+        try_to_timestamp(date::text) as urgent_request_created_at,
         iff(
-            try_to_timestamp(frt) < try_to_timestamp("DATE"),
-            try_to_timestamp("DATE"),
+            try_to_timestamp(frt) < try_to_timestamp(date::text),
+            try_to_timestamp(date::text),
             try_to_timestamp(frt)
         ) as urgent_request_first_reply_at,
         iff(
-            try_to_timestamp(trt) < try_to_timestamp("DATE"),
-            try_to_timestamp("DATE"),
+            try_to_timestamp(trt) < try_to_timestamp(date::text),
+            try_to_timestamp(date::text),
             try_to_timestamp(trt)
         ) as urgent_request_resolved_at,
-        _fivetran_synced
+        inserted_at::timestamp_tz as _fivetran_synced
 
 
     from
-        {{ source('google_sheets', 'ops_urgent_requests') }}
+        {{ source('google_sheets_inhouse_ingestion', 'ops_urgent_requests') }}
 )
 
 select * from final
