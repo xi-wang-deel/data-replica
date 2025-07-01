@@ -25,7 +25,7 @@ with final as (
         nullif(is_entry_valid, '')::boolean as is_entry_valid,
 
         -- Dates
-        nullif(date, '')::date as adjustment_date,
+        date::date as adjustment_date,
 
         -- Timestamps
         inserted_at::timestamp_tz as saved_at
