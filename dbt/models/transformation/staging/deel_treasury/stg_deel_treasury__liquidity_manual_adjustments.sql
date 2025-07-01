@@ -19,7 +19,7 @@ with final as (
         manual_adjustment_reason,
 
         -- Numerics
-        nullif(amount_usd, '')::number as amount_usd,
+        nullif(replace(amount_usd, ',', ''), '')::number as amount_usd,
 
         -- Booleans
         nullif(is_entry_valid, '')::boolean as is_entry_valid,
