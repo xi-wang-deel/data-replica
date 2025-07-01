@@ -2917,3 +2917,48 @@ explore: rpt_native_engine_usage {
     sql_on: ${rpt_native_engine_usage.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
   }
 }
+
+explore: dim_payroll_calendar_change_requests {
+  label: "Self-Serve Calendar Change Requests"
+  view_label: "» Self-Serve Calendar Change Requests"
+  description: "Explore with requests submitted and changes on the self-serve payroll calendars"
+
+  join: fact_payroll_calendar_change_differences {
+    view_label: "Calendar Changes Details"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_payroll_calendar_change_requests.payroll_calendar_change_request_id} = ${fact_payroll_calendar_change_differences.payroll_calendar_change_request_id} ;;
+  }
+
+  join: dim_payroll_entities {
+    view_label: "Entities Details"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_payroll_calendar_change_requests.legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles Details"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_payroll_calendar_change_differences.payroll_calendar_id} = ${fact_payroll_cycles.payroll_calendar_id} ;;
+  }
+
+  join: requested_by_user {
+    from: dim_user
+    view_label: "Requested by User"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_payroll_calendar_change_requests.requested_by_user_id} = ${requested_by_user.user_id} ;;
+    fields: [requested_by_user.email]
+  }
+
+  join: reviewed_by_user {
+    from: dim_user
+    view_label: "Reviewed by User"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_calendar_change_differences.reviewed_by_user_id} = ${reviewed_by_user.user_id} ;;
+    fields: [reviewed_by_user.email]
+  }
+}
