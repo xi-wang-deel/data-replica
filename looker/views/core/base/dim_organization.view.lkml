@@ -49,6 +49,20 @@ view: dim_organization {
     group_label: "1) Organization Dimensions"
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
+    link: {
+      label: "View Client Intelligence Hub"
+      url: "https://admin.deel.network/client-intelligence-hub/{{ organization_id }}"
+    }
+  }
+
+  dimension: client_intelligence_hub_link {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: 'Client Intelligence Hub Link' ;;
+     link: {
+      label: "View Client Intelligence Hub"
+      url: "https://admin.deel.network/client-intelligence-hub/{{ organization_id }}"
+      }
   }
 
   dimension: organization_uuid {
