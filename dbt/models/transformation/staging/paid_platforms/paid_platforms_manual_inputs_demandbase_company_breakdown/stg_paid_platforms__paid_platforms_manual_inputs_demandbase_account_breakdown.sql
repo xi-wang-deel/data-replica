@@ -1,7 +1,7 @@
 -- stg_paid_platforms__paid_platforms_manual_inputs_demandbase_account_breakdown.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'paid_platforms_deel',
     tags = ['salesforce']
   )
@@ -15,10 +15,10 @@ with demandbase_company_breakdown as (
         campaign as campaign_name,
         salesforce_account_id as account_id,
         salesforce_company_name as account_name,
-        click as num_clicks,
-        impression as num_impressions,
-        cost
-    from {{ source('google_sheets', 'paid_platforms_manual_inputs_demandbase_company_breakdown') }}
+        nullif(replace(click, ',', ''), '')::float as num_clicks,
+        nullif(replace(impression, ',', ''), '')::float as num_impressions,
+        nullif(replace(replace(cost, ',', ''), '$', ''), '')::float as cost
+    from {{ source('google_sheets_inhouse_ingestion', 'paid_platforms_manual_inputs_demandbase_company_breakdown') }}
 ),
 
 final as (
