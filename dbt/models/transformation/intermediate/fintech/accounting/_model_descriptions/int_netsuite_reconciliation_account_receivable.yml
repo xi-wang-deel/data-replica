@@ -205,6 +205,10 @@ models:
         description: |
             {{ doc("int_platform_invoice_enriched_account_receivable__due_date") }}
 
+      - name: parent_due_date
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_due_date") }}
+
       - name: paid_at
         description: |
             {{ doc("int_platform_invoice_enriched_account_receivable__paid_at") }}

@@ -295,6 +295,10 @@ This is used to keep GMV and revenue consistent in reports.
 Invoice issue date, as per platform (given that we are listing parent_invoices, this date should be the date the payment is initiated by the client)
 {% enddocs %}
 
+{% docs int_fintech_parent_invoices__due_date %}
+Invoice due date from as per platform
+{% enddocs %}
+
 {% docs int_fintech_parent_invoices__shield_invoice_paid_at %}
 Date of payment, shield msa invoice. 
 {% enddocs %}

@@ -344,6 +344,10 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__issued_at") }}
 
+      - name: due_date
+        description: |
+          {{ doc("int_fintech_parent_invoices__due_date") }}
+
       - name: shield_invoice_paid_at
         description: |
           {{ doc("int_fintech_parent_invoices__shield_invoice_paid_at") }}                    

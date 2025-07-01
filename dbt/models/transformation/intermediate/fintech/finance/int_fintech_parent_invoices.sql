@@ -204,6 +204,7 @@ int_payment_statements_joined as (/* Joined base invoices */
         i.payment_amount,
         i.payment_amount_usd,
         i.issued_at,
+        i.due_date,
         i.paid_at,
         i.money_received_at,
         i.is_parent_invoice,
@@ -619,6 +620,7 @@ final as (
         row_number() over (partition by i.invoice_id order by i.paid_at desc) = 1 as unique_invoice_filter, /* filter unique invoice_ids. Duplications may happen due process issues (less than 1% of invoices) */
         -- Timestamps
         i.issued_at,
+        i.due_date,
         i.paid_at,
         sr.shield_invoice_paid_at,
         t.transaction_created_at,
@@ -746,6 +748,8 @@ select
     coalesce(fintech_invoice_payment_status = 'fully paid', false) as is_amount_consistent,
     is_payment_with_client_balance,
     unique_invoice_filter,
+    -- Dates
+    due_date,
     -- Timestamps
     issued_at,
     paid_at,

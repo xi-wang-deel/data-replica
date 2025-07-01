@@ -140,6 +140,10 @@ Issuance timestamp
 Invoice due date
 {% enddocs %}
 
+{% docs int_platform_invoice_enriched_account_receivable__parent_due_date %}
+Invoice due date from parent
+{% enddocs %}
+
 {% docs int_platform_invoice_enriched_account_receivable__paid_at %}
 Payment timestamp from child
 {% enddocs %}

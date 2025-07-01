@@ -169,6 +169,7 @@ final as (
 
         -- Dates
         due_date,
+        parent_due_date,
         netsuite_fx_reevaluation_transaction_date,
         netsuite_fx_reevaluation_posting_date,
         netsuite_fx_reevaluation_reversal_date,

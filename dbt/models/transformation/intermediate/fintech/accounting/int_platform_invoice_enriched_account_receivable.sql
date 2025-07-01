@@ -51,7 +51,8 @@ fintech_parent_invoices_dedup as (
         min(deel_organization_type) as deel_organization_type,
         min(status) as status,
         min(fintech_invoice_payment_status) as fintech_invoice_payment_status,
-        min(paid_at) as paid_at
+        min(paid_at) as paid_at,
+        min(due_date) as due_date
 
     from load_fintech_parent_invoice
     group by all
@@ -141,6 +142,7 @@ child_invoices_joined as (
          parent_fin.client_payment_invoice_type as parent_fintech_client_payment_invoice_type,
          parent_fin.is_payment_with_client_balance as parent_fintech_is_payment_with_client_balance,
          parent_fin.paid_at as parent_paid_at,
+         parent_fin.due_date as parent_due_date,
 
          -- Joined using adjusted_parent_invoice_id
          parent_fin_adjusted.transaction_created_at as adjusted_parent_transaction_created_at,
@@ -210,6 +212,7 @@ final as (
 
         -- Dates
         due_date,
+        parent_due_date,
 
         -- Timestamps
         issued_at,
