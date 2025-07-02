@@ -18,8 +18,8 @@ with raw as (
 
         -- Numerics
         nullif(spend_budget, '')::number as spend_budget,
-        demo_occurred_target,
-        download_target,
+        nullif(demo_occurred_target, '')::number as demo_occurred_target,
+        nullif(download_target, '')::number as download_target,
         nullif(sqo_target, '')::float as sqo_target
 
     from {{ source('google_sheets_inhouse_ingestion', 'paid_channels_budget_target') }}
