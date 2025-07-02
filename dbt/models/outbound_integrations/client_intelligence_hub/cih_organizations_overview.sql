@@ -7,19 +7,9 @@
     tags = ['client_intelligence_hub']
 ) }}
 
-with organizations as (
-    select
-        organization_id,
-        name as organization_name,
-        concat('https://logclearbit.com/', replace(website, 'https://', '')) as organization_logo,
-        website,
-        account_owner,
-        csm,
-        concat('https://deel.lightning.force.com/', account_id) as salesforce_link,
-        concat('https://admin.deel.network/organizations/', organization_id, '/overview') as admin_link,
-        coalesce(linkedin_url, concat('https://www.linkedin.com/search/results/all/?keywords=', replace(organization_name, ' ', '%20')))
-            as linkedin_url
-    from {{ ref('base_organization') }}
+with client_intelligence_account as (
+    select *
+    from {{ ref('int_client_intelligence_account') }}
 ),
 
 organizations_last_month_revenue as (
@@ -31,36 +21,6 @@ organizations_last_month_revenue as (
     from {{ ref('rpt_order_form_revenue_comparison_monthly') }}
     where reporting_month = date_trunc(month, current_date) - interval '1 month'
     group by organization_id
-),
-
-organizations_balance_transactions as (
-    select
-        organization_id,
-        sum(amount) as pbc_balance
-    from {{ ref('fact_fee_balance_transactions') }}
-    where canceled_at is null
-    group by organization_id
-),
-
-invoices as (
-    {{ dbt_utils.union_relations([
-        ref('dim_child_invoices'),
-        ref('dim_payment_statements')
-    ]) }}
-),
-
-organizations_pb_invoices as (
-    select
-        cc.organization_id,
-        sum(iff(fi.status = 'pending' and fi.due_date < current_date, fi.amount_usd, 0)) as overdue_amount_usd,
-        sum(iff(fi.status = 'pending' and fi.due_date >= current_date, fi.amount_usd, 0)) as pending_not_overdue_usd
-    from {{ ref('prepaid_billing_client_contracts') }} as cc
-        left join {{ ref('prepaid_billing_periods') }} as bp
-            on cc.prepaid_billing_client_contract_id = bp.prepaid_billing_client_contract_id
-        left join invoices as fi
-            on bp.invoice_id = fi.invoice_id
-    where cc.status in ('ACTIVE', 'COMPLETED', 'NOT_STARTED')
-    group by cc.organization_id
 ),
 
 of_end_month as (
@@ -86,51 +46,6 @@ organizations_next_of_end_month as (
     group by organization_id
 ),
 
-organizations_won_renewals as (
-    select
-        sa.organization_id,
-        sum(case when so.stage_name = 'Closed Won' then 1 else 0 end) as won_renewals,
-        sum(case when so.stage_name not in ('Closed Won', 'Closed Lost', 'Unqualified', 'Pre-Qualification') then 1 else 0 end) as open_renewals,
-        case
-            when open_renewals > 0 then 'Open Renewal'
-            when won_renewals > 0 then 'Won Renewal'
-            else 'No Renewal'
-        end as renewal_status
-    from {{ ref('salesforce_opportunities') }} as so
-        inner join {{ ref('salesforce_accounts') }} as sa on so.account_id = sa.account_id
-    where so.opportunity_type in ('Sales Led Renewal', 'Auto-Renewal')
-    group by sa.organization_id
-),
-
-organizations_current_order_form_infos as (
-    select
-        o.organization_id,
-        listagg(distinct upper(li.primary_product_code), ', ') as list_products,
-        round(sum(li.committed_monthly_recurring_revenue)) as ending_mrr,
-        booland_agg(coalesce(cc.has_auto_renewal, true)) as has_auto_renewal,
-        min(dateadd(day, -1 * cc.auto_renewal_opt_out_days, cc.end_date)::date) as opt_out_date,
-        case
-            when booland_agg(cc.prepaid_billing_client_contract_id is null) then 'unsynced'
-            when booland_agg(coalesce(cc.has_auto_renewal, true)) = false then 'no auto renewal'
-            when opt_out_date < current_date
-                then 'no opt out'
-            when opt_out_date >= current_date
-                then datediff(day, current_date, opt_out_date) || ' days remaining'
-        end as opt_out_status
-    from organizations as o
-        inner join organizations_next_of_end_month as em on o.organization_id = em.organization_id
-        inner join {{ ref('rpt_order_form_line_items') }} as li
-            on
-                em.organization_id = li.organization_id
-                and em.next_committed_revenue_end_month = li.committed_revenue_end_month
-        left join {{ ref('stg_deel_public__prepaid_billing_client_contracts') }} as cc
-            on
-                li.prepaid_contract_id = cc.prepaid_billing_client_contract_id
-                and cc.status in ('ACTIVE', 'NOT_STARTED', 'COMPLETED')
-    where li.committed_recurring_revenue > 0
-    group by o.organization_id
-),
-
 organizations_prepaid_contracts_in_scope as (
     select
         li.organization_id,
@@ -143,10 +58,17 @@ organizations_prepaid_contracts_in_scope as (
     group by li.organization_id, li.prepaid_contract_id
 ),
 
+invoices as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_payment_statements')
+    ]) }}
+),
+
 organizations_invoices_amount as (
     select
         p.organization_id,
-        sum(iff(fi.due_date < current_date, fi.amount_usd, 0)) as total_due_amount_usd
+        sum(iff(fi.due_date < current_date, fi.amount_usd, 0)) as due_dbc_amount_usd
     from organizations_prepaid_contracts_in_scope as p
         left join {{ ref('stg_deel_public__prepaid_billing_client_contracts') }} as cc
             on p.prepaid_contract_id = cc.prepaid_billing_client_contract_id
@@ -156,138 +78,84 @@ organizations_invoices_amount as (
     group by p.organization_id
 ),
 
-conversation_participants as (
+organizations_current_order_form_infos as (
     select
-        conversation_key,
-        listagg(participant_name, ', ') as participants
-    from {{ ref('stg_gong_data_cloud__conversation_participants') }}
-    where participant_type = 'attendee'
-    group by conversation_key
-),
-
-organizations_last_call_infos as (
-    select
-        o.organization_id,
-        concat('https://us-16794.app.gong.io/call?id=', call.conversation_id) as call_link,
-        call.call_start_date,
-        cp.participants as call_participants,
-        call.call_spotlight_brief,
-        call.call_spotlight_next_steps
-    from {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cc
-        left join {{ ref('stg_gong_data_cloud__calls') }} as call
-            on cc.conversation_key = call.conversation_key
-        left join {{ ref('dim_organization') }} as o
-            on cc.object_id = o.account_id
-        left join conversation_participants as cp on call.conversation_key = cp.conversation_key
-    where
-        cc.object_type = 'account'
-        and call.status = 'COMPLETED'
-    qualify row_number() over (partition by o.organization_id order by call.call_start_date desc) = 1
-),
-
-organizations_golden_deel as (
-
-    select
-        organization_id,
-        is_golden_organization,
-        golden_threshold,
-        total_points
-    from {{ ref('golden_deel') }}
-
-),
-
-organizations_escalations as (
-    select
-        organization_id,
-        sum(total_escalations) as total_escalations,
-        sum(open_escalations) as open_escalations,
-        sum(closed_escalations) as closed_escalations
-    from {{ ref('fact_success_organization_monthly') }}
-    group by organization_id
-),
-
-organizations_all_activities as (
-    select
-        date_trunc(week, a.completed_at) as completed_week,
-        o.organization_id,
-        coalesce(a.activity_type, 'Other') as activity_type,
-        coalesce(a.activity_owner_role, 'Other') as activity_owner_role,
-        count(a.activity_id) as count_activities
-    from {{ ref('salesforce_activities') }} as a
-        left join {{ ref('dim_organization') }} as o
-            on a.account_id = o.account_id
-    where
-        a.is_past
-        and a.account_id is not null
-        and a.completed_at >= dateadd(week, -7, date_trunc(week, current_date))
-    group by all
-),
-
-organizations_weekly_activities as (
-    select
-        organization_id,
-        array_agg(object_construct(
-            'type', activity_type,
-            'role', activity_owner_role,
-            'week', completed_week,
-            'activities', to_number(count_activities, 38, 2)
-        )) as activities_json
-    from organizations_all_activities
-    group by all
+        em.organization_id,
+        listagg(distinct upper(li.primary_product_code), ', ') as next_expiring_order_form_product_list,
+        round(sum(li.committed_monthly_recurring_revenue)) as ending_mrr,
+        booland_agg(coalesce(cc.has_auto_renewal, true)) as has_auto_renewal,
+        min(dateadd(day, -1 * cc.auto_renewal_opt_out_days, cc.end_date)::date) as auto_renewal_opt_out_date,
+        case
+            when booland_agg(cc.prepaid_billing_client_contract_id is null) then 'unsynced'
+            when booland_agg(coalesce(cc.has_auto_renewal, true)) = false then 'no auto renewal'
+            when auto_renewal_opt_out_date < current_date
+                then 'no opt out'
+            when auto_renewal_opt_out_date >= current_date
+                then datediff(day, current_date, auto_renewal_opt_out_date) || ' days remaining'
+        end as auto_renewal_opt_out_status
+    from organizations_next_of_end_month as em
+        inner join {{ ref('rpt_order_form_line_items') }} as li
+            on
+                em.organization_id = li.organization_id
+                and em.next_committed_revenue_end_month = li.committed_revenue_end_month
+        left join {{ ref('stg_deel_public__prepaid_billing_client_contracts') }} as cc
+            on
+                li.prepaid_contract_id = cc.prepaid_billing_client_contract_id
+                and cc.status in ('ACTIVE', 'NOT_STARTED', 'COMPLETED')
+    where li.committed_recurring_revenue > 0
+    group by em.organization_id
 ),
 
 final as (
     select
-        o.organization_id,
-        o.organization_name,
-        o.organization_logo,
-        o.account_owner,
-        o.csm,
-        o.salesforce_link,
-        o.website,
-        o.admin_link,
-        o.linkedin_url,
+        cia.organization_id,
+        cia.account_name as organization_name,
+        concat('https://logclearbit.com/', replace(cia.website, 'https://', '')) as organization_logo,
+        cia.account_owner_name as account_owner,
+        cia.csm_name as csm,
+        concat('https://deel.lightning.force.com/', cia.account_id) as salesforce_link,
+        cia.website,
+        concat('https://admin.deel.network/organizations/', cia.organization_id, '/overview') as admin_link,
+        cia.linkedin_url,
         olmr.net_activated_recurring_revenue,
         olmr.gross_activated_recurring_revenue,
         olmr.committed_recurring_revenue,
-        opbi.overdue_amount_usd,
-        obt.pbc_balance,
-        opbi.pending_not_overdue_usd,
-        obt.pbc_balance + opbi.overdue_amount_usd + opbi.pending_not_overdue_usd as rpo,
+        cia.overdue_amount_usd,
+        cia.pbc_balance_usd,
+        cia.pending_not_overdue_usd,
+        cia.pbc_balance_usd + cia.overdue_amount_usd + cia.pending_not_overdue_usd as remaining_performance_obligation_usd,
         date_trunc(month, onoem.next_committed_revenue_end_month + interval '1 month')::date as renewal_month,
-        owr.renewal_status,
+        cia.renewal_status,
         ocofi.ending_mrr,
         ocofi.has_auto_renewal,
-        ocofi.list_products,
-        ocofi.opt_out_date,
-        ocofi.opt_out_status,
-        oia.total_due_amount_usd,
-        olci.call_link,
-        olci.call_start_date,
-        olci.call_participants,
-        olci.call_spotlight_brief,
-        olci.call_spotlight_next_steps,
-        ogd.is_golden_organization,
-        ogd.golden_threshold,
-        ogd.total_points,
-        owa.activities_json,
-        oe.total_escalations,
-        oe.open_escalations,
-        oe.closed_escalations
+        ocofi.next_expiring_order_form_product_list,
+        ocofi.auto_renewal_opt_out_date,
+        ocofi.auto_renewal_opt_out_status,
+        oia.due_dbc_amount_usd,
+        cia.last_gong_call_link,
+        cia.last_gong_call_start_date,
+        cia.last_gong_call_participants,
+        cia.last_gong_call_spotlight_brief,
+        cia.last_gong_call_spotlight_next_steps,
+        cia.is_golden_organization,
+        cia.golden_deel_threshold,
+        cia.golden_deel_points,
+        cia.activities_json,
+        cia.total_escalations,
+        cia.open_escalations,
+        cia.closed_escalations
 
-    from organizations as o
-        left join organizations_balance_transactions as obt on o.organization_id = obt.organization_id
-        left join organizations_pb_invoices as opbi on o.organization_id = opbi.organization_id
-        left join organizations_last_month_revenue as olmr on o.organization_id = olmr.organization_id
-        left join organizations_next_of_end_month as onoem on o.organization_id = onoem.organization_id
-        left join organizations_won_renewals as owr on o.organization_id = owr.organization_id
-        left join organizations_current_order_form_infos as ocofi on o.organization_id = ocofi.organization_id
-        left join organizations_invoices_amount as oia on o.organization_id = oia.organization_id
-        left join organizations_last_call_infos as olci on o.organization_id = olci.organization_id
-        left join organizations_golden_deel as ogd on o.organization_id = ogd.organization_id
-        left join organizations_escalations as oe on o.organization_id = oe.organization_id
-        left join organizations_weekly_activities as owa on o.organization_id = owa.organization_id
+    from client_intelligence_account as cia
+        left join organizations_last_month_revenue as olmr
+            on cia.organization_id = olmr.organization_id
+        left join organizations_invoices_amount as oia
+            on cia.organization_id = oia.organization_id
+        left join organizations_next_of_end_month as onoem
+            on cia.organization_id = onoem.organization_id
+        left join organizations_current_order_form_infos as ocofi
+            on cia.organization_id = ocofi.organization_id
 
+    where cia.organization_id is not null
 )
 
 select *

@@ -1,0 +1,86 @@
+# int_client_intelligence_account
+
+{% docs int_client_intelligence_account__last_activity_id_gwc_sdr %}
+ID of the last activity (call, meeting, email) a contact of the account had with a GWC SDR
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_activity_id_ae %}
+ID of the last activity (call, meeting, email) a contact of the account had with an AE
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_activity_id_gwc %}
+ID of the last activity (call, meeting, email) a contact of the account had with a GWC
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_activity_id_sdr %}
+ID of the last activity (call, meeting, email) a contact of the account had with an SDR
+{% enddocs %}
+
+{% docs int_client_intelligence_account__access_email_list %}
+A concatenated list with email addresses of all users in the managerial chain of any team member listed on the account. This
+can be used to control account level access in reporting tools
+{% enddocs %}
+
+{% docs int_client_intelligence_account__account_type %}
+'prospect' - if the account has never had any SaaS revenue
+'customer' - if the account has had SaaS revenue in the last 6 months
+'churned' - if the account has had SaaS revenue before, but none in the last 6 months
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_revenue_date %}
+The last date when the account had SaaS revenue
+{% enddocs %}
+
+{% docs int_client_intelligence_account__overdue_amount_usd %}
+Total Amount USD of Prepaid Billing Invoices overdue
+{% enddocs %}
+
+{% docs int_client_intelligence_account__pbc_balance %}
+Current balance of Deel Billing Credits
+{% enddocs %}
+
+{% docs int_client_intelligence_account__pending_not_overdue_usd %}
+Prepaid Billing Invoices not yet due
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_call_link %} 
+Gong Link to latest call
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_call_date %} 
+Last call date for the organization registered in Gong
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_call_participants %}
+Last call participant list for the organization registered in Gong
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_call_spotlight_brief %}
+Last call summary for the organization registered in Gong
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_call_spotlight_next_steps %}
+Last call next steps for the organization registered in Gong
+{% enddocs %}
+
+{% docs int_client_intelligence_account__total_escalations %}
+Total number of escalations 
+{% enddocs %}
+
+{% docs int_client_intelligence_account__open_escalations %} 
+Number of current open escalations 
+{% enddocs %}
+
+{% docs int_client_intelligence_account__closed_escalations %} 
+Number of closed escalations 
+{% enddocs %}
+
+{% docs int_client_intelligence_account__account_owner_name %} 
+Name of the owner of the account in Salesforce
+{% enddocs %}
+
+{% docs int_client_intelligence_account__csm_name %} 
+Name of the CSM assigned to the account in Salesforce
+{% enddocs %}
+
+

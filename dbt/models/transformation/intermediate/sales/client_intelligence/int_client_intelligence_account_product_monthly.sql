@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'core',
+    schema = 'sales',
     tags = ['bi_daily'],
     cluster_by = ['reporting_month'],
 ) }}

@@ -1,4 +1,5 @@
---int_account_enriched
+-- int_account_enriched
+
 {{ config(
     materialized = 'table',
     schema = 'sales',
@@ -9,6 +10,14 @@
 with accounts as (
     select *
     from {{ ref('stg_salesforce_deel__accounts') }}
+),
+
+users as (
+    select * from {{ ref('int_salesforce_users') }}
+),
+
+accounts_admin as (
+    select * from {{ ref('stg_deel_public__salesforce_accounts') }}
 ),
 
 websites as (
@@ -53,7 +62,7 @@ final as (
     select
         --IDs
         a.account_id,
-        a.organization_id,
+        aa.organization_id,
         a.account_owner_id,
         a.sdr_owner_id,
         a.account_onboarding_manager_id,
@@ -74,6 +83,7 @@ final as (
 
         --Strings
         a.account_name,
+        a.linkedin_url,
         a.revops_account_territory,
         w.account_website_clean as website,
         e.segment_enriched,
@@ -95,6 +105,8 @@ final as (
         ac.account_access_email_chain,
         f.industry_enriched,
         f.ownership_type_enriched,
+        ao.name as account_owner_name,
+        csm.name as csm_name,
         a.cs_customer_tier,
         a.account_csm_segment,
 
@@ -119,6 +131,9 @@ final as (
         f.latest_funding_round_enriched
 
     from accounts as a
+
+        left join accounts_admin as aa
+            on a.account_id = aa.sf_account_id
         left join websites as w
             on a.account_id = w.account_id
 
@@ -133,6 +148,12 @@ final as (
 
         left join firmographics as f
             on a.account_id = f.account_id
+
+        left join users as ao
+            on a.account_owner_id = ao.user_id
+
+        left join users as csm
+            on a.csm_id = csm.user_id
 )
 
 select * from final

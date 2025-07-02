@@ -73,6 +73,8 @@ final as (
         leads.lead_id,
         opportunities.opportunity_id,
         contacts.contact_id is not null as has_contact,
+        -- Note: is_past is due to be deprecated as it's not stable with incremental refreshes, use
+        -- activities.completed_at < current_timestamp instead
         activities.completed_at < current_timestamp as is_past,
         account_users_activities.account_user_id
     from

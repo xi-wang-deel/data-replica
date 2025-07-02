@@ -58,7 +58,7 @@ models:
         description: |
           {{ doc("cih_organizations_overview__overdue_amount_usd") }}
 
-      - name: pbc_balance
+      - name: pbc_balance_usd
         data_type: int
         description: |
           {{ doc("cih_organizations_overview__pbc_balance") }}
@@ -68,7 +68,7 @@ models:
         description: |
           {{ doc("cih_organizations_overview__pending_not_overdue_usd") }}
 
-      - name: rpo
+      - name: remaining_performance_obligation_usd
         data_type: double
         description: |
           {{ doc("cih_organizations_overview__rpo") }}
@@ -93,62 +93,62 @@ models:
         description: |
           {{ doc("cih_organizations_overview__has_auto_renewal") }}
 
-      - name: list_products
+      - name: next_expiring_order_form_product_list
         data_type: string
         description: |
           {{ doc("cih_organizations_overview__list_products") }}
 
-      - name: opt_out_date
+      - name: auto_renewal_opt_out_date
         data_type: date
         description: |
           {{ doc("cih_organizations_overview__opt_out_date") }}
 
-      - name: opt_out_status
+      - name: auto_renewal_opt_out_status
         data_type: string
         description: |
           {{ doc("cih_organizations_overview__opt_out_status") }}
 
-      - name: total_due_amount_usd
+      - name: due_dbc_amount_usd
         data_type: double
         description: |
           {{ doc("cih_organizations_overview__rpo") }}
 
-      - name: call_link
+      - name: last_gong_call_link
         data_type: string
         description: |
-          {{ doc("cih_organizations_overview__rpo") }}
+          {{ doc("int_client_intelligence_account__last_call_link") }}
 
-      - name: call_start_date
+      - name: last_gong_call_start_date
         data_type: date
         description: |
-          {{ doc("cih_organizations_overview__rpo") }}
+          {{ doc("int_client_intelligence_account__last_call_date") }}
 
-      - name: call_participants
+      - name: last_gong_call_participants
         data_type: string
         description: |
-          {{ doc("cih_organizations_overview__call_participants") }}
+          {{ doc("int_client_intelligence_account__last_call_participants") }}
 
-      - name: call_spotlight_brief
+      - name: last_gong_call_spotlight_brief
         data_type: string
         description: |
-          {{ doc("cih_organizations_overview__call_spotlight_brief") }}
+          {{ doc("int_client_intelligence_account__last_call_spotlight_brief") }}
 
-      - name: call_spotlight_next_steps
+      - name: last_gong_call_spotlight_next_steps
         data_type: string
         description: |
-          {{ doc("cih_organizations_overview__call_spotlight_next_steps") }}
+          {{ doc("int_client_intelligence_account__last_call_spotlight_next_steps") }}
 
       - name: is_golden_organization
         data_type: boolean
         description: |
           {{ doc("cih_organizations_overview__is_golden_organization") }}
 
-      - name: golden_threshold
+      - name: golden_deel_threshold
         data_type: int
         description: |
           {{ doc("cih_organizations_overview__golden_threshold") }}
 
-      - name: total_points
+      - name: golden_deel_points
         data_type: int
         description: |
           {{ doc("cih_organizations_overview__total_points") }}
@@ -161,15 +161,15 @@ models:
       - name: total_escalations
         data_type: int
         description: |
-          {{ doc("cih_organizations_overview__total_escalations") }}
+          {{ doc("int_client_intelligence_account__total_escalations") }}
 
       - name: open_escalations
         data_type: int
         description: |
-          {{ doc("cih_organizations_overview__open_escalations") }}
+          {{ doc("int_client_intelligence_account__open_escalations") }}
 
       - name: closed_escalations
         data_type: int
         description: |
-          {{ doc("cih_organizations_overview__closed_escalations") }}
+          {{ doc("int_client_intelligence_account__closed_escalations") }}
 

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_client_intelligence_account
     config:
-      group: data_platform
+      group: marketing
     description: |
       Consolidated data for client intelligence on account level. This includes enriched account details from our enrichment engine,
       Deel team info from Salesforce, and product enrichment, e.g. from Golden Deel
@@ -108,3 +108,68 @@ models:
       - name: last_revenue_date
         description: |
           {{ doc("int_client_intelligence_account__last_revenue_date") }}
+
+      - name: overdue_amount_usd
+        data_type: double
+        description: |
+          {{ doc("int_client_intelligence_account__overdue_amount_usd") }}
+
+      - name: pbc_balance
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__pbc_balance") }}
+
+      - name: pending_not_overdue_usd
+        data_type: double
+        description: |
+          {{ doc("int_client_intelligence_account__pending_not_overdue_usd") }}
+
+      - name: last_call_link
+        data_type: string
+        description: |
+          {{ doc("int_client_intelligence_account__last_call_link") }}
+
+      - name: last_call_start_date
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__last_call_date") }}
+
+      - name: last_call_participants
+        data_type: string
+        description: |
+          {{ doc("int_client_intelligence_account__last_call_participants") }}
+
+      - name: last_call_spotlight_brief
+        data_type: string
+        description: |
+          {{ doc("int_client_intelligence_account__last_call_spotlight_brief") }}
+
+      - name: last_call_spotlight_next_steps
+        data_type: string
+        description: |
+          {{ doc("int_client_intelligence_account__last_call_spotlight_next_steps") }}
+
+      - name: total_escalations
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__total_escalations") }}
+
+      - name: open_escalations
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__open_escalations") }}
+
+      - name: closed_escalations
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__closed_escalations") }}
+
+      - name: account_owner_name
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__account_owner_name") }}
+
+      - name: csm_name
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__csm_name") }}
