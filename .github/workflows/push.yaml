@@ -150,14 +150,6 @@ jobs:
           AWS_REGION: eu-west-1
           AWS_BUCKET: deel-data
           AWS_BUCKET_KEY_PATH: archives/adhoc_sql
-      
-      - name: run schema changes
-        env:
-          SF_DATABASE: RAW
-        run: |
-          uv pip install --no-build-isolation -r orchestration/schema_change/requirements.txt
-          echo "Step 1: Creating connection file"
-          python orchestration/schema_change/run_schema_changes.py
 
       - name: sync files to s3
         id: sync-files-to-s3
@@ -170,11 +162,18 @@ jobs:
           DELETED_FILES: ${{ steps.append-renamed-files.outputs.deleted_files }}
           SYNC_DBT_METADATA: ${{ env.SYNC_DBT_METADATA }}
       
-  
       - name: dbt clean
         run: |
           uv pip install --no-build-isolation -r orchestration/dbt_cd/clean_dbt_test/requirements.txt
           python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
+
+      - name: run schema changes
+        env:
+          SF_DATABASE: RAW
+        run: |
+          uv pip install --no-build-isolation -r orchestration/schema_change/requirements.txt
+          echo "Step 1: Creating connection file"
+          python orchestration/schema_change/run_schema_changes.py
 
       - name: send airflow infra changes alert
         run: |

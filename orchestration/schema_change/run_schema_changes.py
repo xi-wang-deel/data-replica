@@ -19,8 +19,8 @@ def run_schemachange():
         default_role = "cloner"
         schema_change_dbs = {
             "raw": {"role": default_role, "wh": default_warehouse},
-            "transformation": {"role": default_role, "wh": default_warehouse},
-            "analytics": {"role": default_role, "wh": default_warehouse},
+            "transformation": {"role": "transformer", "wh": "transforming"},
+            "analytics": {"role": "transformer", "wh": "transforming"},
         }
 
         for db, config in schema_change_dbs.items():
