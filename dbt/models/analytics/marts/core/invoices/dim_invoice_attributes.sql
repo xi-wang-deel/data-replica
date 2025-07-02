@@ -46,6 +46,7 @@ with final as (
         early_payout_fee,
         client_balance_transactions_amount,
         management_fee_amount,
+        prepaid_billing_credits_amount_usd,
 
         -- Booleans
         is_eor_invoice,

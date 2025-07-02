@@ -16,7 +16,7 @@ with base_invoices as (
         ref('int_payment_statements'),
         ref('int_credit_notes'),
         ref('int_refund_statements')
-    ]) }}
+    ]) }} -- noqa
 ),
 
 invoices as (
@@ -385,6 +385,16 @@ peo_payment_request_status as (
         and i.amount > 0
 ),
 
+-- this way allows us to calculate DBC for invoices post april 2025
+dbc_used_hourly_report as (
+    select
+        invoice_id,
+        abs(sum(total_usd)) as prepaid_billing_credits_amount_usd
+    from {{ ref('int_hourly_report') }}
+    where type = 'prepaid_billing'
+    group by all
+),
+
 invoice_contract_type_attributes as (
     select
         i.invoice_id,
@@ -612,9 +622,7 @@ invoice_contract_type_attributes as (
         psfr.failure_code,
         psfr.failure_description,
         psfr.payload,
-        i.issued_at,
-        i.status,
-        i.amount
+        dbchr.prepaid_billing_credits_amount_usd
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -675,6 +683,8 @@ invoice_contract_type_attributes as (
             on i.invoice_id = ps1.invoice_id
         left join peo_payment_request_status as ps2
             on i.invoice_id = ps2.invoice_id
+        left join dbc_used_hourly_report as dbchr
+            on i.invoice_id = dbchr.invoice_id
 ),
 
 final as (
@@ -715,9 +725,6 @@ final as (
         failure_description,
         product_categories,
         payout_status,
-        issued_at,
-        status,
-        amount,
 
         -- Numerics
         pro_rata,
@@ -726,6 +733,7 @@ final as (
         client_balance_transactions_amount,
         contract_length_years,
         management_fee_amount,
+        prepaid_billing_credits_amount_usd,
 
         -- Booleans
         is_eor_invoice,

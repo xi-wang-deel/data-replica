@@ -187,3 +187,9 @@ models:
       - name: payout_status
         description: |
           {{ doc("int_invoice_attributes__payout_status") }}
+
+      - name: prepaid_billing_credits_amount_usd
+        description: |
+          {{ doc("int_invoice_attributes__prepaid_billing_credits_amount_usd") }}
+
+      

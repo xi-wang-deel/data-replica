@@ -1,0 +1,78 @@
+models:
+  - name: int_dbc_used_allocation
+    config:
+      group: payments
+    description:  |
+
+      This model calculates the Deel Billing Credits used pre April 2025, where there was no detail of this in the hourly report.
+      It calculates this by checking the billing credit fee paid at the payment statement level, and then distributing that across
+      the child invoices of that specific PS that qualify for it, based on how much out of the total of the PS each child invoice constitutes.
+      It's not 100% accurate since it has some logic and there was no way to track this at invoice level before.
+
+    columns:
+      - name: child_invoice_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_child_invoices__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("int_payment_statements__invoice_id") }}
+
+      - name: child_invoice_amount
+        description: |
+          {{ doc("int_child_invoices__amount") }}
+
+      - name: child_invoice_type
+        description: |
+          {{ doc("int_child_invoices__type") }}
+
+      - name: contract_name
+        description: |
+          {{ doc("stg_deel_public__contract__name") }}
+
+      - name: fee_applied_amount_usd
+        description: |
+          {{ doc("int_dbc_used_allocation__fee_applied_amount_usd") }}
+
+      - name: fee_credit_applied
+        description: |
+          {{ doc("int_payment_statements__fee_credit_applied") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_invoice_attributes__primary_product_code") }}
+
+      - name: redistributed_fee_amount_usd
+        description: |
+          {{ doc("int_dbc_used_allocation__redistributed_fee_amount_usd") }}
+
+      - name: status
+        description: |
+          {{ doc("int_payment_statements__status") }}
+
+      - name: total_child_invoice_amount_per_statement
+        description: |
+          {{ doc("int_dbc_used_allocation__total_child_invoice_amount_per_statement") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("int_payment_statements__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("int_payment_statements__paid_at") }}

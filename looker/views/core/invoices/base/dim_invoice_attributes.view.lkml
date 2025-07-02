@@ -262,6 +262,12 @@ view: dim_invoice_attributes {
     description: "Payout status of the invoice, based on product category"
   }
 
+    dimension: prepaid_billing_credits_amount_usd {
+    type: string
+    sql: ${TABLE}."PREPAID_BILLING_CREDITS_AMOUNT_USD" ;;
+    description: "Prepaid billing credits used in the invoice, from hourly reports"
+  }
+
   ##################
   #---MEASURES---#
   ##################
@@ -319,6 +325,12 @@ view: dim_invoice_attributes {
     type: sum
     group_label: "Early Payout - measures"
     sql: ${early_payout_fee} ;;
+  }
+
+  measure: sum_prepaid_billing_credits_amount_usd {
+    description: "Prepaid billing credits used in the invoice, from hourly reports"
+    type: sum
+    sql: ${prepaid_billing_credits_amount_usd} ;;
   }
 
 #}

@@ -160,3 +160,7 @@ Extra product categorization per invoice in order to use for payout status
 {% docs int_invoice_attributes__payout_status %}
 Payout status of the invoice, based on product category
 {% enddocs %}
+
+{% docs int_invoice_attributes__prepaid_billing_credits_amount_usd %}
+Sum of prepaid billing credits, in USD. Comes from hourly report, data only available from April 2025 onwards
+{% enddocs %}
