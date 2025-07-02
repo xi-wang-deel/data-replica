@@ -1,0 +1,147 @@
+version: 2
+
+models:
+  - name: fact_deel_all_contracts
+    config:
+      group: people
+    description: |
+      Table containing all contracts and employment terms/amendments of Deelers.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('fact_deel_all_contracts__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+        config:
+          severity: warn
+          meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: contract_oid
+        description: |
+          {{ doc('ddd_int_employment_terms__contract_oid') }}
+
+      - name: work_statement_id
+        description: |
+          {{ doc('ddd_int_employment_terms__work_statement_id') }}
+
+      - name: deel_people_id
+        description: |
+          {{ doc('ddd_int_employment_terms__deel_people_id') }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc('ddd_int_employment_terms__client_legal_entity_id') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+
+      - name: detailed_status
+        description: |
+          {{ doc('dim_deel_employees_hris__detailed_status') }}
+
+      - name: worker_status
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_status') }}
+
+      - name: contract_status
+        description: |
+          {{ doc('stg_deel_public_stream__contract__status') }}
+
+      - name: employment_term_status
+        description: |
+          {{ doc('ddd_int_employment_terms__employment_term_status') }}
+
+      - name: is_primary
+        description: |
+          {{ doc('ddd_int_employment_terms__is_primary') }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc('stg_deel_public__contract__contract_type_main') }}
+
+      - name: job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: job_profile
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__job_profile') }}
+
+      - name: seniority_level
+        description: |
+          {{ doc('ddd_int_employment_terms__seniority_level') }}
+
+      - name: contract_country
+        description: |
+          {{ doc('ddd_int_employment_terms__contract_country') }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc('dim_deel_employees_hris__legal_entity_name') }}
+
+      - name: is_active_employment_term
+        description: |
+          {{ doc('ddd_int_employment_terms__is_active_employment_term') }}
+
+      - name: compensation_scale
+        description: |
+          {{ doc('ddd_int_employment_terms__compensation_scale') }}
+
+      - name: compensation_currency
+        description: |
+          {{ doc('ddd_int_employment_terms__compensation_currency') }}
+
+      - name: compensation_rate
+        description: |
+          {{ doc('ddd_int_employment_terms__compensation_rate') }}
+
+      - name: annualized_compensation_estimated
+        description: |
+          {{ doc('ddd_int_employment_terms__annualized_compensation_estimated') }}
+     
+      - name: on_target_commission
+        description: |
+          {{ doc('dim_deel_employees_hris__on_target_commission') }}
+
+      - name: target_commission_amount_estimated_usd
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__target_commission_amount_estimated_usd') }}
+
+      - name: target_bonus_amount
+        description: |
+          {{ doc('dim_deel_employees_hris__target_bonus_amount') }}
+
+      - name: target_bonus_annual_amount_estimated_usd
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__target_bonus_annual_amount_estimated_usd') }}
+
+      - name: worker_start_date
+        description: |
+          {{ doc('ddd_int_employment_terms__start_date') }}
+
+      - name: expected_end_date
+        description: |
+          {{ doc('ddd_int_employment_terms__expected_end_date') }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc('ddd_int_employment_terms__actual_end_date') }}
+
+      - name: end_date
+        description: |
+          {{ doc('ddd_int_employment_terms__end_date') }}
+
+      - name: effective_from
+        description: |
+          {{ doc('ddd_int_employment_terms__effective_from') }}
+
+      - name: effective_to
+        description: |
+          {{ doc('ddd_int_employment_terms__effective_to') }}
+
+      - name: is_last_amendment
+        description: |
+          {{ doc('fact_deel_all_contracts__is_last_amendment') }}

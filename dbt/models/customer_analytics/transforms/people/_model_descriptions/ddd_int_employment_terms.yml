@@ -153,3 +153,7 @@ models:
       - name: employment_term_status
         description: |
           {{ doc("ddd_int_employment_terms__employment_term_status") }}
+
+      - name: contract_status
+        description: |
+          {{ doc("stg_deel_public_stream__contract__status") }}
