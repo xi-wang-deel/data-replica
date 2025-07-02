@@ -161,11 +161,209 @@ view: fact_calcom_bookings {
     sql: ${TABLE}.requestor_email_id ;;
   }
 
+  dimension: cancellation_reason {
+    group_label: "4 - Cancellation & Rescheduling"
+    type: string
+    sql: ${TABLE}.cancellation_reason ;;
+    description: "The reason provided when a booking is cancelled."
+  }
+
+  dimension: cancellation_category {
+    group_label: "4 - Cancellation & Rescheduling"
+    type: string
+    sql: ${TABLE}.cancellation_category ;;
+    description: "Categorized cancellation reason (Spam, Test/Internal, Rescheduling, Issue Resolved, etc.)."
+  }
+
+  dimension: cancelled_by_email {
+    group_label: "4 - Cancellation & Rescheduling"
+    type: string
+    sql: ${TABLE}.cancelled_by_email ;;
+    description: "The email address of the user who cancelled the booking."
+  }
+
+  dimension: cancelled_by_role {
+    group_label: "4 - Cancellation & Rescheduling"
+    type: string
+    sql: ${TABLE}.cancelled_by_role ;;
+    description: "Role of the person who cancelled the booking (Host or Guest)."
+  }
+
+  dimension: rescheduled_by_email {
+    group_label: "4 - Cancellation & Rescheduling"
+    type: string
+    sql: ${TABLE}.rescheduled_by_email ;;
+    description: "The email address of the user who rescheduled the booking."
+  }
+
+  dimension: rescheduled_by_role {
+    group_label: "4 - Cancellation & Rescheduling"
+    type: string
+    sql: ${TABLE}.rescheduled_by_role ;;
+    description: "Role of the person who rescheduled the booking (Host or Guest)."
+  }
+
+  dimension: reschedule_reason {
+    group_label: "4 - Cancellation & Rescheduling"
+    type: string
+    sql: ${TABLE}.reschedule_reason ;;
+    description: "The reason provided when a booking is rescheduled."
+  }
+
+  dimension: rescheduled_from_u_id {
+    group_label: "4 - Cancellation & Rescheduling"
+    label: "Rescheduled From Booking ID"
+    type: string
+    sql: ${TABLE}.rescheduled_from_u_id ;;
+    description: "The ID of the original booking when this one is the result of a reschedule."
+  }
+
+  dimension: is_host_absent {
+    group_label: "5 - Attendance Status"
+    type: yesno
+    sql: ${TABLE}.is_host_absent ;;
+    description: "A boolean flag indicating whether the host was marked absent from the meeting."
+  }
+
+  dimension: is_attendee_absent {
+    group_label: "5 - Attendance Status"
+    type: yesno
+    sql: ${TABLE}.is_attendee_absent ;;
+    description: "A boolean flag indicating whether the attendee was marked absent from the meeting."
+  }
+
+  dimension: is_cancelled {
+    group_label: "6 - Status Flags"
+    type: yesno
+    sql: ${TABLE}.is_cancelled ;;
+    description: "Boolean flag indicating if the booking was cancelled."
+  }
+
+  dimension: is_rescheduled {
+    group_label: "6 - Status Flags"
+    type: yesno
+    sql: ${TABLE}.is_rescheduled ;;
+    description: "Boolean flag indicating if the booking was rescheduled."
+  }
+
+  dimension: is_rescheduled_booking {
+    group_label: "6 - Status Flags"
+    label: "Is Result of Reschedule"
+    type: yesno
+    sql: ${TABLE}.is_rescheduled_booking ;;
+    description: "Boolean flag indicating if this booking is the result of a reschedule."
+  }
+
+  dimension: is_cancelled_by_host {
+    group_label: "6 - Status Flags"
+    type: yesno
+    sql: ${TABLE}.is_cancelled_by_host ;;
+    description: "Boolean flag indicating if the booking was cancelled by the host."
+  }
+
+  dimension: is_cancelled_by_guest {
+    group_label: "6 - Status Flags"
+    type: yesno
+    sql: ${TABLE}.is_cancelled_by_guest ;;
+    description: "Boolean flag indicating if the booking was cancelled by a guest."
+  }
+
+  dimension: is_rescheduled_by_host {
+    group_label: "6 - Status Flags"
+    type: yesno
+    sql: ${TABLE}.is_rescheduled_by_host ;;
+    description: "Boolean flag indicating if the booking was rescheduled by the host."
+  }
+
+  dimension: is_rescheduled_by_guest {
+    group_label: "6 - Status Flags"
+    type: yesno
+    sql: ${TABLE}.is_rescheduled_by_guest ;;
+    description: "Boolean flag indicating if the booking was rescheduled by a guest."
+  }
+
+  dimension: has_zendesk_ticket {
+    group_label: "6 - Status Flags"
+    type: yesno
+    sql: ${TABLE}.has_zendesk_ticket ;;
+    description: "Boolean flag indicating if the booking has an associated Zendesk ticket."
+  }
+
+  dimension: has_salesforce_opportunity {
+    group_label: "6 - Status Flags"
+    type: yesno
+    sql: ${TABLE}.has_salesforce_opportunity ;;
+    description: "Boolean flag indicating if the booking has an associated Salesforce opportunity."
+  }
+
+  dimension: has_cancellation_reason {
+    group_label: "6 - Status Flags"
+    type: yesno
+    sql: ${TABLE}.has_cancellation_reason ;;
+    description: "Boolean flag indicating if a cancellation reason was provided."
+  }
+
+  dimension: is_same_day_booking {
+    group_label: "6 - Status Flags"
+    type: yesno
+    sql: ${TABLE}.is_same_day_booking ;;
+    description: "Boolean flag indicating if the booking was made on the same day as the meeting."
+  }
+
+  dimension: is_weekend_meeting {
+    group_label: "6 - Status Flags"
+    type: yesno
+    sql: ${TABLE}.is_weekend_meeting ;;
+    description: "Boolean flag indicating if the meeting is scheduled on a weekend."
+  }
+
+  dimension: booking_lead_time_category {
+    group_label: "7 - Timing Analysis"
+    type: string
+    sql: ${TABLE}.booking_lead_time_category ;;
+    description: "Categorized lead time between booking creation and meeting start (Same Day, 1 Day, 2-7 Days, etc.)."
+  }
+
+  dimension: meeting_day_type {
+    group_label: "7 - Timing Analysis"
+    type: string
+    sql: ${TABLE}.meeting_day_type ;;
+    description: "Type of day for the meeting (Weekend or Weekday)."
+  }
+
+  dimension: booking_lead_time_days {
+    group_label: "7 - Timing Analysis"
+    type: number
+    sql: ${TABLE}.booking_lead_time_days ;;
+    description: "Number of days between booking creation and meeting start."
+  }
+
+  dimension: booking_lead_time_minutes {
+    group_label: "7 - Timing Analysis"
+    type: number
+    sql: ${TABLE}.booking_lead_time_minutes ;;
+    description: "Number of minutes between booking creation and meeting start."
+  }
+
+  dimension: meeting_hour {
+    group_label: "7 - Timing Analysis"
+    type: number
+    sql: ${TABLE}.meeting_hour ;;
+    description: "Hour of day when the meeting is scheduled (0-23)."
+  }
+
+  dimension: meeting_day_of_week {
+    group_label: "7 - Timing Analysis"
+    type: number
+    sql: ${TABLE}.meeting_day_of_week ;;
+    description: "Day of week when the meeting is scheduled (0=Sunday, 1=Monday, etc.)."
+  }
+
   dimension: duration_in_seconds {
-    hidden: yes
+    group_label: "7 - Timing Analysis"
     type: number
     sql: ${TABLE}.duration_in_seconds ;;
-    description: "Duration of the booking in seconds."
+    description: "Duration of the meeting in seconds."
   }
 
   dimension_group: started_at {
