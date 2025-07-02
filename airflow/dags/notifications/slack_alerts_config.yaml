@@ -1047,3 +1047,13 @@
   channel: C092GR0RJE4
   message: ''
   model: alert_sales_crediting_bookings_change_rate
+
+- name: alert_pyg_report_null_blank_values
+  owner: payroll
+  type: send_query_results
+  schedule_interval: 0 12 * * 1,4
+  channel: C07LP5C6R50
+  message: |
+    :exclamation: <@U04BV81RWTU> <@U04APUWJRDZ> <@U04AQ2HGA9G> The Paygroup Gsheets report has one or more rows with null or empty values, see the attached CSV file
+    Please, go to Gsheets and fix the rows with the right input - <https://docs.google.com/spreadsheets/d/1iLEpPLbTc0ryIklV8jllWljTlKQ0TuTj0a-fFUx_SF4/edit?gid=1048445877#gid=1048445877|Gsheets Link>
+  model: alert_pyg_report_null_blank_values

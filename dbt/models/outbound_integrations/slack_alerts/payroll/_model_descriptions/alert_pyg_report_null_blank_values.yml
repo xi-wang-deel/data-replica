@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: alert_pyg_report_null_blank_values
+    config:
+      group: payroll
+    description:  |
+
+      Alert model to retrieve records with columns with null values or text columns with null or empty values
+
+    columns:
+      - name: company_group_name
+        description: |
+          {{ doc("alert_pyg_report_null_blank_values__company_group_name") }}
+
+      - name: count_employees
+        description: |
+          {{ doc("alert_pyg_report_null_blank_values__count_employees") }}
+
+      - name: count_payslips
+        description: |
+          {{ doc("alert_pyg_report_null_blank_values__count_payslips") }}
+
+      - name: legal_entity_country
+        description: |
+          {{ doc("alert_pyg_report_null_blank_values__legal_entity_country") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("alert_pyg_report_null_blank_values__legal_entity_name") }}
+
+      - name: month
+        description: |
+          {{ doc("alert_pyg_report_null_blank_values__month") }}
+
+      - name: pyg_subsidiary
+        description: |
+          {{ doc("alert_pyg_report_null_blank_values__pyg_subsidiary") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("alert_pyg_report_null_blank_values__unique_key") }}          
