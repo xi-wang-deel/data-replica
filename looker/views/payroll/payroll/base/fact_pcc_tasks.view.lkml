@@ -325,6 +325,30 @@ view: fact_pcc_tasks {
     description: "Boolean indicates whether the task has overdue justification submitted"
   }
 
+  dimension: assigned_profile_id {
+    type: string
+    sql: ${TABLE}.assigned_profile_id ;;
+    description: "Task assigned to profile id"
+  }
+
+  dimension: assigned_to_name {
+    type: string
+    sql: ${TABLE}.assigned_to_name ;;
+    description: "Task assigned to name"
+  }
+
+  dimension: assigned_to_email {
+    type: string
+    sql: ${TABLE}.assigned_to_email ;;
+    description: "Task assigned to email"
+  }
+
+  dimension: is_task_assigned {
+    type: yesno
+    sql:${assigned_profile_id} is not null ;;
+    description: "Boolean indicates whether the task is assigned to a PRM"
+  }
+
 #}
 
 ##################
@@ -655,6 +679,22 @@ view: fact_pcc_tasks {
     sql: ${count_tasks_with_error}/ NULLIF(${count_task},0) ;;
     description: "% of tasks with error"
   }
+
+  measure: count_tasks_assigned_to_prm {
+    type: count
+    description: "Count tasks assigned to prm"
+    filters: [is_task_assigned: "yes"]
+    drill_fields: [dim_legal_entity.legal_entity_name, cycle_start_date, cycle_end_date ,task_template_id, task_name, task_completed_at, task_due_date, assigned_to_email, assigned_to_name]
+  }
+
+  measure: task_assignment_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_tasks_assigned_to_prm}/ NULLIF(${count_task},0) ;;
+    description: "% of tasks assigned to prm"
+  }
+
+
 
 #}
 
