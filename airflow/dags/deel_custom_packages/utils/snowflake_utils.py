@@ -85,7 +85,7 @@ class SnowflakeConnection:
 
         if airflow_env == "local":
             # Local Airflow connection to SF is set up using the local .env file.
-            airflow_user_secret = f"SF_{self.snowflake_env}_LOCAL_AIRFLOW_USER"
+            airflow_user_secret = f"SF_{self.snowflake_env}_LOCAL_AIRFLOW_USER".upper()
 
         elif airflow_env == "dev":
             airflow_user_secret = f"SF_{self.snowflake_env}_AIRFLOW_DEV_DEV_AIRFLOW_USER".upper()

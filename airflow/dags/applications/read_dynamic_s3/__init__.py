@@ -8,6 +8,7 @@ from applications.read_dynamic_s3.utils import (
     drop_table,
     load_from_stage,
     merge_data,
+    get_folder_name,
     )
 from deel_custom_packages.utils.airflow_utils import log, is_prod
 import os
@@ -54,16 +55,22 @@ for s3_config in s3_configs:
             create_stage(s3_url=s3_url, stage_name=stage_name)
 
         @task
-        def create_main_table(table_name: str, stage_name: str):
-            create_table_from_file(table_name=table_name, stage_name=stage_name, is_delta=False)
+        def create_main_table(table_name: str, stage_name: str, folder_path: str = None):
+            create_table_from_file(
+                table_name=table_name, stage_name=stage_name, folder_path=folder_path, is_delta=False
+            )
 
         @task
-        def create_delta_table(table_name: str, stage_name: str):
-            create_table_from_file(table_name=table_name, stage_name=stage_name, is_delta=True)
+        def create_delta_table(table_name: str, stage_name: str, folder_path: str = None):
+            create_table_from_file(
+                table_name=table_name, stage_name=stage_name, folder_path=folder_path, is_delta=True
+            )
 
         @task
-        def load_delta(table_name: str, stage_name: str, file_pattern: str = None):
-            load_from_stage(table_name=table_name, stage_name=stage_name, file_pattern=file_pattern)
+        def load_delta(table_name: str, stage_name: str, folder_path: str = None, file_pattern: str = None):
+            load_from_stage(
+                table_name=table_name, stage_name=stage_name, folder_path=folder_path, file_pattern=file_pattern
+            )
 
         @task
         def merge_delta_data(table_name: str):
@@ -80,6 +87,8 @@ for s3_config in s3_configs:
             """
             log.info("ending task successfully")
 
+        folder_path = get_folder_name(**s3_config)
+
         t_start_task = start_task()
         t_create_stage = create_stage_task(
             s3_url=f"s3://{s3_config['s3_bucket']}/{s3_config['file_path']}",
@@ -88,14 +97,17 @@ for s3_config in s3_configs:
         t_create_table = create_main_table(
             table_name=s3_config["name"],
             stage_name=s3_config["stage_name"],
+            folder_path=folder_path,
         )
         t_create_delta_table = create_delta_table(
             table_name=s3_config["name"],
             stage_name=s3_config["stage_name"],
+            folder_path=folder_path,
         )
         t_load_delta = load_delta(
             table_name=s3_config["name"],
             stage_name=s3_config["stage_name"],
+            folder_path=folder_path,
             file_pattern=s3_config["file_pattern"],
         )
         t_merge_delta_data = merge_delta_data(table_name=s3_config["name"])
