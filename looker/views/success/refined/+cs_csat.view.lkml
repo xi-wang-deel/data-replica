@@ -22,7 +22,7 @@ view: +cs_csat {
     drill_fields: [survey_details*]
   }
 
-  measure: avg_answer_value_numeric {
+  measure: avg_csat {
     type: average
     value_format: "0.00"
     sql: ${csat_score} ;;
@@ -31,7 +31,7 @@ view: +cs_csat {
   }
 
   measure: avg_answer_value_by_csm {
-    drill_fields: [dim_salesforce_user.user_name, count_surveys, count_answers, avg_answer_value_numeric]
+    drill_fields: [dim_salesforce_user.user_name, count_surveys, count_answers, avg_csat]
     hidden:yes
     sql: 1=1 ;;
   }
@@ -44,10 +44,10 @@ view: +cs_csat {
 
 #
   set: answer_details {
-    fields: [survey_id, organization_id, organization.company_name, person_id, dim_salesforce_user.user_name, question_category, csat_score, submitted_at_date]
+    fields: [unique_record_id, survey_id, organization_id, organization.company_name, person_id, dim_salesforce_user.user_name, question_category, csat_score, submitted_at_date]
   }
 
   set: survey_details {
-    fields: [survey_id, organization_id, organization.company_name, person_id, dim_salesforce_user.user_name, submitted_at_date, count_answers]
+    fields: [survey_name, survey_title, organization_id, survey_id, organization.company_name, count_answers]
   }
   }
