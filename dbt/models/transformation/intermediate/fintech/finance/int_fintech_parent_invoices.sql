@@ -170,7 +170,7 @@ base_client_balance_transactions as (/* Invoice payments from client balance */
 paygroup_organization as (/* PYG organizations */
     select distinct organization_id
     from {{ ref('product_admin_tags') }}
-    where tag_name in ('pay group customer', 'pb - pyg migration', 'phq - pyg migration')
+    where tag_name in ('pay group customer', 'pb - pyg migration', 'phq - pyg migration', 'payasia')
 ),
 
 child_invoice_total_amount as (/* Calculate the sum of child invoice amount */
