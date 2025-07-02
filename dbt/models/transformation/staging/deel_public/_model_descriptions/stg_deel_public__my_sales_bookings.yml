@@ -126,4 +126,7 @@ models:
       - name: original_year_4
         description: |
          { { doc("stg_deel_public__my_sales_bookings__original_year_4") } }
+      - name: original_year_5
+        description: |
+         { { doc("stg_deel_public__my_sales_bookings__original_year_5") } }
 

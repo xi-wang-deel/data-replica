@@ -12,9 +12,6 @@ with revenue as (
         r.contract_id,
         r.invoice_id,
         r.revenue_stream_id::int as revenue_stream_id,
-        case -- eor_benefits need to be split into the underlying 3 types
-            when r.revenue_stream_id = 10 then r.revenue_stream_type
-        end as revenue_stream_type_adjusted,
         r.sales_revenue_date,
         r.revenue_in_usd,
         iff(r.revenue_stream_id in (111, 44, 81, 84), true, false) as is_credited_each_invoice, -- used when there are crediting rules that apply to every invoice vs only the first invoice
@@ -22,7 +19,7 @@ with revenue as (
         cv.comparison_revenue_stream_id::int as comparison_revenue_stream_id,
         cv.contract_category,
         cv.is_payment_credit_date,
-        coalesce(revenue_stream_type_adjusted, cv.crediting_value_rule) as crediting_value_rule_adjusted,
+        cv.crediting_value_rule,
 
         -- boolean flags per eor contract to track whether the benefit is mandatory or not, default is not mandatory
         e.is_healthcare_benefit_mandatory,
@@ -41,7 +38,7 @@ with revenue as (
             on r.contract_id = e.contract_id
 
     where
-        r.revenue_stream_id in (10, 111, 44, 67, 71, 81, 82, 84, 48, 85, 114, 132, 140, 141, 144) --removing equity_annual_subscription_fee
+        r.revenue_stream_id in (10, 176, 177, 111, 44, 67, 71, 81, 82, 84, 48, 85, 114, 132, 140, 141, 144) --removing equity_annual_subscription_fee
         and r.sales_revenue_date is not null
         and r.revenue_in_usd > 0
 ),
@@ -52,8 +49,7 @@ revenue_credits_working as (
         r.contract_id::int::text as contract_id,
         r.contract_category,
         r.revenue_stream_id::int::text as revenue_stream_id,
-        r.revenue_stream_type_adjusted as revenue_stream_type,
-        r.crediting_value_rule_adjusted as crediting_value_rule,
+        r.crediting_value_rule,
         isd.time_to_pay_hours,
         iff(r.is_payment_credit_date and not isd.is_within_payment_window and not isd.is_paid_within_x_hours, isd.money_received_at, r.sales_revenue_date) as crediting_date, -- this is to ensure we are only crediting when the money has been recieved by Deel.
         r.invoice_id::int::text as invoice_id,
@@ -62,12 +58,12 @@ revenue_credits_working as (
         -- credit up to $15 for each type in eor_benefits, eor_meal_voucher, eor_mental_health, and eor_fertility_fee, but only if it is not mandatory
         case
             -- revenue_stream_id=10 needs to be split
-            when r.revenue_stream_type_adjusted = 'eor_health_fee'
-                then r.is_healthcare_benefit_mandatory
-            when r.revenue_stream_type_adjusted = 'eor_life_insurance_fee'
-                then r.is_life_benefit_mandatory
-            when r.revenue_stream_type_adjusted = 'eor_pension_fee'
+            when r.revenue_stream_id = 10
                 then r.is_pension_benefit_mandatory
+            when r.revenue_stream_id = 176
+                then r.is_healthcare_benefit_mandatory
+            when r.revenue_stream_id = 177
+                then r.is_life_benefit_mandatory
             when r.revenue_stream_id = 132
                 then r.is_meal_voucher_benefit_mandatory
             when r.revenue_stream_id = 140
@@ -79,7 +75,7 @@ revenue_credits_working as (
 
         -- setting crediting_mrr
         case
-            when r.revenue_stream_id in (10, 132, 140, 141)
+            when r.revenue_stream_id in (10, 176, 177, 132, 140, 141)
                 then iff(is_benefit_mandatory = true, 0, least_ignore_nulls(r.revenue_in_usd, 15))
             -- travel insurance monthly is capped at $39, and the annual plans adjusted to $39
             when r.revenue_stream_id = 67 then least_ignore_nulls(r.revenue_in_usd, 39)
@@ -90,7 +86,7 @@ revenue_credits_working as (
         end as crediting_mrr,
         row_number()
             over (
-                partition by r.organization_id, r.contract_id, r.comparison_revenue_stream_id, r.crediting_value_rule_adjusted
+                partition by r.organization_id, r.contract_id, r.comparison_revenue_stream_id, r.crediting_value_rule
                 order by r.sales_revenue_date asc, r.revenue_in_usd desc, r.invoice_id asc
             )
             as latest_invoice_rn,

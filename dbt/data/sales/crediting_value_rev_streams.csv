@@ -5,7 +5,9 @@ contractor_services,29,29,contractor,TRUE
 contractor_yc_discount,28,28,contractor,TRUE
 engage,115,115,organization,TRUE
 entity_setup,111,111,organization,TRUE
-eor_benefits,10,10,eor,TRUE
+eor_pension_fee,10,10,eor,TRUE
+eor_health_fee,176,176,eor,TRUE
+eor_life_insurance_fee,177,177,eor,TRUE
 eor_meal_voucher_fee,132,132,eor,TRUE
 eor_mental_health_fee,140,140,eor,TRUE
 eor_fertility_fee,141,141,eor,TRUE

@@ -47,10 +47,11 @@ with final as (
         -- Originals in case of audit changes
         snowflake_raw:"CREDITING_MONTH"::string as original_crediting_month,
         snowflake_raw:"PRODUCT_CREDIT_TYPE"::string as original_product_credit_type,
-        snowflake_raw:"YEAR_1"::float as original_year_1,
-        snowflake_raw:"YEAR_2"::float as original_year_2,
-        snowflake_raw:"YEAR_3"::float as original_year_3,
-        snowflake_raw:"YEAR_4"::float as original_year_4
+        try_cast(snowflake_raw:"YEAR_1"::text as float) as original_year_1,
+        try_cast(snowflake_raw:"YEAR_2"::text as float) as original_year_2,
+        try_cast(snowflake_raw:"YEAR_3"::text as float) as original_year_3,
+        try_cast(snowflake_raw:"YEAR_4"::text as float) as original_year_4,
+        try_cast(snowflake_raw:"YEAR_5"::text as float) as original_year_5
 
     from {{ source('deel_public', 'my_sales_bookings') }}
     where _fivetran_deleted = false

@@ -155,3 +155,7 @@ The original value for `year_3` as ingested from Snowflake before changed by an 
 {% docs stg_deel_public__my_sales_bookings__original_year_4 %}
 The original value for `year_4` as ingested from Snowflake before changed by an audit request
 {% enddocs %}
+
+{% docs stg_deel_public__my_sales_bookings__original_year_5 %}
+The original value for `year_5` as ingested from Snowflake before changed by an audit request
+{% enddocs %}
