@@ -18,7 +18,7 @@ with final as (
         nullif(req_id, '') as req_id,
 
         -- Strings
-        nullif(created, '') as created_at,
+        created as created_at,
         nullif(status, '') as status,
         nullif(key, '') as key,
         nullif(job_title, '') as job_title,
