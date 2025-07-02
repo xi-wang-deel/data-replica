@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_employees__promotions_consolidated
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets_inhouse_ingestion.promotions_consolidated source for downstream data modeling.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_employees__promotions_consolidated__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+        config:
+          severity: warn
+          meta: {'slack_channel_id': 'C08UCT8NFU1'}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_employees__promotions_consolidated__worker_id") }}
+      
+      - name: preferred_name
+        description: |
+          {{ doc("stg_employees__promotions_consolidated__preferred_name") }}
+      
+      - name: old_job_title
+        description: |
+          {{ doc("stg_employees__promotions_consolidated__old_job_title") }}
+      
+      - name: new_job_title
+        description: |
+          {{ doc("stg_employees__promotions_consolidated__new_job_title") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_employees__promotions_consolidated___row") }}
+      
+      - name: effective_date
+        description: |
+          {{ doc("stg_employees__promotions_consolidated__effective_date") }}
+      
+      - name: inserted_at
+        description: |
+          {{ doc("stg_employees__promotions_consolidated__inserted_at") }}
+      

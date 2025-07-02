@@ -16,3 +16,5 @@ sources:
       - name: headcount_tracker
       - name: hris_profiles_change_requests
       - name: historical_pmc
+      - name: promotions_consolidated
+      
