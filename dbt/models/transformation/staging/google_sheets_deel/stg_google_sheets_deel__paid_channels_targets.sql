@@ -22,7 +22,7 @@ with raw as (
         download_target,
         nullif(sqo_target, '')::float as sqo_target
 
-    from {{ source('google_sheets', 'paid_channels_budget_target') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'paid_channels_budget_target') }}
     where
         month is not null
         and region_tier is not null
