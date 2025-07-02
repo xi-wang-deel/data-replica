@@ -2,8 +2,41 @@ version: 2
 
 models:
   - name: stg_github_deel__github_label
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue or pull request labels.
+
     columns:
+      # IDs
       - name: label_id
+        description: |
+          {{ doc("stg_github_deel__github_label__label_id") }}
         data_tests:
           - unique
           - not_null
+
+      # Strings
+      - name: name
+        description: |
+          {{ doc("stg_github_deel__github_label__name") }}
+      - name: url
+        description: |
+          {{ doc("stg_github_deel__github_label__url") }}
+      - name: color
+        description: |
+          {{ doc("stg_github_deel__github_label__color") }}
+      - name: description
+        description: |
+          {{ doc("stg_github_deel__github_label__description") }}
+
+      # Booleans
+      - name: is_default
+        description: |
+          {{ doc("stg_github_deel__github_label__is_default") }}
+
+      # Timestamp
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_label___fivetran_synced") }}
+

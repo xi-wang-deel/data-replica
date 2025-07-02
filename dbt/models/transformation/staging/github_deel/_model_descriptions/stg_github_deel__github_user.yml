@@ -2,8 +2,59 @@ version: 2
 
 models:
   - name: stg_github_deel__github_user
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub users. This model captures user profile information such as identifiers, login details, metadata, and timestamps.
+
     columns:
+
+      # IDs
       - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_user__user_id") }}
         data_tests:
-          - unique
           - not_null
+          - unique
+
+      # Strings
+      - name: login
+        description: |
+          {{ doc("stg_github_deel__github_user__login") }}
+      - name: type
+        description: |
+          {{ doc("stg_github_deel__github_user__type") }}
+      - name: name
+        description: |
+          {{ doc("stg_github_deel__github_user__name") }}
+      - name: company
+        description: |
+          {{ doc("stg_github_deel__github_user__company") }}
+      - name: blog
+        description: |
+          {{ doc("stg_github_deel__github_user__blog") }}
+      - name: location
+        description: |
+          {{ doc("stg_github_deel__github_user__location") }}
+      - name: bio
+        description: |
+          {{ doc("stg_github_deel__github_user__bio") }}
+
+      # Booleans
+      - name: is_hireable
+        description: |
+          {{ doc("stg_github_deel__github_user__is_hireable") }}
+      - name: is_site_admin
+        description: |
+          {{ doc("stg_github_deel__github_user__is_site_admin") }}
+
+      # Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_user__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__github_user__updated_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_user___fivetran_synced") }}

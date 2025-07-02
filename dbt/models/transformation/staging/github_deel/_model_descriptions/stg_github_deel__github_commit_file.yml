@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_commit_file
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub commit file-level details, including file name, change status, and number of additions, deletions, and overall changes per commit.
+
+    columns:
+      # IDs
+      - name: commit_sha
+        description: |
+          {{ doc("stg_github_deel__github_commit_file__commit_sha") }}
+      - name: unique_key
+        description: |
+          Surrogate key built from `commit_sha` and `filename`.
+        data_tests:
+          - unique
+          - not_null
+
+      # Strings
+      - name: filename
+        description: |
+          {{ doc("stg_github_deel__github_commit_file__filename") }}
+      - name: status
+        description: |
+          {{ doc("stg_github_deel__github_commit_file__status") }}
+
+      # Numerics
+      - name: changes
+        description: |
+          {{ doc("stg_github_deel__github_commit_file__changes") }}
+      - name: additions
+        description: |
+          {{ doc("stg_github_deel__github_commit_file__additions") }}
+      - name: deletions
+        description: |
+          {{ doc("stg_github_deel__github_commit_file__deletions") }}
+
+      # Timestamps
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_commit_file___fivetran_synced") }}

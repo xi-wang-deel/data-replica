@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue_label_history
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue label history. Captures each event of a label being added or removed from an issue.
+
+    columns:
+      # IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_label_history__issue_id") }}
+      - name: label_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_label_history__label_id") }}
+      - name: actor_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_label_history__actor_id") }}
+      - name: unique_key
+        description: |
+          Surrogate key generated from issue_id, actor_id, updated_at and label_id
+        data_tests:
+          - unique
+          - not_null
+
+      # Boolean
+      - name: is_labeled
+        description: |
+          Boolean indicating whether the label was added (true) or removed (false).
+
+      # Timestamp
+      - name: updated_at
+        description: |
+          Timestamp when the labeling or unlabeling occurred.
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue_label_history___fivetran_synced") }}
+

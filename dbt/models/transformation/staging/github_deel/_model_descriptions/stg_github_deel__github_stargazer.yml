@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_stargazer
+    config:
+      group: ops
+    description: Staging model for GitHub stargazers. Each record represents a user who starred a repository.
+
+    columns:
+      # IDs
+      - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__github_stargazer__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: repository_id
+        description: |
+          {{ doc("stg_github_deel__github_stargazer__repository_id") }}
+
+      # String
+      - name: login
+        description: |
+          {{ doc("stg_github_deel__github_stargazer__login") }}
+
+      # Booleans
+      - name: is_fivetran_deleted
+        description: |
+          {{ doc("stg_github_deel__github_stargazer__is_fivetran_deleted") }}
+
+      # Timestamps
+      - name: starred_at
+        description: |
+          {{ doc("stg_github_deel__github_stargazer__starred_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_stargazer___fivetran_synced") }}
+

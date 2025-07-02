@@ -1,0 +1,44 @@
+
+version: 2
+
+models:
+  - name: stg_github_deel__github_pull_request_review
+    config:
+      group: ops
+    description: Staging model for GitHub pull request reviews.
+
+    columns:
+      # IDs
+      - name: review_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review__review_id") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: pull_request_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review__pull_request_id") }}
+      - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review__user_id") }}
+      - name: commit_sha
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review__commit_sha") }}
+
+      # Strings
+      - name: body
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review__body") }}
+      - name: state
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review__state") }}
+
+      # Timestamps
+      - name: submitted_at
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review__submitted_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review___fivetran_synced") }}
+
+

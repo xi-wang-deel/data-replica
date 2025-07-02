@@ -3,12 +3,32 @@ version: 2
 models:
   - name: stg_github_deel__github_user_email
     config:
-      group: data_platform
+      group: ops
+    description: |
+      Staging model for GitHub user email addresses. Links user IDs to associated emails and names.
+
     columns:
-      - name: email
-        data_tests:
-          - unique
-          - not_null
+
+      # IDs
       - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_user_email__user_id") }}
+      - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__github_user_email__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      # Strings
+      - name: email
+        description: |
+          {{ doc("stg_github_deel__github_user_email__email") }}
       - name: name
+        description: |
+          {{ doc("stg_github_deel__github_user_email__name") }}
+
+      # Timestamps
       - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_user_email___fivetran_synced") }}

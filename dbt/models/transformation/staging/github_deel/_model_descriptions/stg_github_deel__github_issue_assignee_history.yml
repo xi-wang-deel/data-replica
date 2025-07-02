@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue_assignee_history
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue assignee history. Tracks user assignment events with corresponding assigners.
+
+    columns:
+      # IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_assignee_history__issue_id") }}
+      - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_assignee_history__user_id") }}
+      - name: assigner_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_assignee_history__assigner_id") }}
+      - name: unique_key
+        description: |
+          Surrogate key generated from issue_id, user_id, assigner_id, and updated_at.
+        data_tests:
+          - unique
+          - not_null
+
+      # Boolean
+      - name: is_assigned
+        description: |
+          {{ doc("stg_github_deel__github_issue_assignee_history__is_assigned") }}
+
+      # Timestamps
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__github_issue_assignee_history__updated_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue_assignee_history___fivetran_synced") }}

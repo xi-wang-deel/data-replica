@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue_milestone_history
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue milestone history. Captures milestone assignments and removals
+      for issues over time, including the actor responsible and the associated timestamps.
+
+    columns:
+       # IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_milestone_history__issue_id") }}
+      - name: milestone_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_milestone_history__milestone_id") }}
+      - name: actor_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_milestone_history__actor_id") }}
+      - name: unique_key
+        description: |
+          Surrogate key built from issue_id, milestone_id, actor_id, and updated_at.
+        data_tests:
+          - unique
+          - not_null
+
+       # Boolean
+      - name: is_milestoned
+        description: |
+          Boolean flag indicating whether a milestone was added (true) or removed (false).
+
+       # Timestamp
+      - name: updated_at
+        description: |
+          Timestamp indicating when the milestone assignment event occurred.
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue_milestone_history___fivetran_synced") }}

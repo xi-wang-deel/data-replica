@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue_merged
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue merges. Tracks when issues (typically PRs) were merged, by whom, and the associated commit SHA.
+
+    columns:
+       # IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_merged__issue_id") }}
+      - name: actor_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_merged__actor_id") }}
+      - name: commit_sha
+        description: |
+          Commit SHA associated with the merge event.
+      - name: merged_at
+        description: |
+          Timestamp when the issue was merged.
+      - name: unique_key
+        description: |
+          Surrogate key generated from issue_id, actor_id, and merged_at.
+        data_tests:
+          - unique
+          - not_null
+
+       # Timestamp
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue_merged___fivetran_synced") }}

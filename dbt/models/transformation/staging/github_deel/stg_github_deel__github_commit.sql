@@ -10,16 +10,32 @@
 
 with final as (
     select
-        sha,
+
+        -- IDs
         repository_id,
-        committer_date,
+        sha as commit_sha,
+
+        -- Strings
         author_email,
         author_name,
         committer_email,
         committer_name,
+        message,
+
+        -- Numerics
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        committer_date,
         author_date,
-        message
-    from {{ source('github','commit') }}
+        _fivetran_synced
+
+        -- Semi-structured data
+
+    from {{ source('github', 'commit') }}
 )
 
 select * from final

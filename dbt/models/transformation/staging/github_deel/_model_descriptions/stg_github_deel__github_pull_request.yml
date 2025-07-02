@@ -2,8 +2,76 @@ version: 2
 
 models:
   - name: stg_github_deel__github_pull_request
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub pull requests, including information about the head and base branches, user IDs, and merge commits.
+
     columns:
+      # IDs
       - name: pull_request_id
+        description: |
+          {{ doc("stg_github_deel__pull_request__pull_request_id") }}
         data_tests:
           - unique
           - not_null
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__pull_request__issue_id") }}
+      - name: head_user_id
+        description: |
+          {{ doc("stg_github_deel__pull_request__head_user_id") }}
+      - name: head_repo_id
+        description: |
+          {{ doc("stg_github_deel__pull_request__head_repo_id") }}
+      - name: base_user_id
+        description: |
+          {{ doc("stg_github_deel__pull_request__base_user_id") }}
+      - name: base_repo_id
+        description: |
+          {{ doc("stg_github_deel__pull_request__base_repo_id") }}
+      - name: merge_commit_sha
+        description: |
+          {{ doc("stg_github_deel__pull_request__merge_commit_sha") }}
+      - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__pull_request__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      # Strings
+      - name: head_label
+        description: |
+          {{ doc("stg_github_deel__pull_request__head_label") }}
+      - name: head_ref
+        description: |
+          {{ doc("stg_github_deel__pull_request__head_ref") }}
+      - name: head_sha
+        description: |
+          {{ doc("stg_github_deel__pull_request__head_sha") }}
+      - name: base_label
+        description: |
+          {{ doc("stg_github_deel__pull_request__base_label") }}
+      - name: base_ref
+        description: |
+          {{ doc("stg_github_deel__pull_request__base_ref") }}
+
+      # Booleans
+      - name: is_draft
+        description: |
+          {{ doc("stg_github_deel__pull_request__is_draft") }}
+
+      # Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__pull_request__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__pull_request__updated_at") }}
+      - name: closed_at
+        description: |
+          {{ doc("stg_github_deel__pull_request__closed_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__pull_request___fivetran_synced") }}

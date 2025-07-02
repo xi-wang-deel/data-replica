@@ -4,30 +4,44 @@ sources:
   - name: github
     database: RAW
     tables:
+      - name: branch_commit_relation
       - name: issue
       - name: commit
+      - name: commit_check_run
       - name: commit_file
       - name: commit_parent
       - name: commit_pull_request
+      - name: commit_status
+      - name: deployment
+      - name: deployment_status
       - name: issue_assignee
       - name: issue_assignee_history
+      - name: issue_closed_history
       - name: issue_comment
       - name: issue_label
       - name: issue_label_history
       - name: issue_mention
       - name: issue_merged
+      - name: issue_milestone_history
       - name: issue_referenced
       - name: issue_renamed
       - name: label
+      - name: milestone
       - name: pull_request
       - name: pull_request_ready_for_review_history
       - name: pull_request_review
+      - name: pull_request_review_comments
       - name: pull_request_review_dismissed
       - name: release
       - name: repository
+      - name: repository_topic
+      - name: repo_team
       - name: requested_reviewer_history
       - name: stargazer
       - name: team
       - name: team_membership
       - name: user
       - name: user_email
+      - name: workflow
+      - name: workflow_run
+      - name: workflow_run_pull_request

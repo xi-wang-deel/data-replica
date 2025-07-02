@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_team_membership
+    config:
+      group: ops
+    description: |
+      Staging model representing the relationship between users and GitHub teams.
+
+    columns:
+      # IDs
+      - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_team_membership__user_id") }}
+      - name: team_id
+        description: |
+          {{ doc("stg_github_deel__github_team_membership__team_id") }}
+      - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__github_team_membership__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      # Timestamps
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_team_membership___fivetran_synced") }}

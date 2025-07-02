@@ -10,19 +10,31 @@
 
 with final as (
     select
+
+        -- IDs
         id as user_id,
+
+        -- Strings
         login,
         type,
-        site_admin,
         name,
         company,
         blog,
         location,
-        hireable,
         bio,
+
+        -- Booleans
+        hireable as is_hireable,
+        site_admin as is_site_admin,
+
+        -- Timestamps
         created_at,
-        updated_at
-    from {{ source('github','user') }}
+        updated_at,
+        _fivetran_synced
+
+        -- Semi-structured data
+
+    from {{ source('github', 'user') }}
 )
 
 select * from final

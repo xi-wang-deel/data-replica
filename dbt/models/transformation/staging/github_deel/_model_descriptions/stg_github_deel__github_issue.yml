@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issues, including basic metadata, state, timestamps, and pull request indicator.
+
+    columns:
+      # IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue__issue_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_issue__user_id") }}
+      - name: repository_id
+        description: |
+          {{ doc("stg_github_deel__github_issue__repository_id") }}
+      - name: milestone_id
+        description: |
+          {{ doc("stg_github_deel__github_issue__milestone_id") }}
+
+      # Strings
+      - name: title
+        description: |
+          {{ doc("stg_github_deel__github_issue__title") }}
+      - name: body
+        description: |
+          {{ doc("stg_github_deel__github_issue__body") }}
+      - name: state
+        description: |
+          {{ doc("stg_github_deel__github_issue__state") }}
+
+      # Booleans
+      - name: is_pull_request
+        description: |
+          {{ doc("stg_github_deel__github_issue__is_pull_request") }}
+      - name: is_locked
+        description: |
+          {{ doc("stg_github_deel__github_issue__is_locked") }}
+
+      # Numerics
+      - name: issue_number
+        description: |
+          {{ doc("stg_github_deel__github_issue__issue_number") }}
+
+      # Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_issue__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__github_issue__updated_at") }}
+      - name: closed_at
+        description: |
+          {{ doc("stg_github_deel__github_issue__closed_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue___fivetran_synced") }}
+
+

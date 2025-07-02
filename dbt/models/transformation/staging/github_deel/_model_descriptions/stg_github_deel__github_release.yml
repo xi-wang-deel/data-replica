@@ -2,8 +2,55 @@ version: 2
 
 models:
   - name: stg_github_deel__github_release
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub releases, including metadata about draft status, tags, publish time, and associated repository.
+
     columns:
+      # IDs
       - name: release_id
+        description: |
+          {{ doc("stg_github_deel__github_release__release_id") }}
         data_tests:
           - unique
           - not_null
+      - name: repository_id
+        description: |
+          {{ doc("stg_github_deel__github_release__repository_id") }}
+      - name: author_id
+        description: |
+          {{ doc("stg_github_deel__github_release__author_id") }}
+
+      # Strings
+      - name: body
+        description: |
+          {{ doc("stg_github_deel__github_release__body") }}
+      - name: name
+        description: |
+          {{ doc("stg_github_deel__github_release__name") }}
+      - name: tag_name
+        description: |
+          {{ doc("stg_github_deel__github_release__tag_name") }}
+      - name: target_commitish
+        description: |
+          {{ doc("stg_github_deel__github_release__target_commitish") }}
+
+      # Booleans
+      - name: is_draft
+        description: |
+          {{ doc("stg_github_deel__github_release__is_draft") }}
+      - name: is_prerelease
+        description: |
+          {{ doc("stg_github_deel__github_release__is_prerelease") }}
+
+      # Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_release__created_at") }}
+      - name: published_at
+        description: |
+          {{ doc("stg_github_deel__github_release__published_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__github_release__updated_at") }}

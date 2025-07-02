@@ -2,8 +2,27 @@ version: 2
 
 models:
   - name: stg_github_deel__github_commit_parent
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub commit parent relationships, showing links between a commit and its parent(s).
+
     columns:
+      # IDs
+      - name: commit_sha
+        description: |
+          {{ doc("stg_github_deel__commit_parent__commit_sha") }}
+      - name: parent_sha
+        description: |
+          {{ doc("stg_github_deel__commit_parent__parent_sha") }}
       - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__commit_parent__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      # Timestamps
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__commit_parent___fivetran_synced") }}

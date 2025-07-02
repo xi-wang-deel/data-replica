@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue_renamed
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue rename events. Captures renaming of issues including the original and new titles, who performed the action, and when it happened.
+
+    columns:
+       # IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_renamed__issue_id") }}
+      - name: actor_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_renamed__actor_id") }}
+      - name: unique_key
+        description: |
+          Surrogate key built from issue_id, actor_id, updated_at, from_name, and to_name.
+        data_tests:
+          - unique
+          - not_null
+
+       # Strings
+      - name: from_name
+        description: |
+          The original name of the issue before being renamed.
+      - name: to_name
+        description: |
+          The new name of the issue after renaming.
+
+       # Timestamps
+      - name: updated_at
+        description: |
+          Timestamp when the renaming occurred.
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue_renamed___fivetran_synced") }}

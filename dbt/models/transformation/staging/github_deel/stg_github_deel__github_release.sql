@@ -10,18 +10,33 @@
 
 with final as (
     select
+
+        -- IDs
         id as release_id,
         repository_id,
+        author_id,
+
+        -- Strings
         body,
-        created_at,
-        draft,
         name,
-        prerelease,
-        published_at,
         tag_name,
         target_commitish,
-        updated_at,
-        author_id
+
+        -- Numerics
+
+        -- Booleans
+        draft as is_draft,
+        prerelease as is_prerelease,
+
+        -- Dates
+
+        -- Timestamps
+        created_at,
+        published_at,
+        updated_at
+
+        -- Semi-structured data
+
     from {{ source('github','release') }}
 )
 

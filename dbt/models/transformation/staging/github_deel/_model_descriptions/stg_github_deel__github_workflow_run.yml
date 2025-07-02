@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_workflow_run
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub workflow runs, detailing each instance of workflow execution triggered by GitHub Actions.
+
+    columns:
+      # IDs
+      - name: workflow_run_id
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__workflow_run_id") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: workflow_id
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__workflow_id") }}
+      - name: repository_id
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__repository_id") }}
+      - name: actor_id
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__actor_id") }}
+      - name: triggering_actor_id
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__triggering_actor_id") }}
+      - name: head_sha
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__head_sha") }}
+      - name: head_branch
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__head_branch") }}
+
+      # Strings
+      - name: name
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__name") }}
+      - name: event
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__event") }}
+      - name: status
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__status") }}
+      - name: conclusion
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__conclusion") }}
+
+      # Numerics
+      - name: run_number
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__run_number") }}
+      - name: run_attempt
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__run_attempt") }}
+
+      # Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__updated_at") }}
+      - name: run_started_at
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run__run_started_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run___fivetran_synced") }}

@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue_closed_history
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue closure history. Tracks closure events of issues, including commit reference and user responsible.
+
+    columns:
+      # IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_closed_history__issue_id") }}
+      - name: actor_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_closed_history__actor_id") }}
+      - name: unique_key
+        description: |
+          Surrogate key generated from issue_id, actor_id, and updated_at.
+        data_tests:
+          - unique
+          - not_null
+      - name: commit_sha
+        description: |
+          {{ doc("stg_github_deel__github_issue_closed_history__commit_sha") }}
+
+      # Boolean
+      - name: is_closed
+        description: |
+          {{ doc("stg_github_deel__github_issue_closed_history__is_closed") }}
+
+      # Timestamps
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__github_issue_closed_history__updated_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue_closed_history___fivetran_synced") }}

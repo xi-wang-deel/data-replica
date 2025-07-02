@@ -10,12 +10,28 @@
 
 with final as (
     select
+
+        -- IDs
         id as label_id,
+
+        -- Strings
         name,
         url,
         color,
         description,
-        is_default
+
+        -- Numerics
+
+        -- Booleans
+        is_default,
+
+        -- Dates
+
+        -- Timestamps
+        _fivetran_synced
+
+        -- Semi-structured data
+
     from {{ source('github','label') }}
 )
 

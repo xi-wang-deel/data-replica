@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue_comment
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue comments. Includes details on the user, comment body, and timestamps.
+
+    columns:
+      # IDs
+      - name: comment_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_comment__comment_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_comment__issue_id") }}
+      - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_comment__user_id") }}
+
+
+       # Strings
+      - name: body
+        description: |
+          {{ doc("stg_github_deel__github_issue_comment__body") }}
+
+       # Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_issue_comment__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__github_issue_comment__updated_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue_comment___fivetran_synced") }}

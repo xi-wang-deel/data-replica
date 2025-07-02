@@ -2,8 +2,27 @@ version: 2
 
 models:
   - name: stg_github_deel__github_commit_pull_request
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub commit to pull request relationships, linking commits to the PRs they belong to.
+
     columns:
+      # IDs
+      - name: commit_sha
+        description: |
+          {{ doc("stg_github_deel__commit_pull_request__commit_sha") }}
+      - name: pull_request_id
+        description: |
+          {{ doc("stg_github_deel__commit_pull_request__pull_request_id") }}
       - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__commit_pull_request__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      # Timestamp
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__commit_pull_request___fivetran_synced") }}

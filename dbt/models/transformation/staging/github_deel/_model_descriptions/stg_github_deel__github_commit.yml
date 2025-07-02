@@ -2,8 +2,47 @@ version: 2
 
 models:
   - name: stg_github_deel__github_commit
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub commits.
+
     columns:
-      - name: sha
+      # IDs
+      - name: repository_id
+        description: |
+          {{ doc("stg_github_deel__github_commit__repository_id") }}
+      - name: commit_sha
+        description: |
+          {{ doc("stg_github_deel__github_commit__commit_sha") }}
         data_tests:
           - unique
           - not_null
+
+      # Strings
+      - name: author_email
+        description: |
+          {{ doc("stg_github_deel__github_commit__author_email") }}
+      - name: author_name
+        description: |
+          {{ doc("stg_github_deel__github_commit__author_name") }}
+      - name: committer_email
+        description: |
+          {{ doc("stg_github_deel__github_commit__committer_email") }}
+      - name: committer_name
+        description: |
+          {{ doc("stg_github_deel__github_commit__committer_name") }}
+      - name: message
+        description: |
+          {{ doc("stg_github_deel__github_commit__message") }}
+
+      # Timestamps
+      - name: committer_date
+        description: |
+          {{ doc("stg_github_deel__github_commit__committer_date") }}
+      - name: author_date
+        description: |
+          {{ doc("stg_github_deel__github_commit__author_date") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_commit___fivetran_synced") }}

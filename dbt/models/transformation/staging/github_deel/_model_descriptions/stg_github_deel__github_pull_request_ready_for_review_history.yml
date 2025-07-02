@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_pull_request_ready_for_review_history
+    config:
+      group: ops
+    description: Staging model for GitHub pull request "ready for review" status history.
+
+    columns:
+      # IDs
+      - name: unique_key
+        description: |
+          Surrogate key for the model generated from `pull_request_id`, `actor_id`, and `created_at`.
+        data_tests:
+          - unique
+          - not_null
+      - name: pull_request_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_ready_for_review_history__pull_request_id") }}
+      - name: actor_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_ready_for_review_history__actor_id") }}
+
+      # Booleans
+      - name: is_ready_for_review
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_ready_for_review_history__is_ready_for_review") }}
+
+      # Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_ready_for_review_history__created_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_ready_for_review_history___fivetran_synced") }}
+
+

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_commit_status
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub commit statuses, which provide CI/CD or other context checks for commits.
+
+    columns:
+      # IDs
+      - name: status_id
+        description: |
+          {{ doc("stg_github_deel__github_commit_status__status_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: commit_sha
+        description: |
+          {{ doc("stg_github_deel__github_commit_status__commit_sha") }}
+
+      # Strings
+      - name: context
+        description: |
+          {{ doc("stg_github_deel__github_commit_status__context") }}
+      - name: state
+        description: |
+          {{ doc("stg_github_deel__github_commit_status__state") }}
+      - name: description
+        description: |
+          {{ doc("stg_github_deel__github_commit_status__description") }}
+      - name: target_url
+        description: |
+          {{ doc("stg_github_deel__github_commit_status__target_url") }}
+
+      # Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_commit_status__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__github_commit_status__updated_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_commit_status___fivetran_synced") }}
