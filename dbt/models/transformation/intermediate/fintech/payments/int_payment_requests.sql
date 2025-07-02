@@ -218,8 +218,6 @@ payout_to_payment_request as (
                 and pp.payment_package_id = pmr.payment_package_id
 ),
 
-
-
 final as (
     select
         -- IDs
@@ -231,7 +229,15 @@ final as (
         prs.payment_package_id as payout_package_id, --check that this has similar outputs
         prp.method_uuid,
         m.payment_method_chain_id as method_chain_id,
-        epp.payroll_event_id,
+
+        /*
+            PEO packages has payroll event ID in two data sources:
+            1.employment.payroll_events_to_payment_packages
+            2.payments.payment_packages
+            Talking with dev, the 1) is the most reliable
+        */
+        coalesce(epp.payroll_event_id, pepp.payroll_event_id, pp.payroll_event_id) as payroll_event_id,
+
         ptpr.invoice_id,
         dc.treasury_id,
         apc.assignee_per_country_user_id,
@@ -286,7 +292,12 @@ final as (
         -- Dates
         pp.payroll_cycle_start,
         pp.payroll_cycle_end,
-        epp.due_date as payout_package_due_date,
+
+        /*
+            The PEO package due date comes from data source employment.payroll_events_to_payment_packages.
+            Some records don't have it so I am getting the value from the payments.payment_requests data source
+        */
+        coalesce(epp.due_date, pepp.due_date, prs.due_date) as payout_package_due_date,
 
         -- Timestamps
         prs.due_date as max_arrival_time,
@@ -344,7 +355,8 @@ final as (
             and ptpr.invoice_id is not null
         left join blocked_by_cc_checks as cc
             on prs.payment_request_id = cc.payment_request_id
-
+        left join {{ ref('stg_deel_employment__payroll_events_to_payment_packages') }} as pepp
+            on pp.client_ref = pepp.payment_package_client_ref
 )
 
 select *
