@@ -36,7 +36,27 @@ Number of contracts in the reporting month
 Number of payslips in the reporting month
 {% enddocs %}
 
+{% docs rpt_all_payroll_companies_base__count_regular_payslips %}
+Number of payslips for REGULAR cycles in the reporting month. 
+For non-Deel companies, it will be the same amount as count payslips 
+{% enddocs %}
+
+{% docs rpt_all_payroll_companies_base__count_offcycle_payslips %}
+Number of payslips for OFF CYCLES in the reporting month. 
+For non-Deel companies, it will be null since cannot differentiate the type of the cycle 
+{% enddocs %}
+
 {% docs rpt_all_payroll_companies_base__count_cycles %}
 Number of payroll cycles in the reporting month
+{% enddocs %}
+
+{% docs rpt_all_payroll_companies_base__count_regular_cycles %}
+Number of payroll REGULAR cycles in the reporting month.
+For non-Deel companies, it will be the same amount as count cycles
+{% enddocs %}
+
+{% docs rpt_all_payroll_companies_base__count_offcycles %}
+Number of payroll OFF CYCLES in the reporting month.
+For non-Deel companies, it will be null since cannot differentiate the type of the cycle
 {% enddocs %}
 

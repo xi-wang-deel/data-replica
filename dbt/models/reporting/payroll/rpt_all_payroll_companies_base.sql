@@ -43,7 +43,11 @@ final_astute as (
         sum(count_entities) as count_entities,
         sum(count_employees) as count_employees,
         sum(count_employees) as count_payslips,
-        null as count_cycles
+        sum(count_employees) as count_regular_payslips,
+        null as count_offcycle_payslips,
+        null as count_cycles,
+        null as count_regular_cycles,
+        null as count_offcycles
     from agg_astute
     group by all
 ),
@@ -58,7 +62,11 @@ final_paygroup as (
         count(distinct pg.legal_entity_name) as count_entities,
         sum(pg.count_employees) as count_employees,
         sum(pg.count_payslips) as count_payslips,
-        null as count_cycles
+        sum(pg.count_payslips) as count_regular_payslips,
+        null as count_offcycle_payslips,
+        null as count_cycles,
+        null as count_regular_cycles,
+        null as count_offcycles
     from {{ ref('fact_paygroup_entity_data') }} as pg
         left join {{ ref('dim_country') }} as c
             on lower(c.name) = lower(pg.legal_entity_country)
@@ -93,7 +101,16 @@ final_payspace as (
                 and raw_payspace.revenue_type = 'Recurring'
                 then raw_payspace.payslips_billed
         end) as count_payslips,
-        null as count_cycles
+        sum(case
+            when
+                raw_payspace.is_managed_payspace = true
+                and raw_payspace.revenue_type = 'Recurring'
+                then raw_payspace.payslips_billed
+        end) as count_regular_payslips,
+        null as count_offcycle_payslips,
+        null as count_cycles,
+        null as count_regular_cycles,
+        null as count_offcycles
     from raw_payspace
         left join {{ ref('dim_country') }} as c
             on raw_payspace.country = c.name
@@ -104,12 +121,48 @@ payslips_data as (
     select
         date_trunc('month', p.cycle_start_date) as month,
         pc.payroll_legal_entity_country_code as country,
+
         count(distinct case when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = false then p.payslip_id end)
             as count_gp_payslips,
+        count(
+            distinct case
+                when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = false and pc.payroll_event_type = 'REGULAR' then p.payslip_id
+            end
+        )
+            as count_gp_regular_payslips,
+        count(
+            distinct case
+                when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = false and pc.payroll_event_type = 'OFFCYCLE' then p.payslip_id
+            end
+        )
+            as count_gp_offcycle_payslips,
+
         count(distinct case when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = true then p.payslip_id end)
             as count_usp_payslips,
+        count(
+            distinct case
+                when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = true and pc.payroll_event_type = 'REGULAR' then p.payslip_id
+            end
+        )
+            as count_usp_regular_payslips,
+        count(
+            distinct case
+                when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = true and pc.payroll_event_type = 'OFFCYCLE' then p.payslip_id
+            end
+        )
+            as count_usp_offcycle_payslips,
+
         count(distinct case when p.contract_type_main = 'eor' then p.payslip_id end) as count_eor_payslips,
-        count(distinct case when p.contract_type_main = 'peo' then p.payslip_id end) as count_peo_payslips
+        count(distinct case when p.contract_type_main = 'eor' and pc.payroll_event_type = 'REGULAR' then p.payslip_id end)
+            as count_eor_regular_payslips,
+        count(distinct case when p.contract_type_main = 'eor' and pc.payroll_event_type = 'OFFCYCLE' then p.payslip_id end)
+            as count_eor_offcycle_payslips,
+
+        count(distinct case when p.contract_type_main = 'peo' then p.payslip_id end) as count_peo_payslips,
+        count(distinct case when p.contract_type_main = 'peo' and pc.payroll_event_type = 'REGULAR' then p.payslip_id end)
+            as count_peo_regular_payslips,
+        count(distinct case when p.contract_type_main = 'peo' and pc.payroll_event_type = 'OFFCYCLE' then p.payslip_id end)
+            as count_peo_offcycle_payslips
     from {{ ref('fact_payslips') }} as p
         left join {{ ref('fact_payroll_cycles') }} as pc
             on p.payroll_event_external_id = pc.payroll_event_id
@@ -130,6 +183,7 @@ cycle_data as (
     select
         date_trunc('month', pp.cycle_start_date) as month,
         pp.payroll_legal_entity_country_code as country,
+
         count(
             distinct case
                 when
@@ -137,6 +191,23 @@ cycle_data as (
                     then pp.payroll_event_id
             end
         ) as count_gp_cycles,
+
+        count(
+            distinct case
+                when
+                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = false
+                    and pp.payroll_event_type = 'REGULAR' then pp.payroll_event_id
+            end
+        ) as count_gp_regular_cycles,
+
+        count(
+            distinct case
+                when
+                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = false
+                    and pp.payroll_event_type = 'OFFCYCLE' then pp.payroll_event_id
+            end
+        ) as count_gp_offcycles,
+
         count(
             distinct case
                 when
@@ -144,8 +215,47 @@ cycle_data as (
                     then pp.payroll_event_id
             end
         ) as count_usp_cycles,
+
+        count(
+            distinct case
+                when
+                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = true
+                    and pp.payroll_event_type = 'REGULAR' then pp.payroll_event_id
+            end
+        ) as count_usp_regular_cycles,
+
+        count(
+            distinct case
+                when
+                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = true
+                    and pp.payroll_event_type = 'OFFCYCLE' then pp.payroll_event_id
+            end
+        ) as count_usp_offcycles,
+
         count(distinct case when pp.experience_type = 'EOR' and pp.cycle_state = 'CLOSED' then pp.payroll_event_id end) as count_eor_cycles,
-        count(distinct case when pp.experience_type = 'PEO' and pp.cycle_action_state = 'COMPLETE' then pp.payroll_event_id end) as count_peo_cycles
+        count(
+            distinct case
+                when pp.experience_type = 'EOR' and pp.cycle_state = 'CLOSED' and pp.payroll_event_type = 'REGULAR' then pp.payroll_event_id
+            end
+        ) as count_eor_regular_cycles,
+        count(
+            distinct case
+                when pp.experience_type = 'EOR' and pp.cycle_state = 'CLOSED' and pp.payroll_event_type = 'OFFCYCLE' then pp.payroll_event_id
+            end
+        ) as count_eor_offcycles,
+
+        count(distinct case when pp.experience_type = 'PEO' and pp.cycle_action_state = 'COMPLETE' then pp.payroll_event_id end) as count_peo_cycles,
+        count(
+            distinct case
+                when pp.experience_type = 'PEO' and pp.cycle_action_state = 'COMPLETE' and pp.payroll_event_type = 'REGULAR' then pp.payroll_event_id
+            end
+        ) as count_peo_regular_cycles,
+        count(
+            distinct case
+                when pp.experience_type = 'PEO' and pp.cycle_action_state = 'COMPLETE' and pp.payroll_event_type = 'OFFCYCLE' then pp.payroll_event_id
+            end
+        ) as count_peo_offcycles
+
     from {{ ref('fact_payroll_processing') }} as pp
         left join deel_internal_contracts as int_c
             on pp.contract_oid = int_c.contract_oid
@@ -278,7 +388,11 @@ eor_deel_final as (
         eor_deel_data.count_entities,
         eor_deel_data.count_employees,
         payslips_data.count_eor_payslips as count_payslips,
-        cycle_data.count_eor_cycles as count_cycles
+        payslips_data.count_eor_regular_payslips as count_regular_payslips,
+        payslips_data.count_eor_offcycle_payslips as count_offcycle_payslips,
+        cycle_data.count_eor_cycles as count_cycles,
+        cycle_data.count_eor_regular_cycles as count_regular_cycles,
+        cycle_data.count_eor_offcycles as count_offcycles
     from eor_deel_data
         left join payslips_data
             on eor_deel_data.month = payslips_data.month and eor_deel_data.country = payslips_data.country
@@ -296,7 +410,11 @@ gp_deel_final as (
         gp_deel_data.count_entities,
         gp_deel_data.count_employees,
         payslips_data.count_gp_payslips as count_payslips,
-        cycle_data.count_gp_cycles as count_cycles
+        payslips_data.count_gp_regular_payslips as count_regular_payslips,
+        payslips_data.count_gp_offcycle_payslips as count_offcycle_payslips,
+        cycle_data.count_gp_cycles as count_cycles,
+        cycle_data.count_gp_regular_cycles as count_regular_cycles,
+        cycle_data.count_gp_offcycles as count_offcycles
     from gp_deel_data
         left join payslips_data
             on gp_deel_data.month = payslips_data.month and gp_deel_data.country = payslips_data.country
@@ -314,7 +432,11 @@ usp_deel_final as (
         usp_deel_data.count_entities,
         usp_deel_data.count_employees,
         payslips_data.count_usp_payslips as count_payslips,
-        cycle_data.count_usp_cycles as count_cycles
+        payslips_data.count_usp_regular_payslips as count_regular_payslips,
+        payslips_data.count_usp_offcycle_payslips as count_offcycle_payslips,
+        cycle_data.count_usp_cycles as count_cycles,
+        cycle_data.count_usp_regular_cycles as count_regular_cycles,
+        cycle_data.count_usp_offcycles as count_offcycles
     from usp_deel_data
         left join payslips_data
             on usp_deel_data.month = payslips_data.month and usp_deel_data.country = payslips_data.country
@@ -332,7 +454,11 @@ peo_deel_final as (
         peo_deel_data.count_entities,
         peo_deel_data.count_employees,
         payslips_data.count_peo_payslips as count_payslips,
-        cycle_data.count_peo_cycles as count_cycles
+        payslips_data.count_peo_regular_payslips as count_regular_payslips,
+        payslips_data.count_peo_offcycle_payslips as count_offcycle_payslips,
+        cycle_data.count_peo_cycles as count_cycles,
+        cycle_data.count_peo_regular_cycles as count_regular_cycles,
+        cycle_data.count_peo_offcycles as count_offcycles
     from peo_deel_data
         left join payslips_data
             on peo_deel_data.month = payslips_data.month and peo_deel_data.country = payslips_data.country
@@ -350,7 +476,11 @@ safeguard_final as (
         count(distinct legal_entity_id) as count_entities,
         sum(estimated_employees) as count_employees,
         sum(estimated_payslips) as count_payslips,
-        count(distinct contract_id) as count_cycles
+        sum(estimated_payslips) as count_regular_payslips,
+        null as count_offcycle_payslips,
+        count(distinct contract_id) as count_cycles,
+        count_cycles as count_regular_cycles,
+        null as count_offcycles
     from {{ ref('stg_google_sheets_deel__safeguard_payroll_cycles') }}
     where date_trunc('month', reporting_month) >= '2025-04-01'
     group by all
@@ -393,7 +523,11 @@ select
     union_final.count_entities,
     union_final.count_employees,
     union_final.count_payslips,
+    union_final.count_regular_payslips,
+    union_final.count_offcycle_payslips,
     union_final.count_cycles,
+    union_final.count_regular_cycles,
+    union_final.count_offcycles,
     c.payroll_region,
     c.payroll_subregion,
     c.payroll_region_tier

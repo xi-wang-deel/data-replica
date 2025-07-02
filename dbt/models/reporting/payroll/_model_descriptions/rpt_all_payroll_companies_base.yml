@@ -48,9 +48,25 @@ models:
         description: |
           {{ doc("rpt_all_payroll_companies_base__count_payslips") }}
 
+      - name: count_regular_payslips
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__count_regular_payslips") }}
+
+      - name: count_offcycle_payslips
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__count_offcycle_payslips") }}
+
       - name: count_cycles
         description: |
           {{ doc("rpt_all_payroll_companies_base__count_cycles") }}
+
+      - name: count_regular_cycles
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__count_regular_cycles") }}
+
+      - name: count_offcycles
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__count_offcycles") }}          
 
       - name: payroll_region
         description: |
