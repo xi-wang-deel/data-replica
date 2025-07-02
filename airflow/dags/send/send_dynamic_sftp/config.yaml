@@ -130,3 +130,15 @@
   file_prefix: deel_be_payroll_report_test
   date_format: "%Y%m%d"
   encrypt_data: true
+
+- name: atidiv_contractor_onboarding_report
+  description: Send Atidiv Contractor Onboarding report to Deel SFTP every 6 hours
+  owner: data_platform
+  schedule_interval: '0 */6 * * *' # Every 6 hours
+  secret: ATIDIV_DEEL_SFTP
+  schema: dbt_customer_analytics
+  table: atidiv_contractor_onboarding_report
+  sftp_folder_name: "atidiv"
+  file_prefix: atidiv_contractor_onboarding_report
+  date_format: "%Y%m%d_%h%m%s"
+  encrypt_data: true
