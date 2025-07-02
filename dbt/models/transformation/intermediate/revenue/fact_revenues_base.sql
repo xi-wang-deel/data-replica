@@ -1,10 +1,10 @@
 -- fact_revenues_base.sql
-
 {{ config(
     materialized = 'table',
     schema = 'revenue',
     tags = ['hourly', 'revenue'],
 ) }}
+
 with account_owners as (
     select
         partition_date,

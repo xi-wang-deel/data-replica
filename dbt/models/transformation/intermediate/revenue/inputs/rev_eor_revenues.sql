@@ -131,7 +131,7 @@ eor_invoices as (
         sum(iff(hr.type = 'wet_ink_fee', hr.total, 0)) as wet_ink_fee,
         sum(iff(hr.type = 'foreign_currency_contract_fee', hr.total, 0)) as foreign_currency_contract_fee,
         sum(iff(hr.type = 'tax_ruling', hr.total, 0)) as tax_ruling_fee,
-        sum(iff(hr.type = 'legal_fee' and hr.description ilike '%Legal fee for termination%', hr.total, 0)) as eor_single_termination_fee
+        sum(iff(hr.type = 'legal_fee', hr.total, 0)) as eor_single_termination_fee
 
     from
         {{ ref('stg_deel_public__invoice') }} as inv

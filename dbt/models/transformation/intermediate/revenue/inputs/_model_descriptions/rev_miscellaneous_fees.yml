@@ -9,8 +9,12 @@ models:
     columns:
       - name: report_id
         data_tests:
-          - unique
           - not_null
+
+      - name: unique_key
+        data_tests:
+          - not_null
+          - unique
 
       - name: transaction_id
         description: |
