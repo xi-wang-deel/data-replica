@@ -7,6 +7,7 @@
     tags = ['slack_alerts']
 ) }}
 
+
 with final as (
     {%- set source_relation = ref('stg_google_sheets_deel__paygroup_managed_payroll_input') -%}
     {%- set columns = adapter.get_columns_in_relation(source_relation) -%}
