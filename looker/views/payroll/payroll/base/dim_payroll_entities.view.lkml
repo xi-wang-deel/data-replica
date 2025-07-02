@@ -238,6 +238,21 @@ view: dim_payroll_entities {
     description: "The timestamp of the first time the entity is mapped to a payroll component"
   }
 
+  dimension: payroll_package_policy_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.payroll_package_policy_id ;;
+    description: "Payroll package policy id"
+  }
+
+  dimension: is_multi_approvers_enabled {
+    type: yesno
+    sql: ${payroll_package_policy_id} is not null;;
+    description: "Payroll Package Multi Approvers enabled"
+  }
+
+
+
 
 #}
 
