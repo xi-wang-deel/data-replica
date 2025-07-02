@@ -99,3 +99,7 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_public__invoice_line_item___fivetran_synced") }}
+
+      - name: refunded_line_item_id
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__refunded_line_item_id") }}

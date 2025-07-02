@@ -87,3 +87,7 @@ _fivetran deleted timestamp
 {% docs stg_deel_public__invoice_line_item___fivetran_synced %}
 _fivetran sync timestamp
 {% enddocs %}
+
+{% docs stg_deel_public__invoice_line_item__refunded_line_item_id %}
+The refunded line item that this line item is associated with
+{% enddocs %}

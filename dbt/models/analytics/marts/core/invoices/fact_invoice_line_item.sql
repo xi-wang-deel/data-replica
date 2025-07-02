@@ -14,6 +14,7 @@ with final as (
         invoice_id,
         report_id,
         public_id,
+        refunded_line_item_id,
         -- strings
         type,
         sub_description,

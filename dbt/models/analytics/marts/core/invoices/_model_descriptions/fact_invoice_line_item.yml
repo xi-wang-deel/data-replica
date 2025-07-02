@@ -93,3 +93,7 @@ models:
       - name: amount_usd
         description: |
           {{ doc("int_invoice_line_item__amount_usd") }}
+
+      - name: refunded_line_item_id
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__refunded_line_item_id") }}

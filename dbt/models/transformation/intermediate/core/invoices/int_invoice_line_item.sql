@@ -29,6 +29,7 @@ final as (
         li.invoice_id,
         li.report_id,
         li.public_id,
+        li.refunded_line_item_id,
         -- strings
         li.type,
         li.sub_description,
