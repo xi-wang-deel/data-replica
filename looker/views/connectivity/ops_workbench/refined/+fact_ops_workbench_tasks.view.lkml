@@ -36,7 +36,9 @@ view: +fact_ops_workbench_tasks {
       avg_resolution_time,
       avg_first_response_time,
       avg_handling_time_from_in_progress,
-      avg_resolution_time_excluding_escalated_and_on_hold
+      avg_resolution_time_excluding_escalated_and_on_hold,
+      first_response_time_minutes,
+      resolution_time_excluding_on_hold_days
     ]
   }
 #}
@@ -78,6 +80,19 @@ view: +fact_ops_workbench_tasks {
     type: number
     sql: DATEDIFF('DAY', CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ), CURRENT_TIMESTAMP()) ;;
     label: "Days since the task was created"
+  }
+
+  dimension: first_response_time_minutes {
+    type: number
+    sql: datediff(minutes, ${created_raw}, ${first_status_change_raw});;
+    description: "Time from the creation to first status change in minutes"
+  }
+
+  dimension: resolution_time_excluding_on_hold_days {
+    type: number
+    sql: datediff(days, ${created_raw}, ${completed_raw}) - coalesce(${time_on_hold_minutes}/1440, 0);;
+    description: "Time from the creation to resolution excluding time task was in ON_HOLD status in days"
+    value_format_name: decimal_0
   }
 
 #}
@@ -497,6 +512,84 @@ view: +fact_ops_workbench_tasks {
     value_format_name: decimal_1
   }
 
+#}
+
+#########################################
+#-- NATIVE PAYROLL ENGINE METRICS---#
+#########################################
+#{
+
+  measure: count_tasks_higher_30min_frt {
+    group_label: "Native Payroll"
+    type: count_distinct
+    sql: CASE
+         WHEN ${first_response_time_minutes} > 30
+         THEN ${task_id}
+       END ;;
+    drill_fields: [drill_details_2*]
+    description: "Count tasks with first response time higher than 30 mins"
+    value_format_name: decimal_0
+  }
+
+  measure: pct_tasks_higher_30min_frt {
+    group_label: "Native Payroll"
+    type: number
+    sql: ${count_tasks_higher_30min_frt} / ${count_tasks};;
+    drill_fields: [drill_details_2*]
+    description: "The share of tasks with first response time higher than 30 mins"
+    value_format_name: percent_1
+  }
+
+  measure: count_tasks_higher_1d_resolution {
+    group_label: "Native Payroll"
+    type: count_distinct
+    sql: CASE
+         WHEN ${resolution_time_excluding_on_hold_days} > 1
+         THEN ${task_id}
+       END ;;
+    drill_fields: [drill_details_2*]
+    description: "Count tasks with resolution_time_excluding_on_hold_days higher than 1 day"
+    value_format_name: decimal_0
+  }
+
+  measure: count_tasks_higher_10d_resolution {
+    group_label: "Native Payroll"
+    type: count_distinct
+    sql: CASE
+         WHEN ${resolution_time_excluding_on_hold_days} > 10
+         THEN ${task_id}
+       END ;;
+    drill_fields: [drill_details_2*]
+    description: "Count tasks with resolution_time_excluding_on_hold_days higher than 10 days"
+    value_format_name: decimal_0
+  }
+
+  measure: pct_tasks_higher_1d_resolution {
+    group_label: "Native Payroll"
+    type: number
+    sql: ${count_tasks_higher_1d_resolution} / ${count_tasks};;
+    drill_fields: [drill_details_2*]
+    description: "The share of tasks with resolution_time_excluding_on_hold_days higher than 1 days"
+    value_format_name: percent_1
+  }
+
+  measure: pct_tasks_higher_10d_resolution {
+    group_label: "Native Payroll"
+    type: number
+    sql: ${count_tasks_higher_10d_resolution} / ${count_tasks};;
+    drill_fields: [drill_details_2*]
+    description: "The share of tasks with resolution_time_excluding_on_hold_days higher than 10 days"
+    value_format_name: percent_1
+  }
+
+  measure: avg_resolution_time_excluding_on_hold_days {
+    group_label: "Native Payroll"
+    type: average
+    sql: ${resolution_time_excluding_on_hold_days};;
+    drill_fields: [drill_details_2*]
+    description: "Time from the creation to resolution excluding time task was ON_HOLD status in minutes"
+    value_format_name: decimal_0
+  }
 #}
 #########################################
 #---DUMMY MEASURES - FOR DRILL DOWN SETS---#
