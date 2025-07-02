@@ -64,10 +64,32 @@ view: rpt_all_payroll_companies_base {
     sql: ${TABLE}."COUNT_PAYSLIPS" ;;
   }
 
+  measure: count_regular_payslips {
+    type: sum
+    sql: ${TABLE}.count_regular_payslips ;;
+  }
+
+  measure: count_offcycle_payslips {
+    type: sum
+    sql: ${TABLE}.count_offcycle_payslips ;;
+  }
+
   measure: count_cycles {
     label: "Count COMPLETED Cycles"
     type: sum
     sql: ${TABLE}."COUNT_CYCLES" ;;
+  }
+
+  measure: count_regular_cycles {
+    label: "Count COMPLETED REGULAR Cycles"
+    type: sum
+    sql: ${TABLE}.count_regular_cycles ;;
+  }
+
+  measure: count_offcycles {
+    label: "Count COMPLETED OFF Cycles"
+    type: sum
+    sql: ${TABLE}.count_offcycles ;;
   }
 
     set: detail {
