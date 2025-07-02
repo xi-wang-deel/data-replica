@@ -34,11 +34,11 @@ assigned_profile as (
         ta.cycle_id,
         ta.template_id,
         ta.admin_profile_id,
-        pro.name as assigned_to_name,
-        replace(replace(lower(pro.email), '+prm', ''), '_archived', '') as assigned_to_email
+        pro.admin_profile_full_name as assigned_to_name,
+        pro.admin_profile_email as assigned_to_email
     from {{ ref('stg_deel_public__cycle_task_assignments') }} as ta
-        left join {{ ref('stg_deel_public__profile') }} as pro
-            on ta.admin_profile_id = pro.profile_id
+        left join {{ ref('dim_admin_profiles') }} as pro
+            on ta.admin_profile_id = pro.admin_profile_id
 ),
 
 -- Pre-staged: justification details
