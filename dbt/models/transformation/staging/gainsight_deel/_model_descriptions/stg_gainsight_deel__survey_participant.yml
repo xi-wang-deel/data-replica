@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__survey_participant
+    config:
+      group: customer_success
+    description: |
+      This model is for staging the gainsight_customer_success.survey_participant source.
+
+    columns:
+      - name: participant_id
+        description: |
+          {{ doc("stg_gainsight_deel__survey_participant__participant_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: success_plan_gs_id
+        description: |
+          {{ doc("stg_gainsight_deel__survey_participant__success_plan_gs_id") }}

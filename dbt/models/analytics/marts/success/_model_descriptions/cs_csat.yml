@@ -1,0 +1,116 @@
+version: 2
+
+models:
+  - name: cs_csat
+    config:
+      group: customer_success
+    description: |     
+      This model is for surfacing our typeform response data for BI consumption. A row in this model represents an answer per survey.
+
+    columns:
+      - name: unique_record_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__unique_record_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__organization_id") }}
+
+      - name: question_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__question_id") }}
+
+      - name: participant_id
+        description: |
+          {{ doc("stg_gainsight_deel__csat__participant_id") }}
+      
+      - name: success_plan_gs_id
+        description: |
+          {{ doc("stg_gainsight_deel__survey_participant__success_plan_gs_id") }}
+      
+      - name: person_id
+        description: |
+          {{ doc("stg_gainsight_deel__csat__person_id") }}
+
+      - name: gs_company_id
+        description: |
+          {{ doc("stg_gainsight_deel__csat__company_id") }}
+      
+      - name: success_plan_owner_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__gs_owner_id") }}
+      
+      - name: pim_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_id") }}
+     
+      - name: endpoint
+        description: |
+          {{ doc("stg_typeform_deel_api_data__endpoint") }}
+
+      - name: survey_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_type") }}
+
+      - name: question_title
+        description: |
+          {{ doc("stg_gainsight_deel__survey_question__question_title") }}
+
+      - name: question_category
+        description: |
+          {{ doc("stg_gainsight_deel__survey_question__question_category") }}
+      
+      - name: survey_title
+        description: |
+          {{ doc("stg_gainsight_deel__survey_view__title") }}
+
+      - name: survey_name
+        description: |
+          {{ doc("stg_gainsight_deel__survey_view__name") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_gainsight_deel__csat__name") }}
+      
+      - name: email
+        description: |
+          {{ doc("stg_gainsight_deel__csat__email") }}
+      
+      - name: pim_email
+        description: |
+          {{ doc("int_gainsight_success_plan__pim_email") }}
+
+      - name: pim_name
+        description: |
+          {{ doc("int_gainsight_success_plan__pim_name") }}
+      
+      - name: obm_email
+        description: |
+          {{ doc("int_csat__obm_email") }}
+      
+      - name: obm_name
+        description: |
+          {{ doc("int_csat__obm_name") }}
+      
+      - name: survey_platform
+        description: |
+          {{ doc("int_csat__survey_platform") }}
+
+      - name: csat_percent
+        description: |
+          {{ doc("stg_gainsight_deel__csat__csat_percent") }}
+
+      - name: csat_score
+        description: |
+          {{ doc("stg_gainsight_deel__csat__csat_score") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__submitted_at") }}

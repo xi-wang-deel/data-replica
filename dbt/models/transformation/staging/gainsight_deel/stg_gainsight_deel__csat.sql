@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        gsid,
+        gsid as gs_id,
         survey_id,
         person_id,
         question_id,

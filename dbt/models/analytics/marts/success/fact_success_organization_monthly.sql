@@ -284,24 +284,18 @@ int_retention_worker_monthly as (
 ),
 
 -- Retrieve rolling CSAT score
-csat_typeform as (
+cs_csat as (
     select
         ct.organization_id,
         date_trunc(month, dd.date) as reporting_month,
-        avg(ct.answer_value) as avg_csat_score
-
+        avg(ct.csat_score) as avg_csat_score
     from
         dim_date as dd
-        left join {{ ref('csat_typeform') }} as ct
+        left join {{ ref('cs_csat') }} as ct
             on
                 ct.submitted_at::date between
                 dateadd(month, -12, date_trunc(month, reporting_month))
                 and date_trunc(month, reporting_month)
-
-    where
-        ct.answer_type = 'opinion_scale'
-        and ct.answer_type_category = 'number'
-
     group by
         1, 2
 ),
@@ -387,7 +381,7 @@ irom_enriched as (
             on
                 irom.organization_id = gd.organization_id
                 and irom.reporting_month = gd.reporting_month
-        left join csat_typeform as ct
+        left join cs_csat as ct
             on
                 irom.organization_id = ct.organization_id
                 and irom.reporting_month = ct.reporting_month

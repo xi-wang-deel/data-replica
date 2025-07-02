@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__survey_question
+    config:
+      group: customer_success
+    description: |
+      This model is for staging the gainsight_customer_success.survey_question source.
+
+    columns:
+      - name: question_id
+        description: |
+          {{ doc("stg_gainsight_deel__survey_question__question_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: question_title
+        description: |
+          {{ doc("stg_gainsight_deel__survey_question__question_title") }}
+      
+      - name: survey_type
+        description: |
+          {{ doc("stg_gainsight_deel__survey_question__survey_type") }}
+      
+      - name: question_category
+        description: |
+          {{ doc("stg_gainsight_deel__survey_question__question_category") }}

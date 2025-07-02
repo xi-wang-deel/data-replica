@@ -8,9 +8,9 @@ models:
       This model is for staging the gainsight_customer_success.csat_survey_response source.
 
     columns:
-      - name: gsid
+      - name: gs_id
         description: |
-          {{ doc("stg_gainsight_deel__csat__gsid") }}
+          {{ doc("stg_gainsight_deel__csat__gs_id") }}
 
       - name: survey_id
         description: |

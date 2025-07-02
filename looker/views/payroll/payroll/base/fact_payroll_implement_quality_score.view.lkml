@@ -14,7 +14,7 @@ view: fact_payroll_implement_quality_score {
       ),
       csat as (
       select *
-      from CUSTOMER_SUCCESS.CSAT_TYPEFORM
+      from CUSTOMER_SUCCESS.CS_CSAT
       where ( question_category = 'Onboarding Rating' or  question_id = 'aJNqxMVmOb2F')
       ),
       handover as (

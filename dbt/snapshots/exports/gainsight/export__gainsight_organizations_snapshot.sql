@@ -422,14 +422,14 @@
         group by 1
     ),
 
-    csat_typeform as ( -- pull in obm/csm csat for last 30 days
+    cs_csat as ( -- pull in obm/csm csat for last 30 days
         select
             organization_id,
             lower(question_category) as question_category,
             lower(question_category) as question_category1, -- temp column, relevant for the pivot function below
-            {{ calculate_csat_score('answer_value_numeric') }} as csat_score,
-            count(answer_value_numeric) as csat_num_responses
-        from {{ ref('csat_typeform') }}
+            {{ calculate_csat_score('csat_score') }} as csat_score,
+            count(csat_score) as csat_num_responses
+        from {{ ref('cs_csat') }}
         where
             submitted_at::date >= current_date - interval '29 days'
             and lower(question_category) in ('csm rating', 'obm rating')
@@ -446,7 +446,7 @@
             )
             / (zeroifnull(csat_csm_num_responses_last30d) + zeroifnull(csat_obm_num_responses_last30d)
             ), 2) as weighted_average_csat_csm_obm_last30d
-        from csat_typeform
+        from cs_csat
             pivot (sum(csat_score) for question_category in ('csm rating', 'obm rating'))
                 as p
             pivot (sum(csat_num_responses) for question_category1 in ('csm rating', 'obm rating'))

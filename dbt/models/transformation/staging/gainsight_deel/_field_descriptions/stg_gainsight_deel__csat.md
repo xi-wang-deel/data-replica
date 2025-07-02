@@ -1,7 +1,7 @@
 # stg_gainsight_deel__csat
 
-{% docs stg_gainsight_deel__csat__gsid %}
-GS unique ID for the csat record
+{% docs stg_gainsight_deel__csat__gs_id %}
+GS unique ID for the each csat question response.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__csat__survey_id %}

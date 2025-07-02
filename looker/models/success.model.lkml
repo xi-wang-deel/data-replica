@@ -85,21 +85,14 @@ explore: churn_and_retention {
   }
 }
 
-explore: csat_typeform {
-  label: "CSAT Typeform"
-  view_label: "CSAT Typeform"
+explore: cs_csat {
+  label: "CSAT"
+  view_label: "CSAT"
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${csat_typeform.organization_id} ;;
-  }
-  join: dim_salesforce_user {
-    from: salesforce_users
-    view_label: "Salesforce User (Manager Details)"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_salesforce_user.email} = ${csat_typeform.manager_email} ;;
+    sql_on: ${organization.id} = ${cs_csat.organization_id} ;;
   }
 }
 

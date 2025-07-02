@@ -17,3 +17,7 @@ sources:
       - name: user
       - name: da_picklist
       - name: csat_survey_response
+      - name: survey_question
+      - name: survey_user_answer
+      - name: survey_view
+      - name: survey_participant
