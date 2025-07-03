@@ -112,6 +112,13 @@ Source: JIRA  -customfield_17406 -
 Business Owner: rafaela.tord@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_10407_reason_of_escalation %}
+OSHD Project: Reason for Escalation
+label: Reason of Escalation - 
+Source: JIRA  -customfield_10407 - 
+Business Owner: jonathan.benitez@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_17407_reason_for_offboarding %}
 OSHD Project: Reason for Offboarding
 label: Reason for Offboarding - 
@@ -3748,6 +3755,13 @@ Business Owner: Penko Atanaschev.
 Service Desk: Data & Analytics  - 
 label: Stakeholder Team
 Source: JIRA  -customfield_14114- 
+Business Owner: Penko Atanaschev.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_10734_department_dtsd %}
+Service Desk: Data & Analytics  - 
+label: Data Department
+Source: JIRA  -customfield_10734- 
 Business Owner: Penko Atanaschev.
 {% enddocs %}
 

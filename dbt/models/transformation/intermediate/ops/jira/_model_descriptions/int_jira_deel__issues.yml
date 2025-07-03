@@ -213,6 +213,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_17406_offboarding_stage") }}
 
+      - name: customfield_10407_reason_of_escalation
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10407_reason_of_escalation") }}
+
       - name: customfield_17407_reason_for_offboarding
         description: |
           {{ doc("int_jira_deel_issues__customfield_17407_reason_for_offboarding") }}
@@ -2693,6 +2697,10 @@ models:
       - name: data_stakeholder_team
         description: |
           {{ doc("int_jira_deel_issues__data_stakeholder_team") }}
+
+      - name: customfield_10734_department_dtsd
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10734_department_dtsd") }}
 
       - name: timespent_on_ticket
         description: |

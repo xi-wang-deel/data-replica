@@ -568,6 +568,7 @@ final as ( -- final to combine all CTEs
         try_to_date(aifhf.customfield_10090_satisfaction_rating_date) as customfield_10090_satisfaction_rating_date,
         csat.assigned_user_id as satisfaction_rating_agent_user_id,
         aifhf.customfield_17406_offboarding_stage,
+        aifhf.customfield_10407_reason_of_escalation,
         aifhf.customfield_17407_reason_for_offboarding,
         try_to_number(aifhf.customfield_14642_new_entity_id) as customfield_14642_new_entity_id,
         ---go_to_market_project
@@ -1220,6 +1221,7 @@ final as ( -- final to combine all CTEs
         -----data_team_project
         aifhf.data_action_taken,
         aifhf.data_stakeholder_team,
+        aifhf.customfield_10734_department_dtsd,
         ijc_fields.timespent_on_ticket,
 
         -----GPKTLO_project
