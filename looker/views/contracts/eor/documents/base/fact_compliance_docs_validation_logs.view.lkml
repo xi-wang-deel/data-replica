@@ -87,6 +87,12 @@ dimension: is_validation_passed {
   description: "Boolean to indicate whether the document validation passed"
 }
 
+  dimension: is_submitted_with_failure {
+    type: yesno
+    sql: ${TABLE}.is_submitted_with_failure ;;
+    description: "Boolean to indicate whether the employee submits the document even if the AI validation is not passed"
+  }
+
 dimension: is_rejected_for_wrong_document {
   group_label: "Rejection Reasons"
   type: yesno
