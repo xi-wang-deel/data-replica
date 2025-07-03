@@ -24,7 +24,7 @@ models:
 
       - name: contract_aggregation
         description: |
-          {{ doc("rpt_fintech_revenue_monthly_rev_shift__contract_aggregation") }}
+          {{ doc("int_finance_contracts__contract_aggregation") }}
 
       - name: month_diff_type
         description: |

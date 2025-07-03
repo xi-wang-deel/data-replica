@@ -11,10 +11,6 @@ Categorization of account, eg:
 - Partner
 {% enddocs %}
 
-{% docs rpt_fintech_revenue_monthly_org_contract__contract_aggregation %}
-EOR, GP or IC. Logic from revenue looker dashboard
-{% enddocs %}
-
 {% docs rpt_fintech_revenue_monthly_org_contract__fx_gmv_usd %}
 Sum of child invoice amount where the currency <> gmv_currency
 {% enddocs %}

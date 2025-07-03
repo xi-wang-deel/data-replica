@@ -8,10 +8,6 @@ The id of each organization in the Deel platform
 amount of the invoice pay-in in USD
 {% enddocs %}
 
-{% docs rpt_fintech_revenue_monthly_rev_shift__contract_aggregation %}
-Definition from revenue: EOR, IC, GP or Others
-{% enddocs %}
-
 {% docs rpt_fintech_revenue_monthly_rev_shift__month_diff_type %}
 Define if the invoice was paid and if it had revenue shift  
 {% enddocs %}

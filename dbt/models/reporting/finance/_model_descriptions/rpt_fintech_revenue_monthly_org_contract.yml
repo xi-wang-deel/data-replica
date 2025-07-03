@@ -25,7 +25,7 @@ models:
 
       - name: contract_aggregation
         description: |
-          {{ doc("rpt_fintech_revenue_monthly_org_contract__contract_aggregation") }}
+          {{ doc("int_finance_contracts__contract_aggregation") }}
 
       - name: fx_gmv_usd
         description: |

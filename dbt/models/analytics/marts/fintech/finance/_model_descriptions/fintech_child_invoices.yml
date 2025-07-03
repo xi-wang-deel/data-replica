@@ -58,7 +58,7 @@ models:
 
       - name: contract_aggregation
         description: |
-          {{ doc("int_fintech_child_invoices__contract_aggregation") }}
+          {{ doc("int_finance_contracts__contract_aggregation") }}
 
       - name: shield_type
         description: |

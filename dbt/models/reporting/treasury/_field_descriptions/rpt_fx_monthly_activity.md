@@ -67,7 +67,3 @@ Difference between Withdrawal initial amount and final amount from contractors i
 {% docs rpt_fx_monthly_activity__withdrawal_usd %}
 Difference between Withdrawal initial amount and final amount from contractors in USD
 {% enddocs %}
-
-{% docs rpt_fx_monthly_activity__contract_aggregation %}
-EOR, GP or IC. Logic from revenue looker dashboard
-{% enddocs %}

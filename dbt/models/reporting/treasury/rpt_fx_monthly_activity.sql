@@ -21,23 +21,14 @@ distinct_currencies as ( -- all distinct currencies
     from base_invoices
 ),
 
-base_contracts as ( -- product per contract
-    select
-        contract_id,
-        contract_type_main,
-        case
-            when contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
-            when contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
-            else 'others'
-        end as contract_aggregation --definition from revenue dashboard
-    from {{ ref('int_contracts') }}
-    group by all
+int_finance_contracts as (
+    select *
+    from {{ ref('int_finance_contracts') }}
 ),
 
 distinct_contracts as ( -- all types of contracts
     select distinct contract_aggregation
-    from base_contracts
+    from int_finance_contracts
 ),
 
 all_dates_currency_contracts as ( -- main table with all months, contracts and currencies
@@ -56,12 +47,12 @@ base_invoices_currency as ( -- Invoice currency amount
     select
         date_trunc(month, i.paid_at) as paid_date,
         i.currency as currency,
-        coalesce(bc.contract_aggregation, 'others') as contract_aggregation,
+        coalesce(fc.contract_aggregation, 'others') as contract_aggregation,
         round(sum(i.amount), 1) as sum_amount_,
         round(sum(i.amount_usd), 1) as sum_amount_usd_
     from base_invoices as i
-        left join base_contracts as bc
-            on i.contract_id = bc.contract_id
+        left join int_finance_contracts as fc
+            on i.contract_id = fc.contract_id
     where
         i.is_paid
         and i.is_parent_invoice = false
@@ -73,13 +64,13 @@ base_invoices_payment_currency as ( -- Invoice payment currency amount
     select
         date_trunc(month, i.paid_at) as paid_date,
         i.payment_currency as currency,
-        coalesce(bc.contract_aggregation, 'others') as contract_aggregation,
+        coalesce(fc.contract_aggregation, 'others') as contract_aggregation,
         round(sum(i.payment_amount), 1) as sum_of_payment_amount_,
         round(sum(i.payment_amount_usd), 1) as sum_of_payment_amount_usd_
 
     from base_invoices as i
-        left join base_contracts as bc
-            on i.contract_id = bc.contract_id
+        left join int_finance_contracts as fc
+            on i.contract_id = fc.contract_id
     where
         i.is_paid
         and i.is_parent_invoice = false

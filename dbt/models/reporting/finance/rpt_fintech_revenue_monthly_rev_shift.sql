@@ -42,19 +42,14 @@ child_invoices as (
         coalesce(fi.currency != projected_payment_currency, false) as is_projected_fx_inv,
         iff(is_projected_fx_inv, fi.amount_usd * 0.0275, 0) as projected_fx_payin_spread_usd,
 
-        case
-            when dc.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when dc.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
-            when dc.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
-            else 'others'
-        end as contract_aggregation,
+        dc.contract_aggregation,
         case
             when date_trunc(month, fi.paid_at) = date_trunc(month, dim_organization.first_payment_date) then 'new_business'
             when date_trunc(month, fi.paid_at) = dateadd(month, 1, date_trunc(month, dim_organization.last_saas_revenue_date)) and dim_organization.is_churn = true then 'churn' /* we can analyse this only after 2 months */
             else 'existing_business'
         end as organization_revenue_type
     from int_child_invoices as fi
-        left join {{ ref('dim_contracts') }} as dc
+        left join {{ ref('int_finance_contracts') }} as dc
             on fi.contract_id = dc.contract_id
         left join {{ ref('dim_organization') }} as dim_organization
             on fi.organization_id = dim_organization.organization_id

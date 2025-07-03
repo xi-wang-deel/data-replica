@@ -35,6 +35,11 @@ revenues_base as (
     from {{ ref('fact_revenues_base') }}
 ),
 
+int_finance_contracts as (
+    select *
+    from {{ ref('int_finance_contracts') }}
+),
+
 payment_statements as ( /* select only paid parent invoices. This will be inner joined in the final CTE to keep only child invoices with paid parents */
     select invoice_id
     from {{ ref('int_payment_statements') }}
@@ -75,38 +80,6 @@ most_recent_service_reports as ( /* select the most recent service report period
         invoice_id
     from {{ ref('stg_deel_public__service_reports') }}
     qualify row_number() over (partition by invoice_id order by period_id desc) = 1
-),
-
-int_contracts as ( /* union deleted contracts to capture contract_type*/
-    select
-        contract_id,
-        contract_type
-    from {{ ref('int_contracts') }}
-
-    union all
-
-    select
-        contract_id,
-        contract_type
-    from {{ ref('stg_deel_public__deleted_contracts') }}
-),
-
-base_contracts as ( /* product per contract */
-    select
-        ic.contract_id,
-        case
-            when ic.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when ic.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
-            when ic.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
-            else 'others'
-        end as contract_aggregation, /* definition from revenue dashboard */
-        contract_aggregation = 'ic' as is_contract_ic,
-        ec.eor_type,
-        ec.exclusivity_end as eor_contracts_exclusivity_end
-    from int_contracts as ic
-        left join {{ ref('int_eor_contracts') }} as ec
-            on ic.contract_id = ec.contract_id
-    group by all
 ),
 
 fact_invoice_line_item as (/* child invoice line item amount explanation */
@@ -257,7 +230,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         ihr.type,
         ihr.total,
         ihr.total_usd,
-        bc.contract_aggregation,
+        fc.contract_aggregation,
         ihr.deposit_id is not null as is_hr_deposit,
         coalesce(
             ihr.type in (
@@ -293,7 +266,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             as is_employee_funding,
         ihr.type in ('mobility_document_management') as is_mobility_document_management,
         case
-            when bc.is_contract_ic then false
+            when fc.is_contract_ic then false
             when ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type in ('g2n_net_pay') and is_hr_deposit = false then true
             when ihr.type in ('work') then true
             else false
@@ -304,7 +277,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             when ihr.type = 'pension' and ihr.description = 'Pension contribution' then true
         end as is_hr_employer_cost_pension,
         case
-            when bc.is_contract_ic then false /*if contractor, amount will to go contractor balance*/
+            when fc.is_contract_ic then false /*if contractor, amount will to go contractor balance*/
             when ihr.type in ('employer_cost', 'signing_bonus_employer_cost') then true /*the code should consider it as an employer cost, no matter the ihr.status*/
             when ihr.status = 'not_payable' then false
             when ihr.type in ('pension') then true
@@ -334,7 +307,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
                 then true
             else false
         end as is_mobility, /*these are hourly report items that are already in the revenue model*/
-        coalesce(bc.is_contract_ic and ci.type = 'PAYMENT', false) as is_ic_payment_to_balance,
+        coalesce(fc.is_contract_ic and ci.type = 'PAYMENT', false) as is_ic_payment_to_balance,
         coalesce(ihr.type in ('gp_deel_liability'), false) as is_gp_liability,
 
         coalesce(ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type = 'severance' and is_hr_deposit = false, false) as is_eor_severance,
@@ -357,8 +330,8 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         ), false) as is_eor_health_allowance
 
     from int_hourly_report as ihr
-        left join base_contracts as bc
-            on ihr.contract_id = bc.contract_id
+        left join int_finance_contracts as fc
+            on ihr.contract_id = fc.contract_id
         left join int_child_invoices as ci
             on ihr.invoice_id = ci.invoice_id
 ),
@@ -592,15 +565,15 @@ child_invoices as ( /* select child invoices */
         iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT', 'PREPAID_BILLING'), i.amount_usd, 0) as prepaid_funding_amount_usd,
 
         /*contracts*/
-        bc.contract_aggregation,
-        bc.eor_contracts_exclusivity_end,
+        fc.contract_aggregation,
+        fc.eor_contracts_exclusivity_end,
 
         /*calculated fields: booelans*/
         i.contract_id = -217 as is_outstanding_balance,
         i.contract_id = -251 as is_prepaid_funding_statement,
         sd.invoice_id is not null as is_shield_invoice,
         coalesce(cb.transaction_id is not null, false) as is_contractor_balances_invoice,
-        coalesce(bc.eor_type = 'partner', false) as is_eor_contract_partner,
+        coalesce(fc.eor_type = 'partner', false) as is_eor_contract_partner,
         i.status = 'refunded'
         and (
             (i.contract_id < 0 and i.contract_id != -229) /*usually negative contracts are for revenue, the -229 is an exception*/
@@ -679,8 +652,8 @@ child_invoices as ( /* select child invoices */
 
         /* eor_exclusivity_fee is when deel will not charge the eor management fee from the client, so it won't be in the revenue tables.
         but the management fee will be in the hourly report */
-        case when i.issued_at <= bc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_lc, 0) else 0 end as eor_exclusivity_fee_lc,
-        case when i.issued_at <= bc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_usd, 0) else 0 end
+        case when i.issued_at <= fc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_lc, 0) else 0 end as eor_exclusivity_fee_lc,
+        case when i.issued_at <= fc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_usd, 0) else 0 end
             as eor_exclusivity_fee_usd,
 
         case /* if it's a shield without parent_invoice_id, deposit amount is the sum of deposit and refund */
@@ -696,13 +669,13 @@ child_invoices as ( /* select child invoices */
             else coalesce(h.deposit_usd, 0)
         end as deposit_usd,
         case
-            when bc.is_contract_ic = false then 0
+            when fc.is_contract_ic = false then 0
             when cb.amount_local_currency is not null then cb.amount_local_currency /* Amount from the contractor balances transaction. This amount in payments.transactio should match with the amount from the invoice */
             when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount /* if old shield and not shield_deposit, the full invoice amount is the amount to contractor balances */
             else sd.total_shield_service_lc
         end as to_contractor_balance_lc,
         case
-            when bc.is_contract_ic = false then 0
+            when fc.is_contract_ic = false then 0
             when cb.amount_usd is not null then cb.amount_usd
             when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount_usd
             else sd.total_shield_service_usd
@@ -757,8 +730,8 @@ child_invoices as ( /* select child invoices */
                 and sd.invoice_id is not null /* only necessary for deposit amount */
                 and i.type not in ('EOR_DEPOSIT')
                 and cb.transaction_id is null
-        left join base_contracts as bc
-            on i.contract_id = bc.contract_id
+        left join int_finance_contracts as fc
+            on i.contract_id = fc.contract_id
         left join fact_invoice_line_item as li
             on i.invoice_id = li.invoice_id
         left join service_reports as sr

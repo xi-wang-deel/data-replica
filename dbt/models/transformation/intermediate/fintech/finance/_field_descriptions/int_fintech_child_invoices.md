@@ -164,10 +164,6 @@ Booelan, true if abs(amount_diff) < 1
 Booelan, true if abs(amount_diff_usd) < 1
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__contract_aggregation %}
-EOR, GP or IC. Logic copied from revenue looker dashboard
-{% enddocs %}
-
 {% docs int_fintech_child_invoices__is_contractor_balances_invoice %}
 Boolean, true if invoice is from contract_aggregation = 'ic' and invoice is in fact_transaction
 {% enddocs %}

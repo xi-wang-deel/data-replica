@@ -42,12 +42,7 @@ base_child_invoices as (-- all child invoices with contract aggregation
         round(ci.payment_amount_usd, 2) as payment_amount_usd,
         ci.status,
         ci.currency != ci.payment_currency as is_fx_invoices,
-        case
-            when dc.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when dc.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
-            when dc.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
-            else 'others'
-        end as contract_aggregation, --definition from revenue dashboard
+        fc.contract_aggregation,
 
         -- calculate the fx % per product
         round(
@@ -61,8 +56,8 @@ base_child_invoices as (-- all child invoices with contract aggregation
         round(sum(round(ci.payment_amount_usd, 2)) over (partition by ci.parent_invoice_id), 2) as total_payment_amount_usd,
         round(div0(round(ci.payment_amount_usd, 2), total_payment_amount_usd), 2) as p_child_amount
     from child_and_credit_notes_invoices as ci
-        left join {{ ref('dim_contracts') }} as dc
-            on ci.contract_id = dc.contract_id
+        left join {{ ref('int_finance_contracts') }} as fc
+            on ci.contract_id = fc.contract_id
     where
         ci.is_parent_invoice = false
         and ci.payment_amount != 0
