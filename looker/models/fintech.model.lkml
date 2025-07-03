@@ -561,6 +561,13 @@ explore: template_mappings {
     relationship: many_to_one
     sql_on: ${template_mappings.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
+  join: dim_team {
+    view_label: "Template Mapping Team"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${template_mappings.organization_id} = ${dim_team.organization_id} ;;
+  }
 }
 
 explore: fact_expense_cards_transactions {
