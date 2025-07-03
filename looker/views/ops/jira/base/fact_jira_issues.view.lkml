@@ -1105,6 +1105,17 @@ view: fact_jira_issues {
 
   }
 
+  dimension: customfield_10407_reason_of_escalation {
+    label: "Reason of Escacalation"
+    type: string
+    sql: ${TABLE}.customfield_10407_reason_of_escalation ;;
+    description: "OSHD Project: Reason for Offboarding
+    label: Reason for Offboarding -
+    Source: JIRA  -customfield_17407 -
+    Business Owner: rafaela.tord@deel.com."
+
+  }
+
   dimension: customfield_17407_reason_for_offboarding {
     label: "Reason For Offboarding"
     type: string
@@ -6871,6 +6882,17 @@ dimension_group: sla_starting_timer{
                   label: Stakeholder Team
                   Source: JIRA  -customfield_14114-
                   Business Owner: Penko Atanaschev."
+  }
+
+  dimension: customfield_10734_department_dtsd {
+    type: string
+    label: "Data Department"
+    group_label: "Data Team"
+    sql: ${TABLE}.customfield_10734_department_dtsd ;;
+    description: "Service Desk: Data & Analytics  -
+                    label: Data Department
+                    Source: JIRA  -customfield_10734-
+                    Business Owner: Penko Atanaschev."
   }
 
   dimension: data_action_taken {
