@@ -47,6 +47,7 @@ ms_task as (
         pc.cycle_start_date,
         pc.cycle_end_date,
         pc.last_payroll_submitted_at,
+        pc.expected_payroll_submission_date,
         case
             when pt.task_name = 'Generate Deel G2N' then '1. Generate Deel G2N'
             when pt.task_name = 'Upload payslips' then '2. Upload payslips'
@@ -93,6 +94,7 @@ events_format as (
         mt.cycle_start_date,
         mt.cycle_end_date,
         mt.last_payroll_submitted_at,
+        mt.expected_payroll_submission_date,
         '0. Download Client Report' as task_name_ed,
         null as task_template_id,
         mt.payroll_current_version,
@@ -139,30 +141,44 @@ gp_final as (
                 datediff(hour, previous_completed_task_at, task_completed_at)
         end as time_to_complete_hours,
         case
-            when task_name_ed = '0. Download Client Report' then
-                (
-                datediff(minute, last_payroll_submitted_at, task_completed_at) / 60.0
-                - 2 * floor(datediff(day, last_payroll_submitted_at, task_completed_at) / 7) * 24
-                - case when date_part('dow', task_completed_at) = 0 and date_part('dow', last_payroll_submitted_at) != 0 then 24 else 0 end
-                + case when date_part('dow', last_payroll_submitted_at) = 6 and date_part('dow', task_completed_at) != 6 then 24 else 0 end
-                )
+            when task_name_ed = '0. Download Client Report'
+                then
+                    (
+                        datediff(minute, last_payroll_submitted_at, task_completed_at) / 60.0
+                        - 2 * floor(datediff(day, last_payroll_submitted_at, task_completed_at) / 7) * 24
+                        - case when date_part('dow', task_completed_at) = 0 and date_part('dow', last_payroll_submitted_at) != 0 then 24 else 0 end
+                        + case when date_part('dow', last_payroll_submitted_at) = 6 and date_part('dow', task_completed_at) != 6 then 24 else 0 end
+                    )
 
-            when task_name_ed = '1. Generate Deel G2N' then
-                (
-                datediff(minute, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 60.0
-                - 2 * floor(datediff(day, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 7) * 24
-                - case when date_part('dow', task_completed_at) = 0 and date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) != 0 then 24 else 0 end
-                + case when date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) = 6 and date_part('dow', task_completed_at) != 6 then 24 else 0 end
-                )
+            when task_name_ed = '1. Generate Deel G2N'
+                then
+                    (
+                        datediff(minute, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 60.0
+                        - 2 * floor(datediff(day, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 7) * 24
+                        - case
+                            when
+                                date_part('dow', task_completed_at) = 0
+                                and date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) != 0
+                                then 24
+                            else 0
+                        end
+                        + case
+                            when
+                                date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) = 6
+                                and date_part('dow', task_completed_at) != 6
+                                then 24
+                            else 0
+                        end
+                    )
 
             else
                 (
-                datediff(minute, previous_completed_task_at, task_completed_at) / 60.0
-                - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7) * 24
-                - case when date_part('dow', task_completed_at) = 0 and date_part('dow', previous_completed_task_at) != 0 then 24 else 0 end
-                + case when date_part('dow', previous_completed_task_at) = 6 and date_part('dow', task_completed_at) != 6 then 24 else 0 end
+                    datediff(minute, previous_completed_task_at, task_completed_at) / 60.0
+                    - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7) * 24
+                    - case when date_part('dow', task_completed_at) = 0 and date_part('dow', previous_completed_task_at) != 0 then 24 else 0 end
+                    + case when date_part('dow', previous_completed_task_at) = 6 and date_part('dow', task_completed_at) != 6 then 24 else 0 end
                 )
-            end as time_to_complete_weekday_hours,
+        end as time_to_complete_weekday_hours,
         case
             when task_name_ed = '0. Download Client Report' then datediff(day, last_payroll_submitted_at, task_completed_at)
             when
@@ -172,28 +188,42 @@ gp_final as (
                 datediff(day, previous_completed_task_at, task_completed_at)
         end as time_to_complete_days,
         case
-            when task_name_ed = '0. Download Client Report' then
-                (
-                datediff(minute, last_payroll_submitted_at, task_completed_at) / 1440.0
-                - 2 * floor(datediff(day, last_payroll_submitted_at, task_completed_at) / 7)
-                - case when date_part('dow', task_completed_at) = 0 and date_part('dow', last_payroll_submitted_at) != 0 then 1 else 0 end
-                + case when date_part('dow', last_payroll_submitted_at) = 6 and date_part('dow', task_completed_at) != 6 then 1 else 0 end
-                )
-            
-            when task_name_ed = '1. Generate Deel G2N' then
-                (
-                datediff(minute, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 1440.0
-                - 2 * floor(datediff(day, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 7)
-                - case when date_part('dow', task_completed_at) = 0 and date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) != 0 then 1 else 0 end
-                + case when date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) = 6 and date_part('dow', task_completed_at) != 6 then 1 else 0 end
-                )
+            when task_name_ed = '0. Download Client Report'
+                then
+                    (
+                        datediff(minute, last_payroll_submitted_at, task_completed_at) / 1440.0
+                        - 2 * floor(datediff(day, last_payroll_submitted_at, task_completed_at) / 7)
+                        - case when date_part('dow', task_completed_at) = 0 and date_part('dow', last_payroll_submitted_at) != 0 then 1 else 0 end
+                        + case when date_part('dow', last_payroll_submitted_at) = 6 and date_part('dow', task_completed_at) != 6 then 1 else 0 end
+                    )
+
+            when task_name_ed = '1. Generate Deel G2N'
+                then
+                    (
+                        datediff(minute, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 1440.0
+                        - 2 * floor(datediff(day, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 7)
+                        - case
+                            when
+                                date_part('dow', task_completed_at) = 0
+                                and date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) != 0
+                                then 1
+                            else 0
+                        end
+                        + case
+                            when
+                                date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) = 6
+                                and date_part('dow', task_completed_at) != 6
+                                then 1
+                            else 0
+                        end
+                    )
 
             else
                 (
-                datediff(minute, previous_completed_task_at, task_completed_at) / 1440.0
-                - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7)
-                - case when date_part('dow', task_completed_at) = 0 and date_part('dow', previous_completed_task_at) != 0 then 1 else 0 end
-                + case when date_part('dow', previous_completed_task_at) = 6 and date_part('dow', task_completed_at) != 6 then 1 else 0 end
+                    datediff(minute, previous_completed_task_at, task_completed_at) / 1440.0
+                    - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7)
+                    - case when date_part('dow', task_completed_at) = 0 and date_part('dow', previous_completed_task_at) != 0 then 1 else 0 end
+                    + case when date_part('dow', previous_completed_task_at) = 6 and date_part('dow', task_completed_at) != 6 then 1 else 0 end
                 )
         end as time_to_complete_weekdays
     from prev_task
@@ -217,6 +247,7 @@ eor_ms_task as (
         pc.cycle_start_date,
         pc.cycle_end_date,
         pc.last_payroll_submitted_at,
+        pc.expected_payroll_submission_date,
         case
             when pt.task_name = 'Payroll Report' then '0. Payroll Report'
             when pt.task_name = 'Generate Deel G2N' then '1. Generate Deel G2N'
@@ -268,36 +299,98 @@ eor_final as (
     select
         *,
         {{ dbt_utils.generate_surrogate_key(['payroll_event_id','task_template_id']) }} as unique_key,
-        datediff(hour, previous_completed_task_at, task_completed_at)
-            as time_to_complete_hours,
-        (
-        datediff(minute, previous_completed_task_at, task_completed_at) / 60.0
-        - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7) * 24
-        - case
-            when date_part('dow', task_completed_at) = 0 and date_part('dow', previous_completed_task_at) != 0 then 24
-            else 0
-        end
-        + case
-            when date_part('dow', previous_completed_task_at) = 6 and date_part('dow', task_completed_at) != 6 then 24
-            else 0
-        end
-        ) as time_to_complete_weekday_hours,
-        datediff(day, previous_completed_task_at, task_completed_at)
-            as time_to_complete_days,
-        (
-            datediff(minute, previous_completed_task_at, task_completed_at) / 1440.0
-            - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7)
-            - case
-                when date_part('dow', task_completed_at) = 0 and date_part('dow', previous_completed_task_at) != 0 then 1
-                else 0
-            end
-            + case
-                when date_part('dow', previous_completed_task_at) = 6 and date_part('dow', task_completed_at) != 6 then 1
-                else 0
-            end
-        ) as time_to_complete_weekdays
+
+        -- Raw time to complete (in hours)
+        case
+            when task_name_ed = '0. Payroll Report'
+                then datediff(hour, expected_payroll_submission_date, task_completed_at)
+            else datediff(hour, previous_completed_task_at, task_completed_at)
+        end as time_to_complete_hours,
+
+        -- Weekday-adjusted time to complete (in hours)
+        case
+            when task_name_ed = '0. Payroll Report'
+                then (
+                    datediff(minute, expected_payroll_submission_date, task_completed_at) / 60.0
+                    - 2 * floor(datediff(day, expected_payroll_submission_date, task_completed_at) / 7) * 24
+                    - case
+                        when
+                            date_part('dow', task_completed_at) = 0
+                            and date_part('dow', expected_payroll_submission_date) != 0 then 24
+                        else 0
+                    end
+                    + case
+                        when
+                            date_part('dow', expected_payroll_submission_date) = 6
+                            and date_part('dow', task_completed_at) != 6 then 24
+                        else 0
+                    end
+                )
+            else (
+                datediff(minute, previous_completed_task_at, task_completed_at) / 60.0
+                - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7) * 24
+                - case
+                    when
+                        date_part('dow', task_completed_at) = 0
+                        and date_part('dow', previous_completed_task_at) != 0 then 24
+                    else 0
+                end
+                + case
+                    when
+                        date_part('dow', previous_completed_task_at) = 6
+                        and date_part('dow', task_completed_at) != 6 then 24
+                    else 0
+                end
+            )
+        end as time_to_complete_weekday_hours,
+
+        -- Raw time to complete (in days)
+        case
+            when task_name_ed = '0. Payroll Report'
+                then datediff(day, expected_payroll_submission_date, task_completed_at)
+            else datediff(day, previous_completed_task_at, task_completed_at)
+        end as time_to_complete_days,
+
+        -- Weekday-adjusted time to complete (in days)
+        case
+            when task_name_ed = '0. Payroll Report'
+                then (
+                    datediff(minute, expected_payroll_submission_date, task_completed_at) / 1440.0
+                    - 2 * floor(datediff(day, expected_payroll_submission_date, task_completed_at) / 7)
+                    - case
+                        when
+                            date_part('dow', task_completed_at) = 0
+                            and date_part('dow', expected_payroll_submission_date) != 0 then 1
+                        else 0
+                    end
+                    + case
+                        when
+                            date_part('dow', expected_payroll_submission_date) = 6
+                            and date_part('dow', task_completed_at) != 6 then 1
+                        else 0
+                    end
+                )
+            else (
+                datediff(minute, previous_completed_task_at, task_completed_at) / 1440.0
+                - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7)
+                - case
+                    when
+                        date_part('dow', task_completed_at) = 0
+                        and date_part('dow', previous_completed_task_at) != 0 then 1
+                    else 0
+                end
+                + case
+                    when
+                        date_part('dow', previous_completed_task_at) = 6
+                        and date_part('dow', task_completed_at) != 6 then 1
+                    else 0
+                end
+            )
+        end as time_to_complete_weekdays
+
     from eor_prev_task
-    where task_name_ed != '0. Payroll Report'
+    where 1 = 1
+    -- and task_name_ed != '0. Payroll Report'
     order by payroll_event_id asc, task_name_ed asc
 ),
 
