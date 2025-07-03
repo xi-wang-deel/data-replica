@@ -57,6 +57,10 @@ models:
         description: |
           {{ doc('dim_deelers_categorization__department') }}
 
+      - name: ops_department
+        description: |
+          {{ doc('fact_workers_monthly_activity__ops_department') }}
+
       - name: team_name
         description: |
           {{ doc('dim_deelers_categorization__team_name') }}

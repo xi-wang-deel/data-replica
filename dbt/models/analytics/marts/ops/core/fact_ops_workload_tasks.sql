@@ -32,6 +32,7 @@ final as (
         assignee_email,
         processing_time_sla_name,
         resolution_time_sla_name,
+        tool_status,
 
         -- Numerics
         time_to_complete_calendar_seconds,

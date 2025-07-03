@@ -33,6 +33,16 @@ with final as (
         department_tier_5,
         department_tier_6,
         department_route,
+        case
+            when department_top_level != 'COGS' then null -- ops department only relevant for COGS
+            when department_tier_3 = 'FinTech Operations'
+                then coalesce(nullif(department_tier_4, ''), 'FinTech Other')
+            when department_tier_2 in ('Customer Operations', 'Operations')
+                then nullif(department_tier_3, '')
+            when department_tier_2 in ('Safeguard Global', 'Safeguard Pay')
+                then 'Payroll Operations'
+            else nullif(department_tier_2, '')
+        end as ops_department, -- replicated logic from fact_workers_daily_activity, we should move this upstream if possible
         team_name,
         manager_preferred_name,
         manager_work_email,
