@@ -1,3 +1,5 @@
+-- stg_test_profiles.sql
+
 {{ config(
     materialized = 'table',
     schema = 'core',
@@ -20,8 +22,8 @@ with cte_profile as (
 select distinct
     a.id::number as test_profile_id,
     'Test profile provided by QA'::varchar(33) as source,
-    a._fivetran_synced as updated_at
-from {{ source('google_sheets', 'test_ids_on_production') }} as a
+    a.inserted_at::timestamp_tz as updated_at
+from {{ source('google_sheets_inhouse_ingestion', 'test_ids_on_production') }} as a
     left join cte_profile as b on a.id::number = b.test_profile_id
 where
     a.table_name = 'profile'

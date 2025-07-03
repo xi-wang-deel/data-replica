@@ -1,3 +1,5 @@
+-- stg_test_contracts.sql
+
 {{ config(
     materialized = 'table',
     schema = 'core',
@@ -9,10 +11,10 @@ with main as (
         gs.id as test_contract_oid,
         cn.id as test_contract_id,
         'Contract OID provided by QA' as source,
-        gs._fivetran_synced as updated_at
+        gs.inserted_at::timestamp_tz as updated_at
     from
-        {{ source('google_sheets', 'test_ids_on_production') }} gs
-        join {{ source('deel_public', 'contract') }} cn
+        {{ source('google_sheets_inhouse_ingestion', 'test_ids_on_production') }} as gs
+        inner join {{ source('deel_public', 'contract') }} as cn
             on cn.oid = test_contract_oid
     where
         gs.table_name = 'contract'
@@ -25,9 +27,9 @@ with main as (
         'Contract tied to test client profile' as source,
         c_cl._fivetran_synced as updated_at
     from
-        {{ ref('stg_test_profiles') }} pr
-        join {{ source('deel_public', 'contract') }} c_cl
-            on c_cl.client_id = pr.test_profile_id
+        {{ ref('stg_test_profiles') }} as pr
+        inner join {{ source('deel_public', 'contract') }} as c_cl
+            on pr.test_profile_id = c_cl.client_id
 
     union all
 
@@ -37,9 +39,9 @@ with main as (
         'Contracts tied to test creator profile' as source,
         c_cr._fivetran_synced as updated_at
     from
-        {{ ref('stg_test_profiles') }} pr2
-        join {{ source('deel_public', 'contract') }} c_cr
-            on c_cr.creator_id = pr2.test_profile_id
+        {{ ref('stg_test_profiles') }} as pr2
+        inner join {{ source('deel_public', 'contract') }} as c_cr
+            on pr2.test_profile_id = c_cr.creator_id
 
     union all
 
@@ -49,9 +51,9 @@ with main as (
         'Contracts tied to test contractor profile' as source,
         c_con._fivetran_synced as updated_at
     from
-        {{ ref('stg_test_profiles') }} gs
-        join {{ source('deel_public', 'contract') }} c_con
-            on c_con.contractor_id = gs.test_profile_id
+        {{ ref('stg_test_profiles') }} as gs
+        inner join {{ source('deel_public', 'contract') }} as c_con
+            on gs.test_profile_id = c_con.contractor_id
 
     union all
 
@@ -61,9 +63,9 @@ with main as (
         'Contracts tied to test teams' as source,
         c_t._fivetran_synced as updated_at
     from
-        {{ ref('stg_test_teams') }} tt
-        join {{ source('deel_public', 'contract') }} c_t
-            on c_t.team_id = tt.test_team_id
+        {{ ref('stg_test_teams') }} as tt
+        inner join {{ source('deel_public', 'contract') }} as c_t
+            on tt.test_team_id = c_t.team_id
 
     union all
 
@@ -73,9 +75,9 @@ with main as (
         'Contracts tied to test legal entity' as source,
         c_le._fivetran_synced as updated_at
     from
-        {{ ref('stg_test_legal_entities') }} le
-        join {{ source('deel_public', 'contract') }} c_le
-            on c_le.client_legal_entity_id = le.test_legal_entity_id
+        {{ ref('stg_test_legal_entities') }} as le
+        inner join {{ source('deel_public', 'contract') }} as c_le
+            on le.test_legal_entity_id = c_le.client_legal_entity_id
 )
 
 select
