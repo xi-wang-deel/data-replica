@@ -43,6 +43,7 @@ MODELS_CONFIG = {
             "num_employees_enriched_source": "employee_count_source_data_vendor__c",
             "num_employees_sources_list": "employee_count_all_data_vendors__c",
             "account_type": "Type",
+            "last_saas_revenue_date": "last_saas_revenue_date__c",
         },
     },
     "cross_sell_eligibility": {
