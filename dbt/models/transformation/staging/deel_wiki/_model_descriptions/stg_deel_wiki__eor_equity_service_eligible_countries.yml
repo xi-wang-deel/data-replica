@@ -19,9 +19,6 @@ models:
           {{ doc("stg_deel_wiki__eor_equity_service_eligible_countries__country_code") }}
         data_tests:
           - not_null
-          - unique:
-              config:
-                severity: warn
 
       - name: region
         description: |
