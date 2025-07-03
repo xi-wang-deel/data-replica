@@ -28,7 +28,7 @@ credit_score as (
         insurance_amount,
         created_at,
         updated_at
-    from {{ ref('stg_deel_public__legal_entity_credit_scores') }}
+    from {{ ref('stg_deel_credit_control__entity_credit_profiles') }}
 ),
 
 first_eor_msa_signatures as (

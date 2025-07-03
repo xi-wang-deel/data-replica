@@ -5,7 +5,8 @@
     materialized = 'view',
     schema = 'deel_public',
     unique_key = 'legal_entity_score_id',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = False
   )
 }}
 

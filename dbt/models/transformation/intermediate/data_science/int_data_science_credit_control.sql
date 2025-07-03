@@ -185,7 +185,7 @@ creditsafe_details as (
         cs.credit_limit / fx.fx_rate as credit_limit_usd,
         cs.insurance_buyer_id is not null as has_insurance,
         cs.insurance_amount as insurance_amount_lc
-    from {{ ref('stg_deel_public__legal_entity_credit_scores') }} as cs
+    from {{ ref('stg_deel_credit_control__entity_credit_profiles') }} as cs
         left join current_exchange_rate as fx
             on
                 iff((cs.credit_limit >= 0 or cs.insurance_amount >= 0) and cs.credit_limit_currency is null, 'USD', cs.credit_limit_currency)

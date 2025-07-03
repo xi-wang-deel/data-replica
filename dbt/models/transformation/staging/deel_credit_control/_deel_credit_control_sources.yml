@@ -14,3 +14,4 @@ sources:
       - name: credit_control_organization_notes
       - name: payout_package_whitelist_records
       - name: workbench_processes
+      - name: entity_credit_profiles

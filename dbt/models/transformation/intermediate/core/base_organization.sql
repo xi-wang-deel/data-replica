@@ -548,12 +548,10 @@ credit_contol_tags as (
 
 credit_scores as ( --cte to check when the org got first credit score from third parties
     select
-        le.organization_id,
-        min(credit_scores.created_at) as first_credit_score_created_at
-    from {{ ref('stg_deel_public__legal_entity_credit_scores') }} as credit_scores
-        left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on credit_scores.legal_entity_id = le.legal_entity_id
-    where le.organization_id is not null
+        organization_id,
+        min(created_at) as first_credit_score_created_at
+    from {{ ref('stg_deel_credit_control__entity_credit_profiles') }} as credit_scores
+    where organization_id is not null
     group by all
 ),
 
