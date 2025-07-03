@@ -5,7 +5,7 @@
     materialized = 'incremental',
     schema = 'fintech',
     unique_key = 'contractor_balances_daily_id',
-    incremental_strategy = 'merge',
+    incremental_strategy = 'delete+insert',
     on_schema_change = 'sync_all_columns',
     transient = false,
     tags = ['hourly', 'weekly_full_refresh']
