@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: rpt_fintech_contract_balances_lc_advance
+    config:
+      group: finance
+    description: |
+      This reporting model provides the balances of contractor transactions in local currency for advances.
+      It includes details on whether the transaction is a single advance and the logic for advance in/out pairs.
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("int_contractor_balances_cumulative__transaction_id") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("int_contractor_balances_cumulative__transaction_type") }}
+
+      - name: transaction_subtype
+        description: |
+          {{ doc("int_contractor_balances__transaction_subtype") }}                            
+
+      - name: transaction_currency
+        description: |
+          {{ doc("int_contractor_balances_cumulative__transaction_currency") }}
+
+      - name: amount_local_currency
+        description: |
+          {{ doc("int_contractor_balances_cumulative__amount_local_currency") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_contractor_balances_cumulative__amount_usd") }}
+
+      - name: is_single_advance
+        description: |
+          Indicates if the transaction is a single advance.
+
+      - name: lc_pair_advance_in
+        description: |
+          Logic for handling local currency paired advance in transactions.
+
+      - name: lc_pair_advance_out
+        description: |
+          Logic for handling local currency paired advance out transactions.
+
