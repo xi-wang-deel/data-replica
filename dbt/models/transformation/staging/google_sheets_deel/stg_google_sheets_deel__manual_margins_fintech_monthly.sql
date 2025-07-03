@@ -28,7 +28,7 @@ with final as (
         inserted_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
     from {{ source('google_sheets_inhouse_ingestion', 'manual_margins_fintech_monthly') }}
-    where is_updated = false
+    where nullif(is_updated, '')::boolean = false
 )
 
 select *
