@@ -32,12 +32,6 @@ admin_salesforce_accounts as (
     select * from {{ ref('stg_deel_public__salesforce_accounts') }}
 ),
 
-
-
-salesforce_accounts as (
-    select * from {{ ref('stg_salesforce_deel__accounts') }}
-),
-
 account_users as (
     select * from {{ ref('int_account_users') }}
 ),
@@ -51,13 +45,10 @@ countries as (
 ),
 
 zoominfo_contacts_accounts as (
-    select
-        zc.*,
-        sa.account_id
+    select *
     from
-        zoominfo_contacts as zc
-        inner join salesforce_accounts as sa
-            on zc.zoominfo_company_id = sa.zoominfo_id
+        zoominfo_contacts
+    qualify 1 = row_number() over (partition by zoominfo_email order by zoominfo_latest_exported_at desc)
 ),
 
 revenue as (
@@ -175,7 +166,6 @@ final as (
         left join zoominfo_contacts_accounts as zc
             on
                 au.account_user_email = zc.zoominfo_email
-                and au.account_id = zc.account_id
         left join cognism_contacts as cc
             on
                 coalesce(au.lead_id, au.contact_id) = cc.salesforce_prospect_id
