@@ -9,7 +9,6 @@
     )
 }}
 
-
 with final as (
     select
         parent_department,
@@ -20,8 +19,8 @@ with final as (
         dept_head,
         finance_department_mapping
 
-
     from {{ source('google_sheets_inhouse_ingestion','department_lookup') }}
+    where department is not null
 )
 
 select * from final
