@@ -20,6 +20,7 @@ load_netsuite_fx_reevaluation as (
     select *
     from {{ ref('int_netsuite_fx_reevaluation') }}
     where account_number in ('132001', '132000')
+        and reversal_date is null
 ),
 
 netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */

@@ -10,7 +10,7 @@
     tags = ['daily'],
     full_refresh = false,
     on_schema_change = 'sync_all_columns',
-    post_hook = ['delete from {{this}} where saved_at < dateadd(month, -4, current_date)']
+    post_hook = ['delete from {{this}} where saved_at < dateadd(month, -6, current_date)']
   )
 }}
 

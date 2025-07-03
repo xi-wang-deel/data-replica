@@ -21,6 +21,7 @@ load_netsuite_fx_reevaluation as (
 
     from {{ ref('int_netsuite_fx_reevaluation') }}
     where account_number in ('132001', '132000')
+        and reversal_date is null
 ),
 
 netsuite_by_invoice as ( /* ns group by invoice_id */
