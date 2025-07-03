@@ -24,6 +24,7 @@ with cleaned as (
 ),
 
 final as (
+
     select
         -- IDs
         id as booking_id,
@@ -66,7 +67,8 @@ final as (
         duration,
 
         -- Booleans
-        try_cast(absenthost as boolean) as is_host_absent,
+        absenthost::boolean as is_host_absent,
+        parsed_attendees[0]:absent::boolean as is_attendee_absent,
 
         -- Timestamps
         to_timestamp_tz(createdat) as created_at,
@@ -89,3 +91,4 @@ final as (
 
 select *
 from final
+

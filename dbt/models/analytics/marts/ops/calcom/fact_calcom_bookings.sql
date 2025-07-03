@@ -18,6 +18,7 @@ final as (
         -- IDs
         b.booking_id,
         b.booking_uid,
+
         b.event_id,
         b.calcom_user_id,
         b.zendesk_ticket_id,
@@ -26,6 +27,15 @@ final as (
         b.title,
         b.additional_notes,
         b.status,
+        b.detailed_status,
+        b.cancellation_reason,
+        b.cancellation_category,
+        b.cancelled_by_email,
+        b.cancelled_by_role,
+        b.rescheduled_by_email,
+        b.rescheduled_by_role,
+        b.reschedule_reason,
+        b.rescheduled_from_u_id,
         b.booking_host_email,
         b.booking_team_name,
         b.location,
@@ -33,6 +43,8 @@ final as (
         b.salesforce_opportunity_id,
         b.problem_statement,
         b.expected_outcome,
+        b.meeting_day_type,
+        b.booking_lead_time_category,
         {{ dbt_utils.generate_surrogate_key(['b.requestor_email_address']) }} as requestor_email_id,
         b.attendees_email_list,
         b.attendees_name_list,
@@ -43,10 +55,30 @@ final as (
 
         -- Numerics
         b.duration_in_seconds,
+        b.booking_lead_time_days,
+        b.booking_lead_time_minutes,
+        b.meeting_hour,
+        b.meeting_day_of_week,
 
         -- Booleans
+        b.is_host_absent,
+        b.is_attendee_absent,
+        b.is_cancelled,
+        b.is_rescheduled_booking,
+        b.is_rescheduled,
+        b.is_cancelled_by_host,
+        b.is_cancelled_by_guest,
+        b.is_rescheduled_by_host,
+        b.is_rescheduled_by_guest,
+        b.has_zendesk_ticket,
+        b.has_salesforce_opportunity,
+        b.has_cancellation_reason,
+        b.is_same_day_booking,
+        b.is_weekend_meeting,
 
         -- Dates
+        b.booking_date,
+        b.meeting_date,
 
         -- Timestamps
         b.created_at,

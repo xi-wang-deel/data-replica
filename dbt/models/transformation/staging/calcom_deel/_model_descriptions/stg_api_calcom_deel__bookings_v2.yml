@@ -109,6 +109,10 @@ models:
         description: |
           {{ doc("stg_api_calcom_deel__bookings_v2__is_host_absent") }}
 
+      - name: is_attendee_absent
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__is_attendee_absent") }}
+
       - name: created_at
         description: |
           {{ doc("stg_api_calcom_deel__bookings_v2__created_at") }}

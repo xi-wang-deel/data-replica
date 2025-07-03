@@ -16,7 +16,7 @@ models:
     columns:
       - name: booking_id
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__booking_id") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__booking_id") }}
         data_tests:
           - not_null
           - unique
@@ -27,11 +27,11 @@ models:
 
       - name: event_type_id
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__event_id") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__event_id") }}
 
-      - name: user_id
+      - name: calcom_user_id
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__user_id") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__calcom_user_id") }}
 
       - name: zendesk_ticket_id
         description: |
@@ -39,39 +39,75 @@ models:
 
       - name: title
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__title") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__title") }}
 
       - name: additional_notes
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__additional_notes") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__additional_notes") }}
 
       - name: status
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__status") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__status") }}
+
+      - name: detailed_status
+        description: |
+          {{ doc("int_calcom_bookings__detailed_status") }}
+
+      - name: cancellation_reason
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__cancellation_reason") }}
+
+      - name: cancellation_category
+        description: |
+          {{ doc("int_calcom_bookings__cancellation_category") }}
+
+      - name: cancelled_by_email
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__cancelled_by_email") }}
+
+      - name: cancelled_by_role
+        description: |
+          {{ doc("int_calcom_bookings__cancelled_by_role") }}
+
+      - name: rescheduled_by_email
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__rescheduled_by_email") }}
+
+      - name: rescheduled_by_role
+        description: |
+          {{ doc("int_calcom_bookings__rescheduled_by_role") }}
+
+      - name: reschedule_reason
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__reschedule_reason") }}
+
+      - name: rescheduled_from_u_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__rescheduled_from_booking_id") }}
 
       - name: booking_host_email
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__booking_host_email") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__booking_host_email") }}
 
       - name: booking_host_name
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__booking_host_name") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__booking_host_name") }}
 
       - name: booking_team_name
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__booking_team_name") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__booking_team_name") }}
 
       - name: location
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__location") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__location") }}
 
       - name: location_details
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__location_details") }} 
+          {{ doc("stg_api_calcom_deel__bookings_v2__location_details") }} 
 
       - name: salesforce_opportunity_id
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__salesforce_opportunity_id") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__salesforce_opportunity_id") }}
 
       - name: problem_statement
         description: |
@@ -80,6 +116,14 @@ models:
       - name: expected_outcome
         description: |
           {{ doc("stg_api_calcom_deel__bookings_v2__expected_outcome") }}
+
+      - name: meeting_day_type
+        description: |
+          {{ doc("int_calcom_bookings__meeting_day_type") }}
+
+      - name: booking_lead_time_category
+        description: |
+          {{ doc("int_calcom_bookings__booking_lead_time_category") }}
 
       - name: requestor_email_id
         description: |
@@ -92,18 +136,98 @@ models:
       - name: attendees_name_list
         description: |
           {{ doc("int_calcom_bookings__attendees_name_list") }}      
-          
+
       - name: duration_in_seconds
         description: |
           {{ doc("int_calcom_bookings__duration_in_seconds") }}
 
+      - name: booking_lead_time_days
+        description: |
+          {{ doc("int_calcom_bookings__booking_lead_time_days") }}
+
+      - name: booking_lead_time_minutes
+        description: |
+          {{ doc("int_calcom_bookings__booking_lead_time_minutes") }}
+
+      - name: meeting_hour
+        description: |
+          {{ doc("int_calcom_bookings__meeting_hour") }}
+
+      - name: meeting_day_of_week
+        description: |
+          {{ doc("int_calcom_bookings__meeting_day_of_week") }}
+
+      - name: is_host_absent
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__is_host_absent") }}
+
+      - name: is_attendee_absent
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__is_attendee_absent") }}
+
+      - name: is_cancelled
+        description: |
+          {{ doc("int_calcom_bookings__is_cancelled") }}
+
+      - name: is_rescheduled_booking
+        description: |
+          {{ doc("int_calcom_bookings__is_rescheduled_booking") }}
+
+      - name: is_rescheduled
+        description: |
+          {{ doc("int_calcom_bookings__is_rescheduled") }}
+
+      - name: is_cancelled_by_host
+        description: |
+          {{ doc("int_calcom_bookings__is_cancelled_by_host") }}
+
+      - name: is_cancelled_by_guest
+        description: |
+          {{ doc("int_calcom_bookings__is_cancelled_by_guest") }}
+
+      - name: is_rescheduled_by_host
+        description: |
+          {{ doc("int_calcom_bookings__is_rescheduled_by_host") }}
+
+      - name: is_rescheduled_by_guest
+        description: |
+          {{ doc("int_calcom_bookings__is_rescheduled_by_guest") }}
+
+      - name: has_zendesk_ticket
+        description: |
+          {{ doc("int_calcom_bookings__has_zendesk_ticket") }}
+
+      - name: has_salesforce_opportunity
+        description: |
+          {{ doc("int_calcom_bookings__has_salesforce_opportunity") }}
+
+      - name: has_cancellation_reason
+        description: |
+          {{ doc("int_calcom_bookings__has_cancellation_reason") }}
+
+      - name: is_same_day_booking
+        description: |
+          {{ doc("int_calcom_bookings__is_same_day_booking") }}
+
+      - name: is_weekend_meeting
+        description: |
+          {{ doc("int_calcom_bookings__is_weekend_meeting") }}
+
+      - name: booking_date
+        description: |
+          {{ doc("int_calcom_bookings__booking_date") }}
+
+      - name: meeting_date
+        description: |
+          {{ doc("int_calcom_bookings__meeting_date") }}
+
       - name: ended_at
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__ended_at") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__ended_at") }}
 
       - name: started_at
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__started_at") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__started_at") }}
 
       - name: host_department
         description: |
@@ -119,4 +243,4 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__created_at") }}
+          {{ doc("stg_api_calcom_deel__bookings_v2__created_at") }}

@@ -96,6 +96,10 @@ The duration of the booking in minutes.
 A boolean flag indicating whether the host was marked absent from the meeting.
 {% enddocs %}
 
+{% docs stg_api_calcom_deel__bookings_v2__is_attendee_absent %}
+A boolean flag indicating whether the attendee was marked absent from the meeting.
+{% enddocs %}
+
 {% docs stg_api_calcom_deel__bookings_v2__created_at %}
 The timestamp when the booking was originally submitted.
 {% enddocs %}
@@ -139,3 +143,4 @@ Extra metadata associated with the booking.
 {% docs stg_api_calcom_deel__bookings_v2__booking_rating %}
 Feedback or rating provided for the booking.
 {% enddocs %}
+
