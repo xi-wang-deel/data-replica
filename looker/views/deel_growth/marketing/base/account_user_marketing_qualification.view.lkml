@@ -283,7 +283,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: num_account_users {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# Account Users"
     sql: ${account_user_id} ;;
@@ -291,7 +291,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: num_marketing_qualified {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# MQL"
     sql: ${account_user_id} ;;
@@ -300,7 +300,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: num_sales_accepted {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# SAL"
     sql: ${account_user_id} ;;
@@ -309,7 +309,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: num_demos_booked {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# Demos Booked"
     sql: ${account_user_id} ;;
@@ -318,7 +318,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: num_demos_occurred {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# Demos Occurred"
     sql: ${account_user_id} ;;
@@ -327,7 +327,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: num_sales_qualified {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# SQO"
     sql: ${account_user_id} ;;
@@ -336,7 +336,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: num_cross_sell_sales_qualified {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# SQO - Cross-Sell"
     sql: ${account_user_id} ;;
@@ -346,7 +346,7 @@ view: account_user_marketing_qualification {
 
 
   measure: num_sales_qualified_marketing_direct {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# SQO - Marketing Direct"
     sql: ${account_user_id} ;;
@@ -355,7 +355,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: num_sales_qualified_marketing_influenced {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# SQO - Marketing Influenced"
     sql: ${account_user_id} ;;
@@ -364,7 +364,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: num_won {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# Won"
     sql: ${account_user_id} ;;
@@ -373,7 +373,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: num_unqualified {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# Unqualified"
     sql: ${account_user_id} ;;
@@ -382,7 +382,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: num_unrouted {
-    group_label: "Counts"
+    group_label: "User Counts"
     type: count_distinct
     label: "# Unrouted"
     sql: ${account_user_id} ;;
@@ -391,7 +391,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: perc_sales_accepted {
-    group_label: "Ratios"
+    group_label: "User Ratios"
     type: number
     label: "% Sales Accepted"
     sql: ${num_sales_accepted} / nullif(${num_marketing_qualified}, 0) ;;
@@ -399,7 +399,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: perc_demo_booked {
-    group_label: "Ratios"
+    group_label: "User Ratios"
     type: number
     label: "% Demo Booked"
     sql: ${num_demos_booked} / nullif(${num_marketing_qualified}, 0) ;;
@@ -407,7 +407,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: perc_demo_occurred {
-    group_label: "Ratios"
+    group_label: "User Ratios"
     type: number
     label: "% Demo Occurred"
     sql: ${num_demos_occurred} / nullif(${num_marketing_qualified}, 0) ;;
@@ -415,7 +415,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: perc_sales_qualified {
-    group_label: "Ratios"
+    group_label: "User Ratios"
     type: number
     label: "% Sales Qualified"
     sql: ${num_sales_qualified} / nullif(${num_marketing_qualified}, 0) ;;
@@ -423,7 +423,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: perc_sales_qualified_marketing_direct {
-    group_label: "Ratios"
+    group_label: "User Ratios"
     type: number
     label: "% Sales Qualified - Marketing Direct"
     sql: ${num_sales_qualified_marketing_direct} / nullif(${num_marketing_qualified}, 0) ;;
@@ -431,7 +431,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: perc_sales_qualified_marketing_influenced {
-    group_label: "Ratios"
+    group_label: "User Ratios"
     type: number
     label: "% Sales Qualified - Marketing Influenced"
     sql: ${num_sales_qualified_marketing_influenced} / nullif(${num_marketing_qualified}, 0) ;;
@@ -439,7 +439,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: perc_won {
-    group_label: "Ratios"
+    group_label: "User Ratios"
     type: number
     label: "% Opp Won"
     sql: ${num_won} / nullif(${num_marketing_qualified}, 0) ;;
@@ -447,7 +447,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: perc_unqualified {
-    group_label: "Ratios"
+    group_label: "User Ratios"
     type: number
     label: "% Unqualified"
     sql: ${num_unqualified} / nullif(${num_marketing_qualified}, 0) ;;
@@ -455,7 +455,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: perc_unrouted {
-    group_label: "Ratios"
+    group_label: "User Ratios"
     type: number
     label: "% Unrouted"
     sql: ${num_unrouted} / nullif(${num_marketing_qualified}, 0) ;;
@@ -463,7 +463,7 @@ view: account_user_marketing_qualification {
   }
 
   measure: perc_cross_sell_sales_qualified {
-    group_label: "Ratios"
+    group_label: "User Ratios"
     type: number
     label: "% Sales Qualified - Cross-Sell"
     sql: ${num_cross_sell_sales_qualified} / nullif(${num_marketing_qualified}, 0) ;;
@@ -471,6 +471,194 @@ view: account_user_marketing_qualification {
   }
 
 
+
+  measure: num_accounts {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# Accounts"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_accounts_marketing_qualified {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# MQA"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [marketing_qualified_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_accounts_sales_accepted {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# SAA"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [first_sales_activity_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_accounts_demo_booked {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# Accouts - Demos Booked"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [first_demo_booked_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_accounts_demo_occurred {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# Accounts - Demos Occurred"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [first_demo_occurred_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_accounts_sales_qualified {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# SQA"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [sales_qualified_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_accounts_cross_sell_sales_qualified {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# SQA - Cross-Sell"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [opportunity_cross_sell_sales_qualified_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
+
+  measure: num_accounts_sales_qualified_marketing_direct {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# SQO - Marketing Direct"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [sales_qualified_marketing_direct_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_accounts_sales_qualified_marketing_influenced {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# SQA - Marketing Influenced"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [sales_qualified_marketing_influenced_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_accounts_won {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# Accounts - Won"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [opportunity_won_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_accounts_unqualified {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# Accounts Unqualified"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [unqualified_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_accounts_unrouted {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# Accounts Unrouted"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [is_unrouted: "Yes"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: perc_accounts_sales_accepted {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts Sales Accepted"
+    sql: ${num_accounts_sales_accepted} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_accounts_demo_booked {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts - Demo Booked"
+    sql: ${num_accounts_demo_booked} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_accounts_demo_occurred {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts - Demo Occurred"
+    sql: ${num_accounts_demo_occurred} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_accounts_sales_qualified {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts Sales Qualified"
+    sql: ${num_accounts_sales_qualified} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_accounts_sales_qualified_marketing_direct {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts Sales Qualified - Marketing Direct"
+    sql: ${num_accounts_sales_qualified_marketing_direct} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_accounts_sales_qualified_marketing_influenced {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts Sales Qualified - Marketing Influenced"
+    sql: ${num_accounts_sales_qualified_marketing_influenced} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_accounts_won {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts Won"
+    sql: ${num_accounts_won} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_accounts_unqualified {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts Unqualified"
+    sql: ${num_accounts_unqualified} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_accounts_unrouted {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts Unrouted"
+    sql: ${num_accounts_unrouted} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_accounts_cross_sell_sales_qualified {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts Sales Qualified - Cross-Sell"
+    sql: ${num_cross_sell_sales_qualified} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
 
 #}
 

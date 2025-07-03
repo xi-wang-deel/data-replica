@@ -237,12 +237,12 @@ view: tmp_paid_search_keywords {
     value_format_name: decimal_1
   }
 
-  measure: num_opportunities_closed_won {
+  measure: num_opportunities_won {
     group_label: "Conversions"
-    label: "# Closed Won"
-    description: "Count of Closed Won Opportunities"
+    label: "# Won"
+    description: "Count of Won Opportunities"
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_WON" ;;
     value_format_name: decimal_1
   }
 
@@ -303,11 +303,11 @@ view: tmp_paid_search_keywords {
     value_format_name: usd_0
   }
 
-  measure: cost_per_closed_won {
+  measure: cost_per_won {
     group_label: "Cost per Metric"
-    label: "$ Cost per Closed Won"
+    label: "$ Cost per Won"
     type:  number
-    sql: ${cost} / nullif(${num_opportunities_closed_won},0) ;;
+    sql: ${cost} / nullif(${num_opportunities_won},0) ;;
     value_format_name: usd_0
   }
 
@@ -366,19 +366,19 @@ view: tmp_paid_search_keywords {
     value_format_name: percent_1
   }
 
-  measure: demo_occurred_to_closed_won {
-    label: "% Demo to Closed Won"
+  measure: demo_occurred_to_won {
+    label: "% Demo to Won"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${num_opportunities_closed_won} / nullif(${num_demos}, 0) ;;
+    sql: 1.0 * ${num_opportunities_won} / nullif(${num_demos}, 0) ;;
     value_format_name: percent_1
   }
 
-  measure: sqo_to_closed_won {
-    label: "% SQO to Closed Won"
+  measure: sqo_to_won {
+    label: "% SQO to Won"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${num_opportunities_closed_won} / nullif(${num_opportunities_sales_qualified}, 0) ;;
+    sql: 1.0 * ${num_opportunities_won} / nullif(${num_opportunities_sales_qualified}, 0) ;;
     value_format_name: percent_1
   }
 

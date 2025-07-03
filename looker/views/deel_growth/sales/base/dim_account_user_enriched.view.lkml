@@ -13,7 +13,6 @@ view: dim_account_user_enriched {
 
   dimension: account_id {
     type: string
-    hidden: yes
     sql: ${TABLE}.account_id ;;
     description: "Account ID tied to the user's Contact on Salesforce"
     link: {
@@ -102,6 +101,13 @@ view: dim_account_user_enriched {
     label: "Job Title"
     sql: ${TABLE}.job_title_enriched ;;
     description: "Job title the account user."
+  }
+
+  dimension: partner_lead_source {
+    type: string
+    sql: ${TABLE}.partner_lead_source ;;
+    description: "Partner lead source the account user is attributed to based on a workflow on Hubspot."
+
   }
 
 }
