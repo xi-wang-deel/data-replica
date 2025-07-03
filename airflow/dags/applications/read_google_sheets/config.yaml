@@ -360,6 +360,13 @@
   schedule: HOURS_06
   owner: ops
 
+- table_name: safeguard_payroll_cycles
+  sheet_url: https://docs.google.com/spreadsheets/d/1PHgZrminZXhN-1V7Oq4g2vx1Ykeg_hHfZ3F3Jj40U48/edit?gid=0#gid=0
+  named_range: FivetranIngestion
+  schedule: HOURS_06
+  owner: payroll
+
+
 - table_name: promotions_consolidated
   sheet_url: https://docs.google.com/spreadsheets/d/1OosKo04PXC608duRukFinTZTX8hwL4jhU9rsdyePlpM/edit?gid=1657535462#gid=1657535462
   named_range: ingestion
