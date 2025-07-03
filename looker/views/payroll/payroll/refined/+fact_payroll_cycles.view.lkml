@@ -167,7 +167,7 @@ view: +fact_payroll_cycles {
     value_format_name: decimal_0
     label: "Count Payroll Cycles Funded On Time"
     description: "Number of payroll cycles funded on time (Funding Payment Completed At <= Expected Payroll Funding Date"
-    #drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
+    drill_fields: [payroll_event_id, organizations.organization_id, organizations.company_name, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
   }
 
   measure: perc_payroll_cycle_funded_on_time {
@@ -177,7 +177,27 @@ view: +fact_payroll_cycles {
     value_format_name: percent_0
     label: "% Payroll Cycles Funded On Time"
     description: "Percentage of payroll cycles funded on time (Funding Payment Completed At <= Expected Payroll Funding Date"
-    #drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
+    drill_fields: [payroll_event_id, organizations.organization_id, organizations.company_name, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
+  }
+
+  measure: count_payroll_cycle_not_funded {
+    type: number
+    group_label: "Payroll Metrics"
+    sql: count(distinct case when ${funding_invoice_paid_date} is null then ${payroll_event_id} end);;
+    value_format_name: decimal_0
+    label: "Count Payroll Cycles Not Funded"
+    description: "Number of payroll cycles that have not been funded"
+    drill_fields: [payroll_event_id, organizations.organization_id, organizations.company_name, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
+  }
+
+  measure: perc_payroll_cycle_not_funded {
+    type: number
+    group_label: "Payroll Metrics"
+    sql: ${count_payroll_cycle_not_funded} / nullif(${count_payroll_cycle}, 0);;
+    value_format_name: percent_0
+    label: "% Payroll Cycles Not Funded"
+    description: "Percentage of payroll cycles that have not been funded"
+    drill_fields: [payroll_event_id, organizations.organization_id, organizations.company_name, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
   }
 
   measure: avg_days_funding_invoice_issued_to_paid {

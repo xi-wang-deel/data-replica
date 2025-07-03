@@ -122,7 +122,6 @@ view: gross_to_net_payroll_reports {
     label: "G2N Total Employees"
     type: number
     group_label: "G2N Information"
-    hidden: yes
     sql: ${TABLE}.g2n_total_employees ;;
     description: "Number of contracts present in the G2N report"
   }
