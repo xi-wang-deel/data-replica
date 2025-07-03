@@ -59,14 +59,14 @@ status as (
     select
         updates.process_id,
         updates.process_status_id,
-        status.process_status_name,
+        replace(status.process_status_friendly_name, ' ', '_') as process_status_name, -- Replace spaces with underscores
         contains(lower(status.process_status_kind), 'final') as is_last_stage,
         status.process_status_order,
         updates.created_at,
         updates.due_date,
         updates.sla_days,
         dateadd('days', sla_days, updates.created_at) as sla_due_date,
-        lag(status.process_status_name, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status,
+        lag(status.process_status_friendly_name, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status,
         lag(updates.created_at, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status_updated_at, -- 23-05-2025 changed to using created_at. Future: change field_name
         datediff('minutes', updates.created_at, coalesce(next_status_updated_at, current_timestamp)) as minutes_in_status,
         datediff('days', updates.created_at, coalesce(next_status_updated_at, current_timestamp)) > updates.sla_days as is_sla_breached,

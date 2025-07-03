@@ -21,7 +21,7 @@ with last_document as (
 cases as (
     select
         {{ dbt_utils.star(ref('stg_deel_mobility__cases'), relation_alias='c') }},
-        t.case_type_name,
+        t.case_type_friendly_name as case_type_name,
         coalesce(ld.document_type_id, c.visa_type_id) as document_type_id
     from
         {{ ref('stg_deel_mobility__cases') }} as c
@@ -78,7 +78,7 @@ application_case_types as (
             on cases.case_id = processes.case_id
         left join {{ ref('stg_deel_mobility__process_types') }} as p_types
             on processes.process_type_id = p_types.process_type_id
-    where contains(lower(p_types.process_type_name), 'application')
+    where contains(lower(p_types.process_type_friendly_name), 'application')
 ),
 
 completed_cases as (

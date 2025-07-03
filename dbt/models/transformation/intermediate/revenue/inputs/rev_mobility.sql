@@ -160,9 +160,9 @@ invoices_with_visas as (
         mi.*,
         c.case_id,
         c.status as case_status,
-        c_types.case_type_name,
+        c_types.case_type_friendly_name as case_type_name,
         c.country as case_country,
-        status.process_status_name as process_status,
+        status.process_status_friendly_name as process_status,
         dt.document_type_name as visa_type
     from reports_with_invoices as mi
         left join all_mobility_invoices as pq

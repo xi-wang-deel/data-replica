@@ -16,7 +16,6 @@ with final as (
         id as case_type_id,
 
         -- Strings
-        name as case_type_name,
         friendly_name as case_type_friendly_name,
 
         -- Numerics

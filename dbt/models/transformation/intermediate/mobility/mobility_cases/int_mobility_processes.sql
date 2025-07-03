@@ -81,15 +81,15 @@ final as (
         -- process status data
         updates.created_at as last_status_change_at,
         updates.created_by_id as last_status_changed_by_id,
-        status.process_status_name,
+        status.process_status_friendly_name as process_status_name,
         status.process_status_kind,
         status.process_status_order,
         contains(lower(status.process_status_kind), 'final') as is_closed,
-        lower(status.process_status_name) = 'approved' as is_approved,
-        lower(status.process_status_name) in ('rejected', 'declined') as is_rejected,
+        lower(status.process_status_friendly_name) = 'approved' as is_approved,
+        lower(status.process_status_friendly_name) in ('rejected', 'declined') as is_rejected,
 
         -- other data
-        types.process_type_name,
+        types.process_type_friendly_name as process_type_name,
         process.rejection_reason,
         process.rejection_additional_details,
         process.rfe_deadline_date is not null as has_rfe,

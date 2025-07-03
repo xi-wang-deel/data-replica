@@ -17,7 +17,6 @@ with final as (
         process_type_id,
 
         -- Strings
-        name as process_status_name,
         friendly_name as process_status_friendly_name,
         kind as process_status_kind,
         description as process_status_description,

@@ -180,7 +180,7 @@ application_case_types as (
             on cases.case_id = processes.case_id
         left join {{ ref('stg_deel_mobility__process_types') }} as p_types
             on processes.process_type_id = p_types.process_type_id
-    where contains(lower(p_types.process_type_name), 'application')
+    where p_types.process_type_friendly_name = 'Application'
 ),
 
 completed_cases as (
@@ -198,7 +198,7 @@ mobility_cases_created_agg as (-- number of created cases on mobility product by
         cases.created_at::date as date,
         count(distinct cases.case_id) as number_cases,
         count(
-            distinct case when types.case_type_name in ('SPONSORED_VISA_APPLICATION', 'PRE_HIRE_SPONSORSHIP_VISA_APPLICATION') then cases.case_id end
+            distinct case when types.case_type_friendly_name = 'Sponsored Visa' then cases.case_id end
         ) as sponsored_cases,
         number_cases - sponsored_cases as non_sponsored_cases,
         count(
@@ -216,7 +216,7 @@ mobility_cases_created_agg as (-- number of created cases on mobility product by
             distinct case
                 when
                     com.case_id is not null
-                    and types.case_type_name in ('SPONSORED_VISA_APPLICATION', 'PRE_HIRE_SPONSORSHIP_VISA_APPLICATION')
+                    and types.case_type_friendly_name = 'Sponsored Visa'
                     then cases.case_id
             end
         ) as completed_sponsored_cases,

@@ -47,7 +47,7 @@ final as (
         requirements.description as immigration_document_requirement_description,
         requirements.requirement_type as immigration_document_requirement_type,
         countries.country as country_requirements_country,
-        p_types.process_type_name
+        p_types.process_type_friendly_name as process_type_name
     from {{ ref('stg_deel_mobility__immigration_wallets') }} as wallet
         left join {{ ref('stg_deel_mobility__immigration_wallet_versions') }} as versions
             on wallet.latest_version_id = versions.immigration_wallet_version_id
