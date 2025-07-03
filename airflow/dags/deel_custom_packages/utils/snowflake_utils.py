@@ -1961,8 +1961,9 @@ class SnowflakeLoader:
             ]
             execute_query(sql, role=self.role, warehouse=self.warehouse)
 
-    def load_table(self, stage_file_path: str):
-        file_format = FILE_TYPE_MAP[self.file_format]
+    def load_table(self, stage_file_path: str, file_format: str = None):
+        if file_format is None:
+            file_format = FILE_TYPE_MAP[self.file_format]
         audit = ""
         if self.add_audit_cols:
             audit = """INCLUDE_METADATA = (

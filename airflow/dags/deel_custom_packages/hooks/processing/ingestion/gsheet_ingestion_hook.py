@@ -1,6 +1,6 @@
 from airflow.hooks.base import BaseHook
 from deel_custom_packages.hooks.api.gsheet_hook import GoogleSheetClient
-from deel_custom_packages.utils.snowflake_utils import SnowflakeLoader
+from deel_custom_packages.utils.snowflake_utils import SnowflakeLoader, Snowflake
 from deel_custom_packages.utils.aws_utils import S3Interface
 import json
 import os
@@ -30,6 +30,25 @@ class GSheetIngestionHook(BaseHook):
         self.table_name = sheet_name.replace(" ", "_").lower()
         self.stage = f"@{self.database}.{self.schema}.airflow"
         self.role = role
+        self.file_format = "google_sheet_ingestion_json_format"
+
+    def create_file_format(self) -> None:
+        conn = Snowflake(snowflake_env="prod")
+        main_query = f"""
+            USE DATABASE {self.database};
+            USE SCHEMA {self.schema};
+            CREATE OR REPLACE FILE FORMAT {self.file_format}
+            TYPE = 'JSON'
+            STRIP_OUTER_ARRAY = TRUE
+            STRIP_NULL_VALUES = FALSE
+            COMPRESSION = AUTO
+            ENABLE_OCTAL = FALSE
+            ALLOW_DUPLICATE = FALSE
+            IGNORE_UTF8_ERRORS = FALSE
+            NULL_IF = ('NULL', 'NUL', '')
+        """
+
+        return conn.execute_query(query=main_query.split(";"), role=self.role)
 
     def get_named_range_records(self) -> dict:
         """
@@ -53,6 +72,7 @@ class GSheetIngestionHook(BaseHook):
         Ingests data from the named range.
         """
         filepath = self.get_named_range_records()
+        self.create_file_format()
         sf_stage_loader = SnowflakeLoader(
             filepath=filepath,
             full_table_name=f"{self.database}.{self.schema}.{self.table_name}",
@@ -64,7 +84,7 @@ class GSheetIngestionHook(BaseHook):
         )
         stage_filepath = sf_stage_loader.load_stage()
         sf_stage_loader.create_table(stage_file_path=stage_filepath)
-        sf_stage_loader.load_table(stage_file_path=stage_filepath)
+        sf_stage_loader.load_table(stage_file_path=stage_filepath, file_format=self.file_format)
         self.log.info(f"Sheet {self.sheet_name} and named range {self.named_range} data ingested to Snowflake.")
 
         try:
