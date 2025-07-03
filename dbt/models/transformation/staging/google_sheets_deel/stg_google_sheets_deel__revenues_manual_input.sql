@@ -12,17 +12,17 @@ with final as (
         {{ dbt_utils.generate_surrogate_key(['invoice_id', 'invoice_oid', 'organization_id', 'amount_usd']) }} as unique_key,
         invoice_id,
         invoice_oid,
-        revenue_stream_id,
-        team_id,
-        organization_id,
+        nullif(revenue_stream_id, '')::number as revenue_stream_id,
+        nullif(team_id, '')::number as team_id,
+        nullif(organization_id, '')::number as organization_id,
         type,
         currency,
-        amount_usd,
-        amount_in_local_currency,
-        fx_rate,
-        revenue_date,
-        sales_revenue_date
-    from {{ source('google_sheets', 'revenues_manual_input') }}
+        nullif(trim(replace(replace(replace(amount_usd, '$', ''), ',', ''), ' ', '')), '-')::float as amount_usd,
+        nullif(trim(replace(replace(replace(amount_in_local_currency, '$', ''), ',', ''), ' ', '')), '-')::float as amount_in_local_currency,
+        nullif(replace(fx_rate, ',', ''), '')::float as fx_rate,
+        date(revenue_date) as revenue_date,
+        date(sales_revenue_date) as sales_revenue_date
+    from {{ source('google_sheets_inhouse_ingestion', 'revenues_manual_input') }}
 )
 
 select * from final
