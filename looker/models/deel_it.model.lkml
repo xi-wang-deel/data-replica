@@ -101,12 +101,32 @@ explore: fact_deel_it_catalogue_daily {
   view_label: "» Deel IT Catalogue Daily"
 }
 
-explore: fact_deel_it_collection_request_items {
-  view_label: "» Deel IT Collection Request Items"
-}
-
 explore: fact_deel_it_collection_requests {
   view_label: "» Deel IT Collection Requests"
+  description: "Collection requests and their statuses"
+
+  join: fact_deel_it_collection_request_items {
+    view_label: "Deel IT Collection Request Items"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_deel_it_collection_requests.id} = ${fact_deel_it_collection_request_items.collection_request_id} ;;
+  }
+
+  join: fact_deel_it_assignments{
+    view_label: "Deel IT Assignments"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_deel_it_collection_requests.collection_shipment_public_id} = ${fact_deel_it_assignments.collection_shipment_public_id} ;;
+    fields: [
+      fact_deel_it_assignments.product_name,
+      fact_deel_it_assignments.product_category,
+      fact_deel_it_assignments.product_brand,
+      fact_deel_it_assignments.item_ownership,
+      fact_deel_it_assignments.supplier_name,
+      fact_deel_it_assignments.assigned_user_country_is_core,
+      fact_deel_it_assignments.status
+    ]
+  }
 }
 
 explore: fact_deel_it_collections {
@@ -175,8 +195,7 @@ explore: fact_deel_it_invoice_entries {
       fact_deel_it_invoices.overdue_on_date,
       fact_deel_it_invoices.overdue_on_week,
       fact_deel_it_invoices.overdue_on_month,
-      fact_deel_it_invoices.was_paid_late,
-
+      fact_deel_it_invoices.was_paid_late
     ]
   }
 
