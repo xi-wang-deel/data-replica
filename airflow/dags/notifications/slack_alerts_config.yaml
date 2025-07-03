@@ -1058,3 +1058,39 @@
     Please, go to Gsheets and fix the rows with the right input - <https://docs.google.com/spreadsheets/d/1iLEpPLbTc0ryIklV8jllWljTlKQ0TuTj0a-fFUx_SF4/edit?gid=1048445877#gid=1048445877|Gsheets Link>
 
   model: alert_pyg_report_null_blank_values
+
+- name: salesforce_sync_perc_contact
+  owner: marketing
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C04SEHYPA85 # GTM Analytics Internal, for now
+  message: | 
+    Yesterday > 1% of marketing qualified contacts failed to push to Salesforce <@U04KBREFN0Z> <@U07LB9R6919>
+  model: alert_salesforce_sync_perc_contact
+
+- name: salesforce_sync_perc_lead
+  owner: marketing
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C04SEHYPA85 # GTM Analytics Internal, for now
+  message: | 
+    Yesterday > 1% of marketing qualified leads failed to push to Salesforce <@U04KBREFN0Z> <@U07LB9R6919>
+  model: alert_salesforce_sync_perc_lead
+
+- name: salesforce_sync_errors_contact
+  owner: marketing
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C04SEHYPA85 # GTM Analytics Internal, for now
+  message: |
+    Most common sync errors on Contact
+  model: alert_salesforce_sync_errors_contact
+
+- name: salesforce_sync_errors_lead
+  owner: marketing
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C04SEHYPA85 # GTM Analytics Internal, for now
+  message: |
+    Most common sync errors on Lead
+  model: alert_salesforce_sync_errors_lead

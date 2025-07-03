@@ -86,6 +86,7 @@ sources:
       - name: zd_ticket_audit_logs
       - name: api_audit_log
       - name: jiffy_trc
+      - name: salesforce_failures
 
   - name: slack_api
     database: RAW
