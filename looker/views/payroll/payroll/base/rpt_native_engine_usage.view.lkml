@@ -82,10 +82,43 @@ view: rpt_native_engine_usage {
     type: string
     sql: ${TABLE}."VENDOR" ;;
   }
+  dimension: count_total_contracts_onboarded {
+    sql: ${TABLE}.cnt_total_contracts_onboarded ;;
+  }
+  dimension: count_dl_contracts_onboarded {
+    sql: ${TABLE}.cnt_dl_contracts_onboarded ;;
+  }
+  dimension: count_total_data_logs {
+    sql: ${TABLE}.cnt_total_data_logs ;;
+  }
+  dimension: count_dl_data_logs {
+    sql: ${TABLE}.cnt_dl_data_logs ;;
+  }
+  dimension: count_success_dl_g2n_retrieved {
+    sql: ${TABLE}.cnt_success_dl_g2n_retrieved ;;
+  }
+  dimension: count_dl_g2n_retrieved {
+    sql: ${TABLE}.cnt_dl_g2n_retrieved ;;
+  }
+  dimension: count_total_rtp_sync {
+    sql: ${TABLE}.cnt_total_rtp_sync ;;
+  }
+  dimension: count_success_rtp_sync {
+    sql: ${TABLE}.cnt_success_rtp_sync ;;
+  }
+  dimension: count_total_employee_sync {
+    sql: ${TABLE}.cnt_total_employee_sync ;;
+  }
+  dimension: count_dl_employee_sync {
+    sql: ${TABLE}.cnt_dl_employee_sync ;;
+  }
+  dimension: count_dl_payslips {
+    sql: ${TABLE}.cnt_dl_payslips ;;
+  }
   measure: count {
     type: count
   }
-  measure: count_total_contracts_onboarded {
+  measure: cnt_total_contracts_onboarded {
     type: sum
     sql: ${TABLE}.cnt_total_contracts_onboarded ;;
   }
