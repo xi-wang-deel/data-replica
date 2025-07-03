@@ -52,6 +52,7 @@ with final as (
             on vr.requisition_id = r.requisition_id
         left join {{ ref('stg_deel_vms__candidates') }} as c
             on vr.vendor_requisition_id = c.vendor_requisition_id
+    where v.organization_id not in ('8471', '34305') -- remove test orgs
     group by all
 )
 

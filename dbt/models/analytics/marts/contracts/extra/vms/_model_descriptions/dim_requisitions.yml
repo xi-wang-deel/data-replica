@@ -146,6 +146,6 @@ models:
         description: |
           {{ doc("stg_deel_vms__requisitions__deactivated_at") }}
 
-      - name: matched_talent_partners
+      - name: active_assigned_partners
         description: |
-          {{ doc("int_requisitions__matched_talent_partners") }}
+          {{ doc("int_requisitions__active_assigned_partners") }}

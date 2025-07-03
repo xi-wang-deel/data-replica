@@ -171,11 +171,11 @@ view: dim_requisitions {
     description: "Number of candidates that are in pending approval status per requisition"
   }
 
-  dimension: matched_talent_partners {
+  dimension: active_assigned_partners {
     group_label: "Requisition data"
     type: string
-    sql: ${TABLE}.matched_talent_partners ;;
-    description: "Names of the talent partners that are matched with the given requsition. Talent partner is considered matched when the order form is signed(work_order_vendor_signed_at)"
+    sql: ${TABLE}.active_assigned_partners ;;
+    description: "Names of the active talent partners assigned"
   }
 
   dimension: quantity {

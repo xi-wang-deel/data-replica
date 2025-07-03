@@ -12,8 +12,8 @@ Total number of candidates per requisition.
 Number of candidates with a contract per requisition.
 {% enddocs %}
 
-{% docs int_requisitions__matched_talent_partners %}
-Names of the talent partners that are matched with the given requsition. Talent partner is considered matched when the order form is signed(work_order_vendor_signed_at)
+{% docs int_requisitions__active_assigned_partners %}
+Names of the active talent partners assigned
 {% enddocs %}
 
 {% docs int_requisitions__count_of_candidates_pending_approval %}
