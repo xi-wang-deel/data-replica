@@ -16,10 +16,10 @@ with final as (
         description,
         logic_tags,
         tags,
-        logic_tags_2,
-        tags_2,
-        logic_tags_3,
-        tags_3,
+        logic_tags2 as logic_tags_2,
+        tags2 as tags_2,
+        logic_tags3 as logic_tags_3,
+        tags3 as tags_3,
         logic_group_category,
         group_category,
         logic_requester,
@@ -31,13 +31,13 @@ with final as (
                 sql_logic like '%like%'
                 then concat('or tag like ', regexp_substr(regexp_replace(sql_logic, '_''', ''''), 'tag like (.*)', 1, 1, 'i', 1))
         end as sql_key, --creating sql_key clause that will be used in a macro to iterate over each row and see if the conditions are met
-        coalesce(surface_to_snowflake, false) as is_surfaced_to_snowflake,
-        coalesce(include_min_timestamp, false) as is_min_timestamp_calculated,
-        coalesce(include_max_timestamp, false) as is_max_timestamp_calculated,
-        coalesce(include_user_id, false) as is_user_id_calculated
+        coalesce(nullif(surface_to_snowflake, '')::boolean, false) as is_surfaced_to_snowflake,
+        coalesce(nullif(include_min_timestamp, '')::boolean, false) as is_min_timestamp_calculated,
+        coalesce(nullif(include_max_timestamp, '')::boolean, false) as is_max_timestamp_calculated,
+        coalesce(nullif(include_user_id, '')::boolean, false) as is_user_id_calculated
 
     from
-        {{ source('google_sheets', 'data_zendesk_manual_mappings_repository_events') }}
+        {{ source('google_sheets_inhouse_ingestion', 'data_zendesk_manual_mappings_repository_events') }}
 )
 
 select * from final
