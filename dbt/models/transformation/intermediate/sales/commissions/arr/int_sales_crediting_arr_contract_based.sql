@@ -143,6 +143,15 @@ deel_it_contracts as (
         and created_date >= '2024-11-01' -- Starts crediting only November 2024 onwards
 ),
 
+hofy_orgs as (
+    select
+        organization_id,
+        hofy_organization_id,
+        min(match_type) as match_type -- remove orgs with multiple match type. Min to prioritize "Exact" over "Manual"
+    from {{ ref('base_hofy_organizations') }}
+    group by all
+),
+
 deel_it_crediting as (
     select
         {{ dbt_utils.generate_surrogate_key(['o.organization_id::int::text', 'c.deel_it_contract_id']) }} as uid,
@@ -162,7 +171,7 @@ deel_it_crediting as (
 
         inner join deel_it_first_fully_paid_invoice_by_contract as i
             on c.deel_it_contract_id = i.contract_id
-        inner join {{ ref('base_hofy_organizations') }} as o
+        inner join hofy_orgs as o
             on c.organization_id = o.hofy_organization_id
 
         left join crediting_seed as cv
