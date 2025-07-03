@@ -737,6 +737,13 @@ explore: salesforce_activities {
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
   }
+
+  join: opportunity_sdr_owner {
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_sdr_owner_id} = ${opportunity_sdr_owner.user_id} ;;
+  }
 }
 
 explore: paid_channels_targets {
