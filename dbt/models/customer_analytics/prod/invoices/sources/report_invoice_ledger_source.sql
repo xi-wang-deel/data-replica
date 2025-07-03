@@ -28,6 +28,7 @@ with fx_exchange_fee as ( -- We extract the FX Exchange fee from the child invoi
 invoice_line_items as ( -- Getting all line items from fact table
     select
         li.line_item_id,
+        li.report_id,
         inv.payment_statement_id,
         null as refund_for_invoice_id,
         li.invoice_id,
@@ -45,6 +46,7 @@ invoice_line_items as ( -- Getting all line items from fact table
 refund_line_items as ( -- Getting all invoice line items that relate back to a credit note (ie the refunds)
     select
         li.line_item_id,
+        li.report_id,
         cn.refund_statement_id,
         cn.refund_for_invoice_id,
         li.invoice_id,
@@ -72,6 +74,7 @@ fee_credits as ( -- Fetching the fee credit applied at payment statement grain, 
 all_line_items as ( -- We join the FX exchange fee into the line item object and add the FX exchange fee to largest line item on the respective child invoice. This is a bit of a workaround, but consistent I think
     select
         li.line_item_id,
+        li.report_id,
         li.payment_statement_id,
         li.refund_for_invoice_id,
         li.invoice_id,
@@ -96,6 +99,7 @@ child_invoices as ( -- Getting all child invoices, and joining in payment_statem
     select
         -- IDs
         items.line_item_id,
+        items.report_id,
         ps.payment_statement_id as statement_id,
         coalesce(ps.organization_id, inv.organization_id) as organization_id,
         ps.invoice_document as statement_document_identifier,
@@ -139,6 +143,7 @@ child_invoices as ( -- Getting all child invoices, and joining in payment_statem
 credit_notes as ( -- Selecting all credit notes, this is like selecting all child invoices, as its the credit side of the relationship
     select
         items.line_item_id,
+        items.report_id,
         dc.refund_statement_id as statement_id,
         coalesce(rs.organization_id, dc.organization_id) as organization_id,
         rs.invoice_document as statement_document_identifier,
@@ -188,7 +193,7 @@ combine_objects as (
 final as ( -- Filter out internal shield records
     select
         {{ dbt_utils.generate_surrogate_key(['cob.line_item_id', 'cob.invoice_id']) }} as unique_key,
-        cob.* exclude (line_item_id)
+        cob.*
     from combine_objects as cob
         left join {{ ref('dim_worker_contracts_source') }} as wc
             on cob.contract_id = wc.contract_id

@@ -394,3 +394,7 @@ External invoice reference that is on the customer Payment Statement from Deel
 {% docs dim_client_payment_statements__payment_received_date %}
 Date that Deel received the money in a given Bank account for a client's payment
 {% enddocs %}
+
+{% docs dim_client_payment_statements__processed_date %}
+Date that Deel started processing the payment for a client's statement
+{% enddocs %}
