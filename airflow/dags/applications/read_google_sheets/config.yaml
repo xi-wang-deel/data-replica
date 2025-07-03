@@ -348,6 +348,12 @@
   schedule: DAYS_01
   owner: data_platform
 
+- table_name: employee_benefits_healthcare
+  sheet_url: https://docs.google.com/spreadsheets/d/1lf3TVY7WTnF6IiEta5dvedcGIKWIx8f0zw4Sg8MAEgI/edit?gid=0#gid=0
+  named_range: healthcare_ingestion
+  schedule: DAYS_01
+  owner: finance
+
 - table_name: deel_sales_desk_resolution_rating
   sheet_url: https://docs.google.com/spreadsheets/d/1zmfOSmXOtWFeqcxB45nKSqPHawTNqs0AmdvVKEyDgqQ/edit?gid=345849553#gid=345849553
   named_range: deel_desk_csat_score_ingestion
