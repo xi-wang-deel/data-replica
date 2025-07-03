@@ -53,6 +53,7 @@ for config in configs:
     encrypt_data = config.get("encrypt_data", False)
     dbt_command = config.get("dbt_command", None)
     exclude_columns = config.get("exclude_columns", [])
+    sftp_include_date_folder = config.get("sftp_include_date_folder", False)
 
     default_args = {
         "owner": owner,
@@ -115,6 +116,9 @@ for config in configs:
             data_filters: list,
             exclude_columns: list,
             secret: str,
+            s3_folder_name: str,
+            sftp_folder_name: str,
+            sftp_include_date_folder: bool,
             **kwargs
         ):
             """
@@ -152,15 +156,19 @@ for config in configs:
                 local_file_path = encrypt_file(file_path=local_file_path, public_key_str=public_key_str)
 
             file_name = os.path.basename(local_file_path)
+            if sftp_include_date_folder:
+                sftp_folder_name = os.path.join(sftp_folder_name, datetime.now().strftime("%Y-%m-%d"))
             remote_file_path = os.path.join(sftp_folder_name, file_name)
             client = SFTPClient(**auth_credentials) if client_type == "sftp" else FTPClient(**auth_credentials)
             client.connect()
             client.test_connection()
             client.create_directory(sftp_folder_name)
+            log.info(f"Uploading {file_name} to {remote_file_path}")
             client.upload_file(local_file_path=local_file_path, remote_file_path=remote_file_path)
 
             if kwargs["params"]["is_test"]:
                 log.info("Test mode is enabled. Deleting uploaded file and skipping S3 upload.")
+                log.info(f"S3 file upload would be exports/sftp/{s3_folder_name}/{datetime.now().strftime('%Y%m%d')}")
                 client.delete_file(remote_file_path)
             else:
                 # uploading to s3 for audit purposes
@@ -168,7 +176,7 @@ for config in configs:
                 s3 = S3Interface()
                 s3.write(
                     file_path=local_file_path,
-                    key_folder=f"exports/sftp/{name}/{datetime.now().strftime('%Y%m%d')}"
+                    key_folder=f"exports/sftp/{s3_folder_name}/{datetime.now().strftime('%Y%m%d')}"
                 )
             client.list_files(sftp_folder_name)
             client.close()
@@ -199,6 +207,9 @@ for config in configs:
             data_filters=data_filters,
             exclude_columns=exclude_columns,
             secret=secret,
+            s3_folder_name=dag_id,
+            sftp_folder_name=sftp_folder_name,
+            sftp_include_date_folder=sftp_include_date_folder,
         )
 
         (

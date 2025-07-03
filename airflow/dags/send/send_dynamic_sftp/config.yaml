@@ -139,6 +139,7 @@
   schema: dbt_customer_analytics
   table: atidiv_contractor_onboarding_report
   sftp_folder_name: "atidiv"
+  sftp_include_date_folder: true
   file_prefix: atidiv_contractor_onboarding_report
   date_format: "%Y%m%d_%h%m%s"
   encrypt_data: true

@@ -33,6 +33,7 @@ def define_schema() -> Dict[str, Any]:
                 "encrypt_data": {"type": "boolean"},
                 "exclude_columns": {"type": "array"},
                 "dbt_command": {"type": "string"},
+                "sftp_include_date_folder": {"type": "boolean"},
             },
             "required": [
                 "name",
