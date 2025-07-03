@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_zendesk_support_deel__help_support_fast_lane
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa, CX Data
 

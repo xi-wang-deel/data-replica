@@ -36,3 +36,8 @@ sources:
       - name: call_metric
       - name: ticket_macro_reference
       - name: macro
+
+  - name: google_sheets_inhouse_ingestion
+    database: RAW
+    tables:
+      - name: help_support_fast_lane

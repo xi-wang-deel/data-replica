@@ -10,7 +10,7 @@ with final as (
     select
 
         -- IDs
-        fl._row as id_row,
+        fl._row::number as id_row,
 
         -- Strings
         fl.requester,
@@ -30,7 +30,7 @@ with final as (
         fl.jira_link,
         split_part(fl.jira_link, '/browse/', 2) as jira_issue_link,
         fl.jira_assignee,
-        fl.customer_s_email as customer_email,
+        fl.customers_email as customer_email,
         fl.contract_link as admin_contract_link,
         fl.issue_description,
         fl.approver,
@@ -46,12 +46,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        fl.time::timestamp as created_time,
-        nullif(fl.approval_time, 'NA')::timestamp as approval_time
+        nullif(fl.time, '')::timestamp as created_time,
+        nullif(nullif(fl.approval_time, 'NA'), '')::timestamp as approval_time
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support', 'help_support_fast_lane') }} as fl
+    from {{ source('google_sheets_inhouse_ingestion', 'help_support_fast_lane') }} as fl
 )
 
 select *
