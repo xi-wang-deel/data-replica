@@ -20,15 +20,22 @@ with hofy_orgs as (
         default_subsidiary_registered_company_number,
         domain
     from {{ ref('stg_hofy_s3__organizations') }}
-    where is_revenue_generating = true
-    and hofy_organization_id not in (
+    where
+        is_revenue_generating = true
+        and hofy_organization_id not in (
             '0286cddd-c0f1-41f7-b1de-1bbf6e9a477e',
             'cc04b768-3712-4314-8d6d-fcf4821e612b',
             '1fae8915-cd50-4d93-a469-f5f2d9f3eac0',
             'd22f5c47-1e1c-4622-b740-5bf8e9a4719b',
             '053ef4f4-2994-4990-9368-4b16061bf616',
             '329f2bcf-0cfa-4ed0-b2c6-2b30702e67c0',
-            'a7da9ece-8760-4587-a706-ec3944b35139'
+            'a7da9ece-8760-4587-a706-ec3944b35139',
+            '51c3e7e0-333e-43e2-9829-250cca7c07eb',
+            '026c76e1-d0d7-46ab-849b-763c13dab608',
+            'f7e5d074-cd57-492f-ad50-621064a5804f',
+            '166fc408-6824-4750-8fdc-0b3721b52ae0',
+            '4659deb6-b758-408c-984b-aaf36e977bcb',
+            '6ec9b21d-d238-444a-8483-d42cc452289b'
         --manually attributed on org_id_map cte
         )
 
