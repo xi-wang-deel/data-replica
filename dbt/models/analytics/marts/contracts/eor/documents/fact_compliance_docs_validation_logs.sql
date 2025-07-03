@@ -27,6 +27,7 @@ final as (
 
         --Booleans
         is_validation_passed,
+        is_submitted_with_failure,
         is_rejected_for_wrong_document,
         is_rejected_for_poor_quality,
         is_rejected_for_document_expired,

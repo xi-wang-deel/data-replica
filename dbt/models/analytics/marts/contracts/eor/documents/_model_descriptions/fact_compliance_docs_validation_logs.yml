@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("stg_deel_public__compliance_docs_validation_logs__is_validation_passed") }}
 
+      - name: is_submitted_with_failure
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__is_submitted_with_failure") }}
+
       - name: is_rejected_for_wrong_document
         description: |
           {{ doc("stg_deel_public__compliance_docs_validation_logs__is_rejected_for_wrong_document") }}
