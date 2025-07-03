@@ -34,13 +34,16 @@ joined as (
     select
         spine.reporting_date,
         spine.organization_id,
-        count(distinct setup_date.organization_id) as count_orgs_w_deel_hr_setup_date
+        count(distinct case
+            when
+                setup_date.start_date is not null
+                and setup_date.start_date <= spine.reporting_date
+                then setup_date.organization_id
+        end) as count_orgs_w_deel_hr_setup_date
     from spine
         left join setup_date
             on
                 spine.organization_id = setup_date.organization_id
-                and spine.reporting_date between setup_date.start_date and current_date
-    where spine.total_contracts_active > 0
     group by spine.reporting_date, spine.organization_id
 ),
 
@@ -68,11 +71,39 @@ first_time_offs as ( -- calculating the first time off event for each organizati
         profiles.organization_id,
         min(iff(lower(time_offs.status) in ('approved', 'used'), time_offs.updated_at::date, null)) as earliest_time_off_approved_date
     from {{ ref('stg_deel_time_off__time_offs') }} as time_offs
-        inner join {{ ref('stg_deel_time_off__time_off_approvals') }} as approvals
-            on time_offs.time_off_id = approvals.time_off_id
-        inner join {{ ref('stg_deel_time_off__profiles') }} as profiles
+        left join {{ ref('stg_deel_time_off__profiles') }} as profiles
             on time_offs.requester_profile_id = profiles.time_off_profile_id
     group by profiles.organization_id
+),
+
+first_time_tracking as (
+    select
+        le.organization_id,
+        min(shifts.shift_last_update_at)::date as time_tracking_first_shift_submitted
+    from {{ ref('stg_deel_time_tracking__contracts') }} as contracts
+        left join {{ ref('stg_deel_time_tracking__shifts') }} as shifts
+            on contracts.contract_oid = shifts.contract_id
+        left join {{ ref('int_legal_entity') }} as le
+            on
+                contracts.legal_entity_id = le.legal_entity_id
+    where
+        shifts.shift_id is not null
+        and shifts.time_sheet_status = 'APPROVED'
+        and contracts.contract_type <> 'PAY_AS_YOU_GO_TIME_BASED'
+    group by all
+),
+
+first_time_off_or_time_tracking as (
+    select
+        coalesce(fto.organization_id, ftt.organization_id) as organization_id,
+        coalesce(
+            least(fto.earliest_time_off_approved_date, ftt.time_tracking_first_shift_submitted),
+            fto.earliest_time_off_approved_date,
+            ftt.time_tracking_first_shift_submitted
+        ) as first_time_off_or_time_tracking_date
+    from first_time_offs as fto
+        full outer join first_time_tracking as ftt
+            on fto.organization_id = ftt.organization_id
 ),
 
 first_adoption_date as (
@@ -98,36 +129,39 @@ adopted_metric as (
         -- Enforce immutability: prioritize first_adoption_date, fallback to regular logic
         case
             when
-                fad.first_adoption_date is not null
+                em.is_observed = true
+                and fad.first_adoption_date is not null
                 and joined.reporting_date >= fad.first_adoption_date
                 then 1
             when
                 em.is_observed = true
-                and fto.earliest_time_off_approved_date <= joined.reporting_date
+                and fto.first_time_off_or_time_tracking_date <= joined.reporting_date
                 then 1
             else 0
         end as metric_value,
 
         case
             when
-                fad.first_adoption_date is not null
+                em.is_observed = true
+                and fad.first_adoption_date is not null
                 and joined.reporting_date >= fad.first_adoption_date
                 then 'adopted'
             when
                 em.is_observed = true
-                and fto.earliest_time_off_approved_date <= joined.reporting_date
+                and fto.first_time_off_or_time_tracking_date <= joined.reporting_date
                 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
 
         case
             when
-                fad.first_adoption_date is not null
+                em.is_observed = true
+                and fad.first_adoption_date is not null
                 and joined.reporting_date >= fad.first_adoption_date
                 then true
             when
                 em.is_observed = true
-                and fto.earliest_time_off_approved_date <= joined.reporting_date
+                and fto.first_time_off_or_time_tracking_date <= joined.reporting_date
                 then true
             else false
         end as is_observed
@@ -139,7 +173,7 @@ adopted_metric as (
             on
                 joined.organization_id = em.organization_id
                 and joined.reporting_date = em.reporting_date
-        left join first_time_offs as fto
+        left join first_time_off_or_time_tracking as fto
             on
                 em.organization_id = fto.organization_id
         left join first_adoption_date as fad
@@ -177,7 +211,6 @@ habit_features_union as (
             where reporting_date >= (
                 select coalesce(max(reporting_date), '2015-01-01')
                 from {{ this }}
-                where feature_name = '{{ feature }}'
             )
         {% endif %}
 
@@ -221,21 +254,24 @@ habit_features as (
 ),
 
 first_activation_date as (
+
     select
         organization_id,
         min(reporting_date) as first_habit_date
 
     from ( --subquery to ensure immutability
-        -- Use historical data from {{ this }} for immutability
-        select
-            organization_id,
-            reporting_date
-        from {{ this }}
-        where
-            metric_category = 'activation'
-            and is_observed = true
+        {% if is_incremental() %}
+            -- Use historical data from {{ this }} for immutability
+            select
+                organization_id,
+                reporting_date
+            from {{ this }}
+            where
+                metric_category = 'activation'
+                and is_observed = true
 
-        union all
+            union all
+        {% endif %}
 
         -- Fallback to current logic if no previous true status exists
         select
@@ -243,7 +279,9 @@ first_activation_date as (
             adopted_metric.reporting_date
         from adopted_metric
             left join habit_features
-                on adopted_metric.organization_id = habit_features.organization_id
+                on
+                    adopted_metric.organization_id = habit_features.organization_id
+                    and adopted_metric.reporting_date = habit_features.reporting_date
         where
             adopted_metric.is_observed = true
             and habit_features.sum_habit_features_adopted_30d >= 4  -- only include organizations that have adopted at least 4 habit features in the last 30 days

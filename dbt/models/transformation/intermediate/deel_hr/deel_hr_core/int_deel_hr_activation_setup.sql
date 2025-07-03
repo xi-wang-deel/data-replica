@@ -7,45 +7,73 @@
 ) }}
 
 
-with date_base as (
-    select date
-    from {{ ref('int_date') }}
-    where date between '2023-01-01' and current_date()
+with cross_join_base as (
+    select
+        d.date,
+        o.organization_id
+    from {{ ref('int_date') }} as d
+        cross join {{ ref('base_organization') }} as o
+    where d.date between '2023-01-01' and current_date()
 ),
 
-organizations as (
+active_contracts_by_snapshot as (
     select
         organization_id,
-        company_segment,
-        company_size_segment
-    from
-        {{ ref('base_organization') }}
+        date,
+        contract_type_group,
+        hris_profile_id
+    from {{ ref('int_contract_activity_daily') }}
+    where is_active_on_date = true
+),
+
+---- START FILTERING ELIGIBLE ORGANIZATIONS ----
+
+
+orgs_with_gp_hris as (
+    select
+        organization_id,
+        date,
+        count(distinct hris_profile_id) as hris_profiles_count
+    from active_contracts_by_snapshot
+    where
+        contract_type_group in ('hris', 'gp')
+    group by all
+    having count(distinct hris_profile_id) > 0
+),
+
+orgs_with_active_hris_integrations as (
+    select
+        organization_id,
+        sync_created_at::date as date,
+        count(distinct sync_id) as successful_hris_sync_count
+    from {{ ref('int_integration_syncs') }}
+    where
+        integration_category = 'hris'
+        and is_synced = true
+
+    group by organization_id, date
 ),
 
 cross_join as (
     select
-        date_base.date as date,
-        organizations.organization_id,
-        organizations.company_segment,
-        organizations.company_size_segment
-    from date_base
-        cross join organizations
+        b.date,
+        b.organization_id
+    from cross_join_base as b
+
+        inner join orgs_with_gp_hris as o
+            on
+                b.organization_id = o.organization_id
+                and b.date = o.date
+
+        left join orgs_with_active_hris_integrations as e
+            on
+                b.organization_id = e.organization_id
+                and e.date between b.date - interval '90 day' and b.date
+
+    where e.organization_id is null -- exclude organizations with active HRIS integrations in last 90 days
 ),
 
-salesforce_workforce_data as (
-    select
-        try_to_numeric(deel_company_id_c) as organization_id,
-        enr_employee_count_c as cognism_workforce_size,
-        partition_date::date as start_date,
-        coalesce(
-            lead(partition_date) over (partition by organization_id order by partition_date) - interval '1 day',
-            current_date
-        )::date as end_date
-    from {{ ref('stg_salesforce_deel__accounts_daily') }}
-    where
-        enr_employee_count_c > 1 and enr_employee_count_c < 100000
-        and deel_company_id_c is not null
-),
+---- END FILTERING ELIGIBLE ORGANIZATIONS ----
 
 workforce_size_updates_cte_1 as (
     select
@@ -103,74 +131,51 @@ admin_workforce_data as (
     order by organization_id, start_date
 ),
 
-deel_hr_usage as (
+int_contract_activity_daily as (
     select
         organization_id,
-        snapshot_date,
-        active_count
-    from {{ ref('stg_deel_hr__usage') }}
+        date,
+        count(distinct hris_profile_id) as active_count
+    from active_contracts_by_snapshot
+    where contract_type_group not in ('milestone', 'payg', 'commission')
+    group by all
+),
+
+account_enriched_data as (
+    select
+        organization_id,
+        segment_enriched,
+        company_size_segment,
+        num_employees_enriched,
+        num_employees_enriched_source,
+        num_employees_sources_list
+    from {{ ref('int_account_enriched') }}
+    where
+        num_employees_enriched >= 1 and num_employees_enriched < 100000  -- copied from existing salesforce_workforce_data cte for consistency
+        and organization_id is not null
 ),
 
 aggregated_results as (
     select
         cross_join.date as reporting_date,
         cross_join.organization_id::varchar as organization_id,
-        cross_join.company_size_segment,
-        cross_join.company_segment,
-        deel_hr_usage.active_count,
-        deel_hr_usage.snapshot_date is not null as is_deel_hr_active_on_date,
-
-        -- checking if the organization has workforce data
-        sum(
-            iff(
-                coalesce(
-                    csm_edited_workforce.size,
-                    cognism.cognism_workforce_size,
-                    admin_workforce_data.user_workforce_size
-                ) is not null, 1, 0
-            )
-        ) over (partition by cross_join.organization_id)
-        > 0 as has_workforce_data,
-        cognism.cognism_workforce_size,
+        account_enriched.company_size_segment,
+        account_enriched.segment_enriched as company_segment,
+        int_contract_activity_daily.active_count,
+        int_contract_activity_daily.date is not null as is_deel_hr_active_on_date,
+        max(iff(account_enriched.num_employees_enriched > 0, 1, 0))
+            over (partition by cross_join.organization_id) = 1
+            as has_workforce_data,
+        account_enriched.num_employees_enriched_source as account_enriched_workforce_source,
         admin_workforce_data.user_workforce_size,
         csm_edited_workforce.size as csm_edited_workforce_size,
-        -- adding default values for the total workforce if the organization does not have workforce data
-        case
-            when cross_join.company_size_segment = '1. Lower SMB: 1-50'
-                then coalesce(
-                    csm_edited_workforce.size,
-                    admin_workforce_data.user_workforce_size,
-                    cognism.cognism_workforce_size,
-                    10
-                )
-            when cross_join.company_size_segment = '2. Upper SMB: 51-200'
-                then coalesce(
-                    csm_edited_workforce.size,
-                    cognism.cognism_workforce_size,
-                    admin_workforce_data.user_workforce_size,
-                    51
-                )
-            when cross_join.company_size_segment = '3. MM: 201-2000'
-                then coalesce(
-                    csm_edited_workforce.size,
-                    cognism.cognism_workforce_size,
-                    admin_workforce_data.user_workforce_size,
-                    201
-                )
-            when cross_join.company_size_segment = '4. Ent: 2000+'
-                then coalesce(
-                    csm_edited_workforce.size,
-                    cognism.cognism_workforce_size,
-                    admin_workforce_data.user_workforce_size,
-                    2000
-                )
-        end as total_workforce
+        account_enriched.num_employees_enriched as total_workforce
+
 
     from cross_join
-        left join salesforce_workforce_data as cognism
+        left join account_enriched_data as account_enriched
             on
-                cross_join.organization_id = cognism.organization_id
-                and cross_join.date between cognism.start_date and cognism.end_date
+                cross_join.organization_id = account_enriched.organization_id -- date filter to follow once snapshots are live
         left join admin_workforce_data
             on
                 cross_join.organization_id = admin_workforce_data.organization_id
@@ -180,10 +185,10 @@ aggregated_results as (
                 csm_edited_workforce.is_edited_by_csm
                 and cross_join.organization_id = csm_edited_workforce.organization_id
                 and cross_join.date between csm_edited_workforce.start_date and csm_edited_workforce.end_date
-        left join deel_hr_usage -- deel hr usage
+        left join int_contract_activity_daily
             on
-                cross_join.organization_id = deel_hr_usage.organization_id
-                and cross_join.date = deel_hr_usage.snapshot_date
+                cross_join.organization_id = int_contract_activity_daily.organization_id
+                and cross_join.date = int_contract_activity_daily.date
 ),
 
 first_workforce_data_cte as (
@@ -198,9 +203,9 @@ first_workforce_data_cte as (
 first_deel_hr_snapshot_cte as (
     select
         organization_id,
-        min(snapshot_date) as first_deel_hr_snapshot
-    from deel_hr_usage
-    where snapshot_date >= '2023-01-01'
+        min(date) as first_deel_hr_snapshot
+    from int_contract_activity_daily
+    where date >= '2023-01-01'
     group by organization_id
 ),
 
@@ -213,23 +218,13 @@ final as (
         aggr.is_deel_hr_active_on_date,
         aggr.company_size_segment,
         aggr.has_workforce_data,
-        aggr.cognism_workforce_size,
         aggr.user_workforce_size,
         aggr.csm_edited_workforce_size,
         aggr.total_workforce,
-        case
-            when aggr.total_workforce = aggr.csm_edited_workforce_size then 'csm_data'
-            when aggr.total_workforce = aggr.user_workforce_size then 'user_data'
-            when aggr.total_workforce = aggr.cognism_workforce_size then 'cognism_data'
-            else 'no_data'
-        end as workforce_source,
+        aggr.account_enriched_workforce_source as workforce_source,
         aggr.active_count,
         aggr.active_count / aggr.total_workforce as percentage_workers_on_deel,
-        percentage_workers_on_deel >= iff(
-            aggr.company_segment = 'SMB',
-            0.8,
-            1
-        ) as is_percentage_workers_on_deel_above_threshold,
+        percentage_workers_on_deel >= 0.8 as is_percentage_workers_on_deel_above_threshold,
         conditional_true_event(
             is_percentage_workers_on_deel_above_threshold
         )
@@ -278,7 +273,7 @@ select
     final.is_deel_hr_active_on_date,
     final.company_size_segment,
     final.has_workforce_data,
-    final.cognism_workforce_size,
+    final.total_workforce as cognism_workforce_size, -- temporarily using this column name for consistency with existing data
     final.user_workforce_size,
     final.csm_edited_workforce_size,
     final.total_workforce,
