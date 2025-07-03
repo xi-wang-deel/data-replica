@@ -1,0 +1,43 @@
+termination_reason,termination_type
+Unsatisfactory Performance,Involuntary
+Misfit to Role Requirements,Involuntary
+Death,Involuntary
+Long Term Absence,Involuntary
+Gross Misconduct,Involuntary
+Not Authorized to Work,Involuntary
+Role elimination,Involuntary
+Reduction in Workforce,Involuntary
+Failed Probation,Involuntary
+Mutual Consent,Involuntary
+Job Abandonment,Voluntary
+Career Advancement,Voluntary
+Continue Education,Voluntary
+Failure to Return from Leave,Voluntary
+Career Change,Voluntary
+Dissatisfied with Role,Voluntary
+Relocation,Voluntary
+Retirement,Voluntary
+Dissatisfied with Management,Voluntary
+Well-being,Voluntary
+Resignation Due to Merger,Voluntary
+Concerned about business direction,Voluntary
+Dissatisfied with Compensation,Voluntary
+Dissatisfied with Deel’s benefits,Voluntary
+Dissatisfied with Deel’s culture and values,Voluntary
+Lack of flexibility to manage my work and personal,Voluntary
+Lack of sense of belonging and/or inclusion,Voluntary
+Personal Reasons/Not Declared,Voluntary
+Employee Not Happy With Deel,Voluntary
+Terminated at contractor's request,Voluntary
+Employee Found Another Job,Voluntary
+Employee Left Role For Personal Matters,Voluntary
+Employee Not Happy With Company Culture,Voluntary
+Employee found another job,Voluntary
+Employee not happy with company culture,Voluntary
+Employee Not Happy With The Role,Voluntary
+Contractor has resigned,Voluntary
+Personal Reasons,Voluntary
+"Reorganization, downsizing, budget reasons, or reduction in workforce",Involuntary
+End of Contract: Involuntary,Involuntary
+Expiration,Involuntary
+Contractor is starting a new contract via Deel,Voluntary

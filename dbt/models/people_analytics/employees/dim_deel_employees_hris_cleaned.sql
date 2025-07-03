@@ -257,6 +257,7 @@ terminations as (
         end as termination_reason, -- replacing the old termination reasons to the new ones
         case
             when not t.is_termination_executed then null
+            when trt.termination_reason is not null then trt.termination_type
             when t.termination_type = 'TERMINATION' then 'Involuntary'
             when t.termination_type = 'RESIGNATION' then 'Voluntary'
         end as termination_type,
@@ -264,6 +265,8 @@ terminations as (
     from {{ ref('dim_worker_terminations_source') }} as t
         left join termination_reasons_mapping as tm
             on lower(tm.old_reason) = lower(coalesce(t.custom_termination_reason, t.termination_reason))
+        left join {{ ref('termination_reasons_types') }} as trt
+            on coalesce(tm.new_reason, t.custom_termination_reason, t.termination_reason) = trt.termination_reason
     where t.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 ),
 
