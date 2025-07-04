@@ -170,6 +170,15 @@ job_profiles as (
     group by all
 ),
 
+workers_info as (
+    select
+        worker_id,
+        preferred_full_name as preferred_name,
+        work_email
+    from
+        {{ ref('dim_workers_source') }}
+    where organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+),
 
 final as (
     select
@@ -179,6 +188,8 @@ final as (
         et.deel_people_id,
         et.client_legal_entity_id,
         et.worker_id,
+        wi.preferred_name,
+        wi.work_email,
         et.worker_status as detailed_status,
         case
             when et.worker_start_date > current_date then 'future start'
@@ -233,6 +244,8 @@ final as (
             on
                 et.compensation_currency = f.to_currency
                 and et.effective_from::date = f.conversion_date
+        left join workers_info as wi
+            on et.worker_id = wi.worker_id
 )
 
 select *

@@ -145,3 +145,11 @@ models:
       - name: is_last_amendment
         description: |
           {{ doc('fact_deel_all_contracts__is_last_amendment') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+          
+      - name: work_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
