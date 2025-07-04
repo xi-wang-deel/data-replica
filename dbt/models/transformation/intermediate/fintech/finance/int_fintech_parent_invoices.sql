@@ -47,7 +47,8 @@ int_invoice_payments_allocation as (/* Allocation of transaction amount to invoi
     select
         invoice_id,
         financial_transaction_id,
-        iff(is_duplicated_ipt or is_financial_transaction_duplicated, 0, 1) as issues_boolean,
+        direction is null as has_null_direction,
+        iff(is_duplicated_ipt or is_financial_transaction_duplicated or has_null_direction, 0, 1) as issues_boolean,
         /* For duplicate invoices or financial transactions, IPA allocation will be used, and the result will show as underpaid or unpaid */
         iff(direction = 'INCOMING', allocated_amount, allocated_amount * -1) * issues_boolean as allocated_amount,
         iff(direction = 'INCOMING', allocated_amount_usd, allocated_amount_usd * -1) * issues_boolean as allocated_amount_usd,
