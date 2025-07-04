@@ -1,46 +1,63 @@
 -- fact_treasury_reconciliations
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     unique_key = 'reconciliation_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
     tags = ['hourly']
 ) }}
 
-with final as (
+with treasury_reconciliations_change_after_migration as (
+    select
+        reconciliation_id,
+        is_reconciliation_modified_after_migration,
+        netsuite_transaction_created_at,
+        last_change_recorded_at,
+        hours_migration_to_change
+
+    from {{ ref('int_treasury_reconciliations_change_after_migration') }}
+),
+
+final as (
     select
     -- IDs
-        reconciliation_id,
-        external_financial_account_id,
-        receiver_id,
-        sender_id,
-        return_id,
-        deel_platform_id,
-        deel_platform_oid,
-        netsuite_journal_entry_id,
+        r.reconciliation_id,
+        r.external_financial_account_id,
+        r.receiver_id,
+        r.sender_id,
+        r.return_id,
+        r.deel_platform_id,
+        r.deel_platform_oid,
+        r.netsuite_journal_entry_id,
         -- Strings
-        reconciled_by,
-        explanation,
-        type,
-        deel_platform_type,
-        reconciliation_method,
+        r.reconciled_by,
+        r.explanation,
+        r.type,
+        r.deel_platform_type,
+        r.reconciliation_method,
         -- Numerics
-        attachment_counter_party_amount,
-        attachment_counter_party_currency,
-        attachment_amount,
-        attachment_fx_rate,
-        attachment_currency,
+        r.attachment_counter_party_amount,
+        r.attachment_counter_party_currency,
+        r.attachment_amount,
+        r.attachment_fx_rate,
+        r.attachment_currency,
+        rcm.hours_migration_to_change,
         -- Booleans
-        is_reconciled,
-        is_processed,
+        r.is_reconciled,
+        r.is_processed,
+        rcm.is_reconciliation_modified_after_migration,
         -- Dates
         -- Timestamps
-        created_at,
-        reconciled_at
-    -- Semi-structured data
+        r.created_at,
+        r.reconciled_at,
+        rcm.netsuite_transaction_created_at,
+        rcm.last_change_recorded_at
+        -- Semi-structured data
 
-    from {{ ref('int_treasury_reconciliations') }}
+    from {{ ref('int_treasury_reconciliations') }} as r
+    left join treasury_reconciliations_change_after_migration as rcm
+        on r.reconciliation_id = rcm.reconciliation_id
 )
 
 select *

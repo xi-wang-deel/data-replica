@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: treasury_reconciliations_snapshot_changes
+    config:
+      group: finance
+    description:  |
+
+      This model records changes detected in the treasury reconciliations snapshot. Changes are added in a json format to track what changed from one version to another.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: snapshot_row_order
+        description: |
+          {{ doc("int_treasury_reconciliations_snapshot_changes__snapshot_row_order") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("int_treasury_reconciliations_snapshot_changes__reconciliation_id") }}
+
+      - name: changed_data_json
+        description: |
+          {{ doc("int_treasury_reconciliations_snapshot_changes__changed_data_json") }}
+
+      - name: dbt_valid_from
+        description: |
+          {{ doc("int_treasury_reconciliations_snapshot_changes__dbt_valid_from") }}
+
+      - name: dbt_valid_to
+        description: |
+          {{ doc("int_treasury_reconciliations_snapshot_changes__dbt_valid_to") }}
+
+      - name: change_recorded_at
+        description: |
+          {{ doc("int_treasury_reconciliations_snapshot_changes__change_recorded_at") }}

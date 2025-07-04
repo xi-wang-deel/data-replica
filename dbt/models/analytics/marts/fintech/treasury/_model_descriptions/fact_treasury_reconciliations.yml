@@ -72,6 +72,22 @@ models:
         description: |
           {{ doc("int_treasury_reconciliations__is_processed") }}
 
+      - name: is_reconciliation_modified_after_migration
+        description: |
+          {{ doc("int_treasury_reconciliations_change_after_migration__netsuite_transaction_created_at") }}
+
+      - name: netsuite_transaction_created_at
+        description: |
+          {{ doc("int_treasury_reconciliations_change_after_migration__netsuite_transaction_created_at") }}
+
+      - name: last_change_recorded_at
+        description: |
+          {{ doc("int_treasury_reconciliations_change_after_migration__last_change_recorded_at") }}
+
+      - name: hours_migration_to_change
+        description: |
+          {{ doc("int_treasury_reconciliations_change_after_migration__hours_migration_to_change") }}
+
       - name: deel_platform_id
         description: |
           {{ doc("int_treasury_reconciliations__deel_platform_id") }}

@@ -52,7 +52,7 @@ identify_changes as (
 ),
 
 -- we build an array with the fields that have changed, and show the values of current and previous in two columns (null if there are no changes)
-final as (
+map_changes as (
     select
         {{ dbt_utils.generate_surrogate_key(['reconciliation_id', 'snapshot_row_order']) }} as unique_key,
         reconciliation_id,
@@ -82,6 +82,42 @@ final as (
     from identify_changes
     where has_any_field_changed
     group by all
+),
+
+final as (
+    select
+        -- IDs
+        unique_key,
+        reconciliation_id,
+
+        -- Strings
+        current_type_if_changed,
+        previous_type_if_changed,
+        current_deel_platform_id_if_changed,
+        previous_deel_platform_id_if_changed,
+        current_sender_id_if_changed,
+        previous_sender_id_if_changed,
+        current_receiver_id_if_changed,
+        previous_receiver_id_if_changed,
+        current_deel_platform_type_if_changed,
+        previous_deel_platform_type_if_changed,
+
+        -- Numerics
+        snapshot_row_order,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        dbt_valid_from,
+        dbt_valid_to,
+        change_recorded_at,
+
+        -- Semi-structured data
+        changed_fields_array
+
+    from map_changes
 )
 
 select *
