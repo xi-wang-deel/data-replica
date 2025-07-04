@@ -108,13 +108,6 @@ view: gainsight_activity_timeline {
     description: ""
   }
 
-  dimension: notes_context {
-    group_label: "Activity Timeline Dimensions"
-    type: string
-    sql: ${TABLE}.notes_context ;;
-    description: ""
-  }
-
   dimension: notes_plain_text {
     group_label: "Activity Timeline Dimensions"
     type: string
@@ -122,11 +115,25 @@ view: gainsight_activity_timeline {
     description: "Plain text field to remove special characters from the Activity Notes field"
   }
 
+  dimension: current_notes_plain_text {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.current_notes_plain_text ;;
+    description: "Current values for notes plain text."
+  }
+
+  dimension: notes_context {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.notes_context ;;
+    description: ""
+  }
+
   dimension: onboarding_delay_reason {
     group_label: "Activity Timeline Dimensions"
     type: string
     sql: ${TABLE}.onboarding_delay_reason ;;
-    description: ""
+    description: "Current value for onboarding delay reason."
   }
 
   dimension: current_onboarding_delay_reason {
@@ -141,6 +148,24 @@ view: gainsight_activity_timeline {
     type: string
     sql: ${TABLE}.onboarding_timeline_update_type ;;
     description: ""
+  }
+
+  dimension: current_onboarding_timeline_update_type {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.current_onboarding_timeline_update_type ;;
+    description: "Current value for onboarding timeline update type."
+  }
+
+  dimension: escalation_link {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.escalation_link ;;
+    description: "JIRA link for the escalation."
+    link: {
+      label: "Escalation Link"
+      url: "{{ value }}"
+    }
   }
 
   dimension: is_client_visit_request_approval {
@@ -288,7 +313,7 @@ view: gainsight_activity_timeline {
 
 #{
 
-  measure: count_acitvity_timeline {
+  measure: count_activity_timeline {
     hidden: no
     type: count
     drill_fields: [detail*]

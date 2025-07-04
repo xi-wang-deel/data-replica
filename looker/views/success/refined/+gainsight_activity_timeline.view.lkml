@@ -23,9 +23,18 @@ view:  +gainsight_activity_timeline {
 
 #}
 
-#######################
-# MEASURES
-#######################
+######################
+#------MEASURES------#
+######################
+
+#{
+
+  measure: count_distinct_activity {
+    label: "Count Distinct Activity"
+    type: count_distinct
+    sql: ${activity_timeline_id} ;;
+    description: "Count of distinct activities."
+  }
 
   measure: count_onboarding_activity_delayed {
     group_label: "SP Measures"
@@ -35,6 +44,12 @@ view:  +gainsight_activity_timeline {
     filters: [onboarding_timeline_update_type: "Delayed"]
     drill_fields: [activity_timeline_success_plan_detail*]
   }
+
+#}
+
+######################
+#--------SETS--------#
+######################
 
 #{
 
