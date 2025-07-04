@@ -7,7 +7,7 @@
     unique_key = 'action',
     tags = ['daily', 'engage']
   )
-}}
+}} 
 
 with final as (
     select

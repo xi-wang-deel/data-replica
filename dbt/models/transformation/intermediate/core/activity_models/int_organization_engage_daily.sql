@@ -325,7 +325,8 @@ user_activity_daily as (
         count(distinct case when action = 'ai_created_dev_plan' then hris_organization_user_id end) as count_users_created_ai_dev_plan,
         count(distinct case when action = 'ai_created_career_path' then hris_organization_user_id end)
             as count_users_requested_ai_created_career_paths,
-        count(distinct case when action = 'ai_created_competency' then hris_organization_user_id end) as count_users_created_ai_competency,
+        count(distinct case when action = 'career_development_plan_assigned' then hris_organization_user_id end)
+            as count_users_assigned_career_development_plans,
 
         count(distinct case when action = 'learning_journey_created' then hris_organization_user_id end) as count_users_created_learning_journeys,
         count(distinct case when action = 'ai_created_learning_journey' then hris_organization_user_id end)
@@ -379,6 +380,7 @@ user_activity_daily as (
         sum(case when action = 'ai_created_dev_plan' then count_number_actions else 0 end) as count_ai_created_career_development_plan,
         sum(case when action = 'ai_created_career_path' then count_number_actions else 0 end) as count_ai_created_career_paths,
         sum(case when action = 'ai_created_competency' then count_number_actions else 0 end) as count_ai_created_career_competencies,
+        sum(case when action = 'career_development_plan_assigned' then count_number_actions else 0 end) as count_career_development_plans,
 
         sum(case when action = 'learning_journey_created' then count_number_actions else 0 end) as count_learning_journeys,
         sum(case when action = 'ai_created_learning_journey' then count_number_actions else 0 end) as count_learning_journeys_ai_generated,
@@ -411,6 +413,7 @@ user_activity_daily as (
             'ai_created_dev_plan',
             'ai_created_career_path',
             'ai_created_competency',
+            'career_development_plan_assigned',
             'assignment_created_career'
         ) then hris_organization_user_id end) as count_active_users_career,
 
@@ -505,6 +508,8 @@ final as (
         coalesce(uad.count_career_career_level_resources, 0) as count_career_career_level_resources,
         coalesce(uad.count_ai_created_career_development_plan, 0) as count_ai_created_career_development_plan,
         coalesce(uad.count_ai_created_career_competencies, 0) as count_ai_created_career_competencies,
+        coalesce(uad.count_career_development_plans, 0) as count_career_development_plans,
+        coalesce(uad.count_users_assigned_career_development_plans, 0) as count_users_assigned_career_development_plans,
 
         -- learning
         coalesce(uad.count_learning_journeys, 0) as count_learning_journeys,

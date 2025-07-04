@@ -36,6 +36,8 @@ with final as (
         count_career_competencies,
         count_users_created_career_competencies,
         count_career_career_level_resources,
+        count_career_development_plans,
+        count_users_assigned_career_development_plans,
 
         -- learning
         count_learning_journeys,

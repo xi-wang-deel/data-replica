@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__development_plan_template_actions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.development_plan_template_actions source for downstream data modeling.
+    columns:
+      - name: development_plan_template_actions_id
+        description: |
+          {{ doc("stg_deel_hr_suite__development_plan_template_actions__development_plan_template_actions_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: development_plan_template_id
+        description: |
+          {{ doc("stg_deel_hr_suite__development_plan_template_actions__development_plan_template_id") }}
+      
+      - name: richtext_description
+        description: |
+          {{ doc("stg_deel_hr_suite__development_plan_template_actions__richtext_description") }}
+      
+      - name: position
+        description: |
+          {{ doc("stg_deel_hr_suite__development_plan_template_actions__position") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__development_plan_template_actions__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__development_plan_template_actions__updated_at") }}
+      

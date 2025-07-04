@@ -55,3 +55,9 @@ sources:
       - name: issued_certificates
       - name: actionable_learning_program_resources
       - name: certificates
+      - name: development_plan_template_actions
+      - name: development_plan_templates
+      - name: development_plans
+      - name: hris_organization_user_development_plan_access_rights
+      - name: hris_organization_user_development_plan_action_items
+      - name: hris_organization_user_development_plans

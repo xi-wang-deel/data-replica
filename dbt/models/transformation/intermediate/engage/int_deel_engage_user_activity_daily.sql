@@ -1,4 +1,4 @@
--- int_deel_engage_user_activity_daily.sql
+-- int_deel_engage_user_activity_daily
 
 {{
   config(
@@ -119,6 +119,17 @@ deel_engage_career_ai_generated_career_competency as (
     group by all
 ),
 
+deel_engage_career_development_plans as (
+    select
+        dp.organization_id,
+        dp.created_at::date as reporting_date,
+        dp.assigned_by_hris_organization_user_id::varchar as hris_organization_user_id,
+        'career_development_plan_assigned' as action,
+        count(distinct dp.development_plan_id) as count_number_actions
+    from {{ ref('stg_deel_hr_suite__hris_organization_user_development_plans') }} as dp
+    group by all
+),
+
 career_actions_union as (
     select * from deel_engage_career_paths
     union all
@@ -133,6 +144,8 @@ career_actions_union as (
     select * from deel_engage_career_ai_generated_career_paths
     union all
     select * from deel_engage_career_ai_generated_career_competency
+    union all
+    select * from deel_engage_career_development_plans
 ),
 
 -- LEARNING METRICS

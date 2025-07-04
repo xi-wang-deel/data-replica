@@ -6,6 +6,7 @@ career_level_resource_linked,Career
 ai_created_dev_plan,Career
 ai_created_career_path,Career
 ai_created_competency,Career
+career_development_plan_assigned,Career
 assignment_created_career,Career
 assignment_assignee_career,Career
 learning_journey_created,Learning

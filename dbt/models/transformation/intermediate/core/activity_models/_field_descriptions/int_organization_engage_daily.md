@@ -52,6 +52,10 @@ The number of AI-created career paths for the organization
 The number of users who requested AI-created career paths for the organization
 {% enddocs %}
 
+{% docs int_organization_engage_daily__count_users_assigned_career_development_plans %}
+The number of users who created career development plans
+{% enddocs %}
+
 {% docs int_organization_engage_daily__count_career_frameworks %}
 The number of career frameworks available for the organization
 {% enddocs %}
@@ -214,6 +218,10 @@ The number of users that the organisation will be billed for in the invoice mont
 
 {% docs int_organization_engage_daily__count_ai_created_career_competencies %}
 The number of AI-created career competencies for the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_career_development_plans %}
+The number of career development plans for the organization
 {% enddocs %}
 
 {% docs int_organization_engage_daily__count_ai_created_career_development_plan %}

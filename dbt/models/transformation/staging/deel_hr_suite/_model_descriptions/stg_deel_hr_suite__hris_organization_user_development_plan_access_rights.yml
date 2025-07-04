@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__hris_organization_user_development_plan_access_rights
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.hris_organization_user_development_plan_access_rights source for downstream data modeling.
+    columns:
+      - name: development_plan_access_rights_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plan_access_rights__development_plan_access_rights_id") }}
+        data_tests:
+        - not_null
+        - unique
+      
+      - name: hris_organization_user_development_plan_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plan_access_rights__hris_organization_user_development_plan_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plan_access_rights__organization_id") }}
+      
+      - name: hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plan_access_rights__hris_organization_user_id") }}
+
+      - name: access_type
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plan_access_rights__access_type") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plan_access_rights__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plan_access_rights__updated_at") }}
+
+      

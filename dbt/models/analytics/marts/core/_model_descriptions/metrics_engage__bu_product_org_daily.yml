@@ -218,3 +218,11 @@ models:
       - name: count_users_created_review_assignments
         description: |
           {{ doc("int_organization_engage_daily__count_users_created_review_assignments") }}
+
+      - name: count_assigned_created_career_development_plans
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_assigned_career_development_plans") }}
+
+      - name: count_career_development_plans
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_development_plans") }}
