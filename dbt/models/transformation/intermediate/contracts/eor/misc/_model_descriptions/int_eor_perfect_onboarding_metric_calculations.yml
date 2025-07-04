@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: int_eor_perfect_onboarding_metric_calculations
+    config:
+      group: eor
+    description:  |
+
+      Table containing individual metrics evaluating "perfect onboarding" for EOR contracts
+
+    columns:
+      - name: contract_oid
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__contract_oid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: accuracy_amendments
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__accuracy_amendments") }}
+
+      - name: accuracy_doc_rejections
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__accuracy_doc_rejections") }}
+
+      - name: accuracy_redlines
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__accuracy_redlines") }}
+
+      - name: accuracy_score
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__accuracy_score") }}
+
+      - name: final_score
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__final_score") }}
+
+      - name: final_score_based_on_worst_category
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__final_score_based_on_worst_category") }}
+
+      - name: satisfaction_csat
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__satisfaction_csat") }}
+
+      - name: satisfaction_nps
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__satisfaction_nps") }}
+
+      - name: satisfaction_score
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__satisfaction_score") }}
+
+      - name: speed_onboarding_duration
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__speed_onboarding_duration") }}
+
+      - name: speed_score
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__speed_score") }}
+
+      - name: speed_start_date_delayed
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__speed_start_date_delayed") }}
+
+      - name: support_ai_conv
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__support_ai_conv") }}
+
+      - name: support_ai_conv_feedback
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__support_ai_conv_feedback") }}
+
+      - name: support_opened_tickets
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__support_opened_tickets") }}
+
+      - name: support_score
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__support_score") }}
+
+      - name: eor_signed_ea_at
+        description: |
+          {{ doc("int_eor_perfect_onboarding_metric_calculations__eor_signed_ea_at") }}
