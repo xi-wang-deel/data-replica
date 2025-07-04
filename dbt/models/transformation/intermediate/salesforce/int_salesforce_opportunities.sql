@@ -252,9 +252,8 @@ final as (
         opportunities.main_value,
         opportunities.main_challenge,
         opportunities.qualifying_source_type,
-        opportunities.qualifying_source_category,
-        coalesce(opportunity_qualifying_source_category.qualifying_source_category_gtm, 'no_qualifying_source_category_attributed')
-            as qualifying_source_category_gtm,
+        opportunity_qualifying_source_category.qualifying_source_category,
+        opportunity_qualifying_source_category.horseman,
         opportunities.qualifying_horseman,
         opportunities.deal_room_status,
         opportunities.loss_stage,

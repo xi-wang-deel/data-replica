@@ -5,7 +5,7 @@ models:
     config:
         group: marketing
     description: |
-      Outbound integration model to send opportunity level data from admin to sync to the Opportunity object in Salesforce. 
+      Outbound integration model to send opportunity QSC data from admin to sync to the Opportunity object in Salesforce. 
 
     columns:
       - name: opportunity_id
@@ -15,10 +15,10 @@ models:
           - unique
           - not_null
 
-      - name: deel_opportunity_type
+      - name: qualifying_source_category
         description: |
-          {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }}
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category") }}
 
-      - name: deel_qualifying_source_category
+      - name: horseman
         description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_gtm") }}
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}

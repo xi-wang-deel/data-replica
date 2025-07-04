@@ -67,10 +67,11 @@ with final as (
         main_value_c as main_value,
         what_are_their_main_challenges_c as main_challenge,
         qualifying_source_type_c as qualifying_source_type,
-        iff(
-            qualifying_source_category_c = 'Other', 'no_qualifying_source_category_attributed',
-            qualifying_source_category_c
+        coalesce(
+            nullif(qualifying_source_category_c, 'Other'),
+            'no_qualifying_source_category_attributed'
         ) as qualifying_source_category,
+        coalesce(horseman_c, 'no_qualifying_horseman_attributed') as horseman,
         case
             when qualifying_source_category_c in ('Inbound Marketing Direct', 'Inbound Product', 'Direct Website Demo', 'In-App Demo', 'Self Sign Up')
                 then 'Marketing'
@@ -150,6 +151,7 @@ with final as (
         datediff(month, start_date_c, end_date_c + interval '1 day') as order_form_duration_months,
 
         -- Dates
+        created_date::date as opportunity_created_date,
         first_demo_date_c as first_demo_date,
         sales_qualified_date_c as sales_qualified_date,
         close_date as opportunity_close_date,

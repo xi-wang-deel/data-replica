@@ -1,13 +1,22 @@
 # int_salesforce_opportunity_qualifying_source_category
 
 {% docs int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_gtm %}
-Identifies the primary source category qualifying the opportunity, such as Marketing Influenced or Partner Influenced.
+Stamp by Snowflake, identifies the primary source category qualifying the opportunity, such as Marketing Influenced or Partner Influenced.
 Used to measure the effectiveness of each source type.
 {% enddocs %}
 
 {% docs int_salesforce_opportunity_qualifying_source_category__horseman_gtm %}
-Identifies the primary source category qualifying the opportunity, such as Marketing Influenced or Partner Influenced.
-Used to measure the effectiveness of each source type.
+Stamp by Snowflake, identifies the team responsible for qualifying the opportunity, such as Marketing or SDR
+{% enddocs %}
+
+{% docs int_salesforce_opportunity_qualifying_source_category__qualifying_source_category %}
+SSOT to identify the primary source category qualifying the opportunity.
+Combines legacy Salesforce values and new Snowflake values to provide a unified view.
+{% enddocs %}
+
+{% docs int_salesforce_opportunity_qualifying_source_category__horseman %}
+SSOT to identify the team responsible for qualifying the opportunity.
+Combines legacy Salesforce values and new Snowflake values to provide a unified view.
 {% enddocs %}
 
 {% docs int_salesforce_opportunity_qualifying_source_category__marketing_qualified_date_at_sqo %}

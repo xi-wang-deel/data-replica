@@ -17,37 +17,59 @@
 ] %}
 
  {% set main_reasons = ('% Demo%', 'PQL', 'WhatsApp Direct Website', 'Free Account Sign Up', 'Activated Product Sign Up') %}
- {% set start_date = '2025-03-10' %}
+ -- starting from when we can attribute QSC, tied to MQL start date
+ {% set history_start_date = '2025-03-10' %}
+ -- starting from when we will stamping QSC in Salesforce
+ {% set sf_stamp_start_date = '2025-07-09' %}
 
 with opportunities as (
     select
-        *,
-        opportunity_created_at::date as opportunity_created_date
-    from {{ ref('stg_salesforce_deel__opportunities') }}
-    where
-        sales_qualified_date >= '{{ start_date }}'
+        o.opportunity_id,
+        o.opportunity_name,
+        o.sales_qualified_date,
+        o.opportunity_created_date,
+        o.opportunity_created_by_id,
+        o.qualifying_source_category as qualifying_source_category_src,
+        o.horseman as horseman_src,
+        o.account_id,
+        -- role of the creator at the time of creation
+        max_by(uh.role_group, uh.partition_date) as opportunity_created_by_role_group
+    from
+        {{ ref('stg_salesforce_deel__opportunities') }} as o
+        -- created role by the time of opportunity creation
+        left join {{ ref('int_salesforce_users_daily') }} as uh
+            on
+                o.opportunity_created_by_id = uh.user_id
+                and o.opportunity_created_date >= uh.partition_date
+    group by all
 ),
 
 opportunity_history as (
     select
         *,
         -- handle timezone issues as snowflake store timestamps in UTC but sales_qualified_date_c is a date and can't be converted
-        iff(datediff('day', sales_qualified_date_c, created_date) = 1, partition_date - interval '1 day', partition_date) as partition_date_corrected
+        partition_date - interval '1 day' as partition_date_corrected
     from {{ ref('stg_salesforce_deel__opportunities_daily') }}
     where
-        sales_qualified_date_c >= '{{ start_date }}'
+        partition_date >= '{{ history_start_date }}'
 ),
 
 activities as (
     select * from {{ ref('int_salesforce_activities') }}
     where
         (
+            -- activity calls
             (
                 call_disposition like any ('%Meeting Scheduled%', '%Answered%')
                 and call_disposition not in ('Answered - No Longer with Company', 'Answered- Hang Up')
             )
+            -- activity linkedin
             or startswith(subject, 'Message sent from Sales Navigator')
-            or startswith(subject, '[Outreach] [Email] [In]')
+            -- activity email
+            or (startswith(subject, '[Outreach] [Email] [In]')
+                and not subject ilike any ('%out of office%', '%automatic reply%')
+            )
+            -- activity gifts
             or startswith(subject, '[Reachdesk] claim')
         )
         and activity_owner_role_group = 'SDR' -- by the time of activity should have sales role
@@ -56,12 +78,9 @@ activities as (
         and account_id is not null
 ),
 
-users_history as (
-    select * from {{ ref('int_salesforce_users_daily') }}
-),
-
 account_users as (
     select * from {{ ref('int_account_users') }}
+    where contact_id is not null
 ),
 
 qsc_conditions_mapping as (
@@ -73,7 +92,7 @@ reattribution_mapping as (
 ),
 
 cases as (
-    select * from {{ ref('base_salesforce_deel__cases') }}
+    select * from {{ ref('int_salesforce_cases') }}
     where qsc_reattribution_case is not null
 ),
 
@@ -87,19 +106,20 @@ mql_history as (
     from {{ ref('int_account_user_marketing_qualification') }} as mq
         inner join account_users as au
             on mq.account_user_id = au.account_user_id
-    where mq.marketing_qualified_at >= '{{ start_date }}'
-        and au.contact_id is not null
+    where mq.marketing_qualified_at >= '{{ history_start_date }}'
 ),
 
-opportunity_base as (
+with_opportunity_history as (
     select
         o.opportunity_id,
         o.opportunity_name,
         o.sales_qualified_date,
         o.opportunity_created_date,
         o.opportunity_created_by_id,
+        o.qualifying_source_category_src,
+        o.horseman_src,
         o.account_id,
-        max_by(uh.role_group, uh.partition_date) as opportunity_created_by_role_group,
+        o.opportunity_created_by_role_group,
         max_by(oh.main_poc_c, oh.partition_date_corrected) as opportunity_main_poc_contact_id_at_sqo,
         coalesce(max_by(oh.sdr_owner_user_c, oh.partition_date_corrected) is not null, false) as has_opportunity_sdr_owner_id_at_sqo,
         coalesce(max_by(oh.account_csm_manager_c, oh.partition_date_corrected) is not null, false) as has_account_csm_manager_at_sqo
@@ -109,12 +129,6 @@ opportunity_base as (
             on
                 o.opportunity_id = oh.id
                 and o.sales_qualified_date >= oh.partition_date_corrected
-
-        -- created role by the time of opportunity creation
-        left join users_history as uh
-            on
-                o.opportunity_created_by_id = uh.user_id
-                and o.opportunity_created_date >= uh.partition_date
     group by all
 ),
 
@@ -132,7 +146,7 @@ with_mql_history as (
             , false
         ) as has_other_mql_reason -- helper column
     from
-        opportunity_base as ob
+        with_opportunity_history as ob
         -- the last Marketing Qualified date& reason of POC at the time ofqualification
         left join mql_history as mqlh
             on
@@ -195,6 +209,8 @@ with_qsc_final_reattribution as (
         fr.opportunity_created_by_id,
         fr.opportunity_created_date,
         fr.sales_qualified_date,
+        fr.qualifying_source_category_src,
+        fr.horseman_src,
         fr.opportunity_main_poc_contact_id_at_sqo,
         fr.marketing_qualified_date_at_sqo,
         fr.marketing_qualified_reason_at_sqo,
@@ -206,11 +222,14 @@ with_qsc_final_reattribution as (
         fr.has_sdr_meaningful_connection,    
         max(fr.reattribution_case_created_at) as last_reattribution_case_created_at,
         max_by(fr.qsc_reattribution_case, fr.reattribution_case_created_at) as last_qsc_reattribution_case,
-        max_by(
-            -- first match for *this* case, else keep last to-value, else stick to the original
-            coalesce(rm.qualifying_source_category_to, fr.qualifying_source_category_first_reattribution),
-            -- final reattirbuted qsc based on case, if any
-            iff(reattribution_case_created_at is not null, reattribution_case_created_at, sales_qualified_date)
+        coalesce(
+            max_by(
+                -- first match for *this* case, else keep last to-value, else stick to the original
+                coalesce(rm.qualifying_source_category_to, fr.qualifying_source_category_first_reattribution),
+                -- final reattirbuted qsc based on case, if any
+                iff(reattribution_case_created_at is not null, reattribution_case_created_at, sales_qualified_date)
+            ),
+            'no_qualifying_source_category_attributed'
         ) as qualifying_source_category_gtm
     from with_qsc_first_reattribution as fr
         left join reattribution_mapping as rm
@@ -219,7 +238,7 @@ with_qsc_final_reattribution as (
     group by all
 ),
 
-final as (
+with_horseman as (
     select
         *,
         case
@@ -228,10 +247,21 @@ final as (
             when qualifying_source_category_gtm in ('Partner Demo', 'Partner Referral') then 'Partner'
             when qualifying_source_category_gtm in ('SDR Outbound', 'CS Influenced') then 'SDR'
             when qualifying_source_category_gtm = 'AE Outbound' then 'AE'
+            when qualifying_source_category_gtm in ('Marketing Influenced', 'Partner Influenced', 'Product Influenced') and last_qsc_reattribution_case = 'SDR' then 'SDR'
             when qualifying_source_category_gtm in ('Marketing Influenced', 'Partner Influenced', 'Product Influenced') and has_opportunity_sdr_owner_id_at_sqo = true then 'SDR'
             when qualifying_source_category_gtm in ('Marketing Influenced', 'Partner Influenced', 'Product Influenced') and has_opportunity_sdr_owner_id_at_sqo = false then 'AE'
+            else 'no_qualifying_horseman_attributed'
         end as horseman_gtm
     from with_qsc_final_reattribution
+),
+
+final as (
+    select
+        *,
+        -- new QSC stamped from Snowflake only after decided cut off date
+        iff(sales_qualified_date >= '{{ sf_stamp_start_date }}', qualifying_source_category_gtm, qualifying_source_category_src) as qualifying_source_category,
+        iff(sales_qualified_date >= '{{ sf_stamp_start_date }}', horseman_gtm, horseman_src) as horseman
+    from with_horseman
 )
 
 select * from final

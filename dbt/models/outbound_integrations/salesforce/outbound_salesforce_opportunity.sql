@@ -1,4 +1,4 @@
--- outbound_salesforce_opportunity.sql
+-- outbound_salesforce_opportunity
 
 {{ config(
     materialized = 'incremental',
@@ -6,39 +6,45 @@
     unique_key = 'opportunity_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
+    on_schema_change = 'sync_all_columns',
     tags = ['salesforce'],
 ) }}
+ 
+ {% set start_date = '2025-07-09' %}
 
 with opportunities as (
-    select *
+    select
+        *,
+        {{ dbt_utils.generate_surrogate_key(
+            ['qualifying_source_category', 'horseman']
+        ) }} as qsc_key
     from {{ ref('stg_salesforce_deel__opportunities') }}
-    {% if is_incremental() %} --noqa
-        where opportunity_created_at::date >= (select max(updated_at::date) from {{ this }})
-    {% endif %}
+    where sales_qualified_date >= '{{ start_date }}'
 ),
 
-opportunity_types as (
-    select *
-    from {{ ref('int_salesforce_opportunity_type_gtm') }}
-),
-
-opportunity_qualifying_source_category as (
-    select *
-    from {{ ref('int_salesforce_opportunity_qualifying_source_category') }}
+qualifying_source_category_stamped as (
+    select
+        *,
+        {{ dbt_utils.generate_surrogate_key(
+            ['qualifying_source_category', 'horseman']
+        ) }} as qsc_key
+    from {{ ref('int_salesforce_opportunities') }}
+    where sales_qualified_date >= '{{ start_date }}'
 ),
 
 final as (
     select
-        o.opportunity_id,
-        min(ot.opportunity_type_gtm) as deel_opportunity_type,
-        oqsc.qualifying_source_category_gtm as deel_qualifying_source_category,
+        qsc.opportunity_id,
+        qsc.sales_qualified_date,
+        qsc.qualifying_source_category,
+        qsc.horseman,
         current_timestamp as updated_at
-    from opportunities as o
-        inner join opportunity_types as ot
-            on o.opportunity_id = ot.opportunity_id
-        left join opportunity_qualifying_source_category as oqsc
-            on o.opportunity_id = oqsc.opportunity_id
-    group by all
+    from qualifying_source_category_stamped as qsc
+    {% if is_incremental() %} --noqa
+        left join opportunities as o
+            on qsc.opportunity_id = o.opportunity_id
+        where qsc.qsc_key != o.qsc_key
+    {% endif %} --noqa
 )
 
 select * from final

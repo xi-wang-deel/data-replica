@@ -151,6 +151,14 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
 
+      - name: opportunity_created_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_created_date") }}
+
+      - name: horseman
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__horseman") }}
+
       - name: first_demo_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__first_demo_date") }}

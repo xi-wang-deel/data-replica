@@ -171,6 +171,10 @@ The stage the opportunity was in before it was lost
 The time of when the opportunity was created
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__opportunity_created_date %}
+The date of when the opportunity was created
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__first_demo_date %}
 The date of the first demo being held for the opportunity
 {% enddocs %}
@@ -191,6 +195,11 @@ It can be Inbound, Outbound, Partner or Other.
 {% docs stg_salesforce_deel_opportunities__qualifying_source_category %}
 The last source that drives opportunity to be sales qualified. It is stamped by RevOps team. 
 It is used by marketing team to identify marketing generated SQOs and marketing assisted SQOs.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__horseman %}
+Identifies the team qualifying the opportunity, such as Marketing or SDR.
+Used to measure the effectiveness of each team.
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__deal_room_status %}

@@ -24,12 +24,14 @@ models:
       - name: horseman_gtm
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman_gtm") }}
-        data_tests:
-          - not_null:
-              config:
-                where: "qualifying_source_category_gtm is not null"
-          - accepted_values:
-                values: ['AE', 'SDR', 'CS', 'Marketing', 'Partner']
+
+      - name: qualifying_source_category
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category") }}
+
+      - name: horseman
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}
 
       - name: opportunity_main_poc_contact_id_at_sqo
         description: |

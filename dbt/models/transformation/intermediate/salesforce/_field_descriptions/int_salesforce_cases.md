@@ -1,5 +1,5 @@
-# base_salesforce_deel__cases
+# int_salesforce_cases
 
-{% docs base_salesforce_deel__cases__qsc_reattribution_case %}
+{% docs int_salesforce_cases__qsc_reattribution_case %}
 Indicates whether the case is a QSC reattribution case belong to either SDR or Partner team.
 {% enddocs %}
