@@ -51,7 +51,7 @@ organization_admin_users as (
 ),
 
 final as (
-    select
+    select distinct
         {{ dbt_utils.generate_surrogate_key(['organizations.deel_organization_id', 'user_organizations.deel_user_id']) }} as unique_key,
         organizations.deel_organization_id as organization_id,
         organizations.name as organization_name,
