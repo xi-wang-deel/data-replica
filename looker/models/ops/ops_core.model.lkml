@@ -120,6 +120,21 @@ explore: fact_ops_support_cases {
 explore: fact_ops_workload_tasks {
   label: "Ops Workload Tasks"
   view_label: "» Ops Workload Tasks"
+
+  join: dim_deelers_categorization {
+    view_label: "Assignee"
+    sql_on: ${fact_ops_workload_tasks.deel_user_assignee_id} = ${dim_deelers_categorization.worker_id} ;;
+    relationship: many_to_one
+    type: left_outer
+    fields: [
+      ops_department,
+      manager_work_email,
+      manager_preferred_name,
+      timezone,
+      is_worker_active,
+      is_manager
+    ]
+  }
 }
 
 explore: fact_ops_deelers_monthly {

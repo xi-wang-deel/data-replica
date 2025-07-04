@@ -1,5 +1,5 @@
 view: dim_deelers_categorization {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.data_internal.dim_deelers_categorization
    -- if prod -- analytics.data_internal.dim_deelers_categorization
    ;;
@@ -7,7 +7,7 @@ view: dim_deelers_categorization {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'MARLON_MORO' ;;
@@ -20,7 +20,7 @@ view: dim_deelers_categorization {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: hris_profile_id {
@@ -135,6 +135,12 @@ view: dim_deelers_categorization {
     type: string
     sql: ${TABLE}.department ;;
     description: "The worker department"
+  }
+
+  dimension: ops_department {
+    type: string
+    sql: ${TABLE}.ops_department ;;
+    description: "Ops department of the worker. This is only filled for workers under COGS and reflects the widely recognised ops verticals as defined by the team."
   }
 
   dimension: finance_department {

@@ -43,10 +43,10 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
       sum_nrt_breaches,
       sum_tpt_breaches,
       sum_trt_breaches,
-      sum_frt_fulfillments,
-      sum_nrt_fulfillments,
-      sum_tpt_fulfillments,
-      sum_trt_fulfillments
+      sum_frt_sla_fulfillments,
+      sum_nrt_sla_fulfillments,
+      sum_tpt_sla_fulfillments,
+      sum_trt_sla_fulfillments
     ]
   }
 
@@ -402,39 +402,66 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     drill_fields: [sla_details*]
   }
 
-  measure: sum_frt_fulfillments {
-    label: "Total # FRT Fulfillments"
+  measure: sum_frt_metric_fulfillments {
+    label: "Total # FRT Metric Fulfillments"
+    group_label: "ZD Metric Fulfillments"
+    type: sum
+    sql: ${first_reply_time_fulfilled_metric_instances_by_agent} ;;
+    description: "Total number of FRT metric fulfillments by the agent"
+    drill_fields: [sla_details*]
+  }
+
+  measure: sum_nrt_metric_fulfillments {
+    label: "Total # NRT Metric Fulfillments"
+    group_label: "ZD Metric Fulfillments"
+    type: sum
+    sql: ${next_reply_time_fulfilled_metric_instances_by_agent} ;;
+    description: "Total number of NRT metric fulfillments by the agent"
+    drill_fields: [sla_details*]
+  }
+
+  measure: sum_speed_of_answer_metric_fulfillments {
+    label: "Total # Speed of Answer Metric Fulfillments"
+    group_label: "ZD Metric Fulfillments"
+    type: sum
+    sql: ${speed_of_answer_fulfilled_metric_instances_by_agent} ;;
+    description: "Total number of Speed of Answer metric fulfillments by the agent"
+    drill_fields: [sla_details*]
+  }
+
+  measure: sum_frt_sla_fulfillments {
+    label: "Total # FRT SLA Fulfillments"
     group_label: "ZD SLA Fulfillments"
     type: sum
     sql: ${first_reply_time_sla_fulfilled_count_by_agent} ;;
-    description: "Total number of FRT fulfillments by the agent"
+    description: "Total number of fulfilled FRT SLA instances by the agent"
     drill_fields: [sla_details*]
   }
 
-  measure: sum_nrt_fulfillments {
-    label: "Total # NRT Fulfillments"
+  measure: sum_nrt_sla_fulfillments {
+    label: "Total # NRT SLA Fulfillments"
     group_label: "ZD SLA Fulfillments"
     type: sum
     sql: ${next_reply_time_sla_fulfilled_count_by_agent} ;;
-    description: "Total number of NRT breaches by the agent"
+    description: "Total number of fulfilled NRT SLA instances by the agent"
     drill_fields: [sla_details*]
   }
 
-  measure: sum_tpt_fulfillments {
-    label: "Total # TPT Fulfillments"
+  measure: sum_tpt_sla_fulfillments {
+    label: "Total # TPT SLA Fulfillments"
     group_label: "ZD SLA Fulfillments"
     type: sum
     sql: ${requester_wait_time_sla_fulfilled_count_by_agent} ;;
-    description: "Total number of TPT breaches by the agent"
+    description: "Total number of fulfilled TPT SLA instances by the agent"
     drill_fields: [sla_details*]
   }
 
-  measure: sum_trt_fulfillments {
-    label: "Total # TRT Fulfillments"
+  measure: sum_trt_sla_fulfillments {
+    label: "Total # TRT SLA Fulfillments"
     group_label: "ZD SLA Fulfillments"
     type: sum
     sql: ${resolution_time_sla_fulfilled_count_by_agent} ;;
-    description: "Total number of TRT breaches by the agent"
+    description: "Total number of fulfilled TRT SLA instances by the agent"
     drill_fields: [sla_details*]
   }
 
@@ -489,6 +516,15 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${total_business_seconds_used_to_fulfill_trt_by_agent} ;;
     description: "Total number of business seconds used to fulfill TRT across all tickets"
+    hidden: yes
+  }
+
+  measure: sum_total_business_seconds_used_to_fulfill_speed_of_answer {
+    label: "Total ZD Speed of Answer Business Seconds"
+    group_label: "ZD Metric Times"
+    type: sum
+    sql: ${total_business_seconds_used_to_fulfill_speed_of_answer_by_agent} ;;
+    description: "Total number of business seconds used to fulfill speed of answer across all tickets"
     hidden: yes
   }
 
@@ -604,7 +640,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     label: "% ZD FRT Responses with SLA Breach"
     type: number
     value_format_name: percent_2
-    sql: ${sum_frt_breached_fulfillments}/nullif(${sum_frt_fulfillments}, 0) ;;
+    sql: ${sum_frt_breached_fulfillments}/nullif(${sum_frt_sla_fulfillments}, 0) ;;
     description: "Percentage of ZD replies with FRT SLA breach"
     group_label: "ZD SLA Breaches"
     drill_fields: [sla_details*]
@@ -614,7 +650,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     label: "% ZD NRT Responses with SLA Breach"
     type: number
     value_format_name: percent_2
-    sql: ${sum_nrt_breached_fulfillments}/nullif(${sum_nrt_fulfillments}, 0) ;;
+    sql: ${sum_nrt_breached_fulfillments}/nullif(${sum_nrt_sla_fulfillments}, 0) ;;
     description: "Percentage of ZD replies with NRT SLA breach"
     group_label: "ZD SLA Breaches"
     drill_fields: [sla_details*]
@@ -644,7 +680,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     label: "Avg FRT (Business Seconds)"
     type: number
     value_format_name: decimal_2
-    sql: ${sum_total_business_seconds_used_to_fulfill_frt}/nullif(${sum_frt_fulfillments}, 0) ;;
+    sql: ${sum_total_business_seconds_used_to_fulfill_frt}/nullif(${sum_frt_metric_fulfillments}, 0) ;;
     description: "Average first reply time in business seconds on replies sent by the agent"
     group_label: "ZD Metric Times"
     drill_fields: [metric_details*]
@@ -654,8 +690,18 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     label: "Avg NRT (Business Seconds)"
     type: number
     value_format_name: decimal_2
-    sql: ${sum_total_business_seconds_used_to_fulfill_nrt}/nullif(${sum_nrt_fulfillments}, 0) ;;
+    sql: ${sum_total_business_seconds_used_to_fulfill_nrt}/nullif(${sum_nrt_metric_fulfillments}, 0) ;;
     description: "Average next reply time in business seconds on replies sent by the agent"
+    group_label: "ZD Metric Times"
+    drill_fields: [metric_details*]
+  }
+
+  measure: avg_business_seconds_used_to_fulfill_speed_of_answer {
+    label: "Avg Speed of Answer (Business Seconds)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${sum_total_business_seconds_used_to_fulfill_speed_of_answer}/nullif(${sum_speed_of_answer_metric_fulfillments}, 0) ;;
+    description: "Average speed of answer in business seconds on replies sent by the agent. This is only counted for the first reply instance on the ticket, and is counted towards the agent assigned at the time of this reply. The calculation starts when this agent is assigned."
     group_label: "ZD Metric Times"
     drill_fields: [metric_details*]
   }
@@ -680,6 +726,16 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     drill_fields: [metric_details*]
   }
 
+  measure: avg_business_minutes_used_to_fulfill_speed_of_answer {
+    label: "Avg Speed of Answer (Business Minutes)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${avg_business_seconds_used_to_fulfill_speed_of_answer}/60.0 ;;
+    description: "Average speed of answer in business minutes on replies sent by the agent. This is only counted for the first reply instance on the ticket, and is counted towards the agent assigned at the time of this reply. The calculation starts when this agent is assigned."
+    group_label: "ZD Metric Times"
+    drill_fields: [metric_details*]
+  }
+
   measure: avg_business_hours_used_to_fulfill_frt {
     label: "Avg FRT (Business Hours)"
     type: number
@@ -696,6 +752,16 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     value_format_name: decimal_2
     sql: ${avg_business_seconds_used_to_fulfill_nrt}/3600.0 ;;
     description: "Average next reply time in business hours on replies sent by the agent"
+    group_label: "ZD Metric Times"
+    drill_fields: [metric_details*]
+  }
+
+  measure: avg_business_hours_used_to_fulfill_speed_of_answer {
+    label: "Avg Speed of Answer (Business Hours)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${avg_business_seconds_used_to_fulfill_speed_of_answer}/3600.0 ;;
+    description: "Average speed of answer in business hours on replies sent by the agent. This is only counted for the first reply instance on the ticket, and is counted towards the agent assigned at the time of this reply. The calculation starts when this agent is assigned."
     group_label: "ZD Metric Times"
     drill_fields: [metric_details*]
   }

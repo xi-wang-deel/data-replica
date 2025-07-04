@@ -162,6 +162,13 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
     hidden: yes
   }
 
+  dimension: total_business_seconds_used_to_fulfill_speed_of_answer_by_agent {
+    type: number
+    sql: ${TABLE}.total_business_seconds_used_to_fulfill_speed_of_answer_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
   dimension: first_reply_time_sla_fulfilled_count_by_agent {
     type: number
     sql: ${TABLE}.first_reply_time_sla_fulfilled_count_by_agent ;;
@@ -246,6 +253,41 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
     hidden: yes
   }
 
+  dimension: first_reply_time_fulfilled_metric_instances_by_agent {
+    type: number
+    sql: ${TABLE}.first_reply_time_fulfilled_metric_instances_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: next_reply_time_fulfilled_metric_instances_by_agent {
+    type: number
+    sql: ${TABLE}.next_reply_time_fulfilled_metric_instances_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: resolution_time_fulfilled_metric_instances_by_agent {
+    type: number
+    sql: ${TABLE}.resolution_time_fulfilled_metric_instances_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: requester_wait_time_fulfilled_metric_instances_by_agent {
+    type: number
+    sql: ${TABLE}.requester_wait_time_fulfilled_metric_instances_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: speed_of_answer_fulfilled_metric_instances_by_agent {
+    type: number
+    sql: ${TABLE}.speed_of_answer_fulfilled_metric_instances_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
   dimension: first_reply_time_sla_breached_fulfillment_count_by_agent {
     type: number
     sql: ${TABLE}.first_reply_time_sla_breached_fulfillment_count_by_agent ;;
@@ -298,34 +340,6 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
   dimension: resolution_time_breach_unfulfilled_eod_count_by_agent {
     type: number
     sql: ${TABLE}.resolution_time_breach_unfulfilled_eod_count_by_agent ;;
-    description: ""
-    hidden: yes
-  }
-
-  dimension: first_reply_time_activations {
-    type: number
-    sql: ${TABLE}.first_reply_time_activations ;;
-    description: ""
-    hidden: yes
-  }
-
-  dimension: next_reply_time_activations {
-    type: number
-    sql: ${TABLE}.next_reply_time_activations ;;
-    description: ""
-    hidden: yes
-  }
-
-  dimension: requester_wait_time_activations {
-    type: number
-    sql: ${TABLE}.requester_wait_time_activations ;;
-    description: ""
-    hidden: yes
-  }
-
-  dimension: resolution_time_activations {
-    type: number
-    sql: ${TABLE}.resolution_time_activations ;;
     description: ""
     hidden: yes
   }
