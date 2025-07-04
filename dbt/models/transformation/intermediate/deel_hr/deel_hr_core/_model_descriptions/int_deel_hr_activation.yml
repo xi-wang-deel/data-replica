@@ -47,10 +47,6 @@ models:
         description: |
           {{ doc("int_deel_hr_activation__has_workforce_data") }}
 
-      - name: cognism_workforce_size
-        description: |
-          {{ doc("int_deel_hr_activation__cognism_workforce_size") }}
-
       - name: user_workforce_size
         description: |
           {{ doc("int_deel_hr_activation__user_workforce_size") }}
@@ -114,3 +110,15 @@ models:
       - name: is_num_habit_features_used_above_threshold
         description: |
           {{ doc('int_deel_hr_activation__is_num_habit_features_used_above_threshold') }}
+
+      - name: has_gp_or_hris_active_workers
+        description: |
+          {{ doc('int_deel_hr_activation_setup__has_gp_or_hris_active_workers') }}
+
+      - name: has_used_hris_integration_l90d
+        description: |
+          {{ doc('int_deel_hr_activation_setup__has_used_hris_integration_l90d') }}
+
+      - name: is_matching_setup_conditions
+        description: |
+          {{ doc('int_deel_hr_activation_setup__is_matching_setup_conditions') }}

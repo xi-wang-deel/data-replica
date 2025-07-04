@@ -47,7 +47,6 @@ legacy_setup as (
         organization_id,
         is_deel_hr_active_on_date,
         has_workforce_data,
-        cognism_workforce_size,
         user_workforce_size,
         csm_edited_workforce_size,
         total_workforce,
@@ -60,7 +59,10 @@ legacy_setup as (
         n_days_from_first_workforce_data,
         setup_reached_reason,
         workforce_source_on_setup_date,
-        is_percentage_workers_on_deel_above_threshold
+        is_percentage_workers_on_deel_above_threshold,
+        is_matching_setup_conditions,
+        has_used_hris_integration_l90d,
+        has_gp_or_hris_active_workers
 
     from {{ ref('int_deel_hr_activation_setup') }}
 ),
@@ -78,7 +80,6 @@ aggregated_results as (
         --setup moment columns
         setup.is_deel_hr_active_on_date,
         setup.has_workforce_data,
-        setup.cognism_workforce_size,
         setup.user_workforce_size,
         setup.csm_edited_workforce_size,
         setup.total_workforce,
@@ -92,6 +93,9 @@ aggregated_results as (
         setup.setup_reached_reason,
         setup.workforce_source_on_setup_date,
         setup.is_percentage_workers_on_deel_above_threshold,
+        setup.is_matching_setup_conditions,
+        setup.has_used_hris_integration_l90d,
+        setup.has_gp_or_hris_active_workers,
 
         time_off.earliest_time_off_approved_date
 

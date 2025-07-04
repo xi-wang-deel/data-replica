@@ -102,10 +102,12 @@ with final as (
         sum_features_used_28d,
         company_segment,
         company_size_segment,
+        has_gp_or_hris_active_workers,
+        has_used_hris_integration_l90d,
+        is_matching_setup_conditions,
         active_count,
         earliest_time_off_approved_date,
         has_workforce_data,
-        cognism_workforce_size,
         user_workforce_size,
         csm_edited_workforce_size,
         total_workforce,
@@ -113,7 +115,16 @@ with final as (
         time_tracking_shift_entries,
         time_tracking_api_base_url,
         time_tracking_api_requests,
-        time_tracking_failed_api_requests
+        time_tracking_failed_api_requests,
+        is_num_habit_features_used_above_threshold,
+        workforce_source,
+        percentage_workers_on_deel,
+        has_workforce_decreased,
+        have_active_workers_increased,
+        n_days_from_deel_hr_first_snapshot,
+        n_days_from_first_workforce_data,
+        setup_reached_reason,
+        workforce_source_on_setup_date
 
     from {{ ref('int_organization_deelhr_daily') }}
 )

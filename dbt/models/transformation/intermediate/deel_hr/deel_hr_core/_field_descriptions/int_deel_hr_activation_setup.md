@@ -1,7 +1,11 @@
 # int_deel_hr_activation_setup
 
 {% docs int_deel_hr_activation_setup__has_setup_moment_on_date %}
-This flag is true from the date in which the company has onboarded in Deel HR 80% of its workers onwards
+This flag indicates whether the organization has reached a "setup moment" on a given date and is immutable going forward. A setup moment occurs when the following conditions are met:
+
+1. The percentage of active workers on Deel is greater than or equal to 80% of the total workforce.
+2. The organization has active workers associated with GP or HRIS integrations.
+3. The organization has not used an HRIS integration in the last 90 days.
 {% enddocs %}
 
 {% docs int_deel_hr_activation_setup__is_deel_hr_active_on_date %}
@@ -56,7 +60,20 @@ The cause of the Setup moment achievement
 Workforce source on the date the company reached Setup moment
 {% enddocs %}
 
-{% docs int_deel_hr_activation_setup__is_percentage_workers_on_deel_above_threshold %}
-Whether the active workers are >=80% of the workforce (for SMBs) or >=100% of the workforce (other segments)
+{% docs int_deel_hr_activation_setup__is_percentage_workers_on_deel_above_threshold %} This flag indicates whether the percentage of active workers on Deel is greater than or equal to 80% of the total workforce. It is calculated as active_count / total_workforce >= 0.8.
 {% enddocs %}
-is_percentage_workers_on_deel_above_threshold
+
+{% docs int_deel_hr_activation_setup__has_gp_or_hris_active_workers %}
+This flag indicates whether the organization has active workers associated with either GP (Global Payroll) or HRIS (Human Resource Information System) integrations on the given date. t is derived from the orgs_with_gp_hris CTE, which checks if the count of distinct hris_profile_id is greater than 0.
+{% enddocs %}
+
+{% docs int_deel_hr_activation_setup__has_used_hris_integration_l90d %}
+This flag indicates whether the organization has successfully used an HRIS integration in the last 90 days. It is derived from the orgs_with_active_hris_integrations CTE, which checks for successful HRIS syncs within the specified time frame. The flag is set to true if the organization has at least one successful sync; otherwise, it is false.
+{% enddocs %}
+
+{% docs int_deel_hr_activation_setup__is_matching_setup_conditions %}
+This flag indicates whether the organization meets the setup conditions on a given date. The setup conditions are as follows:
+1. The percentage of active workers on Deel is greater than or equal to 80% of the total workforce.
+2. The organization has active workers associated with GP or HRIS integrations.
+3. The organization has not used an HRIS integration in the last 90 days.
+{% enddocs %}

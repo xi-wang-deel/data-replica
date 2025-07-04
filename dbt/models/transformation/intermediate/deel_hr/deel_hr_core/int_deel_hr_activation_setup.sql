@@ -7,7 +7,7 @@
 ) }}
 
 
-with cross_join_base as (
+with cross_join as (
     select
         d.date,
         o.organization_id
@@ -26,9 +26,6 @@ active_contracts_by_snapshot as (
     where is_active_on_date = true
 ),
 
----- START FILTERING ELIGIBLE ORGANIZATIONS ----
-
-
 orgs_with_gp_hris as (
     select
         organization_id,
@@ -41,39 +38,31 @@ orgs_with_gp_hris as (
     having count(distinct hris_profile_id) > 0
 ),
 
-orgs_with_active_hris_integrations as (
+recent_hris_syncs as (
     select
         organization_id,
-        sync_created_at::date as date,
-        count(distinct sync_id) as successful_hris_sync_count
+        sync_created_at::date as sync_date,
+        sync_id
     from {{ ref('int_integration_syncs') }}
     where
         integration_category = 'hris'
         and is_synced = true
-
-    group by organization_id, date
+        and sync_created_at::date >= dateadd('day', -90, '2023-01-01') -- covers earliest reporting date
 ),
 
-cross_join as (
+orgs_with_active_hris_integrations as (
     select
-        b.date,
-        b.organization_id
-    from cross_join_base as b
-
-        inner join orgs_with_gp_hris as o
+        c.date,
+        c.organization_id,
+        count(distinct r.sync_id) as successful_hris_sync_count
+    from cross_join as c
+        left join recent_hris_syncs as r
             on
-                b.organization_id = o.organization_id
-                and b.date = o.date
+                c.organization_id = r.organization_id
+                and r.sync_date between dateadd('day', -90, c.date) and c.date
+    group by c.organization_id, c.date
 
-        left join orgs_with_active_hris_integrations as e
-            on
-                b.organization_id = e.organization_id
-                and e.date between b.date - interval '90 day' and b.date
-
-    where e.organization_id is null -- exclude organizations with active HRIS integrations in last 90 days
 ),
-
----- END FILTERING ELIGIBLE ORGANIZATIONS ----
 
 workforce_size_updates_cte_1 as (
     select
@@ -169,8 +158,9 @@ aggregated_results as (
         account_enriched.num_employees_enriched_source as account_enriched_workforce_source,
         admin_workforce_data.user_workforce_size,
         csm_edited_workforce.size as csm_edited_workforce_size,
-        account_enriched.num_employees_enriched as total_workforce
-
+        account_enriched.num_employees_enriched as total_workforce,
+        iff(orgs_with_gp_hris.hris_profiles_count > 0, true, false) as has_gp_or_hris_active_workers,
+        iff(integrations.successful_hris_sync_count > 0, true, false) as has_used_hris_integration_l90d
 
     from cross_join
         left join account_enriched_data as account_enriched
@@ -189,6 +179,15 @@ aggregated_results as (
             on
                 cross_join.organization_id = int_contract_activity_daily.organization_id
                 and cross_join.date = int_contract_activity_daily.date
+        left join orgs_with_gp_hris
+            on
+                cross_join.organization_id = orgs_with_gp_hris.organization_id
+                and cross_join.date = orgs_with_gp_hris.date
+        left join orgs_with_active_hris_integrations as integrations
+            on
+                cross_join.organization_id = integrations.organization_id
+                and cross_join.date = integrations.date
+
 ),
 
 first_workforce_data_cte as (
@@ -209,14 +208,15 @@ first_deel_hr_snapshot_cte as (
     group by organization_id
 ),
 
-final as (
+setup_logic as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['aggr.reporting_date', 'aggr.organization_id']) }} as unique_key,
         aggr.reporting_date,
         aggr.organization_id,
         aggr.is_deel_hr_active_on_date,
         aggr.company_size_segment,
+        aggr.has_gp_or_hris_active_workers,
+        aggr.has_used_hris_integration_l90d,
         aggr.has_workforce_data,
         aggr.user_workforce_size,
         aggr.csm_edited_workforce_size,
@@ -225,25 +225,12 @@ final as (
         aggr.active_count,
         aggr.active_count / aggr.total_workforce as percentage_workers_on_deel,
         percentage_workers_on_deel >= 0.8 as is_percentage_workers_on_deel_above_threshold,
-        conditional_true_event(
-            is_percentage_workers_on_deel_above_threshold
-        )
-            over (partition by aggr.organization_id order by aggr.reporting_date)
-        > 0 as has_setup_moment_on_date,
-        coalesce(
-            aggr.total_workforce < lag(aggr.total_workforce) over (partition by aggr.organization_id order by aggr.reporting_date),
-            false
-        ) as has_workforce_decreased,
-        coalesce(
-            aggr.active_count > coalesce(lag(aggr.active_count) over (partition by aggr.organization_id order by aggr.reporting_date), 0),
-            false
-        ) as have_active_workers_increased,
-        min(iff(is_percentage_workers_on_deel_above_threshold, aggr.reporting_date, null))
-            over (partition by aggr.organization_id order by aggr.reporting_date)
-            as setup_reached_date,
+        iff(
+            is_percentage_workers_on_deel_above_threshold and aggr.has_gp_or_hris_active_workers
+            and aggr.has_used_hris_integration_l90d = false, true, false
+        ) as is_matching_setup_conditions,
         datediff('day', dhr.first_deel_hr_snapshot, aggr.reporting_date) as n_days_from_deel_hr_first_snapshot,
         datediff('day', fwf.first_workforce_data, aggr.reporting_date) as n_days_from_first_workforce_data
-
 
     from aggregated_results as aggr
         left join first_workforce_data_cte as fwf
@@ -252,42 +239,52 @@ final as (
             on aggr.organization_id = dhr.organization_id
 ),
 
+setup_immutability as (
+    select
+        setup_logic.*,
+        conditional_true_event(setup_logic.is_matching_setup_conditions)
+            over (partition by setup_logic.organization_id order by setup_logic.reporting_date)
+        > 0 as has_setup_moment_on_date,
+        coalesce(
+            setup_logic.total_workforce
+            < lag(setup_logic.total_workforce) over (partition by setup_logic.organization_id order by setup_logic.reporting_date),
+            false
+        ) as has_workforce_decreased,
+        coalesce(
+            setup_logic.active_count
+            > coalesce(lag(setup_logic.active_count) over (partition by setup_logic.organization_id order by setup_logic.reporting_date), 0),
+            false
+        ) as have_active_workers_increased,
+        min(iff(setup_logic.is_matching_setup_conditions, setup_logic.reporting_date, null))
+            over (partition by setup_logic.organization_id order by setup_logic.reporting_date)
+            as setup_reached_date
+
+    from setup_logic
+),
+
 setup_date_source as (
     select
         organization_id,
+        workforce_source as workforce_source_on_setup_date,
         case
             when has_workforce_decreased then 'workforce_decreased'
             when have_active_workers_increased then 'worker_increased'
             when n_days_from_deel_hr_first_snapshot = 0 then 'first_deel_hr_snapshot'
             when n_days_from_first_workforce_data = 0 then 'first_workforce_data'
-        end as setup_reached_reason,
-        workforce_source as workforce_source_on_setup_date
-    from final
+        end as setup_reached_reason
+    from setup_immutability
     where reporting_date = setup_reached_date
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['setup_immutability.reporting_date', 'setup_immutability.organization_id']) }} as unique_key,
+        setup_immutability.*,
+        setup_date_source.setup_reached_reason,
+        setup_date_source.workforce_source_on_setup_date
+
+    from setup_immutability
+        left join setup_date_source on setup_immutability.organization_id = setup_date_source.organization_id
 )
 
-select
-    final.unique_key,
-    final.reporting_date,
-    final.organization_id,
-    final.is_deel_hr_active_on_date,
-    final.company_size_segment,
-    final.has_workforce_data,
-    final.total_workforce as cognism_workforce_size, -- temporarily using this column name for consistency with existing data
-    final.user_workforce_size,
-    final.csm_edited_workforce_size,
-    final.total_workforce,
-    final.workforce_source,
-    final.active_count,
-    final.percentage_workers_on_deel,
-    final.is_percentage_workers_on_deel_above_threshold,
-    final.has_workforce_decreased,
-    final.have_active_workers_increased,
-    final.n_days_from_deel_hr_first_snapshot,
-    final.n_days_from_first_workforce_data,
-    final.has_setup_moment_on_date,
-    setup_date_source.setup_reached_reason,
-    setup_date_source.workforce_source_on_setup_date
-
-from final
-    left join setup_date_source on final.organization_id = setup_date_source.organization_id
+select * from final

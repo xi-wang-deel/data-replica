@@ -20,10 +20,6 @@ Boolean flag denoting if any Deel HR feature was active for the organization on 
 Indicates whether workforce data is available for the organization on the specified date.
 {% enddocs %}
 
-{% docs int_deel_hr_activation__cognism_workforce_size %}
-The workforce size as estimated by Cognism for the organization.
-{% enddocs %}
-
 {% docs int_deel_hr_activation__user_workforce_size %}
 The workforce size as entered by the user for the organization.
 {% enddocs %}

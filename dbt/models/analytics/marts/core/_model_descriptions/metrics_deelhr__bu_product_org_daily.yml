@@ -305,3 +305,51 @@ models:
       - name: time_tracking_shift_entries
         description: |
           {{ doc("int_organization_deelhr_daily__time_tracking_shift_entries") }}
+
+      - name: has_gp_or_hris_active_workers
+        description: |
+          {{ doc('int_deel_hr_activation_setup__has_gp_or_hris_active_workers') }}
+
+      - name: has_used_hris_integration_l90d
+        description: |
+          {{ doc('int_deel_hr_activation_setup__has_used_hris_integration_l90d') }}
+
+      - name: is_matching_setup_conditions
+        description: |
+          {{ doc('int_deel_hr_activation_setup__is_matching_setup_conditions') }}
+
+      - name: is_num_habit_features_used_above_threshold
+        description: |
+          {{ doc('int_deel_hr_activation__is_num_habit_features_used_above_threshold') }}
+
+      - name: workforce_source
+        description: |
+          {{ doc('int_deel_hr_activation_setup__workforce_source') }}
+
+      - name: percentage_workers_on_deel
+        description: |
+          {{ doc('int_deel_hr_activation_setup__percentage_workers_on_deel') }}
+
+      - name: has_workforce_decreased
+        description: |
+          {{ doc('int_deel_hr_activation_setup__has_workforce_decreased') }}
+
+      - name: have_active_workers_increased
+        description: |
+          {{ doc('int_deel_hr_activation_setup__have_active_workers_increased') }}
+
+      - name: n_days_from_deel_hr_first_snapshot
+        description: |
+          {{ doc('int_deel_hr_activation_setup__n_days_from_deel_hr_first_snapshot') }}
+
+      - name: n_days_from_first_workforce_data
+        description: |
+          {{ doc('int_deel_hr_activation_setup__n_days_from_first_workforce_data') }}
+
+      - name: setup_reached_reason
+        description: |
+          {{ doc('int_deel_hr_activation_setup__setup_reached_reason') }}
+
+      - name: workforce_source_on_setup_date
+        description: |
+          {{ doc('int_deel_hr_activation_setup__workforce_source_on_setup_date') }}

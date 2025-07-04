@@ -500,18 +500,30 @@ activation_metrics as (
     select
         organization_id,
         reporting_date,
+        has_gp_or_hris_active_workers,
+        has_used_hris_integration_l90d,
+        is_matching_setup_conditions,
         earliest_time_off_approved_date,
         has_workforce_data,
         total_workforce,
         active_count,
         is_deel_hr_active_on_date,
-        cognism_workforce_size,
         user_workforce_size,
         csm_edited_workforce_size,
         sum_habit_features_adopted_30d,
         has_setup_moment_on_date,
         has_aha_moment_on_date,
-        has_habit_moment_on_date
+        has_habit_moment_on_date,
+        is_num_habit_features_used_above_threshold,
+        workforce_source,
+        percentage_workers_on_deel,
+        has_workforce_decreased,
+        have_active_workers_increased,
+        n_days_from_deel_hr_first_snapshot,
+        n_days_from_first_workforce_data,
+        setup_reached_reason,
+        workforce_source_on_setup_date
+
     from {{ ref('int_deel_hr_activation') }}
 ),
 
@@ -782,7 +794,9 @@ aggregated_results as (
 
         -- deel_hr activation
         activation_metrics.is_deel_hr_active_on_date,
-        activation_metrics.cognism_workforce_size,
+        activation_metrics.is_matching_setup_conditions,
+        activation_metrics.has_gp_or_hris_active_workers,
+        activation_metrics.has_used_hris_integration_l90d,
         activation_metrics.user_workforce_size,
         activation_metrics.csm_edited_workforce_size,
         activation_metrics.earliest_time_off_approved_date,
@@ -794,6 +808,15 @@ aggregated_results as (
         activation_metrics.has_setup_moment_on_date,
         activation_metrics.has_aha_moment_on_date,
         activation_metrics.has_habit_moment_on_date,
+        activation_metrics.is_num_habit_features_used_above_threshold,
+        activation_metrics.workforce_source,
+        activation_metrics.percentage_workers_on_deel,
+        activation_metrics.has_workforce_decreased,
+        activation_metrics.have_active_workers_increased,
+        activation_metrics.n_days_from_deel_hr_first_snapshot,
+        activation_metrics.n_days_from_first_workforce_data,
+        activation_metrics.setup_reached_reason,
+        activation_metrics.workforce_source_on_setup_date,
 
         -- custom role assignments
         coalesce(custom_role_assignments.count_custom_role_assignments, 0) as count_custom_role_assignments,
@@ -1006,10 +1029,12 @@ final as (
         primary_product_code,
         company_segment,
         company_size_segment,
+        is_matching_setup_conditions,
+        has_gp_or_hris_active_workers,
+        has_used_hris_integration_l90d,
         active_count,
         earliest_time_off_approved_date,
         has_workforce_data,
-        cognism_workforce_size,
         user_workforce_size,
         csm_edited_workforce_size,
         total_workforce,
@@ -1091,6 +1116,16 @@ final as (
         time_tracking_api_base_url,
         time_tracking_api_requests,
         time_tracking_failed_api_requests,
+
+        is_num_habit_features_used_above_threshold,
+        workforce_source,
+        percentage_workers_on_deel,
+        has_workforce_decreased,
+        have_active_workers_increased,
+        n_days_from_deel_hr_first_snapshot,
+        n_days_from_first_workforce_data,
+        setup_reached_reason,
+        workforce_source_on_setup_date,
 
         -- activation moments
         has_setup_moment_on_date,
