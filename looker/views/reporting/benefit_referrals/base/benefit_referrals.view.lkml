@@ -23,6 +23,12 @@ view: rpt_benefit_referrals {
 
 #{
 
+  dimension: account_id {
+    type: string
+    sql: ${TABLE}.account_id ;;
+    description: "Identifier for an accunt in Salesforce"
+  }
+
   dimension: opportunity_id {
     type: string
     sql: ${TABLE}.opportunity_id ;;
@@ -63,6 +69,13 @@ view: rpt_benefit_referrals {
     description: "These fields are used for analysis of benefit referrals, which are tracked in the Opportunity object on Salesforce despite
     not being actual opportunities (i.e. they don't have products, no sales cycle etc), just revenue we get from referring customers
     to other companies"
+  }
+
+  dimension: benefit_type {
+    label: "Benefit Type"
+    type: string
+    sql: ${TABLE}.benefit_referrals_benefit_category_type ;;
+    description: "Benefit type refers to the opportunity raised on Salesforce, whether procuring a benefit from a PEO benefit provider or referring to a partner."
   }
 
   dimension: benefit_referrals_referral_country {
