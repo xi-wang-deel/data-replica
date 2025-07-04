@@ -23,7 +23,7 @@ slas as (
     from {{ ref('int_zendesk_support_deel__slas') }}
     where
         metric_granularity = 'ticket'
-        and metric in ('first_reply_time', 'next_reply_time', 'resolution_time', 'requester_wait_time', 'periodic_update_time')
+        and metric in ('first_reply_time', 'next_reply_time', 'resolution_time', 'requester_wait_time', 'periodic_update_time', 'speed_of_answer')
 ),
 
 date_spine as (
@@ -142,6 +142,34 @@ ticket_sla_activations as (
     group by 1, 2, 3
 ),
 
+ticket_metric_timings as (
+    select
+        slas.ticket_id,
+        -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
+        coalesce(nullif(metric_fulfilled_assignee_id, '-1'), 'no_user_attributed') as metric_fulfilled_assignee_id,
+        date_trunc('day', slas.metric_fulfilled_at) as metric_fulfilled_date,
+        sum(case when slas.metric = 'first_reply_time' then slas.business_seconds_used_to_fulfill_sla else 0 end)
+            as total_business_seconds_used_to_fulfill_frt,
+        sum(case when slas.metric = 'next_reply_time' then slas.business_seconds_used_to_fulfill_sla else 0 end)
+            as total_business_seconds_used_to_fulfill_nrt,
+        sum(case when slas.metric = 'requester_wait_time' then slas.business_seconds_used_to_fulfill_sla else 0 end)
+            as total_business_seconds_used_to_fulfill_tpt,
+        sum(case when slas.metric = 'resolution_time' then slas.business_seconds_used_to_fulfill_sla else 0 end)
+            as total_business_seconds_used_to_fulfill_trt,
+        sum(case when slas.metric = 'speed_of_answer' then slas.business_seconds_used_to_fulfill_sla else 0 end)
+            as total_business_seconds_used_to_fulfill_speed_of_answer,
+        count(case when slas.metric = 'first_reply_time' then 1 end) as first_reply_time_fulfilled_instances,
+        count(case when slas.metric = 'next_reply_time' then 1 end) as next_reply_time_fulfilled_instances,
+        count(case when slas.metric = 'requester_wait_time' then 1 end) as requester_wait_time_fulfilled_instances,
+        count(case when slas.metric = 'resolution_time' then 1 end) as resolution_time_fulfilled_instances,
+        count(case when slas.metric = 'speed_of_answer' then 1 end) as speed_of_answer_fulfilled_instances
+
+
+    from slas
+    where slas.metric_fulfilled_assignee_id is not null
+    group by all
+),
+
 overdues_reflags as (
 /*
     This CTE creates rolling counts of overdue breaches. We use these counts for the Falcon project to monitor controls on agent responses.
@@ -202,7 +230,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         'breach' as type
     from
         ticket_sla_breach_count
-    union
+    union distinct
     select
         ticket_id,
         metric_fulfilled_assignee_id::string as user_id,
@@ -210,7 +238,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         'fulfillment' as type
     from
         ticket_sla_fulfillments
-    union
+    union distinct
     select
         ticket_id,
         sla_activation_user_id::string as user_id,
@@ -218,7 +246,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         'activation' as type
     from
         ticket_sla_activations
-    union
+    union distinct
     select
         ticket_id,
         'no_user_attributed' as user_id,
@@ -226,6 +254,14 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         'overdue' as type
     from
         overdues_reflags
+    union distinct
+    select
+        ticket_id,
+        metric_fulfilled_assignee_id::string as user_id,
+        metric_fulfilled_date as date,
+        'timers' as type
+    from
+        ticket_metric_timings
 ),
 
 final as (
@@ -247,16 +283,25 @@ final as (
         -- Numerics
 
         -- a.Metric timings
-        iff(sla_fulfillments.first_reply_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_frt)
+        iff(metric_timings.first_reply_time_fulfilled_instances = 0, null, metric_timings.total_business_seconds_used_to_fulfill_frt)
             as total_business_seconds_used_to_fulfill_frt,
-        iff(sla_fulfillments.next_reply_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_nrt)
+        iff(metric_timings.next_reply_time_fulfilled_instances = 0, null, metric_timings.total_business_seconds_used_to_fulfill_nrt)
             as total_business_seconds_used_to_fulfill_nrt,
-        iff(sla_fulfillments.requester_wait_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_tpt)
+        iff(metric_timings.requester_wait_time_fulfilled_instances = 0, null, metric_timings.total_business_seconds_used_to_fulfill_tpt)
             as total_business_seconds_used_to_fulfill_tpt,
-        iff(sla_fulfillments.resolution_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_trt)
+        iff(metric_timings.resolution_time_fulfilled_instances = 0, null, metric_timings.total_business_seconds_used_to_fulfill_trt)
             as total_business_seconds_used_to_fulfill_trt,
+        iff(metric_timings.speed_of_answer_fulfilled_instances = 0, null, metric_timings.total_business_seconds_used_to_fulfill_speed_of_answer)
+            as total_business_seconds_used_to_fulfill_speed_of_answer,
 
-        -- b. SLA breaches and fulfillments
+        -- b. Fulfilled instances
+        metric_timings.first_reply_time_fulfilled_instances as first_reply_time_fulfilled_instances_by_agent,
+        metric_timings.next_reply_time_fulfilled_instances as next_reply_time_fulfilled_instances_by_agent,
+        metric_timings.requester_wait_time_fulfilled_instances as requester_wait_time_fulfilled_instances_by_agent,
+        metric_timings.resolution_time_fulfilled_instances as resolution_time_fulfilled_instances_by_agent,
+        metric_timings.speed_of_answer_fulfilled_instances as speed_of_answer_fulfilled_instances_by_agent,
+
+        -- c. SLA breaches and fulfillments
         sla_fulfillments.first_reply_time_sla_fulfilled_count as first_reply_time_sla_fulfilled_count_by_agent,
         sla_fulfillments.next_reply_time_sla_fulfilled_count as next_reply_time_sla_fulfilled_count_by_agent,
         sla_fulfillments.requester_wait_time_sla_fulfilled_count as requester_wait_time_sla_fulfilled_count_by_agent,
@@ -315,12 +360,18 @@ final as (
                 ta.ticket_id = sla_fulfillments.ticket_id
                 and ta.date = sla_fulfillments.metric_fulfilled_date
                 and ta.user_id = sla_fulfillments.metric_fulfilled_assignee_id
-        -- joins escalations for each ticket x user on the day that it happened
+        -- joins SLA activations for each ticket x user on the day that it happened
         left join ticket_sla_activations as sla_activations
             on
                 ta.ticket_id = sla_activations.ticket_id
                 and ta.date = sla_activations.sla_activated_date
                 and ta.user_id = sla_activations.sla_activation_user_id
+        -- joins metric timings for each ticket x user on the day that it happened
+        left join ticket_metric_timings as metric_timings
+            on
+                ta.ticket_id = metric_timings.ticket_id
+                and ta.date = metric_timings.metric_fulfilled_date
+                and ta.user_id = metric_timings.metric_fulfilled_assignee_id
         -- joins the overdue flags for each ticket x day
         left join overdues_reflags as overdues
             on

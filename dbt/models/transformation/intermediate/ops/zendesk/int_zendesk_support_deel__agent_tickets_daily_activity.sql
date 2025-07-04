@@ -287,7 +287,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         'assigned' as type
     from
         assigned_users
-    union
+    union distinct
     select
         ticket_id,
         assigned_user_id::string as user_id,
@@ -295,7 +295,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         'solved' as type
     from
         solved_tickets
-    union
+    union distinct
     select
         ticket_id,
         csat_user_id::string as user_id,
@@ -304,7 +304,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
     from
         tickets -- to be migrated to int_tickets_daily
     where agent_csat_score is not null
-    union
+    union distinct
     select
         ticket_id,
         aisat_user_id::string as user_id,
@@ -313,7 +313,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
     from
         ticket_aisat_scores -- to be migrated to int_tickets_daily
     where agent_aisat_score is not null
-    union
+    union distinct
     select
         ticket_id,
         commenter_user_id::string as user_id,
@@ -321,7 +321,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         'comment' as type
     from
         ticket_comment_count
-    union
+    union distinct
     select
         ticket_id,
         reviewee_zendesk_user_id::string as user_id,
@@ -329,7 +329,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         'qa' as type
     from
         ticket_qa_scores
-    union
+    union distinct
     select
         ticket_id,
         escalation_user_id::string as user_id,
@@ -337,7 +337,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         'escalation' as type
     from
         ticket_escalations
-    union
+    union distinct
     select
         ticket_id,
         sla_agent_user_id::string as user_id,
@@ -345,7 +345,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         sla_activity_types as type
     from
         sla_daily_activity
-    union
+    union distinct
     select
         ticket_id,
         assigned_user_id::string as user_id,
@@ -395,12 +395,19 @@ final as (
         sla_activity.total_business_seconds_used_to_fulfill_nrt as total_business_seconds_used_to_fulfill_nrt_by_agent,
         sla_activity.total_business_seconds_used_to_fulfill_tpt as total_business_seconds_used_to_fulfill_tpt_by_agent,
         sla_activity.total_business_seconds_used_to_fulfill_trt as total_business_seconds_used_to_fulfill_trt_by_agent,
+        sla_activity.total_business_seconds_used_to_fulfill_speed_of_answer as total_business_seconds_used_to_fulfill_speed_of_answer_by_agent,
 
         -- b. SLA breaches and fulfillments
         coalesce(sla_activity.first_reply_time_sla_fulfilled_count_by_agent, 0) as first_reply_time_sla_fulfilled_count_by_agent,
         coalesce(sla_activity.next_reply_time_sla_fulfilled_count_by_agent, 0) as next_reply_time_sla_fulfilled_count_by_agent,
         coalesce(sla_activity.requester_wait_time_sla_fulfilled_count_by_agent, 0) as requester_wait_time_sla_fulfilled_count_by_agent,
         coalesce(sla_activity.resolution_time_sla_fulfilled_count_by_agent, 0) as resolution_time_sla_fulfilled_count_by_agent,
+
+        coalesce(sla_activity.first_reply_time_fulfilled_instances_by_agent, 0) as first_reply_time_fulfilled_instances_by_agent,
+        coalesce(sla_activity.next_reply_time_fulfilled_instances_by_agent, 0) as next_reply_time_fulfilled_instances_by_agent,
+        coalesce(sla_activity.requester_wait_time_fulfilled_instances_by_agent, 0) as requester_wait_time_fulfilled_instances_by_agent,
+        coalesce(sla_activity.resolution_time_fulfilled_instances_by_agent, 0) as resolution_time_fulfilled_instances_by_agent,
+        coalesce(sla_activity.speed_of_answer_fulfilled_instances_by_agent, 0) as speed_of_answer_fulfilled_instances_by_agent,
 
         coalesce(sla_activity.first_reply_breach_count_by_agent, 0) as first_reply_breach_count_by_agent,
         coalesce(sla_activity.next_reply_breach_count_by_agent, 0) as next_reply_breach_count_by_agent,

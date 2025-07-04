@@ -1,4 +1,4 @@
--- int_zendesk_support_deel__tickets_field_history.sql
+-- int_zendesk_support_deel__tickets_field_history_rf.sql
 
 {{ config(
     materialized = 'table',
@@ -11,11 +11,12 @@ with ticket_field_history as (
         *,
         -- create column for each group_id, assignee_id and status to be used in window calculations (not used further downstream)
         -- the reason for this is to make sure that updates that happen AT THE SAME TIME all have the correct group, user and status assigned
-        iff(field_name = 'group_id', field_value_raw, null) as group_id,
-        iff(field_name = 'assignee_id', field_value_raw, null) as assignee_id,
-        iff(field_name = 'status', field_value, null) as status,
-        iff(field_name = 'group_id', field_value, null) as group_name,
-        iff(field_name = 'assignee_id', field_value, null) as assignee_name,
+        -- if the field value is null, the group has been unassigned but we still want to capture this in the fields below so we set to a 'null' string to indicate that the value changed but was set to empty
+        iff(field_name = 'group_id', coalesce(field_value_raw, 'null'), null) as group_id,
+        iff(field_name = 'assignee_id', coalesce(field_value_raw, 'null'), null) as assignee_id,
+        iff(field_name = 'status', coalesce(field_value_raw, 'null'), null) as status,
+        iff(field_name = 'group_id', coalesce(field_value_raw, 'null'), null) as group_name,
+        iff(field_name = 'assignee_id', coalesce(field_value_raw, 'null'), null) as assignee_name,
         last_value(group_id ignore nulls)
             over (partition by ticket_id order by field_updated_at asc, group_id asc rows between unbounded preceding and current row)
             as assigned_group_id,
@@ -49,8 +50,8 @@ final as (
         ticket_field_history.ticket_id,
         ticket_field_history.user_id,
         ticket_field_history.tickets_field_history_unique_id,
-        ticket_field_history.assigned_user_id,
-        ticket_field_history.assigned_group_id,
+        nullif(ticket_field_history.assigned_user_id, 'null') as assigned_user_id,
+        nullif(ticket_field_history.assigned_group_id, 'null') as assigned_group_id,
 
         ticket_field_history.field_name_raw,
         ticket_field_history.field_name,
@@ -58,10 +59,10 @@ final as (
         ticket_field_history.field_value,
         ticket_field_history.updated_by_user_name,
         ticket_field_history.updated_by_user_role,
-        ticket_field_history.assigned_user_name,
-        ticket_field_history.assigned_group_name,
+        nullif(ticket_field_history.assigned_user_name, 'null') as assigned_user_name,
+        nullif(ticket_field_history.assigned_group_name, 'null') as assigned_group_name,
         groups.group_category as assigned_group_category,
-        ticket_field_history.ticket_status,
+        nullif(ticket_field_history.ticket_status, 'null') as ticket_status,
         ticket_field_history.previous_field_value,
 
         ticket_field_history.field_sequence_order_asc,
@@ -79,7 +80,8 @@ final as (
         ticket_field_history
 
         left join groups
-            on ticket_field_history.assigned_group_id = groups.group_id
+            on
+                nullif(ticket_field_history.assigned_group_id, 'null') = groups.group_id
 
 )
 

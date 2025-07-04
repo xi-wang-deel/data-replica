@@ -49,37 +49,45 @@ final as (
         total_business_seconds_used_to_fulfill_nrt_by_agent,
         total_business_seconds_used_to_fulfill_tpt_by_agent,
         total_business_seconds_used_to_fulfill_trt_by_agent,
+        total_business_seconds_used_to_fulfill_speed_of_answer_by_agent,
 
         -- b. SLA breaches and fulfillments
+        -- these are instances where a metric with an SLA is fulfilled by the agent
         first_reply_time_sla_fulfilled_count_by_agent,
         next_reply_time_sla_fulfilled_count_by_agent,
         requester_wait_time_sla_fulfilled_count_by_agent,
         resolution_time_sla_fulfilled_count_by_agent,
 
+        -- these are instances where the agent is assigned at the time that a metric breached
         first_reply_breach_count_by_agent,
         next_reply_breach_count_by_agent,
         requester_wait_time_breach_count_by_agent,
         resolution_time_breach_count_by_agent,
         periodic_update_time_breach_count_by_agent,
 
+        -- when the metric is fulfilled by the agent, but they also breached it (so they fulfilled it too late)
         first_reply_time_sla_breached_fulfillment_count_by_agent,
         next_reply_time_sla_breached_fulfillment_count_by_agent,
         requester_wait_time_sla_breached_fulfillment_count_by_agent,
         resolution_time_sla_breached_fulfillment_count_by_agent,
 
+        -- these are all instances where the agent had the OPPORTUNITY to fulfill an SLA.
+        -- for full calculation see here https://docs.google.com/document/d/1X3rImG-q_hiyuvmSsWUqLdwm9UBNhhgAHG1a4paeHRA/edit?tab=t.0#heading=h.j92llbl3784q
         first_reply_time_sla_not_breached_fulfillment_count_by_agent + first_reply_breach_count_by_agent as first_reply_time_instances_by_agent,
         next_reply_time_sla_not_breached_fulfillment_count_by_agent + next_reply_breach_count_by_agent as next_reply_time_instances_by_agent,
         requester_wait_time_sla_not_breached_fulfillment_count_by_agent
-        + requester_wait_time_breach_count_by_agent as requewster_wait_time_instances_by_agent,
+        + requester_wait_time_breach_count_by_agent as requester_wait_time_instances_by_agent,
         resolution_time_sla_not_breached_fulfillment_count_by_agent + resolution_time_breach_count_by_agent as resolution_time_instances_by_agent,
         periodic_update_time_sla_not_breached_fulfillment_count_by_agent
         + periodic_update_time_breach_count_by_agent as periodic_update_time_instances_by_agent,
 
-
-        first_reply_time_activations,
-        next_reply_time_activations,
-        requester_wait_time_activations,
-        resolution_time_activations,
+        -- these are metrics instances that are fulfilled by the agent (ie they are assigned at the time of fulfillment)
+        -- they do not necessarily have an SLA
+        first_reply_time_fulfilled_instances_by_agent as first_reply_time_fulfilled_metric_instances_by_agent,
+        next_reply_time_fulfilled_instances_by_agent as next_reply_time_fulfilled_metric_instances_by_agent,
+        requester_wait_time_fulfilled_instances_by_agent as requester_wait_time_fulfilled_metric_instances_by_agent,
+        resolution_time_fulfilled_instances_by_agent as resolution_time_fulfilled_metric_instances_by_agent,
+        speed_of_answer_fulfilled_instances_by_agent as speed_of_answer_fulfilled_metric_instances_by_agent,
 
         -- c.changes on ticket
         times_solved_by_agent,

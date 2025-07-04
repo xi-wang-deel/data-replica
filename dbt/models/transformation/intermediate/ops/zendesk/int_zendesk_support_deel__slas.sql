@@ -103,7 +103,9 @@ embedded_slas as (
         'sla_policy' as metric_source,
         'ticket' as metric_granularity,
         slas.unique_key,
-        min(comments.created) as first_comment
+        min(comments.created) as first_comment,
+        null as soa_metric_fulfilled_assignee_id,
+        null as soa_metric_fulfilled_assignee_name
     from {{ ref('int_zendesk_support_deel__embedded_slas') }} as slas
 
         left join agent_comments as comments
@@ -115,7 +117,7 @@ embedded_slas as (
     group by all
 ),
 
-cx_action_times as (
+speed_of_answer as (
 /*
     This CTE calculates some manual SLAs that are specific to CX.
     This is because the team wants to measure the time taken for the agent to action each time the ticket is opened.
@@ -125,9 +127,9 @@ cx_action_times as (
         null as root_ticket_id,
         events.ticket_id,
         events.event_history_unique_id,
-        row_number() over (partition by events.ticket_id order by events.event_started_at) as instance_id,
-        'action_time' as metric,
-        'Support L1 Reopenings' as sla_name,
+        event_category_activity_rank_asc as instance_id,
+        'speed_of_answer' as metric,
+        'Speed of Answer' as sla_name,
         case
             when tickets.via_channel_category = 'email'
                 then 480
@@ -153,7 +155,9 @@ cx_action_times as (
         'manual' as metric_source,
         'ticket' as metric_granularity,
         {{ dbt_utils.generate_surrogate_key(['events.ticket_id', 'instance_id', 'metric']) }} as unique_key,
-        null as first_comment
+        null as first_comment,
+        event_starting_value_raw as soa_metric_fulfilled_assignee_id,
+        event_starting_value_name as soa_metric_fulfilled_assignee_name
 
     from
         events_history as events
@@ -161,10 +165,11 @@ cx_action_times as (
             on events.ticket_id = tickets.ticket_id
 
     where
-        events.is_cx_volume = true
-        -- we only want the events where the author of the event is not an end user.
-        -- This is because events triggered by the end-user should always be replies, therefore this will be captured by reply time metrics.
-        and events.author_role != 'end-user'
+        events.event_category = 'assign'
+        and events.agent_response_at is not null
+
+    qualify
+        row_number() over (partition by events.ticket_id order by events.event_started_at) = 1
 ),
 
 support_case_nrt_base_calculations as (
@@ -212,7 +217,9 @@ support_case_nrt as (
         'manual' as metric_source,
         'support_case' as metric_granularity,
         {{ dbt_utils.generate_surrogate_key(['ticket_id', 'instance_id', 'metric']) }} as unique_key,
-        null as first_comment
+        null as first_comment,
+        null as soa_metric_fulfilled_assignee_id,
+        null as soa_metric_fulfilled_assignee_name
 
     from
         support_case_nrt_base_calculations
@@ -258,7 +265,9 @@ support_case_time_to_close as (
         'manual' as metric_source,
         'support_case' as metric_granularity,
         {{ dbt_utils.generate_surrogate_key(['ticket_id', 'instance_id', 'metric']) }} as unique_key,
-        null as first_comment
+        null as first_comment,
+        null as soa_metric_fulfilled_assignee_id,
+        null as soa_metric_fulfilled_assignee_name
 
     from
         support_case_time_to_close_base_calculations
@@ -272,7 +281,7 @@ merged_slas as (
     union all
 
     select * exclude (sla_target_at)
-    from cx_action_times
+    from speed_of_answer
 
     union all
 
@@ -286,7 +295,7 @@ merged_slas as (
     from support_case_time_to_close
 ),
 
-final as (
+sla_assignee_data as (
 
     select
 
@@ -297,12 +306,14 @@ final as (
         slas.event_history_unique_id,
         coalesce(slas.root_ticket_id, root.root_ticket_id) as root_ticket_id,
         max_by(breach_assignee.event_starting_value_raw::string, breach_assignee.event_started_at) as sla_breach_assignee_id,
+        slas.soa_metric_fulfilled_assignee_id,
         max_by(fulfill_assignee.event_starting_value_raw::string, fulfill_assignee.event_started_at) as metric_fulfilled_assignee_id,
 
         -- Strings
         slas.metric,
         slas.sla_name,
         max_by(breach_assignee.event_starting_value_name, breach_assignee.event_started_at) as sla_breach_assignee_name,
+        slas.soa_metric_fulfilled_assignee_name,
         max_by(fulfill_assignee.event_starting_value_name, fulfill_assignee.event_started_at) as metric_fulfilled_assignee_name,
         slas.metric_source,
         case
@@ -317,12 +328,12 @@ final as (
         slas.sla_target_in_minutes,
         slas.current_sla_target_in_minutes,
         case
-            when slas.metric in ('next_reply_time', 'first_reply_time', 'support_case_next_reply_time') -- these aren't paused
+            when slas.metric in ('next_reply_time', 'first_reply_time', 'support_case_next_reply_time', 'speed_of_answer') -- these aren't paused
                 then slas.metric_duration_seconds
             else slas.calendar_minutes_used_to_fulfill_sla * 60
         end as calendar_seconds_used_to_fulfill_sla,
         (case
-            when slas.metric in ('next_reply_time', 'first_reply_time', 'support_case_next_reply_time')
+            when slas.metric in ('next_reply_time', 'first_reply_time', 'support_case_next_reply_time', 'speed_of_answer')
                 then slas.metric_duration_business_seconds
             else slas.business_minutes_used_to_fulfill_sla * 60
         end)::numeric as business_seconds_used_to_fulfill_sla,
@@ -380,18 +391,78 @@ final as (
         -- join to get the assigned user at the time that the metric was breached
         left join events_history as breach_assignee
             on
-                breach_assignee.event_category = 'assign'
+                breach_assignee.event_category in ('assign', 'unassign')
                 and slas.ticket_id = breach_assignee.ticket_id
                 and slas.sla_breached_at >= breach_assignee.event_started_at
 
         -- join to get the assigned user at the time that the metric was fulfilled
         left join events_history as fulfill_assignee
             on
-                fulfill_assignee.event_category = 'assign'
+                fulfill_assignee.event_category in ('assign', 'unassign')
                 and slas.ticket_id = fulfill_assignee.ticket_id
                 and metric_fulfilled_at >= fulfill_assignee.event_started_at
 
         group by all
+),
+
+final as (
+    select
+
+        -- IDs
+        unique_key,
+        ticket_id,
+        instance_id,
+        event_history_unique_id,
+        root_ticket_id,
+        sla_breach_assignee_id,
+        coalesce(
+            soa_metric_fulfilled_assignee_id::string,
+            metric_fulfilled_assignee_id::string
+        ) as metric_fulfilled_assignee_id,
+
+        -- Strings
+        metric,
+        sla_name,
+        sla_breach_assignee_name,
+        coalesce(
+            soa_metric_fulfilled_assignee_name,
+            metric_fulfilled_assignee_name
+        ) as metric_fulfilled_assignee_name,
+        metric_source,
+        sla_source,
+        metric_granularity,
+
+        -- Numerics
+        sla_target_in_minutes,
+        current_sla_target_in_minutes,
+        calendar_seconds_used_to_fulfill_sla,
+        business_seconds_used_to_fulfill_sla,
+        calendar_minutes_used_to_fulfill_sla,
+        business_minutes_used_to_fulfill_sla,
+
+        -- Booleans
+        is_sla_breached,
+        is_current_sla_breached,
+        is_metric_fulfilled,
+        is_metric_timer_still_counting,
+        has_sla_target,
+        is_target_in_business_hours,
+        is_core_sla_metric,
+
+        -- Dates
+
+
+        -- Timestamps
+        metric_activated_at,
+        metric_fulfilled_at,
+        sla_breached_at,
+        current_sla_breached_at, -- this is not very accurate as it doesn't take or paused SLAs into account
+
+    -- Semi-structured data
+
+
+    from
+        sla_assignee_data
 )
 
 select *

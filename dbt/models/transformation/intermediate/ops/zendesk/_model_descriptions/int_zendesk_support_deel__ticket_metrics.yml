@@ -275,3 +275,11 @@ models:
       - name: total_reply_time_calendar_seconds
         description: |
           {{ doc("int_zendesk_support_deel__ticket_metrics__total_reply_time_calendar_seconds") }}
+
+      - name: speed_of_answer_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__speed_of_answer_business_seconds") }}
+
+      - name: speed_of_answer_calendar_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__speed_of_answer_calendar_seconds") }}

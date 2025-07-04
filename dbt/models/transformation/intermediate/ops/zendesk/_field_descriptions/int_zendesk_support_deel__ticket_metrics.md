@@ -199,6 +199,16 @@ Number of business minutes (excludes weekends) used to fulfill the requester_wai
 Number of calendar minutes (includes weekends) used to fulfill the requester_wait_time SLA on this ticket.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__ticket_metrics__speed_of_answer_business_seconds %}
+Number of business seconds (excludes weekends) used to fulfill speed of answer on this ticket.
+This is calculated as the time until the first agent message, from the moment THAT agent is assigned to the ticket.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_metrics__speed_of_answer_calendar_seconds %}
+Number of calendar seconds (includes weekends) used to fulfill speed of answer on this ticket.
+This is calculated as the time until the first agent message, from the moment THAT agent is assigned to the ticket.
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__ticket_metrics__requester_wait_time_sla_breaches %}
 Number of requester_wait_time SLA breaches on this ticket. Should be no more than 1.
 {% enddocs %}

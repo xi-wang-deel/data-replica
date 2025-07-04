@@ -468,6 +468,8 @@ select
     metric.avg_periodic_update_time_calendar_seconds,
     metric.total_reply_time_business_seconds,
     metric.total_reply_time_calendar_seconds,
+    metric.speed_of_answer_business_seconds,
+    metric.speed_of_answer_calendar_seconds,
     metric.first_reply_time_sla_target_in_minutes,
     metric.resolution_time_sla_target_in_minutes,
     metric.requester_wait_time_sla_target_in_minutes,
@@ -492,9 +494,6 @@ select
     coalesce(internal_help.internal_help_escalations, 0) as internal_help_escalations_on_this_ticket,
     t.seconds_spent_on_last_ticket_update,
     t.total_seconds_spent_on_ticket,
-    {{ datediff_seconds_excluding_weekends('t.first_assigned_at', 't.first_agent_public_comment_created_at') }}
-        as speed_of_answer_business_seconds,
-    datediff('second', t.first_assigned_at, t.first_agent_public_comment_created_at) as speed_of_answer_calendar_seconds,
     coalesce(assignments.assignments, 0) as assignments,
     coalesce(assignments.distinct_assignees, 0) as distinct_assignees,
     coalesce(assignments.handlings, 0) as handlings,

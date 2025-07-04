@@ -13,7 +13,8 @@
     'requester_wait_time',
     'resolution_time',
     'agent_work_time',
-    'periodic_update_time'
+    'periodic_update_time',
+    'speed_of_answer'
     )
 %}
 
@@ -22,7 +23,8 @@
     'first_reply_time',
     'requester_wait_time',
     'resolution_time',
-    'agent_work_time'
+    'agent_work_time',
+    'speed_of_answer'
     )
 %}
 
@@ -212,6 +214,8 @@ final as (
         metric.avg_periodic_update_time_calendar_seconds,
         metric.total_reply_time_business_seconds,
         metric.total_reply_time_calendar_seconds,
+        metric.speed_of_answer_business_seconds,
+        metric.speed_of_answer_calendar_seconds,
 
         sla.first_reply_time_sla_target_in_minutes,
         sla.next_reply_time_sla_target_in_minutes,

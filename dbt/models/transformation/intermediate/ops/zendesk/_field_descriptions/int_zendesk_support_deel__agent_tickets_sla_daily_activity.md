@@ -138,6 +138,10 @@ Total number of business seconds taken by the agent to fulfill TPT across all ti
 Total number of business seconds taken by the agent to fulfill TRT across all tickets on this day.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__total_business_seconds_used_to_fulfill_speed_of_answer %}
+Total number of business seconds taken by the agent to fulfill speed of answer across all tickets on this day.
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__d_date %}
 Date spine.
 {% enddocs %}
@@ -160,4 +164,29 @@ These are the number of tickets that are solved by the agent that were either al
 {% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__resolution_time_sla_not_breached_fulfillment_count_by_agent %}
 Number of TRT SLAs fulfilled by the agent on the ticket on each day, that were also NOT breached by this agent. 
 These are the number of tickets that are solved by the agent that were either already breached by someone else, or solved within the target time.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__first_reply_time_fulfilled_instances_by_agent %}
+Number of FRT metric instances fulfilled by the agent on the ticket on each day.
+These do not necessarily have an SLA target and can be used to calculate average times
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__next_reply_time_fulfilled_instances_by_agent %}
+Number of NRT metric instances fulfilled by the agent on the ticket on each day.
+These do not necessarily have an SLA target and can be used to calculate average times
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__requester_wait_time_fulfilled_instances_by_agent %}
+Number of TPT metric instances fulfilled by the agent on the ticket on each day.
+These do not necessarily have an SLA target and can be used to calculate average times
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__resolution_time_fulfilled_instances_by_agent %}
+Number of TRT metric instances fulfilled by the agent on the ticket on each day.
+These do not necessarily have an SLA target and can be used to calculate average times
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__speed_of_answer_fulfilled_instances_by_agent %}
+Number of Speed of Answer metric instances fulfilled by the agent on the ticket on each day.
+These do not necessarily have an SLA target and can be used to calculate average times
 {% enddocs %}

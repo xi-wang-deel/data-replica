@@ -88,8 +88,10 @@ ticket_field_events as (
 
         -- Strings
         case
-            when field_name = 'assignee_id' then 'assign'
-            when field_name = 'group_id' then 'group'
+            when field_name = 'assignee_id' and field_value_raw is not null then 'assign'
+            when field_name = 'assignee_id' and field_value_raw is null then 'unassign'
+            when field_name = 'group_id' and field_value_raw is not null then 'group'
+            when field_name = 'group_id' and field_value_raw is null then 'no_group'
             else field_name
         end as event_category,
         event_category as event_starting_name,
@@ -104,9 +106,9 @@ ticket_field_events as (
                 then 'solved'
             else field_value
         end as event_starting_value_name,
-        lead(event_starting_value_name) over (partition by ticket_id, event_category order by field_updated_at) as event_ending_value_name,
+        lead(event_starting_value_name) over (partition by ticket_id, field_name order by field_updated_at) as event_ending_value_name,
         field_value_raw as event_starting_value_raw,
-        lead(field_value_raw) over (partition by ticket_id, event_category order by field_updated_at) as event_ending_value_raw,
+        lead(field_value_raw) over (partition by ticket_id, field_name order by field_updated_at) as event_ending_value_raw,
         updated_by_user_name as author_name,
         updated_by_user_role as author_role,
         assigned_group_name as event_assigned_group,
@@ -124,7 +126,7 @@ ticket_field_events as (
 
         -- Timestamps
         field_updated_at as event_started_at,
-        lead(event_started_at) over (partition by ticket_id, event_category order by event_started_at) as event_ended_at,
+        lead(event_started_at) over (partition by ticket_id, field_name order by event_started_at) as event_ended_at,
         null as movement_event_solved_at,
 
         -- Booleans
@@ -135,7 +137,7 @@ ticket_field_events as (
 
     where
         field_name in ('status', 'assignee_id', 'group_id')
-        and field_value_raw is not null
+--         and field_value_raw is not null
 ),
 
 /*
@@ -465,7 +467,7 @@ final as (
                 -- join below filters for only the conversation comments that occurred during the event (after event_start and before event_end)
                 and (
                     (ranked_activity.event_started_at - interval '2 second') <= conversation.created
-                    and ranked_activity.event_ended_at >= conversation.created
+                    and coalesce(ranked_activity.event_ended_at, current_timestamp) >= conversation.created
                 )
 
         left join tags_history as agent_ooo
