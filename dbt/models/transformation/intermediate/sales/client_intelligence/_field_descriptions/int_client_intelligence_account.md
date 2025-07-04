@@ -83,4 +83,42 @@ Name of the owner of the account in Salesforce
 Name of the CSM assigned to the account in Salesforce
 {% enddocs %}
 
+{% docs int_client_intelligence_account__annual_revenue_enriched %}
+The annual revenue from the company
+{% enddocs %}
 
+{% docs int_client_intelligence_account__year_founded_enriched %}
+The year in which the company was founded
+{% enddocs %}
+
+{% docs int_client_intelligence_account__total_funding_amount_enriched %}
+The total amount that was funded to the company.
+{% enddocs %}
+
+{% docs int_client_intelligence_account__latest_funding_amount_enriched %}
+The last value that was funded to the company
+{% enddocs %}
+
+{% docs int_client_intelligence_account__latest_funding_date_enriched %}
+The date of the last funding
+{% enddocs %}
+
+{% docs int_client_intelligence_account__number_of_locations_enriched %}
+Number of countries the company is present
+{% enddocs %}
+
+{% docs int_client_intelligence_account__latest_funding_round_enriched %}
+The last type of funding
+{% enddocs %}
+
+{% docs int_client_intelligence_account__ownership_type_enriched %}
+The type of owernship Private or Public
+{% enddocs %}
+
+{% docs int_client_intelligence_account__employee_growth_1_year_enriched %}
+Percent of growth of number of employees in 1 year time
+{% enddocs %}
+
+{% docs int_client_intelligence_account__employee_growth_2_year_enriched %}
+Percent of growth of number of employees in 2 years time
+{% enddocs %}

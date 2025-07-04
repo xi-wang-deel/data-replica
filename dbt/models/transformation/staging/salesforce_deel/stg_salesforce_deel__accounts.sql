@@ -166,7 +166,18 @@ with final as (
         recent_funding_date_c as pitchbook_latest_funding_date,
         recent_funding_round_c as pitchbook_latest_funding_round,
         total_funding_c as pitchbook_total_funding,
-        total_funding_amount_c as pitchbook_total_funding_amount
+        total_funding_amount_c as pitchbook_total_funding_amount,
+        annual_revenue_data_vendor_c as annual_revenue_data_vendor,
+        founded_year_data_vendor_c as founded_year_data_vendor,
+        total_funding_data_vendor_c as total_funding_data_vendor,
+        last_funding_amount_data_vendor_c as last_funding_amount_data_vendor,
+        last_funding_date_data_vendor_c as last_funding_date_data_vendor,
+        number_of_locations_data_vendor_c as number_of_locations_data_vendor,
+        funding_round_data_vendor_c as funding_round_data_vendor,
+        ownership_type_data_vendor_c as ownership_type_data_vendor,
+        employee_growth_year_1_data_vendor_c as employee_growth_year_1_data_vendor,
+        employee_growth_year_2_data_vendor_c as employee_growth_year_2_data_vendor
+
 
     from {{ source('salesforce', 'account') }}
     where

@@ -230,7 +230,17 @@ organization_metrics as (
         ebo.closed_escalations,
         gd.is_golden_organization,
         gd.golden_threshold as golden_deel_threshold,
-        gd.total_points as golden_deel_points
+        gd.total_points as golden_deel_points,
+        ae.annual_revenue_enriched,
+        ae.year_founded_enriched,
+        ae.total_funding_amount_enriched,
+        ae.latest_funding_amount_enriched,
+        ae.latest_funding_date_enriched,
+        ae.number_of_locations_enriched,
+        ae.latest_funding_round_enriched,
+        ae.ownership_type_enriched,
+        ae.employee_growth_1_year_enriched,
+        ae.employee_growth_2_year_enriched
     from accounts_enriched as ae
         left join balance_transactions_by_organization as btbo
             on ae.organization_id = btbo.organization_id
@@ -285,6 +295,8 @@ final as (
         lci.last_gong_call_participants,
         lci.last_gong_call_spotlight_brief,
         lci.last_gong_call_spotlight_next_steps,
+        ae.latest_funding_round_enriched,
+        ae.ownership_type_enriched,
 
         -- Numerics
         ae.num_employees_enriched,
@@ -296,6 +308,13 @@ final as (
         om.closed_escalations,
         om.golden_deel_threshold,
         om.golden_deel_points,
+        ae.annual_revenue_enriched,
+        ae.year_founded_enriched,
+        ae.total_funding_amount_enriched,
+        ae.latest_funding_amount_enriched,
+        ae.number_of_locations_enriched,
+        ae.employee_growth_1_year_enriched,
+        ae.employee_growth_2_year_enriched,
 
         -- Booleans
         coalesce(om.is_golden_organization, false) as is_golden_organization,
@@ -303,6 +322,7 @@ final as (
         -- Dates
         alrd.last_saas_revenue_date,
         lci.last_gong_call_start_date,
+        ae.latest_funding_date_enriched,
 
         -- Structured Objects
         wa.activities_json

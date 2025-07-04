@@ -119,3 +119,43 @@ models:
       - name: last_revenue_date
         description: |
           {{ doc("int_client_intelligence_account__last_revenue_date") }}
+
+      - name: annual_revenue_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__annual_revenue_enriched") }}
+
+      - name: year_founded_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__year_founded_enriched") }}
+
+      - name: total_funding_amount_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__total_funding_amount_enriched") }}
+
+      - name: latest_funding_amount_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__latest_funding_amount_enriched") }}
+
+      - name: latest_funding_date_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__latest_funding_date_enriched") }}
+
+      - name: number_of_locations_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__number_of_locations_enriched") }}
+
+      - name: latest_funding_round_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__latest_funding_round_enriched") }}
+
+      - name: ownership_type_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__ownership_type_enriched") }}
+
+      - name: employee_growth_1_year_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__employee_growth_1_year_enriched") }}
+
+      - name: employee_growth_2_year_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__employee_growth_2_year_enriched") }}
