@@ -26,6 +26,9 @@ models:
       - name: g2n_report_id
         description: |
           {{ doc("fact_entity_payroll_cycles_source__g2n_report_id") }}
+        data_tests:
+          - unique
+          - not_null
 
       - name: payroll_payment_method
         description: |

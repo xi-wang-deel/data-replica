@@ -5,7 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'ddd_payroll',
-    tags = ['ddd', 'ddd_source'],
+    tags = ['ddd', 'ddd_source']
     )
 }}
 
@@ -37,14 +37,7 @@ with payroll_events as (
             on events.payroll_settings_id = settings.payroll_settings_id
         left join {{ ref('stg_deel_public__legal_entities') }} as entities
             on settings.payroll_legal_entity_id = entities.legal_entity_id
-),
-
-count_g2n_employees as (
-    select
-        g2n_report_id,
-        count(distinct contract_oid) as total_employees_on_g2n
-    from {{ ref('ddd_int_g2n_report_items_flattened') }}
-    group by g2n_report_id
+    where action_state in ('PENDING_PACKAGE_APPROVAL', 'AWAITING_SELF_PAYMENT', 'AWAITING_GP_PAYMENT', 'COMPLETE')
 ),
 
 g2n_reports as (
@@ -59,15 +52,12 @@ g2n_reports as (
         g2n.employer_cost,
         g2n.net_salaries,
         g2n.liabilities,
-        g2n_employee.total_employees_on_g2n,
         g2n.total_paid_through_deel,
 
         -- Dates
         g2n.pay_date
 
     from {{ ref('stg_deel_public__g2n_report') }} as g2n
-        left join count_g2n_employees as g2n_employee
-            on g2n.g2n_report_id = g2n_employee.g2n_report_id
     qualify row_number() over (partition by g2n.payroll_event_external_id order by g2n.g2n_created_at desc) = 1
 ),
 
@@ -99,7 +89,6 @@ final as (
         g2n.employer_cost,
         g2n.net_salaries,
         g2n.liabilities,
-        g2n.total_employees_on_g2n,
         g2n.total_paid_through_deel,
 
         -- Dates
@@ -111,7 +100,7 @@ final as (
         events.payroll_event_created_at
 
     from payroll_events as events
-        left join g2n_reports as g2n
+        inner join g2n_reports as g2n
             on events.payroll_event_id = g2n.payroll_event_external_id
         left join organizations as orgs
             on events.organization_id = orgs.organization_id

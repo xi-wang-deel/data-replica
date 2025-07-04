@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: fact_payroll_items_source
+    config:
+      group: data_platform
+    description: |
+      This model has one row per G2N report item for regular and complete payroll cycles.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_payroll_items_source__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: g2n_report_item_id
+        description: |
+          {{ doc("fact_payroll_items_source__g2n_report_item_id") }}
+        data_tests:
+          - not_null
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("fact_payroll_items_source__g2n_report_id") }}
+        data_tests:
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_payroll_items_source__contract_id") }}
+        data_tests:
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_payroll_items_source__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("fact_payroll_items_source__client_legal_entity_id") }}
+        data_tests:
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_payroll_items_source__payroll_event_id") }}
+
+      - name: item_name
+        description: |
+          {{ doc("fact_payroll_items_source__item_name") }}
+
+      - name: item_value
+        description: |
+          {{ doc("fact_payroll_items_source__item_value") }}
+
+      - name: category_name
+        description: |
+          {{ doc("fact_payroll_items_source__category_name") }}
+
+      - name: sub_category_name
+        description: |
+          {{ doc("fact_payroll_items_source__sub_category_name") }}
+
+      - name: unit_of_measure
+        description: |
+          {{ doc("fact_payroll_items_source__unit_of_measure") }}
