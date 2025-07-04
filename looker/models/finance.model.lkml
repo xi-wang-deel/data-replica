@@ -26,6 +26,7 @@ include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_rev_str
 include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_org_contract.view.lkml"
 include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_rev_shift.view.lkml"
 include: "/looker/views/reporting/revenue_reconciliation/*/*rpt_open_invoice_reconciliation.view.lkml"
+include: "/looker/views/reporting/finance/*/*rpt_fintech_contract_balances_lc_advance.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -331,6 +332,12 @@ explore: invoice_payments_allocation {
       It validates, for each row, whether the value assigned on the platform for the payment matches the corresponding treasury financial transaction"
   label: "Finance | Invoice Payment Allocation"
   view_label: "» Invoice Payment Allocation"
+}
+
+explore: rpt_fintech_contract_balances_lc_advance {
+  description: "This model captures all LC Pair Advance In and Advance Out transactions, with the logic to identify if the advance is single or multiple"
+  label: "Finance | LC Pair Advance In/Out"
+  view_label: "» LC Pair Advance In/Out"
 }
 
 # VALUE FORMATS
