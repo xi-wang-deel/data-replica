@@ -15,33 +15,62 @@ models:
           - unique
           - not_null
 
-      - name: sf_owner_id
-        description: |
-          {{ doc("stg_salesforce_deel_users__user_id") }}
-
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
 
-      - name: notes_plain_text
+      - name: sf_owner_id
         description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__notes_plain_text") }}
+          {{ doc("stg_salesforce_deel_users__user_id") }}
 
-      - name: reporting_category
+      - name: success_plan_id
         description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__reporting_category") }}
+          {{ doc("int_gainsight_success_plan__success_plan_id") }}
 
       - name: source
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__source") }}
 
-      - name: subject
+      - name: reporting_category
         description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__subject") }}
+          {{ doc("stg_gainsight_deel__activity_timeline__reporting_category") }}
 
       - name: type_name
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__type_name") }}
+
+      - name: subject
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__subject") }}
+
+      - name: notes_plain_text
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__notes_plain_text") }}
+
+      - name: current_notes_plain_text
+        description: |
+          {{ doc("int_gainsight_activity_timeline__current_notes_plain_text") }}
+
+      - name: onboarding_delay_reason
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__onboarding_delay_reason") }}
+
+      - name: current_onboarding_delay_reason
+        description: |
+          {{ doc("int_gainsight_activity_timeline__current_onboarding_delay_reason") }}
+
+      - name: onboarding_timeline_update_type
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__onboarding_timeline_update_type") }}
+
+      - name: current_onboarding_timeline_update_type
+        description: |
+          {{ doc("int_gainsight_activity_timeline__current_onboarding_timeline_update_type") }}
+
+      - name: escalation_link
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__escalation_link") }}
+
       - name: is_client_visit_request_approval
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_client_visit_request_approval") }}
@@ -106,6 +135,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__created_date") }}
 
+      - name: gainsight_latest_activity_date
+        description: |
+          {{ doc("int_gainsight_activity_timeline__gainsight_latest_activity_date") }}
+
       - name: activity_at
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__activity_at") }}
@@ -117,31 +150,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__updated_at") }}
-
-      - name: success_plan_id
-        description: |
-          {{ doc("int_gainsight_success_plan__success_plan_id") }}
-      
-      - name: onboarding_delay_reason
-        description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__onboarding_delay_reason") }}
-
-      - name: onboarding_timeline_update_type
-        description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__onboarding_timeline_update_type") }}
-      
-      - name: current_onboarding_delay_reason
-        description: |
-          {{ doc("int_gainsight_activity_timeline__current_onboarding_delay_reason") }}
-
-      - name: current_onboarding_timeline_update_type
-        description: |
-          {{ doc("int_gainsight_activity_timeline__current_onboarding_timeline_update_type") }}
-
-      - name: current_notes_plain_text
-        description: |
-          {{ doc("int_gainsight_activity_timeline__current_notes_plain_text") }}
-
-      - name: gainsight_latest_activity_date
-        description: |
-          {{ doc("int_gainsight_activity_timeline__gainsight_latest_activity_date") }}

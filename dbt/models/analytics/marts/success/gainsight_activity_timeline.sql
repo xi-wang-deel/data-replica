@@ -20,6 +20,7 @@ final as (
         activity_timeline_id,
         organization_id,
         sf_owner_id,
+        success_plan_id,
 
         -- Strings
         source,
@@ -30,11 +31,11 @@ final as (
         notes_plain_text,
         current_notes_plain_text,
         notes_context,
-        success_plan_id,
         onboarding_delay_reason,
         current_onboarding_delay_reason,
         onboarding_timeline_update_type,
         current_onboarding_timeline_update_type,
+        escalation_link,
 
         -- Booleans
         is_client_visit_request_approval,

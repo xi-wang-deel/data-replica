@@ -70,6 +70,7 @@ final as (
         act.context_id as success_plan_id,
         act.onboarding_delay_reason,
         act.onboarding_timeline_update_type,
+        act.escalation_link,
         onboarding.current_notes_plain_text,
         onboarding.current_onboarding_delay_reason,
         onboarding.current_onboarding_timeline_update_type,

@@ -161,6 +161,10 @@ Reason behind the onboarding delay.
 Can either be Delayed or Planned.
 {% enddocs %}
 
+{% docs stg_gainsight_deel__activity_timeline__escalation_link %}
+JIRA link for the escalation.
+{% enddocs %}
+
 {% docs stg_gainsight_deel__activity_timeline__sf_last_modifier_id %}
 Last modifier id of Salesforce.
 {% enddocs %}
