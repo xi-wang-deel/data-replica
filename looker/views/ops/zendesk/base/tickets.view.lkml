@@ -1792,7 +1792,7 @@ view: tickets{
       group_label: "Comments - Internal"
       label: "All UserTypes - # Internal Comments"
       type: number
-      sql: ${TABLE}.number_of_public_comments;;
+      sql: ${TABLE}.number_of_internal_comments;;
       description: "The total number of internal comments in the ticket, including those made by agents, requesters, and submitters."
     }
 
@@ -1800,7 +1800,7 @@ view: tickets{
       group_label: "Comments - Internal"
       label: "Agent - # Internal Comments"
       type: number
-      sql: ${TABLE}.number_of_agent_public_comments;;
+      sql: ${TABLE}.number_of_agent_internal_comments;;
       description: "The total number of internal comments left on the ticket by an agent."
     }
 
