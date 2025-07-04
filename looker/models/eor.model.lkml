@@ -505,6 +505,7 @@ explore: eor_contracts {
     , -client.poc_type
     , -client.poc_level
     , -client.poc_notes
+    , -eor_perfect_onboarding_metric_calculations.contract_oid
   ]
 
   join: changes_in_employee_contract_additional_info {
@@ -878,6 +879,13 @@ explore: eor_contracts {
     type: left_outer
     relationship: one_to_one
     sql_on: ${eor_contracts_base.eor_contract_id} = ${fact_eor_employee_onboarding_flows.eor_contract_id} ;;
+  }
+  join: eor_perfect_onboarding_metric_calculations {
+    from: eor_perfect_onboarding_metric_calculations
+    view_label: "EOR Employee Perfect Onboarding"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_contracts_base.contract_oid} = ${eor_perfect_onboarding_metric_calculations.contract_oid} ;;
   }
 }
 
