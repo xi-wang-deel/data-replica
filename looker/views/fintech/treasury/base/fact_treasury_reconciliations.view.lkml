@@ -41,6 +41,10 @@ view: fact_treasury_reconciliations {
     primary_key: yes
     group_label: " IDs"
     sql: ${TABLE}.reconciliation_id ;;
+    link: {
+      label: "TMS Link"
+      url: "https://treasury.deel.network/admin/resources/reconciliations/records/{{ value }}/newUiShow"
+    }
     description: "PK"
   }
 
@@ -69,6 +73,11 @@ view: fact_treasury_reconciliations {
     type: string
     group_label: " IDs"
     sql: ${TABLE}.netsuite_journal_entry_id ;;
+    link: {
+      label: "Netsuite Link"
+      url: "https://7247378.app.netsuite.com/app/accounting/transactions/journal.nl?id={{ value }}&whence="
+    }
+
     description: "Unique identifier to link to an Netsuite Migration ID"
   }
 
@@ -152,6 +161,18 @@ view: fact_treasury_reconciliations {
     description: "Flags if the Reconciliation is True/False"
   }
 
+  dimension: is_reconciliation_modified_after_migration {
+    type: yesno
+    sql: ${TABLE}.is_reconciliation_modified_after_migration ;;
+    description: "Indicates if the reconciliation has been changed after the migration"
+  }
+
+  dimension: hours_migration_to_change {
+    type: number
+    sql: ${TABLE}.hours_migration_to_change ;;
+    description: "Number of hours between the migration date and the change date of the reconciliation"
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
@@ -167,6 +188,36 @@ view: fact_treasury_reconciliations {
     description: "Timestamp for financial account creation"
   }
 
+  dimension_group: netsuite_transaction_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.netsuite_transaction_created_at ;;
+    description: "Netsuite transaction creation timestamp"
+  }
+
+  dimension_group: last_change_recorded {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_change_recorded_at ;;
+    description: "Timestamp for the last change recorded in the reconciliation"
+  }
+
 #}
 
 ##################
@@ -174,12 +225,6 @@ view: fact_treasury_reconciliations {
 ##################
 
 #{
-
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
-  }
 
 #}
 

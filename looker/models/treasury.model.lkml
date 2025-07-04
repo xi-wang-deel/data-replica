@@ -39,6 +39,7 @@ include: "/looker/views/reporting/treasury/*/*rpt_fx_forecast_consolidated_histo
 ################
 explore: financial_account {
   from: dim_treasury_account
+  label: "Treasury | Financial Account"
   view_label: "01. Financial Account"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/financial_account.md"
   # core (facts)
@@ -188,7 +189,7 @@ explore: sardine_payments {
 
 
 explore: fact_treasury_missing_balances {
-  label: "Treasury Missing Balances"
+  label: "Treasury | Missing Balances"
   view_label: "01. Treasury Missing Balances"
   description: "Explore to calculate the volume of missing balances over time"
   join: treasury_account {
@@ -223,7 +224,7 @@ explore: fact_treasury_missing_balances {
 }
 
 explore: fact_treasury_account_balance_diffs {
-  label: "Treasury Account Balance Diff"
+  label: "Treasury | Account Balance Diff"
   view_label: "01. Treasury Account Balance Diff"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/fact_treasury_account_balance_diffs.md"
   join: treasury_account {
@@ -249,8 +250,21 @@ explore: fact_treasury_account_balance_diffs {
   }
 }
 
+explore: fact_treasury_reconciliations {
+    label: "Treasury | Reconciliations"
+    from: fact_treasury_reconciliations
+    view_label: "» Treasury Reconciliations"
+    join: treasury_reconciliations_snapshot_changes {
+        from: treasury_reconciliations_snapshot_changes
+        view_label: "01. Treasury Reconciliation Snapshot Change"
+        relationship: one_to_many
+        type: left_outer
+        sql_on: ${fact_treasury_reconciliations.reconciliation_id} = ${treasury_reconciliations_snapshot_changes.reconciliation_id} ;;
+    }
+}
+
 explore: rpt_false_positive_reconciliations {
-  label: "False Positive Reconciliations"
+  label: "Treasury | False Positive Reconciliations"
   from: rpt_false_positive_reconciliations
   view_label: "» False Positive Reconciliations"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/rpt_false_positive_reconciliations.md"
@@ -345,19 +359,19 @@ explore: treasury_cash_classified {
 }
 
 explore: rpt_treasury_liquidity {
-  label: "Treasury Liquidity"
+  label: "Treasury | Liquidity"
   view_label: "» Treasury Liquidity"
   description: "Deel's liquidity reporting"
 }
 
 explore: rpt_fx_monthly_activity {
-  label: "FX Monthly Activity"
+  label: "Treasury | FX Monthly Activity"
   view_label: "» FX Monthly Activity"
   description: "FX moviment aggregated per month"
 }
 
 explore: client_balance_prefunding_transactions {
-  label: "Client Balance Pre-funding transactions"
+  label: "Treasury | Client Balance Pre-funding transactions"
   view_label: "» Client Balance Pre-funding transactions"
   description:
     "This tables calculates the pre-funding (ONE_OFF_FUNDING) balance for each client, to calculate potential earning in notional pooling accounts.
@@ -366,7 +380,7 @@ explore: client_balance_prefunding_transactions {
 }
 
 explore: rpt_client_balance_prefunding_daily_balance {
-  label: "Client Balance Pre-funding Daily Balances"
+  label: "Treasury | Client Balance Pre-funding Daily Balances"
   view_label: "» Client Balance Pre-funding Daily Balances"
   description:
       "Mart table for tracking clients currency pre-funding balances daily.
@@ -376,7 +390,7 @@ explore: rpt_client_balance_prefunding_daily_balance {
 
 explore: treasury_vendor_payments {
   description: "pulling together a central table for vendor payments and link to vendor bills or vendor credits"
-  label: "Treasury Vendor Payments"
+  label: "Treasury | Vendor Payments"
   view_label: "» Treasury Vendor Payments"
   join: treasury_vendors {
     from: treasury_vendors
@@ -404,7 +418,7 @@ explore: treasury_vendor_payments {
 
 explore: treasury_vendor_bills {
   description: "Vendors Bills that are synced from NetSuite"
-  label: "Treasury Vendor Bills"
+  label: "Treasury | Vendor Bills"
   view_label: "» Treasury Vendor Bills"
   join: legal_entity {
     from:  dim_treasury_deel_entity
@@ -417,7 +431,7 @@ explore: treasury_vendor_bills {
 
 explore: treasury_funding_tasks {
   description: "Funding tasks automated from TMS"
-  label: "Treasury Funding Tasks"
+  label: "Treasury | Funding Tasks"
   view_label: "» Treasury Funding Tasks"
   join: legal_entity {
     from:  dim_treasury_deel_entity
@@ -437,7 +451,7 @@ explore: treasury_funding_tasks {
 
 explore: dim_treasury_transfers {
   description: "Contains the information about the funding transfers between financial accounts"
-  label: "Treasury Transfers"
+  label: "Treasury | Transfers"
   view_label: "» Treasury Transfers"
   join: source_treasury_account {
     from:  dim_treasury_account

@@ -26,7 +26,13 @@ view: +fact_treasury_reconciliations {
 
 #{
   set: detail {
-    fields: [reconciliation_id, created_time, type, explanation, is_reconciled]
+    fields: [
+        reconciliation_id,
+        created_time,
+        type,
+        explanation,
+        is_reconciled
+    ]
   }
 #}
 
@@ -62,25 +68,34 @@ view: +fact_treasury_reconciliations {
 #################
 
 #{
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
   measure: count_reconciled {
     type: count_distinct
     value_format_name: decimal_0
     sql: iff(${is_reconciled} = true,  ${reconciliation_id}, null) ;;
+    drill_fields: [detail*]
   }
   measure: count_not_reconciled {
     type: count_distinct
     value_format_name: decimal_0
     sql: iff(${is_reconciled} = false,  ${reconciliation_id}, null);;
+    drill_fields: [detail*]
   }
   measure: pct_reconciled {
     type: number
     value_format_name: percent_2
     sql: DIV0(${count_reconciled}, ${count}) ;;
+    drill_fields: [detail*]
   }
   measure: pct_not_reconciled {
     type: number
     value_format_name: percent_2
     sql: DIV0(${count_not_reconciled}, ${count}) ;;
+    drill_fields: [detail*]
   }
 #}
 
