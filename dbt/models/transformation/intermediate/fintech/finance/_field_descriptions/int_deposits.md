@@ -84,6 +84,10 @@ Indicates whether the deposit was refunded outside of the Deel platform
 Indicates whether the deposit transaction was done through the client balance
 {% enddocs %}
 
+{% docs int_deposits__is_matching_type %}
+Boolean, True when type of deposit/refund matches contract's contract_aggregation (EOR, GP or IC)
+{% enddocs %}
+
 {% docs int_deposits__issued_at %}
 Timestamp when the invoice was issued
 {% enddocs %}

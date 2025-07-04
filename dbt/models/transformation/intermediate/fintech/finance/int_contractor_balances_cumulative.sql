@@ -43,9 +43,9 @@ int_contract_activity_daily as (
     from {{ ref('int_contract_activity_daily') }}
 ),
 
-int_contracts as (
+int_finance_contracts as (
     select *
-    from {{ ref('int_contracts') }}
+    from {{ ref('int_finance_contracts') }}
 ),
 
 contractor_withdrawals_fintech_margin as ( -- to resolve circular reference with contractor_withdrawals_fintech_margin
@@ -73,7 +73,7 @@ contractor_profiles__base as ( /* list all profiles with an IC contract */
         contractors_client.client_profile_id
 
     from int_contract_activity_daily as contracts
-        left join int_contracts as contractors_client
+        left join int_finance_contracts as contractors_client
             on contracts.worker_profile_id = contractors_client.client_profile_id
     where
         contracts.contract_type_main = 'ic'
@@ -146,7 +146,7 @@ active_contracts as (
     select
         worker_profile_id as contractor_profile_id,
         listagg(distinct contract_oid, ', ') within group (order by contract_oid) as currently_active_contract_oids
-    from int_contracts
+    from int_finance_contracts
     where
         is_active_now
     group by all

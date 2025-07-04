@@ -47,38 +47,14 @@ child_and_credit_notes_invoices as ( --noqa
     {{ dbt_utils.union_relations([ref('int_child_invoices'), ref('int_credit_notes')]) }} --noqa
 ), --noqa
 
-int_contracts as (
+int_finance_contracts as (
     select *
-    from {{ ref('int_contracts') }}
+    from {{ ref('int_finance_contracts') }}
 ),
 
 int_refund_statements as (
     select *
     from {{ ref('int_refund_statements') }}
-),
-
-int_contracts_union as (
-    select
-        contract_id,
-        contract_oid,
-        eor_contract_id,
-        team_id,
-        client_legal_entity_id,
-        contract_type,
-        status
-    from int_contracts
-
-    union distinct
-
-    select
-        contract_id,
-        contract_oid,
-        null as eor_contract_id,
-        team_id,
-        client_legal_entity_id,
-        contract_type,
-        status
-    from {{ ref('stg_deel_public__deleted_contracts') }}
 ),
 
 int_client_balance_transactions as (
@@ -128,7 +104,7 @@ deposits_eor__hourly_report as (
     from stg_deel_public__hourly_report as hr
         left join int_child_invoices as ci
             on hr.invoice_id = ci.invoice_id
-        left join int_contracts_union as c
+        left join int_finance_contracts as c
             on ci.contract_id = c.contract_id
         left join int_hourly_report as ihr
             on hr.hourly_report_id = ihr.hourly_report_id
@@ -251,7 +227,7 @@ contracts_refunded_off_platform as ( /* list of contracts that were refunded off
     select
         c.contract_id,
         max(ec.refunded_off_platform_at is not null or edr.is_refunded_off_platform) as is_refunded_off_platform
-    from int_contracts_union as c
+    from int_finance_contracts as c
         left join stg_deel_public__eor_contracts as ec
             on c.contract_id = ec.contract_id
         left join stg_deel_public__eor_deposit_refunds as edr
@@ -263,21 +239,21 @@ contracts_refunded_off_platform as ( /* list of contracts that were refunded off
 
 refunds_eor__standard as ( /* standard eor refunds */
     select
-        cj.contract_id,
+        fc.contract_id,
         cn.refund_for as refund_for_invoice_id,
         cn.invoice_id as credit_note_invoice_id,
 
         null as deposit_type,
         cn.currency as currency,
-        cj.contract_type,
+        fc.contract_type,
         ud.status as refund_source_deposit_status,
 
         cn.amount,
         cn.amount_usd
 
     from stg_deel_public__eor_deposit_refunds as edr
-        left join int_contracts_union as cj
-            on edr.eor_contract_id = cj.eor_contract_id
+        left join int_finance_contracts as fc
+            on edr.eor_contract_id = fc.eor_contract_id
         left join int_credit_notes as ri
             on edr.refund_invoice_id = ri.parent_invoice_id
         -- there are scenarios where a credit note is not connected via a parent refund statement to eor_deposit_refunds
@@ -286,7 +262,7 @@ refunds_eor__standard as ( /* standard eor refunds */
         left join int_credit_notes as cn
             on
                 ri.refund_for = cn.refund_for
-                and cj.contract_id = cn.contract_id
+                and fc.contract_id = cn.contract_id
         left join union_deposits as ud
             on cn.refund_for = ud.invoice_id
 
@@ -313,7 +289,7 @@ refunds_eor__hourly_report_deposits as ( /*EOR refunds in the hourly report, but
     from int_hourly_report as hr
         inner join int_credit_notes as cn
             on hr.invoice_id = cn.invoice_id
-        left join int_contracts_union as c
+        left join int_finance_contracts as c
             on cn.contract_id = c.contract_id
         left join union_deposits as ud
             on cn.refund_for = ud.invoice_id
@@ -351,7 +327,7 @@ refunds_eor__credit_notes_in_hourly_report_refunds as ( /*credit notes from invo
             on
                 cn.refund_for = ud.invoice_id
                 and ud.type = 'eor'
-        left join int_contracts_union as c
+        left join int_finance_contracts as c
             on cn.contract_id = c.contract_id
 
     where
@@ -383,7 +359,7 @@ refunds_gp as (
     from int_credit_notes as cn
         inner join int_child_invoices as ci
             on cn.refund_for = ci.invoice_id
-        left join int_contracts_union as c
+        left join int_finance_contracts as c
             on cn.contract_id = c.contract_id
     where
         cn.type in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
@@ -596,6 +572,7 @@ final as (
         i.recipient_legal_entity_id,
         -- Strings
         hr.type,
+        c.contract_aggregation,
         hr.data_source,
         hr.data_description,
         hr.transaction_type,
@@ -611,7 +588,11 @@ final as (
         -- Booleans
         coalesce(r.is_refunded_off_platform, false) as is_refunded_off_platform,
         coalesce(cb.invoice_id is not null, false) as is_from_client_balance,
-
+        case
+            when hr.type = c.contract_aggregation then true
+            when c.contract_aggregation = 'ic' and hr.type = 'shield' then true
+            else false
+        end as is_matching_type,
         -- Dates
         -- Timestamps
         i.issued_at, --this is capturing the deposit.invoice_id for shield refunds
@@ -629,7 +610,7 @@ final as (
             on hr.invoice_id = i.invoice_id
         left join contracts_refunded_off_platform as r
             on hr.contract_id = r.contract_id
-        left join int_contracts_union as c
+        left join int_finance_contracts as c
             on hr.contract_id = c.contract_id
         left join int_client_balance_transactions as cb
             on i.parent_invoice_id = cb.invoice_id

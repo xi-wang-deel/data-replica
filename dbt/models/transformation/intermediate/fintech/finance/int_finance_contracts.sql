@@ -14,26 +14,34 @@ with int_contracts as ( /* union deleted contracts to capture contract_type*/
         contract_oid,
         eor_contract_id,
         team_id,
+        worker_profile_id,
+        client_profile_id,
         client_legal_entity_id,
         contract_type,
         contract_type_main,
         status,
+        is_active_now,
         false as is_contract_deleted
     from {{ ref('int_contracts') }}
 
     union all
 
     select
-        contract_id,
-        contract_oid,
+        dc.contract_id,
+        dc.contract_oid,
         null as eor_contract_id,
-        team_id,
-        client_legal_entity_id,
-        contract_type,
-        contract_type_main,
-        status,
+        dc.team_id,
+        eor_contracts.employee_profile_id as worker_profile_id,
+        dc.client_profile_id,
+        dc.client_legal_entity_id,
+        dc.contract_type,
+        dc.contract_type_main,
+        dc.status,
+        null as is_active_now,
         true as is_contract_deleted
-    from {{ ref('stg_deel_public__deleted_contracts') }}
+    from {{ ref('stg_deel_public__deleted_contracts') }} dc
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts
+            on dc.contract_id = eor_contracts.contract_id
 ),
 
 final as ( /* product per contract */
@@ -43,6 +51,8 @@ final as ( /* product per contract */
         ic.contract_oid,
         ic.eor_contract_id,
         ic.team_id,
+        ic.worker_profile_id,
+        ic.client_profile_id,
         ic.client_legal_entity_id,
         -- Strings
         ic.contract_type,
@@ -58,6 +68,7 @@ final as ( /* product per contract */
         -- Booleans
         contract_aggregation = 'ic' as is_contract_ic,
         ic.is_contract_deleted,
+        ic.is_active_now,
         -- Timestamps
         ec.exclusivity_end as eor_contracts_exclusivity_end
     from int_contracts as ic

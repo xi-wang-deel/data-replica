@@ -43,6 +43,10 @@ models:
         description: |
           {{ doc("int_deposits__type") }}
 
+      - name: contract_aggregation
+        description: |
+          {{ doc("int_finance_contracts__contract_aggregation") }}
+
       - name: data_source
         description: |
           {{ doc("int_deposits__data_source") }}
@@ -94,6 +98,10 @@ models:
       - name: is_from_client_balance
         description: |
           {{ doc("int_deposits__is_from_client_balance") }}          
+
+      - name: is_matching_type
+        description: |
+          {{ doc("int_deposits__is_matching_type") }}      
 
       - name: issued_at
         description: |

@@ -28,6 +28,14 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__team_id") }}
 
+      - name: worker_profile_id
+        description: |
+          {{ doc("int_contracts__worker_profile_id") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_profile_id") }}
+
       - name: client_legal_entity_id
         description: |
           {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
@@ -51,6 +59,10 @@ models:
       - name: is_contract_ic
         description: |
           {{ doc("int_finance_contracts__is_contract_ic") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("int_contract_milestone_dates__is_active_now") }}
 
       - name: is_deleted_contract
         description: |
