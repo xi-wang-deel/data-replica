@@ -74,7 +74,7 @@ view: rpt_benefit_referrals {
   dimension: benefit_type {
     label: "Benefit Type"
     type: string
-    sql: ${TABLE}.benefit_referrals_benefit_category_type ;;
+    sql: ${TABLE}.benefit_type ;;
     description: "Benefit type refers to the opportunity raised on Salesforce, whether procuring a benefit from a PEO benefit provider or referring to a partner."
   }
 
