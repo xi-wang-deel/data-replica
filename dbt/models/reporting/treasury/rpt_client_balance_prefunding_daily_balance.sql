@@ -112,3 +112,4 @@ final as (
 
 
 select * from final
+qualify row_number() over (partition by prefunding_balance_id order by balance_eod_usd desc) = 1

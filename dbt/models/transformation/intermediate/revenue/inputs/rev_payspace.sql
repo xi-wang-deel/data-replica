@@ -100,3 +100,4 @@ final as (
 
 select *
 from final
+where revenue_stream_id is not null

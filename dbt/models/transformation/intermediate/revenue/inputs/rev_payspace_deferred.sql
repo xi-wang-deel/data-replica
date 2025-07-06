@@ -95,7 +95,7 @@ standardizing_parsed_dates as (
         case
             when regexp_substr(start_date_str, '\\d+') is not null
                 then
-                    to_date(
+                    try_to_date(
                         case
                             when length(regexp_substr(start_date_str, '\\d+')) = 2
                                 then
