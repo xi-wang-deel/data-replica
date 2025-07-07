@@ -87,6 +87,54 @@ List of countries where Global Payroll is enabled.
 List of countries where Global Payroll payments go through Deel.
 {% enddocs %}
 
-{% docs stg_datadog__deel_demo_api_logs__products %}
-List of products selected for the demo account.
+{% docs stg_datadog__deel_demo_api_logs__is_plugins_enabled %}
+Indicates whether the Deel Plugins was enabled for the demo account.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_deel_engage_enabled %}
+Indicates whether the Deel Engage product was enabled for the demo account.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_compensation_management_enabled %}
+Indicates whether Compensation Management was enabled for the demo account.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_global_payroll_enabled %}
+Indicates whether Global Payroll was enabled for the demo account.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_payroll_connect_enabled %}
+Indicates whether Payroll Connect was enabled for the demo account.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_hris_enabled %}
+Indicates whether the HRIS product was enabled for the demo account.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_peo_enabled %}
+Indicates whether the PEO product was enabled for the demo account.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_mobility_enabled %}
+Indicates whether the Mobility feature was enabled for the demo account.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_workflow_automation_enabled %}
+Indicates whether Workflow Automation was enabled for the demo account.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_prevent_account_deletion_enabled %}
+Indicates whether the "prevent account deletion" option was enabled for the demo account.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_global_payroll_customized %}
+True if Global Payroll settings were customized.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_contractor_settings_customized %}
+True if custom contractor settings were customized.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__is_eor_settings_customized %}
+True if EOR contracts settings were customized.
 {% enddocs %}

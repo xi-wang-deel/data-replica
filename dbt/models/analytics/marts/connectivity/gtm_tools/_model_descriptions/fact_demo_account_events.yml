@@ -50,9 +50,9 @@ models:
         description: |
           {{ doc("stg_datadog__deel_demo_api_logs__account_type") }}
 
-      - name: products
+      - name: product_combinations
         description: |
-          {{ doc("stg_datadog__deel_demo_api_logs__products") }}
+          {{ doc("fact_demo_account_events__product_combinations") }}
 
       - name: gp_countries
         description: |
@@ -85,6 +85,58 @@ models:
       - name: is_vms_enabled
         description: |
           {{ doc("stg_datadog__deel_demo_api_logs__is_vms_enabled") }}
+
+      - name: is_plugins_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_plugins_enabled") }}
+
+      - name: is_deel_engage_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_deel_engage_enabled") }}
+
+      - name: is_compensation_management_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_compensation_management_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_global_payroll_enabled") }}
+
+      - name: is_payroll_connect_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_payroll_connect_enabled") }}
+
+      - name: is_hris_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_hris_enabled") }}
+
+      - name: is_peo_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_peo_enabled") }}
+
+      - name: is_mobility_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_mobility_enabled") }}
+
+      - name: is_workflow_automation_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_workflow_automation_enabled") }}
+
+      - name: is_prevent_account_deletion_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_prevent_account_deletion_enabled") }}
+
+      - name: is_global_payroll_customized
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_global_payroll_customized") }}
+
+      - name: is_contractor_settings_customized
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_contractor_settings_customized") }}
+
+      - name: is_eor_settings_customized
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_eor_settings_customized") }}
 
       - name: log_saved_at
         description: |
