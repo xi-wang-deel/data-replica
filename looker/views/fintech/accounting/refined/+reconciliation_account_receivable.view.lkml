@@ -551,10 +551,10 @@ view: +reconciliation_account_receivable {
     type: number
     group_label: "Aging metrics"
     sql: case
-            when ${source_platform_ar} = 'platform_unpaid' then datediff('day', coalesce(${due_date}, ${parent_due_date}), least(coalesce(${paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
-            when ${source_platform_ar} = 'tms_paid_after_date' then datediff('day', coalesce(${due_date}, ${parent_due_date}), least(coalesce(${parent_transaction_created_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
-            when ${source_platform_ar} = 'tms_unpaid' then datediff('day', coalesce(${due_date}, ${parent_due_date}), least(coalesce(${adjusted_parent_paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
-            when ${source_platform_ar} = 'tms_unpaid_shield' then datediff('day', coalesce(${due_date}, ${parent_due_date}), least(coalesce(${parent_paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
+            when ${source_platform_ar} = 'platform_unpaid' then datediff('day', coalesce(${due_date}, ${parent_due_date}, ${issued_raw}), least(coalesce(${paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
+            when ${source_platform_ar} = 'tms_paid_after_date' then datediff('day', coalesce(${due_date}, ${parent_due_date}, ${issued_raw}), least(coalesce(${parent_transaction_created_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
+            when ${source_platform_ar} = 'tms_unpaid' then datediff('day', coalesce(${due_date}, ${parent_due_date}, ${issued_raw}), least(coalesce(${adjusted_parent_paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
+            when ${source_platform_ar} = 'tms_unpaid_shield' then datediff('day', coalesce(${due_date}, ${parent_due_date}, ${issued_raw}), least(coalesce(${parent_paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
          end ;;
     description: "Number of days between due date and payment."
     drill_fields: [detail*]
@@ -564,7 +564,7 @@ view: +reconciliation_account_receivable {
     type: string
     group_label: "Aging metrics"
     sql: case
-            when coalesce(${due_date}, ${parent_due_date}) is null then '07. Missing due date'
+            when coalesce(${due_date}, ${parent_due_date}, ${issued_raw}) is null then '07. Missing due date'
             when ${days_due_to_paid} < 0 then '01. < 0 - Current'
             when ${days_due_to_paid} <= 30 then '02. 0-30'
             when ${days_due_to_paid} <= 60 then '03. 31-60'
