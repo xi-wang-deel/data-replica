@@ -39,6 +39,7 @@ fx_spread_invoices as (
         organization_id,
         paid_at,
         paid_at::date as paid_date,
+        issued_at::date as issued_date,
         payment_currency as currency,
         exchange_fee,
         currency_rates,
@@ -54,10 +55,15 @@ fx_spread_invoices as (
         (
             is_paid = true
             or (
-                invoice_status in ('processing', 'refunded')
+                invoice_status in ('processing')
                 and paid_at is not null
             )
             or (processed_at is not null)
+
+            or (
+                invoice_status in ('paid')
+                and type = 'REFUND_STATEMENT'
+            )
         )
         and root_invoice_id is null
         and status not in ('cancelled', 'failed')
@@ -95,6 +101,10 @@ contract_attribution as (
                 and paid_at is not null
             )
             or (processed_at is not null)
+            or (
+                status in ('paid')
+                and type = 'REFUND_STATEMENT'
+            )
         )
         and status not in ('cancelled', 'failed')
     group by 1, 2
@@ -122,6 +132,7 @@ spread as (
         coalesce(att.perc_attribution, 1) as perc_attribution,
         att.contract_id,
         inv.invoice_status,
+        inv.issued_date,
         inv.payment_method,
         inv.provider_fixed,
         inv.provider_variable
@@ -161,9 +172,9 @@ unioned as (
         amount_in_local_currency / fx_rate as revenue_in_usd,
 
         -- Timestamps
-        paid_date as revenue_date,
-        paid_date as sales_revenue_date
-
+        coalesce(paid_date, issued_date) as revenue_date,
+        coalesce(paid_date, issued_date) as sales_revenue_date
+        --Refunds won't have paid_at, so we recognize using issued at
     from spread
     where
         exchange_fee > 0
@@ -192,9 +203,9 @@ unioned as (
         amount_in_local_currency / fx_rate as revenue_in_usd,
 
         -- Timestamps
-        paid_date as revenue_date,
-        paid_date as sales_revenue_date
-
+        coalesce(paid_date, issued_date) as revenue_date,
+        coalesce(paid_date, issued_date) as sales_revenue_date
+        --Refunds won't have paid_at, so we recognize using issued at
     from spread
     where
         provider_fixed > 0
@@ -223,9 +234,9 @@ unioned as (
         amount_in_local_currency / fx_rate as revenue_in_usd,
 
         -- Timestamps
-        paid_date as revenue_date,
-        paid_date as sales_revenue_date
-
+        coalesce(paid_date, issued_date) as revenue_date,
+        coalesce(paid_date, issued_date) as sales_revenue_date
+        --Refunds won't have paid_at, so we recognize using issued at
     from spread
     where
         provider_variable > 0
