@@ -72,7 +72,7 @@ bgc_request_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboardi
 bgc_request_international_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
 bgc_request_softcheck,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
 bgc_request_employment_verification,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-deel_engage_adoption,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A,no_adoption: 0-2 assignments; early_adoption: 3-9 assignments; adopted: >=10 assignments
+deel_engage_adoption,deel_engage,product,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A,no_adoption: 0-2 assignments; early_adoption: 3-9 assignments; adopted: >=10 assignments
 eor_benefits_healthcare,eor,product,Benefits,FALSE,FALSE,TRUE,csm,
 eor_benefits_life_insurance,eor,product,Benefits,FALSE,FALSE,TRUE,csm,
 eor_benefits_pension,eor,product,Benefits,FALSE,FALSE,TRUE,csm,
@@ -90,7 +90,7 @@ gp_contracts,contract_type,product,Payroll Analytics,TRUE,TRUE,TRUE,sales,adopte
 contracts_ic_health_insurance,contracts,feature,IC Data Analytics,TRUE,TRUE,TRUE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
 client_payment_automated_billing,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,csm,no_adoption: 0; adopted: 1
 eor_bulk_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,no adoption: 0%; total adoption: 100%
-deel_engage_enabled,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,,not enabled: 0; enabled: 1
+deel_engage_enabled,deel_engage,product,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,,not enabled: 0; enabled: 1
 deel_hr_workflows_adoption,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,csm,no_adoption: 0 active workflows on date; early_adoption: 1 active workflow on date; adopted:  >=2 active workflows on date
 deel_hr_direct_employee_offboarding,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0 workers offboarded; adoption: >= 1 workers offboarded
 deel_hr_direct_employee_logins,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0 workers logged in; adoption: >= 1 workers logged in
