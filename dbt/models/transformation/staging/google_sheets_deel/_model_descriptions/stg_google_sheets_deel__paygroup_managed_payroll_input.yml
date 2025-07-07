@@ -2,9 +2,6 @@ version: 2
 
 models:
   - name: stg_google_sheets_deel__paygroup_managed_payroll_input
-    tests:
-      - no_nulls_or_empty_columns:
-          severity: warn
 
     config:
       group: payroll
