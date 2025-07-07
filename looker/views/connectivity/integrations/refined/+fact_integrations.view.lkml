@@ -81,7 +81,7 @@ measure: count_activated_integration {
     drill_fields: [detail*]
   }
 
-  measure: count_invoice_synced_within_first_week_integration {
+  measure: count_accounting_synced_within_first_week_integration {
     type: count_distinct
     description: "count unique accounting integrations synced within the first week"
     sql: ${integration_id};;
@@ -89,7 +89,7 @@ measure: count_activated_integration {
     drill_fields: [detail*]
   }
 
-  measure: perc_accounting_integrations_with_invoice_synced_within_first_week {
+  measure: perc_accounting_integrations_with_accounting_synced_within_first_week {
     type: number
     description: "Perc of unique accounting integrations synced within the first week"
     sql:  iff(${count_activated_accounting_integration} > 0, ${count_invoice_synced_within_first_week_integration}/${count_activated_accounting_integration}, NULL);;
@@ -97,7 +97,7 @@ measure: count_activated_integration {
     drill_fields: [detail*]
   }
 
-  measure: count_invoice_synced_within_first_month_integration {
+  measure: count_accounting_synced_within_first_month_integration {
     type: count_distinct
     description: "count unique accounting integrations synced within the first month"
     sql: ${integration_id};;
@@ -105,7 +105,7 @@ measure: count_activated_integration {
     drill_fields: [detail*]
   }
 
-  measure: perc_accounting_integrations_with_invoice_synced_within_first_month {
+  measure: perc_accounting_integrations_with_accounting_synced_within_first_month {
     type: number
     description: "Perc of unique accounting integrations synced within the first month"
     sql:  iff(${count_activated_accounting_integration} > 0, ${count_invoice_synced_within_first_month_integration}/${count_activated_accounting_integration}, NULL);;
