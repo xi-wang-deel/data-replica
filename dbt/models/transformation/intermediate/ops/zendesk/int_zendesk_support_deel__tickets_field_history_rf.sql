@@ -15,8 +15,8 @@ with ticket_field_history as (
         iff(field_name = 'group_id', coalesce(field_value_raw, 'null'), null) as group_id,
         iff(field_name = 'assignee_id', coalesce(field_value_raw, 'null'), null) as assignee_id,
         iff(field_name = 'status', coalesce(field_value_raw, 'null'), null) as status,
-        iff(field_name = 'group_id', coalesce(field_value_raw, 'null'), null) as group_name,
-        iff(field_name = 'assignee_id', coalesce(field_value_raw, 'null'), null) as assignee_name,
+        iff(field_name = 'group_id', coalesce(field_value, 'null'), null) as group_name,
+        iff(field_name = 'assignee_id', coalesce(field_value, 'null'), null) as assignee_name,
         last_value(group_id ignore nulls)
             over (partition by ticket_id order by field_updated_at asc, group_id asc rows between unbounded preceding and current row)
             as assigned_group_id,
