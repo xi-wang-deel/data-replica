@@ -54,7 +54,7 @@ contracts_base as (
         and c.contract_type = 'eor'
         and not c.has_work_visa
         and c.worker_last_login_at is not null
-        and c.organization_id != 3536
+        and c.organization_id not in (3536, 220727)
 ),
 
 contracts as (
