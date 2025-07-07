@@ -270,6 +270,14 @@ view: payroll_packages {
     description: "Payroll software vendor integration used to upload payslip package"
   }
 
+  dimension: payroll_event_external_version {
+    type: string
+    label: "Payroll Version"
+    group_label: "Payroll Information"
+    sql: ${TABLE}.payroll_event_external_version ;;
+    description: "Reference to the payroll event version in employment service. Each rejection and reversion created another payroll version"
+  }
+
   dimension: has_payroll_vendor_integration {
     type: yesno
     label: "Has Payroll Vendor Integration"

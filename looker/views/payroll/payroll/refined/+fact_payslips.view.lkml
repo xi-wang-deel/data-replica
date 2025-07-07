@@ -129,5 +129,31 @@ view: +fact_payslips {
     drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status, is_gross_amount_matched, is_net_payment_matched, is_pay_cycle_matched, is_payslip_ai_validated, ai_approval_matched_on]
   }
 
+  measure: client_to_manual_approval_hourdiff {
+    type: average
+    value_format_name: decimal_2
+    group_label: "Manual Approval SLA metrics"
+    description: "The hours difference between client approval and manual approval payslips for a specific payroll version"
+    sql: ${TABLE}.client_to_manual_approval_hourdiff ;;
+  }
+
+  measure: upload_to_manual_approval_hourdiff {
+    type: average
+    value_format_name: decimal_2
+    group_label: "Manual Approval SLA metrics"
+    description: "The hours difference between payslip upload time and manual approval payslips for a specific payroll version"
+    sql: ${TABLE}.upload_to_manual_approval_hourdiff ;;
+  }
+
+  measure: manual_approval_payslip_hours {
+    type: average
+    value_format_name: decimal_2
+    group_label: "Manual Approval SLA metrics"
+    description: "The hours taken to approve manually the payslips following the logic below:
+    - GP payslips: it is the hours between client approval and manual approval if the first one is not null. If the time diff is negative, it takes the payslip upload time and manual approval time difference
+    - EOR and PEO payslips: it is the hours between payslip upload time and manual approval time"
+    sql: ${TABLE}.manual_approval_payslip_hours ;;
+  }
+
 
 }

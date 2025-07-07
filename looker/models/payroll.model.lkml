@@ -421,6 +421,13 @@ explore: fact_payslips {
     sql_on: ${dim_entity_assignments.legal_entity_id} = ${derived_payslips_per_prm_by_entity.payroll_legal_entity_id}  ;;
   }
 
+  join: payroll_packages {
+    view_label: "Payslip Payroll Packages"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_payslips.payroll_package_id} = ${payroll_packages.payroll_package_id} ;;
+  }
+
 }
 
 explore: payroll_packages {
