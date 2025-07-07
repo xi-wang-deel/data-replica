@@ -393,6 +393,7 @@ final as (
         -- a.Metric timings
         sla_activity.total_business_seconds_used_to_fulfill_frt as total_business_seconds_used_to_fulfill_frt_by_agent,
         sla_activity.total_business_seconds_used_to_fulfill_nrt as total_business_seconds_used_to_fulfill_nrt_by_agent,
+        sla_activity.total_business_seconds_used_to_fulfill_rt as total_business_seconds_used_to_fulfill_rt_by_agent,
         sla_activity.total_business_seconds_used_to_fulfill_tpt as total_business_seconds_used_to_fulfill_tpt_by_agent,
         sla_activity.total_business_seconds_used_to_fulfill_trt as total_business_seconds_used_to_fulfill_trt_by_agent,
         sla_activity.total_business_seconds_used_to_fulfill_speed_of_answer as total_business_seconds_used_to_fulfill_speed_of_answer_by_agent,
@@ -405,6 +406,7 @@ final as (
 
         coalesce(sla_activity.first_reply_time_fulfilled_instances_by_agent, 0) as first_reply_time_fulfilled_instances_by_agent,
         coalesce(sla_activity.next_reply_time_fulfilled_instances_by_agent, 0) as next_reply_time_fulfilled_instances_by_agent,
+        coalesce(sla_activity.reply_time_fulfilled_instances_by_agent, 0) as reply_time_fulfilled_instances_by_agent,
         coalesce(sla_activity.requester_wait_time_fulfilled_instances_by_agent, 0) as requester_wait_time_fulfilled_instances_by_agent,
         coalesce(sla_activity.resolution_time_fulfilled_instances_by_agent, 0) as resolution_time_fulfilled_instances_by_agent,
         coalesce(sla_activity.speed_of_answer_fulfilled_instances_by_agent, 0) as speed_of_answer_fulfilled_instances_by_agent,

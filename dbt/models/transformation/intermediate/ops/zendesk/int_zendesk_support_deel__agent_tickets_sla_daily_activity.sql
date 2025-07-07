@@ -158,15 +158,18 @@ ticket_metric_timings as (
             as total_business_seconds_used_to_fulfill_trt,
         sum(case when slas.metric = 'speed_of_answer' then slas.business_seconds_used_to_fulfill_sla else 0 end)
             as total_business_seconds_used_to_fulfill_speed_of_answer,
+        sum(case when slas.metric in ('first_reply_time', 'next_reply_time') then slas.business_seconds_used_to_fulfill_sla else 0 end)
+            as total_business_seconds_used_to_fulfill_rt,
         count(case when slas.metric = 'first_reply_time' then 1 end) as first_reply_time_fulfilled_instances,
         count(case when slas.metric = 'next_reply_time' then 1 end) as next_reply_time_fulfilled_instances,
         count(case when slas.metric = 'requester_wait_time' then 1 end) as requester_wait_time_fulfilled_instances,
         count(case when slas.metric = 'resolution_time' then 1 end) as resolution_time_fulfilled_instances,
-        count(case when slas.metric = 'speed_of_answer' then 1 end) as speed_of_answer_fulfilled_instances
+        count(case when slas.metric = 'speed_of_answer' then 1 end) as speed_of_answer_fulfilled_instances,
+        count(case when slas.metric in ('first_reply_time', 'next_reply_time') then 1 end) as reply_time_fulfilled_instances
 
 
     from slas
-    where slas.metric_fulfilled_assignee_id is not null
+    where is_metric_fulfilled
     group by all
 ),
 
@@ -282,24 +285,27 @@ final as (
 
         -- Numerics
 
-        -- a.Metric timings
+        -- a. Fulfilled instances
+        metric_timings.first_reply_time_fulfilled_instances as first_reply_time_fulfilled_instances_by_agent,
+        metric_timings.next_reply_time_fulfilled_instances as next_reply_time_fulfilled_instances_by_agent,
+        metric_timings.reply_time_fulfilled_instances as reply_time_fulfilled_instances_by_agent,
+        metric_timings.requester_wait_time_fulfilled_instances as requester_wait_time_fulfilled_instances_by_agent,
+        metric_timings.resolution_time_fulfilled_instances as resolution_time_fulfilled_instances_by_agent,
+        metric_timings.speed_of_answer_fulfilled_instances as speed_of_answer_fulfilled_instances_by_agent,
+
+        -- b.Metric timings
         iff(metric_timings.first_reply_time_fulfilled_instances = 0, null, metric_timings.total_business_seconds_used_to_fulfill_frt)
             as total_business_seconds_used_to_fulfill_frt,
         iff(metric_timings.next_reply_time_fulfilled_instances = 0, null, metric_timings.total_business_seconds_used_to_fulfill_nrt)
             as total_business_seconds_used_to_fulfill_nrt,
+        iff(metric_timings.reply_time_fulfilled_instances = 0, null, metric_timings.total_business_seconds_used_to_fulfill_rt)
+            as total_business_seconds_used_to_fulfill_rt,
         iff(metric_timings.requester_wait_time_fulfilled_instances = 0, null, metric_timings.total_business_seconds_used_to_fulfill_tpt)
             as total_business_seconds_used_to_fulfill_tpt,
         iff(metric_timings.resolution_time_fulfilled_instances = 0, null, metric_timings.total_business_seconds_used_to_fulfill_trt)
             as total_business_seconds_used_to_fulfill_trt,
         iff(metric_timings.speed_of_answer_fulfilled_instances = 0, null, metric_timings.total_business_seconds_used_to_fulfill_speed_of_answer)
             as total_business_seconds_used_to_fulfill_speed_of_answer,
-
-        -- b. Fulfilled instances
-        metric_timings.first_reply_time_fulfilled_instances as first_reply_time_fulfilled_instances_by_agent,
-        metric_timings.next_reply_time_fulfilled_instances as next_reply_time_fulfilled_instances_by_agent,
-        metric_timings.requester_wait_time_fulfilled_instances as requester_wait_time_fulfilled_instances_by_agent,
-        metric_timings.resolution_time_fulfilled_instances as resolution_time_fulfilled_instances_by_agent,
-        metric_timings.speed_of_answer_fulfilled_instances as speed_of_answer_fulfilled_instances_by_agent,
 
         -- c. SLA breaches and fulfillments
         sla_fulfillments.first_reply_time_sla_fulfilled_count as first_reply_time_sla_fulfilled_count_by_agent,

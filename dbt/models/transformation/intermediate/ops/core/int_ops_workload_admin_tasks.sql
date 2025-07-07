@@ -33,8 +33,8 @@ stg_ops_sla_targets as (
 mobility_process_timestamps as ( -- CTE to get relevant mobility timestamps for GSC
     select
         process_id,
-        min(case when process_status_name = 'NEW' then created_at end) as new_started_at,
-        min(case when process_status_name = 'CASE_ASSIGNMENT' then created_at end) as case_assignment_started_at,
+        min(case when process_status_name = 'New' then created_at end) as new_started_at,
+        min(case when process_status_name = 'Case_Assignment' then created_at end) as case_assignment_started_at,
     from {{ ref('int_mobility_process_stage_duration') }}
     group by all
 ),
@@ -66,7 +66,7 @@ hrx_onboarding_tasks as (
         'contract_oid' as task_id_type,
         'HR Experience' as team,
         team as operational_unit,
-        'onboarding' as task_type,
+        'eor_onboarding' as task_type,
         null as task_subtype,
         quote_requested_at as started_at,
         eor_signed_ea_at as completed_at,
@@ -85,7 +85,7 @@ hrx_offboarding_tasks as (
         'contract_oid' as task_id_type,
         'HR Experience' as team,
         team as operational_unit,
-        'offboarding' as task_type,
+        'eor_offboarding' as task_type,
         t.type as task_subtype,
         t.created_at as started_at,
         t.end_date as completed_at,
@@ -304,8 +304,9 @@ gsc_mobility_cases as (
         on cases.document_type_id = doc.document_type_id
     where
         process_timestamp.new_started_at is not null -- only capture cases that went through NEW
+        and process_timestamp.new_started_at > '2025-03-31' -- GSC tasks started in April for this
         and cases.country = 'US'
-        and process.process_type_name = 'US_VISA_APPLICATION'
+        and process.process_type_name = 'Application'
         and coalesce(doc.document_type_name, '') != 'O-1A'
 ),
 

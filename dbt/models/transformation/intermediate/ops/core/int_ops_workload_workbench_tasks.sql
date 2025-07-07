@@ -39,8 +39,8 @@ with int_workbench_tasks as (
         resolution_time_calendar_seconds - coalesce(time_paused_seconds, 0) as processing_time_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('resolution_time_start_at', 'resolution_time_end_at') }} as resolution_time_business_seconds,
         resolution_time_business_seconds - coalesce(time_paused_business_seconds, 0) as processing_time_business_seconds,
-        iff(is_sla_paused_by_status_change, null, sla_time_seconds_historic) as resolution_time_sla_target_seconds,
-        iff(is_sla_paused_by_status_change, sla_time_seconds_historic, null) as processing_time_sla_target_seconds,
+        null as resolution_time_sla_target_seconds, -- request to have TPT as the default SLA for all tasks
+        sla_time_seconds_historic as processing_time_sla_target_seconds,
         iff(resolution_time_sla_target_seconds is not null, is_sla_in_business_hours, null) as is_resolution_time_sla_target_in_business_hours,
         iff(processing_time_sla_target_seconds is not null, is_sla_in_business_hours, null) as is_processing_time_sla_target_in_business_hours
     from {{ ref('int_ops_workbench_tasks') }}
