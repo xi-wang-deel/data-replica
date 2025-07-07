@@ -167,6 +167,22 @@ api_integration as (
     from {{ ref('int_payroll_package_enriched') }}
 ),
 
+sla_payslip_manual_approval as (
+    select
+        p.payslip_id,
+        round(timestampdiff(minute, pev.approved_at, payslip_approval.last_manual_approval_at) / 60, 2) as client_to_manual_approval_hourdiff,
+        round(timestampdiff(minute, p.payslip_uploaded_at, payslip_approval.last_manual_approval_at) / 60, 2) as upload_to_manual_approval_hourdiff
+    from payslips_source as p
+        inner join payslip_approval
+            on p.payslip_id = payslip_approval.payslip_id
+        inner join {{ ref('int_payroll_package_enriched') }} as pck
+            on p.payroll_package_id = pck.payroll_package_id
+        left join {{ ref('stg_deel_employment__payroll_event_versions') }} as pev
+            on
+                pck.payroll_event_external_id = pev.payroll_event_id
+                and pck.payroll_event_external_version = pev.version
+),
+
 final as (
     select
         -- IDs
@@ -205,6 +221,17 @@ final as (
         payslip_approval.count_payslip_approver,
         publishing_date.days_till_expected_payslip_publishing,
         publishing_date.payslip_publishing_datediff,
+
+        /* Payslip Approval SLA fields */
+        sla.client_to_manual_approval_hourdiff,
+        sla.upload_to_manual_approval_hourdiff,
+        case
+            when payslips.contract_type_main = 'gp' and sla.client_to_manual_approval_hourdiff >= 0
+                then sla.client_to_manual_approval_hourdiff
+            when payslips.contract_type_main = 'gp' and (sla.client_to_manual_approval_hourdiff is null or sla.client_to_manual_approval_hourdiff < 0)
+                then sla.upload_to_manual_approval_hourdiff
+            else sla.upload_to_manual_approval_hourdiff
+        end as manual_approval_payslip_hours,
 
         -- Booleans
         api_integration.is_api_integration,
@@ -254,11 +281,13 @@ final as (
             -- N payslip for 1 payroll cycle
             on payslips.payroll_event_external_id = payroll_events.payroll_event_id
         left join first_last_approvals as fla
-            on  payslips.payslip_id = fla.payslip_id
+            on payslips.payslip_id = fla.payslip_id
         left join users as first_approver_email
             on fla.first_approver_user_id = first_approver_email.user_id
         left join users as last_approver_email
             on fla.last_approver_user_id = last_approver_email.user_id
+        left join sla_payslip_manual_approval as sla
+            on payslips.payslip_id = sla.payslip_id
 )
 
 select *

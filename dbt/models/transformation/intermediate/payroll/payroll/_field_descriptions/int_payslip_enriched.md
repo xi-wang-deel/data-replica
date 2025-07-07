@@ -202,3 +202,18 @@ Time when the payslip was first approved
 {% docs int_payslip_enriched__last_approval_at %}
 Time when the payslip was last approved
 {% enddocs %}
+
+{% docs int_payslip_enriched__client_to_manual_approval_hourdiff %}
+The hours difference between client approval and manual approval payslips for a specific payroll version 
+{% enddocs %}
+
+{% docs int_payslip_enriched__upload_to_manual_approval_hourdiff %}
+The hours difference between payslip upload time and manual approval payslips for a specific payroll version
+{% enddocs %}
+
+{% docs int_payslip_enriched__manual_approval_payslip_hours %}
+The hours taken to approve manually the payslips following the logic below:
+- GP payslips: it is the hours between client approval and manual approval if the first one is not null. If the time diff is negative, it takes the payslip upload time and manual approval time difference
+- EOR and PEO payslips: it is the hours between payslip upload time and manual approval time
+{% enddocs %}
+

@@ -207,3 +207,15 @@ models:
       - name: last_approval_at
         description: |
           {{ doc("int_payslip_enriched__last_approval_at") }}
+
+      - name: client_to_manual_approval_hourdiff
+        description: |
+          {{ doc("int_payslip_enriched__client_to_manual_approval_hourdiff") }}
+
+      - name: upload_to_manual_approval_hourdiff
+        description: |
+          {{ doc("int_payslip_enriched__upload_to_manual_approval_hourdiff") }}
+
+      - name: manual_approval_payslip_hours
+        description: |
+          {{ doc("int_payslip_enriched__manual_approval_payslip_hours") }}

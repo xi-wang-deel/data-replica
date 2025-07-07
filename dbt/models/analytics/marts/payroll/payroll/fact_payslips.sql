@@ -45,6 +45,9 @@ with final as (
         count_payslip_approver,
         days_till_expected_payslip_publishing,
         payslip_publishing_datediff,
+        client_to_manual_approval_hourdiff,
+        upload_to_manual_approval_hourdiff,
+        manual_approval_payslip_hours,
 
         -- Booleans
         is_api_integration,
