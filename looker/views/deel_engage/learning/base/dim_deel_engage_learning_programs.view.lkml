@@ -1,5 +1,5 @@
 view: dim_deel_engage_learning_programs {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.engage.dim_deel_engage_learning_programs
    -- if prod -- analytics.engage.dim_deel_engage_learning_programs
    ;;
@@ -7,7 +7,7 @@ view: dim_deel_engage_learning_programs {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'PABLO_MARTINEZ' ;;
@@ -20,7 +20,7 @@ view: dim_deel_engage_learning_programs {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
@@ -198,5 +198,31 @@ view: dim_deel_engage_learning_programs {
   }
 
 #}
+
+##################
+#---DIMENSIONS---#
+##################
+
+
+#}
+
+
+  measure: count_learning_program {
+    type: count_distinct
+    sql: ${TABLE}.learning_program_id ;;
+    description: "Count of Learning Programs"
+  }
+
+  measure: count_of_distinct_organization_id {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "Count of distinct organizations"
+  }
+
+  measure: count_of_learning_journeys {
+    type: count_distinct
+    sql: ${TABLE}.journey_id ;;
+    description: "Count of learning journies"
+  }
 
 }

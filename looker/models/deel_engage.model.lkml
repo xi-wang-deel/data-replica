@@ -105,6 +105,16 @@ explore: dim_deel_engage_companies {
     sql_on: ${dim_deel_engage_companies.organization_id} =  ${journeys.organization_id};;
   }
 
+  join: learning_programs{
+    view_label: "Learning Programs"
+    from: dim_deel_engage_learning_programs
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${company_users.hris_organization_user_id} = ${learning_programs.created_by_hris_organization_user_id}
+          AND ${learning_programs.journey_id} = ${journeys.journey_id}
+          AND ${learning_programs.organization_id} = ${dim_deel_engage_companies.organization_id};;
+  }
+
   join: completions {
     view_label: "Completions"
     from: dim_deel_engage_completions
@@ -115,6 +125,7 @@ explore: dim_deel_engage_companies {
     (${completions.completable_id} = ${journeys.journey_id})
     OR (${completions.completable_id} = ${journeys.step_id})
     OR (${completions.completable_id} = ${journeys.task_id})
+    OR (${completions.completable_id} = ${learning_programs.learning_program_id})
     );;
   }
 
