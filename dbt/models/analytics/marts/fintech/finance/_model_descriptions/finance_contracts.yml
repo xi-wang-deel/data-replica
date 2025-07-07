@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: finance_contracts
+    config:
+      group: finance
+    description: |
+
+      Table that serves as a single source of truth for finance contracts data
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__eor_contract_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__contract__team_id") }}
+
+      - name: worker_profile_id
+        description: |
+          {{ doc("int_contracts__worker_profile_id") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_profile_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: contract_aggregation
+        description: |
+          {{ doc("int_finance_contracts__contract_aggregation") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
+      - name: is_contract_ic
+        description: |
+          {{ doc("int_finance_contracts__is_contract_ic") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("int_contract_milestone_dates__is_active_now") }}
+
+      - name: is_deleted_contract
+        description: |
+          {{ doc("int_finance_contracts__is_contract_deleted") }}
+
+      - name: eor_type
+        description: |
+          {{ doc("int_eor_contracts__eor_type") }}
+
+      - name: eor_contracts_exclusivity_end
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__exclusivity_end") }}
