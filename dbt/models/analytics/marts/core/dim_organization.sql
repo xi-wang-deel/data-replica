@@ -289,7 +289,8 @@ order_forms as (
 int_csm_segment as (
     select
         organization_id,
-        csm_segment
+        csm_segment,
+        expected_csm_client_segment
     from {{ ref('int_csm_segment') }}
 ),
 
@@ -345,6 +346,7 @@ final as (
         base_organization.company_segment,
         base_organization.company_size_segment,
         ics.csm_segment as account_csm_segment, -- this is a segmenting specific to cs team
+        ics.expected_csm_client_segment,
         base_organization.industry,
         base_organization.account_owner,
         base_organization.account_owner_email,

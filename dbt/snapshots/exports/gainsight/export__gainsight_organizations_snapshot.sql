@@ -696,7 +696,7 @@
             sorg.csm_name,
             gsc.gsc_churn_reason,
             gsc.gsc_churn_sub_reason,
-
+            business_unit_metrics.expected_csm_client_segment,
             -- Numbers
             -- Misc
             o.org_age_in_months,

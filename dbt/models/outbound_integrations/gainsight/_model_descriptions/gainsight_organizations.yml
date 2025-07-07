@@ -631,4 +631,7 @@ models:
       - name: gsc_churn_sub_reason
         description: |
           {{ doc("gainsight_organizations__gsc_churn_sub_reason") }}
-
+      
+      - name: expected_csm_client_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}

@@ -71,6 +71,7 @@ final as (
         csm_name,
         gsc_churn_reason,
         gsc_churn_sub_reason,
+        expected_csm_client_segment,
         -- Numbers
         count_eor_overdue_invoices,
         -- Misc

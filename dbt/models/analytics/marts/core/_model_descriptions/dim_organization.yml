@@ -1225,3 +1225,7 @@ models:
       - name: is_active_deel_talent_partner
         description: |
           {{ doc("base_organization__is_active_deel_talent_partner") }}
+      
+      - name: expected_csm_client_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}

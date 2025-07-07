@@ -111,6 +111,7 @@ csm_segment_base as (
         -- String
         ae.segment_enriched,
         csm_journey_gainsight.key_client_tier_exception_dropdown,
+        a.expected_csm_client_segment,
         -- Contracts
         ac.count_total_contracts_active,
         ac.count_peo_contracts_active,
@@ -235,6 +236,7 @@ select
     csm_segment,
     segment_enriched,
     key_client_tier_exception_dropdown,
+    expected_csm_client_segment,
     -- Contracts
     count_total_contracts_active,
     count_peo_contracts_active,

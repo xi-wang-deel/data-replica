@@ -90,5 +90,6 @@ models:
         description: |
           {{ doc("int_csm_segment__is_one_eor_only") }}
       
-       
-      
+      - name: expected_csm_client_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}

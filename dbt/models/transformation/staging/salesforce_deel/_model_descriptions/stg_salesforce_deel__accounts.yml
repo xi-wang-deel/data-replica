@@ -413,3 +413,7 @@ models:
       - name: is_opted_out_of_client_testimonial
         description: |
           {{ doc("stg_salesforce_deel_accounts__is_opted_out_of_client_testimonial") }}
+      
+      - name: expected_csm_client_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}

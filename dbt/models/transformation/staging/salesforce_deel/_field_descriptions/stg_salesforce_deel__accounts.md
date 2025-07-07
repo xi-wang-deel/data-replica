@@ -420,3 +420,7 @@ ID of the deel IT CSM linked to this organization.
 {% docs stg_salesforce_deel_accounts__is_opted_out_of_client_testimonial %}
 True if the client has opted out of testimonials
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__expected_csm_client_segment %}
+Field set from Salesforce, values are the following: SMB L1, MM L3, SMB L2, MM L1, SMB - Pooled Scale, SMB L3, MM L2 or ENT L3.
+{% enddocs %}

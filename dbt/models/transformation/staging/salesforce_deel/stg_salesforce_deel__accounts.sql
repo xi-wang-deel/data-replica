@@ -86,6 +86,7 @@ with final as (
         linked_in_company_size_c as linkedin_company_size,
         linked_in_url_c as linkedin_url,
         partner_tier_c as partner_tier,
+        expected_csm_client_segment_c as expected_csm_client_segment,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,
