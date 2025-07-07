@@ -92,7 +92,7 @@ measure: count_activated_integration {
   measure: perc_accounting_integrations_with_accounting_synced_within_first_week {
     type: number
     description: "Perc of unique accounting integrations synced within the first week"
-    sql:  iff(${count_activated_accounting_integration} > 0, ${count_invoice_synced_within_first_week_integration}/${count_activated_accounting_integration}, NULL);;
+    sql:  iff(${count_activated_accounting_integration} > 0, ${count_accounting_synced_within_first_week_integration}/${count_activated_accounting_integration}, NULL);;
     value_format_name: percent_1
     drill_fields: [detail*]
   }
@@ -108,7 +108,7 @@ measure: count_activated_integration {
   measure: perc_accounting_integrations_with_accounting_synced_within_first_month {
     type: number
     description: "Perc of unique accounting integrations synced within the first month"
-    sql:  iff(${count_activated_accounting_integration} > 0, ${count_invoice_synced_within_first_month_integration}/${count_activated_accounting_integration}, NULL);;
+    sql:  iff(${count_activated_accounting_integration} > 0, ${count_accounting_synced_within_first_month_integration}/${count_activated_accounting_integration}, NULL);;
     value_format_name: percent_1
     drill_fields: [detail*]
   }
