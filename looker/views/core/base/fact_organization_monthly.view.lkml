@@ -99,6 +99,15 @@ view: fact_organization_monthly {
     description: "Number of products on which the organization has SaaS revenue in the observed month"
   }
 
+  dimension: non_core_products_w_saas_revenue {
+    type: number
+    hidden: no
+    label: "# Non Products w/ SaaS Revenue"
+    view_label: ">> Core Monthly KPIs - by Org / BU / Product"
+    sql: ${TABLE}.non_core_products_w_saas_revenue ;;
+    description: "Number of non core products on which the organization has SaaS revenue in the observed month"
+  }
+
 #}
 
 ##################
