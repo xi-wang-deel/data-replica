@@ -35,7 +35,7 @@ current_field_values_salesforce as ( -- current values for fields to be pushed, 
             'account_type','annual_revenue_data_vendor','founded_year_data_vendor','total_funding_data_vendor',
         'last_funding_amount_data_vendor','last_funding_date_data_vendor','number_of_locations_data_vendor',
         'funding_round_data_vendor','ownership_type_data_vendor','employee_growth_year_1_data_vendor',
-        'employee_growth_year_2_data_vendor','last_saas_revenue_date']) }} as enrichment_id
+        'employee_growth_year_2_data_vendor','last_saas_revenue_date', 'unused_prepaid_credits_usd']) }} as enrichment_id
     from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
@@ -127,11 +127,12 @@ enrichment as (
         employee_growth_1_year_enriched,
         employee_growth_2_year_enriched,
         last_saas_revenue_date,
+        pbc_balance_usd,
         {{ dbt_utils.generate_surrogate_key(['account_id', 'hq_country_name_enriched', 'num_employees_enriched',
             'account_industry', 'initcap(account_type)','annual_revenue_enriched','year_founded_enriched',
             'total_funding_amount_enriched','latest_funding_amount_enriched','latest_funding_date_enriched',
             'number_of_locations_enriched','latest_funding_round_enriched','ownership_type_enriched',
-            'employee_growth_1_year_enriched','employee_growth_2_year_enriched', 'last_saas_revenue_date'
+            'employee_growth_1_year_enriched','employee_growth_2_year_enriched', 'last_saas_revenue_date', 'pbc_balance_usd'
         ]) }} as enrichment_id
     from {{ ref('int_client_intelligence_account') }}
 ),
@@ -196,6 +197,7 @@ final as (
         ed.number_of_locations_enriched,
         ed.employee_growth_1_year_enriched,
         ed.employee_growth_2_year_enriched,
+        ed.pbc_balance_usd,
 
         -- Dates
         o.first_prepaid_invoice_payment_date as deel_first_prepaid_invoice_payment_date,

@@ -103,6 +103,7 @@ with final as (
         potential_ics_c as potential_ics,
         total_overdue_eor_work_invoices_usd_c as total_overdue_eor_work_invoices_usd,
         annual_revenue,
+        unused_prepaid_credits_c as unused_prepaid_credits_usd,
 
         -- Booleans
         is_reseller_c as is_reseller,
