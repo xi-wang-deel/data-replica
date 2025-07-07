@@ -19,7 +19,7 @@ with final as (
         ), ')and', ') and') as sql_key
 
     from
-        {{ source('google_sheets', 'data_zendesk_manual_mappings_repository_core_ops_programs') }}
+        {{ source('google_sheet_inhouse_ingestion', 'data_zendesk_manual_mappings_repository_core_ops_programs') }}
 )
 
 select * from final

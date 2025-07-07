@@ -30,7 +30,7 @@ with final as (
         expansion_credited_rev,
         total_revenue_credited
     from
-        {{ source('google_sheets', 'sales_attainment_quotas') }}
+        {{ source('google_sheets_inhouse_ingestion', 'sales_attainment_quotas') }}
 )
 
 select * from final

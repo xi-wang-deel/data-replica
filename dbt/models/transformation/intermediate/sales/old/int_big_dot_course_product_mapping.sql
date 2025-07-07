@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'view',
     schema = 'sales',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = False
 ) }}
 
 with big_dot_courses_base as (

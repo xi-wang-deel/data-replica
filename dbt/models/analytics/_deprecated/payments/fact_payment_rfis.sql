@@ -33,7 +33,7 @@ select
 
     -- Semi-structured data
 from
-    {{ source('google_sheets', 'payment_rfis') }}
+    {{ source('google_sheets_inhouse_ingestion', 'payment_rfis') }}
 where
     -- clean non valid dates
     rfi_created_at not ilike '%Mon%'

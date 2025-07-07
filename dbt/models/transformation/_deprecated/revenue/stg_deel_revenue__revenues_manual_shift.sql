@@ -30,7 +30,7 @@ with final as (
 
         --JSON
 
-    from {{ source('google_sheets', 'manual_revenue_shift') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'manual_revenue_shift') }}
 )
 
 select *

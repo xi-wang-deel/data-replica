@@ -3,13 +3,14 @@
 {{ config(
     materialized = 'view',
     schema = 'google_sheets_deel',
-    tags = ['bi_daily']
+    tags = ['bi_daily'],
+    enabled = False
 ) }}
 
 with final as (
     select
         -- IDs
-        "_ROW" as unique_course_id,
+        _row as unique_course_id,
 
         -- Strings
         username as user_email_address,
@@ -39,7 +40,7 @@ with final as (
 
         -- Timestamps
         _fivetran_synced
-    from {{ source('google_sheets', 'big_dot_course_activity') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'big_dot_course_activity') }}
 )
 
 select *

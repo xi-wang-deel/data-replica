@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'view',
     schema = 'google_sheets_deel',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = False
 ) }}
 
 with final as (
@@ -35,7 +36,7 @@ with final as (
         crediting_window_start,
         crediting_window_end,
         crediting_month
-    from {{ source('google_sheets','override_mapped_audit_log_adjustment') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'override_mapped_audit_log_adjustment') }}
 )
 
 select * from final

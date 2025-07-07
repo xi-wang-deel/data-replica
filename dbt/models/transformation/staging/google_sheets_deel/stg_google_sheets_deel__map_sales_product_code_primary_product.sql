@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'view',
     schema = 'google_sheets_deel',
-    tags = ['salesforce']
+    tags = ['salesforce'],
+    enabled = False
   )
 }}
 
@@ -12,7 +13,7 @@ with final as (
         domain_product_name,
         lower(primary_product_code) as primary_product_code,
         business_unit
-    from {{ source('google_sheets', 'map_sales_product_code_primary_product') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'map_sales_product_code_primary_product') }}
 )
 
 select * from final

@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'view',
     schema = 'google_sheets_deel',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = False
 ) }}
 
 with final as (
@@ -13,7 +14,7 @@ with final as (
         *,
         _row as sheet_row
 
-    from {{ source('google_sheets', 'override_mapped_audit_log_bookings') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'override_mapped_audit_log_bookings') }}
 )
 
 select *
