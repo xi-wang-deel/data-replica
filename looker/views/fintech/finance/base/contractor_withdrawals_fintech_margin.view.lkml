@@ -468,6 +468,13 @@ view: contractor_withdrawals_fintech_margin {
     }
   }
 
+  dimension: tms_reconciliation_id {
+    type: number
+    group_label: "IDs"
+    description: "TMS Reconciliation ID"
+    sql: ${TABLE}."TMS_RECONCILIATION_ID" ;;
+  }
+
   dimension: tms_is_reconciled {
     type: yesno
     group_label: "Booleans"
