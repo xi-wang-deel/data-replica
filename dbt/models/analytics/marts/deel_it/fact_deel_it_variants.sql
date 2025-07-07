@@ -63,7 +63,11 @@ with final as (
 
         -- dates
         created_at,
-        updated_at
+        updated_at,
+
+        -- Semi-structured data
+        allowed_acquisition_types,
+        allowed_rental_terms
 
     from {{ ref('stg_hofy_s3__variants') }}
 

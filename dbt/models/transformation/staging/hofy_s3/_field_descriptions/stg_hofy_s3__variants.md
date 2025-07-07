@@ -175,3 +175,12 @@ When this variant was created on our system
 {% docs stg_hofy_s3__variants__updated_at %}
 When this variant was last updated on our system
 {% enddocs %}
+
+{% docs stg_hofy_s3__variants__allowed_acquisition_types %}
+List of allowed acquisition types. I.e. can they purchase this variant only, or can they rent or BYOD too. 
+{% enddocs %}
+
+{% docs stg_hofy_s3__variants__allowed_rental_terms %}
+List of rental periods that are allowed for this variant. E.g. 12 months, 24 months etc. 
+{% enddocs %}
+

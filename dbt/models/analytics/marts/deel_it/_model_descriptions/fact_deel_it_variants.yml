@@ -188,3 +188,10 @@ models:
         description: |
           {{ doc("fact_deel_it_variants__updated_at") }}
 
+      - name: allowed_acquisition_types
+        description: |
+          {{ doc("stg_hofy_s3__variants__allowed_acquisition_types") }}
+
+      - name: allowed_rental_terms
+        description: |
+          {{ doc("stg_hofy_s3__variants__allowed_rental_terms") }}

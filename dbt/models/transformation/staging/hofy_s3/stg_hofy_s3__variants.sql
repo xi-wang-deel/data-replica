@@ -60,7 +60,9 @@ final as (
         "sku" as sku,
         "updated_at" as updated_at,
         "variant_style" as variant_style,
-        "was_custom_sourced" as was_custom_sourced
+        "was_custom_sourced" as was_custom_sourced,
+        "allowed_acquisition_types" as allowed_acquisition_types,
+        "allowed_rental_terms" as allowed_rental_terms
 
     from source
 
