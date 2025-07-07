@@ -19,14 +19,14 @@ with final as (
         -- Strings
         assignee,
         deel_email_address,
-        termination_reason,
-        department_people_,
+        -- termination_reason,
+        department_people as department_people_,
         acquired_company_hire,
-        current_department,
-        termination_reason_code_vol_,
-        personal_email_deel_,
+        -- current_department,
+        termination_reason_code_vol as termination_reason_code_vol_,
+        -- personal_email_deel_,
         personal_email,
-        manager_text_,
+        manager_text as manager_text_,
         summary,
         team_member_full_name,
         hrbp,
@@ -37,11 +37,11 @@ with final as (
         status,
         finalised_end_date_time,
         priority,
-        created,
+        created::text as created,
         issue_type,
-        termination_date_people_,
+        termination_date_people as termination_date_people_,
         employee_location,
-        termination_reason_code_invol_,
+        termination_reason_code_invol as termination_reason_code_invol_,
         updated,
 
         -- Numerics
@@ -52,13 +52,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced
+        inserted_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('google_sheets', 'termination_tracker') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'termination_tracker') }}
 )
 
 select *

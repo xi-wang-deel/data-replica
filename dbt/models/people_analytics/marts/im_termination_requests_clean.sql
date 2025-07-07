@@ -30,7 +30,6 @@ prep as (
         nullif(trim(eid), '') as worker_id,
         nullif(trim(team_member_full_name), '') as worker_name,
         nullif(trim(deel_email_address), '') as deel_work_email,
-        nullif(trim(personal_email_deel_), '') as personal_email_in_hris,
         nullif(trim(personal_email), '') as personal_email_latest,
         nullif(trim(assignee), '') as jira_assignee,
         nullif(trim(manager_text_), '') as manager_name,
@@ -68,16 +67,14 @@ prep as (
         nullif(trim(priority), '') as jira_priority,
 
         try_to_timestamp_ntz(created) as created_ts_utc,
-        try_to_timestamp_ntz(updated) as updated_ts_utc,
+        updated as updated_ts_utc,
         try_to_timestamp_ntz(finalised_end_date_time) as finalised_end_ts_utc,
         try_to_date(termination_date_people_) as termination_date_people,
 
-        nullif(trim(current_department), '') as current_department_path,
         nullif(trim(department_people_), '') as department_path_people,
         nullif(trim(employee_location), '') as employee_location,
         nullif(trim(acquired_company_hire), '') as acquired_company,
 
-        nullif(trim(termination_reason), '') as termination_reason_text,
         nullif(trim(termination_reason_code_vol_), '') as termination_reason_code_vol,
         nullif(trim(termination_reason_code_invol_), '') as termination_reason_code_invol,
 
@@ -95,8 +92,7 @@ enriched as (
 
         coalesce(
             nullif(p.termination_reason_code_vol, ''),
-            nullif(p.termination_reason_code_invol, ''),
-            p.termination_reason_text
+            nullif(p.termination_reason_code_invol, '')
         ) as termination_reason_raw,
 
         coalesce(
