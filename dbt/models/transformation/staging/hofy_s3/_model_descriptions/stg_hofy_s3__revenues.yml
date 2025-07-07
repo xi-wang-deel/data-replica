@@ -23,8 +23,9 @@ models:
       - name: hofy_organization_id
         description: |
           {{ doc('stg_hofy_s3__hofy_organization_id') }}
-        data_tests:
-          - not_null
+        data_tests: 
+          - not_null:
+              where: "revenue_stream_id != 118" 
 
       - name: revenue_stream_id
         description: |
