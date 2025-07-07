@@ -1,0 +1,45 @@
+# stg_google_sheets_deel__monthly_employee_benefits_healthcare
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__record_id %}
+Record number from the source google spreadsheet
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__employee_name %}
+Employee full name (data from ThanksBen)
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__health_insurance_provider_name %}
+Name of the health insurance provider (data from ThanksBen)
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__health_insurance_plan_name %}
+Name of the health insurance plan (data from ThanksBen)
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__country_prefix %}
+TBD
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__country %}
+Name of the country that corresponds to country_prefix
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__number_of_dependents_on_plan %}
+Number of dependents (adults and children) linked to employee's plan
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__employee_coverage_cost_usd %}
+TBD
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__adult_dependent_coverage_cost_usd %}
+TBD
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__child_dependent_coverage_cost_usd %}
+TBD
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__reported_month %}
+""
+{% enddocs %}

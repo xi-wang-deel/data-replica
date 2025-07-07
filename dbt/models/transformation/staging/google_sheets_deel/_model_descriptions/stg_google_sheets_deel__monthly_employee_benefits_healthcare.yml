@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__monthly_employee_benefits_healthcare
+    config:
+      group: finance
+    description: |
+      Ingestion of this sheet: 
+      https://docs.google.com/spreadsheets/d/1lf3TVY7WTnF6IiEta5dvedcGIKWIx8f0zw4Sg8MAEgI/edit?gid=916182632#gid=916182632
+
+    columns:
+      - name: record_id
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__record_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__employee_name") }}
+
+      - name: health_insurance_provider_name
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__health_insurance_provider_name") }}
+
+      - name: health_insurance_plan_name
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__health_insurance_plan_name") }}
+
+      - name: country_prefix
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__country_prefix") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__country") }}
+
+      - name: number_of_dependents_on_plan
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__number_of_dependents_on_plan") }}
+
+      - name: employee_coverage_cost_usd
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__employee_coverage_cost_usd") }}
+
+      - name: adult_dependent_coverage_cost_usd
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__adult_dependent_coverage_cost_usd") }}
+
+      - name: child_dependent_coverage_cost_usd
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__child_dependent_coverage_cost_usd") }}
+
+      - name: reported_month
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__reported_month") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}
