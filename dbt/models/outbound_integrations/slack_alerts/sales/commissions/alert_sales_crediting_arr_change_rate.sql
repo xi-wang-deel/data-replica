@@ -42,11 +42,11 @@ final as (
                 If you have any questions, feel free to reach out to <@U08P49XA66P>. :speech_balloon:
                 '
 
-            when change_rate >= 0.05 and day(current_date) <> 1
+            when change_rate >= 0.075 and day(current_date) <> 1
                 then -- Suppressing alert logic on the 1st day of the month because mass changes are expected
                     ':warning: *ARR Change Rate Warning - <@U08P49XA66P>* :warning:
 
-                The change rate is currently above 5%, which may indicate a mass update or deletion.
+                The change rate is currently above 7.5%, which may indicate a mass update or deletion.
 
                 *Current rate:* ' || change_rate * 100 || '%  
                 *Last update timestamp:* ' || change_timestamp || '
