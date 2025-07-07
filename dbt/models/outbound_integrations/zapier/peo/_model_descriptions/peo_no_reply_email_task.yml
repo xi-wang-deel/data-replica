@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: peo_no_reply_email_task
+    config:
+      group: ops
+    description: |
+      This model identifies GSC PRM PEO Injury reporting Kit Set Up tasks with their custom field values for no-reply email automation.
+      It focuses specifically on workbench tasks of type 'GSC PRM - PEO Injury reporting Kit Set Up' and their associated custom fields.
+
+    columns:
+      - name: peo_no_reply_email_task_id
+        description: |
+          {{ doc("peo_no_reply_email_task__peo_no_reply_email_task_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__task_id") }}
+
+      - name: task_type_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__task_type_name") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__name") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__status") }}
+
+      - name: custom_value
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__custom_value") }}
+
+      - name: custom_field_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__custom_field_name") }}

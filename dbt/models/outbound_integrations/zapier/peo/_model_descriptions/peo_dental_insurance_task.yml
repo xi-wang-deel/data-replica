@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: peo_dental_insurance_task
+    config:
+      group: ops
+    description: |
+      This model identifies organizations with dental and insurance claim processes.
+      It focuses on organizations with medical/dental/vision and compensation insurance benefits,
+      filtering for organizations that started their order form process after April 2025.
+
+    columns:
+      - name: peo_dental_insurance_task_id
+        description: |
+          {{ doc("peo_dental_insurance_task__peo_dental_insurance_task_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__organization_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__peo_contract_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+
+      - name: legal_entity_public_id
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__legal_entity_public_id") }}
+
+      - name: peo_hrx_manager_email
+        description: |
+          {{ doc("int_organization_assignments__assigned_email") }}
+
+      - name: poc_email
+        description: |
+          Point of contact email address for the organization.
+
+      - name: poc_first_name
+        description: |
+          Point of contact first name for the organization.
+
+      - name: poc_last_name
+        description: |
+          Point of contact last name for the organization.
+
+      - name: is_medical_dental_vision_enabled
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_medical_dental_vision_enabled") }}
+
+      - name: is_compensation_insurance_enabled
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_compensation_insurance_enabled") }}
+
+      - name: peo_start_date
+        description: |
+          {{ doc("deel_peo_contracts__peo_start_date") }}
+
+      - name: first_order_form_start_date
+        description: |
+          {{ doc("dim_organization__first_order_form_start_date") }}

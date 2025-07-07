@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: peo_benefit_booklet_task
+    config:
+      group: ops
+    description: |
+      This model identifies organizations that require a benefit booklet to be sent. 
+      It filters for contracts starting at least 7 days from the current week and gathers relevant organization and contract details.
+    columns:
+      - name: peo_benefit_booklet_task_id
+        description: |
+          {{ doc("peo_benefit_booklet_task__peo_benefit_booklet_task_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_uuid
+        description: |
+          {{ doc("deel_public_organization__organization_uuid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+
+      - name: legal_entity_public_id
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__legal_entity_public_id") }}
+
+      - name: is_medical_dental_vision_enabled
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_medical_dental_vision_enabled") }}
+
+      - name: is_compensation_insurance_enabled
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_compensation_insurance_enabled") }}
+
+      - name: peo_start_date
+        description: |
+          {{ doc("deel_peo_contracts__peo_start_date") }}
+
+      - name: peo_hrx_manager_email
+        description: |
+          {{ doc("int_organization_assignments__assigned_email") }}
