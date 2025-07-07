@@ -123,7 +123,7 @@ explore: fact_ops_workload_tasks {
 
   join: dim_deelers_categorization {
     view_label: "Assignee"
-    sql_on: ${fact_ops_workload_tasks.deel_user_assignee_id} = ${dim_deelers_categorization.worker_id} ;;
+    sql_on: ${fact_ops_workload_tasks.assignee_email} = ${dim_deelers_categorization.work_email} ;;
     relationship: many_to_one
     type: left_outer
     fields: [
