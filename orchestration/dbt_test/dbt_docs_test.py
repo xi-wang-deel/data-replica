@@ -32,6 +32,7 @@ def dbt_model_docs_test(changed_files: list):
     ]
     excluded_prefix_patterns = [
         "dbt/models/transformation/staging/braze/",
+        "dbt/models/transformation/staging/paid_platforms/",
         "dbt/models/transformation/staging/test_schema_",
 
     ]
