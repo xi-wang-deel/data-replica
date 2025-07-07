@@ -1,4 +1,3 @@
-
 {% snapshot google_sheets_deel__master_country_teams_snapshot %}
 
 {{ config(
@@ -10,15 +9,15 @@
   )
 }}
 
-select
-    country_code_ as country_code,
-    country_name_ as country_name,
-    prm,
-    prm_back_up_ as prm_back_up,
-    cfm,
-    _fivetran_synced as data_ingested_at
+    select
+        country_code,
+        country_name,
+        prm,
+        prm_back_up,
+        cfm,
+        inserted_at::timestamp_tz as data_ingested_at
 
-from
-    {{ source('google_sheets', 'master_country_teams') }}
+    from
+        {{ source('google_sheets_inhouse_ingestion', 'master_country_teams') }}
 
 {% endsnapshot %}
