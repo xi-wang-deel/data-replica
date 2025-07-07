@@ -60,7 +60,7 @@ final as (
         and tor.start_date >= current_date() - interval '30 days'
         and eor.employment_country = 'NL'
         and eor.has_termination_details = false
-        and tor.status in ('USED', 'REQUESTED')
+        and tor.status in ('USED', 'REQUESTED', 'APPROVED')
         and eor.is_internal = false
 
 )
