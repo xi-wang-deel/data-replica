@@ -111,6 +111,8 @@ organization_revenue_monthly as (
         organization_id,
         count(case when saas_revenue_usd > 0
             then nullif(primary_product_code, 'no_primary_product_attributed') end) as products_w_saas_revenue,
+        count(case when saas_revenue_usd > 0 and primary_product_code in ('mob', 'it', 'gp', 'peo', 'eng', 'usp')
+            then nullif(primary_product_code, 'no_primary_product_attributed') end) as non_core_products_w_saas_revenue,
         sum(recurring_revenue_usd) as recurring_revenue_usd,
         sum(unrealized_commitment_revenue_usd) as unrealized_commitment_revenue_usd
     from {{ ref('int_organization_revenue_monthly') }}
@@ -213,6 +215,7 @@ final as ( -- join all aggregations together and use date spine to represent all
 
         -- products active
         orevm.products_w_saas_revenue,
+        orevm.non_core_products_w_saas_revenue,
 
         -- won order form ACV
         owofm.new_commit_acv,

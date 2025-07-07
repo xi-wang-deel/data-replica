@@ -184,6 +184,10 @@ models:
         description: |
           {{ doc("fact_organization_monthly__products_w_saas_revenue") }}
 
+      - name: non_core_products_w_saas_revenue
+        description: |
+          {{ doc("fact_organization_monthly__non_core_products_w_saas_revenue") }}
+
       - name: is_churning_end_of_month
         description: |
           {{ doc("int_retention_organization_monthly__is_churning_end_of_month") }}
