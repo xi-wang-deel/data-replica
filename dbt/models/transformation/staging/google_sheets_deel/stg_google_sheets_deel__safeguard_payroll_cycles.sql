@@ -17,16 +17,16 @@ with final as (
         organization_name,
         payroll_cycle_id,
         payroll_cycle_status,
-        payroll_cycle_start_date,
-        payroll_cycle_end_date,
+        date(payroll_cycle_start_date) as payroll_cycle_start_date,
+        date(payroll_cycle_end_date) as payroll_cycle_end_date,
         contract_id,
-        contract_start_date,
-        contract_end_date,
+        date(contract_start_date) as contract_start_date,
+        date(contract_end_date) as contract_end_date,
         prm_name_prm_list,
         reporting_month::date as reporting_month,
-        _of_estimated_payslips as estimated_payslips,
-        _of_estimated_employees as estimated_employees,
-    from {{ source('google_sheets', 'safeguard_payroll_cycles') }}
+        replace(of_estimated_payslips, ',', '')::number as estimated_payslips,
+        replace(of_estimated_employees, ',', '')::number as estimated_employees
+    from {{ source('google_sheets_inhouse_ingestion', 'safeguard_payroll_cycles') }}
 )
 
 select * from final
