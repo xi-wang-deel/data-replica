@@ -6,6 +6,7 @@
     unique_key = 'kpi_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = False
   )
 }}
 
@@ -27,6 +28,6 @@ select
     active as is_active,
     _fivetran_synced
 from
-    {{ source('google_sheets', 'team_kpis') }}
+    {{ source('google_sheets_inhouse_ingestion', 'team_kpis') }}
 
 {% endsnapshot %}

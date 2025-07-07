@@ -23,7 +23,7 @@ with the logic min of table build time and last refresh for spreadsheet ingest *
         from
             PEOPLE_ANALYTICS_RAW.INFORMATION_SCHEMA.TABLES
         WHERE
-            TABLE_SCHEMA = 'GOOGLE_SHEETS'
+            TABLE_SCHEMA = 'GOOGLE_SHEETS_INHOUSE_INGESTION'
             AND TABLE_NAME = 'HRIS_SSOT_SPREADSHEET'
     {% endset %}
     {%- set ssot_query_result = run_query(ssot_query) -%}
