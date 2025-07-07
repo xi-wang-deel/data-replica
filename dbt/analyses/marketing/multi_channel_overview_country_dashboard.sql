@@ -217,7 +217,7 @@ final_metrics as (
             {{ ref('dim_country') }} as dc
             on u.country = dc.name
         left join --raw.google_sheets.dim_region_tiers rt
-            {{ source('google_sheets','dim_region_tiers') }} as rt
+            {{ source('google_sheets_inhouse_ingestion','dim_region_tiers') }} as rt
             on
                 dc.name = rt.country_name
                 and dc.deel_region = rt.deel_region
@@ -272,7 +272,7 @@ last_month_revenue_per_org_base as (
             {{ ref('dim_country') }} as dc
             on org.legal_entity_country_code = dc.alpha_2
         left join --raw.google_sheets.dim_region_tiers rt
-            {{ source('google_sheets','dim_region_tiers') }} as rt
+            {{ source('google_sheets_inhouse_ingestion','dim_region_tiers') }} as rt
             on
                 dc.name = rt.country_name
                 and dc.deel_region = rt.deel_region

@@ -133,7 +133,7 @@ from final_table_base as f
         {{ ref('dim_country') }} as c
         on f.country = c.name
     left join --raw.google_sheets.dim_region_tiers rt
-        {{ source('google_sheets','dim_region_tiers') }} as rt
+        {{ source('google_sheets_inhouse_ingestion','dim_region_tiers') }} as rt
         on
             c.name = rt.country_name
             and c.deel_region = rt.deel_region

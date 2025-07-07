@@ -421,7 +421,7 @@ from base as b
         {{ ref('dim_country') }} as c
         on b.country_code = c.alpha_2
     left join --raw.google_sheets.dim_region_tiers rt
-        {{ source('google_sheets','dim_region_tiers') }} as rt
+        {{ source('google_sheets_inhouse_ingestion','dim_region_tiers') }} as rt
         on
             c.name = rt.country_name
             and c.deel_region = rt.deel_region
