@@ -94,7 +94,7 @@ def create_table_from_file(table_name: str, stage_name: str, is_delta: bool, fol
     Create a table from a file in a stage and add metadata columns
     """
     conn = Snowflake(snowflake_env="prod")
-    file_name = get_single_file_name(stage_name=stage_name)
+    file_name = get_single_file_name(stage_name=stage_name, folder_path=folder_path)
     if folder_path:
         folder_path = folder_path.strip("/")
         file_location = f"@{raw_db}.{schema_name}.{stage_name}/{folder_path}/{file_name}"
