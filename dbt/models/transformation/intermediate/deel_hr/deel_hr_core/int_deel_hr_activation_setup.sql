@@ -7,13 +7,18 @@
 ) }}
 
 
-with cross_join as (
+with dates as (
+    select date
+    from {{ ref('int_date') }}
+    where date between '2023-01-01' and current_date()
+),
+
+cross_join as (
     select
         d.date,
         o.organization_id
-    from {{ ref('int_date') }} as d
+    from dates as d
         cross join {{ ref('base_organization') }} as o
-    where d.date between '2023-01-01' and current_date()
 ),
 
 active_contracts_by_snapshot as (
@@ -40,7 +45,7 @@ orgs_with_gp_hris as (
 
 recent_hris_syncs as (
     select
-        organization_id,
+        organization_id::number as organization_id,
         sync_created_at::date as sync_date,
         sync_id
     from {{ ref('int_integration_syncs') }}
@@ -53,14 +58,12 @@ recent_hris_syncs as (
 orgs_with_active_hris_integrations as (
     select
         c.date,
-        c.organization_id,
+        r.organization_id,
         count(distinct r.sync_id) as successful_hris_sync_count
-    from cross_join as c
+    from dates as c
         left join recent_hris_syncs as r
-            on
-                c.organization_id = r.organization_id
-                and r.sync_date between dateadd('day', -90, c.date) and c.date
-    group by c.organization_id, c.date
+            on r.sync_date between dateadd('day', -90, c.date) and c.date
+    group by c.date, r.organization_id
 
 ),
 
