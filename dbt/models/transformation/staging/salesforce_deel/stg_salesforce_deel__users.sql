@@ -58,7 +58,10 @@ with final as (
         end as segment,
         user_sales_segment_c as segment_detailed,
         -- Set sub-segment to SMB1/2 for SMB but ENT/MM for others
-        coalesce(sub_segment_c, user_sales_segment_c) as sub_segment,
+        case
+            when left(sub_segment_c, 2) = 'MM' then 'MM'
+            else coalesce(sub_segment_c, user_sales_segment_c)
+        end as sub_segment,
         case
             when user_role_c = 'Account Executive' then 'AE'
             when role_c = 'GWC Sales Development Representative' then 'GWC SDR'
