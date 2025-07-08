@@ -189,6 +189,30 @@ explore: dim_deel_employees_hris_cleaned {
     }
   }
 
+  explore: im_combined_requests {
+    label: "Combined Requests"
+    view_label: "Combined Requests"
+    description: "Explore that combines the requests coming from the HCP and IPO sources"
+
+    join: dim_deel_employees_hris_cleaned {
+      view_label: "Worker Data"
+      relationship: many_to_one
+      sql_on: ${im_combined_requests.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
+    }
+  }
+
+  explore: fact_deel_all_contracts {
+    label: "All Contracts"
+    view_label: "Contracts"
+    description: "Explore containing all contracts and employment terms/amendments of Deelers"
+
+    join: dim_deel_employees_hris_cleaned {
+      view_label: "Worker Data"
+      relationship: many_to_one
+      sql_on: ${fact_deel_all_contracts.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
+    }
+  }
+
   ### SHARED SCHEMA EXPLORES ###
   
 explore: fact_internal_department_costs {
