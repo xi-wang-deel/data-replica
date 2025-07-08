@@ -71,7 +71,10 @@ with final as (
             nullif(qualifying_source_category_c, 'Other'),
             'no_qualifying_source_category_attributed'
         ) as qualifying_source_category,
-        coalesce(horseman_c, 'no_qualifying_horseman_attributed') as horseman,
+        coalesce(
+            nullif(horseman_c, 'Other'),
+            'no_qualifying_horseman_attributed'
+        ) as horseman,
         case
             when qualifying_source_category_c in ('Inbound Marketing Direct', 'Inbound Product', 'Direct Website Demo', 'In-App Demo', 'Self Sign Up')
                 then 'Marketing'

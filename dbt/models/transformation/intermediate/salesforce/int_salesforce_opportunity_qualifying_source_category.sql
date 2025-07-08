@@ -19,8 +19,6 @@
  {% set main_reasons = ('% Demo%', 'PQL', 'WhatsApp Direct Website', 'Free Account Sign Up', 'Activated Product Sign Up') %}
  -- starting from when we can attribute QSC, tied to MQL start date
  {% set history_start_date = '2025-03-10' %}
- -- starting from when we will stamping QSC in Salesforce
- {% set sf_stamp_start_date = '2025-07-09' %}
 
 with opportunities as (
     select
@@ -238,7 +236,7 @@ with_qsc_final_reattribution as (
     group by all
 ),
 
-with_horseman as (
+final as (
     select
         *,
         case
@@ -253,15 +251,6 @@ with_horseman as (
             else 'no_qualifying_horseman_attributed'
         end as horseman_gtm
     from with_qsc_final_reattribution
-),
-
-final as (
-    select
-        *,
-        -- new QSC stamped from Snowflake only after decided cut off date
-        iff(sales_qualified_date >= '{{ sf_stamp_start_date }}', qualifying_source_category_gtm, qualifying_source_category_src) as qualifying_source_category,
-        iff(sales_qualified_date >= '{{ sf_stamp_start_date }}', horseman_gtm, horseman_src) as horseman
-    from with_horseman
 )
 
 select * from final
