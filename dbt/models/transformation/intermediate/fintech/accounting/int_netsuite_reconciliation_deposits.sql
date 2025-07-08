@@ -629,6 +629,8 @@ final as ( /* add categorical fields and booleans descriptions */
                     then '03.05 platform only | refunds with positive amount'
                 when source = 'deposit' and is_credit_note_without_refund_statement = true
                     then '03.06 platform only | credit note without refund statement'
+                when source = 'deposit' and invoice_status = 'open'
+                    then '03.07 platform only | refund statement status = open'
                 when source = 'deposit' and transaction_type = 'refund' then '03.01 platform only | refund'
                 when source = 'deposit' and transaction_type = 'deposit' then '03.00 platform only | deposit'
                 when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
@@ -647,6 +649,8 @@ final as ( /* add categorical fields and booleans descriptions */
                     then '01.03 match without issues: lc or usd close amount matching'
                 when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false and is_ns_automated_creation = false
                     then '02.02 match with issues: amount not matching | manual JE'
+                when is_usd_amount_approximate_match = false and invoice_status = 'open'
+                    then '02.05 match with issues: refund statement status = open'
                 when is_usd_amount_approximate_match = false and abs(ns_usd_amount) < 1 and is_refund_tms_paired = false
                     then '02.05 match with issues: abs(ns_usd_amount) < 1 | refunds not yet TMS/CB reconciled'
                 when is_usd_amount_approximate_match = false and abs(ns_usd_amount) < 1
