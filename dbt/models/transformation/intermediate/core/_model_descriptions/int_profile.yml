@@ -333,3 +333,7 @@ models:
       - name: is_expense_card_enabled
         description: |
           {{ doc("int_profile__is_expense_card_enabled") }}
+
+      - name: current_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__profile__current_legal_entity_id") }}

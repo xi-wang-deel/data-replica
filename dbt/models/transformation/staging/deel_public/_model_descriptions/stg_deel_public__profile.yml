@@ -427,3 +427,8 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__data") }}
         data_type: variant
+
+      - name: current_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__profile__current_legal_entity_id") }}
+        data_type: int

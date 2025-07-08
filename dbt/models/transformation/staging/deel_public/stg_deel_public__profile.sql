@@ -22,6 +22,7 @@ with final as (
         employee_external_id,
         personal_team as team_id,
         last_team as last_team_id,
+        current_legal_entity_id,
         last_organization_id,
         company_id,
         address_id,

@@ -322,3 +322,7 @@ extra data not requiring indexing
 {% docs stg_deel_public__profile__profile_category %}
 Categorizes profile as client, worker, or other based on profile type
 {% enddocs %}
+
+{% docs stg_deel_public__profile__current_legal_entity_id %}
+id of the current contractor legal entity
+{% enddocs %}

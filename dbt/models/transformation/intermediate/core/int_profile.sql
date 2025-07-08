@@ -405,7 +405,7 @@ organization_main_pocs as (
         poc_level
     from
         {{ ref('stg_deel_public__organization_main_pocs') }}
-    qualify(row_number() over (partition by profile_id order by created_at desc)) = 1
+    qualify (row_number() over (partition by profile_id order by created_at desc)) = 1
 ),
 
 deel_expense_cards as (
@@ -421,6 +421,7 @@ final as (
         bp.profile_uuid,
         bp.user_id,
         bp.team_id,
+        bp.current_legal_entity_id,
         bp.profile_type,
         bp.profile_category,
         bp.is_employee,

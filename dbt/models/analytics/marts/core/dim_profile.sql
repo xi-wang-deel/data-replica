@@ -18,6 +18,7 @@ final as (
         i.profile_uuid,
         i.user_id,
         i.team_id,
+        i.current_legal_entity_id,
         i.profile_type,
         i.profile_category,
         i.is_employee,
