@@ -428,6 +428,13 @@ explore: fact_payslips {
     sql_on: ${fact_payslips.payroll_package_id} = ${payroll_packages.payroll_package_id} ;;
   }
 
+  join: fact_gp_payroll_event_versions {
+    view_label: "Payroll Event Version"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${payroll_packages.payroll_event_external_id} = ${fact_gp_payroll_event_versions.payroll_event_id} and ${payroll_packages.payroll_event_external_version} = ${fact_gp_payroll_event_versions.version} ;;
+  }
+
 }
 
 explore: payroll_packages {
