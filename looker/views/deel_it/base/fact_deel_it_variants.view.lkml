@@ -314,6 +314,20 @@ view: fact_deel_it_variants {
     description: "Base price if purchased unbundled"
   }
 
+  dimension: allowed_acquisition_types {
+    type: string
+    group_label: "Variant"
+    sql: ${TABLE}.allowed_acquisition_types ;;
+    description: "List of allowed acquisition types. I.e. can they purchase this variant only, or can they rent or BYOD too."
+  }
+
+  dimension: allowed_rental_terms {
+    type: string
+    group_label: "Variant"
+    sql: ${TABLE}.allowed_rental_terms ;;
+    description: "List of rental periods that are allowed for this variant. E.g. 12 months, 24 months etc."
+  }
+
   dimension_group: created_at {
     type: time
     label: "Created "
