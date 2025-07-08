@@ -249,7 +249,7 @@ eor_ms_task as (
         pc.last_payroll_submitted_at,
         pc.expected_payroll_submission_date,
         case
-            when pt.task_name = 'Payroll Report' then '0. Payroll Report'
+            when pt.task_name = 'Payroll Report' then '0. Download Client Report'
             when pt.task_name = 'Generate Deel G2N' then '1. Generate Deel G2N'
             when pt.task_name in ('Upload Payslips', 'Upload payslips') then '2. Upload Payslips'
             when pt.task_name = 'Generate Net Salary Payout Package' then '3. Generate Net Salary Payout Package'
@@ -302,14 +302,14 @@ eor_final as (
 
         -- Raw time to complete (in hours)
         case
-            when task_name_ed = '0. Payroll Report'
+            when task_name_ed = '0. Download Client Report'
                 then datediff(hour, expected_payroll_submission_date, task_completed_at)
             else datediff(hour, previous_completed_task_at, task_completed_at)
         end as time_to_complete_hours,
 
         -- Weekday-adjusted time to complete (in hours)
         case
-            when task_name_ed = '0. Payroll Report'
+            when task_name_ed = '0. Download Client Report'
                 then (
                     datediff(minute, expected_payroll_submission_date, task_completed_at) / 60.0
                     - 2 * floor(datediff(day, expected_payroll_submission_date, task_completed_at) / 7) * 24
@@ -346,14 +346,14 @@ eor_final as (
 
         -- Raw time to complete (in days)
         case
-            when task_name_ed = '0. Payroll Report'
+            when task_name_ed = '0. Download Client Report'
                 then datediff(day, expected_payroll_submission_date, task_completed_at)
             else datediff(day, previous_completed_task_at, task_completed_at)
         end as time_to_complete_days,
 
         -- Weekday-adjusted time to complete (in days)
         case
-            when task_name_ed = '0. Payroll Report'
+            when task_name_ed = '0. Download Client Report'
                 then (
                     datediff(minute, expected_payroll_submission_date, task_completed_at) / 1440.0
                     - 2 * floor(datediff(day, expected_payroll_submission_date, task_completed_at) / 7)
@@ -390,7 +390,6 @@ eor_final as (
 
     from eor_prev_task
     where 1 = 1
-    -- and task_name_ed != '0. Payroll Report'
     order by payroll_event_id asc, task_name_ed asc
 ),
 
