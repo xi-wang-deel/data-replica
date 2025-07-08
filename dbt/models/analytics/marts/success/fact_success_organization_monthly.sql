@@ -113,18 +113,18 @@ salesforce_users as (
         {{ ref('salesforce_users') }}
 ),
 
--- Check the dates where each org had a valid order form in admin
 order_forms as (
-    select distinct
+    select
         date_trunc('month', dd.date) as reporting_month,
-        icsof.organization_id
-
-    from
-        {{ ref('int_customer_success_order_forms') }} as icsof
-        inner join dim_date as dd
+        oo.organization_id,
+        max(oo.order_form_end_date) as latest_order_form_end_date,
+        true as has_order_form
+    from {{ ref('int_order_forms') }} as oo
+        left join {{ ref('int_date') }} as dd
             on
-                icsof.start_date <= dd.date
-                and icsof.end_date >= dd.date
+                oo.order_form_start_date <= dd.date
+                and oo.order_form_end_date >= dd.date
+    group by 1, 2
 ),
 
 -- Check if org is golden each day
@@ -451,7 +451,7 @@ final as (
         iromel.is_protected_client_2m,
         iromel.is_missing_churn_main_reason,
         iromel.is_missing_churn_sub_reason,
-        ofs.organization_id is not null as has_order_form,
+        ofs.has_order_form,
         iromel.is_golden_organization,
         iromel.is_golden_organization_12m,
         ihgma.is_high_growth_client_3m_based_on_initial_segment,

@@ -24,51 +24,17 @@ with retention_organization_spine as ( -- Defines the same spine as the retentio
     where dd.date < current_date
 ),
 
-/*
-** TODO: The Order form section below (next 3 CTEs) needs to be replaced with an INT level model for unified Order Forms.
-** As of Dec 13th, 2024 this unified OF model is being handled by @floss-pearson-deel for Jan 2025.
-*/
-prepaid_billing_order_forms as ( -- Get Prepaid Billing Order Forms range form Admin
-    select
-        organization_id,
-        min(least_ignore_nulls(created_at::date, start_date)) as start_date, -- Signature or OF Start, whichever comes first
-        max(least_ignore_nulls(canceled_at::date, end_date)) as end_date
-    from {{ ref('stg_deel_public__prepaid_billing_client_contracts') }}
-    group by 1
-),
-
-monthly_in_arrears_order_forms as ( -- Get Montlhy-in-Arrears Order Forms rage from Salesforce (not available in admin)
-    select
-        og.organization_id,
-        min(least_ignore_nulls(op.order_form_signed_date::date, op.quote_start_date)) as start_date, -- Signature or OF Start, whichever comes first
-        max(op.quote_end_date) as end_date
-    from {{ ref('int_salesforce_opportunities') }} as op
-        left join {{ ref('base_organization') }} as og
-            on op.account_id = og.account_id
-    where
-        lower(op.deal_type) = 'committed' -- Committed Opps = Order Forms
-        and lower(op.deal_room_status) = 'won' -- Take only won OFs
-        and lower(op.billing_term) = 'monthly in arrears' -- Filter for Montlhy in Arrears, since Prepaid Billing is being handled in the CTE above
-    group by 1
-),
-
-order_forms_union as (
-    select * from prepaid_billing_order_forms
-    union all
-    select * from monthly_in_arrears_order_forms
-),
-
-order_forms as ( -- Check the dates where each org had a valid order form in admin
+order_forms as (
     select
         dd.date as reporting_date,
         oo.organization_id,
-        true as has_order_form,
-        max(oo.end_date) as latest_order_form_end_date
-    from order_forms_union as oo
-        left join {{ ref('int_date') }} as dd
+        max(oo.order_form_end_date) as latest_order_form_end_date,
+        true as has_order_form
+    from {{ ref('int_order_forms') }} as oo
+    left join {{ ref('int_date') }} as dd
             on
-                oo.start_date <= dd.date
-                and oo.end_date >= dd.date
+                oo.order_form_start_date <= dd.date
+                and oo.order_form_end_date >= dd.date
     group by 1, 2
 ),
 
