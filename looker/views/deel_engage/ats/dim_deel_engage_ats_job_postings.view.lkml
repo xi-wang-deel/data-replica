@@ -55,7 +55,7 @@ view: dim_deel_engage_ats_job_postings {
   }
 
   dimension: is_career_page_primary {
-    type: string
+    type: yesno
     sql: ${TABLE}.is_career_page_primary ;;
     description: "Flag indicating if the External career page the primary one"
   }
