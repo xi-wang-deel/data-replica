@@ -25,7 +25,7 @@ with revenue as (
         fx_rate
     from {{ ref('stg_hofy_s3__revenues') }}
     where reporting_date > date('2024-07-23')  -- Hofy acquisition date
-    and has_overlap_at_deel_invoices = false
+        and has_overlap_at_deel_invoices = false
 
 ),
 
