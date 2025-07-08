@@ -60,6 +60,7 @@ openings as ( -- Brings information about the openings, the jobs a worker can ap
 ashby_users as ( -- Information about the Ashby Users (Deelers)
     select
         app_user_id,
+        email,
         concat(first_name, ' ', last_name) as user_name,
         global_role as author_global_role
     from {{ ref('stg_ashby_deel__app_users') }}
@@ -69,6 +70,7 @@ job_user_id as ( -- Gets the name of the Deeler responsible for each role in the
     select
         jur.job_id,
         max(case when p.process_role_type_title = 'Hiring Manager' then au.user_name end) as hiring_manager,
+        max(case when p.process_role_type_title = 'Hiring Manager' then au.email end) as hiring_manager_email,
         max(case when p.process_role_type_title = 'Recruiter' then au.user_name end) as recruiter,
         max(case when p.process_role_type_title = 'Sourcer' then au.user_name end) as sourcer,
         max(case when p.process_role_type_title = 'Recruiting Coordinator' then au.user_name end) as recruiting_coordinator
@@ -211,6 +213,7 @@ final as (
         app.is_job_confidential,
 
         jui.hiring_manager,
+        jui.hiring_manager_email,
         jui.recruiter,
         jui.sourcer,
         jui.recruiting_coordinator
