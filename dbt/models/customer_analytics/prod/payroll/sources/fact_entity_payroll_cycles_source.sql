@@ -24,6 +24,21 @@ with payroll_events as (
         settings.cycle_type,
         events.payroll_event_type,
         settings.experience_type,
+        country.currency_code as g2n_currency_code,
+        coalesce(
+            events.metadata['centralBankFxRate']['destinationCurrency']::string,
+            events.metadata['customFxRates'][0]['destinationCurrency']::string
+        ) as fx_destination_currency,
+        coalesce(
+            events.metadata['centralBankFxRate']['sourceCurrency']::string,
+            events.metadata['customFxRates'][0]['sourceCurrency']::string
+        ) as fx_source_currency,
+
+        -- Numerics
+        coalesce(
+            to_number(events.metadata['centralBankFxRate']['rate']::string, 12, 4),
+            to_number(events.metadata['customFxRates'][0]['rate']::string, 12, 4)
+        ) as fx_rate,
 
         -- Dates
         events.cycle_start_date,
@@ -37,7 +52,9 @@ with payroll_events as (
             on events.payroll_settings_id = settings.payroll_settings_id
         left join {{ ref('stg_deel_public__legal_entities') }} as entities
             on settings.payroll_legal_entity_id = entities.legal_entity_id
-    where action_state in ('PENDING_PACKAGE_APPROVAL', 'AWAITING_SELF_PAYMENT', 'AWAITING_GP_PAYMENT', 'COMPLETE')
+        left join {{ ref('stg_seeds_countries') }} as country
+            on entities.country_code = country.alpha_2
+    where events.action_state in ('PENDING_PACKAGE_APPROVAL', 'AWAITING_SELF_PAYMENT', 'AWAITING_GP_PAYMENT', 'COMPLETE')
 ),
 
 g2n_reports as (
@@ -84,8 +101,12 @@ final as (
         events.cycle_type,
         events.payroll_event_type,
         events.experience_type,
+        events.g2n_currency_code,
+        events.fx_destination_currency,
+        events.fx_source_currency,
 
         -- Numerics
+        coalesce(events.fx_rate, fx.fx_rate)::number(38, 8) as conversion_rate,
         g2n.employer_cost,
         g2n.net_salaries,
         g2n.liabilities,
@@ -104,6 +125,10 @@ final as (
             on events.payroll_event_id = g2n.payroll_event_external_id
         left join organizations as orgs
             on events.organization_id = orgs.organization_id
+        left join {{ ref('ddd_daily_forex_rates') }} as fx
+            on
+                events.g2n_currency_code = fx.to_currency
+                and coalesce(events.cycle_end_date, current_date())::date = fx.conversion_date::date
 )
 
 select *
