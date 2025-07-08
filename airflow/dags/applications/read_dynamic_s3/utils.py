@@ -1,3 +1,4 @@
+from airflow.models import Variable
 from datetime import datetime, timedelta
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.airflow_utils import is_prod, log
@@ -52,9 +53,14 @@ def get_files_metadata(stage_name: str, folder_path: str = None):
     files_query = f"""
         select
             split_part(METADATA$FILENAME, '/', -1) as file_name,
-            METADATA$FILE_LAST_MODIFIED::timestamp_tz as last_modified
+            METADATA$FILE_LAST_MODIFIED::timestamp_tz as last_modified,
+            iff(
+                split_part(METADATA$FILENAME, '/', 2) != split_part(METADATA$FILENAME, '/', -1),
+                split_part(METADATA$FILENAME, '/', 2),
+                NULL
+            ) as folder_name
         from {file_location} (file_format => {raw_db}.{schema_name}.csv_format)
-        group by 1, 2
+        group by 1, 2, 3
         """
 
     return conn.execute_query(files_query, role=role, warehouse=warehouse, returns_results=True)
@@ -225,47 +231,53 @@ def drop_table(table_name: str, is_delta: bool = True):
     )
 
 
-def get_last_valid_date_str(files_expected_day: str, date_format: str = "%Y-%m-%d") -> str:
+def get_dag_variables(dag_name: str) -> dict:
     """
-    Returns the last valid date as a formatted string. If files_expected_day is "*", returns today's date.
-    If files_expected_day is a weekday number (0=Sunday, ..., 6=Saturday), returns the last valid date for that day.
-
-    Args:
-        files_expected_day (str): "*" for daily, or weekday number as string (0=Sunday, ..., 6=Saturday)
-        date_format (str): Format string for the output date (e.g. "%Y-%m-%d")
-
-    Returns:
-        str: Formatted date string
+    Get the variables for the given DAG
     """
-    today = datetime.now().date()
-
-    if files_expected_day == "*":
-        return today.strftime(date_format)
-
-    try:
-        expected_day = int(files_expected_day)
-        if not 0 <= expected_day <= 6:
-            raise ValueError("Expected day must be between 0 (Monday) and 6 (Sunday)")
-    except ValueError as e:
-        raise ValueError(f"Invalid files_expected_day: {files_expected_day}") from e
-
-    days_ago = (today.weekday() - expected_day + 1) % 7
-    target_date = today - timedelta(days=days_ago)
-
-    return target_date.strftime(date_format)
+    all_variables = Variable.get(key="read_dynamic_s3", default_var={}, deserialize_json=True)
+    return all_variables.get(dag_name, {})
 
 
-def get_folder_name(files_organized_by: str, **kwargs):
+def get_last_ingested_folder(dag_name: str):
     """
-    Returns the folder name based on the files_organized_by parameter
+    Get the last ingested folder date for the given DAG
     """
-    if files_organized_by == "date":
-        try:
-            files_folder_date_format = kwargs["files_folder_date_format"]
-            files_expected_day = kwargs["files_expected_day"]
-        except KeyError as e:
-            raise KeyError(f"Missing required parameter: {e}") from e
+    all_variables = get_dag_variables(dag_name)
+    return all_variables.get("last_ingested_folder")
 
-        return get_last_valid_date_str(files_expected_day=files_expected_day, date_format=files_folder_date_format)
 
-    return None
+def set_last_ingested_folder(dag_name: str, folder_path: str):
+    """
+    Set the last ingested folder date for the given DAG
+    """
+    all_variables = get_dag_variables(dag_name)
+    dag_variables = all_variables.get(dag_name, {})
+    dag_variables["last_ingested_folder"] = folder_path
+    all_variables[dag_name] = dag_variables
+    log.info(f"Setting last_ingested_folder to {folder_path}")
+    Variable.set(key="read_dynamic_s3", value=all_variables, serialize_json=True)
+    log.info(f"Set last_ingested_folder to {folder_path} successfully")
+
+
+def get_folders_to_ingest(dag_name: str, stage_name: str, date_format: str = "%Y-%m-%d"):
+    """
+    Get the folders to ingest for the given DAG
+    """
+    last_ingested_folder = get_last_ingested_folder(dag_name) or "2020-01-01"
+    files_metadata = get_files_metadata(stage_name=stage_name)
+    folder_dates = [
+        datetime.strptime(r["FOLDER_NAME"], date_format).date() for r in files_metadata if r["FOLDER_NAME"]
+    ]
+    new_folders = [
+        f.strftime(date_format) for f in folder_dates if f > datetime.strptime(last_ingested_folder, date_format).date()
+        ]
+
+    folders_to_ingest = list(dict.fromkeys(new_folders))
+
+    if folders_to_ingest:
+        log.info(f"Found {len(folders_to_ingest)} new folders to ingest: {folders_to_ingest}")
+    else:
+        log.warning("No new folders to ingest, downsteam tasks will be skipped")
+
+    return folders_to_ingest
