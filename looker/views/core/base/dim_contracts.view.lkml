@@ -618,6 +618,7 @@ view: dim_contracts {
         week,
         month,
         quarter,
+        week_of_year,
         year,
         day_of_month
       ]
