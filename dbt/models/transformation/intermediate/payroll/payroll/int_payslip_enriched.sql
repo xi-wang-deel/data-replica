@@ -170,12 +170,13 @@ api_integration as (
 sla_payslip_manual_approval as (
     select
         p.payslip_id,
+        p.payslip_uploaded_at > pev.approved_at as is_payslip_upload_after_client_approval,
         round(timestampdiff(minute, pev.approved_at, payslip_approval.last_manual_approval_at) / 60, 2) as client_to_manual_approval_hourdiff,
         round(timestampdiff(minute, p.payslip_uploaded_at, payslip_approval.last_manual_approval_at) / 60, 2) as upload_to_manual_approval_hourdiff
     from payslips_source as p
         inner join payslip_approval
             on p.payslip_id = payslip_approval.payslip_id
-        inner join {{ ref('int_payroll_package_enriched') }} as pck
+        left join {{ ref('int_payroll_package_enriched') }} as pck
             on p.payroll_package_id = pck.payroll_package_id
         left join {{ ref('stg_deel_employment__payroll_event_versions') }} as pev
             on
@@ -225,10 +226,23 @@ final as (
         /* Payslip Approval SLA fields */
         sla.client_to_manual_approval_hourdiff,
         sla.upload_to_manual_approval_hourdiff,
+        /*
+            the logic for manual approval datadiff was discussed with Natalia Lukianenko, link below:
+            https://letsdeel.slack.com/archives/C05BGTUMZ9Q/p1751984981936769?thread_ts=1750253284.583329&cid=C05BGTUMZ9Q
+        */
         case
-            when payslips.contract_type_main = 'gp' and sla.client_to_manual_approval_hourdiff >= 0
+            when
+                payslips.contract_type_main = 'gp'
+                and sla.client_to_manual_approval_hourdiff >= 0
+                and sla.is_payslip_upload_after_client_approval = false
                 then sla.client_to_manual_approval_hourdiff
-            when payslips.contract_type_main = 'gp' and (sla.client_to_manual_approval_hourdiff is null or sla.client_to_manual_approval_hourdiff < 0)
+            when
+                payslips.contract_type_main = 'gp'
+                and (
+                    sla.client_to_manual_approval_hourdiff is null
+                    or sla.client_to_manual_approval_hourdiff < 0
+                    or sla.is_payslip_upload_after_client_approval = true
+                )
                 then sla.upload_to_manual_approval_hourdiff
             else sla.upload_to_manual_approval_hourdiff
         end as manual_approval_payslip_hours,
@@ -251,8 +265,8 @@ final as (
         payslip_approval.first_manual_approval_at,
         payslip_approval.last_bot_approval_at,
         payslip_approval.last_manual_approval_at,
-        fla.first_approval_at,
-        fla.last_approval_at,
+        fla.first_approval_at, --TODO: removal, it is covered by first manual and first bot approval
+        fla.last_approval_at, --TODO: removal, it is covered by first manual and first bot approval
         payslips.payslip_created_at,
         payslips.payslip_rejected_at,
         payslips.payslip_uploaded_at,
