@@ -54,6 +54,7 @@ MODELS_CONFIG = {
             "ownership_type_enriched": "ownership_type_data_vendor__c",
             "employee_growth_1_year_enriched": "employee_growth_year_1_data_vendor__c",
             "employee_growth_2_year_enriched": "employee_growth_year_2_data_vendor__c",
+            "pbc_balance_usd": "Unused_Prepaid_Credits__c",
         },
     },
     "cross_sell_eligibility": {
@@ -151,6 +152,8 @@ MODELS_CONFIG = {
             "paid_at_str": "Paid_At__c",
             "invoice_id": "INVOICE_ID__C",
             "money_received_at_str": "MONEY_RECEIVED_AT__C",
+            "contract_start_date": "Start_Date__c",
+            "contract_end_date": "End_Date__c",
         },
     },
     "contact": {
