@@ -22,6 +22,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__contract_oid") }}
 
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+
       - name: employee_name
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__employee_name") }}
@@ -42,9 +46,21 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__country") }}
 
+      - name: eor_legal_name
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__eor_legal_name") }}
+
       - name: number_of_dependents_on_plan
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__number_of_dependents_on_plan") }}
+
+      - name: number_of_adult_dependents_on_plan
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__number_of_adult_dependents_on_plan") }}
+
+      - name: number_of_child_dependents_on_plan
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__number_of_child_dependents_on_plan") }}
 
       - name: employee_coverage_cost_usd
         description: |
@@ -62,6 +78,18 @@ models:
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__number_of_duplicate_records") }}
 
+      - name: exchange_rate
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__exchange_rate") }}
+
+      - name: invoice_health_allowance_plan_cost
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_health_allowance_plan_cost") }}
+
+      - name: invoice_health_allowance_markup
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_health_allowance_markup") }}
+
       - name: is_numeric_contract_oid
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__is_numeric_contract_oid") }}
@@ -69,6 +97,10 @@ models:
       - name: reported_month
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__reported_month") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__effective_date") }}
 
       - name: fivetran_synced_at
         description: |

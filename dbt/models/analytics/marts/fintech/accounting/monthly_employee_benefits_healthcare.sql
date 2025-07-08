@@ -12,6 +12,7 @@ with final as (
         -- IDs
         unique_key,
         contract_oid,
+        contract_id,
 
         -- Strings
         employee_name,
@@ -19,19 +20,26 @@ with final as (
         health_insurance_plan_name,
         country_prefix,
         country,
+        eor_legal_name,
 
         -- Numerics
         number_of_dependents_on_plan,
+        number_of_adult_dependents_on_plan,
+        number_of_child_dependents_on_plan,
         employee_coverage_cost_usd,
         adult_dependent_coverage_cost_usd,
         child_dependent_coverage_cost_usd,
         number_of_duplicate_records,
+        exchange_rate,
+        invoice_health_allowance_plan_cost,
+        invoice_health_allowance_markup,
 
         -- Booleans
         is_numeric_contract_oid,
 
         -- Dates
         reported_month,
+        effective_date,
 
         -- Timestamps
         fivetran_synced_at

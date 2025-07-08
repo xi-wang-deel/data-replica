@@ -4,10 +4,38 @@
 Table unique key generated based on contract_oid, reported_month, provider & plan
 {% enddocs %}
 
+{% docs int_monthly_employee_benefits_healthcare__eor_legal_name %}
+EOR legal entity name
+{% enddocs %}
+
 {% docs int_monthly_employee_benefits_healthcare__number_of_duplicate_records %}
 Number of extra records in the source table that were an exact match with the record
 {% enddocs %}
 
+{% docs int_monthly_employee_benefits_healthcare__number_of_adult_dependents_on_plan %}
+Number of dependent adults linked to employee's plan
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__number_of_child_dependents_on_plan %}
+Number of dependent children linked to employee's plan
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__exchange_rate %}
+Conversion rate between local and base currencies
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__invoice_health_allowance_plan_cost %}
+Invoiced cost for the health allowance plan, 100% of the original total
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__invoice_health_allowance_markup %}
+5% of the original total invoiced cost for the health allowance plan
+{% enddocs %}
+
 {% docs int_monthly_employee_benefits_healthcare__is_numeric_contract_oid %}
 Boolean, True if contract oid is number-like instead of a typical symbol combination
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__effective_date %}
+Date on which the currency rate becomes effective
 {% enddocs %}
