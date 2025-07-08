@@ -29,6 +29,8 @@ models:
       - name: organization_id
         description: |
           {{ doc("int_contract_activity_daily__organization_id") }}
+        data_tests:
+          - not_null
       
       - name: is_retained_on_date
         description: |

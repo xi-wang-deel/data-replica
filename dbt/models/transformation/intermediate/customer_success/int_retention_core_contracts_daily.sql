@@ -19,6 +19,7 @@ with contract_activity_daily as (
     where
         primary_product_code in ('ic', 'cor', 'eor')
         and contract_id > 0
+        and organization_id is not null
 ),
 
 contract_revenue_monthly as (
@@ -37,6 +38,7 @@ contract_revenue_monthly as (
         and crm.primary_product_code in ('ic', 'cor')
         and crm.contract_id != 'no_contract_attributed'
         and crm.contract_id > 0
+        and ic.organization_id is not null
     group by 1, 2, 3, 4
 ),
 
