@@ -12,7 +12,7 @@ view: dim_legal_entity {
   }
 
   dimension: legal_entity_uuid {
-    type: number
+    type: string
     sql: ${TABLE}."LEGAL_ENTITY_UUID" ;;
   }
 
