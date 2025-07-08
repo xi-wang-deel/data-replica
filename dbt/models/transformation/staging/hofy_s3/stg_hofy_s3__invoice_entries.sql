@@ -1,5 +1,4 @@
 -- stg_hofy_s3__invoice_entries.sql
-
 {{
   config(
     materialized = 'view',

@@ -2063,7 +2063,7 @@ with revenue_union as (
     union all
 
     select
-        null as unique_key,
+        unique_key,
         null as report_id,
         null as transaction_id,
         null as invoice_id,
