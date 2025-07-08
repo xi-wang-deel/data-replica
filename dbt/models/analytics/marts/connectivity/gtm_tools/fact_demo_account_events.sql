@@ -24,9 +24,10 @@ with events as (
                         case when is_vms_enabled = true then 'Deel Talent' end,
                         case when is_compensation_management_enabled = true then 'Compensation Management' end,
                         case when is_payroll_connect_enabled = true then 'Payroll Connect' end,
-                        case when is_global_payroll_enabled = true then 'Global Payroll' end,
+                        case when is_global_payroll_enabled = true then 'GP Contract' end,
                         case when is_mobility_enabled = true then 'Mobility' end,
-                        case when is_workflow_automation_enabled = true then 'Workflow Automation' end
+                        case when is_workflow_automation_enabled = true then 'Workflow Automation' end,
+                        case when is_global_payroll_customized = true then 'Global Payroll' end
                     )
                 ),
                 ', '

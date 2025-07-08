@@ -38,7 +38,7 @@ with final as (
         coalesce(log_record:"opt"."useCustomSoftGpSettings"::boolean, false) as is_payroll_connect_enabled,
         coalesce(log_record:"opt"."addGpContract"::boolean, false) as is_global_payroll_enabled,
         coalesce(log_record:"opt"."addHris"::boolean, false) as is_hris_enabled,
-        coalesce(log_record:"opt"."addPeo"::boolean, false) as is_peo_enabled,
+        coalesce(log_record:"opt"."addPEO"::boolean, false) as is_peo_enabled,
         coalesce(log_record:"opt"."addMobility"::boolean, false) as is_mobility_enabled,
         coalesce(log_record:"opt"."addWorkflowAutomation"::boolean, false) as is_workflow_automation_enabled,
         coalesce(log_record:"opt"."preventDeletion"::boolean, false) as is_prevent_account_deletion_enabled,
