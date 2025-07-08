@@ -21,6 +21,7 @@ with final as (
         recipient_legal_entity_id,
         -- Strings
         type,
+        contract_aggregation,
         data_source,
         data_description,
         transaction_type,
@@ -36,6 +37,7 @@ with final as (
         -- Booleans
         is_refunded_off_platform,
         is_from_client_balance,
+        is_matching_type,
         -- Dates
         -- Timestamps
         issued_at,
