@@ -27,12 +27,11 @@ opportunity_line_items as (
         opportunity_id,
         business_unit,
         primary_product_code,
-        opportunity_type_gtm,
         count(primary_product_code) over (partition by opportunity_id) as opportunity_num_items,
         sum(expected_mrr) as expected_mrr,
         sum((expected_mrr * 12) + expected_one_time_revenue) as expected_arr
     from {{ ref('int_salesforce_opportunity_line_items') }}
-    group by 1, 2, 3, 4
+    group by 1, 2, 3
 ),
 
 accounts as (
@@ -69,6 +68,7 @@ touchpoints_opportunities as (
         o.account_id,
         o.opportunity_created_at,
         o.qualifying_source_category,
+        o.opportunity_type_gtm,
         o.is_won,
         o.is_marketing_direct,
         o.is_marketing_influenced,
@@ -118,7 +118,7 @@ touchpoints_conversions as (
         topp.lost_reason,
         topp.lost_sub_reason,
         topp.loss_detail,
-        coalesce(oli.opportunity_type_gtm, 'no_products') as opportunity_type_gtm,
+        coalesce(topp.opportunity_type_gtm, 'no_products') as opportunity_type_gtm,
         coalesce(oli.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(oli.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         coalesce(topp.opportunity_owner_sub_region, 'no_sub_region_attributed') as opportunity_owner_sub_region,
