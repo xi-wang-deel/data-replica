@@ -94,6 +94,15 @@
     ]
 %}
 
+{%- set sales_fields = 
+    [
+        "sales_product_line",
+        "sales_region",
+        "sales_subregion",
+        "sales_segment"
+    ]
+%}
+
 -- Add here the name of the CTEs of the standalone checks
 {%- set standalone_checks = 
     [
@@ -194,6 +203,26 @@ manager_worker_data as (
             'N/A' as expected_value
         from {{ ref('dim_deel_employees_hris_cleaned') }}
         where {{ field }} is null and detailed_status = 'inactive'
+    ),
+{% endfor %}
+
+{%- for field in sales_fields %}
+    is_missing_{{ field }} as (
+        select
+            worker_id,
+            preferred_name,
+            department,
+            department_top_level,
+            worker_start_date,
+            worker_status,
+            acquired_org,
+            group_name,
+            'Field {{ field }} is null' as error_type,
+            'The worker is in some  S&M Finance Department and the field {{ field }} does not have a value set' as error_description,
+            null::text as failing_value,
+            'N/A' as expected_value
+        from {{ ref('dim_deel_employees_hris_cleaned') }}
+        where {{ field }} is null and finance_department ilike '%S&M%'
     ),
 {% endfor %}
 
@@ -595,6 +624,26 @@ unioned_ctes as (
             expected_value
         from wrong_value_{{ field_name }}
         where group_name != 'Statutory Hires'
+        union all
+    {% endfor %}
+
+
+    {% for field in sales_fields %}
+        select
+            worker_id,
+            preferred_name,
+            department,
+            department_top_level,
+            worker_start_date,
+            worker_status,
+            acquired_org,
+            error_type,
+            error_description,
+            failing_value,
+            expected_value
+        from is_missing_{{ field }}
+        where group_name != 'Statutory Hires'
+
         union all
     {% endfor %}
 
