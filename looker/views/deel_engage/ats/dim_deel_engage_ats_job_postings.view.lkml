@@ -30,6 +30,36 @@ view: dim_deel_engage_ats_job_postings {
     description: "ATS Job Postings - ID"
   }
 
+  dimension: job_board_id {
+    type: string
+    sql: ${TABLE}.job_board_id ;;
+    description: "ATS Job Board - ID"
+  }
+
+  dimension: job_board_type {
+    type: string
+    sql: ${TABLE}.job_board_type ;;
+    description: "Type of the Job Board"
+  }
+
+  dimension: job_board_status {
+    type: string
+    sql: ${TABLE}.job_board_status ;;
+    description: "Status of the Job Board"
+  }
+
+  dimension: career_page_title {
+    type: string
+    sql: ${TABLE}.career_page_title ;;
+    description: "Title of the Career Page"
+  }
+
+  dimension: is_career_page_primary {
+    type: string
+    sql: ${TABLE}.is_career_page_primary ;;
+    description: "Flag indicating if the External career page the primary one"
+  }
+
   dimension: created_by_hris_organization_user_id {
     type: string
     sql: ${TABLE}.created_by_hris_organization_user_id ;;

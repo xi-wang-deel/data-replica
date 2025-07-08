@@ -12,6 +12,10 @@ with final as (
         {{ dbt_utils.generate_surrogate_key(['post.job_postings_id', 'pub.job_board_id']) }} as unique_key,
         post.job_postings_id,
         pub.job_board_id,
+        jb.type_enum as job_board_type,
+        jb.status_enum as job_board_status,
+        cp.title as career_page_title,
+        cp.is_primary as is_career_page_primary,
         post.created_by_hris_organization_user_id,
         post.updated_by_hris_organization_user_id,
         post.organization_id,
@@ -30,6 +34,10 @@ with final as (
             on post.job_postings_id = pub.job_posting_id
         left join {{ ref('stg_deel_ats__job_posting_publication_states') }} as st
             on pub.current_state_id = st.job_posting_publication_states_id
+        left join {{ ref('stg_deel_ats__job_boards') }} as jb
+            on pub.job_board_id = jb.job_board_id
+        left join {{ ref('stg_deel_ats__career_page_settings') }} as cp
+            on jb.career_page_setting_id = cp.career_page_settings_id
 )
 
 select *

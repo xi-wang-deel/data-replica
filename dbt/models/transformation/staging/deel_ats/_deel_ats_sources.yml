@@ -29,3 +29,4 @@ sources:
       - name: candidate_tags
       - name: reasons
       - name: sent_candidate_emails
+      - name: career_page_settings

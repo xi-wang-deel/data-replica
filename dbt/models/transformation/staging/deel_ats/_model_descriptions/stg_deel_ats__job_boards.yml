@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__job_boards
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats.job_boards source for downstream data modeling.
+    columns: 
+      - name: job_board_id
+        description: |
+          {{ doc("stg_deel_ats__job_boards__job_board_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: updated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_ats__job_boards__updated_by_hris_organization_user_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_ats__job_boards__created_by_hris_organization_user_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__job_boards__organization_id") }}
+      
+      - name: career_page_setting_id
+        description: |
+          {{ doc("stg_deel_ats__job_boards__career_page_setting_id") }}
+      
+      - name: status_enum
+        description: |
+          {{ doc("stg_deel_ats__job_boards__status_enum") }}
+      
+      - name: type_enum
+        description: |
+          {{ doc("stg_deel_ats__job_boards__type_enum") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__job_boards__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__job_boards__created_at") }}
+      
+      - name: settings_json
+        description: |
+          {{ doc("stg_deel_ats__job_boards__settings_json") }}
+      

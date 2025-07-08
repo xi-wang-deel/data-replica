@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__career_page_settings
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats.career_page_settings source for downstream data modeling.
+    columns:
+      - name: career_page_settings_id
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__career_page_settings_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__organization_id") }}
+      
+      - name: dark_mode_logo_url
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__dark_mode_logo_url") }}
+      
+      - name: dark_mode_color_primary_hexcode
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__dark_mode_color_primary_hexcode") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__description") }}
+      
+      - name: preferred_organization_name
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__preferred_organization_name") }}
+      
+      - name: light_mode_color_primary_hexcode
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__light_mode_color_primary_hexcode") }}
+      
+      - name: light_mode_logo_url
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__light_mode_logo_url") }}
+      
+      - name: url_slug
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__url_slug") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__title") }}
+      
+      - name: should_show_job_filters
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__should_show_job_filters") }}
+      
+      - name: should_show_logo
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__should_show_logo") }}
+      
+      - name: is_primary
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__is_primary") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__updated_at") }}
+      
+      - name: deactivated_at
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__deactivated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__created_at") }}
+      

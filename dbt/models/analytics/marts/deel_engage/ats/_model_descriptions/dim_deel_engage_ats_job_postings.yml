@@ -62,10 +62,6 @@ models:
         description: |
           {{ doc("stg_deel_ats__job_postings__is_compensation_visible") }}
       
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("stg_deel_ats__job_postings___fivetran_deleted") }}
-      
       - name: deleted_at
         description: |
           {{ doc("stg_deel_ats__job_postings__deleted_at") }}
@@ -81,8 +77,19 @@ models:
       - name: published_at
         description: |
           {{ doc("stg_deel_ats__job_postings__published_at") }}
-      
-      - name: _fivetran_synced
+
+      - name: job_board_status
         description: |
-          {{ doc("stg_deel_ats__job_postings___fivetran_synced") }}
+          {{ doc("stg_deel_ats__job_boards__status_enum") }}
       
+      - name: job_board_type
+        description: |
+          {{ doc("stg_deel_ats__job_boards__type_enum") }}
+
+      - name: career_page_title
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__title") }}
+      
+      - name: is_career_page_primary
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__is_primary") }}
