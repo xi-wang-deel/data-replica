@@ -170,6 +170,13 @@ view: +reconciliation_account_receivable {
     sql: max(${dbt_updated_raw}) ;;
   }
 
+  measure: credit_note_after_min_date {
+    type: date_time
+    description: "Credit note issued timestamp after min date"
+    group_label: "Dynamic fields"
+    sql: min(${credit_note_after_max_date_issued_raw}) ;;
+  }
+
   dimension: serialized_max_date_parameter {
     type: string
     group_label: "Dynamic fields"
