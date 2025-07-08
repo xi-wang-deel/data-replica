@@ -14,6 +14,10 @@ contacts as (
     select * from {{ ref('base_salesforce_deel__contacts') }}
 ),
 
+business_units as (
+    select * from {{ ref('stg_seeds_business_units') }}
+),
+
 contact_roles as (
     select * from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
 ),
@@ -92,7 +96,7 @@ lead_contact as (
         coalesce(contacts.lead_source_assets, leads.lead_source_assets) as lead_source_assets,
         coalesce(contacts.organic_lead_source, leads.organic_lead_source) as organic_lead_source,
         coalesce(contacts.partner_lead_source, leads.partner_lead_source) as partner_lead_source,
-        coalesce(contacts.products_of_interest, leads.products_of_interest) as products_of_interest,
+        lower(coalesce(contacts.products_of_interest, leads.products_of_interest)) as products_of_interest,
         coalesce(contacts.status, leads.status) as prospect_status,
         coalesce(contacts.sub_status, leads.sub_status) as prospect_sub_status,
         coalesce(contacts.status_details, leads.status_details) as prospect_status_details,
@@ -186,13 +190,16 @@ with_marketing_campaigns as (
 
 with_marketing_programs as (
     select
-        wmp.*,
+        wmp.* exclude products_of_interest,
         {{ dbt_utils.generate_surrogate_key(['wmp.utm_medium', 'wmp.is_searchbrand_type', 'wmp.is_abm_campaign']) }} as marketing_program_unique_key,
         coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
-        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team
+        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
+        coalesce(bu.primary_product_code, 'no_primary_product_attributed') as products_of_interest
     from with_marketing_campaigns as wmp
         left join marketing_programs as mp
             on marketing_program_unique_key = mp.unique_key
+        left join business_units as bu
+            on wmp.products_of_interest = bu.primary_product_code
 ),
 
 final as (
