@@ -163,7 +163,7 @@ def snapshot_str(snapshots: list) -> str:
                 and manifest["nodes"][node]["original_file_path"].split("/")[-1]
                 in snapshots
         ):
-            snapshot_names.append(node.replace("snapshot.snowflake.", "") + "+")
+            snapshot_names.append(node.replace("snapshot.snowflake.", "") + "+1")
 
     return " ".join(snapshot_names)
 
