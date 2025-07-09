@@ -77,7 +77,7 @@ def get_ingestion_config() -> dict:
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
             "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/deel_it/",
-            "estuary_materialization_prefix": "deel/prod/materialization/snowflake/landing/real-time-sync/",
+            "estuary_materialization_prefix": "deel/prod/materialization/snowflake/landing/deel_it/real-time-sync/",
             "default_parallelism": 30
         }
     ]
