@@ -2976,3 +2976,9 @@ explore: dim_payroll_calendar_change_requests {
     fields: [reviewed_by_user.email]
   }
 }
+
+explore: dim_usp_addresses {
+  label: "Dim USP Addresses"
+  view_label: "» Dim USP Addresses"
+
+}
