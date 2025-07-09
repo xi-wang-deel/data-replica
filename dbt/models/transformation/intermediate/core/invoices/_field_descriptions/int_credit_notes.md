@@ -390,3 +390,7 @@ Timestamp of when the record was synced via Fivetran
 {% docs int_credit_notes__invoice_pdf_document_label %}
 The document label id that is displayed on the invoice PDF, in the format "INV-XXXX-XXXXXX"
 {% enddocs %}
+
+{% docs int_credit_notes__admin_dash_link %}
+Link to the admin dashboard for credit notes.
+{% enddocs %}
