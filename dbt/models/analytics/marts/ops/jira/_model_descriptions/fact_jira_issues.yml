@@ -2895,6 +2895,18 @@ models:
         description: |
           {{ doc("fact_jira_issues__account_owner_direct_manager_name") }}
 
+      - name: l3_assignee_department
+        description: |
+          {{ doc("fact_jira_issues__assignee_department") }}
+
+      - name: L3_assignee_direct_manager_email
+        description: |
+          {{ doc("fact_jira_issues__assignee_direct_manager_email") }}
+
+      - name: L3_assignee_direct_manager_name
+        description: |
+          {{ doc("fact_jira_issues__assignee_direct_manager_name") }}
+
       - name: assignees
         description: |
           {{ doc("fact_jira_issues__assignees") }}

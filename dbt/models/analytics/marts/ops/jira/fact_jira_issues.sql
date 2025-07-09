@@ -175,6 +175,23 @@ voters_list_dept as (
     group by vl.issue_id --noqa
 ),
 
+l3_assignee_org as (
+    -- user may have multiple accounts on jira
+    -- creating this CTE to ensure we don't duplicate the data when joinin with org chart
+    select issues.issue_id,
+            ju.user_name,
+            org.department,
+            org.manager_deel_work_email,
+            org.manager_name
+    from int_jira_issues issues
+    join jira_user as ju
+            on issues.customfield_15989_l3_assignee = ju.user_name
+    join deel_org_chart as org
+            on ju.email = org.deel_work_email
+    where not ju.is_user_account_deactivated
+    qualify row_number() over (partition by issues.issue_id order by ju.user_name asc) = 1
+),
+
 final as (
     select
 
@@ -713,6 +730,9 @@ final as (
         account_owner_org.department as account_owner_department,
         account_owner_org.manager_deel_work_email as account_owner_direct_manager_email,
         account_owner_org.manager_name as account_owner_direct_manager_name,
+        l3_assignee_org.department as l3_assignee_department,
+        l3_assignee_org.manager_deel_work_email as l3_assignee_direct_manager_email,
+        l3_assignee_org.manager_name as l3_assignee_direct_manager_name,
         agg_epics_childs.assignees,
         gpe.legal_entity_name,
         case
@@ -1003,6 +1023,8 @@ final as (
             on issues.reporter_email = report_org.deel_work_email
         left join deel_org_chart as account_owner_org
             on issues.opsf_account_owner_email = account_owner_org.deel_work_email
+        left join l3_assignee_org as l3_assignee_org
+            on issues.issue_id = l3_assignee_org.issue_id
         left join zd_escalated_domain as zd_domain
             on issues.issue_id = zd_domain.jira_issue_id
         left join core_ops_slas as core_ops_slas
