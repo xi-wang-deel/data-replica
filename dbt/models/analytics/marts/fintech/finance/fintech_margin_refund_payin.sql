@@ -69,6 +69,8 @@ select
     fintech_margin_usd,
     fintech_cost_reconciliation,
     fintech_cost_reconciliation_usd,
+    credit_note_amount_diff_lc,
+    credit_note_amount_diff_usd,
 
     -- Booleans
     is_paired_tms_transaction,

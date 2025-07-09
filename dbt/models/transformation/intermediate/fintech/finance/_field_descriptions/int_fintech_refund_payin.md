@@ -127,6 +127,14 @@ Total Fintech margin realized by Deel from the client payment (revenue - costs)
 Total Fintech margin realized by Deel from the client payment (revenue - costs), in USD
 {% enddocs %}
 
+{% docs int_fintech_refund_payin__credit_note_amount_diff_lc %}
+Difference in credit note amount in local currency
+{% enddocs %}
+
+{% docs int_fintech_refund_payin__credit_note_amount_diff_usd %}
+Difference in credit note amount in USD
+{% enddocs %}
+
 {% docs int_fintech_refund_payin__fintech_cost_reconciliation %}
 check if the fintech cost (in LC) is the only bridge from the money sent by client to the money recorded in deel bank account
 {% enddocs %}

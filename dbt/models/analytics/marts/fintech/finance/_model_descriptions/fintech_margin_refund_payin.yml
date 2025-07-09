@@ -243,6 +243,14 @@ models:
       - name: fintech_cost_reconciliation_usd
         description: |
           {{ doc("int_fintech_refund_payin__fintech_cost_reconciliation_usd") }}
+      
+      - name: credit_note_amount_diff_lc
+        description: |
+          {{ doc("int_fintech_refund_payin__credit_note_amount_diff_lc") }}
+
+      - name: credit_note_amount_diff_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__credit_note_amount_diff_usd") }}
 
       - name: is_paired_tms_transaction
         description: |

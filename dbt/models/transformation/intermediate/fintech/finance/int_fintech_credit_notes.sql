@@ -9,19 +9,19 @@
 }}
 
 with int_credit_notes as (
-    select * from
-        {{ ref('int_credit_notes') }}
+    select *
+    from {{ ref('int_credit_notes') }}
     where status in ('processed', 'paid')
 ),
 
 int_child_invoices as (
-    select * from
-        {{ ref('int_child_invoices') }}
+    select *
+    from {{ ref('int_child_invoices') }}
 ),
 
 final as (
     select
-    ---IDs
+        ---IDs
         cn.invoice_id,
         cn.contractor_profile_id,
         cn.profile_id,

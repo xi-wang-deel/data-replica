@@ -55,6 +55,11 @@ base_refund as (
         w.purpose in ('client_refund')
 ),
 
+credit_notes as (
+    select *
+    from {{ ref('int_fintech_credit_notes') }}
+),
+
 tms_base as (
     select
         r.deel_platform_id,
@@ -218,6 +223,18 @@ base_invoices_refunds_joined as (
         coalesce(r.fintech_revenue, 0) - coalesce(total_fees, 0) as fintech_margin,
         coalesce(r.fintech_revenue_usd, 0)
         - coalesce(total_fees, 0) * tms_fx_rate as fintech_margin_usd,
+        round(
+            i.payment_amount
+            - coalesce(cn.amount, 0)
+            - coalesce(r.fintech_revenue, 0)
+            - coalesce(i.fee, 0), 2
+        ) as credit_note_amount_diff_lc,
+        round(
+            i.payment_amount_usd
+            - coalesce(cn.amount_usd, 0)
+            - coalesce(r.fintech_revenue_usd, 0)
+            - coalesce(i.fee_usd, 0), 2
+        ) as credit_note_amount_diff_usd,
 
         -- Booleans
         iff(tms_withdrawal.financial_account_id is not null or tms_client_refund.financial_account_id is not null, true, false)
@@ -250,6 +267,8 @@ base_invoices_refunds_joined as (
                 and tms_client_refund.deel_platform_type = 'ClientRefund'
         left join payin_revenues as r
             on i.invoice_id = r.parent_invoice_id
+        left join credit_notes as cn
+            on i.invoice_id = cn.invoice_id
 ),
 
 final as (
@@ -322,6 +341,8 @@ final as (
             when is_currency_consistent = true then fintech_cost_reconciliation * tms_fx_rate
             else round(net_payment_amount_usd - coalesce(net_tms_cashout_usd, 0) - coalesce(total_fees_usd, 0), 2)
         end as fintech_cost_reconciliation_usd,
+        credit_note_amount_diff_lc,
+        credit_note_amount_diff_usd,
 
         -- Booleans
         is_paired_tms_transaction,
