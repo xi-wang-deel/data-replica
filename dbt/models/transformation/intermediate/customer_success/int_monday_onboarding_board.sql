@@ -137,7 +137,7 @@ final as (
             ) as {{ column_name }}{% if not loop.last %},{% endif %}
         {% endfor %}
     from onboarding_column_values as ocv
-        left join milestone_gs_mapping
+        inner join milestone_gs_mapping
             on ocv.board_plan_id = milestone_gs_mapping.board_id
     group by all
 )
