@@ -19,6 +19,7 @@ with cards_fee_id as (
 
 final as (
     select
+        r.revenue_key as unique_key,
         r.revenue_date,
         r.revenue_stream_id,
         r.transaction_id,
@@ -49,13 +50,8 @@ final as (
             on r.card_transaction_id = cf.transaction_id
         left join {{ ref('fact_cards') }} as fc
             on r.card_transaction_id = fc.card_transaction_id
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
+    group by all
 )
 
-select
-    *,
-    {{ dbt_utils.generate_surrogate_key(['revenue_date', 'transaction_id', 'card_transaction_id', 'invoice_id',
-    'withdrawal_id', 'revenue_stream_id', 'currency']) }}
-        as unique_key
+select *
 from final
