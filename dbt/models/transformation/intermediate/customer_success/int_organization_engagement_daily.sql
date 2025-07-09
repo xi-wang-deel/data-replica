@@ -68,7 +68,9 @@ activities_union as ( -- Get the Gainsight activities related to the disengaged 
     select
         organization_id,
         max(activity_date) as last_activity_date,
-        max(case when type_name != 'Email' then activity_date end) as last_non_email_activity_date
+        max(case when type_name != 'Email' then activity_date end) as last_non_email_activity_date,
+        max(case when type_name in ('Email', 'Slack/WhatsApp') then activity_date end) as last_low_engagement_activity_date,
+        max(case when type_name not in ('Email', 'Slack/WhatsApp') then activity_date end) as last_high_engagement_activity_date
 
     from {{ ref('int_gainsight_activity_timeline') }}
 
@@ -86,7 +88,9 @@ activities_union as ( -- Get the Gainsight activities related to the disengaged 
     select
         izsdt.ticket_linked_organization_id as organization_id,
         max(izsdt.created_at::date) as last_activity_date,
-        max(izsdt.created_at::date) as last_non_email_activity_date
+        max(izsdt.created_at::date) as last_non_email_activity_date,
+        null as last_low_engagement_activity_date,
+        null as last_high_engagement_activity_date
 
     from
         {{ ref('int_zendesk_support_deel__tickets') }} as izsdt
@@ -104,7 +108,9 @@ activities as (
     select
         organization_id,
         max(last_activity_date) as last_activity_date,
-        max(last_non_email_activity_date) as last_non_email_activity_date
+        max(last_non_email_activity_date) as last_non_email_activity_date,
+        max(last_low_engagement_activity_date) as last_low_engagement_activity_date,
+        max(last_high_engagement_activity_date) as last_high_engagement_activity_date
 
     from activities_union
 
@@ -210,9 +216,18 @@ daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS act
         -- activities
         ac.last_activity_date,
         ac.last_non_email_activity_date,
-        -- dates
+        ac.last_high_engagement_activity_date,
+        ac.last_low_engagement_activity_date,
         datediff('day', ac.last_activity_date, dc.reporting_date) as days_since_last_activity,
         datediff('day', ac.last_non_email_activity_date, dc.reporting_date) as days_since_last_non_email_activity,
+        datediff('day', ac.last_low_engagement_activity_date, dc.reporting_date) as days_since_last_low_engagement_activity,
+        datediff('day', ac.last_high_engagement_activity_date, dc.reporting_date) as days_since_last_high_engagement_activity,
+        ac.last_activity_date is null as had_no_activity,
+        (
+            ac.last_high_engagement_activity_date is not null
+            and ac.last_high_engagement_activity_date = ac.last_activity_date
+        ) as is_last_activity_high_engagement,
+        -- dates
         case
             when date_trunc('month', dc.reporting_date) = date_trunc('month', current_date)
                 then date_trunc('month', dc.reporting_date) - interval '1 month'
@@ -285,8 +300,17 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
                 dc.csm_client_segment_at_date like '% l2'
                 and coalesce(rm.saas_revenue_usd_m1, 0) * 12 >= 25000 then 30
             else 45
-        end as engagement_window_length
-    from daily_clients_with_activities_and_owners as dc
+        end as engagement_window_length,
+        case
+            when dc.csm_client_segment_at_date like '%l1%' then 14
+            when dc.csm_client_segment_at_date like '%l2%' then 30
+            else 90
+        end as engagement_cadence_window_days,
+        dc.days_since_last_activity / nullif(engagement_cadence_window_days, 0) as activity_delay_ratio,
+        dc.days_since_last_high_engagement_activity / nullif(engagement_cadence_window_days, 0) as high_engagement_activity_delay_ratio
+
+    from 
+        daily_clients_with_activities_and_owners as dc
         left join order_forms as os
             on
                 dc.organization_id = os.organization_id
@@ -352,11 +376,31 @@ daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
             when is_disengaged
                 then 'disengaged'
         end as client_engagement_status,
-        iff(base.has_order_form, '5. Has Order Form', framework.framework_status) as csm_engagement_framework_status,
-        iff(base.has_order_form, 4, framework.framework_score) as csm_engagement_framework_score
-    from daily_client_engagement_base as base
+        framework.framework_status as csm_engagement_framework_status,
+        framework.framework_score as csm_engagement_framework_score,
+        case
+            -- No activity ever: 0 points
+            when base.had_no_activity then 0
+            -- Last activity has more than 100% delay and is low engagement: 0 points
+            when not base.is_last_activity_high_engagement then 0
+            -- Last activity has more than 100% delay and is high engagement: 1 point
+            when base.activity_delay_ratio > 2 and base.is_last_activity_high_engagement then 1
+            -- Last activity has less than 100% delay and is low engagement: 1 point
+            when base.activity_delay_ratio <= 2 and not base.is_last_activity_high_engagement then 1
+            -- Last activity has 50-100% delay and is high engagement: 2 points
+            when base.high_engagement_activity_delay_ratio > 1.5 then 2
+            -- Last activity has 0-50% delay and is high engagement: 3 points
+            when base.high_engagement_activity_delay_ratio <= 1.5 and base.high_engagement_activity_delay_ratio > 1 then 3
+            -- Last activity has no delay and is high engagement: 4 points
+            when base.high_engagement_activity_delay_ratio <= 1 then 4
+        end as csm_engagement_cadence_score
+
+    from 
+        daily_client_engagement_base as base
         left join {{ ref('cs_engagement_framework') }} as framework
-            on client_engagement_status = framework.framework_engagement
+            on
+                base.has_order_form = framework.has_order_form
+                and client_engagement_status = framework.framework_engagement
 ),
 
 final as ( -- Classify the engagement status on daily level
@@ -375,23 +419,21 @@ final as ( -- Classify the engagement status on daily level
         client_engagement_status,
         csm_engagement_framework_status,
 
-        -- Dates
-        reporting_date,
-        last_activity_date,
-        last_non_email_activity_date,
-        latest_order_form_end_date,
-
         -- Numerics
         engagement_window_length,
+        engagement_cadence_window_days,
         days_since_last_activity,
         days_since_last_non_email_activity,
+        days_since_last_high_engagement_activity,
+        days_since_last_low_engagement_activity,
         total_golden_points,
         total_points_to_golden,
         saas_revenue_growth_in_window,
         num_saas_primary_products_added,
         csm_engagement_framework_score,
+        csm_engagement_cadence_score,
 
-        --Booleans
+        -- Booleans
         is_week_last_day_or_now::boolean as is_week_last_day_or_now,
         is_month_last_day_or_now::boolean as is_month_last_day_or_now,
         is_quarter_last_day_or_now::boolean as is_quarter_last_day_or_now,
@@ -407,7 +449,15 @@ final as ( -- Classify the engagement status on daily level
         is_csm_scaled_pooled,
         has_new_saas_primary_product_added,
         has_saas_expansion,
-        has_order_form
+        has_order_form,
+
+        -- Dates
+        reporting_date,
+        last_activity_date,
+        last_non_email_activity_date,
+        last_high_engagement_activity_date,
+        last_low_engagement_activity_date,
+        latest_order_form_end_date
 
     from daily_client_engagement_base_enriched
 )

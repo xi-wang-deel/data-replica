@@ -73,29 +73,17 @@ models:
         description: |
           {{ doc("cs_engagement__engagement_score_target_level") }}
 
-      - name: reporting_date
+      - name: engagement_strength
         description: |
-          {{ doc("int_date__date") }}
-
-      - name: first_date_reporting_quarter
-        description: |
-          {{ doc("cs_engagement__first_date_reporting_quarter") }}
-
-      - name: date_end_last_quarter
-        description: |
-          {{ doc("cs_engagement__date_end_last_quarter") }}
-
-      - name: last_activity_date
-        description: |
-          {{ doc("int_organization_engagement_daily__last_activity_date") }}
-
-      - name: last_non_email_activity_date
-        description: |
-          {{ doc("int_organization_engagement_daily__last_non_email_activity_date") }}
+          {{ doc("cs_engagement__engagement_strength") }}
 
       - name: engagement_window_length
         description: |
           {{ doc("int_organization_engagement_daily__engagement_window_length") }}
+
+      - name: engagement_cadence_window_days
+        description: |
+          {{ doc("int_organization_engagement_daily__engagement_cadence_window_days") }}
 
       - name: days_since_last_activity
         description: |
@@ -105,9 +93,41 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__days_since_last_non_email_activity") }}
 
+      - name: days_since_last_high_engagement_activity
+        description: |
+          {{ doc("int_organization_engagement_daily__days_since_last_high_engagement_activity") }}
+
+      - name: days_since_last_low_engagement_activity
+        description: |
+          {{ doc("int_organization_engagement_daily__days_since_last_low_engagement_activity") }}
+
       - name: csm_engagement_framework_score
         description: |
           {{ doc("int_organization_engagement_daily__csm_engagement_framework_score") }}
+
+      - name: target_baseline_csm_engagement_framework_score
+        description: |
+          {{ doc("cs_engagement__target_baseline_csm_engagement_framework_score") }}
+
+      - name: csm_engagement_cadence_score
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_engagement_cadence_score") }}
+
+      - name: total_golden_points
+        description: |
+          {{ doc("int_golden_deel__total_points") }}
+
+      - name: total_points_to_golden
+        description: |
+          {{ doc("int_organization_engagement_daily__total_points_to_golden") }}
+
+      - name: saas_revenue_growth_in_window
+        description: |
+          {{ doc("int_organization_engagement_daily__saas_revenue_growth_in_window") }}
+
+      - name: num_saas_primary_products_added
+        description: |
+          {{ doc("int_organization_engagement_daily__num_saas_primary_products_added") }}
 
       - name: is_last_available_reporting_date
         description: |
@@ -161,9 +181,13 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__is_escalations_only") }}
 
-      - name: was_escalations_only_end_last_quarter
+      - name: is_csm_scaled_pooled
         description: |
-          {{ doc("cs_engagement__was_escalations_only_end_last_quarter") }}
+          {{ doc("int_organization_engagement_daily__is_csm_scaled_pooled") }}
+
+      - name: was_csm_scaled_pooled_end_last_quarter
+        description: |
+          {{ doc("cs_engagement__was_csm_scaled_pooled_end_last_quarter") }}
 
       - name: has_new_saas_primary_product_added
         description: |
@@ -196,14 +220,6 @@ models:
       - name: is_included_in_report
         description: |
           {{ doc("cs_engagement__is_included_in_report") }}
-
-      - name: is_csm_scaled_pooled
-        description: |
-          {{ doc("int_organization_engagement_daily__is_csm_scaled_pooled") }}
-
-      - name: was_csm_scaled_pooled_end_last_quarter
-        description: |
-          {{ doc("cs_engagement__was_csm_scaled_pooled_end_last_quarter") }}
       
       - name: is_csm_first_assigned_in_quarter
         description: |
@@ -217,29 +233,33 @@ models:
         description: |
           {{ doc("cs_engagement__is_csm_new_joiner_in_quarter") }}
 
-      - name: engagement_strength
+      - name: reporting_date
         description: |
-          {{ doc("cs_engagement__engagement_strength") }}
+          {{ doc("int_date__date") }}
 
-      - name: target_baseline_csm_engagement_framework_score
+      - name: first_date_reporting_quarter
         description: |
-          {{ doc("cs_engagement__target_baseline_csm_engagement_framework_score") }}
+          {{ doc("cs_engagement__first_date_reporting_quarter") }}
 
-      - name: total_golden_points
+      - name: date_end_last_quarter
         description: |
-          {{ doc("int_golden_deel__total_points") }}
+          {{ doc("cs_engagement__date_end_last_quarter") }}
 
-      - name: total_points_to_golden
+      - name: last_activity_date
         description: |
-          {{ doc("int_organization_engagement_daily__total_points_to_golden") }}
+          {{ doc("int_organization_engagement_daily__last_activity_date") }}
 
-      - name: saas_revenue_growth_in_window
+      - name: last_non_email_activity_date
         description: |
-          {{ doc("int_organization_engagement_daily__saas_revenue_growth_in_window") }}
+          {{ doc("int_organization_engagement_daily__last_non_email_activity_date") }}
 
-      - name: num_saas_primary_products_added
+      - name: last_high_engagement_activity_date
         description: |
-          {{ doc("int_organization_engagement_daily__num_saas_primary_products_added") }}
+          {{ doc("int_organization_engagement_daily__last_high_engagement_activity_date") }}
+
+      - name: last_low_engagement_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_low_engagement_activity_date") }}
 
       - name: latest_order_form_end_date
         description: |

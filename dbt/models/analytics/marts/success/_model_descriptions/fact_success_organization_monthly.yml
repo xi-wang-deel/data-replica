@@ -336,7 +336,7 @@ models:
 
       - name: csm_engagement_framework_score
         description: |
-          {{ doc("cs_engagement__csm_engagement_framework_score") }}
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_score") }}
 
       - name: csm_engagement_framework_score_2m
         description: |

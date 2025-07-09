@@ -30,10 +30,6 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__csm_client_segment_at_date") }}
 
-      - name: client_engagement_status
-        description: |
-          {{ doc("int_organization_engagement_daily__client_engagement_status") }}
-
       - name: account_csm_name
         description: |
           {{ doc("int_organization_engagement_daily__account_csm_name") }}
@@ -46,21 +42,21 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__saas_primary_product_codes_m0") }}
 
-      - name: reporting_date
+      - name: client_engagement_status
         description: |
-          {{ doc("int_date__date") }}
+          {{ doc("int_organization_engagement_daily__client_engagement_status") }}
 
-      - name: last_activity_date
+      - name: csm_engagement_framework_status
         description: |
-          {{ doc("int_organization_engagement_daily__last_activity_date") }}
-
-      - name: last_non_email_activity_date
-        description: |
-          {{ doc("int_organization_engagement_daily__last_non_email_activity_date") }}
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_status") }}
 
       - name: engagement_window_length
         description: |
           {{ doc("int_organization_engagement_daily__engagement_window_length") }}
+
+      - name: engagement_cadence_window_days
+        description: |
+          {{ doc("int_organization_engagement_daily__engagement_cadence_window_days") }}
 
       - name: days_since_last_activity
         description: |
@@ -69,6 +65,38 @@ models:
       - name: days_since_last_non_email_activity
         description: |
           {{ doc("int_organization_engagement_daily__days_since_last_non_email_activity") }}
+
+      - name: days_since_last_high_engagement_activity
+        description: |
+          {{ doc("int_organization_engagement_daily__days_since_last_high_engagement_activity") }}
+
+      - name: days_since_last_low_engagement_activity
+        description: |
+          {{ doc("int_organization_engagement_daily__days_since_last_low_engagement_activity") }}
+
+      - name: total_golden_points
+        description: |
+          {{ doc("int_golden_deel__total_points") }}
+
+      - name: total_points_to_golden
+        description: |
+          {{ doc("int_organization_engagement_daily__total_points_to_golden") }}
+
+      - name: saas_revenue_growth_in_window
+        description: |
+          {{ doc("int_organization_engagement_daily__saas_revenue_growth_in_window") }}
+
+      - name: num_saas_primary_products_added
+        description: |
+          {{ doc("int_organization_engagement_daily__num_saas_primary_products_added") }}
+
+      - name: csm_engagement_framework_score
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_score") }}
+
+      - name: csm_engagement_cadence_score
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_engagement_cadence_score") }}
 
       - name: is_week_last_day_or_now
         description: |
@@ -134,30 +162,26 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__has_order_form") }}
 
+      - name: reporting_date
+        description: |
+          {{ doc("int_date__date") }}
+
+      - name: last_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_activity_date") }}
+
+      - name: last_non_email_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_non_email_activity_date") }}
+
+      - name: last_high_engagement_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_high_engagement_activity_date") }}
+
+      - name: last_low_engagement_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_low_engagement_activity_date") }}
+
       - name: latest_order_form_end_date
         description: |
           {{ doc("int_organization_engagement_daily__latest_order_form_end_date") }}
-
-      - name: total_golden_points
-        description: |
-          {{ doc("int_golden_deel__total_points") }}
-
-      - name: total_points_to_golden
-        description: |
-          {{ doc("int_organization_engagement_daily__total_points_to_golden") }}
-
-      - name: saas_revenue_growth_in_window
-        description: |
-          {{ doc("int_organization_engagement_daily__saas_revenue_growth_in_window") }}
-
-      - name: num_saas_primary_products_added
-        description: |
-          {{ doc("int_organization_engagement_daily__num_saas_primary_products_added") }}
-      
-      - name: csm_engagement_framework_status
-        description: |
-          {{ doc("int_organization_engagement_daily__csm_engagement_framework_status") }}
-
-      - name: csm_engagement_framework_score
-        description: |
-          {{ doc("int_organization_engagement_daily__csm_engagement_framework_score") }}

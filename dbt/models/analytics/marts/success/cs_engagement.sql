@@ -26,7 +26,8 @@ quarterly_target_baseline as (
         organization_id,
         account_csm_id as account_csm_id_end_last_quarter,
         reporting_date as date_end_last_quarter,
-        date_trunc('quarter', reporting_date + interval '1 day') as reporting_quarter, -- Adds a day to report on the following quarter
+        -- Adds a day to report on the following quarter
+        date_trunc('quarter', dateadd(day, 1, reporting_date)) as reporting_quarter,
         is_escalations_only as was_escalations_only_end_last_quarter,
         is_csm_scaled_pooled as was_csm_scaled_pooled_end_last_quarter,
         account_csm_name as account_csm_name_end_last_quarter,
@@ -132,18 +133,21 @@ final as (
         ) as engagement_score_target_level,
 
         case
-            when de.has_slack_channel then 'Slack Engagement'
             when de.is_high_engagement then 'High Engagement'
-            when de.is_low_engagement then 'Low Engagement'
+            when de.is_low_engagement or de.has_slack_channel then 'Low Engagement'
             when de.is_disengaged then 'Disengaged'
         end as engagement_strength,
 
         -- Numerics
         de.engagement_window_length,
+        de.engagement_cadence_window_days,
         de.days_since_last_activity,
         de.days_since_last_non_email_activity,
+        de.days_since_last_high_engagement_activity,
+        de.days_since_last_low_engagement_activity,
         de.csm_engagement_framework_score,
         coalesce(tb.target_baseline_csm_engagement_framework_score, 0) as target_baseline_csm_engagement_framework_score,
+        de.csm_engagement_cadence_score,
         de.total_golden_points,
         de.total_points_to_golden,
         de.saas_revenue_growth_in_window,
@@ -223,10 +227,10 @@ final as (
         tb.date_end_last_quarter,
         de.last_activity_date,
         de.last_non_email_activity_date,
+        de.last_high_engagement_activity_date,
+        de.last_low_engagement_activity_date,
         de.latest_order_form_end_date
 
-        -- Timestamps
-        -- Semi-structured data
     from
         daily_engagement as de
         left join aux

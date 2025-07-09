@@ -1,9 +1,15 @@
-framework_engagement,framework_status,framework_score
-not_active,0. Inactive,0
-golden_expanding,4. Golden / Expanding,3
-golden_growing,3. Golden / Not Expanding,2
-golden_flat,3. Golden / Not Expanding,2
-high_engagement,2. Engaged / Not Golden,1
-low_engagement,2. Engaged / Not Golden,1
-disengaged,1. Disengaged,0
-order_form,5. Has Order Form,4
+has_order_form,framework_engagement,framework_status,framework_score
+TRUE,not_active,0. Inactive,0
+TRUE,disengaged,1. Disengaged,1
+TRUE,low_engagement,2. Engaged / Not Golden,2
+TRUE,high_engagement,2. Engaged / Not Golden,2
+TRUE,golden_flat,3. Golden / Not Expanding,3
+TRUE,golden_growing,3. Golden / Not Expanding,3
+TRUE,golden_expanding,4. Golden / Expanding,4
+FALSE,not_active,0. Inactive,0
+FALSE,disengaged,1. Disengaged,0
+FALSE,low_engagement,2. Engaged / Not Golden,1
+FALSE,high_engagement,2. Engaged / Not Golden,1
+FALSE,golden_flat,3. Golden / Not Expanding,2
+FALSE,golden_growing,3. Golden / Not Expanding,2
+FALSE,golden_expanding,4. Golden / Expanding,3
