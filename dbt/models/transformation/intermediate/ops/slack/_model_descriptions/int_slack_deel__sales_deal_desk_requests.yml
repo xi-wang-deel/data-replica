@@ -106,3 +106,19 @@ models:
       - name: emoji_reactions
         description: |
           {{ doc("int_slack_deel__gtm_fast_lane_requests__emoji_reactions") }}
+
+      - name: resolution_agent_name
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__agent_name") }}
+
+      - name: resolution_rating
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__resolution_rating") }}
+
+      - name: resolution_rating_submitted_by_email
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__resolution_rating_submitted_by_email") }}
+
+      - name: resolution_rating_submitted_at
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__resolution_rating_submitted_at") }}

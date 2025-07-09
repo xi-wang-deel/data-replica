@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'ops',
     tags = ['hourly']
   )
@@ -11,6 +11,11 @@
 with slack_users as (
     select *
     from {{ ref('stg_slack_deel__users') }}
+),
+
+resolution_ratings as (
+    select *
+    from {{ ref('base_slack_deel__deal_desk_requests_resolution_rating') }}
 ),
 
 final as (
@@ -26,7 +31,6 @@ final as (
                 regexp_substr(m.message_analytics['Opp Link']::string, 'opportunityId=([A-Za-z0-9]+)&isdtp=', 1, 1, 'e', 1)
         end as salesforce_opportunity_id,
         regexp_substr(m.message_analytics['Admin Link'], '/organizations/([0-9]+)/', 1, 1, 'e', 1) as organization_id,
-
 
         -- Strings
         m.message_analytics['Requester']::text as requester_name,
@@ -44,30 +48,30 @@ final as (
         m.message_analytics['Opp Link']::text as salesforce_opportunity_link,
         m.message_analytics['Quote Link']::text as dealhub_quote_link,
         m.message_analytics['Admin Link']::text as organization_admin_link,
-        iff(m.message_analytics['SOP Review']::text like '%Yes%', true, false) as was_sop_reviewed,
         m.message_analytics['Request']::text as request_description,
         m.message_analytics['username']::text as username,
         get_path(parse_json(m.message_data), 'reactions[0].name')::text as emoji_reactions,
+        r.agent_name as resolution_agent_name,
+        r.resolution_rating_submitted_by_email,
 
         -- Numerics
-
+        r.resolution_rating,
 
         -- Booleans
-
-
-        -- Dates
+        iff(m.message_analytics['SOP Review']::text like '%Yes%', true, false) as was_sop_reviewed,
 
         -- Timestamps
+        r.resolution_rating_submitted_at,
         m.created_at,
         m.updated_at
-
-        -- JSON
 
     from {{ ref('stg_slack_deel__knime_channel_messages') }} as m
         left join slack_users as u
             on m.message_analytics['Requester']::text = u.slack_user_name
         left join slack_users as u2
             on m.message_analytics['Manager']::text = u2.slack_user_name
+        left join resolution_ratings as r
+            on m.channel_message_id = r.channel_message_id
     where m.slack_channel_name = 'sales-deal-desk'
 )
 

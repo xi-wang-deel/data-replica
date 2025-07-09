@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating
+    config:
+      group: data_platform
+    description: |
+      Staging model for customer support agent satisfaction ratings collected from Deel's sales deal desk resolution process.
+      Contains feedback ratings provided by customers on the quality of service received from support agents.
+    columns:
+      - name: slack_deal_desk_requests_resolution_rating_id
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__slack_deal_desk_requests_resolution_rating_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agent_name
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__agent_name") }}
+        data_tests:
+          - not_null
+
+      - name: resolution_rating_submitted_by_email
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__resolution_rating_submitted_by_email") }}
+        data_tests:
+          - not_null
+
+      - name: resolution_rating
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__resolution_rating") }}
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+
+      - name: slack_channel_message_url
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__slack_channel_message_url") }}
+
+      - name: resolution_rating_submitted_at
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__resolution_rating_submitted_at") }}
+        data_tests:
+          - not_null
+
+      - name: row_number
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__row_number") }}
+        data_tests:
+          - not_null
+
+      - name: inserted_at
+        description: |
+          {{ doc("stg_google_sheets_deel__slack_deal_desk_requests_resolution_rating__inserted_at") }}
+        data_tests:
+          - not_null

@@ -30,19 +30,21 @@ with final as (
         salesforce_opportunity_link,
         dealhub_quote_link,
         organization_admin_link,
-        was_sop_reviewed,
         request_description,
         emoji_reactions,
+        resolution_agent_name,
+        resolution_rating_submitted_by_email,
 
         -- Numerics
-
+        resolution_rating,
 
         -- Booleans
-
+        was_sop_reviewed,
 
         -- Dates
 
         -- Timestamps
+        resolution_rating_submitted_at,
         created_at,
         updated_at
 
