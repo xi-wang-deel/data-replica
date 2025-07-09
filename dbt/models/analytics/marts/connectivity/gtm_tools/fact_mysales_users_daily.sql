@@ -50,25 +50,24 @@ mysales_profiles as (  -- Enrich with email from profile table
 ),
 
 users_combined as (
-    -- AEs & GWCs
     select
         user_id,
         partition_date
     from {{ ref('int_salesforce_users_daily') }}
     where
-        sales_role in ('AE', 'GWC')
+        sales_role in ('AE', 'GWC', 'Solutions Consultant')
         and is_active = true
         and partition_date >= '{{ start_date }}'
 
     union distinct
 
-    -- Managers of AEs & GWCs
+    -- Managers of users with sales roles
     select
         manager_id as user_id,
         partition_date
     from {{ ref('int_salesforce_users_daily') }}
     where
-        sales_role in ('AE', 'GWC')
+        sales_role in ('AE', 'GWC', 'Solutions Consultant')
         and is_active = true
         and partition_date >= '{{ start_date }}'
 
