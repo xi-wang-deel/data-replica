@@ -65,7 +65,7 @@ with final as (
             when lower(user_type) = 'slack_external_user' then 'slack integration'
             when contains(lower(user_type), 'slack') then 'slack'
             when contains(lower(user_type), 'zapier') then 'zapier'
-            when lower(user_type) = 'chrome_extension' then 'chrome extension'
+            when lower(user_type) = 'extension_user' then 'chrome extension'
             when lower(user_type) = 'support_user' then 'chat support user'
             else 'app'
         end as channel,
