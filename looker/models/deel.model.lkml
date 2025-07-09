@@ -132,6 +132,10 @@ include: "/looker/views/fintech/treasury/*/*fact_treasury_reconciliations.view.l
 include: "/looker/views/fintech/treasury/*/*fact_treasury_transactions.view.lkml"
 include: "/looker/views/fintech/treasury/*/*sardine_transaction_logs.view.lkml"
 include: "/looker/views/fintech/treasury/*/*dim_treasury_account.view.lkml"
+
+include: "/looker/views/fintech/payments/*/*dim_payment_automations.view.lkml"
+include: "/looker/views/fintech/payments/*/*dim_payment_beneficiaries.view.lkml"
+
 include: "/looker/views/fintech/payments/*/*dim_payment_request_activity_logs.view.lkml"
 
 include: "../views/ops/admin/*/*dim_country_assignments.view.lkml"
@@ -596,6 +600,31 @@ explore: fact_payment_requests {
     relationship: many_to_one
     sql_on: ${fact_payment_requests.package_id} = ${peo_packages_funding.payment_package_id} ;;
   }
+
+  join: dim_payment_beneficiaries {
+    from: dim_payment_beneficiaries
+    view_label: "Dim Payment Beneficiaries"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_payment_requests.beneficiary_id} = ${dim_payment_beneficiaries.beneficiary_id} ;;
+  }
+
+  join: payments {
+    from: payments
+    view_label: "Payments"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payment_requests.request_id} = ${payments.payment_request_id} ;;
+  }
+
+  join: dim_payment_automations {
+    from: dim_payment_automations
+    view_label: "Dim Payment Automations"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${payments.payment_id} = ${dim_payment_automations.payment_id} ;;
+  }
+
   join: dim_payment_request_activity_logs {
     from: dim_payment_request_activity_logs
     view_label: "Payment Request Activity Logs"
@@ -603,6 +632,7 @@ explore: fact_payment_requests {
     relationship: one_to_many
     sql_on: ${fact_payment_requests.request_id} = ${dim_payment_request_activity_logs.payment_request_id} ;;
   }
+
 }
 
 explore: payment_requests_joined {}
