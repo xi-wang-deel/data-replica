@@ -13,9 +13,16 @@
 }}
 
 
-select
-    {{ dbt_utils.star(source('google_sheets', 'data_zendesk_manual_mappings_repository_groups')) }}
-from
-    {{ source('google_sheets', 'data_zendesk_manual_mappings_repository_groups') }}
+    select
+        group_id::number as group_id,
+        ops_department,
+        group_category,
+        group_subcategory,
+        operational_unit,
+        level,
+        poc,
+        description
+    from
+        {{ source('google_sheets_inhouse_ingestion', 'data_zendesk_manual_mappings_repository_groups') }}
 
 {% endsnapshot %}
