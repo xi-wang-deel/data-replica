@@ -198,6 +198,48 @@ view: slack_deel__sales_deal_desk_requests {
     description: "Timestamp for message update"
   }
 
+  dimension: resolution_agent_name {
+    label: "Resolution Agent Name"
+    group_label: "4 - Resolution Details"
+    type: string
+    sql: ${TABLE}.resolution_agent_name ;;
+    description: "Name of the agent who resolved the request in the Deal Desk channel"
+  }
+
+  dimension: resolution_rating_submitted_by_email {
+    label: "Rating Submitted By"
+    group_label: "4 - Resolution Details"
+    type: string
+    sql: ${TABLE}.resolution_rating_submitted_by_email ;;
+    description: "Email address of the person who submitted the satisfaction rating"
+  }
+
+  dimension: resolution_rating {
+    label: "Resolution Rating"
+    group_label: "4 - Resolution Details"
+    type: number
+    sql: ${TABLE}.resolution_rating ;;
+    description: "Numerical satisfaction rating (1-5) provided by the requestor for the resolution"
+    value_format_name: decimal_0
+  }
+
+  dimension_group: resolution_rating_submitted_at {
+    label: "Rating Submitted"
+    group_label: "4 - Resolution Details"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.resolution_rating_submitted_at ;;
+    description: "Timestamp when the resolution rating was submitted by the requestor"
+  }
+
 #}
 
 }
