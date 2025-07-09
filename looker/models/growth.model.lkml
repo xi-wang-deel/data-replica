@@ -454,7 +454,7 @@ explore: salesforce_prospects {
   join: dim_account_user_enriched {
     relationship: one_to_one
     sql_on: coalesce(${salesforce_prospects.lead_id},${salesforce_prospects.contact_id}) = coalesce(${dim_account_user_enriched.lead_id},${dim_account_user_enriched.contact_id})
-          and ${salesforce_prospects.account_id} = ${dim_account_user_enriched.account_id};;
+          and coalesce(${salesforce_prospects.account_id},'no_account') = coalesce(${dim_account_user_enriched.account_id},'no_account');;
   }
 }
 
