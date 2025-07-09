@@ -103,6 +103,14 @@ view: fact_success_organization_monthly {
     description: "A flag that determines whether or not the organization was active at the beginning of the reporting month."
   }
 
+  dimension: is_active_start_of_last_month {
+    group_label: "Organization Flags"
+    label: "Is Active Start of Last Month"
+    type: yesno
+    sql: ${TABLE}.is_active_start_of_last_month ;;
+    description: "A flag that determines whether or not the organization was active at the beginning of the previous reporting month."
+  }
+
   dimension: is_active_end_of_month {
     group_label: "Organization Flags"
     label: "Is Active End of Month"
@@ -117,6 +125,14 @@ view: fact_success_organization_monthly {
     type: yesno
     sql: ${TABLE}.is_churning_end_of_month ;;
     description: "A flag for organizations which are churning in the reporting month (completes their second month without SaaS revenue)."
+  }
+
+  dimension: is_churning_end_of_last_month {
+    group_label: "Organization Flags"
+    label: "Is Churning End of Last Month"
+    type: yesno
+    sql: ${TABLE}.is_churning_end_of_last_month ;;
+    description: "A flag for organizations which are churning in the previous reporting month (completed their second month without SaaS revenue)."
   }
 
   dimension: is_churned_end_of_month {
@@ -247,14 +263,6 @@ view: fact_success_organization_monthly {
     description: "Flag that indicates whether or not the organization is missing the CSM's churn sub-reason. Only returns TRUE if the organization Is Churned End of Month and Churn Sub Reason is null."
   }
 
-  dimension: has_order_form {
-    group_label: "Organization Flags"
-    label: "Has Order Form"
-    type: yesno
-    sql: ${TABLE}.has_order_form ;;
-    description: "Defines if organization had an active Order Form in admin in the Reporting Month."
-  }
-
   dimension: is_golden_organization {
     group_label: "Organization Flags"
     label: "Is Golden Organization"
@@ -269,6 +277,30 @@ view: fact_success_organization_monthly {
     type: yesno
     sql: ${TABLE}.is_golden_organization_12m ;;
     description: "Defines if organization had Golden status, 12 months prior to the Reporting Month."
+  }
+
+  dimension: is_surprise_churn_baseline {
+    group_label: "Organization Flags"
+    label: "Is Surprise Churn Baseline"
+    type: yesno
+    sql: ${TABLE}.is_surprise_churn_baseline ;;
+    description: "Defines if the organization should be taken into account when calculating % Surprise Churn (organization had at least 1 escalation created in the previous Reporting Month)."
+  }
+
+  dimension: is_surprise_churn {
+    group_label: "Organization Flags"
+    label: "Is Surprise Churn Baseline"
+    type: yesno
+    sql: ${TABLE}.is_surprise_churn ;;
+    description: "Defines if the organization has a surprise churn (organization had at least 1 escalation created in the previous Reporting Month and churned in the previous or current Reporting Month)."
+  }
+
+  dimension: has_order_form {
+    group_label: "Organization Flags"
+    label: "Has Order Form"
+    type: yesno
+    sql: ${TABLE}.has_order_form ;;
+    description: "Defines if organization had an active Order Form in admin in the Reporting Month."
   }
 
   dimension: is_high_growth_client_3m_based_on_initial_segment {
@@ -895,6 +927,24 @@ view: fact_success_organization_monthly {
     type: number
     sql: ${TABLE}.total_escalations ;;
     description: "Total count of escalations."
+    hidden: yes
+  }
+
+  dimension: total_escalations_1m {
+    group_label: "CS Dimensions"
+    label: "Total Escalations 1M"
+    type: number
+    sql: ${TABLE}.total_escalations_1m ;;
+    description: "Total count of escalations created in the previous Reporting Month."
+    hidden: yes
+  }
+
+  dimension: total_escalations_2m {
+    group_label: "CS Dimensions"
+    label: "Total Escalations 2M"
+    type: number
+    sql: ${TABLE}.total_escalations_2m ;;
+    description: "Total count of escalations created 2 months prior to the Reporting Month."
     hidden: yes
   }
 
