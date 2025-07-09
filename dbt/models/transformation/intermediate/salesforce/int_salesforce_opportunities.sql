@@ -367,7 +367,9 @@ final as (
         opportunities.sales_qualified_date,
         opportunities.opportunity_close_date,
         case
-            when has_quote and opportunities.deal_room_status = 'WON' then opportunities.order_form_signed_date::date
+            when
+                has_quote and opportunities.deal_room_status = 'WON'
+                then coalesce(opportunities.order_form_signed_date::date, opportunities.opportunity_close_date)
             when opportunities.stage_name = 'Closed Won' then opportunities.opportunity_close_date
         end as opportunity_won_date,
         case when opportunities.stage_name = 'Closed Lost' then opportunities.opportunity_close_date end as opportunity_lost_date,

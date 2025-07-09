@@ -50,8 +50,8 @@ True if there is a quote connected to the opportunity, via opportunity_id
 {% enddocs %}
 
 {% docs int_salesforce_opportunities__opportunity_won_date %}
-For order forms with deal_room_status = WON, the date that the order form was signed; for Closed Won opps without order forms, 
-opportunity_close_date
+For order forms with deal_room_status = WON, the date that the order form was signed (fallback is opportunity_close_date)
+For Closed Won opps without order forms, opportunity_close_date
 {% enddocs %}
 
 {% docs int_salesforce_opportunities__first_quote_approval_at %}
