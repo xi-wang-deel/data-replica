@@ -114,13 +114,22 @@ view: cs_engagement {
   dimension: engagement_strength {
     type: string
     sql: ${TABLE}.engagement_strength ;;
-    description: "Classification of the level of engagement strength for each Organization between `Disengaged`, `Low Engagement`, `High Engagement` and `Slack Engagement`."
+    description: "Classification of the level of engagement strength for each Organization between `Disengaged`, `Low Engagement` and `High Engagement`."
   }
 
   dimension: engagement_window_length {
     type: number
     sql: ${TABLE}.engagement_window_length ;;
     description: "Number of days which an Organization needs to have without any activity in Gainsight to be considered as disengaged. It's based on the assigned CSM segment and last month SaaS revenue."
+  }
+
+  dimension: engagement_cadence_window_days {
+    type: number
+    sql: ${TABLE}.engagement_cadence_window_days ;;
+    description: "Recommended number of days between engagement activities, used as the basis for the CSM Engagement Cadence Score. It's based on the organization's revenue-based segment:
+    * L1: 14 days
+    * L2: 30 days
+    * L3 / Scale: 90 days"
   }
 
   dimension: days_since_last_activity {
@@ -136,6 +145,18 @@ view: cs_engagement {
     description: "Number of days between the the engagement qualifying activity recorded in Gainsight that is not of type 'Email', before the reporting date."
   }
 
+  dimension: days_since_last_high_engagement_activity {
+    type: number
+    sql: ${TABLE}.days_since_last_high_engagement_activity ;;
+    description: "Number of days between the last high engagement qualifying activity recorded in Gainsight and the reporting date. High engagement qualifying activity type names: 'Meeting', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit'."
+  }
+
+  dimension: days_since_last_low_engagement_activity {
+    type: number
+    sql: ${TABLE}.days_since_last_low_engagement_activity ;;
+    description: "Number of days between the last high engagement qualifying activity recorded in Gainsight and the reporting date. Low engagement qualifying activity type names: 'Email', 'Slack/WhatsApp'."
+  }
+
   dimension: csm_engagement_framework_score {
     type: number
     hidden: yes
@@ -148,6 +169,18 @@ view: cs_engagement {
     hidden: yes
     sql: ${TABLE}.target_baseline_csm_engagement_framework_score ;;
     description: "Engagement Framework score at the baseline date, where the baseline date is the last date of the previous quarter. This baseline is used to calculate targets in Looker."
+  }
+
+  dimension: csm_engagement_cadence_score {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.csm_engagement_cadence_score ;;
+    description: "Assesses the engagement cadence between the CSM and the client, based on the recommended cadence windows per revenue-based client segment (L1: 14 days, L2: 30 days, L3 / Scale: 90 days). Points (0 - 4) are attributed as follows:
+    * 0 points: Client has no activity ever OR Client's last activity has more than 100% delay (2 * cadence window) and is of low-engagement type
+    * 1 point: Client's last activity has more than 100% delay (2 * cadence window) and is of high-engagement type OR Client's last activity has less than 100% delay (2 * cadence window) and is of low-engagement type
+    * 2 points: Client's last activity has 50% - 100% delay (1.5 * cadence window - 2 * cadence window) and is of high-engagement type
+    * 3 points: Client's last activity has 0% - 50% delay (0 * cadence window - 1.5 * cadence window) and is of high-engagement type
+    * 4 points: Client's last activity has no delay (<= 1 * cadence window) and is of high-engagement type"
   }
 
   dimension: total_golden_points {
@@ -386,6 +419,18 @@ view: cs_engagement {
     hidden: yes
     sql: ${TABLE}.last_non_email_activity_date ;;
     description: "Date of the last engagement qualifying activity recorded in Gainsight that is not of type 'Email', before the reporting date."
+  }
+
+  dimension: last_high_engagement_activity_date {
+    type: date
+    sql: ${TABLE}.last_high_engagement_activity_date ;;
+    description: "Date of the last high engagement qualifying activity recorded in Gainsight, before the reporting date. High engagement qualifying activity type names: 'Meeting', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit'."
+  }
+
+  dimension: last_low_engagement_activity_date {
+    type: date
+    sql: ${TABLE}.last_low_engagement_activity_date ;;
+    description: "Date of the last low engagement qualifying activity recorded in Gainsight, before the reporting date. Low engagement qualifying activity type names: 'Email', 'Slack/WhatsApp'."
   }
 
   dimension: latest_order_form_end_date {

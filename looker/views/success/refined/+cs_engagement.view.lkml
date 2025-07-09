@@ -288,6 +288,18 @@ view: +cs_engagement {
     value_format_name: decimal_0
   }
 
+  measure: csm_engagement_cadence_score_final {
+    label: "CSM Engagement Cadence Score"
+    type: average
+    sql: ${TABLE}.csm_engagement_cadence_score ;;
+    description: "Assesses the engagement cadence between the CSM and the client, based on the recommended cadence windows per revenue-based client segment (L1: 14 days, L2: 30 days, L3 / Scale: 90 days). Points (0 - 4) are attributed as follows:
+    * 0 points: Client has no activity ever OR Client's last activity has more than 100% delay (2 * cadence window) and is of low-engagement type
+    * 1 point: Client's last activity has more than 100% delay (2 * cadence window) and is of high-engagement type OR Client's last activity has less than 100% delay (2 * cadence window) and is of low-engagement type
+    * 2 points: Client's last activity has 50% - 100% delay (1.5 * cadence window - 2 * cadence window) and is of high-engagement type
+    * 3 points: Client's last activity has 0% - 50% delay (0 * cadence window - 1.5 * cadence window) and is of high-engagement type
+    * 4 points: Client's last activity has no delay (<= 1 * cadence window) and is of high-engagement type"
+  }
+
   measure: total_active_clients_scaled_pooled_end_last_quarter {
     label: "# Active Clients with 'Scaled Pooled' target"
     description: "Number of CS Active clients assigned to 'Scaled Pooled' or 'CSM Team' CSM at reporting date. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
