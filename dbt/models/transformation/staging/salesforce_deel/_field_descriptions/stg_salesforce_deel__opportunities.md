@@ -475,3 +475,11 @@ Id of the record type for the opportunity, used to identify specific types of op
 {% docs stg_salesforce_deel_opportunities__benefit_referrals_benefit_category_type %}
 The category of the benefit referral, used to identify the type of benefit being referred.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__qualifying_source_category_gtm %}
+Stamped by Snowflake, identifies the primary source category qualifying the opportunity, such as Marketing Influenced or Partner Influenced.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__horseman_gtm %}
+Stamped by Snowflake, identifies the team responsible for qualifying the opportunity, such as Marketing or SDR
+{% enddocs %}

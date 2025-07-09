@@ -438,3 +438,11 @@ models:
       - name: benefit_referrals_benefit_category_type
         description: |
           {{ doc("stg_salesforce_deel_opportunities__benefit_referrals_benefit_category_type") }}
+
+      - name: qualifying_source_category_gtm
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__qualifying_source_category_gtm") }}
+
+      - name: horseman_gtm
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__horseman_gtm") }}

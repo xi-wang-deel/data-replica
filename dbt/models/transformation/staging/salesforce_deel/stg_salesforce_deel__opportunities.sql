@@ -75,6 +75,13 @@ with final as (
             nullif(horseman_c, 'Other'),
             'no_qualifying_horseman_attributed'
         ) as horseman,
+        -- new fields stamped by Snowflake via outbound_salesforce_opportunity
+        coalesce(
+            qualifying_source_category_gtm_c, 'no_qualifying_source_category_attributed'
+        ) as qualifying_source_category_gtm,
+        coalesce(
+            horseman_gtm_c, 'no_qualifying_horseman_attributed'
+        ) as horseman_gtm,
         case
             when qualifying_source_category_c in ('Inbound Marketing Direct', 'Inbound Product', 'Direct Website Demo', 'In-App Demo', 'Self Sign Up')
                 then 'Marketing'
