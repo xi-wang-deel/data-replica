@@ -115,3 +115,7 @@ models:
       - name: has_entity_payroll_component_enabled
         description: |
           {{ doc("dim_payroll_entities__has_entity_payroll_component_enabled") }}
+
+      - name: has_regular_cycle_closed
+        description: |
+          {{ doc("dim_payroll_entities__has_regular_cycle_closed") }}          

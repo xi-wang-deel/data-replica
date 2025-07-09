@@ -75,3 +75,7 @@ TRUE if the entity has payroll component enabled
 {% docs dim_payroll_entities__first_mapped_to_payroll_component_at %}
 The timestamp of when the entity has the their first payroll component mapped
 {% enddocs %}
+
+{% docs dim_payroll_entities__has_regular_cycle_closed %}
+TRUE for entities with at least one REGULAR payroll cycle with CLOSED status
+{% enddocs %}

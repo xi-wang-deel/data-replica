@@ -44,7 +44,15 @@ payroll_comp as (
         min(entity_mapped_at) as first_entity_mapped_at
     from {{ ref('fact_payroll_components') }}
     where entity_mapped_at is not null
-    group by payroll_legal_entity_id
+    group by 1
+),
+
+flag_regular_cycle_closed as (
+    select distinct payroll_legal_entity_id
+    from {{ ref('int_payroll_events') }}
+    where
+        cycle_state = 'CLOSED'
+        and payroll_event_type = 'REGULAR'
 ),
 
 final as (
@@ -86,7 +94,8 @@ final as (
             'SG', 'ZA', 'CA'
         ), false)
             as is_payroll_vendor_integration_supported,
-        case when payroll_comp.first_entity_mapped_at is not null then true else false end as has_entity_payroll_component_enabled,
+        coalesce(payroll_comp.first_entity_mapped_at is not null, false) as has_entity_payroll_component_enabled,
+        rcc.payroll_legal_entity_id is not null as has_regular_cycle_closed,
 
         -- Dates
         payment_method_update.switched_to_deel_payment_date,
@@ -111,10 +120,13 @@ final as (
         left join {{ ref('stg_seeds_countries') }} as countries
             on entities.country_code = countries.alpha_2
         left join {{ ref('stg_deel_payroll_g2n__g2n_settings') }} as gs
-               on entities.legal_entity_id = gs.legal_entity_id
-            and gs.g2n_setting_key = 'EMPLOYEE_ID_CONTRACT_OID_CONVERSION'
+            on
+                entities.legal_entity_id = gs.legal_entity_id
+                and gs.g2n_setting_key = 'EMPLOYEE_ID_CONTRACT_OID_CONVERSION'
         left join payroll_comp
             on entity_settings.payroll_legal_entity_id = payroll_comp.payroll_legal_entity_id
+        left join flag_regular_cycle_closed as rcc
+            on entity_settings.payroll_legal_entity_id = rcc.payroll_legal_entity_id
 )
 
 select *
