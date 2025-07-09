@@ -51,6 +51,12 @@ class Secrets:
     Operations on AWS secrets
     """
     original_secret_name = "data/prod/doppler"
+    current_secrets = [
+        "data/prod/doppler",
+        "deel-data-platform-api",
+        "deel-data-platform-sftp",
+        "deel-data-platform-snowflake",
+    ]
 
     @classmethod
     def _get_old_secret_name(cls) -> str:
@@ -58,6 +64,13 @@ class Secrets:
         get the secrets name
         """
         return cls.original_secret_name
+
+    @classmethod
+    def _get_current_secrets(cls) -> list:
+        """
+        get the secrets name
+        """
+        return cls.current_secrets
 
     @classmethod
     def set_secret_name(cls, secret_name: str):
@@ -108,22 +121,20 @@ class Secrets:
         if Variable.get("airflow_env", "local") == "local":
             return os.getenv(secret_id)
 
-        secret_id = secret_id.upper()
-        if secret_id.startswith("API_"):
-            secret_name = "deel-data-platform-api"
-        elif secret_id.startswith("SF_"):
-            secret_name = "deel-data-platform-snowflake"
-        elif secret_id.startswith("SFTP_"):
-            secret_name = "deel-data-platform-sftp"
-        else:
-            secret_name = Secrets._get_old_secret_name()
+        secret = None
+        for secret_name in Secrets._get_current_secrets():
+            try:
+                log.info(f"Looking for secret {secret_id} in {secret_name}")
+                secrets = Secrets.__get_all_secrets(secret_name=secret_name)
+                secret = secrets[secret_id]
 
-        log.info(f"Getting secret {secret_id} from {secret_name}")
+                return secret
 
-        secrets = Secrets.__get_all_secrets(secret_name=secret_name)
-        secret = secrets[secret_id]
+            except KeyError:
+                log.info(f"Secret {secret_id} not found in {secret_name}")
+                continue
 
-        return secret
+        raise Exception(f"Secret {secret_id} not found in any of the secrets repos")
 
     @staticmethod
     def create_or_update_secret(secret_id: str, new_value):
