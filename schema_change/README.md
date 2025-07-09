@@ -40,4 +40,4 @@ Within 1 PR(or for 1 Ticket), You should Number like this:
 - **`X3`**: This represenst a very minor chnage. In majority of the cases, its going to be 1. But if you think the change is very minimal in file then you can number this incrementally for each ticket.(Adding cluster keys can be a scenario for its usage)
 
 
-For any issues or questions, please refer to the documentation or contact Data Platform Team.
+For any issues or questions, please refer to the documentation or contact @data-platform-oncall-engineers .

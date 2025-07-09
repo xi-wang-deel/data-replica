@@ -37,7 +37,7 @@ Make sure to set up the necessary Python environment and dependencies by running
 make venv-setup
 ```
 
-If you encounter any issues during installation, reach out to the @data-platform team for support.
+If you encounter any issues during installation, reach out to the @data-platform-oncall-engineers for support.
 
 ## Local Usage
 

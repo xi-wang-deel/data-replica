@@ -56,7 +56,7 @@ During this check, we verify two things:
 1. The modified model's schema aligns with the directory it is located in. For example, a model in the `transformation/contracts` directory should not be materialized under the `payroll` schema. Such a mismatch would trigger an error and notify the developer that `payroll` is not permitted for models in the `contracts` directory.
 2. Any changes made to parent directories listed in the CSV must also adhere to the permitted child directories. 
 
-If needed, the list of permitted directory and schema combinations can be modified by updating the CSV and submitting a PR for review by the @data-platform team.
+If needed, the list of permitted directory and schema combinations can be modified by updating the CSV and submitting a PR for review by the @data-platform-oncall-engineers.
 
 See code [here.](dbt_structure_check.py)
 
@@ -260,8 +260,8 @@ During the development process, you may find issues or possible improvements for
 3. Add a `description` of the issue/improvement
 4. Add a `link_to_example` displaying the issue/improvement
 
-The remaining columns are for the Data Platform team to update. Once added, you can ping the @data-platform team about the feedback!
+The remaining columns are for the Data Platform team to update. Once added, you can ping the @data-platform-oncall-engineers about the feedback!
 
 ## Conclusion
 
-This directory serves as comprehensive documentation for dbt Checks. As a reminder, please do not hesitate to reach out to @data-platform if you have any questions, and your feedback is appreciated!
+This directory serves as comprehensive documentation for dbt Checks. As a reminder, please do not hesitate to reach out to @data-platform-oncall-engineers if you have any questions, and your feedback is appreciated!

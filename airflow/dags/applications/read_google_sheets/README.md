@@ -34,7 +34,7 @@ named_range: FivetranIngestion
 schedule: HOURS_06
 owner: payroll
 ```
-Once done, share PR with the Data Platform Team
+Once done, share PR with the @data-platform-oncall-engineers 
 
 ## Notes
 We have CI Tests will check that

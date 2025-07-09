@@ -37,4 +37,4 @@ Note, some of our tests require an updated manifest. If you have not built all m
 
 
 ## Conclusion
-This testing suite is intended to drive efficiency during our development process. Please be sure to utilize this process locally before pushing remotely and opening a PR. If you have any questions or possible improvements, please feel free to reach out to the @data-platform team! 
+This testing suite is intended to drive efficiency during our development process. Please be sure to utilize this process locally before pushing remotely and opening a PR. If you have any questions or possible improvements, please feel free to reach out to the @data-platform-oncall-engineers! 

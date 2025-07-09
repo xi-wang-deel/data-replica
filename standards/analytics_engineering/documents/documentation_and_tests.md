@@ -503,4 +503,4 @@ With this configuration, we are running the same validation checks. The only dif
 
 See `run impact analysis` details [here](../../../orchestration/dbt_test/README.md) for more info about the testing procedure and configs validation check.
 
-If you have any questions about implementation or issues with the CI step, don't hesitate to reach out the @data-platform team. For any feedback/suggestions, please log them on the [CI Check Feedback](https://docs.google.com/spreadsheets/d/1Vbs3v9BUFEOzLjAaxjRBnY_1ni_MLCWbE4cIWTm_0CA/edit?gid=0#gid=0) spreadsheet, under the `run impact analysis` test name.
+If you have any questions about implementation or issues with the CI step, don't hesitate to reach out the @data-platform-oncall-engineers. For any feedback/suggestions, please log them on the [CI Check Feedback](https://docs.google.com/spreadsheets/d/1Vbs3v9BUFEOzLjAaxjRBnY_1ni_MLCWbE4cIWTm_0CA/edit?gid=0#gid=0) spreadsheet, under the `run impact analysis` test name.
