@@ -22,6 +22,38 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__contacts_created_at") }}
 
+      - name: created_date
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_created_date") }}
+
+      - name: salesforce_contact_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_salesforce_contact_id") }}
+
+      - name: salesforce_lead_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_salesforce_lead_id") }}
+
+      - name: salesforce_account_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_salesforce_account_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_last_name") }}
+
+      - name: lifecycle_stage
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_lifecycle_stage") }}
+
+      - name: lead_source
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_lead_source") }}
+
       - name: last_modified_at
         description: |
           {{ doc("stg_hubspot_deel__contacts_last_modified_at") }}
