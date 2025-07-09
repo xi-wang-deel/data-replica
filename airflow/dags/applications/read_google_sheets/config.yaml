@@ -372,6 +372,11 @@
   schedule: HOURS_06
   owner: payroll
 
+- table_name: deel_jobs_list
+  sheet_url: https://docs.google.com/spreadsheets/d/1k1VDFmF4FUKN89lgyif-yTVjeurzuJLE0b4muYbeJdw/edit?gid=125734697#gid=125734697
+  named_range: Ingestion
+  schedule: HOURS_06
+  owner: people
 
 - table_name: promotions_consolidated
   sheet_url: https://docs.google.com/spreadsheets/d/1OosKo04PXC608duRukFinTZTX8hwL4jhU9rsdyePlpM/edit?gid=1657535462#gid=1657535462
