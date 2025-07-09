@@ -180,6 +180,22 @@ view: fact_jira_issues {
     description: "All Groups the user Belongs To"
   }
 
+  dimension: creator_name {
+    label: "Creator"
+    group_label: "Creator"
+    type: string
+    sql: ${TABLE}.creator_name ;;
+    description: "User Name that created the JIRA."
+  }
+
+  dimension: creator_email {
+    label: "Creator Email"
+    group_label: "Creator"
+    type: string
+    sql: ${TABLE}.creator_email ;;
+    description: "The email address of the user that created the JIRA. Depending on the user’s privacy setting, this may be returned as null."
+  }
+
   dimension: form_name {
     type: string
     sql: ${TABLE}.form_name ;;
