@@ -1461,6 +1461,13 @@ explore: fact_payroll_cycles {
       ]
   }
 
+  join: dim_payroll_entities {
+    view_label: "Dim Payroll Entities"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
+
 }
 
 explore: dim_gp_countries {

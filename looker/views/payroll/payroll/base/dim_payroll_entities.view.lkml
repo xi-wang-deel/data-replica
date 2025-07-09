@@ -247,11 +247,17 @@ view: dim_payroll_entities {
 
   dimension: is_multi_approvers_enabled {
     type: yesno
+    group_label: "Flags"
     sql: ${payroll_package_policy_id} is not null;;
     description: "Payroll Package Multi Approvers enabled"
   }
 
-
+  dimension: has_regular_cycle_closed {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_regular_cycle_closed;;
+    description: "YES for entities with at least one REGULAR payroll cycle with CLOSED status"
+  }
 
 
 #}
