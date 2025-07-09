@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: int_unreconciled_transactions_breakdown_snapshot
+    config:
+      group: finance
+    description:  |
+
+      This model creates a snapshot of the breakdwon model that feeds it, so we can monitor how allocations are moved around.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: payment_statement_id
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__invoice_id") }}
+
+      - name: amount_to_be_allocated_usd
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__total_amount_to_be_allocated_usd") }}
+
+      - name: count_not_fully_reconciled_payment_statements
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__count_not_fully_reconciled_payment_statements") }}
+
+      - name: delta
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__delta") }}
+
+      - name: delta_perc_over_total_transactions_amount
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__delta_perc_over_total_transactions_amount") }}
+
+      - name: has_paygroup_tag
+        description: |
+          {{ doc("base_organization__has_paygroup_tag") }}
+
+      - name: n_transactions
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__n_transactions") }}
+
+      - name: not_fully_allocated_amount_to_ps_usd
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__sum_not_fully_allocated_amount_to_ps_usd") }}
+
+      - name: not_fully_allocated_amount_usd
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__sum_not_fully_allocated_amount_usd") }}
+
+      - name: not_fully_allocated_transactions
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__count_not_fully_allocated_transactions") }}
+
+      - name: payment_adjustment_amount_usd
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__sum_payment_adjustment_amount_usd") }}
+
+      - name: payment_amount_due_usd
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__sum_payment_amount_due_usd") }}
+
+      - name: sum_amount_allocated_to_balance_usd
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__sum_amount_allocated_to_balance_usd") }}
+
+      - name: sum_amount_allocated_to_ps_usd
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__sum_amount_allocated_to_ps_usd") }}
+
+      - name: sum_amount_refunded_usd
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__sum_amount_refunded_usd") }}
+
+      - name: sum_transactions_amount_usd
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__sum_transactions_amount_usd") }}
+
+      - name: sum_unallocated_amount_usd
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__sum_unallocated_amount_usd") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}

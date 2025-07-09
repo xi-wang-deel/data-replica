@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: int_client_payment_statements_breakdown
+    config:
+      group: finance
+    description:  |
+
+      This model creates a breakdown of amounts of the client payment statements data.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: has_paygroup_tag
+        description: |
+          {{ doc("base_organization__has_paygroup_tag") }}
+
+      - name: payment_statement_id
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statements__payment_statement_id") }}
+
+      - name: payment_transactions_agg
+        description: |
+          {{ doc("int_client_payment_statements_breakdown__payment_transactions_agg") }}
+
+      - name: is_ps_not_fully_reconciled
+        description: |
+          {{ doc("int_client_payment_statements_breakdown__is_ps_not_fully_reconciled") }}
+
+      - name: unallocated_amount_usd
+        description: |
+          {{ doc("int_client_payment_statements_breakdown__unallocated_amount_usd") }}
+
+      - name: payment_adjustment_amount_usd
+        description: |
+          {{ doc("int_client_payment_statements_breakdown__payment_adjustment_amount_usd") }}
+
+      - name: payment_amount_due_usd
+        description: |
+          {{ doc("int_client_payment_statements_breakdown__payment_amount_due_usd") }}
+
+      - name: payment_amount_usd
+        description: |
+          {{ doc("int_client_payment_statements_breakdown__payment_amount_usd") }}

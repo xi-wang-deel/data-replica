@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: int_payment_transactions_breakdown
+    config:
+      group: finance
+    description:  |
+
+      Table description
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: payment_transaction_id
+        description: |
+          {{ doc("stg_deel_payments__transaction__payment_transaction_id") }}
+
+      - name: amount_allocated_to_balance_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__amount_allocated_to_balance_usd") }}
+
+      - name: amount_allocated_to_ps_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__amount_allocated_to_ps_usd") }}
+
+      - name: amount_refunded_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__amount_refunded_usd") }}
+
+      - name: amount_to_be_allocated_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__amount_to_be_allocated_usd") }}
+
+      - name: delta
+        description: |
+          {{ doc("int_payment_transactions_breakdown__delta") }}
+
+      - name: has_paygroup_tag
+        description: |
+          {{ doc("base_organization__has_paygroup_tag") }}
+
+      - name: invoices_in_payment_transaction
+        description: |
+          {{ doc("int_payment_transactions_breakdown__invoices_in_payment_transaction") }}
+
+      - name: is_not_fully_allocated
+        description: |
+          {{ doc("int_payment_transactions_breakdown__is_not_fully_allocated") }}
+
+      - name: not_fully_allocated_amount_to_ps_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__not_fully_allocated_amount_to_ps_usd") }}
+
+      - name: not_fully_allocated_amount_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__not_fully_allocated_amount_usd") }}
+
+      - name: transactions_amount_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__transactions_amount_usd") }}
