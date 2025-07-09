@@ -65,6 +65,14 @@ models:
         description: |
           {{ doc("jira_deel_project_category__name") }}
 
+      - name: creator_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: creator_email
+        description: |
+          {{ doc("jira_deel_user__email") }}
+
       - name: assignee_name
         description: |
           {{ doc("jira_deel_user__username") }}

@@ -125,6 +125,9 @@ final as (
         issue_type.issue_type,
         replace(split(issue_type.issue_type, ' - ')[0]::text, ' ', '_') as custom_issue_type,
         request_type.name as form_name,
+        issues.creator as creator_id,
+        creator.user_name as creator_name,
+        creator.email as creator_email,
         issues.assignee as assignee_id,
         assignee.user_name as assignee_name,
         assignee.email as assignee_email,
@@ -156,6 +159,8 @@ final as (
             on status.status_category_id = status_category.id
         left join issue_type as issue_type
             on issues.issue_type = issue_type.id
+        left join jira_user as creator
+            on issues.creator = creator.id
         left join jira_user as assignee
             on issues.assignee = assignee.id
         left join jira_user as lead

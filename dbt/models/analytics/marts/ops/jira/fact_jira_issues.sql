@@ -216,6 +216,8 @@ final as (
         issues.project_key,
         issues.project_name,
         issues.project_category,
+        issues.creator_name,
+        issues.creator_email,
         issues.assignee_name,
         issues.assignee_email,
         issues.reporter_name,
