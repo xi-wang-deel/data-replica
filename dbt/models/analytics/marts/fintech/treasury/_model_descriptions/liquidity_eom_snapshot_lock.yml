@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: liquidity_eom_snapshot_lock
+    config:
+      group: finance
+    description: |
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_treasury__liquidity_eom_snapshot_lock__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: month
+        description: |
+          {{ doc("deel_treasury__liquidity_eom_snapshot_lock__month") }}
+        data_tests:
+          - unique
+
+      - name: snapshot_lock_date
+        description: |
+          {{ doc("deel_treasury__liquidity_eom_snapshot_lock__snapshot_lock_date") }}
+        data_tests:
+          - not_null
+
+      - name: saved_at
+        description: |
+          {{ doc("deel_treasury__liquidity_eom_snapshot_lock__saved_at") }}

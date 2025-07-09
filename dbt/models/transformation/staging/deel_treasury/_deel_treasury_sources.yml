@@ -56,3 +56,4 @@ sources:
     database: raw
     tables:
       - name: liquidity_manual_adjustments
+      - name: liquidity_eom_snapshot_lock
