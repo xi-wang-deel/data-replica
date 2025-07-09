@@ -1847,6 +1847,30 @@ dimension_group: sla_starting_timer{
     description: "Account Owner Direct Manager Name defined in the Deel platform"
   }
 
+  dimension: l3_assignee_department {
+    label: "L3 Assignee Department"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.l3_assignee_department ;;
+    description: "L3 Asignee Department defined in the Deel platform"
+  }
+
+  dimension: L3_assignee_direct_manager_email {
+    label: "L3 Assignee Direct Manager Email"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.l3_assignee_direct_manager_email ;;
+    description: "Direct Manager email defined in the Deel platform"
+  }
+
+  dimension: L3_assignee_direct_manager_name {
+    label: "L3 Assignee Direct Manager Name"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.l3_assignee_direct_manager_name ;;
+    description: "Direct Manager Name defined in the Deel platform"
+  }
+
 ######################
 #---   SLAs       --#
 ######################
