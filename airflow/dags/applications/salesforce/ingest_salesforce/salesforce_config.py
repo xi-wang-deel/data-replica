@@ -200,6 +200,19 @@ MODELS_CONFIG = {
             "department_enriched": "Department_Data_Vendor__c",
         },
     },
+    "opportunity": {
+        "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_opportunity",
+        "pk": "ID",
+        "schedule_interval": "0 */2 * * *",
+        "salesforce_object": "Opportunity",
+        "ingestion_type": "upsert",
+        "skip_old_failed": True,
+        "column_mappings": {
+            "opportunity_id": "ID",
+            "qualifying_source_category_gtm": "Qualifying_Source_Category_GTM__c",
+            "horseman_gtm": "Horseman_GTM__c"
+        },
+    },
     "contact_admin": {
         "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_contact_admin",
         "pk": "ID",
