@@ -450,6 +450,12 @@ explore: salesforce_prospects {
     sql_on: ${salesforce_prospects.utm_source} = ${tmp_marketing_campaigns.utm_source}
           and ${salesforce_prospects.utm_campaign} = ${tmp_marketing_campaigns.campaign_join_key};;
   }
+
+  join: dim_account_user_enriched {
+    relationship: one_to_one
+    sql_on: coalesce(${salesforce_prospects.lead_id},${salesforce_prospects.contact_id}) = coalesce(${dim_account_user_enriched.lead_id},${dim_account_user_enriched.contact_id})
+          and ${salesforce_prospects.account_id} = ${dim_account_user_enriched.account_id};;
+  }
 }
 
 explore: salesforce_opportunity_line_items {

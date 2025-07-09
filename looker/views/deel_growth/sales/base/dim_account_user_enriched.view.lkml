@@ -110,4 +110,11 @@ view: dim_account_user_enriched {
 
   }
 
+  dimension: phone_number_enriched {
+    type: string
+    sql: coalesce(${TABLE}.direct_phone_number_enriched, ${TABLE}.mobile_phone_number_enriched) ;;
+    description: "Phone number of the Prospect"
+
+  }
+
 }
