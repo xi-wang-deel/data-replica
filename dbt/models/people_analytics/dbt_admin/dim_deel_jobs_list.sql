@@ -18,10 +18,7 @@ with final as (
         job_family_group,
         job_family,
         job_title
-
-    from {{ source('google_sheets', 'deel_jobs_list') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'deel_jobs_list') }}
 )
 
-select 
-   
-* from final
+select * from final
