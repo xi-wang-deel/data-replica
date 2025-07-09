@@ -1,0 +1,145 @@
+version: 2
+
+models:
+  - name: dim_usp_addresses
+    config:
+      group: payroll
+    description:  |
+
+      Table with all addresses for USP contracts
+
+    columns:
+      - name: employment_id
+        description: |
+          {{ doc("dim_usp_addresses__employment_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("dim_usp_addresses__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("dim_usp_addresses__contract_oid") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("dim_usp_addresses__employee_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("dim_usp_addresses__payroll_legal_entity_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("dim_usp_addresses__payroll_settings_id") }}
+
+      - name: contract_city
+        description: |
+          {{ doc("dim_usp_addresses__contract_city") }}
+
+      - name: contract_country
+        description: |
+          {{ doc("dim_usp_addresses__contract_country") }}
+
+      - name: contract_state
+        description: |
+          {{ doc("dim_usp_addresses__contract_state") }}
+
+      - name: contract_street
+        description: |
+          {{ doc("dim_usp_addresses__contract_street") }}
+
+      - name: contract_zip
+        description: |
+          {{ doc("dim_usp_addresses__contract_zip") }}
+
+      - name: full_contract_address
+        description: |
+          {{ doc("dim_usp_addresses__full_contract_address") }}
+
+      - name: full_home_address
+        description: |
+          {{ doc("dim_usp_addresses__full_home_address") }}
+
+      - name: full_work_address
+        description: |
+          {{ doc("dim_usp_addresses__full_work_address") }}
+
+      - name: full_work_location_physical_address
+        description: |
+          {{ doc("dim_usp_addresses__full_work_location_physical_address") }}
+
+      - name: home_city
+        description: |
+          {{ doc("dim_usp_addresses__home_city") }}
+
+      - name: home_country
+        description: |
+          {{ doc("dim_usp_addresses__home_country") }}
+
+      - name: home_state
+        description: |
+          {{ doc("dim_usp_addresses__home_state") }}
+
+      - name: home_street
+        description: |
+          {{ doc("dim_usp_addresses__home_street") }}
+
+      - name: home_zip
+        description: |
+          {{ doc("dim_usp_addresses__home_zip") }}
+
+      - name: is_wfh
+        description: |
+          {{ doc("dim_usp_addresses__is_wfh") }}
+
+      - name: local_jurisdiction
+        description: |
+          {{ doc("dim_usp_addresses__local_jurisdiction") }}
+
+      - name: state_jurisdiction
+        description: |
+          {{ doc("dim_usp_addresses__state_jurisdiction") }}
+
+      - name: work_city
+        description: |
+          {{ doc("dim_usp_addresses__work_city") }}
+
+      - name: work_country
+        description: |
+          {{ doc("dim_usp_addresses__work_country") }}
+
+      - name: work_location_physical_city
+        description: |
+          {{ doc("dim_usp_addresses__work_location_physical_city") }}
+
+      - name: work_location_physical_country
+        description: |
+          {{ doc("dim_usp_addresses__work_location_physical_country") }}
+
+      - name: work_location_physical_state
+        description: |
+          {{ doc("dim_usp_addresses__work_location_physical_state") }}
+
+      - name: work_location_physical_street
+        description: |
+          {{ doc("dim_usp_addresses__work_location_physical_street") }}
+
+      - name: work_location_physical_zip
+        description: |
+          {{ doc("dim_usp_addresses__work_location_physical_zip") }}
+
+      - name: work_state
+        description: |
+          {{ doc("dim_usp_addresses__work_state") }}
+
+      - name: work_street
+        description: |
+          {{ doc("dim_usp_addresses__work_street") }}
+
+      - name: work_zip
+        description: |
+          {{ doc("dim_usp_addresses__work_zip") }}

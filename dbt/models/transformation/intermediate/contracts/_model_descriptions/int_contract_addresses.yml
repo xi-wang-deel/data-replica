@@ -2,8 +2,44 @@ version: 2
 
 models:
   - name: int_contract_addresses
+    config:
+      group: contracts
+    description:  |
+
+      Table with contract address fields
+
     columns:
       - name: contract_address_id
+        description: |
+          {{ doc("int_contract_addresses__contract_address_id") }}
         data_tests:
-          - unique
           - not_null
+          - unique
+
+      - name: address_id
+        description: |
+          {{ doc("int_contract_addresses__address_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_contract_addresses__contract_id") }}
+
+      - name: city
+        description: |
+          {{ doc("int_contract_addresses__city") }}
+
+      - name: country
+        description: |
+          {{ doc("int_contract_addresses__country") }}
+
+      - name: state
+        description: |
+          {{ doc("int_contract_addresses__state") }}
+
+      - name: street
+        description: |
+          {{ doc("int_contract_addresses__street") }}
+
+      - name: zip
+        description: |
+          {{ doc("int_contract_addresses__zip") }}

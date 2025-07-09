@@ -1,0 +1,45 @@
+-- stg_deel_legal_entity__employee_addresses.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_legal_entity',
+    unique_key = 'employee_address_id',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as employee_address_id,
+        legal_entity_id::string as legal_entity_id,
+        employment_id,
+        work_location_id::string as work_location_id,
+        home_address_id::string as home_address_id,
+        work_address_id::string as work_address_id,
+        organization_id::string as organization_id,
+
+        -- Strings
+        public_id::string as public_id,
+
+        -- Numerics
+
+        -- Booleans
+        pending as is_pending,
+
+        -- Dates
+        start_date::date as start_date,
+        end_date::date as end_date,
+
+        -- Timestamps
+        updated_at,
+        created_at
+
+    from {{ source('deel_legal_entity', 'employee_addresses') }}
+    where
+        _fivetran_deleted = false
+)
+
+select *
+from final

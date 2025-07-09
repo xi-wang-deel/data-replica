@@ -22,6 +22,7 @@ address as (
     select
 
         address_id,
+        country,
         street,
         city,
         state,
@@ -37,6 +38,7 @@ final as (
         cm.contract_address_id,
         cm.address_id,
         cm.contract_id,
+        a.country,
         a.street,
         a.city,
         a.state,

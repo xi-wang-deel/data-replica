@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_deel_legal_entity__employee_addresses
+    config:
+      group: payroll
+    description:  |
+
+      EmployeeAddresses stores for a particular employment a combination of work location and home address. 
+      It can be pending while related employeeAddressSubjectedTaxes have not been created. 
+      It can be inactive if it has a end_date.
+
+    columns:
+      - name: employee_address_id
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__employee_address_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: employment_id
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__employment_id") }}
+
+      - name: home_address_id
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__home_address_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__public_id") }}
+
+      - name: work_address_id
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__work_address_id") }}
+
+      - name: work_location_id
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__work_location_id") }}
+
+      - name: is_pending
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__is_pending") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__created_at") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__end_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__start_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__updated_at") }}

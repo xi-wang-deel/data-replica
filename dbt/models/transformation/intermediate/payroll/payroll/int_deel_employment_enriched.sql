@@ -37,7 +37,8 @@ active_employment_payroll_setting as (
     select
         eps.employment_id,
         eps.payroll_settings_id,
-        eps.effective_date as employment_payroll_settings_effective_date
+        eps.effective_date as employment_payroll_settings_effective_date,
+        ps.has_embedded_payroll_enabled
     from {{ ref('stg_deel_employment__employment_payroll_settings') }} as eps
         inner join {{ ref('stg_deel_employment__payroll_settings') }} as ps
             on eps.payroll_settings_id = ps.payroll_settings_id
@@ -79,6 +80,7 @@ final as (
         -- Booleans
         e.is_migrated_from_previous_payroll_provider,
         e.is_registered_by_icp,
+        aps.has_embedded_payroll_enabled,
 
         -- Dates
         e.deel_payroll_start_date,

@@ -7,3 +7,4 @@ sources:
       - name: entity_registrations
       - name: entity_registration_details
       - name: entity_management_product_activations
+      - name: employee_addresses
