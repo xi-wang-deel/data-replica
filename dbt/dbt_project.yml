@@ -45,10 +45,181 @@ models:
         support_ticket_alerting:
           +schema: alerting_system
           +enabled: false # This flag will disable all models in models/analytics/support_ticket_alerting/
+        machine_learning:
+          +meta:
+            owner: data_science
+        marts:
+          business_control:
+            +meta:
+              owner: fintech_analytics
+          connectivity:
+            +meta:
+              owner: connectivity_analytics
+          contracts:
+            +meta:
+              owner: contracts_analytics
+          core:
+            +meta:
+              owner: data_platform
+          data:
+            +meta:
+              owner: data_platform
+          data_science:
+            +meta:
+              owner: data_science
+          deel_engage:
+            +meta:
+              owner: hr_onb_mob_analytics
+          deel_growth:
+            marketing:
+              +meta:
+                owner: marketing_analytics
+            revops:
+              +meta:
+                owner: ops_analytics
+            sales:
+              +meta:
+                owner: sales_analytics
+            salesforce:
+              +meta:
+                owner: sales_analytics
+          deel_hr:
+            +meta:
+              owner: hr_onb_mob_analytics
+          deel_it:
+            +meta:
+              owner: deel_it_analytics
+          fintech:
+            +meta:
+              owner: fintech_analytics
+          mobile_app:
+            +meta:
+              owner: hr_onb_mob_analytics
+          mobility:
+            +meta:
+              owner: payroll_analytics
+          onboarding:
+            +meta:
+              owner: hr_onb_mob_analytics
+          ops:
+            +meta:
+              owner: ops_analytics
+          payroll:
+            +meta:
+              owner: payroll_analytics
+          platform:
+            +meta:
+              owner: ops_analytics
+          revenue:
+            +meta:
+              owner: revenue_analytics
+          success:
+            +meta:
+              owner: customer_success_analytics
 
       customer_analytics:
         secure_views:
           +secure: true
+        +meta:
+          owner: data_platform
+
+      data_science:
+        +meta:
+          owner: data_science
+
+      outbound_integrations:
+        +meta:
+          owner: data_platform
+
+      people_analytics:
+        +meta:
+          owner: people_analytics
+
+      reporting:
+        +meta:
+          owner: data_platform
+
+      transformation:
+        api:
+          +meta:
+            owner: data_platform
+        intermediate:
+          business_control:
+            +meta:
+              owner: fintech_analytics
+          connectivity:
+            +meta:
+              owner: connectivity_analytics
+          contracts:
+            +meta:
+              owner: contracts_analytics
+          core:
+            +meta:
+              owner: data_platform
+          customer_success:
+            +meta:
+              owner: customer_success_analytics
+          data_internal:
+            +meta:
+              owner: data_platform
+          data_science:
+            +meta:
+              owner: data_science
+          deel_hr:
+            +meta:
+              owner: hr_onb_mob_analytics
+          deel_it:
+            +meta:
+              owner: deel_it_analytics
+          engage:
+            +meta:
+              owner: hr_onb_mob_analytics
+          fintech:
+            +meta:
+              owner: fintech_analytics
+          marketing:
+            +meta:
+              owner: marketing_analytics
+          mobile_app:
+            +meta:
+              owner: hr_onb_mob_analytics
+          mobility:
+            +meta:
+              owner: payroll_analytics
+          onboarding:
+            +meta:
+              owner: hr_onb_mob_analytics
+          ops:
+            +meta:
+              owner: ops_analytics
+          payroll:
+            +meta:
+              owner: payroll_analytics
+          platform:
+            +meta:
+              owner: ops_analytics
+          revenue:
+            +meta:
+              owner: revenue_analytics
+          sales:
+            +meta:
+              owner: sales_analytics
+          salesforce:
+            +meta:
+              owner: marketing_analytics
+
+        machine_learning:
+          +meta:
+            owner: data_science
+
+        monitoring:
+          sales:
+            +meta:
+              owner: sales_analytics
+
+        staging:
+          +meta:
+            owner: data_platform
 
   dbt_snowflake_monitoring:
     +schema: snowflake_monitoring # the dbt default macro adds the dbt_ prefix to the schema of all models in the models folder
