@@ -19,6 +19,17 @@ with spine as (
     {% endif %} --noqa
 ),
 
+orgs_with_active_direct_employee_contracts as (
+    select
+        organization_id,
+        date
+    from {{ ref('int_contract_activity_daily') }}
+    where
+        is_active_on_date = true
+        and contract_type_group in ('hris', 'gp')
+    group by organization_id, date
+),
+
 logins as (
     select
         events.created_at::date as created_at,
@@ -41,6 +52,10 @@ joined as (
         spine.organization_id,
         sum(logins.count_direct_employee_logins) as count_direct_employee_logins_30d
     from spine
+        inner join orgs_with_active_direct_employee_contracts as orgs
+            on
+                spine.organization_id = orgs.organization_id
+                and spine.reporting_date = orgs.date
         left join logins
             on
                 spine.organization_id = logins.organization_id
