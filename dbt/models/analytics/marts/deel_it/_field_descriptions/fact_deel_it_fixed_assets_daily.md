@@ -1,3 +1,5 @@
+# fact_deel_it_fixed_assets_daily
+
 {% docs fact_deel_it_fixed_assets_daily__fixed_asset_id %}
 Accountancy ID for the fixed asset associated with the item
 {% enddocs %}

@@ -1,3 +1,5 @@
+# stg_hofy_s3__fixed_assets_daily
+
 {% docs stg_hofy_s3__fixed_assets_daily__fixed_asset_id %}
 Accountancy ID for the fixed asset associated with the item
 {% enddocs %}
