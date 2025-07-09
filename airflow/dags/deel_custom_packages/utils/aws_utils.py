@@ -50,15 +50,14 @@ class Secrets:
     """
     Operations on AWS secrets
     """
-
-    secret_name = "data/prod/doppler"
+    original_secret_name = "data/prod/doppler"
 
     @classmethod
-    def _get_secret_name(cls) -> str:
+    def _get_old_secret_name(cls) -> str:
         """
         get the secrets name
         """
-        return cls.secret_name
+        return cls.original_secret_name
 
     @classmethod
     def set_secret_name(cls, secret_name: str):
@@ -84,31 +83,44 @@ class Secrets:
         return client
 
     @staticmethod
-    def __get_all_secrets() -> dict:
+    def __get_all_secrets(secret_name: str = None) -> dict:
         """
-        Gets all secrets stored in our AWS secret manager
+        Gets all secrets stored in AWS Secrets Manager.
+        It checks for the prefixes SF_, SFTP_, API_ to dermine the secret name to fetch from.
+        If it does not find the prefix, it uses the default secret name
         """
         client = Secrets._create_client()
-        secret_response = client.get_secret_value(SecretId=Secrets._get_secret_name())
+        secret_name = secret_name or Secrets._get_old_secret_name()
+        secret_response = client.get_secret_value(SecretId=secret_name)
 
         if "SecretString" not in secret_response:
             raise Exception(
                 f"Oops.. SecretString not found!\nResponse: {secret_response}"
             )
 
-        secrets = json.loads(secret_response["SecretString"])
-        return secrets
+        return json.loads(secret_response["SecretString"])
 
     @staticmethod
     def get_secret(secret_id: str) -> str:
         """
             Gets the secret value using the secret ID/key
         """
-
         if Variable.get("airflow_env", "local") == "local":
             return os.getenv(secret_id)
 
-        secrets = Secrets.__get_all_secrets()
+        secret_id = secret_id.upper()
+        if secret_id.startswith("API_"):
+            secret_name = "deel-data-platform-api"
+        elif secret_id.startswith("SF_"):
+            secret_name = "deel-data-platform-snowflake"
+        elif secret_id.startswith("SFTP_"):
+            secret_name = "deel-data-platform-sftp"
+        else:
+            secret_name = Secrets._get_old_secret_name()
+
+        log.info(f"Getting secret {secret_id} from {secret_name}")
+
+        secrets = Secrets.__get_all_secrets(secret_name=secret_name)
         secret = secrets[secret_id]
 
         return secret
@@ -123,7 +135,7 @@ class Secrets:
         secrets = Secrets.__get_all_secrets()
         secrets[secret_id] = json.dumps(new_value)
         client.update_secret(
-            SecretId=Secrets._get_secret_name(), SecretString=json.dumps(secrets)
+            SecretId=Secrets._get_old_secret_name(), SecretString=json.dumps(secrets)
         )
         return Secrets.get_secret(secret_id=secret_id)
 

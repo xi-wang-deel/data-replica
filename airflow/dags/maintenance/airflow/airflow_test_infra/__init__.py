@@ -176,17 +176,20 @@ def main():
     @task_group
     def test_secrets():
         @task
-        def get_secrets():
-            return Secrets.get_secret("TEST_INFRA")
-
-        @task
-        def test_secrets_results(**context):
-            ti = context["ti"]
-            secret = ti.xcom_pull(task_ids="test_secrets.get_secrets")
-            if secret != "ALL_IS_WELL":
+        def get_secrets(secret_id):
+            retrieved_secret_value = Secrets.get_secret(secret_id=secret_id)
+            if retrieved_secret_value == "ALL_IS_WELL":
+                log.info("The secret is available and matches the expected value")
+            else:
                 raise AirflowException("The secret is unavailable or does not match the expected value")
 
-        get_secrets() >> test_secrets_results()
+        secret_ids = [
+            "API_TEST_INFRA",
+            "SF_TEST_INFRA",
+            "SFTP_TEST_INFRA",
+            "TEST_INFRA",
+        ]
+        get_secrets.expand(secret_id=secret_ids)
 
     @task
     def end_task():
