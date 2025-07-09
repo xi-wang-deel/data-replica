@@ -348,6 +348,11 @@ irom_enriched as (
         gd.is_golden_organization,
         gd.total_golden_points,
         gd.golden_threshold,
+        ieom.total_escalations,
+        ieom.open_escalations,
+        ieom.closed_escalations,
+        ieom.total_days_to_close,
+        ieom.avg_days_to_close,
         ct.avg_csat_score
 
     from
@@ -381,6 +386,11 @@ irom_enriched as (
             on
                 irom.organization_id = gd.organization_id
                 and irom.reporting_month = gd.reporting_month
+        -- we might still want to join this on looker in order to have drill-downs
+        left join int_escalations_organization_monthly as ieom
+            on
+                irom.organization_id = ieom.organization_id
+                and irom.reporting_month = ieom.issue_creation_month
         left join cs_csat as ct
             on
                 irom.organization_id = ct.organization_id
@@ -391,6 +401,8 @@ irom_enriched as (
 irome_lagged as (
     select
         *,
+        lag(is_active_start_of_month, 1, 0) over (partition by organization_id order by reporting_month asc) as is_active_start_of_last_month,
+        lag(is_churning_end_of_month, 1, 0) over (partition by organization_id order by reporting_month asc) as is_churning_end_of_last_month,
         lag(revenue_usd, 1, 0) over (partition by organization_id order by reporting_month asc) as revenue_usd_1m,
         lag(saas_revenue_usd, 1, 0) over (partition by organization_id order by reporting_month asc) as saas_revenue_usd_1m,
         lag(client_engagement_status, 2, null) over (partition by organization_id order by reporting_month asc) as client_engagement_status_2m,
@@ -409,6 +421,8 @@ irome_lagged as (
         lag(tech_stack_score, 2, null) over (partition by organization_id order by reporting_month asc) as tech_stack_score_2m,
         lag(csm_client_segment, 12, null) over (partition by organization_id order by reporting_month asc) as csm_client_segment_12m,
         lag(is_golden_organization, 12, null) over (partition by organization_id order by reporting_month asc) as is_golden_organization_12m,
+        lag(total_escalations, 1, null) over (partition by organization_id order by reporting_month asc) as total_escalations_1m,
+        lag(total_escalations, 2, null) over (partition by organization_id order by reporting_month asc) as total_escalations_2m,
         lag(avg_csat_score, 2, null) over (partition by organization_id order by reporting_month asc) as avg_csat_score_2m
 
     from
@@ -433,8 +447,10 @@ final as (
         -- Booleans --
         iromel.is_under_500_usd,
         iromel.is_active_start_of_month,
+        iromel.is_active_start_of_last_month,
         iromel.is_active_end_of_month,
         iromel.is_churning_end_of_month,
+        iromel.is_churning_end_of_last_month,
         iromel.is_churned_end_of_month,
         iromel.is_at_risk,
         iromel.is_churn,
@@ -451,9 +467,23 @@ final as (
         iromel.is_protected_client_2m,
         iromel.is_missing_churn_main_reason,
         iromel.is_missing_churn_sub_reason,
-        ofs.has_order_form,
         iromel.is_golden_organization,
         iromel.is_golden_organization_12m,
+        ifnull(iromel.total_escalations_1m, 0) > 0 as is_surprise_churn_baseline,
+        (
+            ifnull(iromel.total_escalations_1m, 0) > 0
+            and (
+                (
+                    iromel.is_active_start_of_last_month
+                    and iromel.is_churning_end_of_last_month
+                )
+                or (
+                    iromel.is_active_start_of_month
+                    and iromel.is_churning_end_of_month
+                )
+            )
+        ) as is_surprise_churn,
+        ofs.has_order_form,
         ihgma.is_high_growth_client_3m_based_on_initial_segment,
         ihgma.is_high_growth_client_3m_based_on_final_segment,
         ihgma.is_high_growth_client_6m_based_on_initial_segment,
@@ -522,16 +552,18 @@ final as (
         iromel.tech_stack_score_2m,
         iromel.total_golden_points,
         iromel.golden_threshold,
+        iromel.total_escalations,
+        iromel.total_escalations_1m,
+        iromel.total_escalations_2m,
+        iromel.open_escalations,
+        iromel.closed_escalations,
+        iromel.total_days_to_close,
+        iromel.avg_days_to_close,
         iromel.avg_csat_score,
         iromel.avg_csat_score_2m,
         mp.num_saas_generating_primary_products,
         icoi.overdue_invoices_count,
         icoi.overdue_invoices_amount,
-        ieom.total_escalations,
-        ieom.open_escalations,
-        ieom.closed_escalations,
-        ieom.total_days_to_close,
-        ieom.avg_days_to_close,
         irwm.workers_active_start_of_month,
         irwm.workers_at_risk_mom,
         irwm.workers_churn_mom,
@@ -563,11 +595,6 @@ final as (
             on
                 iromel.organization_id = icoi.organization_id
                 and iromel.reporting_month = icoi.reporting_month
-        -- we might still want to join this on looker in order to have drill-downs
-        left join int_escalations_organization_monthly as ieom
-            on
-                iromel.organization_id = ieom.organization_id
-                and iromel.reporting_month = ieom.issue_creation_month
         left join int_high_growth_monthly_activity as ihgma
             on
                 iromel.organization_id = ihgma.organization_id
@@ -580,5 +607,4 @@ final as (
 
 select *
 
-from
-    final
+from final

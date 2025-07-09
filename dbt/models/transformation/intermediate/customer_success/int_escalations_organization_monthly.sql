@@ -25,7 +25,8 @@ with monthly_escalations as (
 
     where
         1 = 1
-        and lower(ijdi.issue_type) in ('client escalation', 'global client escalations')
+        and lower(ijdi.project_key) = 'post'
+        and lower(ijdi.form_name) in ('client escalations', 'global client escalations', 'scale client escalations')
 
     group by all
 ),

@@ -50,6 +50,10 @@ models:
         description: |
           {{ doc("int_retention_organization_monthly__is_active_start_of_month") }}
 
+      - name: is_active_start_of_last_month
+        description: |
+          {{ doc("fact_success_organization_monthly__is_active_start_of_last_month") }}
+
       - name: is_active_end_of_month
         description: |
           {{ doc("int_retention_organization_monthly__is_active_end_of_month") }}
@@ -57,6 +61,10 @@ models:
       - name: is_churning_end_of_month
         description: |
           {{ doc("int_retention_organization_monthly__is_churning_end_of_month") }}
+
+      - name: is_churning_end_of_last_month
+        description: |
+          {{ doc("fact_success_organization_monthly__is_churning_end_of_last_month") }}
 
       - name: is_churned_end_of_month
         description: |
@@ -122,10 +130,6 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__is_missing_churn_sub_reason") }}
 
-      - name: has_order_form
-        description: |
-          {{ doc("fact_success_organization_monthly__has_order_form") }}
-
       - name: is_golden_organization
         description: |
           {{ doc("int_organization_golden_deel_monthly__is_organization_golden") }}
@@ -133,6 +137,18 @@ models:
       - name: is_golden_organization_12m
         description: |
           {{ doc("fact_success_organization_monthly__is_golden_organization_12m") }}
+
+      - name: is_surprise_churn_baseline
+        description: |
+          {{ doc("fact_success_organization_monthly__is_surprise_churn_baseline") }}
+
+      - name: is_surprise_churn
+        description: |
+          {{ doc("fact_success_organization_monthly__is_surprise_churn") }}
+
+      - name: has_order_form
+        description: |
+          {{ doc("fact_success_organization_monthly__has_order_form") }}
 
       - name: is_high_growth_client_3m_based_on_initial_segment
         description: |
@@ -414,6 +430,14 @@ models:
       - name: total_escalations
         description: |
           {{ doc("int_escalations_organization_monthly__total_escalations") }}
+
+      - name: total_escalations_1m
+        description: |
+          {{ doc("fact_success_organization_monthly__total_escalations_1m") }}
+
+      - name: total_escalations_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__total_escalations_2m") }}
 
       - name: open_escalations
         description: |

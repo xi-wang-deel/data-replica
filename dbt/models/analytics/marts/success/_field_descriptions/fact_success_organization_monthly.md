@@ -20,6 +20,14 @@ Salesforce user ID of the Account Onwer assigned to the organization on the curr
 Month to which the data pertains (taken on the last available day).
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__is_active_start_of_last_month %}
+A flag that determines whether or not the organization was active at the beginning of the previous reporting month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_churning_end_of_last_month %}
+A flag for organizations which are churning in the previous reporting month (completed their second month without SaaS revenue).
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__is_at_risk %}
 Flag that indicates whether or not the organization is considered 'at risk' (1 month without SaaS revenue).
 {% enddocs %}
@@ -68,12 +76,20 @@ Flag that indicates whether or not the organization is missing the CSM's churn m
 Flag that indicates whether or not the organization is missing the CSM's churn sub-reason. Only returns TRUE if the organization Is Churned End of Month and Churn Sub Reason is null.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__has_order_form %}
-Defines if organization had an active Order Form in admin in the reporting month.
-{% enddocs %}
-
 {% docs fact_success_organization_monthly__is_golden_organization_12m %}
 Defines if organization had Golden status, 12 months prior to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_surprise_churn_baseline %}
+Defines if the organization should be taken into account when calculating % Surprise Churn (organization had at least 1 escalation created in the previous Reporting Month).
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_surprise_churn %}
+Defines if the organization has a surprise churn (organization had at least 1 escalation created in the previous Reporting Month and churned in the previous or current Reporting Month).
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__has_order_form %}
+Defines if organization had an active Order Form in admin in the reporting month.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__client_engagement_status_2m %}
@@ -198,4 +214,12 @@ Count of overdue invoices (due date in the reporting month).
 
 {% docs fact_success_organization_monthly__overdue_invoices_amount %}
 Amount in USD of overdue invoices (due date in the reporting month).
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__total_escalations_1m %}
+Total count of escalations created in the previous Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__total_escalations_2m %}
+Total count of escalations created 2 months prior to the Reporting Month.
 {% enddocs %}

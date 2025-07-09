@@ -9,7 +9,7 @@ Unique organization identifier (internal).
 {% enddocs %}
 
 {% docs int_escalations_organization_monthly__total_escalations %}
-Total count of escalations.
+Total count of escalations created.
 {% enddocs %}
 
 {% docs int_escalations_organization_monthly__open_escalations %}
