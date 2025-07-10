@@ -1963,6 +1963,13 @@ for the last three months from the last paid invoice. The field is pulled from i
       description: "Flag indicating if the contract has had a termination initiated"
     }
 
+    dimension: is_terminated_via_ui_worker_termination_flow {
+      group_label: "Terminations"
+      type: yesno
+      sql: ${TABLE}.is_terminated_via_ui_worker_termination_flow ;;
+      description: "Flag indicating if the contract termination was initiated via the Worker Termination UI Flow"
+    }
+
     dimension: is_termination_addressable {
       group_label: "Terminations"
       type: yesno
