@@ -424,3 +424,11 @@ True if the client has opted out of testimonials
 {% docs stg_salesforce_deel_accounts__expected_csm_client_segment %}
 Field set from Salesforce, values are the following: SMB L1, MM L3, SMB L2, MM L1, SMB - Pooled Scale, SMB L3, MM L2 or ENT L3.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__active_reference_date %}
+Date when the account became part of the deel advocate program
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__inactive_reference_date %}
+Date when the account is not anymore part of the deel advocate program
+{% enddocs %}

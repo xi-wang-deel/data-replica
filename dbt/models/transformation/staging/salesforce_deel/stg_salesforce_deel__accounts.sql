@@ -120,6 +120,9 @@ with final as (
         crunchbase_latest_round_date_c as crunchbase_latest_round_date,
         overdue_eor_invoice_expected_payment_c as overdue_eor_invoice_expected_payment_date,
         last_saa_s_revenue_date_c as last_saas_revenue_date,
+        active_reference_date_c as active_reference_date,
+        inactive_reference_date_c as inactive_reference_date,
+
 
         -- Timestamps
         created_date as account_created_at,

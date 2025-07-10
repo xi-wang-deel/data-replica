@@ -19,14 +19,25 @@ with spine as (
     {% endif %} --noqa
 ),
 
+feature_specific_logic_cte as (
+    select
+        min(iff(has_active_reference and active_reference_date::date is null, '2025-04-24', active_reference_date::date)) as start_date,
+        max(coalesce(inactive_reference_date::date, current_date)) as end_date,
+        organization_id
+    from {{ ref('stg_salesforce_deel__accounts') }}
+    group by all
+),
+
 joined as (
     select
         spine.reporting_date,
         spine.organization_id,
-        iff(p.has_active_reference, 1, 0) as is_org_deel_advocate
+        iff(feature_specific_logic_cte.organization_id is not null, 1, 0) as is_org_deel_advocate
     from spine
-        left join {{ ref('stg_salesforce_deel__accounts') }} as p
-            on spine.organization_id = p.organization_id
+        left join feature_specific_logic_cte
+            on
+                spine.organization_id = feature_specific_logic_cte.organization_id
+                and spine.reporting_date between feature_specific_logic_cte.start_date and feature_specific_logic_cte.end_date
     group by all
 ),
 

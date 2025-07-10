@@ -417,3 +417,11 @@ models:
       - name: expected_csm_client_segment
         description: |
           {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}
+
+      - name: active_reference_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__active_reference_date") }}
+      
+      - name: inactive_reference_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__inactive_reference_date") }}
