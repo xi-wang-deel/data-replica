@@ -163,6 +163,10 @@ Boolean to check if the payment currency (platform) corresponds to the currency 
 Boolean to check if abs(payment_amount_usd + settlement_amount_usd - total_fees_usd) < 1
 {% enddocs %}
 
+{% docs int_fintech_refund_payin__is_credit_note_amount_lc_consistent %}
+Boolean to check if abs(pcredit_note_amount_diff_lc) < 1
+{% enddocs %}
+
 {% docs int_fintech_refund_payin__has_incoming_transaction %}
 Checks if refund invoice has a incoming financial transaction
 {% enddocs %}

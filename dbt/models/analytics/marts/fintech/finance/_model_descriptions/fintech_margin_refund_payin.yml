@@ -272,6 +272,10 @@ models:
         description: |
           {{ doc("int_fintech_refund_payin__is_amount_consistent") }}
 
+      - name: is_credit_note_amount_lc_consistent
+        description: |
+          {{ doc("int_fintech_refund_payin__is_credit_note_amount_lc_consistent") }}
+
       - name: has_incoming_transaction
         description: |
           {{ doc("int_fintech_refund_payin__has_incoming_transaction") }}

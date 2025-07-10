@@ -78,6 +78,7 @@ select
     is_paired,
     is_currency_consistent,
     is_amount_consistent,
+    is_credit_note_amount_lc_consistent,
     has_incoming_transaction,
     is_possible_double_refund,
     unique_invoice_filter,

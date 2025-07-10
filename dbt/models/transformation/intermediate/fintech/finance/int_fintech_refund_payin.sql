@@ -56,8 +56,12 @@ base_refund as (
 ),
 
 credit_notes as (
-    select *
+    select
+        parent_invoice_id,
+        sum(amount) as amount,
+        sum(amount_usd) as amount_usd
     from {{ ref('int_fintech_credit_notes') }}
+    group by all
 ),
 
 tms_base as (
@@ -226,13 +230,11 @@ base_invoices_refunds_joined as (
         round(
             i.payment_amount
             - coalesce(cn.amount, 0)
-            - coalesce(r.fintech_revenue, 0)
             - coalesce(i.fee, 0), 2
         ) as credit_note_amount_diff_lc,
         round(
             i.payment_amount_usd
             - coalesce(cn.amount_usd, 0)
-            - coalesce(r.fintech_revenue_usd, 0)
             - coalesce(i.fee_usd, 0), 2
         ) as credit_note_amount_diff_usd,
 
@@ -268,7 +270,7 @@ base_invoices_refunds_joined as (
         left join payin_revenues as r
             on i.invoice_id = r.parent_invoice_id
         left join credit_notes as cn
-            on i.invoice_id = cn.invoice_id
+            on i.invoice_id = cn.parent_invoice_id
 ),
 
 final as (
@@ -350,6 +352,7 @@ final as (
         is_paired,
         is_currency_consistent,
         abs(fintech_cost_reconciliation_usd) < 1 as is_amount_consistent,
+        abs(credit_note_amount_diff_lc) < 1 as is_credit_note_amount_lc_consistent,
         has_incoming_transaction,
         is_possible_double_refund,
         row_number() over (partition by invoice_id order by paid_at desc) = 1 as unique_invoice_filter, /* filter unique invoice_ids. Duplications may happen due process issues (less than 1% of invoices) */
