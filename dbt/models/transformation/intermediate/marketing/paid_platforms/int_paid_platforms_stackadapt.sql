@@ -6,34 +6,67 @@
     tags = ['bi_daily']
   ) }}
 
+
+with campaigns as (
+    select * from {{ ref('stg_paid_platforms__stackadapt_campaign') }}
+),
+
+ads as (
+    select * from {{ ref('stg_paid_platforms__stackadapt_ad') }}
+),
+
+campaign_types as (
+    select distinct
+        campaign_id,
+        campaign_type
+    from {{ ref('stg_paid_platforms__stackadapt_stats_delivery_campaign') }}
+    where traffic_date >= '2025-01-01'
+),
+
 -- Pre-2025
-with stats_delivery as (
+stats_delivery_campaigns_legacy as (
     select * from {{ ref('stg_paid_platforms__stackadapt_stats_delivery') }}
     where traffic_date < '2025-01-01'
 ),
 
 -- Post-2025
-stats_delivery_campaign as (
-    select * from {{ ref('stg_paid_platforms__stackadapt_stats_delivery_campaign') }}
+stats_delivery_ads as (
+    select * from {{ ref('stg_paid_platforms__stackadapt_stats_delivery_ad') }}
     where traffic_date >= '2025-01-01'
 ),
 
-campaign as (
-    select * from {{ ref('stg_paid_platforms__stackadapt_campaign') }}
+stats_delivery_ads_enriched as (
+    select
+        sda.traffic_date,
+        sda.ad_id,
+        sda.ad_name,
+        sda.num_clicks,
+        sda.num_impressions,
+        sda.cost,
+        a.campaign_id,
+        ct.campaign_type
+    from stats_delivery_ads as sda
+        left join ads as a
+            on sda.ad_id = a.ad_id
+        left join campaign_types as ct
+            on a.campaign_id = ct.campaign_id
 ),
 
+
 stats_base as (
-    select * from stats_delivery
+    select * from stats_delivery_campaigns_legacy
 
-    union all
+    union all by name
 
-    select * from stats_delivery_campaign
+    select * from stats_delivery_ads_enriched
 ),
 
 aggregated as (
     select
         traffic_date,
         campaign_id,
+        ad_id,
+        ad_name,
         case
             when campaign_type = 'DisplayCampaign' then 'display'
             when campaign_type = 'NativeCampaign' then 'native-ads'
@@ -43,15 +76,15 @@ aggregated as (
         sum(num_impressions) as num_impressions,
         sum(cost) as cost
     from stats_base
-    group by 1, 2, 3
+    group by all
 ),
 
 final as (
     select
         a.traffic_date,
         null as iso_country_code_2,
-        null as ad_id,
-        null as ad_name,
+        a.ad_id,
+        a.ad_name,
         a.campaign_id,
         c.campaign_name as campaign_name,
         c.campaign_name as campaign_join_key,
@@ -71,11 +104,11 @@ final as (
         null as num_events,
         null as num_downloads,
         {{ dbt_utils.generate_surrogate_key(
-            ['a.traffic_date', 'platform_source', 'a.platform_medium', 'campaign_join_key', 'a.campaign_id']
+            ['a.traffic_date', 'platform_source', 'a.platform_medium', 'campaign_join_key', 'a.campaign_id', 'a.ad_id']
         ) }} as date_campaign_country_id
     from
         aggregated as a
-        left join campaign as c
+        left join campaigns as c
             on a.campaign_id = c.campaign_id
 )
 

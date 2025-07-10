@@ -1,3 +1,5 @@
+# int_paid_platforms
+
 {% docs deel_marketing_int_paid_platforms__campaign_id %}
 Identifier for an ad campaign where the concept exists, null otherwise. For Facebook Adset is used
 {% enddocs %}
@@ -18,4 +20,16 @@ int_paid_platforms table
 
 {% docs int_paid_platforms__budget_team %}
 Which marketing subteam owns the budget of channel or campaign. Values: paid, event, international, lifecycle
+{% enddocs %}
+
+{% docs int_paid_platforms__platform_medium %}
+The UTM medium of the paid platform, e.g. paid search, social, etc.
+{% enddocs %}
+
+{% docs int_paid_platforms__platform_source %}
+The UTM source of the paid platform, e.g. google, facebook, etc.
+{% enddocs %}
+
+{% docs int_paid_platforms__is_free_spend %}
+Flag indicating whether the spend is free due to a partnership or gift from platform.
 {% enddocs %}

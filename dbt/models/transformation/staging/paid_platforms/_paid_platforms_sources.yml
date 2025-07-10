@@ -115,6 +115,8 @@ sources:
       - name: stats_delivery_campaign
       - name: stats_delivery
       - name: campaign
+      - name: stats_delivery_native_ad
+      - name: campaign_creative
 
     freshness:
       warn_after: { count: 24, period: hour }

@@ -6,7 +6,7 @@ models:
       group: marketing
     description: |
 
-      This holds platform data from stackadapt on a granularity of date, source, medium, campaign join key (name or ID) and country.
+      This holds platform data from stackadapt on a granularity of date, source, medium, campaign join key (name or ID) country and ad, when available.
 
     columns:
       - name: date_campaign_country_id
@@ -15,3 +15,47 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: traffic_date
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery_ad__traffic_date") }}
+      
+      - name: ad_id
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_ad__ad_id") }}
+
+      - name: ad_name
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery_ad__ad_name") }}
+      
+      - name: num_clicks
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery_ad__num_clicks") }}
+      
+      - name: num_impressions
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery_ad__num_impressions") }}
+      
+      - name: cost
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery_ad__cost") }}
+
+      - name: campaign_id
+        description: |
+          {{ doc("stg_paid_platforms_stackadapt_stats_delivery__campaign_id") }}
+
+      - name: campaign_name
+        description: |
+          {{ doc("stg_paid_platforms_stackadapt_campaign__campaign_name") }}
+
+      - name: budget_team
+        description: |
+          {{ doc("int_paid_platforms__budget_team") }}
+
+      - name: platform_medium
+        description: |
+          {{ doc("int_paid_platforms__platform_medium") }}
+
+      - name: platform_source
+        description: |
+          {{ doc("int_paid_platforms__platform_source") }}
