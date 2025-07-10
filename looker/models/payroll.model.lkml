@@ -2988,4 +2988,18 @@ explore: dim_usp_addresses {
   label: "Dim USP Addresses"
   view_label: "» Dim USP Addresses"
 
+  join: dim_legal_entity {
+    view_label: "Dim Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_usp_addresses.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Dim Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
 }

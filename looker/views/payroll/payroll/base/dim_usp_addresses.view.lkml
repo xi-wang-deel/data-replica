@@ -11,8 +11,8 @@ view: dim_usp_addresses {
 #{
 
 ## Owner:Joao Ducatti ;;
-## Created date: 07/08/25;;
-## Updated date: 07/08/25;;
+## Created date: 07/09/25;;
+## Updated date: 07/09/25;;
 ## Description: 'Table with all addresses for USP contracts';;
 
 #}
@@ -23,10 +23,18 @@ view: dim_usp_addresses {
 
 #{
 
-  dimension: employment_id {
-    primary_key: yes
-    group_label: "IDs"
+  dimension: unique_key {
     type: string
+    group_label: "IDs"
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}.unique_key ;;
+    description: "Table PK"
+  }
+
+  dimension: employment_id {
+    type: string
+    group_label: "IDs"
     sql: ${TABLE}.employment_id ;;
     description: "Reference to employment.employments table"
   }
@@ -35,14 +43,14 @@ view: dim_usp_addresses {
     type: string
     group_label: "IDs"
     sql: ${TABLE}.employee_id ;;
-    description: "Reference to employee model"
+    description: "FK for employee models"
   }
 
   dimension: contract_id {
     type: string
     group_label: "IDs"
     sql: ${TABLE}.contract_id ;;
-    description: "Numerical contract ID from Deel platform. Unique identifier of the contract and FK to other tables."
+    description: "FK for contract models"
   }
 
   dimension: contract_oid {
@@ -59,200 +67,300 @@ view: dim_usp_addresses {
     description: "Unique ID of the legal entity handling the payroll for this contract"
   }
 
-  dimension: payroll_settings_id {
+  dimension: employee_address_id {
     type: string
     group_label: "IDs"
-    sql: ${TABLE}.payroll_settings_id ;;
-    description: "The ACTIVE payroll settings for which the employment is tied to"
+    sql: ${TABLE}.employee_address_id ;;
+    description: "FK for legal_entity.employee_addresses"
+  }
+
+  dimension: contract_address_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.contract_address_id ;;
+    description: "FK to int_contract_addresses"
   }
 
   dimension: contract_country {
     type: string
-    group_label: "Contract Address"
+    group_label: "Contract Address Fields"
     sql: ${TABLE}.contract_country ;;
     description: "The country of the contract address"
   }
 
-  dimension: home_country {
+  dimension: employee_home_country {
     type: string
-    group_label: "Home Address"
-    sql: ${TABLE}.home_country ;;
-    description: "The home country of the contract"
+    group_label: "Employee Home Address Fields"
+    sql: ${TABLE}.employee_home_country ;;
+    description: "The country of the employee home address"
   }
 
-  dimension: work_location_physical_country {
+  dimension: employee_work_location_physical_country {
     type: string
-    group_label: "Work Location Physical Address"
-    sql: ${TABLE}.work_location_physical_country ;;
-    description: "The work location country of the contract"
+    group_label: "Employee Work Physical Address Fields"
+    sql: ${TABLE}.employee_work_location_physical_country ;;
+    description: "The country of the employee work physical location address"
   }
 
-  dimension: work_country {
+  dimension: employee_work_country {
     type: string
-    group_label: "Work Address"
-    sql: ${TABLE}.work_country ;;
-    description: "The work country of the contract"
+    group_label: "Employee Work Address Fields"
+    sql: ${TABLE}.employee_work_country ;;
+    description: "The country of the employee work address"
   }
 
   dimension: contract_state {
     type: string
-    group_label: "Contract Address"
+    group_label: "Contract Address Fields"
     sql: ${TABLE}.contract_state ;;
     description: "The state of the contract address"
   }
 
-  dimension: home_state {
+  dimension: employee_home_state {
     type: string
-    group_label: "Home Address"
-    sql: ${TABLE}.home_state ;;
-    description: "The home state of the contract"
+    group_label: "Employee Home Address Fields"
+    sql: ${TABLE}.employee_home_state ;;
+    description: "The state of the employee home address"
   }
 
-  dimension: work_location_physical_state {
+  dimension: employee_work_location_physical_state {
     type: string
-    group_label: "Work Location Physical Address"
-    sql: ${TABLE}.work_location_physical_state ;;
-    description: "The work location state of the contract"
+    group_label: "Employee Work Physical Address Fields"
+    sql: ${TABLE}.employee_work_location_physical_state ;;
+    description: "The state of the employee work physical location address"
   }
 
-  dimension: work_state {
+  dimension: employee_work_state {
     type: string
-    group_label: "Work Address"
-    sql: ${TABLE}.work_state ;;
-    description: "The work state of the contract"
+    group_label: "Employee Work Address Fields"
+    sql: ${TABLE}.employee_work_state ;;
+    description: "The state of the employee work address"
   }
 
   dimension: contract_city {
     type: string
-    group_label: "Contract Address"
+    group_label: "Contract Address Fields"
     sql: ${TABLE}.contract_city ;;
     description: "The city of the contract address"
   }
 
-  dimension: home_city {
+  dimension: employee_home_city {
     type: string
-    group_label: "Home Address"
-    sql: ${TABLE}.home_city ;;
-    description: "The home city of the contract"
+    group_label: "Employee Home Address Fields"
+    sql: ${TABLE}.employee_home_city ;;
+    description: "The city of the employee home address"
   }
 
-  dimension: work_location_physical_city {
+  dimension: employee_work_location_physical_city {
     type: string
-    group_label: "Work Location Physical Address"
-    sql: ${TABLE}.work_location_physical_city ;;
-    description: "The work location city of the contract"
+    group_label: "Employee Work Physical Address Fields"
+    sql: ${TABLE}.employee_work_location_physical_city ;;
+    description: "The city of the employee work physical location address"
   }
 
-  dimension: work_city {
+  dimension: employee_work_city {
     type: string
-    group_label: "Work Address"
-    sql: ${TABLE}.work_city ;;
-    description: "The work city of the contract"
+    group_label: "Employee Work Address Fields"
+    sql: ${TABLE}.employee_work_city ;;
+    description: "The city of the employee work address"
   }
 
   dimension: contract_street {
     type: string
-    group_label: "Contract Address"
+    group_label: "Contract Address Fields"
     sql: ${TABLE}.contract_street ;;
     description: "The street of the contract address"
   }
 
-  dimension: home_street {
+  dimension: employee_home_street {
     type: string
-    group_label: "Home Address"
-    sql: ${TABLE}.home_street ;;
-    description: "The home street of the contract"
+    group_label: "Employee Home Address Fields"
+    sql: ${TABLE}.employee_home_street ;;
+    description: "The street of the employee home address"
   }
 
-  dimension: work_location_physical_street {
+  dimension: employee_work_location_physical_street {
     type: string
-    group_label: "Work Location Physical Address"
-    sql: ${TABLE}.work_location_physical_street ;;
-    description: "The work location street of the contract"
+    group_label: "Employee Work Physical Address Fields"
+    sql: ${TABLE}.employee_work_location_physical_street ;;
+    description: "The street of the employee work physical location address"
   }
 
-  dimension: work_street {
+  dimension: employee_work_street {
     type: string
-    group_label: "Work Address"
-    sql: ${TABLE}.work_street ;;
-    description: "The work street of the contract"
+    group_label: "Employee Work Address Fields"
+    sql: ${TABLE}.employee_work_street ;;
+    description: "The street of the employee work address"
   }
 
   dimension: contract_zip {
     type: string
-    group_label: "Contract Address"
+    group_label: "Contract Address Fields"
     sql: ${TABLE}.contract_zip ;;
-    description: "The postal code/zip of the contract address"
+    description: "The postal code of the contract address"
   }
 
-  dimension: home_zip {
+  dimension: employee_home_zip {
     type: string
-    group_label: "Home Address"
-    sql: ${TABLE}.home_zip ;;
-    description: "The home postal code/zip of the contract"
+    group_label: "Employee Home Address Fields"
+    sql: ${TABLE}.employee_home_zip ;;
+    description: "The postal code of the employee home address"
   }
 
-  dimension: work_location_physical_zip {
+  dimension: employee_work_location_physical_zip {
     type: string
-    group_label: "Work Location Physical Address"
-    sql: ${TABLE}.work_location_physical_zip ;;
-    description: "The work location postal code/zip of the contract"
+    group_label: "Employee Work Physical Address Fields"
+    sql: ${TABLE}.employee_work_location_physical_zip ;;
+    description: "The postal code of the employee work physical location address"
   }
 
-  dimension: work_zip {
+  dimension: employee_work_zip {
     type: string
-    group_label: "Work Address"
-    sql: ${TABLE}.work_zip ;;
-    description: "The work postal code/zip of the contract"
+    group_label: "Employee Work Address Fields"
+    sql: ${TABLE}.employee_work_zip ;;
+    description: "The postal code of the employee work address"
   }
 
   dimension: full_contract_address {
     type: string
-    group_label: "Contract Address"
+    group_label: "Contract Address Fields"
     sql: ${TABLE}.full_contract_address ;;
-    description: "Full contract address of the contract"
+    description: "Full contract address"
   }
 
-  dimension: full_home_address {
+  dimension: full_employee_home_address {
     type: string
-    group_label: "Home Address"
-    sql: ${TABLE}.full_home_address ;;
-    description: "Full home address of the contract"
+    group_label: "Employee Home Address Fields"
+    sql: ${TABLE}.full_employee_home_address ;;
+    description: "Full employee home address"
   }
 
-  dimension: full_work_location_physical_address {
+  dimension: full_employee_work_location_physical_address {
     type: string
-    group_label: "Work Location Physical Address"
-    sql: ${TABLE}.full_work_location_physical_address ;;
-    description: "Full work location address of the contract"
+    group_label: "Employee Work Physical Address Fields"
+    sql: ${TABLE}.full_employee_work_location_physical_address ;;
+    description: "Full employee work physical location address"
   }
 
-  dimension: full_work_address {
+  dimension: full_employee_work_address {
     type: string
-    group_label: "Work Address"
-    sql: ${TABLE}.full_work_address ;;
-    description: "Full work address of the contract"
+    group_label: "Employee Work Address Fields"
+    sql: ${TABLE}.full_employee_work_address ;;
+    description: "Full employee work address"
   }
 
-  dimension: state_jurisdiction {
+  dimension: employee_state_jurisdiction {
     type: string
-    group_label: "Jurisdiction Tax Fields"
-    sql: ${TABLE}.state_jurisdiction ;;
-    description: "the state/province level tax jurisdiction of the location"
+    group_label: "Employee Jurisdictions"
+    sql: ${TABLE}.employee_state_jurisdiction ;;
+    description: "the state/province level tax jurisdiction of the location of the employee"
   }
 
-  dimension: local_jurisdiction {
+  dimension: employee_local_jurisdiction {
     type: string
-    group_label: "Jurisdiction Tax Fields"
-    sql: ${TABLE}.local_jurisdiction ;;
-    description: "the city/district level tax jurisdiction"
+    group_label: "Employee Jurisdictions"
+    sql: ${TABLE}.employee_local_jurisdiction ;;
+    description: "the city/district level tax jurisdiction of the employee"
   }
 
   dimension: is_wfh {
     type: yesno
-    group_label: "Boolean Flags"
+    group_label: "Flags Fields"
     sql: ${TABLE}.is_wfh ;;
     description: "Boolean indicating Work-from-home location"
+  }
+
+  dimension: is_employee_address_pending {
+    type: yesno
+    group_label: "Flags Fields"
+    sql: ${TABLE}.is_employee_address_pending ;;
+    description: "EmployeeAddress is pending while we are confirming the associated taxes with this combination of work location and home address.
+    So only non pending EmployeeAddresses have EmployeeAddressSubjectedTaxes."
+  }
+
+  dimension: is_employee_address_active {
+    type: yesno
+    group_label: "Flags Fields"
+    sql: ${TABLE}.is_employee_address_active ;;
+    description: "TRUE for active employee address"
+  }
+
+  dimension: employee_address_start_date {
+    type: date
+    group_label: "Employee Address Time Fields"
+    sql: ${TABLE}.employee_address_start_date ;;
+    description: "Date when work location or home address changed, or employee is hired"
+  }
+
+  dimension: employee_address_end_date {
+    type: date
+    group_label: "Employee Address Time Fields"
+    sql: ${TABLE}.employee_address_end_date ;;
+    description: "Date when work location or home address changed, or employee is terminated. If null, then employeeAddress is active."
+  }
+
+  dimension_group: employee_address_created {
+    type: time
+    group_label: "Employee Address Time Fields"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.employee_address_created_at ;;
+    description: "Timestamp of when the employee address record was created"
+  }
+
+  dimension_group: employee_address_updated {
+    type: time
+    group_label: "Employee Address Time Fields"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.employee_address_updated_at ;;
+    description: "Last update time of the employee address record"
+  }
+
+  dimension_group: contract_address_created {
+    type: time
+    group_label: "Contract Address Time Fields"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.contract_address_created_at ;;
+    description: "Timestamp of when the contract address record was created"
+  }
+
+  dimension_group: contract_address_updated {
+    type: time
+    group_label: "Contract Address Time Fields"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.contract_address_updated_at ;;
+    description: "Last update time of the contract address record"
   }
 
 #}
