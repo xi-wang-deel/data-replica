@@ -28,22 +28,25 @@
 
 with int_workbench_tasks as (
     select
-        *,
-        (assignee_id is not null) as has_assignee_id,
-        iff(team_name = 'PaymentOps', 'Payment Operations', trim(team_name)) as team_name_cleaned,
-        lower(replace(task_type_name, ' ', '_')) as task_type_name_cleaned,
-        iff(is_task_completed, coalesce(sla_paused_at, completed_at), null) as resolution_time_end_at,
-        coalesce(sla_started_at, least(moved_to_do_at, moved_in_progress_at), created_at) as resolution_time_start_at,
-        datediff(second, created_at, resolution_time_end_at) as time_to_complete_calendar_seconds,
+        tasks.*,
+        processes.process_template_name,
+        (tasks.assignee_id is not null) as has_assignee_id,
+        iff(tasks.team_name = 'PaymentOps', 'Payment Operations', trim(tasks.team_name)) as team_name_cleaned,
+        lower(replace(tasks.task_type_name, ' ', '_')) as task_type_name_cleaned,
+        iff(tasks.is_task_completed, coalesce(tasks.sla_paused_at, tasks.completed_at), null) as resolution_time_end_at,
+        coalesce(tasks.sla_started_at, least(tasks.moved_to_do_at, tasks.moved_in_progress_at), tasks.created_at) as resolution_time_start_at,
+        datediff(second, tasks.created_at, resolution_time_end_at) as time_to_complete_calendar_seconds,
         datediff(second, resolution_time_start_at, resolution_time_end_at) as resolution_time_calendar_seconds,
-        resolution_time_calendar_seconds - coalesce(time_paused_seconds, 0) as processing_time_calendar_seconds,
+        resolution_time_calendar_seconds - coalesce(tasks.time_paused_seconds, 0) as processing_time_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('resolution_time_start_at', 'resolution_time_end_at') }} as resolution_time_business_seconds,
         resolution_time_business_seconds - coalesce(time_paused_business_seconds, 0) as processing_time_business_seconds,
         null as resolution_time_sla_target_seconds, -- request to have TPT as the default SLA for all tasks
         sla_time_seconds_historic as processing_time_sla_target_seconds,
         iff(resolution_time_sla_target_seconds is not null, is_sla_in_business_hours, null) as is_resolution_time_sla_target_in_business_hours,
         iff(processing_time_sla_target_seconds is not null, is_sla_in_business_hours, null) as is_processing_time_sla_target_in_business_hours
-    from {{ ref('int_ops_workbench_tasks') }}
+    from {{ ref('int_ops_workbench_tasks') }} as tasks
+    left join {{ ref('int_ops_workbench_process_steps') }} as processes
+        on tasks.task_id = processes.task_id
 ),
 
 tasks_from_google_sheet as (
@@ -206,6 +209,64 @@ fintech_operations as (
         and task_type_name not ilike 'do not use%'
 ),
 
+hrx_tasks as (
+    select
+        task_id::string as task_id,
+        'workbench_task_id' as task_id_type,
+        'HR Experience' as team,
+        team as operational_unit,
+        coalesce(process_template_name, 'wb_task_without_process') as task_type,
+        lower(source_type) as task_subtype,
+        status,
+        created_at as started_at,
+        resolution_time_end_at as completed_at,
+        assignee_id,
+        assignee_user_id,
+        assignee_email,
+        time_to_complete_calendar_seconds,
+        resolution_time_calendar_seconds,
+        processing_time_calendar_seconds,
+        resolution_time_business_seconds,
+        processing_time_business_seconds,
+        resolution_time_sla_target_seconds,
+        processing_time_sla_target_seconds,
+        is_resolution_time_sla_target_in_business_hours,
+        is_processing_time_sla_target_in_business_hours,
+        is_breached_sla
+    from int_workbench_tasks
+    where
+        team_name in ('HRX')
+),
+
+credit_control_tasks as (
+    select
+        task_id::string as task_id,
+        'workbench_task_id' as task_id_type,
+        team_name_cleaned as team,
+        team as operational_unit,
+        task_type_name_cleaned as task_type,
+        null as task_subtype,
+        status,
+        created_at as started_at,
+        resolution_time_end_at as completed_at,
+        assignee_id,
+        assignee_user_id,
+        assignee_email,
+        time_to_complete_calendar_seconds,
+        resolution_time_calendar_seconds,
+        processing_time_calendar_seconds,
+        resolution_time_business_seconds,
+        processing_time_business_seconds,
+        resolution_time_sla_target_seconds,
+        processing_time_sla_target_seconds,
+        is_resolution_time_sla_target_in_business_hours,
+        is_processing_time_sla_target_in_business_hours,
+        is_breached_sla
+    from int_workbench_tasks
+    where
+        team_name in ('Credit Control')
+),
+
 unioned_tasks as (
     select *
     from fincrime_tasks
@@ -224,6 +285,16 @@ unioned_tasks as (
 
     select *
     from tasks_from_google_sheet
+
+    union all
+
+    select *
+    from hrx_tasks
+
+    union all
+
+    select *
+    from credit_control_tasks
 ),
 
 final as (
@@ -241,7 +312,7 @@ final as (
         task_type,
         task_subtype,
         null as resolution_time_sla_name,
-        'Workbench Task Configuration SLA' as processing_time_sla_name,
+        iff(processing_time_sla_target_seconds is not null, 'Workbench Task Configuration SLA', null) as processing_time_sla_name,
         assignee_email,
         status as tool_status,
 

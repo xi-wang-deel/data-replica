@@ -156,6 +156,7 @@ joined as (
         coalesce(tasks.zendesk_tasks, 0) as zendesk_tasks,
         coalesce(tasks.jira_tasks, 0) as jira_tasks,
         coalesce(tasks.workbench_tasks, 0) as workbench_tasks,
+        coalesce(tasks.slack_tasks, 0) as slack_tasks,
 
         -- Dates
         hc.base_month as month,
@@ -205,6 +206,7 @@ joined as (
         0 as zendesk_tasks,
         0 as jira_tasks,
         0 as workbench_tasks,
+        0 as slack_tasks,
 
         -- Dates
         ai.closed_month as month,
@@ -244,6 +246,7 @@ final as (
         round(div0(zendesk_tasks, monthly_active_roles_per_department), 2) as zendesk_tasks,
         round(div0(jira_tasks, monthly_active_roles_per_department), 2) as jira_tasks,
         round(div0(workbench_tasks, monthly_active_roles_per_department), 2) as workbench_tasks,
+        round(div0(slack_tasks, monthly_active_roles_per_department), 2) as slack_tasks,
 
         -- Booleans
         (role_type = 'AI Chat') as is_ai_role,

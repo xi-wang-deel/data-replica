@@ -121,19 +121,12 @@ ticket_metrics as (
         ticket_id,
 
         -- metric timers
-        -- for metrics where there is only one instance per ticket, get the business and calendar minutes for each metric
-        {% for metric in single_instance_ticket_metrics %}
-            max(case when metric = '{{ metric }}' then business_minutes_used_to_fulfill_sla end) as {{ metric }}_business_minutes,
-            max(case when metric = '{{ metric }}' then calendar_minutes_used_to_fulfill_sla end) as {{ metric }}_calendar_minutes,
-            max(case when metric = '{{ metric }}' then business_seconds_used_to_fulfill_sla end) as {{ metric }}_business_seconds,
-            max(case when metric = '{{ metric }}' then calendar_seconds_used_to_fulfill_sla end) as {{ metric }}_calendar_seconds,
-        {% endfor %}
-        -- for metrics where there are mulitple instances per ticket, get the AVERAGE across the ticket business and calendar minutes
-        {% for metric in multiple_instance_ticket_metrics %}
-            avg(case when metric = '{{ metric }}' then business_minutes_used_to_fulfill_sla end)::numeric as avg_{{ metric }}_business_minutes,
-            avg(case when metric = '{{ metric }}' then calendar_minutes_used_to_fulfill_sla end)::numeric as avg_{{ metric }}_calendar_minutes,
-            avg(case when metric = '{{ metric }}' then business_seconds_used_to_fulfill_sla end)::numeric as avg_{{ metric }}_business_seconds,
-            avg(case when metric = '{{ metric }}' then calendar_seconds_used_to_fulfill_sla end)::numeric as avg_{{ metric }}_calendar_seconds,
+
+        {% for metric in relevant_ticket_metrics %}
+            sum(case when metric = '{{ metric }}' then business_minutes_used_to_fulfill_sla end)::numeric as total_{{ metric }}_business_minutes,
+            sum(case when metric = '{{ metric }}' then calendar_minutes_used_to_fulfill_sla end)::numeric as total_{{ metric }}_calendar_minutes,
+            sum(case when metric = '{{ metric }}' then business_seconds_used_to_fulfill_sla end)::numeric as total_{{ metric }}_business_seconds,
+            sum(case when metric = '{{ metric }}' then calendar_seconds_used_to_fulfill_sla end)::numeric as total_{{ metric }}_calendar_seconds,
         {% endfor %}
         -- gets the boolean for whether each metric has an SLA on the ticket
         {% for metric in relevant_ticket_metrics %} --noqa
@@ -200,22 +193,22 @@ final as (
         coalesce(sla.current_agent_work_time_sla_breaches, 0) as current_agent_work_time_sla_breaches,
         coalesce(sla.current_periodic_update_time_sla_breaches, 0) as current_periodic_update_time_sla_breaches,
 
-        metric.first_reply_time_business_seconds,
-        metric.first_reply_time_calendar_seconds,
-        metric.avg_next_reply_time_business_seconds,
-        metric.avg_next_reply_time_calendar_seconds,
-        metric.requester_wait_time_business_seconds,
-        metric.requester_wait_time_calendar_seconds,
-        metric.resolution_time_business_seconds,
-        metric.resolution_time_calendar_seconds,
-        metric.agent_work_time_business_seconds,
-        metric.agent_work_time_calendar_seconds,
-        metric.avg_periodic_update_time_business_seconds,
-        metric.avg_periodic_update_time_calendar_seconds,
+        metric.total_first_reply_time_business_seconds as first_reply_time_business_seconds,
+        metric.total_first_reply_time_calendar_seconds as first_reply_time_calendar_seconds,
+        metric.total_next_reply_time_business_seconds,
+        metric.total_next_reply_time_calendar_seconds,
+        metric.total_requester_wait_time_business_seconds as requester_wait_time_business_seconds,
+        metric.total_requester_wait_time_calendar_seconds as requester_wait_time_calendar_seconds,
+        metric.total_resolution_time_business_seconds as resolution_time_business_seconds,
+        metric.total_resolution_time_calendar_seconds as resolution_time_calendar_seconds,
+        metric.total_agent_work_time_business_seconds as agent_work_time_business_seconds,
+        metric.total_agent_work_time_calendar_seconds as agent_work_time_calendar_seconds,
+        metric.total_periodic_update_time_business_seconds,
+        metric.total_periodic_update_time_calendar_seconds,
         metric.total_reply_time_business_seconds,
         metric.total_reply_time_calendar_seconds,
-        metric.speed_of_answer_business_seconds,
-        metric.speed_of_answer_calendar_seconds,
+        metric.total_speed_of_answer_business_seconds as speed_of_answer_business_seconds,
+        metric.total_speed_of_answer_calendar_seconds as speed_of_answer_calendar_seconds,
 
         sla.first_reply_time_sla_target_in_minutes,
         sla.next_reply_time_sla_target_in_minutes,

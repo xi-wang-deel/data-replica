@@ -40,21 +40,21 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_sla_target_in_minutes") }}
 
-      - name: avg_next_reply_time_business_seconds
+      - name: total_next_reply_time_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_business_seconds") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__total_next_reply_time_business_seconds") }}
 
-      - name: avg_next_reply_time_calendar_seconds
+      - name: total_next_reply_time_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_calendar_seconds") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__total_next_reply_time_calendar_seconds") }}
 
-      - name: avg_periodic_update_time_business_seconds
+      - name: total_periodic_update_time_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_business_seconds") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__total_periodic_update_time_business_seconds") }}
 
-      - name: avg_periodic_update_time_calendar_seconds
+      - name: total_periodic_update_time_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_calendar_seconds") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__total_periodic_update_time_calendar_seconds") }}
 
       - name: first_reply_time_business_seconds
         description: |

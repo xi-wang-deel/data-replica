@@ -6,6 +6,39 @@
     tags = ['zendesk_support']
 ) }}
 
+-- https://letsdeel.atlassian.net/servicedesk/customer/portal/1076/CXAA-6110
+-- https://letsdeel.atlassian.net/servicedesk/customer/portal/1076/CXAA-6283
+{% set outbound_subject_list = (
+    '%Deel Withdrawal Issue%',
+    '%Important - Overdue Payment for Deel Advance%',
+    '%Action Required: Deel Outstanding Invoices%',
+    '%Supporting documentation for Payout request%',
+    '%Invoice Follow Ups%',
+    '%Your Proof of Address has been verified!%',
+    '%Proof of Location Verification Needed%',
+    '%Proof of Location Verification Needed (Withdrawal Method)%',
+    '%Action required: Please provide an alternative POA document%',
+    '%Your Deel account has been verified!%',
+    '%Overdue invoices%',
+    '%Further documentation necessary%',
+    '%Deel - Customer Due Diligence%',
+    '%UPS: Wij hebben uw vraag ontvangen!%',
+    '%UPS: We Received Your Inquiry!%',
+    '%On hold dlocal payment%',
+    '%Manual KYC needed%',
+    '%Action required:  Please provide an alternative identification document%',
+    '%Action needed: Please update your identity verification document (selfie)%',
+    '%Action required:  Please provide a Proof of Address document%',
+    '%Action Required: Deel Outstanding Invoices%',
+    '%Additional documentation required for account verification%',
+    '%Additional documentation required for entity verification%',
+    '%Please update your verification documents%',
+    '%RFI for Transaction id%',
+    '%Your Deel account has been verified!%'
+    '%Payment Dispute:%'
+    )
+%}
+
 with zd_tickets_field_history as (-- noqa: PRS
     select *
     from {{ ref('int_zendesk_support_deel__tickets_field_history_rf') }} -- noqa: PRS
@@ -345,17 +378,7 @@ final as (
                 and t.via_channel_raw = 'api'
                 then 'outbound_ticket' -- EOR 2.0 outbound bulk emails
             when
-                t.subject in (
-                    'Deel Withdrawal Issue',
-                    'Important - Overdue Payment for Deel Advance',
-                    'Action Required: Deel Outstanding Invoices',
-                    'Supporting documentation for Payout request',
-                    'Invoice Follow Ups',
-                    'Your Proof of Address has been verified!',
-                    'Proof of Location Verification Needed',
-                    'Proof of Location Verification Needed (Withdrawal Method)',
-                    'Action required: Please provide an alternative POA document'
-                )
+                t.subject ilike any {{ outbound_subject_list }}
                 then 'outbound_ticket' -- incorrectly categorised as raised here https://letsdeel.slack.com/archives/C08E2N8656V/p1747154366205519?thread_ts=1745313987.016739&cid=C08E2N8656V
             when
                 t.all_tags_aggregated ilike any (

@@ -69,6 +69,11 @@ sentry_issues as (
     from {{ ref('stg_sentry__project_issue') }}
 ),
 
+deel_org_chart as (
+    select *
+    from {{ ref('int_deel_hr_deel_org_chart') }}
+),
+
 jira_groups_mapping as (
     select *
     from {{ ref('stg_google_sheets_deel__jira_manual_mappings_groups') }}
@@ -554,6 +559,10 @@ final as ( -- final to combine all CTEs
         datediff('hours', ilspr.created_at, resolved_at_coalesce) as hours_to_resolution,
         datediff('day', ilspr.created_at, resolved_at_coalesce) as days_to_resolution,--to be deleted
 
+        -- assignee data
+        assignee_org.department as assignee_department,
+        assignee_org.manager_deel_work_email as assignee_direct_manager_email,
+        assignee_org.manager_name as assignee_direct_manager_name,
         ---OSHD_subcategory & SOP fields
         aifhf.oshd_level,
         aifhf.oshd_subcategory as oshd_subcategory,
@@ -1372,6 +1381,24 @@ final as ( -- final to combine all CTEs
                 and not array_contains('declined'::variant, ilspr.labels_array)
                 then 'RFP'
         end as custom_gsc_ops_case_category,
+        case
+            when
+                (ilspr.issue_type = 'Legal - EA/Redline' or aifhf.oshd_request_type2 in ('EA Redlines', 'EA Redlines - HRX'))
+                and aifhf.sop_team = 'HR Experience'
+                then 'Redline Request'
+            when coalesce(assignee_org.department, '') != 'COGS - HR Experience'
+                then null
+            when aifhf.oshd_request_type2 in ('Pending Information', 'HRX Expedite') and ilspr.status_name != 'Declined'
+                then 'Internal Requests'
+            when ilspr.project_key = 'COMPSD' and ilspr.status_name != 'Rejected'
+                then 'Compliance'
+            when ilspr.issue_type in ('HRX SWAT') and ilspr.status_name != 'Rejected'
+                then 'SWAT'
+            when ilspr.project_key = 'BEX' and ilspr.status_name != 'Not Applicable'
+                then 'Benefit Launches and Renewals'
+            when ilspr.project_key = 'COHD' and aifhf.oshd_request_type2 = 'Verification Letters'
+                then 'Verification Letters'
+        end as custom_hrx_ops_case_category,
         linked_if.caused_by_issue_financial_implications,
         iff(linked_if.caused_by_issue_ids = [], null, linked_if.caused_by_issue_ids) as caused_by_issue_ids,
         iff(linked_if.caused_by_issue_keys = [], null, linked_if.caused_by_issue_keys) as caused_by_issue_keys,
@@ -1569,6 +1596,8 @@ final as ( -- final to combine all CTEs
             on
                 ilspr.custom_issue_type = jgm3.field_value
                 and jgm3.field_name = 'transformed_issue_type'
+        left join deel_org_chart as assignee_org
+            on ilspr.assignee_email = assignee_org.deel_work_email
 
 
 )

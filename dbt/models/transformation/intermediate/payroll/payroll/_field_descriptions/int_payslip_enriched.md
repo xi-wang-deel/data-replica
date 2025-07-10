@@ -217,3 +217,8 @@ The hours taken to approve manually the payslips following the logic below:
 - EOR and PEO payslips: it is the hours between payslip upload time and manual approval time
 {% enddocs %}
 
+{% docs int_payslip_enriched__manual_approval_sla_start_at %}
+The timestamp when the manual approval for payslips SLA starts. This follows the same logic as the manual_approval_payslip_hours
+- GP payslips: If the time diff between client approval and manual approval is negative, it takes the payslip upload time, otherwise it is is the client approval time.
+{% enddocs %}
+

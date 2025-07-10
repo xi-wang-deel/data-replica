@@ -178,15 +178,16 @@ voters_list_dept as (
 l3_assignee_org as (
     -- user may have multiple accounts on jira
     -- creating this CTE to ensure we don't duplicate the data when joinin with org chart
-    select issues.issue_id,
-            ju.user_name,
-            org.department,
-            org.manager_deel_work_email,
-            org.manager_name
-    from int_jira_issues issues
-    join jira_user as ju
+    select
+        issues.issue_id,
+        ju.user_name,
+        org.department,
+        org.manager_deel_work_email,
+        org.manager_name
+    from int_jira_issues as issues
+        inner join jira_user as ju
             on issues.customfield_15989_l3_assignee = ju.user_name
-    join deel_org_chart as org
+        inner join deel_org_chart as org
             on ju.email = org.deel_work_email
     where not ju.is_user_account_deactivated
     qualify row_number() over (partition by issues.issue_id order by ju.user_name asc) = 1
@@ -723,9 +724,9 @@ final as (
         issues.customfield_18142_other_url,
         issues.customfield_11224_customer_type,
         issues.customfield_11219_mass_comm_reason,
-        assig_org.department as assignee_department,
-        assig_org.manager_deel_work_email as assignee_direct_manager_email,
-        assig_org.manager_name as assignee_direct_manager_name,
+        issues.assignee_department,
+        issues.assignee_direct_manager_email,
+        issues.assignee_direct_manager_name,
         report_org.department as reporter_department,
         report_org.manager_deel_work_email as reporter_direct_manager_email,
         report_org.manager_name as reporter_direct_manager_name,
@@ -1019,8 +1020,6 @@ final as (
     from int_jira_issues as issues
         left join {{ ref('int_jira_deel__oshd_tier_mapping') }} as tier_mapping
             on issues.issue_id = tier_mapping.issue_id
-        left join deel_org_chart as assig_org
-            on issues.assignee_email = assig_org.deel_work_email
         left join deel_org_chart as report_org
             on issues.reporter_email = report_org.deel_work_email
         left join deel_org_chart as account_owner_org

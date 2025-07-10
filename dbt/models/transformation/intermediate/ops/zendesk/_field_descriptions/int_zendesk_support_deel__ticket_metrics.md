@@ -28,20 +28,20 @@ Name of the SLA that is measuring agent_work_time on this ticket.
 Target of the agent_work_time SLA in minutes
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_business_seconds %}
-Average number of business minutes (excludes weekends) used to fulfill next_reply_time across this ticket. This is total minutes divided by the number of instances
+{% docs int_zendesk_support_deel__ticket_metrics__total_next_reply_time_business_seconds %}
+Total number of business minutes (excludes weekends) used to fulfill next_reply_time across this ticket
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_calendar_seconds %}
-Average number of calendar seconds (includes weekends) used to fulfill next_reply_time across this ticket. This is total minutes divided by the number of instances
+{% docs int_zendesk_support_deel__ticket_metrics__total_next_reply_time_calendar_seconds %}
+Total number of calendar seconds (includes weekends) used to fulfill next_reply_time across this ticket.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_business_seconds %}
-Average number of business minutes (excludes weekends) used to fulfill periodic_update_time across this ticket. This is total minutes divided by the number of instances
+{% docs int_zendesk_support_deel__ticket_metrics__total_periodic_update_time_business_seconds %}
+Average number of business minutes (excludes weekends) used to fulfill periodic_update_time across this ticket.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_calendar_seconds %}
-Average number of calendar minutes (includes weekends) used to fulfill periodic_update_time across this ticket. This is total minutes divided by the number of instances
+{% docs int_zendesk_support_deel__ticket_metrics__total_periodic_update_time_calendar_seconds %}
+Average number of calendar minutes (includes weekends) used to fulfill periodic_update_time across this ticket.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__ticket_metrics__first_reply_time_business_seconds %}

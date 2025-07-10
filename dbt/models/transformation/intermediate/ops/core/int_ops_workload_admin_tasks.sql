@@ -189,19 +189,14 @@ gsc_payslips as (
         'Payroll' as operational_unit,
         'payslips' as task_type,
         payslip.contract_type_main as task_subtype,
-        case
-            when payslip.contract_type_main in ('eor', 'peo') then payslip.payslip_created_at
-            when payslip.contract_type_main = 'gp' then calendar.last_payroll_approved_at
-        end as started_at,
+        payslip.manual_approval_sla_start_at as started_at,
         payslip.last_manual_approval_at as completed_at,
-        null as assignee_id,
+        last_approver_user_id as assignee_id,
         datediff(second, started_at, completed_at) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('started_at', 'completed_at') }} as time_to_complete_business_seconds,
         time_to_complete_calendar_seconds as processing_time_calendar_seconds,
         time_to_complete_business_seconds as processing_time_business_seconds
     from {{ ref('int_payslip_enriched') }} as payslip
-        left join {{ ref('int_payroll_calendar_steps_mapped') }} as calendar
-            on payslip.payroll_event_external_id = calendar.payroll_event_id
         inner join {{ ref('stg_deel_public__payslip_approvals') }} as approval
             on
                 payslip.payslip_id = approval.payslip_id
@@ -380,7 +375,7 @@ final as (
         t.task_type,
         t.task_subtype,
         null as resolution_time_sla_name,
-        'Manually Set in Google Sheet' as processing_time_sla_name,
+        iff(sla.sla_target_seconds is not null, 'Manually Set in Google Sheet', null) as processing_time_sla_name,
         null as assignee_email,
         null as tool_status,
 

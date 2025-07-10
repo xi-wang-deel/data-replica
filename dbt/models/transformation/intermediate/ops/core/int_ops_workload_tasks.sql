@@ -26,6 +26,11 @@ int_workbench_tasks as (
     from {{ ref('int_ops_workload_workbench_tasks') }}
 ),
 
+int_slack_tasks as (
+    select *
+    from {{ ref('int_ops_workload_slack_tasks') }}
+),
+
 unioned_tasks as (
     select
         * exclude (tool_assignee_id, deel_user_assignee_id),
@@ -55,6 +60,14 @@ unioned_tasks as (
         tool_assignee_id::string as tool_assignee_id_string,
         deel_user_assignee_id::string as deel_user_assignee_id_string
     from int_workbench_tasks
+
+    union all
+
+    select
+        * exclude (tool_assignee_id, deel_user_assignee_id),
+        tool_assignee_id::string as tool_assignee_id_string,
+        deel_user_assignee_id::string as deel_user_assignee_id_string
+    from int_slack_tasks
 ),
 
 final as (

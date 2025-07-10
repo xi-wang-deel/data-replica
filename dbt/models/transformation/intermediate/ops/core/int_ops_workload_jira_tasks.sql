@@ -10,7 +10,8 @@ with int_jira_issues as (
     select
         *,
         lower(replace(custom_fincrime_ops_case_category, ' ', '_')) as custom_fincrime_ops_case_category_cleaned,
-        lower(replace(custom_gsc_ops_case_category, ' ', '_')) as custom_gsc_ops_case_category_cleaned
+        lower(replace(custom_gsc_ops_case_category, ' ', '_')) as custom_gsc_ops_case_category_cleaned,
+        lower(replace(custom_hrx_ops_case_category, ' ', '_')) as custom_hrx_ops_case_category_cleaned
     from {{ ref('int_jira_deel__issues') }}
 ),
 
@@ -69,12 +70,12 @@ jira_issues_and_slas as (
     group by all
 ),
 
-hrx_redline_requests as (
+hrx_requests as (
     select
         issue_key::string as issue_id,
         'HR Experience' as team,
         team as operational_unit,
-        'redline_request' as task_type,
+        custom_hrx_ops_case_category_cleaned as task_type,
         null as task_subtype,
         status_name,
         created_at as started_at,
@@ -94,8 +95,7 @@ hrx_redline_requests as (
         processing_time_sla_name
     from jira_issues_and_slas
     where
-        (issue_type = 'Legal - EA/Redline' or oshd_request_type2 in ('EA Redlines', 'EA Redlines - HRX'))
-        and sop_team = 'HR Experience'
+        custom_hrx_ops_case_category is not null
 ),
 
 techops_requests as (
@@ -223,33 +223,6 @@ fintech_operations_cases as (
         and issue_type not like 'Credit Control%'
 ),
 
-hrx_verification_letters as (
-    select
-        issue_key::string as issue_id,
-        'HR Experience' as team,
-        team as operational_unit,
-        'verification_letter' as task_type,
-        null as task_subtype,
-        status_name,
-        created_at as started_at,
-        resolved_at as completed_at,
-        assignee_id,
-        assignee_email,
-        seconds_to_resolution as time_to_complete_calendar_seconds,
-        resolution_time_calendar_seconds,
-        processing_time_calendar_seconds,
-        resolution_time_business_seconds,
-        processing_time_business_seconds,
-        resolution_time_sla_target_seconds,
-        processing_time_sla_target_seconds,
-        is_resolution_time_sla_breached,
-        is_processing_time_sla_breached,
-        resolution_time_sla_name,
-        processing_time_sla_name
-    from jira_issues_and_slas
-    where project_key = 'COHD' and oshd_request_type2 = 'Verification Letters'
-),
-
 gsc_cases as (
     select
         issue_key::string as issue_id,
@@ -318,12 +291,7 @@ credit_control_cases as (
 
 unioned_tasks as (
     select *
-    from hrx_redline_requests
-
-    union all
-
-    select *
-    from hrx_verification_letters
+    from hrx_requests
 
     union all
 

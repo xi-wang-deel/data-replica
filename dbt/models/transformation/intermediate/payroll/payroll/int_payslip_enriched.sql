@@ -171,6 +171,8 @@ sla_payslip_manual_approval as (
     select
         p.payslip_id,
         p.payslip_uploaded_at > pev.approved_at as is_payslip_upload_after_client_approval,
+        p.payslip_uploaded_at,
+        pev.approved_at as payroll_event_version_approved_at,
         round(timestampdiff(minute, pev.approved_at, payslip_approval.last_manual_approval_at) / 60, 2) as client_to_manual_approval_hourdiff,
         round(timestampdiff(minute, p.payslip_uploaded_at, payslip_approval.last_manual_approval_at) / 60, 2) as upload_to_manual_approval_hourdiff
     from payslips_source as p
@@ -261,6 +263,22 @@ final as (
         payroll_events.cycle_end_date,
 
         -- Timestamps
+        case
+            when
+                payslips.contract_type_main = 'gp'
+                and sla.client_to_manual_approval_hourdiff >= 0
+                and sla.is_payslip_upload_after_client_approval = false
+                then sla.payroll_event_version_approved_at
+            when
+                payslips.contract_type_main = 'gp'
+                and (
+                    sla.client_to_manual_approval_hourdiff is null
+                    or sla.client_to_manual_approval_hourdiff < 0
+                    or sla.is_payslip_upload_after_client_approval = true
+                )
+                then sla.payslip_uploaded_at
+            else sla.payslip_uploaded_at
+        end as manual_approval_sla_start_at, -- timestamp to indicate the timestamp when the manual approval SLA started, taking bespoke GP logic into account
         payslip_approval.first_bot_approval_at,
         payslip_approval.first_manual_approval_at,
         payslip_approval.last_bot_approval_at,

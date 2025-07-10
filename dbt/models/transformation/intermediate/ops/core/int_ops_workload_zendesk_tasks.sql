@@ -15,7 +15,38 @@ with int_tickets as (
 ),
 
 int_ticket_metrics as (
-    select *
+    select
+        *,
+        -- the fields below are used for cases where agent work time has an SLA but requester wait time does not.
+        -- as both of these are processing time SLAs, we take requester wait time where available, otherwise we take agent work time
+        -- we surface the metric name in SLA name so that its clear which metric is being considered
+        coalesce(requester_wait_time_sla_target_in_minutes, agent_work_time_sla_target_in_minutes) as coalesce_processing_time_sla_target_minutes,
+        coalesce(is_requester_wait_time_sla_target_in_business_hours, is_agent_work_time_sla_target_in_business_hours) as coalesce_processing_time_sla_in_business_hours,
+        case
+            when requester_wait_time_sla_target_in_minutes is not null
+                then 'requester_wait_time'
+            when agent_work_time_sla_target_in_minutes is not null
+                then 'agent_work_time'
+        end as processing_time_sla_applied,
+        coalesce(requester_wait_time_sla_name, agent_work_time_sla_name) || ' (' || processing_time_sla_applied || ')' as coalesce_processing_time_sla_name,
+        case
+            when processing_time_sla_applied = 'requester_wait_time'
+                then requester_wait_time_calendar_seconds
+            when processing_time_sla_applied = 'agent_work_time'
+                then agent_work_time_calendar_seconds
+        end as coalesce_processing_time_calendar_seconds,
+        case
+            when processing_time_sla_applied = 'requester_wait_time'
+                then requester_wait_time_business_seconds
+            when processing_time_sla_applied = 'agent_work_time'
+                then agent_work_time_business_seconds
+        end as coalesce_processing_time_business_seconds,
+        case
+            when processing_time_sla_applied = 'requester_wait_time'
+                then requester_wait_time_breached_at
+            when processing_time_sla_applied = 'agent_work_time'
+                then agent_work_time_breached_at
+        end as coalesce_processing_time_breached_at
     from {{ ref('int_zendesk_support_deel__ticket_metrics') }}
 ),
 
@@ -42,9 +73,9 @@ all_tasks as (
         t.assignee_id,
         datediff(second, t.created_at, t.solved_at) as time_to_complete_calendar_seconds,
         m.resolution_time_calendar_seconds,
-        m.requester_wait_time_calendar_seconds as processing_time_calendar_seconds,
+        m.coalesce_processing_time_calendar_seconds as processing_time_calendar_seconds,
         m.resolution_time_business_seconds,
-        m.requester_wait_time_business_seconds as processing_time_business_seconds,
+        m.coalesce_processing_time_business_seconds as processing_time_business_seconds,
         -- for long process tickets, some of the SLAs have not been configured correctly and we have a custom field instead.
         -- TODO: move this upstream to int_ticket_metrics
         iff(
@@ -55,7 +86,7 @@ all_tasks as (
         iff(
             use_custom_field_long_process_sla,
             t.long_process_sla_business_hours * 3600,
-            m.requester_wait_time_sla_target_in_minutes * 60
+            m.coalesce_processing_time_sla_target_minutes * 60
         ) as processing_time_sla_target_seconds,
         iff(
             use_custom_field_long_process_sla,
@@ -70,7 +101,7 @@ all_tasks as (
         iff(
             use_custom_field_long_process_sla,
             true,
-            m.is_requester_wait_time_sla_target_in_business_hours
+            m.coalesce_processing_time_sla_in_business_hours
         ) as is_processing_time_sla_target_in_business_hours,
         iff(
             use_custom_field_long_process_sla,
@@ -80,7 +111,7 @@ all_tasks as (
         iff(
             use_custom_field_long_process_sla,
             processing_time_sla_target_seconds < processing_time_business_seconds,
-            m.requester_wait_time_breached_at is not null
+            m.coalesce_processing_time_breached_at is not null
         ) as is_processing_time_sla_breached,
         iff(
             use_custom_field_long_process_sla,
@@ -90,7 +121,7 @@ all_tasks as (
         iff(
             use_custom_field_long_process_sla,
             'Long Process Custom Field',
-            m.requester_wait_time_sla_name
+            m.coalesce_processing_time_sla_name -- include which metric
         ) as processing_time_sla_name
     from int_tickets as t
         left join int_ticket_metrics as m
