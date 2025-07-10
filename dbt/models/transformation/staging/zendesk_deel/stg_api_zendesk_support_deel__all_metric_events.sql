@@ -35,6 +35,8 @@ with final as (
         status,
         sla
     from {{ ref('zd_all_metrics_events') }}
+    -- hotfix for dupes raised here https://letsdeel.slack.com/archives/C06BXR86VJ7/p1752149631296409
+    qualify row_number() over (partition by metric_event_id order by event_at desc) = 1
 )
 
 select *
