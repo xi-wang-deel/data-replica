@@ -56,6 +56,10 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__child_dependent_coverage_cost_usd") }}
 
+      - name: allianz_total_cost_usd
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_total_cost_usd") }}
+
       - name: reported_month
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__reported_month") }}

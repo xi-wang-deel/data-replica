@@ -24,6 +24,7 @@ with final as (
         nullif(employee_coverage_cost, '#N/A')::float as employee_coverage_cost_usd,
         nullif(adult_dependent_coverage_cost, '#N/A')::float as adult_dependent_coverage_cost_usd,
         nullif(child_dependent_coverage_cost, '#N/A')::float as child_dependent_coverage_cost_usd,
+        nullif(allianz_total_cost_usd, '#N/A')::float as allianz_total_cost_usd,
 
         -- Booleans
 

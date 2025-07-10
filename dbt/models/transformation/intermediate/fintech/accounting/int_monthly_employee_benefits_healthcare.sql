@@ -27,6 +27,7 @@ with stg_monthly_employee_benefits_healthcare as ( /*date spine, all accounts fo
         employee_coverage_cost_usd,
         adult_dependent_coverage_cost_usd,
         child_dependent_coverage_cost_usd,
+        allianz_total_cost_usd,
         count(*) - 1 as number_of_duplicate_records,
         reported_month,
         fivetran_synced_at
@@ -104,6 +105,12 @@ final as (
         b.employee_coverage_cost_usd,
         b.adult_dependent_coverage_cost_usd,
         b.child_dependent_coverage_cost_usd,
+        coalesce(b.employee_coverage_cost_usd + b.adult_dependent_coverage_cost_usd * coalesce(b.number_of_adult_dependents_on_plan, 0) + b.child_dependent_coverage_cost_usd * coalesce(b.number_of_child_dependents_on_plan, 0), 0) as full_contract_coverage_cost_usd,
+        b.allianz_total_cost_usd,
+        case
+            when b.allianz_total_cost_usd > 0 then 5
+            else 0
+        end as allianz_fee_usd,
         b.number_of_duplicate_records,
         c.exchange_rate,
         di.invoice_health_allowance_plan_cost,

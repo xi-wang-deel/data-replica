@@ -32,6 +32,14 @@ Invoiced cost for the health allowance plan, 100% of the original total
 5% of the original total invoiced cost for the health allowance plan
 {% enddocs %}
 
+{% docs int_monthly_employee_benefits_healthcare__full_contract_coverage_cost_usd %}
+Full cost of health insurance plan including dependants, USD
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__allianz_fee_usd %}
+5 USD fixed fee (unless total cost reported by allianz is <= 0)
+{% enddocs %}
+
 {% docs int_monthly_employee_benefits_healthcare__is_numeric_contract_oid %}
 Boolean, True if contract oid is number-like instead of a typical symbol combination
 {% enddocs %}

@@ -29,15 +29,19 @@ Number of dependents (adults and children) linked to employee's plan
 {% enddocs %}
 
 {% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__employee_coverage_cost_usd %}
-TBD
+Plan coverage cost for the employee (dependents are priced separately), USD
 {% enddocs %}
 
 {% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__adult_dependent_coverage_cost_usd %}
-TBD
+Plan coverage cost per 1 dependent adult, USD
 {% enddocs %}
 
 {% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__child_dependent_coverage_cost_usd %}
-TBD
+Plan coverage cost per 1 dependent child, USD
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_total_cost_usd %}
+Allianz reported healthcare coverage cost (including dependants), USD
 {% enddocs %}
 
 {% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__reported_month %}
