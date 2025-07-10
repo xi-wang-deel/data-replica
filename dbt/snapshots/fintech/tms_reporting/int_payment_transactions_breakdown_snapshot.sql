@@ -6,7 +6,7 @@
     unique_key = 'unique_key',
     strategy = 'check',
     check_cols = 'all',
-    schema = 'fintech',
+    target_schema = 'fintech',
     tags = ['daily']
 ) }}
 
