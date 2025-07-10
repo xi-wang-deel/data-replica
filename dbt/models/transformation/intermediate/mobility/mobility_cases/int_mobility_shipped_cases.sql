@@ -49,7 +49,11 @@ with shipped_at as (
         and
         ae.resource = 'PROCESS'
         and
-        ae.status = 'APPLICATION_SHIPPING'
+        (
+            ae.status = 'APPLICATION_SHIPPING'
+            or
+            ae.friendly_name = 'Application Shipping'
+        )
 
 ),
 

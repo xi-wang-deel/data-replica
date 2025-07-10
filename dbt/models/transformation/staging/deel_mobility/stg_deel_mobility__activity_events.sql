@@ -28,6 +28,7 @@ with final as (
         details:agentType::varchar as agent_type,
         details:agent:fullName::varchar as agent_full_name,
         details:prevAgent:fullName::varchar as prev_agent_full_name,
+        details:friendlyName::varchar as friendly_name,
 
         -- Numerics
 

@@ -10,17 +10,17 @@
 }}
 
 with due_dates as (
-    select
-        distinct process_id,
+    select distinct
+        process_id,
         process_status_id,
         created_at,
         due_date,
         sla_days
-    from {{ ref('stg_deel_mobility__process_status_updates')}}
+    from {{ ref('stg_deel_mobility__process_status_updates') }}
     where sla_days is not null
 ),
 
-processes_with_sla as(
+processes_with_sla as (
 -- getting only one SLA per stage change
     select
         ps.process_id,
@@ -29,15 +29,15 @@ processes_with_sla as(
         dd.due_date,
         dd.sla_days
     from
-        {{ ref('stg_deel_mobility__process_status_updates')}} ps
-        left join due_dates dd
+        {{ ref('stg_deel_mobility__process_status_updates') }} as ps
+        left join due_dates as dd
             on
                 ps.process_id = dd.process_id
                 and
-                    ps.process_status_id = dd.process_status_id
+                ps.process_status_id = dd.process_status_id
                 and
-                    ps.created_at <= dd.created_at
-    qualify row_number() over(partition by ps.process_status_id, ps.created_at order by dd.due_date asc) = 1
+                ps.created_at <= dd.created_at
+    qualify row_number() over (partition by ps.process_status_id, ps.created_at order by dd.due_date asc) = 1
 ),
 
 clean_process_updates as (
@@ -65,7 +65,7 @@ status as (
         updates.created_at,
         updates.due_date,
         updates.sla_days,
-        dateadd('days', sla_days, updates.created_at) as sla_due_date,
+        dateadd('days', updates.sla_days, updates.created_at) as sla_due_date,
         lag(status.process_status_friendly_name, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status,
         lag(updates.created_at, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status_updated_at, -- 23-05-2025 changed to using created_at. Future: change field_name
         datediff('minutes', updates.created_at, coalesce(next_status_updated_at, current_timestamp)) as minutes_in_status,
@@ -85,8 +85,8 @@ agent_activity_events as (
         details:fullName as processing_agent_name
     from {{ ref('stg_deel_mobility__activity_events') }}
     where -- Most recent logic, updated April 2025
-        action = 'assigned'
-        and resource = 'agent'
+        lower(action) = 'assigned'
+        and lower(resource) = 'agent'
         and process_id is not null
 
     union all
@@ -115,7 +115,13 @@ joined as (
                     status.next_status_updated_at > activity_events.created_date
                     or status.next_status_updated_at is null
                 )
-    qualify row_number() over(partition by status.process_id, status.process_status_name, status.created_at, status.next_status order by activity_events.processing_agent_name desc nulls last) = 1
+    qualify
+        row_number()
+            over (
+                partition by status.process_id, status.process_status_name, status.created_at, status.next_status
+                order by activity_events.processing_agent_name desc nulls last
+            )
+        = 1
 ),
 
 final as (
