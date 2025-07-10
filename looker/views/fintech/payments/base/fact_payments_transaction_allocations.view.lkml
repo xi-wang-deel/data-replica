@@ -106,19 +106,19 @@ view: fact_payments_transaction_allocations {
   }
 
   dimension: external_resource_id {
-    type: yesno
+    type: string
     sql: ${TABLE}.external_resource_id ;;
     description: "Optional ID of an external resource to which the allocation is related."
   }
 
   dimension: reason {
-    type: yesno
+    type: string
     sql: ${TABLE}.reason ;;
     description: "Reason for allocating the amount to the said resourceType."
   }
 
   dimension: note {
-    type: yesno
+    type: string
     sql: ${TABLE}.note ;;
     description: "Supplementary notes for the allocation."
   }
