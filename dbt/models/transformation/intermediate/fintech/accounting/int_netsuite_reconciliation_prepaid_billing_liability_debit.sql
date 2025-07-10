@@ -251,6 +251,7 @@ final as (
         ns_transaction_id_array
 
     from unioned_platform_and_netsuite
+    qualify row_number() over (partition by unique_key order by issued_at desc) = 1
 )
 
 select *
