@@ -1,0 +1,194 @@
+view: monthly_employee_benefits_healthcare {
+  sql_table_name:
+  -- if dev -- dev_analytics.accounting.monthly_employee_benefits_healthcare
+  -- if prod -- analytics.accounting.monthly_employee_benefits_healthcare
+  ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner: Mariia Khafizova ;;
+## Created date: 2025-07-07 ;;
+## Updated date: 2025-07-09 ;;
+## Description: Monthly employee healthcare benefits data exported from ThanksBen and enriched. ;;
+
+#}
+
+############
+#---SETS---#
+############
+
+#{
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.unique_key ;;
+    primary_key: yes
+    description: "Unique identifier for each contract, month plan & provider combination "
+  }
+
+  dimension: contract_oid {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.contract_oid ;;
+    description: "Public contract identification"
+  }
+
+  dimension: contract_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.contract_id ;;
+    description: "Numerical contract identifier"
+  }
+
+  dimension: employee_name {
+    type: string
+    sql: ${TABLE}.employee_name ;;
+    description: "Employee full name"
+  }
+
+  dimension: health_insurance_provider_name {
+    type: string
+    sql: ${TABLE}.health_insurance_provider_name ;;
+    description: "Name of health insurance provider"
+  }
+
+  dimension: health_insurance_plan_name {
+    type: string
+    sql: ${TABLE}.health_insurance_plan_name ;;
+    description: "Name of the health insurance plan"
+  }
+
+  dimension: country_prefix {
+    type: string
+    sql: ${TABLE}.country_prefix ;;
+    description: "Entity country code, alpha-2 format"
+  }
+
+  dimension: country {
+    type: string
+    sql: ${TABLE}.country ;;
+    description: "Country name associated with country prefix"
+  }
+
+  dimension: eor_legal_name {
+    type: string
+    sql: ${TABLE}.eor_legal_name ;;
+    description: "EOR legal entity name"
+  }
+
+  dimension: number_of_dependents_on_plan {
+    type: number
+    sql: ${TABLE}.number_of_dependents_on_plan ;;
+    label: "Number of dependents"
+    value_format_name: decimal_0
+    description: "Number of dependents linked to employee's health insurance plan"
+  }
+
+  dimension: number_of_adult_dependents_on_plan {
+    type: number
+    sql: ${TABLE}.number_of_adult_dependents_on_plan ;;
+    label: "Number of adult dependents"
+    value_format_name: decimal_0
+    description: "Calculated number of adult dependents linked to employee's health insurance plan"
+  }
+
+  dimension: number_of_child_dependents_on_plan {
+    type: number
+    sql: ${TABLE}.number_of_child_dependents_on_plan ;;
+    label: "Number of child dependents"
+    value_format_name: decimal_0
+    description: "Calculated number of child dependents linked to employee's health insurance plan"
+  }
+
+  dimension: employee_coverage_cost_usd {
+    type: number
+    sql: ${TABLE}.employee_coverage_cost_usd ;;
+    label: "Employee coverage cost, USD"
+    value_format_name: usd
+    description: "Cost of employee's health insurance"
+  }
+
+  dimension: adult_dependent_coverage_cost_usd {
+    type: number
+    sql: ${TABLE}.adult_dependent_coverage_cost_usd ;;
+    value_format_name: usd
+    description: "Cost per 1 adult dependent, USD"
+  }
+
+  dimension: child_dependent_coverage_cost_usd {
+    type: number
+    sql: ${TABLE}.child_dependent_coverage_cost_usd ;;
+    value_format_name: usd
+    description: "Cost per 1 child dependent, USD"
+  }
+
+  dimension: exchange_rate {
+    type: number
+    sql: ${TABLE}.exchange_rate ;;
+    value_format_name: decimal_4
+    description: "Exchange rate from local currency to base currency"
+  }
+
+  dimension: invoice_health_allowance_plan_cost {
+    type: number
+    sql: ${TABLE}.invoice_health_allowance_plan_cost ;;
+    value_format_name: decimal_2
+    description: "Cost of health insurance plan based on invoice in local currency"
+  }
+
+  dimension: invoice_health_allowance_markup {
+    type: number
+    sql: ${TABLE}.invoice_health_allowance_markup ;;
+    value_format_name: decimal_2
+    description: "Markup on health insurance plan cost based on invoice calculated as 5% of total in local currency"
+  }
+
+  dimension: number_of_duplicate_records {
+    type: number
+    sql: ${TABLE}.number_of_duplicate_records ;;
+    label: "Number of duplicate entries"
+    value_format_name: decimal_0
+    description: "Number of records in the source GSheets table that were an exact match of this record and removed"
+  }
+
+  dimension: is_numeric_contract_oid {
+    type: yesno
+    sql: ${TABLE}.is_numeric_contract_oid ;;
+    label: "Is OID invalid"
+    description: "Boolean, True when contract oid is just a number and doesn't fit normal oid format"
+  }
+
+  dimension_group: reported {
+    type: time
+    timeframes: [
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.reported_month ;;
+    description: "Month when listed health insurance details were relevant"
+  }
+#}
+
+##################
+#--- MEASURES ---#
+##################
+
+#{
+
+#}
+
+}

@@ -134,6 +134,12 @@ explore: rpt_country_manager_benefits_report_thanksben_allianz {
   view_label: "» Country Manager Benefits"
 }
 
+explore: monthly_employee_benefits_healthcare {
+  description: "Monthly financial report for employee healthcare benefits amounts"
+  label: "Accounting | Employee Health Benefits Report"
+  view_label: "» Employee Health Benefits"
+}
+
 explore: reconciliation_revenue {
   from: reconciliation_revenue
   view_label: "» Revenue Reconciliation"
