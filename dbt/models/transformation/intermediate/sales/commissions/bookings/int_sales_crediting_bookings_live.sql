@@ -21,12 +21,11 @@ final as (
             when crediting_owner_type = 'CORE'
                 then (
                     is_product_credit_eligible
-                    and ((
+                    and (
                         is_synced
                         and (is_payment_initiated)
                         and (has_valid_contract or is_superseded)
                     )
-                    or (is_monthly_in_arrears and is_signed))
                 )
             when crediting_owner_type = 'SPECIALIST'
                 then (
