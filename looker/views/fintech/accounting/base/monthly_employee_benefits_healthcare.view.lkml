@@ -115,6 +115,7 @@ view: monthly_employee_benefits_healthcare {
 
   dimension: employee_coverage_cost_usd {
     type: number
+    group_label: "Amounts"
     sql: ${TABLE}.employee_coverage_cost_usd ;;
     label: "Employee coverage cost, USD"
     value_format_name: usd
@@ -123,6 +124,7 @@ view: monthly_employee_benefits_healthcare {
 
   dimension: adult_dependent_coverage_cost_usd {
     type: number
+    group_label: "Amounts"
     sql: ${TABLE}.adult_dependent_coverage_cost_usd ;;
     value_format_name: usd
     description: "Cost per 1 adult dependent, USD"
@@ -130,9 +132,34 @@ view: monthly_employee_benefits_healthcare {
 
   dimension: child_dependent_coverage_cost_usd {
     type: number
+    group_label: "Amounts"
     sql: ${TABLE}.child_dependent_coverage_cost_usd ;;
     value_format_name: usd
     description: "Cost per 1 child dependent, USD"
+  }
+
+  dimension: full_contract_coverage_cost_usd {
+    type: number
+    group_label: "Amounts"
+    sql: ${TABLE}.full_contract_coverage_cost_usd ;;
+    value_format_name: usd
+    description: "Full contract health insurance cost (including dependants), USD"
+  }
+
+  dimension: allianz_total_cost_usd {
+    type: number
+    group_label: "Amounts"
+    sql: ${TABLE}.allianz_total_cost_usd ;;
+    value_format_name: usd
+    description: "Allianz reported health insurance cost (including dependants), USD"
+  }
+
+  dimension: allianz_fee_usd {
+    type: number
+    group_label: "Amounts"
+    sql: ${TABLE}.allianz_fee_usd ;;
+    value_format_name: usd
+    description: "5 USD fixed fee (unless total cost reported by allianz is <= 0)"
   }
 
   dimension: exchange_rate {
@@ -144,6 +171,7 @@ view: monthly_employee_benefits_healthcare {
 
   dimension: invoice_health_allowance_plan_cost {
     type: number
+    group_label: "Amounts"
     sql: ${TABLE}.invoice_health_allowance_plan_cost ;;
     value_format_name: decimal_2
     description: "Cost of health insurance plan based on invoice in local currency"
@@ -151,6 +179,7 @@ view: monthly_employee_benefits_healthcare {
 
   dimension: invoice_health_allowance_markup {
     type: number
+    group_label: "Amounts"
     sql: ${TABLE}.invoice_health_allowance_markup ;;
     value_format_name: decimal_2
     description: "Markup on health insurance plan cost based on invoice calculated as 5% of total in local currency"
