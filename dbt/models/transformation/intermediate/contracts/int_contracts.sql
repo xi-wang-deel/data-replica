@@ -548,6 +548,31 @@ admin_submitted_equity_tax_events as (
     group by all
 ),
 
+benefits_flags as (
+    select
+        contract_id,
+        boolor_agg(client_selected_provider_id is not null and benefit_type = 'HEALTHCARE') as is_healthcare_benefit_offered,
+        boolor_agg(client_selected_provider_id is not null and benefit_type = 'LIFE_INSURANCE') as is_life_benefit_offered,
+        boolor_agg(client_selected_provider_id is not null and benefit_type = 'PENSION') as is_pension_benefit_offered,
+        boolor_agg(client_selected_provider_id is not null and benefit_type = 'MEAL_VOUCHER') as is_meal_voucher_offered,
+        boolor_agg(client_selected_provider_id is not null and benefit_type = 'FERTILITY') as is_fertility_benefit_offered,
+        boolor_agg(client_selected_provider_id is not null and benefit_type = 'MENTAL_HEALTH') as is_mental_health_benefit_offered,
+        boolor_agg(status = 'ENROLLED' and benefit_type = 'HEALTHCARE') as is_enrolled_to_healthcare_benefit,
+        boolor_agg(status = 'ENROLLED' and benefit_type = 'LIFE_INSURANCE') as is_enrolled_to_life_benefit,
+        boolor_agg(status = 'ENROLLED' and benefit_type = 'PENSION') as is_enrolled_to_pension_benefit,
+        boolor_agg(status = 'ENROLLED' and benefit_type = 'MEAL_VOUCHER') as is_enrolled_to_meal_voucher_benefit,
+        boolor_agg(status = 'ENROLLED' and benefit_type = 'FERTILITY') as is_enrolled_to_fertility_benefit,
+        boolor_agg(status = 'ENROLLED' and benefit_type = 'MENTAL_HEALTH') as is_enrolled_to_mental_health_benefit,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'HEALTHCARE') as is_healthcare_benefit_mandatory,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'LIFE_INSURANCE') as is_life_benefit_mandatory,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'PENSION') as is_pension_benefit_mandatory,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'MEAL_VOUCHER') as is_meal_voucher_benefit_mandatory,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'FERTILITY') as is_fertility_benefit_mandatory,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'MENTAL_HEALTH') as is_mental_health_benefit_mandatory
+    from {{ ref('int_ba_benefits') }}
+    group by 1
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -1009,7 +1034,27 @@ final as (
 
         -- Equity
         client_equity_tax.count_equity_tax_events_by_client,
-        admin_equity_tax.count_equity_tax_events_by_deel_admin
+        admin_equity_tax.count_equity_tax_events_by_deel_admin,
+
+        -- Benefits offer and enrollment fields ONLY GP & EOR on 8 JULY 2025
+        bf.is_healthcare_benefit_offered,
+        bf.is_life_benefit_offered,
+        bf.is_pension_benefit_offered,
+        bf.is_meal_voucher_offered,
+        bf.is_fertility_benefit_offered,
+        bf.is_mental_health_benefit_offered,
+        bf.is_enrolled_to_healthcare_benefit,
+        bf.is_enrolled_to_life_benefit,
+        bf.is_enrolled_to_pension_benefit,
+        bf.is_enrolled_to_meal_voucher_benefit,
+        bf.is_enrolled_to_fertility_benefit,
+        bf.is_enrolled_to_mental_health_benefit,
+        bf.is_healthcare_benefit_mandatory,
+        bf.is_life_benefit_mandatory,
+        bf.is_pension_benefit_mandatory,
+        bf.is_meal_voucher_benefit_mandatory,
+        bf.is_fertility_benefit_mandatory,
+        bf.is_mental_health_benefit_mandatory
 
     from
         -- Main Table
@@ -1198,6 +1243,8 @@ final as (
             on contracts.contract_id = client_equity_tax.contract_id
         left join admin_submitted_equity_tax_events as admin_equity_tax
             on contracts.contract_id = admin_equity_tax.contract_id
+        left join benefits_flags as bf
+            on contracts.contract_id = bf.contract_id
 
         -- Joins on Seeds
         left join {{ ref('stg_seeds_countries') }} as org_country

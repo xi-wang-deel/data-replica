@@ -553,3 +553,75 @@ Number of equity tax events created by the client per given contract.
 {% docs base_organization__count_equity_tax_events_by_deel_admin %}
 Number of equity tax events created by Deel admin per given contract.
 {% enddocs %}
+
+{% docs int_contracts__is_healthcare_benefit_offered %}
+Flag (T/F) indicating if healthcare benefit was ever offered to an employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_life_benefit_offered %}
+Flag (T/F) indicating if life insurance benefit was ever offered to an employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_pension_benefit_offered %}
+Flag (T/F) indicating if pension benefit was ever offered to an employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_meal_voucher_offered %}
+Flag (T/F) indicating if meal voucher benefit was ever offered to an employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_fertility_benefit_offered %}
+Flag (T/F) indicating if fertility benefit was ever offered to an employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_mental_health_benefit_offered %}
+Flag (T/F) indicating if mental health benefit was ever offered to an employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_enrolled_to_healthcare_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a healthcare benefit, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_enrolled_to_life_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a life insurance benefit, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_enrolled_to_meal_voucher_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefit, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_enrolled_to_pension_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a pension benefit, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_enrolled_to_mental_health_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a mental health benefit, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_enrolled_to_fertility_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a fertility benefit, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_healthcare_benefit_mandatory %}
+Flag (T/F) indicating if healthcare benefit is mandatory for the employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_life_benefit_mandatory %}
+Flag (T/F) indicating if life insurance benefit is mandatory for the employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_pension_benefit_mandatory %}
+Flag (T/F) indicating if pension benefit is mandatory for the employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_meal_voucher_benefit_mandatory %}
+Flag (T/F) indicating if meal voucher benefit is mandatory for the employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_fertility_benefit_mandatory %}
+Flag (T/F) indicating if fertility benefit is mandatory for the employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__is_mental_health_benefit_mandatory %}
+Flag (T/F) indicating if mental health benefit is mandatory for the employee, empty for IC and PEO contracts
+{% enddocs %}

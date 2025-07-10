@@ -2050,3 +2050,75 @@ models:
       - name: count_cancelled_terminations
         description: | 
             {{ doc("int_eor_contracts__count_cancelled_terminations") }}
+
+      - name: is_healthcare_benefit_offered
+        description: |
+            {{ doc("int_contracts__is_healthcare_benefit_offered") }}
+
+      - name: is_life_benefit_offered
+        description: |
+            {{ doc("int_contracts__is_life_benefit_offered") }}
+
+      - name: is_pension_benefit_offered
+        description: |
+            {{ doc("int_contracts__is_pension_benefit_offered") }}
+
+      - name: is_meal_voucher_offered
+        description: |
+              {{ doc("int_contracts__is_meal_voucher_offered") }}
+
+      - name: is_fertility_benefit_offered
+        description: |
+              {{ doc("int_contracts__is_fertility_benefit_offered") }}
+
+      - name: is_mental_health_benefit_offered
+        description: |
+              {{ doc("int_contracts__is_mental_health_benefit_offered") }}
+
+      - name: is_enrolled_to_healthcare_benefit
+        description: |
+              {{ doc("int_contracts__is_enrolled_to_healthcare_benefit") }}
+
+      - name: is_enrolled_to_life_benefit
+        description: |
+              {{ doc("int_contracts__is_enrolled_to_life_benefit") }}
+
+      - name: is_enrolled_to_pension_benefit
+        description: |
+              {{ doc("int_contracts__is_enrolled_to_pension_benefit") }}
+
+      - name: is_enrolled_to_meal_voucher_benefit
+        description: |
+              {{ doc("int_contracts__is_enrolled_to_meal_voucher_benefit") }}
+
+      - name: is_enrolled_to_fertility_benefit
+        description: |
+              {{ doc("int_contracts__is_enrolled_to_fertility_benefit") }}
+
+      - name: is_enrolled_to_mental_health_benefit
+        description: |
+              {{ doc("int_contracts__is_enrolled_to_mental_health_benefit") }}
+
+      - name: is_healthcare_benefit_mandatory
+        description: |
+              {{ doc("int_contracts__is_healthcare_benefit_mandatory") }}
+
+      - name: is_life_benefit_mandatory
+        description: |
+              {{ doc("int_contracts__is_life_benefit_mandatory") }}
+
+      - name: is_pension_benefit_mandatory
+        description: |
+              {{ doc("int_contracts__is_pension_benefit_mandatory") }}
+
+      - name: is_meal_voucher_benefit_mandatory
+        description: |
+              {{ doc("int_contracts__is_meal_voucher_benefit_mandatory") }}
+
+      - name: is_fertility_benefit_mandatory
+        description: |
+              {{ doc("int_contracts__is_fertility_benefit_mandatory") }}
+
+      - name: is_mental_health_benefit_mandatory
+        description: |
+              {{ doc("int_contracts__is_mental_health_benefit_mandatory") }}

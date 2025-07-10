@@ -48,7 +48,10 @@ base_contracts as (
         peo_contracts.deel_address_id,
 
         -- Fields taken directly from int_contracts
-        {{ dbt_utils.star(from=ref('int_contracts'), relation_alias = 'contract') }},
+        {{ dbt_utils.star(from=ref('int_contracts'),
+            except=['is_healthcare_benefit_offered', 'is_life_benefit_offered', 'is_pension_benefit_offered', 'is_meal_voucher_offered', 'is_fertility_benefit_offered', 'is_mental_health_benefit_offered', 'is_enrolled_to_healthcare_benefit', 'is_enrolled_to_life_benefit',
+                'is_enrolled_to_pension_benefit', 'is_enrolled_to_meal_voucher_benefit', 'is_enrolled_to_fertility_benefit', 'is_enrolled_to_mental_health_benefit', 'is_healthcare_benefit_mandatory', 'is_life_benefit_mandatory', 'is_pension_benefit_mandatory', 'is_meal_voucher_benefit_mandatory', 'is_fertility_benefit_mandatory', 'is_mental_health_benefit_mandatory'],
+            relation_alias = 'contract') }},
 
         -- Main PEO-Specific Contract Data
         peo_contracts.prism_client_id,

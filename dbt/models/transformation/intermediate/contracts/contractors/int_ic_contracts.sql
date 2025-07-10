@@ -199,8 +199,10 @@ base_contracts as (
                 'client_deel_region', 'client_sub_region', 'client_legal_company_name', 'client_company_country', 'is_salary_insight_match', 'confidence', 'eor_signature_on_ea', 'employment_state_final',
                 'employment_country', 'employment_country_full_name', 'employment_country_common_name', 'employment_country_official_name', 'employment_country_deel_region'
                 'employment_country_sub_region', 'company_name', 'legal_company_name_clean', 'legal_entity_country_code', 'organization_country_code', 'org_country_full_name',
-                'org_country_common_name','org_country_official_name', 'org_country_deel_region', 'org_country_sub_region', 'eor_has_mobility_management_fee_revenue', 'is_abandoned_contract'], 
-            relation_alias = 'c') 
+                'org_country_common_name','org_country_official_name', 'org_country_deel_region', 'org_country_sub_region', 'eor_has_mobility_management_fee_revenue', 'is_abandoned_contract', 'is_healthcare_benefit_offered',
+                'is_life_benefit_offered', 'is_pension_benefit_offered', 'is_meal_voucher_offered', 'is_fertility_benefit_offered', 'is_mental_health_benefit_offered', 'is_enrolled_to_healthcare_benefit', 'is_enrolled_to_life_benefit',
+                'is_enrolled_to_pension_benefit', 'is_enrolled_to_meal_voucher_benefit', 'is_enrolled_to_fertility_benefit', 'is_enrolled_to_mental_health_benefit', 'is_healthcare_benefit_mandatory', 'is_life_benefit_mandatory',
+                'is_pension_benefit_mandatory', 'is_meal_voucher_benefit_mandatory', 'is_fertility_benefit_mandatory', 'is_mental_health_benefit_mandatory' ],relation_alias = 'c')
         }},
 
         -- IDs
