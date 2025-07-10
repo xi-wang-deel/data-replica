@@ -6,35 +6,8 @@
     tags = ['hourly']
 ) }}
 
-with contract_address_mapping as (
-
+with final as (
     select
-
-        contract_address_id,
-        contract_id,
-        address_id
-
-    from {{ ref('stg_deel_public__contract_addresses') }}
-),
-
-address as (
-
-    select
-
-        address_id,
-        country,
-        street,
-        city,
-        state,
-        zip
-
-    from {{ ref('stg_deel_public__addresses') }}
-),
-
-final as (
-
-    select
-
         cm.contract_address_id,
         cm.address_id,
         cm.contract_id,
@@ -42,10 +15,13 @@ final as (
         a.street,
         a.city,
         a.state,
-        a.zip
+        a.zip,
+        a.created_at,
+        a.updated_at
 
-    from contract_address_mapping as cm
-        left join address as a on cm.address_id = a.address_id
+    from {{ ref('stg_deel_public__contract_addresses') }} as cm
+        left join {{ ref('stg_deel_public__addresses') }} as a
+            on cm.address_id = a.address_id
 )
 
 select *

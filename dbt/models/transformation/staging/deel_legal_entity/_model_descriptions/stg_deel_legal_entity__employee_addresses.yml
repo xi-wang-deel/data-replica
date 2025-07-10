@@ -65,3 +65,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_legal_entity__employee_addresses__updated_at") }}
+
+      - name: is_employee_address_active
+        description: |
+          {{ doc("stg_deel_legal_entity__employee_addresses__is_employee_address_active") }}          

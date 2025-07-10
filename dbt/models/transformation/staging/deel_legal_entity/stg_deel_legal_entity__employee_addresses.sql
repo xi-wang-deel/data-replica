@@ -27,6 +27,7 @@ with final as (
 
         -- Booleans
         pending as is_pending,
+        is_pending = false and end_date is null as is_employee_address_active,
 
         -- Dates
         start_date::date as start_date,

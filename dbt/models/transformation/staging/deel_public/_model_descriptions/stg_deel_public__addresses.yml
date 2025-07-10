@@ -2,35 +2,60 @@ version: 2
 
 models:
   - name: stg_deel_public__addresses
-    description: |
-      Data Owner: Charles Verrell, EOR
+    config:
+      group: data_platform
+    description:  |
 
-      Slack Channel ID: C05C6K760TA
-
-      DEV Owner: EOR
-
-      Addresses that are associated with contracts
+      Stg model referencing public.addresses storing addresses for contracts, profiles, profiles etc...  
 
     columns:
       - name: address_id
         description: |
           {{ doc("stg_deel_public__addresses__address_id") }}
         data_tests:
-          - unique
           - not_null
+          - unique
 
-      - name: street
+      - name: calling_code
         description: |
-          {{ doc("stg_deel_public__addresses__street") }}
+          {{ doc("stg_deel_public__addresses__calling_code") }}
 
       - name: city
         description: |
           {{ doc("stg_deel_public__addresses__city") }}
 
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__addresses__country") }}
+
+      - name: geo_code
+        description: |
+          {{ doc("stg_deel_public__addresses__geo_code") }}
+
+      - name: phone
+        description: |
+          {{ doc("stg_deel_public__addresses__phone") }}
+
+      - name: province
+        description: |
+          {{ doc("stg_deel_public__addresses__province") }}
+
       - name: state
         description: |
           {{ doc("stg_deel_public__addresses__state") }}
 
+      - name: street
+        description: |
+          {{ doc("stg_deel_public__addresses__street") }}
+
       - name: zip
         description: |
           {{ doc("stg_deel_public__addresses__zip") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__addresses__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__addresses__updated_at") }}

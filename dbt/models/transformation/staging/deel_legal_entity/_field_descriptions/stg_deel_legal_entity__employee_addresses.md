@@ -53,4 +53,6 @@ Date when work location or home address changed, or employee is hired
 Timestamp when the record last updated
 {% enddocs %}
 
-
+{% docs stg_deel_legal_entity__employee_addresses__is_employee_address_active %}
+TRUE for active employee address
+{% enddocs %}

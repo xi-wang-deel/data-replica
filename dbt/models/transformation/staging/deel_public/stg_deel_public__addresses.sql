@@ -21,11 +21,13 @@ with final as (
         province,
         phone,
         callingcode as calling_code,
-        geo_code
+        geo_code,
         -- Numerics
         -- Booleans
         -- Dates
         -- Timestamps
+        coalesce(created_at, _fivetran_synced) as created_at, --for null cases like address id 1914446
+        coalesce(updated_at, _fivetran_synced) as updated_at
         -- Semi-structured data
 
     from {{ source('deel_public', 'addresses') }}

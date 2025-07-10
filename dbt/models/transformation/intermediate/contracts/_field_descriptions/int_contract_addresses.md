@@ -13,21 +13,29 @@ Id for contract FK
 {% enddocs %}
 
 {% docs int_contract_addresses__city %}
-Address city
+Contract address city
 {% enddocs %}
 
 {% docs int_contract_addresses__country %}
-Address country
+Contract address country
 {% enddocs %}
 
 {% docs int_contract_addresses__state %}
-Address state/province
+Contract address state/province
 {% enddocs %}
 
 {% docs int_contract_addresses__street %}
-Street address
+Contract address address
 {% enddocs %}
 
 {% docs int_contract_addresses__zip %}
-Address postal code
+Contract address postal code
+{% enddocs %}
+
+{% docs int_contract_addresses__created_at %}
+Timestamp of contract address creation
+{% enddocs %}
+
+{% docs int_contract_addresses__updated_at %}
+Last time the contract address was updated
 {% enddocs %}

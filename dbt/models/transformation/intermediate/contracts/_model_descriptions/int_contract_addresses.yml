@@ -43,3 +43,11 @@ models:
       - name: zip
         description: |
           {{ doc("int_contract_addresses__zip") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_contract_addresses__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_contract_addresses__updated_at") }}          
