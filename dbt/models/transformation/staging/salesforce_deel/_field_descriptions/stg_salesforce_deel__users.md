@@ -48,6 +48,10 @@ The user's sub-department
 Segment the user is supporting, mapped to SMB / MM / ENT. In case of multiple segments specified "no_business_unit_attributed" will be used 
 {% enddocs %}
 
+{% docs stg_salesforce_deel_users__sub_segment %}
+Indicates the specific subcategory within the broader sales segment that the user is supporting (e.g., SMB I, SMB II, MM, ENT).  
+{% enddocs %}
+
 {% docs stg_salesforce_deel_users__sales_lead %}
 Sales lead of the user's team
 {% enddocs %}

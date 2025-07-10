@@ -73,6 +73,11 @@ new_infra_pre_audit as (
         false as is_audit_override,
         null as audit_file_row,
         case
+            when
+                u.crediting_owner_job_title like 'Account Executive%'
+                and u.segment = 'SMB'
+                and u.sub_segment = 'SMB1'
+                and c.crediting_value_rule = 'engage' then false
             when crediting_status = 'specialist' and c.crediting_date <= c.crediting_window_end then true
             when u.crediting_role = 'Expansion' then true
             when u.crediting_role = 'New Business' and crediting_status = 'new' then true

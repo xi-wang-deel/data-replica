@@ -85,6 +85,10 @@ final as (
             when segment_detailed in ('SMB', 'MM', 'ENT') then segment_detailed
             else 'no_segment_attributed'
         end as segment,
+        case
+            when left(sub_segment_c, 2) = 'MM' then 'MM'
+            else coalesce(sub_segment_c, user_sales_segment_c)
+        end as sub_segment,
         -- this case statement comes from Mario's mapping. We will have to re-do this after the salesforce-user-overhaul is finished ~ end Q2 '24.
         case
             when u.user_role_c = 'Account Executive' then 'AE'

@@ -58,6 +58,10 @@ models:
         description: |
           {{ doc("int_salesforce_users_daily__segment") }}
 
+      - name: sub_segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_segment") }}
+
       - name: sales_role
         description: |
           {{ doc("int_salesforce_users_daily__sales_role") }}

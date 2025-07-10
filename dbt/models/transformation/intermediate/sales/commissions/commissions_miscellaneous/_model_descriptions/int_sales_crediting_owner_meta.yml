@@ -34,3 +34,11 @@ models:
       - name: crediting_role
         description: |
           {{ doc("stg_salesforce_deel_users_daily__crediting_role") }}
+
+      - name: segment
+        description: |
+          {{ doc("int_salesforce_users_daily__segment") }}
+
+      - name: sub_segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_segment") }}
