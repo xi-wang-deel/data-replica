@@ -43,6 +43,7 @@ with final as (
         tag_json['is_product_interest'] as is_product_interest
 
     from {{ source('data_science', 'deel_ai_conversation_chat_support_tag') }}
+    qualify row_number() over (partition by conversation_id order by saved_at desc) = 1
 )
 
 select *
