@@ -24,16 +24,13 @@
   description: Send Deel Italy DSP payroll report to Amazon SFTP bucket
   owner: data_platform
   schedule_interval: '0 0 3 * *' # 3rd day of month
-  secret: AMAZON_DEEL_IT_SFTP
+  secret: SFTP_AMAZON_DEEL_IT
   schema: dbt_customer_analytics
-  table: deel_payroll_report_test
+  table: deel_it_payroll_report_test
   sftp_folder_name: "/"
-  file_prefix: test_deel_it_payroll
+  file_prefix: deel_it_payroll_report_test
   date_format: "%Y%m%d"
   encrypt_data: true
-  data_filters:
-    - dsp_country='italy'
-
 
 - name: amazon_dsp_deel_au_payroll_report
   description: Send Deel Australia DSP payroll report to Amazon SFTP bucket on weekly basis
