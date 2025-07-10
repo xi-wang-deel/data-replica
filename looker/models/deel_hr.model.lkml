@@ -12,6 +12,7 @@ include: "/looker/views/deel_hr/*/*/*.view.lkml"
 include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 include: "/looker/views/contracts/*/*hris_and_gp_contract_amendments.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*fact_contracts_activity.view.lkml"
 include: "/looker/views/core/*/*contract_personal_information.view.lkml"
 include: "/looker/views/core/*/*fact_organization_monthly.view.lkml"
 include: "/looker/views/core/*/*metrics_deelhr__bu_product_org_daily.view.lkml"
@@ -371,6 +372,12 @@ explore: fact_managed_hr_activations {
     relationship: one_to_many
     sql_on: ${fact_managed_hr_activations.country_code} = ${dim_contracts.country} and ${fact_managed_hr_activations.organization_id} = ${dim_contracts.organization_id} ;;
     fields: [dim_contracts.admin_dash_link, dim_contracts.country, dim_contracts.contract_type_main, dim_contracts.count, dim_contracts.is_active_now, dim_contracts.contract_type, dim_contracts.count_active_contracts]
+  }
+
+  join: fact_contracts_activity {
+    view_label: "Contracts Activity"
+    relationship: one_to_many
+    sql_on: ${fact_managed_hr_activations.country_code} = ${fact_contracts_activity.country} and ${fact_managed_hr_activations.organization_id} = ${fact_contracts_activity.organization_id} and ${fact_contracts_activity.date_date} between ${fact_managed_hr_activations.country_start_at_date} and ${fact_managed_hr_activations.country_end_at_date};;
   }
 
   join: fact_managed_hr_support_tickets {
