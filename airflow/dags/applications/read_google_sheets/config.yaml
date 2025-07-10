@@ -383,3 +383,9 @@
   named_range: ingestion
   schedule: HOURS_06
   owner: people
+
+- table_name: promotions
+  sheet_url: https://docs.google.com/spreadsheets/d/16UAHupnW9241clUKSV7Xgjndnhmlbb4VCk4aHxyDTVM/edit?gid=545051438#gid=545051438
+  named_range: ingestion
+  schedule: HOURS_06
+  owner: people
