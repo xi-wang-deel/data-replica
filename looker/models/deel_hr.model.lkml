@@ -31,6 +31,7 @@ include: "/looker/views/connectivity/api/base/fact_api_requests.view.lkml"
 include: "/looker/views/reporting/product/deel_hr/*/*deel_hr_activation.view.lkml"
 include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
 include: "/looker/views/core/*/*fact_organization_product_monthly.view.lkml"
+include: "/looker/views/deel_hr/worker_terminations/base/fact_worker_contract_terminations.lkml"
 
 ################
 #---EXPLORES---#
@@ -726,6 +727,14 @@ explore: deel_hr {
     type: left_outer
     relationship: one_to_many
     sql_on: ${hris_and_gp_contract_amendments.contract_oid} = ${dim_contracts.contract_oid} ;;
+  }
+
+  join: fact_worker_contract_terminations {
+
+    view_label: "Worker Terminations"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_worker_contract_terminations.contract_id} = ${dim_contracts.contract_id} ;;
   }
 
   ####### 6. MISC: TABLES THAT ARE JOINED AT OTHER LEVELS

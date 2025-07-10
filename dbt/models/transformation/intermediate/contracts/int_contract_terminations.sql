@@ -297,6 +297,7 @@ final as (
         ac.hris_is_eligible_for_rehire,
         ac.is_eligible_for_rehire,
         ac.hris_is_auto_approved,
+        wt.is_terminated_via_ui_worker_termination_flow,
 
         -- Dates
         -- If termination_end_date is in the past but termination has not yet been executed, nullify termination_end_date
@@ -321,6 +322,8 @@ final as (
             on c.team_id = t.team_id
         left join {{ ref('stg_deel_public__termination_impacts') }} as term_impact
             on ac.termination_impact_id = term_impact.termination_impact_id
+        left join {{ ref('int_deel_hr_worker_contract_terminations') }} as wt
+            on ac.termination_id::varchar = wt.worker_termination_id
     qualify row_number() over (partition by ac.contract_id order by ac.termination_created_at desc) = 1  --temp fix: keep the last created row
 
 )

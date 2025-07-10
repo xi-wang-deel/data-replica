@@ -314,6 +314,7 @@ with final as (
         contracts.termination_desired_end_date,
         contracts.termination_created_at,
         contracts.termination_updated_at,
+        contracts.is_terminated_via_ui_worker_termination_flow,
         contracts.ic_termination_initiated_by_side,
         contracts.ic_termination_letter_created_at,
         contracts.ic_termination_letter_signed_at,

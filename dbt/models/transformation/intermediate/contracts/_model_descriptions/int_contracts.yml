@@ -1124,6 +1124,10 @@ models:
         description: |
           {{ doc("int_contract_terminations__is_termination_executed") }}
 
+      - name: is_terminated_via_ui_worker_termination_flow
+        description: |
+          {{ doc("int_deel_hr_worker_contract_terminations__is_terminated_via_ui_worker_termination_flow") }}
+
       - name: time_from_client_entity_to_contract_creation_days
         description: |
           {{ doc("int_contracts__time_from_client_entity_to_contract_creation_days") }}

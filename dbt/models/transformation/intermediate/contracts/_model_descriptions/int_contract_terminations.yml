@@ -197,6 +197,10 @@ models:
         description: |
           {{ doc("int_contract_terminations__is_termination_executed") }}
 
+      - name: is_terminated_via_ui_worker_termination_flow
+        description: |
+          {{ doc("int_deel_hr_worker_contract_terminations__is_terminated_via_ui_worker_termination_flow") }}
+
       - name: custom_termination_reason_id
         description: |
             {{ doc("deel_public_custom_termination_reasons__custom_termination_reason_id") }}

@@ -940,6 +940,7 @@ final as (
         ct.contract_id is not null as has_termination_details, -- Make sure documentation reflects definition (vs. is_contract_terminated)
         ct.is_termination_addressable,
         ct.is_termination_executed,
+        ct.is_terminated_via_ui_worker_termination_flow,
         ct.termination_end_date::date
         < least_ignore_nulls(contracts.created_at, milestones.activated_at)::date as was_terminated_before_activation,
         ct.termination_end_date,
