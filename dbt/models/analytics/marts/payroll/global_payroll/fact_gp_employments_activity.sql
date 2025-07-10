@@ -43,10 +43,10 @@ final as (
         cad.gp_contract_id,
         ee.employment_id,
         cad.contractor_profile_id,
-        pej.payroll_legal_entity_id,
+        ee.payroll_legal_entity_id,
+        ee.payroll_organization_id,
         pej.payroll_event_id,
         pej.payroll_event_type,
-        pe.payroll_organization_id,
 
         -- Booleans
         pej.payroll_event_type = 'PARALLEL' as is_parallel_payroll,

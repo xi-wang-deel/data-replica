@@ -124,3 +124,7 @@ models:
       - name: last_cycle_start_date
         description: |
           {{ doc("int_deel_employment_enriched__last_cycle_start_date") }}
+
+      - name: payroll_organization_id
+        description: |
+          {{ doc("int_deel_employment_enriched__payroll_organization_id") }}

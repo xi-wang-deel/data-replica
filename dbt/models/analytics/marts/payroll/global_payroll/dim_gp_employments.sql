@@ -110,6 +110,7 @@ final as (
         gp_employments.employment_id,
         gp_employments.contract_oid,
         gp_employments.payroll_legal_entity_id,
+        gp_employments.payroll_organization_id,
         gp_employments.payroll_settings_id,
         gp_employments.contract_id as gp_contract_id,
         gp_employments.client_team_id,

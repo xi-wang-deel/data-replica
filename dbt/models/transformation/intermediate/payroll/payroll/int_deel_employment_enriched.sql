@@ -63,6 +63,7 @@ final as (
         ee.profile_id,
         ee.first_name || ' ' || ee.last_name as employee_name,
         e.payroll_legal_entity_id,
+        le.organization_id as payroll_organization_id,
         aps.payroll_settings_id,
         e.client_team_id,
         e.icp_id,
@@ -111,6 +112,8 @@ final as (
             on e.employment_id = ecd.employment_id
         left join active_employment_payroll_setting as aps
             on e.employment_id = aps.employment_id
+        left join {{ ref('int_legal_entity') }} as le
+            on e.payroll_legal_entity_id = le.legal_entity_id
 )
 
 select *

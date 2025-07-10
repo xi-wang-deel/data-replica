@@ -149,3 +149,7 @@ models:
       - name: has_embedded_payroll_enabled
         description: |
           {{ doc("stg_deel_employment__payroll_settings__has_embedded_payroll_enabled") }}
+
+      - name: payroll_organization_id
+        description: |
+          {{ doc("int_deel_employment_enriched__payroll_organization_id") }}

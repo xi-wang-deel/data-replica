@@ -133,3 +133,7 @@ Date past which the ACTIVE payroll settings association came into effect
 {% docs int_deel_employment_enriched__first_regular_cycle_start_date %}
 The payroll cycle start date for the contract's first regular cycle
 {% enddocs %}
+
+{% docs int_deel_employment_enriched__payroll_organization_id %}
+It is the organization of the entity running the payroll cycle
+{% enddocs %}
