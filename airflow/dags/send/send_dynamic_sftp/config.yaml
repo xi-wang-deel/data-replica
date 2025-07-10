@@ -27,7 +27,7 @@
   secret: SFTP_AMAZON_DEEL_IT
   schema: dbt_customer_analytics
   table: deel_it_payroll_report_test
-  sftp_folder_name: "/"
+  sftp_folder_name: ""
   file_prefix: deel_it_payroll_report_test
   date_format: "%Y%m%d"
   encrypt_data: true
