@@ -13,7 +13,7 @@ view: fact_payroll_report_items {
 
 ## Owner:Payroll Team ;;
 ## Created date: 06/04/25;;
-## Updated date: 06/04/25;;
+## Updated date: 07/10/25;;
 ## Description: Analytics model referencing the payroll report items used to input and calculate employee compensation. Available items depend on whether Payroll Components are set up for the entity and it can include various components like bonuses, allowances, expenses, etc.;;
 
 #}
@@ -105,6 +105,34 @@ view: fact_payroll_report_items {
     ]
     sql: ${TABLE}.updated_at ;;
     description: "Timestamp when the payroll report item record was last updated"
+  }
+
+  dimension: qtd_value {
+    group_label: "Report Item Data"
+    description: "Stores the quarter to date value for that given item"
+    type: number
+    sql: ${TABLE}.qtd_value ;;
+  }
+
+  dimension: source_name {
+    group_label: "Report Item Data"
+    description: "Source identifier for the payroll report item (e.g. originating system or module or external integration)"
+    type: string
+    sql: ${TABLE}.source_name ;;
+  }
+
+  dimension: entry_method {
+    group_label: "Report Item Data"
+    description: "Method used to enter the payroll report item data (BULK_EDIT or MANUAL)"
+    type: string
+    sql: ${TABLE}.entry_method ;;
+  }
+
+  dimension: is_overwritten {
+    group_label: "Flags"
+    description: "If the payroll report item is overwritten"
+    type: yesno
+    sql: ${TABLE}.is_overwritten ;;
   }
 
 #}

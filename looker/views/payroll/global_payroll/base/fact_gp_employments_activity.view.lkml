@@ -121,6 +121,7 @@ view: fact_gp_employments_activity {
     sql: ${TABLE}."MONTHLY_CONTRACT_STATUS" ;;
   }
 
+
 #################
 #--- MEASURES ---#
 #################
