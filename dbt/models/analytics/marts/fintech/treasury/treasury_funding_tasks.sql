@@ -6,7 +6,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
     unique_key = 'funding_tasks_id',
-    tags = ['hourly']
+    tags = ['quicksync']
   )
 }}
 
@@ -56,10 +56,10 @@ with final as (
 
     from
         {{ ref('stg_deel_treasury__funding_tasks') }} as ft
-    left join {{ ref('int_treasury_account') }} as fa
-        on fa.financial_account_id = ft.financial_account_id
-    left join {{ ref('stg_deel_payments__payment_packages') }} as pp
-        on pp.client_ref::varchar = ft.payout_package_id::varchar
+        left join {{ ref('int_treasury_account') }} as fa
+            on ft.financial_account_id = fa.financial_account_id
+        left join {{ ref('stg_deel_payments__payment_packages') }} as pp
+            on pp.client_ref::varchar = ft.payout_package_id::varchar
 )
 
 select * from final
