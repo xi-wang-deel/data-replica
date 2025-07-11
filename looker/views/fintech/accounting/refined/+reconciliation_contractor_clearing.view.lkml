@@ -204,18 +204,14 @@ set: detail {
   dimension: match_case_description_in_range  {
     type: string
     group_label: "In Range Comparison"
-    sql:  case
-                 when ${ns_transaction_id} is null then 'Case 01: Platform only'
-                 when ${is_ns_date_within_parameters} = false then 'Case 01: Platform only | Netsuite outside of date range'
-                 when ${platform_invoice_id} is null then
-                     case
-                         when ${ns_is_ns_automated_creation} then 'Case 02: Netsuite only | Manual entry'
-                         else 'Case 02: Netsuite only'
-                    end
-                 when ${is_date_within_parameters} = false then 'Case 02: Netsuite only | Platform outside of date range'
-                 when ${is_amount_consistent_in_range} = false then 'Case 03: USD Amount not matching'
-                 when ${is_amount_consistent_in_range} = true then 'Case 04: USD amount matching'
-          end ;;
+    sql:
+      case
+        when
+          ${is_ns_date_within_parameters} = false
+          and ${match_case_description} != 'Case 01: Platform only'
+            then ${match_case_description} || ' | NS outside of date range'
+        else ${match_case_description}
+      end ;;
     description: "Indicated if the invoices considered in range have matching amounts."
     drill_fields: [detail*]
   }
