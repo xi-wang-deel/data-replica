@@ -121,6 +121,13 @@ view: fact_ops_headcount_support_rate {
       sql: ${TABLE}.workbench_tasks ;;
       description: "Number of workbench workload tasks that are completed by this department in this month"
     }
+    dimension: slack_tasks {
+      label: " 0 - Slack Tasks Total"
+      group_label: "3 -  Workload"
+      type: number
+      sql: ${TABLE}.slack_tasks ;;
+      description: "Number of Slack workload tasks that are completed by this department in this month"
+    }
     dimension: support_cases {
       hidden: yes
       label: " 0 - Support Cases Total"

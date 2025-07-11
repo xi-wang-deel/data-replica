@@ -169,6 +169,13 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
     hidden: yes
   }
 
+  dimension: total_business_seconds_used_to_fulfill_rt_by_agent {
+    type: number
+    sql: ${TABLE}.total_business_seconds_used_to_fulfill_rt_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
   dimension: first_reply_time_sla_fulfilled_count_by_agent {
     type: number
     sql: ${TABLE}.first_reply_time_sla_fulfilled_count_by_agent ;;
@@ -193,6 +200,13 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
   dimension: resolution_time_sla_fulfilled_count_by_agent {
     type: number
     sql: ${TABLE}.resolution_time_sla_fulfilled_count_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: reply_time_breach_count_by_agent {
+    type: number
+    sql: ${TABLE}.reply_time_breach_count_by_agent-- ;;
     description: ""
     hidden: yes
   }

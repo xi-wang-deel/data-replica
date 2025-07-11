@@ -711,6 +711,23 @@ view: tickets{
       description: "Number of times a reply time metric was triggered. This combines next reply time and first reply time."
     }
 
+    dimension: next_reply_time_metric_instances {
+      group_item_label: "Metric Instances"
+      group_label: "SLAs - NRT"
+      type: number
+      sql: ${TABLE}.next_reply_time_metric_instances ;;
+      description: "Number of times a next reply time metric was triggered."
+    }
+
+    dimension: periodic_update_time_metric_instances {
+      group_item_label: "Metric Instances"
+      group_label: "SLAs - Periodic Update"
+      type: number
+      sql: ${TABLE}.periodic_update_time_metric_instances ;;
+      description: "Number of times a periodic update time metric was triggered."
+    }
+
+
     ######## SLAs - Breaches ########
 
     dimension: next_reply_time_sla_breaches {
@@ -796,20 +813,22 @@ view: tickets{
       description: "Total time spent working on a ticket. Time from ticket created until finally solved. Excluding time spent in solved, hold and pending. If ticket is not in solved/closed then this is null."
     }
 
-    dimension: avg_periodic_update_time_business_seconds {
+    dimension: total_periodic_update_time_business_seconds {
+      hidden: yes
       group_label: "SLAs - Periodic Update"
-      group_item_label: "Avg Business Seconds per Ticket"
+      group_item_label: "Total Business Seconds per Ticket"
       type: number
-      sql: ${TABLE}.avg_periodic_update_time_business_seconds ;;
-      description: "Average Minutes spent in SLA Response, excluding weekends."
+      sql: ${TABLE}.total_periodic_update_time_business_seconds ;;
+      description: "Total Minutes spent in SLA Response, excluding weekends."
     }
 
-    dimension: avg_periodic_update_time_calendar_seconds {
+    dimension: total_periodic_update_time_calendar_seconds {
+      hidden: yes
       group_label: "SLAs - Periodic Update"
-      group_item_label: "Avg Calendar Seconds per Ticket"
+      group_item_label: "Total Calendar Seconds per Ticket"
       type: number
-      sql: ${TABLE}.avg_periodic_update_time_calendar_seconds ;;
-      description: "Average Minutes spent in SLA Response."
+      sql: ${TABLE}.total_periodic_update_time_calendar_seconds ;;
+      description: "Total Minutes spent in SLA Response."
     }
 
     dimension: resolution_time_business_seconds {
@@ -844,22 +863,24 @@ view: tickets{
       description: "In general, this is the time from ticket creation to first public comment from an agent."
     }
 
-    dimension: avg_next_reply_time_business_seconds {
-      group_item_label: "Avg Business Seconds per Ticket"
-      label: "Avg NRT Business Seconds per Ticket"
+    dimension: total_next_reply_time_business_seconds {
+      hidden: yes
+      group_item_label: "Total Business Seconds per Ticket"
+      label: "Total NRT Business Seconds per Ticket"
       group_label: "SLAs - NRT"
       type: number
-      sql: ${TABLE}.avg_next_reply_time_business_seconds ;;
-      description: "Average next reply time across the ticket, excluding weekends. NRT is defined as time between oldest unanswered customer comment and the next public comment from an agent."
+      sql: ${TABLE}.total_next_reply_time_business_seconds ;;
+      description: "Total next reply time across the ticket, excluding weekends. NRT is defined as time between oldest unanswered customer comment and the next public comment from an agent."
     }
 
-    dimension: avg_next_reply_time_calendar_seconds {
-      group_item_label: "Avg Calendar Seconds per Ticket"
-      label: "Avg NRT Calendar Seconds per Ticket"
+    dimension: total_next_reply_time_calendar_seconds {
+      hidden: yes
+      group_item_label: "Total Calendar Seconds per Ticket"
+      label: "Total NRT Calendar Seconds per Ticket"
       group_label: "SLAs - NRT"
       type: number
-      sql: ${TABLE}.avg_next_reply_time_calendar_seconds ;;
-      description: "Average next reply time across the ticket, in calendar minutes. NRT is defined as time between oldest unanswered customer comment and the next public comment from an agent."
+      sql: ${TABLE}.total_next_reply_time_calendar_seconds ;;
+      description: "Total next reply time across the ticket, in calendar minutes. NRT is defined as time between oldest unanswered customer comment and the next public comment from an agent."
     }
 
     dimension: speed_of_answer_business_seconds {

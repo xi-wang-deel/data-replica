@@ -980,6 +980,26 @@ view: +tickets {
 
   #### Periodic Wait Time ####
 
+  dimension: avg_periodic_update_time_business_seconds {
+    hidden: yes
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Avg Business Seconds per Ticket"
+    type: number
+    sql: ${total_periodic_update_time_business_seconds}/nullif(${periodic_update_time_metric_instances}, 0) ;;
+    description: "Average Minutes spent in SLA Response, excluding weekends."
+    value_format_name: decimal_2
+  }
+
+  dimension: avg_periodic_update_time_calendar_seconds {
+    hidden: yes
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Avg Calendar Seconds per Ticket"
+    type: number
+    sql: ${total_periodic_update_time_calendar_seconds}/nullif(${periodic_update_time_metric_instances}, 0) ;;
+    description: "Average Seconds spent in SLA Response."
+    value_format_name: decimal_2
+  }
+
   dimension: avg_periodic_update_time_business_minutes {
     group_label: "SLAs - Periodic Update"
     group_item_label: "Avg Business Minutes per Ticket"
@@ -1132,6 +1152,26 @@ view: +tickets {
   }
 
   #### Next Reply Time ####
+
+  dimension: avg_next_reply_time_business_seconds {
+    group_item_label: "Avg Business Seconds per Ticket"
+    label: "Avg NRT Business Seconds per Ticket"
+    group_label: "SLAs - NRT"
+    type: number
+    sql: ${total_next_reply_time_business_seconds}/nullif(${next_reply_time_metric_instances}, 0) ;;
+    description: "Average next reply time across the ticket, excluding weekends. NRT is defined as time between oldest unanswered customer comment and the next public comment from an agent."
+    value_format_name: decimal_2
+  }
+
+  dimension: avg_next_reply_time_calendar_seconds {
+    group_item_label: "Avg Calendar Seconds per Ticket"
+    label: "Avg NRT Calendar Seconds per Ticket"
+    group_label: "SLAs - NRT"
+    type: number
+    sql: ${total_next_reply_time_calendar_seconds}/nullif(${next_reply_time_metric_instances}, 0) ;;
+    description: "Average next reply time across the ticket, including weekends. NRT is defined as time between oldest unanswered customer comment and the next public comment from an agent."
+    value_format_name: decimal_2
+  }
 
   dimension: avg_next_reply_time_business_minutes {
     group_item_label: "Avg Business Minutes per Ticket"
@@ -2367,13 +2407,64 @@ view: +tickets {
 
   ##### Periodic Update Time ########
 
+  measure: sum_periodic_update_time_metric_instances {
+    hidden: yes
+    type: sum
+    value_format: "0.00"
+    sql: ${periodic_update_time_metric_instances} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Total times the next reply time metric is triggered"
+  }
+
+  measure: sum_total_periodic_update_time_business_seconds {
+    hidden: yes
+    type: sum
+    value_format: "0.00"
+    sql: ${total_periodic_update_time_business_seconds} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Total times the next reply time metric is triggered"
+  }
+
+  measure: sum_total_periodic_update_time_calendar_seconds {
+    hidden: yes
+    type: sum
+    value_format: "0.00"
+    sql: ${total_periodic_update_time_calendar_seconds} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Total times the next reply time metric is triggered"
+  }
+
+  measure: average_business_seconds_periodic_update_time {
+    hidden: yes
+    label: "Periodic Update Time Avg Business Seconds"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Avg Seconds Business Minutes"
+    type: number
+    value_format: "0.00"
+    sql: ${sum_total_periodic_update_time_business_seconds}/nullif(${sum_periodic_update_time_metric_instances}, 0) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business Seconds to complete 'Periodic Wait Time' SLA."
+  }
+
+  measure: average_calendar_seconds_periodic_update_time {
+    hidden: yes
+    label: "Periodic Update Time Avg Calendar Seconds"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Avg Seconds Calendar Minutes"
+    type: number
+    value_format: "0.00"
+    sql: ${sum_total_periodic_update_time_calendar_seconds}/nullif(${sum_periodic_update_time_metric_instances}, 0) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar Seconds to complete 'Periodic Wait Time' SLA."
+  }
+
   measure: average_business_minutes_periodic_update_time {
     label: "Periodic Update Time Avg Business Minutes"
     group_label: "SLAs - Periodic Update"
     group_item_label: "Avg Business Minutes"
-    type: average
+    type: number
     value_format: "0.00"
-    sql: ${avg_periodic_update_time_business_minutes} ;;
+    sql: ${average_business_seconds_periodic_update_time}/60 ;;
     drill_fields: [breached_at_detail*]
     description: "Avg Business Minutes to complete 'Periodic Wait Time' SLA."
   }
@@ -2382,9 +2473,9 @@ view: +tickets {
     label: "Periodic Update Time Avg Business Hours"
     group_label: "SLAs - Periodic Update"
     group_item_label: "Avg Business Hours"
-    type: average
+    type: number
     value_format: "0.00"
-    sql: ${avg_periodic_update_time_business_minutes} ;;
+    sql: ${average_business_minutes_periodic_update_time}/60 ;;
     drill_fields: [breached_at_detail*]
     description: "Avg Business Hours to complete 'Periodic Wait Time' SLA."
   }
@@ -2414,7 +2505,8 @@ view: +tickets {
   ##### Reply Time ########
 
   measure: sum_total_reply_time_business_seconds {
-    hidden: yes
+    group_label: "SLAs - RT"
+    # hidden: yes
     type: sum
     value_format: "0.00"
     sql: ${total_reply_time_business_seconds} ;;
@@ -2423,7 +2515,8 @@ view: +tickets {
   }
 
   measure: sum_total_reply_time_calendar_seconds {
-    hidden: yes
+    group_label: "SLAs - RT"
+    # hidden: yes
     type: sum
     value_format: "0.00"
     sql: ${total_reply_time_calendar_seconds} ;;
@@ -2432,9 +2525,10 @@ view: +tickets {
   }
 
   measure: sum_reply_time_metric_instances {
-    hidden: yes
+    group_label: "SLAs - RT"
+    group_item_label: "Metric Instances"
+    # hidden: yes
     type: sum
-    value_format: "0.00"
     sql: ${reply_time_metric_instances} ;;
     drill_fields: [breached_at_detail*]
     description: "Total times the reply time metric is triggered"
@@ -2680,13 +2774,64 @@ view: +tickets {
 
   ##### Next Reply Time ########
 
+  measure: sum_next_reply_time_metric_instances {
+    group_label: "SLAs - NRT"
+    group_item_label: "Metric Instances"
+    type: sum
+    sql: ${next_reply_time_metric_instances} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Total times the next reply time metric is triggered"
+  }
+
+  measure: sum_total_next_reply_time_business_seconds {
+    hidden: yes
+    type: sum
+    value_format: "0.00"
+    sql: ${total_next_reply_time_business_seconds} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Total times the next reply time metric is triggered"
+  }
+
+  measure: sum_total_next_reply_time_calendar_seconds {
+    hidden: yes
+    type: sum
+    value_format: "0.00"
+    sql: ${total_next_reply_time_calendar_seconds} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Total times the next reply time metric is triggered"
+  }
+
+  measure: average_business_seconds_next_reply_time {
+    hidden: yes
+    label: "NRT Avg Business Seconds"
+    group_label: "SLAs - NRT"
+    group_item_label: "Avg Business Seconds"
+    type: number
+    value_format: "0.00"
+    sql: ${sum_total_next_reply_time_business_seconds}/nullif(${sum_next_reply_time_metric_instances}, 0) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Seconds to complete 'Next Reply Time' SLA."
+  }
+
+  measure: average_calendar_seconds_next_reply_time {
+    hidden: yes
+    label: "NRT Avg Calendar Seconds"
+    group_label: "SLAs - NRT"
+    group_item_label: "Avg Calendar Seconds"
+    type: number
+    value_format: "0.00"
+    sql: ${sum_total_next_reply_time_calendar_seconds}/nullif(${sum_next_reply_time_metric_instances}, 0) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Seconds to complete 'Next Reply Time' SLA."
+  }
+
   measure: average_business_minutes_next_reply_time {
     label: "NRT Avg Business Minutes"
     group_label: "SLAs - NRT"
     group_item_label: "Avg Business Minutes"
-    type: average
+    type: number
     value_format: "0.00"
-    sql: ${avg_next_reply_time_business_minutes} ;;
+    sql: ${average_business_seconds_next_reply_time}/60 ;;
     drill_fields: [breached_at_detail*]
     description: "Avg Minutes to complete 'Next Reply Time' SLA."
   }
@@ -2695,9 +2840,9 @@ view: +tickets {
     label: "NRT Avg Business Hs"
     group_label: "SLAs - NRT"
     group_item_label: "Avg Business Hours"
-    type: average
+    type: number
     value_format: "0.00"
-    sql: ${avg_next_reply_time_business_minutes}/60 ;;
+    sql: ${average_business_minutes_next_reply_time}/60 ;;
     drill_fields: [breached_at_detail*]
     description: "Avg Hs to complete 'Next Reply Time' SLA."
   }
@@ -2706,9 +2851,9 @@ view: +tickets {
     label: "Next Reply Avg Calendar Minutes"
     group_label: "SLAs - NRT"
     group_item_label: "Avg Calendar Minutes"
-    type: average
+    type: number
     value_format: "0.00"
-    sql: ${avg_next_reply_time_calendar_minutes} ;;
+    sql: ${average_calendar_seconds_next_reply_time}/60 ;;
     drill_fields: [breached_at_detail*]
     description: "Avg Calendar Minutes to complete 'Next Reply Time' SLA."
   }
@@ -2717,9 +2862,9 @@ view: +tickets {
     label: "Next Reply Avg Calendar Hs"
     group_label: "SLAs - NRT"
     group_item_label: "Avg Calendar Hours"
-    type: average
+    type: number
     value_format: "0.00"
-    sql: ${avg_next_reply_time_calendar_minutes}/60 ;;
+    sql: ${average_calendar_minutes_next_reply_time}/60 ;;
     drill_fields: [breached_at_detail*]
     description: "Avg Calendar Hs to complete 'Next Reply Time' SLA."
   }

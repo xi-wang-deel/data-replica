@@ -31,7 +31,7 @@ view: +fact_ops_headcount_support_rate {
 #{
 
   set: details {
-    fields: [month_month, department, headcount, worker_cost_usd, support_cases, email_support_cases, native_messaging_support_cases, voice_support_cases, slack_support_cases]
+    fields: [month_month, department, headcount, worker_cost_usd, support_cases, workbench_tasks, slack_tasks, admin_tasks, zendesk_tasks, jira_tasks]
   }
 
 #}
@@ -46,7 +46,7 @@ view: +fact_ops_headcount_support_rate {
     label: " 0 - All Tasks Total"
     group_label: "3 -  Workload"
     type: number
-    sql: ${admin_tasks} + ${zendesk_tasks} + ${jira_tasks} + ${workbench_tasks} ;;
+    sql: ${admin_tasks} + ${zendesk_tasks} + ${jira_tasks} + ${workbench_tasks} + ${slack_tasks} ;;
     description: "Number of all workload tasks that are completed by this department in this month"
   }
 
@@ -161,6 +161,15 @@ view: +fact_ops_headcount_support_rate {
     value_format_name: decimal_0
   }
 
+  measure: total_slack_tasks {
+    label: "0 - Slack Tasks Total"
+    group_label: "3 - Workload"
+    type: sum
+    sql: ${slack_tasks} ;;
+    description: "Total number of slack tasks solved by this department in this month. This is not reliable for any granularity higher than department x month."
+    value_format_name: decimal_0
+  }
+
   measure: total_tasks {
     label: "0 - All Tasks Total"
     group_label: "3 - Workload"
@@ -256,6 +265,16 @@ view: +fact_ops_headcount_support_rate {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
+  measure: cost_per_slack_task {
+    label: "Cost Per Slack Task"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_worker_cost} / NULLIF(${total_slack_tasks}, 0) ;;
+    description: "Average cost per support ticket."
+    drill_fields: [details*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
   measure: cost_per_task {
     label: "Cost Per Task"
     group_label: "4 - Efficiency"
@@ -322,6 +341,16 @@ view: +fact_ops_headcount_support_rate {
     type: number
     sql: ${total_workbench_tasks} / NULLIF(${total_headcount}, 0) ;;
     description: "Number of workbench tasks resolved per headcount."
+    drill_fields: [details*]
+    value_format: "#,##0.00"
+  }
+
+  measure: slack_tasks_per_head {
+    label: " 0 - Slack Tasks Per HC"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_slack_tasks} / NULLIF(${total_headcount}, 0) ;;
+    description: "Number of slack tasks resolved per headcount."
     drill_fields: [details*]
     value_format: "#,##0.00"
   }
