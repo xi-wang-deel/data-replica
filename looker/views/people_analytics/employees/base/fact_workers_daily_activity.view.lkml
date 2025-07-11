@@ -120,25 +120,25 @@ view: fact_workers_daily_activity {
   }
 
   dimension: base_annual_compensation {
-    type: string
+    type: number
     sql: ${TABLE}.base_annual_compensation ;;
     description: "The base pay amount standardized as an annual payment"
   }
 
   dimension: monthly_compensation_estimated_usd {
-    type: string
+    type: number
     sql: ${TABLE}.monthly_compensation_estimated_usd ;;
     description: ""
   }
 
   dimension: on_target_bonus_monthly_usd {
-    type: string
+    type: number
     sql: ${TABLE}.on_target_bonus_monthly_usd ;;
     description: ""
   }
 
   dimension: on_target_commission_monthly_usd {
-    type: string
+    type: number
     sql: ${TABLE}.on_target_commission_monthly_usd ;;
     description: ""
   }
@@ -162,25 +162,25 @@ view: fact_workers_daily_activity {
   }
 
   dimension: et_compensation_rate {
-    type: string
+    type: number
     sql: ${TABLE}.et_compensation_rate ;;
     description: "The compensation rate (gross value) in contract payment currency"
   }
 
   dimension: et_annualized_compensation_estimated {
-    type: string
+    type: number
     sql: ${TABLE}.et_annualized_compensation_estimated ;;
     description: "Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
 
   dimension: et_compensation_rate_usd {
-    type: string
+    type: number
     sql: ${TABLE}.et_compensation_rate_usd ;;
     description: "The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)"
   }
 
   dimension: et_annualized_compensation_estimated_usd {
-    type: string
+    type: number
     sql: ${TABLE}.et_annualized_compensation_estimated_usd ;;
     description: "The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
