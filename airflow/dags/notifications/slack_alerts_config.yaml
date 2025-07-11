@@ -1063,25 +1063,25 @@
   owner: marketing
   type: send_query_results
   schedule_interval: '@daily'
-  channel: C04SEHYPA85 # GTM Analytics Internal, for now
+  channel: C095DGDF802
   message: | 
-    Yesterday > 1% of marketing qualified contacts failed to push to Salesforce <@U04KBREFN0Z> <@U07LB9R6919>
+    Yesterday > 5% of marketing qualified contacts failed to push to Salesforce <@U04KBREFN0Z> <@U07LB9R6919>
   model: alert_salesforce_sync_perc_contact
 
 - name: salesforce_sync_perc_lead
   owner: marketing
   type: send_query_results
   schedule_interval: '@daily'
-  channel: C04SEHYPA85 # GTM Analytics Internal, for now
+  channel: C095DGDF802
   message: | 
-    Yesterday > 1% of marketing qualified leads failed to push to Salesforce <@U04KBREFN0Z> <@U07LB9R6919>
+    Yesterday > 5% of marketing qualified leads failed to push to Salesforce <@U04KBREFN0Z> <@U07LB9R6919>
   model: alert_salesforce_sync_perc_lead
 
 - name: salesforce_sync_errors_contact
   owner: marketing
   type: send_query_results
   schedule_interval: '@daily'
-  channel: C04SEHYPA85 # GTM Analytics Internal, for now
+  channel: C095DGDF802
   message: |
     Most common sync errors on Contact
   model: alert_salesforce_sync_errors_contact
@@ -1090,7 +1090,7 @@
   owner: marketing
   type: send_query_results
   schedule_interval: '@daily'
-  channel: C04SEHYPA85 # GTM Analytics Internal, for now
+  channel: C095DGDF802
   message: |
     Most common sync errors on Lead
   model: alert_salesforce_sync_errors_lead
