@@ -48,7 +48,6 @@ view: +treasury_funding_tasks {
         funded_amount,
         external_funded_amount,
         mark_as_funded,
-        cycle_raw,
         due_raw,
         payout_executing_raw,
         external_funded_raw,
