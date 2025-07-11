@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub'],
+    tags = ['core', 'product_data_hub', 'weekly_full_refresh'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -56,10 +56,7 @@ enablement_metric as (
         'enablement' as metric_category,
         'count_orgs_w_deel_hr_setup_date' as metric_name,
         coalesce(joined.count_orgs_w_deel_hr_setup_date, 0) as metric_value,
-        case
-            when metric_value = 1 then 'enabled'
-            else 'no_enablement'
-        end as feature_metric_status,
+        iff(metric_value = 1, 'enabled', 'no_enablement') as feature_metric_status,
         coalesce(feature_metric_status = 'enabled', false) as is_observed
     from joined
         inner join {{ ref('int_product_features') }} as pf
@@ -106,16 +103,18 @@ first_time_off_or_time_tracking as (
             on fto.organization_id = ftt.organization_id
 ),
 
-first_adoption_date as (
-    select
-        organization_id,
-        min(reporting_date) as first_adoption_date
-    from {{ this }}
-    where
-        metric_category = 'adoption'
-        and is_observed = true
-    group by organization_id
-),
+{% if is_incremental() %}
+    first_adoption_date as (
+        select
+            organization_id,
+            min(reporting_date) as first_adoption_date
+        from {{ this }}
+        where
+            metric_category = 'adoption'
+            and is_observed = true
+        group by organization_id
+    ),
+{% endif %}
 
 adopted_metric as (
     select
@@ -128,12 +127,14 @@ adopted_metric as (
 
         -- Enforce immutability: prioritize first_adoption_date, fallback to regular logic
         case
-            when
-                em.is_observed = true
-                and fad.first_adoption_date is not null
-                and joined.reporting_date >= fad.first_adoption_date
-                then 1
-            when
+            {% if is_incremental() %}
+                when -- first_adoption_date
+                    em.is_observed = true
+                    and fad.first_adoption_date is not null
+                    and joined.reporting_date >= fad.first_adoption_date
+                    then 1
+            {% endif %}
+            when -- fallback to regular logic
                 em.is_observed = true
                 and fto.first_time_off_or_time_tracking_date <= joined.reporting_date
                 then 1
@@ -141,12 +142,14 @@ adopted_metric as (
         end as metric_value,
 
         case
-            when
-                em.is_observed = true
-                and fad.first_adoption_date is not null
-                and joined.reporting_date >= fad.first_adoption_date
-                then 'adopted'
-            when
+            {% if is_incremental() %}
+                when -- first_adoption_date
+                    em.is_observed = true
+                    and fad.first_adoption_date is not null
+                    and joined.reporting_date >= fad.first_adoption_date
+                    then 'adopted'
+            {% endif %}
+            when -- fallback to regular logic
                 em.is_observed = true
                 and fto.first_time_off_or_time_tracking_date <= joined.reporting_date
                 then 'adopted'
@@ -154,12 +157,14 @@ adopted_metric as (
         end as feature_metric_status,
 
         case
-            when
-                em.is_observed = true
-                and fad.first_adoption_date is not null
-                and joined.reporting_date >= fad.first_adoption_date
-                then true
-            when
+            {% if is_incremental() %}
+                when -- first_adoption_date
+                    em.is_observed = true
+                    and fad.first_adoption_date is not null
+                    and joined.reporting_date >= fad.first_adoption_date
+                    then true
+            {% endif %}
+            when-- fallback to regular logic
                 em.is_observed = true
                 and fto.first_time_off_or_time_tracking_date <= joined.reporting_date
                 then true
@@ -176,9 +181,12 @@ adopted_metric as (
         left join first_time_off_or_time_tracking as fto
             on
                 em.organization_id = fto.organization_id
-        left join first_adoption_date as fad
-            on
-                joined.organization_id = fad.organization_id
+                {% if is_incremental() %}
+            left join first_adoption_date as fad
+                on
+                    joined.organization_id = fad.organization_id
+                {% endif %}
+
 ),
 
 habit_features_union as (
@@ -209,7 +217,7 @@ habit_features_union as (
 
         {% if is_incremental() %}
             where reporting_date >= (
-                select coalesce(max(reporting_date), '2015-01-01')
+                select coalesce(max(reporting_date), '2015-01-01') --noqa
                 from {{ this }}
             )
         {% endif %}
@@ -222,8 +230,8 @@ habit_features_union as (
 
 habit_features as (
     select
-        reporting_date,
-        organization_id,
+        reporting_date, --noqa
+        organization_id, --noqa
 
         -- Adoption flags for habit activation features
         {% for feature in habit_activation_features %}
@@ -250,7 +258,7 @@ habit_features as (
             {% endfor %}
         )
 
-    group by reporting_date, organization_id
+    group by reporting_date, organization_id --noqa
 ),
 
 first_activation_date as (
@@ -311,7 +319,7 @@ activation_metric as (
                 and habit_features.sum_habit_features_adopted_30d >= 4
                 then 'activated'
             else 'no_activation'
-        end as feature_metric_status,
+        end as feature_metric_status, --noqa
 
         coalesce(
             first_activation_date.first_habit_date is not null
