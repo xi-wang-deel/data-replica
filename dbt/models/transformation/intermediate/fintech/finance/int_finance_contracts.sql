@@ -39,7 +39,7 @@ with int_contracts as ( /* union deleted contracts to capture contract_type*/
         dc.status,
         null as is_active_now,
         true as is_contract_deleted
-    from {{ ref('stg_deel_public__deleted_contracts') }} dc
+    from {{ ref('stg_deel_public__deleted_contracts') }} as dc
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts
             on dc.contract_id = eor_contracts.contract_id
 ),
@@ -59,7 +59,9 @@ final as ( /* product per contract */
         ic.contract_type_main,
         case
             when ic.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when ic.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
+            when
+                ic.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks', 'commission', 'milestones')
+                then 'ic'
             when ic.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
             else 'others'
         end as contract_aggregation, /* definition from revenue dashboard */
