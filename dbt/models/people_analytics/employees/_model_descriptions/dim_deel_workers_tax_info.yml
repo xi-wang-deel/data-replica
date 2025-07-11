@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: dim_deel_workers_tax_info
+    config:
+      group: people
+    description: |
+      Table containing Tax documentation information. Each row is a contract on Deel
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc('ddd_int_workers__contract_id') }}
+        data_tests:
+          - unique
+          - not_null
+        config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: tax_doc_number
+        description: |
+          {{ doc('dim_deel_workers_tax_info__tax_doc_number') }}
+
+      - name: tax_doc_name
+        description: |
+          {{ doc('dim_deel_workers_tax_info__tax_doc_name') }}

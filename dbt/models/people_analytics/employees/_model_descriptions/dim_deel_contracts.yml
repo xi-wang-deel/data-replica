@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: dim_deel_contracts
+    config:
+      group: people
+    description: |
+      Table containing all contracts of Deelers. Each row is a contract
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("ddd_int_employment_terms__contract_oid") }}
+        data_tests:
+          - unique
+          - not_null
+        config:
+          severity: warn
+          meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: is_primary_employment
+        description: |
+          {{ doc("ddd_int_employment_terms__is_primary") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_category") }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc("ddd_int_employment_terms__actual_end_date") }}
+
+      - name: base_annual_compensation
+        description: |
+          {{ doc('ddd_int_employment_terms__annualized_compensation_estimated') }}
+        data_tests:
+          - dbt_utils.accepted_range:
+              name: negative_compensation
+              min_value: 0
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: contract_type_main
+        description: |
+          {{ doc('stg_deel_public__contract__contract_type_main') }}
+
+      - name: compensation_currency
+        description: |
+          {{ doc("ddd_int_employment_terms__compensation_currency") }}
+
+      - name: compensation_rate
+        description: |
+          {{ doc("ddd_int_employment_terms__compensation_rate") }}
+
+      - name: compensation_scale
+        description: |
+          {{ doc("ddd_int_employment_terms__compensation_scale") }}
+
+      - name: estimated_usd_base_annual_compensation
+        description: |
+          {{ doc('dim_deel_contracts__estimated_usd_base_annual_compensation') }}

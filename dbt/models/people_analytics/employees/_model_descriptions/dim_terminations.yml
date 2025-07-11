@@ -8,181 +8,78 @@ models:
       Table containing data on Contract Terminations for all contract types, for Deel internal workers.
 
     columns:
+      - name: termination_id
+        description: | 
+          {{ doc("ddd_int_terminations__termination_id") }}
+        data_tests:
+          - not_null
+          - unique
+        config:
+          severity: warn
+          meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
       - name: contract_id
-        description: |
-          {{ doc("int_contract_terminations__contract_id") }}
+        description: | 
+          {{ doc("ddd_int_employment_terms__contract_oid") }}
         data_tests:
           - unique
           - not_null
-
-      - name: termination_id
-        description: |
-          {{ doc("int_contract_terminations__termination_id") }}
-
-      - name: termination_type
-        description: |
-          {{ doc("int_contract_terminations__termination_type") }}
+        config:
+          severity: warn
+          meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: termination_impact
         description: |
-          {{ doc("int_contract_terminations__termination_impact") }}
+          {{ doc("ddd_int_terminations__termination_impact") }}
 
-      - name: contract_type_main
+      - name: deel_people_id
         description: |
-          {{ doc("int_contract_terminations__contract_type_main") }}
+          {{ doc("ddd_int_employment_terms__deel_people_id") }}
 
-      - name: is_termination_addressable
+      - name: termination_executed_by_deel_people_id
         description: |
-          {{ doc("int_contract_terminations__is_termination_addressable") }}
+          {{ doc("ddd_int_terminations__termination_executed_by_deel_people_id") }}
 
-      - name: termination_description
+      - name: termination_executed_by_name
         description: |
-          {{ doc("int_contract_terminations__termination_description") }}
+          {{ doc("ddd_int_terminations__termination_executed_by_name") }}
+
+      - name: termination_initiated_by
+        description: |
+          {{ doc("ddd_int_terminations__termination_initiated_by") }}
 
       - name: termination_reason
         description: |
-          {{ doc("int_contract_terminations__termination_reason") }}
+          {{ doc("ddd_int_terminations__termination_reason") }}
 
-      - name: termination_reason_id
+      - name: termination_type
         description: |
-          {{ doc("int_contract_terminations__termination_reason_id") }}
+          {{ doc("dim_terminations__termination_type") }}
 
-      - name: termination_created_at
+      - name: severance_amount
         description: |
-          {{ doc("int_contract_terminations__termination_created_at") }}
+          {{ doc("ddd_int_terminations__severance_amount") }}
 
-      - name: ic_termination_initiated_by_profile_id
+      - name: deposit_refund_amount
         description: |
-          {{ doc("int_ic_contract_terminations__initiated_by_profile_id") }}
+          {{ doc("ddd_int_terminations__deposit_refund_amount") }}
 
-      - name: organization_id
+      - name: is_eligible_for_rehire
         description: |
-          {{ doc("int_ic_contract_terminations__organization_id") }}
-
-      - name: ic_termination_letter_file_id
-        description: |
-          {{ doc("int_ic_contract_terminations__termination_letter_file_id") }}
-
-      - name: ic_termination_letter_id
-        description: |
-          {{ doc("int_ic_contract_terminations__termination_letter_id") }}
-
-      - name: ic_termination_cancel_signature_reason
-        description: |
-          {{ doc("int_ic_contract_terminations__cancel_signature_reason") }}
-
-      - name: ic_termination_frequency
-        description: |
-          {{ doc("int_ic_contract_terminations__frequency") }}
-
-      - name: ic_termination_initiated_by_side
-        description: |
-          {{ doc("int_ic_contract_terminations__initiated_by_side") }}
-
-      - name: ic_is_termination_letter_signed
-        description: |
-          {{ doc("int_ic_contract_terminations__is_termination_letter_signed") }}
-
-      - name: ic_termination_signature_requirement_type
-        description: |
-          {{ doc("int_ic_contract_terminations__signature_requirement_type") }}
-
-      - name: ic_termination_letter_client_signed_at
-        description: |
-          {{ doc("int_ic_contract_terminations__termination_letter_client_signed_at") }}
-
-      - name: hris_termination_id
-        description: |
-          {{ doc("deel_public_hris_termination_details__id") }}
-
-      - name: hris_termination_profile_id
-        description: |
-          {{ doc("deel_public_hris_termination_details__hris_profile_id") }}
-
-      - name: hris_termination_responsibility_assignee
-        description: |
-          {{ doc("deel_public_hris_termination_details__responsibility_assignee") }}
-
-      - name: hris_termination_is_voluntary
-        description: |
-          {{ doc("deel_public_hris_termination_details__is_voluntary") }}
-
-      - name: hris_termination_additional_details
-        description: |
-          {{ doc("deel_public_hris_termination_details__additional_details") }}
-
-      - name: hris_termination_effective_from
-        description: |
-          {{ doc("deel_public_hris_termination_details__effective_from") }}
-
-      - name: hris_termination_executed_by
-        description: |
-          {{ doc("deel_public_hris_termination_details__executed_by") }}
-
-      - name: hris_termination_status
-        description: |
-          {{ doc("deel_public_hris_termination_details__status") }}
-
-      - name: hris_termination_confirmed_vacation_days_used
-        description: |
-          {{ doc("deel_public_hris_termination_details__confirmed_vacation_days_used") }}
-
-      - name: hris_termination_agent_profile_id
-        description: |
-          {{ doc("deel_public_hris_termination_details__agent_profile_id") }}
-
-      - name: hris_termination_state
-        description: |
-          {{ doc("deel_public_hris_termination_details__state") }}
-
-      - name: hris_termination_payroll_type
-        description: |
-          {{ doc("deel_public_hris_termination_details__payroll_type") }}
-
-      - name: hris_termination_last_date_of_work
-        description: |
-          {{ doc("deel_public_hris_termination_details__last_date_of_work") }}
-
-      - name: hris_termination_desired_end_date
-        description: |
-          {{ doc("deel_public_hris_termination_details__desired_end_date") }}
-
-      - name: hris_termination_confirmed_client_notification
-        description: |
-          {{ doc("deel_public_hris_termination_details__confirmed_client_notification") }}
-
-      - name: hris_termination_icp_profile_id
-        description: |
-          {{ doc("deel_public__hris_termination_requests_prms_icp_profile_id") }}
-
-      - name: hris_termination_total_processing_minutes
-        description:  |
-          {{ doc("int_hris_termination_details__total_processing_minutes") }}
-
-      - name: hris_termination_is_termination_marked_open
-        description: |
-          {{ doc("deel_public__hris_termination_checks_is_termination_marked_open") }}
-
-      - name: hris_termination_is_vacation_days_confirmed_with_client
-        description: |
-          {{ doc("deel_public__hris_termination_checks_is_vacation_days_confirmed_with_client") }}
-
-      - name: hris_termination_is_severance_confirmed_with_icp
-        description: |
-          {{ doc("deel_public__hris_termination_checks_is_severance_confirmed_with_icp") }}
-
-      - name: hris_termination_is_end_date_confirmed_with_client
-        description: |
-          {{ doc("deel_public__hris_termination_checks_is_end_date_confirmed_with_client") }}
-
-      - name: hris_termination_client_confirmed_at
-        description: |
-          {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
-
-      - name: termination_updated_at
-        description: |
-          {{ doc("int_contract_terminations__termination_updated_at") }}
+          {{ doc("ddd_int_terminations__is_eligible_for_rehire") }}
 
       - name: is_termination_executed
         description: |
-          {{ doc("int_contract_terminations__is_termination_executed") }}
+          {{ doc("ddd_int_terminations__is_termination_executed") }}
+
+      - name: termination_created_at
+        description: |
+          {{ doc("ddd_int_terminations__termination_created_at") }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("ddd_int_terminations__termination_end_date") }}
+
+      - name: custom_termination_reason
+        description: |
+          {{ doc("ddd_int_terminations__custom_termination_reason") }}

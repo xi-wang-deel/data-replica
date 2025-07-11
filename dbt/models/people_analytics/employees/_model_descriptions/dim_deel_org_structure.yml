@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: dim_deel_org_structure
+    config:
+      group: people
+    description: |
+      Table containing the Organizational Structure for each worker in Deel. Each row is a worker
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: department_route
+        description: |
+          {{ doc('dim_deel_org_structure__department_route') }}
+
+      - name: department
+        description: |
+          {{ doc('dim_deel_org_structure__department') }}
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_org_structure__finance_department') }}
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+            
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_3') }}
+
+      - name: department_tier_4
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_4') }}
+
+      - name: department_tier_5
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_5') }}
+
+      - name: department_top_level
+        description: |
+          {{ doc('dim_deel_employees_hris__department_top_level')}}
+        data_tests:
+          - accepted_values:
+              name: not_allowed_department_top_level
+              values: ['S&M', 'R&D', 'Local Payroll', 'Hofy', 'G&A', 'COGS' ]
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: preferred_name
+        description: |
+          {{ doc('deel_public_hris_profiles__preferred_name') }}
+
+      - name: division
+        description: |
+          {{ doc("dim_deel_org_structure__division") }}

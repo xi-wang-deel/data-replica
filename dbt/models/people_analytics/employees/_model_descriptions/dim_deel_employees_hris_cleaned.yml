@@ -136,13 +136,6 @@ models:
       - name: base_annual_compensation
         description: |
           {{ doc('ddd_int_employment_terms__annualized_compensation_estimated') }}
-        data_tests:
-          - dbt_utils.accepted_range:
-              name: negative_compensation
-              min_value: 0
-              config:
-                severity: warn
-                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: manager_preferred_name
         description: |
@@ -319,46 +312,6 @@ models:
         description: |
           {{ doc('dim_deel_employees_hris__hr_business_partner') }}
 
-      - name: department_route
-        description: |
-          {{ doc('dim_deel_employees_hris__department_route') }}
-
-      - name: finance_department
-        description: |
-          {{ doc('dim_deel_employees_hris__finance_department') }}
-
-      - name: department_tier_2
-        description: |
-          {{ doc('dim_deel_employees_hris__department_tier_2') }}
-
-      - name: department_tier_3
-        description: |
-          {{ doc('dim_deel_employees_hris__department_tier_3') }}
-
-      - name: department_tier_4
-        description: |
-          {{ doc('dim_deel_employees_hris__department_tier_4') }}
-
-      - name: department_tier_5
-        description: |
-          {{ doc('dim_deel_employees_hris__department_tier_5') }}
-
-      - name: department_tier_6
-        description: |
-          {{ doc('dim_deel_employees_hris__department_tier_6') }}
-
-      - name: department_tier_7
-        description: |
-          {{ doc('dim_deel_employees_hris__department_tier_7') }}
-
-      - name: department_tier_8
-        description: |
-          {{ doc('dim_deel_employees_hris__department_tier_8') }}
-
-      - name: department_tier_9
-        description: |
-          {{ doc('dim_deel_employees_hris__department_tier_9') }}
-
       - name: manager_level_2
         description: |
           {{ doc('dim_deel_employees_hris__manager_level_2') }}
@@ -443,9 +396,6 @@ models:
         description: |
           {{ doc('dim_deel_employees_hris__region_tier') }}
 
-      - name: target_bonus_amount
-        description: |
-          {{ doc('dim_deel_employees_hris__target_bonus_amount') }}
 
       - name: target_annual_bonus_pct_base_pay
         description: |
@@ -493,7 +443,7 @@ models:
 
       - name: termination_type
         description: |
-          {{ doc('contract_terminations__termination_type') }}
+          {{ doc('dim_terminations__termination_type') }}
 
       - name: acquired_org
         description: |
@@ -531,10 +481,6 @@ models:
         description: |
           {{ doc('dim_deel_employees_hris__birthday') }}
 
-      - name: target_annual_bonus
-        description: |
-          {{ doc('dim_deel_employees_hris__target_annual_bonus') }}
-
       - name: hrbp_email
         description: |
           {{ doc('dim_department_lookup__hrbp_email')}}
@@ -542,17 +488,6 @@ models:
       - name: department_head
         description: |
           {{ doc('dim_department_lookup__dept_head')}}
-
-      - name: department_top_level
-        description: |
-          {{ doc('dim_deel_employees_hris__department_top_level')}}
-        data_tests:
-          - accepted_values:
-              name: not_allowed_department_top_level
-              values: ['S&M', 'R&D', 'Local Payroll', 'Hofy', 'G&A', 'COGS' ]
-              config:
-                severity: warn
-                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: contract_type
         description: |
@@ -608,15 +543,7 @@ models:
 
       - name: estimated_usd_base_annual_compensation
         description: |
-          {{ doc('dim_deel_employees_hris_cleaned__estimated_usd_base_annual_compensation') }}
-
-      - name: target_commission_amount_estimated_usd
-        description: |
-          {{ doc('dim_deel_employees_hris_cleaned__target_commission_amount_estimated_usd') }}
-
-      - name: target_bonus_annual_amount_estimated_usd
-        description: |
-          {{ doc('dim_deel_employees_hris_cleaned__target_bonus_annual_amount_estimated_usd') }}
+          {{ doc('dim_deel_contracts__estimated_usd_base_annual_compensation') }}
 
       - name: annual_benefits_plan_cost
         description: |
@@ -670,14 +597,6 @@ models:
         description: |
           {{ doc('deel_public_hris_profiles__external_id') }}
 
-      - name: tax_doc_number
-        description: |
-          {{ doc('dim_deel_employees_hris_cleaned__tax_doc_number') }}
-
-      - name: tax_doc_name
-        description: |
-          {{ doc('dim_deel_employees_hris_cleaned__tax_doc_name') }}
-
       - name: is_eligible_for_rehire
         description: |
           {{ doc("ddd_int_terminations__is_eligible_for_rehire") }}
@@ -711,7 +630,7 @@ models:
 
       - name: division
         description: |
-          {{ doc("dim_deel_employees_hris_cleaned__division") }}
+          {{ doc("dim_deel_org_structure__division") }}
 
       - name: has_manager_role
         description: |
@@ -720,3 +639,43 @@ models:
       - name: hris_profile_id
         description: |
           {{ doc("deel_public_hris_profiles__hris_profile_id") }}
+
+      - name: department_route
+        description: |
+          {{ doc('dim_deel_org_structure__department_route') }}
+
+      - name: department
+        description: |
+          {{ doc('dim_deel_org_structure__department') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_org_structure__finance_department') }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_3') }}
+
+      - name: department_tier_4
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_4') }}
+
+      - name: department_tier_5
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_5') }}
+
+      - name: department_top_level
+        description: |
+          {{ doc('dim_deel_employees_hris__department_top_level')}}
+
+      - name: tax_doc_number
+        description: |
+          {{ doc('dim_deel_workers_tax_info__tax_doc_number') }}
+
+      - name: tax_doc_name
+        description: |
+          {{ doc('dim_deel_workers_tax_info__tax_doc_name') }}

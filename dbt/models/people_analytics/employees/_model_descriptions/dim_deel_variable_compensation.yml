@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: dim_deel_variable_compensation
+    config:
+      group: people
+    description:  |
+      Table containing data on Deelers' variable compensation entries. 
+      Each row is contract which has either bonus or commission pays
+
+    tests:
+      - dbt_utils.expression_is_true:
+          name: commission_or_bonus_is_not_null
+          expression: "coalesce(target_annual_bonus,0) + coalesce(on_target_commission,0) > 0"
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: contract_oid
+        description: |
+          {{ doc('ddd_int_workers__contract_id') }}
+        data_tests:
+          - not_null
+          - unique
+        config:
+          severity: warn
+          meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_hris_profiles__hris_profile_id") }}
+
+      - name: bonus_effective_date
+        description: |
+          {{ doc('dim_deel_variable_compensation__bonus_effective_date') }}
+
+      - name: bonus_currency
+        description: |
+          {{ doc('dim_deel_variable_compensation__bonus_currency') }}
+
+      - name: bonus_type
+        description: |
+          {{ doc('dim_deel_variable_compensation__bonus_type') }}
+
+      - name: bonus_frequency
+        description: |
+          {{ doc('dim_deel_variable_compensation__bonus_frequency') }}
+
+      - name: commission_effective_date
+        description: |
+          {{ doc('dim_deel_variable_compensation__commission_effective_date') }}
+
+      - name: commission_currency
+        description: |
+          {{ doc('dim_deel_variable_compensation__commission_currency') }}
+
+      - name: commission_type
+        description: |
+          {{ doc('dim_deel_variable_compensation__commission_type') }}
+
+      - name: commission_frequency
+        description: |
+          {{ doc('dim_deel_variable_compensation__commission_frequency') }}
+
+      - name: on_target_commission
+        description: |
+          {{ doc('dim_deel_variable_compensation__on_target_commission') }}
+
+      - name: target_bonus_annual_amount_estimated_usd
+        description: |
+          {{ doc('dim_deel_variable_compensation__target_bonus_annual_amount_estimated_usd') }}
+
+      - name: target_commission_amount_estimated_usd
+        description: |
+          {{ doc('dim_deel_variable_compensation__target_commission_amount_estimated_usd') }}
+
+      - name: target_bonus_amount
+        description: |
+          {{ doc('dim_deel_variable_compensation__target_bonus_amount') }}
+
+      - name: target_annual_bonus
+        description: |
+          {{ doc('dim_deel_variable_compensation__target_annual_bonus') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}

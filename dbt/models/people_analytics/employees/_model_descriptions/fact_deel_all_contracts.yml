@@ -108,7 +108,7 @@ models:
 
       - name: target_commission_amount_estimated_usd
         description: |
-          {{ doc('dim_deel_employees_hris_cleaned__target_commission_amount_estimated_usd') }}
+          {{ doc('dim_deel_variable_compensation__target_commission_amount_estimated_usd') }}
 
       - name: target_bonus_amount
         description: |
@@ -116,7 +116,7 @@ models:
 
       - name: target_bonus_annual_amount_estimated_usd
         description: |
-          {{ doc('dim_deel_employees_hris_cleaned__target_bonus_annual_amount_estimated_usd') }}
+          {{ doc('dim_deel_variable_compensation__target_bonus_annual_amount_estimated_usd') }}
 
       - name: worker_start_date
         description: |
