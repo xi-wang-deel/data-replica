@@ -62,3 +62,19 @@ models:
       - name: department_top_level
         description: |
           {{ doc('dim_deel_employees_hris__department_top_level')}}
+
+      - name: was_active_last_day_of_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_last_day_of_month") }}
+
+      - name: was_active_whole_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_whole_month") }}
+
+      - name: was_terminated_this_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_terminated_this_month") }}
+
+      - name: was_hired_this_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_hired_this_month") }}

@@ -75,6 +75,10 @@ final as (
         f.simplified_job_title,
         f.job_title,
         f.was_active_first_day_of_month,
+        f.was_active_last_day_of_month,
+        f.was_active_whole_month,
+        f.was_hired_this_month,
+        f.was_terminated_this_month,
         idc.is_active_role_type
     from {{ ref('fact_workers_daily_activity') }} as f
         left join work_emails as we
