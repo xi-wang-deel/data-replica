@@ -39,6 +39,14 @@ view: dim_deel_it_users {
     description: "Worker profile UUID for the Deel platform"
   }
 
+  dimension: worker_id {
+    label: "Deel Worker ID"
+    type: number
+    group_label: "IDs"
+    sql: ${TABLE}.worker_id ;;
+    description: "Public Worker ID for the Deel platform"
+  }
+
   dimension: organization_id {
     label: "Organization ID"
     type: string
