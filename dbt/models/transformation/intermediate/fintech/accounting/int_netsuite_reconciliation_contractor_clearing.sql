@@ -60,14 +60,6 @@ load_organization as (
     from {{ ref('base_organization') }}
 ),
 
-load_legal_entity as (
-    select
-        legal_entity_id,
-        organization_id
-
-    from {{ ref('int_legal_entity') }}
-),
-
 load_contractor_balances as (
     select
         transaction_id,
@@ -102,15 +94,49 @@ ns_adjusted_invoice as (
 ),
 
 ns_invoice_issued as (
-    select *
+    select
+        ns_invoice_id,
+        ns_transaction_date,
+        ns_posting_date,
+        ns_link_to_inv_invoice_id,
+        ns_external_id,
+        array_to_string(array_agg(distinct ns_external_id_prefix), ',') as ns_unique_key,
+        array_to_string(array_agg(distinct ns_external_id_prefix), ',') as ns_external_id_prefix,
+        array_to_string(array_agg(distinct ns_external_id_suffix), ',') as ns_external_id_suffix,
+        array_to_string(array_agg(distinct ns_journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(distinct ns_created_by_email), ',') as ns_created_by_email,
+        max(ns_is_ns_automated_creation) as ns_is_ns_automated_creation,
+        array_to_string(array_agg(distinct ns_transaction_id), ',') as ns_transaction_id,
+        sum(ns_amount_usd) as ns_amount_usd,
+        sum(ns_amount_lc) as ns_amount_lc
+
     from ns_adjusted_invoice
-    where ns_amount_usd > 0
+    group by all
+    having
+        sum(ns_amount_lc) > 0
 ),
 
 ns_ic_payin as (
-    select *
+    select
+        ns_invoice_id,
+        ns_transaction_date,
+        ns_posting_date,
+        ns_link_to_inv_invoice_id,
+        ns_external_id,
+        array_to_string(array_agg(distinct ns_external_id_prefix), ',') as ns_unique_key,
+        array_to_string(array_agg(distinct ns_external_id_prefix), ',') as ns_external_id_prefix,
+        array_to_string(array_agg(distinct ns_external_id_suffix), ',') as ns_external_id_suffix,
+        array_to_string(array_agg(distinct ns_journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(distinct ns_created_by_email), ',') as ns_created_by_email,
+        max(ns_is_ns_automated_creation) as ns_is_ns_automated_creation,
+        array_to_string(array_agg(distinct ns_transaction_id), ',') as ns_transaction_id,
+        sum(ns_amount_usd) as ns_amount_usd,
+        sum(ns_amount_lc) as ns_amount_lc
+
     from ns_adjusted_invoice
-    where ns_amount_usd < 0
+    group by all
+    having
+        sum(ns_amount_lc) <= 0
 ),
 
 platform_ic_invoice_issued as (
@@ -149,37 +175,13 @@ platform_partner_invoice_issued as (
         left join load_organization as o on fc.organization_id = o.organization_id
     where
         fc.type = 'PAYMENT'
-        and b.contract_contractor_type = 'other'
+        and b.contract_contractor_type = 'partner'
         and iff(
             (o.name = 'Deel HQ' and c.team_id not in (3022, 126549, 126558, 121208, 294676)) -- All teams of Deel except acquired
             or (c.team_id in (3022, 126549, 126558) and platform_at > '2024-08-01') -- Teams from Hofy, part of Deel after acquired
             or (c.team_id in (121208, 294676) and platform_at > '2024-12-01'), -- Teams from Atlantic Money, part of Deel after acquired
             true, false
         ) = false
-),
-
-platform_failed_and_return_invoice_issued as (
-    select
-        c.invoice_id as platform_invoice_id,
-        'refunded_failed_invoice_issued' as source,
-        c.amount_usd as platform_amount_usd,
-        c.amount_lc as platform_amount_lc,
-        c.issued_at as platform_at
-
-    from load_child_invoices as c
-        left join load_organization as o on c.organization_id = o.organization_id
-        left join load_legal_entity as l on c.sender_legal_entity_id = l.legal_entity_id
-    where
-        c.type = 'PAYMENT'
-        and c.contract_type_main = 'ic'
-        and c.status in ('refunded', 'failed')
-        and iff(
-            (o.name = 'Deel HQ' and c.team_id not in (3022, 126549, 126558, 121208, 294676)) -- All teams of Deel except acquired
-            or (c.team_id in (3022, 126549, 126558) and platform_at > '2024-08-01') -- Teams from Hofy, part of Deel after acquired
-            or (c.team_id in (121208, 294676) and platform_at > '2024-12-01'), -- Teams from Atlantic Money, part of Deel after acquired
-            true, false
-        ) = false
-        and c.invoice_id not in (select distinct platform_ic_invoice_issued.platform_invoice_id from platform_ic_invoice_issued)
 ),
 
 platform_ic_payin as (
@@ -204,50 +206,10 @@ platform_ic_payin as (
         ) = false
 ),
 
-platform_failed_and_return_payin as (
-    select
-        c.invoice_id as platform_invoice_id,
-        'refunded_failed_payin' as source,
-        -c.amount_usd as platform_amount_usd,
-        -c.amount_lc as platform_amount_lc,
-        c.paid_at as platform_at
-
-    from load_child_invoices as c
-        left join load_organization as o on c.organization_id = o.organization_id
-    where
-        c.type = 'PAYMENT'
-        and c.contract_type_main = 'ic'
-        and c.status in ('refunded', 'failed')
-        and iff(
-            (o.name = 'Deel HQ' and c.team_id not in (3022, 126549, 126558, 121208, 294676)) -- All teams of Deel except acquired
-            or (c.team_id in (3022, 126549, 126558) and platform_at > '2024-08-01') -- Teams from Hofy, part of Deel after acquired
-            or (c.team_id in (121208, 294676) and platform_at > '2024-12-01'), -- Teams from Atlantic Money, part of Deel after acquired
-            true, false
-        ) = false
-        and c.invoice_id not in (select distinct platform_ic_payin.platform_invoice_id from platform_ic_payin)
-),
-
 invoice_issued_unioned as (
     select * from platform_ic_invoice_issued
     union all
     select * from platform_partner_invoice_issued
-    union all
-    select * from platform_failed_and_return_invoice_issued
-),
-
-payin_unioned as (
-    select * from platform_ic_payin
-    union all
-    select * from platform_failed_and_return_payin
-),
-
-platform_joined_ic_payin as (
-    select
-        coalesce(p.source, 'netsuite_only_ic_payin') as source,
-        p.* exclude (source),
-        ns.*
-    from payin_unioned as p
-        full outer join ns_ic_payin as ns on p.platform_invoice_id = ns.ns_invoice_id
 ),
 
 platform_joined_invoice_issued as (
@@ -259,6 +221,15 @@ platform_joined_invoice_issued as (
         full outer join ns_invoice_issued as ns on p.platform_invoice_id = ns.ns_invoice_id
 ),
 
+platform_joined_ic_payin as (
+    select
+        coalesce(p.source, 'netsuite_only_ic_payin') as source,
+        p.* exclude (source),
+        ns.*
+    from platform_ic_payin as p
+        full outer join ns_ic_payin as ns on p.platform_invoice_id = ns.ns_invoice_id
+),
+
 unioned as (
     select * from platform_joined_invoice_issued
     union all
@@ -266,6 +237,15 @@ unioned as (
 ),
 
 unioned_enriched as (
+    select
+        u.*,
+        ci.status as ns_invoice_status
+    from unioned as u
+        left join load_child_invoices as ci
+            on u.ns_invoice_id = ci.invoice_id
+),
+
+unioned_enriched_mach_case as (
     select
         round(platform_amount_usd - coalesce(ns_amount_usd, 0), 2) as diff_usd,
         abs(diff_usd) as abs_diff_usd,
@@ -275,15 +255,16 @@ unioned_enriched as (
             when platform_invoice_id is null
                 then
                     case
-                        when ns_is_ns_automated_creation = false then 'Case 02: ns only | Manual entry'
-                        else 'Case 02: ns only'
+                        when ns_invoice_status in ('refunded', 'failed') then 'Case 02.02: ns only | refunded or failed'
+                        when ns_is_ns_automated_creation = false then 'Case 02.01: ns only | Manual entry'
+                        else 'Case 02.00: ns only'
                     end
             when is_amount_consistent = false then 'Case 03: USD Amount not matching'
             when is_amount_consistent = true then 'Case 04: USD amount matching'
         end as match_case_description,
         *
 
-    from unioned
+    from unioned_enriched
 ),
 
 final as (
@@ -305,7 +286,7 @@ final as (
         ns_external_id,
         ns_external_id_prefix,
         ns_external_id_suffix,
-        ns_memo,
+        null as ns_memo,
         ns_created_by_email,
 
         -- Numerics
@@ -329,7 +310,7 @@ final as (
 
         -- Semi-structured data
 
-    from unioned_enriched
+    from unioned_enriched_mach_case
 )
 
 select * from final
