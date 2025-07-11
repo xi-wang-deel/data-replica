@@ -40,6 +40,7 @@ api_usage as (
     from {{ ref('int_api_logs_unioned') }}
     where
         base_url = '/rest/v2/time_tracking'
+        and status_code not between 400 and 499 -- Exclude client errors
     group by reporting_date, organization_id, base_url
 ),
 
