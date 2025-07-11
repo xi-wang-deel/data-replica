@@ -39,3 +39,7 @@ models:
       - name: change_recorded_at
         description: |
           {{ doc("int_treasury_reconciliations_snapshot_changes__change_recorded_at") }}
+
+      - name: changed_fields
+        description: |
+          {{ doc("int_treasury_reconciliations_snapshot_changes__changed_fields") }}

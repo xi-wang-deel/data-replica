@@ -23,3 +23,7 @@ Date the reconciliation id was valid to, coming from the snapshot
 {% docs int_treasury_reconciliations_snapshot_changes__change_recorded_at %}
 Date the record change was detected. Comes from the dbt updated at column created in the snapshot
 {% enddocs %}
+
+{% docs int_treasury_reconciliations_snapshot_changes__changed_fields %}
+Changed fields as a string
+{% enddocs %}

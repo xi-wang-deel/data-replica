@@ -68,6 +68,7 @@ map_changes as (
             iff(has_receiver_id_changed, 'receiver_id', null),
             iff(has_deel_platform_type_changed, 'deel_platform_type', null)
         )) as changed_fields_array,
+        array_to_string(changed_fields_array, ', ') as changed_fields,
         -- showing values if they have changed, null otherwise
         iff(has_type_changed, type, null) as current_type_if_changed,
         iff(has_type_changed, previous_type, null) as previous_type_if_changed,
@@ -91,6 +92,7 @@ final as (
         reconciliation_id,
 
         -- Strings
+        changed_fields,
         current_type_if_changed,
         previous_type_if_changed,
         current_deel_platform_id_if_changed,

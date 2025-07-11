@@ -17,6 +17,7 @@ with final as (
         reconciliation_id,
 
         -- Strings
+        changed_fields,
         current_type_if_changed,
         previous_type_if_changed,
         current_deel_platform_id_if_changed,
