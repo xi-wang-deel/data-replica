@@ -562,18 +562,35 @@ salesforce as ( -- Get information regarding Salesforce users
     qualify row_number() over (partition by email order by user_last_modified_at desc) = 1
 ),
 
-managers_base as ( -- CTE to get information related to managers to be used as a base to other CTEs
+managers_base as ( -- Temporary manager source
     select
-        worker_id,
-        preferred_name,
-        count_direct_reports,
-        manager_preferred_name,
-        manager_first_name,
-        manager_last_name,
-        manager_work_email,
-        manager_worker_id
-    from workers_info
+        hp.worker_id,
+        hp.preferred_name,
+        manager_information.preferred_first_name as manager_first_name,
+        manager_information.preferred_last_name as manager_last_name,
+        manager_information.preferred_name as manager_preferred_name,
+        manager_information.work_email as manager_work_email,
+        manager_information.worker_id as manager_worker_id
+
+    from {{ ref('stg_deel_public__hris_profiles') }} as hp
+        left join {{ ref('stg_deel_public__hris_profile_static') }} as hps
+            on hp.hris_profile_id = hps.hris_profile_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as manager_information
+            on hps.direct_manager_id = manager_information.hris_profile_id
+    where hp.organization_id = 3536
 ),
+
+-- managers_base as ( -- CTE to get information related to managers to be used as a base to other CTEs
+--     select
+--         worker_id,
+--         preferred_name,
+--         manager_preferred_name,
+--         manager_first_name,
+--         manager_last_name,
+--         manager_work_email,
+--         manager_worker_id
+--     from workers_info
+-- ),
 
 managers_multilayers as ( -- CTE to get information about the 1st manager all the way up to the CEO
     select
