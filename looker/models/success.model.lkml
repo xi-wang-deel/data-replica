@@ -307,6 +307,12 @@ explore: fact_ops_workbench_tasks {
     relationship: one_to_many
     sql_on: ${fact_ops_workbench_tasks.task_id} = ${fact_ops_workbench_task_zendesk_tickets.task_id} ;;
   }
+  join: salesforce_users {
+    view_label: "Salesforce Users"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_ops_workbench_tasks.created_by_user_email} = ${salesforce_users.email} ;;
+  }
 }
 
 explore: ops_workbench_task_notes {
