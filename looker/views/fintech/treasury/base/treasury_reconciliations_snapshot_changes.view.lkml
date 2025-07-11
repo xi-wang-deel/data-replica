@@ -150,7 +150,13 @@ view: treasury_reconciliations_snapshot_changes {
   dimension: changed_fields_array {
     type: string
     sql: ${TABLE}.changed_fields_array ;;
-    description: "List of fields that have changed in the reconciliation"
+    description: "List of fields that have changed in the reconciliation as array"
+  }
+
+  dimension: changed_fields {
+    type: string
+    sql: ${TABLE}.changed_fields ;;
+    description: "List of fields that have changed in the reconciliation as string"
   }
 
 }
