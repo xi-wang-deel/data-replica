@@ -39,3 +39,19 @@ Timestamp when the payroll report item record was created
 {% docs stg_deel_employment__payroll_report_items__updated_at %}
 Timestamp when the payroll report item record was last updated
 {% enddocs %}
+
+{% docs stg_deel_employment__payroll_report_items__qtd_value %}
+Stores the quarter to date value for that given item
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_report_items__source_name %}
+Source identifier for the payroll report item (e.g. originating system or module or external integration)
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_report_items__entry_method %}
+Method used to enter the payroll report item data (BULK_EDIT or MANUAL)
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_report_items__is_overwritten %}
+If the payroll report item is overwritten
+{% enddocs %}

@@ -19,7 +19,13 @@ with final as (
         -- Strings
         value,
         ytd_value,
+        qtd_value,
         source,
+        source_name,
+        entry_method,
+
+        -- Booleans
+        is_overwritten,
 
         -- Timestamps
         created_at,
