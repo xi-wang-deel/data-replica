@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: stg_employees__promotions
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets_inhouse_ingestion.promotions source for downstream data modeling.
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc("stg_employees__promotions__worker_id") }}
+        data_tests:
+          - not_null
+          - unique
+        config:
+          severity: warn
+          meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          
+      - name: source
+        description: |
+          {{ doc("stg_employees__promotions__source") }}
+      
+      - name: worker_status
+        description: |
+          {{ doc("stg_employees__promotions__worker_status") }}
+      
+      - name: days_at_company
+        description: |
+          {{ doc("stg_employees__promotions__days_at_company") }}
+      
+      - name: job_level
+        description: |
+          {{ doc("stg_employees__promotions__job_level") }}
+      
+      - name: months_in_current_role
+        description: |
+          {{ doc("stg_employees__promotions__months_in_current_role") }}
+      
+      - name: employee_name
+        description: |
+          {{ doc("stg_employees__promotions__employee_name") }}
+      
+      - name: move_type
+        description: |
+          {{ doc("stg_employees__promotions__move_type") }}
+      
+      - name: time_in_role_bucket
+        description: |
+          {{ doc("stg_employees__promotions__time_in_role_bucket") }}
+      
+      - name: effective_date
+        description: |
+          {{ doc("stg_employees__promotions__effective_date") }}
+      
+      - name: years_at_company
+        description: |
+          {{ doc("stg_employees__promotions__years_at_company") }}
+      
+      - name: days_in_current_role
+        description: |
+          {{ doc("stg_employees__promotions__days_in_current_role") }}
+      
+      - name: old_job_title
+        description: |
+          {{ doc("stg_employees__promotions__old_job_title") }}
+      
+      - name: new_job_title
+        description: |
+          {{ doc("stg_employees__promotions__new_job_title") }}
+      
+      - name: acquired_org
+        description: |
+          {{ doc("stg_employees__promotions__acquired_org") }}
+      
+      - name: months_at_company
+        description: |
+          {{ doc("stg_employees__promotions__months_at_company") }}
+      
+      - name: hire_date
+        description: |
+          {{ doc("stg_employees__promotions__hire_date") }}
+      
+      - name: promotion_eligibility
+        description: |
+          {{ doc("stg_employees__promotions__promotion_eligibility") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_employees__promotions___row") }}
+      
+      - name: inserted_at
+        description: |
+          {{ doc("stg_employees__promotions__inserted_at") }}
+      
