@@ -1,66 +1,85 @@
 -- dim_deel_it_users
-
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_it',
     tags = ['hofy'],
 ) }}
 
-with final as (
+with users as (
+
+    select *
+    from {{ ref('stg_hofy_s3__users') }}
+
+),
+
+deel_hris_profiles as (
+
 
     select
-        deel_profile_uuid,
-        deel_hris_profile_uuid,
-        organization_id,
-        user_id,
-        zendesk_id,
+        hris_profile_id,
+        hris_profile_oid,
+        worker_id
+    from {{ ref('stg_deel_public__hris_profiles') }}
+),
+
+final as (
+
+    select
+        users.deel_profile_uuid,
+        users.deel_hris_profile_uuid,
+        deel_hris_profiles.worker_id,
+        users.organization_id,
+        users.user_id,
+        users.zendesk_id,
 
         -- strings
-        country_code,
-        country_name,
-        work_email_address,
-        personal_email_address,
-        email_target,
-        hardware_allowance_currency,
-        hardware_policy_name,
-        organization_name,
-        region,
-        state,
-        user_name,
-        work_email_domain,
-        seat_policy_type,
+        users.country_code,
+        users.country_name,
+        users.work_email_address,
+        users.personal_email_address,
+        users.email_target,
+        users.hardware_allowance_currency,
+        users.hardware_policy_name,
+        users.organization_name,
+        users.region,
+        users.state,
+        users.user_name,
+        users.work_email_domain,
+        users.seat_policy_type,
 
         -- numerics
-        budget_used,
-        hardware_allowance_amount,
+        users.budget_used,
+        users.hardware_allowance_amount,
 
         -- booleans
-        dse_completed,
-        has_been_equipped,
-        has_been_equipped_with_laptop,
-        has_logged_on,
-        has_logged_on_more_then_once,
-        is_core,
-        is_manager,
-        is_offboarded,
+        users.dse_completed,
+        users.has_been_equipped,
+        users.has_been_equipped_with_laptop,
+        users.has_logged_on,
+        users.has_logged_on_more_then_once,
+        users.is_core,
+        users.is_manager,
+        users.is_offboarded,
 
         -- dates
-        created_date,
-        employee_start_date,
-        first_dse_submission_date,
-        lastest_dse_submission_date,
-        offboarded_date,
-        user_first_contract_date,
-        user_first_laptop_contract_date,
-        user_last_laptop_contract_end_date,
+        users.created_date,
+        users.employee_start_date,
+        users.first_dse_submission_date,
+        users.lastest_dse_submission_date,
+        users.offboarded_date,
+        users.user_first_contract_date,
+        users.user_first_laptop_contract_date,
+        users.user_last_laptop_contract_end_date,
 
         -- timestamps
-        first_login_at,
-        last_login_at,
-        offboarded_at
+        users.first_login_at,
+        users.last_login_at,
+        users.offboarded_at
 
-    from {{ ref('stg_hofy_s3__users') }}
+    from users
+        left join deel_hris_profiles
+            on users.deel_hris_profile_uuid = deel_hris_profiles.hris_profile_oid
 
 )
 
