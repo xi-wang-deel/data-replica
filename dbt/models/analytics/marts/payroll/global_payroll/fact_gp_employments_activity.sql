@@ -14,7 +14,6 @@ with paygroup_orgs as (
     where adt.tag_name in ('paygroup', 'pay group customer')
 ),
 
-
 int_contract_activity_daily as (
     select distinct
         cad.date as activity_date,
@@ -35,7 +34,7 @@ int_contract_activity_daily as (
         and cad.is_active_on_date
 ),
 
-final as (
+contract_joined_payroll_events as (
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['cad.activity_date', 'cad.contract_oid', 'pej.payroll_event_id']) }} as unique_key,
@@ -52,40 +51,14 @@ final as (
         pej.payroll_event_type = 'PARALLEL' as is_parallel_payroll,
         cad.is_pay_group,
         coalesce(pej.employee_status = 'starter', false) as is_starter,
-        coalesce(pej.payroll_event_id is null, false) as is_missing_payroll_event,
-        max(is_parallel_payroll)
-            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date))
-            as has_parallel_payroll_in_month,
-        max(is_starter)
-            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date))
-            as is_starter_contract_in_month,
-        max(is_missing_payroll_event)
-            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date))
-            as is_missing_payroll_event_in_month,
-        max(cad.is_pay_group)
-            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date))
-            as is_pay_group_in_month,
 
         -- Dates
         cad.activity_date,
+        cad.end_date,
 
         -- Timestamps
-        cad.start_effective_date,
-
+        cad.start_effective_date
         -- String
-        case
-            when date_trunc('month', cad.end_date) = date_trunc('month', cad.activity_date)
-                then 'terminated'
-            when is_pay_group_in_month = true
-                then 'pyg'
-            when has_parallel_payroll_in_month = true
-                then 'parallel_payroll'
-            when is_starter_contract_in_month = true
-                then 'starter'
-            when is_missing_payroll_event_in_month = true
-                then 'no_payroll_event'
-            else 'regular_payroll'
-        end as monthly_contract_status
 
     from int_contract_activity_daily as cad
         left join {{ ref('int_deel_employment_payroll_events_joined') }} as pej
@@ -96,16 +69,64 @@ final as (
             on pej.payroll_event_id = pe.payroll_event_id
         left join {{ ref('int_deel_employment_enriched') }} as ee
             on cad.contract_oid = ee.contract_oid
+),
+
+monthly_dimensions as (
+    select
+        date_trunc('month', activity_date) as activity_month,
+        contract_oid,
+        boolor_agg(is_parallel_payroll) as has_parallel_payroll_in_month,
+        boolor_agg(is_starter) as is_starter_contract_in_month,
+        boolor_agg(payroll_event_id is not null) as has_payroll_event_in_month,
+        boolor_agg(is_pay_group) as is_pay_group_in_month
+
+    from contract_joined_payroll_events
+    group by all
+),
+
+final as (
+    select
+        -- IDs
+        cjpe.unique_key,
+        cjpe.contract_oid,
+        cjpe.gp_contract_id,
+        cjpe.employment_id,
+        cjpe.contractor_profile_id,
+        cjpe.payroll_legal_entity_id,
+        cjpe.payroll_organization_id,
+        cjpe.payroll_event_id,
+        cjpe.payroll_event_type,
+
+        -- Booleans
+        cjpe.is_parallel_payroll,
+
+        -- Dates
+        cjpe.activity_date,
+
+        -- Timestamps
+        cjpe.start_effective_date,
+
+        -- String
+        case
+            when date_trunc('month', cjpe.end_date) = date_trunc('month', cjpe.activity_date)
+                then 'terminated'
+            when monthly.is_pay_group_in_month = true
+                then 'pyg'
+            when monthly.has_parallel_payroll_in_month = true
+                then 'parallel_payroll'
+            when monthly.is_starter_contract_in_month = true
+                then 'starter'
+            when monthly.has_payroll_event_in_month = false
+                then 'no_payroll_event'
+            else 'regular_payroll'
+        end as monthly_contract_status
+
+    from contract_joined_payroll_events as cjpe
+        left join monthly_dimensions as monthly
+            on
+                cjpe.contract_oid = monthly.contract_oid
+                and date_trunc('month', cjpe.activity_date) = monthly.activity_month
 )
 
-select
-    * exclude (
-        is_pay_group,
-        is_starter,
-        is_missing_payroll_event,
-        has_parallel_payroll_in_month,
-        is_starter_contract_in_month,
-        is_missing_payroll_event_in_month,
-        is_pay_group_in_month
-    )
+select *
 from final
