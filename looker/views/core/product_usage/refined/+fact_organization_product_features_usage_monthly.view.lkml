@@ -122,6 +122,8 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: EOR Benefit - Healthcare" value: "eor_benefits_healthcare"}
     allowed_value: {label: "Feature: Roles" value: "roles"}
     allowed_value: {label: "Feature: EOR Bulk Cost Calculator" value: "eor_bulk_cost_calculator"}
+    allowed_value: {label: "Feature: Deel ATS Enablement" value: "deel_ats_enablement"}
+    allowed_value: {label: "Feature: Deel ATS Adoption" value: "deel_ats_adoption"}
     allowed_value: {label: "Feature: Deel Engage Enablement" value: "deel_engage_enabled"}
     allowed_value: {label: "Feature: Deel Engage Adoption" value: "deel_engage_adoption"}
     allowed_value: {label: "Feature: Deel Engage Activation" value: "deel_engage_activation"}
@@ -280,6 +282,8 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'eor_benefits_healthcare' then 'Feature: EOR Benefit - Healthcare'
           when ${feature_name} = 'roles' then 'Feature: Roles'
           when ${feature_name} = 'eor_bulk_cost_calculator' then 'Feature: EOR Bulk Cost Calculator'
+          when ${feature_name} = 'deel_ats_enablement' then 'Feature: Deel ATS Enablement'
+          when ${feature_name} = 'deel_ats_adoption' then 'Feature: Deel ATS Adoption'
           when ${feature_name} = 'deel_engage_enabled' then 'Feature: Deel Engage Enablement'
           when ${feature_name} = 'deel_engage_adoption' then 'Feature: Deel Engage Adoption'
           when ${feature_name} = 'deel_engage_activation' then 'Feature: Deel Engage Activation'

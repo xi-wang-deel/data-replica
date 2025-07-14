@@ -26,6 +26,7 @@ ic_contracts,contractor_monthly_fee
 peo_contracts,peo_monthly_fee
 gp_contracts,global_payroll_monthly_fee
 deel_engage_enabled,deel_engage
+deel_ats_enablement,deel_ats_subscription
 contracts_ic_health_insurance,health_insurance_monthly_fee
 deel_card,card_delivery
 deel_card,card_interchange

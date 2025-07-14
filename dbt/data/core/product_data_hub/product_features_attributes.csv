@@ -146,6 +146,8 @@ sales_deel_workforce_planning,sales_deel_hr,product,Product Data Hub code owners
 sales_deel_ats,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,FALSE,sales,not_purchased: 0  purchased: 1
 hiring_insight_tool_usage,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,no adoption: 0%; total adoption: 100%
 deel_talent,eor,feature,Deel Talent,TRUE,FALSE,FALSE,csm,no adoption: 0%; total adoption: 100%
+deel_ats_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,not enabled: 0; enabled: 1
+deel_ats_adoption,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0 adopted: >=1
 deel_engage_activation,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1
 deel_engage_career_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1
 deel_engage_learning_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1

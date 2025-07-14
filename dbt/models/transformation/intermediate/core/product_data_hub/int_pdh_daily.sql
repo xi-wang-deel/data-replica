@@ -38,6 +38,8 @@
 'deel_advance',
 'deel_ai',
 'deel_card',
+'deel_ats_enablement',
+'deel_ats_adoption',
 'deel_engage_adoption',
 'deel_engage_enabled',
 'deel_engage_activation',
