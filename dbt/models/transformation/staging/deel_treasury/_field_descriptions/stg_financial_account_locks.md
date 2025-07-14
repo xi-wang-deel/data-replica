@@ -1,7 +1,6 @@
-
 # stg_financial_account_locks
 
-{% docs deel_treasury__financial_account_locks__id %}
+{% docs deel_treasury__financial_account_locks__financial_account_lock_id %}
 unique ID for locking db
 {% enddocs %}
 
@@ -59,4 +58,24 @@ fivevtran updated at timestamp
 
 {% docs deel_treasury__financial_account_locks__fivetran_deleted %}
 fivetran deleted at timestamp
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_locks__netsuite_primary_booking_closing_balance %}
+Primary booking closing balance from netsuite
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_locks__netsuite_secondary_booking_closing_balance %}
+Secondary booking closing balance from netsuite
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_locks__statement_closing_balance %}
+Statement closing balance
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_locks__first_date_match_positive %}
+First date at which the match
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_locks__last_lock_date %}
+Last date at which the account was locked
 {% enddocs %}

@@ -9,9 +9,44 @@ models:
       Accounts are locked once they have graduated from QA for each cycle month
 
     columns:
+      - name: financial_account_lock_id
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__financial_account_lock_id") }}
+        data_tests:
+          - not_null
+          - unique
+
       - name: financial_account_id
         description: |
           {{ doc("deel_treasury__financial_account_locks__financial_account_id") }}
+
+      - name: opening_balance
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__opening_balance") }}
+
+      - name: closing_balance
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__closing_balance") }}
+
+      - name: balance_diff
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__balance_diff") }}
+
+      - name: transactions_count
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__transactions_count") }}
+
+      - name: transactions_total
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__transactions_total") }}
+
+      - name: balance_transactions_diff
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__balance_transactions_diff") }}
+
+      - name: balance_transactions_match
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__balance_transactions_match") }}
 
       - name: is_locked
         description: |
@@ -20,3 +55,39 @@ models:
       - name: month
         description: |
           {{ doc("deel_treasury__financial_account_locks__cycle") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__updated_at") }}
+
+      - name: _fivetran_updated
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__fivetran_updated") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__fivetran_deleted") }}
+
+      - name: netsuite_primary_booking_closing_balance
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__netsuite_primary_booking_closing_balance") }}
+
+      - name: netsuite_secondary_booking_closing_balance
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__netsuite_secondary_booking_closing_balance") }}
+
+      - name: statement_closing_balance
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__statement_closing_balance") }}
+
+      - name: first_date_match_positive
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__first_date_match_positive") }}
+
+      - name: last_lock_date
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__last_lock_date") }}

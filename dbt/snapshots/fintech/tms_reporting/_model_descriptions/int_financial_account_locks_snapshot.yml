@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_financial_account_locks_snapshot
+    config:
+      group: finance
+    description: |
+      
+      Snapshot table storing any change in the financial account last_lock_date
+
+    columns:
+      - name: financial_account_lock_id
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__financial_account_lock_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: is_locked
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__is_locked") }}
+
+      - name: last_lock_date
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__last_lock_date") }}

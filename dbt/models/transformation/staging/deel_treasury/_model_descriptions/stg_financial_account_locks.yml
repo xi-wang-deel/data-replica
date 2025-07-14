@@ -9,9 +9,9 @@ models:
       Table holding account locks data, for each financial account. Granularity at an account and monthly level.
 
     columns:
-      - name: id
+      - name: financial_account_lock_id
         description: |
-          {{ doc("deel_treasury__financial_account_locks__id") }}
+          {{ doc("deel_treasury__financial_account_locks__financial_account_lock_id") }}
         data_tests:
           - not_null
           - unique
@@ -71,3 +71,23 @@ models:
       - name: _fivetran_deleted
         description: |
           {{ doc("deel_treasury__financial_account_locks__fivetran_deleted") }}
+
+      - name: netsuite_primary_booking_closing_balance
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__netsuite_primary_booking_closing_balance") }}
+
+      - name: netsuite_secondary_booking_closing_balance
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__netsuite_secondary_booking_closing_balance") }}
+
+      - name: statement_closing_balance
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__statement_closing_balance") }}
+
+      - name: first_date_match_positive
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__first_date_match_positive") }}
+
+      - name: last_lock_date
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__last_lock_date") }}
