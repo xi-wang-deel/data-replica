@@ -39,7 +39,10 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['org.organization_id', 'org.has_paygroup_tag', 'bpt.payment_transaction_id']) }} as unique_key,
         org.organization_id,
         org.has_paygroup_tag,
+        bpt.is_org_to_be_allocated_since_2024,
         bpt.payment_transaction_id,
+        bpt.created_at,
+        bpt.currency,
         pta.invoices_in_payment_transaction,
         pti.is_not_fully_allocated,
         -- count(distinct bpt.payment_transaction_id) as n_transactions,
@@ -51,11 +54,13 @@ final as (
         round(iff(pti.is_not_fully_allocated = true, coalesce(div0(bpt.amount, bpt.fixerio_rate), 0), 0), 2) as not_fully_allocated_amount_usd,
         -- count(iff(pti.is_not_fully_allocated = true, bpt.payment_transaction_id, null)) as count_not_fully_allocated_transactions,
         round(not_fully_allocated_amount_usd - not_fully_allocated_amount_to_ps_usd, 2) as amount_to_be_allocated_usd,
-        round(transactions_amount_usd
-        - amount_allocated_to_ps_usd
-        - amount_allocated_to_balance_usd
-        - amount_refunded_usd
-        - amount_to_be_allocated_usd, 2) as delta
+        round(
+            transactions_amount_usd
+            - amount_allocated_to_ps_usd
+            - amount_allocated_to_balance_usd
+            - amount_refunded_usd
+            - amount_to_be_allocated_usd, 2
+        ) as delta
 
     from {{ ref('base_deel_payments__payment_transactions') }} as bpt
         -- check this join with antonin, we have some joins to child so that means some are not ps, should we include too?

@@ -20,6 +20,12 @@ with client_payment_statements_breakdown as (
         sum(payment_amount_due_usd) as payment_amount_due_usd,
         sum(payment_amount_usd) as payment_amount_usd
     from {{ ref('int_client_payment_statements_breakdown') }}
+    -- filters from looker https://deel.cloud.looker.com/merge?mid=Ju0OgliIbrLrRfTNw4hraF
+    where
+        date_part('year', created_at) = 2024
+        and payment_currency not in ('COP', 'MXN')
+        and has_paygroup_tag = false
+        and is_org_to_be_allocated_since_2024 = true
     group by all
 ),
 
@@ -36,9 +42,21 @@ payment_transactions_breakdown as (
         sum(not_fully_allocated_amount_usd) as not_fully_allocated_amount_usd,
         count(distinct iff(is_not_fully_allocated = true, payment_transaction_id, null)) as not_fully_allocated_transactions,
         sum(not_fully_allocated_amount_usd - not_fully_allocated_amount_to_ps_usd) as amount_to_be_allocated_usd,
-        sum(delta) as delta,
-        div0(sum(delta), sum(transactions_amount_usd)) as delta_perc_over_total_transactions_amount
+        sum(
+            transactions_amount_usd
+            - amount_allocated_to_ps_usd
+            - amount_allocated_to_balance_usd
+            - amount_refunded_usd
+            - (not_fully_allocated_amount_usd - not_fully_allocated_amount_to_ps_usd)
+        ) as delta,
+        (div0(sum(delta), sum(transactions_amount_usd))) * 100 as delta_perc_over_total_transactions_amount
     from {{ ref('int_payment_transactions_breakdown') }}
+    -- filters from this looker https://deel.cloud.looker.com/merge?mid=GjKJ29giXTlhvlAAFP6huh
+    where
+        date_part('year', created_at) = 2024
+        and currency not in ('COP', 'MXN')
+        and has_paygroup_tag = false
+        and is_org_to_be_allocated_since_2024 = true
     group by all
 ),
 
@@ -51,21 +69,21 @@ final as (
         ptb.organization_id,
         ptb.has_paygroup_tag,
         ptb.n_transactions,
-        ptb.transactions_amount_usd,
-        ptb.amount_allocated_to_ps_usd,
-        ptb.amount_allocated_to_balance_usd,
-        ptb.amount_refunded_usd,
-        ptb.not_fully_allocated_amount_to_ps_usd,
-        ptb.not_fully_allocated_amount_usd,
+        ptb.transactions_amount_usd::numeric(38, 2) as transactions_amount_usd,
+        ptb.amount_allocated_to_ps_usd::numeric(38, 2) as amount_allocated_to_ps_usd,
+        ptb.amount_allocated_to_balance_usd::numeric(38, 2) as amount_allocated_to_balance_usd,
+        ptb.amount_refunded_usd::numeric(38, 2) as amount_refunded_usd,
+        ptb.not_fully_allocated_amount_to_ps_usd::numeric(38, 2) as not_fully_allocated_amount_to_ps_usd,
+        ptb.not_fully_allocated_amount_usd::numeric(38, 2) as not_fully_allocated_amount_usd,
         ptb.not_fully_allocated_transactions,
-        ptb.amount_to_be_allocated_usd,
-        ptb.delta,
-        ptb.delta_perc_over_total_transactions_amount,
+        ptb.amount_to_be_allocated_usd::numeric(38, 2) as amount_to_be_allocated_usd,
+        ptb.delta::numeric(38, 2) as delta,
+        ptb.delta_perc_over_total_transactions_amount::numeric(38, 2) as delta_perc_over_total_transactions_amount,
         cptb.not_fully_reconciled_payment_statements,
-        cptb.unallocated_amount_usd,
-        cptb.payment_adjustment_amount_usd,
-        cptb.payment_amount_due_usd,
-        cptb.payment_amount_usd
+        cptb.unallocated_amount_usd::numeric(38, 2) as unallocated_amount_usd,
+        cptb.payment_adjustment_amount_usd::numeric(38, 2) as payment_adjustment_amount_usd,
+        cptb.payment_amount_due_usd::numeric(38, 2) as payment_amount_due_usd,
+        cptb.payment_amount_usd::numeric(38, 2) as payment_amount_usd
 
     from payment_transactions_breakdown as ptb
         left join client_payment_statements_breakdown as cptb

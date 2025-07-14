@@ -9,10 +9,10 @@
 
 with transactions_per_invoice as (
     select
-        invoice_id as payment_statement_id,
-        array_agg(payments_transaction_id) as payment_transactions_agg
-    from {{ ref('int_payments_transaction_allocations') }}
-    group by 1
+        pta.invoice_id as payment_statement_id,
+        array_agg(pta.payments_transaction_id) as payment_transactions_agg
+    from {{ ref('int_payments_transaction_allocations') }} as pta
+    group by all
 ),
 
 final as (
@@ -20,7 +20,10 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['org.organization_id', 'org.has_paygroup_tag', 'cps.payment_statement_id']) }} as unique_key,
         cps.organization_id,
         org.has_paygroup_tag,
+        cps.is_org_to_be_allocated_since_2024,
         cps.payment_statement_id,
+        cps.created_at,
+        cps.payment_currency,
         tpi.payment_transactions_agg,
         cps.reconciliation_status != 'FULLY_RECONCILED' or cps.reconciliation_status is null as is_ps_not_fully_reconciled,
         iff(is_ps_not_fully_reconciled, coalesce(cps.payment_amount_due_usd, 0) - coalesce(cps.reconciled_amount_usd, 0), 0)

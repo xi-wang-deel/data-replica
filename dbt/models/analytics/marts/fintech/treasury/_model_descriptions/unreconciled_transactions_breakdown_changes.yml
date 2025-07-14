@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: unreconciled_transactions_breakdown_changes
+    config:
+      group: finance
+    description:  |
+
+      Table description
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown_changes__date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: amount_allocated_to_balance_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__amount_allocated_to_balance_usd") }}
+
+      - name: amount_allocated_to_ps_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__amount_allocated_to_ps_usd") }}
+
+      - name: amount_refunded_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__amount_refunded_usd") }}
+
+      - name: amount_to_be_allocated_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__amount_to_be_allocated_usd") }}
+
+      - name: delta
+        description: |
+          {{ doc("int_payment_transactions_breakdown__delta") }}
+
+      - name: delta_perc_over_total_transactions_amount
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__delta_perc_over_total_transactions_amount") }}
+
+      - name: has_paygroup_tag
+        description: |
+          {{ doc("base_organization__has_paygroup_tag") }}
+
+      - name: n_transactions
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__n_transactions") }}
+
+      - name: not_fully_allocated_amount_to_ps_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__not_fully_allocated_amount_to_ps_usd") }}
+
+      - name: not_fully_allocated_amount_usd
+        description: |
+          {{ doc("int_payment_transactions_breakdown__not_fully_allocated_amount_usd") }}
+
+      - name: not_fully_allocated_transactions
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__not_fully_allocated_transactions") }}
+
+      - name: not_fully_reconciled_payment_statements
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__not_fully_reconciled_payment_statements") }}
+
+      - name: payment_adjustment_amount_usd
+        description: |
+          {{ doc("int_client_payment_statements_breakdown__payment_adjustment_amount_usd") }}
+
+      - name: payment_amount_due_usd
+        description: |
+          {{ doc("int_client_payment_statements_breakdown__payment_amount_due_usd") }}
+
+      - name: payment_amount_usd
+        description: |
+          {{ doc("int_client_payment_statements_breakdown__payment_amount_usd") }}
+
+      - name: transactions_amount_usd
+        description: |
+          {{ doc("int_client_payment_statements_breakdown__payment_amount_usd") }}
+
+      - name: unallocated_amount_usd
+        description: |
+          {{ doc("int_client_payment_statements_breakdown__unallocated_amount_usd") }}
