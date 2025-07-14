@@ -40,6 +40,7 @@ view: +fact_deel_it_byod_order_items {
     type: sum
     sql: ${TABLE}.expected_quantity ;;
     description: "Sum of expected number of items in the order "
+    value_format_name: decimal_0 
   }
 
   measure: sum_received_quantity {
@@ -47,6 +48,7 @@ view: +fact_deel_it_byod_order_items {
     type: sum
     sql: ${TABLE}.received_quantity ;;
     description: "Sum of number of items in the order that have been received "
+    value_format_name: decimal_0 
   }
 
   measure: sum_outstanding_quantity {
@@ -54,6 +56,7 @@ view: +fact_deel_it_byod_order_items {
     type: sum
     sql: ${TABLE}.outstanding_quantity ;;
     description: "Sum of outstanding number of items in the order "
+    value_format_name: decimal_0 
   }
 
 

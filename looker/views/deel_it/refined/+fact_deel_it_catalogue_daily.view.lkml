@@ -48,7 +48,7 @@ view: +fact_deel_it_catalogue_daily {
       type: count_distinct
       sql: ${product_id} ;;
       drill_fields: [detail*]
-      value_format: "#"
+      value_format_name: decimal_0 
     }
 
     measure: count_sku {
@@ -56,7 +56,7 @@ view: +fact_deel_it_catalogue_daily {
       type: count_distinct
       sql: ${sku} ;;
       drill_fields: [detail*]
-      value_format: "#"
+      value_format_name: decimal_0 
     }
   #}
 }

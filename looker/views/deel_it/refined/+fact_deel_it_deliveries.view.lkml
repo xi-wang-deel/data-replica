@@ -71,7 +71,7 @@ view: +fact_deel_it_deliveries {
     filters: [was_valid_otd_assignment: "yes"]
     drill_fields: [detail*]
     description: "The average number of deliveries that were on time. Only applicable to deliveries where it is a valid on-time-delivery assignment"
-    value_format: "0.0%"
+    value_format_name: percent_2
   }
 
   measure: count_deliveries {
@@ -81,9 +81,10 @@ view: +fact_deel_it_deliveries {
     filters: [was_valid_otd_assignment: "yes"]
     description: "Counts the number of deliveries based on the assignment ID"
     drill_fields: [detail*]
+    value_format_name: decimal_0 
   }
 
-  measure: not_on_time_deliveries{
+  measure: count_not_on_time_deliveries{
     label: "Count Not On Time Deliveries"
     type: count_distinct
     sql: ${assignment_id};;
@@ -91,9 +92,10 @@ view: +fact_deel_it_deliveries {
       was_valid_otd_assignment: "yes"]
     drill_fields: [detail*]
     description: "The number of deliveries that were not on time,based on the assignment ID. Only applicable to deliveries where it is a valid on-time-delivery assignment"
+    value_format_name: decimal_0 
   }
 
-  measure: on_time_deliveries {
+  measure: count_on_time_deliveries {
     label: "Count On Time Deliveries"
     type: count_distinct
     sql: ${assignment_id};;
@@ -101,6 +103,7 @@ view: +fact_deel_it_deliveries {
       was_valid_otd_assignment: "yes"]
     drill_fields: [detail*]
     description: "The number of deliveries that were on time, based on the assignment ID. Only applicable to deliveries where it is a valid on-time-delivery assignment"
+    value_format_name: decimal_0 
   }
 
   measure: median_working_days {
