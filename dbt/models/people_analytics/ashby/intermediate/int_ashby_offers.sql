@@ -71,7 +71,9 @@ expanded_table as ( -- CTE to expand the custom fields json and join it with the
         fcf.custom_field_value
     from {{ ref('stg_ashby_deel__offers_version') }} as ov
         left join formatted_custom_fields as fcf
-            on ov.offer_id = fcf.offer_id
+            on
+                ov.offer_id = fcf.offer_id
+                and ov.offer_version_id = fcf.offer_version_id
         left join {{ ref('stg_ashby_deel__offers') }} as o
             on ov.offer_id = o.offer_id
 ),
