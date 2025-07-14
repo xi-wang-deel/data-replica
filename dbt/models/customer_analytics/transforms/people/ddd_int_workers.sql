@@ -245,14 +245,13 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         hp.organization_uuid,
         hp.address_id,
         hp.worker_id,
-        --         hp.zavvy_company_user_id, -- Not in Estuary stream
         hp.external_id,
         hp.slack_user_id,
         c.hris_employment_id,
         c.contract_oid,
         c.group_id,
         hp.manager_user_id,
-        c.client_legal_entity_id,
+        c.legal_entity_id,
         c.contract_id,
         c.employee_number,
         case
@@ -278,9 +277,11 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         c.created_at as contract_created_at,
         c.contract_type,
         c.contract_type_main,
+        c.contract_category,
         c.status as contract_status,
         c.pdf as contract_url,
         c.description as contract_scope,
+        c.group_name,
         c.payroll_department,
         c.payroll_division,
 

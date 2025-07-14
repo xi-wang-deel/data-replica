@@ -39,7 +39,7 @@ models:
         data_tests:
           - not_null
 
-      - name: client_legal_entity_id
+      - name: legal_entity_id
         description: |
           {{ doc("fact_payroll_items_source__client_legal_entity_id") }}
         data_tests:

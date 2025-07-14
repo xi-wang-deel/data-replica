@@ -30,6 +30,7 @@ legal_entities as (
     select
         le.legal_entity_id,
         le.organization_id,
+        le.public_id,
         o.organization_uuid
     from {{ ref('stg_deel_public_stream__legalentities') }} as le
         left join organizations as o
@@ -47,6 +48,8 @@ final as (
         coalesce(orgs.organization_uuid, le.organization_uuid) as organization_id,
         iff(reports.shield_worker_contract_id is not null, reports.shield_worker_contract_id, reports.contract_id) as contract_id,
         workers.deel_people_id,
+        workers.legal_entity_id,
+        workers.group_id,
 
         -- Strings
         inv.status as invoice_status,

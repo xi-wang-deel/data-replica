@@ -30,6 +30,7 @@ legal_entities as (
     select
         le.legal_entity_id,
         le.organization_id,
+        le.public_id,
         o.organization_uuid
     from {{ ref('stg_deel_public_stream__legalentities') }} as le
         left join organizations as o
@@ -122,9 +123,10 @@ final as (
             when c.contract_id < 0 then li.contract_id
         end as contract_id,
         c.deel_people_id as worker_deel_people_id,
+        c.group_id,
         coalesce(orgs.organization_uuid, le.organization_uuid) as organization_id,
-        i.recipient_legal_entity_id,
-        i.sender_legal_entity_id,
+        recipient_entity.public_id as recipient_legal_entity_id,
+        sender_entity.public_id as sender_legal_entity_id,
 
         -- Strings
         books.output_prefix || '-' || books.year || '-' || books.sequencing_book_index as invoice_document,
@@ -171,7 +173,7 @@ final as (
         left join {{ ref('ddd_int_worker_contracts') }} as c
             on i.contract_id = c.contract_id
         left join legal_entities as le
-            on coalesce(c.client_legal_entity_id, i.recipient_legal_entity_id) = le.legal_entity_id
+            on coalesce(c.legal_entity_id_internal, i.recipient_legal_entity_id) = le.legal_entity_id
         left join most_recent_sequencing_books as books
             on i.invoice_id = books.invoice_id
         left join refund_aggregations as refunds
@@ -182,6 +184,10 @@ final as (
                 and coalesce(i.paid_at, i.updated_at)::date = fx.conversion_date
         left join line_items as li
             on i.invoice_public_id = li.invoice_id
+        left join legal_entities as sender_entity
+            on i.sender_legal_entity_id = sender_entity.legal_entity_id
+        left join legal_entities as recipient_entity
+            on i.recipient_legal_entity_id = recipient_entity.legal_entity_id
 )
 
 select *

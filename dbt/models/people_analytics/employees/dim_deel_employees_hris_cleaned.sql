@@ -298,7 +298,7 @@ final as (
         t.is_eligible_for_rehire,
 
         -- ## legal entity and company information ##
-        wi.client_legal_entity_id,
+        wi.legal_entity_id,
         le.name as legal_entity_name,
         wi.group_id,
         wi.group_name,
@@ -567,7 +567,7 @@ final as (
         left join hris_profiles as hp
             on wi.worker_id = hp.worker_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on wi.client_legal_entity_id = le.legal_entity_id
+            on wi.legal_entity_id = le.public_id
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(ci.actual_end_date > wi.contract_start_date, true)

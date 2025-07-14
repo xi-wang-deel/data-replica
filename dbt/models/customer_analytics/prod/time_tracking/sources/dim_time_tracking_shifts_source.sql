@@ -31,8 +31,10 @@ final as (
         s.shift_id,
         s.hourly_report_id,
         c.organization_uuid as organization_id,
+        c.legal_entity_id,
         c.contract_oid as contract_id,
         w.deel_people_id,
+        w.group_id,
         w.worker_id,
         w.preferred_full_name as worker_name,
         w.email,
@@ -59,10 +61,12 @@ final as (
             hr1_profile.name, sst_profile.name, concat_ws(' ', sst_hris_profile.first_name, sst_hris_profile.middle_name, sst_hris_profile.last_name)
         ) as approved_by
     from {{ ref('stg_deel_time_tracking__shifts') }} as s -- todo: change to estuary stream once raw table is loaded to snowflake
-        inner join worker_contracts as c on s.contract_id = c.contract_oid
-        inner join {{ ref('ddd_int_workers') }} as w on c.hris_profile_id = w.hris_profile_id
+        inner join worker_contracts as c
+            on s.contract_id = c.contract_oid
+        inner join {{ ref('ddd_int_workers') }} as w
+            on c.hris_profile_id = w.hris_profile_id
         left join {{ ref('stg_deel_public_stream__legalentities') }} as le
-            on c.client_legal_entity_id = le.legal_entity_id
+            on c.legal_entity_id = le.public_id
         left join latest_approval as sst
             on s.shift_id = sst.shift_id
         left join {{ ref('stg_deel_public_stream__profile') }} as sst_profile

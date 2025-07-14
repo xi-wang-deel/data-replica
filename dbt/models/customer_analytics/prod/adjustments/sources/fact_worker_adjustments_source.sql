@@ -36,7 +36,8 @@ payroll_event_adjustments as (
         pe.cycle_start_date,
         pe.cycle_end_date
     from {{ ref('stg_deel_adjustments__payroll_event_adjustments') }} as pea
-        left join {{ ref('stg_deel_employment__payroll_events') }} as pe on pea.payroll_event_id = pe.payroll_event_id
+        left join {{ ref('stg_deel_employment__payroll_events') }} as pe
+            on pea.payroll_event_id = pe.payroll_event_id
     qualify row_number() over (partition by pea.adjustment_id order by pe.payroll_event_id is not null desc, pe.created_at desc) = 1
 
 ),
@@ -191,25 +192,37 @@ result_ic as (
         c.contract_country_code,
         '' as vendor
     from {{ ref('stg_deel_public__hourly_report') }} as hr
-        left join {{ ref('ddd_int_worker_contracts') }} as c on coalesce(hr.shield_source_contract_id, hr.contract_id) = c.contract_id
-        left join {{ ref('ddd_int_workers') }} as w on c.hris_profile_id = w.hris_profile_id
-        left join {{ ref('stg_deel_public__legal_entities') }} as le on c.client_legal_entity_id = le.legal_entity_id
+        left join {{ ref('ddd_int_worker_contracts') }} as c
+            on coalesce(hr.shield_source_contract_id, hr.contract_id) = c.contract_id
+        left join {{ ref('ddd_int_workers') }} as w
+            on c.hris_profile_id = w.hris_profile_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on c.legal_entity_id = le.public_id
 
         -- Get reviewer profile
-        left join {{ ref('stg_deel_public__profile') }} as reviewerprofile on hr.reviewer_profile_id = reviewerprofile.profile_id
-        left join profile_id_mapping as reviewer_hp on hr.reviewer_profile_id = reviewer_hp.profile_id
+        left join {{ ref('stg_deel_public__profile') }} as reviewerprofile
+            on hr.reviewer_profile_id = reviewerprofile.profile_id
+        left join profile_id_mapping as reviewer_hp
+            on hr.reviewer_profile_id = reviewer_hp.profile_id
 
         -- Get reporter profile
-        left join {{ ref('stg_deel_public__profile') }} as reporterprofile on hr.reporter_profile_id = reporterprofile.profile_id
-        left join profile_id_mapping as reporter_hp on hr.reporter_profile_id = reporter_hp.profile_id
+        left join {{ ref('stg_deel_public__profile') }} as reporterprofile
+            on hr.reporter_profile_id = reporterprofile.profile_id
+        left join profile_id_mapping as reporter_hp
+            on hr.reporter_profile_id = reporter_hp.profile_id
 
-        left join {{ ref('stg_deel_public__payment_cycle') }} as pc on hr.payment_cycle_id = pc.payment_cycle_id
+        left join {{ ref('stg_deel_public__payment_cycle') }} as pc
+            on hr.payment_cycle_id = pc.payment_cycle_id
 
         -- Joins to account for Shield MSA contracts (not included in ddd_int_worker_contracts)
-        left join {{ ref('stg_deel_public__contract') }} as c_raw on hr.contract_id = c_raw.contract_id
-        left join {{ ref('stg_deel_public__profile') }} as contractor on c_raw.contractor_profile_id = contractor.profile_id
-        left join {{ ref('stg_deel_public__teams') }} as teams on c_raw.team_id = teams.team_id
-        left join {{ ref('stg_deel_public__organizations') }} as org on teams.organization_id = org.organization_id
+        left join {{ ref('stg_deel_public__contract') }} as c_raw
+            on hr.contract_id = c_raw.contract_id
+        left join {{ ref('stg_deel_public__profile') }} as contractor
+            on c_raw.contractor_profile_id = contractor.profile_id
+        left join {{ ref('stg_deel_public__teams') }} as teams
+            on c_raw.team_id = teams.team_id
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on teams.organization_id = org.organization_id
 
     where
         hr.type = 'expense'

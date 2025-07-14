@@ -19,6 +19,7 @@ with final as (
         organizationid as organization_id,
         ownerid as owner_id,
         debuglegalentityid as legal_entity_id,
+        public_id,
 
         -- Strings
         name,

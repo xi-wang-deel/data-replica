@@ -154,7 +154,7 @@ final as (
         -- Foreign Keys
         c.deel_people_id,
         c.organization_uuid as organization_id,
-        c.client_legal_entity_id,
+        c.legal_entity_id,
         c.group_id,
 
         -- SCDs

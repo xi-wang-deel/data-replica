@@ -95,7 +95,7 @@ final as (
         f.g2n_report_id as g2n_report_id,
         c.contract_oid as contract_id,
         e.organization_uuid as organization_id,
-        e.public_id as client_legal_entity_id,
+        e.public_id as legal_entity_id,
         g2n.payroll_event_id,
 
         grim.category_name,

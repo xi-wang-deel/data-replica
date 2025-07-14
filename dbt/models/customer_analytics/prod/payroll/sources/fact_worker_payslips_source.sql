@@ -25,6 +25,8 @@ payslips_source as (
         contracts.contract_oid,
         contracts.deel_people_id,
         teams.organization_id,
+        contracts.legal_entity_id,
+        contracts.group_id,
         contracts.contract_type,
         contracts.contract_category
     from {{ ref('stg_deel_public__payslips') }} as payslips
@@ -34,8 +36,8 @@ payslips_source as (
             on
                 coalesce(eorc.contract_id, payslips.global_payroll_contract_id, payslips.peo_contract_id, payslips.hris_contract_id)
                 = contracts.contract_id
-        left join {{ ref('stg_deel_public__teams') }} as teams
-            on contracts.group_id = teams.team_id
+        left join {{ ref('stg_deel_public_stream__teams') }} as teams
+            on contracts.group_id = teams.public_id
     where payslips.payslip_deleted_at is null
 ),
 
@@ -93,6 +95,8 @@ base_data as (
         payslips.payroll_event_external_id,
         payslips.contract_oid as contract_id,
         payslips.deel_people_id,
+        payslips.legal_entity_id,
+        payslips.group_id,
         orgs.organization_uuid as organization_id,
 
         -- Strings
@@ -171,6 +175,8 @@ final as (
         contract_id,
         deel_people_id,
         organization_id,
+        legal_entity_id,
+        group_id,
         contract_type,
         contract_category,
         payslip_status,

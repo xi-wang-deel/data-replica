@@ -200,7 +200,7 @@ final as ( -- Filter out internal shield records
     where
         not (
             wc.contract_category = 'contractor_of_record'
-            and cob.recipient_legal_entity_id = 56965
+            and cob.recipient_legal_entity_id = '0ff9c9ed-d576-4b12-b11d-bc17c130424f'
         )
 )
 

@@ -364,6 +364,8 @@ final as (
         c.hris_profile_oid as deel_people_id,
         c.contractor_profile_id,
         c.shield_msa_contract_id,
+        le.legal_entity_id as legal_entity_id_internal,
+        le.public_id as legal_entity_id,
         c.user_id,
         c.worker_id,
         c.employee_number,
@@ -373,12 +375,11 @@ final as (
         c.contract_scope,
         c.contract_country as contract_country_code,
         c.contract_state,
-        c.team_id as group_id,
+        teams.public_id as group_id,
         teams.name as group_name,
         teams.approvers_required,
         c.organization_id,
         c.organization_uuid,
-        c.client_legal_entity_id,
         c.contract_type,
         c.contract_type_main,
         c.contract_category,
@@ -423,6 +424,8 @@ final as (
             on c.team_id = teams.team_id
         left join contract_custom_fields as ccf
             on c.contract_id = ccf.contract_id
+        left join {{ ref('stg_deel_public_stream__legalentities') }} as le
+            on c.client_legal_entity_id = le.legal_entity_id
 )
 
 select *

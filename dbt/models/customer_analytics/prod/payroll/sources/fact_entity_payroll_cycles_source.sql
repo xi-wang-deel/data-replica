@@ -13,7 +13,7 @@ with payroll_events as (
     select
         -- IDs
         events.payroll_event_id,
-        settings.payroll_legal_entity_id,
+        entities.public_id as legal_entity_id,
         entities.organization_id,
 
         -- Strings
@@ -89,7 +89,7 @@ final as (
     select
         -- IDs
         events.payroll_event_id,
-        events.payroll_legal_entity_id,
+        events.legal_entity_id,
         orgs.organization_uuid as organization_id,
         g2n.g2n_report_id,
 

@@ -20,6 +20,8 @@ with final as (
         c.contract_oid as contract_id,
         c.deel_people_id,
         c.organization_uuid as organization_id,
+        c.legal_entity_id,
+        c.group_id,
 
         -- Strings
         -- To-Do: Include Worker Name

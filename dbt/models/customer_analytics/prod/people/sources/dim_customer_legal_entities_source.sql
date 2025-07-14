@@ -23,7 +23,7 @@ organizations as (
 
 final as (
     select
-        entity.legal_entity_id,
+        entity.public_id as legal_entity_id,
         org.organization_uuid as organization_id,
         entity.name as legal_entity_name,
         entity.entity_type,

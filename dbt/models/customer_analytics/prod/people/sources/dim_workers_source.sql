@@ -35,7 +35,7 @@ final as (
         he.deel_people_id,
         he.worker_id,
         he.hris_employment_id,
-        he.client_legal_entity_id,
+        he.legal_entity_id,
         he.organization_uuid as organization_id,
         he.group_id,
         he.manager_user_id,
@@ -85,7 +85,7 @@ final as (
 
         -- Contract
         he.contract_type,
-        c.contract_category,
+        he.contract_category,
         he.contract_created_at,
         he.start_date,
         he.contract_start_date,
@@ -96,9 +96,9 @@ final as (
         he.contract_scope,
         he.seniority,
         he.job_title,
-        c.group_name,
-        c.payroll_department,
-        c.payroll_division,
+        he.group_name,
+        he.payroll_department,
+        he.payroll_division,
         he.employee_type,
 
         -- Compensation
@@ -139,8 +139,6 @@ final as (
     from hris_employees as he
         left join direct_report_count as drc
             on he.deel_people_id = drc.manager_deel_people_id
-        left join {{ ref('ddd_int_worker_contracts') }} as c
-            on he.contract_oid = c.contract_oid
     where he.organization_uuid is not null
 )
 
