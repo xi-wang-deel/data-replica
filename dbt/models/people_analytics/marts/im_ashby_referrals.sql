@@ -9,75 +9,100 @@
     )
 }}
 
-with referrals as (
+with workers as (
     select
-        au.email as referrer_email,
-        au.first_name || ' ' || au.last_name as referrer_name,
-        parse_json(r.submitted_referral_form):submittedValues."_systemfield_name"::string as referred_name,
-        parse_json(r.submitted_referral_form):submittedValues."_systemfield_email"::string as referred_email,
-        r.referral_created_at,
-        r.application_id,
-        row_number() over (
-            partition by parse_json(r.submitted_referral_form):submittedValues."_systemfield_email"::string
-            order by r.referral_created_at desc
-        ) as rn
+        e.worker_id,
+        e.worker_status,
+        e.preferred_name,
+        e.work_email,
+        e.personal_email,
+        e.worker_start_date,
+        e.acquired_org,
+        e.department_top_level,
+        e.job_title,
+        c.candidate_id,
+        c.candidate_email_address
+    from {{ ref('dim_deel_employees_hris_cleaned') }} as e
+        left join {{ ref('int_ashby_candidates') }} as c
+            on
+                lower(c.candidate_email_address) = lower(e.personal_email)
+                or lower(e.preferred_name) = lower(c.candidate_name)
+),
+
+sources as (
+    select
+        s.source_id,
+        s.source_title,
+        a.source_type_title
     from
-        {{ ref('stg_ashby_deel__employees') }} as e
-        inner join
+        {{ ref('stg_ashby_deel__sources') }} as s
+        left join {{ ref('stg_ashby_deel__source_types') }} as a
+            on s.source_type_id = a.source_type_id
+),
+
+ashby_users as (
+    select
+        e.user_id,
+        au.email as referrer_email,
+        au.first_name || ' ' || au.last_name as referrer_name
+    from {{ ref('stg_ashby_deel__employees') }} as e
+        left join
             {{ ref('stg_ashby_deel__app_users') }} as au
             on e.user_id = au.app_user_id
-        inner join
-            {{ ref('stg_ashby_deel__referrals') }} as r
-            on e.user_id = r.referrer_id
-    where
-        r.referral_id is not null
+),
+
+referrals as (
+    select
+        r.application_id as referral_application_id,
+        parse_json(r.submitted_referral_form):submittedValues."_systemfield_name"::string as referred_name,
+        parse_json(r.submitted_referral_form):submittedValues."_systemfield_email"::string as referred_email,
+        r.referral_created_at as referral_date
+    from {{ ref('stg_ashby_deel__referrals') }} as r
 ),
 
 applications as (
-    select 
-        r.application_id,
-        ah.archive_reason_type,
-        ah.archive_reason_text,
-        ah.sequence_number as total_stages,
-        ah.source_title,
-        ah.source_type_title,
-        case when ah.interview_stage_type = 'Hired' then true else false end as was_referral_hired
+    select
+        application_id,
+        source_title,
+        source_type_title,
+        application_status,
+        candidate_id,
+        credited_to,
+        referrer_email,
+        case
+            when source_title ilike '%referral%' then 1
+            else 2
+        end as application_referral_order,
+        case
+            when application_status ilike '%hired%' then 1
+            else 2
+        end as application_status_order
+    from {{ ref('stg_ashby_deel__applications') }} as a
+        inner join sources as s on a.source_id = s.source_id
+        left join ashby_users as au on a.credited_to = au.user_id
+),
 
-    from referrals as r
-    left join {{ ref('int_ashby_applications_history') }} as ah
-        on r.application_id = ah.application_id
-    where ah.is_application_current_stage
-
+final as (
+    select
+        w.preferred_name as referred_name,
+        w.work_email as referred_email,
+        a.referrer_email,
+        r.referral_date,
+        w.worker_id,
+        w.worker_start_date,
+        w.worker_status,
+        w.job_title,
+        w.department_top_level,
+        a.source_title,
+        a.source_type_title,
+        a.application_status
+    from workers as w
+        left join applications as a
+            on w.candidate_id = a.candidate_id
+        left join referrals as r on
+            a.application_id = r.referral_application_id
+    where source_title ilike '%referral%' and w.worker_status in ('active')
+    qualify row_number() over (partition by worker_id order by application_referral_order asc, application_status_order asc) = 1
 )
 
-select
-    r.referrer_name,
-    r.referrer_email,
-    r.referred_name,
-    r.referred_email,
-    r.referral_created_at as referral_date,
-    c.worker_id,
-    h.worker_start_date,
-    h.job_title,
-    h.department_top_level,
-    a.archive_reason_type,
-    a.archive_reason_text,
-    a.total_stages,
-    a.was_referral_hired,
-    a.source_type_title,
-    a.source_title
-
-from
-    referrals as r
-    left join
-        {{ ref('fact_ashby_candidates') }} as c
-        on lower(c.candidate_email_address) = lower(r.referred_email)
-    left join
-        {{ ref('dim_deel_employees_hris_cleaned') }} as h
-        on c.worker_id = h.worker_id
-    left join applications as a
-        on r.application_id = a.application_id
-where
-    r.rn = 1 and c.worker_id is not null
-    and h.worker_status = 'active'
-group by all
+select * from final
