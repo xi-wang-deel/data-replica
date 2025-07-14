@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_mobility_feature_adoption
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        Table that contains all feature adoption events related to mobility.
+        It includes the case ID, process ID, adoption status, event name, and reporting date.
+        The table also indicates whether the case is active on the reporting date.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_mobility_feature_adoption__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: case_id
+        description: |
+          {{ doc("int_mobility_feature_adoption__case_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("int_mobility_feature_adoption__process_id") }}
+
+      - name: adoption_status
+        description: |
+          {{ doc("int_mobility_feature_adoption__adoption_status") }}
+
+      - name: event_name
+        description: |
+          {{ doc("int_mobility_feature_adoption__event_name") }}
+
+      - name: is_active_case_on_date
+        description: |
+          {{ doc("int_mobility_feature_adoption__is_active_case_on_date") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_mobility_feature_adoption__reporting_date") }}

@@ -1,7 +1,7 @@
 # int_mobility_process_stage_duration
 
 {% docs int_deel_mobility__process_stage_duration__process_id %}
-Unique ID for the process
+Unique ID of the process
 {% enddocs %}
 
 {% docs int_deel_mobility__process_stage_duration__is_last_stage %}

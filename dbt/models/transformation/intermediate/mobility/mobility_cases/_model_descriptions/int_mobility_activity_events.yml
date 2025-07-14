@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: int_mobility_activity_events
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        Incremental table that contains all activity events related to mobility.
+
+    columns:
+      - name: activity_event_id
+        description: |
+          {{ doc("int_mobility_activity_events__activity_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: external_profile_id
+        description: |
+          {{ doc("int_mobility_activity_events__external_profile_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("int_mobility_activity_events__process_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_mobility_activity_events__profile_id") }}
+
+      - name: action
+        description: |
+          {{ doc("int_mobility_activity_events__action") }}
+
+      - name: agent_full_name
+        description: |
+          {{ doc("int_mobility_activity_events__agent_full_name") }}
+
+      - name: agent_type
+        description: |
+          {{ doc("int_mobility_activity_events__agent_type") }}
+
+      - name: details
+        description: |
+          {{ doc("int_mobility_activity_events__details") }}
+
+      - name: message
+        description: |
+          {{ doc("int_mobility_activity_events__message") }}
+
+      - name: note_type
+        description: |
+          {{ doc("int_mobility_activity_events__note_type") }}
+
+      - name: prev_agent_full_name
+        description: |
+          {{ doc("int_mobility_activity_events__prev_agent_full_name") }}
+
+      - name: resource
+        description: |
+          {{ doc("int_mobility_activity_events__resource") }}
+
+      - name: status
+        description: |
+          {{ doc("int_mobility_activity_events__status") }}
+
+      - name: type
+        description: |
+          {{ doc("int_mobility_activity_events__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_mobility_activity_events__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_mobility_activity_events__updated_at") }}
