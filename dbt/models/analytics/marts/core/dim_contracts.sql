@@ -5,7 +5,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
-    tags = ['hourly'],
+    tags = ['hourly']
   )
 }}
 
@@ -373,7 +373,27 @@ with final as (
 
         -- Equity
         contracts.count_equity_tax_events_by_client,
-        contracts.count_equity_tax_events_by_deel_admin
+        contracts.count_equity_tax_events_by_deel_admin,
+
+        -- Benefits offer and enrollment fields ONLY GP & EOR on 8 JULY 2025
+        contracts.is_healthcare_benefit_offered,
+        contracts.is_life_benefit_offered,
+        contracts.is_pension_benefit_offered,
+        contracts.is_meal_voucher_offered,
+        contracts.is_fertility_benefit_offered,
+        contracts.is_mental_health_benefit_offered,
+        contracts.is_enrolled_to_healthcare_benefit,
+        contracts.is_enrolled_to_life_benefit,
+        contracts.is_enrolled_to_pension_benefit,
+        contracts.is_enrolled_to_meal_voucher_benefit,
+        contracts.is_enrolled_to_fertility_benefit,
+        contracts.is_enrolled_to_mental_health_benefit,
+        contracts.is_healthcare_benefit_mandatory,
+        contracts.is_life_benefit_mandatory,
+        contracts.is_pension_benefit_mandatory,
+        contracts.is_meal_voucher_benefit_mandatory,
+        contracts.is_fertility_benefit_mandatory,
+        contracts.is_mental_health_benefit_mandatory
 
     from
         {{ ref('int_contracts') }} as contracts
