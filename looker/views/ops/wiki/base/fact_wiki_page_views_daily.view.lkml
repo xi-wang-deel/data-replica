@@ -31,7 +31,7 @@ view: fact_wiki_page_views_daily {
     description: "Surrogate key with unique combination of fields"
   }
 
-  dimension_group: reporting_date {
+  dimension_group: reporting {
     label: "Reporting" 
     group_label: "1 - Reporting Details"       
     type: time

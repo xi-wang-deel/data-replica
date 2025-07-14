@@ -16,9 +16,8 @@ view: +fact_wiki_page_views_daily {
 #{
 
   set: detail {
-    fields: [reporting_date,page_id,event_source,page_title,page_description,
-             total_user_page_views_in_admin,total_user_page_views_in_extension,total_user_page_views_in_wiki,
-             total_user_page_views]
+    fields: [reporting_date,page_id,event_source,page_title,page_description,sum_page_view
+             ]
   }
 
 #}
@@ -43,14 +42,14 @@ view: +fact_wiki_page_views_daily {
 
 #{
 
-  measure: sum_page_view {    
+  measure: sum_page_view {
     type: sum
     sql: ${page_view_count} ;;
     drill_fields: [detail*]
     description: "Total aggregated page views in admin for the user for the time period."
   }
 
-  measure: sum_admin_page_view {    
+  measure: sum_admin_page_view {
     type: sum
     sql: ${page_view_count} ;;
     filters: [event_source: "admin"]
@@ -58,14 +57,14 @@ view: +fact_wiki_page_views_daily {
     description: "Total aggregated page views in admin for the user for the time period."
   }
 
-  measure: sum_wiki_page_view {    
+  measure: sum_wiki_page_view {
     type: sum
     sql: ${page_view_count} ;;
     filters: [event_source: "wiki"]
     drill_fields: [detail*]
     description: "Total aggregated page views in admin for the user for the time period."
   }
-  
+
 #}
 
  }
