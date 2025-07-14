@@ -283,7 +283,9 @@ final as (
         wi.detailed_status,
         case
             when wi.worker_start_date > current_date then 'future start'
-            when wi.worker_start_date <= current_date and coalesce(ci.actual_end_date > current_date, true) then 'active'
+            when
+                wi.worker_start_date <= current_date and coalesce(coalesce(ci.actual_end_date, t.termination_end_date) > current_date, true)
+                then 'active'
             else 'terminated'
         end as worker_status,
         (coalesce(wi.contract_start_date, wi.worker_start_date) > current_date) as is_future_contract,

@@ -193,7 +193,7 @@ final as (
         et.worker_status as detailed_status,
         case
             when et.worker_start_date > current_date then 'future start'
-            when et.worker_start_date <= current_date and coalesce(et.actual_end_date > current_date, true) then 'active'
+            when et.worker_start_date <= current_date and coalesce(coalesce(et.actual_end_date, et.end_date) > current_date, true) then 'active'
             else 'terminated'
         end as worker_status,
         et.contract_status,
@@ -206,6 +206,7 @@ final as (
         et.seniority_level,
         et.contract_country,
         le.name as legal_entity_name,
+        le.legal_entity_country,
         et.is_active_employment_term,
         et.compensation_scale,
         et.compensation_currency,
@@ -223,7 +224,6 @@ final as (
         et.effective_from::date as effective_from,
         et.effective_to::date as effective_to,
         row_number() over (partition by et.contract_oid order by coalesce(et.effective_from, current_date) desc) = 1 as is_last_amendment
-
 
     from employment_terms as et
         left join job_profiles as jp

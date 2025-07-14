@@ -153,3 +153,7 @@ models:
       - name: work_email
         description: |
           {{ doc('ddd_int_workers__work_email') }}
+
+      - name: legal_entity_country
+        description: |
+          {{ doc("stg_deel_public__legal_entities__legal_entity_country") }}
