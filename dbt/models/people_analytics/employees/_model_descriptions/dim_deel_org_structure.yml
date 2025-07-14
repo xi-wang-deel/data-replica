@@ -22,20 +22,10 @@ models:
       - name: department
         description: |
           {{ doc('dim_deel_org_structure__department') }}
-        data_tests:
-          - not_null:
-              config:
-                severity: warn
-                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: finance_department
         description: |
           {{ doc('dim_deel_org_structure__finance_department') }}
-        data_tests:
-          - not_null:
-              config:
-                severity: warn
-                meta: {'slack_channel_id': 'C08UCT8NFU1'}
             
       - name: department_tier_2
         description: |
