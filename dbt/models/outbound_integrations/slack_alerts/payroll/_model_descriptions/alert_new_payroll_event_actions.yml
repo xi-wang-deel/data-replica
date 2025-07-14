@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: alert_new_payroll_event_actions
+    config:
+      group: payroll
+    description:  |
+
+      Alert to identify new payroll event step actions every week
+
+    columns:
+      - name: action
+        description: |
+          {{ doc("alert_new_payroll_event_actions__action") }}
+
+      - name: message
+        description: |
+          {{ doc("alert_new_payroll_event_actions__message") }}
