@@ -35,12 +35,11 @@ api_usage as (
         organization_id,
         base_url as api_base_url,
         count(request_id) as count_api_requests,
-        sum(iff(is_success = false, 1, 0)) as failed_api_requests
+        sum(iff(is_success = false and status_code not between 400 and 499, 1, 0)) as failed_api_requests
 
     from {{ ref('int_api_logs_unioned') }}
     where
         base_url = '/rest/v2/time_tracking'
-        and status_code not between 400 and 499 -- Exclude client errors
     group by reporting_date, organization_id, base_url
 ),
 
