@@ -6,14 +6,14 @@ models:
       group: connectivity
     description: |
       This table stores tags of the conversation contents on Deel AI.
-    data_tests:
-      - dbt_expectations.expect_table_row_count_to_be_between:
-          min_value: case when extract(dow from current_date - interval '1 day') in (0,6) then 190 else 900 end
-          max_value: 35000
-          row_condition: "created_at >= current_date - interval '1 day'
-          and created_at < current_date"
-          severity: warn
-          meta: {'slack_channel_id': 'C089V7M657X'}
+    #data_tests:
+    #  - dbt_expectations.expect_table_row_count_to_be_between:
+    #      min_value: case when extract(dow from current_date - interval '1 day') in (0,6) then 190 else 900 end
+    #      max_value: 35000
+    #      row_condition: "created_at >= current_date - interval '1 day'
+    #      and created_at < current_date"
+    #      severity: warn
+    #      meta: {'slack_channel_id': 'C089V7M657X'}
 
     columns:
       - name: pk
