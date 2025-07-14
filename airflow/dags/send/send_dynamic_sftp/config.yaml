@@ -1,5 +1,5 @@
 - name: verzuimmakelaar_report
-  owner: eor
+  owner: data_platform
   schedule_interval: '@daily'
   secret: VERZUIMMAKELAAR_SFTP_AUTH
   schema: dbt_time_offs
@@ -10,7 +10,7 @@
   description: send Verzuimmakelaar report via sftp
 
 - name: verzuimmakelaar_employees
-  owner: eor
+  owner: data_platform
   schedule_interval: '@daily'
   secret: VERZUIMMAKELAAR_SFTP_AUTH
   schema: dbt_eor

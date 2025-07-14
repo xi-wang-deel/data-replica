@@ -1,6 +1,7 @@
 from airflow import AirflowException
 from airflow.decorators import dag, task
 from airflow.utils.dag_parsing_context import get_parsing_context
+from dag_owners.owners import get_owner
 from datetime import timedelta, datetime
 from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.airflow_utils import is_prod, write_dict_csv, encrypt_file
@@ -56,7 +57,7 @@ for config in configs:
     sftp_include_date_folder = config.get("sftp_include_date_folder", False)
 
     default_args = {
-        "owner": owner,
+        "owner": get_owner(owner),
         "depends_on_past": False,
         "start_date": "2024-11-01",
         "retries": 1,
@@ -72,7 +73,7 @@ for config in configs:
         schedule_interval=schedule_interval,
         max_active_runs=1,
         catchup=False,
-        tags=["sftp", "dynamic", "dynamic_send_sftp_dag"],
+        tags=["sftp", "dynamic", "dynamic_send_sftp_dag", "customer-data-product"],
         default_args=default_args,
         description=description,
     )

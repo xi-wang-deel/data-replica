@@ -161,7 +161,9 @@ class SlackMessages:
         """
         Sends a failure alert message for a dag. To be used as a DAG `on_failure_callback` method
         """
-        dag_id = context.get("task_instance").dag_id
+        dag = context.get("dag")
+        dag_id = dag.dag_id
+        tags = dag.tags
         owner_slack_id = self.dag_owner_slack_id(context)
         scalate_config = Variable.get(f"{dag_id}_escalate", {}, deserialize_json=True)
         scalate = self.needs_escalation(dag_id, scalate_config.get("threshold"))
@@ -214,6 +216,10 @@ class SlackMessages:
         if context.get("dag").owner == "Data Fintech IC Forecast Monitoring":
             main_channel = get_owner_slack_id(owner_name="fintech_ic_forecast", object="channel")
             channel = main_channel if self.is_prod else TEST_SLACK_CHANNEL
+            self.send_message(message=slack_msg, context=context, channel=channel)
+
+        if "customer-data-product" in tags:
+            channel = "C095P7QARK4" if self.is_prod else TEST_SLACK_CHANNEL
             self.send_message(message=slack_msg, context=context, channel=channel)
 
         return
