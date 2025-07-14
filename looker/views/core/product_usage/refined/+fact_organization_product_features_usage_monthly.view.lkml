@@ -124,6 +124,11 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: EOR Bulk Cost Calculator" value: "eor_bulk_cost_calculator"}
     allowed_value: {label: "Feature: Deel Engage Enablement" value: "deel_engage_enabled"}
     allowed_value: {label: "Feature: Deel Engage Adoption" value: "deel_engage_adoption"}
+    allowed_value: {label: "Feature: Deel Engage Activation" value: "deel_engage_activation"}
+    allowed_value: {label: "Feature: Deel Engage Career Module Enablement" value: "deel_engage_career_enablement"}
+    allowed_value: {label: "Feature: Deel Engage Learning Module Enablement" value: "deel_engage_learning_enablement"}
+    allowed_value: {label: "Feature: Deel Engage Performance Module Enablement" value: "deel_engage_performance_enablement"}
+    allowed_value: {label: "Feature: Deel Engage Survey Module Enablement" value: "deel_engage_survey_enablement"}
     allowed_value: {label: "Feature: IC Health Insurance" value: "contracts_ic_health_insurance"}
     allowed_value: {label: "Feature: Earned Wage Access" value: "earned_wage_access"}
     allowed_value: {label: "Feature: Compliance CDD" value: "compliance_cdd"}
@@ -277,6 +282,11 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'eor_bulk_cost_calculator' then 'Feature: EOR Bulk Cost Calculator'
           when ${feature_name} = 'deel_engage_enabled' then 'Feature: Deel Engage Enablement'
           when ${feature_name} = 'deel_engage_adoption' then 'Feature: Deel Engage Adoption'
+          when ${feature_name} = 'deel_engage_activation' then 'Feature: Deel Engage Activation'
+          when ${feature_name} = 'deel_engage_career_enablement' then 'Feature: Deel Engage Career Module Enablement'
+          when ${feature_name} = 'deel_engage_learning_enablement' then 'Feature: Deel Engage Learning Module Enablement'
+          when ${feature_name} = 'deel_engage_performance_enablement' then 'Feature: Deel Engage Performance Module Enablement'
+          when ${feature_name} = 'deel_engage_survey_enablement' then 'Feature: Deel Engage Survey Module Enablement'
           when ${feature_name} = 'contracts_ic_health_insurance' then 'Feature: IC Health Insurance'
           when ${feature_name} = 'earned_wage_access' then 'Feature: Earned Wage Access'
           when ${feature_name} = 'compliance_cdd' then 'Feature: Compliance CDD'

@@ -40,6 +40,8 @@
 'deel_card',
 'deel_engage_adoption',
 'deel_engage_enabled',
+'deel_engage_activation',
+'deel_engage_modules_enablement',
 'deel_hr_custom_fields',
 'deel_hr_custom_reports',
 'deel_hr_dashboards',

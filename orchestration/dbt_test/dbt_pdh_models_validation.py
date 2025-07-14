@@ -30,7 +30,8 @@ def extract_feature_name(sql_content: str) -> str | None:
 
 def check_model_name_valid(file_path, sql_content: str) -> bool:
     if get_model_name(file_path) == 'int_pdh_feature_background_checks_types'\
-            or get_model_name(file_path) == 'int_pdh_feature_integrations':
+            or get_model_name(file_path) == 'int_pdh_feature_integrations'\
+            or get_model_name(file_path) == 'int_pdh_feature_deel_engage_modules_enablement':
         return True
     model_name = get_model_name(file_path)
     feature_name = extract_feature_name(sql_content)
