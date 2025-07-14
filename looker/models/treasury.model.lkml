@@ -362,6 +362,12 @@ explore: rpt_treasury_liquidity {
   label: "Treasury | Liquidity"
   view_label: "» Treasury Liquidity"
   description: "Deel's liquidity reporting"
+  join: liquidity_eom_snapshot_lock {
+    from:  liquidity_eom_snapshot_lock
+    view_label: "Liquidity EOM Snapshot Lock"
+    relationship: many_to_one
+    sql_on: ${liquidity_eom_snapshot_lock.month} = ${rpt_treasury_liquidity.month} ;;
+  }
 }
 
 explore: rpt_fx_monthly_activity {

@@ -90,6 +90,12 @@ view: rpt_treasury_liquidity {
     description: "Indicates if the data is coming from snapshot or live."
   }
 
+  dimension: month {
+    type: string
+    sql: date_trunc('month', ${TABLE}.date) ;;
+    description: "Month of the reporting. Format YYYY-MM-DD."
+  }
+
   dimension_group: date {
     type: time
     timeframes: [
