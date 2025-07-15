@@ -1,4 +1,4 @@
--- rpt_dbc_expiry_base
+-- rpt_dbc_expiry_events_yearly
 
 {{ config(
     materialized = 'table',

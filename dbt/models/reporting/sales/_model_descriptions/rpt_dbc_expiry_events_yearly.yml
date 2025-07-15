@@ -1,16 +1,15 @@
 version: 2
 
 models:
-  - name: rpt_dbc_expiry_base
+  - name: rpt_dbc_expiry_events_yearly
     config:
       group: sales
     description: |
       Data Owner: GTM Analytics
 
-      Description: Model calculates the amount of DBC expirying.
-      Expiries can happen in two ways:
-      (1) no rollover clause (use it or lose it in the year of the installment)
-      (2) client rollover credits still expire at the end of the year it rolled into if it was not consumed
+      Description: Model calculates the amount of DBC expirying on a yearly basis. These expiries can happen in two ways:
+      (1) no rollover clause (use it or lose it in the year of the installment).
+      (2) client rollover credits still expire at the end of the year it rolled into if it was not consumed.
 
     columns:
       - name: unique_key
@@ -74,24 +73,24 @@ models:
 
       - name: expired_paid_in_period
         description: |
-          {{ doc("rpt_dbc_expiry_base__expired_paid_in_period") }}
+          {{ doc("rpt_dbc_expiry_events_yearly__expired_paid_in_period") }}
 
       - name: expired_paid_in_period_to_date
         description: |
-          {{ doc("rpt_dbc_expiry_base__expired_paid_in_period_to_date") }}
+          {{ doc("rpt_dbc_expiry_events_yearly__expired_paid_in_period_to_date") }}
 
       - name: elected_to_rollover_time_limit_reached
         description: |
-          {{ doc("rpt_dbc_expiry_base__elected_to_rollover_time_limit_reached") }}
+          {{ doc("rpt_dbc_expiry_events_yearly__elected_to_rollover_time_limit_reached") }}
 
       - name: credits_used_in_past_12m
         description: |
-          {{ doc("rpt_dbc_expiry_base__credits_used_in_past_12m") }}
+          {{ doc("rpt_dbc_expiry_events_yearly__credits_used_in_past_12m") }}
 
       - name: expired_elected_to_rollover
         description: |
-          {{ doc("rpt_dbc_expiry_base__expired_elected_to_rollover") }}
+          {{ doc("rpt_dbc_expiry_events_yearly__expired_elected_to_rollover") }}
 
       - name: total_expiry
         description: |
-          {{ doc("rpt_dbc_expiry_base__total_expiry") }}
+          {{ doc("rpt_dbc_expiry_events_yearly__total_expiry") }}

@@ -137,7 +137,7 @@ contract_installments as (
 
         -- rollover
         cc.has_credit_rollover,
-        cc.credit_rollover_percent / 100 as credit_rollover_percent,
+        cc.credit_rollover_percent as credit_rollover_percent,
 
 
         -- CALCULATE FALL BACK INSTALLMENT YEAR
