@@ -1,4 +1,5 @@
 --int_standard_line_item_revenues.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -48,7 +49,7 @@ final as (
     -- IDs
         li.line_item_id,
         li.invoice_id,
-        rp.contract_id,
+        coalesce(rp.contract_id, iff(ci.contract_id > 0, ci.contract_id, null)) as contract_id,
         ci.organization_id,
         mp.revenue_stream_id,
 

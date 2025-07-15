@@ -9,6 +9,19 @@
     %}
 --Manual streams have inputs from Payroll Add-ons, Mobility Services and Deel Engage that can impact in line item reporting
 
+{% set ready_to_switch =
+    ('9', '28', '34', '5','76',
+    '135','57','10','59',
+    '133','136','34',
+    '134','44','146','70','51',
+    '45','40','82','37','80',
+    '63','113','43','58','112',
+    '62','85','60','111','114',
+    '139','67','69','84','149',
+    '75','137','42','131',
+    '138', '132', '140', '141')
+    %}
+
 with base_line_items as (
     select * from {{ ref('int_standard_line_item_revenues') }}
     union all
@@ -56,4 +69,7 @@ final as (
     select * from manual_inputs
 )
 
-select * from final
+select
+    *,
+    coalesce(revenue_stream_id in {{ ready_to_switch }}, false) as is_ready_to_switch
+from final

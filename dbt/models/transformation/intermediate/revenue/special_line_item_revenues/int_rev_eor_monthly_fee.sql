@@ -5,7 +5,6 @@
     tags = ['hourly']
 ) }}
 
-
 with reports as (
     select * from {{ ref('int_revenue_reports') }}
 ),

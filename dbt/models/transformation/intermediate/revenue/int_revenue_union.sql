@@ -12,6 +12,18 @@
 -- Get missing contract IDs
 -- We could use a loop to simplify the unions
 
+{% set ready_to_switch = ('9', '28', '34', '5','76',
+    '135','57','10','59',
+    '133','136','34',
+    '134','44','146','70','51',
+    '45','40','82','37','80',
+    '63','113','43','58','112',
+    '62','85','60','111','114',
+    '139','67','69','84','149',
+    '75','137','42','131',
+    '138', '132', '140', '141')
+%}
+
 with revenue_union as (
     select
         unique_key,
@@ -37,9 +49,9 @@ with revenue_union as (
         'Regular revenue' as modification_category
     from {{ ref('int_invoice_line_item_revenues_base') }}
     where
-        revenue_stream_id in (9, 28, 34)
-        and revenue_in_usd != 0
+        is_ready_to_switch = true
         and revenue_date >= '2025-01-01'
+        and revenue_in_usd != 0
 
     union all
 
@@ -66,6 +78,14 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_advance_fee') }}
+    where
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -308,10 +328,14 @@ with revenue_union as (
     where
         (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
         and has_management_line_item = true
-        and revenue_date < '2025-01-01'
-        --reporting in 2025 under fact revenues line items
-
-
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -341,7 +365,16 @@ with revenue_union as (
         status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_deel_engage') }}
-    where amount > 0
+    where
+        amount > 0
+        and
+         ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -368,7 +401,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues') }}
-    where local_collection_fee_usd > 0
+    where
+        local_collection_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -395,7 +437,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues') }}
-    where eor_single_termination_fee_usd > 0
+    where
+        eor_single_termination_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -422,7 +473,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues') }}
-    where tax_ruling_fee_usd > 0
+    where
+        tax_ruling_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -449,7 +509,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues') }}
-    where off_boarding_fee > 0
+    where
+        off_boarding_fee > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -476,7 +545,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues') }}
-    where anytime_payroll_fee > 0
+    where
+        anytime_payroll_fee > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -503,7 +581,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues') }}
-    where setup_fee > 0
+    where
+        setup_fee > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -530,7 +617,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues') }}
-    where wet_ink_fee > 0
+    where
+        wet_ink_fee > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -557,7 +653,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues') }}
-    where foreign_currency_contract_fee > 0
+    where
+        foreign_currency_contract_fee > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -584,7 +689,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_benefit_hourly_reports') }}
-    where pension_fee_usd > 0
+    where
+        pension_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -611,7 +725,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_benefit_hourly_reports') }}
-    where health_fee_usd > 0
+    where
+        health_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -638,7 +761,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_benefit_hourly_reports') }}
-    where life_insurance_fee_usd > 0
+    where
+        life_insurance_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -668,7 +800,14 @@ with revenue_union as (
     where
         (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
         and has_management_line_item = true
-        and revenue_date < '2025-01-01'
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -697,6 +836,14 @@ with revenue_union as (
     from {{ ref('rev_mobility') }}
     where
         revenue_in_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -723,7 +870,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues_service_report') }}
-    where local_collection_fee_usd > 0
+    where
+        local_collection_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -750,7 +906,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues_service_report') }}
-    where off_boarding_fee_usd > 0
+    where
+        off_boarding_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -777,7 +942,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues_service_report') }}
-    where anytime_payroll_fee_usd > 0
+    where
+        anytime_payroll_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
 
     union all
@@ -805,7 +979,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues_service_report') }}
-    where setup_fee_usd > 0
+    where
+        setup_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -832,7 +1015,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues_service_report') }}
-    where wet_ink_fee_usd > 0
+    where
+        wet_ink_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -859,7 +1051,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues_service_report') }}
-    where foreign_currency_contract_fee_usd > 0
+    where
+        foreign_currency_contract_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -886,7 +1087,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues_service_report') }}
-    where eor_meal_voucher_fee_usd > 0
+    where
+        eor_meal_voucher_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -913,7 +1123,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues_service_report') }}
-    where mental_health_fee_usd > 0
+    where
+        mental_health_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -940,7 +1159,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues_service_report') }}
-    where fertility_fee_usd > 0
+    where
+        fertility_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -967,7 +1195,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_peo') }}
-    where peo_fee_usd > 0
+    where
+        peo_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -994,7 +1231,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_benefit_service_reports') }}
-    where pension_fee_usd > 0
+    where
+        pension_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1021,7 +1267,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_benefit_service_reports') }}
-    where health_fee_usd > 0
+    where
+        health_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1048,7 +1303,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_benefit_service_reports') }}
-    where life_insurance_fee_usd > 0
+    where
+        life_insurance_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1128,7 +1392,16 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_benefits_contributions') }}
-    where revenue_in_usd > 0
+    where
+        revenue_in_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1315,7 +1588,14 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_saas_fees_and_premium') }}
-    where revenue_date < '2025-01-01'
+    where
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1368,6 +1648,14 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_shield_new_model') }}
+    where
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1446,7 +1734,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_hofy_equipment_hourly_report') }}
-    where hofy_monthly_fee_usd > 0
+    where
+        hofy_monthly_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1473,7 +1770,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_hofy_equipment_service_report') }}
-    where hofy_monthly_fee_usd > 0
+    where
+        hofy_monthly_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1500,7 +1806,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_hofy_equipment_hourly_report') }}
-    where hofy_termination_fee_usd > 0
+    where
+        hofy_termination_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1527,7 +1842,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_hofy_equipment_service_report') }}
-    where hofy_termination_fee_usd > 0
+    where
+        hofy_termination_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1554,7 +1878,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_hofy_upfront_subs_service_report') }}
-    where hofy_upfront_monthly_fee > 0
+    where
+        hofy_upfront_monthly_fee > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1581,7 +1914,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_hofy_upfront_subs_hourly_report') }}
-    where hofy_upfront_monthly_fee_usd > 0
+    where
+        hofy_upfront_monthly_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1608,6 +1950,14 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_wework_passes') }}
+    where
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1634,6 +1984,14 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_wework_passes_non_eor') }}
+    where
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1693,7 +2051,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_us_payroll') }}
-    where us_payroll_platform_fee > 0
+    where
+        us_payroll_platform_fee > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1720,7 +2087,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_us_payroll') }}
-    where us_payroll_payroll_registration_setup_fee > 0
+    where
+        us_payroll_payroll_registration_setup_fee > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1747,7 +2123,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_us_payroll') }}
-    where us_payroll_franchise_registration_setup_fee > 0
+    where
+        us_payroll_franchise_registration_setup_fee > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1774,7 +2159,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_travel_insurance_hourly_report') }}
-    where travel_insurance_monthly_fee_usd > 0
+    where
+        travel_insurance_monthly_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1801,7 +2195,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_travel_insurance_service_report') }}
-    where travel_insurance_monthly_fee > 0
+    where
+        travel_insurance_monthly_fee > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1828,7 +2231,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_travel_insurance_upfront_subs_hourly_report') }}
-    where travel_insurance_upfront_monthly_fee_usd > 0
+    where
+        travel_insurance_upfront_monthly_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1855,7 +2267,16 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_travel_insurance_upfront_subs_service_report') }}
-    where travel_insurance_upfront_monthly_fee_usd > 0
+    where
+        travel_insurance_upfront_monthly_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1882,7 +2303,16 @@ with revenue_union as (
         invoice_status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues_service_report') }}
-    where eor_mass_termination_fee_usd > 0
+    where
+        eor_mass_termination_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1909,7 +2339,16 @@ with revenue_union as (
         status as invoice_status,
         'Regular revenue' as modification_category
     from {{ ref('rev_late_payment_fees') }}
-    where late_payment_fee_usd > 0
+    where
+        late_payment_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1936,6 +2375,14 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_background_checks') }}
+    where
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -1965,6 +2412,14 @@ with revenue_union as (
     --revenue gp automated starts in December 2023. Previously the source was manually revenue streams coming from finance
     where
         gp_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -2000,6 +2455,14 @@ with revenue_union as (
     where
         issued_at >= '2024-02-01'
         and equity_monthly_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -2030,6 +2493,14 @@ with revenue_union as (
     where
         revenue_date >= '2024-02-01'
         and revenue_in_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 
@@ -2059,6 +2530,14 @@ with revenue_union as (
     where
         issued_at >= '2024-02-01'
         and miscellaneous_fee_usd > 0
+        and
+        ((
+            revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
+        )
+        or
+        (
+            revenue_stream_id not in {{ ready_to_switch }}
+        ))
 
     union all
 

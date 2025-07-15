@@ -10,6 +10,7 @@
     'EOR_HEALTH_ALLOWANCE', 'EOR_LIFE_INSURANCE', 'EOR_VISA_MANAGEMENT_FEE')
     %}
 
+
 with benefits_amounts as (
     select
         li.line_item_id,
