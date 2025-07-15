@@ -229,6 +229,20 @@ dimension: is_trt_breached_custom_sla {
           else ${processing_time_calendar_seconds} > ({% parameter tpt_sla_hours_threshold %}*3600)
         end ;;
   }
+
+  dimension: has_processing_time_sla_target {
+    label: "Has Processing Time SLA?"
+    group_label: "TPT"
+    type: yesno
+    sql: ${processing_time_sla_target_seconds} is not null or ${sla_target_at_raw} is not null ;;
+  }
+
+  dimension: has_resolution_time_sla_target {
+    label: "Has Resolution Time SLA?"
+    group_label: "TRT"
+    type: yesno
+    sql: ${resolution_time_sla_target_seconds} is not null;;
+  }
 #}
 
 #################
@@ -329,7 +343,7 @@ measure: count_trt_sla_tasks {
   group_label: "SLAs - TRT"
   group_item_label: "TRT instances"
   sql: ${unique_key} ;;
-  filters: [resolution_time_sla_target_hours: "not null"]
+  filters: [has_resolution_time_sla_target: "yes"]
   type: count_distinct
   description: "Count number of distinct tasks that where the TRT SLA was applied"
   drill_fields: [task_details*]
@@ -339,7 +353,7 @@ measure: count_tpt_sla_tasks {
   group_label: "SLAs - TPT"
   group_item_label: "TPT instances"
   sql: ${unique_key} ;;
-  filters: [processing_time_sla_target_hours: "not null"]
+  filters: [has_processing_time_sla_target: "yes"]
   type: count_distinct
   description: "Count number of distinct tasks that where the TPT SLA was applied"
   drill_fields: [task_details*]

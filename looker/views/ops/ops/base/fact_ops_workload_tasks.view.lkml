@@ -36,6 +36,8 @@ view: fact_ops_workload_tasks {
       https://letsdeel.atlassian.net/browse/{{ task_id._value }}
       {% elsif task_id_type._value == 'workbench_task_id' %}
       https://admin.deel.network/ops-workbench/{{ task_id._value }}
+      {% elsif task_id_type._value == 'workbench_process_id' %}
+      https://admin.deel.network/ops-workbench-processes/{{ task_id._value }}
       {% elsif task_id_type._value == 'case_id' %}
       https://admin.deel.network/mobility/case-management/cases/{{ task_id._value }}
       {% elsif task_id_type._value == 'contract_oid' %}
@@ -240,6 +242,17 @@ view: fact_ops_workload_tasks {
     ]
     sql: ${TABLE}.completed_at ;;
     description: "Timestamp when the task was completed"
+  }
+
+  dimension_group: sla_target_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+    ]
+    sql: ${TABLE}.sla_target_at ;;
+    description: "Timestamp when the task SLA is due"
   }
 
   dimension: is_resolution_time_sla_target_in_business_hours {

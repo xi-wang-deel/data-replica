@@ -120,9 +120,45 @@ view: fact_ops_deelers_monthly {
   }
 
   dimension: was_active_first_day_of_month {
+    group_label: "Activity Flags"
     type: yesno
     sql: ${TABLE}.was_active_first_day_of_month ;;
     description: "Boolean indicating if the worker was active on the first day of the base month."
+  }
+
+  dimension: was_active_last_day_of_month {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.was_active_last_day_of_month ;;
+    description: "Boolean indicating if the worker was active on the last day of the base month."
+  }
+
+  dimension: was_active_whole_month {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.was_active_whole_month ;;
+    description: "Boolean indicating if the worker was active for the whole of the base month."
+  }
+
+  dimension: was_hired_this_month {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.was_hired_this_month ;;
+    description: "Boolean indicating if the worker was hired during for the base month."
+  }
+
+  dimension: was_terminated_this_month {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.was_terminated_this_month ;;
+    description: "Boolean indicating if the worker was terminated during for the base month."
+  }
+
+  dimension: is_active_end_of_month_or_now {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.is_active_end_of_month_or_now ;;
+    description: "Boolean indicating if the worker was active at the end of the base month or, for the current month if they are currently active."
   }
 
 #}
