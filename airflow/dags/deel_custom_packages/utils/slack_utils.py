@@ -164,6 +164,7 @@ class SlackMessages:
         dag = context.get("dag")
         dag_id = dag.dag_id
         tags = dag.tags
+        tag_data_platform = True if "customer-data-product" in tags else False
         owner_slack_id = self.dag_owner_slack_id(context)
         scalate_config = Variable.get(f"{dag_id}_escalate", {}, deserialize_json=True)
         scalate = self.needs_escalation(dag_id, scalate_config.get("threshold"))
@@ -205,6 +206,9 @@ class SlackMessages:
                 "\nPs. The Airflow Slack app needs permission to write to a channel. "
                 "Also, the channel var must be an Airflow connection!"
             )
+
+        if tag_data_platform:
+            slack_msg += f"cc {SlackFormatter.format_slack_id('S06H6R3UG7K')}"
 
         if dag_id.startswith("z_alert_"):
             self.send_message(message=slack_msg, context=context)
