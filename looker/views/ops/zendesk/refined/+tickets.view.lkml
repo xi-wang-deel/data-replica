@@ -1357,6 +1357,15 @@ view: +tickets {
     description: "True if ticket was has both tags: 'ai-sentiment' & 'negative_sentiment'."
   }
 
+  dimension: is_first_contact_resolution {
+    hidden: yes
+    label: "Is First Contact Resolution"
+    type: yesno
+    sql: ${distinct_assignees} = 1 ;;
+    drill_fields: [ticket_detail*]
+    description: "True if ticket has 1 distinct assignees"
+  }
+
 ############################################################################################
   #          Fields (both dimensions and measures) FOR CS OPS NORAH      #
   ############################################################################################
@@ -1740,6 +1749,25 @@ view: +tickets {
     description: "Count tickets currently in 'closed' status"
   }
 
+  measure: count_fcr_tickets {
+    hidden: yes
+    label: "Count FCR tickets"
+    type: count_distinct
+    sql: ${id} ;;
+    drill_fields: [ticket_detail*]
+    filters: [is_first_contact_resolution: "yes", is_solved: "yes"]
+    description: "Count tickets solved with one distinct assignee"
+  }
+
+  measure: count_solved_tickets_at_least_1_assignee {
+    hidden: yes
+    type: count_distinct
+    sql: ${id} ;;
+    drill_fields: [ticket_detail*]
+    filters: [is_solved: "yes", distinct_assignees: "> 0"]
+    description: "Count tickets solved with at least one distinct assignee"
+  }
+
   measure: count_solved_escalated_tickets {
     group_label: "Status"
     type: count
@@ -1772,6 +1800,16 @@ view: +tickets {
     sql: ${count_solved_not_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
     drill_fields: [ticket_detail*]
     description: "Percentage of tickets in 'solved' status with no Escalated by CX tags: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', , 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
+  }
+
+  measure: first_contact_resolution_rate {
+    label: "FCR - First Contact Resolution Rate"
+    group_label: "CX measures"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_fcr_tickets} / nullif(${count_solved_tickets_at_least_1_assignee}, 0) ;;
+    drill_fields: [ticket_detail*, distinct_assignees]
+    description: "Percentage of tickets in 'solved' status with only one distinct assignee"
   }
 
 
