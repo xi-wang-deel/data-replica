@@ -84,11 +84,6 @@ explore: dim_deelers_categorization {
   }
 }
 
-
-explore: fact_deel_it_arr_contributions {
-  view_label: "» Deel IT ARR Contributions"
-}
-
 explore: fact_deel_it_bookings {
   view_label: "» Deel IT Bookings"
 }
@@ -139,14 +134,6 @@ explore: fact_deel_it_contract_addons {
 
 explore: fact_deel_it_contracts {
   view_label: "» Deel IT Contracts"
-}
-
-explore: fact_deel_it_contributions_from_equipment {
-  view_label: "» Deel IT Contributions from Equipment"
-}
-
-explore: fact_deel_it_contributions_from_services {
-  view_label: "» Deel IT Contributions from Services"
 }
 
 explore: fact_deel_it_deliveries {
@@ -281,9 +268,6 @@ explore: fact_deel_it_requests {
   view_label: "» Deel IT Requests"
 }
 
-explore: fact_deel_it_revenue_records {
-  view_label: "» Deel IT Revenue Records"
-}
 
 explore: fact_deel_it_saas_subscriptions {
   view_label: "» Deel IT Saas Subscriptions"
