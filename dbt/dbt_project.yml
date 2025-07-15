@@ -240,6 +240,8 @@ models:
 snapshots:
   snowflake:
     +transient: false
+    +meta:
+      owner: data_platform
 
 # for dbt_snowflake_monitoring and dbt_snowflake_query_tags
 dispatch:
