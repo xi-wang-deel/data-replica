@@ -35,13 +35,13 @@ employee_clean_up as (
         coalesce(l.associated_members, 0) as linkedin_employee_match,
         greatest(coalesce(sfdc_employees_clean, 0), coalesce(a.sfdc_2_employees, 0)) as sfdc_admin_employee_match,
         case
-            when w.sfdc_zoominfo_domain_match then greatest_ignore_nulls(zi.zoominfo_employee_number, a.zoominfo_employees, a.vendor_employees) else 0
+            when w.sfdc_zoominfo_domain_match then coalesce(zi.zoominfo_employee_number, a.zoominfo_employees) else 0
         end
             as zoominfo_employee_match,
         case when w.sfdc_duns_and_bradstreet_domain_match then a.duns_and_bradstreet_employees else 0 end as duns_and_bradstreet_employee_match,
         case when w.sfdc_crunchbase_domain_match then coalesce(crunchbase_employees_clean, 0) else 0 end as crunchbase_employee_match,
         coalesce(cog.account_employee_count, a.total_workforce, 0) as cognism_employee_match, --cognism does not have a domain to match
-        coalesce(a.revops_employees, 0) as revops_employee_match,
+        a.revops_employees as revops_employee_match,
         coalesce(try_cast(po.override_employee_count as number), 0) as override_employee_match,
         case
             when override_employee_match > 0 then override_employee_match else
@@ -50,11 +50,10 @@ employee_clean_up as (
                     duns_and_bradstreet_employee_match,
                     cognism_employee_match,
                     crunchbase_employee_match,
-                    revops_employee_match,
-                    sfdc_admin_employee_match,
                     linkedin_employee_match
                 )
-        end as num_employees_enriched,
+        end as third_party_num_employees,
+        case when third_party_num_employees > 0 then third_party_num_employees else coalesce(revops_employee_match, sfdc_admin_employee_match) end as num_employees_enriched,--revops and sfdc are manual inputs that will only be considered after scanning thirdparty data
         case
             when num_employees_enriched between 1 and 50 then 'SMB1'
             when num_employees_enriched between 51 and 200 then 'SMB2'
