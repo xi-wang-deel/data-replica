@@ -5,6 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_it',
     tags = ['hofy'],
+    enabled = false
 ) }}
 
 with final as (
