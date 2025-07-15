@@ -49,7 +49,10 @@ final as (
     -- IDs
         li.line_item_id,
         li.invoice_id,
-        coalesce(rp.contract_id, iff(ci.contract_id > 0, ci.contract_id, null)) as contract_id,
+        --if it's shield, bring the shield_source_contract_id once by standard the invoice is charged on shield msa
+        --if not, bring the contract id from reports or the contract id from child invoice if it's not a negative contract id
+        iff(mp.revenue_stream_id = 5, rp.shield_source_contract_id, coalesce(rp.contract_id, iff(ci.contract_id > 0, ci.contract_id, null)))
+            as contract_id,
         ci.organization_id,
         mp.revenue_stream_id,
 

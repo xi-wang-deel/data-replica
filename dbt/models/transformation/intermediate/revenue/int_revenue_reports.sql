@@ -21,6 +21,7 @@ with final as (
         total as report_total,
         total_usd as report_total_usd,
         service_period,
+        shield_source_contract_id,
         --We don't have a way to connect directly the mobility subscription fee in hourly report. We'll do in a more advanced step in this model
         null as mobility_fee,
         null as mobility_fee_usd
@@ -52,6 +53,7 @@ with final as (
         sr.amount as report_total,
         iff(sr.type = 'eor_visa_management_fee', sr.amount / i.conversion_rate, sr.amount) as report_total_usd,
         to_date(sr.period_id || '-01') as service_period,
+        null as shield_source_contract_id,
         --The source of mobility subscription fee changed over time, so we need to use platform fees and billing invoices. This is because mobility fee
         --is merged with EOR Management Fee, so this structure help us to separate both
         iff(sr.type = 'eor_management_fee', coalesce(pf.amount, ib.mobility_monthly_fee), 0) as mobility_fee,
