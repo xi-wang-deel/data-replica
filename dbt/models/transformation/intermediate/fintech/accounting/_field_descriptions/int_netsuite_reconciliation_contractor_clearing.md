@@ -16,6 +16,10 @@ Abs diff is USD
 Diff in USD
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_clearing__transaction_type %}
+Indicates whether the line is an invoice issued or paid
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_clearing__is_amount_consistent %}
 Boolean indicates if the diff in USD is lower than 15 USD
 {% enddocs %}

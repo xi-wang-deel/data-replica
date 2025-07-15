@@ -30,18 +30,32 @@ load_fintech_child_invoices as (
         amount as amount_lc,
         shield_child_invoice_id,
         issued_at,
+        shield_issued_at,
         paid_at
 
     from {{ ref('int_fintech_child_invoices') }}
+    where
+        paid_at is not null --For this accounting we're only looking for the amount 'in transit' between issued and paid
+),
+
+load_parent_invoices as (
+    select *
+    from {{ ref('int_fintech_parent_invoices') }}
+    where
+        unique_invoice_filter = true
 ),
 
 load_child_invoices as (
     select
         invoice_id,
+        parent_invoice_id,
         team_id,
+        profile_id,
+        contractor_tx_id,
         sender_legal_entity_id,
         organization_id,
         contract_type_main,
+        contract_type,
         status,
         amount_usd,
         amount as amount_lc,
@@ -198,6 +212,7 @@ platform_ic_payin as (
         left join load_organization as o on fc.organization_id = o.organization_id
     where
         cb.transaction_subtype = 'pay_in invoice'
+        and fc.invoice_id is not null
         and iff(
             (o.name = 'Deel HQ' and c.team_id not in (3022, 126549, 126558, 121208, 294676)) -- All teams of Deel except acquired
             or (c.team_id in (3022, 126549, 126558) and platform_at > '2024-08-01') -- Teams from Hofy, part of Deel after acquired
@@ -239,10 +254,23 @@ unioned as (
 unioned_enriched as (
     select
         u.*,
-        ci.status as ns_invoice_status
+        iff(coalesce(ns_amount_lc, platform_amount_lc) > 0, 'issued', 'paid') as transaction_type,
+
+        iff(u.platform_invoice_id is null, c.status, null) as ns_invoice_status,
+        c.contract_type_main,
+        c.type as invoice_type,
+        coalesce(pi.is_paired_tms_transaction, false) as is_paired_tms_transaction,
+        c.contractor_tx_id is null as null_contractor_tx_id,
+        o.name = 'Deel HQ' and c.team_id not in (3022, 126549, 126558, 121208, 294676) as is_deel_internal, -- All teams of Deel except acquired
+        c.team_id in (3022, 126549, 126558) and coalesce(platform_at, ns_transaction_date) > '2024-08-01' as is_hofy,-- Teams from Hofy, part of Deel after acquired
+        c.team_id in (121208, 294676) and coalesce(platform_at, ns_transaction_date) > '2024-12-01' as is_atlantic_money -- Teams from Atlantic Money, part of Deel after acquired
     from unioned as u
-        left join load_child_invoices as ci
-            on u.ns_invoice_id = ci.invoice_id
+        left join load_child_invoices as c
+            on coalesce(u.platform_invoice_id, u.ns_invoice_id) = c.invoice_id
+        left join load_parent_invoices as pi
+            on c.parent_invoice_id = pi.invoice_id
+        left join load_organization as o
+            on u.ns_invoice_id = o.organization_id
 ),
 
 unioned_enriched_mach_case as (
@@ -251,16 +279,23 @@ unioned_enriched_mach_case as (
         abs(diff_usd) as abs_diff_usd,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         case
-            when ns_transaction_id is null then 'Case 01: Platform only'
+            when ns_transaction_id is null and is_paired_tms_transaction = false then '01.01: Platform only | is_paired_tms_transaction = false'
+            when ns_transaction_id is null then '01.00: Platform only'
             when platform_invoice_id is null
                 then
                     case
-                        when ns_invoice_status in ('refunded', 'failed') then 'Case 02.02: ns only | refunded or failed'
-                        when ns_is_ns_automated_creation = false then 'Case 02.01: ns only | Manual entry'
-                        else 'Case 02.00: ns only'
+                        when ns_invoice_id is null then '02.07: ns only | missing invoice_id'
+                        when ns_invoice_status in ('refunded', 'failed') then '02.02: ns only | refunded or failed'
+                        when ns_is_ns_automated_creation = false then '02.01: ns only | Manual entry'
+                        when is_deel_internal = true then '02.03: ns only | is deel internal invoice'
+                        when is_atlantic_money or is_hofy then '02.04: ns only | hofy or atlantic money'
+                        when contract_type_main = 'eor' then '02.05: ns only | eor'
+                        when invoice_type != 'PAYMENT' then concat('02.06: ns only | invoice.type = ', invoice_type)
+                        when null_contractor_tx_id then '02.08: ns only | missing invoice contractor_tx_id'
+                        else '02.00: ns only'
                     end
-            when is_amount_consistent = false then 'Case 03: USD Amount not matching'
-            when is_amount_consistent = true then 'Case 04: USD amount matching'
+            when is_amount_consistent = false then '03: USD Amount not matching'
+            when is_amount_consistent = true then '04: USD amount matching'
         end as match_case_description,
         *
 
@@ -280,6 +315,7 @@ final as (
         -- Strings
         match_case_description,
         source,
+        transaction_type,
         ns_invoice_id,
         ns_transaction_id,
         ns_link_to_inv_invoice_id,

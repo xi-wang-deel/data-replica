@@ -88,6 +88,10 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
 
+      - name: transaction_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__transaction_type") }}
+
       - name: platform_amount_usd
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_clearing__platform_amount_usd") }}
