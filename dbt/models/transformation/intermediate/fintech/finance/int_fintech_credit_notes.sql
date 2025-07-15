@@ -19,6 +19,11 @@ int_child_invoices as (
     from {{ ref('int_child_invoices') }}
 ),
 
+int_refund_statements as (
+    select *
+    from {{ ref('int_refund_statements') }}
+),
+
 final as (
     select
         ---IDs
@@ -99,11 +104,12 @@ final as (
         (abs(ci.refund_amount_lc - cn.amount) < 1) as is_amount_lc_consistent,
         coalesce(
             cn.parent_invoice_id is null
-            and cn.status not in ('paid', 'refunded')
+            and ci.status in ('paid', 'refunded')
             and cn.contract_type != 'shield_msa'
             and cn.amount != 0, false
         ) as is_credit_note_without_parent,
         case
+            when cn.status = 'processed' and rs.status = 'open' then false
             when cn.parent_invoice_id is not null and ci.status in ('paid', 'refunded') then true
             when cn.parent_invoice_id is null and ci.status = 'credited' then true
             else false
@@ -126,6 +132,8 @@ final as (
     from int_credit_notes as cn
         left join int_child_invoices as ci
             on cn.refund_for = ci.invoice_id
+        left join int_refund_statements as rs
+            on cn.parent_invoice_id = rs.invoice_id
 )
 
 select *
