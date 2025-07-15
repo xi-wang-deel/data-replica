@@ -255,8 +255,8 @@ poc_aggregated as ( -- combine the assigned and default POCs, preferring the ass
     select
         poc_default.organization_id,
         coalesce(poc_assigned.poc_email, poc_default.poc_email) as poc_email,
-        coalesce(poc_assigned.poc_last_name, poc_default.poc_last_name) as poc_first_name,
-        coalesce(poc_assigned.poc_first_name, poc_default.poc_first_name) as poc_last_name,
+        coalesce(poc_assigned.poc_first_name, poc_default.poc_first_name) as poc_first_name,
+        coalesce(poc_assigned.poc_last_name, poc_default.poc_last_name) as poc_last_name,
         coalesce(poc_assigned.poc_phone_number, poc_default.poc_phone_number) as poc_phone_number,
         coalesce(poc_assigned.poc_profile_id, poc_default.poc_profile_id) as poc_profile_id,
         poc_list.poc_emails_list,
@@ -550,7 +550,7 @@ credit_scores as ( --cte to check when the org got first credit score from third
     select
         organization_id,
         min(created_at) as first_credit_score_created_at
-    from {{ ref('stg_deel_credit_control__entity_credit_profiles') }} as credit_scores
+    from {{ ref('stg_deel_credit_control__entity_credit_profiles') }}
     where organization_id is not null
     group by all
 ),
