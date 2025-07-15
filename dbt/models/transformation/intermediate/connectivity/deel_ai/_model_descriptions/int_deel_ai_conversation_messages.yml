@@ -370,3 +370,11 @@ models:
       - name: has_attachment
         description: |
           {{ doc("int_deel_ai_conversation_messages__has_attachment") }}
+
+      - name: ai_root_cause_summary
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_summary") }}
+
+      - name: ai_root_cause_top_issues
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_top_issues") }}

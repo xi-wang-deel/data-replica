@@ -78,6 +78,8 @@ final as (
         -- AI root cause
         messages.ai_root_cause_category,
         messages.ai_root_cause_subcategory,
+        messages.ai_root_cause_summary,
+        messages.ai_root_cause_top_issues,
         messages.ai_root_cause_category_probability,
         messages.ai_root_cause_subcategory_probability,
 

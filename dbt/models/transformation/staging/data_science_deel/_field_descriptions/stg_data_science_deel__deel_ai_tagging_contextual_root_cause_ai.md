@@ -15,3 +15,11 @@ Model-assigned confidence score (ranging from 0 to 1) for the AI-inferred high-l
 {% docs stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory_probability %}
 Model-assigned confidence score (ranging from 0 to 1) for the AI-inferred subcategory within the root cause taxonomy. This probability indicates how certain the model is that the identified subcategory accurately represents the primary root cause discussed in the conversation.
 {% enddocs %}
+
+{% docs stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_summary %}
+Summary for the key issue discussed in the subcategory for this conversation.
+{% enddocs %}
+
+{% docs stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_top_issues %}
+The top 3 user-expressed issues in this subcategory, specific to this conversation context.
+{% enddocs %}

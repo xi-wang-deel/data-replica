@@ -116,6 +116,8 @@ root_cause_categories as (
         conversation_id,
         ai_root_cause_category,
         ai_root_cause_subcategory,
+        ai_root_cause_summary,
+        ai_root_cause_top_issues,
         ai_root_cause_category_probability,
         ai_root_cause_subcategory_probability
     from {{ ref('stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai') }}
@@ -177,6 +179,8 @@ final as (
         root_causes.zd_root_cause_issue,
         root_cause_categories.ai_root_cause_category,
         root_cause_categories.ai_root_cause_subcategory,
+        root_cause_categories.ai_root_cause_summary,
+        root_cause_categories.ai_root_cause_top_issues,
         sat_scores.customer_sentiment_reasoning,
         sat_scores.agent_communication_reasoning,
         sat_scores.resolution_reasoning,

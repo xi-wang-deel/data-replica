@@ -16,6 +16,8 @@ with final as (
         -- Strings
         lower(contextual_root_cause) as ai_root_cause_category,
         lower(contextual_subcategory) as ai_root_cause_subcategory,
+        contextual_subcategory_summary as ai_root_cause_summary,
+        contextual_subcategory_top_issues as ai_root_cause_top_issues,
 
         -- Numerics
         contextual_root_cause_probability as ai_root_cause_category_probability,
