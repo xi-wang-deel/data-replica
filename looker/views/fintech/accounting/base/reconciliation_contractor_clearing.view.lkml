@@ -49,6 +49,12 @@ view: reconciliation_contractor_clearing {
     description: "Describes matching between platform and netsuite"
   }
 
+  dimension: transaction_type {
+    type: string
+    sql: ${TABLE}.transaction_type ;;
+    description: "Indicates whether the line is an invoice issued or paid"
+  }
+
   dimension: source {
     type: string
     group_label: "Platform Attributes"

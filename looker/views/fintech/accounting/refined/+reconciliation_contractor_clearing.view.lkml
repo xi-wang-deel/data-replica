@@ -208,7 +208,7 @@ set: detail {
       case
         when
           ${is_ns_date_within_parameters} = false
-          and ${match_case_description} != 'Case 01: Platform only'
+          and ${match_case_description} not in ('01.00: Platform only', '01.01: Platform only | is_paired_tms_transaction = false')
             then ${match_case_description} || ' | NS outside of date range'
         else ${match_case_description}
       end ;;
