@@ -73,9 +73,9 @@ arr_saas as (
         orm.organization_id,
         round(orm.arr_in_usd) as total_arr,
         round(orm.non_saas_arr_in_usd) as total_arr_non_saas,
-        round(orm.saas_arr_in_usd, 2) as saas_arr,
+        round(orm.saas_arr_in_usd, 2) as total_arr_saas,
         round(bu_rev.hris_arr_saas, 2) as total_hris_arr_saas,
-        saas_arr - total_hris_arr_saas as total_arr_saas,
+        total_arr_saas - total_hris_arr_saas as total_arr_saas_without_hris,
         round(bu_rev.deel_it_arr_saas, 2) as total_deel_it_arr_saas,
         round(bu_rev.contractor_arr_saas, 2) as total_contractor_saas_arr,
         round(orm.saas_arr_in_usd, 2) - coalesce(round(bu_rev.deel_it_arr_saas, 2), 0) as total_saas_arr_without_deel_it
@@ -128,13 +128,18 @@ csm_segment_base as (
         arr_saas.total_contractor_saas_arr,
         deel_engage.total_deel_engage_arr,
         -- Boolean
-        case when arr_saas.total_arr_saas = arr_saas.total_contractor_saas_arr and arr_saas.total_arr_saas != 0 then true end as is_org_ic_only,
-        case when arr_saas.total_arr_saas = arr_saas.total_deel_it_arr_saas and arr_saas.total_arr_saas != 0 then true end as is_org_it_only,
+        case
+            when arr_saas.total_arr_saas_without_hris = arr_saas.total_contractor_saas_arr and arr_saas.total_arr_saas_without_hris != 0 then true
+        end as is_org_ic_only,
+        case when arr_saas.total_arr_saas_without_hris = arr_saas.total_deel_it_arr_saas and arr_saas.total_arr_saas_without_hris != 0 then true end
+            as is_org_it_only,
         case when ac.count_eor_contracts_active = 1 and ac.count_total_contracts_active = ac.count_eor_contracts_active then true end
             as is_one_eor_only,
         case when ac.count_eor_contracts_active > 1 and ac.count_total_contracts_active = ac.count_eor_contracts_active then true end
             as is_multiple_eor,
-        case when deel_engage.total_deel_engage_arr = arr_saas.total_arr_saas and arr_saas.total_arr_saas != 0 then true end as is_deel_engage_only
+        case
+            when deel_engage.total_deel_engage_arr = arr_saas.total_arr_saas_without_hris and arr_saas.total_arr_saas_without_hris != 0 then true
+        end as is_deel_engage_only
     from accounts as a
         left join accounts_enriched as ae
             on a.account_id = ae.account_id
