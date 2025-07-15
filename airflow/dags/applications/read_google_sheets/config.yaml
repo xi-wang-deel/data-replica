@@ -389,3 +389,9 @@
   named_range: ingestion
   schedule: HOURS_06
   owner: people
+
+- table_name: product_feature_list_and_scope
+  sheet_url: https://docs.google.com/spreadsheets/d/15bGCrJ_mOe8aLkkbjGtFfdJENWXO2sSRS7QjQISM1K8/edit?gid=0#gid=0
+  named_range: product_feature_list
+  schedule: HOURS_12
+  owner: ops
