@@ -102,6 +102,7 @@ final as (
         -- Timestamps
         started_at,
         completed_at,
+        sla_target_at,
 
         -- Booleans
         is_resolution_time_sla_target_in_business_hours::boolean as is_resolution_time_sla_target_in_business_hours,

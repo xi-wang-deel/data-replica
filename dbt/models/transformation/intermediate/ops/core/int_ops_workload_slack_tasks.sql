@@ -67,6 +67,7 @@ final as (
         -- Timestamps
         urgent_request_created_at as started_at,
         urgent_request_resolved_at as completed_at,
+        null as sla_target_at,
 
         -- Booleans
         null as is_resolution_time_sla_target_in_business_hours,

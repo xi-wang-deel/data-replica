@@ -21,14 +21,19 @@ int_ticket_metrics as (
         -- as both of these are processing time SLAs, we take requester wait time where available, otherwise we take agent work time
         -- we surface the metric name in SLA name so that its clear which metric is being considered
         coalesce(requester_wait_time_sla_target_in_minutes, agent_work_time_sla_target_in_minutes) as coalesce_processing_time_sla_target_minutes,
-        coalesce(is_requester_wait_time_sla_target_in_business_hours, is_agent_work_time_sla_target_in_business_hours) as coalesce_processing_time_sla_in_business_hours,
+        coalesce(is_requester_wait_time_sla_target_in_business_hours, is_agent_work_time_sla_target_in_business_hours)
+            as coalesce_processing_time_sla_in_business_hours,
         case
             when requester_wait_time_sla_target_in_minutes is not null
                 then 'requester_wait_time'
             when agent_work_time_sla_target_in_minutes is not null
                 then 'agent_work_time'
         end as processing_time_sla_applied,
-        coalesce(requester_wait_time_sla_name, agent_work_time_sla_name) || ' (' || processing_time_sla_applied || ')' as coalesce_processing_time_sla_name,
+        coalesce(requester_wait_time_sla_name, agent_work_time_sla_name)
+        || ' ('
+        || processing_time_sla_applied
+        || ')'
+            as coalesce_processing_time_sla_name,
         case
             when processing_time_sla_applied = 'requester_wait_time'
                 then requester_wait_time_calendar_seconds
@@ -162,6 +167,7 @@ final as (
         -- Timestamps
         t.started_at,
         t.completed_at,
+        null as sla_target_at,
 
         -- Booleans
         t.is_resolution_time_sla_target_in_business_hours,
@@ -176,6 +182,8 @@ final as (
 
         left join int_deel_employees as e
             on t.assignee_id = e.zendesk_user_id
+
+    where t.processing_time_calendar_seconds > 0
 )
 
 select *

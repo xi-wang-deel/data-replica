@@ -29,7 +29,7 @@
 with int_workbench_tasks as (
     select
         tasks.*,
-        processes.process_template_name,
+        tasks.due_at as sla_target_at,
         (tasks.assignee_id is not null) as has_assignee_id,
         iff(tasks.team_name = 'PaymentOps', 'Payment Operations', trim(tasks.team_name)) as team_name_cleaned,
         lower(replace(tasks.task_type_name, ' ', '_')) as task_type_name_cleaned,
@@ -45,8 +45,31 @@ with int_workbench_tasks as (
         iff(resolution_time_sla_target_seconds is not null, is_sla_in_business_hours, null) as is_resolution_time_sla_target_in_business_hours,
         iff(processing_time_sla_target_seconds is not null, is_sla_in_business_hours, null) as is_processing_time_sla_target_in_business_hours
     from {{ ref('int_ops_workbench_tasks') }} as tasks
-    left join {{ ref('int_ops_workbench_process_steps') }} as processes
-        on tasks.task_id = processes.task_id
+),
+
+int_process_steps as (
+    select
+        processes.process_id,
+        processes.team_name,
+        processes.process_template_name,
+        processes.process_status,
+        processes.process_started_at,
+        processes.process_completed_at,
+        processes.is_process_sla_breached,
+        processes.process_estimated_due_at,
+        max_by(processes.assignee_id, case when processes.assignee_id is not null then processes.task_updated_at end) as assignee_id,
+        max_by(processes.assignee_user_id, case when processes.assignee_id is not null then processes.task_updated_at end) as assignee_user_id,
+        max_by(processes.assignee_email, case when processes.assignee_id is not null then processes.task_updated_at end) as assignee_email,
+        datediff(second, processes.process_started_at, processes.process_completed_at) as time_to_complete_calendar_seconds,
+        {{ datediff_seconds_excluding_weekends('processes.process_started_at', 'processes.process_completed_at') }} as time_to_complete_business_seconds,
+        sum(tasks.processing_time_calendar_seconds) as process_processing_time_calendar_seconds,
+        sum(tasks.processing_time_business_seconds) as process_processing_time_business_seconds,
+        sum(tasks.resolution_time_calendar_seconds) as process_resolution_time_calendar_seconds,
+        sum(tasks.resolution_time_business_seconds) as process_resolution_time_business_seconds
+    from {{ ref('int_ops_workbench_process_steps') }} as processes
+    left join int_workbench_tasks as tasks
+        on processes.task_id = tasks.task_id
+    group by all
 ),
 
 tasks_from_google_sheet as (
@@ -111,6 +134,7 @@ tasks_from_google_sheet as (
         sla_time_seconds_historic as processing_time_sla_target_seconds,
         null as is_resolution_time_sla_target_in_business_hours,
         is_sla_in_business_hours as is_processing_time_sla_target_in_business_hours,
+        sla_target_at,
         is_breached_sla
 
     from int_workbench_tasks
@@ -140,6 +164,7 @@ fincrime_tasks as (
         processing_time_sla_target_seconds,
         is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours,
+        sla_target_at,
         is_breached_sla
     from int_workbench_tasks
     where
@@ -172,6 +197,7 @@ fincrime_transaction_monitoring as (
         processing_time_sla_target_seconds,
         is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours,
+        sla_target_at,
         is_breached_sla
     from int_workbench_tasks
     where
@@ -202,6 +228,7 @@ fintech_operations as (
         processing_time_sla_target_seconds,
         is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours,
+        sla_target_at,
         is_breached_sla
     from int_workbench_tasks
     where
@@ -209,31 +236,32 @@ fintech_operations as (
         and task_type_name not ilike 'do not use%'
 ),
 
-hrx_tasks as (
+hrx_tasks as ( -- HRX uses processes instead of tasks to measure workload as requested by Fernando
     select
-        task_id::string as task_id,
-        'workbench_task_id' as task_id_type,
+        process_id::string as task_id,
+        'workbench_process_id' as task_id_type,
         'HR Experience' as team,
         team as operational_unit,
-        coalesce(process_template_name, 'wb_task_without_process') as task_type,
-        lower(source_type) as task_subtype,
-        status,
-        created_at as started_at,
-        resolution_time_end_at as completed_at,
+        process_template_name as task_type,
+        null as task_subtype,
+        process_status as status,
+        process_started_at as started_at,
+        process_completed_at as completed_at,
         assignee_id,
         assignee_user_id,
         assignee_email,
         time_to_complete_calendar_seconds,
-        resolution_time_calendar_seconds,
-        processing_time_calendar_seconds,
-        resolution_time_business_seconds,
-        processing_time_business_seconds,
-        resolution_time_sla_target_seconds,
-        processing_time_sla_target_seconds,
-        is_resolution_time_sla_target_in_business_hours,
-        is_processing_time_sla_target_in_business_hours,
-        is_breached_sla
-    from int_workbench_tasks
+        process_resolution_time_calendar_seconds as resolution_time_calendar_seconds, -- we don't distinguish between
+        process_processing_time_calendar_seconds as processing_time_calendar_seconds,
+        process_resolution_time_business_seconds as resolution_time_business_seconds,
+        process_processing_time_business_seconds as processing_time_business_seconds,
+        null as resolution_time_sla_target_seconds,
+        null as processing_time_sla_target_seconds,
+        null as is_resolution_time_sla_target_in_business_hours,
+        null as is_processing_time_sla_target_in_business_hours,
+        process_estimated_due_at as sla_target_at,
+        is_process_sla_breached as is_breached_sla
+    from int_process_steps
     where
         team_name in ('HRX')
 ),
@@ -261,6 +289,7 @@ credit_control_tasks as (
         processing_time_sla_target_seconds,
         is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours,
+        sla_target_at,
         is_breached_sla
     from int_workbench_tasks
     where
@@ -328,20 +357,13 @@ final as (
         -- Timestamps
         started_at,
         completed_at,
+        sla_target_at,
 
         -- Booleans
         is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours,
-        iff(
-            resolution_time_sla_target_seconds is not null, -- check if the SLA applied is TPT or TRT
-            is_breached_sla,
-            null
-        ) as is_resolution_time_sla_breached,
-        iff(
-            processing_time_sla_target_seconds is not null,
-            is_breached_sla,
-            null
-        ) as is_processing_time_sla_breached,
+        null as is_resolution_time_sla_breached, -- WB has TPT SLAs, not TRT
+        is_breached_sla as is_processing_time_sla_breached,
 
         -- Primary key
         {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 'task_type']) }} as unique_key

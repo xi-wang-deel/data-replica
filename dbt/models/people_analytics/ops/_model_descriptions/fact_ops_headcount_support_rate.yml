@@ -8,6 +8,14 @@ models:
 
       This model tracks the monthly headcount of various ops departments, against the number of support cases solved by each department.
 
+#    data_tests: -- TODO: implement this test once the data has been cleaned up with the people analytics team
+#      - dbt_expectations.expect_column_pair_values_to_be_equal:
+#          column_A: headcount
+#          column_B: worker_cost_headcount
+#          config:
+#            severity: warn
+#            meta: { 'slack_channel_id': 'C095XG4JBLL' }
+
     columns:
       - name: unique_key
         description: |

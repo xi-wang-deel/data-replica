@@ -88,10 +88,10 @@ hrx_offboarding_tasks as (
         'eor_offboarding' as task_type,
         t.type as task_subtype,
         t.created_at as started_at,
-        t.end_date as completed_at,
+        t.deposit_refund_step__confirmed_at as completed_at,
         null as assignee_id,
         datediff(second, t.created_at, t.end_date) as time_to_complete_calendar_seconds,
-        {{ datediff_seconds_excluding_weekends('t.created_at', 't.end_date') }} as time_to_complete_business_seconds,
+        {{ datediff_seconds_excluding_weekends('t.created_at', 't.deposit_refund_step__confirmed_at') }} as time_to_complete_business_seconds,
         iff(t.end_date is null, null, t.employee_experience_processing_time_hours) * 3600 as processing_time_calendar_seconds,
         iff(t.end_date is null, null, t.employee_experience_processing_time_business_hours) * 3600 as processing_time_business_seconds
     from int_eor_contracts as e
@@ -391,6 +391,7 @@ final as (
         -- Timestamps
         t.started_at,
         t.completed_at,
+        null as sla_target_at,
 
         -- Booleans
         null as is_resolution_time_sla_target_in_business_hours,

@@ -355,6 +355,7 @@ final as (
         -- Timestamps
         t.started_at,
         t.completed_at,
+        null as sla_target_at,
 
         -- Booleans
         iff(t.resolution_time_sla_target_seconds is null, null, true) as is_resolution_time_sla_target_in_business_hours, -- always true as calendar seconds is inaccurate

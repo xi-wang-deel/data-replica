@@ -8,10 +8,57 @@
     tags = ['daily']
   )
 }}
+
+{% set active_support_roles =
+    {
+     'Customer Support & Services': ('Customer Support Specialist', 'Customer Support Country Specialist', 'Customer Support Client Specialist'),
+     'FinCrime': ('Fincrime Operations Specialist'),
+     'FinTech Support': ('Fintech Support Specialist'),
+     'Payment Operations': ('Payment Operations Specialist')
+    }
+%}
+
+with fact_ops_deeler_headcount as (
+    select
+        *,
+        case
+            -- for previous months, take the flag for whether the worker was active the last day of the month
+            when base_month < date_trunc(month, current_date) then was_active_last_day_of_month
+            when base_month = date_trunc(month, current_date) then (not was_terminated_this_month)
+        end as is_active_end_of_month_or_now,
+        count_if(is_active_end_of_month_or_now) over (partition by ops_department, simplified_job_title, base_month) as monthly_role_type_count,
+        case
+            -- this should obscure any role titles that have less than 3 people working in them by grouping together as "other".
+            -- the reason for this is to protect the salary data
+            when monthly_role_type_count < 3
+                then 'Other'
+            else replace(simplified_job_title, 'Payment Operations Associate', 'Payment Operations Specialist') -- hotfix from this https://letsdeel.slack.com/archives/C08E2N8656V/p1744307361589599?thread_ts=1743766318.902079&cid=C08E2N8656V
+        end as role_type_obscured,
+        case
+        -- this creates a boolean to indicate whether a role type is actively contributing to workload.
+        -- For most teams, this defaults to yes, but for some teams, only a subset of roles are actively contributing
+        -- We determine that list in the set variable above.
+            {% for dept, roles in active_support_roles.items() %}
+                when ops_department = '{{ dept }}' and role_type_obscured in (
+                    {% for role in roles %}
+                        '{{ role }}'{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                ) then true
+            {% endfor %}
+            when ops_department in (
+                {% for dept in active_support_roles.keys() %}
+                    '{{ dept }}'{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            ) then false
+            else true
+        end as is_active_role_type_obscured
+    from {{ ref('fact_ops_deeler_headcount') }}
+),
+
 /*
     This model creates a version of fact_ops_deeler_headcount in the ops schema so that its accessible to a wider audience, as it doesn't contain sensitive information.
  */
-with final as (
+final as (
     select
         -- Primary key
         unique_key,
@@ -30,14 +77,21 @@ with final as (
         contract_country,
         simplified_job_title,
         job_title,
+        role_type_obscured as role_type,
 
         -- Dates
         base_month,
 
         -- Booleans
-        was_active_first_day_of_month
+        was_active_first_day_of_month,
+        was_active_last_day_of_month,
+        was_active_whole_month,
+        was_hired_this_month,
+        was_terminated_this_month,
+        is_active_end_of_month_or_now,
+        is_active_role_type_obscured as is_active_role_type
 
-    from {{ ref('fact_ops_deeler_headcount') }}
+    from fact_ops_deeler_headcount
     where department_top_level = 'COGS'
 )
 

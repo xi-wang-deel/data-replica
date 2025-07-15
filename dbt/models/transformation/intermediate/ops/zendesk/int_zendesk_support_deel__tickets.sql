@@ -550,8 +550,9 @@ final as (
         end as custom_fincrime_ops_case_category,
 
 
+        contains(t.all_tags_aggregated, 'not_a_ticket') as is_not_a_ticket,
         coalesce(datediff('second', t.created_at, field_history.first_closed_at) < 2, false) as was_closed_in_under_1_sec,
-        (t.is_spam_root_cause or was_closed_in_under_1_sec) as exclude_from_analytics,
+        (t.is_spam_root_cause or was_closed_in_under_1_sec or is_not_a_ticket) as exclude_from_analytics,
         (submitter.role in ('agent', 'admin')) as is_submitted_by_deel,
 
         field_history.first_group_ever,

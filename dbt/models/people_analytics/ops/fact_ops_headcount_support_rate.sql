@@ -21,18 +21,12 @@
     )
 %}
 
-{% set active_support_roles =
-    {
-     'Customer Support & Services': 'Customer Support Specialist',
-     'Customer Support & Services': 'Customer Support Country Specialist',
-     'Customer Support & Services': 'Customer Support Client Specialist',
-     'FinCrime': 'Fincrime Operations Specialist',
-     'FinTech Support': 'Fintech Support Specialist',
-     'Payment Operations': 'Payment Operations Specialist'
-    }
-%}
+with fact_ops_deelers_monthly as (
+    select *
+    from {{ ref('fact_ops_deelers_monthly') }}
+),
 
-with internal_department_costs as (
+internal_department_costs as (
     select
         *,
         ops_department as department, -- refactor department to take the org restructure into account
@@ -40,24 +34,11 @@ with internal_department_costs as (
         case
             -- this should obscure any role titles that have less than 3 people working in them by grouping together as "other".
             -- the reason for this is to protect the salary data
+            -- this logic is replicated in the fact_ops_deelers_monthly model and should be moved upstream
             when monthly_role_type_count < 3
                 then 'Other'
             else replace(simplified_job_title, 'Payment Operations Associate', 'Payment Operations Specialist') -- hotfix from this https://letsdeel.slack.com/archives/C08E2N8656V/p1744307361589599?thread_ts=1743766318.902079&cid=C08E2N8656V
-        end as role_type,
-        case
-        -- this creates a boolean to indicate whether a role type is actively contributing to workload.
-        -- For most teams, this defaults to yes, but for some teams, only a subset of roles are actively contributing
-        -- We determine that list in the set variable above.
-            {% for dept, role in active_support_roles.items() %}
-                when department = '{{ dept }}' and role_type = '{{ role }}' then true
-            {% endfor %}
-            when department in (
-                {% for dept in active_support_roles.keys() %}
-                    '{{ dept }}'{% if not loop.last %}, {% endif %}
-                {% endfor %}
-            ) then false
-            else true
-        end as is_active_role_type -- TODO: eventually get seed to check what kind of cases each role type works on
+        end as role_type
     from {{ ref('fact_internal_department_costs') }}
 ),
 
@@ -116,13 +97,24 @@ monthly_workload_tasks as (
 
 monthly_headcount as (
     select
-        department,
+        ops_department as department,
         role_type,
         base_month,
         is_active_role_type,
-        sum(headcount) as headcount,
-        sum(starters) as new_starters,
-        sum(terminated_workers) as terminated_workers,
+        count_if(is_active_end_of_month_or_now) as headcount,
+        count_if(was_hired_this_month) as new_starters,
+        count_if(was_terminated_this_month) as terminated_workers
+    from
+        fact_ops_deelers_monthly
+    group by all
+),
+
+monthly_worker_cost as (
+    select
+        department,
+        base_month,
+        role_type,
+        sum(headcount) as worker_cost_headcount,
         sum(worker_cost_usd) as worker_cost_usd
     from
         internal_department_costs
@@ -140,7 +132,8 @@ joined as (
         hc.headcount,
         hc.new_starters,
         hc.terminated_workers,
-        hc.worker_cost_usd,
+        cost.worker_cost_usd,
+        cost.worker_cost_headcount,
         coalesce(sc.ai_cost_usd, 0) as total_ai_cost_usd,
         count_if(hc.is_active_role_type) over (partition by hc.base_month, hc.department) as monthly_active_roles_per_department,
         coalesce(sc.support_cases, 0) as support_cases,
@@ -166,6 +159,11 @@ joined as (
 
     from
         monthly_headcount as hc
+        left join monthly_worker_cost as cost
+            on
+                hc.base_month = cost.base_month
+                and hc.department = cost.department
+                and hc.role_type = cost.role_type
         left join monthly_support_cases as sc
             on
                 hc.base_month = sc.closed_month
@@ -191,6 +189,7 @@ joined as (
         0 as new_starters,
         0 as terminated_workers,
         0 as worker_cost_usd,
+        1 as worker_cost_headcount,
         coalesce(ai.ai_cost_usd, 0) as total_ai_cost_usd,
         1 as monthly_active_roles_per_department,
         coalesce(ai.ai_support_cases, 0) as support_cases,
@@ -228,6 +227,7 @@ final as (
 
         -- Numerics
         headcount,
+        worker_cost_headcount,
         new_starters,
         terminated_workers,
         worker_cost_usd,
