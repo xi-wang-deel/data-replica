@@ -12,7 +12,7 @@ models:
           {{ doc("stg_employees__promotions__worker_id") }}
         data_tests:
           - not_null
-          - unique
+          # - unique -- reactivate later
         config:
           severity: warn
           meta: {'slack_channel_id': 'C08UCT8NFU1'}

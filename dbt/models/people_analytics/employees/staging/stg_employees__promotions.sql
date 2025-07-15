@@ -16,7 +16,7 @@ with final as (
         -- IDs
 
         -- Strings
-        employee_name,
+        worker_name,
         worker_status,
         source,
         old_job_title,
