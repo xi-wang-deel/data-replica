@@ -159,6 +159,7 @@ final as (
         messages.feedback_group,
         messages.gpt_type,
         messages.ai_type,
+        messages.tool_name,
         messages.escalation_score_status,
         conversations.user_type,
         conversations.profile_type,
@@ -211,6 +212,8 @@ final as (
         messages.is_question_answered,
         messages.is_gpt_type_advanced,
         messages.is_answer_cached,
+        max(messages.has_attachment) over (partition by conversations.conversation_id) as has_attachment,
+        max(messages.is_long_process_request) over (partition by conversations.conversation_id) as is_long_process_request,
         max(coalesce(messages.ai_type = 'pre_canned', false))
             over (partition by conversations.conversation_id)
             as is_pre_canned,

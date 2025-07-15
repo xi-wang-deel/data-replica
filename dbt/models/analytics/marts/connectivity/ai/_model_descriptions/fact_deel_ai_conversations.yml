@@ -368,3 +368,15 @@ models:
       - name: issue_summary
         description: |
           {{ doc("stg_data_science_deel__deel_ai_conversation_summary__issue_summary") }}
+
+      - name: tool_name
+        description: |
+          {{ doc("stg_deel_wiki__conversation_content__tool_name") }}
+
+      - name: is_long_process_request
+        description: |
+          {{ doc("int_deel_ai_conversation_messages__is_long_process_request") }}
+
+      - name: has_attachment
+        description: |
+          {{ doc("int_deel_ai_conversation_messages__has_attachment") }}

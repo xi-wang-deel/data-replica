@@ -171,3 +171,15 @@ Indicates if the conversation requires urgent escalation.
 {% docs deel_wiki_conversation_content__is_repetitive_escalation %}
 Flags escalations due to repetition or unproductive conversation.
 {% enddocs %}
+
+{% docs stg_deel_wiki__conversation_content__has_attachment %}
+True if the message includes an attachment.
+{% enddocs %}
+
+{% docs stg_deel_wiki__conversation_content__is_long_process_request %}
+True if the message relates to an immigration or long process request.
+{% enddocs %}
+
+{% docs stg_deel_wiki__conversation_content__tool_name %}
+Name of the tool used to generate the answer.
+{% enddocs %}

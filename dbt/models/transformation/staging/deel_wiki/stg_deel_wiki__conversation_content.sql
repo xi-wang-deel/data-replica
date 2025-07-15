@@ -24,6 +24,7 @@ with final as (
         lower(answer_type) as answer_type_lowered,
         {{ nullify('gpt_type') }} as gpt_type,
         {{ nullify('ai_type') }} as ai_type,
+        tool_name,
         agent_email,
         agent_name,
         case
@@ -66,6 +67,8 @@ with final as (
             as is_negative_feedback,
         coalesce(metadata['is_urgent_escalation']::boolean, false) as is_urgent_escalation,
         coalesce(metadata['is_repetitive_escalation']::boolean, false) as is_repetitive_escalation,
+        coalesce(answer_type_lowered in ('request_immigration', 'request_process'), false) as is_long_process_request,
+        coalesce(array_size(metadata:"attachments") > 0, false) as has_attachment,
 
         -- Dates
 

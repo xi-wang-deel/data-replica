@@ -7,13 +7,13 @@ models:
     description: |
       This table shows the content of conversations on Deel AI.
       Each row represents an individual message of a conversation.
-    #data_tests:
-    #  - dbt_expectations.expect_table_row_count_to_be_between:
-    #      min_value: case when extract(dow from current_date - interval '1 day') in (0,6) then 400 else 1400 end
-    #      max_value: 70000
-    #      row_condition: "created_at::date = current_date - interval '1 day'"
-    #      severity: warn
-    #      meta: {'slack_channel_id': 'C089V7M657X'}
+    data_tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: case when extract(dow from current_date - interval '1 day') in (0,6) then 400 else 1400 end
+          max_value: 70000
+          row_condition: "created_at::date = current_date - interval '1 day'"
+          severity: warn
+          meta: {'slack_channel_id': 'C089V7M657X'}
 
     columns:
       - name: conversation_content_id
@@ -183,3 +183,15 @@ models:
       - name: deel_kb_pages
         description: |
           {{ doc("deel_wiki_conversation_content__deel_kb_pages") }}
+
+      - name: tool_name
+        description: |
+          {{ doc("stg_deel_wiki__conversation_content__tool_name") }}
+
+      - name: is_long_process_request
+        description: |
+          {{ doc("stg_deel_wiki__conversation_content__is_long_process_request") }}
+
+      - name: has_attachment
+        description: |
+          {{ doc("stg_deel_wiki__conversation_content__has_attachment") }}
