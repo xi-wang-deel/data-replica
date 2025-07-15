@@ -7,7 +7,8 @@
     strategy = 'check',
     check_cols = 'all',
     target_schema = 'fintech',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
     select
