@@ -12,7 +12,7 @@ view: fact_cdd_core {
 
 ## Owner:'JAVIER_DIEZ' ;;
 ## Created date:02/18/25;;
-## Updated date:02/18/25;;
+## Updated date:07/14/25;;
 ## Description:'';;
 
 #}
@@ -184,6 +184,27 @@ view: fact_cdd_core {
     type: string
     sql: ${TABLE}.organization_cdd_flow ;;
     description: "flow the organization is going through"
+  }
+
+  dimension: is_transitioning_legal_entity {
+    type: string
+    sql: ${TABLE}.is_transitioning_legal_entity ;;
+    description: "Boolean for legal entities labelled as transitioning to new CDD"
+  }
+
+  dimension_group: transitioning_label_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.transitioning_label_created_at ;;
+    description: "Timestamp for legal entity transitioning label"
   }
 
 #}

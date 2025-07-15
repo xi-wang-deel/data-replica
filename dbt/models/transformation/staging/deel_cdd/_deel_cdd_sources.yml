@@ -13,3 +13,4 @@ sources:
       - name: organization_to_cdd_flows
       - name: product_requirements
       - name: rejection_reasons
+      - name: transitioning_legal_entities

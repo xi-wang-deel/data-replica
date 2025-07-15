@@ -88,3 +88,11 @@ models:
       - name: has_first_rejection
         description: |
           {{ doc("int_cdd_core__has_first_rejection") }}
+
+      - name: is_transitioning_legal_entity
+        description: |
+          {{ doc("int_cdd_core__is_transitioning_legal_entity") }}
+
+      - name: transitioning_label_created_at
+        description: |
+          {{ doc("int_cdd_core__transitioning_label_created_at") }}

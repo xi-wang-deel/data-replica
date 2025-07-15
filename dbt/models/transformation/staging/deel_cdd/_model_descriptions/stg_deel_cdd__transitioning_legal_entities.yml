@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_deel_cdd__transitioning_legal_entities
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_cdd.transitioning_legal_entities source for downstream data modeling.
+    columns:
+      - name: transitioning_legal_entity_id
+        description: |
+          {{ doc("stg_deel_cdd__transitioning_legal_entities__transitioning_legal_entity_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_cdd__transitioning_legal_entities__legal_entity_id") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cdd__transitioning_legal_entities__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cdd__transitioning_legal_entities__created_at") }}
+
+      

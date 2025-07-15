@@ -34,6 +34,13 @@ rejection_email as (
     where email_template_name = 'CLIENT_CDD_ENTITY_REJECTED'
 ),
 
+transitioning as (
+    select
+        legal_entity_id,
+        created_at as transitioning_label_created_at
+    from {{ ref('stg_deel_cdd__transitioning_legal_entities') }}
+),
+
 final as (
     select
         -- core info
@@ -62,7 +69,9 @@ final as (
         docs.uploaded_documents::varchar as uploaded_documents,
         docs.number_uploaded_documents,
         otcf.flow as organization_cdd_flow,
-        re.ent_name is not null as has_first_rejection
+        re.ent_name is not null as has_first_rejection,
+        iff(t.legal_entity_id is not null, true, false) as is_transitioning_legal_entity,
+        t.transitioning_label_created_at
     from
         {{ ref('stg_deel_cdd__cdd_core') }} as core
         left join {{ ref('stg_deel_cdd__cdd_supplementals') }} as sup
@@ -79,6 +88,8 @@ final as (
             on core.cdd_core_id = rr.cdd_core_id
         left join documents as docs
             on core.cdd_core_id = docs.cdd_core_id
+        left join transitioning as t
+            on core.legal_entity_id = t.legal_entity_id
 )
 
 select *
