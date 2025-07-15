@@ -27,6 +27,7 @@ feature_specific_logic_cte as (
     from {{ ref('dim_deel_engage_ats_job_postings') }} as j
         left join {{ ref('base_organization') }} as org
             on j.organization_id = org.organization_uuid
+    where j.job_posting_current_state like 'published%'
     group by all
 ),
 
@@ -70,7 +71,7 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category, -- replace here metric category
-        'count_job_postings' as metric_name, -- replace here metric name
+        'count_published_job_postings' as metric_name, -- replace here metric name
         coalesce(joined.metric_result, 0) as metric_value, -- implement here metric value (coming from feature_specific_logic_cte)
         case
             when metric_value > 0 then 'adopted'

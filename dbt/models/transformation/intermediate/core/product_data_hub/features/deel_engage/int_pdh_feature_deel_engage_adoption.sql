@@ -19,24 +19,32 @@ with spine as (
     {% endif %} --noqa
 ),
 
+feature_specific_logic_cte as (
+    select
+        organization_id,
+        success_handoff_date::date as success_handoff_date,
+        first_worker_assigned_date::date as first_worker_assigned_date
+    from {{ ref('dim_deel_engage_companies') }}
+),
+
 joined as (
     select
-        org.reporting_date,
-        org.organization_id,
-        count(distinct assignments.unique_key) as metric_result
-    from spine as org
-        inner join {{ ref('stg_deel_engage__companies') }} as companies
-            on org.organization_id = companies.deel_organization_id
-        left join {{ ref('int_deel_engage_assignments') }} as assignments
+        spine.reporting_date,
+        spine.organization_id,
+        iff(
+            (fsl.success_handoff_date is not null and spine.reporting_date >= fsl.success_handoff_date)
+            or (fsl.first_worker_assigned_date is not null and spine.reporting_date >= fsl.first_worker_assigned_date),
+            1,
+            0
+        ) as metric_result
+    from spine
+        left join feature_specific_logic_cte as fsl
+            on spine.organization_id = fsl.organization_id
+        inner join {{ ref('int_organization_engage_daily') }} as engage_daily
             on
-                companies.deel_organization_id = assignments.organization_id
-                and assignments.created_at::date between org.reporting_date::date - interval '90 days' and org.reporting_date::date
-        left join {{ ref('int_organization_engage_daily') }} as engage_daily
-            on
-                org.organization_id = engage_daily.organization_id
-                and org.reporting_date = engage_daily.reporting_date
-    where engage_daily.organization_id is not null
-    group by all
+                spine.organization_id = engage_daily.organization_id
+                and spine.reporting_date = engage_daily.reporting_date
+    where engage_daily.is_deel_engage_enabled
 ),
 
 adoption_metric as (
@@ -46,12 +54,11 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        'count_deel_engage_assignments_last_90_days' as metric_name,
-        joined.metric_result::numeric(38, 6) as metric_value,
+        'is_handoff_or_first_assignment_completed' as metric_name,
+        coalesce(joined.metric_result, 0)::numeric(38, 6) as metric_value,
         case
-            when metric_value between 0 and 2 then 'no adoption'
-            when metric_value between 3 and 9 then 'early adoption'
-            when metric_value >= 10 then 'adopted'
+            when metric_value = 1 then 'adopted'
+            else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
     from joined
