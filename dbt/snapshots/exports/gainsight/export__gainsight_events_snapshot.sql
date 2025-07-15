@@ -544,7 +544,8 @@
             fledr.updated_at as timestamp,
             fledr.status as status,
             fledr.legal_entity_id,
-            (fledr.organization_id || fledr.legal_entity_document_requirement_id || fledr.legal_entity_id)::int as tech_id
+            replace(fledr.updated_at::date, '-') as date,
+            (fledr.organization_id || fledr.legal_entity_document_requirement_id || fledr.legal_entity_id || date)::int as tech_id
         from peo_state_registration_orgs as org
             left join {{ ref('dim_legal_entity') }} as dle
                 on org.organization_id = dle.organization_id
@@ -559,14 +560,14 @@
 
     gsc_churn_project as (
         select
-            organization_id,
-            process_completed_at,
-            is_all_tasks_completed_without_churn_reason,
-            is_churn_reason_completed,
+            t.organization_id,
+            t.process_completed_at,
+            t.is_all_tasks_completed_without_churn_reason,
+            t.is_churn_reason_completed,
             f.value as gsid,
-            row_number() over (partition by organization_id order by process_completed_at) as row_num
-        from {{ ref('int_workbench_gainsight_tasks') }},
-        lateral flatten(input => gsid) f
+            row_number() over (partition by t.organization_id order by t.process_completed_at) as row_num
+        from {{ ref('int_workbench_gainsight_tasks') }} as t,
+            lateral flatten(input => gsid) as f
     ),
 
     payroll_cycle as (
