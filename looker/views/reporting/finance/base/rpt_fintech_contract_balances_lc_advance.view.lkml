@@ -68,6 +68,20 @@ view: rpt_fintech_contract_balances_lc_advance {
       description: "Amount in USD"
     }
 
+    dimension: amount_single_advance {
+      type: number
+      group_label: " Amounts"
+      sql: ${TABLE}.amount_isa ;;
+      description: "Amount for single advance transactions"
+    }
+
+    dimension: amount_in_out {
+      type: number
+      group_label: " Amounts"
+      sql: ${TABLE}.amount_aiol;;
+      description: "Amount for in/out transactions"
+    }
+
     dimension: is_single_advance {
       type: yesno
       group_label: " Logic"
