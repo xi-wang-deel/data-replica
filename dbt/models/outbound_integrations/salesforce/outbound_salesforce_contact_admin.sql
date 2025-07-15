@@ -22,6 +22,10 @@ admin_org_account_mapping as (
     select * from {{ ref('stg_deel_public__salesforce_accounts') }}
 ),
 
+account_users as (
+    select * from {{ ref('int_account_users') }}
+),
+
 profiles as (
     select
         *,
@@ -56,6 +60,8 @@ profiles_deduped as (
             on ip.last_organization_id = aoam.organization_id
         inner join salesforce_accounts as sa
             on aoam.sf_account_id = sa.account_id
+        inner join account_users as au
+            on lower(ip.email) = au.account_user_email
     where aoam.sf_account_id is not null
     qualify row_number() over (partition by lower(ip.email) order by ip.profile_priority desc, ip.created_at asc) = 1
 ),
