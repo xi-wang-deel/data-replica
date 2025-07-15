@@ -588,8 +588,8 @@ final as (
         base.hris_employment_id,
         base.work_statement_id,
         hp.hris_profile_oid as deel_people_id,
-        base.team_id,
-        base.client_legal_entity_id,
+        teams.public_id as group_id,
+        base.client_legal_entity_id as legal_entity_id,
         hp.user_id,
         hp.organization_id,
         hp.organization_uuid,
@@ -628,7 +628,10 @@ final as (
     from employment_term_base as base
         left join hris_profiles as hp
             on base.hris_profile_id = hp.hris_profile_id
+        left join {{ ref('stg_deel_public_stream__teams') }} as teams
+            on base.team_id = teams.team_id
 )
 
 select *
 from final
+where organization_id is not null

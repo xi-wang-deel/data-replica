@@ -1,4 +1,4 @@
--- fact_deel_all_contracts.sql 
+-- fact_deel_all_contracts.sql
 
 {{
   config(
@@ -16,7 +16,7 @@ employment_terms as (
         contract_oid,
         work_statement_id,
         deel_people_id,
-        client_legal_entity_id,
+        legal_entity_id,
         worker_id,
         worker_status,
         employment_term_status,
@@ -186,7 +186,7 @@ final as (
         et.contract_oid,
         et.work_statement_id,
         et.deel_people_id,
-        et.client_legal_entity_id,
+        et.legal_entity_id,
         et.worker_id,
         wi.preferred_name,
         wi.work_email,
@@ -239,7 +239,7 @@ final as (
                 et.contract_oid = b.contract_oid
                 and coalesce(et.work_statement_id, 1) = coalesce(b.work_statement_id, 1) -- joins on work statement id, where this is not null, otherwise 1=1
         left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on et.client_legal_entity_id = le.legal_entity_id
+            on et.legal_entity_id = le.legal_entity_id
         left join {{ ref('int_forex') }} as f
             on
                 et.compensation_currency = f.to_currency
