@@ -55,3 +55,7 @@ models:
       - name: hris_solutions_consultant_id
         description: |
           {{ doc("int_salesforce_accounts_daily__hris_solutions_consultant_id") }}
+      
+      - name: expected_csm_client_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}

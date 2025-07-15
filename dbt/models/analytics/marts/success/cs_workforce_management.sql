@@ -17,8 +17,8 @@ int_salesforce_accounts_monthly as (
         isad.partition_date as reporting_date,
         isad.account_id,
         isad.organization_id,
-        isad.account_csm_id
-
+        isad.account_csm_id,
+        isad.expected_csm_client_segment
     from
         {{ ref('int_salesforce_accounts_daily') }} as isad
         inner join {{ ref('dim_date') }} as dd
@@ -71,6 +71,7 @@ organization_monthly as (
         isam.organization_id,
         lower(bo.name) as organization_name,
         ch.csm_segment,
+        isam.expected_csm_client_segment,
         isam.account_csm_id as csm_id,
         sud.name as csm_name,
         lower(sud.email) as csm_email,
@@ -142,6 +143,7 @@ aux_csm_main_segment as (
         reporting_month,
         csm_id,
         csm_segment as csm_main_segment,
+        expected_csm_client_segment,
         count(distinct organization_id) as org_count_per_segment
 
     from
@@ -278,6 +280,7 @@ csm_daily_enriched as (
         om.csm_job_title,
         om.csm_job_title_adjusted,
         acms.csm_main_segment,
+        acms.expected_csm_client_segment,
         case
             when csm_sub_region_final = 'nam' then acms.csm_main_segment
             else right(acms.csm_main_segment, 2)
@@ -367,7 +370,6 @@ final as (
         -- IDs --
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'csm_id']) }} as unique_key,
         csm_id,
-
         -- Strings --
         csm_name,
         csm_email,
@@ -377,8 +379,8 @@ final as (
         csm_job_title,
         csm_job_title_adjusted,
         csm_main_segment,
+        expected_csm_client_segment,
         csm_main_segment_adjusted,
-
         -- Numeric --
         organization_count,
         organization_count_excluding_outliers,
@@ -389,14 +391,10 @@ final as (
         ideal_book_size_usd,
         pushing_book_size_usd,
         extreme_book_size_usd,
-
         -- Dates / Timestamps --
         reporting_month
-
-    from
-        calculation
+    from calculation
 )
 
 select *
-
 from final

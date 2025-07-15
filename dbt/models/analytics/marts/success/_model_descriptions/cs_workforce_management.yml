@@ -93,3 +93,7 @@ models:
       - name: reporting_month
         description: |
           {{ doc("cs_workforce_management__reporting_month") }}
+      
+      - name: expected_csm_client_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}

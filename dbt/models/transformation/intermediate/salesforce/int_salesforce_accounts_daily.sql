@@ -41,7 +41,8 @@ final as (
         a.sdr_territory_designation_c as sdr_territory_designation,
         a.main_poc_c as account_main_poc_contact_id,
         a.global_payroll_solutions_consultant_c as global_payroll_solutions_consultant_id,
-        a.hris_solutions_consultant_c as hris_solutions_consultant_id
+        a.hris_solutions_consultant_c as hris_solutions_consultant_id,
+        a.expected_csm_client_segment_c as expected_csm_client_segment
     from
         accounts as a
         left join deel_public_mapping as dpm
