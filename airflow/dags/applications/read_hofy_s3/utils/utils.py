@@ -4,10 +4,6 @@ import os
 RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
 CONFIG = [
     {
-        "table_name": f"{RAW_DB}.hofy_s3.rpt_revenues",
-        "s3_key": "rpt_revenue_export/rpt_revenue_export.json.gz",
-    },
-    {
         "table_name": f"{RAW_DB}.hofy_s3.dim_organizations",
         "s3_key": "dim_organizations/dim_organizations.json.gz",
     },
@@ -134,10 +130,6 @@ CONFIG = [
     {
         "table_name": f"{RAW_DB}.hofy_s3.fct_requests",
         "s3_key": "fct_requests/fct_requests.json.gz",
-    },
-    {
-        "table_name": f"{RAW_DB}.hofy_s3.fct_revenue_records",
-        "s3_key": "fct_revenue_records/fct_revenue_records.json.gz",
     },
     {
         "table_name": f"{RAW_DB}.hofy_s3.fct_saas_subscriptions",
