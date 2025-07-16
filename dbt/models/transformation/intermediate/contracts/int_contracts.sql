@@ -551,24 +551,66 @@ admin_submitted_equity_tax_events as (
 benefits_flags as (
     select
         contract_id,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'HEALTHCARE') as is_healthcare_benefit_offered,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'LIFE_INSURANCE') as is_life_benefit_offered,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'PENSION') as is_pension_benefit_offered,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'MEAL_VOUCHER') as is_meal_voucher_offered,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'FERTILITY') as is_fertility_benefit_offered,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'MENTAL_HEALTH') as is_mental_health_benefit_offered,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'HEALTHCARE') as is_enrolled_to_healthcare_benefit,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'LIFE_INSURANCE') as is_enrolled_to_life_benefit,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'PENSION') as is_enrolled_to_pension_benefit,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'MEAL_VOUCHER') as is_enrolled_to_meal_voucher_benefit,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'FERTILITY') as is_enrolled_to_fertility_benefit,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'MENTAL_HEALTH') as is_enrolled_to_mental_health_benefit,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'HEALTHCARE') as is_healthcare_benefit_mandatory,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'LIFE_INSURANCE') as is_life_benefit_mandatory,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'PENSION') as is_pension_benefit_mandatory,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'MEAL_VOUCHER') as is_meal_voucher_benefit_mandatory,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'FERTILITY') as is_fertility_benefit_mandatory,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'MENTAL_HEALTH') as is_mental_health_benefit_mandatory
+        boolor_agg(
+            coalesce(client_selected_provider_id, employee_selected_provider_id) is not null
+            and coalesce(benefit_type, employee_selected_benefit_type) = 'HEALTHCARE'
+        ) as is_healthcare_benefit_offered,
+        boolor_agg(
+            coalesce(client_selected_provider_id, employee_selected_provider_id) is not null
+            and coalesce(benefit_type, employee_selected_benefit_type) = 'LIFE_INSURANCE'
+        ) as is_life_benefit_offered,
+        boolor_agg(
+            coalesce(client_selected_provider_id, employee_selected_provider_id) is not null
+            and coalesce(benefit_type, employee_selected_benefit_type) = 'PENSION'
+        ) as is_pension_benefit_offered,
+        boolor_agg(
+            coalesce(client_selected_provider_id, employee_selected_provider_id) is not null
+            and coalesce(benefit_type, employee_selected_benefit_type) = 'MEAL_VOUCHER'
+        ) as is_meal_voucher_offered,
+        boolor_agg(
+            coalesce(client_selected_provider_id, employee_selected_provider_id) is not null
+            and coalesce(benefit_type, employee_selected_benefit_type) = 'FERTILITY'
+        ) as is_fertility_benefit_offered,
+        boolor_agg(
+            coalesce(client_selected_provider_id, employee_selected_provider_id) is not null
+            and coalesce(benefit_type, employee_selected_benefit_type) = 'MENTAL_HEALTH'
+        ) as is_mental_health_benefit_offered,
+        boolor_agg(
+            status = 'ENROLLED' and coalesce(benefit_type, employee_selected_benefit_type) = 'HEALTHCARE'
+        ) as is_enrolled_to_healthcare_benefit,
+        boolor_agg(
+            status = 'ENROLLED' and coalesce(benefit_type, employee_selected_benefit_type) = 'LIFE_INSURANCE'
+        ) as is_enrolled_to_life_benefit,
+        boolor_agg(
+            status = 'ENROLLED' and coalesce(benefit_type, employee_selected_benefit_type) = 'PENSION'
+        ) as is_enrolled_to_pension_benefit,
+        boolor_agg(
+            status = 'ENROLLED' and coalesce(benefit_type, employee_selected_benefit_type) = 'MEAL_VOUCHER'
+        ) as is_enrolled_to_meal_voucher_benefit,
+        boolor_agg(
+            status = 'ENROLLED' and coalesce(benefit_type, employee_selected_benefit_type) = 'FERTILITY'
+        ) as is_enrolled_to_fertility_benefit,
+        boolor_agg(
+            status = 'ENROLLED' and coalesce(benefit_type, employee_selected_benefit_type) = 'MENTAL_HEALTH'
+        ) as is_enrolled_to_mental_health_benefit,
+        boolor_agg(
+            is_benefit_mandatory = true and coalesce(benefit_type, employee_selected_benefit_type) = 'HEALTHCARE'
+        ) as is_healthcare_benefit_mandatory,
+        boolor_agg(
+            is_benefit_mandatory = true and coalesce(benefit_type, employee_selected_benefit_type) = 'LIFE_INSURANCE'
+        ) as is_life_benefit_mandatory,
+        boolor_agg(
+            is_benefit_mandatory = true and coalesce(benefit_type, employee_selected_benefit_type) = 'PENSION'
+        ) as is_pension_benefit_mandatory,
+        boolor_agg(
+            is_benefit_mandatory = true and coalesce(benefit_type, employee_selected_benefit_type) = 'MEAL_VOUCHER'
+        ) as is_meal_voucher_benefit_mandatory,
+        boolor_agg(
+            is_benefit_mandatory = true and coalesce(benefit_type, employee_selected_benefit_type) = 'FERTILITY'
+        ) as is_fertility_benefit_mandatory,
+        boolor_agg(
+            is_benefit_mandatory = true and coalesce(benefit_type, employee_selected_benefit_type) = 'MENTAL_HEALTH'
+        ) as is_mental_health_benefit_mandatory
     from {{ ref('int_ba_benefits') }}
     group by 1
 ),
@@ -756,7 +798,6 @@ final as (
             as ic_is_used_in_line_item_approval_framework,
         shield_contracts.client_signed_at as shield_sow_client_signed_at,
         iff(contracts.contract_type_main = 'ic', cormta.contract_id is not null, null) as shield_has_early_termination_mta,
-
 
         -- Contract EOR specific info
         -- Fields related to the contract itself and specific to EOR contracts
@@ -1142,7 +1183,6 @@ final as (
             on contracts.contract_id = hie.contract_id
         left join {{ ref('stg_deel_public__cor_mutual_termination_agreements') }} as cormta
             on contracts.contract_id = cormta.contract_id
-
 
         -- Joins on Intermediate Models
         left join {{ ref('int_contract_milestone_dates') }} as milestones
