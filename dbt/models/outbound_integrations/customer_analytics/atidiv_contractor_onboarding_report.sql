@@ -71,7 +71,6 @@ email_step_consolidation as (
     select *
     from email_opened
     qualify row_number() over (partition by hris_profile_public_id, current_step order by current_step_completed_at desc) = 1
-
 ),
 
 final as (
