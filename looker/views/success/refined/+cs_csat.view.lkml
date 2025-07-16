@@ -25,7 +25,6 @@ view: +cs_csat {
     description: "Overall CSAT grade per team."
     sql: ${count_high_answers} / nullif(${count_answers}, 0);;
     type: number
-    filters: [csat_score: ">=4"]
     drill_fields: [answer_details*]
     value_format_name: percent_0
   }
