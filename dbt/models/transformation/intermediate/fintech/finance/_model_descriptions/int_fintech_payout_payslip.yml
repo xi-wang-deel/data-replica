@@ -4,151 +4,237 @@ models:
   - name: int_fintech_payout_payslip
     config:
       group: finance
-    description:  |
-
-      Finance model for payout payslip reporting
-
+    description: |
+      Consolidated view of payout payslips + TMS data the reconciliation status for each payout payslip
 
     columns:
-      - name: payout_payslip_id
+      - name: unique_key
         description: |
-          {{ doc("int_reconciliation_payslips__payout_payslip_id") }}
+          {{ doc("int_fintech_payout_payslip__unique_key") }}
         data_tests:
           - unique
           - not_null
 
-      - name: payslip_reconciliation_status
+      - name: request_id
         description: |
-          {{ doc("int_fintech_payout_payslip__payslip_reconciliation_status") }}
+          {{ doc("int_fintech_payout_payslip__request_id") }}
 
-      - name: contract_oid
+      - name: legal_entity_id
         description: |
-          {{ doc("int_reconciliation_payslips__contract_oid") }}
+          {{ doc("int_fintech_payout_payslip__legal_entity_id") }}
 
-      - name: financial_account_id
+      - name: payroll_event_id
         description: |
-          {{ doc("int_reconciliation_payslips__financial_account_id") }}
+          {{ doc("int_fintech_payout_payslip__payroll_event_id") }}
 
-      - name: financial_transaction_id
+      - name: beneficiary_profile_id
         description: |
-          {{ doc("int_reconciliation_payslips__financial_transaction_id") }}
+          {{ doc("int_fintech_payout_payslip__beneficiary_profile_id") }}
 
-      - name: g2n_report_id
+      - name: payout_package_id
         description: |
-          {{ doc("int_reconciliation_payslips__g2n_report_id") }}
+          {{ doc("int_fintech_payout_payslip__payout_package_id") }}
 
       - name: payslip_id
         description: |
-          {{ doc("int_reconciliation_payslips__payslip_id") }}
+          {{ doc("int_fintech_payout_payslip__payslip_id") }}
 
-      - name: reconciliation_deel_platform_id
+      - name: contract_id
         description: |
-          {{ doc("int_reconciliation_payslips__reconciliation_deel_platform_id") }}
+          {{ doc("int_fintech_payout_payslip__contract_id") }}
 
-      - name: reconciliation_id
+      - name: contract_oid
         description: |
-          {{ doc("int_reconciliation_payslips__reconciliation_id") }}
+          {{ doc("int_fintech_payout_payslip__contract_oid") }}
 
-      - name: contract_country
+      - name: deel_platform_id
         description: |
-          {{ doc("int_contract_country_mapping__contract_country") }}
+          {{ doc("int_fintech_payout_payslip__deel_platform_id") }}
 
-      - name: creator_type
+      - name: payroll_event_external_id
         description: |
-          {{ doc("int_reconciliation_payslips__creator_type") }}
+          {{ doc("int_fintech_payout_payslip__payroll_event_external_id") }}
 
-      - name: direction
+      - name: debtor_provider
         description: |
-          {{ doc("int_reconciliation_payslips__direction") }}
+          {{ doc("int_fintech_payout_payslip__debtor_provider") }}
 
-      - name: g2n_currency
+      - name: payslip_publishing_status
         description: |
-          {{ doc("int_reconciliation_payslips__g2n_currency") }}
+          {{ doc("int_fintech_payout_payslip__payslip_publishing_status") }}
 
-      - name: is_duplicate_payslip
+      - name: beneficiary_name
         description: |
-          {{ doc("int_reconciliation_payslips__is_duplicate_payslip") }}
+          {{ doc("int_fintech_payout_payslip__beneficiary_name") }}
 
-      - name: is_payroll_test
+      - name: purpose_code
         description: |
-          {{ doc("int_reconciliation_payslips__is_payroll_test") }}
+          {{ doc("int_fintech_payout_payslip__purpose_code") }}
 
-      - name: is_payslip_with_many_reconciliation
+      - name: product
         description: |
-          {{ doc("int_reconciliation_payslips__is_payslip_with_many_reconciliation") }}
+          {{ doc("int_fintech_payout_payslip__product") }}
 
-      - name: is_payslip_with_payroll_test
+      - name: status
         description: |
-          {{ doc("int_reconciliation_payslips__is_payslip_with_payroll_test") }}
+          {{ doc("int_fintech_payout_payslip__status") }}
 
-      - name: is_reconciliation_without_payslip
+      - name: employment_country
         description: |
-          {{ doc("int_reconciliation_payslips__is_reconciliation_without_payslip") }}
+          {{ doc("int_fintech_payout_payslip__employment_country") }}
 
-      - name: is_tms_reconciled
+      - name: currency
         description: |
-          {{ doc("int_reconciliation_payslips__is_tms_reconciled") }}
+          {{ doc("int_fintech_payout_payslip__currency") }}
 
-      - name: payout_request_amount_lc
+      - name: payout_type
         description: |
-          {{ doc("int_reconciliation_payslips__payout_request_amount_lc") }}
+          {{ doc("int_fintech_payout_payslip__payout_type") }}
 
-      - name: payout_request_amount_usd
+      - name: payer
         description: |
-          {{ doc("int_reconciliation_payslips__payout_request_amount_usd") }}
+          {{ doc("int_fintech_payout_payslip__payer") }}
 
-      - name: payslip_base_salary_lc
+      - name: payslip_status
         description: |
-          {{ doc("int_reconciliation_payslips__payslip_base_salary_lc") }}
-
-      - name: payslip_base_salary_usd
-        description: |
-          {{ doc("int_reconciliation_payslips__payslip_base_salary_usd") }}
-
-      - name: payslip_net_pay_lc
-        description: |
-          {{ doc("int_reconciliation_payslips__payslip_net_pay_lc") }}
-
-      - name: payslip_net_pay_usd
-        description: |
-          {{ doc("int_reconciliation_payslips__payslip_net_pay_usd") }}
-
-      - name: payslip_type
-        description: |
-          {{ doc("int_reconciliation_payslips__payslip_type") }}
-
-      - name: reconciliation_deel_platform_type
-        description: |
-          {{ doc("int_reconciliation_payslips__reconciliation_deel_platform_type") }}
+          {{ doc("int_fintech_payout_payslip__payslip_status") }}
 
       - name: tms_currency
         description: |
-          {{ doc("int_reconciliation_payslips__tms_currency") }}
+          {{ doc("int_fintech_payout_payslip__tms_currency") }}
 
-      - name: transaction_amount_lc
+      - name: match_case_description
         description: |
-          {{ doc("int_reconciliation_payslips__transaction_amount_lc") }}
+          {{ doc("int_fintech_payout_payslip__match_case_description") }}
 
-      - name: transaction_amount_usd
+      - name: payout_package_amount
         description: |
-          {{ doc("int_reconciliation_payslips__transaction_amount_usd") }}
+          {{ doc("int_fintech_payout_payslip__payout_package_amount") }}
 
-      - name: transaction_fee_lc
+      - name: payout_package_amount_usd
         description: |
-          {{ doc("int_reconciliation_payslips__transaction_fee_lc") }}
+          {{ doc("int_fintech_payout_payslip__payout_package_amount_usd") }}
 
-      - name: transaction_fee_usd
+      - name: payslip_net_pay_lc
         description: |
-          {{ doc("int_reconciliation_payslips__transaction_fee_usd") }}
+          {{ doc("int_fintech_payout_payslip__payslip_net_pay_lc") }}
+
+      - name: payslip_net_pay_usd
+        description: |
+          {{ doc("int_fintech_payout_payslip__payslip_net_pay_usd") }}
+
+      - name: tms_amount
+        description: |
+          {{ doc("int_fintech_payout_payslip__tms_amount") }}
+
+      - name: tms_amount_usd
+        description: |
+          {{ doc("int_fintech_payout_payslip__tms_amount_usd") }}
+
+      - name: tms_fee
+        description: |
+          {{ doc("int_fintech_payout_payslip__tms_fee") }}
+
+      - name: tms_fee_usd
+        description: |
+          {{ doc("int_fintech_payout_payslip__tms_fee_usd") }}
 
       - name: unpaid_amount_lc
         description: |
-          {{ doc("int_reconciliation_payslips__unpaid_amount_lc") }}
+          {{ doc("int_fintech_payout_payslip__unpaid_amount_lc") }}
 
-      - name: payslip_created_at
+      - name: unpaid_amount_usd
         description: |
-          {{ doc("int_reconciliation_payslips__payslip_created_at") }}
+          {{ doc("int_fintech_payout_payslip__unpaid_amount_usd") }}
 
-      - name: transaction_created_at
+      - name: package_unpaid_amount_lc
         description: |
-          {{ doc("int_reconciliation_payslips__transaction_created_at") }}
+          {{ doc("int_fintech_payout_payslip__package_unpaid_amount_lc") }}
+
+      - name: package_unpaid_amount_usd
+        description: |
+          {{ doc("int_fintech_payout_payslip__package_unpaid_amount_usd") }}
+
+      - name: count_tms_transactions
+        description: |
+          {{ doc("int_fintech_payout_payslip__count_tms_transactions") }}
+
+      - name: is_amount_consistent
+        description: |
+          {{ doc("int_fintech_payout_payslip__is_amount_consistent") }}
+
+      - name: has_platform_tms_join
+        description: |
+          {{ doc("int_fintech_payout_payslip__has_platform_tms_join") }}
+
+      - name: is_dry_run
+        description: |
+          {{ doc("int_fintech_payout_payslip__is_dry_run") }}
+
+      - name: is_tms_reconciled
+        description: |
+          {{ doc("int_fintech_payout_payslip__is_tms_reconciled") }}
+
+      - name: is_payroll_test
+        description: |
+          {{ doc("int_fintech_payout_payslip__is_payroll_test") }}
+
+      - name: is_duplicate_payslip
+        description: |
+          {{ doc("int_fintech_payout_payslip__is_duplicate_payslip") }}
+
+      - name: is_payslip_with_payroll_test
+        description: |
+          {{ doc("int_fintech_payout_payslip__is_payslip_with_payroll_test") }}
+
+      - name: is_external_debtor_provider
+        description: |
+          {{ doc("int_fintech_payout_payslip__is_external_debtor_provider") }}
+
+      - name: has_tms_valid_payslip_id
+        description: |
+          {{ doc("int_fintech_payout_payslip__has_tms_valid_payslip_id") }}
+
+      - name: is_payslip_amount_consistent
+        description: |
+          {{ doc("int_fintech_payout_payslip__is_payslip_amount_consistent") }}
+
+      - name: is_package_amount_consistent
+        description: |
+          {{ doc("int_fintech_payout_payslip__is_package_amount_consistent") }}
+
+      - name: payslip_published_at
+        description: |
+          {{ doc("int_fintech_payout_payslip__payslip_published_at") }}
+
+      - name: tms_transaction_created_date
+        description: |
+          {{ doc("int_fintech_payout_payslip__tms_transaction_created_date") }}
+
+      - name: payroll_cycle_start
+        description: |
+          {{ doc("int_fintech_payout_payslip__payroll_cycle_start") }}
+
+      - name: payroll_cycle_end
+        description: |
+          {{ doc("int_fintech_payout_payslip__payroll_cycle_end") }}
+
+      - name: tms_amount_array
+        description: |
+          {{ doc("int_fintech_payout_payslip__tms_amount_array") }}
+
+      - name: financial_transaction_id_array
+        description: |
+          {{ doc("int_fintech_payout_payslip__financial_transaction_id_array") }}
+
+      - name: reconciliation_id_array
+        description: |
+          {{ doc("int_fintech_payout_payslip__reconciliation_id_array") }}
+
+      - name: possible_payslip_id_array
+        description: |
+          {{ doc("int_fintech_payout_payslip__possible_payslip_id_array") }}
+
+      - name: possible_reconciliation_id_array
+        description: |
+          {{ doc("int_fintech_payout_payslip__possible_reconciliation_id_array") }}
