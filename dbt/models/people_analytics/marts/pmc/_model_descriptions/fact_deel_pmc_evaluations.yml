@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: fact_deel_pmc_evaluations
+    config:
+      group: people
+    description: |
+      Table containing peer manager calibration (PMC) evaluation results for Deel workers, including self and upward feedback metrics for each review cycle.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - worker_id
+            - reviewee_id
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: reviewee_id
+        description: |
+          {{ doc('stg_deel_hr_suite__feedbacks__reviewee_hris_organization_user_id') }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: self_above_and_beyond
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__self_above_and_beyond') }}
+
+      - name: self_accountable
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__self_accountable') }}
+
+      - name: self_choose_deel
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__self_choose_deel') }}
+
+      - name: self_competency
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__self_competency') }}
+
+      - name: self_integrity
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__self_integrity') }}
+
+      - name: self_key_learnings
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__self_key_learnings') }}
+
+      - name: self_managed_workload
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__self_managed_workload') }}
+
+      - name: self_positive_impact
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__self_positive_impact') }}
+
+      - name: self_positivity
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__self_positivity') }}
+
+      - name: self_speed
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__self_speed') }}
+
+      - name: upward_action_oriented
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__upward_action_oriented') }}
+
+      - name: upward_actionable_feedback
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__upward_actionable_feedback') }}
+
+      - name: upward_choose_this_person
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__upward_choose_this_person') }}
+
+      - name: upward_communicator
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__upward_communicator') }}
+
+      - name: upward_integrity
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__upward_integrity') }}
+
+      - name: upward_listens_to_feedback
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__upward_listens_to_feedback') }}
+
+      - name: upward_positive_impact
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__upward_positive_impact') }}
+
+      - name: upward_positivity
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__upward_positivity') }}
+
+      - name: upward_speed
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__upward_speed') }}
