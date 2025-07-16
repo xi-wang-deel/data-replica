@@ -19,3 +19,11 @@ Number of not fully allocated transactions
 {% docs int_unreconciled_transactions_breakdown__not_fully_reconciled_payment_statements %}
 Number of payment statements in that are not fully reconciled
 {% enddocs %}
+
+{% docs int_unreconciled_transactions_breakdown__delta_perc_over_payment_due_amount %}
+percentage of delta over total overdue amount
+{% enddocs %}
+
+{% docs int_unreconciled_transactions_breakdown__delta %}
+Delta between what was paid and what is explained
+{% enddocs %}

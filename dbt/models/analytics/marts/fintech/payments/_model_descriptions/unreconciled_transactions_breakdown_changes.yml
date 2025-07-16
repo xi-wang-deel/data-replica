@@ -6,7 +6,7 @@ models:
       group: finance
     description:  |
 
-      Table description
+      Analytics table for unreconiled transaction changes breakdown. Used to report 2025'Q
 
     columns:
 
@@ -41,11 +41,11 @@ models:
         description: |
           {{ doc("int_payment_transactions_breakdown__amount_to_be_allocated_usd") }}
 
-      - name: delta
+      - name: payment_transaction_delta
         description: |
           {{ doc("int_payment_transactions_breakdown__delta") }}
 
-      - name: delta_perc_over_total_transactions_amount
+      - name: payment_transaction_delta_perc_over_total_transactions_amount
         description: |
           {{ doc("int_unreconciled_transactions_breakdown__delta_perc_over_total_transactions_amount") }}
 
@@ -92,3 +92,11 @@ models:
       - name: unallocated_amount_usd
         description: |
           {{ doc("int_client_payment_statements_breakdown__unallocated_amount_usd") }}
+
+      - name: unallocated_amount_usd
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__delta_perc_over_payment_due_amount") }}
+
+      - name: delta
+        description: |
+          {{ doc("int_unreconciled_transactions_breakdown__delta") }}

@@ -22,6 +22,8 @@ final as (
         org.has_paygroup_tag,
         cps.is_org_to_be_allocated_since_2024,
         cps.payment_statement_id,
+        cps.payment_method,
+        cps.status,
         cps.created_at,
         cps.payment_currency,
         tpi.payment_transactions_agg,

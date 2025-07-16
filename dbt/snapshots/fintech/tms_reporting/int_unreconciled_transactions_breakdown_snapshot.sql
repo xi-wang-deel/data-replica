@@ -23,13 +23,16 @@
         not_fully_allocated_amount_usd,
         not_fully_allocated_transactions,
         amount_to_be_allocated_usd,
-        delta,
-        delta_perc_over_total_transactions_amount,
+        payment_transaction_delta,
+        payment_transaction_delta_perc_over_total_transactions_amount,
         not_fully_reconciled_payment_statements,
         unallocated_amount_usd,
         payment_adjustment_amount_usd,
         payment_amount_due_usd,
-        payment_amount_usd
+        payment_amount_usd,
+        delta,
+        delta_perc_over_payment_due_amount
+
     from {{ ref('int_unreconciled_transactions_breakdown') }}
 
 {% endsnapshot %}

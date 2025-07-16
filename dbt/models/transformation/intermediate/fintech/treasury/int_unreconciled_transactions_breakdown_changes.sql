@@ -32,13 +32,15 @@ final as (
         s.not_fully_allocated_amount_usd,
         s.not_fully_allocated_transactions,
         s.amount_to_be_allocated_usd,
-        s.delta,
-        s.delta_perc_over_total_transactions_amount,
+        s.payment_transaction_delta,
+        s.payment_transaction_delta_perc_over_total_transactions_amount,
         s.not_fully_reconciled_payment_statements,
         s.unallocated_amount_usd,
         s.payment_adjustment_amount_usd,
         s.payment_amount_due_usd,
-        s.payment_amount_usd
+        s.payment_amount_usd,
+        s.delta,
+        s.delta_perc_over_payment_due_amount
     from base_snapshot as s
         left join dates as d
             on
