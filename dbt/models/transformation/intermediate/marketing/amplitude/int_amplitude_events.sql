@@ -55,6 +55,7 @@ final as (
         page_path,
         page_url,
         page_title,
+        page_url_query,
         event_type,
         account_type,
         country,

@@ -50,6 +50,7 @@ final as (
         event_properties['page_path']::varchar as page_path,
         event_properties['page_url']::varchar as page_url,
         event_properties['page_title']::varchar as page_title,
+        parse_url(page_url):query::varchar as page_url_query,
         event_properties['contract_type']::varchar as contract_type,
         event_properties['contract_oid']::varchar as contract_oid,
         event_properties['ending_type']::varchar as ending_type,

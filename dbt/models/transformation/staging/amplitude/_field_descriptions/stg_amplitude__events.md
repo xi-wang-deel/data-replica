@@ -236,3 +236,7 @@ Name of the Optimizely experiment.
 {% docs stg_amplitude_events__optimizely_variation_name %}
 Name of the Optimizely variation shown within the experiment.
 {% enddocs %}
+
+{% docs stg_amplitude_events__page_url_query %}
+Key-value pair attached to the end of a URL to define specific content or actions based on the data being passed.
+{% enddocs %}

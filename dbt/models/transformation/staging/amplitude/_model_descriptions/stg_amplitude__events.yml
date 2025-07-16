@@ -214,3 +214,7 @@ models:
       - name: optimizely_variation_name
         description: |
           {{ doc("stg_amplitude_events__optimizely_variation_name") }}
+
+      - name: page_url_query
+        description: |
+          {{ doc("stg_amplitude_events__page_url_query") }}

@@ -10,6 +10,17 @@
  )
 }}
 
+{% set ungated_growth_tool_events = {
+    'Hris Calculator - Calculate': 'ungated_hris_calculator',
+    'Eor Vs Entity Calculator - Calculate': 'ungated_eor_vs_entity_calculator',
+    'Employee Cost Calculator v2 - Calculate': 'ungated_employee_salary_calculator',
+    'Benefits Tool - View Benefits': 'ungated_benefits',
+    'Take Home Calculator - Calculate': 'ungated_take_home_salary_calculator',
+    'Salary Insights - Search': 'ungated_salary_insights',
+    'EOR Comparison tool - Compare': 'ungated_eor_comparison_tool',
+    'Misclassification Quiz - Results': 'ungated_misclassification_quiz'
+} %}
+
 -- Importing CTEs
 with account_users as (
     select * from {{ ref('int_account_users') }}
@@ -38,6 +49,10 @@ campaign_product_category_mapping as (
     select * from {{ ref('business_unit_campaign_category_mapping') }}
 ),
 
+growth_tools_product_mapping as (
+    select * from {{ ref('growth_tools_primary_product_mapping') }}
+),
+
 amplitude_events as (
     select
         user_id,
@@ -45,12 +60,19 @@ amplitude_events as (
         event_type,
         page_url,
         page_path,
-        page_product
+        page_product,
+        page_title,
+        page_url_query
     from {{ ref('int_amplitude_events') }}
     where
         user_id is not null
-        and event_type = 'Page View'
-        and page_path like any ('%/pricing%', '%/blog%', '%/case-studies%')
+        and event_type in ('Page View',
+        {% for key in ungated_growth_tool_events.keys() %}
+            '{{ key }}'
+            {% if not loop.last %}, {% endif %}
+        {% endfor %}
+        )
+        and event_at::date >= '2025-03-10'
     {% if is_incremental() %}
         and event_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
     {% endif %}
@@ -76,7 +98,7 @@ amplitude_sessions as (
 ),
 
 -- Mapping of events
-page_events as (
+page_view_events as (
     select
         au.account_user_id,
         au.account_id,
@@ -92,7 +114,31 @@ page_events as (
     from amplitude_events as ae
         inner join account_users as au
             on ae.user_id = au.deel_user_id
-    where event_category is not null
+    where ae.event_type = 'Page View'
+        and event_category is not null
+),
+
+ungated_content_events as (
+    select
+        au.account_user_id,
+        au.account_id,
+        case
+            {% for event_type, growth_tool in ungated_growth_tool_events.items() %}
+            when event_type = '{{ event_type }}' then '{{ growth_tool }}'
+            {% endfor %}
+        end as event_category,
+        'content_accessed' as event_action,
+        date_trunc('day', ae.event_at) as event_at, -- get at day level
+        ae.page_title as event_label,
+        gtpm.primary_product_codes as event_products_of_interest
+    from amplitude_events as ae
+        inner join account_users as au
+            on ae.user_id = au.deel_user_id
+        inner join growth_tools_product_mapping as gtpm
+            on replace(event_category, 'ungated_', '') = gtpm.growth_tool_name
+    where ae.page_url_query = 'ref=app' -- flag specific to ungated content
+        and event_category is not null
+    group by all
 ),
 
 paid_ad_click_events as (
@@ -118,11 +164,15 @@ paid_ad_click_events as (
 ),
 
 all_events_unioned as (
-    select * from page_events
+    select * from page_view_events
 
     union all
 
     select * from paid_ad_click_events
+
+    union all
+
+    select * from ungated_content_events
 ),
 
 final as (
