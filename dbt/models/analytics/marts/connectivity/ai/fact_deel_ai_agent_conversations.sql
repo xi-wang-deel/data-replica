@@ -102,6 +102,7 @@ final as (
         messages.is_question_answered,
         messages.is_gpt_type_advanced,
         messages.is_answer_cached,
+        messages.is_agent,
         messages.is_difm,
         messages.is_product_interest,
         messages.is_message_tagged,

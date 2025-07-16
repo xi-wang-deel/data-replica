@@ -324,3 +324,7 @@ models:
       - name: ai_root_cause_subcategory
         description: |
           {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory") }}
+
+      - name: is_agent
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_agent") }}
