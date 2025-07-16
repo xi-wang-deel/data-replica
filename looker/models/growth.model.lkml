@@ -106,6 +106,12 @@ explore: new_business_attribution {
     sql_on: ${new_business_attribution.account_id} = ${salesforce_accounts.account_id} ;;
   }
 
+  join: dim_account_enriched {
+    view_label: "Enrichment: Account"
+    relationship: many_to_one
+    sql_on: ${new_business_attribution.account_id} = ${dim_account_enriched.account_id} ;;
+  }
+
   join: account_owner_current {
     view_label: "Users"
     from: salesforce_users
