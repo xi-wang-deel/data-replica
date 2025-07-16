@@ -678,6 +678,18 @@ For payroll cycles paid by SELF (client), it is the timestamp when the client ma
     sql: ${TABLE}.first_regular_payroll_payment_method;;
   }
 
+  dimension: pam_entity_ownership {
+    label: "PAM Entity Ownership"
+    group_label: "Entity Information"
+    description: "The entity ownership for GP and USP entities follows the following rule since June 10th 2025:
+      - PRM: owns all the entity cycles after the entity's first COMPLETED REGULAR cycle
+      - PIM: owns the entity until the first COMPLETED REGULAR cycle
+      Admin link with Ownership data point following the same logic:
+        https://admin.deel.network/ticket-assignment-manager/gp-entities?includeDeelEntities=false"
+    type: string
+    sql: ${TABLE}.pam_entity_ownership;;
+  }
+
 
 #########################
 #---CUSTOM DIMENSIONS---#
