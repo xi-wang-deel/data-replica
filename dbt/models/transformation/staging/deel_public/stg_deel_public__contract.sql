@@ -53,6 +53,7 @@ with final as (
             when 'London' then 'Europe/London'
             when 'New York' then 'America/New_York'
             when 'Mumbai' then 'Asia/Kolkata'
+            when 'MENA/Dubai' then 'Asia/Dubai'
             else timezone
         end as timezone,
         invited_client_email,
