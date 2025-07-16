@@ -79,6 +79,13 @@ view: cs_workforce_management {
     description: "CSM main segment, based on the most popular segment of their organizations."
   }
 
+  dimension: expected_csm_client_segment {
+    group_label: "String Dimensions"
+    type: string
+    sql: ${TABLE}.expected_csm_client_segment ;;
+    description: "Field set from Salesforce, values are the following: SMB L1, MM L3, SMB L2, MM L1, SMB - Pooled Scale, SMB L3, MM L2 or ENT L3."
+  }
+
   dimension: csm_main_segment_adjusted {
     group_label: "String Dimensions"
     type: string
