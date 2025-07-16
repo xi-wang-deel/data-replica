@@ -210,64 +210,74 @@ view: rpt_payroll_processing_time_spent_per_cycle {
     type: average
     description: "Average hours to complete task excluding weekends"
     sql: ${time_to_complete_weekday_hours} ;;
-    value_format: "0 \" h\""
+    value_format: "0.0 \" h\""
     group_label: "Time to Complete Task Metric"
-    filters: [time_to_complete_weekday_hours: ">=0"]
+    filters: [time_to_complete_weekday_hours: ">0"]
   }
 
   measure: min_hours_complete_tasks {
-    type: number
-    sql: min(${time_to_complete_weekday_hours}) ;;
+    type: min
+    sql: ${time_to_complete_weekday_hours} ;;
     description: "Minimum hours to complete tasks excluding weekends"
-    value_format: "0 \" h\""
+    value_format: "0.0 \" h\""
     drill_fields: [detail*]
+    filters: [time_to_complete_weekday_hours: ">0"]
   }
 
   measure: max_hours_complete_tasks {
-    type: number
-    sql: max(${time_to_complete_weekday_hours}) ;;
+    type: max
+    sql: ${time_to_complete_weekday_hours} ;;
     description: "Maximum hours to complete tasks excluding weekends"
-    value_format: "0 \" h\""
+    value_format: "0.0 \" h\""
     drill_fields: [detail*]
+    filters: [time_to_complete_weekday_hours: ">0"]
   }
 
   measure: median_hours_complete_tasks {
     type: number
-    sql: median(${time_to_complete_weekday_hours}) ;;
+    sql: median(case when ${time_to_complete_weekday_hours} > 0 then ${time_to_complete_weekday_hours} else null end) ;;
     description: "Median hours to complete tasks excluding weekends"
-    value_format: "0 \" h\""
+    value_format: "0.0 \" h\""
     drill_fields: [detail*]
   }
 
   measure: 10th_percentile_hours_complete_tasks {
     type: number
-    sql: percentile_cont(0.1) within group (order by ${time_to_complete_weekday_hours});;
+    sql: percentile_cont(0.1) within group (order by
+    case when ${time_to_complete_weekday_hours} > 0 then ${time_to_complete_weekday_hours} else null end
+    );;
     description: "10th percentile in the range of hours to complete tasks excluding weekends"
-    value_format: "0 \" h\""
+    value_format: "0.0 \" h\""
     drill_fields: [detail*]
   }
 
   measure: 25th_percentile_hours_complete_tasks {
     type: number
-    sql: percentile_cont(0.25) within group (order by ${time_to_complete_weekday_hours});;
+    sql: percentile_cont(0.25) within group (order by
+    case when ${time_to_complete_weekday_hours} > 0 then ${time_to_complete_weekday_hours} else null end
+    );;
     description: "25th percentile in the range of hours to complete tasks excluding weekends"
-    value_format: "0 \" h\""
+    value_format: "0.0 \" h\""
     drill_fields: [detail*]
   }
 
   measure: 75th_percentile_hours_complete_tasks {
     type: number
-    sql: percentile_cont(0.75) within group (order by ${time_to_complete_weekday_hours});;
+    sql: percentile_cont(0.75) within group (order by
+    case when ${time_to_complete_weekday_hours} > 0 then ${time_to_complete_weekday_hours} else null end
+    );;
     description: "75th percentile in the range of hours to complete tasks excluding weekends"
-    value_format: "0 \" h\""
+    value_format: "0.0 \" h\""
     drill_fields: [detail*]
   }
 
   measure: 90th_percentile_hours_complete_tasks {
     type: number
-    sql: percentile_cont(0.9) within group (order by ${time_to_complete_weekday_hours});;
+    sql: percentile_cont(0.9) within group (order by
+    case when ${time_to_complete_weekday_hours} > 0 then ${time_to_complete_weekday_hours} else null end
+    );;
     description: "90th percentile in the range of hours to complete tasks excluding weekends"
-    value_format: "0 \" h\""
+    value_format: "0.0 \" h\""
     drill_fields: [detail*]
   }
 
@@ -275,9 +285,9 @@ view: rpt_payroll_processing_time_spent_per_cycle {
     type: sum
     description: "Total hours to complete task excluding weekends"
     sql: ${time_to_complete_weekday_hours} ;;
-    value_format: "0 \" h\""
+    value_format: "0.0 \" h\""
     group_label: "Time to Complete Task Metric"
-    filters: [time_to_complete_weekday_hours: ">=0"]
+    filters: [time_to_complete_weekday_hours: ">0"]
     drill_fields: [legal_entity_name, task_name_ed, time_to_complete_weekday_hours]
   }
 
