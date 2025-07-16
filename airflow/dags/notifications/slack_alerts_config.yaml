@@ -1107,3 +1107,13 @@
     The line `record added just to send the csv :)` was added just to trigger the sending the csv and remembering that the alert is running. 
     All good here :pepe-ok:
   model: alert_new_payroll_event_actions
+
+- name: salesforce_sync_errors_opportunity_qsc
+  owner: marketing
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C095DGDF802
+  message: |
+    More than 5% of opportunity QSC values failed to push to Salesforce <@U04KBREFN0Z> <@U07LB9R6919>
+    See the attached CSV file for more details.
+  model: alert_salesforce_sync_errors_opportunity_qsc
