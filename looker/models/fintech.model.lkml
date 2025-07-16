@@ -267,6 +267,18 @@ explore: payment_transactions {
   }
 }
 
+explore: unreconciled_transactions_breakdown_changes {
+    from: unreconciled_transactions_breakdown_changes
+    view_label: "» Unreconciled Transactions Breakdown Changes"
+    join: dim_organization {
+        from: dim_organization
+        view_label: "1. Organization"
+        type: left_outer
+        relationship: many_to_one
+        sql_on: ${unreconciled_transactions_breakdown_changes.organization_id} = ${dim_organization.id} ;;
+    }
+}
+
 explore: withdrawal_notifications {
   from: withdrawal_notifications
 }
