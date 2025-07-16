@@ -308,3 +308,7 @@ models:
       - name: first_regular_payroll_submitted_at
         description: |
           {{ doc("dim_gp_entities_historical__first_regular_payroll_submitted_at") }}
+
+      - name: pam_entity_ownership
+        description: |
+          {{ doc("dim_gp_entities_historical__pam_entity_ownership") }}

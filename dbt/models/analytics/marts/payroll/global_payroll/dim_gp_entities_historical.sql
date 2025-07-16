@@ -295,6 +295,16 @@ first_regular_approved_cycle_start_dates as (
     group by all
 ),
 
+regular_complete_cycle_entities as (
+    select payroll_legal_entity_id
+    from {{ ref('int_payroll_events') }}
+    where
+        experience_type = 'GP'
+        and payroll_event_type = 'REGULAR'
+        and cycle_action_state = 'COMPLETE'
+    group by 1
+    having min(cycle_start_date) is not null
+),
 
 final as (
     select
@@ -320,6 +330,18 @@ final as (
         settings.deactivation_reason_additional_details,
         frcd.first_regular_cycle_action_state,
         frcd.first_regular_payroll_payment_method,
+        /*
+            The entity ownership for GP and USP entities follows the following rule since June 10th 2025:
+            - PRM: owns all the entity cycles after the entity's first COMPLETED REGULAR cycle
+            - PIM: owns the entity until the first COMPLETED REGULAR cycle
+
+            Admin link with Ownership data point following the same logic:
+            https://admin.deel.network/ticket-assignment-manager/gp-entities?includeDeelEntities=false
+        */
+        case
+            when rcce.payroll_legal_entity_id is not null then 'PRM'
+            else 'PIM'
+        end as pam_entity_ownership,
 
         -- Booleans
         gp_pricing.legal_entity_id is not null as has_pricing_set,
@@ -517,6 +539,8 @@ final as (
             on settings.payroll_legal_entity_id = stg_entities.legal_entity_id
         left join first_regular_approved_cycle_start_dates as regular_approved
             on settings.payroll_legal_entity_id = regular_approved.payroll_legal_entity_id
+        left join regular_complete_cycle_entities as rcce
+            on settings.payroll_legal_entity_id = rcce.payroll_legal_entity_id
 )
 
 select *

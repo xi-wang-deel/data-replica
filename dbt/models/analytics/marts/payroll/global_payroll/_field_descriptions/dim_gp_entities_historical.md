@@ -287,3 +287,12 @@ Number of payroll customer deliverables documents
 {% docs dim_gp_entities_historical__first_regular_payroll_submitted_at %}
 Entity first submission date for REGULAR cycles
 {% enddocs %}
+
+{% docs dim_gp_entities_historical__pam_entity_ownership %}
+The entity ownership for GP and USP entities follows the following rule since June 10th 2025:
+- PRM: owns all the entity cycles after the entity's first COMPLETED REGULAR cycle
+- PIM: owns the entity until the first COMPLETED REGULAR cycle
+
+Admin link with Ownership data point following the same logic:
+https://admin.deel.network/ticket-assignment-manager/gp-entities?includeDeelEntities=false
+{% enddocs %}

@@ -172,3 +172,7 @@ models:
       - name: first_regular_approved_cycle_start_date
         description: |
           {{ doc("dim_gp_entities_historical__first_regular_approved_cycle_start_date") }}          
+
+      - name: pam_entity_ownership
+        description: |
+          {{ doc("dim_gp_entities_historical__pam_entity_ownership") }}
