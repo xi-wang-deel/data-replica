@@ -1,9 +1,9 @@
--- int_salesforce_opportunity_qualifying_source_category
+-- int_salesforce_opportunity_qualifying_source_category.sql
 
 {{ config(
     schema = 'salesforce',
     materialized = 'table',
-    tags = ['bi_daily']
+    tags = ['salesforce']
 ) }}
 
 {% set join_keys = [

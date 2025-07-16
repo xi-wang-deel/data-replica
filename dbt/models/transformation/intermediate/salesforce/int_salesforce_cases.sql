@@ -3,7 +3,7 @@
 {{ config(
     schema = 'salesforce',
     materialized = 'table',
-    tags = ['bi_daily']
+    tags = ['salesforce']
   )
 }}
 
@@ -26,11 +26,11 @@ final as (
         rt.record_type as case_record_type,
         uh.role_group as case_owner_role_group,
         case
-            when rt.record_type = 'prospect opportunity evidence' and is_evidence_approved = true and uh.role_group = 'SDR'
+            when rt.record_type = 'prospect opportunity evidence' and c.is_evidence_approved = true and uh.role_group = 'SDR'
                 then 'SDR'
-            when rt.record_type = 'partner re-attribution' and case_status = 'approved' and uh.role_group = 'Partner'
+            when rt.record_type = 'partner re-attribution' and c.case_status = 'approved' and uh.role_group = 'Partner'
                 then 'Partner'
-        end qsc_reattribution_case
+        end as qsc_reattribution_case
     from
         cases as c
         left join record_types as rt
