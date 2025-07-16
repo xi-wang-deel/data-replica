@@ -145,7 +145,7 @@ deposits_gp__hourly_report as ( /*GP invoices from hourly report */
         ci.status,
         null as deposit_type,
         coalesce(sum(hr.total), 0) as amount,
-        coalesce(sum(hr.total_usd), 0) as amount_usd,
+        coalesce(sum(hr.total_usd), 0) as amount_usd
     from int_hourly_report as hr
         left join int_child_invoices as ci
             on hr.invoice_id = ci.invoice_id
@@ -307,41 +307,6 @@ refunds_eor__hourly_report_deposits as ( /*EOR refunds in the hourly report, but
     having sum(hr.total) < 0
 ),
 
-refunds_eor__credit_notes_in_hourly_report_refunds as ( /*credit notes from invoice.status = credited. They have a different hourly report type*/
-    select
-        cn.contract_id,
-        cn.refund_for as refund_for_invoice_id,
-        hr.invoice_id as credit_note_invoice_id,
-
-        null as deposit_type,
-        cn.currency as currency,
-        c.contract_type,
-        ud.status as refund_source_deposit_status,
-
-        sum(ud.amount * -1) as amount, /* for some credit notes just a portion of the amount is the deposit refund, but in the hourly report breakdown there isn't a breakdown*/
-        sum(ud.amount_usd * -1) as amount_usd
-    from int_credit_notes as cn
-        inner join int_hourly_report as hr
-            on cn.invoice_id = hr.invoice_id
-        inner join union_deposits as ud
-            on
-                cn.refund_for = ud.invoice_id
-                and ud.type = 'eor'
-        left join int_finance_contracts as c
-            on cn.contract_id = c.contract_id
-
-    where
-        hr.type = 'refund'
-        and cn.status in ('paid', 'processed', 'pending')
-        and not exists (
-            select 1
-            from refunds_eor__standard as re
-            where
-                cn.invoice_id = re.credit_note_invoice_id
-        )
-    group by all
-),
-
 refunds_gp as (
     select
         c.contract_id,
@@ -473,22 +438,6 @@ unioned_deposits_refunds as (
         'hourly_report' as data_source,
         '4.2 hourly_report.type = deposit_refund and not exists in eor_deposit_refunds' as data_description
     from refunds_eor__hourly_report_deposits
-
-    union all
-
-    select
-        contract_id,
-        credit_note_invoice_id as invoice_id,
-        refund_for_invoice_id,
-        null as deposit_type,
-        refund_source_deposit_status,
-        amount,
-        amount_usd,
-        'eor' as type,
-        'refund' as transaction_type,
-        'hourly_report' as data_source,
-        '4.3 hourly_report.type = refund, has a eor_deposit_invoice_id in refund_for, and not exists in eor_deposit_refunds' as data_description
-    from refunds_eor__credit_notes_in_hourly_report_refunds
 
     union all
 
