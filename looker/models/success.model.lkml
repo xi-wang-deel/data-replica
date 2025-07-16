@@ -224,6 +224,12 @@ explore: cs_onboarding {
     relationship: many_to_one
     sql_on: ${cs_onboarding.sf_opportunity_id} = ${salesforce_opportunities.opportunity_id};;
   }
+  join: cs_csat {
+    view_label: "1.14. CSAT"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_onboarding.success_plan_id} = ${cs_csat.success_plan_gs_id};;
+  }
 }
 
 explore: cs_tech_stack {
