@@ -71,3 +71,7 @@ Technologies or software tools the account is known to use.
 {% docs stg_cognism_account__account_ownership_type %}
 Ownership structure of the account (Private, Public).
 {% enddocs %}
+
+{% docs stg_cognism_account__account_location_list %}
+Json file with the list of countries where the account is present
+{% enddocs %}

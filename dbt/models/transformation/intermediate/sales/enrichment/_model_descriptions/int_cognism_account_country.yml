@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: int_cognism_account_country
+    config:
+      group: sales
+    columns:
+      - name: unique_key
+        description: |
+         {{ doc("int_cognism_account_country__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: salesforce_account_id
+        description: |
+                {{ doc("int_cognism_account_country__salesforce_account_id") }}
+
+      - name: country
+        description: |
+                {{ doc("int_cognism_account_country__country") }}
+
+      - name: is_in_country
+        description: |
+                {{ doc("int_cognism_account_country__is_in_country") }}

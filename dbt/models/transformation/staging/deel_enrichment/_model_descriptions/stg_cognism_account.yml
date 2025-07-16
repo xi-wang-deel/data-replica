@@ -82,3 +82,7 @@ models:
       - name: account_ownership_type
         description: |
           {{ doc("stg_cognism_account__account_ownership_type") }}
+
+      - name: account_location_list
+        description: |
+          {{ doc("stg_cognism_account__account_location_list") }}

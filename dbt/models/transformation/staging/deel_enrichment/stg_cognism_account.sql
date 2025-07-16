@@ -26,7 +26,8 @@ with final as (
         shortdescription as account_short_description,
         sic as account_sic_code,
         technologies as account_tech_stack,
-        type as account_ownership_type
+        type as account_ownership_type,
+        location as account_location_list
     from {{ source('salesforce_enrichment','cognism_enriched_salesforce_accounts') }}
 
 )

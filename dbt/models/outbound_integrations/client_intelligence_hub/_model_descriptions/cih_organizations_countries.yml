@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: cih_organizations_countries
+    config:
+      group: sales
+      contract:
+          enforced: true
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+        data_type: text
+
+      - name: organization_id
+        data_type: number
+
+      - name: account_id
+        data_type: string
+
+      - name: country_name
+        data_type: string
+
+      - name: country_iso_2
+        data_type: string
+
+      - name: country_source_list
+        data_type: text
+
+      - name: estimated_employee_count
+        data_type: number
+
+      - name: last_2_months_revenue
+        data_type: double
+
+      - name: ic_contracts
+        data_type: number
+
+      - name: gp_contracts
+        data_type: number
+
+      - name: eor_contracts
+        data_type: number
+
+      - name: peo_contracts
+        data_type: number
+
+      - name: usp_contracts
+        data_type: number
+
+      - name: cor_contracts
+        data_type: number
+
+      - name: ic_revenue
+        data_type: double
+
+      - name: gp_revenue
+        data_type: double
+
+      - name: eor_revenue
+        data_type: double
+
+      - name: peo_revenue
+        data_type: double
+
+      - name: usp_revenue
+        data_type: double
+
+      - name: cor_revenue
+        data_type: double
+
+      - name: active_contracts
+        data_type: number
+
+      - name: contract_product_list
+        data_type: text
+
+
+
+
+
