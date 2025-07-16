@@ -89,7 +89,7 @@ include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 include: "/looker/views/deel_hr/deel_hr_core/*/*dim_hris_profile_demographics.view.lkml"
 
 
-include: "/looker/views/machine_learning/base/fincrime_risk_scoring_contractor.view.lkml"
+include: "/looker/views/machine_learning/*/*fincrime_risk_scoring_contractor.view.lkml"
 
 
 include: "/looker/views/fintech/finance/*/*contract_deposits.view.lkml"

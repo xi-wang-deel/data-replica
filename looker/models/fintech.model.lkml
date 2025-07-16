@@ -615,6 +615,36 @@ explore: fact_client_payment_statements {
   }
 }
 
+explore: dim_payments_method {
+  label: "Payments Method (Workers)"
+  view_label: "» Payments Method"
+
+  join: withdrawals {
+    from: withdrawals
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_payments_method.payment_method_uuid} = ${withdrawals.payments_method_uuid};;
+  }
+  join: contractor {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_payments_method.profile_id} = ${contractor.profile_id} ;;
+  }
+  #adding the following joins to avoid errors, since withdrawals view uses withdrawal_notifications
+  join: payments {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
+  }
+  join: withdrawal_notifications {
+    from: withdrawal_notifications
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawal_notifications.payment_id} = ${payments.payment_id};;
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
