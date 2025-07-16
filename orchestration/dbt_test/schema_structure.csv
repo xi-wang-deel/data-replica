@@ -47,6 +47,7 @@ analytics,dbt/models/analytics/marts,platform,platform
 analytics,dbt/models/analytics/marts,revenue,revenue
 analytics,dbt/models/analytics/marts,success,customer_success
 analytics,dbt/models/analytics/marts,deel_it,deel_it
+analytics,dbt/models/analytics/marts,customer_conversations,customer_conversations
 transformation,dbt/models/transformation/intermediate,business_control,business_control
 transformation,dbt/models/transformation/intermediate,connectivity,connectivity
 transformation,dbt/models/transformation/intermediate,contracts,contracts
@@ -69,3 +70,4 @@ transformation,dbt/models/transformation/intermediate,platform,platform
 transformation,dbt/models/transformation/intermediate,revenue,revenue
 transformation,dbt/models/transformation/intermediate,sales,sales
 transformation,dbt/models/transformation/intermediate,salesforce,salesforce
+transformation,dbt/models/transformation/intermediate,customer_conversations,customer_conversations

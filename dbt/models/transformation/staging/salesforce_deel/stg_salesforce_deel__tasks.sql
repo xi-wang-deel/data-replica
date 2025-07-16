@@ -26,6 +26,7 @@ with final as (
         subject,
         call_disposition,
         task_type_details_c as task_type_details,
+        description,
 
         -- Numerics
         call_duration_in_seconds as call_duration_seconds,

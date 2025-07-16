@@ -474,6 +474,7 @@ final as (
         tg.is_tagged_fastlane_declined as is_fastlane_declined,
         tg.is_tagged_l2_confirmed as tags_l2_confirmed,
         try_cast(tg.ticket_linked_organization_id as integer) as ticket_linked_organization_id,
+        coalesce(requester.profile_organization_id::string, ticket_linked_organization_id::string) as deel_organization_id,
         tg.is_tagged_escalated_to_phone_support as tags_escalated_to_phone_support,
         tg.ih_reason_coaching_opportunity,
         tg.ih_reason_enablement_opportunity,
@@ -602,7 +603,10 @@ final as (
         comments.all_comments_list,
         comments.number_of_attachments,
         comments.number_of_agent_attachments,
-        comments.number_of_requester_attachments
+        comments.number_of_requester_attachments,
+
+        submitter.email as submitter_email
+
     from
         tickets_base as t
         left join mapped_tagged_events as tg

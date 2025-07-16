@@ -10,7 +10,7 @@
 ) }}
 
 with tasks as (
-    select *
+    select {{ dbt_utils.star(from=ref('stg_salesforce_deel__tasks'), except=['description']) }}
     from {{ ref('stg_salesforce_deel__tasks') }}
     {% if is_incremental() %}
         where last_modified_at >= (select max(last_modified_at) from {{ this }}) -- noqa

@@ -61,6 +61,9 @@ models:
         core:
           +meta:
             owner: data_platform
+        customer_conversations:
+          +meta:
+            owner: contracts_analytics
         data:
           +meta:
             owner: data_platform
@@ -156,6 +159,9 @@ models:
         core:
           +meta:
             owner: data_platform
+        customer_conversations:
+          +meta:
+            owner: contracts_analytics
         customer_success:
           +meta:
             owner: customer_success_analytics

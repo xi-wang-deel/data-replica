@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: int_deel_ai_interactions
+    config:
+      group: eor
+    description:  |
+
+      Table containing all customer interactions via Deel AI
+
+    columns:
+
+      - name: interaction_key
+        description: |
+          {{ doc("int_deel_ai_interactions__interaction_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: conversation_key
+        description: |
+          {{ doc("int_deel_ai_interactions__conversation_key") }}
+        data_tests:
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_ai_interactions__organization_id") }}
+
+      - name: channel
+        description: |
+          {{ doc("int_deel_ai_interactions__channel") }}
+
+      - name: interaction
+        description: |
+          {{ doc("int_deel_ai_interactions__interaction") }}
+
+      - name: participants
+        description: |
+          {{ doc("int_deel_ai_interactions__participants") }}
+
+      - name: subject
+        description: |
+          {{ doc("int_deel_ai_interactions__subject") }}
+
+      - name: end_at
+        description: |
+          {{ doc("int_deel_ai_interactions__end_at") }}
+
+      - name: start_at
+        description: |
+          {{ doc("int_deel_ai_interactions__start_at") }}
+
+      - name: customer_sentiment_reasoning
+        description: |
+          {{ doc("int_deel_ai_interactions__customer_sentiment_reasoning") }}
+
+      - name: agent_communication_reasoning
+        description: |
+          {{ doc("int_deel_ai_interactions__agent_communication_reasoning") }}
+
+      - name: resolution_reasoning
+        description: |
+          {{ doc("int_deel_ai_interactions__resolution_reasoning") }}
+
+      - name: url
+        description: |
+          {{ doc("int_deel_ai_interactions__url") }}
