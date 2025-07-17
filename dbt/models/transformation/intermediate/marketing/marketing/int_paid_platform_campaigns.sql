@@ -26,6 +26,7 @@ cleaned as (
         campaign_id::varchar as campaign_id,
         campaign_name,
         campaign_join_key,
+        min(traffic_date) as created_at,
         max(traffic_date) as last_seen_at
     from paid_platforms
     group by all

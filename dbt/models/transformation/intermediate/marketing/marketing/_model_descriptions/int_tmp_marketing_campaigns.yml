@@ -142,3 +142,7 @@ models:
       - name: campaign_category_marketing_group
         description: |
           {{ doc("int_tmp_marketing_campaigns__campaign_category_marketing_group") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_paid_platform_campaigns__created_at") }}

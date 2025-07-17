@@ -30,6 +30,18 @@ The UTM medium of the paid platform, e.g. paid search, social, etc.
 The UTM source of the paid platform, e.g. google, facebook, etc.
 {% enddocs %}
 
+{% docs int_paid_platforms__campaign_join_key %}
+The join key of the campaign.
+{% enddocs %}
+
+{% docs int_paid_platforms__campaign_name %}
+The name of the campaign.
+{% enddocs %}
+
+{% docs int_paid_platforms__campaign_id %}
+The ID of the campaign.
+{% enddocs %}
+
 {% docs int_paid_platforms__is_free_spend %}
 Flag indicating whether the spend is free due to a partnership or gift from platform.
 {% enddocs %}

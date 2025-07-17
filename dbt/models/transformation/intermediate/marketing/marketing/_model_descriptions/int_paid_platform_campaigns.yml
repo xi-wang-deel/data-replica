@@ -15,3 +15,23 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("int_paid_platform_campaigns__created_at") }}
+
+      - name: last_seen_at
+        description: |
+          {{ doc("int_paid_platform_campaigns__last_seen_at") }}
+
+      - name: campaign_join_key
+        description: |
+          {{ doc("int_paid_platforms__campaign_join_key") }}
+
+      - name: campaign_name
+        description: |
+          {{ doc("int_paid_platforms__campaign_name") }}
+
+      - name: campaign_id
+        description: |
+          {{ doc("int_paid_platforms__campaign_id") }}

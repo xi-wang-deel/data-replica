@@ -37,7 +37,8 @@ email_campaigns as (
         campaign_id,
         campaign_name,
         campaign_join_key,
-        utm_source as traffic_source_group
+        utm_source as traffic_source_group,
+        created_at
     from {{ ref('int_email_campaigns') }}
 ),
 
@@ -50,7 +51,8 @@ paid_platform_campaigns as (
         campaign_id,
         campaign_name,
         campaign_join_key,
-        utm_source as traffic_source_group
+        utm_source as traffic_source_group,
+        created_at
     from {{ ref('int_paid_platform_campaigns') }}
 ),
 
@@ -77,7 +79,8 @@ braze_campaigns as (
         beb.campaign_id,
         cn.campaign_name,
         beb.campaign_id as campaign_join_key,
-        utm_source as traffic_source_group
+        utm_source as traffic_source_group,
+        null as created_at
     from braze_email_banner as beb
         left join {{ ref('stg_braze__campaign_names') }} as cn
             on beb.campaign_id = cn.campaign_id
@@ -92,7 +95,8 @@ utm_campaigns as (
         campaign_id,
         campaign_name,
         campaign_join_key,
-        'other' as traffic_source_group -- for long tail sources
+        'other' as traffic_source_group, -- for long tail sources
+        created_at
     from {{ ref('int_utm_campaigns') }}
 ),
 
@@ -115,6 +119,7 @@ with_extracted_fields as (
         campaign_name,
         campaign_join_key,
         traffic_source_group,
+        created_at,
         -- extract campaign properties from campaign_name. replace empty strings from broken names with NULL.
         {% for key, value in campaign_name_structure.items() %}
             nullif(split_part(campaign_name, '_', {{ key }}), '') as {{ value }}
@@ -246,7 +251,10 @@ final as (
             or mi.platform_source is not null, 1, 0
         ) as has_utm_content,
         wcp.is_evergreen_campaign,
-        wcp.is_paid_program
+        wcp.is_paid_program,
+
+        -- Timestamps
+        wcp.created_at
 
     from with_campaign_params as wcp
         left join business_units as bu
