@@ -38,6 +38,8 @@ final as (
         c.deel_people_id,
         c.organization_id,
         c.organization_uuid,
+        c.legal_entity_id,
+        c.group_id,
         peo_benefits.peo_employee_benefit_id,
         c.compensation_currency as currency,
         c.contract_type,

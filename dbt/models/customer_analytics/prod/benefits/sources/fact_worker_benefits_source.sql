@@ -17,6 +17,8 @@ with final as (
         contract_oid as contract_id,
         deel_people_id,
         organization_uuid as organization_id,
+        legal_entity_id,
+        group_id,
         currency,
         contract_category,
         benefit_name,

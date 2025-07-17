@@ -17,6 +17,8 @@ with final as (
         org.organization_uuid as organization_id,
         cases.contract_oid as contract_id,
         hp.hris_profile_oid as applicant_deel_people_id,
+        contracts.legal_entity_id,
+        contracts.group_id,
 
         -- Strings
         countries.name as country_name,
@@ -47,6 +49,8 @@ with final as (
             on pr.last_process_status_update_id = psu.process_status_update_id
         left join {{ ref('stg_deel_mobility__process_statuses') }} as ps
             on psu.process_status_id = ps.process_status_id
+        left join {{ ref('ddd_int_worker_contracts') }} as contracts
+            on cases.contract_oid = contracts.contract_oid
     where
         cases.deleted_at is null
         and org.organization_uuid is not null

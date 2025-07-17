@@ -14,6 +14,8 @@ with final as (
         eq.equity_grant_id as equity_id,
         o.organization_uuid as organization_id,
         hp.hris_profile_oid as deel_people_id,
+        workers.legal_entity_id,
+        workers.group_id,
         eq.grant_name as equity_grant_name,
         eq.value as equity_grant_value,
         eq.grant_currency as value_currency,
@@ -39,6 +41,8 @@ with final as (
             on egp.hris_profile_id = hp.hris_profile_id
         left join {{ ref('stg_deel_public__organizations') }} as o
             on eq.organization_id = o.organization_id
+        left join {{ ref('ddd_int_workers') }} as workers
+            on hp.hris_profile_oid = workers.deel_people_id
 )
 
 select *
