@@ -20,6 +20,7 @@ with final as (
         -- Strings
         change_status,
         changed_field,
+        reason,
 
         -- Numerics
         version,

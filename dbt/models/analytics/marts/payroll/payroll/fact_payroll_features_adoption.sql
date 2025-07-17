@@ -1027,6 +1027,36 @@ adoption_mass_import_contract_creation as (
             on d.date = micc.onboarding_completed_day
 ),
 
+/* Self-serve Payroll Calendar */
+
+auto_approval_rate as (
+    select
+        pcc.created_at::date as change_requested_date,
+        count(distinct pcc.payroll_calendar_change_id) as total_changes_requested,
+        count(distinct case when pcc.change_status = 'AUTO_APPROVED' then pcc.payroll_calendar_change_id end) as auto_approved_changes
+    from {{ ref('stg_deel_public__payroll_calendar_changes') }} as pcc
+    group by all
+),
+
+adoption_self_serve_calendar_auto_approval_rate as (
+    select
+        d.date,
+        round(coalesce(aar.auto_approved_changes, 0) / nullif(aar.total_changes_requested, 0), 4) as adoption_rate,
+        coalesce(aar.auto_approved_changes, 0) as adoption_rate_numerator,
+        coalesce(aar.total_changes_requested, 0) as adoption_rate_denominator,
+        'Self-Serve Payroll Calendar' as feature_name,
+        'Self-Serve Payroll Calendar Adoption Rate' as adoption_metric_name,
+        'client' as feature_users,
+        'GTM-91592' as gtm_epic,
+        'GTM-91641' as gtm_data_task,
+        -- Note: Ops Hours Saved will be added after PM's confirmation
+        -- POC for estimation: irene.fanton@deel.com
+        0 as ops_hours_saved
+    from dim_date as d
+        left join auto_approval_rate as aar
+            on d.date = aar.change_requested_date
+),
+
 /* UNION ALL FEATURES
     Right now, table only have one feature.
     So the union all will be created with next feature data
@@ -1105,6 +1135,9 @@ union_all_features as (
     union all
     select *
     from adoption_mass_import_contract_creation
+    union all
+    select *
+    from adoption_self_serve_calendar_auto_approval_rate
 ),
 
 final as (

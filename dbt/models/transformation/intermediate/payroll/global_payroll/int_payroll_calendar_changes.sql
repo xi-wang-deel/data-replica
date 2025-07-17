@@ -28,6 +28,7 @@ final as (
         -- Strings
         c.change_status,
         f.key as changed_field,
+        c.reason,
 
         -- Numerics
         c.version,

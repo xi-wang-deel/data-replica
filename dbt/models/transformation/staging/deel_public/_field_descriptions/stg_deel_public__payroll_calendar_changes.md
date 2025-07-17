@@ -47,3 +47,7 @@ Timestamp when the change was reviewed
 {% docs stg_deel_public__payroll_calendar_changes__updated_at %}
 Timestamp when the record was updated
 {% enddocs %}
+
+{% docs stg_deel_public__payroll_calendar_changes__reason %}
+Free text for the PRM to fill with the reason for rejection or approval of the request
+{% enddocs %}

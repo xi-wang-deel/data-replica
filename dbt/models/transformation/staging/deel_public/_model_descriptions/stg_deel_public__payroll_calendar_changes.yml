@@ -59,3 +59,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__payroll_calendar_changes__updated_at") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_changes__reason") }}
