@@ -20,7 +20,8 @@ with raw as (
         nullif(spend_budget, '')::number as spend_budget,
         nullif(demo_occurred_target, '')::number as demo_occurred_target,
         nullif(download_target, '')::number as download_target,
-        nullif(sqo_target, '')::float as sqo_target
+        nullif(sqo_target, '')::float as sqo_target,
+        nullif(srl_target, '')::float as srl_target
 
     from {{ source('google_sheets_inhouse_ingestion', 'paid_channels_budget_target') }}
     where
