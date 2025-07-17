@@ -33,51 +33,115 @@ Rationale behind the fx rate used. If date before today: use forecast date other
 {% enddocs %}
 
 {% docs ic_forecast_model_output_daily_payout__one_day_forecast_usd %}
-Forecasted payout value for this date, agg_type and agg_column in USD. 
+Forecasted payout value for this date, agg_type and agg_column in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__one_day_actual_usd %}
+Actual payout value for this date, agg_type and agg_column in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__one_day_forecast_lc %}
+Forecasted payout value for this date, agg_type and agg_column in LC.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__one_day_actual_lc %}
+Actual payout value for this date, agg_type and agg_column in LC.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__two_day_forecast_usd %}
+Forecasted payout value for this date and the next day, agg_type and agg_column in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__two_day_actual_usd %}
+Actual payout value for this date and the next day, agg_type and agg_column in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__two_day_forecast_lc %}
+Forecasted payout value for this date and the next day, agg_type and agg_column in LC.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__two_day_actual_lc %}
+Actual payout value for this date and the next day, agg_type and agg_column in LC.
 {% enddocs %}
 
 {% docs ic_forecast_model_output_daily_payout__three_day_forecast_usd %}
 Forecasted payout value for this date and the 2 next days, agg_type and agg_column in USD.
 {% enddocs %}
 
-{% docs ic_forecast_model_output_daily_payout__one_day_actual_usd %}
-Actual payout value for this date, agg_type and agg_column in USD. 
-{% enddocs %}
-
 {% docs ic_forecast_model_output_daily_payout__three_day_actual_usd %}
 Actual payout value for this date and the 2 next days, agg_type and agg_column in USD.
-{% enddocs %}
-
-{% docs ic_forecast_model_output_daily_payout__one_day_forecast_lc %}
-Forecasted payout value for this date, agg_type and agg_column in LC. 
 {% enddocs %}
 
 {% docs ic_forecast_model_output_daily_payout__three_day_forecast_lc %}
 Forecasted payout value for this date and the 2 next days, agg_type and agg_column in LC.
 {% enddocs %}
 
-{% docs ic_forecast_model_output_daily_payout__one_day_actual_lc %}
-Actual payout value for this date, agg_type and agg_column in LC. 
-{% enddocs %}
-
 {% docs ic_forecast_model_output_daily_payout__three_day_actual_lc %}
 Actual payout value for this date and the 2 next days, agg_type and agg_column in LC.
 {% enddocs %}
 
-{% docs ic_forecast_model_output_daily_payout__buffer_three_day_forecast_one_day_actual_usd %}
-Buffer recomended for three days forecast in USD.
+{% docs ic_forecast_model_output_daily_payout__four_day_forecast_usd %}
+Forecasted payout value for this date and the 3 next days, agg_type and agg_column in USD.
 {% enddocs %}
 
-{% docs ic_forecast_model_output_daily_payout__buffer_three_day_forecast_one_day_actual_lc %}
-Buffer recomended for three days forecast in LC.
+{% docs ic_forecast_model_output_daily_payout__four_day_actual_usd %}
+Actual payout value for this date and the 3 next days, agg_type and agg_column in USD.
 {% enddocs %}
 
-{% docs ic_forecast_model_output_daily_payout__buffer_one_day_forecast_one_day_actual_usd %}
-Buffer recomended for one day forecast in USD.
+{% docs ic_forecast_model_output_daily_payout__four_day_forecast_lc %}
+Forecasted payout value for this date and the 3 next days, agg_type and agg_column in LC.
 {% enddocs %}
 
-{% docs ic_forecast_model_output_daily_payout__buffer_one_day_forecast_one_day_actual_lc %}
-Buffer recomended for one day forecast in LC.
+{% docs ic_forecast_model_output_daily_payout__four_day_actual_lc %}
+Actual payout value for this date and the 3 next days, agg_type and agg_column in LC.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__five_day_forecast_usd %}
+Forecasted payout value for this date and the 4 next days, agg_type and agg_column in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__five_day_actual_usd %}
+Actual payout value for this date and the 4 next days, agg_type and agg_column in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__five_day_forecast_lc %}
+Forecasted payout value for this date and the 4 next days, agg_type and agg_column in LC.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__five_day_actual_lc %}
+Actual payout value for this date and the 4 next days, agg_type and agg_column in LC.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__six_day_forecast_usd %}
+Forecasted payout value for this date and the 5 next days, agg_type and agg_column in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__six_day_actual_usd %}
+Actual payout value for this date and the 5 next days, agg_type and agg_column in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__six_day_forecast_lc %}
+Forecasted payout value for this date and the 5 next days, agg_type and agg_column in LC.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__six_day_actual_lc %}
+Actual payout value for this date and the 5 next days, agg_type and agg_column in LC.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__seven_day_forecast_usd %}
+Forecasted payout value for this date and the 6 next days, agg_type and agg_column in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__seven_day_actual_usd %}
+Actual payout value for this date and the 6 next days, agg_type and agg_column in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__seven_day_forecast_lc %}
+Forecasted payout value for this date and the 6 next days, agg_type and agg_column in LC.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__seven_day_actual_lc %}
+Actual payout value for this date and the 6 next days, agg_type and agg_column in LC.
 {% enddocs %}
 
 {% docs ic_forecast_model_output_daily_payout__forecast_date %}
@@ -86,4 +150,116 @@ Date of the forecast.
 
 {% docs ic_forecast_model_output_daily_payout__saved_at %}
 Timestamp at which the forecast was saved in transformation.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_one_day_forecast_one_day_actual_usd %}
+Recommended buffer for the one-day forecast based on the one-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_two_day_forecast_one_day_actual_usd %}
+Recommended buffer for the two-day forecast based on the one-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_two_day_forecast_two_day_actual_usd %}
+Recommended buffer for the two-day forecast based on the two-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_three_day_forecast_one_day_actual_usd %}
+Recommended buffer for the three-day forecast based on the one-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_three_day_forecast_two_day_actual_usd %}
+Recommended buffer for the three-day forecast based on the two-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_three_day_forecast_three_day_actual_usd %}
+Recommended buffer for the three-day forecast based on the three-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_four_day_forecast_one_day_actual_usd %}
+Recommended buffer for the four-day forecast based on the one-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_four_day_forecast_two_day_actual_usd %}
+Recommended buffer for the four-day forecast based on the two-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_four_day_forecast_three_day_actual_usd %}
+Recommended buffer for the four-day forecast based on the three-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_four_day_forecast_four_day_actual_usd %}
+Recommended buffer for the four-day forecast based on the four-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_five_day_forecast_one_day_actual_usd %}
+Recommended buffer for the five-day forecast based on the one-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_five_day_forecast_two_day_actual_usd %}
+Recommended buffer for the five-day forecast based on the two-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_five_day_forecast_three_day_actual_usd %}
+Recommended buffer for the five-day forecast based on the three-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_five_day_forecast_four_day_actual_usd %}
+Recommended buffer for the five-day forecast based on the four-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_five_day_forecast_five_day_actual_usd %}
+Recommended buffer for the five-day forecast based on the five-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_six_day_forecast_one_day_actual_usd %}
+Recommended buffer for the six-day forecast based on the one-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_six_day_forecast_two_day_actual_usd %}
+Recommended buffer for the six-day forecast based on the two-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_six_day_forecast_three_day_actual_usd %}
+Recommended buffer for the six-day forecast based on the three-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_six_day_forecast_four_day_actual_usd %}
+Recommended buffer for the six-day forecast based on the four-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_six_day_forecast_five_day_actual_usd %}
+Recommended buffer for the six-day forecast based on the five-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_six_day_forecast_six_day_actual_usd %}
+Recommended buffer for the six-day forecast based on the six-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_one_day_actual_usd %}
+Recommended buffer for the seven-day forecast based on the one-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_two_day_actual_usd %}
+Recommended buffer for the seven-day forecast based on the two-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_three_day_actual_usd %}
+Recommended buffer for the seven-day forecast based on the three-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_four_day_actual_usd %}
+Recommended buffer for the seven-day forecast based on the four-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_five_day_actual_usd %}
+Recommended buffer for the seven-day forecast based on the five-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_six_day_actual_usd %}
+Recommended buffer for the seven-day forecast based on the six-day actuals in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd %}
+Recommended buffer for the seven-day forecast based on the seven-day actuals in USD.
 {% enddocs %}

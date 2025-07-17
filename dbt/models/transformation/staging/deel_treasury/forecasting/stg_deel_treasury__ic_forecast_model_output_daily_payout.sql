@@ -20,9 +20,7 @@ with final as (
 
         -- Numerics
         one_day_forecast_usd,
-        three_day_forecast_usd,
         one_day_actual_usd,
-        three_day_actual_usd,
 
         -- Booleans
 
