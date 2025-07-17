@@ -5,7 +5,7 @@
     materialized = 'table',
     schema = 'fintech',
     unique_key = 'unique_key',
-    tags = ['daily']
+    tags = ['hourly']
   )
 }}
 
