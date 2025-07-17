@@ -145,7 +145,7 @@ base_revenue as (/* child invoice IC and EOR revenue */
 
         sum(iff(revenue_stream_id = 9, revenue_in_local_currency, 0)) as eor_management_fee_lc,
         sum(iff(revenue_stream_id = 9, revenue_in_usd, 0)) as eor_management_fee_usd,
-        sum(iff(revenue_stream_id = 10, revenue_in_local_currency, 0)) as eor_benefits_admin_lc,
+        sum(iff(revenue_stream_id in (10, 176, 177), revenue_in_local_currency, 0)) as eor_benefits_admin_lc,
         sum(iff(revenue_stream_id = 10, revenue_in_usd, 0)) as eor_benefits_admin_usd,
         sum(iff(revenue_stream_id = 41, revenue_in_local_currency, 0)) as eor_benefits_share_lc,
         sum(iff(revenue_stream_id = 41, revenue_in_usd, 0)) as eor_benefits_share_usd,
@@ -237,7 +237,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
                 'management_fee', 'foreign_currency_contract_fee', 'anytime_payroll_fee', 'off_boarding_fee',
                 'wework_access', 'health_insurance_fee', 'local_collection_fee', 'life_insurance_fee',
                 'travel_insurance_monthly_subscription_fee', 'pension_fee', 'gp_legal_control_assistance_hours',
-                'travel_insurance_annual_subscription_fee', 'wet_ink_fee',
+                'travel_insurance_annual_subscription_fee', 'wet_ink_fee', 'legal_fee',
                 /* gp */
                 'gp_payroll_employee_fee', 'gp_payroll_funding_fee', 'gp_payroll_onboarding_fee',
                 'gp_offcycle_modifications_or_rerun_fee', 'gp_payroll_offboarding_fee', 'gp_add_on_fee',
