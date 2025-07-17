@@ -188,7 +188,7 @@ g2n_retrieval as (
 final as (
     select distinct
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['d.date','pc.payroll_event_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['pc.payroll_event_id']) }} as unique_key,
         pc.payroll_event_id,
         pc.payroll_legal_entity_id,
 
@@ -231,13 +231,10 @@ final as (
 
         -- Dates
         pc.cycle_start_date,
-        pc.cycle_end_date,
-        d.date
+        pc.cycle_end_date
         -- Timestamps
 
-    from {{ ref('dim_date') }} as d
-        left join fact_payroll_cycle as pc
-            on d.date between pc.cycle_start_date and pc.cycle_end_date
+    from fact_payroll_cycle as pc
         left join onboarding_integration as oi
             on pc.payroll_event_id = oi.payroll_event_id
         left join data_update_integration as dui
@@ -251,8 +248,7 @@ final as (
         left join employee_sync_integration as esi
             on pc.payroll_event_id = esi.payroll_event_id
     where
-        d.date <= current_date
-        and pc.cycle_start_date is not null
+        pc.cycle_start_date is not null
 )
 
 select *

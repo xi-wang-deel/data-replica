@@ -24,10 +24,6 @@ models:
         description: |
           {{ doc("rpt_native_engine_usage__payroll_legal_entity_id") }}
 
-      - name: date
-        description: |
-          {{ doc("rpt_native_engine_usage__date") }}
-
       - name: experience_type
         description: |
           {{ doc("rpt_native_engine_usage__experience_type") }}

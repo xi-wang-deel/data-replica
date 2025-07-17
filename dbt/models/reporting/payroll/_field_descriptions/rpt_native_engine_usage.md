@@ -10,10 +10,6 @@ For GP contracts, this is the client_legal_entity_id.
 For EOR contracts, this is the eor_legal_entity_id
 {% enddocs %}
 
-{% docs rpt_native_engine_usage__date %}
-The date value
-{% enddocs %}
-
 {% docs rpt_native_engine_usage__experience_type %}
 Identifies the type of experience (GP or EOR) these settings refer to
 {% enddocs %}
