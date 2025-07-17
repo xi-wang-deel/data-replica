@@ -9,23 +9,49 @@
   )
 }}
 
-with
+with segment_by_month as (
+    select
+        account_id,
+        partition_date,
+        date_trunc('month', partition_date) as reporting_month,
+        organization_id,
+        account_csm_id,
+        last_value(expected_csm_client_segment ignore nulls)
+            over (
+                partition by account_id
+                order by partition_date
+                rows between unbounded preceding and unbounded following
+            ) as expected_csm_client_segment_filled,
+        last_value(account_csm_id ignore nulls)
+            over (
+                partition by account_id
+                order by partition_date
+                rows between unbounded preceding and unbounded following
+            ) as account_csm_id_filled
+    from {{ ref('int_salesforce_accounts_daily') }}
+    qualify row_number() over (
+        partition by account_id, date_trunc('month', partition_date)
+        order by partition_date desc
+    ) = 1
+),
 
 int_salesforce_accounts_monthly as (
     select
-        date_trunc(month, isad.partition_date) as reporting_month,
+        date_trunc('month', isad.partition_date) as reporting_month,
         isad.partition_date as reporting_date,
         isad.account_id,
         isad.organization_id,
-        isad.account_csm_id,
-        isad.expected_csm_client_segment
-    from
-        {{ ref('int_salesforce_accounts_daily') }} as isad
+        sbm.account_csm_id_filled as account_csm_id,
+        sbm.expected_csm_client_segment_filled as expected_csm_client_segment
+    from {{ ref('int_salesforce_accounts_daily') }} as isad
         inner join {{ ref('dim_date') }} as dd
-            -- we want the last day of the month
             on
                 isad.partition_date = dd.date
-                and dd.is_month_last_day_or_now
+                and dd.is_month_last_day_or_now = 1
+        left join segment_by_month as sbm
+            on
+                isad.account_id = sbm.account_id
+                and date_trunc('month', isad.partition_date) = sbm.reporting_month
 ),
 
 job_titles as (
@@ -51,7 +77,8 @@ job_titles as (
             when csm_job_title like '%customer%success%manager%' then 'csm'
             else 'other'
         end as csm_job_title_adjusted,
-        iff(csm_job_title_adjusted in ('senior csm', 'csm', 'associate csm'), csm_job_title_adjusted, 'senior csm') as csm_engagement_score_target_level
+        iff(csm_job_title_adjusted in ('senior csm', 'csm', 'associate csm'), csm_job_title_adjusted, 'senior csm')
+            as csm_engagement_score_target_level
 
     from
         {{ ref('int_employment_terms') }} as iet
@@ -96,12 +123,12 @@ organization_monthly as (
             on
                 iocm.reporting_month = isam.reporting_month
                 and bo.account_id = isam.account_id
-        inner join {{ ref('int_gs_company_history') }} as ch
+        left join {{ ref('int_gs_company_history') }} as ch
             on
                 isam.reporting_date = ch.partition_date
                 and isam.organization_id = ch.organization_id
                 and ch.csm_segment in ('ent l1', 'ent l2', 'ent l3', 'mm l1', 'mm l2', 'mm l3', 'smb l1', 'smb l2', 'smb l3')
-        inner join {{ ref('salesforce_users_daily') }} as sud
+        left join {{ ref('salesforce_users_daily') }} as sud
             on
                 isam.reporting_date = sud.partition_date
                 and isam.account_csm_id = sud.user_id
@@ -111,7 +138,7 @@ organization_monthly as (
         left join job_titles as jt
             on
                 isam.reporting_date between jt.title_valid_from and jt.title_valid_until_or_today
-                and lower(sud.email)  = jt.csm_work_email
+                and lower(sud.email) = jt.csm_work_email
 
     where
         isam.account_csm_id is not null
@@ -143,7 +170,6 @@ aux_csm_main_segment as (
         reporting_month,
         csm_id,
         csm_segment as csm_main_segment,
-        expected_csm_client_segment,
         count(distinct organization_id) as org_count_per_segment
 
     from
@@ -153,6 +179,21 @@ aux_csm_main_segment as (
 
     qualify
         row_number() over (partition by csm_id, reporting_month order by org_count_per_segment desc) = 1
+),
+
+aux_expected_csm_segment as (
+    select
+        reporting_month,
+        csm_id,
+        expected_csm_client_segment,
+        count(distinct organization_id) as org_count_per_expected_segment
+    from organization_monthly
+    where expected_csm_client_segment is not null
+    group by 1, 2, 3
+    qualify row_number() over (
+        partition by csm_id, reporting_month
+        order by org_count_per_expected_segment desc
+    ) = 1
 ),
 
 product_weight as (
@@ -172,8 +213,8 @@ aux_csm_product_factor as (
                 when
                     pw.product = 'peo'
                     -- if PEO exists, then PEO;
-                    and ifnull(om.count_peo_contracts_active, 0) > 0
-                then pw.workload_weight
+                    and coalesce(om.count_peo_contracts_active, 0) > 0
+                    then pw.workload_weight
                 else 0
             end
         ) as peo_weight,
@@ -182,9 +223,9 @@ aux_csm_product_factor as (
                 when
                     pw.product = 'gp'
                     -- if PEO doesn't exist, GP exists, then GP;
-                    and ifnull(om.count_peo_contracts_active, 0) = 0
-                    and ifnull(om.count_gp_contracts_active, 0) > 0
-                then pw.workload_weight
+                    and coalesce(om.count_peo_contracts_active, 0) = 0
+                    and coalesce(om.count_gp_contracts_active, 0) > 0
+                    then pw.workload_weight
                 else 0
             end
         ) as gp_weight,
@@ -193,10 +234,10 @@ aux_csm_product_factor as (
                 when
                     pw.product = 'eor'
                     -- if PEO doesn't exist, GP doesn't exist, EOR exists, then EOR;
-                    and ifnull(om.count_peo_contracts_active, 0) = 0
-                    and ifnull(om.count_gp_contracts_active, 0) = 0
-                    and ifnull(om.count_eor_contracts_active, 0) > 0
-                then pw.workload_weight
+                    and coalesce(om.count_peo_contracts_active, 0) = 0
+                    and coalesce(om.count_gp_contracts_active, 0) = 0
+                    and coalesce(om.count_eor_contracts_active, 0) > 0
+                    then pw.workload_weight
                 else 0
             end
         ) as eor_weight,
@@ -205,11 +246,11 @@ aux_csm_product_factor as (
                 when
                     pw.product = 'ic'
                     -- if PEO doesn't exist, GP doesn't exist, EOR doesn't exist, IC exists, then IC;
-                    and ifnull(om.count_peo_contracts_active, 0) = 0
-                    and ifnull(om.count_gp_contracts_active, 0) = 0
-                    and ifnull(om.count_eor_contracts_active, 0) = 0
-                    and ifnull(om.count_ic_contracts_active, 0) > 0
-                then pw.workload_weight
+                    and coalesce(om.count_peo_contracts_active, 0) = 0
+                    and coalesce(om.count_gp_contracts_active, 0) = 0
+                    and coalesce(om.count_eor_contracts_active, 0) = 0
+                    and coalesce(om.count_ic_contracts_active, 0) > 0
+                    then pw.workload_weight
                 else 0
             end
         ) as ic_weight,
@@ -218,12 +259,12 @@ aux_csm_product_factor as (
                 when
                     pw.product = 'cor'
                     -- if PEO doesn't exist, GP doesn't exist, EOR doesn't exist, IC doesn't exist, COR exists, then COR;
-                    and ifnull(om.count_peo_contracts_active, 0) = 0
-                    and ifnull(om.count_gp_contracts_active, 0) = 0
-                    and ifnull(om.count_eor_contracts_active, 0) = 0
-                    and ifnull(om.count_ic_contracts_active, 0) = 0
-                    and ifnull(om.count_shielded_contracts_active, 0) > 0
-                then pw.workload_weight
+                    and coalesce(om.count_peo_contracts_active, 0) = 0
+                    and coalesce(om.count_gp_contracts_active, 0) = 0
+                    and coalesce(om.count_eor_contracts_active, 0) = 0
+                    and coalesce(om.count_ic_contracts_active, 0) = 0
+                    and coalesce(om.count_shielded_contracts_active, 0) > 0
+                    then pw.workload_weight
                 else 0
             end
         ) as shd_weight,
@@ -253,7 +294,7 @@ revenue_outliers_iqr_manager_level as (
     select
         r.reporting_month,
         om.csm_manager_name,
-        percentile_cont(0.25) within group (order by r.arr_usd) as q1, 
+        percentile_cont(0.25) within group (order by r.arr_usd) as q1,
         percentile_cont(0.75) within group (order by r.arr_usd) as q3
 
     from
@@ -280,24 +321,25 @@ csm_daily_enriched as (
         om.csm_job_title,
         om.csm_job_title_adjusted,
         acms.csm_main_segment,
-        acms.expected_csm_client_segment,
+        aecs.expected_csm_client_segment,
         case
             when csm_sub_region_final = 'nam' then acms.csm_main_segment
             else right(acms.csm_main_segment, 2)
         end as csm_main_segment_adjusted,
         acpf.csm_product_factor,
         count(distinct om.organization_id) as organization_count,
-        count(distinct 
+        count(
+            distinct
             case
                 when r.arr_usd between roi.q1 - 1.5 * (roi.q3 - roi.q1) and roi.q3 + 1.5 * (roi.q3 - roi.q1)
-                then om.organization_id
+                    then om.organization_id
             end
         ) as organization_count_excluding_outliers,
         sum(r.arr_usd) as csm_book_size_usd,
         sum(
-            case 
-                when r.arr_usd between roi.q1 - 1.5 * (roi.q3 - roi.q1) and roi.q3 + 1.5 * (roi.q3 - roi.q1) 
-                then r.arr_usd 
+            case
+                when r.arr_usd between roi.q1 - 1.5 * (roi.q3 - roi.q1) and roi.q3 + 1.5 * (roi.q3 - roi.q1)
+                    then r.arr_usd
             end
         ) as csm_book_size_usd_excluding_outliers
 
@@ -311,6 +353,10 @@ csm_daily_enriched as (
             on
                 om.reporting_month = acms.reporting_month
                 and om.csm_id = acms.csm_id
+        left join aux_expected_csm_segment as aecs
+            on
+                om.reporting_month = aecs.reporting_month
+                and om.csm_id = aecs.csm_id
         left join aux_csm_product_factor as acpf
             on
                 om.reporting_month = acpf.reporting_month
@@ -350,11 +396,6 @@ calculation as (
         t.ideal_book_size_usd,
         t.pushing_book_size_usd,
         t.extreme_book_size_usd
-        --cde.organization_count * t.segment_weight as workload_org_count,
-        --cde.csm_product_factor * t.segment_weight as workload_org_count_product_weight,
-        --cde.csm_book_size_usd / t.ideal_book_size_usd as workload_arr_ideal_book_size,
-        --cde.csm_book_size_usd / t.pushing_book_size_usd as workload_arr_pushing_book_size,
-        --cde.csm_book_size_usd / t.extreme_book_size_usd as workload_arr_extreme_book_size
 
     from
         csm_daily_enriched as cde
