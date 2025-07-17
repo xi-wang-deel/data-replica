@@ -80,3 +80,7 @@ models:
         description: |
           {{ doc("int_country__payroll_region_tier") }}
 
+      - name: is_sgp_insource_org
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__is_sgp_insource_org") }}          
+

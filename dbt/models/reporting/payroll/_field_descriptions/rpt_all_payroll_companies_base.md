@@ -60,3 +60,7 @@ Number of payroll OFF CYCLES in the reporting month.
 For non-Deel companies, it will be null since cannot differentiate the type of the cycle
 {% enddocs %}
 
+{% docs rpt_all_payroll_companies_base__is_sgp_insource_org %}
+TRUE to identify metrics related to organization with SGP Insource tag name in admin
+{% enddocs %}
+
