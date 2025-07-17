@@ -33,6 +33,7 @@ final as (
         cf.source,
         cf.documenttype as document_type,
         cf.ai_override_justification,
+        cf.ai_validation_result,
 
         -- Numerics
 

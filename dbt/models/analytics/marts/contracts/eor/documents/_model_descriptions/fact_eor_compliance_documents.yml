@@ -99,3 +99,7 @@ models:
       - name: ai_override_justification
         description: |
           {{ doc("deel_public_contractor_files__ai_override_justification") }}
+
+      - name: ai_validation_result
+        description: |
+          {{ doc("deel_public_contractor_files__ai_validation_result") }}

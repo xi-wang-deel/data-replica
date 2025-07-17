@@ -51,3 +51,7 @@ TO DO
 {% docs deel_public_contractor_files__ai_override_justification %}
 Agent justification for overriding AI document validation, required when decisions conflict
 {% enddocs %}
+
+{% docs deel_public_contractor_files__ai_validation_result %}
+Result of AI validation for the contractor file
+{% enddocs %}

@@ -41,6 +41,7 @@ select
     base_compliance.file_id,
     base_compliance.is_delivered,
     base_compliance.ai_override_justification,
+    base_compliance.ai_validation_result,
     coalesce(base_compliance.is_submitted_on_platform, int_compliance.is_submitted_on_platform) as is_submitted_on_platform,
     int_compliance.is_custom_fillable_document,
     int_compliance.has_custom_fillable_template
