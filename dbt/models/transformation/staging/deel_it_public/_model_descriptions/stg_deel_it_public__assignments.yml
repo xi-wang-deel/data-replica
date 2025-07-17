@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__assignments
+    config:
+      group: deel_it
+    description: Staging model for assignments from the deel_it_public source. This model cleans and prepares the assignments data for further transformation.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__assignments__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_it_public__assignments__public_id") }}
+      
+      - name: assignment_type
+        description: |
+          {{ doc("stg_deel_it_public__assignments__assignment_type") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__assignments__created_at") }}
+      
+      - name: rental_contract_id
+        description: |
+          {{ doc("stg_deel_it_public__assignments__rental_contract_id") }}
+      
+      - name: original_rental_contract_id
+        description: |
+          {{ doc("stg_deel_it_public__assignments__original_rental_contract_id") }}
+      
+      - name: delivery_pending_at
+        description: |
+          {{ doc("stg_deel_it_public__assignments__delivery_pending_at") }}
+      
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_it_public__assignments__item_id") }}
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_it_public__assignments__user_id") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__assignments__status") }}
+      
+      - name: status_updated_at
+        description: |
+          {{ doc("stg_deel_it_public__assignments__status_updated_at") }}
+      
+      - name: is_store_and_reuse_collection
+        description: |
+          {{ doc("stg_deel_it_public__assignments__is_store_and_reuse_collection") }}
+      
+      - name: is_store_and_reuse_delivery
+        description: |
+          {{ doc("stg_deel_it_public__assignments__is_store_and_reuse_delivery") }}
+      
+      - name: collection_reason
+        description: |
+          {{ doc("stg_deel_it_public__assignments__collection_reason") }}
+      
+      - name: assignment_exception
+        description: |
+          {{ doc("stg_deel_it_public__assignments__assignment_exception") }}
+      
+      - name: variant_id
+        description: |
+          {{ doc("stg_deel_it_public__assignments__variant_id") }}
+      
+      - name: delivery_shipment_id
+        description: |
+          {{ doc("stg_deel_it_public__assignments__delivery_shipment_id") }}
+      
+      - name: collection_shipment_id
+        description: |
+          {{ doc("stg_deel_it_public__assignments__collection_shipment_id") }}
+      
+      - name: delivery_address_id
+        description: |
+          {{ doc("stg_deel_it_public__assignments__delivery_address_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_it_public__assignments__contract_id") }}
+      
+      - name: update_otd_reason
+        description: |
+          {{ doc("stg_deel_it_public__assignments__update_otd_reason") }}
+      
+      - name: latest_delivery_on
+        description: |
+          {{ doc("stg_deel_it_public__assignments__latest_delivery_on") }} 

@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__organizations
+    config:
+      group: deel_it
+    description: Staging model for organizations from the deel_it_public source. This model cleans and prepares the organization data for further transformation.
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__organizations__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deel_uuid
+        description: '{{ doc("stg_deel_it_public__organizations__deel_uuid") }}'
+
+      - name: deel_it_ready
+        description: '{{ doc("stg_deel_it_public__organizations__deel_it_ready") }}'
+
+      - name: deel_last_updated_at
+        description: '{{ doc("stg_deel_it_public__organizations__deel_last_updated_at") }}'
+
+      - name: id_deprecated
+        description: '{{ doc("stg_deel_it_public__organizations__id_deprecated") }}'
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__organizations__created_at") }}'
+
+      - name: name
+        description: '{{ doc("stg_deel_it_public__organizations__name") }}'
+
+      - name: status
+        description: '{{ doc("stg_deel_it_public__organizations__status") }}'
+
+      - name: customer_since
+        description: '{{ doc("stg_deel_it_public__organizations__customer_since") }}'
+
+      - name: organization_type
+        description: '{{ doc("stg_deel_it_public__organizations__organization_type") }}'
+
+      - name: partner_organization_id
+        description: '{{ doc("stg_deel_it_public__organizations__partner_organization_id") }}'
+
+      - name: currency
+        description: '{{ doc("stg_deel_it_public__organizations__currency") }}'
+
+      - name: mdm_enabled
+        description: '{{ doc("stg_deel_it_public__organizations__mdm_enabled") }}'
+
+      - name: mdm_count
+        description: '{{ doc("stg_deel_it_public__organizations__mdm_count") }}'
+
+      - name: mdm_fee_amount
+        description: '{{ doc("stg_deel_it_public__organizations__mdm_fee_amount") }}'
+
+      - name: mdm_fee_currency
+        description: '{{ doc("stg_deel_it_public__organizations__mdm_fee_currency") }}'
+
+      - name: device_config_required
+        description: '{{ doc("stg_deel_it_public__organizations__device_config_required") }}'
+
+      - name: laptop_config_fee_amount
+        description: '{{ doc("stg_deel_it_public__organizations__laptop_config_fee_amount") }}'
+
+      - name: laptop_config_fee_currency
+        description: '{{ doc("stg_deel_it_public__organizations__laptop_config_fee_currency") }}'
+
+      - name: credit_limit_amount
+        description: '{{ doc("stg_deel_it_public__organizations__credit_limit_amount") }}'
+
+      - name: credit_limit_currency
+        description: '{{ doc("stg_deel_it_public__organizations__credit_limit_currency") }}'
+
+      - name: auto_approvals
+        description: '{{ doc("stg_deel_it_public__organizations__auto_approvals") }}'
+
+      - name: welcome_packs_enabled
+        description: '{{ doc("stg_deel_it_public__organizations__welcome_packs_enabled") }}'
+
+      - name: service_desk_enabled
+        description: '{{ doc("stg_deel_it_public__organizations__service_desk_enabled") }}'
+
+      - name: default_payment_type
+        description: '{{ doc("stg_deel_it_public__organizations__default_payment_type") }}'
+
+      - name: is_self_sign_up
+        description: '{{ doc("stg_deel_it_public__organizations__is_self_sign_up") }}'
+
+      - name: size
+        description: '{{ doc("stg_deel_it_public__organizations__size") }}'
+
+      - name: host_agent_enabled
+        description: '{{ doc("stg_deel_it_public__organizations__host_agent_enabled") }}'
+
+      - name: rental_cancellation_discount
+        description: '{{ doc("stg_deel_it_public__organizations__rental_cancellation_discount") }}'
+
+      - name: byod_activation_fee_amount
+        description: '{{ doc("stg_deel_it_public__organizations__byod_activation_fee_amount") }}'
+
+      - name: byod_activation_fee_currency
+        description: '{{ doc("stg_deel_it_public__organizations__byod_activation_fee_currency") }}'
+
+      - name: byod_storage_fee_amount
+        description: '{{ doc("stg_deel_it_public__organizations__byod_storage_fee_amount") }}'
+
+      - name: byod_storage_fee_currency
+        description: '{{ doc("stg_deel_it_public__organizations__byod_storage_fee_currency") }}'

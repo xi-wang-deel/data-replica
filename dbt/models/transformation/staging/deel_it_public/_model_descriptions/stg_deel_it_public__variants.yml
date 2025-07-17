@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__variants
+    config:
+      group: deel_it
+    description: Staging model for variants from the deel_it_public source. This model cleans and prepares the variants data for further transformation.
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__variants__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_id
+        description: '{{ doc("stg_deel_it_public__variants__product_id") }}'
+
+      - name: sku
+        description: '{{ doc("stg_deel_it_public__variants__sku") }}'
+
+      - name: is_active
+        description: '{{ doc("stg_deel_it_public__variants__is_active") }}'
+
+      - name: size
+        description: '{{ doc("stg_deel_it_public__variants__size") }}'
+
+      - name: style
+        description: '{{ doc("stg_deel_it_public__variants__style") }}'
+
+      - name: product_image_id
+        description: '{{ doc("stg_deel_it_public__variants__product_image_id") }}'
+
+      - name: manufacturer_part_code
+        description: '{{ doc("stg_deel_it_public__variants__manufacturer_part_code") }}'
+
+      - name: availability
+        description: '{{ doc("stg_deel_it_public__variants__availability") }}'
+
+      - name: organization_id
+        description: '{{ doc("stg_deel_it_public__variants__organization_id") }}'
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__variants__created_at") }}'
+
+      - name: created_by
+        description: '{{ doc("stg_deel_it_public__variants__created_by") }}'
+
+      - name: updated_at
+        description: '{{ doc("stg_deel_it_public__variants__updated_at") }}'
+
+      - name: updated_by
+        description: '{{ doc("stg_deel_it_public__variants__updated_by") }}'
+
+      - name: os
+        description: '{{ doc("stg_deel_it_public__variants__os") }}'
+
+      - name: is_internal
+        description: '{{ doc("stg_deel_it_public__variants__is_internal") }}'
+
+      - name: variant_price_id
+        description: '{{ doc("stg_deel_it_public__variants__variant_price_id") }}'
+
+      - name: internal_in_organization_id
+        description: '{{ doc("stg_deel_it_public__variants__internal_in_organization_id") }}'
+
+      - name: allowed_acquisition_types
+        description: '{{ doc("stg_deel_it_public__variants__allowed_acquisition_types") }}'
+
+      - name: allowed_rental_terms
+        description: '{{ doc("stg_deel_it_public__variants__allowed_rental_terms") }}' 

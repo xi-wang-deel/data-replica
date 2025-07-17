@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__it_policies
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.it_policies source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__it_policies__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_it_public__it_policies__name") }}
+      
+      - name: note
+        description: |
+          {{ doc("stg_deel_it_public__it_policies__note") }}
+      
+      - name: color
+        description: |
+          {{ doc("stg_deel_it_public__it_policies__color") }}
+      
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_it_public__it_policies__is_default") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__it_policies__organization_id") }}
+      
+      - name: hardware_policy_id
+        description: |
+          {{ doc("stg_deel_it_public__it_policies__hardware_policy_id") }} 

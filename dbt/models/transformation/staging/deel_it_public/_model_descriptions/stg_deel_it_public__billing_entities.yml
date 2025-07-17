@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__billing_entities
+    config:
+      group: deel_it
+    description: Staging model for billing entities from the deel_it_public source. This model cleans and prepares the billing entity data for further transformation.
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__billing_entities__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: '{{ doc("stg_deel_it_public__billing_entities__organization_id") }}'
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__billing_entities__created_at") }}'
+
+      - name: created_date
+        description: '{{ doc("stg_deel_it_public__billing_entities__created_date") }}'
+
+      - name: billing_entity_name
+        description: '{{ doc("stg_deel_it_public__billing_entities__billing_entity_name") }}'
+
+      - name: billing_address_id
+        description: '{{ doc("stg_deel_it_public__billing_entities__billing_address_id") }}'
+
+      - name: status
+        description: '{{ doc("stg_deel_it_public__billing_entities__status") }}'
+
+      - name: is_contract_signed
+        description: '{{ doc("stg_deel_it_public__billing_entities__is_contract_signed") }}'
+
+      - name: currency
+        description: '{{ doc("stg_deel_it_public__billing_entities__currency") }}'
+
+      - name: countries
+        description: '{{ doc("stg_deel_it_public__billing_entities__countries") }}'
+
+      - name: payment_terms
+        description: '{{ doc("stg_deel_it_public__billing_entities__payment_terms") }}'
+
+      - name: vat_number
+        description: '{{ doc("stg_deel_it_public__billing_entities__vat_number") }}'
+
+      - name: registered_company_number
+        description: '{{ doc("stg_deel_it_public__billing_entities__registered_company_number") }}'
+
+      - name: is_default
+        description: '{{ doc("stg_deel_it_public__billing_entities__is_default") }}'
+
+      - name: two_spreadsheet_enabled
+        description: '{{ doc("stg_deel_it_public__billing_entities__two_spreadsheet_enabled") }}'
+
+      - name: two_api_enabled
+        description: '{{ doc("stg_deel_it_public__billing_entities__two_api_enabled") }}'
+
+      - name: two_credit_decision
+        description: '{{ doc("stg_deel_it_public__billing_entities__two_credit_decision") }}'
+
+      - name: two_monthly_credit_amount
+        description: '{{ doc("stg_deel_it_public__billing_entities__two_monthly_credit_amount") }}'
+
+      - name: two_monthly_credit_currency
+        description: '{{ doc("stg_deel_it_public__billing_entities__two_monthly_credit_currency") }}'
+
+      - name: two_credit_months
+        description: '{{ doc("stg_deel_it_public__billing_entities__two_credit_months") }}'
+
+      - name: two_credit_checked_at
+        description: '{{ doc("stg_deel_it_public__billing_entities__two_credit_checked_at") }}'
+
+      - name: two_first_plan_email_sent
+        description: '{{ doc("stg_deel_it_public__billing_entities__two_first_plan_email_sent") }}'
+
+      - name: two_recourse_limit_amount
+        description: '{{ doc("stg_deel_it_public__billing_entities__two_recourse_limit_amount") }}'
+
+      - name: two_recourse_limit_currency
+        description: '{{ doc("stg_deel_it_public__billing_entities__two_recourse_limit_currency") }}'

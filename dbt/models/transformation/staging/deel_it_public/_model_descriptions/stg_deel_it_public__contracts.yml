@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__contracts
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.contracts source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__contracts__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_it_public__contracts__public_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__contracts__organization_id") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__contracts__created_at") }}
+      
+      - name: created_date
+        description: |
+          {{ doc("stg_deel_it_public__contracts__created_date") }}
+      
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_it_public__contracts__contract_type") }}
+      
+      - name: rental_term
+        description: |
+          {{ doc("stg_deel_it_public__contracts__rental_term") }}
+      
+      - name: main_item_id
+        description: |
+          {{ doc("stg_deel_it_public__contracts__main_item_id") }}
+      
+      - name: term_and_condition_id
+        description: |
+          {{ doc("stg_deel_it_public__contracts__term_and_condition_id") }}
+      
+      - name: budget_amount
+        description: |
+          {{ doc("stg_deel_it_public__contracts__budget_amount") }}
+      
+      - name: budget_currency
+        description: |
+          {{ doc("stg_deel_it_public__contracts__budget_currency") }}
+      
+      - name: budget_exchange_rate
+        description: |
+          {{ doc("stg_deel_it_public__contracts__budget_exchange_rate") }}
+      
+      - name: budget_from_currency
+        description: |
+          {{ doc("stg_deel_it_public__contracts__budget_from_currency") }}
+      
+      - name: rollover_price
+        description: |
+          {{ doc("stg_deel_it_public__contracts__rollover_price") }}
+      
+      - name: rollover_price_currency
+        description: |
+          {{ doc("stg_deel_it_public__contracts__rollover_price_currency") }} 

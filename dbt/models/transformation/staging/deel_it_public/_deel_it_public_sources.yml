@@ -10,3 +10,18 @@ sources:
       - name: shipment_trackings
       - name: shipments
       - name: warehouses
+      - name: organizations
+      - name: billing_entities
+      - name: hris_configs
+      - name: platform_tier_configs
+      - name: data_erasures
+      - name: asset_clearance_requests
+      - name: assignments
+      - name: assignment_configurations
+      - name: it_policies
+      - name: users
+      - name: contracts
+      - name: items
+      - name: variants
+      - name: orders
+      - name: contract_settings

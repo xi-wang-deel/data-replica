@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__orders
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.orders source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__orders__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_it_public__orders__public_id") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__orders__status") }}
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_it_public__orders__user_id") }}
+      
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__orders__created_by") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__orders__created_at") }}
+      
+      - name: decision_by
+        description: |
+          {{ doc("stg_deel_it_public__orders__decision_by") }}
+      
+      - name: decision_at
+        description: |
+          {{ doc("stg_deel_it_public__orders__decision_at") }}
+      
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__orders__updated_by") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__orders__updated_at") }}
+      
+      - name: delivery_address_id
+        description: |
+          {{ doc("stg_deel_it_public__orders__delivery_address_id") }}
+      
+      - name: residence_address_id
+        description: |
+          {{ doc("stg_deel_it_public__orders__residence_address_id") }}
+      
+      - name: delivery_fee_amount
+        description: |
+          {{ doc("stg_deel_it_public__orders__delivery_fee_amount") }}
+      
+      - name: delivery_fee_currency
+        description: |
+          {{ doc("stg_deel_it_public__orders__delivery_fee_currency") }}
+      
+      - name: express_delivery_fee_amount
+        description: |
+          {{ doc("stg_deel_it_public__orders__express_delivery_fee_amount") }}
+      
+      - name: express_delivery_fee_currency
+        description: |
+          {{ doc("stg_deel_it_public__orders__express_delivery_fee_currency") }}
+      
+      - name: auto_approved
+        description: |
+          {{ doc("stg_deel_it_public__orders__auto_approved") }}
+      
+      - name: note
+        description: |
+          {{ doc("stg_deel_it_public__orders__note") }}
+      
+      - name: is_manager_order
+        description: |
+          {{ doc("stg_deel_it_public__orders__is_manager_order") }}
+      
+      - name: temp_generated_field
+        description: |
+          {{ doc("stg_deel_it_public__orders__temp_generated_field") }} 

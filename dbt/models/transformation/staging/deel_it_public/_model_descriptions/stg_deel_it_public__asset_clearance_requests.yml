@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__asset_clearance_requests
+    config:
+      group: deel_it
+    description: Staging model for asset_clearance_requests from the deel_it_public source. This model cleans and prepares the asset_clearance_requests data for further transformation.
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__asset_clearance_requests__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: data
+        description: '{{ doc("stg_deel_it_public__asset_clearance_requests__data") }}'
+
+      - name: item_id
+        description: '{{ doc("stg_deel_it_public__asset_clearance_requests__item_id") }}'
+
+      - name: author_id
+        description: '{{ doc("stg_deel_it_public__asset_clearance_requests__author_id") }}'
+
+      - name: public_id
+        description: '{{ doc("stg_deel_it_public__asset_clearance_requests__public_id") }}'
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__asset_clearance_requests__created_at") }}'
+
+      - name: created_by
+        description: '{{ doc("stg_deel_it_public__asset_clearance_requests__created_by") }}'
+
+      - name: updated_at
+        description: '{{ doc("stg_deel_it_public__asset_clearance_requests__updated_at") }}'
+
+      - name: updated_by
+        description: '{{ doc("stg_deel_it_public__asset_clearance_requests__updated_by") }}'
+
+      - name: organization_id
+        description: '{{ doc("stg_deel_it_public__asset_clearance_requests__organization_id") }}'
