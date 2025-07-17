@@ -298,6 +298,7 @@ view: +cs_engagement {
     * 2 points: Client's last activity has 50% - 100% delay (1.5 * cadence window - 2 * cadence window) and is of high-engagement type
     * 3 points: Client's last activity has 0% - 50% delay (0 * cadence window - 1.5 * cadence window) and is of high-engagement type
     * 4 points: Client's last activity has no delay (<= 1 * cadence window) and is of high-engagement type"
+    value_format_name: decimal_3
   }
 
   measure: total_active_clients_scaled_pooled_end_last_quarter {
@@ -340,7 +341,7 @@ view: +cs_engagement {
   }
 
   measure: total_active_clients_senior_csm {
-    label: "# Active Clients with 'Senior CSM' target (3.0)"
+    label: "# Active Clients with 'Senior CSM' target (2.75)"
     description: "Number of CS Active clients assigned to a CSM that was Senior-level (or higher) at the end of the previous quarter. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
@@ -351,7 +352,7 @@ view: +cs_engagement {
   }
 
   measure: total_active_clients_in_portfolio_senior_csm {
-    label: "# Active Clients with 'Senior CSM' target (3.0)"
+    label: "# Active Clients with 'Senior CSM' target (2.75)"
     description: "Number of CS Active clients assigned to a CSM that was Senior-level (or higher) at the end of the previous quarter. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month. Clients that haven't completed their onboarding or whose journey is 'Escalations Only' are excluded."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
@@ -362,7 +363,7 @@ view: +cs_engagement {
   }
 
   measure: total_active_clients_csm {
-    label: "# Active Clients with 'CSM' target (2.75)"
+    label: "# Active Clients with 'CSM' target (2.50)"
     description: "Number of CS Active clients assigned to a CSM that was not Associate-level or Senior-level (or higher) at the end of the previous quarter. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
@@ -373,7 +374,7 @@ view: +cs_engagement {
   }
 
   measure: total_active_clients_in_portfolio_csm {
-    label: "# Active Clients with 'CSM' target (2.75)"
+    label: "# Active Clients with 'CSM' target (2.50)"
     description: "Number of CS Active clients assigned to a CSM that was not Associate-level or Senior-level (or higher) at the end of the previous quarter. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month. Clients that haven't completed their onboarding or whose journey is 'Escalations Only are excluded."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
@@ -384,7 +385,7 @@ view: +cs_engagement {
   }
 
   measure: total_active_clients_associate_csm {
-    label: "# Active Clients with 'Associate CSM' target (2.25)"
+    label: "# Active Clients with 'Associate CSM' target (1.85)"
     description: "Number of CS Active clients assigned to a CSM that was Associate-level at the end of the previous quarter. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
@@ -395,7 +396,7 @@ view: +cs_engagement {
   }
 
   measure: total_active_clients_in_portfolio_associate_csm {
-    label: "# Active Clients with 'Associate CSM' target (2.25)"
+    label: "# Active Clients with 'Associate CSM' target (1.85)"
     description: "Number of CS Active clients assigned to a CSM that was Associate-level at the end of the previous quarter. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month. Clients that haven't completed their onboarding or whose journey is 'Escalations Only are excluded."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
@@ -462,9 +463,9 @@ view: +cs_engagement {
           when
             (
               ${total_active_clients_scaled_pooled_end_last_quarter} * 1.30 *            ${target_baseline_csm_engagement_framework_score_avg_scaled_pool}
-              + ${total_active_clients_senior_csm} * 3.00
-              + ${total_active_clients_csm} * 2.75
-              + ${total_active_clients_associate_csm} * 2.25
+              + ${total_active_clients_senior_csm} * 2.75
+              + ${total_active_clients_csm} * 2.50
+              + ${total_active_clients_associate_csm} * 1.85
             )
             /
             nullif(
@@ -477,9 +478,9 @@ view: +cs_engagement {
             else
             (
               ${total_active_clients_scaled_pooled_end_last_quarter} * 1.30 *           ${target_baseline_csm_engagement_framework_score_avg_scaled_pool}
-              + ${total_active_clients_senior_csm} * 3.00
-              + ${total_active_clients_csm} * 2.75
-              + ${total_active_clients_associate_csm} * 2.25
+              + ${total_active_clients_senior_csm} * 2.75
+              + ${total_active_clients_csm} * 2.50
+              + ${total_active_clients_associate_csm} * 1.85
             )
             /
             nullif(

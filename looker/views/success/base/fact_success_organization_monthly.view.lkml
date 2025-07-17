@@ -279,12 +279,12 @@ view: fact_success_organization_monthly {
     description: "Defines if organization had Golden status, 12 months prior to the Reporting Month."
   }
 
-  dimension: is_surprise_churn_baseline {
+  dimension: had_escalations_previous_month {
     group_label: "Organization Flags"
-    label: "Is Surprise Churn Baseline"
+    label: "Had Escalations Previous Month"
     type: yesno
-    sql: ${TABLE}.is_surprise_churn_baseline ;;
-    description: "Defines if the organization should be taken into account when calculating % Surprise Churn (organization had at least 1 escalation created in the previous Reporting Month)."
+    sql: ${TABLE}.had_escalations_previous_month ;;
+    description: "Defines if the organization had escalations in the previous month."
   }
 
   dimension: is_surprise_churn {

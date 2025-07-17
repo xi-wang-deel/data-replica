@@ -548,12 +548,12 @@ view: +fact_success_organization_monthly {
     value_format_name: decimal_0
   }
 
-  measure: count_organizations_surprise_churn_baseline {
+  measure: count_organizations_had_escalations_previous_month {
     group_label: "Churn Metrics"
     label: "Count Organizations Surprise Churn Baseline"
-    description: "Count of organizations that should be taken into account when calculating % Surprise Churn (organization had at least 1 escalation created in the previous Reporting Month)."
+    description: "Count of organizations that had escalations in the previous month."
     sql: ${organization_id};;
-    filters: [is_surprise_churn_baseline: "Yes"]
+    filters: [had_escalations_previous_month: "Yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -562,7 +562,7 @@ view: +fact_success_organization_monthly {
     group_label: "Churn Metrics"
     label: "% Surprise Churn"
     description: "Percentage of organizations that had a surprise churn (organization had at least 1 escalation created in the previous Reporting Month and churned in the previous or current Reporting Month)."
-    sql: ${count_organizations_surprise_churn} / nullif(${count_organizations_surprise_churn_baseline},0) ;;
+    sql: ${count_organizations_surprise_churn} / nullif(${count_organizations_had_escalations_previous_month},0) ;;
     type: number
     value_format_name: percent_2
   }
