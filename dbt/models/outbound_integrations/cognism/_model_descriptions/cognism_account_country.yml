@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: cognism_account_country
+    config:
+      group: marketing
+    description:  |
+      This outbound model provides inputs for our third party enrichment tool Cognism, to tell it which accounts
+      to extract enrichment per country for in each run
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("cognism_account_country__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country_name
+        description: |
+          {{ doc("int_account_country_enriched__country_name") }}
+
+      - name: cognism_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cognism_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
