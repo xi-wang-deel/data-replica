@@ -134,10 +134,8 @@ with final as (
         name not ilike '%test%'
         -- both first and last name shouldn't be 1 char at the same time
         and (len(first_name) > 1 or len(last_name) > 1)
-        and first_name != last_name
+        and coalesce(first_name, '') != coalesce(last_name, '')
         and not email ilike any ('%test%', '%deel%')
-        -- include NULL status_details
-        and coalesce(status_details, '') not in ('Inaccurate Data', 'Do Not Contact', 'No Longer at Company', 'Job Candidate', 'Competitor', 'Spam')
         and is_deleted = false
 )
 

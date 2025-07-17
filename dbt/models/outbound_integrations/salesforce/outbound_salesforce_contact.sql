@@ -35,7 +35,7 @@ account_users as (
     select * from {{ ref('int_account_users') }}
     where contact_id is not null
     -- In cases with multiple leads on the same contact, arbitrarily keep the last row
-    qualify row_number() over (partition by contact_id order by account_user_created_at desc) = 1
+    qualify row_number() over (partition by contact_id order by account_user_created_at desc, lead_created_at desc) = 1
 ),
 
 primary_products as (

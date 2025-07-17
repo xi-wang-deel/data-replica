@@ -9,11 +9,9 @@
  )
 }}
 
-
 -- Importing CTEs
 with account_users as (
     select * from {{ ref('int_account_users') }}
-    where has_excluded_email_domain = false -- only include users with accepted email domains
 ),
 
 amplitude_events as (
@@ -70,6 +68,9 @@ hubspot_events_with_account_users as (
     from hubspot_events as he
         inner join account_users as au
             on he.hubspot_id = au.hubspot_id
+    -- include users with accepted email domains or personal email domains only for immigration demo events
+    where au.has_excluded_email_domain = false
+        or (he.event_category = 'demo' and he.products_of_interest = 'mob' and au.is_personal_email)
 ),
 
 amplitude_events_with_account_users as (
@@ -110,6 +111,7 @@ braze_events_with_account_users as (
     from braze_events as be
         inner join account_users as au
             on be.external_user_id = au.deel_user_id
+    where au.has_excluded_email_domain = false -- only include users with accepted email domains
 ),
 
 all_events_unioned as (

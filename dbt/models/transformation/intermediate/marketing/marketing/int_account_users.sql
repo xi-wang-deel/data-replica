@@ -147,11 +147,12 @@ final as (
             null
         ) as account_user_session_join_key,
         least_ignore_nulls(u.contact_created_at, u.lead_created_at) as account_user_created_at,
-        coalesce(el.email_domain is not null, false) as has_excluded_email_domain,
+        coalesce(el.domain is not null, false) as has_excluded_email_domain,
+        coalesce(el.is_personal, false) as is_personal_email,
         sdr.name as sdr_owner_name
     from unioned as u
         left join email_domain_exclusion_list as el
-            on u.account_user_email_domain = el.email_domain
+            on u.account_user_email_domain = el.domain
 
         left join users as sdr
             on u.sdr_owner_id = sdr.user_id

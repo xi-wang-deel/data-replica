@@ -20,7 +20,6 @@ with events as (
 
 account_users as (
     select * from {{ ref('int_account_users') }}
-    where has_excluded_email_domain = false -- only include users with accepted email domains
 ),
 
 -- Historical contacts and leads who were MQLed before we started Lead Scoring in Snowflake

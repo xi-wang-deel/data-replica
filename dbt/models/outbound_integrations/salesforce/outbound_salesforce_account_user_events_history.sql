@@ -12,7 +12,6 @@
 
 with account_users as (
     select * from {{ ref('int_account_users') }}
-    where has_excluded_email_domain = false -- only include users with accepted email domains
 ),
 
 -- all user events
