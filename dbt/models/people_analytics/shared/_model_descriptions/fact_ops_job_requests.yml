@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: fact_ops_job_requests
+    config:
+      group: people
+    description: |
+      Table that shows the Job Requests for OPS team. 
+    
+    columns:
+      - name: key
+        description: |
+          {{ doc('im_combined_requests__key') }}
+        tests:
+          - unique
+          - not_null
+        config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: summary
+        description: |
+          {{ doc('stg_deel__ipo_requests__summary') }}
+
+      - name: job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: job_profile
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__job_profile')}}
+
+      - name: request_type
+        description: |
+          {{ doc('im_combined_requests__request_type') }}
+
+      - name: status
+        description: |
+          {{ doc('stg_deel__ipo_requests__status') }}
+
+      - name: hiring_manager
+        description: |
+          {{ doc('stg_deel__ipo_requests__hiring_manager') }}
+
+      - name: department_head
+        description: |
+          {{ doc('dim_department_lookup__dept_head') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_employees_hris__finance_department') }}
+
+      - name: region
+        description: |
+          {{ doc('stg_deel__ipo_requests__region') }}
+
+      - name: country
+        description: |
+          {{ doc('stg_deel__ipo_requests__country') }}
+
+      - name: department
+        description: |
+          {{ doc('dim_deel_employees_hris__department') }}
+
+      - name: country_tier
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__country_tier')}}
+
+      - name: backfill_type
+        description: |
+          {{ doc('stg_deel__ipo_requests__backfill_type') }}
+
+      - name: backfill_name
+        description: |
+          {{ doc('fact_ops_job_requests__backfill_name') }}
+
+      - name: request_created_at
+        description: |
+          {{ doc('stg_deel__ipo_requests__created_at') }}
+
+      - name: request_resolved_at
+        description: |
+          {{ doc('stg_deel__ipo_requests__resolved_at') }}
+
+      - name: worker_start_date
+        description: |
+          {{ doc('ddd_int_workers__start_date') }}
+
+      - name: days_to_resolve
+        description: |
+          {{ doc('fact_ops_job_requests__days_to_resolve') }}
+
+      - name: days_to_start
+        description: |
+          {{ doc('fact_ops_job_requests__days_to_start') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: manager_route
+        description: |
+          {{ doc("dim_deel_employees_hris__manager_route") }}
