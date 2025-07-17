@@ -53,6 +53,7 @@ joined as (
                 and spine.reporting_date = engage_daily.reporting_date
     where
         engage_daily.is_deel_engage_enabled
+        and spine.total_contracts_active > 0
 ),
 
 adoption_metric as (
