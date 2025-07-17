@@ -99,8 +99,8 @@
   encrypt_data: true
   data_filters:
     - dsp_country='australia'
-    - date_trunc('day', pay_period_start_date::date) = dateadd(day, -12, current_date::date)
-    - date_trunc('day', pay_period_end_date::date) = dateadd(day, -6, current_date::date)
+    - date_trunc('day', pay_period_start_date::date) = dateadd(day, -11, current_date::date)
+    - date_trunc('day', pay_period_end_date::date) = dateadd(day, -5, current_date::date)
   exclude_columns:
     - dsp_country
 
