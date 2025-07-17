@@ -157,6 +157,22 @@ view: slack_deel__sales_deal_desk_requests {
     description: "Description of the `request_description` field, containing a summary of the request details."
   }
 
+  dimension: problem_statement {
+    label: "Problem Statement"
+    group_label: "1 - Requests Details"
+    type: string
+    sql: ${TABLE}.problem_statement ;;
+    description: "Problem statement field from the Deel Desk Falcon app. This field helps identify and categorize request types that were 'Not included in the list', enabling better classification and potential addition of new categories. When populated, provides context about the specific issue or challenge the requester is facing."
+  }
+
+  dimension: expected_outcome {
+    label: "Expected Outcome"
+    group_label: "1 - Requests Details"
+    type: string
+    sql: ${TABLE}.expected_outcome ;;
+    description: "Expected outcome field from the Deel Desk Falcon app. This field helps identify and categorize request types that were 'Not included in the list', enabling better classification and potential addition of new categories. When populated, describes what the requester expects to achieve as a result of their request."
+  }
+
   dimension: emoji_reactions {
     group_label: "1 - Requests Details"
     type: string
