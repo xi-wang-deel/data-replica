@@ -12,3 +12,11 @@ Checks whether the currency is consistent across related records.
 Validates if the parent document reference is correct.
 {% enddocs %}
 
+{% docs int_fintech_credit_notes__cn_child_type %}
+Checks whether there are many or one credit notes to one child invoice
+{% enddocs %}
+
+{% docs int_fintech_credit_notes__is_child_credit_note_amount_consistent %}
+Checks if the amount on the child record matches the corresponding credit note amount.
+{% enddocs %}
+

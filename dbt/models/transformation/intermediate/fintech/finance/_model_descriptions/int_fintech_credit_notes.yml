@@ -97,6 +97,10 @@ models:
       - name: contract_type
         description: |
           {{ doc("stg_deel_public__contract__contract_type") }}
+          
+      - name: cn_child_type
+        description: |
+          {{ doc("int_fintech_credit_notes__cn_child_type") }}
 
       - name: contract_type_group
         description: |
@@ -170,9 +174,9 @@ models:
         description: |
           {{ doc("int_credit_notes__invoice_pdf_document_label") }}
 
-      - name: is_amount_lc_consistent
+      - name: is_child_credit_note_amount_consistent
         description: |
-          {{ doc("int_fintech_child_invoices__is_amount_lc_consistent") }}
+          {{ doc("int_fintech_credit_notes__is_child_credit_note_amount_consistent") }}
 
       - name: is_credit_note_without_parent
         description: |

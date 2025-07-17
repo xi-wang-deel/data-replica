@@ -24,6 +24,31 @@ int_refund_statements as (
     from {{ ref('int_refund_statements') }}
 ),
 
+refund_counts as (
+    select
+        refund_for,
+        count(*) as cn_count
+    from int_credit_notes
+    group by refund_for
+),
+
+one_to_many as (
+    select
+        ci.invoice_id,
+        (abs(ci.amount) - abs(sum(cn.amount) over (partition by ci.invoice_id)) < 1) as is_amount_lc_consistent
+    from int_credit_notes as cn
+        inner join int_child_invoices as ci
+            on cn.refund_for = ci.invoice_id
+),
+
+one_to_many_slim as (
+    select
+        invoice_id,
+        max(is_amount_lc_consistent) as is_amount_lc_consistent
+    from one_to_many
+    group by invoice_id
+),
+
 final as (
     select
         ---IDs
@@ -60,6 +85,10 @@ final as (
         cn.admin_dash_link,
         cn.domain,
         cn.invoice_pdf_document_label,
+        case
+            when rc.cn_count > 1 then 'many_cn_one_child'
+            else 'one_cn_one_child'
+        end as cn_child_type,
 
         --Numerics
         cn.shield_exchange_fee,
@@ -101,7 +130,10 @@ final as (
         cn._fivetran_deleted,
 
         (cn.currency = ci.currency) as is_currency_consistent,
-        (abs(ci.refund_amount_lc - cn.amount) < 1) as is_amount_lc_consistent,
+        case
+            when rc.cn_count > 1 then otm.is_amount_lc_consistent
+            else (abs(ci.amount) - abs(cn.amount) < 1)
+        end as is_child_credit_note_amount_consistent,
         coalesce(
             cn.parent_invoice_id is null
             and ci.status in ('paid', 'refunded')
@@ -132,6 +164,10 @@ final as (
     from int_credit_notes as cn
         left join int_child_invoices as ci
             on cn.refund_for = ci.invoice_id
+        left join refund_counts as rc
+            on cn.refund_for = rc.refund_for
+        left join one_to_many_slim as otm
+            on cn.refund_for = otm.invoice_id
         left join int_refund_statements as rs
             on cn.parent_invoice_id = rs.invoice_id
 )

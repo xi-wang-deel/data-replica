@@ -43,6 +43,7 @@ with final as (
         admin_dash_link,
         domain,
         invoice_pdf_document_label,
+        cn_child_type,
 
         --Numerics
         shield_exchange_fee,
@@ -83,7 +84,7 @@ with final as (
         is_payable_off_platform,
         _fivetran_deleted,
         is_currency_consistent,
-        is_amount_lc_consistent,
+        is_child_credit_note_amount_consistent,
         is_credit_note_without_parent,
         is_parent_ok,
 
