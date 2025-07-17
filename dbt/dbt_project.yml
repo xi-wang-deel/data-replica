@@ -124,7 +124,7 @@ models:
       secure_views:
         +secure: true
       +meta:
-        owner: data_platform
+        owner: customer_analytics
 
     data_science:
       +meta:
