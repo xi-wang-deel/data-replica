@@ -80,7 +80,9 @@ view: +deposit_reconciliations {
         ns_posting_date,
         transacted_date,
         ns_transaction_date,
-        invoice_updated_date
+        invoice_updated_date,
+        ns_transaction_created_date,
+        ns_reconciliation_id_array
     ]
   }
 #}

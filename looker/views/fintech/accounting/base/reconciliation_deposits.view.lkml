@@ -74,6 +74,14 @@ view: deposit_reconciliations {
     description: "Array of invoice_id (child_invoice or credit note)"
   }
 
+  dimension: ns_reconciliation_id_array {
+    type: string
+    group_label: " IDs"
+    sql:
+      array_to_string(${TABLE}.ns_reconciliation_id_array, ',') ;;
+    description: "Array of reconciliation_ids in NS JE "
+  }
+
   dimension: organization_id {
     type: string
     group_label: " IDs"
@@ -366,6 +374,21 @@ view: deposit_reconciliations {
     ]
     sql: ${TABLE}.ns_posting_date ;;
     description: "Posting date from NetSuite"
+  }
+
+  dimension_group: ns_transaction_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ns_transaction_created_at ;;
+    description: "Date when the NS JE was created"
   }
 
   dimension_group: invoice_updated {
