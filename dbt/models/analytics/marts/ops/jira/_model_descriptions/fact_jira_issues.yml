@@ -3059,3 +3059,7 @@ models:
       - name: customfield_20281_gap
         description: |
           {{ doc("int_jira_deel_issues__customfield_20281_gap") }}
+
+      - name: contract_organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}

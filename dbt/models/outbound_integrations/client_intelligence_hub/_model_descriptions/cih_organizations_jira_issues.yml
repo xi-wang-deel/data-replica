@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: cih_organizations_jira_issues
+    description: Table to send the Jira Issues data to Admin in the tab Issues/Risks
+    config:
+      group: sales
+      contract:
+          enforced: true
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__unique_key") }}
+
+      - name: issue_key
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__issue_key") }}
+
+      - name: oshd_request_type2
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__oshd_request_type2") }}
+
+      - name: organization_id
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__organization_id") }}
+
+      - name: project_key
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__project_key") }}
+
+      - name: issue_summary
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__issue_summary") }}
+
+      - name: issue_description
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__issue_description") }}
+
+      - name: reporter_name
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__reporter_name") }}
+
+      - name: assignee_name
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__assignee_name") }}
+
+      - name: status_name
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__status_name") }}
+
+      - name: created_date
+        data_type: timestamp_tz
+        description: |
+                {{ doc("cih_organizations_jira_issues__created_date") }}
+
+      - name: resolved_date
+        data_type: timestamp_tz
+        description: |
+                {{ doc("cih_organizations_jira_issues__resolved_date") }}
+
+      - name: sla_date
+        data_type: timestamp_tz
+        description: |
+                {{ doc("cih_organizations_jira_issues__sla_date") }}

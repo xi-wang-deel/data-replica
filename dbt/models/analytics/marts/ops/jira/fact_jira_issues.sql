@@ -44,7 +44,8 @@ zendesk_tickets as (
 int_contracts as (
     select
         contract_oid,
-        client_legal_entity_id
+        client_legal_entity_id,
+        organization_id
     from {{ ref('int_contracts') }}
 ),
 
@@ -202,6 +203,7 @@ final as (
         issues.epic_issue_id,
         issues.top_epic_issue_id,
         issues.deel_user_profile_id,
+        ic.organization_id as contract_organization_id,
         issues.contract_oid,
         issues.ea_redlining_organization_id,
         issues.ea_redlining_contract_oid,
