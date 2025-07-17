@@ -372,6 +372,12 @@ sql_table_name:
     description: "AI type to answer the question: default, follow_up, gpt, greeting, etc"
   }
 
+  dimension: tool_name {
+    type: string
+    sql: ${TABLE}.tool_name ;;
+    description: "Name of the tool used to generate the answer."
+  }
+
   dimension: is_pre_canned {
     type: yesno
     sql: ${TABLE}.is_pre_canned ;;
@@ -390,6 +396,18 @@ sql_table_name:
     type: yesno
     sql: ${TABLE}.is_answer_cached ;;
     description: "Whether the question is cached and has been asked before"
+  }
+
+  dimension: has_attachment {
+    type: yesno
+    sql: ${TABLE}.has_attachment ;;
+    description: "True if the conversation includes an attachment."
+  }
+
+  dimension: is_long_process_request {
+    type: yesno
+    sql: ${TABLE}.is_long_process_request ;;
+    description: "True if the conversation relates to an immigration or long process request."
   }
 
   dimension: is_first_question_in_conversation {
@@ -797,6 +815,20 @@ sql_table_name:
   sql: ${TABLE}.ai_root_cause_subcategory ;;
   group_label: "AI determined contextual root cause"
   description: "Detailed subcategory within the AI-inferred root cause category."
+  }
+
+  dimension: ai_root_cause_summary {
+    type: string
+    sql: ${TABLE}.ai_root_cause_summary ;;
+    group_label: "AI determined contextual root cause"
+    description: "Summary for the key issue discussed in the subcategory for this conversation."
+  }
+
+  dimension: ai_root_cause_top_issues {
+    type: string
+    sql: ${TABLE}.ai_root_cause_top_issues ;;
+    group_label: "AI determined contextual root cause"
+    description: "The top 3 user-expressed issues in this subcategory, specific to this conversation context."
   }
 
   dimension: ai_root_cause_category_probability {
