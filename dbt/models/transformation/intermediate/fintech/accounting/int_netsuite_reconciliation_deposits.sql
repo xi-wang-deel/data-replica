@@ -135,6 +135,8 @@ base_ns as (
             when tl.account_number in ('210440', '210222') and is_refund_statement_invoice = false then tl.transaction_line_invoice_id::string --gp and shield
         end as invoice_id,
         tl.currency as ns_currency,
+        tl.reconciliation_id as ns_reconciliation_id,
+        tl.transaction_created_at as ns_transaction_created_at,
         tl.transaction_date as ns_transaction_date,
         tl.reversal_date as ns_reversal_date,
         tl.posting_date as ns_posting_date,
@@ -173,6 +175,7 @@ base_ns_invoice_agg as (
         ns_transaction_id_array[0]::string as ns_transaction_id,
         array_agg(distinct journal_entry_id) as ns_journal_entry_id_array,
         ns_journal_entry_id_array[0]::string as ns_journal_entry_id,
+        array_agg(distinct ns_reconciliation_id) as ns_reconciliation_id_array,
         array_agg(distinct ns_account_number)[0]::string as ns_account_number,
         array_agg(distinct type)[0]::string as type,
         array_agg(distinct ns_created_by_email)[0]::string as ns_created_by_email,
@@ -181,6 +184,7 @@ base_ns_invoice_agg as (
         min(ns_reversal_date) as ns_reversal_date,
         min(ns_posting_date) as ns_posting_date,
         min(is_ns_automated_creation) as is_ns_automated_creation,
+        max(ns_transaction_created_at) as ns_transaction_created_at,
 
         sum(ns_lc_amount) as ns_lc_amount,
         sum(ns_usd_amount) as ns_usd_amount
@@ -356,6 +360,7 @@ base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
         l.contract_id,
         l.organization_id,
         l.recipient_legal_entity_id,
+        coalesce(ns.ns_reconciliation_id_array, ns_shield_gp.ns_reconciliation_id_array) as ns_reconciliation_id_array,
 
         coalesce(ns.type, ns_shield_gp.type, l.type) as type,
         coalesce(ns.transaction_type, ns_shield_gp.transaction_type, l.transaction_type) as transaction_type,
@@ -382,6 +387,7 @@ base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
         coalesce(ns.ns_journal_entry_id, ns_shield_gp.ns_journal_entry_id) as ns_journal_entry_id,
         coalesce(ns.ns_journal_entry_id_array, ns_shield_gp.ns_journal_entry_id_array) as ns_journal_entry_id_array,
         coalesce(ns.is_ns_automated_creation, ns_shield_gp.is_ns_automated_creation) as is_ns_automated_creation,
+        coalesce(ns.ns_transaction_created_at, ns_shield_gp.ns_transaction_created_at) as ns_transaction_created_at,
 
         coalesce(coalesce(ns.ns_lc_amount, ns_shield_gp.ns_lc_amount), 0) as ns_lc_amount,
         coalesce(coalesce(ns.ns_usd_amount, ns_shield_gp.ns_usd_amount), 0) as ns_usd_amount,
@@ -412,6 +418,7 @@ base_refunds_joined_ns as (
         l.contract_id,
         l.organization_id,
         l.recipient_legal_entity_id,
+        ns.ns_reconciliation_id_array,
 
         coalesce(l.type, ns.type) as type,
         coalesce(l.transaction_type, ns.transaction_type) as transaction_type,
@@ -438,6 +445,7 @@ base_refunds_joined_ns as (
         ns.ns_journal_entry_id,
         ns.ns_journal_entry_id_array,
         ns.is_ns_automated_creation,
+        ns.ns_transaction_created_at,
 
         coalesce(ns.ns_lc_amount, 0) as ns_lc_amount,
         coalesce(ns.ns_usd_amount, 0) as ns_usd_amount,
@@ -476,6 +484,7 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
         null as contract_id,
         null as organization_id,
         null as recipient_legal_entity_id,
+        array_construct(ns_reconciliation_id) as ns_reconciliation_id_array,
 
         type,
         transaction_type,
@@ -502,6 +511,7 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
         journal_entry_id as ns_journal_entry_id,
         null as ns_journal_entry_id_array,
         is_ns_automated_creation,
+        ns_transaction_created_at,
 
         coalesce(ns_lc_amount, 0) as ns_lc_amount,
         coalesce(ns_usd_amount, 0) as ns_usd_amount,
@@ -670,6 +680,7 @@ final as ( /* add categorical fields and booleans descriptions */
         invoice_updated_at,
         transacted_date,
         money_received_at::timestamp as money_received_at,
+        ns_transaction_created_at,
         ns_posting_date,
         ns_transaction_date,
         ns_reversal_date,
@@ -677,6 +688,7 @@ final as ( /* add categorical fields and booleans descriptions */
         -- Timestamps
 
         -- Semi-structured data
+        ns_reconciliation_id_array,
         ns_transaction_lines,
         ns_journal_entry_id_array,
         invoice_id_array

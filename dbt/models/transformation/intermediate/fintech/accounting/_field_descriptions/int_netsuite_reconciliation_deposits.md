@@ -136,10 +136,18 @@ Reversal date from NetSuite
 Date which is derived from money_received_at
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_deposits__ns_transaction_created_at %}
+Date when the NS JE was created
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_deposits__ns_transaction_lines %}
 Transaction lines that are included in the transaction aggregations
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_deposits__invoice_id_array %}
 Array of invoice_id (child_invoice or credit note)
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_deposits__ns_reconciliation_id_array %}
+Array of reconciliation_ids in NS JE 
 {% enddocs %}

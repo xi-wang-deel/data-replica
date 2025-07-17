@@ -159,6 +159,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__is_dup_ns_je") }}          
 
+      - name: ns_transaction_created_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ns_transaction_created_at") }}
+
       - name: ns_transaction_date
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__ns_transaction_date") }}
@@ -182,6 +186,10 @@ models:
       - name: ns_transaction_lines
         description: |
           {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
+      - name: ns_reconciliation_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ns_reconciliation_id_array") }}
 
       - name: invoice_id_array
         description: |
