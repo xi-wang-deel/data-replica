@@ -90,6 +90,12 @@ view: paid_channels_targets {
     value_format_name: decimal_0
   }
 
+  measure: srl_target {
+    type: sum
+    sql:${TABLE}."SRL_TARGET" ;;
+    value_format_name: decimal_0
+  }
+
 #}
 
 }
