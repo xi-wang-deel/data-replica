@@ -136,7 +136,8 @@ final as (
         c.data['additionalInfo']['ifEligibleForImpatsTaxApplicationEndYear']::varchar as impats_tax_application_end_year,
         nullif(c.data['additionalInfo']['npsCorporateContributionTier2Ccd2']::varchar, '') as nps_ccd2,
         c.data['additionalInfo']['doYouWishToTransferYourCurrentBavToDeel']::boolean as is_bav_transfer_requested,
-        coalesce(c.data['taxInfoAutoApproved']::boolean, false) as is_tax_info_auto_approved
+        coalesce(c.data['taxInfoAutoApproved']::boolean, false) as is_tax_info_auto_approved,
+        c.data['additionalInfo']['ESIRPFRate']::varchar as irpf_spain
 
     from
         {{ ref('stg_deel_public__contract') }} as c
