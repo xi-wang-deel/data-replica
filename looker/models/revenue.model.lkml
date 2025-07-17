@@ -36,6 +36,8 @@ include: "/looker/views/mobility/mobility_cases/*/*dim_mobility_revenue_breakdow
 
 include: "/looker/views/reporting/revenue_reconciliation/*/*netsuite_transaction_lines.view.lkml"
 
+include: "/looker/views/platform/base/*fact_admin_tags.view.lkml"
+
 
 
 
@@ -252,6 +254,14 @@ explore: revenues {
     relationship: many_to_one
     sql_on: ${revenues.invoice_id} = ${dim_mobility_revenue_breakdown.invoice_id} ;;
   }
+
+  join: fact_admin_tags {
+    view_label: "Organization Admin Tags"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${revenues.organization_id} = ${fact_admin_tags.organization_id} ;;
+  }
+
 }
 
 explore: bod_revenues {}

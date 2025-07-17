@@ -44,6 +44,12 @@ view: rpt_all_payroll_companies_base {
     sql: ${TABLE}."PAYROLL_REGION_TIER" ;;
   }
 
+  dimension: is_sgp_insource_org {
+    type: yesno
+    description: "TRUE to identify metrics related to organization with SGP Insource tag name in admin"
+    sql: ${TABLE}.is_sgp_insource_org ;;
+  }
+
     measure: count_organizations {
       type: sum
       sql: ${TABLE}."COUNT_ORGANIZATIONS" ;;

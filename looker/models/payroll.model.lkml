@@ -435,6 +435,7 @@ explore: fact_payslips {
     sql_on: ${payroll_packages.payroll_event_external_id} = ${fact_gp_payroll_event_versions.payroll_event_id} and ${payroll_packages.payroll_event_external_version} = ${fact_gp_payroll_event_versions.version} ;;
   }
 
+
 }
 
 explore: payroll_packages {
