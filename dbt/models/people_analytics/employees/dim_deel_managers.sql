@@ -45,7 +45,7 @@ expanded_table as (
     select
         m.worker_id,
         m.preferred_name,
-        split_part(s.value, '*', 1) as manager_name,
+        trim(split_part(s.value, '*', 1)) as manager_name,
         split_part(s.value, '*', 2)::int as manager_worker_id,
         split_part(s.value, '*', 3) as manager_work_email,
         s.index as manager_level
