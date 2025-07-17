@@ -8,6 +8,28 @@
     )
 }}
 
+{% set questions =
+    [
+('I successfully delivered work outcomes over and above my scope of work.', 'self_above_and_beyond'),
+('I successfully delivered the work I am accountable for (this may include, but is not limited to, assigned individual, team or department OKRs).', 'self_accountable'),
+('I would choose to join Deel today in my current role.', 'self_choose_deel'),
+('I have reached a level of competency in my role to effectively develop others using my skills and experience.', 'self_competency'),
+('I act with integrity and genuine care when working and communicating with customers and teammates.', 'self_integrity'),
+('I effectively managed my workload and set appropriate expectations on delivery of my work.', 'self_managed_workload'),
+('I made a positive impact at Deel (among my peers, in my team, on our product, with our customers).', 'self_positive_impact'),
+('I approach work with a balanced perspective and maintain positivity about my work.', 'self_positivity'),
+('I do not wait for tomorrow to do what could be done today and work at speed to deliver results for our customers and teammates.', 'self_speed'),
+('My manager is action-oriented and effectively drives results.', 'upward_action_oriented'),
+('My manager provides me regular, actionable feedback to help me improve.', 'upward_actionable_feedback'),
+('I would choose this person to be my manager today.', 'upward_choose_this_person'),
+('My manager is a good communicator and shares relevant information clearly and in a timely manner.', 'upward_communicator'),
+('My manager acts with integrity and genuine care when working and communicating with customers and teammates.', 'upward_integrity'),
+('My manager listens to feedback and takes appropriate action.', 'upward_listens_to_feedback'),
+('My manager made a positive impact at Deel (amongst their peers, in our team, on our product, with our customers).', 'upward_positive_impact'),
+('My manager approaches work with a balanced perspective and maintains positivity about their work.', 'upward_positivity'),
+('My manager does not wait for tomorrow to do what could be done today and works at speed to deliver results for our customers and teammates.', 'upward_speed')    ]
+%}
+
 with review_cycle_info as (
     select
         rc.review_cycle_id,
@@ -89,7 +111,9 @@ submitted_feedbacks as (
 ,
 
 reduced_submissions as (
-    select *
+    select
+        s.*,
+        o.*
     from {{ ref('stg_deel_hr_suite__form_submissions') }} as s
         inner join user_answers_with_options as o
             on s.form_submission_id = o.form_submission_id
@@ -135,82 +159,11 @@ base as (
     select
         reviewee_id,
         question_text,
-        case when question_text = 'My manager is action-oriented and effectively drives results.' then avg(answer_option_value) end
-            as upward_action_oriented,
-        case
-            when
-                question_text = 'My manager acts with integrity and genuine care when working and communicating with customers and teammates.'
-                then avg(answer_option_value)
-        end as upward_integrity,
-        case
-            when
-                question_text = 'I act with integrity and genuine care when working and communicating with customers and teammates.'
-                then avg(answer_option_value)
-        end as self_integrity,
-        case when question_text = 'I would choose this person to be my manager today.' then avg(answer_option_value) end as upward_choose_this_person,
-        case when question_text = 'My manager provides me regular, actionable feedback to help me improve.' then avg(answer_option_value) end
-            as upward_actionable_feedback,
-        case
-            when
-                question_text
-                = 'I successfully delivered the work I am accountable for (this may include, but is not limited to, assigned individual, team or department OKRs).'
-                then avg(answer_option_value)
-        end as self_accountable,
-        case
-            when question_text = 'I approach work with a balanced perspective and maintain positivity about my work.' then avg(answer_option_value)
-        end as self_positivity,
-        case
-            when
-                question_text = '(Optional) What were your key learnings from this quarter, and how do you plan to apply them in the next quarter?'
-                then avg(answer_option_value)
-        end as self_key_learnings,
-        case
-            when
-                question_text
-                = 'My manager does not wait for tomorrow to do what could be done today and works at speed to deliver results for our customers and teammates.'
-                then avg(answer_option_value)
-        end as upward_speed,
-        case when question_text = 'My manager listens to feedback and takes appropriate action.' then avg(answer_option_value) end
-            as upward_listens_to_feedback,
-        case
-            when
-                question_text = 'I effectively managed my workload and set appropriate expectations on delivery of my work.'
-                then avg(answer_option_value)
-        end as self_managed_workload,
-        case
-            when
-                question_text = 'My manager made a positive impact at Deel (amongst their peers, in our team, on our product, with our customers).'
-                then avg(answer_option_value)
-        end as upward_positive_impact,
-        case
-            when
-                question_text = 'I have reached a level of competency in my role to effectively develop others using my skills and experience.'
-                then avg(answer_option_value)
-        end as self_competency,
-        case
-            when
-                question_text = 'My manager approaches work with a balanced perspective and maintains positivity about their work.'
-                then avg(answer_option_value)
-        end as upward_positivity,
-        case
-            when
-                question_text
-                = 'I do not wait for tomorrow to do what could be done today and work at speed to deliver results for our customers and teammates.'
-                then avg(answer_option_value)
-        end as self_speed,
-        case when question_text = 'I successfully delivered work outcomes over and above my scope of work.' then avg(answer_option_value) end
-            as self_above_and_beyond,
-        case when question_text = 'I would choose to join Deel today in my current role.' then avg(answer_option_value) end as self_choose_deel,
-        case
-            when
-                question_text = 'I made a positive impact at Deel (among my peers, in my team, on our product, with our customers).'
-                then avg(answer_option_value)
-        end as self_positive_impact,
-        case
-            when
-                question_text = 'My manager is a good communicator and shares relevant information clearly and in a timely manner.'
-                then avg(answer_option_value)
-        end as upward_communicator
+        {%- for entry in questions %}
+            case when trim(question_text) = '{{ entry[0] }}' then avg(answer_option_value) end
+                as {{ entry[1] }} {% if not loop.last %}, {% endif %}
+        {%- endfor %}
+
     from answers
     group by all
 ),
@@ -218,26 +171,11 @@ base as (
 final as (
     select
         ut.worker_id,
-        reviewee_id,
-        max(self_above_and_beyond) as self_above_and_beyond,
-        max(self_accountable) as self_accountable,
-        max(self_choose_deel) as self_choose_deel,
-        max(self_competency) as self_competency,
-        max(self_integrity) as self_integrity,
-        max(self_key_learnings) as self_key_learnings,
-        max(self_managed_workload) as self_managed_workload,
-        max(self_positive_impact) as self_positive_impact,
-        max(self_positivity) as self_positivity,
-        max(self_speed) as self_speed,
-        max(upward_action_oriented) as upward_action_oriented,
-        max(upward_actionable_feedback) as upward_actionable_feedback,
-        max(upward_choose_this_person) as upward_choose_this_person,
-        max(upward_communicator) as upward_communicator,
-        max(upward_integrity) as upward_integrity,
-        max(upward_listens_to_feedback) as upward_listens_to_feedback,
-        max(upward_positive_impact) as upward_positive_impact,
-        max(upward_positivity) as upward_positivity,
-        max(upward_speed) as upward_speed
+        b.reviewee_id,
+        {%- for entry in questions %}
+            max({{ entry[1] }}) as {{ entry[1] }}{% if not loop.last %}, {% endif %}
+        {%- endfor %}
+
     from base as b
         left join user_table as ut
             on b.reviewee_id = ut.hris_organization_user_id
