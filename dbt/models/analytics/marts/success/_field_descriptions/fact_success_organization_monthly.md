@@ -80,8 +80,8 @@ Flag that indicates whether or not the organization is missing the CSM's churn s
 Defines if organization had Golden status, 12 months prior to the Reporting Month.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__is_surprise_churn_baseline %}
-Defines if the organization should be taken into account when calculating % Surprise Churn (organization had at least 1 escalation created in the previous Reporting Month).
+{% docs fact_success_organization_monthly__had_escalations_previous_month %}
+Defines if the organization had escalations in the previous month.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__is_surprise_churn %}

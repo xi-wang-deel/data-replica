@@ -469,7 +469,7 @@ final as (
         iromel.is_missing_churn_sub_reason,
         iromel.is_golden_organization,
         iromel.is_golden_organization_12m,
-        ifnull(iromel.total_escalations_1m, 0) > 0 as is_surprise_churn_baseline,
+        ifnull(iromel.total_escalations_1m, 0) > 0 as had_escalations_previous_month,
         (
             ifnull(iromel.total_escalations_1m, 0) > 0
             and (

@@ -382,7 +382,7 @@ daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
             -- No activity ever: 0 points
             when base.had_no_activity then 0
             -- Last activity has more than 100% delay and is low engagement: 0 points
-            when not base.is_last_activity_high_engagement then 0
+            when base.activity_delay_ratio > 2 and not base.is_last_activity_high_engagement then 0
             -- Last activity has more than 100% delay and is high engagement: 1 point
             when base.activity_delay_ratio > 2 and base.is_last_activity_high_engagement then 1
             -- Last activity has less than 100% delay and is low engagement: 1 point

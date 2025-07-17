@@ -138,9 +138,9 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__is_golden_organization_12m") }}
 
-      - name: is_surprise_churn_baseline
+      - name: had_escalations_previous_month
         description: |
-          {{ doc("fact_success_organization_monthly__is_surprise_churn_baseline") }}
+          {{ doc("fact_success_organization_monthly__had_escalations_previous_month") }}
 
       - name: is_surprise_churn
         description: |
