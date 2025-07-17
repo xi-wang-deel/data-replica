@@ -9,22 +9,52 @@ models:
 
     columns:
       - name: account_id
+        description: |
+          {{ doc("int_netsuite_accounts__account_id") }}
         data_tests:
           - unique
           - not_null
-
+    
       - name: account_number
         description: |
-          {{ doc("stg_netsuite_deel__accounts__account_number") }}
+          {{ doc("int_netsuite_accounts__account_number") }}
+
+      - name: parent_account_id
+        description: |
+          {{ doc("int_netsuite_accounts__parent_account_id") }}
+
+      - name: parent_account_number
+        description: |
+          {{ doc("int_netsuite_accounts__parent_account_number") }}
 
       - name: account_description
         description: |
-          {{ doc("stg_netsuite_deel__accounts__account_description") }}
+          {{ doc("int_netsuite_accounts__account_description") }}
 
       - name: account_name
         description: |
-          {{ doc("stg_netsuite_deel__accounts__account_name") }}
+          {{ doc("int_netsuite_accounts__account_name") }}
+
+      - name: parent_account_name
+        description: |
+          {{ doc("int_netsuite_accounts__parent_account_name") }}
 
       - name: account_type
         description: |
-          {{ doc("stg_netsuite_deel__accounts__account_type") }}
+          {{ doc("int_netsuite_accounts__account_type") }}
+
+      - name: subsidiary_country
+        description: |
+          {{ doc("int_netsuite_accounts__subsidiary_country") }}
+
+      - name: subsidiary_name
+        description: |
+          {{ doc("int_netsuite_accounts__subsidiary_name") }}
+
+      - name: subsidiary_full_name
+        description: |
+          {{ doc("int_netsuite_accounts__subsidiary_full_name") }}
+
+      - name: parent_display_name
+        description: |
+          {{ doc("int_netsuite_accounts__parent_display_name") }}

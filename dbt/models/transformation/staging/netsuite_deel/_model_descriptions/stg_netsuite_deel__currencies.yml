@@ -9,10 +9,20 @@ models:
 
     columns:
       - name: currency_id
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__currency_id") }}
         data_tests:
           - unique
           - not_null
 
+      - name: currency_name
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__currency_name") }}
+
       - name: symbol
         description: |
           {{ doc("stg_netsuite_deel__currencies__symbol") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields___fivetran_synced") }}

@@ -16,7 +16,7 @@ with final as (
         payload['transactionId']::int as transaction_id,
         payload['paymentsTransactionId']::int as payment_transaction_id,
         payload['withdrawalId']::int as withdrawal_id,
-        payload['invoiceId']::int as invoice_id,
+        payload['invoiceId']::varchar as invoice_id,
 
         actortype as actor_type,
         type,
