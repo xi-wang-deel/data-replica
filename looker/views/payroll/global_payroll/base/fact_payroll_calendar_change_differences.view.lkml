@@ -109,6 +109,13 @@ view: fact_payroll_calendar_change_differences {
     description: "Timestamp when the record was updated"
 }
 
+  dimension: reason {
+    type: string
+    group_label: "Change Requested Related Fields"
+    sql: ${TABLE}.reason ;;
+    description: "Free text for the PRM to fill with the reason for rejection or approval of the request"
+  }
+
 #}
 
 ##################

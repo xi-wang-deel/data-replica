@@ -2952,11 +2952,11 @@ explore: dim_payroll_calendar_change_requests {
     sql_on: ${dim_payroll_calendar_change_requests.payroll_calendar_change_request_id} = ${fact_payroll_calendar_change_differences.payroll_calendar_change_request_id} ;;
   }
 
-  join: dim_payroll_entities {
+  join: dim_gp_entities {
     view_label: "Entities Details"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_payroll_calendar_change_requests.legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+    sql_on: ${dim_payroll_calendar_change_requests.legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 
   join: fact_payroll_cycles {
