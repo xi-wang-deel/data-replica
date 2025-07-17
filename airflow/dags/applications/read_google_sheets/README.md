@@ -36,6 +36,13 @@ owner: payroll
 ```
 Once done, share PR with the @data-platform-oncall-engineers 
 
+
+### Adhoc runs
+If needed, we have the [read_google_sheets_adhoc](https://airflow-webserver.prod.deel/dags/read_google_sheets_adhoc/grid).
+This DAG allows us to refresh existing google sheets integrations or to create new adhoc integrations. See the DAG docs
+for more details.
+
+
 ## Notes
 We have CI Tests will check that
 - The service account can connect to the sheet

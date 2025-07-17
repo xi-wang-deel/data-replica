@@ -36,6 +36,7 @@ for raw_config in ingestion_configs_raw:
     config["schedule"] = Schedules[raw_config["schedule"]].value
     config["database"] = people_analytics_raw_db if config["owner"].lower() == people_analytics_group_name else raw_db
     config["schema"] = schema
+    config["table_name"] = config["table_name"].lower()
     ingestion_configs.append(config)
 
 dag_default_args = {
