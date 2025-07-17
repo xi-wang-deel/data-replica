@@ -283,11 +283,11 @@ models:
 
       - name: credit_score_created_at
         description: |
-          {{ doc("stg_deel_public__legal_entity_credit_scores__created_at") }}
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__created_at") }}
 
       - name: credit_score_updated_at
         description: |
-          {{ doc("stg_deel_public__legal_entity_credit_scores__updated_at") }}
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__updated_at") }}
       
       - name: industry
         description: |

@@ -98,7 +98,7 @@ models:
 
       - name: credit_score_cleaned
         description: |
-          {{ doc("stg_deel_public__legal_entity_credit_scores__credit_score") }}
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__credit_score") }}
 
       - name: first_month_w_60_days_overdue_eor_invoices
         description: |
@@ -110,7 +110,7 @@ models:
 
       - name: has_insurance
         description: |
-          {{ doc("stg_deel_public__legal_entity_credit_scores__insurance_buyer_id") }}
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__insurance_buyer_id") }}
 
       - name: is_bad_debt_60d
         description: |
