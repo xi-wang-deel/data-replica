@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_client_balances_daily
+    config:
+      group: finance
+    description: |
+
+      Table for tracking client balances daily. Each row is the client's end of day balance
+
+    columns:
+      - name: client_balances_daily_id
+        description: |
+          {{ doc("int_client_balances_daily__client_balances_daily_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__organization_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_client_balances_daily__currency") }}
+
+      - name: general_funds_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__general_funds_usd") }}
+
+      - name: general_funds_lc
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__general_funds_local_currency") }}
+
+      - name: eor_early_invoicing_funds_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__eor_early_invoicing_funds_usd") }}
+
+      - name: eor_early_invoicing_funds_lc
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__eor_early_invoicing_funds_local_currency") }}
+
+      - name: prepaid_billing_credits_balance_usd
+        description: |
+          {{ doc("int_fee_balance_transactions__prepaid_billing_credits_balance_usd") }}
+
+      - name: deel_granted_credits_balance_usd
+        description: |
+          {{ doc("int_fee_balance_transactions__deel_granted_credits_balance_usd") }}
+
+      - name: is_last_day_month
+        description: |
+          {{ doc("int_client_balances_daily__is_last_day_month") }}
+
+      - name: has_negative_balance
+        description: |
+          {{ doc("int_client_balances_daily__has_negative_balance") }}
+
+      - name: balance_date
+        description: |
+          {{ doc("int_client_balances_daily__balance_date") }}

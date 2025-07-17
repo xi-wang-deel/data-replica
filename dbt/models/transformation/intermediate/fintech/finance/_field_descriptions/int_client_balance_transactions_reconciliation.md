@@ -66,6 +66,26 @@ Cumulative sum of the balance of a organization for a specific currency
 Cumulative sum in USD of the balance of a organization for a specific currency
 {% enddocs %}
 
+{% docs int_client_balance_transactions_reconciliation__general_funds_local_currency %}
+General funds balance of an organization for a specific currency
+Includes all transaction types except: EOR_FUNDING_PAY_IN, EOR_FUNDING_PAY_OUT
+{% enddocs %}
+
+{% docs int_client_balance_transactions_reconciliation__general_funds_usd %}
+General funds balance in USD of an organization
+Includes all client balance transaction types except: EOR_FUNDING_PAY_IN, EOR_FUNDING_PAY_OUT
+{% enddocs %}
+
+{% docs int_client_balance_transactions_reconciliation__eor_early_invoicing_funds_local_currency %}
+EOR early invoicing funds balance of an organization for a specific currency
+Includes transaction types: EOR_FUNDING_PAY_IN, EOR_FUNDING_PAY_OUT
+{% enddocs %}
+
+{% docs int_client_balance_transactions_reconciliation__eor_early_invoicing_funds_usd %}
+EOR early invoicing funds balance in USD of an organization
+Includes transaction types: EOR_FUNDING_PAY_IN, EOR_FUNDING_PAY_OUT
+{% enddocs %}
+
 {% docs int_client_balance_transactions_reconciliation__currency %}
 currency to use for invoice (contract currency)
 {% enddocs %}

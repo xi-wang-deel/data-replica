@@ -75,6 +75,13 @@ int_client_balance_transactions_cumulative as ( /*calculate cumulative sum and f
         *,
         sum(amount) over (partition by organization_id, currency order by created_at) as cumulative_sum_amount_local_currency,
         cumulative_sum_amount_local_currency * div0(amount_usd, amount) as cumulative_sum_amount_usd,
+        case when type in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT') then 'eor_early_invoicing'
+            else 'general_funds'
+        end as balance_type,
+        sum(case when balance_type = 'general_funds' then amount else 0 end) over (partition by organization_id, currency order by created_at) as general_funds_local_currency,
+        general_funds_local_currency * div0(amount_usd, amount) as general_funds_usd,
+        sum(case when balance_type = 'eor_early_invoicing' then amount else 0 end) over (partition by organization_id, currency order by created_at) as eor_early_invoicing_funds_local_currency,
+        eor_early_invoicing_funds_local_currency * div0(amount_usd, amount) as eor_early_invoicing_funds_usd,
         row_number() over (partition by organization_id, currency order by created_at desc) = 1 as is_current_balance,
         row_number()
             over (
@@ -106,6 +113,10 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cb.amount_usd,
         cb.cumulative_sum_amount_local_currency,
         cb.cumulative_sum_amount_usd,
+        cb.general_funds_local_currency,
+        cb.general_funds_usd,
+        cb.eor_early_invoicing_funds_local_currency,
+        cb.eor_early_invoicing_funds_usd,
         cb.is_current_balance,
         cb.is_eod_balance,
         cb.available_at,
@@ -217,6 +228,10 @@ final as (
         extra_cost_usd,
         cumulative_sum_amount_local_currency,
         cumulative_sum_amount_usd,
+        general_funds_local_currency,
+        general_funds_usd,
+        eor_early_invoicing_funds_local_currency,
+        eor_early_invoicing_funds_usd,
         amount_diff_lc,
         -- Booleans
         is_current_balance,

@@ -89,6 +89,22 @@ models:
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__cumulative_sum_amount_usd") }}          
 
+      - name: general_funds_local_currency
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__general_funds_local_currency") }}
+
+      - name: general_funds_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__general_funds_usd") }}
+
+      - name: eor_early_invoicing_funds_local_currency
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__eor_early_invoicing_funds_local_currency") }}
+
+      - name: eor_early_invoicing_funds_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__eor_early_invoicing_funds_usd") }}
+
       - name: currency
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__currency") }}

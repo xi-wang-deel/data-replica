@@ -37,6 +37,10 @@ with final as (
         extra_cost_usd,
         cumulative_sum_amount_local_currency,
         cumulative_sum_amount_usd,
+        general_funds_local_currency,
+        general_funds_usd,
+        eor_early_invoicing_funds_local_currency,
+        eor_early_invoicing_funds_usd,
         amount_diff_lc,
         -- Booleans
         is_current_balance,
