@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
-    unique_key = 'account_id',
+    unique_key = 'unique_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'cognism',
     on_schema_change = 'sync_all_columns',
@@ -22,14 +22,14 @@ with accounts as (
 -- combine the full list of countries for the accounts to enrich
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['ac.account_id','a.cognism_id','ac.country_name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['ac.account_id','a.cognism_id','ac.country_name']) }} as unique_id,
         ac.account_id,
         a.cognism_id,
         ac.country_name,
         current_timestamp as updated_at
     from accounts as a
-        join {{ ref('int_account_country_enriched') }} as ac
-        on a.salesforce_account_id = ac.account_id
+        inner join {{ ref('int_account_country_enriched') }} as ac
+            on a.salesforce_account_id = ac.account_id
 )
 
 select *

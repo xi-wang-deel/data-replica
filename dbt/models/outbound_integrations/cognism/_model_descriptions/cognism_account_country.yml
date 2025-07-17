@@ -10,9 +10,9 @@ models:
 
     columns:
 
-      - name: unique_key
+      - name: unique_id
         description: |
-          {{ doc("cognism_account_country__unique_key") }}
+          {{ doc("cognism_account_country__unique_id") }}
         data_tests:
           - unique
           - not_null
