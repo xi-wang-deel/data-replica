@@ -31,6 +31,8 @@ with final as (
         dealhub_quote_link,
         organization_admin_link,
         request_description,
+        problem_statement,
+        expected_outcome,
         emoji_reactions,
         resolution_agent_name,
         resolution_rating_submitted_by_email,

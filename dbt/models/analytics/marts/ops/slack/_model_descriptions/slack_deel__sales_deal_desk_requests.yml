@@ -91,6 +91,14 @@ models:
         description: |
           {{ doc("int_slack_deel__sales_deal_desk_requests__request_description") }}
 
+      - name: problem_statement
+        description: |
+          {{ doc("int_slack_deel__sales_deal_desk_requests__problem_statement") }}
+
+      - name: expected_outcome
+        description: |
+          {{ doc("int_slack_deel__sales_deal_desk_requests__expected_outcome") }}
+
       - name: emoji_reactions
         description: |
           {{ doc("int_slack_deel__gtm_fast_lane_requests__emoji_reactions") }}

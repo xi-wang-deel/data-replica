@@ -49,6 +49,8 @@ final as (
         m.message_analytics['Quote Link']::text as dealhub_quote_link,
         m.message_analytics['Admin Link']::text as organization_admin_link,
         m.message_analytics['Request']::text as request_description,
+        m.message_analytics['Problem Statement']::text as problem_statement,
+        m.message_analytics['Expected Outcome']::text as expected_outcome,
         m.message_analytics['username']::text as username,
         get_path(parse_json(m.message_data), 'reactions[0].name')::text as emoji_reactions,
         r.agent_name as resolution_agent_name,
@@ -59,6 +61,11 @@ final as (
 
         -- Booleans
         iff(m.message_analytics['SOP Review']::text like '%Yes%', true, false) as was_sop_reviewed,
+        iff(
+            lower(get_path(parse_json(m.message_data), 'reactions[0].name')::text) in ('x', 'duplicate'),
+            true,
+            false
+        ) as is_duplicate_request,
 
         -- Timestamps
         r.resolution_rating_submitted_at,
@@ -72,7 +79,9 @@ final as (
             on m.message_analytics['Manager']::text = u2.slack_user_name
         left join resolution_ratings as r
             on m.channel_message_id = r.channel_message_id
-    where m.slack_channel_name = 'sales-deal-desk'
+    where
+        m.slack_channel_name = 'sales-deal-desk'
+        and is_duplicate_request = false
 )
 
 select *
