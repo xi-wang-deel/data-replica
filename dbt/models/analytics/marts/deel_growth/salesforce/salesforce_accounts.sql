@@ -90,6 +90,7 @@ final as (
         accounts.parent_account_id,
         accounts.account_mobility_solutions_consultant_id,
         accounts.deel_it_solutions_consultant_id,
+        accounts.hris_solutions_consultant_id,
 
         -- Strings
         accounts.account_name,
@@ -116,6 +117,7 @@ final as (
         accounts.sdr_territory_designation,
         accounts.current_contractor_eor_provider,
         accounts.potential_ics_discovery_notes,
+        accounts.account_tags,
 
         -- Numerics
         accounts.account_initial_mrr,

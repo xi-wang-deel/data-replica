@@ -432,3 +432,11 @@ Date when the account became part of the deel advocate program
 {% docs stg_salesforce_deel_accounts__inactive_reference_date %}
 Date when the account is not anymore part of the deel advocate program
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_tags %}
+List of tags manually added in salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__hris_solutions_consultant_id %}
+Salesforce Id of the HRIS Solutions consultant
+{% enddocs %}

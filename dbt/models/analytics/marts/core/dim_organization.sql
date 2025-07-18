@@ -324,6 +324,7 @@ final as (
         base_organization.deel_it_sdr_account_owner_id,
         base_organization.deel_it_solutions_consultant_id,
         base_organization.gs_company_id,
+        base_organization.hris_solutions_consultant_id,
 
         -- Strings
         base_organization.name,
@@ -405,6 +406,9 @@ final as (
         base_organization.deel_it_csm_email,
         churn_reason.churned_reason,
         churn_reason.churned_sub_reason,
+        base_organization.account_tags,
+        base_organization.hris_solutions_consultant_name,
+        base_organization.hris_solutions_consultant_email,
 
         -- Numbers
         base_organization.count_entities,

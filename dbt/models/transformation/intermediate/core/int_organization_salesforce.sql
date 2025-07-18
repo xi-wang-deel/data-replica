@@ -106,7 +106,12 @@ denormalized_accounts as (
         salesforce_accounts.linkedin_url,
         account_enriched.account_access_email_chain,
         deel_it_csm.name as deel_it_csm_owner,
-        deel_it_csm.email as deel_it_csm_email
+        deel_it_csm.email as deel_it_csm_email,
+        salesforce_accounts.account_tags,
+        salesforce_accounts.hris_solutions_consultant_id,
+        hris_sc.name as hris_solutions_consultant_name,
+        hris_sc.email as hris_solutions_consultant_email
+
     from
         {{ ref('stg_deel_public__salesforce_accounts') }} as sa_platform
         left join {{ ref('base_salesforce_deel__accounts') }} as salesforce_accounts
@@ -144,6 +149,9 @@ denormalized_accounts as (
         left join salesforce_users as deel_it_csm
             on
                 salesforce_accounts.deel_it_csm_id = deel_it_csm.user_id
+        left join salesforce_users as hris_sc
+            on
+                salesforce_accounts.hris_solutions_consultant_id = hris_sc.user_id
 
 ),
 
@@ -223,7 +231,11 @@ final as (
         linkedin_url,
         account_access_email_chain,
         deel_it_csm_owner,
-        deel_it_csm_email
+        deel_it_csm_email,
+        account_tags,
+        hris_solutions_consultant_id,
+        hris_solutions_consultant_name,
+        hris_solutions_consultant_email
     from denormalized_accounts
 
     union all
@@ -287,7 +299,11 @@ final as (
         null as linkedin_url,
         null as account_access_email_chain,
         null as deel_it_csm_owner,
-        null as deel_it_csm_email
+        null as deel_it_csm_email,
+        null as account_tags,
+        null as hris_solutions_consultant_id,
+        null as hris_solutions_consultant_name,
+        null as hris_solutions_consultant_email
     from hofy_accounts
 
 )

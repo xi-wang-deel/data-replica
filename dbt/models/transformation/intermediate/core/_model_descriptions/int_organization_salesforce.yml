@@ -94,3 +94,19 @@ models:
       - name: deel_it_csm_email
         description: |
           {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: account_tags
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_tags") }}
+
+      - name: hris_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__hris_solutions_consultant_id") }}
+
+      - name: hris_solutions_consultant_name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: hris_solutions_consultant_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}

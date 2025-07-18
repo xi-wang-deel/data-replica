@@ -693,6 +693,7 @@ final as (
         salesforce_accounts.account_owner_management_email_chain,
         salesforce_accounts.csm_management_email_chain,
         gs.gs_company_id,
+        salesforce_accounts.hris_solutions_consultant_id,
 
         -- Strings
         org.name,
@@ -770,6 +771,9 @@ final as (
         active_integrations.enabled_integrations,
         salesforce_accounts.deel_it_csm_owner,
         salesforce_accounts.deel_it_csm_email,
+        salesforce_accounts.account_tags,
+        salesforce_accounts.hris_solutions_consultant_name,
+        salesforce_accounts.hris_solutions_consultant_email,
 
         -- Numbers
         lepo.count_entities,

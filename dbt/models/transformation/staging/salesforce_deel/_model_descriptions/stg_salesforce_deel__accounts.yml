@@ -425,3 +425,11 @@ models:
       - name: inactive_reference_date
         description: |
           {{ doc("stg_salesforce_deel_accounts__inactive_reference_date") }}
+
+      - name: account_tags
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_tags") }}
+
+      - name: hris_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__hris_solutions_consultant_id") }}

@@ -35,6 +35,7 @@ with final as (
         deel_it_solutions_consultant_c as deel_it_solutions_consultant_id,
         mobility_sdr_account_owner_c as mobility_sdr_account_owner_id,
         mobility_solutions_consultant_c as account_mobility_solutions_consultant_id,
+        hris_solutions_consultant_c as hris_solutions_consultant_id,
 
         -- Strings
         name as account_name,
@@ -87,6 +88,7 @@ with final as (
         linked_in_url_c as linkedin_url,
         partner_tier_c as partner_tier,
         expected_csm_client_segment_c as expected_csm_client_segment,
+        account_tags_c as account_tags,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,
