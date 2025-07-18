@@ -255,6 +255,8 @@ prepaid_billing_names as (-- this logic is from Juliano and this model ANALYTICS
         cc.created_at as contract_created_at,
         cc.start_date::date as contract_start_date,
         cc.end_date::date as contract_end_date,
+        bp.start_date::date as installment_start_date,
+        bp.end_date::date as installment_end_date,
         datediff('year', cc.start_date, cc.end_date) as contract_length_years,
         floor(datediff('month', cc.start_date::date, bp.start_date::date) / 12 + 1) as installment_year,
         dense_rank() over (partition by cc.prepaid_billing_client_contract_id order by bp.start_date) as installment_period
@@ -262,7 +264,6 @@ prepaid_billing_names as (-- this logic is from Juliano and this model ANALYTICS
         inner join prepaid_billing_periods as bp
             on cc.prepaid_billing_client_contract_id = bp.prepaid_billing_client_contract_id
     where bp.invoice_id is not null
-    qualify row_number() over (partition by bp.invoice_id order by contract_start_date desc) = 1
 ),
 
 contract_po_number as (
@@ -534,6 +535,8 @@ invoice_contract_type_attributes as (
         pbn.contract_created_at,
         pbn.contract_start_date,
         pbn.contract_end_date,
+        pbn.installment_start_date,
+        pbn.installment_end_date,
         pbn.contract_length_years,
         pbn.installment_year,
         pbn.installment_period,
@@ -753,6 +756,8 @@ final as (
         days_paid_before_due,
         contract_start_date,
         contract_end_date,
+        installment_start_date,
+        installment_end_date,
         saas_fees_service_report_period,
         one_off_tool_invoice_service_period_date,
 

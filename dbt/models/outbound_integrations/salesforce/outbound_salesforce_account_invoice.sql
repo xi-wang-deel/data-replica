@@ -55,8 +55,8 @@ final as (
 
         -- Dates
         ci.due_date,
-        ia.contract_start_date,
-        ia.contract_end_date,
+        ia.installment_start_date as contract_start_date,
+        ia.installment_end_date as contract_end_date,
 
         -- Timestamps
         to_varchar(ci.paid_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as paid_at_str,
