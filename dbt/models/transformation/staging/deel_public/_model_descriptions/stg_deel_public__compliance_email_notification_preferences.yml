@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public__compliance_email_notification_preferences
+    config:
+      group: connectivity
+    description: |
+      Contains client-level compliance email notification preferences, including delivery frequency and selected compliance topics.
+    
+    columns:
+      - name: compliance_email_notification_preference_id
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__compliance_email_notification_preferences__profile_id") }}
+    
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__compliance_email_notification_preferences__organization_id") }}
+
+      - name: notification_group_key
+        description: |
+          {{ doc("stg_deel_public__compliance_email_notification_preferences__notification_group_key") }}
+
+      - name: notification_format
+        description: |
+          {{ doc("stg_deel_public__compliance_email_notification_preferences__notification_format") }}
+
+      - name: compliance_categories
+        description: |
+          {{ doc("stg_deel_public__compliance_digest_newsletter_users__compliance_categories") }}
+
+      - name: countries
+        description: |
+          {{ doc("stg_deel_public__compliance_email_notification_preferences__countries") }}
+
+      - name: frequency
+        description: |
+          {{ doc("stg_deel_public__compliance_digest_newsletter_users__frequency") }}
+
+      - name: is_subscribed
+        description: |
+          {{ doc("stg_deel_public__compliance_email_notification_preferences__is_subscribed") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

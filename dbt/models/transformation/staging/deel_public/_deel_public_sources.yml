@@ -431,3 +431,6 @@ sources:
       - name: cycle_task_assignments      
       - name: worker_terminations
       - name: worker_termination_contracts
+      - name: compliance_digest_newsletter_subscriptions
+      - name: compliance_digest_newsletter_users
+      - name: compliance_email_notification_preferences
