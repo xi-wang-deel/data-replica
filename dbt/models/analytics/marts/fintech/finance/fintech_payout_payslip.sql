@@ -18,6 +18,7 @@ with final as (
         payslip_id,
         contract_id,
         contract_oid,
+        financial_account_id,
         deel_platform_id,
         payroll_event_external_id,
 
@@ -50,6 +51,7 @@ with final as (
         package_unpaid_amount_lc,
         package_unpaid_amount_usd,
         count_tms_transactions,
+        count_tms_reconciliations,
 
         -- Booleans
         is_amount_consistent,

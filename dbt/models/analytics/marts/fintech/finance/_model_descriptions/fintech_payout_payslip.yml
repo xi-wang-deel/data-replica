@@ -51,6 +51,10 @@ models:
         description: |
           {{ doc("int_fintech_payout_payslip__deel_platform_id") }}
 
+      - name: financial_account_id
+        description: |
+          {{ doc("int_treasury_transactions__financial_account_id") }}          
+
       - name: payroll_event_external_id
         description: |
           {{ doc("int_fintech_payout_payslip__payroll_event_external_id") }}
@@ -157,7 +161,11 @@ models:
 
       - name: count_tms_transactions
         description: |
-          {{ doc("int_fintech_payout_payslip__count_tms_transactions") }}
+          {{ doc("int_reconciliation_payslips__count_tms_transactions") }}
+
+      - name: count_tms_reconciliations
+        description: |
+          {{ doc("int_reconciliation_payslips__count_tms_reconciliations") }}          
 
       - name: is_amount_consistent
         description: |

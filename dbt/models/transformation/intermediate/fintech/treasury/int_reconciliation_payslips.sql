@@ -11,6 +11,7 @@ with base_tms as (
         itr.deel_platform_type,
         itr.deel_platform_id as payslip_id,
         itr.deel_platform_id,
+        itt.financial_account_id,
         itt.currency,
         itr.is_reconciled as is_tms_reconciled,
 
@@ -23,7 +24,8 @@ with base_tms as (
         sum(itt.usd_amount) as transaction_amount_usd,
         sum(itt.fee) as fee,
         min(itt.created_at) as transaction_created_date,
-        count(distinct itt.financial_transaction_id) as count_tms_transactions
+        count(distinct itt.financial_transaction_id) as count_tms_transactions,
+        count(distinct itt.reconciliation_id) as count_tms_reconciliations
 
 
     from {{ ref('int_treasury_transactions') }} as itt
@@ -42,6 +44,7 @@ final as (
             as unique_key,
         payslip_id,
         deel_platform_id,
+        financial_account_id,
         -- Strings
 
         -- Numerics
@@ -49,6 +52,7 @@ final as (
         transaction_amount_usd,
         fee,
         count_tms_transactions,
+        count_tms_reconciliations,
 
         -- Booleans
         deel_platform_type,

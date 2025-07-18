@@ -9,10 +9,12 @@
 with reconciliation_payslips as ( /*TMS payslip*/
     select
         deel_platform_id,
+        financial_account_id,
         transaction_amount as tms_amount,
         transaction_amount_usd as tms_amount_usd,
         fee as tms_fee,
         count_tms_transactions,
+        count_tms_reconciliations,
         deel_platform_type,
         currency as tms_currency,
         is_tms_reconciled,
@@ -124,6 +126,7 @@ joined_match_case as (/*create match cases and booleans for joined data */
         contract_id,
         contract_oid,
         deel_platform_id,
+        financial_account_id,
         payroll_event_external_id,
 
         debtor_provider,
@@ -158,12 +161,15 @@ joined_match_case as (/*create match cases and booleans for joined data */
             when is_payslip_amount_consistent = true then '01.01 Match without issues'
             when is_package_amount_consistent = true then '01.02 Match without issues | payout_package_amount'
             when abs(unpaid_amount_lc) < 3 or abs(package_unpaid_amount_lc) < 1 then '01.03 Match without issues | small diff'
-            when abs(unpaid_amount_usd) > 100000 then '02.03 match with issues | +big diff (100.000)'
-            when abs(unpaid_amount_usd) > 10000 then '02.02 match with issues | +big diff (10.000)'
-            when abs(unpaid_amount_usd) > 1 then '02.01 match with issues'
+            when abs(unpaid_amount_usd) > 100000 then '02.04 Match with issues | +big diff (100.000)'
+            when abs(unpaid_amount_usd) > 10000 then '02.03 Match with issues | +big diff (10.000)'
+            when abs(unpaid_amount_usd) > 1 and count_tms_reconciliations = 1 then '02.01 Match with issues | one reconciliation'
+            when abs(unpaid_amount_usd) > 1 and count_tms_reconciliations > 1 then '02.02 Match with issues | many reconciliations'
+
             else '99. amount check'
         end as platform_tms_join_match_case_diff,
         count_tms_transactions,
+        count_tms_reconciliations,
 
         -- Booleans
         is_tms_reconciled and payslip_id is not null as has_platform_tms_join,
@@ -228,6 +234,7 @@ final as (
         contract_id,
         contract_oid,
         deel_platform_id,
+        financial_account_id,
         payroll_event_external_id,
 
         -- Strings
@@ -246,7 +253,7 @@ final as (
         case
             when
                 payout_package_id is not null and is_tms_reconciled and is_external_debtor_provider = true
-                then '02.01 Match with issues | external debtor provider'
+                then '02.05 Match with issues | external debtor provider'
             when
                 payout_package_id is not null and deel_platform_id is null and is_external_debtor_provider = true
                 then '03.02 Payslip only | external debtor provider'
@@ -277,6 +284,7 @@ final as (
         package_unpaid_amount_lc,
         package_unpaid_amount_usd,
         count_tms_transactions,
+        count_tms_reconciliations,
 
         -- Booleans
         iff(left(match_case_description, 2) = '01', true, false) as is_amount_consistent,

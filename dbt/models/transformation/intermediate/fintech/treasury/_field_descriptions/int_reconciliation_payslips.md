@@ -28,6 +28,10 @@ Total fees aggregated for the payslip transactions
 Number of distinct TMS transactions associated with the payslip
 {% enddocs %}
 
+{% docs int_reconciliation_payslips__count_tms_reconciliations %}
+Number of distinct TMS reconciliations associated with the payslip
+{% enddocs %}
+
 {% docs int_reconciliation_payslips__deel_platform_type %}
 Type of platform entity reconciled (Payslip)
 {% enddocs %}

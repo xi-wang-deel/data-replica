@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("int_reconciliation_payslips__count_tms_transactions") }}
 
+      - name: count_tms_reconciliations
+        description: |
+          {{ doc("int_reconciliation_payslips__count_tms_reconciliations") }}          
+
       - name: deel_platform_type
         description: |
           {{ doc("int_reconciliation_payslips__deel_platform_type") }}
