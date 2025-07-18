@@ -90,3 +90,7 @@ models:
       - name: opportunity_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: is_auto_reply
+        description: |
+          {{ doc("int_salesforce_activities__is_auto_reply") }}

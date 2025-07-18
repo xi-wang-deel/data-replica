@@ -1,0 +1,13 @@
+version: 2
+
+seeds:
+  - name: auto_reply_email_keywords
+    config:
+      group: marketing
+    description: |
+      This seed contains the list of keywords that are used to identify auto-reply emails in activities.
+    
+    columns:
+      - name: keyword
+        description: |
+          {{ doc("auto_reply_email_keywords__keyword") }}

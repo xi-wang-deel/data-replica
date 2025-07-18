@@ -51,6 +51,10 @@ account_users as (
     select * from {{ ref('int_account_users') }}
 ),
 
+auto_reply_keywords as (
+    select * from {{ ref('auto_reply_email_keywords') }}
+),
+
 account_users_activities as (
     select
         a.activity_id,
@@ -67,6 +71,7 @@ account_users_activities as (
 final as (
     select
         activities.*,
+        exists(select 1 from auto_reply_keywords as k where activities.subject ilike '%' || k.keyword || '%') as is_auto_reply,
         users.sales_role as activity_owner_role,
         users.role_group as activity_owner_role_group,
         contacts.contact_id,
