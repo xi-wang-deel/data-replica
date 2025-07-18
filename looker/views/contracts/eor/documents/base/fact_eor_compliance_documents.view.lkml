@@ -141,6 +141,12 @@ view: fact_eor_compliance_documents {
     description: "Reason inserted by agent in the feedback loop for overriding AI rejection/approval of the file"
   }
 
+  dimension: ai_validation_result {
+    type: string
+    sql: ${TABLE}."AI_VALIDATION_RESULT" ;;
+    description: "Validation result indicating that the document check is fully automated by AI"
+  }
+
   dimension: file_status {
     type: string
     sql: ${TABLE}."FILE_STATUS" ;;

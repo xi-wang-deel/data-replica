@@ -439,6 +439,14 @@ view: dim_employee_contract_additional_info {
 
   }
 
+  dimension: irpf {
+    type: string
+    group_label: "Spain Specific fields"
+    description: "Spain Specific field for the choice of type of irpf to be applied"
+    sql: ${TABLE}.irpf_spain;;
+
+  }
+
   dimension: ca_sin_expiry_date {
     type: string
     group_label: "Canada Specific fields"
