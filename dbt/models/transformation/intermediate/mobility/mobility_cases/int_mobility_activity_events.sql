@@ -17,7 +17,6 @@ with activity_events as (
     where
         process_id is not null
         and resource is not null
-        and _fivetran_deleted = false
 
     {% if is_incremental() %}
         and created_at >= coalesce(dateadd(day, -14, (select max(created_at) from {{ this }})), '2025-01-01') -- refresh last 14 days to keep a safe margin for infrequent event types

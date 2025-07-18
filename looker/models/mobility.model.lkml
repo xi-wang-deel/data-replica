@@ -335,7 +335,6 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${processes.process_id} = ${process_stage_duration.process_id};;
   }
 
-
   join: process_stages {
     from: fact_mobility_process_stages
     view_label: "MBP Process Stages Aggregate"

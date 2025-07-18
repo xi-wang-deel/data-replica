@@ -30,7 +30,7 @@ distinct_features as (
 dates as (
     select date
     from {{ ref('int_date') }}
-    where date >= '2025-01-01' and date < dateadd(day, 1, current_date) -- change after testing
+    where date >= '2025-01-01' and date < dateadd(day, 1, current_date)
 ),
 
 case_status as (
@@ -52,6 +52,16 @@ cross_join as (
         cross join dates as d
 ),
 
+first_adoption_date as (
+    select
+        process_id,
+        event_name,
+        min(reporting_date) as first_adoption_date
+    from feature_events
+    where event_count > 0
+    group by process_id, event_name
+),
+
 joined as (
     select
         cj.event_name,
@@ -59,7 +69,8 @@ joined as (
         c.process_id,
         c.case_id,
         iff(c.case_id is not null and c.closed_date is null or c.closed_date > cj.date, true, false) as is_active_case_on_date,
-        coalesce(f.event_count, 0) as event_count
+        coalesce(f.event_count, 0) as event_count,
+        fad.first_adoption_date
 
     from cross_join as cj
 
@@ -72,6 +83,10 @@ joined as (
                 cj.event_name = f.event_name
                 and cj.date = f.reporting_date
                 and c.process_id = f.process_id
+        left join first_adoption_date as fad
+            on
+                c.process_id = fad.process_id
+                and cj.event_name = fad.event_name
 ),
 
 final as (
@@ -82,9 +97,11 @@ final as (
         process_id,
         case_id,
         is_active_case_on_date,
-        iff(event_count >= 1, 1, 0) as adoption_status
+        event_count,
+        iff(reporting_date >= first_adoption_date, 1, 0) as adoption_status,
+        first_adoption_date,
+        iff(first_adoption_date is not null, 1, 0) as overall_adoption_status
     from joined
-    where process_id is not null
 )
 
 select * from final

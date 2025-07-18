@@ -12,12 +12,24 @@ ID of the process
 Indicates whether the feature was adopted on the reporting date. A value of 1 means the feature was adopted (event_count >= 1), and 0 means it was not.
 {% enddocs %}
 
+{% docs int_mobility_feature_adoption__overall_adoption_status %}
+Indicates whether the feature was adopted overall. A value of 1 means the feature was adopted (event_count >= 1), and 0 means it was not.
+{% enddocs %}
+
 {% docs int_mobility_feature_adoption__event_name %}
 The name of the event, derived by concatenating the resource and action fields in lowercase with an underscore.
 {% enddocs %}
 
+{% docs int_mobility_feature_adoption__event_count %}
+Represents the count of distinct activity events for a specific feature (event_name) on a given reporting date, grouped by process ID.
+{% enddocs %}
+
 {% docs int_mobility_feature_adoption__unique_key %}
 A unique identifier for each record, generated as a surrogate key using the combination of event_name, reporting_date, and process_id.
+{% enddocs %}
+
+{% docs int_mobility_feature_adoption__first_adoption_date %}
+Identifies the earliest reporting date when a specific feature (event_name) was first adopted (event_count > 0) for a given process ID.
 {% enddocs %}
 
 {% docs int_mobility_feature_adoption__is_active_case_on_date %}

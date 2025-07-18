@@ -30,9 +30,21 @@ models:
         description: |
           {{ doc("int_mobility_feature_adoption__adoption_status") }}
 
+      - name: overall_adoption_status
+        description: |
+          {{ doc("int_mobility_feature_adoption__overall_adoption_status") }}
+
+      - name: event_count
+        description: |
+          {{ doc("int_mobility_feature_adoption__event_count") }}
+
       - name: event_name
         description: |
           {{ doc("int_mobility_feature_adoption__event_name") }}
+
+      - name: first_adoption_date
+        description: |
+          {{ doc("int_mobility_feature_adoption__first_adoption_date") }}
 
       - name: is_active_case_on_date
         description: |

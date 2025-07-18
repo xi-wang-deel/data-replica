@@ -12,6 +12,10 @@ ID of the process
 Indicates whether the feature was adopted on the reporting date. A value of 1 means the feature was adopted (event_count >= 1), and 0 means it was not.
 {% enddocs %}
 
+{% docs fact_mobility_feature_adoption__overall_adoption_status %}
+Indicates whether the feature was adopted overall. A value of 1 means the feature was adopted (event_count >= 1), and 0 means it was not.
+{% enddocs %}
+
 {% docs fact_mobility_feature_adoption__event_name %}
 The name of the event, derived by concatenating the resource and action fields in lowercase with an underscore.
 {% enddocs %}
