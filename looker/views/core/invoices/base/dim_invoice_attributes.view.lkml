@@ -262,6 +262,12 @@ view: dim_invoice_attributes {
     description: "Payout status of the invoice, based on product category"
   }
 
+  dimension: invoice_categories {
+    type: string
+    sql: ${TABLE}."INVOICE_CATEGORIES" ;;
+    description: "Extra categorization for invoices with custom logic, using the invoice category field, contract id, custom_contract_type and product_category_custom"
+  }
+
     dimension: prepaid_billing_credits_amount_usd {
     type: string
     sql: ${TABLE}."PREPAID_BILLING_CREDITS_AMOUNT_USD" ;;

@@ -192,4 +192,8 @@ models:
         description: |
           {{ doc("int_invoice_attributes__prepaid_billing_credits_amount_usd") }}
 
+      - name: invoice_categories
+        description: |
+          {{ doc("int_invoice_attributes__invoice_categories") }}
+
       

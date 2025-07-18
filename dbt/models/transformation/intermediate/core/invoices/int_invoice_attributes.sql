@@ -725,6 +725,7 @@ final as (
         failure_description,
         product_categories,
         payout_status,
+        invoice_categories,
 
         -- Numerics
         pro_rata,
