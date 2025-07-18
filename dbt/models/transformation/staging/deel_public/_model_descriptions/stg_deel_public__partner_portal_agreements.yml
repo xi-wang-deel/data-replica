@@ -32,7 +32,7 @@ models:
           {{ doc("stg_deel_public__partner_portal_agreements__agreement_type") }}
         data_tests:
           - accepted_values:
-              values: ['revenue_share']
+              values: ['revenue_share', 'referral_fee']
               config:
                 severity: warn
                 meta: {'slack_channel_id': 'C089V7M657X'}
