@@ -144,6 +144,7 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: Mobile App" value: "mobile_app"}
     allowed_value: {label: "Feature: Mobile App - Clients" value: "mobile_app_clients"}
     allowed_value: {label: "Feature: Mobile App - Workers" value: "mobile_app_workers"}
+    allowed_value: {label: "Feature: Mobile App - MFA" value: "mobile_app_mfa"}
     allowed_value: {label: "Feature: Offboarding - Custom Terminations" value: "offboarding_custom_terminations"}
     allowed_value: {label: "Feature: Offboarding - Termination Letters" value: "offboarding_termination_letters"}
     allowed_value: {label: "Feature: Onboarding - Custom Onboarding" value: "onboarding_custom_onboarding"}
@@ -304,6 +305,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'mobile_app' then 'Feature: Mobile App'
           when ${feature_name} = 'mobile_app_clients' then 'Feature: Mobile App - Clients'
           when ${feature_name} = 'mobile_app_workers' then 'Feature: Mobile App - Workers'
+          when ${feature_name} = 'mobile_app_mfa' then 'Feature: Mobile App - MFA'
           when ${feature_name} = 'offboarding_custom_terminations' then 'Feature: Offboarding - Custom Terminations'
           when ${feature_name} = 'offboarding_termination_letters' then 'Feature: Offboarding - Termination Letters'
           when ${feature_name} = 'onboarding_custom_onboarding' then 'Feature: Onboarding - Custom Onboarding'
