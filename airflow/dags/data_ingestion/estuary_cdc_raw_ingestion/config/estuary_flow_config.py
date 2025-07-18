@@ -83,7 +83,7 @@ def get_ingestion_config() -> list[dict]:
             "default_parallelism": 30
         },
         {
-            "source_db": "deel_it",
+            "source_db": "general_ledger",
             "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
             "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
             "snowflake_schema_pattern": "GENERAL_LEDGER_%_STREAM",
