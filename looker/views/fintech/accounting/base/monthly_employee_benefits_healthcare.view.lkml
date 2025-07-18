@@ -197,6 +197,7 @@ view: monthly_employee_benefits_healthcare {
     type: yesno
     sql: ${TABLE}.is_numeric_contract_oid ;;
     label: "Is OID invalid"
+    group_label: "Booleans"
     description: "Boolean, True when contract oid is just a number and doesn't fit normal oid format"
   }
 
