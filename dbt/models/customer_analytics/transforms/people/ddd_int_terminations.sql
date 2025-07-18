@@ -329,3 +329,4 @@ final as (
 
 select *
 from final
+where termination_id != '54a0ff1e754b6a891e568687ca56b2e2'
