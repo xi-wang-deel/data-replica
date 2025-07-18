@@ -125,6 +125,7 @@ documents_entity_documents,onboarding,feature,"Deel HR, Engage & Onboarding",FAL
 mobile_app,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
 mobile_app_workers,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
 mobile_app_clients,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+mobile_app_mfa,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
 sales_deel_eor,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
 sales_deel_contractor,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
 sales_deel_global_payroll,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
