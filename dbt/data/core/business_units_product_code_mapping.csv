@@ -382,30 +382,30 @@ TWN-O-C-Additional-End-of-Year-Report,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
 TWN-O-C-De-registration-of-employee-account,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
 TWN-O-C-Statutory-insurance,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
 PAYE,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Pension_fund_management,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-770_data_part_DP,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-UNILAV,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Payment_F24,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Annual-INAIL,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Conservation_of_LUL,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-INAIL,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Individual_CU_form,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-IRAP_ISA_Report,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Disabled_Employees_communication,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Generic_Change_Request,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-"IT-770 ""AUTONOMI""",it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-"IT-CU ""AUTONOMI""",it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-DURF and DURC: official request through the INPS website,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Opening of insurance position at INAIL,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Opening of a social security position at INPS,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-A1 (Management for posted workers),it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Management of PEC (Certified Email) on behalf of the company,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Smart Working (Remote Work) Communication to the authorities,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Payment to the authorities and to third parties on behalf of the client,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Other Ad-Hoc tasks to be quoted upon request,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Provide Employee Agreement in Italian,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Provide Employee Agreement in Italian plus English,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Company_Registration_with_Pension_Funds,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Pension_fund_management,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-770_data_part_DP,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-UNILAV,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Payment_F24,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Annual-INAIL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Conservation_of_LUL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-INAIL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Individual_CU_form,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-IRAP_ISA_Report,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Disabled_Employees_communication,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Generic_Change_Request,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+"IT-770 ""AUTONOMI""",gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+"IT-CU ""AUTONOMI""",gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-DURF and DURC: official request through the INPS website,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Opening of insurance position at INAIL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Opening of a social security position at INPS,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-A1 (Management for posted workers),gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Management of PEC (Certified Email) on behalf of the company,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Smart Working (Remote Work) Communication to the authorities,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Payment to the authorities and to third parties on behalf of the client,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Other Ad-Hoc tasks to be quoted upon request,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Provide Employee Agreement in Italian,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Provide Employee Agreement in Italian plus English,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Company_Registration_with_Pension_Funds,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
 U-PLT-10pepm,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
 RRS_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
 Laptop,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
