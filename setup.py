@@ -22,6 +22,7 @@ setup(
             "generate_stg_files=orchestration.generate_stg_files_pkg.generate_stg_files:main",
             "generate_erd=orchestration.erd_generator.erd_generator:main",
             "generate_pdh_files=orchestration.generate_pdh_files.generate_pdh_files:main",
+            "looker_test_suite=orchestration.looker_suite.looker_suite:main",
         ],
     },
 )
