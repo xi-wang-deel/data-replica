@@ -236,7 +236,7 @@ view: +fact_ops_workbench_tasks {
 
   measure: sum_handling_time_excluding_on_hold_hours {
     type: sum
-    sql: datediff(minutes, ${assigned_raw}, ${completed_raw}) - coalesce(${time_on_hold_minutes}, 0)/60;;
+    sql: (datediff(minutes, ${assigned_raw}, ${completed_raw}) - coalesce(${time_on_hold_minutes}, 0))/60;;
     drill_fields: [drill_details_2*]
     description: "Sum of time case was first assigned till COMPLETED status excluding time task was in ON_HOLD status in hours"
     value_format_name: decimal_0
