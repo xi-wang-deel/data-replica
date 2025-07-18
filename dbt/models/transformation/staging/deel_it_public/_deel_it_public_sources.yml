@@ -5,15 +5,24 @@ sources:
     database: RAW
     tables:
       - name: addresses
+      - name: addons
+      - name: hosts
       - name: hofy_warehouses
+      - name: hris_configs
+      - name: inspections
+      - name: notes
+      - name: notes_assignments
+      - name: organization_term_and_conditions
+      - name: platform_tier_configs
+      - name: purchase_contracts
+      - name: rental_contracts
       - name: shipment_tracking_updates
       - name: shipment_trackings
       - name: shipments
+      - name: term_and_conditions
       - name: warehouses
       - name: organizations
       - name: billing_entities
-      - name: hris_configs
-      - name: platform_tier_configs
       - name: data_erasures
       - name: asset_clearance_requests
       - name: assignments

@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__hosts
+    config:
+      group: deel_it
+
+    description: Staging model for hosts from the deel_it_public source. This model cleans and prepares the hosts data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__hosts__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: '{{ doc("stg_deel_it_public__hosts__organization_id") }}'
+
+      - name: item_id
+        description: '{{ doc("stg_deel_it_public__hosts__item_id") }}'
+
+      - name: serial_number
+        description: '{{ doc("stg_deel_it_public__hosts__serial_number") }}'
+
+      - name: agent_installed
+        description: '{{ doc("stg_deel_it_public__hosts__agent_installed") }}' 

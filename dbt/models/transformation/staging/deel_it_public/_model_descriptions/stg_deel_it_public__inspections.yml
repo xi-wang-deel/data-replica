@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__inspections
+    config:
+      group: deel_it
+
+    description: Staging model for inspections from the deel_it_public source. This model cleans and prepares the inspections data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__inspections__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: item_id
+        description: '{{ doc("stg_deel_it_public__inspections__item_id") }}'
+
+      - name: shipment_id
+        description: '{{ doc("stg_deel_it_public__inspections__shipment_id") }}'
+
+      - name: assignment_id
+        description: '{{ doc("stg_deel_it_public__inspections__assignment_id") }}'
+
+      - name: warehouse_id
+        description: '{{ doc("stg_deel_it_public__inspections__warehouse_id") }}'
+
+      - name: hofy_warehouse_bin_id
+        description: '{{ doc("stg_deel_it_public__inspections__hofy_warehouse_bin_id") }}'
+
+      - name: status
+        description: '{{ doc("stg_deel_it_public__inspections__status") }}'
+
+      - name: grade
+        description: '{{ doc("stg_deel_it_public__inspections__grade") }}'
+
+      - name: damage_note
+        description: '{{ doc("stg_deel_it_public__inspections__damage_note") }}'
+
+      - name: damaged_parts
+        description: '{{ doc("stg_deel_it_public__inspections__damaged_parts") }}'
+
+      - name: damaged_parts_note
+        description: '{{ doc("stg_deel_it_public__inspections__damaged_parts_note") }}'
+
+      - name: missing_parts
+        description: '{{ doc("stg_deel_it_public__inspections__missing_parts") }}'
+
+      - name: missing_parts_note
+        description: '{{ doc("stg_deel_it_public__inspections__missing_parts_note") }}'
+
+      - name: device_check_status
+        description: '{{ doc("stg_deel_it_public__inspections__device_check_status") }}'
+
+      - name: org_mdm_removal_status
+        description: '{{ doc("stg_deel_it_public__inspections__org_mdm_removal_status") }}'
+
+      - name: pin_lock_removal_status
+        description: '{{ doc("stg_deel_it_public__inspections__pin_lock_removal_status") }}'
+
+      - name: user_account_removal_status
+        description: '{{ doc("stg_deel_it_public__inspections__user_account_removal_status") }}'
+
+      - name: activation_lock_removal_status
+        description: '{{ doc("stg_deel_it_public__inspections__activation_lock_removal_status") }}'
+
+      - name: is_missing_original_packaging
+        description: '{{ doc("stg_deel_it_public__inspections__is_missing_original_packaging") }}'
+
+      - name: status_updated_at
+        description: '{{ doc("stg_deel_it_public__inspections__status_updated_at") }}'
+
+      - name: device_check_status_updated_at
+        description: '{{ doc("stg_deel_it_public__inspections__device_check_status_updated_at") }}' 
