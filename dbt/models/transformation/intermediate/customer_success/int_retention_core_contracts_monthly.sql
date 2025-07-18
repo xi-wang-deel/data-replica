@@ -19,23 +19,23 @@ with contracts_daily as (
 ),
 
 contracts_monthly as (
-  select
-    date_trunc('month', reporting_date) as reporting_month,
-    contract_id,
-    primary_product_code,
-    any_value(organization_id) as organization_id,
-    min(iff(is_retained_on_date, reporting_date, null)) as first_retained_date_in_month,
-    max(iff(is_retained_on_date, reporting_date, null)) as last_retained_date_in_month
-  from contracts_daily
-  group by 1, 2, 3
+    select
+        date_trunc('month', reporting_date) as reporting_month,
+        contract_id,
+        primary_product_code,
+        any_value(organization_id) as organization_id,
+        min(iff(is_retained_on_date, reporting_date, null)) as first_retained_date_in_month,
+        max(iff(is_retained_on_date, reporting_date, null)) as last_retained_date_in_month
+    from contracts_daily
+    group by 1, 2, 3
 ),
 
 contracts_monthly_with_lags as (
-  select
-    *,
-    lag(first_retained_date_in_month, -1) over (partition by contract_id order by reporting_month) as first_retained_date_next_month,
-    lag(last_retained_date_in_month, 1) over (partition by contract_id order by reporting_month) as last_retained_date_past_month
-  from contracts_monthly
+    select
+        *,
+        lag(first_retained_date_in_month, -1) over (partition by contract_id order by reporting_month) as first_retained_date_next_month,
+        lag(last_retained_date_in_month, 1) over (partition by contract_id order by reporting_month) as last_retained_date_past_month
+    from contracts_monthly
 ),
 
 -- Add monthly retention flags
@@ -61,10 +61,10 @@ contracts_monthly_status_flags as (
 contracts_first_retained_month as (
     select
         *,
-        (
-            min(iff(is_retained_end_of_month, reporting_month, null))
-                over (partition by contract_id order by reporting_month)
-        ) = reporting_month as is_first_retained_month
+        min(iff(is_retained_end_of_month, reporting_month, null))
+            over (partition by contract_id order by reporting_month) as first_retained_month,
+        reporting_month < first_retained_month as is_before_first_retained_month,
+        first_retained_month = reporting_month as is_first_retained_month
     from contracts_monthly_status_flags
 ),
 
@@ -80,6 +80,7 @@ contracts_status_classified as (
             when not is_retained_start_of_month and is_retained_end_of_month then 'return'
         end as contract_retention_status
     from contracts_first_retained_month
+    where not is_before_first_retained_month
 ),
 
 contracts_status_business_unit_enriched as (
