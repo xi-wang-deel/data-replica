@@ -62,19 +62,19 @@ referrals as (
 
 applications as (
     select
-        application_id,
-        source_title,
-        source_type_title,
-        application_status,
-        candidate_id,
-        credited_to,
-        referrer_email,
+        a.application_id,
+        s.source_title,
+        s.source_type_title,
+        a.application_status,
+        a.candidate_id,
+        a.credited_to,
+        au.referrer_email,
         case
-            when source_title ilike '%referral%' then 1
+            when s.source_title ilike '%referral%' then 1
             else 2
         end as application_referral_order,
         case
-            when application_status ilike '%hired%' then 1
+            when a.application_status ilike '%hired%' then 1
             else 2
         end as application_status_order
     from {{ ref('stg_ashby_deel__applications') }} as a
@@ -101,8 +101,8 @@ final as (
             on w.candidate_id = a.candidate_id
         left join referrals as r on
             a.application_id = r.referral_application_id
-    where source_title ilike '%referral%' and w.worker_status in ('active')
-    qualify row_number() over (partition by worker_id order by application_referral_order asc, application_status_order asc) = 1
+    where (a.source_title ilike '%referral%' or r.referral_date is not null) and w.worker_status in ('active')
+    qualify row_number() over (partition by w.worker_id order by r.referral_date desc nulls last, a.application_status_order desc) = 1
 )
 
 select * from final
