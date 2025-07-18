@@ -438,7 +438,7 @@ class SnowflakeEstuaryPersistenceHook():
                 full_content as (
                     select
                         {primary_keys_statement},
-                        {raw_columns_statement},
+                        {raw_columns_statement + "," if len(raw_columns_statement) > 0 else ""}
                         "_meta/op",
                         "FLOW_PUBLISHED_AT",
                         (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms,
@@ -447,7 +447,7 @@ class SnowflakeEstuaryPersistenceHook():
                     union all
                     select
                         {primary_keys_statement},
-                        {landing_columns_statement},
+                        {landing_columns_statement + "," if len(landing_columns_statement) > 0 else ""}
                         "_meta/op",
                         "FLOW_PUBLISHED_AT",
                         (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms,
