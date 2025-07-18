@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: fact_interest_rates
+    config:
+      group: finance
+    description: |
+      Maintain the data of the interest rates from NP reporting based on calendar date
+    columns:
+      - name: interest_rate_id
+        description: |
+          {{ doc("stg_deel_treasury__interest_rates__interest_rate_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_treasury__interest_rates__provider") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_treasury__interest_rates__currency") }}
+
+      - name: credit_base_rate
+        description: |
+          {{ doc("stg_deel_treasury__interest_rates__credit_base_rate") }}
+
+      - name: debit_base_rate
+        description: |
+          {{ doc("stg_deel_treasury__interest_rates__debit_base_rate") }}
+
+      - name: date
+        description: |
+          {{ doc("stg_deel_treasury__interest_rates__date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_treasury__interest_rates__created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_treasury__interest_rates___fivetran_synced") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_treasury__interest_rates__updated_at") }}
+      

@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: fact_revenue_summaries
+    config:
+      group: finance
+    description: |
+      Maintain daily notional pooling summary records for each pool/account. It tracks balances, interest, and benefits for a given value date
+
+    columns:
+      - name: revenue_summary_id
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__revenue_summary_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__provider") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__currency") }}
+
+      - name: account_number
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__account_number") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__account_name") }}
+
+      - name: participant_interest_daily
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__participant_interest_daily") }}
+
+      - name: interest_daily
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__interest_daily") }}
+
+      - name: benefit_period_to_date
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__benefit_period_to_date") }}
+
+      - name: participant_interest_period_to_date
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__participant_interest_period_to_date") }}
+
+      - name: interest_period_to_date
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__interest_period_to_date") }}
+
+      - name: adjusted_balance
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__adjusted_balance") }}
+
+      - name: benefit_daily
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__benefit_daily") }}
+
+      - name: balance
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__balance") }}
+
+      - name: revenue_date
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__revenue_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries___fivetran_synced") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_treasury__revenue_summaries__updated_at") }}
+      

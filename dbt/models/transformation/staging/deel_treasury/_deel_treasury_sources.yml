@@ -34,6 +34,8 @@ sources:
       - name: sweep_contractor_automation_rules
       - name: sweep_payroll_automation_rules
       - name: deel_platform_oid
+      - name: revenue_summaries
+      - name: interest_rates
   - name: deelquicksync_treasury
     database: RAW
     tables:
