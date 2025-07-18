@@ -5,7 +5,7 @@ from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.hooks.snowflake_estuary_persistence_hook import SnowflakeEstuaryPersistenceHook
 
 
-def get_ingestion_config() -> dict:
+def get_ingestion_config() -> list[dict]:
     """
     This function returns a list of objects containing the data ingestion configurations
     separated by source DB, all of these ingestinons are related to tables ingested by
@@ -55,7 +55,9 @@ def get_ingestion_config() -> dict:
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
             "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/compensation_management/",
-            "estuary_materialization_prefix": "deel/prod/materialization/snowflake/landing/real-time-sync/",
+            "estuary_materialization_prefix": (
+                "deel/prod/materialization/snowflake/landing/compensation_management/real-time-sync/"
+            ),
             "default_parallelism": 30
         },
         {
@@ -78,6 +80,19 @@ def get_ingestion_config() -> dict:
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
             "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/deel_it/",
             "estuary_materialization_prefix": "deel/prod/materialization/snowflake/landing/deel_it/real-time-sync/",
+            "default_parallelism": 30
+        },
+        {
+            "source_db": "deel_it",
+            "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
+            "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
+            "snowflake_schema_pattern": "GENERAL_LEDGER_%_STREAM",
+            "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
+            "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
+            "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/general_ledger/",
+            "estuary_materialization_prefix": (
+                "deel/prod/materialization/snowflake/landing/general_ledger/real-time-sync/"
+            ),
             "default_parallelism": 30
         }
     ]
