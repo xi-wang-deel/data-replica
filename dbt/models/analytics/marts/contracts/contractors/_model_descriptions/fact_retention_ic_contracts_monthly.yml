@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: fact_retention_ic_contracts_monthly
+    config:
+      group: customer_success
+    description: |
+      This model provides monthly churn metrics for IC and COR contracts.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_retention_core_contracts_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_retention_core_contracts_monthly__reporting_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_saas_fees_and_premium__contract_id") }}
+      
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_contract_mapping__primary_product_code") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("int_contract_activity_daily__organization_id") }}
+      
+      - name: first_retained_date_in_month
+        description: |
+          {{ doc("int_retention_core_contracts_monthly__first_retained_date_in_month") }}
+      
+      - name: last_retained_date_in_month
+        description: |
+          {{ doc("int_retention_core_contracts_monthly__last_retained_date_in_month") }}
+      
+      - name: is_retained_start_of_month
+        description: |
+          {{ doc("int_retention_core_contracts_monthly__is_retained_start_of_month") }}
+      
+      - name: is_retained_end_of_month
+        description: |
+          {{ doc("int_retention_core_contracts_monthly__is_retained_end_of_month") }}
+      
+      - name: contract_retention_status
+        description: |
+          {{ doc("int_retention_core_contracts_monthly__contract_retention_status") }}
+      
+      - name: new_date
+        description: |
+          {{ doc("int_retention_core_contracts_monthly__new_date") }}
+      
+      - name: churn_date
+        description: |
+          {{ doc("int_retention_core_contracts_monthly__churn_date") }}
+      
+      - name: return_date
+        description: |
+          {{ doc("int_retention_core_contracts_monthly__return_date") }}
+      
+      - name: business_unit
+        description: |
+          {{ doc("business_units__business_unit") }}
+
+      - name: number_of_all_invoices_on_month
+        description: |
+          {{ doc("fact_retention_ic_contracts_monthly__number_of_all_invoices_on_month") }}
+      
+      - name: number_of_paid_invoices_on_month
+        description: |
+          {{ doc("fact_retention_ic_contracts_monthly__number_of_paid_invoices_on_month") }}
+
+      - name: is_active_on_month
+        description: |
+          {{ doc("int_contract_activity_daily__is_active_on_date") }}
