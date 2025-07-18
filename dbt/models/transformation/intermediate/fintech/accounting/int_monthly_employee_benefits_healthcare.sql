@@ -18,10 +18,12 @@ with stg_monthly_employee_benefits_healthcare as ( /*date spine, all accounts fo
         country_prefix,
         country,
         coalesce(number_of_dependents_on_plan, 0) as number_of_dependents_on_plan,
-        case when number_of_dependents_on_plan > 0 then 1
+        case
+            when number_of_dependents_on_plan > 0 then 1
             else 0
         end as number_of_adult_dependents_on_plan,
-        case when number_of_dependents_on_plan > 1 then number_of_dependents_on_plan - number_of_adult_dependents_on_plan
+        case
+            when number_of_dependents_on_plan > 1 then number_of_dependents_on_plan - number_of_adult_dependents_on_plan
             else 0
         end as number_of_child_dependents_on_plan,
         employee_coverage_cost_usd,
@@ -36,7 +38,9 @@ with stg_monthly_employee_benefits_healthcare as ( /*date spine, all accounts fo
 ),
 
 int_finance_contracts as (
-    select distinct contract_id, contract_oid
+    select distinct
+        contract_id,
+        contract_oid
     from {{ ref('int_finance_contracts') }}
 ),
 
@@ -64,7 +68,7 @@ deel_invoice as (
         f.contract_id,
         date_trunc(month, c.issued_at) as month,
         sum(f.total) as invoice_health_allowance_plan_cost,
-        sum(f.total*0.05) as invoice_health_allowance_markup
+        sum(f.total * 0.05) as invoice_health_allowance_markup
     from {{ ref('int_hourly_report') }} as f
         left join {{ ref('int_child_invoices') }} as c
             on f.invoice_id = c.invoice_id
@@ -86,7 +90,11 @@ entities as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['b.contract_oid', 'b.reported_month', 'b.health_insurance_provider_name', 'b.health_insurance_plan_name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key([
+            'b.contract_oid',
+            'b.reported_month',
+            'b.health_insurance_provider_name',
+            'b.health_insurance_plan_name']) }} as unique_key,
         b.contract_oid,
         fc.contract_id,
 
@@ -105,11 +113,16 @@ final as (
         b.employee_coverage_cost_usd,
         b.adult_dependent_coverage_cost_usd,
         b.child_dependent_coverage_cost_usd,
-        coalesce(b.employee_coverage_cost_usd + b.adult_dependent_coverage_cost_usd * coalesce(b.number_of_adult_dependents_on_plan, 0) + b.child_dependent_coverage_cost_usd * coalesce(b.number_of_child_dependents_on_plan, 0), 0) as full_contract_coverage_cost_usd,
+        coalesce(
+            b.employee_coverage_cost_usd
+            + b.adult_dependent_coverage_cost_usd * coalesce(b.number_of_adult_dependents_on_plan, 0)
+            + b.child_dependent_coverage_cost_usd * coalesce(b.number_of_child_dependents_on_plan, 0),
+            0
+        ) as full_contract_coverage_cost_usd,
         b.allianz_total_cost_usd,
         case
             when b.allianz_total_cost_usd > 0 then 5
-            else 0
+            when b.allianz_total_cost_usd is not null then 0
         end as allianz_fee_usd,
         b.number_of_duplicate_records,
         c.exchange_rate,
