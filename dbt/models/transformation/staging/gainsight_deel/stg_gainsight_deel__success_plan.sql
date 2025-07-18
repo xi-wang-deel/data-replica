@@ -17,12 +17,12 @@ with final as (
         payroll_implementation_manager_gc as pim_id,
         success_plan_type_id,
         company_id as gs_company_id,
-        relationship_id,
-        status_id,
         case -- remove manual inputs that do not match the correct format of entity_id, e.g. 'not available yet' or 'no.av'
             when regexp_like(coalesce(nullif(entity_id_gc::text, 0), nullif(vitaly_entity_id_gc, '')), '.*[0-9].*')
                 then coalesce(nullif(entity_id_gc::text, 0), nullif(vitaly_entity_id_gc, ''))
         end as entity_id,
+        relationship_id,
+        status_id,
         sfdc_opportunity_id_gc as sf_opportunity_id,
         shield_opportunity_line_item_id_gc as cor_opportunity_line_item_id,
         eor_opportunity_line_item_id_gc as eor_opportunity_line_item_id,
@@ -57,7 +57,8 @@ with final as (
         kickoff_status_gc as kickoff_status,
         payroll_activation_status_gc as payroll_activation_status,
         payroll_discovery_call_status_gc as payroll_discovery_call_status,
-        onboarding_status_2_gc as onboarding_status, -- to be reviewed (not sure if this is the right field for "EE Onboarding Status")
+        -- to be reviewed (not sure if this is the right field for "EE Onboarding Status")
+        onboarding_status_2_gc as onboarding_status,
         document_submission_status_gc as document_submission_status,
         deposit_status_gc as deposit_payment_status,
         pay_pro_setup_gc as pay_pro_setup,
@@ -73,14 +74,6 @@ with final as (
         monday_com_board_gc as monday_com_board,
 
         -- Numbers
-        closed_won_objective_count as objective_closed_won,
-        open_objective_count as objective_open,
-        closed_lost_objective_count as objective_closed_lost,
-        total_objective_count as objective_total,
-        open_task_count as task_open,
-        closed_task_count as task_closed,
-        expected_mrr_gc as initial_mrr_sales,
-
         {% set product = {
             "gp" : "gp",
             "eors" : "eor",
@@ -98,7 +91,7 @@ with final as (
             expected_{{ key }}_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_{{ value }},
 
         {% endfor %}
-        expected_total_mass_termination_contracts_gc as expected_total_mass_termination_contracts,
+        -- These can be added to the loop above
         of_gp_gc as obm_expected_first_pay_cycle_quantity_gp,
         of_eors_gc as obm_expected_first_pay_cycle_quantity_eor,
         coalesce(of_hris_gc, expected_total_hris_first_pay_cycle_gc) as obm_expected_first_pay_cycle_quantity_hris,
@@ -113,6 +106,9 @@ with final as (
         shield_sales_price_cpq_gc as sales_price_cpq_shield,
         peo_sales_price_cpq_gc as sales_price_cpq_peo,
         usp_sales_price_cpq_gc as sales_price_cpq_usp,
+        --
+        expected_mrr_gc as initial_mrr_sales,
+        onboarding_complexity_score_gc as onboarding_complexity_score,
         case
             when active_date::date <= created_date::date
                 then null
@@ -128,13 +124,20 @@ with final as (
                 then null
             else datediff(day, active_date::date, closed_date::date)
         end as days_onboarding_closure,
-        onboarding_complexity_score_gc as onboarding_complexity_score,
+        expected_total_mass_termination_contracts_gc as expected_total_mass_termination_contracts,
+        closed_won_objective_count as objective_closed_won,
+        open_objective_count as objective_open,
+        closed_lost_objective_count as objective_closed_lost,
+        total_objective_count as objective_total,
+        open_task_count as task_open,
+        closed_task_count as task_closed,
 
         -- Booleans
         created_date::date = current_date() as is_created,
         closed_date >= current_date() or closed_date is null as is_open,
         closed_date <= current_date() as is_closed,
         target_go_live_date_gc::date > expected_first_payroll_start_date_gc::date as has_target_gld_delta,
+        rapid_implementation_gc as is_rapid_implementation,
         payroll_parallel_run_gc as has_payroll_parallel_run,
         payroll_gl_configurations_gc as has_payroll_gl_configurations,
         benefits_included_gc as is_benefit_included,
@@ -144,10 +147,10 @@ with final as (
         created_date::date as created_date,
         active_date::date as active_date,
         closed_date::date as closed_date,
+        target_first_payment_date_gc::date as target_first_payment_date,
         expected_first_payroll_start_date_gc::date as of_expected_go_live_date,
         coalesce(actual_go_live_date_gc::date, expected_first_payroll_start_date_gc::date) as current_expected_go_live_date,
         coalesce(target_go_live_date_gc::date, expected_first_payroll_start_date_gc::date) as target_go_live_date,
-        target_first_payment_date_gc::date as target_first_payment_date,
         onboarding_project_created_date_gc::date as onboarding_project_created_date,
         target_start_date_gc as target_start_date,
 

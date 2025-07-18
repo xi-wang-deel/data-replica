@@ -8,16 +8,16 @@ Success plan product - extracted from the product specific fields, such as sales
 Total expected sales quantity. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities.
 {% enddocs %}
 
+{% docs int_gainsight_success_plan_by_product__sales_expected_first_pay_cycle_quantity %}
+First pay-cycle expected based on Order Form commitment. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities.
+{% enddocs %}
+
 {% docs int_gainsight_success_plan_by_product__obm_expected_first_pay_cycle_quantity %}
 First pay-cycle expected based on the OBM's input. Unpivoted from product specific total expected sales quantities.
 {% enddocs %}
 
 {% docs int_gainsight_success_plan_by_product__sales_price_cpq %}
 Sales price in the first year from CPQ. Auto-populated from Salesforce. Unpivoted from product specific sales price in the first year from CPQ.
-{% enddocs %}
-
-{% docs int_gainsight_success_plan_by_product__sales_expected_first_pay_cycle_quantity %}
-First pay-cycle expected based on Order Form commitment. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities.
 {% enddocs %}
 
 {% docs int_gainsight_success_plan_by_product__obm_expected_first_pay_cycle_mrr %}

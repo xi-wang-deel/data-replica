@@ -392,6 +392,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__has_target_gld_delta") }}
 
+      - name: is_rapid_implementation
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_rapid_implementation") }}
+
       - name: is_included_in_delay_analysis
         description: |
           {{ doc("cs_onboarding__is_included_in_delay_analysis") }}

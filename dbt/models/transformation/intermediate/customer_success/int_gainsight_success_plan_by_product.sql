@@ -45,8 +45,8 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['success_plan.success_plan_id', 'products.product']) }} as unique_key,
         success_plan.success_plan_id,
         success_plan.gs_creator_id,
-        success_plan.gs_owner_id,
         success_plan.sf_owner_id,
+        success_plan.gs_owner_id,
         success_plan.pim_id,
         success_plan.gs_manager_id,
         success_plan.success_plan_type_id,
@@ -90,6 +90,18 @@ final as (
         success_plan.pim_name,
         success_plan.pim_manager_email,
         success_plan.pim_manager_name,
+        /*
+         * For success plans that have values in the product-specific measures, the relevant information can be extracted
+         * from the product-specific fields, such as sales_price_cpq_peo.
+         *
+         * For the remaining success plans, the product can be enhanced based on the success plan type,
+         * which enables the identification of products such as GP, HRIS, and USP.
+         */
+        case
+            when coalesce(products.product, lower(success_plan.success_plan_type)) = 'embedded payroll'
+                then 'usp'
+            else coalesce(products.product, lower(success_plan.success_plan_type))
+        end as product,
         success_plan.onboarding_project_name,
         success_plan.kickoff_status,
         success_plan.payroll_activation_status,
@@ -107,37 +119,26 @@ final as (
         success_plan.pim_first_payroll_status,
         success_plan.onboarding_internal_handover_status,
         success_plan.employees_onboarding_status,
-        case
-            when coalesce(products.product, lower(success_plan.success_plan_type)) = 'embedded payroll'
-                then 'usp'
-            else coalesce(products.product, lower(success_plan.success_plan_type))
-        end as product,
-        /*
-         * For success plans that have values in the product-specific measures, the relevant information can be extracted
-         * from the product-specific fields, such as sales_price_cpq_peo.
-         *
-         * For the remaining success plans, the product can be enhanced based on the success plan type,
-         * which enables the identification of products such as GP, HRIS, and USP.
-         */
+        success_plan.monday_com_board,
+        
         -- Numbers
+        products.sales_expected_total_quantity,
+        products.sales_expected_first_pay_cycle_quantity,
+        products.obm_expected_first_pay_cycle_quantity,
+        products.sales_price_cpq,
+        success_plan.initial_mrr_sales,
+        products.obm_expected_first_pay_cycle_quantity * products.sales_price_cpq as obm_expected_first_pay_cycle_mrr,
+        success_plan.onboarding_complexity_score,
+        success_plan.hours_system_sync,
+        success_plan.days_obm_assigned_to_in_progress,
+        success_plan.target_gld_delta,
+        success_plan.days_onboarding_closure,
         success_plan.objective_closed_won,
         success_plan.objective_open,
         success_plan.objective_closed_lost,
         success_plan.objective_total,
         success_plan.task_open,
         success_plan.task_closed,
-        success_plan.days_obm_assigned_to_in_progress,
-        success_plan.target_gld_delta,
-        success_plan.days_onboarding_closure,
-        success_plan.onboarding_complexity_score,
-        success_plan.hours_system_sync,
-        products.sales_expected_total_quantity,
-        products.obm_expected_first_pay_cycle_quantity,
-        products.sales_price_cpq,
-        products.sales_expected_first_pay_cycle_quantity,
-        success_plan.initial_mrr_sales,
-        products.obm_expected_first_pay_cycle_quantity * products.sales_price_cpq as obm_expected_first_pay_cycle_mrr,
-        success_plan.monday_com_board,
 
         -- Booleans
         success_plan.is_created,
@@ -146,6 +147,7 @@ final as (
         success_plan.is_closed,
         success_plan.is_high_potential_account,
         success_plan.has_target_gld_delta,
+        success_plan.is_rapid_implementation,
 
         -- Timestamps
         success_plan.actual_start_date,
@@ -153,10 +155,10 @@ final as (
         success_plan.active_date,
         success_plan.cancelled_date,
         success_plan.closed_date,
+        success_plan.target_first_payment_date,
         success_plan.of_expected_go_live_date,
         success_plan.current_expected_go_live_date,
         success_plan.target_go_live_date,
-        success_plan.target_first_payment_date,
         success_plan.latest_commitment_month,
 
         -- Timestamps

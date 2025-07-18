@@ -39,24 +39,21 @@ success_plan as (
         date_trunc(month, sp.actual_start_date) as actual_start_month,
         date_trunc(month, sp.closed_date) as closed_month,
 
-        case
-            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                then dateadd(day, 35, sp.of_expected_go_live_date)
-            when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
-                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.of_expected_go_live_date)))
-        end as delay_cutoff_date_sales,
-        case
-            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                then dateadd(day, 35, sp.current_expected_go_live_date)
-            when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
-                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.current_expected_go_live_date)))
-        end as delay_cutoff_date_current,
-        case
-            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                then dateadd(day, 35, sp.target_go_live_date)
-            when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
-                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.target_go_live_date)))
-        end as delay_cutoff_date_target,
+        iff(
+            lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'gp', 'embedded payroll', 'managed usp', 'peo'),
+            dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.of_expected_go_live_date))),
+            null
+        ) as delay_cutoff_date_sales,
+        iff(
+            lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'gp', 'embedded payroll', 'managed usp', 'peo'),
+            dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.current_expected_go_live_date))),
+            null
+        ) as delay_cutoff_date_current,
+        iff(
+            lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'gp', 'embedded payroll', 'managed usp', 'peo'),
+            dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.target_go_live_date))),
+            null
+        ) as delay_cutoff_date_target,
 
         coalesce(
             delay_cutoff_date_target is not null
@@ -560,6 +557,7 @@ final as (
         speeec.is_closed,
         speeec.is_high_potential_account,
         speeec.has_target_gld_delta,
+        speeec.is_rapid_implementation,
         iff(speeec.actual_go_live_date is not null, true, speeec.is_included_in_delay_analysis) as is_included_in_delay_analysis,
         speeec.is_onboarding_completed,
         speeec.is_completed_on_time,

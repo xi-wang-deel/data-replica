@@ -25,7 +25,7 @@ models:
 
       - name: success_plan_id
         description: |
-          {{ doc("int_gainsight_success_plan__success_plan_id") }}
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_id") }}
 
       - name: source
         description: |

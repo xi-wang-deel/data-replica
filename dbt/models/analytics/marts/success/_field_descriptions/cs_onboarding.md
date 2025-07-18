@@ -60,14 +60,12 @@ Returns TRUE if Actual Go-Live Date exists.
 
 {% docs cs_onboarding__is_completed_on_time %}
 Boolean that determines whether a success plan was completed on time. The evaluation is based on the type of success plan (core, ic, eor, cor, peo, gp, or embedded payroll) and associated milestone dates. The key conditions are:
-* Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
-* PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date.
+* Core, IC, EOR & COR, PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date.
 {% enddocs %}
 
 {% docs cs_onboarding__is_completed_on_time_excluding_delays %}
 Boolean that determines whether a success plan was completed on time, excluding OBM preventable delays. If there is at least 1 JIRA ticket where is_delay_obm_preventable = 'Yes' associated with the organization, it defaults to TRUE. Otherwise, it follows the same logic as is_completed_on_time:
-* Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Sales Expected Go-Live Date.
-* PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Sales Expected Go-Live Date.
+* Core, IC, EOR & COR, PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date.
 {% enddocs %}
 
 {% docs cs_onboarding__is_commitment_delivery %}
@@ -84,8 +82,7 @@ Boolean that determines whether a success plan counted towards the monthly commi
 
 {% docs cs_onboarding__is_onboarding_delayed %}
 Depends on the success plan type, and returns TRUE if:
-* Core, IC, EOR & COR: Actual Go-Live Date (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Target Go-Live Date.
-* PEO, GP, Embedded Payroll, Managed USP: Actual Go-Live Month (or Current Month, if it hasn't gone live yet) is later than Target Go-Live Month.
+* Core, IC, EOR & COR, PEO, GP, Embedded Payroll, Managed USP: Actual Go-Live Month (or Current Month, if it hasn't gone live yet) is later than Target Go-Live Month.
 {% enddocs %}
 
 {% docs cs_onboarding__is_client_delay %}
@@ -97,21 +94,18 @@ Date when the success plan first moved status in 'Not Started Yet' / 'Not Starte
 {% enddocs %}
 
 {% docs cs_onboarding__delay_cutoff_date_sales %}
-This date represents the cutoff point from which a success plan is considered delayed (based on Sales Expected Go-Live Date):
-* Core, IC, EOR & COR: 35+ days after Sales Expected Go-Live Date.
-* PEO, GP, Embedded Payroll, Managed USP: After Sales Expected Go-Live Month.
+This date represents the cutoff point from which a success plan is considered delayed (based on OF Expected Go-Live Date):
+* Core, IC, EOR & COR, PEO, GP, Embedded Payroll, Managed USP: After OF Expected Go-Live Month.
 {% enddocs %}
 
 {% docs cs_onboarding__delay_cutoff_date_current %}
 This date represents the cutoff point from which a success plan is considered delayed (based on Current Expected Go-Live Date):
-* Core, IC, EOR & COR: 35+ days after Current Expected Go-Live Date.
-* PEO, GP, Embedded Payroll, Managed USP: After Current Expected Go-Live Month.
+* Core, IC, EOR & COR, PEO, GP, Embedded Payroll, Managed USP: After Current Expected Go-Live Month.
 {% enddocs %}
 
 {% docs cs_onboarding__delay_cutoff_date_target %}
 This date represents the cutoff point from which a success plan is considered delayed (based on Target Go-Live Date):
-* Core, IC, EOR & COR: 35+ days after Target Go-Live Date.
-* PEO, GP, Embedded Payroll, Managed USP: After Go-Live Month.
+* Core, IC, EOR & COR, PEO, GP, Embedded Payroll, Managed USP: After Target Go-Live Month.
 {% enddocs %}
 
 {% docs cs_onboarding__actual_go_live_date %}

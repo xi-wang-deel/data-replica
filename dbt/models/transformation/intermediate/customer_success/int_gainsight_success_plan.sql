@@ -124,9 +124,9 @@ final as (
         -- IDs
         success_plan.success_plan_id,
         success_plan.gs_creator_id,
+        gs_user.sf_user_id as sf_owner_id,
         success_plan.gs_owner_id,
         success_plan.pim_id,
-        gs_user.sf_user_id as sf_owner_id,
         gs_user.gs_manager_id,
         success_plan.success_plan_type_id,
         success_plan.gs_company_id,
@@ -161,7 +161,6 @@ final as (
         success_plan.pim_2_email,
         success_plan.onboarding_journey,
         success_plan.obm_pulse,
-        success_plan.onboarding_project_created_date,
         gs_user.user_email as owner_email,
         gs_user.name as owner_name,
         gs_manager.user_email as manager_email,
@@ -198,38 +197,37 @@ final as (
         success_plan.monday_com_board,
 
         -- Numbers
+        {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
+        {% for field in product %}
+
+            success_plan.sales_expected_total_quantity_{{ field }},
+            success_plan.sales_expected_first_pay_cycle_quantity_{{ field }},
+            success_plan.obm_expected_first_pay_cycle_quantity_{{ field }},
+            success_plan.sales_price_cpq_{{ field }},
+
+        {% endfor %}
+        success_plan.initial_mrr_sales,
+        success_plan.onboarding_complexity_score,
+        datediff(hour, op.onboarding_assignment_timestamp, success_plan.created_at) as hours_system_sync,
+        success_plan.days_obm_assigned_to_in_progress,
+        success_plan.target_gld_delta,
+        success_plan.days_onboarding_closure,
+        success_plan.expected_total_mass_termination_contracts,
         success_plan.objective_closed_won,
         success_plan.objective_open,
         success_plan.objective_closed_lost,
         success_plan.objective_total,
         success_plan.task_open,
         success_plan.task_closed,
-        success_plan.initial_mrr_sales,
-
-        {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
-        {% for field in product %}
-
-            success_plan.obm_expected_first_pay_cycle_quantity_{{ field }},
-            success_plan.sales_expected_total_quantity_{{ field }},
-            success_plan.sales_price_cpq_{{ field }},
-            success_plan.sales_expected_first_pay_cycle_quantity_{{ field }},
-
-        {% endfor %}
-
-        success_plan.days_obm_assigned_to_in_progress,
-        success_plan.target_gld_delta,
-        success_plan.days_onboarding_closure,
-        success_plan.onboarding_complexity_score,
-        success_plan.expected_total_mass_termination_contracts,
-        datediff(hour, op.onboarding_assignment_timestamp, success_plan.created_at) as hours_system_sync,
 
         -- Booleans
         success_plan.is_created,
         success_plan.is_open,
         success_plan_status = 'Cancelled' as is_cancelled,
         success_plan.is_closed,
-        success_plan.has_target_gld_delta,
         sf_account.is_high_potential_account,
+        success_plan.has_target_gld_delta,
+        success_plan.is_rapid_implementation,
         success_plan.has_payroll_parallel_run,
         success_plan.has_payroll_gl_configurations,
         success_plan.is_benefit_included,
@@ -238,12 +236,14 @@ final as (
         success_plan.actual_start_date,
         success_plan.created_date,
         success_plan.active_date,
-        iff(is_cancelled = true, coalesce(ocm.onboarding_cancelled_activity_date, success_plan.closed_date), null) as cancelled_date, -- we began tracking these events at a given point, use a coalesce to backfill with closed_date
+        -- we began tracking these events at a given point, use a coalesce to backfill with closed_date
+        iff(is_cancelled = true, coalesce(ocm.onboarding_cancelled_activity_date, success_plan.closed_date), null) as cancelled_date,
         success_plan.closed_date,
+        success_plan.target_first_payment_date,
         success_plan.of_expected_go_live_date,
         success_plan.current_expected_go_live_date,
         success_plan.target_go_live_date,
-        success_plan.target_first_payment_date,
+        success_plan.onboarding_project_created_date,
         success_plan.target_start_date,
         sph.latest_commitment_month,
 
