@@ -33,6 +33,7 @@ def secrets_and_env_vars():
         "SNOWFLAKE_USERNAME": "SNOWFLAKE_USERNAME_DS",
         "SNOWFLAKE_WAREHOUSE": "SNOWFLAKE_WAREHOUSE_DS",
         "ZAPIER_WEBHOOK_SOP": "ZAPIER_WEBHOOK_SOP",
+        "ZENDESK_API_KEY": "ZENDESK_API_KEY",
     }
 
     local_secrets = {
