@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_deel_it_variant_brands_top_20
+    config:
+      group: deel_it
+
+    description: |
+      Top 20 brands by item count with variant categorization for deel_it domain
+
+    columns:
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_variant_brands_top_20__variant_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_brand_top_20
+        description: |
+          {{ doc("int_deel_it_variant_brands_top_20__product_brand_top_20") }} 

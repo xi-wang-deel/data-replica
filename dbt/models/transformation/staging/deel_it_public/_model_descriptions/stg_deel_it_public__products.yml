@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__products
+    config:
+      group: deel_it
+
+    description: Staging model for products from the hofy_app source. This model cleans and prepares the products data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__products__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: '{{ doc("stg_deel_it_public__products__name") }}'
+
+      - name: brand
+        description: '{{ doc("stg_deel_it_public__products__brand") }}'
+
+      - name: is_active
+        description: '{{ doc("stg_deel_it_public__products__is_active") }}'
+
+      - name: category
+        description: '{{ doc("stg_deel_it_public__products__category") }}'
+
+      - name: description
+        description: '{{ doc("stg_deel_it_public__products__description") }}'
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__products__created_at") }}'
+
+      - name: created_by
+        description: '{{ doc("stg_deel_it_public__products__created_by") }}'
+
+      - name: updated_at
+        description: '{{ doc("stg_deel_it_public__products__updated_at") }}'
+
+      - name: updated_by
+        description: '{{ doc("stg_deel_it_public__products__updated_by") }}'
+
+      - name: is_internal
+        description: '{{ doc("stg_deel_it_public__products__is_internal") }}'
+
+      - name: tier
+        description: '{{ doc("stg_deel_it_public__products__tier") }}'
+
+      - name: internal_in_organization_id
+        description: '{{ doc("stg_deel_it_public__products__internal_in_organization_id") }}'
+
+      - name: is_refurbished
+        description: '{{ doc("stg_deel_it_public__products__is_refurbished") }}' 

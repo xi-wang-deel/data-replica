@@ -1,0 +1,235 @@
+version: 2
+
+models:
+  - name: int_deel_it_variants
+    config:
+      group: deel_it
+    description: |
+      Enriched variants table with product information, pricing, FX conversions, and business logic for deel_it domain
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_variants__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sku
+        description: |
+          {{ doc("int_deel_it_variants__sku") }}
+
+      - name: variant_style
+        description: |
+          {{ doc("int_deel_it_variants__variant_style") }}
+
+      - name: is_active
+        description: |
+          {{ doc("int_deel_it_variants__is_active") }}
+
+      - name: availability
+        description: |
+          {{ doc("int_deel_it_variants__availability") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_variants__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_deel_it_variants__updated_at") }}
+
+      - name: is_internal
+        description: |
+          {{ doc("int_deel_it_variants__is_internal") }}
+
+      - name: was_custom_sourced
+        description: |
+          {{ doc("int_deel_it_variants__was_custom_sourced") }}
+
+      - name: internal_in_organization_id
+        description: |
+          {{ doc("int_deel_it_variants__internal_in_organization_id") }}
+
+      - name: allowed_acquisition_types
+        description: |
+          {{ doc("int_deel_it_variants__allowed_acquisition_types") }}
+
+      - name: allowed_rental_terms
+        description: |
+          {{ doc("int_deel_it_variants__allowed_rental_terms") }}
+
+      - name: product_id
+        description: |
+          {{ doc("int_deel_it_variants__product_id") }}
+
+      - name: product_is_active
+        description: |
+          {{ doc("int_deel_it_variants__product_is_active") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_variants__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_variants__organization_name") }}
+
+      - name: product_name
+        description: |
+          {{ doc("int_deel_it_variants__product_name") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("int_deel_it_variants__product_brand") }}
+
+      - name: product_brand_top_20
+        description: |
+          {{ doc("int_deel_it_variants__product_brand_top_20") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_deel_it_variants__product_category") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("int_deel_it_variants__parent_product_category") }}
+
+      - name: parent_product_category_group
+        description: |
+          {{ doc("int_deel_it_variants__parent_product_category_group") }}
+
+      - name: product_tier
+        description: |
+          {{ doc("int_deel_it_variants__product_tier") }}
+
+      - name: manufacturer_part_code
+        description: |
+          {{ doc("int_deel_it_variants__manufacturer_part_code") }}
+
+      - name: os
+        description: |
+          {{ doc("int_deel_it_variants__os") }}
+
+      - name: product_operating_system
+        description: |
+          {{ doc("int_deel_it_variants__product_operating_system") }}
+
+      - name: variant_price_created_date
+        description: |
+          {{ doc("int_deel_it_variants__variant_price_created_date") }}
+
+      - name: variant_price_rrp_amount
+        description: |
+          {{ doc("int_deel_it_variants__variant_price_rrp_amount") }}
+
+      - name: variant_price_rrp_currency
+        description: |
+          {{ doc("int_deel_it_variants__variant_price_rrp_currency") }}
+
+      - name: price_6_months_amount
+        description: |
+          {{ doc("int_deel_it_variants__price_6_months_amount") }}
+
+      - name: price_6_months_currency
+        description: |
+          {{ doc("int_deel_it_variants__price_6_months_currency") }}
+
+      - name: price_12_months_amount
+        description: |
+          {{ doc("int_deel_it_variants__price_12_months_amount") }}
+
+      - name: price_12_months_currency
+        description: |
+          {{ doc("int_deel_it_variants__price_12_months_currency") }}
+
+      - name: price_24_months_amount
+        description: |
+          {{ doc("int_deel_it_variants__price_24_months_amount") }}
+
+      - name: price_24_months_currency
+        description: |
+          {{ doc("int_deel_it_variants__price_24_months_currency") }}
+
+      - name: price_36_months_amount
+        description: |
+          {{ doc("int_deel_it_variants__price_36_months_amount") }}
+
+      - name: price_36_months_currency
+        description: |
+          {{ doc("int_deel_it_variants__price_36_months_currency") }}
+
+      - name: price_purchase_amount
+        description: |
+          {{ doc("int_deel_it_variants__price_purchase_amount") }}
+
+      - name: price_purchase_currency
+        description: |
+          {{ doc("int_deel_it_variants__price_purchase_currency") }}
+
+      - name: tmp_unbundled_price_6_months_amount
+        description: |
+          {{ doc("int_deel_it_variants__tmp_unbundled_price_6_months_amount") }}
+
+      - name: tmp_unbundled_price_6_months_currency
+        description: |
+          {{ doc("int_deel_it_variants__tmp_unbundled_price_6_months_currency") }}
+
+      - name: tmp_unbundled_price_12_months_amount
+        description: |
+          {{ doc("int_deel_it_variants__tmp_unbundled_price_12_months_amount") }}
+
+      - name: tmp_unbundled_price_12_months_currency
+        description: |
+          {{ doc("int_deel_it_variants__tmp_unbundled_price_12_months_currency") }}
+
+      - name: tmp_unbundled_price_24_months_amount
+        description: |
+          {{ doc("int_deel_it_variants__tmp_unbundled_price_24_months_amount") }}
+
+      - name: tmp_unbundled_price_24_months_currency
+        description: |
+          {{ doc("int_deel_it_variants__tmp_unbundled_price_24_months_currency") }}
+
+      - name: tmp_unbundled_price_36_months_amount
+        description: |
+          {{ doc("int_deel_it_variants__tmp_unbundled_price_36_months_amount") }}
+
+      - name: tmp_unbundled_price_36_months_currency
+        description: |
+          {{ doc("int_deel_it_variants__tmp_unbundled_price_36_months_currency") }}
+
+      - name: tmp_unbundled_price_purchase_amount
+        description: |
+          {{ doc("int_deel_it_variants__tmp_unbundled_price_purchase_amount") }}
+
+      - name: tmp_unbundled_price_purchase_currency
+        description: |
+          {{ doc("int_deel_it_variants__tmp_unbundled_price_purchase_currency") }}
+
+      - name: recommended_retail_price_amount
+        description: |
+          {{ doc("int_deel_it_variants__recommended_retail_price_amount") }}
+
+      - name: recommended_retail_price_currency
+        description: |
+          {{ doc("int_deel_it_variants__recommended_retail_price_currency") }}
+
+      - name: is_commercial_catalogue
+        description: |
+          {{ doc("int_deel_it_variants__is_commercial_catalogue") }}
+
+      - name: is_refurbished
+        description: |
+          {{ doc("int_deel_it_variants__is_refurbished") }}
+
+      - name: variant_price_rrp_gbp
+        description: |
+          {{ doc("int_deel_it_variants__variant_price_rrp_gbp") }}
+
+      - name: variant_price_rrp_usd
+        description: |
+          {{ doc("int_deel_it_variants__variant_price_rrp_usd") }}
+
+      - name: variant_price_rrp_eur
+        description: |
+          {{ doc("int_deel_it_variants__variant_price_rrp_eur") }} 

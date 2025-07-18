@@ -34,3 +34,7 @@ sources:
       - name: variants
       - name: orders
       - name: contract_settings
+      - name: exchange_rates
+      - name: products
+      - name: variant_prices
+      - name: product_category_hierarchy

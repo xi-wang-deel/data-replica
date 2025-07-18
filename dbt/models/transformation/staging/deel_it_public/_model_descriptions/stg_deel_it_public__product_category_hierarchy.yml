@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__product_category_hierarchy
+    config:
+      group: deel_it
+
+    description: Staging model for product_category_hierarchy from the hofy_app source. This model cleans and prepares the product_category_hierarchy data for further transformation.
+
+    columns:
+      - name: product_category
+        description: '{{ doc("stg_deel_it_public__product_category_hierarchy__product_category") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: parent_product_category
+        description: '{{ doc("stg_deel_it_public__product_category_hierarchy__parent_product_category") }}'
+
+      - name: is_device
+        description: '{{ doc("stg_deel_it_public__product_category_hierarchy__is_device") }}' 
