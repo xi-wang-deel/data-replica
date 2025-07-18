@@ -178,7 +178,7 @@ view:  +cs_onboarding {
     group_label: "Onboarding Metrics"
     label: "AVG Target GLD Delta (only SPs with Target GLD Delta)"
     type: average
-    sql: ${TABLE}.days_onboarding_extended ;;
+    sql: ${TABLE}.target_gld_delta ;;
     filters: [has_target_gld_delta: "Yes"]
     description: "Average number of days between Sales Expected Go-Live Date and Target Go-Live Date. Taking into account only SPs where Target Go-Live Date is greater than Sales Expected Go-Live Date."
     drill_fields: [success_plan_detail_v3*]

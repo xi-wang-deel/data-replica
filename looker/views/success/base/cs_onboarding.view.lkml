@@ -723,6 +723,13 @@ view: cs_onboarding {
     description: "Returns TRUE when Target Go-Live Date is greater than OF Expected Go-Live Date."
   }
 
+  dimension: is_rapid_implementation {
+    group_label: "SP Flags"
+    type: yesno
+    sql: ${TABLE}.is_rapid_implementation ;;
+    description: "Flag defining whether or not the success plan has rapid implementation (10 days implementation)."
+  }
+
   dimension: is_included_in_delay_analysis {
     group_label: "SP Flags"
     type: yesno
@@ -778,8 +785,7 @@ view: cs_onboarding {
     type: yesno
     sql: ${TABLE}.is_onboarding_delayed ;;
     description: "Depends on the success plan type, and returns TRUE if:
-    * Core, IC, EOR & COR: Actual Go-Live Date (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Target Go-Live Date
-    * PEO, GP, Embedded Payroll: Actual Go-Live Month (or Current Month, if it hasn't gone live yet) is later than Target Go-Live Month"
+    * Core, IC, EOR & COR, PEO, GP, Embedded Payroll: Actual Go-Live Month (or Current Month, if it hasn't gone live yet) is later than Target Go-Live Month"
     link: {
       label: "View Onboarding Timeline Updates JIRA log"
       url: "https://deel.cloud.looker.com/looks/11510?f[fact_jira_issues.customfield_16746_onboarding_success_plan_name]= {{ success_plan_name._value }}"
@@ -959,8 +965,7 @@ view: cs_onboarding {
     ]
     sql: ${TABLE}.delay_cutoff_date_sales ;;
     description: "This date represents the cutoff point from which a success plan is considered delayed (based on OF Expected Go-Live Date):
-    * Core, IC, EOR & COR: 35+ days after OF Expected Go-Live Date
-    * PEO, GP, USP: After OF Expected Go-Live Month."
+    * Core, IC, EOR & COR, PEO, GP, USP: After OF Expected Go-Live Month."
   }
 
   dimension_group: delay_cutoff_current {
@@ -974,8 +979,7 @@ view: cs_onboarding {
     ]
     sql: ${TABLE}.delay_cutoff_date_current ;;
     description: "This date represents the cutoff point from which a success plan is considered delayed (based on Current Expected Go-Live Date):
-    * Core, IC, EOR & COR: 35+ days after Current Expected Go-Live Date
-    * PEO, GP, USP: After Current Expected Go-Live Month."
+    * Core, IC, EOR & COR, PEO, GP, USP: After Current Expected Go-Live Month."
   }
 
   dimension_group: delay_cutoff_target {
@@ -989,8 +993,7 @@ view: cs_onboarding {
     ]
     sql: ${TABLE}.delay_cutoff_date_target ;;
     description: "This date represents the cutoff point from which a success plan is considered delayed (based on Target Go-Live Date):
-    * Core, IC, EOR & COR: 35+ days after Target Go-Live Date
-    * PEO, GP, USP: After Target Go-Live Month."
+    * Core, IC, EOR & COR, PEO, GP, USP: After Target Go-Live Month."
   }
 
   dimension_group: actual_go_live {
