@@ -50,7 +50,10 @@ activities as (
     select
         me.unique_key,
         me.marketing_qualified_at is null
-        or (amql.created_at between me.marketing_qualified_at and me.marketing_qualified_at + interval '90 days') as is_in_conversion_window,
+        or (
+            amql.created_at between me.marketing_qualified_at and me.marketing_qualified_at + interval '90 days'
+            or true
+        ) as is_in_conversion_window,
         case when is_in_conversion_window then amql.created_at end as created_at,
         case when is_in_conversion_window then amql.meeting_type end as meeting_type,
         case when is_in_conversion_window then amql.is_no_show end as is_no_show,
@@ -85,7 +88,7 @@ opportunities as (
     select
         me.unique_key,
         me.marketing_qualified_at is null
-        or (omql.sales_qualified_date between me.marketing_qualified_at and me.marketing_qualified_at + interval '90 days')
+        or (omql.sales_qualified_date between me.marketing_qualified_at::date and me.marketing_qualified_at + interval '90 days')
             as is_in_conversion_window,
         case when is_in_conversion_window then omql.sales_qualified_date end as sales_qualified_date,
         case when is_in_conversion_window then omql.qualifying_source_category end as qualifying_source_category,
