@@ -54,33 +54,6 @@ feature_specific_logic_cte as (
         1 as metric_value
     from {{ ref('int_pdh_feature_documents_worker_secure_vault') }}
     where is_observed
-
-    union all
-
-    select
-        organization_id,
-        reporting_date,
-        1 as metric_value
-    from {{ ref('int_pdh_feature_documents_secure_vault') }}
-    where is_observed
-
-    union all
-
-    select
-        organization_id,
-        reporting_date,
-        1 as metric_value
-    from {{ ref('int_pdh_feature_documents_nda') }}
-    where is_observed
-
-    union all
-
-    select
-        organization_id,
-        reporting_date,
-        1 as metric_value
-    from {{ ref('int_pdh_feature_documents_dpa') }}
-    where is_observed
 ),
 
 joined as (

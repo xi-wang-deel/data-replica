@@ -72,8 +72,6 @@ deel_hr_engage_pto,FALSE
 deel_hr_engage_pulse_survey,FALSE
 deel_hr_engage_referrals,FALSE
 deel_hr_time_off_knowledge,FALSE
-documents_nda,FALSE
-documents_dpa,FALSE
 early_withdrawals,FALSE
 eor_amendments,FALSE
 eor_deposit,FALSE
@@ -261,7 +259,6 @@ offboarding_termination_letters,FALSE
 onboarding_mass_onboarding,FALSE
 documents_custom_documents,FALSE
 documents_entity_documents,FALSE
-documents_secure_vault,FALSE
 eor_mobility_contracts,TRUE
 eor_hourly_contracts,TRUE
 ic_shielded_contracts,TRUE

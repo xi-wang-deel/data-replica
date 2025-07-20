@@ -135,10 +135,7 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: Earned Wage Access" value: "earned_wage_access"}
     allowed_value: {label: "Feature: Compliance CDD" value: "compliance_cdd"}
     allowed_value: {label: "Feature: Documents - Custom Documents" value: "documents_custom_documents"}
-    allowed_value: {label: "Feature: Documents - DPA" value: "documents_dpa"}
     allowed_value: {label: "Feature: Documents - Entity Documents" value: "documents_entity_documents"}
-    allowed_value: {label: "Feature: Documents - NDA" value: "documents_nda"}
-    allowed_value: {label: "Feature: Documents - Secure Vault" value: "documents_secure_vault"}
     allowed_value: {label: "Feature: Documents - Client Secure Vault" value: "documents_client_secure_vault"}
     allowed_value: {label: "Feature: Documents - Worker Secure Vault" value: "documents_worker_secure_vault"}
     allowed_value: {label: "Feature: Mobile App" value: "mobile_app"}
@@ -296,10 +293,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'earned_wage_access' then 'Feature: Earned Wage Access'
           when ${feature_name} = 'compliance_cdd' then 'Feature: Compliance CDD'
           when ${feature_name} = 'documents_custom_documents' then 'Feature: Documents - Custom Documents'
-          when ${feature_name} = 'documents_dpa' then 'Feature: Documents - DPA'
           when ${feature_name} = 'documents_entity_documents' then 'Feature: Documents - Entity Documents'
-          when ${feature_name} = 'documents_nda' then 'Feature: Documents - NDA'
-          when ${feature_name} = 'documents_secure_vault' then 'Feature: Documents - Secure Vault'
           when ${feature_name} = 'documents_client_secure_vault' then 'Feature: Documents - Client Secure Vault'
           when ${feature_name} = 'documents_worker_secure_vault' then 'Feature: Documents - Worker Secure Vault'
           when ${feature_name} = 'mobile_app' then 'Feature: Mobile App'

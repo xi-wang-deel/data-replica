@@ -116,9 +116,6 @@ onboarding_mass_onboarding,onboarding,feature,"Deel HR, Engage & Onboarding",FAL
 onboarding_custom_onboarding,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
 compliance_cdd,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
 documents_custom_documents,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0-1; adopted: 2 or more custom documents
-documents_dpa,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-documents_nda,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-documents_secure_vault,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
 documents_client_secure_vault,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
 documents_worker_secure_vault,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
 documents_entity_documents,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
