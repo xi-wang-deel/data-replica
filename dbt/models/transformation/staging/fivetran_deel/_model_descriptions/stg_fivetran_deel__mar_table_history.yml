@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_fivetran_deel__mar_table_history
+    config:
+      group: data_platform
     description: |
       Data Owner: Analytics Engineering Team
 

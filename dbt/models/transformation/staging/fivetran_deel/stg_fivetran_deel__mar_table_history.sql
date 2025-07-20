@@ -11,12 +11,18 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['destination_id', 'connector_id', 'schema_name', 'table_name', 'measured_month']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['destination_id', 'connection_id', 'schema_name', 'table_name', 'measured_month']) }} as unique_key,
         destination_id,
-        connector_id,
+        -- added an alias to keep backwards compatibility
+        connection_id as connector_id,
+        -- same as connector_id for new models usage
+        connection_id,
 
         -- Strings
-        connector_name,
+        -- added an alias to keep backwards compatibility
+        connection_name as connector_name,
+        -- same as connector_id for new models usage
+        connection_name,
         schema_name,
         table_name,
         connector_type,
