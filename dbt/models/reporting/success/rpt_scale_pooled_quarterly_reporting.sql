@@ -1,0 +1,208 @@
+-- rpt_scale_pooled_quarterly_reporting.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'success',
+    tags = ['daily'],
+) }}
+
+-- query
+
+with
+
+fact_success_organization_monthly_enriched as (
+    select distinct
+        dateadd(day, -1, date_trunc(quarter, reporting_month)) as locking_date,
+        dateadd(month, -1, date_trunc(quarter, reporting_month)) as locking_month,
+        reporting_month,
+        organization_id,
+        csm_id,
+        csm_name,
+        csm_manager_name,
+        csm_client_segment,
+        csm_journey,
+        ifnull(saas_revenue_usd * 12, 0) as arr_usd,
+        is_active_start_of_month,
+        is_churning_end_of_month,
+        is_churned_end_of_month,
+        churn_main_reason_current as churn_main_reason_current_,
+        lag(csm_client_segment, 3, null) 
+            over (partition by organization_id order by reporting_month asc) as csm_client_segment_3m,
+        lag(is_active_start_of_month, 6, 0) 
+            over (partition by organization_id order by reporting_month asc) as was_active_6_months_before
+
+    from
+        {{ ref('fact_success_organization_monthly') }}
+),
+
+scale_pooled_metrics as (
+    select
+        fsome.organization_id,
+        fsome.locking_date,
+        fsome.locking_month,
+        selq.csm_client_segment as base_csm_client_segment,
+        selq.csm_client_segment_3m as base_csm_client_segment_3m,
+        selq.arr_usd as base_arr_usd,
+        fsome.reporting_month,
+        fsome.csm_id,
+        fsome.csm_name,
+        fsome.csm_manager_name,
+        fsome.csm_client_segment,
+        fsome.csm_journey,
+        fsome.arr_usd,
+        case
+            when
+                /*
+                Graduated: 
+                - hasn't churned
+                - moved to a higher segment
+                */
+                not fsome.is_churned_end_of_month
+                and fsome.csm_client_segment <> base_csm_client_segment
+                and fsome.csm_client_segment is not null
+                then '6. Graduated'
+            when
+                /*
+                Expanded: 
+                - hasn't churned
+                - remained within Scale
+                - increased revenue (more than 10% increase)
+                */
+                not fsome.is_churned_end_of_month
+                and fsome.csm_client_segment = base_csm_client_segment
+                and fsome.arr_usd > 1.1 * base_arr_usd
+                then '5. Expanded'
+            when
+                /*
+                Retained:
+                - hasn't churned
+                - remained within Scale
+                - maintained revenue (10% or less variation)
+                */
+                not fsome.is_churned_end_of_month
+                and fsome.csm_client_segment = base_csm_client_segment
+                and fsome.arr_usd >= 0.9 * base_arr_usd
+                and fsome.arr_usd <= 1.1 * base_arr_usd
+                and fsome.arr_usd > 0
+                then '4. Retained'
+            when
+                /*
+                Contracted:
+                - hasn't churned
+                - remained within Scale
+                - decreased revenue (more than 10% decrease)
+                */
+                not fsome.is_churned_end_of_month
+                and fsome.csm_client_segment = base_csm_client_segment
+                and fsome.arr_usd < 0.9 * base_arr_usd
+                then '3. Contracted'
+            when
+                /*
+                Churned:
+                - has churned
+                - was already in Scale 3 months before the end of the previous quarter
+                */
+                fsome.is_churned_end_of_month
+                and base_csm_client_segment = base_csm_client_segment_3m
+                then '2. Churned'
+            when
+                /*
+                Churned (after contracting-in):
+                - has churned
+                - was not in Scale 3 months before the end of the previous quarter
+                */
+                fsome.is_churned_end_of_month
+                and base_csm_client_segment <> base_csm_client_segment_3m
+                and base_csm_client_segment_3m is not null
+                then '1. Churned (after contracting-in)'
+            else '0. Other'
+        end as scale_movement,
+        case
+            when scale_movement in ('6. Graduated', '5. Expanded') then '3. Upwards'
+            when scale_movement in ('4. Retained') then '2. Flat'
+            when scale_movement in ('3. Contracted', '2. Churned', '1. Churned (after contracting-in)') then '1. Downwards'
+            else '0. Other'
+        end as scale_movement_simplified,
+        (
+            fsome.arr_usd = 0
+            and not fsome.is_churned_end_of_month
+        ) as is_at_risk,
+        fsome.is_churned_end_of_month as has_churned,
+        (
+            fsome.reporting_month = dateadd(month, 1, fsome.locking_month)
+            and fsome.is_churned_end_of_month
+        ) as has_churned_in_start_month,
+        (
+            fsome.arr_usd = 0
+            and base_arr_usd = 0
+        ) as has_no_arr_since_locking_month,
+        (
+            base_csm_client_segment <> base_csm_client_segment_3m
+            and base_csm_client_segment_3m is not null
+        ) as has_contracted_in,
+        (
+            not fsome.is_churned_end_of_month
+            and fsome.csm_client_segment <> base_csm_client_segment
+            and fsome.csm_client_segment is not null
+        ) as has_graduated,
+        iff(has_churned, fsome.churn_main_reason_current_, '') as churn_main_reason_current,
+        churn_main_reason_current <> '' as has_churn_main_reason
+
+    from
+        fact_success_organization_monthly_enriched as fsome
+        inner join fact_success_organization_monthly_enriched as selq
+            on
+                fsome.organization_id = selq.organization_id
+                and fsome.locking_month = selq.reporting_month
+    
+    where
+        selq.csm_client_segment = 'smb - pooled scale'
+        and selq.is_active_start_of_month
+        and not selq.is_churned_end_of_month
+        and selq.was_active_6_months_before
+),
+
+final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'reporting_month']) }} as unique_key,
+        organization_id,
+        csm_id,
+
+        -- Strings
+        base_csm_client_segment,
+        base_csm_client_segment_3m,
+        csm_name,
+        csm_manager_name,
+        csm_client_segment,
+        csm_journey,
+        scale_movement,
+        scale_movement_simplified,
+        churn_main_reason_current,
+
+        -- Numerics
+        base_arr_usd,
+        arr_usd,
+
+        -- Booleans
+        is_at_risk,
+        has_churned,
+        has_churned_in_start_month,
+        has_no_arr_since_locking_month,
+        has_contracted_in,
+        has_graduated,
+        has_churn_main_reason,
+
+        -- Dates
+        locking_date,
+        locking_month,
+        reporting_month
+
+    from 
+        scale_pooled_metrics
+)
+
+select *
+
+from final

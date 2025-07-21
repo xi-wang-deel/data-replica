@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: rpt_scale_pooled_quarterly_reporting
+    description: |
+      Data Owner: Gonçalo Rebelo, GTM Analytics
+
+      This report is ingested into looker as an explore. 
+      It is used to provide information on the Scale Pooled segment's performance.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_id") }}
+
+      - name: csm_id
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_id") }}
+
+      - name: base_csm_client_segment
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__base_csm_client_segment") }}
+
+      - name: base_csm_client_segment_3m
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__base_csm_client_segment_3m") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_name") }}
+
+      - name: csm_manager_name
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_manager_name") }}
+
+      - name: csm_client_segment
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_client_segment") }}
+
+      - name: csm_journey
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_journey") }}
+
+      - name: scale_movement
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__scale_movement") }}
+
+      - name: scale_movement_simplified
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__scale_movement_simplified") }}
+
+      - name: churn_main_reason_current
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__churn_main_reason_current") }}
+
+      - name: base_arr_usd
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__base_arr_usd") }}
+
+      - name: arr_usd
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__arr_usd") }}
+
+      - name: is_at_risk
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__is_at_risk") }}
+
+      - name: has_churned
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__has_churned") }}
+
+      - name: has_churned_in_start_month
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__has_churned_in_start_month") }}
+
+      - name: has_no_arr_since_locking_month
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__had_no_arr_since_locking_month") }}
+
+      - name: has_contracted_in
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__has_contracted_in") }}
+
+      - name: has_graduated
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__has_graduated") }}
+
+      - name: has_churn_main_reason
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__has_churn_main_reason") }}
+
+      - name: locking_date
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__locking_date") }}
+
+      - name: locking_month
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__locking_month") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__reporting_month") }}
+
+      
