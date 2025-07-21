@@ -10,8 +10,24 @@
     'EOR_HEALTH_ALLOWANCE', 'EOR_LIFE_INSURANCE', 'EOR_VISA_MANAGEMENT_FEE')
     %}
 
+{% set deferred_countries = ('AE') %}
 
-with benefits_amounts as (
+
+with child_invoices as (
+    select
+        *,
+        date_trunc('month', issued_at)::date as start_month,
+        date_trunc('month', issued_at)::date + interval '5 month' as semi_annual_end_month,
+        date_trunc('month', issued_at)::date + interval '11 month' as annual_end_month
+    from {{ ref('int_child_invoices') }}
+),
+
+dates as (
+    select distinct date_trunc('month', date) as date_month
+    from {{ ref('int_date') }}
+),
+
+benefits_amounts as (
     select
         li.line_item_id,
         i.issued_at::date as issued_date,
@@ -31,9 +47,14 @@ with benefits_amounts as (
         li.type as line_item_type,
         li.description,
         i.conversion_rate,
+        i.start_month,
+        i.semi_annual_end_month,
+        i.annual_end_month,
+        coalesce(c.country in ('{{ deferred_countries }}') and li.type = 'EOR_HEALTH_ALLOWANCE', false) as is_deferred,
+        li.amount_refunded,
         --total charged divided by markup_benefits_percentage (charged / 1 + markup percentage) = contribution
-        (li.total) / markup_benefits_percentage as contribution_total,
-        (li.total / i.conversion_rate) / markup_benefits_percentage as contribution_total_usd,
+        (li.total - li.amount_refunded) / markup_benefits_percentage as contribution_total,
+        ((li.total - li.amount_refunded) / i.conversion_rate) / markup_benefits_percentage as contribution_total_usd,
         --total charged - contribution total (charged / 1 + markup percentage). If there is no markup, the amount will be zero
         (li.total) - (li.total / markup_benefits_percentage) as markup_total,
         (li.total / i.conversion_rate)
@@ -42,7 +63,7 @@ with benefits_amounts as (
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
     --line items needs to be above zero because the refunds already counts on the positive charges, otherwise
         --we can bring duplicates and the refunds is deducted above
-        left join {{ ref('int_child_invoices') }} as i
+        left join child_invoices as i
             on li.invoice_id = i.invoice_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on i.contract_id = c.contract_id
@@ -119,9 +140,47 @@ final as (
     from benefits_amounts
     where
         contribution_total_usd > 0
+        and is_deferred = false
+
+    union all
+
+    select
+        -- IDs
+        ba.line_item_id,
+        ba.invoice_id,
+        ba.contract_id,
+        ba.organization_id,
+        148 as revenue_stream_id,
+
+        -- Strings
+        ba.line_item_type,
+        ba.description,
+        ba.currency,
+        ba.invoice_status,
+
+        -- Dates
+        dd.date_month as revenue_date,
+        dd.date_month as sales_revenue_date,
+
+        --Booleans
+        --Determining the different recognition types separating them by blocks
+        true as is_revenue_recognizable,
+
+        --Numbers
+        ba.conversion_rate,
+        div0null(ba.contribution_total, 12) as amount_in_local_currency,
+        div0null(ba.contribution_total_usd, 12) as revenue_in_usd
+    from benefits_amounts as ba
+        inner join dates as dd
+            on
+                dd.date_month between ba.start_month
+                and ba.annual_end_month
+    where
+        ba.contribution_total_usd > 0
+        and ba.is_deferred = true
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['invoice_id', 'line_item_id', 'contract_id', 'revenue_stream_id']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['invoice_id', 'line_item_id', 'contract_id', 'revenue_stream_id', 'revenue_date']) }} as unique_key,
     *
 from final
