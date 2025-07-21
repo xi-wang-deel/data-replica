@@ -15,7 +15,7 @@ with spine as (
     select *
     from {{ ref('int_pdh_daily_organization_spine') }}
     {% if is_incremental() %} --noqa
-        where reporting_date >= (select coalesce(max(reporting_date), '2015-01-01') from {{ this }}) --noqa
+        where reporting_date >= (select coalesce(dateadd(day, -7, max(reporting_date)), '2015-01-01') from {{ this }}) --noqa
     {% endif %} --noqa
 ),
 
