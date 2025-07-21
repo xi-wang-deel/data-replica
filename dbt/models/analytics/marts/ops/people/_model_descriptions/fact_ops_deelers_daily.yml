@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: fact_ops_deelers_daily
+    config:
+      group: ops
+    description:  |
+      This model tracks the headcount on a daily basis in the individual level. Each row is a worker on a given day
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_ops_deeler_headcount__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: worker_id
+        description: |
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('deel_employment_employees__preferred_name') }}
+
+      - name: work_email
+        description: |
+          {{ doc('deel_public_hris_profiles__work_email') }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_3') }}
+
+      - name: department_tier_4
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_4') }}
+
+      - name: contract_country
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_country') }}
+
+      - name: job_title
+        description: |
+          {{ doc('stg_deel_public__hris_employments__job_title') }}
+
+      - name: simplified_job_title
+        description: |
+          {{ doc('fact_ops_deeler_headcount__simplified_job_title') }}
+
+      - name: base_month
+        description: |
+          {{ doc('fact_ops_deeler_headcount__base_month') }}
+
+      - name: was_active_first_day_of_month
+        description: |
+          {{ doc('fact_ops_deeler_headcount__was_active_first_day_of_month') }}
+
+      - name: department_top_level
+        description: |
+          {{ doc('dim_deel_employees_hris__department_top_level')}}

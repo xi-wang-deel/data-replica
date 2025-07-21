@@ -22,9 +22,14 @@ with fact_ops_deeler_headcount as (
     select
         *,
         case
+            when was_terminated_this_month and was_active_last_day_of_month
+                then true
+            else was_terminated_this_month
+        end as was_terminated_this_month_remove_contract_change,
+        case
             -- for previous months, take the flag for whether the worker was active the last day of the month
             when base_month < date_trunc(month, current_date) then was_active_last_day_of_month
-            when base_month = date_trunc(month, current_date) then (not was_terminated_this_month)
+            when base_month = date_trunc(month, current_date) then (not was_terminated_this_month_remove_contract_change)
         end as is_active_end_of_month_or_now,
         count_if(is_active_end_of_month_or_now) over (partition by ops_department, simplified_job_title, base_month) as monthly_role_type_count,
         case
@@ -53,6 +58,7 @@ with fact_ops_deeler_headcount as (
             else true
         end as is_active_role_type_obscured
     from {{ ref('fact_ops_deeler_headcount') }}
+    qualify row_number() over (partition by worker_id, base_month order by base_date desc) = 1 -- take the latest entry per month to get the current/EOM state
 ),
 
 /*
@@ -87,7 +93,7 @@ final as (
         was_active_last_day_of_month,
         was_active_whole_month,
         was_hired_this_month,
-        was_terminated_this_month,
+        was_terminated_this_month_remove_contract_change as was_terminated_this_month,
         is_active_end_of_month_or_now,
         is_active_role_type_obscured as is_active_role_type
 
