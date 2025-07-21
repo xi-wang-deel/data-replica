@@ -10,7 +10,7 @@
 with final as (
     select
         _row::number as unique_key,
-        try_to_date(date, 'YYYY-MM-DD') as traffic_date,
+        try_to_date(trim(date), 'YYYY-MM-DD') as traffic_date,
         source as platform_source,
         medium as platform_medium,
         campaign as campaign_name,
