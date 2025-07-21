@@ -74,7 +74,7 @@ view: deposit_reconciliations {
     description: "Array of invoice_id (child_invoice or credit note)"
   }
 
-  dimension: ns_reconciliation_id_array {
+  dimension: ns_tms_reconciliation_id_array {
     type: string
     group_label: " IDs"
     sql:
@@ -376,7 +376,7 @@ view: deposit_reconciliations {
     description: "Posting date from NetSuite"
   }
 
-  dimension_group: ns_transaction_created {
+  dimension_group: ns_transaction_created_by {
     type: time
     timeframes: [
       raw,
