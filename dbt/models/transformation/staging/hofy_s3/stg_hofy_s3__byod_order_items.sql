@@ -19,6 +19,7 @@ with final as (
         "courier_reference" as courier_reference,
         "variant_id" as variant_id,
         "sku" as sku,
+        "os" as os,
         "warehouse_id" as warehouse_id,
         "organization_id" as organization_id,
         "deel_uuid" as deel_uuid,

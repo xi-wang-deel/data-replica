@@ -105,6 +105,10 @@ models:
         description: |
           {{ doc('stg_hofy_s3__byod_order_items_sku') }}
 
+      - name: os
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_os') }}
+
       - name: variant_style
         description: |
           {{ doc('stg_hofy_s3__byod_order_items_variant_style') }}

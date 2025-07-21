@@ -28,6 +28,7 @@ with final as (
         status,
         tracking_link,
         variant_style,
+        os, 
         product_name,
         product_brand,
         product_category,

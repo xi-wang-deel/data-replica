@@ -87,6 +87,11 @@ A URL link to track the shipment's progress with the courier.
 Unique identifier for the specific product variant
 {% enddocs %}
 
+{% docs stg_hofy_s3__byod_order_items_os %}
+Operating system for the product variant
+{% enddocs %}
+
+
 {% docs stg_hofy_s3__byod_order_items_sku %}
 Stock Keeping Unit (SKU) identifier for the product variant.
 {% enddocs %}

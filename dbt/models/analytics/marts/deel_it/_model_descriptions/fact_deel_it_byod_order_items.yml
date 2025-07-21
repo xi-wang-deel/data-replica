@@ -96,6 +96,11 @@ models:
       - name: tracking_link
         description: |
           {{ doc('stg_hofy_s3__byod_order_items_tracking_link') }}
+      
+      - name: os
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_os') }}
+
 
       - name: variant_id
         description: |
