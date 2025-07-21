@@ -517,7 +517,7 @@
   owner: connectivity
   type: send_query_results
   schedule_interval: '0 8 1 * *'
-  channel: U05RNF03MN3 # User ID for testing
+  channel: C08UQ6KRQCQ
   model: alert_accounting_integration_churn_no_csm
   message: 'Here are churned/deleted accounting integrations for clients without a CSM. Please review and follow up. cc: <@U05M68KB188> <@U08C70ZFSL8>'
 
@@ -533,7 +533,7 @@
   owner: connectivity
   type: send_query_results
   schedule_interval: '@weekly'
-  channel: U05RNF03MN3 # User ID for testing
+  channel: C08UQ6KRQCQ
   model: alert_accounting_integration_not_activated_no_csm
   message: 'Here are accounting integrations connected but not activated after 6 weeks for clients without a CSM. Please review and follow up. cc: <@U05M68KB188> <@U08C70ZFSL8>'
 
