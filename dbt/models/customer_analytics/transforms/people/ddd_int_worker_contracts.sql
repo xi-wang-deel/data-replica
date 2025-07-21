@@ -219,7 +219,7 @@ eor_milestones as (
                 c.eor_contract_id = es.eor_contract_id
                 and es.status = 'active'
     where c.contract_type_main = 'eor'
-
+    qualify row_number() over (partition by c.contract_oid order by es.created_at asc) = 1
 ),
 
 gp_milestones as (
