@@ -44,6 +44,7 @@ include: "/looker/views/reporting/success/*/*rpt_eor_termination_fact_jira.view.
 include: "/looker/views/reporting/success/*/*rpt_ic_eor_offboardings.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_gainsight_disengaged_clients.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_onboarding_project.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_scale_pooled_quarterly_reporting.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -596,6 +597,17 @@ explore: rpt_onboarding_project {
     sql_on:
       ${rpt_onboarding_project.account_id} = ${salesforce_accounts.account_id}
     ;;
+  }
+}
+
+explore: rpt_scale_pooled_quarterly_reporting {
+  label: "Scale Pooled Quarterly Reporting"
+  view_label: ">> 1.0. Scale Pooled Quarterly Reporting"
+  join: dim_organization {
+    view_label: "1.1. Dim Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_scale_pooled_quarterly_reporting.organization_id} = ${dim_organization.organization_id};;
   }
 }
 

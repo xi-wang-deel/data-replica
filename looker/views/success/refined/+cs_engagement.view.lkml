@@ -74,7 +74,8 @@ view: +cs_engagement {
       cs_engagement.has_order_form,
       cs_engagement.latest_order_form_end_date,
       cs_engagement.csm_engagement_framework_status,
-      cs_engagement.csm_engagement_framework_status_end_last_quarter
+      cs_engagement.csm_engagement_framework_status_end_last_quarter,
+      cs_engagement.csm_engagement_cadence_score_final
     ]
   }
 
@@ -299,6 +300,7 @@ view: +cs_engagement {
     * 3 points: Client's last activity has 0% - 50% delay (0 * cadence window - 1.5 * cadence window) and is of high-engagement type
     * 4 points: Client's last activity has no delay (<= 1 * cadence window) and is of high-engagement type"
     value_format_name: decimal_3
+    drill_fields: [detail*]
   }
 
   measure: total_active_clients_scaled_pooled_end_last_quarter {

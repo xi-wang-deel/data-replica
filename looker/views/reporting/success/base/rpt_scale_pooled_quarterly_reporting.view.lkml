@@ -1,0 +1,183 @@
+view: rpt_scale_pooled_quarterly_reporting {
+  sql_table_name:
+   -- if dev -- dev_analytics.rpt_success.rpt_scale_pooled_quarterly_reporting
+   -- if prod -- analytics.rpt_success.rpt_scale_pooled_quarterly_reporting
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'GONCALO_REBELO' ;;
+## Created date:07/18/25;;
+## Updated date:07/18/25;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    label: "Unique Key"
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "Unique key of the model, consisting of Organization ID & Reporting Month."
+  }
+
+  dimension: organization_id {
+    label: "Organization ID"
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "The Deel organization ID extracted from the GS company"
+  }
+
+  dimension: base_csm_client_segment {
+    label: "Base CSM Client Segment"
+    type: string
+    sql: ${TABLE}.base_csm_client_segment ;;
+    description: "Organization CSM segment at the Locking Date."
+  }
+
+  dimension: base_csm_client_segment_3m {
+    label: "Base CSM Client Segment 3M"
+    type: string
+    sql: ${TABLE}.base_csm_client_segment_3m ;;
+    description: "Organization CSM segment 3 months before the Locking Date."
+  }
+
+  dimension: csm_client_segment {
+    label: "CSM Client Segment"
+    type: string
+    sql: ${TABLE}.csm_client_segment ;;
+    description: "Organization CSM segment at the Reporting Date."
+  }
+
+  dimension: scale_movement {
+    label: "Scale Movement"
+    type: string
+    sql: ${TABLE}.scale_movement ;;
+    description: "Framework used to determine how a client that was Scale pooled at Locking Date is behaving during the quarter:
+    * Graduated: organization hasn't churned and moved to a higher CSM segment
+    * Expanded: organization hasn't churned, remained within Scale and increased ARR by more than 10%
+    * Retained: organization hasn't churned, remained within Scale and maintained ARR (10% or less variation)
+    * Contracted: organization hasn't churned, remained within Scale and decreased ARR by more than 10%
+    * Churned: organization has churned and was already in Scale 3 months before the Locking Date
+    * Churned (after contracting-in): organization has churned and wasn't in Scale 3 months before the Locking Date
+    * Other: organization doesn't fit into any of the other definitions"
+  }
+
+  dimension: scale_movement_simplified {
+    label: "Scale Movement Simplified"
+    type: string
+    sql: ${TABLE}.scale_movement_simplified ;;
+    description: "Simplified framework used to determine how a client that was Scale pooled at Locking Date is behaving during the quarter:
+    * Upwards: organization hasn't churned and has increased ARR by more than 10% and/or moved to a higher CSM segment
+    * Flat: organization hasn't churned and has maintained ARR (10% or less variation)
+    * Downwards: organization has churned and/or reduced ARR by more than 10%"
+  }
+
+  dimension: churn_main_reason_current {
+    label: "Churn Main Reason Current"
+    type: string
+    sql: ${TABLE}.churn_main_reason_current ;;
+    description: "Latest Churn Main Reason attributed to the organization."
+  }
+
+  dimension: base_arr_usd_ {
+    label: "Base ARR USD"
+    type: number
+    sql: ${TABLE}.base_arr_usd ;;
+    description: "Organization's ARR at Locking Month."
+    value_format_name: usd_0
+  }
+
+  dimension: arr_usd_ {
+    label: "ARR USD"
+    type: number
+    sql: ${TABLE}.arr_usd ;;
+    description: "Organization's ARR at Reporting Month."
+    value_format_name: usd_0
+  }
+
+  dimension: is_at_risk {
+    label: "Is At Risk"
+    type: yesno
+    sql: ${TABLE}.is_at_risk ;;
+    description: "Flag indicating if the organization hasn't churned, but has no ARR in the Reporting Month (organization is at risk of churning)."
+  }
+
+  dimension: has_churned {
+    label: "Has Churned"
+    type: yesno
+    sql: ${TABLE}.has_churned ;;
+    description: "Flag indicating if the organization has churned during the Reporting Quarter."
+  }
+
+  dimension: has_churned_in_start_month {
+    label: "Has Churned In Start Month"
+    type: yesno
+    sql: ${TABLE}.has_churned_in_start_month ;;
+    description: "Flag indicating if the organization has churned in the 1st month of the Reporting Quarter."
+  }
+
+  dimension: had_no_arr_since_locking_month {
+    label: "Had No ARR Since Locking Month"
+    type: yesno
+    sql: ${TABLE}.had_no_arr_since_locking_month ;;
+    description: "Flag indicating if the organization had no ARR at Locking Month nor at Reporting Month."
+  }
+
+  dimension: has_contracted_in {
+    label: "Has Contracted In"
+    type: yesno
+    sql: ${TABLE}.has_contracted_in ;;
+    description: "Flag indicating if the organization wasn't in Scale 3 months before the Locking Date (contracted-in)."
+  }
+
+  dimension: has_graduated {
+    label: "Has Graduated"
+    type: yesno
+    sql: ${TABLE}.has_graduated ;;
+    description: "Flag indicating if the organization hasn't churned and moved to a higher CSM segment."
+  }
+
+  dimension: has_churn_main_reason {
+    label: "Has Churn Main Reason"
+    type: yesno
+    sql: ${TABLE}.has_churn_main_reason ;;
+    description: "Flag indicating if the organization has a churn main reason (only possible if Has Churned)."
+  }
+
+  dimension_group: locking {
+    type: time
+    timeframes: [
+      time,
+      date,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.locking_date ;;
+    description: "Last day in the previous quarter (as compared to Reporting Quarter)."
+  }
+
+  dimension_group: reporting {
+    type: time
+    timeframes: [
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.reporting_month ;;
+    description: "Month reflected in the data."
+  }
+
+#}
+
+}

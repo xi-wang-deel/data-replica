@@ -561,7 +561,7 @@ view: +fact_success_organization_monthly {
   measure: perc_organizations_surprise_churn {
     group_label: "Churn Metrics"
     label: "% Surprise Churn"
-    description: "Percentage of organizations that had a surprise churn (organization had at least 1 escalation created in the previous Reporting Month and churned in the previous or current Reporting Month)."
+    description: "Percentage of organizations that had a surprise churn (organization had at least 1 escalation created in the previous Reporting Month and churned in the previous or current Reporting Month), out of all organizations that had at least 1 escalation created in the previous Reporting Month."
     sql: ${count_organizations_surprise_churn} / nullif(${count_organizations_with_escalations_previous_month},0) ;;
     type: number
     value_format_name: percent_2

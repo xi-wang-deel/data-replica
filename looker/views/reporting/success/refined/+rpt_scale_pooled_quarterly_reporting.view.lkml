@@ -1,0 +1,190 @@
+include: "../base/rpt_scale_pooled_quarterly_reporting.view.lkml"
+
+view: +rpt_scale_pooled_quarterly_reporting {
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+#}
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+#{
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  ###---GENERAL---###
+  measure: count_organizations {
+    group_label: "General Measures"
+    label: "Count Organizations"
+    description: "Count of unique organizations."
+    sql: ${organization_id} ;;
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: count_organizations_graduated {
+    group_label: "General Measures"
+    label: "Count Organizations Graduated"
+    description: "Count of unique graduated organizations."
+    sql: ${organization_id} ;;
+    filters: [has_graduated: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: perc_organizations_graduated {
+    group_label: "General Measures"
+    label: "% Organizations Graduated"
+    description: "% of graduated organizations."
+    sql: ${count_organizations_graduated} / nullif(${count_organizations}, 0) ;;
+    type: number
+    value_format_name: percent_0
+  }
+
+  measure: count_organizations_autopay_enabled {
+    group_label: "General Measures"
+    label: "Count Organizations AutoPay"
+    description: "Count of unique organizations with AutoPay enabled."
+    sql: ${organization_id} ;;
+    filters: [dim_organization.is_autopay_enabled: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: perc_organizations_autopay_enabled {
+    group_label: "General Measures"
+    label: "% Organizations AutoPay"
+    description: "% of organizations with AutoPay enabled."
+    sql: ${count_organizations_autopay_enabled} / nullif(${count_organizations}, 0) ;;
+    type: number
+    value_format_name: percent_0
+  }
+
+  ###---REVENUE---###
+  measure: base_arr_usd {
+    group_label: "Revenue Measures"
+    label: "Base ARR USD"
+    description: "Sum of ARR at Locking Month."
+    sql: ${base_arr_usd_} ;;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: arr_usd {
+    group_label: "Revenue Measures"
+    label: "ARR USD"
+    description: "Sum of ARR at Reporting Month."
+    sql: ${arr_usd_} ;;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: snrr {
+    group_label: "Revenue Measures"
+    label: "Scale NRR"
+    description: "Ratio between ARR at Reporting Month and ARR at Locking Month."
+    sql: ${arr_usd} / nullif(${base_arr_usd}, 0) ;;
+    type: number
+    value_format_name: percent_0
+  }
+
+  ###---CHURN---###
+  measure: count_organizations_churned {
+    group_label: "Churn Measures"
+    label: "Count Organizations Churned"
+    description: "Count of unique churned organizations."
+    sql: ${organization_id} ;;
+    filters: [has_churned: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: perc_organizations_churned {
+    group_label: "Churn Measures"
+    label: "% Organizations Churned"
+    description: "% of churned organizations."
+    sql: ${count_organizations_churned} / nullif(${count_organizations}, 0) ;;
+    type: number
+    value_format_name: percent_1
+  }
+
+  measure: count_organizations_churned_excl_contracting_in {
+    group_label: "Churn Measures"
+    label: "Count Organizations Churned (excl. contracting-in)"
+    description: "Count of unique churned organizations, excluding the ones that have contracted-in."
+    sql: ${organization_id} ;;
+    filters: [has_churned: "Yes", has_contracted_in: "No"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: perc_organizations_churned_excl_contracting_in {
+    group_label: "Churn Measures"
+    label: "% Organizations Churned (excl. contracting-in)"
+    description: "% of churned organizations, excluding the ones that have contracted-in."
+    sql: ${count_organizations_churned_excl_contracting_in} / nullif(${count_organizations}, 0) ;;
+    type: number
+    value_format_name: percent_1
+  }
+
+  measure: count_organizations_churned_after_contracting_in {
+    group_label: "Churn Measures"
+    label: "Count Organizations Churned (after contracting-in)"
+    description: "Count of unique churned organizations that have contracted-in."
+    sql: ${organization_id} ;;
+    filters: [has_churned: "Yes", has_contracted_in: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: share_organizations_churned_after_contracting_in {
+    group_label: "Churn Measures"
+    label: "Share of Organizations Churned (After Contracting-In)"
+    description: "Share of organizations that have churned after contracting-in, out of all churned organizations."
+    sql: ${count_organizations_churned_after_contracting_in} / nullif(${count_organizations_churned}, 0) ;;
+    type: number
+    value_format_name: percent_0
+  }
+
+  measure: count_organizations_churned_with_main_reason {
+    group_label: "Churn Measures"
+    label: "Count Organizations Churned (With Main Reason)"
+    description: "Count of unique churned organizations that have a churn main reason associated."
+    sql: ${organization_id} ;;
+    filters: [has_churned: "Yes", has_churn_main_reason: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: share_organizations_churned_with_main_reason {
+    group_label: "Churn Measures"
+    label: "Share of Organizations Churned (With Main Reason)"
+    description: "Share of organizations that have churned and have a churn main reason associated, out of all churned organizations."
+    sql: ${count_organizations_churned_with_main_reason} / nullif(${count_organizations_churned}, 0) ;;
+    type: number
+    value_format_name: percent_0
+  }
+
+#}
+
+}
