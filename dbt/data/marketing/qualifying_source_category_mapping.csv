@@ -1,5 +1,5 @@
 qualifying_source_category_gtm,priority,marketing_qualified_reason_at_sqo,has_mql_to_sqo_within_90d,has_sdr_meaningful_connection,has_opportunity_sdr_owner_id_at_sqo,has_account_csm_manager_at_sqo,opportunity_created_by_role_group,has_other_mql_reason
-Marketing Influenced,1,In App Demo,TRUE,TRUE,TRUE,,,FALSE
+Marketing Influenced,1,In-App Demo,TRUE,TRUE,TRUE,,,FALSE
 Marketing Influenced,1,LinkedIn Direct Demo,TRUE,TRUE,TRUE,,,FALSE
 Marketing Influenced,1,Website Direct Demo,TRUE,TRUE,TRUE,,,FALSE
 Marketing Influenced,1,WhatsApp Direct Website,TRUE,TRUE,TRUE,,,FALSE
@@ -26,7 +26,7 @@ Partner Influenced,6,PQL,FALSE,,TRUE,,Partner,FALSE
 Partner Demo,7,Partner Demo,TRUE,,,,,FALSE
 Partner Referral,8,,FALSE,,FALSE,,Partner,FALSE
 Partner Referral,8,PQL,FALSE,,FALSE,,Partner,FALSE
-In-App Demo,9,In App Demo,TRUE,,,,,FALSE
+In-App Demo,9,In-App Demo,TRUE,,,,,FALSE
 Direct Website Demo,10,LinkedIn Direct Demo,TRUE,,,,,FALSE
 Direct Website Demo,10,Website Direct Demo,TRUE,,,,,FALSE
 Direct Website Demo,10,WhatsApp Direct Website,TRUE,,,,,FALSE
