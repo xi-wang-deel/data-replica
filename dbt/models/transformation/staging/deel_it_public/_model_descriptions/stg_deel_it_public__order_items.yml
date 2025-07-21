@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__order_items
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.hofy_app.order_items source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__order_items__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: order_id
+        description: |
+          {{ doc("stg_deel_it_public__order_items__order_id") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__order_items__status") }}
+      
+      - name: status_updated_at
+        description: |
+          {{ doc("stg_deel_it_public__order_items__status_updated_at") }}
+      
+      - name: is_approved
+        description: |
+          {{ doc("stg_deel_it_public__order_items__is_approved") }}
+      
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__order_items__created_by") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__order_items__created_at") }}
+      
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__order_items__updated_by") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__order_items__updated_at") }}
+      
+      - name: variant_id
+        description: |
+          {{ doc("stg_deel_it_public__order_items__variant_id") }}
+      
+      - name: rental_term
+        description: |
+          {{ doc("stg_deel_it_public__order_items__rental_term") }}
+      
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_it_public__order_items__assignment_id") }}
+      
+      - name: acquisition_type
+        description: |
+          {{ doc("stg_deel_it_public__order_items__acquisition_type") }}
+      
+      - name: budget_amount
+        description: |
+          {{ doc("stg_deel_it_public__order_items__budget_amount") }}
+      
+      - name: budget_currency
+        description: |
+          {{ doc("stg_deel_it_public__order_items__budget_currency") }}
+      
+      - name: payment_schema
+        description: |
+          {{ doc("stg_deel_it_public__order_items__payment_schema") }}
+      
+      - name: service_bundle_id
+        description: |
+          {{ doc("stg_deel_it_public__order_items__service_bundle_id") }}
+      
+      - name: service_payment_schema
+        description: |
+          {{ doc("stg_deel_it_public__order_items__service_payment_schema") }}
+      
+      - name: warranty_bundle_id
+        description: |
+          {{ doc("stg_deel_it_public__order_items__warranty_bundle_id") }}
+      
+      - name: warranty_payment_schema
+        description: |
+          {{ doc("stg_deel_it_public__order_items__warranty_payment_schema") }}
+      
+      - name: express_delivery_requested
+        description: |
+          {{ doc("stg_deel_it_public__order_items__express_delivery_requested") }} 

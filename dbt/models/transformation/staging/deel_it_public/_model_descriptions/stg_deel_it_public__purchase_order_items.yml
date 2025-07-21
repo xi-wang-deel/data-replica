@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__purchase_order_items
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.hofy_app.purchase_order_items source for downstream data modeling.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: variant_id
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__variant_id") }}
+
+      - name: purchase_order_id
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__purchase_order_id") }}
+
+      - name: unit_price_amount
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__unit_price_amount") }}
+
+      - name: unit_price_currency
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__unit_price_currency") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__quantity") }}
+
+      - name: billed_quantity
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__billed_quantity") }}
+
+      - name: received_quantity
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__received_quantity") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__price_amount") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__price_currency") }}
+
+      - name: warranty
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__warranty") }}
+
+      - name: receipt_status
+        description: |
+          {{ doc("stg_deel_it_public__purchase_order_items__receipt_status") }} 

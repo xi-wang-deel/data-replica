@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: int_deel_it_request_approvals
+    config:
+      group: deel_it
+
+    description: |
+      Request approval status analysis for deel_it orders, determining if requests were fully approved, partially approved, or fully disapproved
+
+    columns:
+      - name: order_id
+        description: |
+          {{ doc("int_deel_it_request_approvals__order_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: was_request_fully_approved
+        description: |
+          {{ doc("int_deel_it_request_approvals__was_request_fully_approved") }}
+
+      - name: was_request_partially_approved
+        description: |
+          {{ doc("int_deel_it_request_approvals__was_request_partially_approved") }}
+
+      - name: was_request_fully_disapproved
+        description: |
+          {{ doc("int_deel_it_request_approvals__was_request_fully_disapproved") }} 

@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_deel_it_is_new_starter_assignment
+    config:
+      group: deel_it
+
+    description: |
+      Assignment-level flag indicating whether the delivery was for a new starter based on employee start date comparison
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_is_new_starter_assignment__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: was_new_starter_delivery
+        description: |
+          {{ doc("int_deel_it_is_new_starter_assignment__was_new_starter_delivery") }} 

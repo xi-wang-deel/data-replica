@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: int_deel_it_request_items
+    config:
+      group: deel_it
+
+    description: |
+      Request items with approval status information for deel_it domain, combining order items with their approval status
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_request_items__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: |
+          {{ doc("int_deel_it_request_items__order_id") }}
+
+      - name: status
+        description: |
+          {{ doc("int_deel_it_request_items__status") }}
+
+      - name: status_updated_at
+        description: |
+          {{ doc("int_deel_it_request_items__status_updated_at") }}
+
+      - name: is_approved
+        description: |
+          {{ doc("int_deel_it_request_items__is_approved") }}
+
+      - name: created_by
+        description: |
+          {{ doc("int_deel_it_request_items__created_by") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_request_items__created_at") }}
+
+      - name: updated_by
+        description: |
+          {{ doc("int_deel_it_request_items__updated_by") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_deel_it_request_items__updated_at") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_request_items__variant_id") }}
+
+      - name: rental_term
+        description: |
+          {{ doc("int_deel_it_request_items__rental_term") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_request_items__assignment_id") }}
+
+      - name: acquisition_type
+        description: |
+          {{ doc("int_deel_it_request_items__acquisition_type") }}
+
+      - name: budget_amount
+        description: |
+          {{ doc("int_deel_it_request_items__budget_amount") }}
+
+      - name: budget_currency
+        description: |
+          {{ doc("int_deel_it_request_items__budget_currency") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("int_deel_it_request_items__payment_schema") }}
+
+      - name: service_bundle_id
+        description: |
+          {{ doc("int_deel_it_request_items__service_bundle_id") }}
+
+      - name: service_payment_schema
+        description: |
+          {{ doc("int_deel_it_request_items__service_payment_schema") }}
+
+      - name: warranty_bundle_id
+        description: |
+          {{ doc("int_deel_it_request_items__warranty_bundle_id") }}
+
+      - name: warranty_payment_schema
+        description: |
+          {{ doc("int_deel_it_request_items__warranty_payment_schema") }}
+
+      - name: express_delivery_requested
+        description: |
+          {{ doc("int_deel_it_request_items__express_delivery_requested") }}
+
+      - name: was_request_fully_approved
+        description: |
+          {{ doc("int_deel_it_request_items__was_request_fully_approved") }}
+
+      - name: was_request_partially_approved
+        description: |
+          {{ doc("int_deel_it_request_items__was_request_partially_approved") }}
+
+      - name: was_request_fully_disapproved
+        description: |
+          {{ doc("int_deel_it_request_items__was_request_fully_disapproved") }} 

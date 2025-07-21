@@ -1,0 +1,178 @@
+version: 2
+
+models:
+  - name: int_deel_it_assignments
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive assignments model with enriched data including contract information, user details, organization data, inspection results, and delivery tracking
+
+    columns:
+      - name: id
+        description: '{{ doc("int_deel_it_assignments__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: '{{ doc("int_deel_it_assignments__order_id") }}'
+
+      - name: public_id
+        description: '{{ doc("int_deel_it_assignments__public_id") }}'
+
+      - name: contract_id
+        description: '{{ doc("int_deel_it_assignments__contract_id") }}'
+
+      - name: contract_type
+        description: '{{ doc("int_deel_it_assignments__contract_type") }}'
+
+      - name: assignment_type
+        description: '{{ doc("int_deel_it_assignments__assignment_type") }}'
+
+      - name: created_at
+        description: '{{ doc("int_deel_it_assignments__created_at") }}'
+
+      - name: rental_contract_id
+        description: '{{ doc("int_deel_it_assignments__rental_contract_id") }}'
+
+      - name: purchase_contract_id
+        description: '{{ doc("int_deel_it_assignments__purchase_contract_id") }}'
+
+      - name: original_rental_contract_id
+        description: '{{ doc("int_deel_it_assignments__original_rental_contract_id") }}'
+
+      - name: delivery_pending_at
+        description: '{{ doc("int_deel_it_assignments__delivery_pending_at") }}'
+
+      - name: latest_delivery_on
+        description: '{{ doc("int_deel_it_assignments__latest_delivery_on") }}'
+
+      - name: update_otd_reason
+        description: '{{ doc("int_deel_it_assignments__update_otd_reason") }}'
+
+      - name: item_id
+        description: '{{ doc("int_deel_it_assignments__item_id") }}'
+
+      - name: serial_number
+        description: '{{ doc("int_deel_it_assignments__serial_number") }}'
+
+      - name: item_ownership
+        description: '{{ doc("int_deel_it_assignments__item_ownership") }}'
+
+      - name: user_id
+        description: '{{ doc("int_deel_it_assignments__user_id") }}'
+
+      - name: employee_start_date
+        description: '{{ doc("int_deel_it_assignments__employee_start_date") }}'
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_assignments__organization_id") }}'
+
+      - name: organization_name
+        description: '{{ doc("int_deel_it_assignments__organization_name") }}'
+
+      - name: status
+        description: '{{ doc("int_deel_it_assignments__status") }}'
+
+      - name: status_updated_at
+        description: '{{ doc("int_deel_it_assignments__status_updated_at") }}'
+
+      - name: is_loaner
+        description: '{{ doc("int_deel_it_assignments__is_loaner") }}'
+
+      - name: is_replacement
+        description: '{{ doc("int_deel_it_assignments__is_replacement") }}'
+
+      - name: is_redistribution
+        description: '{{ doc("int_deel_it_assignments__is_redistribution") }}'
+
+      - name: is_store_and_reuse_collection
+        description: '{{ doc("int_deel_it_assignments__is_store_and_reuse_collection") }}'
+
+      - name: is_store_and_reuse_delivery
+        description: '{{ doc("int_deel_it_assignments__is_store_and_reuse_delivery") }}'
+
+      - name: is_store_and_reuse
+        description: '{{ doc("int_deel_it_assignments__is_store_and_reuse") }}'
+
+      - name: collection_reason
+        description: '{{ doc("int_deel_it_assignments__collection_reason") }}'
+
+      - name: assignment_exception
+        description: '{{ doc("int_deel_it_assignments__assignment_exception") }}'
+
+      - name: item_grade_on_inspection
+        description: '{{ doc("int_deel_it_assignments__item_grade_on_inspection") }}'
+
+      - name: item_inspection_id
+        description: '{{ doc("int_deel_it_assignments__item_inspection_id") }}'
+
+      - name: configuration_status
+        description: '{{ doc("int_deel_it_assignments__configuration_status") }}'
+
+      - name: configured_at
+        description: '{{ doc("int_deel_it_assignments__configured_at") }}'
+
+      - name: variant_id
+        description: '{{ doc("int_deel_it_assignments__variant_id") }}'
+
+      - name: contract_variant_id
+        description: '{{ doc("int_deel_it_assignments__contract_variant_id") }}'
+
+      - name: is_substitution
+        description: '{{ doc("int_deel_it_assignments__is_substitution") }}'
+
+      - name: delivery_shipment_id
+        description: '{{ doc("int_deel_it_assignments__delivery_shipment_id") }}'
+
+      - name: delivery_address_id
+        description: '{{ doc("int_deel_it_assignments__delivery_address_id") }}'
+
+      - name: collection_shipment_id
+        description: '{{ doc("int_deel_it_assignments__collection_shipment_id") }}'
+
+      - name: item_assignment_sequence
+        description: '{{ doc("int_deel_it_assignments__item_assignment_sequence") }}'
+
+      - name: item_assignment_sequence_reversed
+        description: '{{ doc("int_deel_it_assignments__item_assignment_sequence_reversed") }}'
+
+      - name: contract_assignment_sequence_reversed
+        description: '{{ doc("int_deel_it_assignments__contract_assignment_sequence_reversed") }}'
+
+      - name: idx_shipment_assignments
+        description: '{{ doc("int_deel_it_assignments__idx_shipment_assignments") }}'
+
+      - name: idx_item_shipments
+        description: '{{ doc("int_deel_it_assignments__idx_item_shipments") }}'
+
+      - name: was_new_starter_delivery
+        description: '{{ doc("int_deel_it_assignments__was_new_starter_delivery") }}'
+
+      - name: express_delivery_requested
+        description: '{{ doc("int_deel_it_assignments__express_delivery_requested") }}'
+
+      - name: organization_approved_order_sequence
+        description: '{{ doc("int_deel_it_assignments__organization_approved_order_sequence") }}'
+
+      - name: user_approved_order_sequence
+        description: '{{ doc("int_deel_it_assignments__user_approved_order_sequence") }}'
+
+      - name: organization_user_first_order_sequence
+        description: '{{ doc("int_deel_it_assignments__organization_user_first_order_sequence") }}'
+
+      - name: delivered_on
+        description: '{{ doc("int_deel_it_assignments__delivered_on") }}'
+
+      - name: was_ever_delivered
+        description: '{{ doc("int_deel_it_assignments__was_ever_delivered") }}'
+
+      - name: assignment_notes
+        description: '{{ doc("int_deel_it_assignments__assignment_notes") }}'
+
+      - name: supplier_name
+        description: '{{ doc("int_deel_it_assignments__supplier_name") }}'
+
+      - name: public_item_id
+        description: '{{ doc("int_deel_it_assignments__public_item_id") }}' 

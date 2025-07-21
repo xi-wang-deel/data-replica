@@ -38,3 +38,8 @@ sources:
       - name: products
       - name: variant_prices
       - name: product_category_hierarchy
+      - name: order_items
+      - name: hofy_subsidiaries
+      - name: suppliers
+      - name: purchase_order_items
+      - name: purchase_orders

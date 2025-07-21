@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: int_deel_it_order_items
+    config:
+      group: deel_it
+
+    description: |
+      Order items with enriched data including variant information, assignment details, shipment information, and currency conversions
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_order_items__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: |
+          {{ doc("int_deel_it_order_items__order_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("int_deel_it_order_items__user_id") }}
+
+      - name: order_date
+        description: |
+          {{ doc("int_deel_it_order_items__order_date") }}
+
+      - name: order_status
+        description: |
+          {{ doc("int_deel_it_order_items__order_status") }}
+
+      - name: order_item_status
+        description: |
+          {{ doc("int_deel_it_order_items__order_item_status") }}
+
+      - name: is_approved
+        description: |
+          {{ doc("int_deel_it_order_items__is_approved") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_order_items__created_at") }}
+
+      - name: decision_at
+        description: |
+          {{ doc("int_deel_it_order_items__decision_at") }}
+
+      - name: delivery_address_id
+        description: |
+          {{ doc("int_deel_it_order_items__delivery_address_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_order_items__variant_id") }}
+
+      - name: budget_amount
+        description: |
+          {{ doc("int_deel_it_order_items__budget_amount") }}
+
+      - name: budget_currency
+        description: |
+          {{ doc("int_deel_it_order_items__budget_currency") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("int_deel_it_order_items__payment_schema") }}
+
+      - name: service_bundle_id
+        description: |
+          {{ doc("int_deel_it_order_items__service_bundle_id") }}
+
+      - name: warranty_bundle_id
+        description: |
+          {{ doc("int_deel_it_order_items__warranty_bundle_id") }}
+
+      - name: is_store_and_reuse
+        description: |
+          {{ doc("int_deel_it_order_items__is_store_and_reuse") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_order_items__assignment_id") }}
+
+      - name: from_warehouse_id
+        description: |
+          {{ doc("int_deel_it_order_items__from_warehouse_id") }}
+
+      - name: from_warehouse_country_code
+        description: |
+          {{ doc("int_deel_it_order_items__from_warehouse_country_code") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("int_deel_it_order_items__is_main_hofy_warehouse") }}
+
+      - name: express_delivery_requested
+        description: |
+          {{ doc("int_deel_it_order_items__express_delivery_requested") }}
+
+      - name: organization_approved_order_sequence
+        description: |
+          {{ doc("int_deel_it_order_items__organization_approved_order_sequence") }}
+
+      - name: user_approved_order_sequence
+        description: |
+          {{ doc("int_deel_it_order_items__user_approved_order_sequence") }}
+
+      - name: organization_user_first_order_sequence
+        description: |
+          {{ doc("int_deel_it_order_items__organization_user_first_order_sequence") }}
+
+      - name: delivery_address_country_code
+        description: |
+          {{ doc("int_deel_it_order_items__delivery_address_country_code") }}
+
+      - name: delivery_address_country_name
+        description: |
+          {{ doc("int_deel_it_order_items__delivery_address_country_name") }}
+
+      - name: delivery_address_region
+        description: |
+          {{ doc("int_deel_it_order_items__delivery_address_region") }}
+
+      - name: delivery_address_is_core
+        description: |
+          {{ doc("int_deel_it_order_items__delivery_address_is_core") }}
+
+      - name: sku
+        description: |
+          {{ doc("int_deel_it_order_items__sku") }}
+
+      - name: product_id
+        description: |
+          {{ doc("int_deel_it_order_items__product_id") }}
+
+      - name: product_name
+        description: |
+          {{ doc("int_deel_it_order_items__product_name") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("int_deel_it_order_items__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_deel_it_order_items__product_category") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("int_deel_it_order_items__parent_product_category") }}
+
+      - name: was_custom_sourced
+        description: |
+          {{ doc("int_deel_it_order_items__was_custom_sourced") }}
+
+      - name: item_procurement_price_gbp
+        description: |
+          {{ doc("int_deel_it_order_items__item_procurement_price_gbp") }} 

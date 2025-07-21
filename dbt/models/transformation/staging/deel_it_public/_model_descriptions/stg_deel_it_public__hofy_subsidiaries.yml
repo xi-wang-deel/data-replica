@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__hofy_subsidiaries
+    config:
+      group: deel_it
+
+    description: Staging model for hofy_subsidiaries from the hofy_app source. This model cleans and prepares the hofy_subsidiaries data for further transformation.
+
+    columns:
+
+      - name: id
+        description: '{{ doc("stg_deel_it_public__hofy_subsidiaries__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hofy_subsidiary_name
+        description: '{{ doc("stg_deel_it_public__hofy_subsidiaries__hofy_subsidiary_name") }}'
+
+      - name: located_in
+        description: '{{ doc("stg_deel_it_public__hofy_subsidiaries__located_in") }}'
+
+      - name: alias
+        description: '{{ doc("stg_deel_it_public__hofy_subsidiaries__alias") }}' 

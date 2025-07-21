@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: int_deel_it_requests
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive requests model for deel_it domain with approval status, user information, address details, and order sequences
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_requests__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: public_id
+        description: |
+          {{ doc("int_deel_it_requests__public_id") }}
+
+      - name: status
+        description: |
+          {{ doc("int_deel_it_requests__status") }}
+
+      - name: user_id
+        description: |
+          {{ doc("int_deel_it_requests__user_id") }}
+
+      - name: created_by
+        description: |
+          {{ doc("int_deel_it_requests__created_by") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_requests__created_at") }}
+
+      - name: decision_by
+        description: |
+          {{ doc("int_deel_it_requests__decision_by") }}
+
+      - name: decision_at
+        description: |
+          {{ doc("int_deel_it_requests__decision_at") }}
+
+      - name: updated_by
+        description: |
+          {{ doc("int_deel_it_requests__updated_by") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_deel_it_requests__updated_at") }}
+
+      - name: delivery_address_id
+        description: |
+          {{ doc("int_deel_it_requests__delivery_address_id") }}
+
+      - name: delivery_address_country_code
+        description: |
+          {{ doc("int_deel_it_requests__delivery_address_country_code") }}
+
+      - name: delivery_address_country_name
+        description: |
+          {{ doc("int_deel_it_requests__delivery_address_country_name") }}
+
+      - name: delivery_address_region
+        description: |
+          {{ doc("int_deel_it_requests__delivery_address_region") }}
+
+      - name: delivery_address_is_core
+        description: |
+          {{ doc("int_deel_it_requests__delivery_address_is_core") }}
+
+      - name: residence_address_id
+        description: |
+          {{ doc("int_deel_it_requests__residence_address_id") }}
+
+      - name: delivery_fee_amount
+        description: |
+          {{ doc("int_deel_it_requests__delivery_fee_amount") }}
+
+      - name: delivery_fee_currency
+        description: |
+          {{ doc("int_deel_it_requests__delivery_fee_currency") }}
+
+      - name: express_delivery_fee_amount
+        description: |
+          {{ doc("int_deel_it_requests__express_delivery_fee_amount") }}
+
+      - name: express_delivery_fee_currency
+        description: |
+          {{ doc("int_deel_it_requests__express_delivery_fee_currency") }}
+
+      - name: auto_approved
+        description: |
+          {{ doc("int_deel_it_requests__auto_approved") }}
+
+      - name: note
+        description: |
+          {{ doc("int_deel_it_requests__note") }}
+
+      - name: is_manager_order
+        description: |
+          {{ doc("int_deel_it_requests__is_manager_order") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_requests__organization_id") }}
+
+      - name: was_request_fully_approved
+        description: |
+          {{ doc("int_deel_it_requests__was_request_fully_approved") }}
+
+      - name: was_request_partially_approved
+        description: |
+          {{ doc("int_deel_it_requests__was_request_partially_approved") }}
+
+      - name: was_request_fully_disapproved
+        description: |
+          {{ doc("int_deel_it_requests__was_request_fully_disapproved") }}
+
+      - name: organization_approved_order_sequence
+        description: |
+          {{ doc("int_deel_it_requests__organization_approved_order_sequence") }}
+
+      - name: user_approved_order_sequence
+        description: |
+          {{ doc("int_deel_it_requests__user_approved_order_sequence") }}
+
+      - name: organization_user_first_order_sequence
+        description: |
+          {{ doc("int_deel_it_requests__organization_user_first_order_sequence") }} 
