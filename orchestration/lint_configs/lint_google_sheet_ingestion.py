@@ -1,6 +1,7 @@
 from enum import Enum
 from jsonschema import Draft7Validator
 from orchestration.utils.gsheet_utils import GoogleSheetClient
+from orchestration.utils.github_utils import get_pr_file_changes
 from typing import Any, Dict, List
 import logging
 import os
@@ -71,6 +72,19 @@ def validate_configs(configs: List[Dict[str, str]], schema: Dict[str, Any]) -> b
         return False
     logging.info("Configuration validation successful.")
     return True
+
+
+def get_added_tables(file_path: str) -> List[str]:
+    """
+    Get all added configurations
+    """
+    added_lines = [file["added_lines"] for file in get_pr_file_changes() if file["file_path"] == file_path][0]
+    added_configs = []
+    for line in added_lines:
+        if line.startswith("- table_name:"):
+            added_configs.append(line.split(":")[-1].strip())
+
+    return added_configs
 
 
 def test_connections(configs: List[Dict[str, str]]):
@@ -150,13 +164,15 @@ def main():
 
     # Load the configuration and schema
     configs = get_config_yaml(file_path)
+    added_tables = get_added_tables(file_path)
+    added_configs = [config for config in configs if config["table_name"] in added_tables]
     schema = define_schema()
 
     # Validate schema and unique names
-    is_valid_schema = validate_configs(configs, schema)
-    has_unique_names = check_unique_names(configs)
-    has_valid_connections = test_connections(configs)
-    has_valid_schedules = test_schedules(configs)
+    is_valid_schema = validate_configs(added_configs, schema)
+    has_unique_names = check_unique_names(added_configs)
+    has_valid_connections = test_connections(added_configs)
+    has_valid_schedules = test_schedules(added_configs)
 
     # Exit with error code if validation fails
     if not is_valid_schema or not has_unique_names or not has_valid_connections or not has_valid_schedules:

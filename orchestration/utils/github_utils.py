@@ -6,9 +6,9 @@ import select
 from requests.adapters import HTTPAdapter
 from urllib3 import __version__ as urllib3_version
 from urllib3.util import Retry
-
 from orchestration.utils.secrets import PR_NUMBER, COMMIT_SHA, GIT_BUILD_EVENT, GITHUB_AUTH_TOKEN, WORKFLOW_RUN_ID
 from orchestration.utils.snowflake_utils import execute_query
+from typing import List, Dict
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
@@ -322,3 +322,43 @@ def get_workflow_link(repo_name: str = REPO, workflow_run_id: str = WORKFLOW_RUN
     Returns link of the workflow run
     """
     return f"https://github.com/letsdeel/{repo_name}/actions/runs/{workflow_run_id}"
+
+
+def get_pr_file_changes(pr_number: int = PR_NUMBER, repo: str = REPO, token: str = GITHUB_AUTH_TOKEN) -> List[Dict]:
+    """
+    Gets the changed lines for each file in the PR
+    """
+    url = f"https://api.github.com/repos/letsdeel/{repo}/pulls/{pr_number}/files"
+    headers = {
+        "Authorization": f"token {token}",
+        "Accept": "application/vnd.github.v3+json"
+    }
+
+    response = requests.get(url, headers=headers)
+    response.raise_for_status()
+
+    results = []
+
+    for file in response.json():
+        patch = file.get("patch")
+        if not patch:
+            continue
+
+        added_lines = []
+        deleted_lines = []
+
+        for line in patch.splitlines():
+            if line.startswith("@@"):
+                continue
+            elif line.startswith("+") and not line.startswith("+++"):
+                added_lines.append(line[1:].rstrip())
+            elif line.startswith("-") and not line.startswith("---"):
+                deleted_lines.append(line[1:].rstrip())
+
+        results.append({
+            "file_path": file["filename"],
+            "added_lines": added_lines,
+            "deleted_lines": deleted_lines
+        })
+
+    return results

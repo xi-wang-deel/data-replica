@@ -354,18 +354,6 @@
   schedule: DAYS_01
   owner: data_platform
 
-- table_name: employee_benefits_healthcare
-  sheet_url: https://docs.google.com/spreadsheets/d/1lf3TVY7WTnF6IiEta5dvedcGIKWIx8f0zw4Sg8MAEgI/edit?gid=0#gid=0
-  named_range: healthcare_ingestion
-  schedule: HOURS_01
-  owner: finance
-
-- table_name: deel_sales_desk_resolution_rating
-  sheet_url: https://docs.google.com/spreadsheets/d/1zmfOSmXOtWFeqcxB45nKSqPHawTNqs0AmdvVKEyDgqQ/edit?gid=345849553#gid=345849553
-  named_range: deel_desk_csat_score_ingestion
-  schedule: HOURS_06
-  owner: ops
-
 - table_name: safeguard_payroll_cycles
   sheet_url: https://docs.google.com/spreadsheets/d/1PHgZrminZXhN-1V7Oq4g2vx1Ykeg_hHfZ3F3Jj40U48/edit?gid=0#gid=0
   named_range: FivetranIngestion
@@ -394,4 +382,16 @@
   sheet_url: https://docs.google.com/spreadsheets/d/15bGCrJ_mOe8aLkkbjGtFfdJENWXO2sSRS7QjQISM1K8/edit?gid=0#gid=0
   named_range: product_feature_list
   schedule: HOURS_12
+  owner: ops
+
+- table_name: employee_benefits_healthcare
+  sheet_url: https://docs.google.com/spreadsheets/d/1lf3TVY7WTnF6IiEta5dvedcGIKWIx8f0zw4Sg8MAEgI/edit?gid=0#gid=0
+  named_range: healthcare_ingestion
+  schedule: HOURS_01
+  owner: finance
+
+- table_name: deel_sales_desk_resolution_rating
+  sheet_url: https://docs.google.com/spreadsheets/d/1zmfOSmXOtWFeqcxB45nKSqPHawTNqs0AmdvVKEyDgqQ/edit?gid=345849553#gid=345849553
+  named_range: deel_desk_csat_score_ingestion
+  schedule: HOURS_06
   owner: ops
