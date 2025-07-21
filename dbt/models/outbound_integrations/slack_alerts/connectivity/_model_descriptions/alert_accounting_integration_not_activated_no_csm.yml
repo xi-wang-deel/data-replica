@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: alert_accounting_integration_not_activated_no_csm
+    config:
+      group: connectivity
+    description: |
+      Generates Slack alerts for clients without a CSM when an accounting integration remains unactivated 6 weeks after connection.
