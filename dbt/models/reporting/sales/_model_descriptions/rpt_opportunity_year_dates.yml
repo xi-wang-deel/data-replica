@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: rpt_opportunity_year_dates
+    config:
+      group: sales
+    description: |
+      Data Owner: GTM Analytics
+
+      Description: For each opportunity, this model calculates the start and end date for each year in the Opportunity Line Items.
+      This is what the customer sees in their PDFs as Year 1, Year 2, etc.
+      Some logic is used to approximate the start and end date if they are not available in the Line Items (likely data errors).
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_opportunity_year_dates__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: end_date_from_line_items
+        description: |
+          {{ doc("rpt_opportunity_year_dates__end_date_from_line_items") }}
+
+      - name: has_quote
+        description: |
+          {{ doc("int_salesforce_opportunities__has_quote") }}
+
+      - name: opportunity_length_years
+        description: |
+          {{ doc("rpt_opportunity_year_dates__opportunity_length_years") }}
+
+      - name: order_form_year
+        description: |
+          {{ doc("rpt_opportunity_year_dates__order_form_year") }}
+
+      - name: start_date_from_line_items
+        description: |
+          {{ doc("rpt_opportunity_year_dates__start_date_from_line_items") }}
+
+      - name: order_form_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_end_date") }}
+
+      - name: order_form_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_start_date") }}
+
+      - name: order_form_year_end_date
+        description: |
+          {{ doc("rpt_opportunity_year_dates__order_form_year_end_date") }}
+
+      - name: order_form_year_start_date
+        description: |
+          {{ doc("rpt_opportunity_year_dates__order_form_year_start_date") }}

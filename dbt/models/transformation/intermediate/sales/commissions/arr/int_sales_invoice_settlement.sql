@@ -33,7 +33,6 @@ final as (
     from invoices
     where
         status not in ('failed', 'refunded', 'credited')
-        and issued_at <= current_date
 )
 
 select * from final

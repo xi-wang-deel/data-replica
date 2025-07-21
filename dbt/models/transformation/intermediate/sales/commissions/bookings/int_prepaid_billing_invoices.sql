@@ -32,16 +32,36 @@ final as (
         ) as contract_id_with_status,
 
         cc.prepaid_amount_total + cc.amount_granted + cc.loyalty_credits + cc.partner_credits as total_order_cost,
+        cc.billing_frequency,
+        cc.invoices_per_year,
 
         cc.created_at::date as contract_created_at,
         cc.start_date::date as contract_start_at,
         cc.end_date::date as contract_end_at,
-        datediff('year', cc.start_date, cc.end_date) as contract_lenth_years,
-        floor(datediff('month', cc.start_date::date, bp.start_date::date) / 12 + 1) as billing_year,
+        datediff('year', cc.start_date, cc.end_date) as contract_length_years,
+
         dense_rank() over (partition by cc.prepaid_billing_client_contract_id order by bp.start_date) as billing_period,
         bp.start_date::date as period_start_date,
         bp.end_date::date as period_end_date,
+        greatest_ignore_nulls(
+            1, -- minimum year is 1
+            case
+                -- standard billing frequency
+                when cc.invoices_per_year is not null then floor((billing_period - 1) / cc.invoices_per_year) + 1
+                -- fallback compares the billing period date to the original contract's date
+                else floor(
+                    datediff(
+                        'month',
+                        cc.start_date::date,
+                        -- add 1 day to period_start_date to avoid edge case where period_start_date's are consistently 1 day less than contract_start_date
+                        dateadd(day, iff(day(period_start_date + interval '1 day') = day(contract_start_at), 1, 0), bp.start_date::date)
+                    )
+                    / 12 + 1
+                )
+            end
+        ) as billing_year,
         bp.invoice_id,
+
         i.status as invoice_status,
         i.issued_at as invoice_issued_at,
         case

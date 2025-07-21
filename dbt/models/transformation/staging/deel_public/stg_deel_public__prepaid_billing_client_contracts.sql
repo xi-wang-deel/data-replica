@@ -32,6 +32,12 @@ with final as (
         partner_credits::number(10, 2) as partner_credits,
         auto_renewal_opt_out_days::int as auto_renewal_opt_out_days,
         credit_rollover_percent / 100 as credit_rollover_percent,
+        case
+            when billing_frequency = 'MONTHLY' then 12
+            when billing_frequency = 'QUARTERLY' then 4
+            when billing_frequency = 'SEMIANNUALLY' then 2
+            when billing_frequency = 'ANNUALLY' then 1
+        end as invoices_per_year,
 
         -- Booleans
         is_superseding,

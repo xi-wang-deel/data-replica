@@ -272,6 +272,14 @@ Defines is the order form is superseding the original one for the Account
 Order Form signature date. Defined when DealRoom Status moves to `won`.
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__order_form_start_date %}
+Start Date on the order form contract
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__order_form_end_date %}
+End Date on the order form contract
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__global_payroll_solution_engineer_user_id %}
 User ID of the GP Solution Engineer for the opportunity; global_payroll_solution_engineer_user_c in Salesforce
 {% enddocs %}
@@ -409,14 +417,6 @@ Number of days of notice that the client must give to opt out of auto-renewing t
 
 {% docs stg_salesforce_deel_opportunities__late_renewal_dd_exception_days %}
 Number of days that Deal Desk is allowing an opportunity to be renewed after its deadline.
-{% enddocs %}
-
-{% docs stg_salesforce_deel_opportunities__order_form_start_date %}
-Start date of the order form.
-{% enddocs %}
-
-{% docs stg_salesforce_deel_opportunities__order_form_end_date %}
-End date of the order form.
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__order_form_duration_months %}

@@ -60,6 +60,11 @@ Client legal entity id used for billing
 The frequency with which the prepaid billing statement is issued
 {% enddocs %}
 
+{% docs stg_deel_public__prepaid_billing_client_contracts__invoices_per_year %}
+Number of prepaid invoices per year, calculated based on the `billing_frequency`.
+`Null` for `CUSTOM` billing frequencies.
+{% enddocs %}
+
 {% docs stg_deel_public__prepaid_billing_client_contracts__sync_reference %}
 The Salesforce synchronization reference key to match each contract with its opportunity
 {% enddocs %}

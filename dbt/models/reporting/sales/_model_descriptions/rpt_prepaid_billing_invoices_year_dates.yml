@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: rpt_prepaid_billing_invoices_year_dates
+    config:
+      group: sales
+    description: |
+      Data Owner: GTM Analytics
+
+      Description: For each prepaid billing invoice, calculates the order year's start and end dates.
+      This model combines multiple sources of data to calculate the most accurate dates.
+      
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__organization_id") }}
+
+      - name: original_opportunity_id
+        description: |
+          {{ doc("rpt_parent_superseding_reference__child") }}
+
+      - name: parent_opportunity_id
+        description: |
+          {{ doc("rpt_parent_superseding_reference__parent") }}
+
+      - name: period_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__prepaid_billing_period_id") }}
+
+      - name: original_prepaid_billing_client_contract_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__prepaid_billing_client_contract_id") }}
+
+      - name: parent_prepaid_billing_client_contract_id
+        description: |
+          {{ doc("rpt_parent_superseding_reference__parent_prepaid_billing_client_contract_id") }}
+
+      - name: billing_year
+        description: |
+          {{ doc("int_prepaid_billing_invoices__billing_year") }}
+
+      - name: opportunity_year_dates_unique_key
+        description: |
+          {{ doc("rpt_opportunity_year_dates__unique_key") }}
+
+      - name: order_form_year_end_date
+        description: |
+          {{ doc("rpt_prepaid_billing_invoices_year_dates__order_form_year_end_date") }}
+
+      - name: order_form_year_start_date
+        description: |
+          {{ doc("rpt_prepaid_billing_invoices_year_dates__order_form_year_start_date") }}
+
+      - name: original_contract_end_date
+        description: |
+          {{ doc("rpt_prepaid_billing_invoices_year_dates__original_contract_end_date") }}
+
+      - name: original_contract_start_date
+        description: |
+          {{ doc("rpt_prepaid_billing_invoices_year_dates__original_contract_start_date") }}
+
+      - name: parent_contract_end_date
+        description: |
+          {{ doc("rpt_prepaid_billing_invoices_year_dates__parent_contract_end_date") }}
+
+      - name: parent_contract_start_date
+        description: |
+          {{ doc("rpt_prepaid_billing_invoices_year_dates__parent_contract_start_date") }}

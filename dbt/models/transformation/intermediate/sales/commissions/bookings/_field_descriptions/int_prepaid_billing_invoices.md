@@ -17,10 +17,12 @@ Takes the period of billing from the pre paid client contract billing period sta
 {% enddocs %}
 
 {% docs int_prepaid_billing_invoices__billing_year %}
-Takes the year of billing from the pre paid client contract billing period start dates
+If there is a set number of invoices per year, then calculate billing year based on the invoice's billing period.
+Otherwise compare the billing period start dates to the contract's start date.
+Minimum value is 1.
 {% enddocs %}
 
-{% docs int_prepaid_billing_invoices__contract_lenth_years %}
+{% docs int_prepaid_billing_invoices__contract_length_years %}
 Difference between start and end dates for the contract
 {% enddocs %}
 

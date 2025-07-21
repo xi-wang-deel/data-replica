@@ -14,7 +14,7 @@ models:
     columns:
       - name: child
         description: |
-          {{ doc("rpt_order_form_line_items__unique_key") }}
+          {{ doc("rpt_parent_superseding_reference__child") }}
         data_tests:
           - unique
           - not_null

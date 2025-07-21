@@ -52,6 +52,14 @@ models:
         description: |
           {{ doc("int_prepaid_billing_invoices__total_order_cost") }}
 
+      - name: billing_frequency
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__billing_frequency") }}
+
+      - name: invoices_per_year
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__invoices_per_year") }}
+
       - name: contract_created_at
         description: |
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__created_at") }}
@@ -64,9 +72,9 @@ models:
         description: |
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__end_date") }}
 
-      - name: contract_lenth_years
+      - name: contract_length_years
         description: |
-          {{ doc("int_prepaid_billing_invoices__contract_lenth_years") }}
+          {{ doc("int_prepaid_billing_invoices__contract_length_years") }}
 
       - name: invoice_year
         description: |

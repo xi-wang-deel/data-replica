@@ -229,7 +229,15 @@ models:
 
       - name: order_form_signed_date
         description: |
-          {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}  
+          {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
+
+      - name: order_form_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_start_date") }}
+
+      - name: order_form_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_end_date") }}
 
       - name: global_payroll_solution_engineer_user_id
         description: |
