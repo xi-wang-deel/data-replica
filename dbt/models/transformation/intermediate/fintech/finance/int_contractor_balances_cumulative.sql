@@ -110,7 +110,7 @@ contractor_profiles_joined as (
         ip.profile_id as contractor_profile_id,
         case
             when ip.profile_id in (35933, 35470, 48207, 43588, 47046) then 'partner'
-            when ip.profile_id in (435992, 1045097) then 'contractor' -- these profiles are contractors, but never had an is_active_on_date = true
+            when ip.profile_id in (435992, 1045097, 874743, 875299, 853583, 873969, 853464, 56741) then 'contractor' -- these profiles are contractors, but never had an is_active_on_date = true
             when sc.is_ic_profile_with_ic_contract then 'contractor'
             else 'others'
         end as contract_contractor_type
