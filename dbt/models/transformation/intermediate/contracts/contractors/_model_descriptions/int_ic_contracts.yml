@@ -1260,4 +1260,16 @@ models:
         description: |
           {{ doc("int_ic_contracts__cor_total_deposit_amount_usd") }}
 
+      - name: is_old_contract_after_upgrade
+        description: |
+          {{ doc("int_ic_contracts__is_old_contract_after_upgrade") }}
+
+      - name: is_new_contract_after_upgrade
+        description: |
+          {{ doc("int_ic_contracts__is_new_contract_after_upgrade") }}
+    
+      - name: is_old_contract_terminated_after_upgrade
+        description: |
+          {{ doc("int_ic_contracts__is_old_contract_terminated_after_upgrade") }}
+
 

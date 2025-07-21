@@ -135,3 +135,15 @@ Latest status of the COR deposit (paid, refunded etc.) for the given contract.
 {% docs int_ic_contracts__cor_total_deposit_amount_usd %}
 The total amount of cor deposit for the given contract.
 {% enddocs %}
+
+{% docs int_ic_contracts__is_old_contract_after_upgrade %}
+Booleans shows whether the given contract has been upgraded to COR using contract upgrade flow.
+{% enddocs %}
+
+{% docs int_ic_contracts__is_new_contract_after_upgrade %}
+Booleans shows whether this is the COR contract after contract upgrade.
+{% enddocs %}
+
+{% docs int_ic_contracts__is_old_contract_terminated_after_upgrade %}
+Booleans shows whether the given contract has been upgraded to COR using contract upgrade flow and terminated due to the upgrade.
+{% enddocs %}

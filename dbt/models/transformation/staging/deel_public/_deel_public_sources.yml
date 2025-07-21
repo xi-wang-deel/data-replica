@@ -434,3 +434,4 @@ sources:
       - name: compliance_digest_newsletter_subscriptions
       - name: compliance_digest_newsletter_users
       - name: compliance_email_notification_preferences
+      - name: contract_upgrades

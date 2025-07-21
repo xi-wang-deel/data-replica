@@ -185,19 +185,29 @@ all_cor_deposits as (
     group by all
 ),
 
+-- Upgraded Contracts
+contract_upgrades as (
+   select
+       original_contract_id,
+       upgraded_contract_id
+   from {{ ref('stg_deel_public__contract_upgrades') }}
+   qualify row_number() over (partition by original_contract_id order by created_at desc) = 1
+),
+
+
 base_contracts as (
     select
         -- Fields taken directly from int_contracts
         {{ dbt_utils.star(from=ref('int_contracts'), 
             except=['eor_employee_contract_id', 'eor_employee_contract_oid', 'eor_contract_id', 'eor_id', 'worker_country_id',
-                'client_country_id', 'org_country_id', 'eor_team_id', 'payroll_legal_entity_id', 'current_tags,' 'national_register_number', 'is_usp_embedded_contract',
-                'eor_employee_contract_admin_dash_link', 'eor_signature_on_sow', 'eor_has_work_visa', 'eor_start_date_buffer'
+                'client_country_id', 'org_country_id', 'eor_team_id', 'payroll_legal_entity_id', 'current_tags', 'national_register_number', 'is_usp_embedded_contract',
+                'eor_employee_contract_admin_dash_link', 'eor_signature_on_sow', 'eor_has_work_visa', 'eor_start_date_buffer',
                 'time_to_countersign_eor_ea', 'eor_signed_sow_at', 'eor_signed_ea_at', 'eor_expected_pay_date', 'eor_employee_additional_information_reviewed_at',
                 'eor_probation_period', 'eor_country_specific_check_items_done', 'job_title', 'worker_name', 'worker_country', 'worker_country_full_name', 'worker_country_common_name',
                 'worker_country_official_name', 'worker_country_deel_region', 'worker_country_sub_region',
                 'worker_legal_company_name', 'worker_company_country', 'worker_job_title', 'client_country', 'client_country_full_name',
                 'client_deel_region', 'client_sub_region', 'client_legal_company_name', 'client_company_country', 'is_salary_insight_match', 'confidence', 'eor_signature_on_ea', 'employment_state_final',
-                'employment_country', 'employment_country_full_name', 'employment_country_common_name', 'employment_country_official_name', 'employment_country_deel_region'
+                'employment_country', 'employment_country_full_name', 'employment_country_common_name', 'employment_country_official_name', 'employment_country_deel_region',
                 'employment_country_sub_region', 'company_name', 'legal_company_name_clean', 'legal_entity_country_code', 'organization_country_code', 'org_country_full_name',
                 'org_country_common_name','org_country_official_name', 'org_country_deel_region', 'org_country_sub_region', 'eor_has_mobility_management_fee_revenue', 'is_abandoned_contract', 'is_healthcare_benefit_offered',
                 'is_life_benefit_offered', 'is_pension_benefit_offered', 'is_meal_voucher_offered', 'is_fertility_benefit_offered', 'is_mental_health_benefit_offered', 'is_enrolled_to_healthcare_benefit', 'is_enrolled_to_life_benefit',
@@ -258,6 +268,9 @@ base_contracts as (
         all_cor_deposits.is_cor_deposit_required,
         all_cor_deposits.cor_total_deposit_amount_usd,
         all_cor_deposits.cor_deposit_latest_status,
+        iff(oc.original_contract_id is not null, true, false) as is_old_contract_after_upgrade,
+        iff(cu.upgraded_contract_id is not null, true, false) as is_new_contract_after_upgrade,
+        iff(cu.upgraded_contract_id is not null and c.termination_id is not null, true, false) as is_old_contract_terminated_after_upgrade,
 
         -- Revenue
         round(coalesce(lmr.fee_revenue_last_complete_month, 0), 0) as fee_revenue_last_complete_month
@@ -337,6 +350,10 @@ base_contracts as (
             on c.contract_id = ccpt.contract_id
         left join all_cor_deposits
             on c.contract_id = all_cor_deposits.contract_id
+        left join contract_upgrades as cu
+           on c.contract_id = cu.upgraded_contract_id
+       left join contract_upgrades as oc
+           on c.contract_id = oc.original_contract_id
     where c.contract_type_main = 'ic'
 ),
 

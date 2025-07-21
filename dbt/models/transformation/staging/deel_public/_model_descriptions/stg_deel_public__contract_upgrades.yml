@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_public__contract_upgrades
+
+    config:
+      group: contractors
+    description: This table tracks contract upgrades from IC to COR. Each row represents an upgrade event, storing both the original IC contract and the newly created COR contract.
+
+    columns:
+     - name: contract_upgrade_id
+       description: |
+         {{ doc("stg_deel_public__contract_upgrades__contract_upgrade_id") }}
+       data_tests:
+         - unique
+         - not_null
+
+
+     - name: original_contract_id
+       description: |
+         {{ doc("stg_deel_public__contract_upgrades__original_contract_id") }}
+
+
+     - name: upgraded_contract_id
+       description: |
+         {{ doc("stg_deel_public__contract_upgrades__upgraded_contract_id") }}
+
+
+     - name: updated_at
+       description: |
+         {{ doc("stg_deel_public__contract_upgrades__updated_at") }}
+
+
+     - name: created_at
+       description: |
+         {{ doc("stg_deel_public__contract_upgrades__created_at") }}
