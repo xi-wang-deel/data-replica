@@ -219,6 +219,7 @@ final as (
         min_invoice_gp_pending_date,
         min_invoice_ic_outstanding_date,
         min_invoice_ic_pending_date,
+        first_expected_payroll_funding_date,
         next_expected_payroll_funding_date,
 
         -- Timestamps

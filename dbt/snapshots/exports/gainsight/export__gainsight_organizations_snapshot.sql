@@ -560,7 +560,13 @@
     payroll_funding_reminders_dates as (
         select
             ile.organization_id,
-            min(ipcsm.expected_payroll_funding_date) as next_expected_payroll_funding_date
+            min(ipcsm.expected_payroll_funding_date) as first_expected_payroll_funding_date,
+            min(
+                case 
+                    when ipcsm.expected_payroll_funding_date > current_date
+                        then ipcsm.expected_payroll_funding_date
+                end
+            ) as next_expected_payroll_funding_date
 
         from
             {{ ref('int_payroll_events') }} as ipe
@@ -568,9 +574,6 @@
                 on ipe.payroll_legal_entity_id = ile.legal_entity_id
             left join {{ ref('int_payroll_calendar_steps_mapped') }} as ipcsm
                 on ipe.payroll_event_id = ipcsm.payroll_event_id
-
-        where
-            ipcsm.expected_payroll_funding_date > current_date
 
         group by 1
     ),
@@ -867,6 +870,7 @@
             gp_pending.min_invoice_gp_pending_date,
             ic_overdue.min_invoice_ic_outstanding_date,
             ic_pending.min_invoice_ic_pending_date,
+            pfrd.first_expected_payroll_funding_date,
             pfrd.next_expected_payroll_funding_date,
 
             -- Timestamps

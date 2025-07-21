@@ -262,6 +262,14 @@ Total amount in USD for pending invoices on IC contracts. That does not include 
 Earliest issued_at across current pending invoices for IC contacts. That does not include outstanding invoices with status = pending.
 {% enddocs %}
 
+{% docs export_gainsight_organizations__first_expected_payroll_funding_date %}
+Earliest expected payroll funding date for the organization.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__next_expected_payroll_funding_date %}
+Next expected payroll funding date for the organization.
+{% enddocs %}
+
 {% docs export_gainsight_organizations__count_invoices_ic_pending  %}
 Total number of pending invoices for IC contracts. That does not include outstanding invoices with status = pending.
 {% enddocs %}

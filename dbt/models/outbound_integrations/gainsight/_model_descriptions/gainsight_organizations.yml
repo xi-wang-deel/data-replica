@@ -488,9 +488,13 @@ models:
         description: |
           {{ doc("export_gainsight_organizations__min_invoice_ic_pending_date") }}
 
+      - name: first_expected_payroll_funding_date
+        description: |
+          {{ doc("export_gainsight_organizations__first_expected_payroll_funding_date") }}
+
       - name: next_expected_payroll_funding_date
         description: |
-          {{ doc("deel_employment_payroll_calendar__payroll_funding_date") }}
+          {{ doc("export_gainsight_organizations__next_expected_payroll_funding_date") }}
 
       - name: count_invoices_ic_pending
         description: |
