@@ -84,7 +84,6 @@ engagement as (
         inner join dim_date as dd
             on
                 cse.reporting_date = dd.date
-                and dd.is_month_last_day_or_now
 ),
 
 -- Retrieve information on Tech Stack
@@ -98,7 +97,6 @@ cs_tech_stack as (
         inner join dim_date as dd
             on
                 cts.reporting_date = dd.date
-                and dd.is_month_last_day_or_now
 ),
 
 -- Retrieve info on Salesforce users
@@ -217,7 +215,6 @@ int_salesforce_accounts_daily as (
         inner join dim_date as dd
             on
                 isad.partition_date = dd.date
-                and dd.is_month_last_day_or_now
 ),
 
 -- Retrieve a monthly snapshot of overdue invoices
@@ -469,9 +466,9 @@ final as (
         iromel.is_missing_churn_sub_reason,
         iromel.is_golden_organization,
         iromel.is_golden_organization_12m,
-        ifnull(iromel.total_escalations_1m, 0) > 0 as had_escalations_previous_month,
+        coalesce(iromel.total_escalations_1m, 0) > 0 as had_escalations_previous_month,
         (
-            ifnull(iromel.total_escalations_1m, 0) > 0
+            coalesce(iromel.total_escalations_1m, 0) > 0
             and (
                 (
                     iromel.is_active_start_of_last_month
