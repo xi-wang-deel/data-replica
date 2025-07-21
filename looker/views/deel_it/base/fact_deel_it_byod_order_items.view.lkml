@@ -144,6 +144,13 @@ view: fact_deel_it_byod_order_items {
     description: "The category the product belongs to (e.g., Laptop, Keyboard etc)."
   }
 
+  dimension: os {
+    type: string
+    sql: ${TABLE}.os ;;
+    group_label: "Item"
+    description: "Operating system for the item, null if not applicable"
+  }
+
   dimension: warehouse_name {
     type: string
     sql: ${TABLE}.warehouse_name ;;
