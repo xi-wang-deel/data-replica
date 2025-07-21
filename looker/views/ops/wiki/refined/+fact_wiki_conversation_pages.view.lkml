@@ -367,7 +367,7 @@ view: +fact_wiki_conversation_pages {
     type: count_distinct
     sql: ${conversation_id} ;;
     group_label: "5 - Deflection Metrics"
-    filters: [chat_support_conversation_status: "abandoned"]
+    filters: [user_category: "chat_support_client, chat_support_worker, deel_everywhere", chat_support_conversation_status: "abandoned"]
     description: "Count of conversations abandoned by users when AI is asking clarification questions"
     drill_fields: [conversation_chat_details*]
   }
@@ -376,7 +376,7 @@ view: +fact_wiki_conversation_pages {
     type: count_distinct
     sql: ${conversation_id} ;;
     group_label: "5 - Deflection Metrics"
-    filters: [chat_support_conversation_status: "escalated"]
+    filters: [user_category: "chat_support_client, chat_support_worker, deel_everywhere", chat_support_conversation_status: "escalated"]
     description: "Count of conversations requested for escalations"
     drill_fields: [conversation_chat_details*]
   }
@@ -385,7 +385,7 @@ view: +fact_wiki_conversation_pages {
     type: count_distinct
     sql: ${conversation_id} ;;
     group_label: "5 - Deflection Metrics"
-    filters: [ticket_ids: "-NULL"]
+    filters: [user_category: "chat_support_client, chat_support_worker, deel_everywhere", ticket_ids: "-NULL"]
     description: "Count of conversations failed to deflect and resulted in Zendesk tickets"
     drill_fields: [conversation_chat_details*]
   }
