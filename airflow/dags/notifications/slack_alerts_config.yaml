@@ -513,6 +513,14 @@
   message: ''
   model: alert_csm_accounting_integration_churn
 
+- name: alert_accounting_integration_churn_no_csm
+  owner: connectivity
+  type: send_query_results
+  schedule_interval: '0 8 1 * *'
+  channel: U05RNF03MN3 # User ID for testing
+  model: alert_accounting_integration_churn_no_csm
+  message: 'Here are churned/deleted accounting integrations for clients without a CSM. Please review and follow up. cc: <@U05M68KB188> <@U08C70ZFSL8>'
+
 - name: alert_accounting_integration_not_activated
   owner: connectivity
   type: query_output_to_message

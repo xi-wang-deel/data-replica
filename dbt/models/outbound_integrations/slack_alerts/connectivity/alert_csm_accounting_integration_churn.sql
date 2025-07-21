@@ -65,7 +65,7 @@ dedupped_alerts as (
     from accounting_integrations_churn as churn
         inner join organizations
             on churn.organization_id = organizations.organization_id
-        left join slack_users  -- some CSMs may not have a Slack user ID
+        inner join slack_users  -- Only include CSMs with slack_user_id
             on organizations.csm_email = slack_users.work_email
 
 ),
