@@ -16,6 +16,7 @@ with step_durations as (
         current_step,
         checklist_type,
         current_step_completed_at,
+        is_dismissible,
         legal_entity_created_at,
         'legal_entity' as profile_type,
         lag(current_step) over (partition by legal_entity_id order by current_step_completed_at asc) as previous_step,
@@ -36,6 +37,7 @@ final as (
         current_step,
         checklist_type,
         current_step_completed_at,
+        is_dismissible,
         legal_entity_created_at,
         profile_type,
         previous_step,
@@ -44,39 +46,7 @@ final as (
         seconds_spent_at_each_step / 60 as minutes_spent_at_each_step,
         sum(coalesce(seconds_spent_at_each_step / 60, 0))
             over (partition by organization_id order by current_step_completed_at asc)
-            as total_time_spent_on_all_steps,
-        case
-            when minutes_spent_at_each_step >= 0 and minutes_spent_at_each_step <= 10 then '<10m'
-            when minutes_spent_at_each_step > 10 and minutes_spent_at_each_step <= 20 then '10m-20m'
-            when minutes_spent_at_each_step > 20 and minutes_spent_at_each_step <= 30 then '20m-30m'
-            when minutes_spent_at_each_step > 30 and minutes_spent_at_each_step <= 60 then '30m-1h'
-            when minutes_spent_at_each_step > 60 and minutes_spent_at_each_step <= 120 then '1h-2h'
-            when minutes_spent_at_each_step > 120 and minutes_spent_at_each_step <= 720 then '2h-12h'
-            when minutes_spent_at_each_step > 720 and minutes_spent_at_each_step <= 1440 then '12h-1d'
-            when minutes_spent_at_each_step > 1440 and minutes_spent_at_each_step <= 2880 then '1d-2d'
-            when minutes_spent_at_each_step > 2880 and minutes_spent_at_each_step <= 4320 then '2d-3d'
-            when minutes_spent_at_each_step > 4320 and minutes_spent_at_each_step <= 5760 then '3d-4d'
-            when minutes_spent_at_each_step > 5760 and minutes_spent_at_each_step <= 7200 then '4d-5d'
-            when minutes_spent_at_each_step > 7200 and minutes_spent_at_each_step <= 8640 then '5d-6d'
-            when minutes_spent_at_each_step > 8640 and minutes_spent_at_each_step <= 10080 then '6d-7d'
-            when minutes_spent_at_each_step > 10080 then '7d<'
-        end as groups_minutes_spent_on_each_step,
-        case
-            when groups_minutes_spent_on_each_step = '<10m' then 1
-            when groups_minutes_spent_on_each_step = '10m-20m' then 2
-            when groups_minutes_spent_on_each_step = '20m-30m' then 3
-            when groups_minutes_spent_on_each_step = '30m-1h' then 4
-            when groups_minutes_spent_on_each_step = '1h-2h' then 5
-            when groups_minutes_spent_on_each_step = '2h-12h' then 6
-            when groups_minutes_spent_on_each_step = '12h-1d' then 7
-            when groups_minutes_spent_on_each_step = '1d-2d' then 8
-            when groups_minutes_spent_on_each_step = '2d-3d' then 9
-            when groups_minutes_spent_on_each_step = '3d-4d' then 10
-            when groups_minutes_spent_on_each_step = '4d-5d' then 11
-            when groups_minutes_spent_on_each_step = '5d-6d' then 12
-            when groups_minutes_spent_on_each_step = '6d-7d' then 13
-            when groups_minutes_spent_on_each_step = '7d<' then 14
-        end as groups_minutes_spent_on_each_step_number
+            as total_time_spent_on_all_steps
     from
         step_durations
 )

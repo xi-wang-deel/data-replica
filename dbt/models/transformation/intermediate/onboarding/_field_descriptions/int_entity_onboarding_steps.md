@@ -28,6 +28,10 @@ Timestamp of when the current step was completed
 Timestamp of when the entity was created
 {% enddocs %}
 
+{% docs int_entity_onboarding_steps__is_dismissible %}
+Boolean for the step not being mandatory to complete
+{% enddocs %}
+
 {% docs int_entity_onboarding_steps__organization_created_at %}
 Timestamp of when the organization was created
 {% enddocs %}

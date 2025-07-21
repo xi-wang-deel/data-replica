@@ -52,7 +52,11 @@ Boolean for step completion
 Boolean for the record being migrated from the previous onboarding db
 {% enddocs %}
 
-{% docs int_contract_onboarding_pivoted__minutes_in_contractor_onboarding %}
+{% docs int_contract_onboarding_pivoted__is_onboarding_completed %}
+Boolean for the onboarding being completed for the contract
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__minutes_in_onboarding %}
 minutes to complete checklist
 {% enddocs %}
 

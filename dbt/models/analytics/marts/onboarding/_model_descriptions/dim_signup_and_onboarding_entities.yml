@@ -54,6 +54,10 @@ models:
         description: |
           {{ doc("int_entity_onboarding_pivoted__is_peo_add_people_step_completed") }}
 
+      - name: is_peo_enroll_in_benefits_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_peo_enroll_in_benefits_step_completed") }}
+
       - name: is_peo_post_activation_completed
         description: |
           {{ doc("int_entity_onboarding_pivoted__is_peo_post_activation_completed") }}
@@ -121,6 +125,10 @@ models:
       - name: peo_add_people_step_at
         description: |
           {{ doc("int_entity_onboarding_pivoted__peo_add_people_step_at") }}
+
+      - name: peo_enroll_in_benefits_step_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__peo_enroll_in_benefits_step_at") }}
 
       - name: peo_post_activation_completed_at
         description: |

@@ -14,6 +14,7 @@ with new_onboarding_framework_events as ( -- obtaining the onboarding steps from
         entity.external_public_id as contract_oid,
         default_step.slug as current_step,
         step.completed_at::timestamp as current_step_completed_at,
+        default_step.is_dismissible,
         product.product_slug as checklist_type,
         checklist.is_migrated,
         checklist.created_at
@@ -43,10 +44,11 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['new_onboarding_framework_events.contract_oid','new_onboarding_framework_events.current_step']) }}
             as onboarding_step_id,
-        'contract' as profile_type,
+        replace(new_onboarding_framework_events.checklist_type, '_onboarding', '') as profile_type,
         new_onboarding_framework_events.contract_oid,
         new_onboarding_framework_events.current_step,
         new_onboarding_framework_events.current_step_completed_at,
+        new_onboarding_framework_events.is_dismissible,
         new_onboarding_framework_events.checklist_type,
         new_onboarding_framework_events.is_migrated,
         con.created_at as contract_created_at

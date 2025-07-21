@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("int_contract_checklist_onboarding_steps__current_step") }}
 
+      - name: is_dismissible
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__is_dismissible") }}
+
       - name: is_migrated
         description: |
           {{ doc("int_contract_checklist_onboarding_steps__is_migrated") }}

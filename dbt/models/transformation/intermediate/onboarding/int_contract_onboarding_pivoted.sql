@@ -25,7 +25,7 @@ with entity_data as (
     select
         entity.external_public_id as contract_oid,
         entity.entity_id,
-        lower(entity.type) as profile_type
+        entity.type as profile_type
     from {{ ref('stg_deel_onboarding__entities') }} as entity
     where lower(entity.type) = 'contract'
 ),
@@ -143,8 +143,10 @@ final as (
         profile_type,
         contract_created_at,
         is_migrated,
+        coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at) as onboarding_completed_at,
         contractor_onboarding_completed_at,
         hris_direct_employee_onboarding_completed_at,
+        is_contractor_onboarding_completed or is_hris_direct_employee_onboarding_completed as is_onboarding_completed,
         is_contractor_onboarding_completed,
         is_hris_direct_employee_onboarding_completed,
         contractor_sign_up_to_deel_step_at,
@@ -183,7 +185,7 @@ final as (
         is_contractor_complete_custom_fields_step_completed,
         is_contractor_complete_your_background_check_step_completed,
         is_contractor_onboarding_todos_step_completed,
-        datediff(minute, contract_created_at, contractor_onboarding_completed_at) as minutes_in_contractor_onboarding
+        datediff(minute, contract_created_at, coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at)) as minutes_in_onboarding
     from pre_final
 )
 

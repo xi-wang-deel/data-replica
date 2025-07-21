@@ -26,6 +26,7 @@ view: dim_signup_and_onboarding_organization_steps {
   dimension: onboarding_step_id {
     type: string
     sql: ${TABLE}.onboarding_step_id ;;
+    primary_key: yes
     description: "Primary key for the onboarding step"
   }
 
@@ -39,6 +40,12 @@ view: dim_signup_and_onboarding_organization_steps {
     type: string
     sql: ${TABLE}.current_step ;;
     description: "Indicates the current step in the onboarding process"
+  }
+
+  dimension: is_dismissible {
+    type: yesno
+    sql: ${TABLE}.is_dismissible ;;
+    description: "Boolean for the step not being mandatory"
   }
 
   dimension: checklist_type {
@@ -120,18 +127,6 @@ view: dim_signup_and_onboarding_organization_steps {
     type: number
     sql: ${TABLE}.total_time_spent_on_all_steps ;;
     description: "Total time spent on all steps in seconds (per organization)"
-  }
-
-  dimension: groups_minutes_spent_on_each_step {
-    type: string
-    sql: ${TABLE}.groups_minutes_spent_on_each_step ;;
-    description: "Time spent at each step grouped by duration categories"
-  }
-
-  dimension: groups_minutes_spent_on_each_step_number {
-    type: number
-    sql: ${TABLE}.groups_minutes_spent_on_each_step_number ;;
-    description: "Numeric representation of the time spent at each step grouped by duration categories"
   }
 
 #}

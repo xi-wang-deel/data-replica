@@ -14,6 +14,7 @@ with new_onboarding_framework_events as ( -- obtaining the onboarding steps from
         entity.external_id as legal_entity_id,
         default_step.slug as current_step,
         step.completed_at::timestamp as current_step_completed_at,
+        default_step.is_dismissible,
         product.product_slug as checklist_type,
         checklist.created_at
     from {{ ref('stg_deel_onboarding__checklists') }} as checklist
@@ -51,6 +52,7 @@ final as (
         new_onboarding_framework_events.legal_entity_id,
         new_onboarding_framework_events.current_step,
         new_onboarding_framework_events.current_step_completed_at,
+        new_onboarding_framework_events.is_dismissible,
         new_onboarding_framework_events.checklist_type,
         entities.created_at as legal_entity_created_at
     from new_onboarding_framework_events

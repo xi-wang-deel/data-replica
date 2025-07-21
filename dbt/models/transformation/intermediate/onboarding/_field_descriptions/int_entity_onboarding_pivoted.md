@@ -44,6 +44,10 @@ Checklist completion Boolean
 Step completion Boolean
 {% enddocs %}
 
+{% docs int_entity_onboarding_pivoted__is_peo_enroll_in_benefits_step_completed %}
+Step completion Boolean
+{% enddocs %}
+
 {% docs int_entity_onboarding_pivoted__is_peo_post_activation_completed %}
 Checklist completion Boolean
 {% enddocs %}
@@ -117,5 +121,9 @@ Checklist completion Timestamp
 {% enddocs %}
 
 {% docs int_entity_onboarding_pivoted__peo_upload_documents_step_at %}
+Step completion Timestamp
+{% enddocs %}
+
+{% docs int_entity_onboarding_pivoted__peo_enroll_in_benefits_step_at %}
 Step completion Timestamp
 {% enddocs %}

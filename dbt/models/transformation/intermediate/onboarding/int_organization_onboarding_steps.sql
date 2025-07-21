@@ -22,7 +22,8 @@ with base_org_events as ( -- obtaining the setup onboarding steps (these must be
         organization_id,
         lower(onboarding_step) as current_step,
         created_at as current_step_completed_at,
-        'signup_step' as checklist_type
+        'signup_step' as checklist_type,
+        false as is_dismissible
     from {{ ref('stg_deel_public__organization_events') }}
     where
         lower(event_type) = 'onboarding_step_completed'
@@ -39,7 +40,8 @@ new_onboarding_framework_org_events as ( -- obtaining the onboarding steps from 
             when step.description = 'step.basic_create_client_account.description' then step.created_at
             else step.completed_at::timestamp
         end as current_step_completed_at,
-        product.product_slug as checklist_type
+        product.product_slug as checklist_type,
+        default_step.is_dismissible
     from {{ ref('stg_deel_onboarding__checklists') }} as checklist
         inner join {{ ref('stg_deel_onboarding__steps') }} as step
             on checklist.checklist_id = step.checklist_id
@@ -82,6 +84,7 @@ final as (
         all_events.organization_id,
         all_events.current_step,
         all_events.current_step_completed_at,
+        all_events.is_dismissible,
         all_events.checklist_type,
         dor.platform_created_at::timestamp_ntz as organization_created_at
     from all_events

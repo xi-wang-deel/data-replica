@@ -16,6 +16,10 @@ Type of the checklist associated with the onboarding step
 Indicates the current step in the onboarding process
 {% enddocs %}
 
+{% docs int_contract_checklist_onboarding_steps__is_dismissible %}
+Boolean for the step being dismissible by the user
+{% enddocs %}
+
 {% docs int_contract_checklist_onboarding_steps__is_migrated %}
 Boolean for the record being migrated from the previous onboarding db
 {% enddocs %}

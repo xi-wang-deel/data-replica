@@ -21,6 +21,10 @@ models:
         description: |
           {{ doc("int_organization_onboarding_steps__organization_id") }}
 
+      - name: is_dismissible
+        description: |
+          {{ doc("int_organization_onboarding_steps__is_dismissible") }}
+
       - name: checklist_type
         description: |
           {{ doc("int_organization_onboarding_steps__checklist_type") }}

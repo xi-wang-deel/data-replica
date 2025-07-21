@@ -16,6 +16,10 @@ Type of the checklist associated with the onboarding step
 Indicates the current step in the onboarding process
 {% enddocs %}
 
+{% docs int_organization_onboarding_steps__is_dismissible %}
+Boolean for the step not being mandatory
+{% enddocs %}
+
 {% docs int_organization_onboarding_steps__current_step_completed_at %}
 Timestamp of when the current step was completed
 {% enddocs %}

@@ -44,13 +44,9 @@ models:
         description: |
           {{ doc("int_contract_checklist_onboarding_steps__contract_created_at") }}
 
-      - name: groups_minutes_spent_on_each_step
+      - name: is_dismissible
         description: |
-          {{ doc("dim_signup_and_onboarding_contract_steps__groups_minutes_spent_on_each_step") }}
-
-      - name: groups_minutes_spent_on_each_step_number
-        description: |
-          {{ doc("dim_signup_and_onboarding_contract_steps__groups_minutes_spent_on_each_step_number") }}
+          {{ doc("int_contract_checklist_onboarding_steps__is_dismissible") }}
 
       - name: minutes_spent_at_each_step
         description: |

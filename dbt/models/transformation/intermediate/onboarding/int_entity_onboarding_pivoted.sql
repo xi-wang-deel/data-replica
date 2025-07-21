@@ -154,6 +154,7 @@ final as (
         gp_parallel_run_step_at,
         peo_add_people_step_at,
         peo_upload_documents_step_at,
+        peo_enroll_in_benefits_step_at,
         is_gp_activate_gp_step_completed,
         is_activate_payroll_step_completed,
         is_gp_add_people_step_completed,
@@ -163,7 +164,8 @@ final as (
         is_gp_parallel_run_step_completed,
         is_peo_add_people_step_completed,
         is_peo_upload_documents_step_completed,
-        datediff(minute, legal_entity_created_at, global_payroll_completed_at) as minutes_in_global_payroll,
+        is_peo_enroll_in_benefits_step_completed,
+        datediff(minute, payroll_activation_completed_at, global_payroll_completed_at) as minutes_in_global_payroll,
         datediff(minute, legal_entity_created_at, payroll_activation_completed_at) as minutes_in_payroll_activation,
         datediff(minute, legal_entity_created_at, peo_post_activation_completed_at) as minutes_in_peo_post_activation
     from pre_final

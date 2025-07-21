@@ -16,6 +16,10 @@ models:
           - unique
           - not_null
 
+      - name: is_onboarding_completed
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__is_onboarding_completed") }}
+
       - name: is_contractor_complete_custom_fields_step_completed
         description: |
           {{ doc("int_contract_onboarding_pivoted__is_contractor_complete_custom_fields_step_completed") }}
@@ -64,9 +68,9 @@ models:
         description: |
           {{ doc("int_contract_onboarding_pivoted__is_migrated") }}
 
-      - name: minutes_in_contractor_onboarding
+      - name: minutes_in_onboarding
         description: |
-          {{ doc("int_contract_onboarding_pivoted__minutes_in_contractor_onboarding") }}
+          {{ doc("int_contract_onboarding_pivoted__minutes_in_onboarding") }}
 
       - name: profile_type
         description: |

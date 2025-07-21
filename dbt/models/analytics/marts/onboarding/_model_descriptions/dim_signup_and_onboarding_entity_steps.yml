@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("int_entity_onboarding_steps__checklist_type") }}
 
+      - name: is_dismissible
+        description: |
+          {{ doc("int_entity_onboarding_steps__is_dismissible") }}
+
       - name: current_step
         description: |
           {{ doc("int_entity_onboarding_steps__current_step") }}
@@ -47,14 +51,6 @@ models:
       - name: legal_entity_created_at
         description: |
           {{ doc("int_entity_onboarding_steps__legal_entity_created_at") }}        
-
-      - name: groups_minutes_spent_on_each_step
-        description: |
-          {{ doc("dim_signup_and_onboarding_entity_steps__groups_minutes_spent_on_each_step") }}
-
-      - name: groups_minutes_spent_on_each_step_number
-        description: |
-          {{ doc("dim_signup_and_onboarding_entity_steps__groups_minutes_spent_on_each_step_number") }}
 
       - name: minutes_spent_at_each_step
         description: |

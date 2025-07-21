@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("dim_signup_and_onboarding_organization_steps__checklist_type") }}
 
+      - name: is_dismissible
+        description: |
+          {{ doc("int_organization_onboarding_steps__is_dismissible") }}
+
       - name: current_step
         description: |
           {{ doc("dim_signup_and_onboarding_organization_steps__current_step") }}

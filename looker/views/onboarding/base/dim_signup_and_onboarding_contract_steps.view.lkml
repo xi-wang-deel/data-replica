@@ -48,6 +48,12 @@ view: dim_signup_and_onboarding_contract_steps {
     description: "Type of the checklist associated with the onboarding step"
   }
 
+  dimension: is_dismissible {
+    type: yesno
+    sql: ${TABLE}.is_dismissible ;;
+    description: "Boolean for the step not being mandatory to complete"
+  }
+
   dimension_group: current_step_completed_at {
     type: time
     timeframes: [

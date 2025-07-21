@@ -61,6 +61,12 @@ view: dim_signup_and_onboarding_entity_steps {
     description: "Boolean for user completed GP activation step using the new framework"
   }
 
+  dimension: is_dismissible {
+    type: yesno
+    sql: ${TABLE}.is_dismissible ;;
+    description: "Boolean for the step not being mandatory"
+  }
+
   dimension: current_step {
     type: string
     sql: ${TABLE}.current_step ;;
@@ -161,18 +167,6 @@ view: dim_signup_and_onboarding_entity_steps {
     type: number
     sql: ${TABLE}.total_time_spent_on_all_steps ;;
     description: "Rolling sum of minutes that it took the client to complete the steps"
-  }
-
-  dimension: groups_minutes_spent_on_each_step {
-    type: string
-    sql: ${TABLE}.groups_minutes_spent_on_each_step ;;
-    description: "Binned minutes to complete the step"
-  }
-
-  dimension: groups_minutes_spent_on_each_step_number {
-    type: number
-    sql: ${TABLE}.groups_minutes_spent_on_each_step_number ;;
-    description: "Binned minutes to complete the step"
   }
 
 #}
