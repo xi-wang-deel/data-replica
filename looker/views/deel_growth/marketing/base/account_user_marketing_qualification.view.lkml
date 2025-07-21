@@ -291,6 +291,11 @@ view: account_user_marketing_qualification {
     description: "The first date when a cross-sell opportunity was sales qualified (only opportunities SQO'd within 90 days of MQL date being considered)"
   }
 
+  dimension: is_pre_unqualified_nurtured {
+    type: yesno
+    hidden: yes
+    sql: (${unqualified_date} is not null or ${nurtured_date} is not null) and ${first_sales_activity_date} is null  ;;
+  }
 
 
   set: drill_set {
@@ -405,6 +410,15 @@ view: account_user_marketing_qualification {
     drill_fields: [drill_set*]
   }
 
+  measure: num_unqualified_nurtured {
+    group_label: "User Counts"
+    type: count_distinct
+    label: "# Unqualified / Nurtured"
+    sql: ${account_user_id} ;;
+    filters: [is_pre_unqualified_nurtured: "Yes"]
+    drill_fields: [drill_set*]
+  }
+
   measure: num_unrouted {
     group_label: "User Counts"
     type: count_distinct
@@ -418,7 +432,7 @@ view: account_user_marketing_qualification {
     group_label: "User Ratios"
     type: number
     label: "% Sales Accepted"
-    sql: ${num_sales_accepted} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_sales_accepted} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -426,7 +440,7 @@ view: account_user_marketing_qualification {
     group_label: "User Ratios"
     type: number
     label: "% Demo Booked"
-    sql: ${num_demos_booked} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_demos_booked} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -434,7 +448,7 @@ view: account_user_marketing_qualification {
     group_label: "User Ratios"
     type: number
     label: "% Demo Occurred"
-    sql: ${num_demos_occurred} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_demos_occurred} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -442,7 +456,7 @@ view: account_user_marketing_qualification {
     group_label: "User Ratios"
     type: number
     label: "% Sales Qualified"
-    sql: ${num_sales_qualified} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_sales_qualified} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -450,7 +464,7 @@ view: account_user_marketing_qualification {
     group_label: "User Ratios"
     type: number
     label: "% Sales Qualified - Marketing Direct"
-    sql: ${num_sales_qualified_marketing_direct} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_sales_qualified_marketing_direct} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -458,7 +472,7 @@ view: account_user_marketing_qualification {
     group_label: "User Ratios"
     type: number
     label: "% Sales Qualified - Marketing Influenced"
-    sql: ${num_sales_qualified_marketing_influenced} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_sales_qualified_marketing_influenced} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -466,7 +480,7 @@ view: account_user_marketing_qualification {
     group_label: "User Ratios"
     type: number
     label: "% Opp Won"
-    sql: ${num_won} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_won} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -474,7 +488,7 @@ view: account_user_marketing_qualification {
     group_label: "User Ratios"
     type: number
     label: "% Unqualified"
-    sql: ${num_unqualified} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_unqualified} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -482,7 +496,15 @@ view: account_user_marketing_qualification {
     group_label: "User Ratios"
     type: number
     label: "% Nurtured"
-    sql: ${num_nurtured} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_nurtured} / nullif(${num_account_users}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_unqualified_nurtured {
+    group_label: "User Ratios"
+    type: number
+    label: "% Unqualified / Nurtured"
+    sql: ${num_unqualified_nurtured} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -490,7 +512,7 @@ view: account_user_marketing_qualification {
     group_label: "User Ratios"
     type: number
     label: "% Unrouted"
-    sql: ${num_unrouted} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_unrouted} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -498,7 +520,7 @@ view: account_user_marketing_qualification {
     group_label: "User Ratios"
     type: number
     label: "% Sales Qualified - Cross-Sell"
-    sql: ${num_cross_sell_sales_qualified} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_cross_sell_sales_qualified} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -612,6 +634,15 @@ view: account_user_marketing_qualification {
     drill_fields: [drill_set*]
   }
 
+  measure: num_accounts_unqualified_nurtured {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# Accounts Unqualified / Nurtured"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [is_pre_unqualified_nurtured: "Yes"]
+    drill_fields: [drill_set*]
+  }
+
   measure: num_accounts_unrouted {
     group_label: "Account Counts"
     type: count_distinct
@@ -625,7 +656,7 @@ view: account_user_marketing_qualification {
     group_label: "Account Ratios"
     type: number
     label: "% Accounts Sales Accepted"
-    sql: ${num_accounts_sales_accepted} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    sql: ${num_accounts_sales_accepted} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -633,7 +664,7 @@ view: account_user_marketing_qualification {
     group_label: "Account Ratios"
     type: number
     label: "% Accounts - Demo Booked"
-    sql: ${num_accounts_demo_booked} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    sql: ${num_accounts_demo_booked} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -641,7 +672,7 @@ view: account_user_marketing_qualification {
     group_label: "Account Ratios"
     type: number
     label: "% Accounts - Demo Occurred"
-    sql: ${num_accounts_demo_occurred} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    sql: ${num_accounts_demo_occurred} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -649,7 +680,7 @@ view: account_user_marketing_qualification {
     group_label: "Account Ratios"
     type: number
     label: "% Accounts Sales Qualified"
-    sql: ${num_accounts_sales_qualified} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    sql: ${num_accounts_sales_qualified} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -657,7 +688,7 @@ view: account_user_marketing_qualification {
     group_label: "Account Ratios"
     type: number
     label: "% Accounts Sales Qualified - Marketing Direct"
-    sql: ${num_accounts_sales_qualified_marketing_direct} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    sql: ${num_accounts_sales_qualified_marketing_direct} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -665,7 +696,7 @@ view: account_user_marketing_qualification {
     group_label: "Account Ratios"
     type: number
     label: "% Accounts Sales Qualified - Marketing Influenced"
-    sql: ${num_accounts_sales_qualified_marketing_influenced} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    sql: ${num_accounts_sales_qualified_marketing_influenced} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -673,7 +704,7 @@ view: account_user_marketing_qualification {
     group_label: "Account Ratios"
     type: number
     label: "% Accounts Won"
-    sql: ${num_accounts_won} / nullif(${num_accounts_marketing_qualified}, 0) ;;
+    sql: ${num_accounts_won} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -681,7 +712,7 @@ view: account_user_marketing_qualification {
     group_label: "Account Ratios"
     type: number
     label: "% Accounts Unqualified"
-    sql: ${num_accounts_unqualified} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_accounts_unqualified} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -689,15 +720,22 @@ view: account_user_marketing_qualification {
     group_label: "Account Ratios"
     type: number
     label: "% Accounts Nurtured"
-    sql: ${num_accounts_nurtured} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_accounts_nurtured} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
   }
 
+  measure: perc_accounts_unqualified_nurtured {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts Unqualified / Nurtured"
+    sql: ${num_accounts_unqualified_nurtured} / nullif(${num_accounts}, 0) ;;
+    value_format_name: percent_1
+  }
   measure: perc_accounts_unrouted {
     group_label: "Account Ratios"
     type: number
     label: "% Accounts Unrouted"
-    sql: ${num_accounts_unrouted} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_accounts_unrouted} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -705,7 +743,7 @@ view: account_user_marketing_qualification {
     group_label: "Account Ratios"
     type: number
     label: "% Accounts Sales Qualified - Cross-Sell"
-    sql: ${num_cross_sell_sales_qualified} / nullif(${num_marketing_qualified}, 0) ;;
+    sql: ${num_cross_sell_sales_qualified} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
   }
 
