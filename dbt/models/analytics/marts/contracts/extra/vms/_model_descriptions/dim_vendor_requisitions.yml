@@ -110,3 +110,7 @@ models:
       - name: status_updated_by_profile_id
         description: |
           {{ doc("stg_deel_vms__vendor_requisitions__status_updated_by_profile_id") }}
+
+      - name: vendor_source
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__vendor_source") }}

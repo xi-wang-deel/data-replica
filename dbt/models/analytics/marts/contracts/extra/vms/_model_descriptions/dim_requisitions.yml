@@ -149,3 +149,15 @@ models:
       - name: active_assigned_partners
         description: |
           {{ doc("int_requisitions__active_assigned_partners") }}
+
+      - name: has_automatching_request
+        description: |
+          {{ doc("int_requisitions__has_automatching_request") }}
+      
+      - name: has_automatching_result
+        description: |
+          {{ doc("int_requisitions__has_automatching_result") }}
+      
+      - name: count_of_accepted_automatching_suggestions
+        description: |
+          {{ doc("int_requisitions__count_of_accepted_automatching_suggestions") }}

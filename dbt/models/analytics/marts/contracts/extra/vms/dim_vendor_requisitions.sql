@@ -30,6 +30,7 @@ with final as (
         work_order_vendor_signer_ip,
         work_order_vendor_signature,
         work_order_hirer_signature,
+        vendor_source,
 
         -- Timestamps
         work_order_status_updated_at,

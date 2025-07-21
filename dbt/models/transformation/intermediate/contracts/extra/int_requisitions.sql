@@ -34,6 +34,8 @@ with final as (
 
         -- Booleans
         max(iff(c.candidate_id is not null, true, false)) as has_any_candidate,
+        max(iff(mrequests.vendor_requisition_matching_request_id is not null, true, false)) as has_automatching_request,
+        max(iff(mresults.vendor_requisition_matching_result_id is not null, true, false)) as has_automatching_result,
 
         -- Numerics
         count(c.candidate_id) as count_of_candidates,
@@ -44,6 +46,7 @@ with final as (
         r.hours_per_month,
         r.rate_max,
         r.rate_min,
+        count(distinct case when mresults.status = 'ACCEPTED' then mresults.matching_request_id end) as count_of_accepted_automatching_suggestions,
 
         -- Timestamps
         r.start_date,
@@ -61,6 +64,10 @@ with final as (
         left join {{ ref('stg_deel_vms__vendors') }} as v
             on
                 vr.vendor_id = v.vendor_id
+        left join {{ ref('stg_deel_vms__vendor_requisition_matching_requests') }} as mrequests
+            on r.requisition_id = mrequests.requisition_id
+        left join {{ ref('stg_deel_vms__vendor_requisition_matching_results') }} as mresults
+            on mrequests.vendor_requisition_matching_request_id = mresults.matching_request_id
     group by all
 )
 

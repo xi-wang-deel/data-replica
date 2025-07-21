@@ -34,6 +34,8 @@ with final as (
 
         -- Booleans
         has_any_candidate,
+        has_automatching_request,
+        has_automatching_result,
 
         -- Numerics
         count_of_candidates,
@@ -44,6 +46,7 @@ with final as (
         hours_per_month,
         rate_max,
         rate_min,
+        count_of_accepted_automatching_suggestions,
 
         -- Timestamps
         start_date,

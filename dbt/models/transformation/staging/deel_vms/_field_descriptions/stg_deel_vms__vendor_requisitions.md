@@ -99,3 +99,7 @@ Hirer Profile FK of the user who signed the work order
 {% docs stg_deel_vms__vendor_requisitions__status_updated_by_profile_id %}
 References profile who updated the vendor requisition status
 {% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__vendor_source %}
+Source of the vendor
+{% enddocs %}

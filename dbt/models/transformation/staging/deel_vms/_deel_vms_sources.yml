@@ -12,3 +12,5 @@ sources:
       - name: organization_vendors
       - name: hirer_settings
       - name: comments
+      - name: vendor_requisition_matching_requests
+      - name: vendor_requisition_matching_results

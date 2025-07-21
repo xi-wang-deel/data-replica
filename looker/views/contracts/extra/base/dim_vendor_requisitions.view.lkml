@@ -164,6 +164,13 @@ view: dim_vendor_requisitions {
     group_label: "Vendor Requisition data"
   }
 
+  dimension: vendor_source {
+    type: string
+    sql: ${TABLE}.vendor_source ;;
+    description: "Source of the Vendor"
+    group_label: "Vendor Requisition data"
+  }
+
   dimension_group: work_order_status_updated_at {
     type: time
     timeframes: [

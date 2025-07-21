@@ -185,6 +185,20 @@ view: dim_requisitions {
     description: "Requisition position quantity"
   }
 
+  dimension: has_automatching_request {
+    group_label: "Requisition data"
+    type: yesno
+    sql: ${TABLE}.has_automatching_request ;;
+    description: "True if the given requistion has at least 1 automatching request for a vendor. Not all requests returns a result (a potential match)"
+  }
+
+  dimension: has_automatching_results {
+    group_label: "Requisition data"
+    type: yesno
+    sql: ${TABLE}.has_automatching_results ;;
+    description: "True if the given requistion has at least 1 automatching request that returned a result for a potential matching vendor"
+  }
+
   dimension: has_any_candidate {
     group_label: "Requisition data"
     type: yesno
@@ -199,6 +213,12 @@ view: dim_requisitions {
     description: "Minimum year of experience for position"
   }
 
+  dimension: count_of_accepted_automatching_suggestions {
+    group_label: "Requisition data"
+    type: number
+    sql: ${TABLE}.count_of_accepted_automatching_suggestions ;;
+    description: "Number of accepted auto matching vendors for the given requisition"
+  }
   dimension: hours_per_month {
     group_label: "Requisition data"
     type: number

@@ -19,3 +19,15 @@ Names of the active talent partners assigned
 {% docs int_requisitions__count_of_candidates_pending_approval %}
 Number of candidates that are in pending approval status per requisition
 {% enddocs %}
+
+{% docs int_requisitions__has_automatching_request %}
+True if the given requistion has at least 1 automatching request for a vendor. Not all requests returns a result (a potential match)
+{% enddocs %}
+
+{% docs int_requisitions__has_automatching_result %}
+True if the given requistion has at least 1 automatching request that returned a result for a potential matching vendor
+{% enddocs %}
+
+{% docs int_requisitions__count_of_accepted_automatching_suggestions %}
+Number of accepted auto matching vendors for the given requisition
+{% enddocs %}
