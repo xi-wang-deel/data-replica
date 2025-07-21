@@ -65,7 +65,7 @@ activities as (
             or startswith(subject, 'Message sent from Sales Navigator')
             -- activity email
             or (startswith(subject, '[Outreach] [Email] [In]')
-                and not subject ilike any ('%out of office%', '%automatic reply%')
+                and not is_auto_reply
             )
             -- activity gifts
             or startswith(subject, '[Reachdesk] claim')
