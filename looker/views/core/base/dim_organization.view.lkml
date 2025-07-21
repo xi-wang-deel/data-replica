@@ -149,6 +149,14 @@ view: dim_organization {
     sql: ${TABLE}.slack_channel_id ;;
   }
 
+  dimension: hris_solutions_consultant_id {
+    group_label: "1) Organization Dimensions"
+    type: string
+    hidden:  yes
+    description: "Solution Consultant ID from salesforce for Deel IT (Hofy)"
+    sql: ${TABLE}.hris_solutions_consultant_id ;;
+  }
+
 #}
 
 ##################
@@ -482,6 +490,27 @@ view: dim_organization {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."SDR_OWNER_EMAIL" ;;
+  }
+
+  dimension: hris_solutions_consultant_name {
+    group_label: "1) Organization Dimensions"
+    type: string
+    description: "Name of the account's HRIS Solution Consultant in Salesforce"
+    sql: ${TABLE}.hris_solutions_consultant_name ;;
+  }
+
+  dimension: hris_solutions_consultant_email {
+    group_label: "1) Organization Dimensions"
+    type: string
+    description: "Email of the account's HRIS Solution Consultant in Salesforce"
+    sql: ${TABLE}.hris_solutions_consultant_email ;;
+  }
+
+   dimension: account_tags {
+    group_label: "1) Organization Dimensions"
+    type: string
+    description: "Account tag Salesforce"
+    sql: ${TABLE}.account_tags ;;
   }
 
   dimension: account_name {

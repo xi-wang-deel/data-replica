@@ -458,6 +458,20 @@ view: salesforce_accounts {
     sql: ${TABLE}."DEEL_IT_SOLUTIONS_CONSULTANT_ID" ;;
   }
 
+  dimension: hris_solutions_consultant_id {
+    label: "HRIS Solution Consultant ID"
+    description: "Salesforce user id for the HRIS Solution Consultant of the Account"
+    type: string
+    sql: ${TABLE}.hris_solutions_consultant_id ;;
+  }
+
+  dimension: account_tags {
+    label: "Salesforce Account Tags"
+    description: "Account tags from salesforce"
+    type: string
+    sql: ${TABLE}.account_tags ;;
+  }
+
   measure: demandbase_pipeline_prediction_score {
     group_label: "Demandbase Measures"
     description: "Demandbase: Qualification score based on likelihood of account becoming an opportunity in next 30 days."
