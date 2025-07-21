@@ -2,14 +2,14 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'hubspot_deel',
     tags = ['salesforce']
   )
 }}
 
 with raw as (
-    select
+    select distinct
         -- IDs
         objectid as hubspot_id,
 
