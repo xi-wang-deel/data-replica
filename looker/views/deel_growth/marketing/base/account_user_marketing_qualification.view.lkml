@@ -17,11 +17,11 @@ view: account_user_marketing_qualification {
 
 #}
 
-##################
-#---DIMENSIONS---#
-##################
+  ##################
+  #---DIMENSIONS---#
+  ##################
 
-#{
+  #{
 
   parameter: dim_component {
     group_label: "Parameters"
@@ -38,14 +38,14 @@ view: account_user_marketing_qualification {
   dimension: dynamic_dim_component {
     group_label: "Dynamic Dimension"
     sql:
-      case
-        when {% parameter dim_component %} = 'lifecycle_status' then ${lifecycle_status}
-        when {% parameter dim_component %} = 'products_of_interest' then ${products_of_interest}
-        when {% parameter dim_component %} = 'marketing_qualified_reason' then ${marketing_qualified_reason}
-        when {% parameter dim_component %} = 'qualifying_event_category' then ${qualifying_event_category}
-        when {% parameter dim_component %} = 'qualifying_event_label' then ${qualifying_event_label}
-        else null
-      end ;;
+        case
+          when {% parameter dim_component %} = 'lifecycle_status' then ${lifecycle_status}
+          when {% parameter dim_component %} = 'products_of_interest' then ${products_of_interest}
+          when {% parameter dim_component %} = 'marketing_qualified_reason' then ${marketing_qualified_reason}
+          when {% parameter dim_component %} = 'qualifying_event_category' then ${qualifying_event_category}
+          when {% parameter dim_component %} = 'qualifying_event_label' then ${qualifying_event_label}
+          else null
+        end ;;
   }
 
   dimension: unique_key {
@@ -256,10 +256,25 @@ view: account_user_marketing_qualification {
       quarter,
       year
     ]
-    sql: ${TABLE}.unqualified_date ;;
-    description: "The first date when an opportunity marked as Unqualified was closed (only opportunities SQO'd within 90 days of MQL date being considered)"
+    sql: ${TABLE}.unqualified_at ;;
+    description: "The first date when a prospect's status was set to Unqualified in Salesforce"
   }
 
+  dimension_group: nurtured {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.nurtured_at ;;
+    description: "The first date when a prospect's status was set to Nurtured in Salesforce"
+  }
   dimension_group: opportunity_cross_sell_sales_qualified {
     view_label: "Pipeline Timing"
     type: time
@@ -381,6 +396,15 @@ view: account_user_marketing_qualification {
     drill_fields: [drill_set*]
   }
 
+  measure: num_nurtured {
+    group_label: "User Counts"
+    type: count_distinct
+    label: "# Nurtured"
+    sql: ${account_user_id} ;;
+    filters: [nurtured_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
   measure: num_unrouted {
     group_label: "User Counts"
     type: count_distinct
@@ -451,6 +475,14 @@ view: account_user_marketing_qualification {
     type: number
     label: "% Unqualified"
     sql: ${num_unqualified} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_nurtured {
+    group_label: "User Ratios"
+    type: number
+    label: "% Nurtured"
+    sql: ${num_nurtured} / nullif(${num_marketing_qualified}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -571,6 +603,15 @@ view: account_user_marketing_qualification {
     drill_fields: [drill_set*]
   }
 
+  measure: num_accounts_nurtured {
+    group_label: "Account Counts"
+    type: count_distinct
+    label: "# Accounts Nurtured"
+    sql: ${dim_account_user_enriched.account_id} ;;
+    filters: [nurtured_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
   measure: num_accounts_unrouted {
     group_label: "Account Counts"
     type: count_distinct
@@ -644,6 +685,14 @@ view: account_user_marketing_qualification {
     value_format_name: percent_1
   }
 
+  measure: perc_accounts_nurtured {
+    group_label: "Account Ratios"
+    type: number
+    label: "% Accounts Nurtured"
+    sql: ${num_accounts_nurtured} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
   measure: perc_accounts_unrouted {
     group_label: "Account Ratios"
     type: number
@@ -660,6 +709,6 @@ view: account_user_marketing_qualification {
     value_format_name: percent_1
   }
 
-#}
+  #}
 
 }

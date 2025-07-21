@@ -24,8 +24,12 @@ The first date when an opportunity connected to the prospect was sales qualified
 The first date when an opportunity connected to the prospect was won (only opportunities SQO'd within 90 days of MQL date being considered)
 {% enddocs %}
 
-{% docs int_account_user_conversions__unqualified_date %}
-The first date when an opportunity marked as Unqualified was closed (only opportunities SQO'd within 90 days of MQL date being considered)
+{% docs int_account_user_conversions__unqualified_at %}
+The first date when an prospect is marked as Unqualified by the sales team after being marketing qualified)
+{% enddocs %}
+
+{% docs int_account_user_conversions__nurtured_at %}
+The first date when an prospect is marked as Nurture by the sales team after being marketing qualified)
 {% enddocs %}
 
 {% docs int_account_user_conversions__sales_qualified_marketing_direct_date %}

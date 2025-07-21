@@ -27,6 +27,26 @@ salesforce_opportunities as (
     select * from {{ ref('int_salesforce_opportunities') }}
 ),
 
+salesforce_contact_history as (
+    select
+        ch.*,
+        au.account_user_id
+    from {{ ref('stg_salesforce_deel__contact_history') }} as ch
+        left join account_users as au
+            on ch.contact_id = au.contact_id
+    where ch.field_changed = 'Contact_Status__c'
+),
+
+salesforce_lead_history as (
+    select
+        lh.*,
+        au.account_user_id
+    from {{ ref('stg_salesforce_deel__lead_history') }} as lh
+        left join account_users as au
+            on lh.lead_id = au.lead_id
+    where lh.field_changed = 'Status'
+),
+
 -- Enrich each account_user + mql with info of account user owner
 account_users_mql_enriched as (
     select
@@ -52,7 +72,6 @@ activities as (
         me.marketing_qualified_at is null
         or (
             amql.created_at between me.marketing_qualified_at and me.marketing_qualified_at + interval '90 days'
-            or true
         ) as is_in_conversion_window,
         case when is_in_conversion_window then amql.created_at end as created_at,
         case when is_in_conversion_window then amql.meeting_type end as meeting_type,
@@ -114,9 +133,39 @@ opportunities_aggregated as (
         end) as sales_qualified_marketing_influenced_date,
         min(case when qualifying_horseman = 'Marketing' then sales_qualified_date end) as sales_qualified_marketing_direct_date,
         min(opportunity_won_date) as opportunity_won_date,
-        min(case when opportunity_type_gtm = 'cross-sell' then sales_qualified_date end) as opportunity_cross_sell_sales_qualified_date,
-        min(case when stage_name = 'Unqualified' then opportunity_close_date end) as unqualified_date
+        min(case when opportunity_type_gtm = 'cross-sell' then sales_qualified_date end) as opportunity_cross_sell_sales_qualified_date
     from opportunities
+    group by 1
+),
+
+
+salesforce_contact_lead_history as (
+    select * from salesforce_contact_history
+    union all
+    select * from salesforce_lead_history
+),
+
+unqualified_events as (
+    select
+        me.unique_key,
+        me.marketing_qualified_at is null
+        or (
+            clh.changed_at between me.marketing_qualified_at and me.marketing_qualified_at + interval '90 days'
+        ) as is_in_conversion_window,
+        case when is_in_conversion_window and clh.new_value = 'Unqualified' then clh.changed_at end as unqualified_at,
+        case when is_in_conversion_window and clh.new_value = 'Nurture' then clh.changed_at end as nurtured_at
+    from
+        account_users_mql_enriched as me
+        left join salesforce_contact_lead_history as clh
+            on me.account_user_id = clh.account_user_id
+),
+
+unqualified_events_aggregated as (
+    select
+        unique_key,
+        min(unqualified_at) as unqualified_at,
+        min(nurtured_at) as nurtured_at
+    from unqualified_events
     group by 1
 ),
 
@@ -147,19 +196,22 @@ final as (
         oa.sales_qualified_marketing_influenced_date,
         oa.opportunity_won_date,
         oa.opportunity_cross_sell_sales_qualified_date,
-        oa.unqualified_date,
 
         -- Timestamps
         me.marketing_qualified_at,
         aa.first_sales_activity_at,
         aa.first_demo_booked_at,
-        aa.first_demo_occurred_at
+        aa.first_demo_occurred_at,
+        uea.unqualified_at,
+        uea.nurtured_at
     from
         account_users_mql_enriched as me
         left join activities_aggregated as aa
             on me.unique_key = aa.unique_key
         left join opportunities_aggregated as oa
             on me.unique_key = oa.unique_key
+        left join unqualified_events_aggregated as uea
+            on me.unique_key = uea.unique_key
 )
 
 select * from final
