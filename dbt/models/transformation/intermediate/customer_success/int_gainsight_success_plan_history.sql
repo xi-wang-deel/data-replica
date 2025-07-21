@@ -20,9 +20,9 @@ with success_plan_history as (
         company_id as gs_company_id,
         relationship_id,
         status_id,
-        case -- remove manual inputs that do not match the correct format of entity_id, e.g. 'not available yet' or 'no.av'
-            when regexp_like(coalesce(nullif(entity_id_gc::text, 0), nullif(vitaly_entity_id_gc, '')), '.*[0-9].*')
-                then coalesce(nullif(entity_id_gc::text, 0), nullif(vitaly_entity_id_gc, ''))
+        case
+            when regexp_like(coalesce(nullif(cast(entity_id_gc as varchar), '0'), nullif(vitaly_entity_id_gc, '')), '^[0-9]{1,18}$')
+                then coalesce(nullif(cast(entity_id_gc as varchar), '0'), nullif(vitaly_entity_id_gc, ''))
         end as entity_id,
         sfdc_opportunity_id_gc as sf_opportunity_id,
         shield_opportunity_line_item_id_gc as cor_opportunity_line_item_id,
@@ -99,7 +99,7 @@ with success_plan_history as (
         case
             when target_go_live_date_gc::date <= expected_first_payroll_start_date_gc::date
                 then 0
-            else datediff(day, expected_first_payroll_start_date_gc::date, target_go_live_date_gc::date) 
+            else datediff(day, expected_first_payroll_start_date_gc::date, target_go_live_date_gc::date)
         end as target_gld_delta,
         datediff(days, actual_start_date_gc::date, closed_date::date) as days_onboarding_closure,
         onboarding_complexity_score_gc as onboarding_complexity_score,
