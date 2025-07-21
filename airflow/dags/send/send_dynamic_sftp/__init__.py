@@ -138,7 +138,13 @@ for config in configs:
                 query = f"{select_clause} from {DB}.{schema}.{table} where {data_filters}"
             else:
                 query = f"{select_clause} from {DB}.{schema}.{table}"
+
             result = execute_query(query, returns_results=True, role=ROLE, warehouse=WAREHOUSE)
+
+            if len(result) == 0:
+                raise RuntimeError(
+                    "There is no data to export. Please check the query or the data filters."
+                )
 
             headers = list(result[0].keys())
             csv_data = {"headers": headers, "rows": result}
