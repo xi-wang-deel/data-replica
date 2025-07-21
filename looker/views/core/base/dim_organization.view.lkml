@@ -854,6 +854,13 @@ view: dim_organization {
     description: "A list of human readable tag labels"
   }
 
+  dimension: days_since_earliest_overdue_plugins_invoice_due_date {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}.days_since_earliest_overdue_plugins_invoice_due_date ;;
+    description: "Number of days since the given org's first plugins pending invoice due date."
+  }
+
   dimension: total_workforce_d {
     group_label: "Workforce Size"
     type: number
