@@ -14,7 +14,7 @@ from deel_custom_packages.operators.dbt import DbtCoreOperator
 
 from airflow import DAG
 
-SOURCES = ["evaluations", "evaluation_scores", "disputes"]
+SOURCES = ["evaluations", "evaluation_scores", "disputes", "dispute_scores"]
 
 
 def generate_dates(start_date, end_date):
