@@ -429,6 +429,7 @@ final as (
         base_organization.netx_fee,
         base_organization.slack_node,
         base_organization.median_hours_to_onboard_deel_talent,
+        base_organization.days_since_earliest_overdue_plugins_invoice_due_date,
 
         -- Invoices
         base_organization.count_eor_overdue_invoices,

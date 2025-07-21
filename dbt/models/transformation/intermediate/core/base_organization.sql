@@ -377,6 +377,8 @@ first_and_last_paid_invoice_per_org as (
     group by 1
 ),
 
+
+
 ea_redlining_enabled_date as (
     select
         organization_id,
@@ -668,6 +670,23 @@ active_deel_talent_orgs as (
     where vendor_status = 'ACTIVE'
 ),
 
+orgs_not_paying_engage_plugins as (
+    select
+        ins.organization_id,
+        datediff('day', min(ins.due_date), current_date()) as days_since_earliest_overdue_plugins_invoice_due_date
+    from invoice_atts as ins
+        inner join {{ ref('int_invoice_line_item') }} as ili
+            on
+                ili.type in ('ENGAGE_HR_SUITE_SUBSCRIPTION_FEE', 'ENGAGE_PLUGINS_SUBSCRIPTION_FEE')
+                and ins.invoice_id = ili.invoice_id
+    where
+        ins.type = 'ENGAGE_PLUGINS'
+        and ins.status = 'pending'
+        and ins.paid_at is null
+
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -798,6 +817,7 @@ final as (
         aopt.netx_fee,
         oss.slack_node,
         tpo.median_hours_to_onboard_deel_talent,
+        onpep.days_since_earliest_overdue_plugins_invoice_due_date,
 
         -- Booleans
         org.has_early_invoice_processing,
@@ -1091,6 +1111,8 @@ final as (
             on org.organization_id = tpo.organization_id
         left join active_deel_talent_orgs as ado
             on org.organization_id = ado.organization_id
+        left join orgs_not_paying_engage_plugins as onpep
+            on org.organization_id = onpep.organization_id
 )
 
 select *

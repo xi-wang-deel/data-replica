@@ -522,3 +522,6 @@ Median time from client first draft job submission to Talent partner match
 Boolean showing whether the given or is an active talent partner in deel talent.
 {% enddocs %}
 
+{% docs base_organization__days_since_earliest_overdue_plugins_invoice_due_date %}
+Number of days since the given org's first plugins pending invoice due date.
+{% enddocs %}

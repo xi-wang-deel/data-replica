@@ -1230,6 +1230,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}
 
+      - name: days_since_earliest_overdue_plugins_invoice_due_date
+        description: |
+          {{ doc("base_organization__days_since_earliest_overdue_plugins_invoice_due_date") }}
+
       - name: account_tags
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_tags") }}

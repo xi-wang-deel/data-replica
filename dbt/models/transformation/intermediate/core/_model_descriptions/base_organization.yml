@@ -907,6 +907,10 @@ models:
         description: |
           {{ doc("base_organization__is_active_deel_talent_partner") }}
 
+      - name: days_since_earliest_overdue_plugins_invoice_due_date
+        description: |
+          {{ doc("base_organization__days_since_earliest_overdue_plugins_invoice_due_date") }}
+
       - name: account_tags
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_tags") }}
