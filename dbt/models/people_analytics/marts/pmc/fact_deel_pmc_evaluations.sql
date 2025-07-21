@@ -39,7 +39,6 @@ with review_cycle_info as (
         rc.published_at as review_cycle_published_at,
         rc.created_by_hris_organization_user_id as review_cycle_created_by
     from {{ ref('stg_deel_hr_suite__review_cycles') }} as rc
-    where rc.review_cycle_id = 'bdcfdc45-edc0-46f4-83ea-6aea00d86607'
 ),
 
 user_table as (
@@ -90,12 +89,12 @@ user_answers_with_options as (
         left join answer_option_answers as ao on a.answer_id = ao.answer_id
     where
         q.organization_id = 3536
-        and review_cycle_id = 'bdcfdc45-edc0-46f4-83ea-6aea00d86607'
 )
 ,
 
 submitted_feedbacks as (
     select
+        f.review_cycle_id,
         f.feedback_id,
         f.reviewer_hris_organization_user_id as reviewer_id,
         f.reviewee_hris_organization_user_id as reviewee_id,
@@ -104,8 +103,7 @@ submitted_feedbacks as (
         f.form_id
     from {{ ref('stg_deel_hr_suite__feedbacks') }} as f
     where
-        f.review_cycle_id = 'bdcfdc45-edc0-46f4-83ea-6aea00d86607'
-        and f.submitted_at is not null
+        f.submitted_at is not null
         and f.type_slug in ('auto_shared_feedback', 'self_shared_feedback')
 )
 ,
@@ -144,19 +142,22 @@ answers as (
             partition by sf.feedback_id, o.question_id
             order by o.answer_created_at desc
         ) as rn
-    from
-        review_cycle_info as rci,
-        submitted_feedbacks as sf
+    from submitted_feedbacks as sf
+        inner join review_cycle_info as rci
+            on sf.review_cycle_id = rci.review_cycle_id
         inner join reduced_submissions as o
             on
                 sf.form_id = o.form_id
                 and sf.reviewer_id = o.user_id
+    where rci.review_cycle_id in ('bdcfdc45-edc0-46f4-83ea-6aea00d86607', 'ac663ccc-9065-4c73-a8a5-153bca924bed')
     qualify rn = 1
 )
 ,
 
 base as (
     select
+        review_cycle_id,
+        review_cycle_title,
         reviewee_id,
         question_text,
         {%- for entry in questions %}
@@ -170,6 +171,8 @@ base as (
 
 final as (
     select
+        b.review_cycle_id,
+        b.review_cycle_title,
         ut.worker_id,
         b.reviewee_id,
         {%- for entry in questions %}
