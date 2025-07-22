@@ -81,41 +81,12 @@ view: paid_search_keywords {
     sql: ${TABLE}."PRIMARY_PRODUCT_CODE" ;;
   }
 
-  dimension: product_category {
-    group_label: "Keyword: Product Details"
-    description: "Grouping of primary product codes, using paid marketing definitions."
-    type: string
-    sql: case when ${primary_product_code} = 'gp' then 'GP'
-          when ${primary_product_code} in ('ic','cor') then 'IC / COR'
-            when ${primary_product_code} = 'eor' then 'EOR'
-              when ${primary_product_code} = 'mob' then 'MOB'
-                when ${primary_product_code} in ('peo','usp') then 'PEO / USP'
-                  when ${primary_product_code} = 'dhr' then 'DHR'
-                when ${primary_product_code} = 'eng' then 'ENG'
-              when ${primary_product_code} = 'it' then 'IT'
-            else 'General / Other'
-          end;;
-  }
-
   dimension: is_keyword_product_category_unmapped {
     type: yesno
     group_label: "Keyword: Product Details"
     label: "Flag: Keyword Product Category Unmapped"
     description: "This flag (Yes / No) allows us to identify all new keywords, which haven't been mapped to a product category yet."
     sql: coalesce(${primary_product_code} is null, False) ;;
-  }
-
-  dimension: suggested_product_category {
-    hidden: yes
-    description: "Product category extracted from keyword."
-    type: string
-    sql: case when lower(${keyword}) like any ('%eor%','%employer of record%','%global hiring%','%employee of record%', '%global hiring%','%hiring in%', '%hire%', '%hiring%') then 'EOR'
-        when lower(${keyword}) like any ('%contractor%', '%contingent%','%shield%','%freelancer%','%1099%','%contratistas%') then 'IC / COR'
-          when lower(${keyword}) like any ('%payroll%','%pay%','%nomina%','%paie%','%portage salarial%','%pagos,paga%') then 'GP'
-              when lower(${keyword}) like any ('%mobility%','%immigration%','%visa%','%relocate%','%relocation%','%sponsor%','%immigratie%','%legalpad%') then 'MOB'
-            when lower(${keyword}) like any ('%peo%','%professional employer organization%','%professional employee organization%','%us payroll%','%domestic payroll%','%usa payroll%','%employee leasing%','%benefit%','%domestic payroll%','%local payroll%','%insurance%','%healthcare%','%401k%')  then 'PEO / USP'
-        when lower(${keyword}) like any ('%deel hr%','%deal hr%','%hris%','%hrms%','%hrit%','%hcm%','%engage%','%onboarding%','%survey%','%pto%','%rh%','%free%','%performance%','%lms%','%zavvy%','%time off%') then 'DHR'
-      else 'General / Other' end;;
   }
 
   dimension: combo_region_tier {
