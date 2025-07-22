@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: int_deel_it_list_pricing_purchase_contracts
+    config:
+      group: deel_it
+
+    description: Intermediate model that calculates list pricing for purchase contracts by applying country multipliers and storefront fees. This model filters out contracts with price calculation mismatches and rounding errors to ensure data quality.
+
+    columns:
+      - name: id
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__contract_id") }}'
+
+      - name: created_at
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__created_at") }}'
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__organization_id") }}'
+
+      - name: unit_price_amount
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__unit_price_amount") }}'
+
+      - name: unit_price_currency
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__unit_price_currency") }}'
+
+      - name: price_amount
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__price_amount") }}'
+
+      - name: price_currency
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__price_currency") }}'
+
+      - name: country_multiplier
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__country_multiplier") }}'
+
+      - name: storefront_fee
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__storefront_fee") }}'
+
+      - name: price_calc
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__price_calc") }}'
+
+      - name: list_price_amount
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__list_price_amount") }}'
+
+      - name: list_price_currency
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__list_price_currency") }}'
+
+      - name: discount_amount
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__discount_amount") }}'
+
+      - name: discount_currency
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__discount_currency") }}'
+
+      - name: is_price_calc_matching
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__is_price_calc_matching") }}'
+
+      - name: is_rounding_error
+        description: '{{ doc("int_deel_it_list_pricing_purchase_contracts__is_rounding_error") }}' 

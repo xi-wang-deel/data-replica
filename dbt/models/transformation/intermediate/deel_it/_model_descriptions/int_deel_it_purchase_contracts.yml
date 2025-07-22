@@ -1,0 +1,117 @@
+version: 2
+
+models:
+  - name: int_deel_it_purchase_contracts
+    config:
+      group: deel_it
+
+    description: Intermediate model that consolidates purchase contract information with service addons, procurement pricing, FX conversions, and delivery tracking. This model filters out excluded organizations and cancelled contracts while providing comprehensive purchase contract analytics.
+
+    columns:
+      - name: id
+        description: '{{ doc("int_deel_it_purchase_contracts__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: '{{ doc("int_deel_it_purchase_contracts__contract_id") }}'
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_purchase_contracts__organization_id") }}'
+
+      - name: billing_entity_id
+        description: '{{ doc("int_deel_it_purchase_contracts__billing_entity_id") }}'
+
+      - name: billing_to_address_id
+        description: '{{ doc("int_deel_it_purchase_contracts__billing_to_address_id") }}'
+
+      - name: hofy_subsidiary_id
+        description: '{{ doc("int_deel_it_purchase_contracts__hofy_subsidiary_id") }}'
+
+      - name: created_at
+        description: '{{ doc("int_deel_it_purchase_contracts__created_at") }}'
+
+      - name: status
+        description: '{{ doc("int_deel_it_purchase_contracts__status") }}'
+
+      - name: variant_id
+        description: '{{ doc("int_deel_it_purchase_contracts__variant_id") }}'
+
+      - name: product_category
+        description: '{{ doc("int_deel_it_purchase_contracts__product_category") }}'
+
+      - name: payment_schema
+        description: '{{ doc("int_deel_it_purchase_contracts__payment_schema") }}'
+
+      - name: latest_service_addon_duration
+        description: '{{ doc("int_deel_it_purchase_contracts__latest_service_addon_duration") }}'
+
+      - name: initial_service_addon_duration
+        description: '{{ doc("int_deel_it_purchase_contracts__initial_service_addon_duration") }}'
+
+      - name: base_price_amount
+        description: '{{ doc("int_deel_it_purchase_contracts__base_price_amount") }}'
+
+      - name: unit_price_amount
+        description: '{{ doc("int_deel_it_purchase_contracts__unit_price_amount") }}'
+
+      - name: unit_price_currency
+        description: '{{ doc("int_deel_it_purchase_contracts__unit_price_currency") }}'
+
+      - name: price_amount
+        description: '{{ doc("int_deel_it_purchase_contracts__price_amount") }}'
+
+      - name: price_currency
+        description: '{{ doc("int_deel_it_purchase_contracts__price_currency") }}'
+
+      - name: storefront_fee
+        description: '{{ doc("int_deel_it_purchase_contracts__storefront_fee") }}'
+
+      - name: exchange_rate_from_local_currency_to_gbp
+        description: '{{ doc("int_deel_it_purchase_contracts__exchange_rate_from_local_currency_to_gbp") }}'
+
+      - name: purchase_price_gbp
+        description: '{{ doc("int_deel_it_purchase_contracts__purchase_price_gbp") }}'
+
+      - name: purchase_price_usd
+        description: '{{ doc("int_deel_it_purchase_contracts__purchase_price_usd") }}'
+
+      - name: discount_amount
+        description: '{{ doc("int_deel_it_purchase_contracts__discount_amount") }}'
+
+      - name: discount_currency
+        description: '{{ doc("int_deel_it_purchase_contracts__discount_currency") }}'
+
+      - name: list_price_amount
+        description: '{{ doc("int_deel_it_purchase_contracts__list_price_amount") }}'
+
+      - name: list_price_currency
+        description: '{{ doc("int_deel_it_purchase_contracts__list_price_currency") }}'
+
+      - name: pending_on
+        description: '{{ doc("int_deel_it_purchase_contracts__pending_on") }}'
+
+      - name: purchased_on
+        description: '{{ doc("int_deel_it_purchase_contracts__purchased_on") }}'
+
+      - name: cancelled_on
+        description: '{{ doc("int_deel_it_purchase_contracts__cancelled_on") }}'
+
+      - name: country_multiplier
+        description: '{{ doc("int_deel_it_purchase_contracts__country_multiplier") }}'
+
+      - name: procurement_amount
+        description: '{{ doc("int_deel_it_purchase_contracts__procurement_amount") }}'
+
+      - name: procurement_currency
+        description: '{{ doc("int_deel_it_purchase_contracts__procurement_currency") }}'
+
+      - name: first_shipment_id
+        description: '{{ doc("int_deel_it_purchase_contracts__first_shipment_id") }}'
+
+      - name: was_ever_assigned
+        description: '{{ doc("int_deel_it_purchase_contracts__was_ever_assigned") }}'
+
+      - name: was_ever_delivered
+        description: '{{ doc("int_deel_it_purchase_contracts__was_ever_delivered") }}' 

@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__invoice_entries
+    config:
+      group: deel_it
+    description: Staging model for invoice_entries from the deel_it_public source. This model cleans and prepares the invoice_entries data for further transformation.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__invoice_id") }}
+
+      - name: order_id
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__order_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__description") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__rental_contract_id") }}
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__purchase_contract_id") }}
+
+      - name: contract_addon_id
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__contract_addon_id") }}
+
+      - name: invoice_entry_type
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__invoice_entry_type") }}
+
+      - name: invoice_time
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__invoice_time") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__organization_id") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__quantity") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__price_amount") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__price_currency") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__billing_entity_id") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__hofy_subsidiary_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__deleted_at") }}
+
+      - name: is_invoiced
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__is_invoiced") }}
+
+      - name: tax_code
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__tax_code") }}
+
+      - name: tax_vat_code
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__tax_vat_code") }}
+
+      - name: tax_rate
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__tax_rate") }}
+
+      - name: tax_amount
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__tax_amount") }}
+
+      - name: is_quote
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__is_quote") }}
+
+      - name: repayment_plan_id
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__repayment_plan_id") }}
+
+      - name: invoicing_subsidiary_id
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__invoicing_subsidiary_id") }}
+
+      - name: revenue_recognition_start_on
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__revenue_recognition_start_on") }}
+
+      - name: revenue_recognition_end_on
+        description: |
+          {{ doc("stg_deel_it_public__invoice_entries__revenue_recognition_end_on") }} 

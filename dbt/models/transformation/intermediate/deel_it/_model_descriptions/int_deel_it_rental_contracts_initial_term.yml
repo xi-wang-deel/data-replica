@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_deel_it_rental_contracts_initial_term
+    config:
+      group: deel_it
+
+    description: Intermediate model that extracts the initial rental term from rental contracts. This model parses the rental_term field to extract the numeric value representing the initial rental period.
+
+    columns:
+      - name: contract_id
+        description: '{{ doc("int_deel_it_rental_contracts_initial_term__contract_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: initial_rental_term
+        description: '{{ doc("int_deel_it_rental_contracts_initial_term__initial_rental_term") }}' 

@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: int_deel_it_item_procurement_prices
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that calculates item procurement prices by combining purchase and rental contract data. 
+      This model consolidates procurement costs from items table, purchase order items, and procurement tax 
+      to provide comprehensive pricing information for both purchase and rental contracts.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_it_item_procurement_prices__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_item_procurement_prices__rental_contract_id") }}
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_item_procurement_prices__purchase_contract_id") }}
+
+      - name: country_multiplier
+        description: |
+          {{ doc("int_deel_it_item_procurement_prices__country_multiplier") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_item_procurement_prices__variant_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_item_procurement_prices__item_id") }}
+
+      - name: items_table_procurement_amount
+        description: |
+          {{ doc("int_deel_it_item_procurement_prices__items_table_procurement_amount") }}
+
+      - name: po_table_procurement_amount
+        description: |
+          {{ doc("int_deel_it_item_procurement_prices__po_table_procurement_amount") }}
+
+      - name: item_procurement_tax_amount
+        description: |
+          {{ doc("int_deel_it_item_procurement_prices__item_procurement_tax_amount") }}
+
+      - name: procurement_amount
+        description: |
+          {{ doc("int_deel_it_item_procurement_prices__procurement_amount") }}
+
+      - name: procurement_currency
+        description: |
+          {{ doc("int_deel_it_item_procurement_prices__procurement_currency") }} 

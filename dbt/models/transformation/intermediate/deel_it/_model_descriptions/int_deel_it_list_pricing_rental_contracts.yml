@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: int_deel_it_list_pricing_rental_contracts
+    config:
+      group: deel_it
+
+    description: Intermediate model that calculates list pricing for rental contracts. This model computes unit prices, list prices, and discount amounts based on bundle type, payment schema discounts, and custom discounts, filtering for contracts with matching price calculations.
+
+    columns:
+      - name: id
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__contract_id") }}'
+
+      - name: created_at
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__created_at") }}'
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__organization_id") }}'
+
+      - name: bundle_type
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__bundle_type") }}'
+
+      - name: payment_schema
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__payment_schema") }}'
+
+      - name: payment_schema_discount
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__payment_schema_discount") }}'
+
+      - name: custom_discount
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__custom_discount") }}'
+
+      - name: discount_reason
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__discount_reason") }}'
+
+      - name: base_price_amount
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__base_price_amount") }}'
+
+      - name: base_price_currency
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__base_price_currency") }}'
+
+      - name: unit_price_amount
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__unit_price_amount") }}'
+
+      - name: unit_price_currency
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__unit_price_currency") }}'
+
+      - name: resell_price_amount
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__resell_price_amount") }}'
+
+      - name: resell_price_currency
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__resell_price_currency") }}'
+
+      - name: price_amount
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__price_amount") }}'
+
+      - name: price_currency
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__price_currency") }}'
+
+      - name: country_multiplier
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__country_multiplier") }}'
+
+      - name: storefront_fee
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__storefront_fee") }}'
+
+      - name: unit_price_calc
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__unit_price_calc") }}'
+
+      - name: price_calc
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__price_calc") }}'
+
+      - name: list_price_amount
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__list_price_amount") }}'
+
+      - name: list_price_currency
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__list_price_currency") }}'
+
+      - name: discount_amount
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__discount_amount") }}'
+
+      - name: discount_currency
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__discount_currency") }}'
+
+      - name: is_custom_org_discount_method
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__is_custom_org_discount_method") }}'
+
+      - name: is_partner_customer
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__is_partner_customer") }}'
+
+      - name: is_price_calc_matching
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__is_price_calc_matching") }}'
+
+      - name: is_rounding_error
+        description: '{{ doc("int_deel_it_list_pricing_rental_contracts__is_rounding_error") }}' 

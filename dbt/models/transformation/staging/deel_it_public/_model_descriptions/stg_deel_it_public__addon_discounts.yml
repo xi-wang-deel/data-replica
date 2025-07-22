@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__addon_discounts
+    config:
+      group: deel_it
+
+    description: |
+      This staging file is for preparing the raw.deel_it_public.addon_discounts source for downstream data modeling. 
+      Includes business logic for deduplicating addon discounts and calculating duration ranges.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__addon_discounts__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: addon_id
+        description: |
+          {{ doc("stg_deel_it_public__addon_discounts__addon_id") }}
+
+      - name: durations_from
+        description: |
+          {{ doc("stg_deel_it_public__addon_discounts__durations_from") }}
+
+      - name: durations_to
+        description: |
+          {{ doc("stg_deel_it_public__addon_discounts__durations_to") }}
+
+      - name: durations
+        description: |
+          {{ doc("stg_deel_it_public__addon_discounts__durations") }}
+
+      - name: payment_schemas
+        description: |
+          {{ doc("stg_deel_it_public__addon_discounts__payment_schemas") }}
+
+      - name: discount_percent
+        description: |
+          {{ doc("stg_deel_it_public__addon_discounts__discount_percent") }} 
