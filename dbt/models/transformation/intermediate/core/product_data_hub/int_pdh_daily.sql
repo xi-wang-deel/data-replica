@@ -121,6 +121,7 @@
 'mobile_app_workers',
 'mobile_app_clients',
 'mobile_app_mfa',
+'auth_app_2fa',
 'hiring_insight_tool_usage',
 'deel_talent'
 ] %}

@@ -32,7 +32,6 @@ feature_specific_logic_cte as (
             on profiles.user_id = users.user_id
     where
         events.type = 'login'
-        and events.platform = 'mobile'
 ),
 
 joined as (
