@@ -256,7 +256,7 @@ view: salesforce_opportunity_line_items {
     label: "$ Expected MRR"
     sql: ${TABLE}."EXPECTED_MRR" ;;
     value_format_name: usd_0
-    drill_fields: [opportunity_id, expected_mrr, stage_name, sales_qualified_date,salesforce_opportunities.opportunity_close_date,opportunity_type_gtm, primary_product_code]
+    drill_fields: [opportunity_id, salesforce_opportunities.opportunity_name, line_item_name, expected_mrr, stage_name, sales_qualified_date,salesforce_opportunities.opportunity_close_date,opportunity_type_gtm, primary_product_code]
   }
 
   measure: expected_mrr_new_logo {
@@ -267,7 +267,7 @@ view: salesforce_opportunity_line_items {
       opportunity_type_gtm: "new_logo"
     ]
     value_format_name: usd_0
-    drill_fields: [opportunity_id, expected_mrr, stage_name, sales_qualified_date,salesforce_opportunities.opportunity_close_date,opportunity_type_gtm, primary_product_code]
+    drill_fields: [opportunity_id, salesforce_opportunities.opportunity_name, line_item_name, expected_mrr, stage_name, sales_qualified_date,salesforce_opportunities.opportunity_close_date,opportunity_type_gtm, primary_product_code]
   }
 
   measure: expected_mrr_cross_sell {
@@ -278,7 +278,7 @@ view: salesforce_opportunity_line_items {
       opportunity_type_gtm: "cross_sell"
     ]
     value_format_name: usd_0
-    drill_fields: [opportunity_id, expected_mrr, stage_name, sales_qualified_date,salesforce_opportunities.opportunity_close_date,opportunity_type_gtm, primary_product_code]
+    drill_fields: [opportunity_id, salesforce_opportunities.opportunity_name, line_item_name, expected_mrr, stage_name, sales_qualified_date,salesforce_opportunities.opportunity_close_date,opportunity_type_gtm, primary_product_code]
   }
 
   measure: expected_arr {
@@ -286,7 +286,7 @@ view: salesforce_opportunity_line_items {
     label: "$ Expected ARR"
     sql: ${expected_mrr}*12;;
     value_format_name: usd_0
-    drill_fields: [opportunity_id, expected_mrr, stage_name, sales_qualified_date,salesforce_opportunities.opportunity_close_date,opportunity_type_gtm,primary_product_code]
+    drill_fields: [opportunity_id, salesforce_opportunities.opportunity_name, line_item_name, expected_mrr, stage_name, sales_qualified_date,salesforce_opportunities.opportunity_close_date,opportunity_type_gtm,primary_product_code]
   }
 
   dimension: opportunity_id {
