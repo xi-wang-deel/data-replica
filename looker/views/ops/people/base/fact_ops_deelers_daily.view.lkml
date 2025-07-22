@@ -1,0 +1,181 @@
+view: fact_ops_deelers_daily {
+  sql_table_name:
+   -- if dev -- dev_analytics.ops.fact_ops_deelers_daily
+   -- if prod -- analytics.ops.fact_ops_deelers_daily
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'HANNAH_WEBB' ;;
+## Created date:05/28/25;;
+## Updated date:05/28/25;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "unique key of the model. Worker ID and month"
+  }
+
+  dimension: worker_id {
+    group_label: "IDs"
+    type: number
+    sql: ${TABLE}.worker_id ;;
+    description: "Worker ID of the hris profile"
+  }
+
+  dimension: preferred_name {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.preferred_name ;;
+    description: "Employee preferred name"
+  }
+
+  dimension: work_email {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.work_email ;;
+    description: "User work email"
+  }
+
+  dimension: department_top_level {
+    group_label: "Department"
+    type: string
+    sql: ${TABLE}.department_top_level ;;
+    description: "The top level department in the department hierarchy. Some examples are: R&D, S&M, G&A"
+  }
+
+  dimension: ops_department {
+    group_label: "Department"
+    type: string
+    sql: ${TABLE}.ops_department ;;
+    description: "The ops department - created using various department tiers alongside Ops context."
+  }
+
+  dimension: department_tier_2 {
+    group_label: "Department"
+    type: string
+    sql: ${TABLE}.department_tier_2 ;;
+    description: "The second department in the department route hierarchy"
+  }
+
+  dimension: department_tier_3 {
+    group_label: "Department"
+    type: string
+    sql: ${TABLE}.department_tier_3 ;;
+    description: "The third department in the department route hierarchy"
+  }
+
+  dimension: department_tier_4 {
+    group_label: "Department"
+    type: string
+    sql: ${TABLE}.department_tier_4 ;;
+    description: "The fourth department in the department route hierarchy"
+  }
+
+  dimension: contract_country {
+    group_label: "Contract"
+    type: string
+    sql: ${TABLE}.contract_country ;;
+    description: "The contract country"
+  }
+
+  dimension: simplified_job_title {
+    group_label: "Contract"
+    type: string
+    sql: ${TABLE}.simplified_job_title ;;
+    description: "A simplified version of the job title, i.e. removes any reference to the level or the location of a job title"
+  }
+
+  dimension: job_title {
+    group_label: "Contract"
+    type: string
+    sql: ${TABLE}.job_title ;;
+    description: "Employment job title"
+  }
+
+  dimension_group: base {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.base_date ;;
+    description: "The month that is referring to the worker data"
+  }
+
+  dimension: was_active_first_day_of_month {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.was_active_first_day_of_month ;;
+    description: "Boolean indicating if the worker was active on the first day of the base month."
+  }
+
+  dimension: was_active_last_day_of_month {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.was_active_last_day_of_month ;;
+    description: "Boolean indicating if the worker was active on the last day of the base month."
+  }
+
+  dimension: was_active_whole_month {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.was_active_whole_month ;;
+    description: "Boolean indicating if the worker was active for the whole of the base month."
+  }
+
+  dimension: was_hired_this_month {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.was_hired_this_month ;;
+    description: "Boolean indicating if the worker was hired during for the base month."
+  }
+
+  dimension: was_terminated_this_month {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.was_terminated_this_month ;;
+    description: "Boolean indicating if the worker was terminated during for the base month."
+  }
+
+  dimension: was_hired_this_day {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.was_hired_this_day ;;
+    description: "Boolean indicating if the worker was hired during for the base date."
+  }
+
+  dimension: was_terminated_this_day {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.was_terminated_this_day ;;
+    description: "Boolean indicating if the worker was terminated during for the base date."
+  }
+
+  dimension: is_active_end_of_month_or_now {
+    group_label: "Activity Flags"
+    type: yesno
+    sql: ${TABLE}.is_active_end_of_month_or_now ;;
+    description: "Boolean indicating if the worker was active at the end of the base month or, for the current month if they are currently active."
+  }
+
+#}
+
+}

@@ -11,6 +11,7 @@ include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
 include: "/looker/views/ops/zendesk/*/*tickets_history_fact.view.lkml"
 include: "/looker/views/ops/zendesk/*/*users.view.lkml"
 include: "/looker/views/ops/people/*/*fact_ops_deelers_monthly.view.lkml"
+include: "/looker/views/ops/people/*/*fact_ops_deelers_daily.view.lkml"
 include: "/looker/views/data/*/*dim_deelers_categorization.view.lkml"
 
 include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
@@ -162,6 +163,35 @@ explore: fact_ops_deelers_monthly {
               is_worker_active,
               is_manager
             ]
+  }
+}
+
+explore: fact_ops_deelers_daily {
+  label: "Ops Daily Headcount"
+  view_label: "» Ops Deelers Daily"
+
+  join: dim_deelers_categorization {
+    view_label: "Deeler"
+    sql_on: ${fact_ops_deelers_daily.worker_id} = ${dim_deelers_categorization.worker_id} ;;
+    relationship: many_to_one
+    type: left_outer
+    fields: [
+      slack_user_id,
+      hris_profile_id,
+      status,
+      manager_work_email,
+      manager_preferred_name,
+      timezone,
+      acquired_org,
+      region,
+      tenure_category,
+      count_direct_reports,
+      start_date,
+      end_date,
+      is_worker_active,
+      is_manager,
+      is_on_pto_now
+    ]
   }
 }
 
