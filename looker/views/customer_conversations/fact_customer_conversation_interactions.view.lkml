@@ -161,6 +161,30 @@ view: fact_customer_conversation_interactions {
     description: "Contact entry point, how they reached out to us (Internal Form, Chat, etc.)"
   }
 
+  dimension: zendesk_csat_answer1 {
+    type: string
+    group_label: "Zendesk Fields"
+    html: <div style="white-space: pre-wrap;"> {{ rendered_value }} </div> ;;
+    sql: ${TABLE}.zendesk_csat_answer1 ;;
+    description: "Captures the first answer related to customer feedback on how the ticket was handled"
+  }
+
+  dimension: zendesk_csat_answer2 {
+    type: string
+    group_label: "Zendesk Fields"
+    html: <div style="white-space: pre-wrap;"> {{ rendered_value }} </div> ;;
+    sql: ${TABLE}.zendesk_csat_answer2 ;;
+    description: "Captures the second answer related to customer feedback on how the ticket was handled"
+  }
+
+  dimension: zendesk_csat_additional_feedback {
+    type: string
+    group_label: "Zendesk Fields"
+    html: <div style="white-space: pre-wrap;"> {{ rendered_value }} </div> ;;
+    sql: ${TABLE}.zendesk_csat_additional_feedback ;;
+    description: "Captures free-text customer feedback on how the ticket was handled"
+  }
+
   dimension: salesforce_activity_owner_role {
     type: string
     group_label: "Salesforce Fields"
