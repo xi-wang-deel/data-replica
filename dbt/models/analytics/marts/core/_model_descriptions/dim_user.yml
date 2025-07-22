@@ -5,49 +5,174 @@ models:
     config:
       group: data_platform
     description: |
-      Table with dimensions for Deel Users.
-      Users carry individual information. One user can have multiple profiles.
-      For example: User john@doe.com can have a client profile and a contractor profile.
+      Final dimensional model for Deel Users. 
+      This model is a clean, final view built on top of the intermediate user model (int_user).
+      It contains one record per user, with all associated attributes and flags.
     columns:
       - name: user_id
-        description: "Primary key - Unique id for each user"
+        description: |
+          {{ doc("stg_deel_public__users__user_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: user_uuid
         description: |
-          {{ doc("deel_public_users__user_uuid") }}
+          {{ doc("stg_deel_public__users__user_uuid") }}
 
       - name: email
-        description: "Email of the user"
+        description: |
+          {{ doc("stg_deel_public__users__email") }}
 
-      - name: signup_route
-        description: "Route of the signup process. Current values are : unknown, joinTeam, sales, self"
+      - name: password_digest
+        description: |
+          {{ doc("stg_deel_public__users__password_digest") }}
+
+      - name: salt
+        description: |
+          {{ doc("stg_deel_public__users__salt") }}
+
+      - name: firebase
+        description: |
+          {{ doc("stg_deel_public__users__firebase") }}
+
+      - name: normalized_email
+        description: |
+          {{ doc("stg_deel_public__users__normalized_email") }}
 
       - name: source
-        description: "Free text - Additional notes for source"
+        description: |
+          {{ doc("stg_deel_public__users__source") }}
 
       - name: other_source_input
-        description: "Free text - Additional notes for source"
+        description: |
+          {{ doc("stg_deel_public__users__other_source_input") }}
 
-      - name: created_at
-        description: "Timestamp of the creation of the user"
+      - name: ip
+        description: |
+          {{ doc("stg_deel_public__users__ip") }}
 
-      - name: updated_at
-        description: "Timestamp of the update (if any) of the user data"
+      - name: user_agent
+        description: |
+          {{ doc("stg_deel_public__users__user_agent") }}
 
-      - name: verified_at
-        description: "Timestamp of the verification of the user"
+      - name: finger_print
+        description: |
+          {{ doc("stg_deel_public__users__finger_print") }}
 
-      - name: logged_out_at
-        description: "Timestamp of the logging out of the user"
+      - name: totp_secret
+        description: |
+          {{ doc("stg_deel_public__users__totp_secret") }}
 
-      - name: resetted_at
-        description: "Timestamp of resetting the user"
+      - name: affiliate
+        description: |
+          {{ doc("stg_deel_public__users__affiliate") }}
 
-      - name: unique_profiles_per_user
-        description: "Number of unique profiles the user has"
+      - name: reason_blocked
+        description: |
+          {{ doc("stg_deel_public__users__reason_blocked") }}
+
+      - name: blocked_comment
+        description: |
+          {{ doc("stg_deel_public__users__blocked_comment") }}
+
+      - name: last_login_method
+        description: |
+          {{ doc("int_user__last_login_method") }}
+
+      - name: user_contract_classifier
+        description: |
+          {{ doc("int_user__user_contract_classifier") }}
+
+      - name: backup_email
+        description: |
+          {{ doc("stg_deel_public__users__backup_email") }}
+
+      - name: other_source
+        description: |
+          {{ doc("stg_deel_public__users__other_source") }}
+
+      - name: preferred_language
+        description: |
+          {{ doc("stg_deel_public__users__preferred_language") }}
+
+      - name: has_2fa
+        description: |
+          {{ doc("int_user__has_2fa") }}
+
+      - name: has_mfa
+        description: |
+          {{ doc("int_user__has_mfa") }}
+
+      - name: can_fallback_to_email_otp
+        description: |
+          {{ doc("stg_deel_public__users__can_fallback_to_email_otp") }}
+
+      - name: is_blocked
+        description: |
+          {{ doc("stg_deel_public__users__is_blocked") }}
+
+      - name: totp_used_and_then_disabled
+        description: |
+          {{ doc("int_user__totp_used_and_then_disabled") }}
+
+      - name: is_backup_email_verified
+        description: |
+          {{ doc("stg_deel_public__users__is_backup_email_verified") }}
 
       - name: has_active_direct_reports
-        description: "Flag to identify if an user has active contracts under its user account"
+        description: |
+          {{ doc("int_hris_profiles__has_active_direct_reports") }}
+
+      - name: totp_retry
+        description: |
+          {{ doc("stg_deel_public__users__totp_retry") }}
+
+      - name: attempts
+        description: |
+          {{ doc("stg_deel_public__users__attempts") }}
+
+      - name: unique_profiles_per_user
+        description: |
+          {{ doc("int_user__unique_profiles_per_user") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__users__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__users__updated_at") }}
+
+      - name: verified_at
+        description: |
+          {{ doc("stg_deel_public__users__verified_at") }}
+
+      - name: logged_out_at
+        description: |
+          {{ doc("stg_deel_public__users__logged_out_at") }}
+
+      - name: resetted_at
+        description: |
+          {{ doc("stg_deel_public__users__resetted_at") }}
+
+      - name: password_changed_at
+        description: |
+          {{ doc("stg_deel_public__users__password_changed_at") }}
+
+      - name: last_login_timestamp
+        description: |
+          {{ doc("int_user__last_login_timestamp") }}
+
+      - name: backup_email_verified_at
+        description: |
+          {{ doc("stg_deel_public__users__backup_email_verified_at") }}
+
+      - name: was_seed_user_used_in_survey
+        description: |
+          {{ doc("int_user__was_seed_user_used_in_survey") }}
+
+      - name: was_amplitude_user_used_in_survey
+        description: |
+          {{ doc("int_user__was_amplitude_user_used_in_survey") }}
+

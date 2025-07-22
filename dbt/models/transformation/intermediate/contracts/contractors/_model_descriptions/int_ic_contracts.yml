@@ -502,7 +502,7 @@ models:
 
       - name: client_user_id
         description: |
-          {{ doc("deel_public_users__user_id") }}
+          {{ doc("stg_deel_public__users__user_id") }}
 
       - name: client_profile_type
         description: |

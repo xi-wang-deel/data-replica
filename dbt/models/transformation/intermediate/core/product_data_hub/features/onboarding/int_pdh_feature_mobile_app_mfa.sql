@@ -28,7 +28,7 @@ feature_specific_logic_cte as (
     from {{ ref('stg_deel_public__profile_events') }} as events
         inner join {{ ref('int_profile') }} as profiles
             on events.profile_id = profiles.profile_id
-        inner join {{ ref('dim_user') }} as users
+        inner join {{ ref('int_user') }} as users
             on profiles.user_id = users.user_id
     where
         events.type = 'login'
