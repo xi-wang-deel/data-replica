@@ -12,7 +12,7 @@ view: ic_forecast_model_output_daily_payout {
 
 ## Owner:'ANTONIN_JANMOT' ;;
 ## Created date:09/19/24;;
-## Updated date:09/19/24;;
+## Updated date:07/21/25;;
 ## Description:'Table providing IC's payout forecast per agg_type (financial_account or currency_and_method) agg_column (one financial account id or one combination of currency and payment method) forecast_date (the date of the actual forecast).';;
 
 #}
@@ -58,6 +58,7 @@ view: ic_forecast_model_output_daily_payout {
     type: number
     sql: ${TABLE}.one_day_forecast_usd ;;
     value_format_name: currency_value_format
+    group_label: "Forecast Amounts"
     description: "Forecasted payout value for this date, agg_type and agg_column in USD."
   }
 
@@ -65,6 +66,7 @@ view: ic_forecast_model_output_daily_payout {
     type: number
     sql: ${TABLE}.three_day_forecast_usd ;;
     value_format_name: currency_value_format
+    group_label: "Forecast Amounts"
     description: "Forecasted payout value for this date and the 2 next days, agg_type and agg_column in USD."
   }
 
@@ -72,6 +74,7 @@ view: ic_forecast_model_output_daily_payout {
     type: number
     sql: ${TABLE}.one_day_actual_usd ;;
     value_format_name: currency_value_format
+    group_label: "Actual Amounts"
     description: "Actual payout value for this date, agg_type and agg_column in USD."
   }
 
@@ -79,6 +82,7 @@ view: ic_forecast_model_output_daily_payout {
     type: number
     sql: ${TABLE}.three_day_actual_usd ;;
     value_format_name: currency_value_format
+    group_label: "Actual Amounts"
     description: "Actual payout value for this date and the 2 next days, agg_type and agg_column in USD."
   }
 
@@ -98,6 +102,7 @@ view: ic_forecast_model_output_daily_payout {
   dimension: forecast_local_currency_code {
     type: string
     sql: ${TABLE}.forecast_local_currency_code ;;
+    group_label: "Forecast Amounts"
     description: "Currency code of forecast, if financial_account takes it from the account currency."
   }
 
@@ -105,6 +110,7 @@ view: ic_forecast_model_output_daily_payout {
     type: number
     sql: ${TABLE}.one_day_forecast_lc ;;
     value_format_name: million_thousand_value_format
+    group_label: "Forecast Amounts"
     description: "Forecasted payout value for this date, agg_type and agg_column in LC."
   }
 
@@ -112,6 +118,7 @@ view: ic_forecast_model_output_daily_payout {
     type: number
     sql: ${TABLE}.three_day_forecast_lc ;;
     value_format_name: million_thousand_value_format
+    group_label: "Forecast Amounts"
     description: "Forecasted payout value for this date and the 2 next days, agg_type and agg_column in LC."
   }
 
@@ -119,6 +126,7 @@ view: ic_forecast_model_output_daily_payout {
     type: number
     sql: ${TABLE}.one_day_actual_lc ;;
     value_format_name: million_thousand_value_format
+    group_label: "Actual Amounts"
     description: "Actual payout value for this date, agg_type and agg_column in LC."
   }
 
@@ -126,7 +134,399 @@ view: ic_forecast_model_output_daily_payout {
     type: number
     sql: ${TABLE}.three_day_actual_lc ;;
     value_format_name: million_thousand_value_format
+    group_label: "Actual Amounts"
     description: "Actual payout value for this date and the 2 next days, agg_type and agg_column in LC."
+  }
+
+  dimension: manual_adjustment_buffer {
+    type: number
+    sql: ${TABLE}.manual_adjustment_buffer ;;
+    value_format_name: decimal_2
+    description: "Manual adjustment buffer applied to forecasts."
+  }
+
+  dimension: two_day_forecast_usd {
+    type: number
+    sql: ${TABLE}.two_day_forecast_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Forecast Amounts"
+    description: "Forecasted payout value for this date and the next day, agg_type and agg_column in USD."
+  }
+
+  dimension: two_day_forecast_lc {
+    type: number
+    sql: ${TABLE}.two_day_forecast_lc ;;
+    value_format_name: million_thousand_value_format
+    group_label: "Forecast Amounts"
+    description: "Forecasted payout value for this date and the next day, agg_type and agg_column in LC."
+  }
+
+  dimension: two_day_actual_usd {
+    type: number
+    sql: ${TABLE}.two_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Actual Amounts"
+    description: "Actual payout value for this date and the next day, agg_type and agg_column in USD."
+  }
+
+  dimension: two_day_actual_lc {
+    type: number
+    sql: ${TABLE}.two_day_actual_lc ;;
+    value_format_name: million_thousand_value_format
+    group_label: "Actual Amounts"
+    description: "Actual payout value for this date and the next day, agg_type and agg_column in LC."
+  }
+
+  dimension: four_day_forecast_usd {
+    type: number
+    sql: ${TABLE}.four_day_forecast_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Forecast Amounts"
+    description: "Forecasted payout value for this date and the 3 next days, agg_type and agg_column in USD."
+  }
+
+  dimension: four_day_forecast_lc {
+    type: number
+    sql: ${TABLE}.four_day_forecast_lc ;;
+    value_format_name: million_thousand_value_format
+    group_label: "Forecast Amounts"
+    description: "Forecasted payout value for this date and the 3 next days, agg_type and agg_column in LC."
+  }
+
+  dimension: four_day_actual_usd {
+    type: number
+    sql: ${TABLE}.four_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Actual Amounts"
+    description: "Actual payout value for this date and the 3 next days, agg_type and agg_column in USD."
+  }
+
+  dimension: four_day_actual_lc {
+    type: number
+    sql: ${TABLE}.four_day_actual_lc ;;
+    value_format_name: million_thousand_value_format
+    group_label: "Actual Amounts"
+    description: "Actual payout value for this date and the 3 next days, agg_type and agg_column in LC."
+  }
+
+  dimension: five_day_forecast_usd {
+    type: number
+    sql: ${TABLE}.five_day_forecast_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Forecast Amounts"
+    description: "Forecasted payout value for this date and the 4 next days, agg_type and agg_column in USD."
+  }
+
+  dimension: five_day_forecast_lc {
+    type: number
+    sql: ${TABLE}.five_day_forecast_lc ;;
+    value_format_name: million_thousand_value_format
+    group_label: "Forecast Amounts"
+    description: "Forecasted payout value for this date and the 4 next days, agg_type and agg_column in LC."
+  }
+
+  dimension: five_day_actual_usd {
+    type: number
+    sql: ${TABLE}.five_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Actual Amounts"
+    description: "Actual payout value for this date and the 4 next days, agg_type and agg_column in USD."
+  }
+
+  dimension: five_day_actual_lc {
+    type: number
+    sql: ${TABLE}.five_day_actual_lc ;;
+    value_format_name: million_thousand_value_format
+    group_label: "Actual Amounts"
+    description: "Actual payout value for this date and the 4 next days, agg_type and agg_column in LC."
+  }
+
+  dimension: six_day_forecast_usd {
+    type: number
+    sql: ${TABLE}.six_day_forecast_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Forecast Amounts"
+    description: "Forecasted payout value for this date and the 5 next days, agg_type and agg_column in USD."
+  }
+
+  dimension: six_day_forecast_lc {
+    type: number
+    sql: ${TABLE}.six_day_forecast_lc ;;
+    value_format_name: million_thousand_value_format
+    group_label: "Forecast Amounts"
+    description: "Forecasted payout value for this date and the 5 next days, agg_type and agg_column in LC."
+  }
+
+  dimension: six_day_actual_usd {
+    type: number
+    sql: ${TABLE}.six_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Actual Amounts"
+    description: "Actual payout value for this date and the 5 next days, agg_type and agg_column in USD."
+  }
+
+  dimension: six_day_actual_lc {
+    type: number
+    sql: ${TABLE}.six_day_actual_lc ;;
+    value_format_name: million_thousand_value_format
+    group_label: "Actual Amounts"
+    description: "Actual payout value for this date and the 5 next days, agg_type and agg_column in LC."
+  }
+
+  dimension: seven_day_forecast_usd {
+    type: number
+    sql: ${TABLE}.seven_day_forecast_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Forecast Amounts"
+    description: "Forecasted payout value for this date and the 6 next days, agg_type and agg_column in USD."
+  }
+
+  dimension: seven_day_forecast_lc {
+    type: number
+    sql: ${TABLE}.seven_day_forecast_lc ;;
+    value_format_name: million_thousand_value_format
+    group_label: "Forecast Amounts"
+    description: "Forecasted payout value for this date and the 6 next days, agg_type and agg_column in LC."
+  }
+
+  dimension: seven_day_actual_usd {
+    type: number
+    sql: ${TABLE}.seven_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Actual Amounts"
+    description: "Actual payout value for this date and the 6 next days, agg_type and agg_column in USD."
+  }
+
+  dimension: seven_day_actual_lc {
+    type: number
+    sql: ${TABLE}.seven_day_actual_lc ;;
+    value_format_name: million_thousand_value_format
+    group_label: "Actual Amounts"
+    description: "Actual payout value for this date and the 6 next days, agg_type and agg_column in LC."
+  }
+
+  dimension: buffer_one_day_forecast_one_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_one_day_forecast_one_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for one-day forecast vs. one-day actual in USD."
+  }
+
+  dimension: buffer_two_day_forecast_one_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_two_day_forecast_one_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for two-day forecast vs. one-day actual in USD."
+  }
+
+  dimension: buffer_two_day_forecast_two_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_two_day_forecast_two_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for two-day forecast vs. two-day actual in USD."
+  }
+
+  dimension: buffer_three_day_forecast_one_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_three_day_forecast_one_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for three-day forecast vs. one-day actual in USD."
+  }
+
+  dimension: buffer_three_day_forecast_two_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_three_day_forecast_two_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for three-day forecast vs. two-day actual in USD."
+  }
+
+  dimension: buffer_three_day_forecast_three_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_three_day_forecast_three_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for three-day forecast vs. three-day actual in USD."
+  }
+
+  dimension: buffer_four_day_forecast_one_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_four_day_forecast_one_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for four-day forecast vs. one-day actual in USD."
+  }
+
+  dimension: buffer_four_day_forecast_two_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_four_day_forecast_two_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for four-day forecast vs. two-day actual in USD."
+  }
+
+  dimension: buffer_four_day_forecast_three_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_four_day_forecast_three_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for four-day forecast vs. three-day actual in USD."
+  }
+
+  dimension: buffer_four_day_forecast_four_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_four_day_forecast_four_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for four-day forecast vs. four-day actual in USD."
+  }
+
+  dimension: buffer_five_day_forecast_one_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_five_day_forecast_one_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for five-day forecast vs. one-day actual in USD."
+  }
+
+  dimension: buffer_five_day_forecast_two_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_five_day_forecast_two_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for five-day forecast vs. two-day actual in USD."
+  }
+
+  dimension: buffer_five_day_forecast_three_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_five_day_forecast_three_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for five-day forecast vs. three-day actual in USD."
+  }
+
+  dimension: buffer_five_day_forecast_four_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_five_day_forecast_four_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for five-day forecast vs. four-day actual in USD."
+  }
+
+  dimension: buffer_five_day_forecast_five_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_five_day_forecast_five_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for five-day forecast vs. five-day actual in USD."
+  }
+
+  dimension: buffer_six_day_forecast_one_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_six_day_forecast_one_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for six-day forecast vs. one-day actual in USD."
+  }
+
+  dimension: buffer_six_day_forecast_two_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_six_day_forecast_two_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for six-day forecast vs. two-day actual in USD."
+  }
+
+  dimension: buffer_six_day_forecast_three_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_six_day_forecast_three_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for six-day forecast vs. three-day actual in USD."
+  }
+
+  dimension: buffer_six_day_forecast_four_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_six_day_forecast_four_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for six-day forecast vs. four-day actual in USD."
+  }
+
+  dimension: buffer_six_day_forecast_five_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_six_day_forecast_five_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for six-day forecast vs. five-day actual in USD."
+  }
+
+  dimension: buffer_six_day_forecast_six_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_six_day_forecast_six_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for six-day forecast vs. six-day actual in USD."
+  }
+
+  dimension: buffer_seven_day_forecast_one_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_seven_day_forecast_one_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for seven-day forecast vs. one-day actual in USD."
+  }
+
+  dimension: buffer_seven_day_forecast_two_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_seven_day_forecast_two_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for seven-day forecast vs. two-day actual in USD."
+  }
+
+  dimension: buffer_seven_day_forecast_three_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_seven_day_forecast_three_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for seven-day forecast vs. three-day actual in USD."
+  }
+
+  dimension: buffer_seven_day_forecast_four_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_seven_day_forecast_four_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for seven-day forecast vs. four-day actual in USD."
+  }
+
+  dimension: buffer_seven_day_forecast_five_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_seven_day_forecast_five_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for seven-day forecast vs. five-day actual in USD."
+  }
+
+  dimension: buffer_seven_day_forecast_six_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_seven_day_forecast_six_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for seven-day forecast vs. six-day actual in USD."
+  }
+
+  dimension: buffer_seven_day_forecast_seven_day_actual_usd {
+    type: number
+    sql: ${TABLE}.buffer_seven_day_forecast_seven_day_actual_usd ;;
+    value_format_name: currency_value_format
+    group_label: "Buffer Amounts"
+    description: "Calculated buffer for seven-day forecast vs. seven-day actual in USD."
   }
 
   dimension_group: forecast {
