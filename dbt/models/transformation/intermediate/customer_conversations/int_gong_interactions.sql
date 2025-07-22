@@ -44,7 +44,7 @@ with base as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['g.conversation_key', 'g.organization_id']) }} as interaction_key,
+        {{ dbt_utils.generate_surrogate_key(['g.conversation_key', 'g.organization_id', "'gong'"]) }} as interaction_key,
         g.conversation_key::string as conversation_key,
         'gong' as channel,
         null as subject,

@@ -68,3 +68,15 @@ models:
       - name: url
         description: |
           {{ doc("int_zendesk_interactions__url") }}
+
+      - name: csat_answer1
+        description: |
+          {{ doc("int_zendesk_interactions__csat_answer1") }}
+
+      - name: csat_answer2
+        description: |
+          {{ doc("int_zendesk_interactions__csat_answer2") }}
+
+      - name: csat_additional_feedback
+        description: |
+          {{ doc("int_zendesk_interactions__csat_additional_feedback") }}

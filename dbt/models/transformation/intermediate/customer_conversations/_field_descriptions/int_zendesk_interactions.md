@@ -39,3 +39,15 @@ Time when interaction started
 {% docs int_zendesk_interactions__url %}
 URL of Zendesk ticket
 {% enddocs %}
+
+{% docs int_zendesk_interactions__csat_answer1 %}
+Captures the first answer related to customer feedback on how the ticket was handled
+{% enddocs %}
+
+{% docs int_zendesk_interactions__csat_answer2 %}
+Captures the second answer related to customer feedback on how the ticket was handled
+{% enddocs %}
+
+{% docs int_zendesk_interactions__csat_additional_feedback %}
+Captures free-text customer feedback on how the ticket was handled
+{% enddocs %}

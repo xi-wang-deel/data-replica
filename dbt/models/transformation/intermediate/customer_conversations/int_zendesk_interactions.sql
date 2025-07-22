@@ -9,7 +9,7 @@
 with zendesk_chats as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['h.chat_id', 'c.ticket_id']) }} as interaction_key,
+        {{ dbt_utils.generate_surrogate_key(['h.chat_id', 'c.ticket_id', "'zendesk'"]) }} as interaction_key,
         c.ticket_id::string as conversation_key,
         'zendesk_chat' as channel,
         t.subject, -- TO-DO: Check if this is correct
@@ -27,7 +27,10 @@ with zendesk_chats as (
         c.type,
         null as user_role,
         t.brand_name,
-        t.via_channel
+        t.via_channel,
+        t.csat_answer1,
+        t.csat_answer2,
+        t.csat_additional_feedback
     from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }} as c
         left join {{ ref('int_zendesk_support_deel__tickets') }} as t
             on c.ticket_id = t.ticket_id
@@ -46,7 +49,7 @@ with zendesk_chats as (
 zendesk_comments as (
 
     select
-        c.unique_key::string as interaction_key,
+        {{ dbt_utils.generate_surrogate_key(['c.unique_key', "'zendesk'"]) }} as interaction_key,
         c.ticket_id::string as conversation_key,
         -- r.root_ticket_id::string as conversation_key,
         'zendesk' as channel,
@@ -64,7 +67,10 @@ zendesk_comments as (
         c.type,
         c.role as user_role,
         t.brand_name,
-        t.via_channel
+        t.via_channel,
+        t.csat_answer1,
+        t.csat_answer2,
+        t.csat_additional_feedback
     from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }} as c
         left join {{ ref('int_zendesk_support_deel__tickets') }} as t
             on c.ticket_id = t.ticket_id

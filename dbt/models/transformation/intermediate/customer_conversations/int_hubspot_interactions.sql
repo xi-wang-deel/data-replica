@@ -19,7 +19,7 @@ with last_org_id as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['a.email_id', 'b.organization_id']) }} as interaction_key,
+        {{ dbt_utils.generate_surrogate_key(['a.email_id', 'b.organization_id', "'hubspot'"]) }} as interaction_key,
         a.email_id::string as conversation_key,
         'hubspot' as channel,
         a.email_subject as subject,

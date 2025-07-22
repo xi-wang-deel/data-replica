@@ -9,7 +9,7 @@
 with final as (
 
     select
-        a.conversation_id::string as interaction_key,
+        {{ dbt_utils.generate_surrogate_key(['a.conversation_id', "'ai'"]) }} as interaction_key,
         a.conversation_id::string as conversation_key,
         'ai' as channel,
         null as subject,

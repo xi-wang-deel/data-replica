@@ -31,6 +31,9 @@ gong_interactions as (
         null as zendesk_user_role,
         null as zendesk_brand_name,
         null as zendesk_via_channel,
+        null as zendesk_csat_answer1,
+        null as zendesk_csat_answer2,
+        null as zendesk_csat_additional_feedback,
         null as salesforce_activity_owner_role,
         null as deel_ai_customer_sentiment_reasoning,
         null as deel_ai_agent_communication_reasoning,
@@ -59,6 +62,9 @@ zendesk_interactions as (
         user_role as zendesk_user_role,
         brand_name as zendesk_brand_name,
         via_channel as zendesk_via_channel,
+        csat_answer1 as zendesk_csat_answer1,
+        csat_answer2 as zendesk_csat_answer2,
+        csat_additional_feedback as zendesk_csat_additional_feedback,
         null as salesforce_activity_owner_role,
         null as deel_ai_customer_sentiment_reasoning,
         null as deel_ai_agent_communication_reasoning,
@@ -87,6 +93,9 @@ salesforce_interactions as (
         null as zendesk_user_role,
         null as zendesk_brand_name,
         null as zendesk_via_channel,
+        null as zendesk_csat_answer1,
+        null as zendesk_csat_answer2,
+        null as zendesk_csat_additional_feedback,
         activity_owner_role as salesforce_activity_owner_role,
         null as deel_ai_customer_sentiment_reasoning,
         null as deel_ai_agent_communication_reasoning,
@@ -115,6 +124,9 @@ deel_ai_interactions as (
         null as zendesk_user_role,
         null as zendesk_brand_name,
         null as zendesk_via_channel,
+        null as zendesk_csat_answer1,
+        null as zendesk_csat_answer2,
+        null as zendesk_csat_additional_feedback,
         null as salesforce_activity_owner_role,
         customer_sentiment_reasoning as deel_ai_customer_sentiment_reasoning,
         agent_communication_reasoning as deel_ai_agent_communication_reasoning,
@@ -143,6 +155,9 @@ braze_interactions as (
         null as zendesk_user_role,
         null as zendesk_brand_name,
         null as zendesk_via_channel,
+        null as zendesk_csat_answer1,
+        null as zendesk_csat_answer2,
+        null as zendesk_csat_additional_feedback,
         null as salesforce_activity_owner_role,
         null as deel_ai_customer_sentiment_reasoning,
         null as deel_ai_agent_communication_reasoning,
@@ -171,11 +186,45 @@ hubspot_interactions as (
         null as zendesk_user_role,
         null as zendesk_brand_name,
         null as zendesk_via_channel,
+        null as zendesk_csat_answer1,
+        null as zendesk_csat_answer2,
+        null as zendesk_csat_additional_feedback,
         null as salesforce_activity_owner_role,
         null as deel_ai_customer_sentiment_reasoning,
         null as deel_ai_agent_communication_reasoning,
         null as deel_ai_resolution_reasoning
     from {{ ref('int_hubspot_interactions') }}
+
+),
+
+aws_interactions as (
+
+    select
+        interaction_key,
+        conversation_key,
+        channel,
+        subject,
+        organization_id,
+        participants,
+        start_at,
+        end_at,
+        interaction,
+        null as url,
+        null as gong_call_spotlight_brief,
+        null as gong_call_spotlight_key_points,
+        null as gong_call_spotlight_next_steps,
+        null as zendesk_type,
+        null as zendesk_user_role,
+        null as zendesk_brand_name,
+        null as zendesk_via_channel,
+        null as zendesk_csat_answer1,
+        null as zendesk_csat_answer2,
+        null as zendesk_csat_additional_feedback,
+        null as salesforce_activity_owner_role,
+        null as deel_ai_customer_sentiment_reasoning,
+        null as deel_ai_agent_communication_reasoning,
+        null as deel_ai_resolution_reasoning
+    from {{ ref('int_aws_email_interactions') }}
 
 ),
 
@@ -208,6 +257,11 @@ final as (
 
     select *
     from hubspot_interactions
+
+    union all
+
+    select *
+    from aws_interactions
 
 )
 

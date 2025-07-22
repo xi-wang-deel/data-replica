@@ -52,7 +52,7 @@ participants_query as (
 final as (
 
     select
-        t.interaction_key,
+        {{ dbt_utils.generate_surrogate_key(['t.interaction_key', "'salesforce'"]) }} as interaction_key,
         t.conversation_key,
         t.channel,
         t.subject,
