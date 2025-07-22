@@ -74,10 +74,13 @@ final as (
         dbc_expiry_date,
         pbc_balance_on_expiry_date,
         pbc_balance_max_transaction_date,
-        case
-            when has_no_contracts_remaining = true then greatest(0, pbc_balance_on_expiry_date)
-            else least(calculated_yearly_expiry, pbc_balance_on_expiry_date) -- balance on expiryis lower if we already expired, or they paid their prepaid billing invoices AFTER the expiry date
-        end as dbc_expiry_amount,
+        greatest(
+            0,
+            case
+                when has_no_contracts_remaining = true then pbc_balance_on_expiry_date
+                else least(calculated_yearly_expiry, pbc_balance_on_expiry_date) -- balance on expiry is lower if we already expired, or they paid their prepaid billing invoices AFTER the expiry date
+            end
+        ) as dbc_expiry_amount,
 
         -- no contracts remaining info
         unique_key_no_contracts_remaining,
