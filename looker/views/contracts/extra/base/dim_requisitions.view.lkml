@@ -192,10 +192,10 @@ view: dim_requisitions {
     description: "True if the given requistion has at least 1 automatching request for a vendor. Not all requests returns a result (a potential match)"
   }
 
-  dimension: has_automatching_results {
+  dimension: has_automatching_result {
     group_label: "Requisition data"
     type: yesno
-    sql: ${TABLE}.has_automatching_results ;;
+    sql: ${TABLE}.has_automatching_result ;;
     description: "True if the given requistion has at least 1 automatching request that returned a result for a potential matching vendor"
   }
 
