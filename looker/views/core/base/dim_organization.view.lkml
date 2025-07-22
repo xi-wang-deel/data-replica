@@ -708,6 +708,13 @@ view: dim_organization {
     description: "Field set from Salesforce before csm segment calculation, values are the following: SMB L1, MM L3, SMB L2, MM L1, SMB - Pooled Scale, SMB L3, MM L2 or ENT L3."
   }
 
+  dimension: tag_name_list {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}.tag_name_list ;;
+    description: "List of all admin tag names"
+  }
+
 #}
 
 ##################
