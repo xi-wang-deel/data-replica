@@ -31,7 +31,7 @@ final as (
         ie.event_category,
         iff(ie.event_label like ('https://www.deel.com/%'), parse_url(ie.event_label, 1):path::string, ie.event_label) as event_label,
         ie.event_engagement_level,
-        ie.event_products_of_interest as primary_product_code,
+        ie.products_of_interest as primary_product_code,
         ie.event_score,
         to_varchar(ie.event_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as event_at,
         current_timestamp as updated_at

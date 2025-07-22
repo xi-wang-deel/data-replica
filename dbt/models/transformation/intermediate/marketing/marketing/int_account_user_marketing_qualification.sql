@@ -12,6 +12,10 @@
 {% set marketing_qualified_score_threshold = 100 %}
 {% set demo_lookback_window = 30 %}
 {% set other_lookback_window = 90 %}
+{% set attributes =
+    ['marketing_qualified_reason', 'marketing_qualified_reason_group', 'event_category', 'products_of_interest', 'event_label', 'utm_campaign', 'utm_medium', 'utm_source', 'utm_content', 'utm_term']
+%}
+
 
 with events as (
     select * from {{ ref('int_lead_scoring_events') }}
@@ -29,7 +33,12 @@ marketing_qualified_historical as (
         cb.sales_ready_at as marketing_qualified_at,
         cb.mql_reason as marketing_qualified_reason,
         cb.mql_reason_details as event_category,
-        cb.mql_product_category as products_of_interest
+        cb.mql_product_category as products_of_interest,
+        cb.utm_campaign,
+        cb.utm_medium,
+        cb.utm_source,
+        cb.utm_content,
+        cb.utm_term
     from {{ ref('stg_salesforce_deel__contacts_backup') }} as cb
         inner join account_users as au
             on cb.contact_id = au.contact_id
@@ -42,7 +51,12 @@ marketing_qualified_historical as (
         lb.sales_ready_at as marketing_qualified_at,
         lb.mql_reason as marketing_qualified_reason,
         lb.mql_reason_details as event_category,
-        lb.mql_product_category as products_of_interest
+        lb.mql_product_category as products_of_interest,
+        lb.utm_campaign,
+        lb.utm_medium,
+        lb.utm_source,
+        lb.utm_content,
+        lb.utm_term
     from {{ ref('stg_salesforce_deel__leads_backup') }} as lb
         inner join account_users as au
             on lb.lead_id = au.lead_id
@@ -78,10 +92,13 @@ with_previous_events as (
     select
         current_event.account_user_id,
         current_event.utm_campaign,
+        current_event.utm_medium,
         current_event.utm_source,
+        current_event.utm_content,
+        current_event.utm_term,
         current_event.event_category,
         current_event.event_label,
-        current_event.event_products_of_interest,
+        current_event.products_of_interest,
         current_event.event_lifecycle_status,
         current_event.event_score,
         current_event.event_at as marketing_qualified_at,
@@ -91,11 +108,9 @@ with_previous_events as (
         prev_events_score < {{ marketing_qualified_score_threshold }}
         and (current_event.event_score + prev_events_score) >= {{ marketing_qualified_score_threshold }} as is_mql,
         -- get the most-recent non-NULL reason and event attributes within the window, to be used later
-        max_by(previous_events.marketing_qualified_reason, previous_events.valid_reason_at) as last_qualifying_marketing_qualified_reason,
-        max_by(previous_events.marketing_qualified_reason_group, previous_events.valid_reason_at) as last_qualifying_marketing_qualified_reason_group,
-        max_by(previous_events.event_category, previous_events.valid_reason_at) as last_qualifying_event_category,
-        max_by(previous_events.event_products_of_interest, previous_events.valid_reason_at) as last_qualifying_event_products_of_interest,
-        max_by(previous_events.event_label, previous_events.valid_reason_at) as last_qualifying_event_label
+        {% for attribute in attributes %}
+            max_by(previous_events.{{ attribute }}, previous_events.valid_reason_at) as qualifying_{{ attribute }},
+        {% endfor %}
     from events_lookback_window as current_event
         left join events_lookback_window as previous_events
             on
@@ -108,21 +123,17 @@ with_previous_events as (
 marketing_qualified_current as (
     select
         account_user_id,
-        utm_campaign,
-        utm_source,
         event_lifecycle_status,
         marketing_qualified_at,
-        -- if the last event doesn't have a direct associated marketing_qualified_reason, fallback to the last one
-        coalesce(marketing_qualified_reason, last_qualifying_marketing_qualified_reason) as marketing_qualified_reason,
-        coalesce(marketing_qualified_reason_group, last_qualifying_marketing_qualified_reason_group) as marketing_qualified_reason_group,
-        iff(marketing_qualified_reason is null, last_qualifying_event_category, event_category) as event_category,
-        iff(marketing_qualified_reason is null, last_qualifying_event_label, event_label) as event_label,
-        iff(marketing_qualified_reason is null, last_qualifying_event_products_of_interest, event_products_of_interest) as products_of_interest -- for funnel view
+        -- if the last event doesn't have a direct associated marketing_qualified_reason, fallback to the qualifying events attributes
+        {% for attribute in attributes %}
+            iff(marketing_qualified_reason is null, qualifying_{{ attribute }}, {{ attribute }}) as {{ attribute }},
+        {% endfor %}
     from with_previous_events
     -- only records with property assignments
     where
         is_mql = true
-        and coalesce(marketing_qualified_reason, last_qualifying_marketing_qualified_reason) is not null
+        and coalesce(marketing_qualified_reason, qualifying_marketing_qualified_reason) is not null
 ),
 
 marketing_qualified as (

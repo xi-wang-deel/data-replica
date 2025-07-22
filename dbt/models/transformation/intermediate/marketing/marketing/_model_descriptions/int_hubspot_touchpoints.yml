@@ -41,10 +41,6 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__forms_form_name") }}
 
-      - name: content_funnel_type
-        description: |
-          {{ doc("stg_hubspot_deel__form_submissions_funnel_type") }}
-
       - name: content_name
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_content_name") }}

@@ -19,7 +19,7 @@ with final as (
         event_category,
         event_engagement_level,
         event_label,
-        event_products_of_interest,
+        products_of_interest,
         marketing_qualified_reason,
         event_lifecycle_status,
 

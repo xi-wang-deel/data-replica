@@ -47,6 +47,33 @@ salesforce_lead_history as (
     where lh.field_changed = 'Status'
 ),
 
+marketing_campaigns as (
+    select * from {{ ref('int_tmp_marketing_campaigns') }}
+),
+
+marketing_programs as (
+    select * from {{ ref('int_marketing_programs') }}
+),
+
+marketing_qualified_enriched as (
+    select
+        {{ dbt_utils.generate_surrogate_key(
+            ['mq.utm_campaign', 'mq.utm_source']
+        ) }} as marketing_campaign_unique_key,
+        mq.*,
+        mc.funnel_stage,
+        {{ dbt_utils.generate_surrogate_key(
+            ['mq.utm_medium', 'coalesce(mc.is_searchbrand_type, false)', 'coalesce(mc.is_abm_campaign, false)']
+        ) }} as marketing_program_unique_key,
+        mp.marketing_program,
+        mp.marketing_team,
+    from marketing_qualified as mq
+        left join marketing_campaigns as mc
+            on marketing_campaign_unique_key = mc.unique_key
+        left join marketing_programs as mp
+            on marketing_program_unique_key = mp.unique_key
+),
+
 -- Enrich each account_user + mql with info of account user owner
 account_users_mql_enriched as (
     select
@@ -59,7 +86,7 @@ account_users_mql_enriched as (
         or sus.name like '%Integration%' as is_unrouted
     from
         account_users as au
-        left join marketing_qualified as mq
+        left join marketing_qualified_enriched as mq
             on au.account_user_id = mq.account_user_id
         left join salesforce_users as sus
             on au.owner_id = sus.user_id
@@ -184,8 +211,13 @@ final as (
         me.marketing_qualified_reason_group,
         me.event_category as qualifying_event_category,
         me.event_label as qualifying_event_label,
+        coalesce(me.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
+        coalesce(me.marketing_program, 'no_marketing_program_attributed') as marketing_program,
+        coalesce(me.marketing_team, 'no_marketing_team_attributed') as marketing_team,
         me.utm_campaign,
         me.utm_source,
+        me.utm_content,
+        me.utm_term,
 
         -- Booleans
         me.is_unrouted,

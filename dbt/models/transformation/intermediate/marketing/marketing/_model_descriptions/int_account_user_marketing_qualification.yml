@@ -63,6 +63,14 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_utm_campaign") }}
 
+      - name: utm_content
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_term") }}
+
       - name: marketing_qualified_reason_group
         description: |
           {{ doc("int_lead_scoring_events__marketing_qualified_reason_group") }}

@@ -8,17 +8,8 @@
   )
 }}
 
-with form_submissions as (
-    select
-        *,
-        case
-            when form_name = 'partners form' then 'Partner Demo Request'
-            when form_name = 'leadgate growth-tools' then 'Growth Tools'
-            when form_name like any ('%demo%', '%deel immigration%') then 'Demo Request'
-            when form_name like '%download%' then 'Marketing Content'
-        end as form_type    
-    from {{ ref('base_hubspot_deel__form_submissions') }}
-    where form_type is not null -- filter out forms that are not relevant for the lead scoring
+with base_submissions as (
+    select * from {{ ref('base_hubspot_deel__form_submissions') }}
 ),
 
 funnel_type_mapping_fallback as (
@@ -46,63 +37,97 @@ growth_tools_product_mapping as (
     from {{ ref('growth_tools_primary_product_mapping') }}
 ),
 
-final as (
+form_submissions as (
     select
         -- IDs
-        fs.unique_key,
-        fs.form_submission_id,
-        fs.hubspot_id,
+        bs.unique_key,
+        bs.form_submission_id,
+        bs.hubspot_id,
 
         -- Strings
-        fs.email,
-        fs.utm_campaign,
-        fs.utm_medium,
-        fs.utm_source,
-        fs.utm_content,
-        fs.utm_term,
-        fs.utm_place,
-        fs.campaign_name,
-        fs.page_url,
-        fs.page_path,
-        fs.form_type,
-        fs.lead_source_detail,
-        fs.lead_source_detail_v2,
-        fs.lead_source_detail_enriched,
-        fs.content_name,
-        -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
-        coalesce(ftmf.funnel_type, fs.funnel_type) as content_funnel_type,
+        bs.email,
+        bs.utm_campaign,
+        bs.utm_medium,
+        bs.utm_source,
+        bs.utm_content,
+        bs.utm_term,
+        bs.utm_place,
+        bs.campaign_name,
+        null as content_name,
+        bs.page_url,
+        bs.page_path,
+        bs.lead_source_detail,
+        bs.lead_source_detail_v2,
+        bs.lead_source_detail_enriched,
         case
-            when (fs.form_type = 'Demo Request' and fs.partner_lead_source is not null) or fs.form_type = 'Partner Demo Request' then 'partner'
-            when fs.form_type = 'Demo Request' and fs.utm_medium = 'sdr' then 'sdr_demo'
-            when fs.form_type = 'Demo Request' and fs.utm_source = 'linkedin' and fs.page_host = 'www.linkedin.com' then 'linkedin_demo'
-            when fs.form_type = 'Demo Request' then 'demo'
-            when fs.form_type = 'Marketing Content' and content_funnel_type in ('bofu', 'mofu', 'tofu') then content_funnel_type
-            when fs.form_type = 'Growth Tools' then fs.growth_tool_name
+            when bs.form_name = 'leadgate growth-tools' then bs.growth_tool_name
+            when bs.partner_lead_source is not null or bs.form_name = 'partners form' then 'partner'
+            when bs.utm_medium = 'sdr' then 'sdr_demo'
+            when bs.utm_source = 'linkedin' and page_host = 'www.linkedin.com' then 'linkedin_demo'
+            else 'demo'
         end as event_category,
-        case
-            when event_category in ('bofu', 'mofu', 'tofu')
-                then 'content_downloaded'
-            when event_category in ('demo', 'sdr_demo', 'linkedin_demo', 'partner') or event_category = fs.growth_tool_name
-                then 'form_submitted'
-        end as event_action,
-        iff(event_category in ('bofu', 'mofu', 'tofu'), fs.content_name, fs.form_name) as event_label,
-        case
-            when event_action = 'form_submitted' then coalesce(fs.products_of_interest, gtpm.primary_product_codes)
-            when event_action = 'content_downloaded' then cfpm.products_of_interest
-        end as products_of_interest,
+        'form_submitted' as event_action,
+        bs.form_name as event_label,
+        coalesce(bs.products_of_interest, gtpm.primary_product_codes) as products_of_interest,
 
         -- Dates
-        fs.form_submitted_at::date as event_date,
-        
+        bs.form_submitted_at::date as event_date,
+
         -- Timestamps
-        fs.form_submitted_at as event_at
-    from form_submissions as fs
-        left join content_funnel_product_mapping as cfpm
-            on fs.content_name = cfpm.content_name
-        left join funnel_type_mapping_fallback as ftmf
-            on fs.content_name = ftmf.content_name
+        bs.form_submitted_at as event_at
+    from base_submissions as bs
         left join growth_tools_product_mapping as gtpm
-            on fs.growth_tool_name = gtpm.growth_tool_name
+            on bs.growth_tool_name = gtpm.growth_tool_name
+    where bs.form_name like any ('partners form', '%demo%', '%deel immigration%', 'leadgate growth-tools')
+),
+
+content_downloads as (
+    select
+        -- IDs
+        bs.unique_key,
+        bs.form_submission_id,
+        bs.hubspot_id,
+
+        -- Strings
+        bs.email,
+        bs.utm_campaign,
+        bs.utm_medium,
+        bs.utm_source,
+        bs.utm_content,
+        bs.utm_term,
+        bs.utm_place,
+        bs.campaign_name,
+        bs.content_name,
+        bs.page_url,
+        bs.page_path,
+        bs.lead_source_detail,
+        bs.lead_source_detail_v2,
+        bs.lead_source_detail_enriched,
+        coalesce(ftmf.funnel_type, bs.funnel_type) as event_category,
+        'content_downloaded' as event_action,
+        bs.content_name as event_label,
+        cfpm.products_of_interest,
+        
+        -- Dates
+        bs.form_submitted_at::date as event_date,
+
+        -- Timestamps
+        bs.form_submitted_at as event_at
+    from base_submissions as bs
+        left join content_funnel_product_mapping as cfpm
+            on bs.content_name = cfpm.content_name
+        left join funnel_type_mapping_fallback as ftmf
+            on bs.content_name = ftmf.content_name
+    where bs.form_name like '%download%'
+        and event_category in ('bofu', 'mofu', 'tofu')
+),
+
+final as (
+    select * from form_submissions
+
+    union all
+
+    select * from content_downloads
 )
 
 select * from final

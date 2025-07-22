@@ -146,7 +146,7 @@ final as (
         event_action,
         event_label,
         event_engagement_level,
-        event_products_of_interest,
+        event_products_of_interest as products_of_interest,
         marketing_qualified_reason,
         marketing_qualified_reason_group,
         event_lifecycle_status,

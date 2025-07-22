@@ -48,7 +48,7 @@ models:
         description: |
           {{ doc("int_account_user_events__event_engagement_level") }}
 
-      - name: event_products_of_interest
+      - name: products_of_interest
         description: |
           {{ doc("int_account_user_events__event_products_of_interest") }}
 
