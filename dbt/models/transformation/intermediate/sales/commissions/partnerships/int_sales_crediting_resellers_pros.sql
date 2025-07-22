@@ -108,7 +108,7 @@ final as (
         left join {{ ref('int_salesforce_opportunities') }} as o
             on rp.opportunity_id = o.opportunity_id
 
-    where o.stage_name != 'Closed Lost' or o.stage_name is null
+    where o.stage_name = 'Closed Won'
 )
 
 select * from final
