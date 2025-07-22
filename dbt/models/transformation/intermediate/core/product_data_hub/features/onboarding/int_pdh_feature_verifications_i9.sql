@@ -41,7 +41,16 @@ joined as (
             on
                 spine.organization_id = fs.organization_id
                 and spine.reporting_date >= fs.i9_approved_date
-    where spine.total_contracts_active > 0
+    where
+        exists (
+            select 1
+            from {{ ref('int_contracts') }} as c
+            where
+                c.organization_id = spine.organization_id
+                and c.contract_country = 'US'
+                and c.contract_type_main in ('eor', 'gp', 'peo')
+        )
+        and spine.total_contracts_active > 0
     group by all
 ),
 
