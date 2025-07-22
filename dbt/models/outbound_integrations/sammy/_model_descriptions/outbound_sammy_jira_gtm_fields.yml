@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: outbound_sammy_jira_gtm_fields
+    config:
+        group: ops
+    description: |
+      Outbound integration model to send jira gtm updates to sammy to help automate changelog UI videos based off our go to market jira process
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__issue_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: issue_key
+        description: |
+          {{ doc("jira_deel_issue__key") }}
+
+      - name: release_tier
+        description: |
+          { doc("int_jira_deel_issues__release_tier") }}
+
+      - name: current_release_date
+        description: |
+          {{ doc("int_jira_deel_issues__current_release_date") }}
+
+      - name: status_name
+        description: |
+          {{ doc("jira_deel_status__name") }}
+
+      - name: issue_summary
+        description: |
+          {{ doc("jira_deel_issue__summary") }}
+
+      - name: gtm_who_is_impacted
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_who_is_impacted") }}
+
+      - name: gtm_product_vertical
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_vertical") }}
+
+      - name: gtm_product_team
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_team") }}
+
+      - name: gtm_documentation
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10890_documentation_gtm") }}
+
+      - name: gtm_release_type
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_type") }}
+
+      - name: gtm_release_impact_scale
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_impact_scale") }}
+
+      - name: customfield_19188_product_mkt_risk_score_tech
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19188_product_mkt_risk_score_tech") }}
+
+      - name: gtm_release_caused_by_compliance_reason
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_caused_by_compliance_reason") }}
+
+      - name: customfield_19166_release_has_major_ux_changes
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19166_release_has_major_ux_changes") }}
+
+      - name: customfield_19167_release_is_revenue_generating
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19167_release_is_revenue_generating") }}
+
+      - name: customfield_19165_requires_in_product_informational_content
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19165_requires_in_product_informational_content") }}
+
+      - name: customfield_19157_user_impact_benefits
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19157_user_impact_benefits") }}
+
+      - name: caused_by_issue_financial_implications
+        description: |
+          {{ doc("int_jira_deel_issues__caused_by_issue_financial_implications") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("int_jira_deel_issues__resolved_at") }}
