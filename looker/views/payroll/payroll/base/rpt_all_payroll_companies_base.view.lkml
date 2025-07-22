@@ -50,6 +50,12 @@ view: rpt_all_payroll_companies_base {
     sql: ${TABLE}.is_sgp_insource_org ;;
   }
 
+  dimension: is_paygroup_org {
+    type: yesno
+    description: "TRUE to identify metrics related to organization with Pay Group tags in admin"
+    sql: ${TABLE}.is_paygroup_org ;;
+  }
+
     measure: count_organizations {
       type: sum
       sql: ${TABLE}."COUNT_ORGANIZATIONS" ;;
