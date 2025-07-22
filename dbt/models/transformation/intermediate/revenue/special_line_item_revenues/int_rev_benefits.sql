@@ -71,6 +71,7 @@ benefits_amounts as (
         li.type in {{ contribution_benefits_types }}
         and c.contract_type = 'eor' --this avoid the automatic recognition in case we start to charge for other products
         and i.status in ('pending', 'processing', 'paid') --standard revenue invoice recognition
+        and i.type not in ('EOR_DEPOSIT') --exclude deposit invoices: same hourly_report.type, but not revenue
         and li.total > 0
         and li.deleted_at is null
 

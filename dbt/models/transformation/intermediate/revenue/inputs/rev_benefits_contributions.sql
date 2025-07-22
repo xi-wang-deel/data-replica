@@ -75,6 +75,7 @@ benefits_amounts as (
         r.type in {{ contribution_benefits_types }}
         and c.contract_type = 'eor' --this avoid the automatic recognition in case we start to charge for other products
         and i.status in ('pending', 'processing', 'paid') --standard revenue invoice recognition
+        and i.type not in ('EOR_DEPOSIT') --exclude deposit invoices: same hourly_report.type, but not revenue
         and is_deferred = false
 
     group by all
@@ -137,6 +138,7 @@ benefits_amounts as (
         r.type in {{ contribution_benefits_types }}
         and c.contract_type = 'eor' --this avoid the automatic recognition in case we start to charge for other products
         and i.status in ('pending', 'processing', 'paid') --standard revenue invoice recognition
+        and i.type not in ('EOR_DEPOSIT') --exclude deposit invoices: same hourly_report.type, but not revenue
         and is_deferred = true
 
     group by all
