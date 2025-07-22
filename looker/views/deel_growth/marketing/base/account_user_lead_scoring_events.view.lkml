@@ -85,10 +85,10 @@ view: account_user_lead_scoring_events {
     description: "The engagement level associated with the event, providing contextual information about user interaction e.g., demo, hot lead."
   }
 
-  dimension: event_products_of_interest {
+  dimension: products_of_interest {
     group_label: "Event History"
     type: string
-    sql: ${TABLE}.event_products_of_interest;;
+    sql: ${TABLE}.products_of_interest;;
     description: "List of primary products associated with the event."
   }
 
