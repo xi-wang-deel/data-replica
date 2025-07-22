@@ -43,7 +43,7 @@ join_entity_pim_and_slack_user as (
         and gpe.is_payroll_entity_setting_active = true
         and pit.task_type = 'upload_documents'
         and pit.task_status = 'COMPLETED'
-        and pit.task_completed_at::date >= current_date
+        and pit.task_completed_at::date = current_date - interval '2 days'
         and pit.task_completed_at::date <= expected_go_live_date
         and gpe.entity_pim is not null
 ),
