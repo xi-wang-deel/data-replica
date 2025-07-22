@@ -138,6 +138,12 @@ view: cs_engagement {
     description: "Number of days between the the engagement qualifying activity recorded in Gainsight, before the reporting date."
   }
 
+  dimension: days_since_last_meeting_activity {
+    type: number
+    sql: ${TABLE}.days_since_last_meeting_activity ;;
+    description: "Number of days between the the engagement qualifying activity recorded in Gainsight that is type meeting, before the reporting date."
+  }
+
   dimension: days_since_last_non_email_activity {
     type: number
     hidden: yes
@@ -412,6 +418,12 @@ view: cs_engagement {
     type: date
     sql: ${TABLE}.last_activity_date ;;
     description: "Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type names: 'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/Whatsapp'."
+  }
+
+  dimension: last_meeting_activity_date {
+    type: date
+    sql: ${TABLE}.last_meeting_activity_date ;;
+    description: "Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type is Meeting."
   }
 
   dimension: last_non_email_activity_date {
