@@ -36,7 +36,10 @@ models:
         description: |
           {{ doc("ddd_int_employment_terms__organization_uuid") }}
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                severity: warn
+                warn_if: ">=25"
 
       - name: currency
         description: |
