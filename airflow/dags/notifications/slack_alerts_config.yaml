@@ -198,7 +198,7 @@
   owner: customer_success 
   type: send_query_results
   schedule_interval: '0 * * * *'
-  channel: D08JYUXCELX
+  channel: C096TSTMBE2
   message: |
     * Weekly Opportunity Report *
     Please find all the opportunities flagged for this week below.
@@ -209,7 +209,7 @@
   owner: customer_success 
   type: query_output_to_message
   schedule_interval: '0 * * * *'
-  channel: D08JYUXCELX
+  channel: C096TSTMBE2
   message: ''
   model: alert_cs_personio_war_room_msg
 
