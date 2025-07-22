@@ -887,6 +887,18 @@ view: rpt_payroll_quality_by_contract {
     description: "The boolean flagged if the cycle has payroll component enabled or not"
   }
 
+  dimension: is_sgp_insource_org {
+    type: yesno
+    sql: ${TABLE}.is_sgp_insource_org ;;
+    description: "TRUE to identify metrics related to organization with SGP Insource tag name in admin"
+  }
+
+  dimension: is_paygroup_org {
+    type: yesno
+    sql: ${TABLE}.is_paygroup_org ;;
+    description: "TRUE to identify metrics related to organization with Pay Group tags in admin"
+  }
+
   dimension_group: first_payroll_component_enabled {
     type: time
     timeframes: [
