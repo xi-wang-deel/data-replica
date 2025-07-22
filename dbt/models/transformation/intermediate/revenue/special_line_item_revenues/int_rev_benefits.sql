@@ -56,9 +56,8 @@ benefits_amounts as (
         (li.total - li.amount_refunded) / markup_benefits_percentage as contribution_total,
         ((li.total - li.amount_refunded) / i.conversion_rate) / markup_benefits_percentage as contribution_total_usd,
         --total charged - contribution total (charged / 1 + markup percentage). If there is no markup, the amount will be zero
-        (li.total) - (li.total / markup_benefits_percentage) as markup_total,
-        (li.total / i.conversion_rate)
-        - ((li.total / i.conversion_rate) / markup_benefits_percentage) as markup_total_usd
+        (li.total - li.amount_refunded) - ((li.total - li.amount_refunded) / markup_benefits_percentage) as markup_total,
+        div0null(markup_total, i.conversion_rate) as markup_total_usd
 
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
     --line items needs to be above zero because the refunds already counts on the positive charges, otherwise
@@ -79,6 +78,44 @@ benefits_amounts as (
 ),
 
 final as (
+    select
+        -- IDs
+        ba.line_item_id,
+        ba.invoice_id,
+        ba.contract_id,
+        ba.organization_id,
+        147 as revenue_stream_id,
+
+        -- Strings
+        ba.line_item_type,
+        ba.description,
+        ba.currency,
+        ba.invoice_status,
+
+        -- Dates
+        dd.date_month as revenue_date,
+        dd.date_month as sales_revenue_date,
+
+        --Booleans
+        --Determining the different recognition types separating them by blocks
+        true as is_revenue_recognizable,
+
+        --Numbers
+        ba.conversion_rate,
+        div0null(ba.markup_total, 12) as amount_in_local_currency,
+        div0null(ba.markup_total_usd, 12) as revenue_in_usd
+
+    from benefits_amounts as ba
+        inner join dates as dd
+            on
+                dd.date_month between ba.start_month
+                and ba.annual_end_month
+    where
+        ba.markup_total_usd > 0
+        and ba.is_deferred = true
+
+    union all
+
     select
         -- IDs
         line_item_id,
@@ -107,7 +144,9 @@ final as (
         markup_total_usd as revenue_in_usd
 
     from benefits_amounts
-    where markup_total_usd > 0
+    where
+        markup_total_usd > 0
+        and is_deferred = false
 
     union all
 
