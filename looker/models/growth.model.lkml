@@ -18,6 +18,7 @@ include: "/looker/views/reporting/benefit_referrals/base/benefit_referrals.view.
 
 include: "/looker/views/connectivity/growth/*/*fact_referral_invitations.view.lkml"
 include: "/looker/views/connectivity/growth/*/*fact_growth_leads.view.lkml"
+include: "/looker/views/connectivity/growth/*/*fact_compliance_newsletter_subscriptions.view.lkml"
 
 
 ################
@@ -870,6 +871,12 @@ explore: fact_referral_invitations {
   label: "Referral Invitations"
   description: "Explore for analyzing referral invitations data"
   view_label: "Referral Invitations"
+}
+
+explore: fact_compliance_newsletter_subscriptions {
+  label: "Compliance Newsletter Subscription"
+  description: "Explore for analyzing compliance newsletter subscriptions"
+  view_label: "Compliance Newsletter Subscriptions"
 }
 
 explore: fact_growth_leads {
