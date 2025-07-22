@@ -87,9 +87,9 @@ view: fact_demo_account_events {
     - **User-generated**: Created from scratch for custom configurations."
   }
 
-  dimension: products {
+  dimension: product_combinations {
     type: string
-    sql: ${TABLE}.products ;;
+    sql: ${TABLE}.product_combinations ;;
     description: "List of products selected for the demo account."
   }
 
@@ -139,6 +139,84 @@ view: fact_demo_account_events {
     type: yesno
     sql: ${TABLE}.is_vms_enabled ;;
     description: "Boolean flag indicating if Vendor Management System (VMS) is enabled."
+  }
+
+  dimension: is_plugins_enabled {
+    type: yesno
+    sql: ${TABLE}.is_plugins_enabled ;;
+    description: "Boolean flag indicating if plugins is available"
+  }
+
+  dimension: is_deel_engage_enabled {
+    type: yesno
+    sql: ${TABLE}.is_deel_engage_enabled ;;
+    description: "Boolean flag indicating if Deel Engage is available"
+  }
+
+  dimension: is_compensation_management_enabled {
+    type: yesno
+    sql: ${TABLE}.is_deel_engage_enabled ;;
+    description: "Boolean flag indicating if compensation management is available"
+  }
+
+  dimension: is_global_payroll_enabled {
+    type: yesno
+    sql: ${TABLE}.is_global_payroll_enabled ;;
+    description: "Boolean flag indicating if global payroll is available"
+  }
+
+  dimension: is_payroll_connect_enabled {
+    type: yesno
+    sql: ${TABLE}.is_payroll_connect_enabled ;;
+    description: "Boolean flag indicating if payroll connect is available"
+  }
+
+  dimension: is_hris_enabled {
+    type: yesno
+    sql: ${TABLE}.is_hris_enabled ;;
+    description: "Boolean flag indicating if HRIS is enabled"
+  }
+
+  dimension: is_peo_enabled {
+    type: yesno
+    sql: ${TABLE}.is_peo_enabled ;;
+    description: "Boolean flag indicating if PEO is enabled"
+  }
+
+  dimension: is_mobility_enabled {
+    type: yesno
+    sql: ${TABLE}.is_mobility_enabled ;;
+    description: "Boolean flag indicating if Mobility is enabled"
+  }
+
+  dimension: is_workflow_automation_enabled {
+    type: yesno
+    sql: ${TABLE}.is_workflow_automation_enabled ;;
+    description: "Boolean flag indicating if Workflow Automation is enabled"
+  }
+
+  dimension: is_prevent_account_deletion_enabled {
+    type: yesno
+    sql: ${TABLE}.is_prevent_account_deletion_enabled ;;
+    description: "Boolean flag indicating if Prevent Account Deletion is enabled"
+  }
+
+  dimension: is_global_payroll_customized {
+    type: yesno
+    sql: ${TABLE}.is_global_payroll_customized ;;
+    description: "Boolean flag indicating if Global Payroll Customized is enabled"
+  }
+
+  dimension: is_contractor_settings_customized {
+    type: yesno
+    sql: ${TABLE}.is_contractor_settings_customized ;;
+    description: "Boolean flag indicating if Contractor Settings is enabled"
+  }
+
+  dimension: is_eor_settings_customized {
+    type: yesno
+    sql: ${TABLE}.is_eor_settings_customized ;;
+    description: "Boolean flag indicating if EOR settings customized is enabled"
   }
 
   dimension_group: log_saved_at {

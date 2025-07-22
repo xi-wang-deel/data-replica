@@ -84,6 +84,134 @@ view: +fact_demo_account_events {
     type: average
     sql: ${account_creation_duration_in_minutes} ;;
     description: "Average time taken to create an account (in minutes)"
-    value_format_name: decimal_2
+    value_format_name: decimal_1
+  }
+
+  measure: pct_is_deel_it_enabled{
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_deel_it_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_deel_it_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_vms_enabled{
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_vms_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_vms_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_analytics_enabled{
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_analytics_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_analytics_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_plugin_enabled {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_plugins_enabled} = 'yes' THEN ${demo_email} END)
+    /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with plugin enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_deel_engage_enabled {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_deel_engage_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_deel_engage_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_compensation_management_enabled {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_compensation_management_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_compensation_management_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_global_payroll_enabled {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_global_payroll_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_global_payroll_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_payroll_connect_enabled {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_payroll_connect_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_payroll_connect_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_hris_enabled {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_hris_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_hris_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_peo_enabled {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_peo_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_peo_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_mobility_enabled {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_mobility_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_mobility_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_workflow_automation_enabled {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_workflow_automation_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_workflow_automation_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_prevent_account_deletion_enabled {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_prevent_account_deletion_enabled} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_prevent_account_deletion_enabled"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_global_payroll_customized {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_global_payroll_customized} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_global_payroll_customized"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_contractor_settings_customized {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_contractor_settings_customized} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_contractor_settings_customized"
+    value_format_name: percent_2
+  }
+
+  measure: pct_is_eor_settings_customized {
+    type: number
+    sql: (COUNT(DISTINCT CASE WHEN ${is_eor_settings_customized} = 'yes' THEN ${demo_email} END)
+      /NULLIF(COUNT(DISTINCT ${demo_email}), 0)) ;;
+    description: "Percentage of demo accounts with is_eor_settings_customized"
+    value_format_name: percent_2
   }
 }
