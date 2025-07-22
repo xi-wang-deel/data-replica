@@ -744,6 +744,13 @@ explore: fact_emails {
     sql_on: ${organization.organization_id} = ${fact_emails.last_organization_id};;
   }
 
+  join: fact_admin_tags {
+    view_label: "Admin Organization Tags"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${organization.organization_id} = ${fact_admin_tags.organization_id} ;;
+  }
+
   join: dim_profile {
     from: dim_profile
     type: left_outer
