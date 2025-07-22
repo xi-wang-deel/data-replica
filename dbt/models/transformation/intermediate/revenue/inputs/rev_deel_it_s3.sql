@@ -1,5 +1,4 @@
 -- rev_deel_it_s3.sql
-
 {{
   config(
     materialized = 'table',

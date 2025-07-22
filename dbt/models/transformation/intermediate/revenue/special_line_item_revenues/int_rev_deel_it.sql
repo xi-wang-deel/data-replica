@@ -10,8 +10,9 @@
 'DEEL_IT_LAPTOP_CONFIG', 'DEEL_IT_BYOD_ACTIVATION_FEE', 'DEEL_IT_IT_SERVICE_DESK', 'DEEL_IT_SHIPPING',
 'DEEL_IT_EXPRESS_SHIPPING', 'DEEL_IT_CUSTOM_SHIPPING', 'DEEL_IT_STORE_AND_REUSE_CUSTOMER_OWNED_FEE', 'DEEL_IT_MDM',
 'DEEL_IT_SAAS', 'DEEL_IT_STORE_AND_REUSE_FEE', 'DEEL_IT_STORE_AND_REUSE_CUSTOMER_OWNED_STORAGE_FEE',
-'DEEL_IT_SERVICE_BUNDLE', 'DEEL_IT_END_OF_CONTRACT_PURCHASE', 'DEEL_IT_CANCELLATION', 'DEEL_IT_RENTAL')
+'DEEL_IT_SERVICE_BUNDLE', 'DEEL_IT_END_OF_CONTRACT_PURCHASE', 'DEEL_IT_CANCELLATION', 'DEEL_IT_RENTAL', 'DEEL_IT_IT_SEAT')
     %}
+
 
 with line_item as (
     select
@@ -40,7 +41,7 @@ line_item_revenue_mapping as (
 ),
 
 child_invoices as (
-    select * from {{ ref('int_child_invoices') }}
+    select * from {{ ref('int_child_invoices') }} where status in ('open', 'pending', 'processing', 'paid')
 ),
 
 dates as (
