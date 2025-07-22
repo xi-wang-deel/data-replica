@@ -1,0 +1,60 @@
+models:
+  - name: alert_cs_bamboo_war_room
+    description: |
+      This alert runs every friday and generates a message in the #temp-bamboo-war-room channel
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_name") }}
+
+      - name: region_rev_ops
+        description: |
+          {{ doc("stg_gainsight_deel__company__region_rev_ops") }}
+      
+      - name: hris
+        description: |
+          {{ doc("stg_gainsight_deel__company__hris") }}
+
+      - name: contractor_eor_provider
+        description: |
+          {{ doc("stg_gainsight_deel__company__contractor_eor_provider") }}
+      
+      - name: csm_client_segment
+        description: |
+          {{ doc("int_csm_segment__csm_segment") }}
+      
+      - name: csm_name
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_name") }}
+      
+      - name: total_arr
+        description: |
+          {{ doc("dim_organization__total_arr") }}
+
+      - name: total_arr_saas
+        description: |
+          {{ doc("dim_organization__total_arr_saas") }}
+      
+      - name: last_month_revenue_saas
+        description: |
+          {{ doc("dim_organization__last_month_revenue_saas") }}
+      
+      - name: count_contracts_active_eor
+        description: |
+          {{ doc("dim_organization__count_eor_contracts_active") }}
+      
+      - name: has_active_order_form
+        description: |
+          {{ doc("dim_organization__has_active_order_form") }}
+      
+      - name: client_engagement_status
+        description: |
+          {{ doc("int_organization_engagement_daily__client_engagement_status") }}
