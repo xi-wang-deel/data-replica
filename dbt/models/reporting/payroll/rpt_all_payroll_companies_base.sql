@@ -40,6 +40,7 @@ final_astute as (
         'Astute' as subsidiary_name,
         country_code as country,
         false as is_sgp_insource_org,
+        false as is_paygroup_org,
         count(distinct portal) as count_organizations,
         sum(count_entities) as count_entities,
         sum(count_employees) as count_employees,
@@ -60,6 +61,7 @@ final_paygroup as (
         iff(pg.pyg_subsidiary = 'Astute', 'Astute - Gsheets Source', pg.pyg_subsidiary) as subsidiary_name,
         c.alpha_2 as country,
         false as is_sgp_insource_org,
+        false as is_paygroup_org,
         count(distinct pg.company_group_name) as count_organizations,
         count(distinct pg.legal_entity_name) as count_entities,
         sum(pg.count_employees) as count_employees,
@@ -90,6 +92,7 @@ final_payspace as (
         null as subsidiary_name,
         c.alpha_2 as country,
         false as is_sgp_insource_org,
+        false as is_paygroup_org,
         count(distinct case when raw_payspace.is_managed_payspace = true then raw_payspace.payspace_organization_id end) as count_organizations,
         count(distinct case when raw_payspace.is_managed_payspace = true then raw_payspace.payspace_entity_id end) as count_entities,
         sum(case
@@ -126,11 +129,18 @@ sgp_insourced_orgs as (
     where tag_name = 'sgp insource' --tag id 2735
 ),
 
+paygroup_orgs as (
+    select distinct organization_id
+    from {{ ref('product_admin_tags') }}
+    where tag_id in ({{ paygroup_tag_ids() }})
+),
+
 payslips_data as (
     select
         date_trunc('month', p.cycle_start_date) as month,
         pc.payroll_legal_entity_country_code as country,
         sgp.organization_id is not null as is_sgp_insource_org,
+        pyg.organization_id is not null as is_paygroup_org,
 
         count(distinct case when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = false then p.payslip_id end)
             as count_gp_payslips,
@@ -180,6 +190,8 @@ payslips_data as (
             on p.contract_oid = int_c.contract_oid
         left join sgp_insourced_orgs as sgp
             on pc.organization_id = sgp.organization_id
+        left join paygroup_orgs as pyg
+            on pc.organization_id = pyg.organization_id
     where
         1 = 1
         and p.payslip_status = 'published'
@@ -196,6 +208,7 @@ cycle_data as (
         date_trunc('month', pp.cycle_start_date) as month,
         pp.payroll_legal_entity_country_code as country,
         sgp.organization_id is not null as is_sgp_insource_org,
+        pyg.organization_id is not null as is_paygroup_org,
 
         count(
             distinct case
@@ -274,6 +287,8 @@ cycle_data as (
             on pp.contract_oid = int_c.contract_oid
         left join sgp_insourced_orgs as sgp
             on pp.payroll_organization_id = sgp.organization_id
+        left join paygroup_orgs as pyg
+            on pp.payroll_organization_id = pyg.organization_id
     where
         1 = 1
         and pp.net_pay > 0
@@ -291,6 +306,7 @@ eor_deel_data as (
         'EOR' as subsidiary_name,
         ca.contract_country as country,
         false as is_sgp_insource_org,
+        false as is_paygroup_org,
         count(distinct ca.organization_id) as count_organizations,
         count(distinct c.eor_legal_entity_id) as count_entities,
         count(distinct ca.contract_oid) as count_employees
@@ -318,6 +334,7 @@ peo_deel_data as (
         'PEO' as subsidiary_name,
         ca.contract_country as country,
         false as is_sgp_insource_org,
+        false as is_paygroup_org,
         count(distinct ca.organization_id) as count_organizations,
         count(distinct c.client_legal_entity_id) as count_entities,
         count(distinct ca.contract_oid) as count_employees
@@ -344,26 +361,26 @@ gp_deel_data as (
         'GP' as subsidiary_name,
         e.country_code as country,
         sgp.organization_id is not null as is_sgp_insource_org,
+        pyg.organization_id is not null as is_paygroup_org,
         count(distinct ea.payroll_organization_id) as count_organizations,
         count(distinct ea.payroll_legal_entity_id) as count_entities,
         count(distinct ea.contract_oid) as count_employees
     from {{ ref('fact_gp_employments_activity') }} as ea
         left join {{ ref('dim_gp_entities') }} as e
             on ea.payroll_legal_entity_id = e.payroll_legal_entity_id
-        left join {{ ref('fact_admin_tags') }} as t
-            on e.organization_id = t.organization_id
         left join {{ ref('fact_payroll_cycles') }} as pc
             on ea.payroll_event_id = pc.payroll_event_id
         left join deel_internal_contracts as int_c
             on ea.contract_oid = int_c.contract_oid
         left join sgp_insourced_orgs as sgp
             on ea.payroll_organization_id = sgp.organization_id
+        left join paygroup_orgs as pyg
+            on ea.payroll_organization_id = pyg.organization_id
     where
         1 = 1
         and (e.is_soft_gp_enabled = false or e.is_soft_gp_enabled is null)
         and (e.has_embedded_payroll_enabled = false or e.has_embedded_payroll_enabled is null)
         and month >= '2024-01-01'
-        and (t.is_pay_group = false or t.is_pay_group is null)
         and pc.experience_type = 'GP'
         -- filter out Deel internal employees
         and int_c.contract_oid is null
@@ -377,6 +394,7 @@ usp_deel_data as (
         'USP' as subsidiary_name,
         ca.contract_country as country,
         sgp.organization_id is not null as is_sgp_insource_org,
+        pyg.organization_id is not null as is_paygroup_org,
         count(distinct ca.organization_id) as count_organizations,
         count(distinct c.client_legal_entity_id) as count_entities,
         count(distinct ca.contract_oid) as count_employees
@@ -387,6 +405,8 @@ usp_deel_data as (
             on ca.contract_oid = int_c.contract_oid
         left join sgp_insourced_orgs as sgp
             on ca.organization_id = sgp.organization_id
+        left join paygroup_orgs as pyg
+            on ca.organization_id = pyg.organization_id
     where
         1 = 1
         and ca.date >= '2024-01-01'
@@ -406,6 +426,7 @@ eor_deel_final as (
         eor_deel_data.subsidiary_name,
         eor_deel_data.country,
         eor_deel_data.is_sgp_insource_org,
+        eor_deel_data.is_paygroup_org,
         eor_deel_data.count_organizations,
         eor_deel_data.count_entities,
         eor_deel_data.count_employees,
@@ -421,11 +442,13 @@ eor_deel_final as (
                 eor_deel_data.month = payslips_data.month
                 and eor_deel_data.country = payslips_data.country
                 and eor_deel_data.is_sgp_insource_org = payslips_data.is_sgp_insource_org
+                and eor_deel_data.is_paygroup_org = payslips_data.is_paygroup_org
         left join cycle_data
             on
                 eor_deel_data.month = cycle_data.month
                 and eor_deel_data.country = cycle_data.country
                 and eor_deel_data.is_sgp_insource_org = cycle_data.is_sgp_insource_org
+                and eor_deel_data.is_paygroup_org = cycle_data.is_paygroup_org
 ),
 
 gp_deel_final as (
@@ -435,6 +458,7 @@ gp_deel_final as (
         gp_deel_data.subsidiary_name,
         gp_deel_data.country,
         gp_deel_data.is_sgp_insource_org,
+        gp_deel_data.is_paygroup_org,
         gp_deel_data.count_organizations,
         gp_deel_data.count_entities,
         gp_deel_data.count_employees,
@@ -450,11 +474,13 @@ gp_deel_final as (
                 gp_deel_data.month = payslips_data.month
                 and gp_deel_data.country = payslips_data.country
                 and gp_deel_data.is_sgp_insource_org = payslips_data.is_sgp_insource_org
+                and gp_deel_data.is_paygroup_org = payslips_data.is_paygroup_org
         left join cycle_data
             on
                 gp_deel_data.month = cycle_data.month
                 and gp_deel_data.country = cycle_data.country
                 and gp_deel_data.is_sgp_insource_org = cycle_data.is_sgp_insource_org
+                and gp_deel_data.is_paygroup_org = cycle_data.is_paygroup_org
 ),
 
 usp_deel_final as (
@@ -464,6 +490,7 @@ usp_deel_final as (
         usp_deel_data.subsidiary_name,
         usp_deel_data.country,
         usp_deel_data.is_sgp_insource_org,
+        usp_deel_data.is_paygroup_org,
         usp_deel_data.count_organizations,
         usp_deel_data.count_entities,
         usp_deel_data.count_employees,
@@ -479,11 +506,13 @@ usp_deel_final as (
                 usp_deel_data.month = payslips_data.month
                 and usp_deel_data.country = payslips_data.country
                 and usp_deel_data.is_sgp_insource_org = payslips_data.is_sgp_insource_org
+                and usp_deel_data.is_paygroup_org = payslips_data.is_paygroup_org
         left join cycle_data
             on
                 usp_deel_data.month = cycle_data.month
                 and usp_deel_data.country = cycle_data.country
                 and usp_deel_data.is_sgp_insource_org = cycle_data.is_sgp_insource_org
+                and usp_deel_data.is_paygroup_org = cycle_data.is_paygroup_org
 ),
 
 peo_deel_final as (
@@ -493,6 +522,7 @@ peo_deel_final as (
         peo_deel_data.subsidiary_name,
         peo_deel_data.country,
         peo_deel_data.is_sgp_insource_org,
+        peo_deel_data.is_paygroup_org,
         peo_deel_data.count_organizations,
         peo_deel_data.count_entities,
         peo_deel_data.count_employees,
@@ -508,11 +538,13 @@ peo_deel_final as (
                 peo_deel_data.month = payslips_data.month
                 and peo_deel_data.country = payslips_data.country
                 and peo_deel_data.is_sgp_insource_org = payslips_data.is_sgp_insource_org
+                and peo_deel_data.is_paygroup_org = payslips_data.is_paygroup_org
         left join cycle_data
             on
                 peo_deel_data.month = cycle_data.month
                 and peo_deel_data.country = cycle_data.country
                 and peo_deel_data.is_sgp_insource_org = cycle_data.is_sgp_insource_org
+                and peo_deel_data.is_paygroup_org = cycle_data.is_paygroup_org
 ),
 
 safeguard_final as (
@@ -522,6 +554,7 @@ safeguard_final as (
         null as subsidiary_name,
         legal_entity_country_code as country,
         false as is_sgp_insource_org,
+        false as is_paygroup_org,
         count(distinct organization_id) as count_organizations,
         count(distinct legal_entity_id) as count_entities,
         sum(estimated_employees) as count_employees,
@@ -564,12 +597,21 @@ union_final as (
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['union_final.month', 'union_final.company_name', 'union_final.subsidiary_name', 'union_final.country', 'union_final.is_sgp_insource_org']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(
+                                        ['union_final.month',
+                                        'union_final.company_name',
+                                        'union_final.subsidiary_name',
+                                        'union_final.country',
+                                        'union_final.is_sgp_insource_org',
+                                        'union_final.is_paygroup_org']
+                                        ) }}
+        as unique_key,
     union_final.month,
     union_final.company_name,
     union_final.subsidiary_name,
     union_final.country,
     union_final.is_sgp_insource_org,
+    union_final.is_paygroup_org,
     coalesce(union_final.count_organizations, 0) as count_organizations,
     coalesce(union_final.count_entities, 0) as count_entities,
     coalesce(union_final.count_employees, 0) as count_employees,

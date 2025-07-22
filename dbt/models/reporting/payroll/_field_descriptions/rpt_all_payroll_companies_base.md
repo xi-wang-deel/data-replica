@@ -64,3 +64,7 @@ For non-Deel companies, it will be null since cannot differentiate the type of t
 TRUE to identify metrics related to organization with SGP Insource tag name in admin
 {% enddocs %}
 
+{% docs rpt_all_payroll_companies_base__is_paygroup_org %}
+TRUE to identify metrics related to organization with Pay Group tags in admin
+{% enddocs %}
+

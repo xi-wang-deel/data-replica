@@ -82,5 +82,9 @@ models:
 
       - name: is_sgp_insource_org
         description: |
-          {{ doc("rpt_all_payroll_companies_base__is_sgp_insource_org") }}          
+          {{ doc("rpt_all_payroll_companies_base__is_sgp_insource_org") }}
+
+      - name: is_paygroup_org
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__is_paygroup_org") }}          
 
