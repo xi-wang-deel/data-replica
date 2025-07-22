@@ -8,27 +8,98 @@
     )
 }}
 
-{% set questions =
-    [
-('I successfully delivered work outcomes over and above my scope of work.', 'self_above_and_beyond'),
-('I successfully delivered the work I am accountable for (this may include, but is not limited to, assigned individual, team or department OKRs).', 'self_accountable'),
-('I would choose to join Deel today in my current role.', 'self_choose_deel'),
-('I have reached a level of competency in my role to effectively develop others using my skills and experience.', 'self_competency'),
-('I act with integrity and genuine care when working and communicating with customers and teammates.', 'self_integrity'),
-('I effectively managed my workload and set appropriate expectations on delivery of my work.', 'self_managed_workload'),
-('I made a positive impact at Deel (among my peers, in my team, on our product, with our customers).', 'self_positive_impact'),
-('I approach work with a balanced perspective and maintain positivity about my work.', 'self_positivity'),
-('I do not wait for tomorrow to do what could be done today and work at speed to deliver results for our customers and teammates.', 'self_speed'),
-('My manager is action-oriented and effectively drives results.', 'upward_action_oriented'),
-('My manager provides me regular, actionable feedback to help me improve.', 'upward_actionable_feedback'),
-('I would choose this person to be my manager today.', 'upward_choose_this_person'),
-('My manager is a good communicator and shares relevant information clearly and in a timely manner.', 'upward_communicator'),
-('My manager acts with integrity and genuine care when working and communicating with customers and teammates.', 'upward_integrity'),
-('My manager listens to feedback and takes appropriate action.', 'upward_listens_to_feedback'),
-('My manager made a positive impact at Deel (amongst their peers, in our team, on our product, with our customers).', 'upward_positive_impact'),
-('My manager approaches work with a balanced perspective and maintains positivity about their work.', 'upward_positivity'),
-('My manager does not wait for tomorrow to do what could be done today and works at speed to deliver results for our customers and teammates.', 'upward_speed')    ]
-%}
+
+{% set questions_map = {
+    'self_above_and_beyond': [
+        'I successfully delivered work outcomes over and above my scope of work.'
+    ],
+    'self_accountable': [
+        'I successfully delivered the work I am accountable for (this may include, but is not limited to, assigned individual, team or department OKRs).'
+    ],
+    'self_choose_deel': [
+        'I would choose to join Deel today in my current role.'
+    ],
+    'self_competency': [
+        'I have reached a level of competency in my role to effectively develop others using my skills and experience.'
+    ],
+    'self_integrity': [
+        'I act with integrity and genuine care when working and communicating with customers and teammates.'
+    ],
+    'self_managed_workload': [
+        'I effectively managed my workload and set appropriate expectations on delivery of my work.'
+    ],
+    'self_positive_impact': [
+        'I made a positive impact at Deel (among my peers, in my team, on our product, with our customers).'
+    ],
+    'self_positivity': [
+        'I approach work with a balanced perspective and maintain positivity about my work.'
+    ],
+    'self_speed': [
+        'I do not wait for tomorrow to do what could be done today and work at speed to deliver results for our customers and teammates.'
+    ],
+    'upward_action_oriented': [
+        'My manager is action-oriented and effectively drives results.'
+    ],
+    'upward_actionable_feedback': [
+        'My manager provides me regular, actionable feedback to help me improve.'
+    ],
+    'upward_choose_this_person': [
+        'I would choose this person to be my manager today.'
+    ],
+    'upward_communicator': [
+        'My manager is a good communicator and shares relevant information clearly and in a timely manner.'
+    ],
+    'upward_integrity': [
+        'My manager acts with integrity and genuine care when working and communicating with customers and teammates.'
+    ],
+    'upward_listens_to_feedback': [
+        'My manager listens to feedback and takes appropriate action.'
+    ],
+    'upward_positive_impact': [
+        'My manager made a positive impact at Deel (amongst their peers, in our team, on our product, with our customers).'
+    ],
+    'upward_positivity': [
+        'My manager approaches work with a balanced perspective and maintains positivity about their work.'
+    ],
+    'upward_speed': [
+        'My manager does not wait for tomorrow to do what could be done today and works at speed to deliver results for our customers and teammates.'
+    ],
+    'downward_above_and_beyond': [
+        'The team member successfully delivered work over and above their role and scope of work.',
+        'This person successfully delivered work over and above their role and scope of work.'
+    ],
+    'downward_accountable': [
+        'This person successfully delivered the work they are accountable for (this may include, but is not limited to, assigned individual, team or department OKRs).'
+    ],
+    'downward_choose_deel': [
+        'I would choose this person to join my team today.'
+    ],
+    'downward_competency': [
+        'This person has reached a level of competency in their role to effectively develop others using their skills and experience.'
+    ],
+    'downward_integrity': [
+        'This person acts with integrity and genuine care when working and communicating with customers and teammates.'
+    ],
+    'downward_managed_workload': [
+        'This person effectively managed their workload (this may include setting appropriate expectations for delivery of work).'
+    ],
+    'downward_positive_impact': [
+        'This person made a positive impact at Deel (among their peers, in their team, on our product, with our customers).'
+    ],
+    'downward_positivity': [
+        'This person approaches work with a balanced perspective and maintains positivity about their work.'
+    ],
+    'downward_speed': [
+        'This person does not wait for tomorrow to do what could be done today and works at speed to deliver results for our customers and teammates.'
+    ],
+    'downward_overall_performance': [
+        "How would you rate the team member''s overall performance?",
+        'How would you rate the team members overall performance?'
+    ],
+    'downward_award': [
+        'I would significantly award this person for their performance contributions compared to their peers.'
+    ]
+} %}
 
 with review_cycle_info as (
     select
@@ -159,12 +230,15 @@ base as (
         review_cycle_id,
         review_cycle_title,
         reviewee_id,
-        question_text,
-        {%- for entry in questions %}
-            case when trim(question_text) = '{{ entry[0] }}' then avg(answer_option_value) end
-                as {{ entry[1] }} {% if not loop.last %}, {% endif %}
-        {%- endfor %}
-
+        {% for label, q_list in questions_map.items() %}
+            round(avg(case
+                when trim(question_text) in (
+                    {% for q in q_list %}
+                        '{{ q }}'{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                ) then answer_option_value
+            end), 2) as {{ label }}{% if not loop.last %}, {% endif %}
+        {% endfor %}
     from answers
     group by all
 ),
@@ -175,10 +249,9 @@ final as (
         b.review_cycle_title,
         ut.worker_id,
         b.reviewee_id,
-        {%- for entry in questions %}
-            max({{ entry[1] }}) as {{ entry[1] }}{% if not loop.last %}, {% endif %}
-        {%- endfor %}
-
+        {% for label in questions_map.keys() %}
+            max({{ label }}) as {{ label }}{% if not loop.last %}, {% endif %}
+        {% endfor %}
     from base as b
         left join user_table as ut
             on b.reviewee_id = ut.hris_organization_user_id

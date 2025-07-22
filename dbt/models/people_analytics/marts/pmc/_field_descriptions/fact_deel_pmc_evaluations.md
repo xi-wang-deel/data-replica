@@ -75,3 +75,47 @@ Average upward feedback score for "My manager approaches work with a balanced pe
 {% docs fact_deel_pmc_evaluations__upward_speed %}
 Average upward feedback score for "My manager does not wait for tomorrow to do what could be done today and works at speed to deliver results for our customers and teammates."
 {% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__downward_overall_performance %}
+Average downward feedback score for "How would you rate the team member's overall performance?"
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__downward_choose_deel %}
+Average downward feedback score for "I would choose this person to join my team today."
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__downward_award %}
+Average downward feedback score for "I would significantly award this person for their performance contributions compared to their peers."
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__downward_integrity %}
+Average downward feedback score for "This person acts with integrity and genuine care when working and communicating with customers and teammates."
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__downward_positivity %}
+Average downward feedback score for "This person approaches work with a balanced perspective and maintains positivity about their work."
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__downward_speed %}
+Average downward feedback score for "This person does not wait for tomorrow to do what could be done today and works at speed to deliver results for our customers and teammates."
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__downward_managed_workload %}
+Average downward feedback score for "This person effectively managed their workload (this may include setting appropriate expectations for delivery of work)."
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__downward_competency %}
+Average downward feedback score for "This person has reached a level of competency in their role to effectively develop others using their skills and experience."
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__downward_positive_impact %}
+Average downward feedback score for "This person made a positive impact at Deel (among their peers, in their team, on our product, with our customers)."
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__downward_accountable %}
+Average downward feedback score for "This person successfully delivered the work they are accountable for (this may include, but is not limited to, assigned individual, team or department OKRs)."
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__downward_above_and_beyond %}
+Average downward feedback score for "This person successfully delivered work over and above their role and scope of work." and "The team member successfully delivered work over and above their role and scope of work."
+{% enddocs %}

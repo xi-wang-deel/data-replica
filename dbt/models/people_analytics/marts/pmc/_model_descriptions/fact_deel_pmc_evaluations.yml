@@ -5,7 +5,7 @@ models:
     config:
       group: people
     description: |
-      Table containing peer manager calibration (PMC) evaluation results for Deel workers, including self and upward feedback metrics for each review cycle.
+      Table containing peer manager calibration (PMC) evaluation results for Deel workers, including self, upward, and downward feedback metrics for each review cycle.
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
@@ -128,3 +128,47 @@ models:
       - name: upward_speed
         description: |
           {{ doc('fact_deel_pmc_evaluations__upward_speed') }}
+
+      - name: downward_overall_performance
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__downward_overall_performance') }}
+
+      - name: downward_choose_deel
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__downward_choose_deel') }}
+
+      - name: downward_award
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__downward_award') }}
+
+      - name: downward_integrity
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__downward_integrity') }}
+
+      - name: downward_positivity
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__downward_positivity') }}
+
+      - name: downward_speed
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__downward_speed') }}
+
+      - name: downward_managed_workload
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__downward_managed_workload') }}
+
+      - name: downward_competency
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__downward_competency') }}
+
+      - name: downward_positive_impact
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__downward_positive_impact') }}
+
+      - name: downward_accountable
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__downward_accountable') }}
+
+      - name: downward_above_and_beyond
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__downward_above_and_beyond') }}
