@@ -40,4 +40,8 @@ List of product with revenue in the last 2 months in the country
 Organization ID
 {% enddocs %}
 
+{% docs int_account_country_enriched__last_country_enrichment_date %}
+Last time the account was enriched. Follow the data priority of linkedin > cognism > contracts > revenue.
+{% enddocs %}
+
 

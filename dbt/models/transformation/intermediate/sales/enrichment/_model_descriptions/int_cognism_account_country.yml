@@ -19,6 +19,6 @@ models:
         description: |
                 {{ doc("int_cognism_account_country__country") }}
 
-      - name: is_in_country
+      - name: account_enrichment_date
         description: |
-                {{ doc("int_cognism_account_country__is_in_country") }}
+                {{ doc("int_cognism_account_country__account_enrichment_date") }}

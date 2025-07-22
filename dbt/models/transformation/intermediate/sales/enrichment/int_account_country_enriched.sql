@@ -2,7 +2,7 @@
 {{ config(
    materialized = 'table',
    schema = 'sales',
-   tags = ['hourly']
+   tags = ['salesforce']
  )
 }}
 
@@ -37,7 +37,8 @@ linkedin_countries as (
         sa.organization_id,
         l.account_id,
         c.alpha_2 as country_iso_2,
-        max(l.employee_count) as employee_count
+        max(l.employee_count) as employee_count,
+        last_enrichment_date
     from {{ ref('int_linkedin_account_country') }} as l
         left join countries as c
             on l.employee_location like concat('%', c.name, '%')
@@ -61,7 +62,8 @@ contracts_countries as (
             count(distinct case when dc.primary_product_code = '{{ primary_product_code }}' then dc.contract_id end)
                 as {{ primary_product_code }}_contracts,
         {% endfor %}
-        count(distinct dc.contract_id) as total_contract_count
+        count(distinct dc.contract_id) as total_contract_count,
+        max(created_at) as last_contract_created_at
     from {{ ref('int_contracts') }} as dc
     where dc.is_active_now
     group by all
@@ -79,7 +81,8 @@ revenue_countries as (
             sum(case when dc.primary_product_code = '{{ primary_product_code }}' then fr.revenue_in_usd end)
                 as {{ primary_product_code }}_revenue,
         {% endfor %}
-        sum(fr.revenue_in_usd) as revenue_in_usd
+        sum(fr.revenue_in_usd) as revenue_in_usd,
+        max(revenue_date) as last_revenue_date
     from {{ ref('fact_revenues_base') }} as fr
         left join {{ ref('int_contracts') }} as dc
             on fr.contract_id = dc.contract_id
@@ -123,7 +126,7 @@ final as (
         c.name as country_name,
         c.alpha_2 as country_iso_2,
         concat(
-            case when cc.is_in_country then 'cognism; ' else '' end,
+            case when cc.country_iso_2 is not null then 'cognism; ' else '' end,
             case when lc.country_iso_2 is not null then 'linkedin; ' else '' end,
             case when ctc.total_contract_count > 0 then 'admin_contract; ' else '' end,
             case when rc.revenue_in_usd > 0 then 'admin_revenue; ' else '' end
@@ -137,7 +140,9 @@ final as (
         {% for primary_product_code in primary_product_codes %}
             ctc.{{ primary_product_code }}_contracts,
         {% endfor %}
-        ctc.total_contract_count as active_contracts
+        ctc.total_contract_count as active_contracts,
+        --logic for last enrichment date is based on the best source of the truth in terms of employee accuracy
+        coalesce(lc.last_enrichment_date,cc.account_enrichment_date,ctc.last_contract_created_at,rc.last_revenue_date) as last_country_enrichment_date
     from spine as a
         left join countries as c
             on a.country_iso_2 = c.alpha_2

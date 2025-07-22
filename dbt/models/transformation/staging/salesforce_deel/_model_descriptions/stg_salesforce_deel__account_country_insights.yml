@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__account_country_insights
+    config:
+      group: marketing
+    description:  |
+
+      Account Country insights object from salesforce. Populated by the Outbound integration
+
+    columns:
+      - name: account_country_id
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__account_country_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__account_id") }}
+
+      - name: created_by_id
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__created_by_id") }}
+
+      - name: account_country_name
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__account_country_name") }}
+
+      - name: committed_number_of_contracts
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__committed_number_of_contracts") }}
+
+      - name: committed_revenue
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__committed_revenue") }}
+
+      - name: country_name
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__country_name") }}
+
+      - name: estimated_number_of_employees
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__estimated_number_of_employees") }}
+
+      - name: number_of_contracts
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__number_of_contracts") }}
+
+      - name: product_list
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__product_list") }}
+
+      - name: revenue
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__revenue") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__created_date") }}
+
+      - name: last_modified_date
+        description: |
+          {{ doc("stg_salesforce_deel__account_country_insights__last_modified_date") }}

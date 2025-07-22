@@ -11,7 +11,7 @@ with final as (
     select
         ca.salesforce_account_id,
         c.value:country::string as country,
-        count(*) > 0 as is_in_country
+        ca.account_enrichment_date
     from {{ ref('stg_cognism_account') }} as ca,
         lateral flatten(input => ca.account_location_list) as c
     group by all

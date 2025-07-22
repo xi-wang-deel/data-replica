@@ -76,6 +76,8 @@ models:
       - name: contract_product_list
         data_type: text
 
+      - name: last_country_enrichment_date
+        data_type: timestamp_tz
 
 
 

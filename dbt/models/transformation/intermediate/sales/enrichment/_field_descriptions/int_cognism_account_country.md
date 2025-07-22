@@ -12,6 +12,6 @@ Salesforce account id of the account enriched by cognism
 Country name from cognis
 {% enddocs %}
 
-{% docs int_cognism_account_country__is_in_country %}
-Boolean to determine if the country is fed by cognism
+{% docs int_cognism_account_country__account_enrichment_date %}
+Last date of enrichment
 {% enddocs %}
