@@ -2387,7 +2387,132 @@ for the last three months from the last paid invoice. The field is pulled from i
       description: "Number of equity tax events created by Deel admin per given contract."
     }
 
+####BENEFITS####
 
-#}
+  dimension: is_healthcare_benefit_offered {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_healthcare_benefit_offered ;;
+    description: "Flag (T/F) indicating if healthcare benefit was ever offered to an employee, empty for IC and PEO contracts"
+  }
+
+  dimension: is_life_benefit_offered {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_life_benefit_offered ;;
+    description: "Flag (T/F) indicating if life benefit was ever offered to an employee, empty for IC and PEO contracts"
+  }
+
+  dimension: is_pension_benefit_offered {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_pension_benefit_offered ;;
+    description: "Flag (T/F) indicating if pension benefit was ever offered to an employee, empty for IC and PEO contracts"
+  }
+
+  dimension: is_meal_voucher_offered {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_meal_voucher_offered ;;
+    description: "Flag (T/F) indicating if meal voucher benefit was ever offered to an employee, empty for IC and PEO contracts"
+  }
+
+  dimension: is_fertility_benefit_offered {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_fertility_benefit_offered ;;
+    description: "Flag (T/F) indicating if fertility benefit was ever offered to an employee, empty for IC and PEO contracts"
+  }
+
+  dimension: is_mental_health_benefit_offered {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_mental_health_benefit_offered ;;
+    description: "Flag (T/F) indicating if mental health benefit was ever offered to an employee, empty for IC and PEO contracts"
+  }
+
+  dimension: is_enrolled_to_healthcare_benefit {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_enrolled_to_healthcare_benefit ;;
+    description: "Flag (T/F) indicating if employee is currently enrolled to a healthcare benefit, empty for IC and PEO contracts"
+  }
+
+  dimension: is_enrolled_to_life_benefit {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_enrolled_to_life_benefit ;;
+    description: "Flag (T/F) indicating if employee is currently enrolled to a life benefit, empty for IC and PEO contracts"
+  }
+
+  dimension: is_enrolled_to_pension_benefit {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_enrolled_to_pension_benefit ;;
+    description: "Flag (T/F) indicating if employee is currently enrolled to a pension benefit, empty for IC and PEO contracts"
+  }
+
+  dimension: is_enrolled_to_meal_voucher_benefit {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_enrolled_to_meal_voucher_benefit ;;
+    description: "Flag (T/F) indicating if employee is currently enrolled to a meal_voucher benefit, empty for IC and PEO contracts"
+  }
+
+  dimension: is_enrolled_to_mental_health_benefit {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_enrolled_to_mental_health_benefit ;;
+    description: "Flag (T/F) indicating if employee is currently enrolled to a mental_health benefit, empty for IC and PEO contracts"
+  }
+
+  dimension: is_enrolled_to_fertility_benefit {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_enrolled_to_fertility_benefit ;;
+    description: "Flag (T/F) indicating if employee is currently enrolled to a fertility benefit, empty for IC and PEO contracts"
+  }
+
+  dimension: is_healthcare_benefit_mandatory {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_healthcare_benefit_mandatory ;;
+    description: "Flag (T/F) indicating if healthcare benefit is mandatory for the employee, empty for IC and PEO contracts"
+  }
+
+  dimension: is_life_benefit_mandatory {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_life_benefit_mandatory ;;
+    description: "Flag (T/F) indicating if life benefit is mandatory for the employee, empty for IC and PEO contracts"
+  }
+
+  dimension: is_pension_benefit_mandatory {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_pension_benefit_mandatory ;;
+    description: "Flag (T/F) indicating if pension benefit is mandatory for the employee, empty for IC and PEO contracts"
+  }
+
+  dimension: is_meal_voucher_benefit_mandatory {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_meal_voucher_benefit_mandatory ;;
+    description: "Flag (T/F) indicating if meal_voucher benefit is mandatory for the employee, empty for IC and PEO contracts"
+  }
+
+  dimension: is_fertility_benefit_mandatory {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_fertility_benefit_mandatory ;;
+    description: "Flag (T/F) indicating if fertility benefit is mandatory for the employee, empty for IC and PEO contracts"
+  }
+
+  dimension: is_mental_health_benefit_mandatory {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_mental_health_benefit_mandatory ;;
+    description: "Flag (T/F) indicating if mental_health benefit is mandatory for the employee, empty for IC and PEO contracts"
+  }
 
   }
