@@ -47,3 +47,7 @@ Indicates number of payslips related to the revenue record
 {% docs stg_payspace_s3__revenue_line_stats__line_item_description_manual %}
 Manual entry on the line item record for additional details about the line item.
 {% enddocs %}
+
+{% docs stg_payspace_s3__revenue_line_stats__ingested_at %}
+Ingestion date from s3
+{% enddocs %}

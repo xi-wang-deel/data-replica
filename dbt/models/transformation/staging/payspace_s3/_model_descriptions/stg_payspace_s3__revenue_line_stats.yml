@@ -56,3 +56,7 @@ models:
         description: |
           {{ doc("stg_payspace_s3__revenue_line_stats__transaction_month") }}
 
+      - name: ingested_at
+        description: |
+          {{ doc("stg_payspace_s3__revenue_line_stats__ingested_at") }}
+
