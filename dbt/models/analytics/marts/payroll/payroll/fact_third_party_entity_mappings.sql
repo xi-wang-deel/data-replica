@@ -40,6 +40,8 @@ tp_mapping as (
 third_parties as (
     select *
     from {{ ref('int_third_parties') }}
+    -- hotfix for dag failure. proper fix after @joao talking with dev team
+    qualify row_number() over (partition by third_party_id, legal_entity_id order by created_at desc) = 1
 ),
 
 /*
