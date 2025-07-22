@@ -81,23 +81,7 @@ view: tmp_paid_search_keywords {
     sql: ${TABLE}."PRIMARY_PRODUCT_CODE" ;;
   }
 
-  dimension: product_category {
-    group_label: "Keyword: Product Details"
-    description: "Grouping of primary product codes, using paid marketing definitions."
-    type: string
-    sql: case when ${primary_product_code} = 'gp' then 'GP'
-          when ${primary_product_code} in ('ic','cor') then 'IC / COR'
-            when ${primary_product_code} = 'eor' then 'EOR'
-              when ${primary_product_code} = 'mob' then 'MOB'
-                when ${primary_product_code} in ('peo','usp') then 'PEO / USP'
-                  when ${primary_product_code} = 'dhr' then 'DHR'
-                when ${primary_product_code} = 'eng' then 'ENG'
-              when ${primary_product_code} = 'it' then 'IT'
-            else 'General / Other'
-          end;;
-  }
-
-  dimension: is_keyword_product_category_unmapped {
+  dimension: is_keyword_primary_product_unmapped {
     type: yesno
     group_label: "Keyword: Product Details"
     label: "Flag: Keyword Product Category Unmapped"
