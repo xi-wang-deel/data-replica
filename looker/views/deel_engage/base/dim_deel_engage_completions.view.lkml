@@ -82,6 +82,8 @@ view: dim_deel_engage_completions {
     description: "Completion percentage of the journey task or item"
   }
 
+
+
   dimension_group: created_at {
     type: time
     timeframes: [

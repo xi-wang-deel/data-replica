@@ -41,7 +41,21 @@ view: +dim_deel_engage_completions {
 
 #{
 
-
+  dimension: completion_percentage_status {
+    type: string
+    sql: CASE WHEN ${TABLE}.percentage = 100 THEN 'Completed'
+              WHEN ${TABLE}.percentage < 100 THEN 'In Progress'
+              ELSE 'Not started' END;;
+    html:
+    {% if value == 'Completed' %}
+    <p style="color: black; background-color: #C2EEB5;">{{ value }}</p>
+    {% elsif value == 'In Progress' %}
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
+    {% else %}
+    <p style="color: white; background-color: #FFA69B;">{{ value }}</p>
+    {% endif %} ;;
+    description: "Completion status of the journey task or item"
+  }
 
 #}
 

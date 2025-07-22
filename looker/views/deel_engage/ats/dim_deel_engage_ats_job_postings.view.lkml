@@ -175,6 +175,12 @@ view: dim_deel_engage_ats_job_postings {
     description: "Count of distinct jobs"
   }
 
+  measure: count_job_board_id {
+    type: count_distinct
+    sql: ${TABLE}.job_board_id ;;
+    description: "Count of ATS Job Boards"
+  }
+
 #}
 
 }

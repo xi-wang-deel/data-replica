@@ -53,7 +53,7 @@ explore: dim_deel_engage_companies {
     from: fact_deel_engage_assignments
     type: left_outer
     relationship: one_to_many
-    sql_on: ${company_users.hris_organization_user_id} = ${assignments.hris_organization_user_id} ;;
+    sql_on: ${company_users.hris_organization_user_id} = ${assignments.hris_organization_user_id}  ;;
   }
 
   join: assignments_goals {
@@ -119,13 +119,14 @@ explore: dim_deel_engage_companies {
     view_label: "Completions"
     from: dim_deel_engage_completions
     type: left_outer
-    relationship: many_to_many
+    relationship: one_to_many
     sql_on: ${company_users.hris_organization_user_id} = ${completions.completion_by_hris_organization_user_id}
     AND (
     (${completions.completable_id} = ${journeys.journey_id})
     OR (${completions.completable_id} = ${journeys.step_id})
     OR (${completions.completable_id} = ${journeys.task_id})
     OR (${completions.completable_id} = ${learning_programs.learning_program_id})
+    OR (${assignments.hris_organization_user_id} = ${completions.completion_by_hris_organization_user_id})
     );;
   }
 
@@ -271,6 +272,14 @@ explore: dim_deel_engage_companies {
     type: left_outer
     relationship: one_to_one
     sql_on: ${completions.user_organization_id} = ${dim_organization_deel_academy.organization_id};;
+  }
+
+  join: career_development_plans {
+    view_label: "Career Development Plans"
+    from: dim_deel_engage_career_development_plans
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${career_development_plans.organization_id} ;;
   }
 
 }
