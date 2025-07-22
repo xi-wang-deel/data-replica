@@ -111,8 +111,7 @@ satisfaction_ratings as (
 paygroup_admin_tags as ( --CTE to get organizations tagged as paygroup in Admin
     select distinct cast(organization_id as varchar) as organization_id
     from {{ ref('product_admin_tags') }}
-    where
-        tag_name in ('paygroup', 'pay group customer')
+    where tag_id in ({{ paygroup_tag_ids() }})
 ),
 
 int_contracts as (
