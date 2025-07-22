@@ -15,7 +15,13 @@ with final as (
         tc.user_id,
 
         -- Strings
-        regexp_replace(tc.body, '(^|\n)>[^\n]*\n?', '\1') as body, -- removing quoted historical content from the messages
+        case
+            when
+                tc.body like '_Client updated the thread: Slack thread._%'
+                or tc.body like '_Deel User updated the thread: Slack thread._%'
+                then tc.body
+            else regexp_replace(tc.body, '(^|\n)>[^\n]*\n?', '\1')
+        end as body, -- removing quoted historical content from email messages, but leaving them for slack
         tc.via_channel,
 
         -- Numerics
