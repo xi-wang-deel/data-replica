@@ -227,4 +227,3 @@ final as (
 
 select *
 from final
-qualify row_number() over (partition by balance_diff_id order by balance_at desc) = 1

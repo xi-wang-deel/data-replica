@@ -24,6 +24,7 @@ with final as (
         -- Timestamps
         created_at
     from {{ source('deel_treasury', 'financial_account_balances_transactions_diffs') }}
+    where _fivetran_deleted = false
 )
 
 select *
