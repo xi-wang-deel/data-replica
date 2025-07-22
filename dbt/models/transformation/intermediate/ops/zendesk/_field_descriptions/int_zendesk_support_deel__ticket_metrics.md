@@ -286,3 +286,45 @@ Excludes weekends
 Total number of calendar seconds used to fulfill any reply time instances on the ticket, combines first reply time and next reply time.
 Includes weekends
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_metrics__processing_time_calendar_seconds %}
+Standardised from the two processing time metrics; takes requester wait time if it has an SLA target, otherwise takes agent work time.
+If neither has a target it takes requester wait time.
+Total number of calendar seconds used to fulfill the metric, including weekends
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_metrics__processing_time_business_seconds %}
+Standardised from the two processing time metrics; takes requester wait time if it has an SLA target, otherwise takes agent work time.
+If neither has a target it takes requester wait time.
+Total number of calendar seconds used to fulfill the metric, excluding weekends
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_metrics__is_processing_time_sla_breached %}
+Standardised from the two processing time metrics; takes requester wait time if it has an SLA target, otherwise takes agent work time.
+If neither has a target it takes requester wait time.
+Boolean to indicate if the processing time SLA breached. Null if no SLA applied
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_metrics__is_processing_time_sla_target_in_business_hours %}
+Standardised from the two processing time metrics; takes requester wait time if it has an SLA target, otherwise takes agent work time.
+If neither has a target it takes requester wait time.
+Boolean to indicate if the processing time SLA is business hours (excluding weekends). Null if no SLA applied
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_metrics__processing_time_sla_target_in_minutes %}
+Standardised from the two processing time metrics; takes requester wait time if it has an SLA target, otherwise takes agent work time.
+If neither has a target it takes requester wait time.
+Target number of minutes for the processing time SLA.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_metrics__processing_time_sla_name %}
+Standardised from the two processing time metrics; takes requester wait time if it has an SLA target, otherwise takes agent work time.
+If neither has a target it takes requester wait time.
+Name of the processing time SLA. Contains the actual metric in brackets at the end
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_metrics__processing_time_top_metric %}
+Standardised from the two processing time metrics; takes requester wait time if it has an SLA target, otherwise takes agent work time.
+If neither has a target it takes requester wait time.
+Whether the processing time SLA is requester_wait_time or agent_work_time
+{% enddocs %}

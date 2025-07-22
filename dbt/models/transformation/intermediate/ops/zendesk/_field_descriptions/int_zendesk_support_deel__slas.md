@@ -86,3 +86,7 @@ For other metrics, its the calendar_minutes_used_to_fulfill_sla * 60
 Whether this metric is measured on a 'ticket' or 'support_case' level
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__slas__sla_category %}
+Category of the SLA. This groups together different processing times (requester wait and agent work) and reply times.
+{% enddocs %}
+

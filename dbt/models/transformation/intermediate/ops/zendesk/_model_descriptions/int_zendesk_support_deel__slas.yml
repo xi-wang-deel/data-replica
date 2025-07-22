@@ -92,6 +92,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__slas__sla_source") }}
 
+      - name: sla_category
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__sla_category") }}
+
       - name: sla_breach_assignee_name
         description: |
           {{ doc("int_zendesk_support_deel__slas__sla_breach_assignee_name") }}

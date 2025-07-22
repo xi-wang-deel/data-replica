@@ -36,7 +36,24 @@
 %}
 
 with slas as (
-    select *
+    select
+        *,
+        -- if we have requester_wait_time SLA target, then we want to take the entry for this, else the agent_work_time
+        -- if we have SLA targets for neither, then we take the requester_wait_time entry if it exists, else the agent_work_time one
+        case
+            when metric = 'requester_wait_time' and sla_target_in_minutes is not null
+                then 1
+            when metric = 'agent_work_time' and sla_target_in_minutes is not null
+                then 2
+            when metric = 'requester_wait_time'
+                then 3
+            when metric = 'agent_work_time'
+                then 4
+        end as processing_time_rank,
+        case
+            when sla_category = 'processing_time'
+                then row_number() over (partition by ticket_id, sla_category order by processing_time_rank) = 1
+        end as is_processing_time_top_metric
     from {{ ref('int_zendesk_support_deel__slas') }}
     where metric_granularity = 'ticket'
 ),
@@ -111,6 +128,17 @@ ticket_slas as (
                 as is_{{ metric }}_sla_target_in_business_hours, --noqa
         {% endfor %} --noqa
 
+        -- processing time
+        -- These rank our two processing time SLAs (requester_wait_time and agent_work_time) and output metrics for the top one
+        max_by(
+            sla_name || '(' || metric || ')',
+            case when is_processing_time_top_metric then metric_activated_at end
+        ) as processing_time_sla_name,
+        max_by(is_target_in_business_hours, case when is_processing_time_top_metric then metric_activated_at end) --noqa
+            as is_processing_time_sla_target_in_business_hours,
+        max(case when is_processing_time_top_metric then is_sla_breached end) as is_processing_time_sla_breached,
+        max_by(sla_target_in_minutes, case when is_processing_time_top_metric then metric_activated_at end) as processing_time_sla_target_in_minutes
+
     from slas
     where has_sla_target = true
     group by 1
@@ -142,8 +170,12 @@ ticket_metrics as (
             as total_reply_time_business_seconds,
         sum(case when metric in ('first_reply_time', 'next_reply_time') then calendar_seconds_used_to_fulfill_sla end)::numeric
             as total_reply_time_calendar_seconds,
-        count(case when metric in ('first_reply_time', 'next_reply_time') then ticket_id end) as reply_time_metric_instances
+        count(case when metric in ('first_reply_time', 'next_reply_time') then ticket_id end) as reply_time_metric_instances,
 
+        -- processing time
+        sum(case when is_processing_time_top_metric then business_seconds_used_to_fulfill_sla end)::numeric as processing_time_business_seconds,
+        sum(case when is_processing_time_top_metric then calendar_seconds_used_to_fulfill_sla end)::numeric as processing_time_calendar_seconds,
+        max(case when is_processing_time_top_metric then metric end) as processing_time_top_metric
 
     from
         slas
@@ -163,6 +195,8 @@ final as (
         sla.requester_wait_time_sla_name,
         sla.agent_work_time_sla_name,
         sla.periodic_update_time_sla_name,
+        sla.processing_time_sla_name,
+        metric.processing_time_top_metric,
 
         -- Numerics
         coalesce(metric.first_reply_time_metric_instances, 0) as first_reply_time_metric_instances,
@@ -209,6 +243,8 @@ final as (
         metric.total_reply_time_calendar_seconds,
         metric.total_speed_of_answer_business_seconds as speed_of_answer_business_seconds,
         metric.total_speed_of_answer_calendar_seconds as speed_of_answer_calendar_seconds,
+        metric.processing_time_business_seconds,
+        metric.processing_time_calendar_seconds,
 
         sla.first_reply_time_sla_target_in_minutes,
         sla.next_reply_time_sla_target_in_minutes,
@@ -216,6 +252,7 @@ final as (
         sla.requester_wait_time_sla_target_in_minutes,
         sla.agent_work_time_sla_target_in_minutes,
         sla.periodic_update_time_sla_target_in_minutes,
+        sla.processing_time_sla_target_in_minutes,
         sla.current_first_reply_time_sla_target_in_minutes,
         sla.current_next_reply_time_sla_target_in_minutes,
         sla.current_resolution_time_sla_target_in_minutes,
@@ -252,6 +289,9 @@ final as (
         sla.is_requester_wait_time_sla_target_in_business_hours,
         sla.is_agent_work_time_sla_target_in_business_hours,
         sla.is_periodic_update_time_sla_target_in_business_hours,
+        sla.is_processing_time_sla_target_in_business_hours,
+
+        sla.is_processing_time_sla_breached,
 
         -- Timestamps
         sla.first_reply_time_breached_at,

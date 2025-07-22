@@ -323,6 +323,13 @@ sla_assignee_data as (
                 then 'manual'
         end as sla_source,
         slas.metric_granularity,
+        case
+            when slas.metric in ('first_reply_time', 'next_reply_time')
+                then 'reply_time'
+            when slas.metric in ('requester_wait_time', 'agent_work_time')
+                then 'processing_time'
+            else slas.metric
+        end as sla_category,
 
         -- Numerics
         slas.sla_target_in_minutes,
@@ -431,6 +438,7 @@ final as (
         metric_source,
         sla_source,
         metric_granularity,
+        sla_category,
 
         -- Numerics
         sla_target_in_minutes,
