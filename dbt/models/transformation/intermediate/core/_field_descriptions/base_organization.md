@@ -525,3 +525,7 @@ Boolean showing whether the given or is an active talent partner in deel talent.
 {% docs base_organization__days_since_earliest_overdue_plugins_invoice_due_date %}
 Number of days since the given org's first plugins pending invoice due date.
 {% enddocs %}
+
+{% docs base_organization__tag_name_list %}
+List of all admin tag names
+{% enddocs %}

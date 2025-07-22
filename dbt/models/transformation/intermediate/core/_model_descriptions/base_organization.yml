@@ -926,3 +926,7 @@ models:
       - name: hris_solutions_consultant_email
         description: |
           {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: tag_name_list
+        description: |
+          {{ doc("base_organization__tag_name_list") }}          

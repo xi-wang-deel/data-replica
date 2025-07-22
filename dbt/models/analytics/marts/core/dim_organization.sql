@@ -409,6 +409,7 @@ final as (
         base_organization.account_tags,
         base_organization.hris_solutions_consultant_name,
         base_organization.hris_solutions_consultant_email,
+        base_organization.tag_name_list,
 
         -- Numbers
         base_organization.count_entities,

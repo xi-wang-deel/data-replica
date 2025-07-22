@@ -640,6 +640,7 @@ ats_enabled_organizations as (
 product_admin_tags as (
     select
         organization_id,
+        listagg(distinct tag_name, ', ') as tag_name_list,
         boolor_agg(tag_id = 499) as has_reseller_tag,
         boolor_agg(tag_id in ({{ paygroup_tag_ids() }})) as has_paygroup_tag
     from {{ ref('product_admin_tags') }}
@@ -793,6 +794,7 @@ final as (
         salesforce_accounts.account_tags,
         salesforce_accounts.hris_solutions_consultant_name,
         salesforce_accounts.hris_solutions_consultant_email,
+        product_admin_tags.tag_name_list,
 
         -- Numbers
         lepo.count_entities,
