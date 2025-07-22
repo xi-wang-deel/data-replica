@@ -41,6 +41,7 @@ with dim_organization as (
         and dim.is_churn = false
         and org.current_onboarding_status = 'COMPLETED'
         and pro2.current_onboarding_step ilike '%completed%'
+        and dim.is_whitelabel_enabled = false
     group by all
 ),
 
@@ -66,7 +67,7 @@ base as (
         dim_organization
     where dim_organization.organization_id != '3536'
     group by
-        (to_date(dim_organization.current_onboarding_status_updated_at)),
+        --(to_date(dim_organization.current_onboarding_status_updated_at)),
         1,
         2,
         3,
@@ -82,8 +83,17 @@ base as (
 )
 
 select
-    *,
+    first_name,
+    last_name,
+    email,
+    company,
+    client_poc_profile_id,
+    client_poc_type,
+    client_poc_country,
+    client_organization_id,
+    client_organization_country,
+    months_since_active_for_nps,
     date_trunc('month', current_timestamp)::date as current_month_of_survey_sendout
 from base
-where base.months_since_active_for_nps % 3 = 0 and base.months_since_active_for_nps != 0
-order by base.months_since_active_for_nps asc, client_organization_id asc
+where months_since_active_for_nps % 3 = 0 and months_since_active_for_nps != 0
+order by months_since_active_for_nps asc, client_organization_id asc -- noqa: AM06

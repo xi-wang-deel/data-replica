@@ -11,7 +11,9 @@
 with dim_organization as (
     select *
     from {{ ref('dim_organization') }}
-    where total_contracts_ever > 0 or account_id is not null -- in BI show only organizations with at least 1 contract or SF account
+    where
+        total_contracts_ever > 0 or account_id is not null -- in BI show only organizations with at least 1 contract or SF account
+        and is_whitelabel_enabled = false
 ),
 
 base_eor as (
@@ -52,7 +54,7 @@ base_eor as (
         and eor_contracts_base.termination_active_termination_step is null
         and contract.status in ('in_progress', 'processing_payment')
         and eor_contracts_base.organization_id != '3536'
-    group by contract_worker_start_date, 1, 2, 3, 4, 5, 6, 7, 8, 9
+    group by all
 ),
 
 base_gp as (
@@ -74,10 +76,10 @@ base_gp as (
             date_trunc('month', current_timestamp)
         ) as months_since_active_for_nps
 
-    from {{ ref('fact_gp_employments_activity') }} as fact_gp_employments_activity
+    from {{ ref('fact_gp_employments_activity') }} as fact_gp_employments_activity -- noqa: AL06
         left join {{ ref('dim_gp_employments') }} as dim_gp_employments
             on fact_gp_employments_activity.contract_oid = dim_gp_employments.contract_oid
-        left join {{ ref('int_deel_employment_enriched') }} as int_deel_employment_enriched
+        left join {{ ref('int_deel_employment_enriched') }} as int_deel_employment_enriched -- noqa: AL06
             on fact_gp_employments_activity.contract_oid = int_deel_employment_enriched.contract_oid
         left join dim_organization
             on fact_gp_employments_activity.payroll_organization_id = dim_organization.organization_id
@@ -88,7 +90,7 @@ base_gp as (
         and fact_gp_employments_activity.activity_date < to_date(to_timestamp('2024-04-01'))
         and (dim_gp_employments.contract_status) in ('in_progress', 'onboarded')
         and dim_organization.organization_id != '3536'
-    group by contract_worker_start_date, 1, 2, 3, 4, 5, 6, 7, 8, 9
+    group by all
 ),
 
 base_ic as (
@@ -133,20 +135,7 @@ base_ic as (
             end
         ) = 'contractor'
         and organization.organization_id != '3536'
-    group by
-        to_date(fact_contracts.expected_end_date),
-        to_date(fact_contracts.effective_date),
-        to_date(cast(fact_contracts.worker_signed_at as timestamp_ntz)),
-        to_date(fact_contracts.first_payment_at),
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9
+    group by all
 ),
 
 combined as (
