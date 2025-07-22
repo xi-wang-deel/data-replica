@@ -2067,6 +2067,14 @@ explore: dim_payroll_settings {
     relationship: one_to_one
     sql_on: ${dim_payroll_settings.payroll_settings_id} = ${fact_payroll_cycles.payroll_settings_id} ;;
   }
+
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${fact_admin_tags.organization_id} ;;
+  }
+
 }
 
 explore: fact_payroll_settings_activity_daily {
