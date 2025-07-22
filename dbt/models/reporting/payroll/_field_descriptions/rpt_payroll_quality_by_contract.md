@@ -505,3 +505,11 @@ The boolean flagged if the cycle has payroll component enabled or not
 {% docs rpt_payroll_quality_by_contract__first_payroll_component_enabled_at%}
 The timestamp of the first time the entity is mapped to a payroll component
 {% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__is_sgp_insource_org %}
+TRUE to identify metrics related to organization with SGP Insource tag name in admin
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__is_paygroup_org %}
+TRUE to identify metrics related to organization with Pay Group tags in admin
+{% enddocs %}

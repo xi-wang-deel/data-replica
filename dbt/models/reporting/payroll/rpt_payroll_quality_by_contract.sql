@@ -416,6 +416,18 @@ payroll_comp as (
     group by payroll_legal_entity_id
 ),
 
+sgp_insourced_orgs as (
+    select distinct organization_id
+    from {{ ref('product_admin_tags') }}
+    where tag_name = 'sgp insource' --tag id 2735
+),
+
+paygroup_orgs as (
+    select distinct organization_id
+    from {{ ref('product_admin_tags') }}
+    where tag_id in ({{ paygroup_tag_ids() }})
+),
+
 quality_join as (
     select
         pp.* exclude (unique_key),
@@ -431,9 +443,13 @@ quality_join as (
             iff(
                 was_payroll_submission_late = true,
                 true,
-                coalesce(
-                    date_trunc(day, pc.last_payroll_published_at) <= pc.expected_payroll_publishing_date,
-                    false
+                iff(
+                    rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
+                    true,
+                    coalesce(
+                        date_trunc(day, pc.last_payroll_published_at) <= pc.expected_payroll_publishing_date,
+                        false
+                    )
                 )
             )
         ) as was_payroll_published_ontime_check,
@@ -560,10 +576,15 @@ quality_join as (
         cre.count_rejection_events,
         coalesce(pc.first_payroll_approved_at is not null or pc.experience_type = 'EOR', false) as was_payroll_cycle_approved,
         rl.cycle_rerun_driver,
-        not coalesce (com.first_entity_mapped_at is null
-        or pc.expected_payroll_submission_date is null
-        or date_trunc('day', com.first_entity_mapped_at) > pc.expected_payroll_submission_date, false) as has_payroll_component_enabled,
-        com.first_entity_mapped_at as first_payroll_component_enabled_at
+        not coalesce(
+            com.first_entity_mapped_at is null
+            or pc.expected_payroll_submission_date is null
+            or date_trunc('day', com.first_entity_mapped_at) > pc.expected_payroll_submission_date, false
+        ) as has_payroll_component_enabled,
+        com.first_entity_mapped_at as first_payroll_component_enabled_at,
+        sgp.organization_id is not null as is_sgp_insource_org,
+        pyg.organization_id is not null as is_paygroup_org
+
 
     from
         {{ ref('fact_payroll_processing') }} as pp
@@ -634,6 +655,10 @@ quality_join as (
             on pp.payroll_event_id = rl.payroll_event_id
         left join payroll_comp as com
             on pp.payroll_legal_entity_id = com.payroll_legal_entity_id
+        left join sgp_insourced_orgs as sgp
+            on pc.organization_id = sgp.organization_id
+        left join paygroup_orgs as pyg
+            on pc.organization_id = pyg.organization_id
     -- filtering out internal Deel contracts
     where dl.contract_oid is null
 ),
@@ -857,6 +882,8 @@ final as (
         has_net_pay_variance_post_approval,
         was_payroll_cycle_approved,
         has_payroll_component_enabled,
+        is_sgp_insource_org,
+        is_paygroup_org,
 
         -- DATES
         /* employee / employment fields */
