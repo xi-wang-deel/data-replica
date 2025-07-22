@@ -20,6 +20,10 @@ models:
           {{ doc("stg_gainsight_deel__company__organization_id") }}
         data_tests:
           - unique
+      
+      - name: organization_name
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_name") }}
 
       - name: finance_sponsor_score_gc
         description: |
@@ -44,4 +48,24 @@ models:
       - name: key_client_tier_exception_dropdown
         description: |
           {{ doc("stg_gainsight_deel__company__key_client_tier_exception_dropdown") }}
+
+      - name: hris
+        description: |
+          {{ doc("stg_gainsight_deel__company__hris") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_gainsight_deel__company__status") }}
+      
+      - name: region_rev_ops
+        description: |
+          {{ doc("stg_gainsight_deel__company__region_rev_ops") }}
+      
+      - name: csm_manager
+        description: |
+          {{ doc("stg_gainsight_deel__company__csm_manager") }}
+
+      - name: contractor_eor_provider
+        description: |
+          {{ doc("stg_gainsight_deel__company__contractor_eor_provider") }}
 

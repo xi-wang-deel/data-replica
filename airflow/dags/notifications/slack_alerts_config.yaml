@@ -194,6 +194,25 @@
   slack_users_column: slack_user_id
   model: alert_cs_model_skipped
 
+- name: cs_personio_war_room
+  owner: customer_success 
+  type: send_query_results
+  schedule_interval: '0 * * * *'
+  channel: D08JYUXCELX
+  message: |
+    * Weekly Opportunity Report *
+    Please find all the opportunities flagged for this week below.
+    A summary will follow in the next message.
+  model: alert_cs_personio_war_room
+
+- name: cs_personio_war_room_msg
+  owner: customer_success 
+  type: query_output_to_message
+  schedule_interval: '0 * * * *'
+  channel: D08JYUXCELX
+  message: ''
+  model: alert_cs_personio_war_room_msg
+
 - name: eor_contracts_sweden_in_old_entity
   owner: payroll
   type: send_query_results

@@ -66,3 +66,23 @@ Manual checkbox added in gainsight. If marked to true, the company's segment wil
 {% docs stg_gainsight_deel__company__key_client_tier_exception_dropdown %}
 Manual dropdown added in gainsight. If it contains a value, it will override calculation and the company's segment will be the one in the dropdown selection.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__company__hris %}
+Human Resources Information System (HRIS) used by the client.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__status %}
+Company operational status.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__region_rev_ops %}
+Geographic region assigned by the Revenue Operations team.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__csm_manager %}
+Manager responsible for the assigned Customer Success Manager (CSM).
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__contractor_eor_provider %}
+Vendor or platform used by the client to manage EOR contractors.
+{% enddocs %}

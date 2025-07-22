@@ -25,6 +25,11 @@ with final as (
         collections_handover_reason_gc as collections_handover_reason,
         key_client_tier_exception_gc as key_client_tier_exception,
         key_client_tier_exception_dropdown_gc as key_client_tier_exception_dropdown,
+        region_rev_ops_gc as region_rev_ops,
+        hris_gc as hris,
+        status as status,
+        csm_manager_gc as csm_manager,
+        contractor_eor_provider_gc as contractor_eor_provider,
 
         -- Dates
         created_date::date as created_date,
