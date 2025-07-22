@@ -176,20 +176,32 @@ def main():
     @task_group
     def test_secrets():
         @task
-        def get_secrets(secret_id):
+        def get_secrets_without_name(secret_id):
             retrieved_secret_value = Secrets.get_secret(secret_id=secret_id)
             if retrieved_secret_value == "ALL_IS_WELL":
                 log.info("The secret is available and matches the expected value")
             else:
                 raise AirflowException("The secret is unavailable or does not match the expected value")
 
-        secret_ids = [
-            "API_TEST_INFRA",
-            "SF_TEST_INFRA",
-            "SFTP_TEST_INFRA",
-            "TEST_INFRA",
-        ]
-        get_secrets.expand(secret_id=secret_ids)
+        @task
+        def get_secrets_with_name(secret_id, secret_name: str):
+            retrieved_secret_value = Secrets.get_secret(secret_id=secret_id, secret_name=secret_name)
+            if retrieved_secret_value == "ALL_IS_WELL":
+                log.info("The secret is available and matches the expected value")
+            else:
+                raise AirflowException("The secret is unavailable or does not match the expected value")
+
+        secret_ids = {
+            "API_TEST_INFRA": "deel-data-platform-api",
+            "SF_TEST_INFRA": "deel-data-platform-snowflake",
+            "SFTP_TEST_INFRA": "deel-data-platform-sftp",
+            "TEST_INFRA": "data/prod/doppler",
+        }
+
+        get_secrets_without_name.expand(secret_id=list(secret_ids.keys()))
+
+        secret_params_with_name = [{"secret_id": k, "secret_name": v} for k, v in secret_ids.items()]
+        get_secrets_with_name.expand_kwargs(secret_params_with_name)
 
     @task
     def end_task():

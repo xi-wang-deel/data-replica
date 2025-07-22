@@ -114,17 +114,24 @@ class Secrets:
         return json.loads(secret_response["SecretString"])
 
     @staticmethod
-    def get_secret(secret_id: str) -> str:
+    def get_secret(secret_id: str, secret_name: str = None) -> str:
         """
-            Gets the secret value using the secret ID/key
+        Gets the secret value using the secret ID/key.
+        If secret name is provided, it will fetch the secret from the provided secret name.
+        If secret name is not provided, it will scan all the secrets and return the secret value.
         """
         if Variable.get("airflow_env", "local") == "local":
             return os.getenv(secret_id)
 
+        if secret_name:
+            log.info(f"The secret_name parameter is provided, fetching for secret {secret_id} in {secret_name}")
+            secret = Secrets.__get_all_secrets(secret_name=secret_name)
+            return secret[secret_id]
+
         secret = None
         for secret_name in Secrets._get_current_secrets():
             try:
-                log.info(f"Looking for secret {secret_id} in {secret_name}")
+                log.info(f"The secret_name parameter is not provided, looking for secret {secret_id} in {secret_name}")
                 secrets = Secrets.__get_all_secrets(secret_name=secret_name)
                 secret = secrets[secret_id]
 
