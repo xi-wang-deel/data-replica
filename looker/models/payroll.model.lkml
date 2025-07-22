@@ -650,6 +650,21 @@ explore: fact_payroll_entities_activity  {
     fields: [payroll_packages.legal_entity_id, payroll_packages.created_date, payroll_packages.vendor]
   }
 
+  join: derived_pyg_migration_tags {
+    view_label: "PYG Migration Tags"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${derived_pyg_migration_tags.organization_id} = ${dim_legal_entity.organization_id} ;;
+  }
+
+  join: dim_payroll_entities {
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_payroll_entities.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    fields: [dim_payroll_entities.has_regular_cycle_closed]
+  }
+
 }
 
 explore: fact_g2n_generation {
