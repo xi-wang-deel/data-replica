@@ -130,3 +130,7 @@ models:
       - name: company_size_segment
         description: |
           {{ doc("int_account_enriched__company_size_segment") }}
+
+      - name: last_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__last_enrichment_date") }}

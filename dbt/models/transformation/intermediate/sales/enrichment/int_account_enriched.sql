@@ -128,7 +128,8 @@ final as (
         --Timestamps
         a.account_created_at,
         f.latest_funding_date_enriched,
-        f.latest_funding_round_enriched
+        f.latest_funding_round_enriched,
+        f.last_enrichment_date
 
     from accounts as a
 

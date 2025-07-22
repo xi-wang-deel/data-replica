@@ -159,6 +159,9 @@ final as (
         iff(
             datediff('days', lrd.max_account_revenue_date, au.account_user_created_at::date) <= 180, 'existing', 'new'
         ) as account_user_lifecycle_status,
+        zc.zoominfo_contact_id is not null as is_zoominfo_enriched,
+        cc.salesforce_prospect_id is not null as is_cognism_enriched,
+        ac.profile_id is not null as is_amplitude_enriched,
 
         au.account_user_created_at
     from

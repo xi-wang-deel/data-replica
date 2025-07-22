@@ -110,3 +110,15 @@ models:
       - name: sdr_owner_id
         description: |
           {{ doc("int_account_users__sdr_owner_id") }}
+
+      - name: is_zoominfo_enriched
+        description: |
+          {{ doc("int_account_users__is_zoominfo_enriched") }}
+
+      - name: is_cognism_enriched
+        description: |
+          {{ doc("int_account_users__is_cognism_enriched") }}
+
+      - name: is_amplitude_enriched
+        description: |
+          {{ doc("int_account_users__is_amplitude_enriched") }}

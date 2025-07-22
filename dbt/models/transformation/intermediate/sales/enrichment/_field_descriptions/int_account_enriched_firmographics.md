@@ -75,3 +75,7 @@ Estimated annual budget allocated to IT.
 {% docs int_account_enriched_firmographics__hr_budget_enriched %}
 Estimated annual budget allocated to HR.
 {% enddocs %}
+
+{% docs int_account_enriched_firmographics__last_enrichment_date %}
+Date of the last enrichment for the account
+{% enddocs %}

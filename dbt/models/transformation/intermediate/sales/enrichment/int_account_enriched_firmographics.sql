@@ -25,7 +25,7 @@ cognism_under_management as (
     from {{ ref('base_cognism_account') }}
 ),
 
---todo add cognism number of locations
+-- todo add number of locations from account_country
 
 linkedin as (
     select
@@ -92,14 +92,14 @@ final as (
         zi.zoominfo_2_year_employee_growth as employee_growth_2_year_enriched,
 
         --locations
-        -- todo add linkedin number of locations
         zi.zoominfo_number_of_location as number_of_locations_enriched,
 
         --budget
         zi.zoominfo_marketing_budget as marketing_budget_enriched,
         zi.zoominfo_finance_budget as finance_budget_enriched,
         zi.zoominfo_it_budget as it_budget_enriched,
-        zi.zoominfo_hr_budget as hr_budget_enriched
+        zi.zoominfo_hr_budget as hr_budget_enriched,
+        greatest_ignore_nulls(zi.zoominfo_latest_exported_at,cog.account_enrichment_date) as last_enrichment_date
 
     from {{ ref('stg_salesforce_deel__accounts') }} as a
         left join account_region as ar

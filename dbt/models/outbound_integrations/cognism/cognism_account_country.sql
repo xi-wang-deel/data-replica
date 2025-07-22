@@ -19,6 +19,14 @@ with accounts as (
     {% endif %} --noqa
 ),
 
+account_multi_country as (
+    select
+        account_id, count(distinct country_name) as num_locations
+    from {{ ref('int_account_country_enriched') }}
+    group by all
+    having num_locations > 1 -- exclude accounts that only have 1 location
+),
+
 -- combine the full list of countries for the accounts to enrich
 final as (
     select
@@ -28,6 +36,8 @@ final as (
         ac.country_name,
         current_timestamp as updated_at
     from accounts as a
+        inner join account_multi_country amc
+            on a.salesforce_account_id = amc.account_id
         inner join {{ ref('int_account_country_enriched') }} as ac
             on a.salesforce_account_id = ac.account_id
 )

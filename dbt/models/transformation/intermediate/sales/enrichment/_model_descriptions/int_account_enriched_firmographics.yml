@@ -82,3 +82,7 @@ models:
       - name: hr_budget_enriched
         description: |
           {{ doc("int_account_enriched_firmographics__hr_budget_enriched") }}
+
+      - name: last_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__last_enrichment_date") }}

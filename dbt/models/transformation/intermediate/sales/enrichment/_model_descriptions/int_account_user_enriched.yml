@@ -91,3 +91,15 @@ models:
       - name: hire_date_enriched
         description: |
           {{ doc("stg_cognism_account_user__cognism_prospect_current_position_start_date") }}
+
+      - name: is_zoominfo_enriched
+        description: |
+          {{ doc("int_account_users__is_zoominfo_enriched") }}
+
+      - name: is_cognism_enriched
+        description: |
+          {{ doc("int_account_users__is_cognism_enriched") }}
+
+      - name: is_amplitude_enriched
+        description: |
+          {{ doc("int_account_users__is_amplitude_enriched") }}
