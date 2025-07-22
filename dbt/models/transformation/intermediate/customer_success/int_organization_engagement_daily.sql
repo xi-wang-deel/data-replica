@@ -68,6 +68,7 @@ activities_union as ( -- Get the Gainsight activities related to the disengaged 
     select
         organization_id,
         max(activity_date) as last_activity_date,
+        max(case when type_name = 'Meeting' then activity_date end) as last_meeting_activity_date,
         max(case when type_name != 'Email' then activity_date end) as last_non_email_activity_date,
         max(case when type_name in ('Email', 'Slack/WhatsApp') then activity_date end) as last_low_engagement_activity_date,
         max(case when type_name not in ('Email', 'Slack/WhatsApp') then activity_date end) as last_high_engagement_activity_date
@@ -88,6 +89,7 @@ activities_union as ( -- Get the Gainsight activities related to the disengaged 
     select
         izsdt.ticket_linked_organization_id as organization_id,
         max(izsdt.created_at::date) as last_activity_date,
+        max(izsdt.created_at::date) as last_meeting_activity_date,
         max(izsdt.created_at::date) as last_non_email_activity_date,
         null as last_low_engagement_activity_date,
         null as last_high_engagement_activity_date
@@ -108,6 +110,7 @@ activities as (
     select
         organization_id,
         max(last_activity_date) as last_activity_date,
+        max(last_meeting_activity_date) as last_meeting_activity_date,
         max(last_non_email_activity_date) as last_non_email_activity_date,
         max(last_low_engagement_activity_date) as last_low_engagement_activity_date,
         max(last_high_engagement_activity_date) as last_high_engagement_activity_date
@@ -215,10 +218,12 @@ daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS act
         coalesce(co.account_csm_name, co_fallback.account_csm_name, 'other') in ('csm urgent assist') as is_csm_scaled_pooled,
         -- activities
         ac.last_activity_date,
+        ac.last_meeting_activity_date,
         ac.last_non_email_activity_date,
         ac.last_high_engagement_activity_date,
         ac.last_low_engagement_activity_date,
         datediff('day', ac.last_activity_date, dc.reporting_date) as days_since_last_activity,
+        datediff('day', ac.last_meeting_activity_date, dc.reporting_date) as days_since_last_meeting_activity,
         datediff('day', ac.last_non_email_activity_date, dc.reporting_date) as days_since_last_non_email_activity,
         datediff('day', ac.last_low_engagement_activity_date, dc.reporting_date) as days_since_last_low_engagement_activity,
         datediff('day', ac.last_high_engagement_activity_date, dc.reporting_date) as days_since_last_high_engagement_activity,
@@ -423,6 +428,7 @@ final as ( -- Classify the engagement status on daily level
         engagement_window_length,
         engagement_cadence_window_days,
         days_since_last_activity,
+        days_since_last_meeting_activity,
         days_since_last_non_email_activity,
         days_since_last_high_engagement_activity,
         days_since_last_low_engagement_activity,
@@ -454,6 +460,7 @@ final as ( -- Classify the engagement status on daily level
         -- Dates
         reporting_date,
         last_activity_date,
+        last_meeting_activity_date,
         last_non_email_activity_date,
         last_high_engagement_activity_date,
         last_low_engagement_activity_date,

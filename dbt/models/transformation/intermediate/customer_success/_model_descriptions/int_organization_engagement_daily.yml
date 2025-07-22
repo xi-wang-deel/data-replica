@@ -61,6 +61,10 @@ models:
       - name: days_since_last_activity
         description: |
           {{ doc("int_organization_engagement_daily__days_since_last_activity") }}
+      
+      - name: days_since_last_meeting_activity
+        description: |
+          {{ doc("int_organization_engagement_daily__days_since_last_meeting_activity") }}
 
       - name: days_since_last_non_email_activity
         description: |
@@ -169,6 +173,10 @@ models:
       - name: last_activity_date
         description: |
           {{ doc("int_organization_engagement_daily__last_activity_date") }}
+      
+      - name: last_meeting_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_meeting_activity_date") }}
 
       - name: last_non_email_activity_date
         description: |

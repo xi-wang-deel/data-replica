@@ -47,6 +47,10 @@ Recommended number of days between engagement activities, used as the basis for 
 Number of days between the last engagement qualifying activity recorded in Gainsight, before the reporting date.
 {% enddocs %}
 
+{% docs int_organization_engagement_daily__days_since_last_meeting_activity %}
+Number of days between the last engagement qualifying activity recorded in Gainsight that is of type 'Meeting', before the reporting date.
+{% enddocs %}
+
 {% docs int_organization_engagement_daily__days_since_last_non_email_activity %}
 Number of days between the last engagement qualifying activity recorded in Gainsight that is not of type 'Email', before the reporting date.
 {% enddocs %}
@@ -134,6 +138,10 @@ Defines if organization had an active Order Form in admin in the reporting date.
 
 {% docs int_organization_engagement_daily__last_activity_date %}
 Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type names: 'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/WhatsApp'.
+{% enddocs %}
+
+{% docs int_organization_engagement_daily__last_meeting_activity_date %}
+Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type 'Meeting'.
 {% enddocs %}
 
 {% docs int_organization_engagement_daily__last_non_email_activity_date %}
