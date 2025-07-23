@@ -1,4 +1,5 @@
 include: "../base/dim_contracts.view.lkml"
+include: "/looker/views/contracts/benefits/base/fact_ba_benefits.view.lkml"
 
 view: +dim_contracts {
 
@@ -8,10 +9,9 @@ view: +dim_contracts {
 ##################
 
 #{
-
 ## Owner:'EOR & IC Data Analytics Team' ;;
 ## Created date:07/05/24;;
-## Updated date:07/05/24;;
+## Updated date:22/07/25;;
 ## Description: 'This view consolidates main data points that exists at Contract granularity.';;
 
 #}
@@ -72,6 +72,90 @@ view: +dim_contracts {
       time_to_countersign,
       contract_type_group,
       status
+    ]
+  }
+
+  set: details_benefits_healthcare {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      is_active_now,
+      status,
+      end_date,
+      organization.csm,
+      is_healthcare_benefit_offered,
+      is_enrolled_to_healthcare_benefit
+    ]
+  }
+
+  set: details_benefits_life {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      is_active_now,
+      status,
+      end_date,
+      organization.csm,
+      is_life_benefit_offered,
+      is_enrolled_to_life_benefit,
+    ]
+  }
+
+  set: details_benefits_pension {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      is_active_now,
+      status,
+      end_date,
+      organization.csm,
+      is_pension_benefit_offered,
+      is_enrolled_to_pension_benefit
+    ]
+  }
+
+  set: details_benefits_meal_voucher {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      is_active_now,
+      status,
+      end_date,
+      organization.csm,
+      is_meal_voucher_offered,
+      is_enrolled_to_meal_voucher_benefit
+    ]
+  }
+
+  set: details_benefits_fertility {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      is_active_now,
+      status,
+      end_date,
+      organization.csm,
+      is_fertility_benefit_offered,
+      is_enrolled_to_fertility_benefit
+    ]
+  }
+
+  set: details_benefits_mental_health {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      is_active_now,
+      status,
+      end_date,
+      organization.csm,
+      is_mental_health_benefit_offered,
+      is_enrolled_to_mental_health_benefit
     ]
   }
 
@@ -266,6 +350,12 @@ view: +dim_contracts {
     group_label: "Contract Info measures"
     description: "Count of contracts where is_active_now is true"
     drill_fields: [detail*]
+  }
+
+  measure: count_distinct_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    description: "Count distinct Organizations"
   }
 
     measure: count_contracts_w_visa {
@@ -472,4 +562,324 @@ view: +dim_contracts {
     }
 
 #}
+  # BENEFITS MEASURES - CONTRACT GRANULARITY
+
+  measure: count_healthcare_benefit_offered {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_healthcare_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_healthcare*]
+    description: "Count contracts with healthcare benefit offered"
+  }
+
+  measure: count_pension_benefit_offered {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_pension_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_pension*]
+    description: "Count contracts with pension benefit offered"
+  }
+
+  measure: count_life_benefit_offered {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_life_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_life*]
+    description: "Count contracts with life insurance benefit offered"
+  }
+
+  measure: count_meal_voucher_benefit_offered {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_meal_voucher_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_meal_voucher*]
+    description: "Count contracts with meal voucher benefit offered"
+  }
+
+  measure: count_fertility_benefit_offered {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_fertility_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_fertility*]
+    description: "Count contracts with fertility benefit offered"
+  }
+
+  measure: count_mental_health_benefit_offered {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_mental_health_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_mental_health*]
+    description: "Count contracts with mental health benefit offered"
+  }
+
+  measure: count_healthcare_benefit_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_healthcare_benefit
+      value: "yes"
+    }
+    drill_fields: [details_benefits_healthcare*]
+    description: "Count contracts enrolled to healthcare benefit"
+  }
+
+  measure: count_pension_benefit_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_pension_benefit
+      value: "yes"
+    }
+    drill_fields: [details_benefits_pension*]
+    description: "Count contracts enrolled to pension benefit"
+  }
+
+  measure: count_life_benefit_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_life_benefit
+      value: "yes"
+    }
+    drill_fields: [details_benefits_life*]
+    description: "Count contracts enrolled to life insurance benefit"
+  }
+
+  measure: count_meal_voucher_benefit_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_meal_voucher_benefit
+      value: "yes"
+    }
+    drill_fields: [details_benefits_meal_voucher*]
+    description: "Count contracts enrolled to meal voucher benefit"
+  }
+
+  measure: count_fertility_benefit_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_fertility_benefit
+      value: "yes"
+    }
+    drill_fields: [details_benefits_fertility*]
+    description: "Count contracts enrolled to fertility benefit"
+  }
+
+  measure: count_mental_health_benefit_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_mental_health_benefit
+      value: "yes"
+    }
+    drill_fields: [details_benefits_mental_health*]
+    description: "Count contracts enrolled to mental health benefit"
+  }
+
+  measure: count_healthcare_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_healthcare_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_healthcare*]
+    description: "Count contracts not enrolled to healthcare benefit"
+  }
+
+  measure: count_pension_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_pension_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_pension*]
+    description: "Count contracts not enrolled to pension benefit"
+  }
+
+  measure: count_life_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_life_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_life*]
+    description: "Count contracts not enrolled to life insurance benefit"
+  }
+
+  measure: count_meal_voucher_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_meal_voucher_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_meal_voucher*]
+    description: "Count contracts not enrolled to meal voucher benefit"
+  }
+
+  measure: count_fertility_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_fertility_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_fertility*]
+    description: "Count contracts not enrolled to fertility benefit"
+  }
+
+  measure: count_mental_health_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_mental_health_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_mental_health*]
+    description: "Count contracts not enrolled to mental health benefit"
+  }
+
+  measure: pct_healthcare_benefit_offered {
+    type: number
+    label: "% Contracts with healthcare offered"
+    group_label: "Benefit"
+    sql: ${count_healthcare_benefit_offered} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_healthcare*]
+    value_format_name: percent_2
+    description: "% of contracts with healthcare benefit offered out of all contracts"
+  }
+
+  measure: pct_pension_benefit_offered {
+    type: number
+    label: "% Contracts with pension offered"
+    group_label: "Benefit"
+    sql: ${count_pension_benefit_offered} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_pension*]
+    value_format_name: percent_2
+    description: "% of contracts with pension benefit offered out of all contracts"
+  }
+
+  measure: pct_life_benefit_offered {
+    type: number
+    label: "% Contracts with life insurance offered"
+    group_label: "Benefit"
+    sql: ${count_life_benefit_offered} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_life*]
+    value_format_name: percent_2
+    description: "% of contracts with life insurance benefit offered out of all contracts"
+  }
+
+  measure: pct_meal_voucher_benefit_offered {
+    type: number
+    label: "% Contracts with meal voucher offered"
+    group_label: "Benefit"
+    sql: ${count_meal_voucher_benefit_offered} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_meal_voucher*]
+    value_format_name: percent_2
+    description: "% of contracts with meal voucher benefit offered out of all contracts"
+  }
+
+  measure: pct_fertility_benefit_offered {
+    type: number
+    label: "% Contracts with fertility offered"
+    group_label: "Benefit"
+    sql: ${count_fertility_benefit_offered} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_fertility*]
+    value_format_name: percent_2
+    description: "% of contracts with fertility benefit offered out of all contracts"
+  }
+
+  measure: pct_mental_health_benefit_offered {
+    type: number
+    label: "% Contracts with mental health offered"
+    group_label: "Benefit"
+    sql: ${count_mental_health_benefit_offered} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_mental_health*]
+    value_format_name: percent_2
+    description: "% of contracts with mental health benefit offered out of all contracts"
+  }
+
+  measure: pct_healthcare_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to healthcare"
+    group_label: "Benefit"
+    sql: ${count_healthcare_benefit_enrolled} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_healthcare*]
+    value_format_name: percent_2
+    description: "% of contracts enrolled to healthcare benefit out of all contracts"
+  }
+
+  measure: pct_pension_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to pension"
+    group_label: "Benefit"
+    sql: ${count_pension_benefit_enrolled} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_pension*]
+    value_format_name: percent_2
+    description: "% of contracts enrolled to pension benefit out of all contracts"
+  }
+
+  measure: pct_life_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to life insurance"
+    group_label: "Benefit"
+    sql: ${count_life_benefit_enrolled} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_life*]
+    value_format_name: percent_2
+    description: "% of contracts enrolled to life insurance benefit out of all contracts"
+  }
+
+  measure: pct_meal_voucher_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to meal voucher"
+    group_label: "Benefit"
+    sql: ${count_meal_voucher_benefit_enrolled} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_meal_voucher*]
+    value_format_name: percent_2
+    description: "% of contracts enrolled to meal voucher benefit out of all contracts"
+  }
+
+  measure: pct_fertility_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to fertility"
+    group_label: "Benefit"
+    sql: ${count_fertility_benefit_enrolled} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_fertility*]
+    value_format_name: percent_2
+    description: "% of contracts enrolled to fertility benefit out of all contracts"
+  }
+
+  measure: pct_mental_health_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to mental health"
+    group_label: "Benefit"
+    sql: ${count_mental_health_benefit_enrolled} / nullif(${count}, 0);;
+    drill_fields: [details_benefits_mental_health*]
+    value_format_name: percent_2
+    description: "% of contracts enrolled to mental health benefit out of all contracts"
+  }
+
 }
