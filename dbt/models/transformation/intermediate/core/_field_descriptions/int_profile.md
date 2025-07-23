@@ -131,3 +131,7 @@ Last name with non-English characters translated to English characters
 {% docs int_profile__is_expense_card_enabled %}
 Taking the profile + status from expense cards data, this boolean indicates if an expense card is enabled for that profile
 {% enddocs %}
+
+{% docs int_profile__poc_products_list %}
+A string list of tagged products assigned to the profile separated by `,`
+{% enddocs %}

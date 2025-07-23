@@ -74,6 +74,7 @@ final as (
         i.poc_type,
         i.poc_notes,
         i.poc_level,
+        i.poc_products_list,
 
         -- Clients
         i.last_saas_revenue_date,

@@ -402,7 +402,8 @@ organization_main_pocs as (
         -- Strings
         poc_type,
         poc_notes,
-        poc_level
+        poc_level,
+        lower(array_to_string(products, ', ')) as poc_products_list
     from
         {{ ref('stg_deel_public__organization_main_pocs') }}
     qualify (row_number() over (partition by profile_id order by created_at desc)) = 1
@@ -482,6 +483,7 @@ final as (
         pocs.poc_type,
         pocs.poc_notes,
         pocs.poc_level,
+        pocs.poc_products_list,
 
         -- Clients
         ci.last_saas_revenue_date,

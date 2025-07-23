@@ -337,3 +337,7 @@ models:
       - name: current_legal_entity_id
         description: |
           {{ doc("stg_deel_public__profile__current_legal_entity_id") }}
+
+      - name: poc_products_list
+        description: |
+          {{ doc("int_profile__poc_products_list") }}
