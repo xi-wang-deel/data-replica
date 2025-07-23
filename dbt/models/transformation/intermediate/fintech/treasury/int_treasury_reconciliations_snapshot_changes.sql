@@ -30,6 +30,7 @@ identify_changes as (
         sender_id,
         receiver_id,
         deel_platform_type,
+        updated_at,
         -- previous values
         previous_type,
         previous_deel_platform_id,
@@ -60,6 +61,7 @@ map_changes as (
         dbt_valid_from,
         dbt_valid_to,
         dbt_updated_at as change_recorded_at,
+        updated_at,
         -- building an array that will store the values that have changed
         array_compact(array_construct(
             iff(has_type_changed, 'type', null),
@@ -112,6 +114,7 @@ final as (
         -- Dates
 
         -- Timestamps
+        updated_at,
         dbt_valid_from,
         dbt_valid_to,
         change_recorded_at,

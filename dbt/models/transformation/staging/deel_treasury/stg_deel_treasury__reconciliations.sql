@@ -37,6 +37,7 @@ with final as (
         -- Timestamps
         createdat as created_at,
         deletedat as deleted_at,
+        updated_at,
         reconciled_at,
         _fivetran_synced,
         -- Semi-structured data

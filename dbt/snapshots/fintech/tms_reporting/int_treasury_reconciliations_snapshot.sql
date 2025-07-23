@@ -16,7 +16,8 @@
         deel_platform_id,
         sender_id,
         receiver_id,
-        deel_platform_type
+        deel_platform_type,
+        updated_at,
     from {{ ref('int_treasury_reconciliations') }}
 
 {% endsnapshot %}

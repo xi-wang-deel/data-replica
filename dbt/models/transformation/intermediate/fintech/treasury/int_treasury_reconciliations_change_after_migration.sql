@@ -16,7 +16,7 @@ with treasury_reconciliations as (
 last_reconciliation_change as (
     select
         reconciliation_id,
-        max(change_recorded_at) as last_change_recorded_at
+        max(updated_at) as last_change_recorded_at
 
     from {{ ref('int_treasury_reconciliations_snapshot_changes') }}
     group by all
@@ -39,7 +39,7 @@ joined as (
         ns.transaction_created_at as netsuite_transaction_created_at,
         s.last_change_recorded_at,
         datediff('hours', ns.transaction_created_at, s.last_change_recorded_at) as hours_migration_to_change,
-        iff(hours_migration_to_change > 3, true, false) as is_reconciliation_modified_after_migration
+        iff(s.last_change_recorded_at > ns.transaction_created_at, true, false) as is_reconciliation_modified_after_migration
 
     from treasury_reconciliations as r
         left join netsuite_transactions as ns on r.netsuite_journal_entry_id = ns.transaction_id

@@ -253,11 +253,22 @@ payout_packages as (
     ),
 {% endfor %}
 
+payment_requests as (
+    select
+        beneficiary_id,
+        payroll_event_id,
+        boolor_agg(iff(status = 'SUCCEEDED', true, false)) as has_suceeded_payment_request,
+        max(amount_usd) as amount_usd
+
+    from {{ ref('fact_payment_requests') }}
+    group by all
+),
+
 --eor payouts
 pre_compute_eor_payouts as (
     select
-        pp.due_date as due_date,
-        round(sum(pp.amount / fx.fx_rate), 2) as amount_expected_payouts_usd
+        pp.created_at::date as created_date,
+        round(sum(iff(pr.has_suceeded_payment_request = false, pr.amount_usd, 0)), 2) as amount_expected_payouts_usd
 
     from {{ ref('stg_deel_employment__payout_packages') }} as pp
         left join {{ ref('int_forex') }} as fx
@@ -266,6 +277,8 @@ pre_compute_eor_payouts as (
                 and pp.created_at::date = fx.conversion_date
         left join {{ ref('fact_payroll_cycles') }} as pc
             on pp.payroll_event_id = pc.payroll_event_id
+        left join payment_requests as pr
+            on pr.payroll_event_id = pp.payroll_event_id
     where
         pp.deleted_at is null
         and pp.status in ('CREATED', 'IN_PROGRESS')
@@ -277,7 +290,7 @@ pre_compute_eor_payouts as (
 
 eor_payouts_monthly as (
     select
-        date_trunc('month', due_date) as month,
+        date_trunc('month', created_date) as month,
         sum(amount_expected_payouts_usd) as eor_monthly_expected_payouts_usd
 
     from pre_compute_eor_payouts
@@ -287,8 +300,8 @@ eor_payouts_monthly as (
 -- expected gp payouts
 pre_compute_gp_payouts as (
     select
-        pp.due_date as due_date,
-        round(sum(pp.amount / fx.fx_rate), 2) as amount_expected_payouts_usd
+        pp.created_at::date as created_date,
+        round(sum(iff(pr.has_suceeded_payment_request = false, pr.amount_usd, 0)), 2) as amount_expected_payouts_usd
 
     from {{ ref('stg_deel_employment__payout_packages') }} as pp
         left join {{ ref('int_forex') }} as fx
@@ -297,6 +310,8 @@ pre_compute_gp_payouts as (
                 and pp.created_at::date = fx.conversion_date
         left join {{ ref('fact_payroll_cycles') }} as pc
             on pp.payroll_event_id = pc.payroll_event_id
+        left join payment_requests as pr
+            on pr.payroll_event_id = pp.payroll_event_id
     where
         pp.deleted_at is null
         and pp.status in ('CREATED', 'IN_PROGRESS')
@@ -308,7 +323,7 @@ pre_compute_gp_payouts as (
 
 gp_payouts_monthly as (
     select
-        date_trunc('month', due_date) as month,
+        date_trunc('month', created_date) as month,
         sum(amount_expected_payouts_usd) as gp_monthly_expected_payouts_usd
 
     from pre_compute_gp_payouts

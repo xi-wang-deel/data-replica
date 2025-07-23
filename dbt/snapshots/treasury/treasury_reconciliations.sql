@@ -23,6 +23,7 @@ select
 
     createdat as created_at,
     deletedat as deleted_at,
+    updated_at,
     _fivetran_deleted,
     _fivetran_synced
 from

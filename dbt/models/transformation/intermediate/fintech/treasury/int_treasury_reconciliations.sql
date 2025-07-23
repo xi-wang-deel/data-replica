@@ -57,6 +57,7 @@ final as (
         end as is_processed,
         -- Dates
         -- Timestamps
+        r.updated_at,
         r.created_at,
         r.reconciled_at
         -- Semi-structured data

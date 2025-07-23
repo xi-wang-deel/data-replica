@@ -37,6 +37,7 @@ with final as (
         -- Dates
 
         -- Timestamps
+        updated_at,
         dbt_valid_from,
         dbt_valid_to,
         change_recorded_at,
