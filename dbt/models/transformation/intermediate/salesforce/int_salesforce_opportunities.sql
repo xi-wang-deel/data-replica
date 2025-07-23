@@ -252,12 +252,9 @@ final as (
         opportunities.main_value,
         opportunities.main_challenge,
         opportunities.qualifying_source_type,
-        -- historicals stamped by salesforce
-        opportunity_qualifying_source_category.qualifying_source_category_src as qualifying_source_category,
-        opportunity_qualifying_source_category.horseman_src as horseman,
-        -- new logic stamped by snowflake
-        opportunity_qualifying_source_category.qualifying_source_category_gtm,
-        opportunity_qualifying_source_category.horseman_gtm,
+        -- historicals prior to 2025-07-01 stamped by salesforce, the ones after 2025-07-01 are stamped by Snowflake
+        opportunity_qualifying_source_category.qualifying_source_category,
+        opportunity_qualifying_source_category.horseman,
         opportunities.qualifying_horseman,
         opportunities.deal_room_status,
         opportunities.loss_stage,

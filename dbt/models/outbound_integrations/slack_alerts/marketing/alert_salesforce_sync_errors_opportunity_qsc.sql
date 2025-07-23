@@ -14,7 +14,7 @@ with stamped_qsc as (
     select
         opportunity_id,
         sales_qualified_date,
-        qualifying_source_category_gtm as qsc_stamped
+        qualifying_source_category as qsc_stamped
     from {{ ref('int_salesforce_opportunity_qualifying_source_category') }}
     where sales_qualified_date = current_date - interval '1 days'
 ),
@@ -24,7 +24,7 @@ pushed_sqc as (
     select
         opportunity_id,
         sales_qualified_date,
-        qualifying_source_category_gtm as qsc_pushed
+        qualifying_source_category as qsc_pushed
     from {{ ref('stg_salesforce_deel__opportunities') }}
     where sales_qualified_date = current_date - interval '1 days'
 ),

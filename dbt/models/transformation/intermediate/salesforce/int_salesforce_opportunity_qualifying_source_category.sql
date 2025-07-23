@@ -19,6 +19,8 @@
  {% set main_reasons = ('% Demo%', 'PQL', 'WhatsApp Direct Website', 'Free Account Sign Up', 'Activated Product Sign Up') %}
  -- starting from when we can attribute QSC, tied to MQL start date
  {% set history_start_date = '2025-03-10' %}
+ -- start of the date when we pushing QSC defined by Snowflake to Salesforce
+ {% set sf_stamp_start_date = '2025-07-01' %}
 
 with opportunities as (
     select
@@ -28,7 +30,24 @@ with opportunities as (
         o.opportunity_created_date,
         o.opportunity_created_by_id,
         o.qualifying_source_category as qualifying_source_category_src,
-        o.horseman as horseman_src,
+        -- horseman from Opp is not used directly but rather derived from qualifying_source_category
+        case
+            when o.qualifying_source_category in ('Inbound Marketing Direct', 'Inbound Product', 'Direct Website Demo', 'In-App Demo', 'Self Sign Up')
+                then 'Marketing'
+            when o.qualifying_source_category in ('Outbound AE', 'AE Outbound')
+                then 'AE'
+            when
+                o.qualifying_source_category in (
+                    'Outbound SDR', 'Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo',
+                    'Inbound Partner Influenced', 'SDR Outbound', 'Marketing Influenced', 'Partner Influenced', 'CS Influenced'
+                )
+                then 'SDR'
+            when qualifying_source_category in ('Inbound Partner', 'Partner Demo', 'Partner Referral')
+                then 'Partner'
+            when qualifying_source_category = 'CS Direct'
+                then 'CS'
+            else 'no_qualifying_horseman_attributed'
+        end as horseman_src,
         o.account_id,
         -- role of the creator at the time of creation
         max_by(uh.role_group, uh.partition_date) as opportunity_created_by_role_group
@@ -236,7 +255,7 @@ with_qsc_final_reattribution as (
     group by all
 ),
 
-final as (
+with_horseman as (
     select
         *,
         case
@@ -251,6 +270,15 @@ final as (
             else 'no_qualifying_horseman_attributed'
         end as horseman_gtm
     from with_qsc_final_reattribution
+),
+
+final as (
+    select
+        *,
+        -- new QSC stamped from Snowflake only after decided cut off date
+        iff(sales_qualified_date >= '{{ sf_stamp_start_date }}', qualifying_source_category_gtm, qualifying_source_category_src) as qualifying_source_category,
+        iff(sales_qualified_date >= '{{ sf_stamp_start_date }}', horseman_gtm, horseman_src) as horseman
+    from with_horseman
 )
 
 select * from final

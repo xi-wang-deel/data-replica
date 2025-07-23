@@ -15,10 +15,10 @@ models:
           - unique
           - not_null
 
-      - name: qualifying_source_category_gtm
+      - name: qualifying_source_category
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category") }}
 
-      - name: horseman_gtm
+      - name: horseman
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}

@@ -10,13 +10,13 @@
     tags = ['salesforce'],
 ) }}
 
-{% set start_date = '2025-06-01' %}
+{% set start_date = '2025-07-01' %}
 
 with opportunities as (
     select
         *,
         {{ dbt_utils.generate_surrogate_key(
-            ['qualifying_source_category_gtm', 'horseman_gtm']
+            ['qualifying_source_category', 'horseman']
         ) }} as qsc_key
     from {{ ref('stg_salesforce_deel__opportunities') }}
     where sales_qualified_date >= '{{ start_date }}'
@@ -26,7 +26,7 @@ qualifying_source_category_stamped as (
     select
         *,
         {{ dbt_utils.generate_surrogate_key(
-            ['qualifying_source_category_gtm', 'horseman_gtm']
+            ['qualifying_source_category', 'horseman']
         ) }} as qsc_key
     from {{ ref('int_salesforce_opportunities') }}
     where sales_qualified_date >= '{{ start_date }}'
@@ -36,8 +36,8 @@ final as (
     select
         qsc.opportunity_id,
         qsc.sales_qualified_date,
-        qsc.qualifying_source_category_gtm,
-        qsc.horseman_gtm,
+        qsc.qualifying_source_category,
+        qsc.horseman,
         current_timestamp as updated_at
     from qualifying_source_category_stamped as qsc
     {% if is_incremental() %} --noqa
