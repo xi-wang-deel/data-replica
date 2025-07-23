@@ -251,7 +251,7 @@ view: lifecycle_marketing_performance_product_daily {
     type: sum
     group_label: "MRR / ARR"
     label: "$ MRR"
-    sql: ${TABLE}.pipeline_mrr_marketing_direct ;;
+    sql: ${TABLE}.pipeline_mrr ;;
     description: "MRR [$] of non-new logo SQOs."
     value_format_name: usd_0
   }
@@ -269,7 +269,7 @@ view: lifecycle_marketing_performance_product_daily {
     type: sum
     group_label: "MRR / ARR"
     label: "$ Est. ARR"
-    sql: ${TABLE}.estimated_arr_forecast_marketing_direct ;;
+    sql: ${TABLE}.estimated_arr_forecast ;;
     description: "Estimated ARR [$] forecast of non-new logo SQOs based on the win rate from the last 30 days."
     value_format_name: usd_0
   }
