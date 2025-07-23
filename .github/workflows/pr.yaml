@@ -167,11 +167,6 @@ jobs:
       - uses: ./.github/actions/dbt-profile-vars
         with:
           environment: ${{ env.ENVIRONMENT }}
-      - name: run sql
-        shell: bash
-        run: |
-          uv pip install --no-build-isolation -r orchestration/adhoc_sql/requirements.txt
-          python3 orchestration/adhoc_sql/run_sql.py adhoc-tests
 
       - name: dbt prep
         run: |

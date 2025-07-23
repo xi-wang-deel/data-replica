@@ -13,8 +13,7 @@
 /*
 IMPORTANT
 
-For any future changes, remove 2023-03-16 dim_eor_healthcare_enrolments.sql from /airflow/dags/sql/adhoc
-to clean it up
+For any future changes follow the schema_change procedure: schema_change/README.md
 */
 
 -- DON'T FORGET: All necessary re-factors for other reports, i.e. Airflow

@@ -17,7 +17,7 @@ that contains all the attributes information of the features.
 ## How to add a new feature in PDH?
 1. Add the feature in the [Product Data Hub - Features List](https://docs.google.com/spreadsheets/d/177LiqbfdC5lH8pqvmA9hsj03Y5OscInTHJSq0WQ91dQ/edit?gid=16448764#gid=16448764) doc for documentation purposes.
 2. Validate feature definition and implementation with Maciej Szturo and Isin Pesch
-3. Upon validation, open a first PR to generate a UUID for this feature: follow [Adding a new feature step](https://github.com/letsdeel/data/tree/master/airflow/dags/sql/adhoc/pdh_features#adding-a-new-feature).
+3. Upon validation, open a first PR to generate a UUID for this feature: follow [Adding a new feature step](features_uuid_handling.md#adding-a-new-feature).
 4. Once this first PR is merged and deployed, open a second PR:
    * Add a new line [in the seed file](https://github.com/letsdeel/data/blob/master/dbt/data/core/product_data_hub/product_features_attributes.csv) for the new feature. 
    * If the feature you added in the previous step is revenue generating (`is_revenue_generating = true`) then add a new line [in the seed file](https://github.com/letsdeel/data/blob/master/dbt/data/core/product_data_hub/product_features_revenue_streams.csv) for the new feature. If there are multiple revenue stream codes that belong to the same feature, each of them should be added as a new line. If you are unsure about which revenue stream belongs to the feature you have added, consult Keyvn Borges. This step is required for all features that generates revenue.
@@ -33,7 +33,7 @@ that contains all the attributes information of the features.
 
 ## How to rename an existing feature?
 1. Update the feature name in [Product Data Hub - Features List](https://docs.google.com/spreadsheets/d/177LiqbfdC5lH8pqvmA9hsj03Y5OscInTHJSq0WQ91dQ/edit?gid=16448764#gid=16448764) and validate change with Maciej Szturo and Isin Pesch.
-2. Open a PR a first PR to update the feature name in `raw.data_team.manual_product_feature_ssot`: see [Renaming an existing feature](https://github.com/letsdeel/data/tree/master/airflow/dags/sql/adhoc/pdh_features#renaming-an-existing-feature)
+2. Open a PR a first PR to update the feature name in `raw.data_team.manual_product_feature_ssot`: see [Renaming an existing feature](features_uuid_handling.md#renaming-an-existing-feature)
 3. Once first PR is merged and deployed, open a second PR to update the feature name [in the seed file](https://github.com/letsdeel/data/blob/master/dbt/data/core/product_data_hub/product_features_attributes.csv) and in every dbt model/lookml file where the feature is used.
 5. Once this second PR is merged and deployed, run the airflow adhoc dag to reload: 
    * The models you edited

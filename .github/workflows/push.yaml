@@ -136,21 +136,6 @@ jobs:
             export DBT_PROJECT_DIR=airflow/dags/dbt
             python3 orchestration/dbt_seed/dbt_csv_seed.py                  
 
-      - name: run adhoc sql
-        run: |
-          uv pip install --no-build-isolation -r orchestration/adhoc_sql/requirements.txt
-          python3 orchestration/adhoc_sql/run_sql.py adhoc
-        env:
-          DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE: ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}
-          DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY: ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY }}
-          DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER: ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}
-          GITHUB_AUTH_TOKEN: ${{ secrets.GH_PAT }}
-          AWS_ACCESS_KEY_ID: ${{ env.DATA_PROD_DOPPLER_AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ env.DATA_PROD_DOPPLER_AWS_SECRET_ACCESS_KEY }}
-          AWS_REGION: eu-west-1
-          AWS_BUCKET: deel-data
-          AWS_BUCKET_KEY_PATH: archives/adhoc_sql
-
       - name: sync files to s3
         id: sync-files-to-s3
         uses: ./.github/actions/aws-sync-files

@@ -1,8 +1,0 @@
-urllib3==2.4.0 # because of issues with the Retry() class parameters
-boto3==1.35.36
-snowflake-connector-python==3.12.3
-python-dotenv==1.0.1
-pyOpenSSL==24.2.1
-certifi==2025.1.31  # Added due to a certificate validity problem of newer versions
-#  cryptography>=41.0.0 # not directly required, pinned by Snyk to avoid a vulnerability
-# The above package is not compatible with any current Snowflake connector version, skipping it for now.
