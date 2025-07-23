@@ -506,7 +506,7 @@ view: salesforce_prospects {
   #---DYNAMIC DIMENSIONS---#
   ##########################
 
-  dimension: d_propect_created_date {
+  dimension: d_prospect_created_date {
     group_label: "Dynamic Dimension"
     type: date
     sql:
@@ -917,7 +917,7 @@ view: salesforce_prospects {
     description: "Selection of granularity of utm parameters"
     type: string
     allowed_value: {label: "Marketing Program" value: "marketing_program"}
-    allowed_value: {label: "Traffic Source" value: "traffic_souce"}
+    allowed_value: {label: "Traffic Source" value: "traffic_source"}
     default_value: "Marketing Program"
   }
 
