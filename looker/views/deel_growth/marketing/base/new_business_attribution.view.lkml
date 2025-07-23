@@ -327,7 +327,7 @@ view: new_business_attribution {
     description: "Selection of granularity of utm parameters"
     type: string
     allowed_value: {label: "Marketing Program" value: "marketing_program"}
-    allowed_value: {label: "Traffic Source" value: "traffic_souce"}
+    allowed_value: {label: "Traffic Source" value: "traffic_source"}
     default_value: "Marketing Program"
   }
 
