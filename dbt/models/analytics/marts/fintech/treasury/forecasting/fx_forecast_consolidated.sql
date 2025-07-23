@@ -16,10 +16,16 @@ with ic_payment as (
     from {{ ref('fx_forecast_ic_payment') }}
 ),
 
-eor_gp_payroll as (
+eor_payroll as (
     select *
 
-    from {{ ref('fx_forecast_eor_gp_payroll') }}
+    from {{ ref('fx_forecast_eor') }}
+),
+
+gp_payroll as (
+    select *
+
+    from {{ ref('fx_forecast_gp') }}
 ),
 
 open_fx_orders as (
@@ -33,7 +39,10 @@ unioned as (
     from ic_payment
     union all
     select *
-    from eor_gp_payroll
+    from eor_payroll
+    union all
+    select *
+    from gp_payroll
     union all
     select *
     from open_fx_orders

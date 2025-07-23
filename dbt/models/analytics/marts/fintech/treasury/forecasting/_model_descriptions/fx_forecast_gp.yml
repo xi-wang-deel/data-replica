@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fx_forecast_eor_gp_payroll
+  - name: fx_forecast_gp
     config:
       group: finance
     description:  |
@@ -11,39 +11,39 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("fx_forecast_eor_gp_payroll__unique_key") }}
+          {{ doc("fx_forecast_eor__unique_key") }}
         data_tests:
           - unique
           - not_null
 
       - name: currency
         description: |
-          {{ doc("fx_forecast_eor_gp_payroll__currency") }}
+          {{ doc("fx_forecast_eor__currency") }}
 
       - name: direction
         description: |
-          {{ doc("fx_forecast_eor_gp_payroll__direction") }}
+          {{ doc("fx_forecast_eor__direction") }}
 
       - name: fact_amount_usd
         description: |
-          {{ doc("fx_forecast_eor_gp_payroll__fact_amount_usd") }}
+          {{ doc("fx_forecast_eor__fact_amount_usd") }}
 
       - name: forecast_amount_usd
         description: |
-          {{ doc("fx_forecast_eor_gp_payroll__forecast_amount_usd") }}
+          {{ doc("fx_forecast_eor__forecast_amount_usd") }}
 
       - name: fact_amount_lc
         description: |
-          {{ doc("fx_forecast_eor_gp_payroll__fact_amount_lc") }}
+          {{ doc("fx_forecast_eor__fact_amount_lc") }}
 
       - name: forecast_amount_lc
         description: |
-          {{ doc("fx_forecast_eor_gp_payroll__forecast_amount_lc") }}
+          {{ doc("fx_forecast_eor__forecast_amount_lc") }}
 
       - name: forecast_type
         description: |
-          {{ doc("fx_forecast_eor_gp_payroll__forecast_type") }}
+          {{ doc("fx_forecast_eor__forecast_type") }}
 
       - name: forecast_date
         description: |
-          {{ doc("fx_forecast_eor_gp_payroll__forecast_date") }}
+          {{ doc("fx_forecast_eor__forecast_date") }}

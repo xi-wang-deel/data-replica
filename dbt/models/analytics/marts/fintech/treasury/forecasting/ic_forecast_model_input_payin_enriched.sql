@@ -37,7 +37,7 @@ load_withdrawals as (
             when payment_method = 'coinbase' and payment_provider_name = 'coinbase' then 9 -- We set to the exchange account (financial account id 9) all the payouts from coinbase
             else tms_financial_account_id
         end as financial_account_id,
-        final_withdrawal_currency,
+        cashout_currency,
         case
             -- Bank transfer
             when payment_method = 'bank_transfer' then 'BANK_TRANSFER'
@@ -90,7 +90,7 @@ load_contractor_balances_with_withdrawals_financial_account as (
         cb.created_month,
         wi.financial_account_id,
         wi.custom_payment_method,
-        wi.final_withdrawal_currency,
+        wi.cashout_currency,
         wi.custom_payment_method_and_currency
 
     from load_contractor_balances as cb
@@ -122,8 +122,8 @@ balance_suroundings_pay_out as (
         lead(custom_payment_method_and_currency) ignore nulls
             over (partition by profile_id order by created_at)
             as next_payout_custom_payment_method_and_currency,
-        lag(final_withdrawal_currency) ignore nulls over (partition by profile_id order by created_at) as previous_payout_currency,
-        lead(final_withdrawal_currency) ignore nulls over (partition by profile_id order by created_at) as next_payout_currency
+        lag(cashout_currency) ignore nulls over (partition by profile_id order by created_at) as previous_payout_currency,
+        lead(cashout_currency) ignore nulls over (partition by profile_id order by created_at) as next_payout_currency
 
     from load_contractor_balances_with_withdrawals_financial_account
 ),

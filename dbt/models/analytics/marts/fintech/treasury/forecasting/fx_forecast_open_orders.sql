@@ -31,7 +31,7 @@ incoming_fx_orders as (
         'fx_orders_incoming' as forecast_type,
         'INCOMING' as direction,
         fx.destination_currency_code as currency,
-        fx.value_date as forecast_date,
+        fx.value_date::date as forecast_date,
         sum(fx.destination_amount) as forecast_amount_lc,
         sum(case
             when fx.destination_currency_code != 'USD' then fx.destination_amount / forex.fx_rate
@@ -50,7 +50,7 @@ outgoing_fx_orders as (
         'fx_orders_outgoing' as forecast_type,
         'OUTGOING' as direction,
         fx.source_currency_code as currency,
-        fx.value_date as forecast_date,
+        fx.value_date::date as forecast_date,
         sum(fx.source_amount) as forecast_amount_lc,
         sum(case
             when fx.source_currency_code != 'USD' then fx.source_amount / forex.fx_rate
