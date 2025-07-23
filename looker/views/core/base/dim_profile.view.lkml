@@ -625,6 +625,13 @@ view: dim_profile {
     sql: ${TABLE}."POC_LEVEL" ;;
   }
 
+  dimension: poc_products_list {
+    type: string
+    description: "A string list of tagged products assigned to the profile separated by comma."
+    group_label: "Personal information"
+    sql: ${TABLE}."POC_PRODUCTS_LIST" ;;
+  }
+
   dimension_group: cdd1_approval_date {
     type: time
     timeframes: [
