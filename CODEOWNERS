@@ -23,7 +23,8 @@
 # Contracts
 /dbt/models/transformation/intermediate/contracts @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
 /dbt/models/analytics/marts/contracts @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
-/looker/views/contracts/base/dim_contracts.view.lkml @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/looker/views/core/base/+dim_contracts.view.lkml @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/looker/views/core/refined/dim_contracts.view.lkml @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
 /looker/views/contracts/base/fact_contracts_activity.view.lkml @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
 /looker/views/contracts/refined/+dim_contracts.view.lkml @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
 /looker/views/contracts/eor/ @letsdeel/eor-data-analytics @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
