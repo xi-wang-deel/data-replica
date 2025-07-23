@@ -214,9 +214,8 @@ base_deposits as (
         l.refund_source_deposit_status,
         l.data_source,
         l.data_description,
-        ci.currency as deposit_currency,
-        ci.payment_currency,
-
+        array_agg(distinct ci.currency)[0]::string as deposit_currency, /*shield invoices generate duplicates, only diff in USD should work*/
+        array_agg(distinct ci.payment_currency)[0]::string as payment_currency,
         min(l.transacted_date) as transacted_date,
         l.is_credited_deposit,
         l.is_same_quarter_deposit_refund,
@@ -574,7 +573,7 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
 final as ( /* add categorical fields and booleans descriptions */
     select
     -- IDs
-        {{ dbt_utils.generate_surrogate_key(['invoice_id','payment_currency', 'ns_invoice_id','ns_journal_entry_id',
+        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'ns_invoice_id','ns_journal_entry_id',
             'deposit_currency', 'ns_transaction_id', 'ns_account_number', 'ns_reversal_date', 'ns_transaction_lines']) }}
             as unique_key,
         coalesce(invoice_id::string, ns_invoice_id::string) as invoice_id,
