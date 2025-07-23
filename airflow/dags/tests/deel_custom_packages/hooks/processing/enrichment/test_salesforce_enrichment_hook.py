@@ -39,6 +39,33 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
             snowflake_config=self.snowflake_config
         )
 
+    def get_accounts_to_search_by_country(self):
+        """
+        This method returns a list of mock values of salesforce
+        accounts to be searched by country.
+        """
+
+        return [
+            {
+                "UNIQUE_KEY": "some-unique-key-company-1",
+                "SEARCH_FILTERS": {
+                    "countries": ["United States"],
+                    "account": {
+                        "ids": ["some-account-id-1"],
+                    }
+                }
+            },
+            {
+                "UNIQUE_KEY": "some-unique-key-company-2",
+                "SEARCH_FILTERS": {
+                    "countries": ["Brazil"],
+                    "account": {
+                        "ids": ["some-account-id-2"],
+                    }
+                }
+            }
+        ]
+
     def get_accounts_to_enrich(self):
         """
         This method returns a list of mock values of salesforce
@@ -251,6 +278,18 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
             "results": []
         }
 
+    def get_empty_contact_search_api_result(self):
+        """
+        Return a mock result for /api/search/contact
+        endpoint with no results.
+        """
+
+        return {
+            "lastReturnedKey": "",
+            "totalResults": 0,
+            "results": []
+        }
+
     @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__get_data_schema")  # noqa: E501
     @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__create_target_table_if_not_exists")  # noqa: E501
     @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__add_missing_columns")  # noqa: E501
@@ -274,7 +313,7 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
         mock_get_data_schema.return_value = {}
 
         persist_cognism_enriched_data_function = getattr(
-            self.salesforce_enrichment_hook, "_SalesforceSnowflakeEnrichmentHook__persist_cognism_enriched_data"
+            self.salesforce_enrichment_hook, "_SalesforceSnowflakeEnrichmentHook__persist_cognism_data"
         )
 
         persist_cognism_enriched_data_function(
@@ -310,7 +349,7 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
         mock_get_data_schema.return_value = {"COLUMN": "TYPE"}
 
         persist_cognism_enriched_data_function = getattr(
-            self.salesforce_enrichment_hook, "_SalesforceSnowflakeEnrichmentHook__persist_cognism_enriched_data"
+            self.salesforce_enrichment_hook, "_SalesforceSnowflakeEnrichmentHook__persist_cognism_data"
         )
 
         persist_cognism_enriched_data_function(
@@ -590,7 +629,10 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
         self.assertEqual(mocksend_data_to_s3.call_count, 4)
         self.assertEqual(result, True)
 
-    @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__persist_cognism_enriched_data")  # noqa: E501
+    @patch.object(
+        SalesforceSnowflakeEnrichmentHook,
+        "_SalesforceSnowflakeEnrichmentHook__persist_cognism_data"
+    )
     def test_persist_cognism_enriched_accounts(self, mock_persist_cognism_enriched_data):
         """
         Test if the persist_cognism_enriched_accounts function
@@ -603,7 +645,10 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
 
         self.assertEqual(mock_persist_cognism_enriched_data.call_count, 2)
 
-    @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__persist_cognism_enriched_data")  # noqa: E501
+    @patch.object(
+        SalesforceSnowflakeEnrichmentHook,
+        "_SalesforceSnowflakeEnrichmentHook__persist_cognism_data"
+    )
     def test_persist_cognism_enriched_contacts(self, mock_persist_cognism_enriched_data):
         """
         Test if the persist_cognism_enriched_contacts function
@@ -615,6 +660,105 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
         self.salesforce_enrichment_hook.persist_cognism_enriched_contacts()
 
         self.assertEqual(mock_persist_cognism_enriched_data.call_count, 2)
+
+    @patch.object(
+        SalesforceSnowflakeEnrichmentHook,
+        "_SalesforceSnowflakeEnrichmentHook__persist_cognism_data"
+    )
+    def test_persist_cognism_search_contacts(self, mock_persist_cognism_data):
+        """
+        Test if the persist_cognism_search_contacts function
+        works as expected for succefully ingested data workflow.
+        """
+
+        mock_persist_cognism_data.return_value = True
+
+        self.salesforce_enrichment_hook.persist_cognism_search_contacts()
+
+        self.assertEqual(mock_persist_cognism_data.call_count, 2)
+
+    @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__get_cognism_salesforce_accounts_to_enrich_by_country")  # noqa: E501
+    @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__create_schema_if_not_exists")
+    @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__send_data_to_s3")
+    @patch.object(CognismApiHook, "search_contacts")
+    def test_no_data_to_enrich_cognism_salesforce_accounts_by_country(
+        self,
+        api_hook_mock,
+        send_data_to_s3_mock,
+        create_schema_mock,
+        snowflake_query_mock
+    ):
+        """
+        Test if the enrich_cognism_salesforce_accounts_by_country is working properly
+        for when no values are returned by the accounts to enrich query.
+        """
+
+        snowflake_query_mock.return_value = None
+
+        result = self.salesforce_enrichment_hook.enrich_cognism_salesforce_accounts_by_country()
+
+        self.assertEqual(create_schema_mock.call_count, 0)
+        self.assertEqual(send_data_to_s3_mock.call_count, 0)
+        self.assertEqual(api_hook_mock.call_count, 0)
+        self.assertEqual(result, True)
+
+    @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__get_cognism_salesforce_accounts_to_enrich_by_country")  # noqa: E501
+    @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__create_schema_if_not_exists")
+    @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__send_data_to_s3")
+    @patch.object(CognismApiHook, "post")
+    def test_search_calls_on_enrich_cognism_salesforce_accounts_by_country(
+        self,
+        api_mock,
+        send_data_to_s3_mock,
+        create_schema_mock,
+        snowflake_query_mock
+    ):
+        """
+        Test if the enrich_cognism_salesforce_accounts_by_country is working properly
+        for successfully returned accounts to enrich.
+        """
+
+        mock_enrich_account_post_values = self.get_account_enrich_success_match_api_result()
+        mock_accounts_to_enrich_values = self.get_accounts_to_search_by_country()
+
+        snowflake_query_mock.return_value = [mock_accounts_to_enrich_values]
+        api_mock.return_value = mock_enrich_account_post_values
+
+        result = self.salesforce_enrichment_hook.enrich_cognism_salesforce_accounts_by_country()
+
+        self.assertEqual(api_mock.call_count, 2)
+        self.assertEqual(create_schema_mock.call_count, 1)
+        self.assertEqual(send_data_to_s3_mock.call_count, 2)
+        self.assertEqual(result, True)
+
+    @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__get_cognism_salesforce_accounts_to_enrich_by_country")  # noqa: E501
+    @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__create_schema_if_not_exists")
+    @patch.object(SalesforceSnowflakeEnrichmentHook, "_SalesforceSnowflakeEnrichmentHook__send_data_to_s3")
+    @patch.object(CognismApiHook, "post")
+    def test_search_calls_on_enrich_cognism_salesforce_accounts_by_country_multiple_interactions(
+        self,
+        api_mock,
+        send_data_to_s3_mock,
+        create_schema_mock,
+        snowflake_query_mock
+    ):
+        """
+        Test if the enrich_cognism_salesforce_accounts_by_country is working properly
+        for successfully returned accounts to enrich and multiple interactions with the API.
+        """
+
+        mock_enrich_account_post_values = self.get_account_enrich_success_match_api_result()
+        mock_accounts_to_enrich_values = self.get_accounts_to_search_by_country()
+
+        snowflake_query_mock.return_value = [mock_accounts_to_enrich_values, mock_accounts_to_enrich_values, mock_accounts_to_enrich_values]  # noqa: E501
+        api_mock.return_value = mock_enrich_account_post_values
+
+        result = self.salesforce_enrichment_hook.enrich_cognism_salesforce_accounts_by_country()
+
+        self.assertEqual(create_schema_mock.call_count, 1)
+        self.assertEqual(api_mock.call_count, 6)
+        self.assertEqual(send_data_to_s3_mock.call_count, 6)
+        self.assertEqual(result, True)
 
 
 if __name__ == "__main__":

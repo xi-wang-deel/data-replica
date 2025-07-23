@@ -142,6 +142,37 @@ class TestCognismApiHook(unittest.TestCase):
             ]
         }
 
+    def get_contact_search_api_success_api_result(self):
+        """
+        Return a mock result for /api/search/contact/search
+        endpoint.
+        """
+
+        return {
+            "lastReturnedKey": "",
+            "totalResults": 2,
+            "results": [
+                {
+                    "id": "some-result-id",
+                    "firstName": "John",
+                    "jobTitle": "Data Engineer",
+                    "account": {
+                        "name": "Engineering",
+                        "id": "some-account-id"
+                    }
+                },
+                {
+                    "id": "some-result-id-2",
+                    "firstName": "Jane",
+                    "jobTitle": "Data Scientist",
+                    "account": {
+                        "name": "Science",
+                        "id": "some-account-id"
+                    }
+                },
+            ]
+        }
+
     @patch("deel_custom_packages.hooks.api.cognism_api_hook.datetime")
     def test_success_format_results_decorator(self, mock_datetime):
         """
@@ -189,7 +220,7 @@ class TestCognismApiHook(unittest.TestCase):
             }
         ]
 
-        @CognismApiHook.formatted_api_response
+        @CognismApiHook.format_enrichment_api_response
         def mock_api_call(unique_id: str, enrichment_type: str):
             return mock_api_response
 
@@ -227,7 +258,7 @@ class TestCognismApiHook(unittest.TestCase):
             }
         ]
 
-        @CognismApiHook.formatted_api_response
+        @CognismApiHook.format_enrichment_api_response
         def mock_api_call(unique_id: str, enrichment_type: str):
             raise RuntimeError(
                 mock_error_message
@@ -705,6 +736,151 @@ class TestCognismApiHook(unittest.TestCase):
         self.assertEqual(expected_failure_columns, df_enrichment_failures.columns.to_list())
         self.assertEqual(df_enrichment_failures.shape[0], 1)
         self.assertEqual(df_enriched_contacts.shape[0], 1)
+
+    @patch.object(CognismApiHook, 'post')
+    def test_success_search_contacts_with_no_results_render(self, mock_post):
+        """
+        Test if search contacts API calls are working
+        properly for success API calls.
+        """
+
+        expected_result_columns = [
+            'unique_key', 'search_criteria', 'enrichment_platform', 'enrichment_engine', 'enriched_at',
+            'response_status', 'enrichment_type', 'result_count'
+        ]
+
+        mock_search_filters = [
+            {
+                "UNIQUE_KEY": "some-account-id",
+                "SEARCH_FILTERS": {
+                    "countries": ["Brazil"],
+                    "account": {
+                        "ids": ["some-account-id"],
+                    }
+                }
+            }
+        ]
+
+        mock_api_return = self.get_contact_search_api_success_api_result()
+
+        mock_post.return_value = mock_api_return
+
+        df_enriched_accounts, df_enrichment_failures = self.cognism_api_hook.search_contacts(
+            input_parameters=mock_search_filters,
+            fetch_size=1,
+            page_cursor="",
+            enrichment_type="SEARCH_CONTACTS_BY_COUNTRY",
+            max_parallelism=1
+        )
+
+        self.assertEqual(mock_post.call_count, len(mock_search_filters))
+        self.assertEqual(expected_result_columns, df_enriched_accounts.columns.to_list())
+        self.assertEqual(df_enrichment_failures.shape[0], 0)
+        self.assertEqual(df_enriched_accounts.shape[0], len(mock_search_filters))
+
+    @patch.object(CognismApiHook, 'post')
+    def test_error_search_contacts_with_no_results_render(self, mock_post):
+        """
+        Test if search contacts API calls error handling is working
+        as expected.
+        """
+
+        mock_api_error_message = "Forced Unit tests error message"
+
+        expected_result_columns = [
+            'unique_key', 'search_criteria', 'enrichment_platform', 'enrichment_engine', 'enriched_at',
+            'response_status', 'enrichment_type', 'result_count'
+        ]
+
+        expected_failure_columns = [
+            'unique_key', 'input_parameters', 'error_message', 'enrichment_platform',
+            'enrichment_engine', 'enriched_at', 'enrichment_type', 'response_status'
+        ]
+
+        mock_search_filters = [
+            {
+                "UNIQUE_KEY": "some-account-id",
+                "SEARCH_FILTERS": {
+                    "countries": ["Brazil"],
+                    "account": {
+                        "ids": ["some-account-id"],
+                    }
+                }
+            },
+            {
+                "UNIQUE_KEY": "some-account-id",
+                "SEARCH_FILTERS": {
+                    "countries": ["United States"],
+                    "account": {
+                        "ids": ["some-account-id"],
+                    }
+                }
+            }
+        ]
+
+        mock_api_return = self.get_contact_search_api_success_api_result()
+
+        mock_post.side_effect = [
+            mock_api_return,
+            RuntimeError(mock_api_error_message)
+        ]
+
+        df_enriched_accounts, df_enrichment_failures = self.cognism_api_hook.search_contacts(
+            input_parameters=mock_search_filters,
+            fetch_size=1,
+            page_cursor="",
+            enrichment_type="SEARCH_CONTACTS_BY_COUNTRY",
+            max_parallelism=1
+        )
+
+        self.assertEqual(mock_post.call_count, len(mock_search_filters))
+        self.assertEqual(expected_result_columns, df_enriched_accounts.columns.to_list())
+        self.assertEqual(expected_failure_columns, df_enrichment_failures.columns.to_list())
+        self.assertEqual(df_enrichment_failures.shape[0], 1)
+        self.assertEqual(df_enriched_accounts.shape[0], 1)
+
+    @patch.object(CognismApiHook, 'post')
+    def test_success_search_contacts_with_results_render(self, mock_post):
+        """
+        Test if search contacts API calls are working
+        properly for success API calls with result rendering.
+        """
+
+        expected_result_columns = [
+            'unique_key', 'search_criteria', 'enrichment_platform', 'enrichment_engine', 'enriched_at',
+            'response_status', 'enrichment_type', 'result_count', "results"
+        ]
+
+        mock_search_filters = [
+            {
+                "UNIQUE_KEY": "some-account-id",
+                "SEARCH_FILTERS": {
+                    "countries": ["Brazil"],
+                    "account": {
+                        "ids": ["some-account-id"],
+                    }
+                }
+            }
+        ]
+
+        mock_api_return = self.get_contact_search_api_success_api_result()
+
+        mock_post.return_value = mock_api_return
+
+        df_enriched_accounts, df_enrichment_failures = self.cognism_api_hook.search_contacts(
+            input_parameters=mock_search_filters,
+            fetch_size=1,
+            page_cursor="",
+            enrichment_type="SEARCH_CONTACTS_BY_COUNTRY",
+            max_parallelism=1,
+            render_search_results=True
+        )
+
+        self.assertEqual(mock_post.call_count, len(mock_search_filters))
+        self.assertEqual(expected_result_columns, df_enriched_accounts.columns.to_list())
+        self.assertEqual(df_enrichment_failures.shape[0], 0)
+        self.assertEqual(df_enriched_accounts.shape[0], len(mock_search_filters))
+        self.assertEqual(df_enriched_accounts["results"].iloc[0], mock_api_return["results"])
 
 
 if __name__ == "__main__":

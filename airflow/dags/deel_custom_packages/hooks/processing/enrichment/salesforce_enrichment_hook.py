@@ -60,6 +60,8 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
         self.enriched_accounts_s3_prefix = "enrichment/accounts"
         self.enriched_contacts_s3_prefix = "enrichment/contacts"
 
+        self.search_accounts_s3_prefix = "search/accounts"
+
         self.cognism_api_hook = CognismApiHook(
             base_url=cognism_api_host,
             api_token=cognism_api_token,
@@ -404,6 +406,69 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 f"Error when getting Salesforce contacts to enrich from Snowflake. Details: {ex}."
             )
 
+    def __get_cognism_salesforce_accounts_to_enrich_by_country(self, enrichment_ttl: int = 90, fetch_size: int = 100):
+        """
+        This function is responsible for retrieving the Salesforce accounts to add the contact
+        count measure per country.
+
+        Args:
+            enrichment_ttl (int): An integer value containing the number of days that the enrichment data will be valid.
+            fetch_size (int): An integer value containing the amount of records that will be fetched from
+                              Snowflake and enriched for each iteration.
+
+        Returns:
+            SnowflakeCursor: A context bounded dictionary containing the Salesforce accounts data extracted
+                the given source Snowflake database.
+        """
+
+        try:
+            self.log.info(
+                "Querying Cognism Salesforce Accounts to Enrich contacts count per Country from Snowflake."
+            )
+
+            salesforce_accounts_query = f"""
+                with source_accounts as (
+                        select
+                        account_id as unique_key,
+                        cognism_id as account_id,
+                        country_name as country_name
+                    from {self.source_snowflake_database}.dbt_cognism.cognism_account_country
+                    order by cognism_id, country_name
+                ),
+                enriched_accounts as (
+                    select
+                        $1:unique_key::varchar as salesforce_account_id,
+                        $1:search_criteria:countries::array[0]::varchar AS country_name,
+                        max($1:enriched_at::TIMESTAMP_TZ) AS last_enriched_at
+                    from @{self.target_snowflake_database}.{self.target_snowflake_schema}.cognism_stage
+                    (pattern => '.*./search/accounts/searched/employees_by_country/.*.json.gz')
+                    where $1:enrichment_type::varchar = 'SEARCH_EMPLOYEES_BY_COUNTRY'
+                    group by 1, 2
+                )
+                select
+                    sa.unique_key,
+                    sa.country_name as country,
+                    object_construct(
+                        'countries', array_construct(sa.country_name),
+                        'account', object_construct('ids', array_construct(sa.account_id))
+                    ) as search_filters
+                from source_accounts sa
+                left join enriched_accounts ea on sa.unique_key = ea.salesforce_account_id
+                    and sa.country_name = ea.country_name
+                where date(ea.last_enriched_at) <= dateadd('DAY', -{enrichment_ttl},  current_date()) -- This rule makes the account to not be enriched within a 90 days period. # noqa: E501
+                or ea.last_enriched_at is null
+            """
+
+            yield from snu.execute_lazy_query(
+                snowflake_query=salesforce_accounts_query,
+                fetch_size=fetch_size,
+                **self.snowflake_config
+            )
+        except Exception as ex:
+            raise RuntimeError(
+                f"Error when getting Salesforce accounts to enrich from Snowflake. Details: {ex}."
+            )
+
     def __get_dataframe_checksum(self, dataframe: pd.DataFrame) -> str:
         """
         This function retrieves a pandas Dataframe checksum to identify unique files
@@ -471,7 +536,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 f"Erro when uploading file to S3. Details: {ex}."
             )
 
-    def __persist_cognism_enriched_data(
+    def __persist_cognism_data(
         self,
         snowflake_table: str,
         snowflake_stage: str,
@@ -527,7 +592,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 f"Error when persisting Cognism enriched data to Snowflake. Details: {ex}."
             )
 
-    def enrich_cognism_salesforce_accounts(self, fetch_size: int = 350, max_parallelism: int = 50) -> bool:
+    def enrich_cognism_salesforce_accounts(self, fetch_size: int = 350, max_parallelism: int = 10) -> bool:
         """
         This function is responsible for querying the Salesforce accounts
         to enrich from outbound_integrations.cognism.cognism_account in Snowflake
@@ -643,7 +708,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
 
         return True
 
-    def enrich_cognism_salesforce_contacts(self, fetch_size: int = 350, max_parallelism: int = 50) -> bool:
+    def enrich_cognism_salesforce_contacts(self, fetch_size: int = 350, max_parallelism: int = 10) -> bool:
         """
         This function is responsible for querying the Salesforce contacts
         to enrich from outbound_integrations.cognism.cognism_account_users in Snowflake
@@ -761,6 +826,56 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
 
         return True
 
+    def enrich_cognism_salesforce_accounts_by_country(self, fetch_size: int = 100) -> bool:
+        """
+        This function is responsible for enriching the Salesforce accounts adding the contact
+        count measure by country.
+
+        Args:
+            fetch_size (int): An integer value containing the amount of records that will be fetched from
+                              Snowflake and enriched for each iteration.
+
+        Returns:
+            bool: A boolean value which is true when the data was processed successfully.
+        """
+
+        try:
+
+            accounts_to_enrich_generator = self.__get_cognism_salesforce_accounts_to_enrich_by_country(
+                fetch_size=fetch_size
+            )
+
+            if not accounts_to_enrich_generator:
+                self.log.info("There are no Salesforce Cognism accounts to enrich. No data found in Snowflake.")
+                return True
+
+            self.__create_schema_if_not_exists()
+
+            for accounts_to_enrich in accounts_to_enrich_generator:
+
+                df_enriched_data, df_enrichment_failures = self.cognism_api_hook.search_contacts(
+                    input_parameters=accounts_to_enrich,
+                    enrichment_type="SEARCH_EMPLOYEES_BY_COUNTRY"
+                )
+
+                self.__send_data_to_s3(
+                    df_content=df_enriched_data,
+                    s3_prefix=f"{self.search_accounts_s3_prefix}/searched/employees_by_country/{self.execution_date}",
+                    file_name="cognism_enriched_salesforce_account_employees_by_country"
+                )
+
+                self.__send_data_to_s3(
+                    df_content=df_enrichment_failures,
+                    s3_prefix=f"{self.search_accounts_s3_prefix}/failed/employees_by_country/{self.execution_date}",
+                    file_name="cognism_enrichment_salesforce_account_employees_by_country_failures"
+                )
+        except Exception as ex:
+            raise RuntimeError(
+                f"There was an error during the Cognism Salesforce Accounts by Country Enrichment. Details: {ex}."
+            )
+
+        return True
+
     def persist_cognism_enriched_accounts(self) -> bool:
         """
         This function persists the Cognism API data ingested through and stored in S3
@@ -788,7 +903,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
 
             persistence_tasks = [
                 worker.submit(
-                    self.__persist_cognism_enriched_data,
+                    self.__persist_cognism_data,
                     snowflake_stage="COGNISM_STAGE",
                     **dataset
                 )
@@ -818,11 +933,11 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
 
         datasets = [
             {
-                "snowflake_stage_prefix": f"{self.enriched_contacts_s3_prefix}/enriched/",
+                "snowflake_stage_prefix": f"{self.enriched_contacts_s3_prefix}/enriched",
                 "snowflake_table": "COGNISM_ENRICHED_SALESFORCE_ACCOUNT_USERS"
             },
             {
-                "snowflake_stage_prefix": f"{self.enriched_contacts_s3_prefix}/failed/",
+                "snowflake_stage_prefix": f"{self.enriched_contacts_s3_prefix}/failed",
                 "snowflake_table": "COGNISM_ENRICHMENT_FAILURES"
             }
         ]
@@ -832,7 +947,51 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
 
             persistence_tasks = [
                 worker.submit(
-                    self.__persist_cognism_enriched_data,
+                    self.__persist_cognism_data,
+                    snowflake_stage="COGNISM_STAGE",
+                    **dataset
+                )
+                for dataset in datasets
+            ]
+
+            for completed_task in as_completed(persistence_tasks):
+                if completed_task.exception():
+                    raise RuntimeError(
+                        f"Error when writing enriched contacts data to Snowflake. Details: {completed_task.exception()}"
+                    )
+
+            self.log.info("Cognism Salesforce contacts enriched data was successfully persisted to Snowflake.")
+
+        return True
+
+    def persist_cognism_search_contacts(self) -> bool:
+        """
+        This function persists the Cognism API data ingested through and stored in S3
+        staging layer to Snowflake through a COPY INTO statement. After executing this
+        function the following tables are created: COGNISM_SEARCHING_RESULTS,
+        and COGNISM_ENRICHMENT_FAILURES.
+
+        Returns:
+            bool: A boolean value which is true when the operation was successfully executed.
+        """
+
+        datasets = [
+            {
+                "snowflake_stage_prefix": f"{self.search_accounts_s3_prefix}/searched/employees_by_country",
+                "snowflake_table": "COGNISM_SEARCHING_RESULTS"
+            },
+            {
+                "snowflake_stage_prefix": f"{self.enriched_contacts_s3_prefix}/failed/employees_by_country",
+                "snowflake_table": "COGNISM_SEARCH_FAILURES"
+            }
+        ]
+
+        with ThreadPoolExecutor(max_workers=3, thread_name_prefix="persist-search-contacts") as worker:
+            self.log.info("Persisting Cognism Salesforce enriched contacts data and metrics.")
+
+            persistence_tasks = [
+                worker.submit(
+                    self.__persist_cognism_data,
                     snowflake_stage="COGNISM_STAGE",
                     **dataset
                 )

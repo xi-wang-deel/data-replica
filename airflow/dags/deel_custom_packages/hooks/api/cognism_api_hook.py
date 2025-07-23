@@ -38,7 +38,33 @@ class CognismApiHook(BaseApiHook):
         )
 
     @staticmethod
-    def formatted_api_response(function):
+    def __format_error_response(request_kwargs: dict, error_message: str, enrichment_date: str) -> dict:
+        """
+        A private function responsible for formatting the error response
+        returned by the Cognism API.
+
+        Args:
+            request_kwargs (dict): The request parameters used to call the API.
+            error_message (str): The error message returned by the API.
+            enrichment_date (str): Formatted enrichment date.
+
+        Returns:
+            dict: A dictionary containing the formatted error response.
+        """
+
+        return [{
+            "unique_key": request_kwargs.get("unique_id", ""),
+            "input_parameters": request_kwargs.get("input_parameters", {}),
+            "error_message": error_message,
+            "enrichment_platform": "AIRFLOW",
+            "enrichment_engine": "COGNISM_API",
+            "enriched_at": enrichment_date,
+            "enrichment_type": request_kwargs.get("enrichment_type", ""),
+            "response_status": "ERROR"
+        }]
+
+    @staticmethod
+    def format_enrichment_api_response(function):
         """
         A private api call wrapper that formats the cognism API responses
         according to its results retrieving a formated result for error or
@@ -48,7 +74,7 @@ class CognismApiHook(BaseApiHook):
             dict: A dictionary containing a formated API response.
         """
 
-        def api_response_wrapper(*args, **kwargs):
+        def enrichmment_api_response_wrapper(*args, **kwargs):
 
             enrichment_date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S.%f")
 
@@ -77,19 +103,56 @@ class CognismApiHook(BaseApiHook):
                 return api_response_results
             except Exception as ex:
                 logging.warning(f'Handling API Call Failure. Details: {ex}.')
+                return CognismApiHook.__format_error_response(
+                    request_kwargs=kwargs,
+                    error_message=ex.args[0],
+                    enrichment_date=enrichment_date
+                )
 
-                return [{
+        return enrichmment_api_response_wrapper
+
+    @staticmethod
+    def format_search_api_response(function):
+        """
+        A private api call wrapper that formats the cognism API responses
+        according to its results retrieving a formated result for error or
+        success calls.
+
+        Returns:
+            dict: A dictionary containing a formated API response.
+        """
+
+        def search_api_response_wrapper(*args, **kwargs):
+
+            enrichment_date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S.%f")
+
+            try:
+                api_response: dict = function(*args, **kwargs)
+
+                api_response_metadata: dict = {
                     "unique_key": kwargs.get("unique_id", ""),
-                    "input_parameters": kwargs.get("input_parameters", {}),
-                    "error_message": ex.args[0],
+                    "search_criteria": kwargs.get("input_parameters", {}),
                     "enrichment_platform": "AIRFLOW",
                     "enrichment_engine": "COGNISM_API",
                     "enriched_at": enrichment_date,
+                    "response_status": "SUCCESS",
                     "enrichment_type": kwargs.get("enrichment_type", ""),
-                    "response_status": "ERROR"
-                }]
+                    "result_count": api_response.get("totalResults", 0)
+                }
 
-        return api_response_wrapper
+                if kwargs.get("render_search_results", False):
+                    api_response_metadata["results"] = api_response.get("results", [])
+
+                return [api_response_metadata]
+            except Exception as ex:
+                logging.warning(f'Handling API Call Failure. Details: {ex}.')
+                return CognismApiHook.__format_error_response(
+                    request_kwargs=kwargs,
+                    error_message=ex.args[0],
+                    enrichment_date=enrichment_date
+                )
+
+        return search_api_response_wrapper
 
     def __get_authorization_headers(self, api_token: str) -> dict:
         """
@@ -154,6 +217,65 @@ class CognismApiHook(BaseApiHook):
         except Exception as ex:
             raise RuntimeError(
                 f"Error on refining enrichment dataframes. Details: {ex}"
+            )
+
+    def __search_data_wrapper(
+        self,
+        search_api_callback,
+        input_parameters: list[dict],
+        max_parallelism: int = 50,
+        fetch_size: int = 1,
+        page_cursor: str = "",
+        enrichment_type: str = "CONTACT_SEARCH",
+        render_search_results: bool = False
+    ) -> tuple[pd.DataFrame, pd.DataFrame]:
+        """
+        This function receives a list of salesforce objects to search and returns a pandas
+        Dataframe containing the detailed info about the salesforce objects.
+
+        Args:
+            search_api_callback (func): The search API endpoint callback method.
+            input_parameters (list[dict]): A list of dictionaries containing the keys UNIQUE_KEY as a unique ID
+                                           and INPUT_PARAMETERS as the cognism API input parameters.
+            max_parallelism (int): An integer value containing the maximum number of parallel api calls.
+            fetch_size (int): API Search fetch size, this parameter will be used to slice the API requests.
+            page_cursor (str): The cursor used to paginate the API results, if empty goes to the first page.
+            render_search_results (bool): If True, the search results will be included in the response.
+
+        Returns:
+            tuple[pd.DataFrame, pd.DataFrame]: df_search_data, df_search_failures
+        """
+
+        try:
+            search_results = []
+
+            with ThreadPoolExecutor(max_workers=max_parallelism, thread_name_prefix="cognism-data-search") as executor:
+                search_tasks = [
+                    executor.submit(
+                        search_api_callback,
+                        unique_id=search_filters["UNIQUE_KEY"],
+                        input_parameters=eval(str(search_filters["SEARCH_FILTERS"])),
+                        page_size=fetch_size,
+                        page_cursor=page_cursor,
+                        enrichment_type=enrichment_type,
+                        render_search_results=render_search_results
+                    )
+                    for search_filters in input_parameters
+                ]
+
+                for completed_task in as_completed(search_tasks):
+                    search_results.extend(completed_task.result())
+
+            df_search_data, df_search_failures = (
+                self.__get_enrichment_dataframes(
+                    enrichment_data=search_results
+                )
+            )
+
+            return df_search_data, df_search_failures
+        except Exception as ex:
+            raise RuntimeError(
+                f"Error when calling search endpoint. Details: {ex}."
             )
 
     def __redeem_enriched_data_wrapper(
@@ -261,7 +383,42 @@ class CognismApiHook(BaseApiHook):
                 f"Error when calling the data enrichment API. Details: {ex}."
             )
 
-    @formatted_api_response
+    @format_search_api_response
+    def __call_search_contacts_api(
+        self,
+        unique_id: str,
+        input_parameters: dict,
+        page_size: int = 1,
+        page_cursor: str = "",
+        enrichment_type: str = "CONTACT_SEARCH",
+        render_search_results: bool = False
+    ) -> dict:
+        """
+        This function call the Congnism /api/search/contact endpoint
+        and returns a dictionary containing the search results for the Given
+        Salesforce contact.
+
+        Args:
+            unique_id (str): The original reference of Salesforce ID.
+            input_parameters (dict): The input filter parameters used to call Cognism API.
+            page_size (int): The number of results to be retrieved per API call.
+            page_cursor (str): The cursor used to paginate the API results, if empty goes to the first page.
+            enrichment_type (str): The type of enrichment being performed.
+
+        Returns:
+            dict: A dictionary containing the API returned value.
+        """
+        self.log.debug(
+            f"Calling Cognism Contact Search API for Salesforce ID: {unique_id}."
+            f" Enrichment Type: {enrichment_type}. Render Search Results: {render_search_results}."
+        )
+
+        return self.post(
+            endpoint=f"/api/search/contact/search?indexSize={page_size}&lastReturnedKey={page_cursor}",
+            data=json.dumps(input_parameters)
+        )
+
+    @format_enrichment_api_response
     def __call_enrich_contact_api(
         self,
         unique_id: str,
@@ -290,7 +447,7 @@ class CognismApiHook(BaseApiHook):
             data=json.dumps(input_parameters)
         )
 
-    @formatted_api_response
+    @format_enrichment_api_response
     def __call_enrich_account_api(
         self,
         unique_id: str,
@@ -319,7 +476,7 @@ class CognismApiHook(BaseApiHook):
             data=json.dumps(input_parameters)
         )
 
-    @formatted_api_response
+    @format_enrichment_api_response
     def __call_redeem_contacts_api(
         self,
         input_parameters: list[str],
@@ -344,7 +501,7 @@ class CognismApiHook(BaseApiHook):
             data=json.dumps({"redeemIds": input_parameters})
         )
 
-    @formatted_api_response
+    @format_enrichment_api_response
     def __call_redeem_accounts_api(self, input_parameters: list[str], enrichment_type: str = "ACCOUNT_REDEEM") -> dict:
         """
         This function makes bulk calls to the cognism redeem accounts API
@@ -363,6 +520,42 @@ class CognismApiHook(BaseApiHook):
         return self.post(
             endpoint="/api/search/account/redeem",
             data=json.dumps({"redeemIds": input_parameters})
+        )
+
+    def search_contacts(
+        self,
+        input_parameters: list[dict],
+        fetch_size: int = 1,
+        page_cursor: str = "",
+        enrichment_type: str = "CONTACT_SEARCH",
+        max_parallelism: int = 50,
+        render_search_results: bool = False
+    ) -> dict:
+        """
+        This function receives a salesforce contact id and calls the cognism
+        search endpoint to retrieve detailed information about the contact.
+
+        Args:
+            unique_id (str): The original reference of Salesforce ID.
+            input_parameters (dict): The input filter parameters used to call Cognism API.
+            fetch_size (int): The number of results to be retrieved per API call.
+            page_cursor (str): The cursor used to paginate the API results, if empty goes to the first page.
+            enrichment_type (str): The type of enrichment being performed.
+            max_parallelism (int): An integer value containing the maximum number of parallel api calls.
+            render_search_results (bool): If True, the search results will be included in the response.
+
+        Returns:
+            dict: A dictionary containing the API returned value.
+        """
+
+        return self.__search_data_wrapper(
+            search_api_callback=self.__call_search_contacts_api,
+            input_parameters=input_parameters,
+            max_parallelism=max_parallelism,
+            fetch_size=fetch_size,
+            page_cursor=page_cursor,
+            enrichment_type=enrichment_type,
+            render_search_results=render_search_results
         )
 
     def redeem_contacts(

@@ -56,6 +56,16 @@ def main():
         cognism_api_hook.persist_cognism_enriched_contacts()
 
     @task
+    def enrich_cognism_salesforce_accounts_by_country(**kwargs):
+        cognism_api_hook = snowflake_salesforce_enrichment_hook(**kwargs)
+        cognism_api_hook.enrich_cognism_salesforce_accounts_by_country()
+
+    @task
+    def persist_cognism_salesforce_accounts_by_country(**kwargs):
+        cognism_api_hook = snowflake_salesforce_enrichment_hook(**kwargs)
+        cognism_api_hook.persist_cognism_search_contacts()
+
+    @task
     def end():
         logging.info("Finishing Salesforce Data Enrichment Workflow")
 
@@ -65,14 +75,22 @@ def main():
     _persist_enriched_salesforce_accounts = persist_enriched_salesforce_accounts()
     _persist_enriched_salesforce_contacts = persist_enriched_salesforce_contacts()
 
+    _enrich_cognism_salesforce_accounts_by_country = enrich_cognism_salesforce_accounts_by_country()
+    _persist_cognism_salesforce_accounts_by_country = persist_cognism_salesforce_accounts_by_country()
+
     _end = end()
 
     (
-        start() >> [_enrich_salesforce_accounts, _enrich_salsforce_contacts]
+        start() >> [
+            _enrich_salesforce_accounts,
+            _enrich_salsforce_contacts,
+            _enrich_cognism_salesforce_accounts_by_country
+        ]
     )
 
     _enrich_salesforce_accounts >> _persist_enriched_salesforce_accounts >> _end
     _enrich_salsforce_contacts >> _persist_enriched_salesforce_contacts >> _end
+    _enrich_cognism_salesforce_accounts_by_country >> _persist_cognism_salesforce_accounts_by_country >> _end
 
 
 main()
