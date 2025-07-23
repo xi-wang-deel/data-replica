@@ -84,7 +84,7 @@ view: derived_payroll_payslips_per_prm {
   }
 
   dimension: payroll_legal_entity_id {
-    type: string
+    type: number
     sql: ${TABLE}."PAYROLL_LEGAL_ENTITY_ID" ;;
   }
 
