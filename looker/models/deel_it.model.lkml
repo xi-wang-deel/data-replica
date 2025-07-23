@@ -119,7 +119,10 @@ explore: fact_deel_it_collection_requests {
       fact_deel_it_assignments.item_ownership,
       fact_deel_it_assignments.supplier_name,
       fact_deel_it_assignments.assigned_user_country_is_core,
-      fact_deel_it_assignments.status
+      fact_deel_it_assignments.status, 
+      fact_deel_it_assignments.item_id, 
+      fact_deel_it_assignments.public_item_id, 
+      fact_deel_it_assignments.user_id  
     ]
   }
 }
