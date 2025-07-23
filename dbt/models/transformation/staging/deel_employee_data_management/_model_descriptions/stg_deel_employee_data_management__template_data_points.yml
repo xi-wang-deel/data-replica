@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_deel_employee_data_management__template_data_points
+    config:
+      group: eor
+    description:  |
+
+      Relates templates with data points and defines how data points behave in a template
+
+    columns:
+
+      - name: template_data_point_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__template_data_point_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: data_point_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__data_point_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__template_id") }}
+
+      - name: dependency_condition_match_mode
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__dependency_condition_match_mode") }}
+
+      - name: display_order
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__display_order") }}
+
+      - name: footnote
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__footnote") }}
+
+      - name: how_to_obtain_value_link
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__how_to_obtain_value_link") }}
+
+      - name: how_to_obtain_value_link_source_name
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__how_to_obtain_value_link_source_name") }}
+
+      - name: how_to_obtain_value_text
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__how_to_obtain_value_text") }}
+
+      - name: is_optional
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__is_optional") }}
+
+      - name: local_name
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__local_name") }}
+
+      - name: persist_value
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__persist_value") }}
+
+      - name: placeholder
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__placeholder") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__updated_at") }}

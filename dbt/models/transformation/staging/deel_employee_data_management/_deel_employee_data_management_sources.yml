@@ -7,3 +7,5 @@ sources:
       - name: data_points
       - name: instance_data_point_values
       - name: instances
+      - name: template_data_points
+      - name: templates

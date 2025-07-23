@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_employee_data_management__templates
+    config:
+      group: eor
+    description:  |
+
+      Table containing Templates for Employee Data Management
+
+    columns:
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__templates__template_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: alias
+        description: |
+          {{ doc("stg_deel_employee_data_management__templates__alias") }}
+
+      - name: can_always_update_data_point_config
+        description: |
+          {{ doc("stg_deel_employee_data_management__templates__can_always_update_data_point_config") }}
+
+      - name: meta
+        description: |
+          {{ doc("stg_deel_employee_data_management__templates__meta") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_employee_data_management__templates__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employee_data_management__templates__created_at") }}
+
