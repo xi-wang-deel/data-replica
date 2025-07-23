@@ -37,7 +37,8 @@ final as (
         qsc.opportunity_id,
         qsc.sales_qualified_date,
         qsc.qualifying_source_category,
-        qsc.horseman,
+        -- pikclist option doesn't support no_qualifying_horseman_attributed, need to null
+        nullif(qsc.horseman, 'no_qualifying_horseman_attributed') as horseman,
         current_timestamp as updated_at
     from qualifying_source_category_stamped as qsc
     {% if is_incremental() %} --noqa
