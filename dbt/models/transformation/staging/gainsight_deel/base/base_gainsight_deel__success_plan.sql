@@ -11,7 +11,6 @@
 with success_plan as (
     select *
     from {{ source('gainsight_customer_success', 'success_plan') }}
-    where entity_id_gc != '1e+20'
 ),
 
 success_plan_deletions as (

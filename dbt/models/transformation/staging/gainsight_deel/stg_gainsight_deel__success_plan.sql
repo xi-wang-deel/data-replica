@@ -17,9 +17,11 @@ with final as (
         payroll_implementation_manager_gc as pim_id,
         success_plan_type_id,
         company_id as gs_company_id,
-        case -- remove manual inputs that do not match the correct format of entity_id, e.g. 'not available yet' or 'no.av'
-            when regexp_like(coalesce(nullif(entity_id_gc::text, 0), nullif(vitaly_entity_id_gc, '')), '.*[0-9].*')
-                then coalesce(nullif(entity_id_gc::text, 0), nullif(vitaly_entity_id_gc, ''))
+        case
+            -- keep only values that are all digits (no letters, no scientific notation)
+            when regexp_like(coalesce(nullif(entity_id_gc::text, '0'), nullif(vitaly_entity_id_gc, '')), '^[0-9]+$')
+                then coalesce(nullif(entity_id_gc::text, '0'), nullif(vitaly_entity_id_gc, ''))
+            else null
         end as entity_id,
         relationship_id,
         status_id,
