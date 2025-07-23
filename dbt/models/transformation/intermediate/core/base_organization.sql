@@ -588,6 +588,14 @@ csm_journey_gainsight as (
     from {{ ref('stg_gainsight_deel__company') }}
 ),
 
+int_csm_segment as (
+    select
+        organization_id,
+        csm_segment,
+        expected_csm_client_segment
+    from {{ ref('int_csm_segment') }}
+),
+
 org_hrx_assignments as ( -- This CTE gets the HRX managers assigned to each org for PEO.
     select
         organization_id,
@@ -763,7 +771,8 @@ final as (
         salesforce_accounts.source,
         salesforce_accounts.company_segment,
         coalesce(salesforce_accounts.company_size_segment, 'No SF Data') as company_size_segment,
-        salesforce_accounts.account_csm_segment, -- this is a segmenting specific to cs team
+        ics.csm_segment as account_csm_segment, -- this is a segmenting specific to cs team
+        ics.expected_csm_client_segment,
         salesforce_accounts.industry,
         salesforce_accounts.account_owner,
         salesforce_accounts.account_owner_email,
@@ -1131,6 +1140,8 @@ final as (
             on org.organization_id = fip.organization_id
         left join orgs_not_paying_engage_plugins as onpep
             on org.organization_id = onpep.organization_id
+        left join int_csm_segment as ics
+            on org.organization_id = ics.organization_id
 )
 
 select *

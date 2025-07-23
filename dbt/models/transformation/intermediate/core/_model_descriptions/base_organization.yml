@@ -76,7 +76,11 @@ models:
 
       - name: account_csm_segment
         description: |
-          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
+          {{ doc("int_csm_segment__csm_segment") }}
+      
+      - name: expected_csm_client_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}
 
       - name: account_initial_mrr
         description: |

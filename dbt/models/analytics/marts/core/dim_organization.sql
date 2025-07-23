@@ -286,14 +286,6 @@ order_forms as (
     group by 1
 ),
 
-int_csm_segment as (
-    select
-        organization_id,
-        csm_segment,
-        expected_csm_client_segment
-    from {{ ref('int_csm_segment') }}
-),
-
 churn_reason as (
     select
         organization_id,
@@ -346,8 +338,8 @@ final as (
         base_organization.source,
         base_organization.company_segment,
         base_organization.company_size_segment,
-        ics.csm_segment as account_csm_segment, -- this is a segmenting specific to cs team
-        ics.expected_csm_client_segment,
+        base_organization.account_csm_segment, -- this is a segmenting specific to cs team
+        base_organization.expected_csm_client_segment,
         base_organization.industry,
         base_organization.account_owner,
         base_organization.account_owner_email,
@@ -745,8 +737,6 @@ final as (
             on base_organization.organization_id = org_payable_metric.organization_id
         left join order_forms
             on base_organization.organization_id = order_forms.organization_id
-        left join int_csm_segment as ics
-            on base_organization.organization_id = ics.organization_id
         left join churn_reason
             on base_organization.organization_id = churn_reason.organization_id
 )
