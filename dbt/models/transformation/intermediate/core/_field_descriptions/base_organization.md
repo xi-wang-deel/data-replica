@@ -529,3 +529,7 @@ Number of days since the given org's first plugins pending invoice due date.
 {% docs base_organization__tag_name_list %}
 List of all admin tag names
 {% enddocs %}
+
+{% docs base_organization__has_paid_all_first_invoices_ontime %}
+Boolean showing if all first invoices were paid on time. First invoices are those with the earliest due date for an organization.
+{% enddocs %}

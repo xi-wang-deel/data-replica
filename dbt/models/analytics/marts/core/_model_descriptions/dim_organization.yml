@@ -1253,3 +1253,7 @@ models:
       - name: tag_name_list
         description: |
           {{ doc("base_organization__tag_name_list") }}
+
+      - name: has_paid_all_first_invoices_ontime
+        description: |
+          {{ doc("base_organization__has_paid_all_first_invoices_ontime") }}

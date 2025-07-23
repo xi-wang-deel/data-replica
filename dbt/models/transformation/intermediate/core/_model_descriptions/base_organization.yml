@@ -907,10 +907,6 @@ models:
         description: |
           {{ doc("base_organization__is_active_deel_talent_partner") }}
 
-      - name: days_since_earliest_overdue_plugins_invoice_due_date
-        description: |
-          {{ doc("base_organization__days_since_earliest_overdue_plugins_invoice_due_date") }}
-
       - name: account_tags
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_tags") }}
@@ -926,6 +922,14 @@ models:
       - name: hris_solutions_consultant_email
         description: |
           {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: has_paid_all_first_invoices_ontime
+        description: |
+          {{ doc("base_organization__has_paid_all_first_invoices_ontime") }}
+
+      - name: days_since_earliest_overdue_plugins_invoice_due_date
+        description: |
+          {{ doc("base_organization__days_since_earliest_overdue_plugins_invoice_due_date") }}
 
       - name: tag_name_list
         description: |

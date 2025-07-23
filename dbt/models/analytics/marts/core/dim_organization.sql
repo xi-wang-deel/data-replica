@@ -623,6 +623,7 @@ final as (
         base_organization.is_eor_contract_onboarding_blocked,
         base_organization.is_increasing_eor_spending_blocked,
         base_organization.is_gp_deposit_refunds_blocked,
+        base_organization.has_paid_all_first_invoices_ontime,
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
