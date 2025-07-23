@@ -657,18 +657,22 @@ final as ( /* add categorical fields and booleans descriptions */
                 when is_lc_amount_match = true or is_usd_amount_match = true then '01.02 match without issues: lc or usd amount matching'
                 when (is_lc_amount_approximate_match = true or is_usd_amount_approximate_match = true)
                     then '01.03 match without issues: lc or usd close amount matching'
+                when is_usd_amount_approximate_match = false and abs(ns_usd_amount) < 1 and is_refund_tms_paired = false
+                    then '02.01.2 match with issues: refunds not yet TMS/CB reconciled | abs(ns_usd_amount) < 1'
+                when is_usd_amount_approximate_match = false and div0(ns_usd_amount, usd_amount) < 0.05 and is_refund_tms_paired = false
+                    then '02.01.1 match with issues: refunds not yet TMS/CB reconciled | ns_usd_amount/usd_amount < 5%'
+                when is_usd_amount_approximate_match = false and is_refund_tms_paired = false
+                    then '02.01.0 match with issues: refunds not yet TMS/CB reconciled'
                 when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false and is_ns_automated_creation = false
                     then '02.02 match with issues: amount not matching | manual JE'
                 when is_usd_amount_approximate_match = false and invoice_status = 'open'
                     then '02.05 match with issues: refund statement status = open'
-                when is_usd_amount_approximate_match = false and abs(ns_usd_amount) < 1 and is_refund_tms_paired = false
-                    then '02.05 match with issues: abs(ns_usd_amount) < 1 | refunds not yet TMS/CB reconciled'
                 when is_usd_amount_approximate_match = false and abs(ns_usd_amount) < 1
                     then '02.04 match with issues: abs(ns_usd_amount) < 1'
                 when is_usd_amount_approximate_match = false and (abs(ns_usd_amount + usd_amount) < 1 or abs(ns_lc_amount + lc_amount) < 1)
                     then '02.03 match with issues: amount not matching | ns opposite sign'
                 when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false
-                    then '02.01 match with issues: amount not matching'
+                    then '02.00 match with issues: amount not matching'
                 else 'Case 99: other'
             end
             as varchar(100)
