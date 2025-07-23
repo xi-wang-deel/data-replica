@@ -198,7 +198,9 @@ explore: fact_deel_it_invoice_entries {
       fact_deel_it_organizations.deel_organization_uuid,
       fact_deel_it_organizations.is_deel_it_ready,
       fact_deel_it_organizations.is_deel,
-      fact_deel_it_organizations.deel_last_updated_at
+      fact_deel_it_organizations.deel_last_updated_at, 
+      fact_deel_it_organizations.first_terms_and_conditions_name,
+      fact_deel_it_organizations.latest_terms_and_conditions_name
     ]
   }
 
