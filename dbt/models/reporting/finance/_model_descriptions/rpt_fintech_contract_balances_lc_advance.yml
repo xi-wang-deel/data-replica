@@ -32,6 +32,14 @@ models:
       - name: amount_usd
         description: |
           {{ doc("int_contractor_balances_cumulative__amount_usd") }}
+      
+      - name: amount_single_advance
+        description: |
+          {{ doc("int_contractor_balances_cumulative__amount_usd") }}
+      
+      - name: amount_in_out
+        description: |
+          {{ doc("int_contractor_balances_cumulative__amount_usd") }}
 
       - name: is_single_advance
         description: |

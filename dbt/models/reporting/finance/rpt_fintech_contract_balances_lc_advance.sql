@@ -11,6 +11,7 @@
 with is_single_advance as (
     select
         transaction_id,
+        amount_usd,
         count(*) over (partition by advance_id) = 1 as is_single_advance
     from {{ ref('int_contractor_balances') }}
     where transaction_subtype in ('lc_pair advance_out', 'lc_pair advance_in')
@@ -19,6 +20,7 @@ with is_single_advance as (
 advance_in_out_logic as (
     select
         cb1.transaction_id,
+        cb2.amount_usd,
         case
             when cb1.transaction_subtype = 'lc_pair advance_in' then cb1.transaction_id
             when cb2.transaction_subtype = 'lc_pair advance_in' then cb2.transaction_id
@@ -45,7 +47,9 @@ select
     cb.transaction_subtype,
     cb.transaction_currency,
     cb.amount_local_currency,
-    cb.amount_usd,
+    cb.amount_usd as amount_usd,
+    isa.amount_usd as amount_single_advance,
+    aiol.amount_usd as amount_in_out,
     isa.is_single_advance,
     aiol.lc_pair_advance_in,
     aiol.lc_pair_advance_out
