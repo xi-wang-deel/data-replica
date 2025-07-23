@@ -27,6 +27,14 @@ dates as (
     from {{ ref('int_date') }}
 ),
 
+partial_refunds as (
+    select
+        report_id,
+        amount_refunded
+    from {{ ref('stg_deel_public__invoice_line_item') }}
+    where amount_refunded > 0
+),
+
 benefits_amounts as (
     select
         li.line_item_id,
@@ -51,12 +59,12 @@ benefits_amounts as (
         i.semi_annual_end_month,
         i.annual_end_month,
         coalesce(c.country in ('{{ deferred_countries }}') and li.type = 'EOR_HEALTH_ALLOWANCE', false) as is_deferred,
-        li.amount_refunded,
+        coalesce(pr.amount_refunded, 0) as line_item_amount_refunded,
         --total charged divided by markup_benefits_percentage (charged / 1 + markup percentage) = contribution
-        (li.total - li.amount_refunded) / markup_benefits_percentage as contribution_total,
-        ((li.total - li.amount_refunded) / i.conversion_rate) / markup_benefits_percentage as contribution_total_usd,
+        (li.total - line_item_amount_refunded) / markup_benefits_percentage as contribution_total,
+        ((li.total - line_item_amount_refunded) / i.conversion_rate) / markup_benefits_percentage as contribution_total_usd,
         --total charged - contribution total (charged / 1 + markup percentage). If there is no markup, the amount will be zero
-        (li.total - li.amount_refunded) - ((li.total - li.amount_refunded) / markup_benefits_percentage) as markup_total,
+        (li.total - line_item_amount_refunded) - ((li.total - line_item_amount_refunded) / markup_benefits_percentage) as markup_total,
         div0null(markup_total, i.conversion_rate) as markup_total_usd
 
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
@@ -66,6 +74,8 @@ benefits_amounts as (
             on li.invoice_id = i.invoice_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on i.contract_id = c.contract_id
+        left join partial_refunds as pr
+            on li.report_id = pr.report_id
     where
         li.type in {{ contribution_benefits_types }}
         and c.contract_type = 'eor' --this avoid the automatic recognition in case we start to charge for other products
