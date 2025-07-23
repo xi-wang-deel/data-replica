@@ -83,14 +83,28 @@ view: fact_partner_portal_agreements {
     description: "Flag to indicate that the organization has reseller program activated."
   }
 
-  dimension: agreement_start_date {
-    type: date
+  dimension_group: agreement_start {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.agreement_start_date ;;
     description: "Start date of the partner agreement."
   }
 
-  dimension: agreement_end_date {
-    type: date
+  dimension_group: agreement_end {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.agreement_end_date ;;
     description: "End date of the partner agreement."
   }
@@ -153,6 +167,28 @@ view: fact_partner_portal_agreements {
     sql: ${organization_id} ;;
     description: "Count distinct number of organizations"
   }
+
+  measure: count_partner_portal_agreements {
+    type: count_distinct
+    sql: ${partner_portal_agreement_id} ;;
+    description: "Count distinct number of partner portal agreements"
+  }
+
+  measure: count_partner_portal_enabled {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_partner_portal_enabled: "yes"]
+    description: "Count distinct number of partner organizations with portal enabled"
+  }
+
+  measure: count_reseller_program_active {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_reseller_program_active: "yes"]
+    description: "Count distinct number of partner organizations with reseller program active"
+  }
+
+
 
 #}
 }
