@@ -73,7 +73,7 @@ deel_invoice as (
         left join {{ ref('int_child_invoices') }} as c
             on f.invoice_id = c.invoice_id
     where
-        f.type in ('health_allowance_plan_cost')
+        f.type in ('health_allowance_plan_cost', 'health_allowance')
         and c.status in ('paid', 'processing')
     group by all
 ),
