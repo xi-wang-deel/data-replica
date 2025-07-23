@@ -203,14 +203,15 @@ class SnowflakeObjectSyncOperator(BaseOperator):
                 qry = query.upper().replace("CREATE OR REPLACE SCHEMA", "CREATE SCHEMA IF NOT EXISTS")
                 create_schemas.append(qry)
             elif object_type == "TABLE":
+                qry = self._clean_table_ddl(query)
                 if self.insert_method == "truncate":
-                    create_tables.append(query)
+                    create_tables.append(qry)
                 elif self.insert_method == "append":
                     full_table_name = metadata.get("table")
                     database, schema, table = full_table_name.split(".")
                     exists = self._check_table_exists(database, schema, table)
                     if not exists:
-                        create_tables.append(query)
+                        create_tables.append(qry)
                 else:
                     raise ValueError(f"Invalid insert method: {self.insert_method}")
             else:
@@ -230,6 +231,27 @@ class SnowflakeObjectSyncOperator(BaseOperator):
             "create_views": create_views,
             "all_other_objects": all_other_objects,
         }
+
+    def _clean_table_ddl(self, ddl: str) -> str:
+        """
+        Cleans table ddl. Currently, it
+            - removes foreign key constraints
+        """
+        lines = ddl.splitlines()
+
+        cleaned = [line for line in lines if not line.strip().lower().startswith("foreign key")]
+        for i in reversed(range(len(cleaned))):
+            line = cleaned[i].strip()
+            if line.endswith(')') or line.endswith(');'):
+                for j in reversed(range(i)):
+                    content = cleaned[j].strip()
+                    if content:  # skip empty lines
+                        if content.endswith(','):
+                            cleaned[j] = cleaned[j].rstrip(', ')
+                        break
+                break
+
+        return "\n".join(cleaned)
 
     def _get_table_columns(self, conn: str, database: str):
         """
