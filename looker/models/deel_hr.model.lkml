@@ -198,16 +198,31 @@ explore: hris_termination_steps {
     from: fact_hris_termination_details
     type: left_outer
     relationship: many_to_one
-    sql_on: ${hris_termination_details.termination_id} = ${hris_termination_steps.termination_details_id};;
+    sql_on: ${hris_termination_steps.termination_details_id} = ${hris_termination_details.termination_id};;
   }
+
+  join: dim_contracts {
+    view_label: "Dim Contracts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${hris_termination_details.contract_id} = ${dim_contracts.contract_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Dim Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_contracts.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
 }
 
 explore: hris_termination_details {
   from: fact_hris_termination_details
   join: dim_contracts {
     type: left_outer
-    relationship: one_to_one
-    sql_on: ${dim_contracts.contract_id} = ${hris_termination_details.contract_id} ;;
+    relationship: many_to_one
+    sql_on: ${hris_termination_details.contract_id} = ${dim_contracts.contract_id} ;;
   }
 
   join: dim_eor_contracts {
@@ -220,14 +235,14 @@ explore: hris_termination_details {
   join: organization {
     from: dim_organization
     type: left_outer
-    relationship: one_to_one
+    relationship: many_to_one
     sql_on: ${dim_contracts.organization_id} = ${organization.organization_id} ;;
   }
 
   join: dim_legal_entity {
     view_label: "Legal Entity"
     type: left_outer
-    relationship: one_to_one
+    relationship: many_to_one
     sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
