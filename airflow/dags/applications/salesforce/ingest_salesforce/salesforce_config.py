@@ -209,8 +209,8 @@ MODELS_CONFIG = {
         "skip_old_failed": True,
         "column_mappings": {
             "opportunity_id": "ID",
-            "qualifying_source_category_gtm": "Qualifying_Source_Category_GTM__c",
-            "horseman_gtm": "Horseman_GTM__c"
+            "qualifying_source_category": "Qualifying_Source_Category__c",
+            "horseman": "Horseeman__c"
         },
     },
     "contact_admin": {
