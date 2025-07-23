@@ -58,3 +58,8 @@ models:
       - name: parent_display_name
         description: |
           {{ doc("int_netsuite_accounts__parent_display_name") }}
+      
+      - name: account_category
+        description: |
+          {{ doc("int_netsuite_accounts__account_category") }}
+        data_type: varchar

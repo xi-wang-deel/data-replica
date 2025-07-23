@@ -61,6 +61,7 @@ final as (
         sub.subsidiary_name as transaction_subsidiary_name,
         sub.subsidiary_full_name as transaction_subsidiary_full_name,
         crr.symbol as transaction_currency,
+        nsacc.account_category,
         -- Numerics
         crt.exchange_rate,
         case
@@ -68,6 +69,7 @@ final as (
             when crt.exchange_rate is not null then tal.amount * crt.exchange_rate * -1
             else tal.amount * -1 / fx.fx_rate /* in case the crt.exchange_rate is null, use fintech fx as backup*/
         end as usd_amount,
+        tl.net_amount * -1 as lc_amount,
 
         -- Dates
         t.transaction_date,

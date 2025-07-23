@@ -39,6 +39,15 @@ models:
       - name: account_subsidiary_full_name
         description: |
           {{ doc("int_netsuite_transaction_lines__account_subsidiary_full_name") }}
+    
+      - name : currency
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}
+
+      - name: account_category
+        description: |
+          {{ doc("int_netsuite_accounts__account_category") }}
+        data_type: varchar
 
       - name: transaction_subsidiary_name
         description: |
@@ -74,6 +83,10 @@ models:
       - name: usd_amount
         description: |
           {{ doc("int_netsuite_transaction_lines__usd_amount") }}
+      
+      - name: lc_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__lc_amount") }}
 
       - name: posting_date
         description: |

@@ -18,6 +18,7 @@ with data_union as ( /* union JE and FX revaluations */
 
         account_number,
         year(transaction_date) as transaction_year,
+        lc_amount,
         usd_amount,
 
         account_name,
@@ -28,6 +29,8 @@ with data_union as ( /* union JE and FX revaluations */
         account_subsidiary_full_name,
         transaction_subsidiary_name,
         transaction_subsidiary_full_name,
+        currency,
+        account_category,
 
         case when reversal_date is null then 'je_standard' else 'je_reversal' end as transaction_type,
 
@@ -52,6 +55,7 @@ with data_union as ( /* union JE and FX revaluations */
         account_number,
         year(transaction_date) as transaction_year,
         usd_amount,
+        lc_amount,
 
         account_name,
         account_type,
@@ -61,6 +65,8 @@ with data_union as ( /* union JE and FX revaluations */
         account_subsidiary_full_name,
         transaction_subsidiary_name,
         transaction_subsidiary_full_name,
+        transaction_currency as currency,
+        account_category,
 
         case when reversal_date is null then 'fx_reevaluation_standard' else 'fx_reevaluation_reversal' end as transaction_type,
 
@@ -92,11 +98,14 @@ final as (
         transaction_subsidiary_name,
         transaction_subsidiary_full_name,
         transaction_type,
+        currency,
+        account_category,
 
         -- Numerics
         account_number,
         transaction_year,
         usd_amount,
+        lc_amount,
         -- Booleans
 
         -- Dates

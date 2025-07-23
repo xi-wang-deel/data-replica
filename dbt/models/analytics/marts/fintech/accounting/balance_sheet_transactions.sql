@@ -25,11 +25,14 @@ with final as (
         transaction_type,
         transaction_subsidiary_name,
         transaction_subsidiary_full_name,
+        currency,
+        account_category,
 
         -- Numerics
         account_number,
         transaction_year,
         usd_amount,
+        lc_amount,
         -- Booleans
 
         -- Dates

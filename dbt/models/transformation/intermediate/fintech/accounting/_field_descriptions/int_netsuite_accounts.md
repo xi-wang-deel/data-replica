@@ -47,3 +47,7 @@ The full legal name of the subsidiary.
 {% docs int_netsuite_accounts__parent_display_name %}
 The display name of the parent account, used for reporting.
 {% enddocs %}
+
+{% docs int_netsuite_accounts__account_category %}
+Account Category, can be 'pl' (Profit % Loss), 'bs' (Balance Sheet), or 'other' if not in one of those categories.
+{% enddocs %}

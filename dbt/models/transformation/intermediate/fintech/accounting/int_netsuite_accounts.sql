@@ -26,6 +26,14 @@ with final as (
         s.subsidiary_name,
         coalesce(s.subsidiary_full_name, rs.subsidiary_full_name) as subsidiary_full_name,
         p.display_name as parent_display_name,
+        case
+            when left(p.account_number, 1) in ('4', '5', '6', '7') then 'pl'
+            when left(p.account_number, 1) in ('1', '2', '3') then 'bs'
+            when p.account_number is null then p.account_number
+            else 'other'
+        end
+            as account_category,
+
         -- Numerics
 
         -- Booleans

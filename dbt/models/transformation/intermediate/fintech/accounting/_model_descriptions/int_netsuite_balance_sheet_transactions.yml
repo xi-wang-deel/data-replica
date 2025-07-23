@@ -51,6 +51,10 @@ models:
       - name: transaction_subsidiary_full_name
         description: |
           {{ doc("int_netsuite_transaction_lines__transaction_subsidiary_full_name") }}
+      
+      - name : currency
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}
 
       - name: account_description
         description: |
@@ -78,6 +82,10 @@ models:
       - name: usd_amount
         description: |
           {{ doc("int_netsuite_transaction_lines__usd_amount") }}
+    
+      - name: lc_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__lc_amount") }}
 
       - name: posting_date
         description: |

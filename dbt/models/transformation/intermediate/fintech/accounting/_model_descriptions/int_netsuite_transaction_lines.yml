@@ -233,3 +233,7 @@ models:
       - name: transaction_created_at
         description: |
           {{ doc("stg_netsuite_deel__transactions__created_at") }}
+      
+      - name: account_category
+        description: |
+          {{ doc("int_netsuite_accounts__account_category") }}
