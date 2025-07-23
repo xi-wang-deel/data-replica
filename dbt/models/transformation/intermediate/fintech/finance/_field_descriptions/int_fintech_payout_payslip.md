@@ -148,6 +148,10 @@ Difference between payout package amount and TMS amount in USD
 Number of treasury management system transactions aggregated
 {% enddocs %}
 
+{% docs int_fintech_payout_payslip__days_cycle_end_tms_transaction %}
+Number of days between payslip cycle end and TMS transaction created at 
+{% enddocs %}
+
 {% docs int_fintech_payout_payslip__is_amount_consistent %}
 Flag indicating if the amount consistency check passes
 {% enddocs %}

@@ -85,6 +85,13 @@ payslips_published as ( /*filter only published payslips*/
     where payslip_status = 'published'
 ),
 
+deleted_payslips as (
+    select payslip_id
+    from {{ ref('stg_deel_public__payslips') }}
+    where
+        payslip_deleted_at is not null
+),
+
 base_payout_packages as ( /* join payout packages with payslips*/
     select
         pr.*,
@@ -107,10 +114,14 @@ joined as (/* join payout packages with tms*/
         p.amount as payout_package_amount,
         p.amount_usd as payout_package_amount_usd,
         p.net_pay as payslip_net_pay_lc,
-        ps.payslip_id is not null as has_tms_valid_payslip_id
+        dp.payslip_id is not null as is_deleted_payslip,
+        ps.payslip_id is not null as has_tms_valid_payslip_id,
+        datediff(days, rp.tms_transaction_created_date, p.payroll_cycle_end) as days_cycle_end_tms_transaction
     from base_payout_packages as p
         full outer join reconciliation_payslips as rp
             on p.payslip_id = rp.deel_platform_id
+        left join deleted_payslips as dp
+            on rp.deel_platform_id = dp.payslip_id
         left join payslips as ps
             on rp.deel_platform_id = ps.payslip_id
 ),
@@ -142,22 +153,24 @@ joined_match_case as (/*create match cases and booleans for joined data */
         payslip_status,
         tms_currency,
 
+        div0(payout_package_amount_usd, payout_package_amount) as fx_rate,
         payout_package_amount,
         payout_package_amount_usd,
         payslip_net_pay_lc,
-        payslip_net_pay_lc * div0(payout_package_amount_usd, payout_package_amount) as payslip_net_pay_usd,
+        payslip_net_pay_lc * fx_rate as payslip_net_pay_usd,
         tms_amount,
         tms_amount_usd,
         tms_fee,
         tms_fee * div0(tms_amount_usd, tms_amount) as tms_fee_usd,
         coalesce(payslip_net_pay_lc, 0) - coalesce(tms_amount, 0) + coalesce(tms_fee, 0) as unpaid_amount_lc,
-        coalesce(payslip_net_pay_usd, 0) - coalesce(tms_amount_usd, 0) + coalesce(tms_fee_usd, 0) as unpaid_amount_usd,
+        unpaid_amount_lc * fx_rate as unpaid_amount_usd,
         coalesce(payout_package_amount, 0) - coalesce(tms_amount, 0) + coalesce(tms_fee, 0) as package_unpaid_amount_lc,
-        coalesce(payout_package_amount_usd, 0) - coalesce(tms_amount_usd, 0) + coalesce(tms_fee_usd, 0) as package_unpaid_amount_usd,
+        package_unpaid_amount_lc * fx_rate as package_unpaid_amount_usd,
         abs(unpaid_amount_lc) < 1 or abs(unpaid_amount_usd) < 1 as is_payslip_amount_consistent,
         abs(package_unpaid_amount_lc) < 1 or abs(package_unpaid_amount_usd) < 1 as is_package_amount_consistent,
         case
             when tms_amount_usd is null then null
+            when is_payslip_amount_consistent = true and abs(days_cycle_end_tms_transaction) > 21 then '01.04 Match without issues | wrong date'
             when is_payslip_amount_consistent = true then '01.01 Match without issues'
             when is_package_amount_consistent = true then '01.02 Match without issues | payout_package_amount'
             when abs(unpaid_amount_lc) < 3 or abs(package_unpaid_amount_lc) < 1 then '01.03 Match without issues | small diff'
@@ -165,11 +178,11 @@ joined_match_case as (/*create match cases and booleans for joined data */
             when abs(unpaid_amount_usd) > 10000 then '02.03 Match with issues | +big diff (10.000)'
             when abs(unpaid_amount_usd) > 1 and count_tms_reconciliations = 1 then '02.01 Match with issues | one reconciliation'
             when abs(unpaid_amount_usd) > 1 and count_tms_reconciliations > 1 then '02.02 Match with issues | many reconciliations'
-
             else '99. amount check'
         end as platform_tms_join_match_case_diff,
         count_tms_transactions,
         count_tms_reconciliations,
+        days_cycle_end_tms_transaction,
 
         -- Booleans
         is_tms_reconciled and payslip_id is not null as has_platform_tms_join,
@@ -178,9 +191,9 @@ joined_match_case as (/*create match cases and booleans for joined data */
         iff(payout_package_amount = 0.01, true, false) as is_payroll_test,
         count(*) over (partition by payslip_id) > 1 as is_duplicate_payslip,
         sum(iff(is_payroll_test, 1, 0)) over (partition by payslip_id) > 0 as is_payslip_with_payroll_test,
-
         debtor_provider = 'external' as is_external_debtor_provider,
         has_tms_valid_payslip_id,
+        is_deleted_payslip,
 
         payslip_published_at,
         tms_transaction_created_date,
@@ -263,9 +276,12 @@ final as (
             when payout_package_id is not null and deel_platform_id is null then '03.01 Payslip only'
             when payout_package_id is null and is_tms_reconciled = true and deel_platform_id is null then '04.01 TMS Only | null deel_platform_id'
             when
+                payout_package_id is null and is_tms_reconciled and is_deleted_payslip = true
+                then '04.02.1 TMS Only | payslip_id is deleted'
+            when
                 payout_package_id is null and is_tms_reconciled and has_tms_valid_payslip_id = true
-                then '04.02 TMS Only | payslip_id not published'
-            when payout_package_id is null and is_tms_reconciled and has_tms_valid_payslip_id = false then '04.02 TMS Only | payslip does not exist'
+                then '04.02.2 TMS Only | payslip_id not published'
+            when payout_package_id is null and is_tms_reconciled and has_tms_valid_payslip_id = false then '04.02.3 TMS Only | payslip does not exist'
             when is_tms_reconciled = false or is_tms_reconciled is null then '04.03. TMS Only | Not reconciled'
             when has_platform_tms_join then platform_tms_join_match_case_diff
         end as match_case_description,
@@ -285,6 +301,7 @@ final as (
         package_unpaid_amount_usd,
         count_tms_transactions,
         count_tms_reconciliations,
+        days_cycle_end_tms_transaction,
 
         -- Booleans
         iff(left(match_case_description, 2) = '01', true, false) as is_amount_consistent,

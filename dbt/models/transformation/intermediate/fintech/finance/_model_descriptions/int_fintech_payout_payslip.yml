@@ -165,7 +165,11 @@ models:
 
       - name: count_tms_reconciliations
         description: |
-          {{ doc("int_reconciliation_payslips__count_tms_reconciliations") }}          
+          {{ doc("int_reconciliation_payslips__count_tms_reconciliations") }}
+
+      - name: days_cycle_end_tms_transaction
+        description: |
+          {{ doc("int_fintech_payout_payslip__days_cycle_end_tms_transaction") }}          
 
       - name: is_amount_consistent
         description: |

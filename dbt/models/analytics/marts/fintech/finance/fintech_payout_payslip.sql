@@ -52,6 +52,7 @@ with final as (
         package_unpaid_amount_usd,
         count_tms_transactions,
         count_tms_reconciliations,
+        days_cycle_end_tms_transaction,
 
         -- Booleans
         is_amount_consistent,
