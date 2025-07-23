@@ -57,3 +57,8 @@ models:
         data_type: string
         description: |
           {{ doc("product_features_attributes__category") }}
+
+      - name: product_definition
+        data_type: string
+        description: |
+          {{ doc("product_features_attributes__product_definition") }}

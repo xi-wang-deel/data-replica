@@ -20,7 +20,8 @@ with final as (
         is_golden_deel_feature,
         adoption_threshold_definition,
         recommendation_ownership,
-        category
+        category,
+        product_definition
     from {{ ref('int_product_features') }}
 )
 

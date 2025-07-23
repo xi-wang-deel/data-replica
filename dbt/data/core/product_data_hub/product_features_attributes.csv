@@ -1,154 +1,154 @@
-product_item_name,category,type,data_team_ownership,is_recommendable,is_golden_deel_feature,is_revenue_generating,recommendation_ownership,adoption_threshold_definition
-api_requests,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,
-client_payment_billing_credits,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,
-client_w_pull_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,
-client_w_push_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,
-client_balances,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,
-client_payment_prefunding,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,csm,
-mass_line_item_uploads,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,csm,
-deel_hr_time_off_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: no usage; adopted:  >=1 uses
-deel_hr_mass_editing,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,csm,
-deel_hr_direct_employee_onboarding,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,csm,no_adoption: 0 workers onboarded; adoption: >= 1 workers onboarded
-deel_hr_dashboards,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,csm,no_adoption: no usage; adopted:  >=1 uses
-deel_hr_custom_reports,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,csm,no_adoption: no usage; adopted:  >=1 uses
-eor_onboarding_quote_automation,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,
-eor_onboarding_job_templates,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,
-eor_termination_documents_signed_in_platform_client,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,
-eor_early_invoicing,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,
-eor_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,
-eor_termination_documents_signed_in_platform_employee,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,
-eor_offboarding_tools_adoption,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,
-gp_expenses,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,csm,
-integrations_internal,connectivity,feature,Connectivity Data Team,FALSE,FALSE,FALSE,,
-cmod_contracts,contract_type,product,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,adopted: at least 1 active cmod contract
-total_contracts,contract_type,product,IC Data Analytics,FALSE,FALSE,FALSE,,
-eor_offboarding_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,csm,
-eor_custom_employee_agreements,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,csm,
-eor_onboarding_ai_passport_validation,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,csm,
-eor_time_off_request,eor,feature,EOR Data Analytics,TRUE,FALSE,FALSE,csm,
-eor_own_entity_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,sales,
-client_payment_automated_payments,fintech,feature,Data Payments Analytics,TRUE,TRUE,FALSE,csm,Has the organization enabled autopay configurations? no_adoption: no; adopted: yes
-contracts_provided_equipment,contracts,feature,IC Data Analytics,TRUE,TRUE,FALSE,csm,Percentage of active contracts with at least one equipment currently tracked out of all relevant contracts. This DOES NOT includes HOFY or equipment tracked through Deel. no_adoption: 0%; early_adoption: <10% of contracts; adopted: >10% of contracts
-equity_grants,equity,feature,IC Data Analytics,TRUE,TRUE,FALSE,sales,% of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; adopted >=5%
-deel_hr_time_off,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,csm,% of active contracts (all except IC) with time off requests submitted in the last 6 months; no_adoption 0%; early_adoption <20%; adopted >=20%
-eor_expenses,eor,feature,Data Payments Analytics,TRUE,TRUE,FALSE,csm,% of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%
-integrations_accounting,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an accounting integration
-integrations_ats,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an ats integration
-integrations_calendar,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has a calendar integration
-integrations_company_communications,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has a company_communications integration
-integrations_equity,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an equity integration
-integrations_expense_management,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an expense_management integration
-integrations_hris,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an hris integration
-integrations_sso,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an sso integration
-deel_ai,connectivity,feature,Connectivity Data Team,FALSE,TRUE,FALSE,csm,>=1 conversation from client or worker in last 30 day; no_adoption: 0 conversations in the last 30 days; adoption: at least 1 conversation in the last 30 days
-deel_hr_org_chart_relationships,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,csm,no_adoption: no usage; adoption:  >=1 uses
-eor_hourly_contracts,contract_type,feature,EOR Data Analytics,FALSE,TRUE,FALSE,sales,adopted: at least 1 active eor_hourly contract
-hris_contracts,contract_type,product,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,sales,adopted: at least 1 active hris contract
-misclassification_assessment,connectivity,feature,Connectivity Data Team,TRUE,TRUE,FALSE,,% of active profiles (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%
-deel_hr,hr,product,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,Contains 3 metric categories: Enablement=Setup Adoption=Aha Activation=Habit
-deel_hr_custom_fields,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,% of active contracts with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%
-documents_engagement,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,"number of Documents team features adopted; no_adoption: 0 adopted: 1"
-peo_autopayroll,peo,feature,PEO Analytics,TRUE,TRUE,FALSE,csm,"0 if it's not adopted, 1 if it's adopted"
-roles,platform,feature,Platform,FALSE,TRUE,FALSE,,"Number of profiles with non-admin role (any other role than org or group admin); no_adoption: 0; early_adoption: 1, adopted: 2+"
-engagement_stakeholder_seniority_finance,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,Finance sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
-engagement_stakeholder_seniority_hr,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,HR sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
-client_late_payment_fee,fintech,feature,Data Payments Analytics,FALSE,FALSE,TRUE,,
-client_payment_netx_fee,fintech,feature,Data Payments Analytics,FALSE,FALSE,TRUE,,
-eor_equity_service,equity,feature,IC Data Analytics,FALSE,TRUE,TRUE,sales,
-contracts_hofy_equipment,contracts,feature,IC Data Analytics,TRUE,FALSE,TRUE,sales,
-contracts_wework,contracts,feature,IC Data Analytics,FALSE,FALSE,TRUE,,
-deel_card,fintech,feature,Data Payments Analytics,TRUE,FALSE,TRUE,csm,
-deel_advance,fintech,feature,Data Payments Analytics,TRUE,FALSE,TRUE,,
-early_withdrawals,fintech,feature,Data Payments Analytics,FALSE,FALSE,TRUE,,
-bgc_request_us_criminal_record_check_tier_1,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-bgc_request_education_verification,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-bgc_deel_international,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-bgc_request_us_criminal_record_check_tier_3,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-bgc_deel_basic_plus,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-bgc_deel_international_plus,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-bgc_request_credential_verification,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-bgc_deel_basic,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-bgc_request_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-bgc_request_international_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-bgc_request_softcheck,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-bgc_request_employment_verification,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,
-deel_engage_adoption,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A,no_adoption: 0-2 assignments; early_adoption: 3-9 assignments; adopted: >=10 assignments
-eor_benefits_healthcare,eor,product,Benefits,FALSE,FALSE,TRUE,csm,
-eor_benefits_life_insurance,eor,product,Benefits,FALSE,FALSE,TRUE,csm,
-eor_benefits_pension,eor,product,Benefits,FALSE,FALSE,TRUE,csm,
-eor_benefits_meal_voucher,eor,product,Benefits,FALSE,FALSE,TRUE,csm,
-eor_benefits_mental_health,eor,product,Benefits,FALSE,FALSE,TRUE,csm,
-eor_benefits,eor,product,Benefits,TRUE,TRUE,TRUE,csm,"Percentage of active EOR contract enrolled to benefits (of any type); no_adoption: 0 contracts enrolled; early_adoption: Less than 30% EOR active contracts enrolled; adopted: 30% or more EOR active contracts enrolled"""
-contracts_travel_insurance,contracts,feature,IC Data Analytics,FALSE,TRUE,TRUE,,% of active contracts with travel insurance; no_adoption = 0%; early_adoption <5%; adopted >=5%
-background_checks,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,TRUE,csm,One BGC requested out of the last three active contracts created of the relevant type
-eor_mobility_contracts,contract_type,product,EOR Data Analytics,TRUE,TRUE,TRUE,sales,adopted: at least 1 active eor_mobility contract
-ic_shielded_contracts,contract_type,product,IC Data Analytics,TRUE,TRUE,TRUE,sales,adopted: at least 1 active ic_shielded contract
-eor_contracts,contract_type,product,EOR Data Analytics,FALSE,TRUE,TRUE,sales,adopted: at least 1 active eor contract
-ic_contracts,contract_type,product,IC Data Analytics,FALSE,TRUE,TRUE,sales,adopted: at least 1 active IC contract
-peo_contracts,contract_type,product,PEO Data Analytics,TRUE,TRUE,TRUE,sales,adopted: at least 1 active peo contract
-gp_contracts,contract_type,product,Payroll Analytics,TRUE,TRUE,TRUE,sales,adopted: at least 1 active GP contract
-contracts_ic_health_insurance,contracts,feature,IC Data Analytics,TRUE,TRUE,TRUE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
-client_payment_automated_billing,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,csm,no_adoption: 0; adopted: 1
-eor_bulk_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,no adoption: 0%; total adoption: 100%
-deel_engage_enabled,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,,not enabled: 0; enabled: 1
-deel_hr_workflows_adoption,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,csm,no_adoption: 0 active workflows on date; early_adoption: 1 active workflow on date; adopted:  >=2 active workflows on date
-deel_hr_direct_employee_offboarding,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0 workers offboarded; adoption: >= 1 workers offboarded
-deel_hr_direct_employee_logins,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0 workers logged in; adoption: >= 1 workers logged in
-deel_hr_workflows_engagement,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,active workflows per org; no_adoption =0; adopted >=1
-contracts_ai_sow,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
-deel_hr_org_chart_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
-deel_hr_org_structure_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
-deel_hr_org_structure_adoption,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 10-50%; adopted:  >=50%
-contracts_approval_policies,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
-contracts_multiple_signatories_adoption,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
-contracts_multiple_signatories_enablement,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
-deel_hr_features_discovery,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0 discovered Deel HR features; adoption: >= 1 discovered Deel HR features
-deel_hr_org_chart_adoption,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 0-10%; adopted:  >=10%
-deel_hr_time_tracking,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,,no_adoption: no usage; adopted:  >=1 uses
-contracts_invoicing_policies,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
-deel_advocate,customer_success,feature,Customer Success,FALSE,TRUE,FALSE,,no_adoption: 0 adopted: 1
-earned_wage_access,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 20% of profiles; adopted: 20% of profiles or more
-verification_certn,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: 1
-verifications_i9,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-offboarding_custom_terminations,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-offboarding_termination_letters,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-onboarding_mass_onboarding,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-onboarding_custom_onboarding,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-compliance_cdd,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-documents_custom_documents,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0-1; adopted: 2 or more custom documents
-documents_client_secure_vault,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-documents_worker_secure_vault,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-documents_entity_documents,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-mobile_app,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-mobile_app_workers,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-mobile_app_clients,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-mobile_app_mfa,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-auth_app_2fa,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
-sales_deel_eor,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_deel_contractor,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_deel_global_payroll,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_deel_local_payroll,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_deel_us_payroll,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_deel_peo,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_deel_cor,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_deel_premium,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_deel_gp_treasury_services,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_deel_payroll_connect,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,FALSE,sales,not_purchased: 0  purchased: 1
-sales_deel_immigration,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_equity_consulting,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_entity_setup,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_managed_hr,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_consulting_services,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0  purchased: 1
-sales_deel_engage,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_deel_compensation,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
-sales_deel_workforce_planning,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,FALSE,sales,not_purchased: 0 purchased: 1
-sales_deel_ats,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,FALSE,sales,not_purchased: 0  purchased: 1
-hiring_insight_tool_usage,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,no adoption: 0%; total adoption: 100%
-deel_talent,eor,feature,Deel Talent,TRUE,FALSE,FALSE,csm,no adoption: 0%; total adoption: 100%
-deel_ats_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,not enabled: 0; enabled: 1
-deel_ats_adoption,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0 adopted: >=1
-deel_engage_activation,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1
-deel_engage_career_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1
-deel_engage_learning_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1
-deel_engage_performance_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1
-deel_engage_survey_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1
+product_item_name,category,type,data_team_ownership,is_recommendable,is_golden_deel_feature,is_revenue_generating,recommendation_ownership,adoption_threshold_definition, product_definition
+api_requests,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,,
+client_payment_billing_credits,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,,
+client_w_pull_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,,
+client_w_push_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,,
+client_balances,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,,
+client_payment_prefunding,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,csm,,
+mass_line_item_uploads,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,csm,,
+deel_hr_time_off_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: no usage; adopted:  >=1 uses,
+deel_hr_mass_editing,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,csm,,
+deel_hr_direct_employee_onboarding,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,csm,no_adoption: 0 workers onboarded; adoption: >= 1 workers onboarded,
+deel_hr_dashboards,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,csm,no_adoption: no usage; adopted:  >=1 uses,
+deel_hr_custom_reports,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,csm,no_adoption: no usage; adopted:  >=1 uses,
+eor_onboarding_quote_automation,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,,
+eor_onboarding_job_templates,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,,
+eor_termination_documents_signed_in_platform_client,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,,
+eor_early_invoicing,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,,
+eor_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,,
+eor_termination_documents_signed_in_platform_employee,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,,
+eor_offboarding_tools_adoption,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,,
+gp_expenses,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,csm,,
+integrations_internal,connectivity,feature,Connectivity Data Team,FALSE,FALSE,FALSE,,,
+cmod_contracts,contract_type,product,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,adopted: at least 1 active cmod contract,
+total_contracts,contract_type,product,IC Data Analytics,FALSE,FALSE,FALSE,,,
+eor_offboarding_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,csm,,
+eor_custom_employee_agreements,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,csm,,
+eor_onboarding_ai_passport_validation,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,csm,,
+eor_time_off_request,eor,feature,EOR Data Analytics,TRUE,FALSE,FALSE,csm,,
+eor_own_entity_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,sales,,
+client_payment_automated_payments,fintech,feature,Data Payments Analytics,TRUE,TRUE,FALSE,csm,Has the organization enabled autopay configurations? no_adoption: no; adopted: yes,
+contracts_provided_equipment,contracts,feature,IC Data Analytics,TRUE,TRUE,FALSE,csm,Percentage of active contracts with at least one equipment currently tracked out of all relevant contracts. This DOES NOT includes HOFY or equipment tracked through Deel. no_adoption: 0%; early_adoption: <10% of contracts; adopted: >10% of contracts,
+equity_grants,equity,feature,IC Data Analytics,TRUE,TRUE,FALSE,sales,% of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; adopted >=5%,
+deel_hr_time_off,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,csm,% of active contracts (all except IC) with time off requests submitted in the last 6 months; no_adoption 0%; early_adoption <20%; adopted >=20%,
+eor_expenses,eor,feature,Data Payments Analytics,TRUE,TRUE,FALSE,csm,% of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%,
+integrations_accounting,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an accounting integration,
+integrations_ats,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an ats integration,
+integrations_calendar,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has a calendar integration,
+integrations_company_communications,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has a company_communications integration,
+integrations_equity,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an equity integration,
+integrations_expense_management,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an expense_management integration,
+integrations_hris,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an hris integration,
+integrations_sso,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,adopted: the organization has an sso integration,
+deel_ai,connectivity,feature,Connectivity Data Team,FALSE,TRUE,FALSE,csm,>=1 conversation from client or worker in last 30 day; no_adoption: 0 conversations in the last 30 days; adoption: at least 1 conversation in the last 30 days,
+deel_hr_org_chart_relationships,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,csm,no_adoption: no usage; adoption:  >=1 uses,
+eor_hourly_contracts,contract_type,feature,EOR Data Analytics,FALSE,TRUE,FALSE,sales,adopted: at least 1 active eor_hourly contract,
+hris_contracts,contract_type,product,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,sales,adopted: at least 1 active hris contract,
+misclassification_assessment,connectivity,feature,Connectivity Data Team,TRUE,TRUE,FALSE,,% of active profiles (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%,
+deel_hr,hr,product,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,Contains 3 metric categories: Enablement=Setup Adoption=Aha Activation=Habit,
+deel_hr_custom_fields,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,% of active contracts with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%,
+documents_engagement,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,"number of Documents team features adopted; no_adoption: 0 adopted: 1",
+peo_autopayroll,peo,feature,PEO Analytics,TRUE,TRUE,FALSE,csm,"0 if it's not adopted, 1 if it's adopted",
+roles,platform,feature,Platform,FALSE,TRUE,FALSE,,"Number of profiles with non-admin role (any other role than org or group admin); no_adoption: 0; early_adoption: 1, adopted: 2+",
+engagement_stakeholder_seniority_finance,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,Finance sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing,
+engagement_stakeholder_seniority_hr,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,HR sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing,
+client_late_payment_fee,fintech,feature,Data Payments Analytics,FALSE,FALSE,TRUE,,,
+client_payment_netx_fee,fintech,feature,Data Payments Analytics,FALSE,FALSE,TRUE,,,
+eor_equity_service,equity,feature,IC Data Analytics,FALSE,TRUE,TRUE,sales,,
+contracts_hofy_equipment,contracts,feature,IC Data Analytics,TRUE,FALSE,TRUE,sales,,
+contracts_wework,contracts,feature,IC Data Analytics,FALSE,FALSE,TRUE,,,
+deel_card,fintech,feature,Data Payments Analytics,TRUE,FALSE,TRUE,csm,,
+deel_advance,fintech,feature,Data Payments Analytics,TRUE,FALSE,TRUE,,,
+early_withdrawals,fintech,feature,Data Payments Analytics,FALSE,FALSE,TRUE,,,
+bgc_request_us_criminal_record_check_tier_1,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+bgc_request_education_verification,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+bgc_deel_international,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+bgc_request_us_criminal_record_check_tier_3,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+bgc_deel_basic_plus,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+bgc_deel_international_plus,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+bgc_request_credential_verification,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+bgc_deel_basic,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+bgc_request_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+bgc_request_international_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+bgc_request_softcheck,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+bgc_request_employment_verification,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,
+deel_engage_adoption,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A,no_adoption: 0-2 assignments; early_adoption: 3-9 assignments; adopted: >=10 assignments,
+eor_benefits_healthcare,eor,product,Benefits,FALSE,FALSE,TRUE,csm,,
+eor_benefits_life_insurance,eor,product,Benefits,FALSE,FALSE,TRUE,csm,,
+eor_benefits_pension,eor,product,Benefits,FALSE,FALSE,TRUE,csm,,
+eor_benefits_meal_voucher,eor,product,Benefits,FALSE,FALSE,TRUE,csm,,
+eor_benefits_mental_health,eor,product,Benefits,FALSE,FALSE,TRUE,csm,,
+eor_benefits,eor,product,Benefits,TRUE,TRUE,TRUE,csm,"Percentage of active EOR contract enrolled to benefits (of any type); no_adoption: 0 contracts enrolled; early_adoption: Less than 30% EOR active contracts enrolled; adopted: 30% or more EOR active contracts enrolled""",
+contracts_travel_insurance,contracts,feature,IC Data Analytics,FALSE,TRUE,TRUE,,% of active contracts with travel insurance; no_adoption = 0%; early_adoption <5%; adopted >=5%,
+background_checks,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,TRUE,csm,One BGC requested out of the last three active contracts created of the relevant type,
+eor_mobility_contracts,contract_type,product,EOR Data Analytics,TRUE,TRUE,TRUE,sales,adopted: at least 1 active eor_mobility contract,
+ic_shielded_contracts,contract_type,product,IC Data Analytics,TRUE,TRUE,TRUE,sales,adopted: at least 1 active ic_shielded contract,
+eor_contracts,contract_type,product,EOR Data Analytics,FALSE,TRUE,TRUE,sales,adopted: at least 1 active eor contract,
+ic_contracts,contract_type,product,IC Data Analytics,FALSE,TRUE,TRUE,sales,adopted: at least 1 active IC contract,
+peo_contracts,contract_type,product,PEO Data Analytics,TRUE,TRUE,TRUE,sales,adopted: at least 1 active peo contract,
+gp_contracts,contract_type,product,Payroll Analytics,TRUE,TRUE,TRUE,sales,adopted: at least 1 active GP contract,
+contracts_ic_health_insurance,contracts,feature,IC Data Analytics,TRUE,TRUE,TRUE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more,
+client_payment_automated_billing,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,csm,no_adoption: 0; adopted: 1,
+eor_bulk_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,no adoption: 0%; total adoption: 100%,
+deel_engage_enabled,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,,not enabled: 0; enabled: 1,
+deel_hr_workflows_adoption,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,csm,no_adoption: 0 active workflows on date; early_adoption: 1 active workflow on date; adopted:  >=2 active workflows on date,
+deel_hr_direct_employee_offboarding,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0 workers offboarded; adoption: >= 1 workers offboarded,
+deel_hr_direct_employee_logins,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0 workers logged in; adoption: >= 1 workers logged in,
+deel_hr_workflows_engagement,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,active workflows per org; no_adoption =0; adopted >=1,
+contracts_ai_sow,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more,
+deel_hr_org_chart_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses,
+deel_hr_org_structure_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses,
+deel_hr_org_structure_adoption,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 10-50%; adopted:  >=50%,
+contracts_approval_policies,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more,
+contracts_multiple_signatories_adoption,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more,
+contracts_multiple_signatories_enablement,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more,
+deel_hr_features_discovery,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0 discovered Deel HR features; adoption: >= 1 discovered Deel HR features,
+deel_hr_org_chart_adoption,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 0-10%; adopted:  >=10%,
+deel_hr_time_tracking,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,,no_adoption: no usage; adopted:  >=1 uses,
+contracts_invoicing_policies,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more,
+deel_advocate,customer_success,feature,Customer Success,FALSE,TRUE,FALSE,,no_adoption: 0 adopted: 1,
+earned_wage_access,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 20% of profiles; adopted: 20% of profiles or more,
+verification_certn,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: 1,
+verifications_i9,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+offboarding_custom_terminations,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+offboarding_termination_letters,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+onboarding_mass_onboarding,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+onboarding_custom_onboarding,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+compliance_cdd,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+documents_custom_documents,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0-1; adopted: 2 or more custom documents,
+documents_client_secure_vault,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+documents_worker_secure_vault,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+documents_entity_documents,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+mobile_app,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+mobile_app_workers,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+mobile_app_clients,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+mobile_app_mfa,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+auth_app_2fa,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1,
+sales_deel_eor,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"EOR hired through Deel Entity"
+sales_deel_contractor,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Contractors hired through Deel platform. Can be Fixed, PAYG, Milestone contract types"
+sales_deel_global_payroll,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Managed payroll services"
+sales_deel_local_payroll,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Unmanaged Payroll services"
+sales_deel_us_payroll,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Unmanaged US Payroll"
+sales_deel_peo,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Professional Employer Organization offering by Deel via Vensure Partnership"
+sales_deel_cor,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Deel COR (Contractor of Record) is Deel’s service for managing independent contractors. Unlike EOR (Employer of Record), where Deel acts as the legal employer, COR is designed for clients who engage contractors directly but use Deel to handle contracts, compliance, and payments. With COR, Deel helps clients generate locally compliant contracts, manage invoices, and process payments for contractors worldwide, without taking on the legal employer role. It simplifies global contractor management while ensuring compliance with local labor laws and tax regulations"
+sales_deel_premium,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Deel Premium is an extra layer of protection against steep financial penalties for contractor misclassification. With Deel Premium, you are protected up to a limit of $25,000 USD per contract and $250,000 USD per client. Deel Premium also covers:legal costs, tax authorities penalties, 3rd party indemnity (up to $10,000). Employers typically pay taxes and other national insurance contributions for full-time employees, but these fees may not apply to independent contractors. If a contractor is misclassified, the company may face penalties imposed by international tax organizations. In the United States, for example, a business may incur fines of up to $10,000 USD if authorities discover misclassification"
+sales_deel_gp_treasury_services,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Deel's Treasury Service is a service for Global Payroll clients by which Deel makes payments directly to employees and remits tax and social insurance payments to government authorities and/or agencies. Deel Treasury Services does not include making payments to private or 3rd party providers. This includes 401k, private pension, or private healthcare or other 3rd party services"
+sales_deel_payroll_connect,sales_deel_payroll,product,Product Data Hub code owners,TRUE,FALSE,FALSE,sales,not_purchased: 0  purchased: 1,"Deel clients have the flexibility to manage payroll through the Deel platform using Global Payroll or an external payroll provider of their choice. Data from any payroll provider the client opts to use can be imported into the Deel platform for reporting and management. Deel Payroll Connect streamlines payroll integration for clients utilizing third-party services. The Payroll Connectivity platform seamlessly integrates Deel into its Customers’ payroll operations. By offering aggregated payroll workflow management, payment services, and a unified payroll experience, we empower businesses with enhanced payroll control and financial management while giving Deel a competitive edge to upsell the Deel Suite of products"
+sales_deel_immigration,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Visa Services for Clients who are looking to hire an employee in another country with their own entity but guided by Deel’s Mobility & Legal Team"
+sales_equity_consulting,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Granting equity to EORs is complex. Depending on the jurisdiction, any potential previous grants, and many other factors, the options clients have when granting equity to their EORs can change. Therefore, in order to best serve our clients and their EORs we offer ‘Equity Consulting’. Clients will be able to reach out to our specialized internal team, who will then be able to evaluate and advice the client on the best route forward."
+sales_entity_setup,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Entity Setup Services provided by Deel. 3 Tiers offered differing based on Country"
+sales_managed_hr,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Managed HR is your trusted partner, providing expert guidance for your full-time employees in local countries. We cover topics like leave rules, maternity and paternity leave, working time regulations, benefits, and more"
+sales_consulting_services,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0  purchased: 1,"Deel Group, via its in-house experts and the external partners, agrees to advise and assist on the range of global HR matters arising out of or related to the client business operations with the use of the Deel products in return for the agreed compensation. The range of the provided legal support may include: Advising the client regarding locally applicable regulations, Making queries to the public authorities on behalf of the client, Assisting a client in processing its own terminations for its employees, Mediation of any disputes that may arise between clients and their employees or contractors, Please find here the full list of topics covered by the consulting service team"
+sales_deel_engage,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Formerly known as Roots, this is Deel’s slack plugins that are upsold from Deel HRIS."
+sales_deel_compensation,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Deel Compensation helps HR teams streamline compensation planning with a centralized workspace for pay bands, compensation review cycles, and pay transparency. It integrates natively with Deel HRIS, Deel Engage, and Deel Global Payroll, as well as other HRIS systems through Deel Integrations. Key Features: Merit cycles and compensation review cycles, Compensation band management, Total rewards portals for workers, Pay transparency enablement, Salary analysis"
+sales_deel_workforce_planning,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,FALSE,sales,not_purchased: 0 purchased: 1,"Workforce Planning is a strategic tool designed to help organizations efficiently plan and align their headcount. Workforce Planning enables clients to: Create job profiles and manage positions, Allow managers to request job positions,View organization's job positions on an org chart, Connect to ATS for hiring process tracking, Plan in advance by comparing alternatives for position needs"
+sales_deel_ats,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,FALSE,sales,not_purchased: 0  purchased: 1,"Deel’s ATS is a recruitment tool designed to streamline hiring processes"
+hiring_insight_tool_usage,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,no adoption: 0%; total adoption: 100%,
+deel_talent,eor,feature,Deel Talent,TRUE,FALSE,FALSE,csm,no adoption: 0%; total adoption: 100%,
+deel_ats_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,not enabled: 0; enabled: 1,
+deel_ats_adoption,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,no_adoption: 0 adopted: >=1,
+deel_engage_activation,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1,
+deel_engage_career_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1,
+deel_engage_learning_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1,
+deel_engage_performance_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1,
+deel_engage_survey_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1,
