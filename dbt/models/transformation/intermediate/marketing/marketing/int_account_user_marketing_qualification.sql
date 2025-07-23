@@ -42,7 +42,8 @@ marketing_qualified_historical as (
     from {{ ref('stg_salesforce_deel__contacts_backup') }} as cb
         inner join account_users as au
             on cb.contact_id = au.contact_id
-    where cb.sales_ready_date < '{{ start_date }}'
+    where
+        cb.sales_ready_date < '{{ start_date }}'
 
     union all
 
@@ -60,7 +61,8 @@ marketing_qualified_historical as (
     from {{ ref('stg_salesforce_deel__leads_backup') }} as lb
         inner join account_users as au
             on lb.lead_id = au.lead_id
-    where lb.sales_ready_date < '{{ start_date }}'
+    where
+        lb.sales_ready_date < '{{ start_date }}'
         and lb.contact_id is null
 ),
 
@@ -108,9 +110,9 @@ with_previous_events as (
         prev_events_score < {{ marketing_qualified_score_threshold }}
         and (current_event.event_score + prev_events_score) >= {{ marketing_qualified_score_threshold }} as is_mql,
         -- get the most-recent non-NULL reason and event attributes within the window, to be used later
-        {% for attribute in attributes %}
-            max_by(previous_events.{{ attribute }}, previous_events.valid_reason_at) as qualifying_{{ attribute }},
-        {% endfor %}
+        {% for attribute in attributes %}  -- noqa
+            max_by(previous_events.{{ attribute }}, previous_events.valid_reason_at) as qualifying_{{ attribute }},  -- noqa
+        {% endfor %}  -- noqa
     from events_lookback_window as current_event
         left join events_lookback_window as previous_events
             on
@@ -126,9 +128,9 @@ marketing_qualified_current as (
         event_lifecycle_status,
         marketing_qualified_at,
         -- if the last event doesn't have a direct associated marketing_qualified_reason, fallback to the qualifying events attributes
-        {% for attribute in attributes %}
-            iff(marketing_qualified_reason is null, qualifying_{{ attribute }}, {{ attribute }}) as {{ attribute }},
-        {% endfor %}
+        {% for attribute in attributes %}  -- noqa
+            iff(marketing_qualified_reason is null, qualifying_{{ attribute }}, {{ attribute }}) as {{ attribute }},  -- noqa
+        {% endfor %}  -- noqa
     from with_previous_events
     -- only records with property assignments
     where
@@ -149,6 +151,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['account_user_id', 'marketing_qualified_at']) }} as unique_key,
         *
     from marketing_qualified
+    qualify row_number() over (partition by unique_key order by marketing_qualified_at desc, event_category desc) = 1
 )
 
 select * from final
