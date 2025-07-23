@@ -17,20 +17,29 @@ include: "/looker/views/ops/zendesk/*/*users.view.lkml"
 
 explore: fact_intryc_evaluations {
   label: "Intryc QA Evaluations"
-  view_label: "» Evaluations"
+  view_label: "01 - Evaluations"
 
   join: fact_intryc_questions_scores {
     from: fact_intryc_questions_scores
-    view_label: "Questions"
+    view_label: "02 - Questions"
     type: left_outer
     sql_on:
       ${fact_intryc_evaluations.evaluation_id} = ${fact_intryc_questions_scores.evaluation_id};;
     relationship: one_to_many
   }
 
+  join: fact_intryc_disputes {
+    from: fact_intryc_disputes
+    view_label: "03 - Disputes"
+    type: left_outer
+    sql_on:
+      ${fact_intryc_evaluations.evaluation_id} = ${fact_intryc_disputes.evaluation_id};;
+    relationship: one_to_many
+  }
+
   join: tickets {
     from: tickets
-    view_label: "Zendesk Tickets Details"
+    view_label: "04 - Zendesk Tickets Details"
     type: left_outer
     sql_on: ${fact_intryc_evaluations.zendesk_ticket_id} = ${tickets.id} ;;
     relationship: one_to_one

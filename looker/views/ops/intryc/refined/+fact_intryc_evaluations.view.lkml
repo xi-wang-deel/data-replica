@@ -1,7 +1,7 @@
 include: "../base/fact_intryc_evaluations.view.lkml"
 
 view: +fact_intryc_evaluations {
-  ##################
+##################
 #---VIEW ADMIN---#
 ##################
 
@@ -126,7 +126,7 @@ dimension: dynamic_timeframe_evaluation_completed {
 
 #{
   measure: count {
-    label: "Count"
+    label: "Evaluations #"
     group_label: "Count"
     type: count
     drill_fields: [detail*]

@@ -263,6 +263,22 @@ view: fact_intryc_evaluations {
     description: "Captures comments associated with the Other criterion in the evaluation process."
   }
 
+  dimension: dispute_evaluator_email {
+    label: "Dispute Evaluator"
+    group_label: "6 - Dispute"
+    type: string
+    sql: ${TABLE}.dispute_evaluator_email ;;
+    description: "Email Address of the person who evaluated the dispute."
+  }
+
+  dimension: dispute_resolved_by_email {
+    label: "Dispute Resolver"
+    group_label: "6 - Dispute"
+    type: string
+    sql: ${TABLE}.dispute_resolved_by_email ;;
+    description: "Email Address of the person who resolved the dispute."
+  }
+
   dimension: scorecard_pass_rate {
     group_label: "1 - Evaluation Details"
     type: number
@@ -285,6 +301,14 @@ view: fact_intryc_evaluations {
     type: yesno
     sql: ${TABLE}.is_passed ;;
     description: "Indicates whether the agent passed the evaluation based on the score and criteria set by the evaluator. This field is typically a boolean value (true/false)."
+  }
+
+  dimension: is_evaluation_disputed {
+    label: "Is Evaluation Disputed?"
+    group_label: "6 - Dispute"
+    type: yesno
+    sql: ${TABLE}.is_evaluation_disputed ;;
+    description: "True if Evaluation score was disputed by the agent."
   }
 
   dimension_group: created_at {
