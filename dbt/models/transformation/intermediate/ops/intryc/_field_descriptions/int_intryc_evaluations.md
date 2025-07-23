@@ -27,3 +27,7 @@ Captures comments associated with the QA Data criterion in the evaluation proces
 {% docs int_intryc_evaluations__evaluation_other_question_comment %}
 Captures comments associated with any other criteria not categorized specifically above.
 {% enddocs %}
+
+{% docs int_intryc_evaluations__is_evaluation_disputed %}
+True if Evaluation score was disputed by the agent
+{% enddocs %}

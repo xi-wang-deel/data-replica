@@ -7,3 +7,4 @@ sources:
       - name: t_getsentify_evaluations
       - name: t_getsentify_evaluation_scores
       - name: t_getsentify_disputes
+      - name: t_getsentify_dispute_scores

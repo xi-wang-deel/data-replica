@@ -22,6 +22,11 @@ zd_tickets as (--CTE to get ticket details
     from {{ ref('int_zendesk_support_deel__tickets') }}
 ),
 
+intryc_disputes as ( -- CTE to get intryc disputes
+    select *
+    from {{ ref('stg_intryc_deel__disputes') }}
+),
+
 evaluations_general_feedback as ( -- CTE to get intryc evaluations general feedback
     select
         evaluation_id,
@@ -71,6 +76,8 @@ final as (
         egf.evaluation_knowledge_question_comment,
         egf.evaluation_qa_question_comment,
         egf.evaluation_other_question_comment,
+        id.evaluator_email as dispute_evaluator_email,
+        id.resolved_by_email as dispute_resolved_by_email,
 
         -- Numerics
         ev.scorecard_pass_rate,
@@ -79,6 +86,7 @@ final as (
 
         -- Booleans
         ev.is_passed,
+        iff(id.dispute_id is not null, true, false) as is_evaluation_disputed,
 
         -- Dates
 
@@ -98,6 +106,8 @@ final as (
             on ev.evaluation_id = egf.evaluation_id
         left join zd_tickets as zt
             on ev.zendesk_ticket_id = zt.ticket_id
+        left join intryc_disputes as id
+            on ev.evaluation_id = id.evaluation_id
 )
 
 select *

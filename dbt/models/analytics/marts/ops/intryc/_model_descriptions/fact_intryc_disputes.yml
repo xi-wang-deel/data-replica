@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: fact_intryc_disputes
+    config:
+      group: ops
+
+    description: |
+      Model Description: Table from  with Intryc Disputes data.
+
+    columns:
+      - name: pk
+        description: 'Primary Key'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: dispute_score_id
+        description: |
+          {{ doc("stg_intryc_deel__dispute_scores__dispute_score_id") }}
+
+      - name: dispute_id
+        description: |
+          {{ doc("stg_intryc_deel__dispute_scores__dispute_id") }}
+
+      - name: intryc_ticket_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__intryc_ticket_id") }}
+
+      - name: evaluation_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluation_id") }}
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__zendesk_ticket_id") }}
+          
+
+      - name: dispute_status
+        description: |
+          {{ doc("stg_intryc_deel__disputes__dispute_status") }}
+
+      - name: dispute_outcome
+        description: |
+          {{ doc("stg_intryc_deel__disputes__dispute_outcome") }}
+
+      - name: disputant_name
+        description: |
+          {{ doc("stg_intryc_deel__disputes__disputant_name") }}
+
+      - name: disputant_email
+        description: |
+          {{ doc("stg_intryc_deel__disputes__disputant_email") }}
+
+      - name: evaluator_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluator_name") }}
+
+      - name: evaluator_email
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluator_email") }}
+
+      - name: resolved_by_name
+        description: |
+          {{ doc("stg_intryc_deel__disputes__resolved_by_name") }}
+
+      - name: resolved_by_email
+        description: |
+          {{ doc("stg_intryc_deel__disputes__resolved_by_email") }}
+
+      - name: criterion_name
+        description: |
+          {{ doc("stg_intryc_deel__dispute_scores__criterion_name") }}
+
+      - name: dispute_comments
+        description: |
+          {{ doc("stg_intryc_deel__dispute_scores__dispute_comments") }}
+
+      - name: disputant_comment
+        description: |
+          {{ doc("stg_intryc_deel__dispute_scores__disputant_comment") }}
+
+      - name: resolution_comment
+        description: |
+          {{ doc("stg_intryc_deel__dispute_scores__resolution_comment") }}
+
+      - name: disputed_rating_score
+        description: |
+          {{ doc("stg_intryc_deel__dispute_scores__disputed_rating_score") }}
+
+      - name: proposed_rating_score
+        description: |
+          {{ doc("stg_intryc_deel__dispute_scores__proposed_rating_score") }}
+
+      - name: is_accepted
+        description: |
+          {{ doc("stg_intryc_deel__dispute_scores__is_accepted") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_intryc_deel__disputes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_intryc_deel__disputes__updated_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_intryc_deel__disputes__submitted_at") }}

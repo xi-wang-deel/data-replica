@@ -29,6 +29,7 @@ sources:
       - name: agent_root_cause
       - name: zd_l1_rca_groups
       - name: deel_ai_tagging_contextual_root_cause_ai
+      - name: deel_ai_tagging_contextual_root_cause_agent
       - name: deel_ai_conversation_summary
       - name: credit_control_analytics_prediction
       - name: sales_product_recs

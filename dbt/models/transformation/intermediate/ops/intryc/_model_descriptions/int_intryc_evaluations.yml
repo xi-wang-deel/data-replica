@@ -64,6 +64,10 @@ models:
         description: |
           {{ doc("stg_intryc_deel__evaluations__is_passed") }}
 
+      - name: is_evaluation_disputed
+        description: |
+          {{ doc("int_intryc_evaluations__is_evaluation_disputed") }}
+
       - name: reason
         description: |
           {{ doc("stg_intryc_deel__evaluations__reason") }}
@@ -87,6 +91,14 @@ models:
       - name: scorecard_pass_rate
         description: |
           {{ doc("stg_intryc_deel__evaluations__scorecard_pass_rate") }}
+
+      - name: dispute_evaluator_email
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluator_email") }}
+
+      - name: dispute_resolved_by_email
+        description: |
+          {{ doc("stg_intryc_deel__disputes__resolved_by_email") }}
 
       - name: workload_name
         description: |

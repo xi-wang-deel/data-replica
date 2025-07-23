@@ -54,6 +54,8 @@ final as (
         ev.evaluation_knowledge_question_comment,
         ev.evaluation_qa_question_comment,
         ev.evaluation_other_question_comment,
+        ev.dispute_evaluator_email,
+        ev.dispute_resolved_by_email,
 
         -- Numerics
         ev.scorecard_pass_rate,
@@ -62,6 +64,7 @@ final as (
 
         -- Booleans
         ev.is_passed,
+        ev.is_evaluation_disputed,
 
         -- Dates
 
