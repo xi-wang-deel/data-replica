@@ -20,9 +20,10 @@ with account_country as (
         last_2_months_revenue,
         active_contracts,
         {{ dbt_utils.generate_surrogate_key(['contract_product_list',
-            'estimated_employee_count','last_2_months_revenue','active_contracts']) }} as property_values_key,
+            'estimated_employee_count','last_2_months_revenue','active_contracts']) }} as property_values_key
     from {{ ref('int_account_country_enriched') }}
     where account_id is not null --remove orgs not linked to any salesforce accounts
+    qualify row_number() over (partition by account_id, country_name order by active_contracts desc) = 1
 
 ),
 
@@ -37,7 +38,7 @@ salesforce_account_country as (
         last_2_months_revenue,
         number_of_contracts,
         {{ dbt_utils.generate_surrogate_key(['product_list',
-            'estimated_number_of_employees','last_2_months_revenue','number_of_contracts']) }} as property_values_key,
+            'estimated_number_of_employees','last_2_months_revenue','number_of_contracts']) }} as property_values_key
     from {{ ref('stg_salesforce_deel__account_country_insights') }}
 ),
 
