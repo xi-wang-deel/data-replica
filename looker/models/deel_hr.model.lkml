@@ -369,6 +369,12 @@ explore: dim_hris_profiles {
     relationship: many_to_one
     sql_on: ${dim_hris_profiles.country} = ${dim_country.alpha_2} ;;
   }
+
+  join: dim_organization {
+    view_label: "Organization"
+    relationship: many_to_one
+    sql_on: ${dim_hris_profiles.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 
