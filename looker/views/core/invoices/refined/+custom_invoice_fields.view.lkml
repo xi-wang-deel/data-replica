@@ -235,7 +235,7 @@ view: custom_invoice_fields {
       type: date
       hidden: yes
       sql: coalesce(case when ${payment_method_type} = 'pull' then ${paid_date}
-                when ${payment_method_type} = 'push' then ${money_received_date} end, current_date());;
+                when ${payment_method_type} = 'push' then ${money_received_date} end, coalesce(${paid_date}, ${money_received_date}, current_date()));;
   }
 
   dimension: is_automated {
