@@ -3027,3 +3027,8 @@ explore: dim_usp_addresses {
   }
 
 }
+
+explore: fact_us_registrations_communications {
+  view_label: "» US Registration Communications"
+  label: "US Registration Communications"
+}
