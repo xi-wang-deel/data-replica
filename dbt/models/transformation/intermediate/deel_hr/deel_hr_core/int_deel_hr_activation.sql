@@ -73,6 +73,7 @@ aggregated_results as (
         pdh.organization_id,
         pdh.sum_habit_features_adopted_30d,
         iff(pdh.sum_habit_features_adopted_30d >= 4, true, false) as is_num_habit_features_used_above_threshold,
+        iff(is_num_habit_features_used_above_threshold and setup.is_matching_setup_conditions, true, false) as is_meeting_habit_conditions,
         pdh.has_setup_moment_on_date,
         pdh.has_aha_moment_on_date,
         pdh.has_habit_moment_on_date,
