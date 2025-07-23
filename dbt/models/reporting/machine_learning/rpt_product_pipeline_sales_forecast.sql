@@ -297,7 +297,12 @@ final as (
             when lisa.num_days_since_last_stage_change > num_days_estimated_in_stage * 2 then true
             else false
         end as is_stale_opportunity,
-        coalesce(lisa.order_form_start_date, lisa.opportunity_close_date) as naive_start_date,
+        case
+            when
+                lisa.stage_name in ('Mutual Agreement', 'Onboarding', 'Closed Won')
+                then coalesce(lisa.order_form_start_date, lisa.opportunity_close_date)
+            else lisa.opportunity_close_date
+        end as naive_start_date,
         case
             when lisa.opportunity_type = 'New Business' then dateadd('day', 60, current_date())
             else dateadd('day', 30, current_date())
