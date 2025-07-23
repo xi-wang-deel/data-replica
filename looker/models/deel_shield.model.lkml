@@ -27,6 +27,11 @@ include: "/looker/views/core/base/dim_contracts.view.lkml"
 #---EXPLORES---#
 ################
 
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: ["yes"]
+}
+
 
 explore: misclassification_assessments {
   view_label: "» Misclassification Assessments"
@@ -79,17 +84,19 @@ explore: shield_au_taxes_hourly_reports {
     type: left_outer
     relationship: one_to_one
     sql_on: ${fact_hourly_report.invoice_id} = ${fact_invoices.invoice_id} ;;
-    fields: [due_date,paid_date,currency,issued_date,issued_month]
+    fields: [due_date,paid_date,currency,issued_date,issued_month,status]
   }
   join: dim_contracts {
     view_label: "COR Contracts"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_hourly_report.shield_source_contract_id} = ${dim_contracts.contract_id} ;;
-    fields: [contract_oid,contract_type_group,state,organization_id,company_name]
+    fields: [contract_oid,contract_type_group,state,organization_id,company_name,worker_email,worker_name]
   }
 }
 
 explore: cor_mutual_termination_agreements {
   view_label: "» COR Mutual Termination Agreements"
+
+
 }
