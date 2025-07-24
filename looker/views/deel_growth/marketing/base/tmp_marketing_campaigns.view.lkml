@@ -268,7 +268,7 @@ view: tmp_marketing_campaigns {
                                           'paid_sponsorship / hrm','paid_sponsorship / hrzone','paid_sponsorship / smartbrief','paid_sponsorship / founderspass','paid_sponsorship / sifted',
                                           'paid_sponsorship / hrjolt','paid_sponsorship / hr-grapevine','paid_sponsorship / startupscaleup','paid_sponsorship / leadershipintech',
                                           'paid_sponsorship / ihateithere','paid_sponsorship / chainofthought','paid_sponsorship / personnel-today','paid_sponsorship / napkinmath',
-                                          'paid_sponsorship / cfotrends','paid_sponsorship / emergingtechupdate','paid_sponsorship / ceotrends','listicle_leadbuy_listing / payrollorg') then 'sponsored_newsletter'
+                                          'paid_sponsorship / cfotrends','paid_sponsorship / emergingtechupdate','paid_sponsorship / ceotrends','listicle_leadbuy_listing / payrollorg', 'paid_sponsorship / human-times') then 'sponsored_newsletter'
         when ${marketing_program_source} in ('paid_social / linkedin','abm / linkedin') then 'paid_social / linkedin'
         when ${marketing_program_source} in ('paid_social / facebook','abm / facebook') then 'paid_social / facebook'
         when ${marketing_program_source} in ('paid_search / bing','paid_brand_search / bing') then 'paid_search / bing'
@@ -278,13 +278,13 @@ view: tmp_marketing_campaigns {
                                           'listicle_leadbuy_listing / techno-advice','listicle_leadbuy_listing / fadv','listicle_leadbuy_listing / businesscom',
                                           'listicle_leadbuy_listing / appvizer','listicle_leadbuy_listing / comparisun','listicle_leadbuy_listing / recruiterslineup',
                                           'listicle_leadbuy_listing / ryzebeyond','listicle_leadbuy_listing / hrlineup','listicle_leadbuy_listing / shortlister',
-                                          'listicle_leadbuy_listing / chatgpt.com','listicle_leadbuy_listing / softwaresuggest','listicle_leadbuy_listing / omr','listicle_leadbuy_listing / natural_intelligence', 'listicle_leadbuy_listing / producthunt') then 'paid_listicle'
+                                          'listicle_leadbuy_listing / chatgpt.com','listicle_leadbuy_listing / softwaresuggest','listicle_leadbuy_listing / omr','listicle_leadbuy_listing / natural_intelligence', 'listicle_leadbuy_listing / producthunt', 'listicle_leadbuy_listing / leadr', 'listicle_leadbuy_listing / global-hiring-toolkit') then 'paid_listicle'
         when ${marketing_program_source} in ('listicle_leadbuy_listing / shrm','listicle_leadbuy_listing / select','listicle_leadbuy_listing / softwareadvice',
                                           'listicle_leadbuy_listing / prospectpath','listicle_leadbuy_listing / peoplemanagingpeople',
                                           'listicle_leadbuy_listing / ryzebeyond','listicle_leadbuy_listing / betterbuys',
                                           'listicle_leadbuy_listing / selectsoftwarereviews') then 'paid_lead_buy'
         when ${marketing_program_source} in ('listicle_leadbuy_listing / capterra','listicle_leadbuy_listing / g2','listicle_leadbuy_listing / shrm',
-                                          'listicle_leadbuy_listing / chatgpt.com','listicle_leadbuy_listing / perplexity') then 'paid_company_listing'
+                                          'listicle_leadbuy_listing / chatgpt.com','listicle_leadbuy_listing / perplexity', 'listicle_leadbuy_listing / saasworthy', 'listicle_leadbuy_listing / globalpayrollassociation') then 'paid_company_listing'
         when ${marketing_program_source} in ('paid_social / whatsappbtn','paid_social / global-hiring-toolkit','paid_social / partner','paid_social / chatgpt.com', 'paid_social / other') then 'other_paid_social'
         when ${marketing_program_source} in ('paid_sponsorship / anteriad','paid_sponsorship / google','paid_sponsorship / youtube','paid_sponsorship / nytimes','paid_sponsorship / demand-works',
                                           'paid_sponsorship / ggmj', 'paid_sponsorship / employeeexperiencepro', 'paid_sponsorship / cashnut', 'paid_sponsorship / entbusinessnews', 'paid_sponsorship / techcrunch', 'paid_awareness / worklife', 'paid_awareness / nytimes') then 'other_paid'
