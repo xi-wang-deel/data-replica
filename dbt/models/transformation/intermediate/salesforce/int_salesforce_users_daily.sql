@@ -86,8 +86,8 @@ final as (
             else 'no_segment_attributed'
         end as segment,
         case
-            when left(sub_segment_c, 2) = 'MM' then 'MM'
-            else coalesce(sub_segment_c, user_sales_segment_c)
+            when left(u.sub_segment_c, 2) = 'MM' then 'MM'
+            else coalesce(u.sub_segment_c, u.user_sales_segment_c)
         end as sub_segment,
         -- this case statement comes from Mario's mapping. We will have to re-do this after the salesforce-user-overhaul is finished ~ end Q2 '24.
         case
@@ -99,12 +99,13 @@ final as (
         case
             when u.role_c in {{ sdr_related_roles }} then 'SDR'
             when u.role_c in {{ ae_related_roles }} then 'AE'
-            when u.role_c in {{ cs_related_roles }} or name = 'Gainsight Integration' then 'CS'
+            when u.role_c in {{ cs_related_roles }} or u.name = 'Gainsight Integration' then 'CS'
             when u.role_c in {{ partner_related_roles }} then 'Partner'
             when u.role_c = 'Sales Ops' then 'Sales Ops'
         end as role_group,
         case
             when u.role_c = 'Global Workforce Consultant' then 'Expansion'
+            when u.role_c = 'Account Executive' and segment = 'ENT' then 'Both'
             when u.role_c = 'Account Executive' then 'New Business'
             when (
                 u.role_c in ('Head of Sales', 'Account Executive (Hybrid)', 'Country Leader')
