@@ -56,6 +56,7 @@ with treasury_liquidity as (
         tms_ap_usd_amount_out,
         tms_ap_usd_monthly_amount_out,
         liabilities_expected_payouts_usd,
+        liabilities_monthly_expected_payouts_usd,
         deposit_in,
         deposit_out,
         deposit_usd_running_bal,
@@ -119,6 +120,7 @@ treasury_liquidity_unpivot as (
             tms_ap_usd_amount_out,
             tms_ap_usd_monthly_amount_out,
             liabilities_expected_payouts_usd,
+            liabilities_monthly_expected_payouts_usd,
             deposit_in,
             deposit_out,
             deposit_usd_running_bal,
@@ -148,6 +150,7 @@ liquidity_with_eod_fx as (
                     'TMS_AP_USD_AMOUNT_OUT',
                     'TMS_AP_USD_MONTHLY_AMOUNT_OUT',
                     'LIABILITIES_EXPECTED_PAYOUTS_USD',
+                    'LIABILITIES_MONTHLY_EXPECTED_PAYOUTS_USD',
                     'CONTRACTOR_USD_AMOUNT_OUT',
                     'DEPOSIT_USD_RUNNING_BAL',
                     'DEPOSIT_OUT',
@@ -186,6 +189,7 @@ liquidity_with_eod_fx as (
                     'TMS_AP_USD_AMOUNT_OUT',
                     'TMS_AP_USD_MONTHLY_AMOUNT_OUT',
                     'LIABILITIES_EXPECTED_PAYOUTS_USD',
+                    'LIABILITIES_MONTHLY_EXPECTED_PAYOUTS_USD',
                     'CONTRACTOR_USD_AMOUNT_OUT',
                     'DEPOSIT_USD_RUNNING_BAL',
                     'DEPOSIT_OUT',
@@ -232,9 +236,9 @@ liquidity_booleans as (
 
         -- liabilities or assets
         iff(entity_name in (
-            'EOR_EXPECTED_PAYOUTS_USD',
-            'GP_EXPECTED_PAYOUTS_USD',
-            'LIABILITIES_EXPECTED_PAYOUTS_USD',
+            'EOR_MONTHLY_EXPECTED_PAYOUTS_USD',
+            'GP_MONTHLY_EXPECTED_PAYOUTS_USD',
+            'LIABILITIES_MONTHLY_EXPECTED_PAYOUTS_USD',
             'IC_BALANCE_USD',
             'DEPOSIT_USD_RUNNING_BAL'
         ), true, false) as is_liabilities,

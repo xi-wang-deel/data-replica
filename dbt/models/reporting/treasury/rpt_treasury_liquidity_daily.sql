@@ -209,6 +209,17 @@ deposits_outstanding as (
     group by all
 ),
 
+payment_requests as (
+    select
+        beneficiary_id,
+        payroll_event_id,
+        boolor_agg(iff(status = 'SUCCEEDED', true, false)) as has_suceeded_payment_request,
+        max(amount_usd) as amount_usd
+
+    from {{ ref('fact_payment_requests') }}
+    group by all
+),
+
 -- eor payouts as
 payout_packages as (
     select
@@ -282,7 +293,7 @@ pre_compute_eor_payouts as (
     where
         pp.deleted_at is null
         and pp.status in ('CREATED', 'IN_PROGRESS')
-        and pp.payout_type in ('EOR_LIABILITIES', 'EOR_OFFCYCLE', 'EOR_SALARY')
+        and pp.payout_type in ('EOR_OFFCYCLE', 'EOR_SALARY')
         and pp.informational_status in ('EXECUTIONAL')
         and pc.experience_type not in ('PEO')
     group by all
@@ -315,7 +326,7 @@ pre_compute_gp_payouts as (
     where
         pp.deleted_at is null
         and pp.status in ('CREATED', 'IN_PROGRESS')
-        and pp.payout_type in ('GP_LIABILITIES', 'GP_SALARY', 'GP_OFFCYCLE')
+        and pp.payout_type in ('GP_SALARY', 'GP_OFFCYCLE')
         and pp.informational_status in ('EXECUTIONAL')
         and pc.experience_type not in ('PEO')
     group by all
@@ -327,6 +338,39 @@ gp_payouts_monthly as (
         sum(amount_expected_payouts_usd) as gp_monthly_expected_payouts_usd
 
     from pre_compute_gp_payouts
+    group by all
+),
+
+-- expected gp payouts
+pre_compute_liability_payouts as (
+    select
+        pp.created_at::date as created_date,
+        round(sum(iff(pr.has_suceeded_payment_request = false, pr.amount_usd, 0)), 2) as amount_expected_payouts_usd
+
+    from {{ ref('stg_deel_employment__payout_packages') }} as pp
+        left join {{ ref('int_forex') }} as fx
+            on
+                pp.currency = fx.to_currency
+                and pp.created_at::date = fx.conversion_date
+        left join {{ ref('fact_payroll_cycles') }} as pc
+            on pp.payroll_event_id = pc.payroll_event_id
+        left join payment_requests as pr
+            on pr.payroll_event_id = pp.payroll_event_id
+    where
+        pp.deleted_at is null
+        and pp.status in ('CREATED', 'IN_PROGRESS')
+        and pp.payout_type in ('CORPORATE_LIABILITIES', 'GP_LIABILITIES', 'EOR_LIABILITIES')
+        and pp.informational_status in ('EXECUTIONAL')
+        and pc.experience_type not in ('PEO')
+    group by all
+),
+
+liability_payouts_monthly as (
+    select
+        date_trunc('month', created_date) as month,
+        sum(amount_expected_payouts_usd) as liability_monthly_expected_payouts_usd
+
+    from pre_compute_liability_payouts
     group by all
 ),
 
@@ -403,6 +447,7 @@ final as (
         b.tms_ap_usd_amount_out,
         lbm.tms_ap_usd_monthly_amount_out,
         coalesce(lpp.amount_expected_payouts_usd, 0) as liabilities_expected_payouts_usd,
+        coalesce(lpm.liability_monthly_expected_payouts_usd, 0) as liabilities_monthly_expected_payouts_usd,
 
         -- eor payouts
         eorgp.eor_usd_amount_out,
@@ -451,6 +496,8 @@ final as (
             on ldd.month = epm.month
         left join gp_payout_packages as gp
             on ldd.date = gp.date
+        left join liability_payouts_monthly as lpm
+            on ldd.month = lpm.month
         left join gp_payouts_monthly as gpm
             on ldd.month = gpm.month
         left join pending_payments as pp
