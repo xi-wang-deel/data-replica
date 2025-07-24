@@ -18,8 +18,8 @@ with data_union as ( /* union JE and FX revaluations */
 
         account_number,
         year(transaction_date) as transaction_year,
-        lc_amount,
         usd_amount,
+        lc_amount,
 
         account_name,
         account_type,
