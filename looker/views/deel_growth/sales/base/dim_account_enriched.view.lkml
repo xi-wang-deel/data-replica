@@ -196,4 +196,24 @@ view: dim_account_enriched {
     value_format_name: usd
     sql: ${TABLE}.hr_budget_enriched ;;
   }
+
+  dimension: num_employees_enriched_source {
+    label: "Employee Source"
+    type: string
+    group_label: "Enrichment Sources"
+    sql: ${TABLE}.num_employees_enriched_source ;;
+  }
+
+  dimension: hq_country_iso_2_enriched_source {
+    label: "HQ Source"
+    type: string
+    group_label: "Enrichment Sources"
+    sql: ${TABLE}.hq_country_iso_2_enriched_source ;;
+  }
+
+  dimension_group: last_enrichment {
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    sql: ${TABLE}.last_enrichment_date ;;
+  }
 }

@@ -29,22 +29,26 @@ view: salesforce_accounts {
   }
 
   dimension: num_opportunities {
+    group_label: "Numerics"
     type: number
     sql: ${TABLE}."NUM_OPPORTUNITIES" ;;
   }
 
   dimension: account_billing_country_name {
+    group_label: "Company Information (check Enrichment)"
     type: string
     sql: ${TABLE}."ACCOUNT_BILLING_COUNTRY_NAME" ;;
     map_layer_name: countries
   }
 
   dimension: account_company_size {
+    group_label: "Company Information (check Enrichment)"
     type: string
     sql: ${TABLE}."ACCOUNT_COMPANY_SIZE" ;;
   }
 
   dimension: account_company_size_segment {
+    group_label: "Company Information (check Enrichment)"
     type: string
     sql: ${TABLE}."ACCOUNT_COMPANY_SIZE_SEGMENT" ;;
   }
@@ -62,12 +66,14 @@ view: salesforce_accounts {
   }
 
   dimension: pre_qualification_completion_score {
+    group_label: "Numerics"
     type: string
     sql: ${TABLE}."PRE_QUALIFICATION_COMPLETION_SCORE" ;;
     value_format_name: percent_0
   }
 
   dimension: account_csm_segment {
+    group_label: "Company Information (check Enrichment)"
     type: string
     sql: ${TABLE}."ACCOUNT_CSM_SEGMENT" ;;
   }
@@ -90,6 +96,7 @@ view: salesforce_accounts {
   }
 
   dimension: account_industry {
+    group_label: "Company Information (check Enrichment)"
     type: string
     sql: ${TABLE}."ACCOUNT_INDUSTRY" ;;
   }
@@ -101,11 +108,13 @@ view: salesforce_accounts {
   }
 
   dimension: account_initial_mrr {
+    group_label: "Numerics"
     type: number
     sql: ${TABLE}."ACCOUNT_INITIAL_MRR" ;;
   }
 
   dimension: account_name {
+    group_label: "Company Information (check Enrichment)"
     type: string
     sql: ${TABLE}."ACCOUNT_NAME" ;;
     link: {
@@ -121,16 +130,19 @@ view: salesforce_accounts {
   }
 
   dimension: account_owner_id_account_creation {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}."ACCOUNT_OWNER_ID_ACCOUNT_CREATION" ;;
   }
 
   dimension: account_owner_id_current {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}."ACCOUNT_OWNER_ID_CURRENT" ;;
   }
 
   dimension: account_website {
+    group_label: "Company Information (check Enrichment)"
     type: string
     sql: ${TABLE}."ACCOUNT_WEBSITE" ;;
   }
@@ -274,56 +286,67 @@ view: salesforce_accounts {
   }
 
   dimension: current_eor_provider {
+    group_label: "Product"
     type: string
     sql: ${TABLE}."CURRENT_CONTRACTOR_EOR_PROVIDER" ;;
   }
 
   dimension: account_type {
+    group_label: "Company Status"
     type: string
     sql: ${TABLE}."ACCOUNT_TYPE" ;;
   }
 
   dimension: bda_account_status {
+    group_label: "Company Status"
     type: string
     sql: ${TABLE}."BDA_ACCOUNT_STATUS" ;;
   }
 
   dimension: account_status {
+    group_label: "Company Status"
     type: string
     sql: ${TABLE}."ACCOUNT_STATUS" ;;
   }
 
   dimension: account_source {
+    group_label: "Company Status"
     type: string
     sql: ${TABLE}."ACCOUNT_SOURCE" ;;
   }
 
   dimension: is_reseller {
+    group_label: "Booleans"
     type: yesno
     sql: ${TABLE}."IS_RESELLER" ;;
   }
 
   dimension: is_opted_out_of_client_testimonial {
+    group_label: "Booleans"
     type: yesno
     sql: ${TABLE}.is_opted_out_of_client_testimonial ;;
   }
 
   dimension: organization_id {
+    group_label: "IDs"
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
   dimension: partner_priority {
+    group_label: "Partnership"
     type: string
     sql: ${TABLE}."PARTNER_PRIORITY" ;;
   }
 
   dimension: partner_type {
+    group_label: "Partnership"
     type: string
     sql: ${TABLE}."PARTNER_TYPE" ;;
   }
 
   dimension: partner_channel {
+    group_label: "Partnership"
     description: "Field dedicated to the channel source of this partnership and can be Services, Venture or Product"
     type: string
     sql: ${TABLE}."PARTNER_CHANNEL" ;;
@@ -342,12 +365,14 @@ view: salesforce_accounts {
   }
 
   dimension: num_contacts {
+    group_label: "Numerics"
     description: "Number of contacts associated with the account"
     type: number
     sql: ${TABLE}."NUM_CONTACTS" ;;
   }
 
   measure: num_accounts {
+    group_label: "Counts"
     type: count_distinct
     label: "# Accounts"
     sql: ${account_id} ;;
@@ -355,35 +380,35 @@ view: salesforce_accounts {
   }
 
   dimension: total_workforce_d {
-    group_label: "Workforce Size"
+    group_label: "Workforce Size (check enrichment)"
     type: number
     label: "# Total Workforce"
     sql: ${TABLE}.total_workforce ;;
   }
 
   dimension: total_workforce_nam_d {
-    group_label: "Workforce Size"
+    group_label: "Workforce Size (check enrichment)"
     type: number
     label: "# Total Workforce - NAM"
     sql: ${TABLE}.total_workforce_nam ;;
   }
 
   dimension: total_workforce_emea_d {
-    group_label: "Workforce Size"
+    group_label: "Workforce Size (check enrichment)"
     type: number
     label: "# Total Workforce - EMEA"
     sql: ${TABLE}.total_workforce_emea ;;
   }
 
   dimension: total_workforce_latam_d {
-    group_label: "Workforce Size"
+    group_label: "Workforce Size (check enrichment)"
     type: number
     label: "# Total Workforce - LATAM"
     sql: ${TABLE}.total_workforce_latam ;;
   }
 
   dimension: total_workforce_apac_d {
-    group_label: "Workforce Size"
+    group_label: "Workforce Size (check enrichment)"
     type: number
     label: "# Total Workforce - APAC"
     sql: ${TABLE}.total_workforce_apac ;;
@@ -438,6 +463,7 @@ view: salesforce_accounts {
   }
 
   dimension: potential_ics_discovery_notes {
+    group_label: "Product"
     label: "Potential ICs:  Discovery Notes"
     description: "Notes for the potential ICs field"
     type: string
@@ -445,6 +471,7 @@ view: salesforce_accounts {
   }
 
   dimension: ae_territory_designation {
+    group_label: "Account Status"
     label: "Territory Designation"
     description: "Classifies the Sales Rep territory as Primary or Secondary"
     type: string
@@ -452,6 +479,7 @@ view: salesforce_accounts {
   }
 
   dimension: deel_it_solutions_consultant_id {
+    group_label: "IDs"
     label: "Deel IT Solution Consultant ID"
     description: "Salesforce user id for the Deel IT Solution Consultant of the Account"
     type: string
@@ -459,6 +487,7 @@ view: salesforce_accounts {
   }
 
   dimension: hris_solutions_consultant_id {
+    group_label: "IDs"
     label: "HRIS Solution Consultant ID"
     description: "Salesforce user id for the HRIS Solution Consultant of the Account"
     type: string
@@ -466,6 +495,7 @@ view: salesforce_accounts {
   }
 
   dimension: account_tags {
+    group_label: "Account Status"
     label: "Salesforce Account Tags"
     description: "Account tags from salesforce"
     type: string
@@ -489,6 +519,7 @@ view: salesforce_accounts {
   }
 
   measure: total_workforce {
+    group_label: "Workforce Size (check enrichment)"
     type: sum
     label: "# Total Workforce"
     sql: ${TABLE}.total_workforce ;;
@@ -496,6 +527,7 @@ view: salesforce_accounts {
   }
 
   measure: total_workforce_nam {
+    group_label: "Workforce Size (check enrichment)"
     type: sum
     label: "# Total Workforce - NAM"
     sql: ${TABLE}.total_workforce_nam ;;
@@ -503,6 +535,7 @@ view: salesforce_accounts {
   }
 
   measure: total_workforce_emea {
+    group_label: "Workforce Size (check enrichment)"
     type: sum
     label: "# Total Workforce - EMEA"
     sql: ${TABLE}.total_workforce_emea ;;
@@ -510,6 +543,7 @@ view: salesforce_accounts {
   }
 
   measure: total_workforce_latam {
+    group_label: "Workforce Size (check enrichment)"
     type: sum
     label: "# Total Workforce - LATAM"
     sql: ${TABLE}.total_workforce_latam ;;
@@ -517,6 +551,7 @@ view: salesforce_accounts {
   }
 
   measure: total_workforce_apac {
+    group_label: "Workforce Size (check enrichment)"
     type: sum
     label: "# Total Workforce - APAC"
     sql: ${TABLE}.total_workforce_apac ;;
@@ -524,6 +559,7 @@ view: salesforce_accounts {
   }
 
   measure: potential_ics {
+    group_label: "Count"
     type: sum
     label: "# Potential ICs"
     sql: ${TABLE}.potential_ics ;;

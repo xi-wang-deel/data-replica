@@ -5,6 +5,7 @@ view: dim_account_user_enriched {
   ;;
 
   dimension: account_user_id {
+    group_label: "IDs"
     type: string
     hidden: yes
     sql: ${TABLE}.account_user_id ;;
@@ -12,6 +13,7 @@ view: dim_account_user_enriched {
   }
 
   dimension: account_id {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.account_id ;;
     description: "Account ID tied to the user's Contact on Salesforce"
@@ -22,6 +24,7 @@ view: dim_account_user_enriched {
   }
 
   dimension: lead_id {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.lead_id ;;
     description: "Identifier for a lead in Salesforce"
@@ -32,6 +35,7 @@ view: dim_account_user_enriched {
   }
 
   dimension: contact_id {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.contact_id ;;
     description: "Identifier for a contact in Salesforce"
@@ -42,6 +46,7 @@ view: dim_account_user_enriched {
   }
 
   dimension: region_enriched {
+    group_label: "Location"
     type: string
     label: "Region"
     sql: ${TABLE}.region_enriched ;;
@@ -49,6 +54,7 @@ view: dim_account_user_enriched {
   }
 
   dimension: country_enriched {
+    group_label: "Location"
     type: string
     label: "Country"
     sql: ${TABLE}.country_enriched ;;
@@ -56,6 +62,7 @@ view: dim_account_user_enriched {
   }
 
   dimension: city_enriched {
+    group_label: "Location"
     type: string
     label: "City"
     sql: ${TABLE}.city_enriched ;;
@@ -63,6 +70,7 @@ view: dim_account_user_enriched {
   }
 
   dimension: account_user_status {
+    group_label: "Contact Status"
     type: string
     label: "Account User Status"
     sql: ${TABLE}.account_user_status ;;
@@ -70,6 +78,7 @@ view: dim_account_user_enriched {
   }
 
   dimension: admin_role_enriched {
+    group_label: "Contact Status"
     type: string
     label: "Admin Role"
     sql: ${TABLE}.admin_role_enriched ;;
@@ -77,6 +86,7 @@ view: dim_account_user_enriched {
   }
 
   dimension: account_user_lifecycle_status {
+    group_label: "Contact Status"
     type: string
     label: "Lifecycle Status"
     sql: ${TABLE}.account_user_lifecycle_status ;;
@@ -84,12 +94,14 @@ view: dim_account_user_enriched {
   }
 
   dimension: management_level_enriched {
+    group_label: "Enrichment"
     type: string
     label: "Management Level"
     sql: ${TABLE}.management_level_enriched ;;
   }
 
   dimension: department_enriched {
+    group_label: "Enrichment"
     type: string
     label: "Department"
     sql: ${TABLE}.department_enriched ;;
@@ -97,6 +109,7 @@ view: dim_account_user_enriched {
   }
 
   dimension: job_title_enriched {
+    group_label: "Enrichment"
     type: string
     label: "Job Title"
     sql: ${TABLE}.job_title_enriched ;;
@@ -104,17 +117,37 @@ view: dim_account_user_enriched {
   }
 
   dimension: partner_lead_source {
+    group_label: "Contact Status"
     type: string
     sql: ${TABLE}.partner_lead_source ;;
     description: "Partner lead source the account user is attributed to based on a workflow on Hubspot."
-
   }
 
   dimension: is_phone_number_enriched {
+    group_label: "Booleans"
     type: yesno
     sql: coalesce(${TABLE}.direct_phone_number_enriched, ${TABLE}.mobile_phone_number_enriched) is not null;;
     description: "Phone number of the Prospect"
-
   }
 
+  dimension: is_zoominfo_enriched {
+    group_label: "Booleans"
+    type: yesno
+    sql: ${TABLE}.is_zoominfo_enriched;;
+    description: "Boolean if Zoominfo is enriching the contact"
+  }
+
+  dimension: is_cognism_enriched {
+    group_label: "Booleans"
+    type: yesno
+    sql: ${TABLE}.is_cognism_enriched;;
+    description: "Boolean if Cognism is enriching the contact"
+  }
+
+  dimension: is_amplitude_enriched {
+    group_label: "Booleans"
+    type: yesno
+    sql: ${TABLE}.is_amplitude_enriched;;
+    description: "Boolean if Amplitude is enriching the contact"
+  }
 }

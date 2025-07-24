@@ -131,6 +131,31 @@ explore: outreach_calls {
 }
 }
 
+explore: enrichment_data {
+  label: "Enrichment Data"
+  view_label: ">> 1.0.Salesforce Accounts"
+  from: salesforce_accounts
+
+  join: dim_account_enriched {
+    view_label: "1.1. Account Enrichment"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_account_enriched.account_id} = ${enrichment_data.account_id} ;;
+  }
+  join: dim_account_country_enriched {
+    view_label: "1.2. Account Country Enrichment"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_account_enriched.account_id} = ${dim_account_country_enriched.account_id} ;;
+  }
+  join: dim_account_user_enriched {
+    view_label: "2.1. Contact Enrichment"
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${dim_account_enriched.account_id} = ${dim_account_user_enriched.account_id}
+    and ${dim_account_country_enriched.country_name} = ${dim_account_user_enriched.country_enriched} ;;
+  }
+  }
 
 # explore: dim_crediting_multipliers {
 #   required_access_grants: [can_access_crediting_data]
