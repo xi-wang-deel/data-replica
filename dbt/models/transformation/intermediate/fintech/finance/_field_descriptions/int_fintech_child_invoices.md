@@ -57,11 +57,11 @@ Revenue stream id ('9') realized by deel, in USD
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_benefits_admin_lc %}
-Revenue stream id ('10') realized by deel, in LC
+Revenue stream id ('10', '176', '177') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_benefits_admin_usd %}
-Revenue stream id ('10') realized by deel, in USD
+Revenue stream id ('10', '176', '177') realized by deel, in USD
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_benefits_share_lc %}

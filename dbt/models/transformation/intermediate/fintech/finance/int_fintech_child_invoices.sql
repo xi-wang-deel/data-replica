@@ -146,7 +146,7 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_stream_id = 9, revenue_in_local_currency, 0)) as eor_management_fee_lc,
         sum(iff(revenue_stream_id = 9, revenue_in_usd, 0)) as eor_management_fee_usd,
         sum(iff(revenue_stream_id in (10, 176, 177), revenue_in_local_currency, 0)) as eor_benefits_admin_lc,
-        sum(iff(revenue_stream_id = 10, revenue_in_usd, 0)) as eor_benefits_admin_usd,
+        sum(iff(revenue_stream_id in (10, 176, 177), revenue_in_usd, 0)) as eor_benefits_admin_usd,
         sum(iff(revenue_stream_id = 41, revenue_in_local_currency, 0)) as eor_benefits_share_lc,
         sum(iff(revenue_stream_id = 41, revenue_in_usd, 0)) as eor_benefits_share_usd,
         sum(iff(revenue_stream_id in (147, 148), revenue_in_local_currency, 0)) as eor_benefit_premium_lc,
