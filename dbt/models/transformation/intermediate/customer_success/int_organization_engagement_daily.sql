@@ -340,7 +340,9 @@ is_deel_advocate_flag as (
         organization_id,
         true as is_deel_advocate
     from {{ ref('int_organization_product_features_usage_monthly') }}
-    where feature_name = 'deel_advocate'
+    where
+        feature_name = 'deel_advocate'
+        and adoption_status = 'adopted'
 ),
 
 daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
