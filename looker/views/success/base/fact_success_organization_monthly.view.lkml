@@ -303,6 +303,14 @@ view: fact_success_organization_monthly {
     description: "Defines if organization had an active Order Form in admin in the Reporting Month."
   }
 
+  dimension: is_deel_advocate {
+    group_label: "Organization Flags"
+    label: "Is Deel Advocate"
+    type: yesno
+    sql: ${TABLE}.is_deel_advocate ;;
+    description: "Defines if organization is deel advocate in the Reporting Month."
+  }
+
   dimension: is_high_growth_client_3m_based_on_initial_segment {
     group_label: "Organization Flags"
     label: "Is High Growth Client (3M - Based on Initial Segment)"
