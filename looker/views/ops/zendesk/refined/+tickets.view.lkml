@@ -869,6 +869,33 @@ view: +tickets {
     description: "Total number of days spent on this ticket"
   }
 
+  dimension: duration_time_ft_pending_fintech_support {
+    label: "Fintech - Total Pending FinTech Support"
+    group_label: "FinTech"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: ${duration_ft_pending_fintech_support}/86400.0 ;;
+    description: "Total Time in Calendar hs the checkbox for pending fintech support was activated"
+  }
+
+  dimension: duration_time_ft_pending_internal_escalations {
+    label: "Fintech - Total Pending Internal Escalations"
+    group_label: "FinTech"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: ${duration_ft_pending_internal_escalations}/86400.0 ;;
+    description: "Total Time in Calendar hs the checkbox for Pending Internal Escalations was activated"
+  }
+
+  dimension: duration_time_ft_pending_psp {
+    label: "Fintech - Total Pending PSP"
+    group_label: "FinTech"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: ${duration_ft_pending_psp}/86400.0 ;;
+    description: "Total Time in Calendar hs the checkbox for pending PSP was activated"
+  }
+
   #### TIME TO X fields ####
 
   dimension: trt_start_timestamp {

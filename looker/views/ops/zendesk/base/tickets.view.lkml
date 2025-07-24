@@ -2193,6 +2193,36 @@ view: tickets{
       description: "Total number of seconds spent on this ticket"
     }
 
+    dimension: duration_ft_pending_fintech_support {
+      label: "Fintech - Total Pending Fintech Support"
+      group_item_label: "Seconds - Total"
+      group_label: "Actioned Time"
+      hidden: yes
+      type: number
+      sql:${TABLE}.duration_ft_pending_fintech_support;;
+      description: "Total number of seconds the checkbox for pending fintech support was activated"
+    }
+
+    dimension: duration_ft_pending_internal_escalations {
+      label: "Fintech - Total Pending Internal Escalations"
+      group_item_label: "Seconds - Total"
+      group_label: "Actioned Time"
+      hidden: yes
+      type: number
+      sql:${TABLE}.duration_ft_pending_internal_escalations;;
+      description: "Total number of seconds the checkbox for pending internal escalations was activated"
+    }
+
+    dimension: duration_ft_pending_psp {
+      label: "Fintech - Total Pending PSP"
+      group_item_label: "Seconds - Total"
+      group_label: "Actioned Time"
+      hidden: yes
+      type: number
+      sql:${TABLE}.duration_ft_pending_psp;;
+      description: "Total number of seconds the checkbox for pending PSP was activated"
+    }
+
     dimension: has_tag_client_churn_risk {
       group_label: "CX Dimensions"
       type: yesno
