@@ -398,3 +398,19 @@ models:
       - name: benefit_referrals_benefit_category_type
         description: |
           {{ doc("stg_salesforce_deel_opportunities__benefit_referrals_benefit_category_type") }}
+
+      - name: closed_won_arr_ratio_last_month
+        description: |
+          {{ doc("int_salesforce_opportunities__closed_won_arr_ratio_last_month") }}
+
+      - name: closed_arr_last_month
+        description: |
+          {{ doc("int_salesforce_opportunities__closed_arr_last_month") }}
+
+      - name: closed_won_arr_last_month
+        description: |
+          {{ doc("int_salesforce_opportunities__closed_won_arr_last_month") }}
+
+      - name: estimated_arr_category
+        description: |
+          {{ doc("int_salesforce_opportunities__estimated_arr_category") }}

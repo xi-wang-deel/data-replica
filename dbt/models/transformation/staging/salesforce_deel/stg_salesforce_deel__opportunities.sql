@@ -1,4 +1,4 @@
--- stg_salesforce_deel__opportunities
+-- stg_salesforce_deel__opportunities.sql
 
 {{ config(
     materialized = 'view',

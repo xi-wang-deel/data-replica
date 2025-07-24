@@ -1,4 +1,4 @@
--- int_salesforce_opportunity_qualifying_source_category.sql
+-- int_salesforce_opportunity_qualifying_source_category
 
 {{ config(
     schema = 'salesforce',
@@ -16,11 +16,11 @@
     'has_other_mql_reason',
 ] %}
 
- {% set main_reasons = ('% Demo%', 'PQL', 'WhatsApp Direct Website', 'Free Account Sign Up', 'Activated Product Sign Up') %}
- -- starting from when we can attribute QSC, tied to MQL start date
- {% set history_start_date = '2025-03-10' %}
- -- start of the date when we pushing QSC defined by Snowflake to Salesforce
- {% set sf_stamp_start_date = '2025-07-01' %}
+{% set main_reasons = ('% Demo%', 'PQL', 'WhatsApp Direct Website', 'Free Account Sign Up', 'Activated Product Sign Up') %}
+-- starting from when we can attribute QSC, tied to MQL start date
+{% set history_start_date = '2025-03-10' %}
+-- start of the date when we pushing QSC defined by Snowflake to Salesforce
+{% set sf_stamp_start_date = '2025-07-01' %}
 
 with opportunities as (
     select
@@ -42,9 +42,9 @@ with opportunities as (
                     'Inbound Partner Influenced', 'SDR Outbound', 'Marketing Influenced', 'Partner Influenced', 'CS Influenced'
                 )
                 then 'SDR'
-            when qualifying_source_category in ('Inbound Partner', 'Partner Demo', 'Partner Referral')
+            when o.qualifying_source_category in ('Inbound Partner', 'Partner Demo', 'Partner Referral')
                 then 'Partner'
-            when qualifying_source_category = 'CS Direct'
+            when o.qualifying_source_category = 'CS Direct'
                 then 'CS'
             else 'no_qualifying_horseman_attributed'
         end as horseman_src,
@@ -83,7 +83,8 @@ activities as (
             -- activity linkedin
             or startswith(subject, 'Message sent from Sales Navigator')
             -- activity email
-            or (startswith(subject, '[Outreach] [Email] [In]')
+            or (
+                startswith(subject, '[Outreach] [Email] [In]')
                 and not is_auto_reply
             )
             -- activity gifts
@@ -159,8 +160,8 @@ with_mql_history as (
             false
         ) as has_mql_to_sqo_within_90d,
         coalesce(
-            not marketing_qualified_reason_at_sqo like any {{ main_reasons }}
-            , false
+            not marketing_qualified_reason_at_sqo like any {{ main_reasons }},
+            false
         ) as has_other_mql_reason -- helper column
     from
         with_opportunity_history as ob
@@ -215,8 +216,9 @@ with_qsc_first_reattribution as (
         left join cases as c
             on qsc.opportunity_id = c.opportunity_id
         left join reattribution_mapping as rm
-            on c.qsc_reattribution_case = rm.qualifying_source_category_reattribution_case 
-            and qsc.qualifying_source_category_initial = rm.qualifying_source_category_from
+            on
+                c.qsc_reattribution_case = rm.qualifying_source_category_reattribution_case
+                and qsc.qualifying_source_category_initial = rm.qualifying_source_category_from
 ),
 
 with_qsc_final_reattribution as (
@@ -231,12 +233,12 @@ with_qsc_final_reattribution as (
         fr.opportunity_main_poc_contact_id_at_sqo,
         fr.marketing_qualified_date_at_sqo,
         fr.marketing_qualified_reason_at_sqo,
-        fr.opportunity_created_by_role_group,        
+        fr.opportunity_created_by_role_group,
         fr.has_opportunity_sdr_owner_id_at_sqo,
         fr.has_account_csm_manager_at_sqo,
         fr.has_mql_to_sqo_within_90d,
         fr.has_other_mql_reason,
-        fr.has_sdr_meaningful_connection,    
+        fr.has_sdr_meaningful_connection,
         max(fr.reattribution_case_created_at) as last_reattribution_case_created_at,
         max_by(fr.qsc_reattribution_case, fr.reattribution_case_created_at) as last_qsc_reattribution_case,
         coalesce(
@@ -244,14 +246,15 @@ with_qsc_final_reattribution as (
                 -- first match for *this* case, else keep last to-value, else stick to the original
                 coalesce(rm.qualifying_source_category_to, fr.qualifying_source_category_first_reattribution),
                 -- final reattirbuted qsc based on case, if any
-                iff(reattribution_case_created_at is not null, reattribution_case_created_at, sales_qualified_date)
+                iff(fr.reattribution_case_created_at is not null, fr.reattribution_case_created_at, fr.sales_qualified_date)
             ),
             'no_qualifying_source_category_attributed'
         ) as qualifying_source_category_gtm
     from with_qsc_first_reattribution as fr
         left join reattribution_mapping as rm
-            on fr.qsc_reattribution_case = rm.qualifying_source_category_reattribution_case 
-            and fr.qualifying_source_category_first_reattribution = rm.qualifying_source_category_from
+            on
+                fr.qsc_reattribution_case = rm.qualifying_source_category_reattribution_case
+                and fr.qualifying_source_category_first_reattribution = rm.qualifying_source_category_from
     group by all
 ),
 
@@ -264,9 +267,18 @@ with_horseman as (
             when qualifying_source_category_gtm in ('Partner Demo', 'Partner Referral') then 'Partner'
             when qualifying_source_category_gtm in ('SDR Outbound', 'CS Influenced') then 'SDR'
             when qualifying_source_category_gtm = 'AE Outbound' then 'AE'
-            when qualifying_source_category_gtm in ('Marketing Influenced', 'Partner Influenced', 'Product Influenced') and last_qsc_reattribution_case = 'SDR' then 'SDR'
-            when qualifying_source_category_gtm in ('Marketing Influenced', 'Partner Influenced', 'Product Influenced') and has_opportunity_sdr_owner_id_at_sqo = true then 'SDR'
-            when qualifying_source_category_gtm in ('Marketing Influenced', 'Partner Influenced', 'Product Influenced') and has_opportunity_sdr_owner_id_at_sqo = false then 'AE'
+            when
+                qualifying_source_category_gtm in ('Marketing Influenced', 'Partner Influenced', 'Product Influenced')
+                and last_qsc_reattribution_case = 'SDR'
+                then 'SDR'
+            when
+                qualifying_source_category_gtm in ('Marketing Influenced', 'Partner Influenced', 'Product Influenced')
+                and has_opportunity_sdr_owner_id_at_sqo = true
+                then 'SDR'
+            when
+                qualifying_source_category_gtm in ('Marketing Influenced', 'Partner Influenced', 'Product Influenced')
+                and has_opportunity_sdr_owner_id_at_sqo = false
+                then 'AE'
             else 'no_qualifying_horseman_attributed'
         end as horseman_gtm
     from with_qsc_final_reattribution
@@ -276,7 +288,8 @@ final as (
     select
         *,
         -- new QSC stamped from Snowflake only after decided cut off date
-        iff(sales_qualified_date >= '{{ sf_stamp_start_date }}', qualifying_source_category_gtm, qualifying_source_category_src) as qualifying_source_category,
+        iff(sales_qualified_date >= '{{ sf_stamp_start_date }}', qualifying_source_category_gtm, qualifying_source_category_src)
+            as qualifying_source_category,
         iff(sales_qualified_date >= '{{ sf_stamp_start_date }}', horseman_gtm, horseman_src) as horseman
     from with_horseman
 )

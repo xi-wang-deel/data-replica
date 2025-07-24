@@ -93,3 +93,19 @@ Number of days between the Onboarding Date and the Next Stage Date.
 {% docs int_salesforce_opportunities__is_winn_ai_opp %}
 Boolean Field to determine if the opp is being enriched by WINN.AI
 {% enddocs %}
+
+{% docs int_salesforce_opportunities__closed_won_arr_ratio_last_month %}
+For estimated ARR calculation - the closed won ARR for opportunities in the same group in the last month
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__closed_arr_last_month %}
+For estimated ARR calculation - the closed ARR for opportunities in the same group in the last month
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__closed_won_arr_last_month %}
+For estimated ARR calculation - the closed ARR ratio for opportunities in the same group in the last month
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__estimated_arr_category %}
+The category the opportunity falls under for estimated ARR calculation, based on opportunity type, deal size <> $3000, whether it has GP
+{% enddocs %}
