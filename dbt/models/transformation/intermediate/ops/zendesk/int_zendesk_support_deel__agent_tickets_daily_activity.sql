@@ -249,7 +249,7 @@ ticket_aisat_scores as (
     select
         t.ticket_id,
         t.agent_aisat_score,
-        coalesce(t.csat_user_id::string, s.assigned_user_id::string) as aisat_user_id,
+        coalesce(nullif(t.csat_user_id::string, 'no_user_attributed'), s.assigned_user_id::string) as aisat_user_id,
         least_ignore_nulls(t.aisat_created_date, s.solved_date) as aisat_created_date
     from
         tickets as t
@@ -471,22 +471,22 @@ final as (
         coalesce(escalations.jira_incorrect_escalations, 0) as incorrect_escalations_to_jira_by_agent,
 
         -- Falcon flags
-        sla_activity.days_since_frt_first_breached_and_still_unreplied,
-        sla_activity.days_since_nrt_first_breached_and_still_unreplied,
-        case
+        max(sla_activity.days_since_frt_first_breached_and_still_unreplied) as days_since_frt_first_breached_and_still_unreplied,
+        max(sla_activity.days_since_nrt_first_breached_and_still_unreplied) as days_since_nrt_first_breached_and_still_unreplied,
+        max(case
             when daily_update.ticket_status not in ('solved', 'closed', 'deleted') and t.is_long_process = false
             -- if the ticket is solved at the end of the day, mark this field as null (even if its reopened the next day)
             -- this is so that the agents assigned on these days are not penalised for tickets reopening the next day
                 then sla_activity.days_since_tpt_first_breached_and_still_unsolved
-        end as days_since_tpt_first_breached_and_still_unsolved,
-        sla_activity.business_days_since_frt_first_breached_and_still_unreplied,
-        sla_activity.business_days_since_nrt_first_breached_and_still_unreplied,
-        case
+        end) as days_since_tpt_first_breached_and_still_unsolved,
+        max(sla_activity.business_days_since_frt_first_breached_and_still_unreplied) as business_days_since_frt_first_breached_and_still_unreplied,
+        max(sla_activity.business_days_since_nrt_first_breached_and_still_unreplied) as business_days_since_nrt_first_breached_and_still_unreplied,
+        max(case
             when daily_update.ticket_status not in ('solved', 'closed', 'deleted') and t.is_long_process = false
             -- if the ticket is solved at the end of the day, mark this field as null (even if its reopened the next day)
             -- this is so that the agents assigned on these days are not penalised for tickets reopening the next day
                 then sla_activity.business_days_since_tpt_first_breached_and_still_unsolved
-        end as business_days_since_tpt_first_breached_and_still_unsolved,
+        end) as business_days_since_tpt_first_breached_and_still_unsolved,
 
         -- Booleans
         (t.created_date = date_spine.date) as is_ticket_created,
