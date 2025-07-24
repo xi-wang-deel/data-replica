@@ -1682,6 +1682,18 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__total_seconds_spent_on_ticket") }}
 
+    - name: duration_ft_pending_fintech_support
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_fintech_support") }}
+
+    - name: duration_ft_pending_internal_escalations
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_internal_escalations") }}
+
+    - name: duration_ft_pending_psp
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_psp") }}
+
     - name: direct_escalations
       description: |
         {{ doc("zendesk_support_deel__tickets__direct_escalations") }}

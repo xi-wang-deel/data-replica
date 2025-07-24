@@ -51,6 +51,7 @@ with final as (
         tic.via_source_rel as relationship_to_source,
         tic.custom_root_cause_employee_experience_ as root_cause_employee_experience,
         tic.custom_root_cause_support, -- this is used in many places downstream, will update name separately
+        tic.custom_ticket_root_cause_app_new_root_cause_test_ as root_cause_selector_app,
         tic.custom_role as user_role_in_admin,
         tic.custom_issue_type as issue_type,
         tic.custom_manual_kyc_root_cause as manual_kyc_root_cause,

@@ -137,6 +137,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_root_cause_support") }}
 
+      - name: root_cause_selector_app
+        description: |
+          {{ doc("zendesk_support_deel_tickets__root_cause_selector_app") }}
+
       - name: user_role_in_admin
         description: |
           {{ doc("zendesk_support_deel_tickets__user_role_in_admin") }}

@@ -127,3 +127,20 @@ Timestamp when the status field was last updated
 {% docs int_zendesk_support_deel__tickets_field_history_aggregated__solved_at %}
 Timestamp when the ticket was last solved
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_fintech_support %}
+The total duration (in seconds) a Zendesk ticket remained in the **"Pending Fintech Support"** status.  
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_internal_escalations %}
+The cumulative time (in seconds) a ticket spent in the **"Pending Internal Escalations"** state. 
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_psp %}
+The amount of time (in seconds) a ticket was marked as **"Pending PSP"** (Payment Service Provider).  
+{% enddocs %}
+
+
+ 
+
+

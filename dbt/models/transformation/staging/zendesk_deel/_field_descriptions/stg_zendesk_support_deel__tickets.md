@@ -132,6 +132,10 @@ Custom root cause tag for employee experience
 Custom root cause tag for Customer Support
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__root_cause_selector_app %} 
+Root cause selected by agents using the dedicated Zendesk app.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__user_role_in_admin %} 
 Custom tag to identify users' profile from admin
 {% enddocs %}

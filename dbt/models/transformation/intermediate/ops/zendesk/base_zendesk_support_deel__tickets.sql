@@ -257,6 +257,7 @@ final as (
         tickets.relationship_to_source,
         tickets.root_cause_employee_experience,
         tickets.custom_root_cause_support,
+        tickets.root_cause_selector_app,
         tickets.user_role_in_admin,
         tickets.issue_type,
         tickets.manual_kyc_root_cause,
@@ -288,6 +289,12 @@ final as (
         --         coalesce(legacy_rc.business_unit, cm.business_unit, 'no_business_unit_attributed') as business_unit, -- used for core modeling
         --         coalesce(legacy_rc.primary_product_code, cm.primary_product_code, 'no_primary_product_attributed') as primary_product_code, -- used for core modeling
         coalesce(legacy_rc.root_cause_team, cm.product_vertical_label) as product_vertical,
+
+        --temp for comparison between original RC field & Root Cause Selector app
+        cm1.domain_label as custom_domain_selector_app,
+        cm1.product_team_label as custom_product_team_selector_app,
+        cm1.product_vertical_label as product_vertical_selector_app,
+
         tickets.internal_help_reason,
         tickets.why_sla_missed,
         tickets.how_easy_difficult_was_this_to_handle,
@@ -391,6 +398,8 @@ final as (
         tickets
         left join domain_product_team_matching as cm
             on tickets.custom_root_cause_support = cm.root_cause_raw_name
+        left join domain_product_team_matching as cm1
+            on tickets.root_cause_selector_app = cm1.root_cause_raw_name
         left join channel_mappings as channel
             on tickets.ticket_id = channel.ticket_id
         left join sf_tier as sft

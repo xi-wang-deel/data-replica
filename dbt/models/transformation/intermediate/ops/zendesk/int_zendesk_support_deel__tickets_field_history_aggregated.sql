@@ -164,7 +164,32 @@ status_and_assignee_history as (
                     then field_updated_at
             end
         ) as first_open_at,
-        min(case when field_name = 'assignee_id' then field_updated_at end) as first_assigned_at
+        min(case when field_name = 'assignee_id' then field_updated_at end) as first_assigned_at,
+
+        --Fintech custom Status duration
+        sum(
+            case
+                when field_name_raw = '36827039686161' and field_value_raw = 1
+                    then datediff('second', field_updated_at, field_value_valid_to)
+                else 0
+            end
+        ) as duration_ft_pending_fintech_support,
+
+        sum(
+            case
+                when field_name_raw = '36827001842449' and field_value_raw = 1
+                    then datediff('second', field_updated_at, field_value_valid_to)
+                else 0
+            end
+        ) as duration_ft_pending_internal_escalations,
+
+        sum(
+            case
+                when field_name_raw = '36827000208145' and field_value_raw = 1
+                    then datediff('second', field_updated_at, field_value_valid_to)
+                else 0
+            end
+        ) as duration_ft_pending_psp
 
     from
         tickets_field_history
@@ -229,7 +254,12 @@ final as (
         status_assignee.closed_at,
         status_assignee.first_closed_at,
         status_assignee.first_open_at,
-        status_assignee.first_assigned_at
+        status_assignee.first_assigned_at,
+
+        status_assignee.duration_ft_pending_fintech_support,
+        status_assignee.duration_ft_pending_internal_escalations,
+        status_assignee.duration_ft_pending_psp
+
 
     from
         tickets as t

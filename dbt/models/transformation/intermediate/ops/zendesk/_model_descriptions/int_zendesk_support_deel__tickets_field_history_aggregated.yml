@@ -143,3 +143,15 @@ models:
       - name: solved_at
         description: |
           {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__solved_at") }}
+
+      - name: duration_ft_pending_fintech_support
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_fintech_support") }}
+
+      - name: duration_ft_pending_internal_escalations
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_internal_escalations") }}
+
+      - name: duration_ft_pending_psp
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_psp") }}

@@ -58,3 +58,16 @@ models:
       - name: via_channel_raw
         description: |
           {{ doc("base_zendesk_support_deel__tickets__via_channel_raw") }}
+
+      - name: root_cause_selector_app
+        description: |
+          {{ doc("zendesk_support_deel_tickets__root_cause_selector_app") }}
+
+      - name: custom_domain_selector_app
+        description: 'Temporary field to map vertical to root cause test selector app'
+
+      - name: custom_product_team_selector_app
+        description: 'Temporary field to map vertical to root cause test selector app'
+
+      - name: product_vertical_selector_app
+        description: 'Temporary field to map vertical to root cause test selector app'

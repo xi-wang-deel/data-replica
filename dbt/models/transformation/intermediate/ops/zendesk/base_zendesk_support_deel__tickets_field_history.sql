@@ -61,7 +61,12 @@
   '8448928283921',
   '24521908733969',
   '27086991233553',
-  '33236347017361'
+  '33236347017361',
+  '36827039686161',
+  '36827001842449',
+  '36827000208145',
+  '28305186218641',
+  '28305161767953'
 ) %}
 
 
@@ -75,7 +80,7 @@ with ticket_field_history as (
     {% if is_incremental() %} --noqa
         -- this filter will only be applied on an incremental run
         -- (uses >= to include records arriving later on the same day as the last run of this model)
-            and updated >= (select dateadd(day, -7, max(field_updated_at)) from {{ this }})
+            and updated >= (select dateadd(day, -7, max(field_updated_at)) from {{ this }}) -- noqa
 
     {% endif %} -- noqa
 ),
