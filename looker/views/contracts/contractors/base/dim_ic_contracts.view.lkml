@@ -2523,6 +2523,27 @@ view: dim_ic_contracts {
     description: "The total amount of cor deposit for the given contract."
   }
 
+  dimension: is_old_contract_after_upgrade {
+    type: yesno
+    group_label: "COR"
+    sql: ${TABLE}.is_old_contract_after_upgrade ;;
+    description: "Boolean showing whether the given contract has been upgraded to COR using contract upgrade flow."
+  }
+
+  dimension: is_new_contract_after_upgrade {
+    type: yesno
+    group_label: "COR"
+    sql: ${TABLE}.is_new_contract_after_upgrade ;;
+    description: "Boolean showing whether this is the COR contract after contract upgrade."
+  }
+
+  dimension: is_old_contract_terminated_after_upgrade {
+    type: yesno
+    group_label: "COR"
+    sql: ${TABLE}.is_old_contract_terminated_after_upgrade ;;
+    description: "Boolean showing whether the given contract has been upgraded to COR using contract upgrade flow and terminated due to the upgrade."
+  }
+
   dimension: fee_revenue_last_complete_month {
     type: number
     group_label: "Contract Revenue"
