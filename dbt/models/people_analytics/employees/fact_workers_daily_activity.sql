@@ -55,6 +55,7 @@ deelers_data as (
         contract_id,
         contract_type_main,
         worker_id,
+        work_email,
         hr_business_partner,
         dept_head,
         base_annual_compensation,
@@ -152,6 +153,7 @@ final as (
         end as ops_department,
         ddl.control_mapping as business_control,
         mi.manager_preferred_name,
+        mi.manager_work_email,
         mi.manager_route,
         coalesce(d.base_date = coalesce(dd.completion_date, dd.termination_end_date), false) as was_terminated_this_day,
         coalesce(
