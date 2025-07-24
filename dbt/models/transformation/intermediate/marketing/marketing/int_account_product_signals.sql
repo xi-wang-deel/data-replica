@@ -32,20 +32,12 @@ accounts as (
     select * from {{ ref('stg_deel_public__salesforce_accounts') }}
 ),
 
-amplitude_events as (
-    select *
-    from {{ ref('int_amplitude_events') }}
-    {% if is_incremental() %}  --noqa
-    where event_at >= (select max(event_at)::date from {{ this }}) - interval '7 days' --noqa
-    {% endif %}  --noqa
-),
-
 misclassification_assessments as (
     select *
     from {{ ref('stg_deel_public__worker_misclassification_assessments') }}
     where
         is_ai_answered = false
-        and misclassification_assessment_result = 'Employee'
+        and misclassification_assessment_result in ('Employee', 'Ambiguous')
         and assessment_status = 'COMPLETED'
     {% if is_incremental() %}  --noqa
         and created_at >= (select max(event_at)::date from {{ this }}) - interval '3 days' --noqa
@@ -60,25 +52,8 @@ eor_contracts as (
     {% endif %}  --noqa
 ),
 
-profiles as (
-    select * from {{ ref('int_profile') }}
-),
-
 eor_sow as (
     select * from {{ ref('int_eor_sow') }}
-),
-
-amplitude_events_enriched as (
-    select
-        ae.*,
-        cp.profile_id as client_profile_id,
-        hp.profile_id as hris_profile_id
-    from
-        amplitude_events as ae
-        left join profiles as cp
-            on ae.client_profile_uuid = cp.profile_uuid
-        left join profiles as hp
-            on ae.hris_employee_profile_uuid = hp.profile_uuid
 ),
 
 ic_contracts as (
@@ -88,8 +63,28 @@ ic_contracts as (
         contract_type_main = 'ic'
         and contract_type_group in ('fixed', 'payg')
 ),
-
 -- Signals
+
+misclassification_assessment_submitted as (
+    select
+        ma.organization_id,
+        null as client_profile_id,
+        'high_risk_misclassification_assessment_result' as event_category,
+        listagg(ma.hris_profile_id::varchar, ', ') as event_label,
+        'eor'  as primary_product_code,
+        ma.created_at + interval '3 days' as event_at
+    from
+        misclassification_assessments as ma
+        left join eor_contracts as ec
+            on
+                ma.organization_id = ec.organization_id
+                and ma.hris_profile_id = ec.hris_profile_id
+                and datediff('day', ma.created_at, ec.quote_requested_at) <= 3
+    where
+        ec.organization_id is null
+        and ma.created_at + interval '3 days' <= current_date
+    group by all
+),
 
 temp_eor_quote_requested as (
     select
@@ -147,7 +142,7 @@ active_ic_contract_created_24m as (
         null as event_label,
         'eor' as primary_product_code,
         -- +1 hour as tie breaker for events coincide with ic_contract_18m event
-        (created_at::date + interval '24 months') + interval '1 hour'  as event_at
+        (created_at::date + interval '24 months') + interval '1 hour' as event_at
     from ic_contracts
     where
         actual_end_date is null
@@ -156,6 +151,8 @@ active_ic_contract_created_24m as (
 ),
 
 unioned as (
+    select * from misclassification_assessment_submitted
+    union distinct
     select * from temp_eor_quote_requested
     union distinct
     select * from eor_quote_requested
