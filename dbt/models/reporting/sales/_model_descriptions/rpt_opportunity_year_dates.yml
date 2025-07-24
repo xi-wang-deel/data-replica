@@ -23,10 +23,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
 
-      - name: end_date_from_line_items
-        description: |
-          {{ doc("rpt_opportunity_year_dates__end_date_from_line_items") }}
-
       - name: has_quote
         description: |
           {{ doc("int_salesforce_opportunities__has_quote") }}
@@ -39,10 +35,6 @@ models:
         description: |
           {{ doc("rpt_opportunity_year_dates__order_form_year") }}
 
-      - name: start_date_from_line_items
-        description: |
-          {{ doc("rpt_opportunity_year_dates__start_date_from_line_items") }}
-
       - name: order_form_end_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__order_form_end_date") }}
@@ -51,10 +43,50 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__order_form_start_date") }}
 
+      - name: order_form_end_date_from_line_items
+        description: |
+          {{ doc("rpt_opportunity_year_dates__order_form_end_date_from_line_items") }}
+
+      - name: order_form_start_date_from_line_items
+        description: |
+          {{ doc("rpt_opportunity_year_dates__order_form_start_date_from_line_items") }}
+
+      - name: year_1_end_date_from_line_items
+        description: |
+          {{ doc("rpt_opportunity_year_dates__year_1_end_date_from_line_items") }}
+
+      - name: year_start_date_from_line_items
+        description: |
+          {{ doc("rpt_opportunity_year_dates__year_start_date_from_line_items") }}
+
+      - name: year_end_date_from_line_items
+        description: |
+          {{ doc("rpt_opportunity_year_dates__year_end_date_from_line_items") }}
+
+      - name: prev_max_year_end_date
+        description: |
+          {{ doc("rpt_opportunity_year_dates__prev_max_year_end_date") }}
+
+      - name: next_min_year_start_date
+        description: |
+          {{ doc("rpt_opportunity_year_dates__next_min_year_start_date") }}
+
+      - name: has_bad_line_item_data
+        description: |
+          {{ doc("rpt_opportunity_year_dates__has_bad_line_item_data") }}
+
+      - name: is_offset_end_date_valid_for_all_years
+        description: |
+          {{ doc("rpt_opportunity_year_dates__is_offset_end_date_valid_for_all_years") }}
+
       - name: order_form_year_end_date
         description: |
           {{ doc("rpt_opportunity_year_dates__order_form_year_end_date") }}
+        data_tests:
+          - not_null
 
       - name: order_form_year_start_date
         description: |
           {{ doc("rpt_opportunity_year_dates__order_form_year_start_date") }}
+        data_tests:
+          - not_null
