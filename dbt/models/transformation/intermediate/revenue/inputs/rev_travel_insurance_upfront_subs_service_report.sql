@@ -6,16 +6,7 @@
     tags = ['hourly', 'revenue']
 ) }}
 
-with conversion as (
-    select
-        conversion_date,
-        from_currency,
-        to_currency,
-        fx_rate as fx_rate_from_forex
-    from {{ ref('int_forex') }}
-),
-
-dates as (
+with dates as (
     select distinct date_trunc('month', date) as date_month
     from {{ ref('int_date') }}
 ),
@@ -49,7 +40,7 @@ invoices as (
     --invoice info block
         invoice_id,
         invoice_oid,
-        root_invoice_id,
+        parent_invoice_id,
         description as invoice_description,
         transaction_id,
         profile_id,
@@ -59,10 +50,12 @@ invoices as (
         issued_at,
         status,
         currency_rates,
+        conversion_rate,
+        currency,
         --subscriptions semi annual periods
         date_trunc('month', issued_at) as start_month,
         date_trunc('month', issued_at) + interval '11 month' as end_month --11 months considering the first month is counted in start month
-    from {{ ref('stg_deel_public__invoice') }}
+    from {{ ref('int_child_invoices') }}
     where
         status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
         and contract_id in (-234, -235, -240, -252)
@@ -77,7 +70,7 @@ travel_insurance as (
         coalesce(tr.transaction_id, inv.transaction_id) as transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
-        inv.root_invoice_id,
+        inv.parent_invoice_id,
         inv.invoice_description,
         c.contract_id,
         c.contract_oid,
@@ -88,11 +81,8 @@ travel_insurance as (
         inv.paid_at,
         inv.issued_at,
         inv.status,
-        'USD' as currency, --service reports just works in USD
-        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as rate,
-        inv.currency_rates['risks'][tr.currency]::numeric(38, 8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
+        inv.currency, --service reports just works in USD
+        inv.conversion_rate,
         sr.travel_insurance_upfront_monthly_fee
     from
         {{ ref('stg_deel_public__travel_insurances') }} as ti
@@ -122,7 +112,7 @@ final as (
         ti.transaction_id,
         ti.invoice_id,
         ti.invoice_oid,
-        ti.root_invoice_id,
+        ti.parent_invoice_id,
         ti.contract_id,
         ti.contract_type,
         ti.contract_oid,
@@ -136,20 +126,10 @@ final as (
         ti.currency,
         'travel_insurance' as type,
         ti.travel_insurance_upfront_monthly_fee,
-        ti.rate,
-        ti.fx_risks,
-        ti.fx_risk,
-        ti._fx_rate,
-        c.fx_rate_from_forex,
-        iff(ti.currency not like 'USD%' and ti.rate = 1, c.fx_rate_from_forex, ti._fx_rate) as fx_rate,
-        ti.travel_insurance_upfront_monthly_fee
-        / iff(ti.currency not like 'USD%' and ti.rate = 1, c.fx_rate_from_forex, ti._fx_rate) as travel_insurance_upfront_monthly_fee_usd
+        ti.conversion_rate as fx_rate,
+        div0null(ti.travel_insurance_upfront_monthly_fee, ti.conversion_rate) as travel_insurance_upfront_monthly_fee_usd
     from
         travel_insurance as ti
-        left join conversion as c
-            on
-                ti.currency = c.to_currency
-                and ti.paid_at::date = c.conversion_date
 )
 
 select *
