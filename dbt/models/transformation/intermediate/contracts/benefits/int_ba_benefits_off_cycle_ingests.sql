@@ -1,0 +1,47 @@
+-- int_ba_benefits_off_cycle_ingests
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'contracts',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        o.off_cycle_ingests_id,
+        o.contract_oid,
+        o.benefit_id,
+
+        -- Strings
+        o.benefit_name,
+        o.payroll_month,
+        o.enrollment_status,
+        o.type,
+        o.status,
+        o.country_code,
+        o.employee_selected_plan_name,
+        o.employee_selected_provider_name,
+
+        -- Numerics
+        o.final_client_contribution,
+        o.final_employee_contribution,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        o.created_at,
+        o.updated_at
+
+        -- Semi-structured data
+
+    from {{ ref('stg_deel_benefits__off_cycle_ingests') }} as o
+
+)
+
+select *
+from final

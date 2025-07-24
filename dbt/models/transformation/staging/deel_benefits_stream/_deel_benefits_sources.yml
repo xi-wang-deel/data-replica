@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: deel_benefits_stream
+    database: RAW
+    tables:
+      - name: contract_benefits_snapshots_history

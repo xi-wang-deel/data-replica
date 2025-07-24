@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: deel_benefits
-    database: RAW
+    database: raw
     tables:
       - name: benefits
       - name: benefit_dependents
@@ -18,3 +18,4 @@ sources:
       - name: discrimination_benefits
       - name: open_enrollments
       - name: qualifying_life_events
+      - name: off_cycle_ingests
