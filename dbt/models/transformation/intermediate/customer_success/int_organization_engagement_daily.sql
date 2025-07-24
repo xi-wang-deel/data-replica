@@ -31,7 +31,7 @@ order_forms as (
         max(oo.order_form_end_date) as latest_order_form_end_date,
         true as has_order_form
     from {{ ref('int_order_forms') }} as oo
-    left join {{ ref('int_date') }} as dd
+        left join {{ ref('int_date') }} as dd
             on
                 oo.order_form_start_date <= dd.date
                 and oo.order_form_end_date >= dd.date
@@ -314,7 +314,7 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
         dc.days_since_last_activity / nullif(engagement_cadence_window_days, 0) as activity_delay_ratio,
         dc.days_since_last_high_engagement_activity / nullif(engagement_cadence_window_days, 0) as high_engagement_activity_delay_ratio
 
-    from 
+    from
         daily_clients_with_activities_and_owners as dc
         left join order_forms as os
             on
@@ -339,7 +339,7 @@ is_deel_advocate_flag as (
         reporting_month,
         organization_id,
         true as is_deel_advocate
-    FROM {{ ref('int_organization_product_features_usage_monthly') }}
+    from {{ ref('int_organization_product_features_usage_monthly') }}
     where feature_name = 'deel_advocate'
 ),
 
@@ -410,7 +410,7 @@ daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
             when base.high_engagement_activity_delay_ratio <= 1 then 4
         end as csm_engagement_cadence_score
 
-    from 
+    from
         daily_client_engagement_base as base
         left join {{ ref('cs_engagement_framework') }} as framework
             on
@@ -418,7 +418,7 @@ daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
                 and client_engagement_status = framework.framework_engagement
         left join is_deel_advocate_flag as daf
             on
-                base.reporting_date = daf.reporting_month
+                date_trunc('month', base.reporting_date) = daf.reporting_month
                 and base.organization_id = daf.organization_id
 ),
 
