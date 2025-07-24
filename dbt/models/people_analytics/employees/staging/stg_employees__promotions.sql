@@ -5,7 +5,8 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
     schema = 'employees',
-    tags = ['people']
+    tags = ['people'],
+    enabled = false
   )
 }}
 
@@ -18,7 +19,6 @@ with final as (
         -- Strings
         worker_name,
         worker_status,
-        source,
         old_job_title,
         new_job_title,
         job_level,
