@@ -39,6 +39,10 @@ historical_amortized_revenue as (
         r.currency,
         rs.revenue_stream_id,
         r.line_item_description,
+        null as payspace_organization_id,
+        null as payspace_entity_name,
+        null as no_prefix_payspace_organization_id,
+        null as organization_id,
         null as amount_local,
         null as transaction_month,
         null as start_date,
@@ -56,7 +60,15 @@ customer_stats as (
 ),
 
 revenue_line_details as (
-    select *
+    select
+        *,
+        case
+            when
+                transaction_month >= '2025-06-01'
+                and substr(to_varchar(payspace_organization_id), 1, 2) in ('10', '20')
+                then substr(to_varchar(payspace_organization_id), 3)
+            else to_varchar(payspace_organization_id)
+        end as no_prefix_payspace_organization_id
     from {{ ref('stg_payspace_s3__revenue_line_stats') }}
     where
         is_deposit = false
@@ -129,6 +141,10 @@ enriched_invoices as (
         rev.payspace_entity_id,
         rev.amount_local,
         rev.transaction_month,
+        rev.payspace_organization_id,
+        rev.payspace_entity_name,
+        rev.no_prefix_payspace_organization_id,
+        mod(abs(hash(rev.no_prefix_payspace_organization_id)), 1000000) + 1000000 as organization_id,
         cs.billing_currency as currency,
         plim.deel_revenue_stream_id as revenue_stream_id,
         rev.line_item_description,
@@ -161,6 +177,10 @@ amortization_spine as (
         inv.currency,
         inv.revenue_stream_id,
         inv.line_item_description,
+        inv.payspace_organization_id,
+        inv.payspace_entity_name,
+        inv.no_prefix_payspace_organization_id,
+        inv.organization_id,
         inv.amount_local,
         inv.transaction_month,
         inv.start_date,
@@ -186,10 +206,13 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['hist.month', 'hist.unique_key']) }} as unique_key,
         hist.month,
-        null as payspace_organization_id,
         hist.payspace_entity_id,
         hist.revenue_stream_id,
         hist.line_item_description,
+        hist.payspace_organization_id,
+        hist.payspace_entity_name,
+        hist.no_prefix_payspace_organization_id,
+        hist.organization_id,
         hist.amount_local,
         hist.transaction_month,
         hist.start_date,

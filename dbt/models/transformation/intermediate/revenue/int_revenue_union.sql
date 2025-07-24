@@ -210,7 +210,7 @@ with revenue_union as (
         null as payment_method,
         null as profile_id,
         null as team_id,
-        null as organization_id,
+        organization_id,
         false as is_card_transaction,
         month as revenue_date,
         month as sales_revenue_date,
