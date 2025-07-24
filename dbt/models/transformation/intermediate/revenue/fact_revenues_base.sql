@@ -238,8 +238,6 @@ final as (
                 and date_trunc('month', b.revenue_date) = src.reporting_month
                 and b.primary_product_code = src.primary_product_code
                 and rs.business_unit = src.business_unit
-    where b.organization_id not in ('220727') --it's temporary due to the whitelabel revolut testing.
-    --this org was created specially for the revolut whitelabel so don't affect revolut as client
 )
 
 select *

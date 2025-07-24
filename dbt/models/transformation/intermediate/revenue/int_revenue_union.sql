@@ -2027,6 +2027,7 @@ with revenue_union as (
             and revenue_stream_id in (86, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110)
         )
 
+
     union all
 
     select
@@ -2685,3 +2686,4 @@ select
         ) }} as revenue_key,
     *
 from final
+
