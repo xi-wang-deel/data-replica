@@ -165,6 +165,10 @@ models:
       - name: has_order_form
         description: |
           {{ doc("int_organization_engagement_daily__has_order_form") }}
+      
+      - name: is_deel_advocate
+        description: |
+          {{ doc("int_organization_engagement_daily__is_deel_advocate") }}
 
       - name: reporting_date
         description: |

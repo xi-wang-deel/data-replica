@@ -136,6 +136,10 @@ Defines if organization grew its SaaS Revenue in 25% or more when compared with 
 Defines if organization had an active Order Form in admin in the reporting date.
 {% enddocs %}
 
+{% docs int_organization_engagement_daily__is_deel_advocate %}
+Defines if organization is deel advocate in the reporting date.
+{% enddocs %}
+
 {% docs int_organization_engagement_daily__last_activity_date %}
 Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type names: 'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/WhatsApp'.
 {% enddocs %}

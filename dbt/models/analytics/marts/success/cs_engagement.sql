@@ -174,6 +174,7 @@ final as (
         de.has_new_saas_primary_product_added,
         de.has_saas_expansion,
         de.has_order_form,
+        de.is_deel_advocate,
         de.is_active_in_month,
         tb.organization_id is not null as was_active_end_last_quarter,
         (

@@ -334,9 +334,19 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
                 and dc.adjusted_month = rm.reporting_month
 ),
 
+is_deel_advocate_flag as (
+    select
+        reporting_month,
+        organization_id,
+        true as is_deel_advocate
+    FROM {{ ref('int_organization_product_features_usage_monthly') }}
+    where feature_name = 'deel_advocate'
+),
+
 daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
     select
         base.*,
+        coalesce(daf.is_deel_advocate, false) as is_deel_advocate,
         base.golden_threshold - base.total_golden_points as total_points_to_golden,
         base.engagement_window_length - base.days_since_last_activity as engagement_window_remaining,
         (
@@ -406,6 +416,10 @@ daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
             on
                 base.has_order_form = framework.has_order_form
                 and client_engagement_status = framework.framework_engagement
+        left join is_deel_advocate_flag as daf
+            on
+                base.reporting_date = daf.reporting_month
+                and base.organization_id = daf.organization_id
 ),
 
 final as ( -- Classify the engagement status on daily level
@@ -456,6 +470,7 @@ final as ( -- Classify the engagement status on daily level
         has_new_saas_primary_product_added,
         has_saas_expansion,
         has_order_form,
+        is_deel_advocate,
 
         -- Dates
         reporting_date,

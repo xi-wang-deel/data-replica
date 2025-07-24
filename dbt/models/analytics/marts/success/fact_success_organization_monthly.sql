@@ -313,6 +313,7 @@ irom_enriched as (
         e.engagement_window_length,
         e.days_since_last_activity,
         e.days_since_last_non_email_activity,
+        e.is_deel_advocate,
         cts.has_high_risk_competitor,
         cts.is_protected_client,
         cts.data_score,
@@ -487,6 +488,7 @@ final as (
         ihgma.is_high_growth_client_6m_based_on_final_segment,
         ihgma.is_high_growth_client_12m_based_on_initial_segment,
         ihgma.is_high_growth_client_12m_based_on_final_segment,
+        iromel.is_deel_advocate,
 
         -- Strings --
         iromel.saas_revenue_activity_type,

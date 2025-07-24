@@ -149,6 +149,10 @@ models:
       - name: has_order_form
         description: |
           {{ doc("fact_success_organization_monthly__has_order_form") }}
+      
+      - name: is_deel_advocate
+        description: |
+          {{ doc("int_organization_engagement_daily__is_deel_advocate") }}
 
       - name: is_high_growth_client_3m_based_on_initial_segment
         description: |
