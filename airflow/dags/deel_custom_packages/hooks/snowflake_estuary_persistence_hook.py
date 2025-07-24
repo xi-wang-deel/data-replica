@@ -96,8 +96,7 @@ class SnowflakeEstuaryPersistenceHook():
             from landing_tables
             left join landing_streams
                 on landing_tables.full_table_name = landing_streams.table_name
-            where landing_streams.invalid_reason is null
-                or upper(landing_streams.invalid_reason)!= 'N/A'
+            where landing_streams.table_name is null
         """
 
         try:
@@ -522,7 +521,8 @@ class SnowflakeEstuaryPersistenceHook():
                             snowflake_warehouse=self.snowflake_warehouse,
                             snowflake_database=stream["TABLE_DATABASE"],
                             snowflake_schema=stream["TABLE_SCHEMA"],
-                            snowflake_table=stream["TABLE_NAME"]
+                            snowflake_table=stream["TABLE_NAME"],
+                            force_replace=True
                         )
                     )
 
