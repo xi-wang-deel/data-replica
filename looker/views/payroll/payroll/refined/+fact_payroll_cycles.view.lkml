@@ -87,6 +87,13 @@ view: +fact_payroll_cycles {
     sql: ${hours_between_expected_to_submitted}/24 ;;
   }
 
+  dimension: is_usp_offplatform_payment {
+    type: yesno
+    group_label: "Payroll Flags"
+    description: "Boolean flag to show was usp payment off platform or not. The logic to define off platform payments: net salary is 0 and liabilities is > 0"
+    sql: case when ${liabilities} > 0 and ${net_salaries} = 0 then true else false end ;;
+  }
+
   dimension_group: first_payroll_submitted_pacific {
     type: time
     datatype: datetime
