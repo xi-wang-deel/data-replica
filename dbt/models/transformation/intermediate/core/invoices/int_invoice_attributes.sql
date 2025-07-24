@@ -295,7 +295,8 @@ service_reports as (
     select
         invoice_id,
         period_id,
-        type
+        type,
+        amount
     from {{ ref('stg_deel_public__service_reports') }}
 ),
 
@@ -393,6 +394,17 @@ dbc_used_hourly_report as (
         abs(sum(total_usd)) as prepaid_billing_credits_amount_usd
     from {{ ref('int_hourly_report') }}
     where type = 'prepaid_billing'
+    group by all
+),
+
+dbc_used_service_report as (
+    select
+        invoice_id,
+        abs(sum(amount)) as prepaid_billing_credits_amount_usd
+    from service_reports
+    where
+        type = 'prepaid_billing'
+        and amount < 0 -- debit and credit reports have the same type, filtering only debit
     group by all
 ),
 
@@ -625,7 +637,8 @@ invoice_contract_type_attributes as (
         psfr.failure_code,
         psfr.failure_description,
         psfr.payload,
-        dbchr.prepaid_billing_credits_amount_usd
+        coalesce(dbchr.prepaid_billing_credits_amount_usd, 0)
+        + coalesce(dbcsr.prepaid_billing_credits_amount_usd, 0) as prepaid_billing_credits_amount_usd
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -688,6 +701,8 @@ invoice_contract_type_attributes as (
             on i.invoice_id = ps2.invoice_id
         left join dbc_used_hourly_report as dbchr
             on i.invoice_id = dbchr.invoice_id
+        left join dbc_used_service_report as dbcsr
+            on i.invoice_id = dbcsr.invoice_id
 ),
 
 final as (
