@@ -102,6 +102,12 @@ form_submitted,eor_vs_entity_calculator,,100,100
 form_submitted,eor_comparison_tool,,100,100
 form_submitted,employee_salary_calculator,,100,100
 form_submitted,misclassification_quiz,,100,100
+form_submitted,take_home_pay_calculator,,100,100
+form_submitted,employee_cost_calculator,,100,100
+form_submitted,global_hiring_insights,,100,100
+form_submitted,benefits_tool,,100,100
+form_submitted,employment_comparison,,100,100
+form_submitted,misclassification_assesment,,100,100
 page_clicked,navattic_demo,,100,100
 product_lead_qualified,temp_eor_quote_opening_entity,,0,60
 product_lead_qualified,eor_quote_not_accepted_5_days,,0,60
