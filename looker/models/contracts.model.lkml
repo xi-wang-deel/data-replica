@@ -30,6 +30,7 @@ include: "/looker/views/contracts/eor/refined/+dim_eor_contracts.view.lkml"
 include: "/looker/views/core/base/contract_personal_information.view.lkml"
 include: "/looker/views/core/base/dim_hris_profiles.view.lkml"
 include: "/looker/views/core/base/dim_legal_entity.view.lkml"
+include: "/looker/views/core/refined/+dim_legal_entity.view.lkml"
 include: "/looker/views/core/base/dim_organization.view.lkml"
 include: "/looker/views/core/base/dim_profile.view.lkml"
 include: "/looker/views/core/invoices/base/fact_hourly_report.view.lkml"
@@ -449,6 +450,15 @@ explore: contracts_activity {
     type: left_outer
     relationship: many_to_one
     sql_on: ${contracts_activity.hris_profile_id} = ${dim_hris_profiles.hris_profile_id}  ;;
+  }
+
+  join: credit_scores {
+    from: dim_legal_entity
+    view_label: "Legal Entities Credit Scores"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${credit_scores.legal_entity_id} = ${contracts_activity.client_legal_entity_id} ;;
+    fields: [credit_scores.credit_score, credit_scores.credit_score_cleaned, credit_scores.credit_limit, credit_scores.credit_limit_currency, credit_scores.credit_score_created_date, credit_scores.credit_score_created_month, credit_scores.credit_score_updated_date, credit_scores.credit_score_updated_month]
   }
 }
 
