@@ -105,3 +105,4 @@ sources:
       - name: safeguard_payroll_cycles
       - name: deel_sales_desk_resolution_rating
       - name: employee_benefits_healthcare
+      - name: product_feature_list_and_scope

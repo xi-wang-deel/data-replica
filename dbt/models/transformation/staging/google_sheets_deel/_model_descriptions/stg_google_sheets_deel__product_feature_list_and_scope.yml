@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__product_feature_list_and_scope
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the RAW.GOOGLE_SHEETS_INHOUSE_INGESTION.PRODUCT_FEATURE_LIST_AND_SCOPE source for downstream data modeling.
+      The file is a mapping of product teams by product feature, who is the main engineer, product manager etc.. 
+      The data is ingested from the following spreadsheet https://docs.google.com/spreadsheets/d/15bGCrJ_mOe8aLkkbjGtFfdJENWXO2sSRS7QjQISM1K8/edit?gid=0#gid=0
+    columns:
+      - name: engineering_manager
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__engineering_manager") }}
+      
+      - name: product_team
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__product_team") }}
+      
+      - name: engineering_director
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__engineering_director") }}
+      
+      - name: product_vertical
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__product_vertical") }}
+      
+      - name: domain
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__domain") }}
+      
+      - name: product_manager
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__product_manager") }}
+      
+      - name: known_gaps_future_plans_upcoming_improvements_or_limitations
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__known_gaps_future_plans_upcoming_improvements_or_limitations") }}
+      
+      - name: what_this_feature_is_not_about_bulleted_outofscope_items
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__what_this_feature_is_not_about_bulleted_outofscope_items") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__description") }}
+      
+      - name: dependencies_collaboration_points_systems_or_teams_relied_upon
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__dependencies_collaboration_points_systems_or_teams_relied_upon") }}
+      
+      - name: product_feature_list
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__product_feature_list") }}
+      
+      - name: product_head
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__product_head") }}
+      
+      - name: what_this_feature_is_about_bulleted_usecases
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__what_this_feature_is_about_bulleted_usecases") }}
+      
+      - name: product_director
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__product_director") }}
+      
+      - name: pod
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__pod") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope___row") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: inserted_at
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__inserted_at") }}
+      

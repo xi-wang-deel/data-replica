@@ -325,6 +325,34 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gtm_product_feature") }}
 
+      - name: product_feature_engineering_manager
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__engineering_manager") }}
+
+      - name: product_feature_product_team
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__product_team") }}
+
+      - name: product_feature_engineering_director
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__engineering_director") }}
+
+      - name: product_feature_product_vertical
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__product_vertical") }}
+
+      - name: product_feature_product_manager
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__product_manager") }}
+
+      - name: product_feature_product_head
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__product_head") }}
+
+      - name: product_feature_product_director
+        description: |
+          {{ doc("stg_google_sheets_deel__product_feature_list_and_scope__product_director") }}
+
       - name: gtm_this_ticket_is_related_to
         description: |
           {{ doc("int_jira_deel_issues__gtm_this_ticket_is_related_to") }}

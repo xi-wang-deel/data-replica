@@ -79,6 +79,32 @@ jira_groups_mapping as (
     from {{ ref('stg_google_sheets_deel__jira_manual_mappings_groups') }}
 ),
 
+gtm_product_feature_details as (
+    select product_feature_list,
+           product_team,
+           product_vertical,
+           product_manager,
+           product_head,
+           product_director,
+           engineering_manager,
+           engineering_director,
+           row_number() over (
+              partition by product_feature_list
+              order by
+                -- fewest nulls first
+                (
+                  case when product_team is null then 1 else 0 end +
+                  case when product_vertical is null then 1 else 0 end +
+                  case when product_manager is null then 1 else 0 end +
+                  case when product_head is null then 1 else 0 end +
+                  case when product_director is null then 1 else 0 end +
+                  case when engineering_manager is null then 1 else 0 end +
+                  case when engineering_director is null then 1 else 0 end
+                ) asc
+            ) as row_rank
+    from {{ ref('stg_google_sheets_deel__product_feature_list_and_scope') }}
+),
+
 active_issue_field_history_fields as ( --retrieve all active_issue_field_history fields
     select
         {{ dbt_utils.star(from=ref('base_jira_deel__customfields'),
@@ -610,6 +636,13 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_release_type,
         aifhf.gtm_rollout_plan,
         aifhf.gtm_product_feature,
+        product_feature_details.product_team product_feature_product_team,
+        product_feature_details.product_vertical product_feature_product_vertical,
+        product_feature_details.product_manager product_feature_product_manager,
+        product_feature_details.product_head product_feature_product_head,
+        product_feature_details.product_director product_feature_product_director,
+        product_feature_details.engineering_manager product_feature_engineering_manager,
+        product_feature_details.engineering_director product_feature_engineering_director,
         aifhf.gtm_this_ticket_is_related_to,
         aifhf.gtm_pmm,
         aifhf.gtm_product_director,
@@ -1598,6 +1631,9 @@ final as ( -- final to combine all CTEs
                 and jgm3.field_name = 'transformed_issue_type'
         left join deel_org_chart as assignee_org
             on ilspr.assignee_email = assignee_org.deel_work_email
+        left join gtm_product_feature_details as product_feature_details
+            on aifhf.gtm_product_feature = product_feature_details.product_feature_list
+            and product_feature_details.row_rank = 1
 
 
 )
