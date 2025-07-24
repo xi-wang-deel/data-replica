@@ -12,7 +12,6 @@
 
 {% set deferred_countries = ('AE') %}
 
-
 with child_invoices as (
     select
         *,

@@ -22,7 +22,7 @@
     '75','137','42','131',
     '138', '132', '140', '141', '178',
     '179', '176', '177', '145', '81',
-    '79', '65', '64', '46', '36')
+    '79', '65', '64', '46', '36', '147', '148')
 %}
 
 with revenue_union as (
@@ -369,7 +369,7 @@ with revenue_union as (
     where
         amount > 0
         and
-         ((
+        ((
             revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'
         )
         or
