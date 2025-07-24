@@ -395,3 +395,15 @@
   named_range: deel_desk_csat_score_ingestion
   schedule: HOURS_06
   owner: ops
+
+- table_name: equity_promotions_grant
+  sheet_url: https://docs.google.com/spreadsheets/d/1lvAdg3T6MrMloxLlM9g4PTNFXTl_3aBEL7SFHr2spL0/edit?gid=0#gid=0
+  named_range: promotions_ingestion
+  schedule: HOURS_06
+  owner: people
+
+- table_name: equity_transfers_grant
+  sheet_url: https://docs.google.com/spreadsheets/d/1lvAdg3T6MrMloxLlM9g4PTNFXTl_3aBEL7SFHr2spL0/edit?gid=0#gid=0
+  named_range: transfers_ingestion
+  schedule: HOURS_06
+  owner: people
