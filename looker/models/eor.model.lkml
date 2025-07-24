@@ -894,6 +894,12 @@ explore: eor_contracts_expected_to_start_aggregated {
   view_label: "» EOR Contracts Expected to Start Aggregated"
 }
 
+explore: eor_employee_data_management_templates{
+  from: dim_employee_data_management_templates
+  label: "Templates and Data Points"
+  view_label: "» Templates and Data Points"
+}
+
 explore: eor_quote_validation_logs {
   from: eor_quote_validation_logs
   label: "EOR Quote Validation logs"
