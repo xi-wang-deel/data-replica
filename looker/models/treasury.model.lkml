@@ -34,6 +34,7 @@ include: "/looker/views/reporting/treasury/*/*rpt_fx_forecast_consolidated_histo
 
 
 
+
 ################
 #---EXPLORES---#
 ################
@@ -169,6 +170,7 @@ explore: financial_account {
     type: left_outer
     sql_on:  ${financial_account.financial_institution_id} = ${financial_institution.financial_institution_id} ;;
   }
+
 }
 
 explore: sardine_payments {
@@ -247,6 +249,20 @@ explore: fact_treasury_account_balance_diffs {
     relationship: many_to_one
     type: left_outer
     sql_on: ${treasury_financial_institution.financial_institution_id} = ${treasury_account.financial_institution_id} ;;
+  }
+  join: interest_rate {
+    from:  fact_interest_rates
+    view_label: "05. Interest Rates"
+    relationship: one_to_one
+    type: left_outer
+    sql_on:  ${fact_treasury_account_balance_diffs.balance_at_date} = ${interest_rate.date_date} ;;
+  }
+  join: revenue_summaries {
+    from:  fact_revenue_summaries
+    view_label: "06. Revenue Summaries"
+    relationship: one_to_one
+    type: left_outer
+    sql_on:  ${fact_treasury_account_balance_diffs.balance_at_date} = ${revenue_summaries.revenue_date} ;;
   }
 }
 
