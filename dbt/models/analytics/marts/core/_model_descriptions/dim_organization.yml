@@ -1181,6 +1181,10 @@ models:
       - name: first_order_form_signed_date
         description: |
           {{ doc("dim_organization__first_order_form_signed_date") }}
+      
+      - name: last_order_form_signed_date
+        description: |
+          {{ doc("dim_organization__last_order_form_signed_date") }}
 
       - name: first_order_form_start_date
         description: |

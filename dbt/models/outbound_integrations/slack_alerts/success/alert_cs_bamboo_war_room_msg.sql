@@ -37,7 +37,9 @@ gs_inbound_orgs as (
 order_form as (
     select
         organization_id,
-        has_active_order_form as has_order_form
+        case when last_order_form_signed_date between current_date() - interval '7 day' and current_date() then true end as had_of_signed_last_week,
+        -- date bamboo initiative started
+        case when last_order_form_signed_date > '2025-02-20' then true end as had_of_signed_since_initiative
     from {{ ref('dim_organization') }}
 ),
 
@@ -65,7 +67,8 @@ opportunities as (
         e.client_engagement_status as engagement_curve,
         gso.last_month_revenue_saas,
         gso.count_contracts_active_eor,
-        coalesce(orf.has_order_form, false) as has_active_order_form
+        coalesce(orf.had_of_signed_last_week, false) as had_order_form_signed_last_week,
+        coalesce(orf.had_of_signed_since_initiative, false) as had_order_form_signed_since_initiative
     from gs_inbound_orgs as gsi
     left join gs_outbound_orgs as gso
         on gsi.organization_id = gso.organization_id
@@ -81,14 +84,23 @@ opportunities_enriched as (
         count(*) as total_opportunities,
         sum(case when region_rev_ops = 'EMEA' then 1 end) as total_emea_opportunities,
         sum(case when region_rev_ops != 'EMEA' then 1 end) as total_apac_nam_opportunities,
-        -- closed won opportunities
-        sum(case when has_active_order_form then 1 end) as total_closed_won_opportunities,
-        sum(case when has_active_order_form and region_rev_ops = 'EMEA' then 1 end) as total_emea_closed_won_opportunities,
-        sum(case when has_active_order_form and region_rev_ops != 'EMEA' then 1 end) as total_apac_nam_closed_won_opportunities,
+        -- closed won opportunities this week
+        sum(case when had_order_form_signed_last_week then 1 end) as tw_closed_won_opportunities,
+        sum(case when had_order_form_signed_last_week and region_rev_ops = 'EMEA' then 1 end) as tw_emea_closed_won_opportunities,
+        sum(case when had_order_form_signed_last_week and region_rev_ops != 'EMEA' then 1 end) as tw_apac_nam_closed_won_opportunities,
+        -- closed won opportunities since start of initiative
+        sum(case when had_order_form_signed_since_initiative then 1 end) as total_closed_won_opportunities,
+        sum(case when had_order_form_signed_since_initiative and region_rev_ops = 'EMEA' then 1 end) as total_emea_closed_won_opportunities,
+        sum(case when had_order_form_signed_since_initiative and region_rev_ops != 'EMEA' then 1 end) as total_apac_nam_closed_won_opportunities,
         -- percentages
-        total_closed_won_opportunities/total_emea_opportunities * 100 as per_closed_won_opportunities,
+        total_closed_won_opportunities/total_opportunities * 100 as per_closed_won_opportunities,
         to_char(round(per_closed_won_opportunities, 1), 'FM999.0') || '%' as per_closed_won_opportunities_formatted,
-        to_char(round(25 - per_closed_won_opportunities, 1), 'FM999.0') || '%' as gap_to_target
+        case
+        when per_closed_won_opportunities < 15 then
+            to_char(round(15 - per_closed_won_opportunities, 1), 'FM999.0') || '% gap to target'
+        else
+            '+' || to_char(round(per_closed_won_opportunities - 15, 1), 'FM999.0') || '% above target'
+        end as gap_to_target
     from opportunities
 )
 
@@ -98,19 +110,25 @@ select
         '\n\n',
         'W/C ', dateadd(day, -5, current_date),'- Weekly Bamboo War Room Update',
         '\n\n',
-        '*EMEA Focus opportunities*:', coalesce(cast(total_emea_opportunities as text), 'N/A'),
-        '\n',
-        '`Closed Won:` ', coalesce(cast(total_emea_closed_won_opportunities as text), 'N/A'),
+        '*EMEA Focus opportunities*:', coalesce(cast(total_emea_opportunities as text), '0'),
         '\n\n',
-        '*NAM & APAC Focus opportunities*:', coalesce(cast(total_apac_nam_opportunities as text), 'N/A'),
-        '\n',
-        '`Closed Won:` ', coalesce(cast(total_apac_nam_closed_won_opportunities as text), 'N/A'),
+        '`Closed Won this week:` ', coalesce(cast(tw_emea_closed_won_opportunities as text), '0'),
         '\n\n',
-        '*Overall progress toward our 25% Closed Won goal by EOQ*:',
-        '\n',
-        coalesce(cast(total_closed_won_opportunities as text), 'N/A'),' of ', coalesce(cast(total_emea_opportunities as text), 'N/A'), ' → '
-        , coalesce(cast(per_closed_won_opportunities_formatted as text), 'N/A'), '\n',
-        coalesce(cast(gap_to_target as text), 'N/A'),' gap to target',
+        '`Closed Won since initiative started:` ', coalesce(cast(total_emea_closed_won_opportunities as text), '0'),
+        '\n\n',
+        '*NAM & APAC Focus opportunities*:', coalesce(cast(total_apac_nam_opportunities as text), '0'),
+        '\n\n',
+        '`Closed Won this week:` ', coalesce(cast(tw_apac_nam_closed_won_opportunities as text), '0'),
+        '\n\n',
+        '`Closed Won since initiative started:` ', coalesce(cast(total_apac_nam_closed_won_opportunities as text), '0'),
+        '\n\n',
+        '*Overall progress toward our 15% Closed Won goal by EOQ*:',
+        '\n\n',
+        '`Closed Won since initiative started on Feb 20th:` ', coalesce(cast(total_closed_won_opportunities as text), '0'),
+        '\n\n',
+        coalesce(cast(total_closed_won_opportunities as text), '0'),' of ', coalesce(cast(total_opportunities as text), '0'), ' → '
+        , coalesce(cast(per_closed_won_opportunities_formatted as text), '0'), '\n',
+        coalesce(cast(gap_to_target as text), '0'),
         '\n\n',
         'cc: <@U0877AC6718>, <@S06GDRF5W83>'
     ) as slack_message

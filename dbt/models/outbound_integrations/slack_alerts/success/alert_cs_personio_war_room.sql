@@ -37,7 +37,9 @@ gs_inbound_orgs as (
 order_form as (
     select
         organization_id,
-        has_active_order_form as has_order_form
+        case when last_order_form_signed_date between current_date() - interval '7 day' and current_date() then true end as had_of_signed_last_week,
+        -- date personio initiative started
+        case when last_order_form_signed_date > '2025-06-09' then true end as had_of_signed_since_initiative
     from {{ ref('dim_organization') }}
 ),
 
@@ -65,7 +67,8 @@ opportunities as (
         e.client_engagement_status as engagement_curve,
         gso.last_month_revenue_saas,
         gso.count_contracts_active_eor,
-        coalesce(orf.has_order_form, false) as has_active_order_form
+        coalesce(orf.had_of_signed_last_week, false) as had_order_form_signed_last_week,
+        coalesce(orf.had_of_signed_since_initiative, false) as had_order_form_signed_since_initiative
     from gs_inbound_orgs as gsi
     left join gs_outbound_orgs as gso
         on gsi.organization_id = gso.organization_id

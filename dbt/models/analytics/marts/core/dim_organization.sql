@@ -278,6 +278,7 @@ order_forms as (
     select
         organization_id,
         min(signed_date) as first_order_form_signed_date,
+        max(signed_date) as last_order_form_signed_date,
         min(order_form_start_date) as first_order_form_start_date,
         max(order_form_end_date) as last_order_form_end_date,
         boolor_agg(is_active_order_form) as has_active_order_form,
@@ -635,6 +636,7 @@ final as (
         base_organization.max_churn_month,
         base_organization.mandatory_overdue_fee_setting_created_at,
         order_forms.first_order_form_signed_date,
+        order_forms.last_order_form_signed_date,
         order_forms.first_order_form_start_date,
         order_forms.last_order_form_end_date,
 

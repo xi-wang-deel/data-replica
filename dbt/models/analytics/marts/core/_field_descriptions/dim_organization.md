@@ -289,6 +289,10 @@ Organization either has an active order form today, or the order form is already
 Earliest date that an order form was signed
 {% enddocs %}
 
+{% docs dim_organization__last_order_form_signed_date %}
+Last date that an order form was signed
+{% enddocs %}
+
 {% docs dim_organization__first_order_form_start_date %}
 First start date across all order forms in the org
 {% enddocs %}
