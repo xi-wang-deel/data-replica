@@ -29,7 +29,8 @@ gs_inbound_orgs as (
         status,
         contractor_eor_provider
     from {{ ref('stg_gainsight_deel__company') }}
-    where hris in ('bamboohr', 'Bamboo')
+    where
+        hris in ('bamboohr', 'Bamboo')
         and region_rev_ops is not null
         and status = 'Active'
 ),
@@ -38,8 +39,7 @@ order_form as (
     select
         organization_id,
         case when last_order_form_signed_date between current_date() - interval '7 day' and current_date() then true end as had_of_signed_last_week,
-        -- date bamboo initiative started
-        case when last_order_form_signed_date > '2025-02-20' then true end as had_of_signed_since_initiative
+        case when last_order_form_signed_date > '2025-06-01' then true end as had_of_signed_since_initiative
     from {{ ref('dim_organization') }}
 ),
 
@@ -47,7 +47,7 @@ engagement as (
     select
         organization_id,
         date_trunc('month', reporting_date) as reporting_month,
-        max(client_engagement_status) as client_engagement_status,
+        max(client_engagement_status) as client_engagement_status
     from {{ ref('cs_engagement') }}
     where date_trunc('month', reporting_date) = date_trunc('month', current_date)
     group by 1, 2
@@ -70,12 +70,12 @@ opportunities as (
         coalesce(orf.had_of_signed_last_week, false) as had_order_form_signed_last_week,
         coalesce(orf.had_of_signed_since_initiative, false) as had_order_form_signed_since_initiative
     from gs_inbound_orgs as gsi
-    left join gs_outbound_orgs as gso
-        on gsi.organization_id = gso.organization_id
-    left join order_form as orf
-        on gsi.organization_id = orf.organization_id
-    left join engagement as e
-        on gso.organization_id = e.organization_id
+        left join gs_outbound_orgs as gso
+            on gsi.organization_id = gso.organization_id
+        left join order_form as orf
+            on gsi.organization_id = orf.organization_id
+        left join engagement as e
+            on gso.organization_id = e.organization_id
 )
 
 select *

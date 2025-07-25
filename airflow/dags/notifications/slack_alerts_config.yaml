@@ -197,8 +197,8 @@
 - name: cs_personio_war_room
   owner: customer_success 
   type: send_query_results
-  schedule_interval: '0 * * * *'
-  channel: C096TSTMBE2
+  schedule_interval: '0 10 * * 5'
+  channel: C08VD930A86
   message: |
     :bar_chart: Weekly Opportunity Report
     Please find all the opportunities flagged for this week below.
@@ -207,16 +207,16 @@
 - name: cs_personio_war_room_msg
   owner: customer_success 
   type: query_output_to_message
-  schedule_interval: '0 * * * *'
-  channel: C096TSTMBE2
+  schedule_interval: '0 10 * * 5'
+  channel: C08VD930A86
   message: ''
   model: alert_cs_personio_war_room_msg
 
 - name: cs_bamboo_war_room
   owner: customer_success 
   type: send_query_results
-  schedule_interval: '0 * * * *'
-  channel: C096TSTMBE2
+  schedule_interval: '0 10 * * 5'
+  channel: C08E8ADDL3C
   message: |
     :bar_chart: Weekly Opportunity Report
     Please find all the opportunities flagged for this week below.
@@ -225,8 +225,8 @@
 - name: cs_bamboo_war_room_msg
   owner: customer_success 
   type: query_output_to_message
-  schedule_interval: '0 * * * *'
-  channel: C096TSTMBE2
+  schedule_interval: '0 10 * * 5'
+  channel: C08E8ADDL3C
   message: ''
   model: alert_cs_bamboo_war_room_msg
 
