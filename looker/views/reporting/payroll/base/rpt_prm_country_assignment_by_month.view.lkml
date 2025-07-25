@@ -54,6 +54,12 @@ view: rpt_prm_country_assignment_by_month {
     description: "Full name of the admin profile"
   }
 
+  dimension: assigned_role {
+    type: string
+    sql: ${TABLE}.assigned_role ;;
+    description: "The role of the assignee"
+  }
+
   dimension: count_country_assigned {
     type: number
     sql: ${TABLE}.count_country_assigned ;;
