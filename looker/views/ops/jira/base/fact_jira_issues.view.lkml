@@ -3743,6 +3743,62 @@ dimension_group: sla_starting_timer{
                   Business Owner: Ivan Ivanko."
   }
 
+  dimension: product_feature_product_team {
+    label: "Product Feature - Product Team"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.product_feature_product_team ;;
+    description: "Product Team linked to GTM Product feature, based on the Product Org Spreadsheet."
+  }
+
+  dimension: product_feature_product_vertical {
+    label: "Product Feature - Product Vertical"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.product_feature_product_vertical ;;
+    description: "Product Vertical linked to GTM Product feature, based on the Product Org Spreadsheet."
+  }
+
+  dimension: product_feature_product_manager {
+    label: "Product Feature - Product Manager"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.product_feature_product_manager ;;
+    description: "Product Manager linked to GTM Product feature, based on the Product Org Spreadsheet."
+  }
+
+  dimension: product_feature_product_head {
+    label: "Product Feature - Product Head"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.product_feature_product_head ;;
+    description: "Product Head linked to GTM Product feature, based on the Product Org Spreadsheet."
+  }
+
+  dimension: product_feature_product_director {
+    label: "Product Feature - Product Director"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.product_feature_product_director ;;
+    description: "Product Director linked to GTM Product feature, based on the Product Org Spreadsheet."
+  }
+
+  dimension: product_feature_engineering_manager {
+    label: "Product Feature - Engineering Manager"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.product_feature_engineering_manager ;;
+    description: "Engineering Manager linked to GTM Product feature, based on the Product Org Spreadsheet."
+  }
+
+  dimension: product_feature_engineering_director {
+    label: "Product Feature - Engineering Director"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.product_feature_engineering_director ;;
+    description: "Engineering Director linked to GTM Product feature, based on the Product Org Spreadsheet."
+  }
+
   dimension: customfield_10890_documentation_gtm {
     label: "Documentation GTM"
     group_label: "GTM"
