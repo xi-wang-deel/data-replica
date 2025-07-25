@@ -407,3 +407,9 @@
   named_range: transfers_ingestion
   schedule: HOURS_06
   owner: people
+
+- table_name: pmc_calibration_scores
+  sheet_url: https://docs.google.com/spreadsheets/d/1zkx60qizcMcsAPiEFpOTv3hNIMpM8rh5HO__OP_mDds/edit?gid=0#gid=0
+  named_range: Ingestion
+  schedule: HOURS_03
+  owner: people
