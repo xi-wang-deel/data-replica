@@ -57,3 +57,7 @@ Primary key
 {% docs fact_prm_capacity__date %}
 the month of the assing
 {% enddocs %}
+
+{% docs fact_prm_capacity__assigned_role %}
+The role of the assignee
+{% enddocs %}

@@ -63,3 +63,8 @@ models:
       - name: date
         description: |
           {{ doc("fact_prm_capacity__date") }}
+      
+      - name: assigned_role
+        description: |
+          {{ doc("fact_prm_capacity__assigned_role") }}
+

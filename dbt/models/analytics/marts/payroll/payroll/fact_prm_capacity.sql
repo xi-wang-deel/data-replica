@@ -17,6 +17,7 @@ with all_assignment as (
         ac.contract_type_main,
         em.country,
         em.payroll_legal_entity_id,
+        en.assigned_role,
         en.assigned_email,
         en.admin_profile_id,
         en.assigned_full_name,
@@ -53,6 +54,7 @@ with all_assignment as (
         ac.contract_type_main,
         em.country,
         em.payroll_legal_entity_id,
+        ct.assigned_role,
         ct.assigned_email,
         ct.admin_profile_id,
         ct.assigned_full_name,
@@ -66,7 +68,17 @@ with all_assignment as (
                 ac.contract_country = ct.country_code
                 and ac.date = ct.calendar_activity_date
                 -- Focused solely on PRM capacity, excluding all other roles
-                and ct.assigned_role = 'PRM'
+                and ct.assigned_role in (
+                    'PRM',
+                    'GP PRM',
+                    'EOR PRM',
+                    'PYG PRM',
+                    'SGP PRM',
+                    'IWS PRM',
+                    'PIM',
+                    'PYG PIM',
+                    'SGP PIM'
+                )
         left join {{ ref('fact_admin_tags') }} as t
             on em.organization_id = t.organization_id
 
@@ -92,6 +104,7 @@ final as (
         country,
         payroll_legal_entity_id,
         assigned_email,
+        assigned_role,
         admin_profile_id,
         assigned_full_name,
         contract_oid

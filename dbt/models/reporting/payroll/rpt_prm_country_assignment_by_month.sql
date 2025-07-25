@@ -12,6 +12,7 @@ with prm_capacity as (
         date_trunc(month, date) as month_of,
         admin_profile_id,
         assigned_email,
+        assigned_role,
         assigned_full_name,
         count(distinct country) as count_country_assigned,
         1 / count(distinct country) as prm_capacity_per_country
@@ -26,10 +27,11 @@ with prm_capacity as (
 
 final as (
     select distinct
-        {{ dbt_utils.generate_surrogate_key(['pc.month_of','pc.admin_profile_id','ca.country']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['pc.month_of','pc.admin_profile_id','pc.assigned_role','ca.country']) }} as unique_key,
         pc.month_of,
         pc.admin_profile_id,
         pc.assigned_email,
+        pc.assigned_role,
         pc.assigned_full_name,
         pc.count_country_assigned,
         pc.prm_capacity_per_country,
@@ -48,6 +50,7 @@ select
     month_of,
     admin_profile_id,
     assigned_email,
+    assigned_role,
     assigned_full_name,
     count_country_assigned,
     prm_capacity_per_country,
