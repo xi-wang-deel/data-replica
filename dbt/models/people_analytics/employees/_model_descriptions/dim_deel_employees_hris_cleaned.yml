@@ -513,10 +513,6 @@ models:
         description: |
           {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_tax_id") }}
 
-      - name: actual_end_date
-        description: |
-          {{ doc("ddd_int_employment_terms__actual_end_date") }}
-
       - name: is_salesforce_user
         description: |
           {{ doc('dim_deel_employees_hris__is_salesforce_user') }}

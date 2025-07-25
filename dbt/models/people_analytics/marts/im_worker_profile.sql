@@ -34,7 +34,7 @@ with final as (
         hr.department_tier_2,
         hr.department_tier_3,
         hr.finance_department,
-        coalesce(hr.actual_end_date, hr.termination_end_date) as end_date,
+        hr.termination_end_date as end_date,
         hr.termination_impact,
         hr.termination_type,
         case
@@ -49,10 +49,10 @@ with final as (
             when
                 wi.start_date <= current_date()
                 and (
-                    (coalesce(hr.termination_end_date, hr.actual_end_date) is null)
-                    or coalesce(hr.termination_end_date, hr.actual_end_date) >= current_date()
+                    (hr.termination_end_date is null)
+                    or hr.termination_end_date >= current_date()
                 ) then 'ACTIVE'
-            when wi.start_date = coalesce(hr.termination_end_date, hr.actual_end_date) then 'NEVER_STARTED'
+            when wi.start_date = hr.termination_end_date then 'NEVER_STARTED'
             else 'TERMINATED'
         end as worker_status,
         hr.department_head,

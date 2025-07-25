@@ -47,7 +47,11 @@ tax_info as (
 ),
 
 terminations as (
-    select *
+    select
+        *
+        rename (
+            termination_end_date as end_date
+        )
     from {{ ref('dim_terminations') }}
 ),
 
@@ -285,18 +289,17 @@ final as (
         case
             when wi.worker_start_date > current_date then 'future start'
             when
-                wi.worker_start_date <= current_date and coalesce(coalesce(ci.actual_end_date, t.termination_end_date) > current_date, true)
+                wi.worker_start_date <= current_date and coalesce(coalesce(ci.actual_end_date, t.end_date) > current_date, true)
                 then 'active'
             else 'terminated'
         end as worker_status,
-        (coalesce(wi.contract_start_date, wi.worker_start_date) > current_date) as is_future_contract,
-        ci.actual_end_date,
-        t.termination_end_date,
+        coalesce(ci.actual_end_date, t.end_date) as termination_end_date,
         t.termination_impact,
         t.termination_reason,
         t.custom_termination_reason,
         t.termination_type,
         t.is_eligible_for_rehire,
+        (coalesce(wi.contract_start_date, wi.worker_start_date) > current_date) as is_future_contract,
 
         -- ## legal entity and company information ##
         wi.legal_entity_id,
@@ -389,12 +392,12 @@ final as (
         case
             when wi.contract_start_date > current_date or wi.contract_start_date is null then 0
             when
-                coalesce(ci.actual_end_date, t.termination_end_date) is null
-                or coalesce(ci.actual_end_date, t.termination_end_date) > current_date
+                termination_end_date is null
+                or termination_end_date > current_date
                 then datediff(day, coalesce(jc.role_change_date, wi.contract_start_date), current_date)
             when
-                coalesce(ci.actual_end_date, t.termination_end_date) between jc.role_change_date and current_date
-                then datediff(day, coalesce(jc.role_change_date, wi.contract_start_date), coalesce(ci.actual_end_date, t.termination_end_date))
+                termination_end_date between jc.role_change_date and current_date
+                then datediff(day, coalesce(jc.role_change_date, wi.contract_start_date), termination_end_date)
             else wi.tenure_days
         end as days_in_current_role,
         floor(days_in_current_role / 30) as months_in_current_role,
@@ -572,7 +575,7 @@ final as (
             on wi.legal_entity_id = le.public_id
     where
         wi.contract_status not in ('cancelled', 'rejected')
-        and coalesce(coalesce(ci.actual_end_date, t.termination_end_date) > wi.contract_start_date, true)
+        and coalesce(termination_end_date > wi.contract_start_date, true)
         and coalesce(t.custom_termination_reason, '') != 'accepted not started (ans)'
         and wi.hris_employment_id is not null
 )

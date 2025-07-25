@@ -87,10 +87,10 @@
 
 {%- set termination_fields = 
     [
-        "actual_end_date",
         "termination_end_date",
         "termination_impact",
-        "termination_type"
+        "termination_type",
+        "termination_reason"
     ]
 %}
 
@@ -305,7 +305,9 @@ is_manager_inactive as (
     from {{ ref('dim_deel_employees_hris_cleaned') }} as hc
         left join inactive_workers as iw
             on hc.manager_worker_id = iw.worker_id
-    where iw.worker_id is not null
+    where
+        iw.worker_id is not null
+        and hc.worker_status = 'active'
 ),
 
 is_manager_diff_tier_2 as (

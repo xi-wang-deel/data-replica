@@ -33,8 +33,7 @@ employment_terms as (
         annualized_compensation_estimated,
         start_date as contract_start_date,
         expected_end_date::date as expected_end_date,
-        actual_end_date,
-        end_date::date as end_date,
+        coalesce(actual_end_date, end_date::date) as end_date,
         effective_from::date as effective_from,
         effective_to::date as effective_to
     from {{ ref('ddd_int_employment_terms') }}
@@ -193,7 +192,7 @@ final as (
         et.worker_status as detailed_status,
         case
             when et.contract_start_date > current_date then 'future start'
-            when et.contract_start_date <= current_date and coalesce(coalesce(et.actual_end_date, et.end_date) > current_date, true) then 'active'
+            when et.contract_start_date <= current_date and coalesce(et.end_date > current_date, true) then 'active'
             else 'terminated'
         end as worker_status,
         et.contract_status,
@@ -219,8 +218,7 @@ final as (
         b.target_bonus_annual_amount_estimated_usd,
         et.contract_start_date,
         et.expected_end_date::date as expected_end_date,
-        et.actual_end_date,
-        et.end_date::date as end_date,
+        et.end_date,
         et.effective_from::date as effective_from,
         et.effective_to::date as effective_to,
         row_number() over (partition by et.contract_oid order by coalesce(et.effective_from, current_date) desc) = 1 as is_last_amendment
