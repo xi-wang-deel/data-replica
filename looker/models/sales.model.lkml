@@ -165,64 +165,41 @@ explore: dim_sales_quotas {
   required_access_grants: [can_access_crediting_data]
 }
 
-explore: gong_calls {
-  view_label: ">> 1.0.Gong Calls"
+explore: gong_conversations {
+  view_label: ">> 1.0.Gong Conversations"
 
-  join: sales_user{
-    view_label: "1.1.Sales Call User"
-    from: salesforce_users
-    type:  full_outer
-    relationship: many_to_one
-    sql_on: ${gong_calls.primary_sales_user_email_address} = ${sales_user.email} ;;
-  }
-
-  join: non_sales_user{
-    view_label: "1.2.Non Sales Call User"
-    from: salesforce_users
+  join: gong_conversation_trackers{
+    view_label: "1.1.Conversation Trackers"
+    from: gong_conversation_trackers
     type:  left_outer
-    relationship: many_to_one
-    sql_on: ${gong_calls.primary_non_sales_user_email_address} = ${non_sales_user.email} ;;
+    relationship: one_to_many
+    sql_on: ${gong_conversations.conversation_key} = ${gong_conversation_trackers.conversation_key} ;;
   }
 
-  join: salesforce_opportunities {
-    view_label: "2.0.Gong Call Opportunity"
-    from: salesforce_opportunities
+  join: gong_conversation_participants{
+    view_label: "1.2.Conversation Participants"
     type:  left_outer
-    relationship: many_to_one
-    sql_on: ${gong_calls.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+    relationship: one_to_many
+    sql_on: ${gong_conversations.conversation_key} = ${gong_conversation_participants.conversation_key} ;;
   }
 
-  join: current_opp_owner{
-    view_label: "2.1.Current Opportunity Owner"
-    from: salesforce_users
+  join: conversation_participant{
+    view_label: "1.2.Conversation Participants"
+    from:  salesforce_users
     type:  left_outer
-    relationship: many_to_one
-    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${current_opp_owner.user_id} ;;
+    relationship: one_to_one
+    sql_on: ${gong_conversation_participants.salesforce_user_id} = ${conversation_participant.user_id} ;;
   }
 
-  join: salesforce_accounts {
-    view_label: "3.0.Salesforce Account"
-    from: salesforce_accounts
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
-  }
-
-  join: current_account_owner{
-    view_label: "3.1.Current Account Owner"
+   join: conversation_owner{
+    view_label: "1.3.Conversation Owner"
     from: salesforce_users
     type:  left_outer
-    relationship: many_to_one
-    sql_on: ${salesforce_accounts.account_owner_id_current} = ${current_opp_owner.user_id} ;;
+    relationship: one_to_one
+    sql_on: ${gong_conversations.owner_salesforce_user_id} = ${conversation_owner.user_id} ;;
   }
 
-  join: dim_organization {
-    view_label: "4.0.Organization"
-    from: dim_organization
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${salesforce_accounts.account_id} = ${dim_organization.account_id} ;;
-  }
+
 
 }
 
