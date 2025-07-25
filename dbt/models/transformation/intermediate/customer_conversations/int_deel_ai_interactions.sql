@@ -33,10 +33,18 @@ with final as (
         'https://wiki.deel.network/a/ai-conversations/' || a.conversation_id::string as url,
         a.customer_sentiment_reasoning,
         a.agent_communication_reasoning,
-        a.resolution_reasoning
+        a.resolution_reasoning,
+        conv_tags.ai_issues_summary as ai_conversation_summary,
+        conv_tags.ai_root_cause_category,
+        conv_tags.ai_root_cause_subcategory,
+        conv_tags.ai_root_cause_summary,
+        conv_tags.ai_root_cause_top_issues,
+        conv_tags.ai_root_cause_subcategory_probability as ai_confidence_score
     from {{ ref('int_deel_ai_conversation_messages') }} as a
         left join {{ ref('int_profile') }} as b
             on a.profile_id = b.profile_id
+        left join {{ ref('stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai') }} as conv_tags
+            on a.conversation_id = conv_tags.conversation_id
     where a.organization_id is not null
     group by all
 

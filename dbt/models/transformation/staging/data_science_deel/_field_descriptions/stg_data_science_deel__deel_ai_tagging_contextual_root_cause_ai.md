@@ -23,3 +23,7 @@ Summary for the key issue discussed in the subcategory for this conversation.
 {% docs stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_top_issues %}
 The top 3 user-expressed issues in this subcategory, specific to this conversation context.
 {% enddocs %}
+
+{% docs stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_issues_summary %}
+AI-inferred Itemized issues summary
+{% enddocs %}

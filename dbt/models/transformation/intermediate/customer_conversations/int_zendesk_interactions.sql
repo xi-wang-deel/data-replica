@@ -83,13 +83,29 @@ zendesk_comments as (
 
 ),
 
-final as (
+main_union as (
 
     select *
     from zendesk_chats
     union all
     select *
     from zendesk_comments
+
+),
+
+final as (
+
+    select
+        mu.*,
+        conv_tags.ai_zd_issues_summary as ai_conversation_summary,
+        conv_tags.ai_zd_root_cause_category as ai_root_cause_category,
+        conv_tags.ai_zd_root_cause_subcategory as ai_root_cause_subcategory,
+        conv_tags.ai_zd_root_cause_summary as ai_root_cause_summary,
+        conv_tags.ai_zd_root_cause_top_issues as ai_root_cause_top_issues,
+        conv_tags.ai_zd_root_cause_subcategory_probability as ai_confidence_score
+    from main_union as mu
+        left join {{ ref('stg_data_science_deel__deel_ai_tagging_contextual_root_cause_agent') }} as conv_tags
+            on mu.conversation_key::string = conv_tags.ticket_id::string
 
 )
 

@@ -41,3 +41,7 @@ models:
       - name: saved_at
         description: |
           {{ doc("stg_data_science_deel__deel_ai_root_cause__saved_at") }}
+
+      - name: ai_issues_summary
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_agent__ai_issues_summary") }}

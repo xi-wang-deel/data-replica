@@ -108,3 +108,35 @@ models:
       - name: zendesk_csat_additional_feedback
         description: |
           {{ doc("int_zendesk_interactions__csat_additional_feedback") }}
+
+      - name: name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: ai_root_cause_category
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_category") }}
+
+      - name: ai_root_cause_subcategory
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory") }}
+
+      - name: ai_root_cause_summary
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_summary") }}
+
+      - name: ai_root_cause_top_issues
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_top_issues") }}
+
+      - name: ai_root_cause_category_probability
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_category_probability") }}
+
+      - name: ai_root_cause_subcategory_probability
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory_probability") }}
+
+      - name: ai_issues_summary
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_agent__ai_issues_summary") }}

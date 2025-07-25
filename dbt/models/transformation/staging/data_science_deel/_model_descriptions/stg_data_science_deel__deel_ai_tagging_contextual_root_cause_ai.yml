@@ -38,6 +38,10 @@ models:
         description: |
          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory_probability") }}
 
+      - name: ai_issues_summary
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_issues_summary") }}
+
       - name: saved_at
         description: |
           {{ doc("stg_data_science_deel__deel_ai_root_cause__saved_at") }}

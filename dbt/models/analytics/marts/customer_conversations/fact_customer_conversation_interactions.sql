@@ -24,6 +24,12 @@ gong_interactions as (
         end_at,
         interaction,
         url,
+        null as ai_conversation_summary,
+        null as ai_root_cause_category,
+        null as ai_root_cause_subcategory,
+        null as ai_root_cause_summary,
+        null as ai_root_cause_top_issues,
+        null as ai_confidence_score,
         call_spotlight_brief as gong_call_spotlight_brief,
         call_spotlight_key_points as gong_call_spotlight_key_points,
         call_spotlight_next_steps as gong_call_spotlight_next_steps,
@@ -55,6 +61,12 @@ zendesk_interactions as (
         end_at,
         interaction,
         url,
+        ai_conversation_summary,
+        ai_root_cause_category,
+        ai_root_cause_subcategory,
+        ai_root_cause_summary,
+        ai_root_cause_top_issues,
+        ai_confidence_score,
         null as gong_call_spotlight_brief,
         null as gong_call_spotlight_key_points,
         null as gong_call_spotlight_next_steps,
@@ -86,6 +98,12 @@ salesforce_interactions as (
         end_at,
         interaction,
         null as url,
+        null as ai_conversation_summary,
+        null as ai_root_cause_category,
+        null as ai_root_cause_subcategory,
+        null as ai_root_cause_summary,
+        null as ai_root_cause_top_issues,
+        null as ai_confidence_score,
         null as gong_call_spotlight_brief,
         null as gong_call_spotlight_key_points,
         null as gong_call_spotlight_next_steps,
@@ -117,6 +135,12 @@ deel_ai_interactions as (
         end_at,
         interaction,
         url,
+        ai_conversation_summary,
+        ai_root_cause_category,
+        ai_root_cause_subcategory,
+        ai_root_cause_summary,
+        ai_root_cause_top_issues,
+        ai_confidence_score,
         null as gong_call_spotlight_brief,
         null as gong_call_spotlight_key_points,
         null as gong_call_spotlight_next_steps,
@@ -148,6 +172,12 @@ braze_interactions as (
         end_at,
         interaction,
         null as url,
+        null as ai_conversation_summary,
+        null as ai_root_cause_category,
+        null as ai_root_cause_subcategory,
+        null as ai_root_cause_summary,
+        null as ai_root_cause_top_issues,
+        null as ai_confidence_score,
         null as gong_call_spotlight_brief,
         null as gong_call_spotlight_key_points,
         null as gong_call_spotlight_next_steps,
@@ -179,6 +209,12 @@ hubspot_interactions as (
         end_at,
         interaction,
         null as url,
+        null as ai_conversation_summary,
+        null as ai_root_cause_category,
+        null as ai_root_cause_subcategory,
+        null as ai_root_cause_summary,
+        null as ai_root_cause_top_issues,
+        null as ai_confidence_score,
         null as gong_call_spotlight_brief,
         null as gong_call_spotlight_key_points,
         null as gong_call_spotlight_next_steps,
@@ -210,6 +246,12 @@ aws_interactions as (
         end_at,
         interaction,
         null as url,
+        null as ai_conversation_summary,
+        null as ai_root_cause_category,
+        null as ai_root_cause_subcategory,
+        null as ai_root_cause_summary,
+        null as ai_root_cause_top_issues,
+        null as ai_confidence_score,
         null as gong_call_spotlight_brief,
         null as gong_call_spotlight_key_points,
         null as gong_call_spotlight_next_steps,
@@ -228,7 +270,7 @@ aws_interactions as (
 
 ),
 
-final as (
+main_union as (
 
     select *
     from gong_interactions
@@ -262,6 +304,18 @@ final as (
 
     select *
     from aws_interactions
+
+),
+
+final as (
+
+    select
+        mu.*,
+        bo.name as organization_name
+    from main_union as mu
+        left join {{ ref('base_organization') }} as bo
+            on mu.organization_id::string = bo.organization_id::string
+
 
 )
 

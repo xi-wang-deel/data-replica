@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'data_science_deel',
     tags = ['daily']
   )
@@ -18,6 +18,7 @@ with final as (
         lower(contextual_subcategory) as ai_root_cause_subcategory,
         contextual_subcategory_summary as ai_root_cause_summary,
         contextual_subcategory_top_issues as ai_root_cause_top_issues,
+        issue_itemised as ai_issues_summary,
 
         -- Numerics
         contextual_root_cause_probability as ai_root_cause_category_probability,
