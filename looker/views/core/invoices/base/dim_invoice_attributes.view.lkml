@@ -274,6 +274,24 @@ view: dim_invoice_attributes {
     description: "Prepaid billing credits used in the invoice, from hourly reports"
   }
 
+    dimension: billing_type {
+    type: string
+    sql: ${TABLE}.billing_type ;;
+    description: "Cycle means several inputs will be sent over time for the same invoice, one off is a offcycle fee invoice usually issued right after submission."
+  }
+
+  dimension: billing_service_scope {
+    type: string
+    sql: ${TABLE}.billing_service_scope ;;
+    description: "Name of settings scope."
+  }
+
+  dimension: is_issued_via_billing_service {
+    type: yesno
+    sql: ${TABLE}.is_issued_via_billing_service ;;
+    description: "True if invoice is issued via billing service."
+  }
+
   ##################
   #---MEASURES---#
   ##################
