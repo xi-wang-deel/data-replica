@@ -653,23 +653,60 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}."QUALIFYING_SOURCE_TYPE" ;;
   }
 
-  dimension: qualifying_horseman {
-    group_label: "Source / Category"
-    description: "Horseman (Marketing, AE, SDR or Partner) that qualifies opportunity, based on qualifying_source_category"
-    type: string
-    sql: ${TABLE}.qualifying_horseman ;;
+  dimension: has_opportunity_sdr_owner_id_at_sqo {
+    group_label: "QSC Parameters"
+    type: yesno
+    description: "Indicates if the opportunity had an SDR owner assigned at the time of sales qualification."
+    sql: ${TABLE}.has_opportunity_sdr_owner_id_at_sqo ;;
   }
 
-  dimension: qualifying_horsemen {
-    hidden: yes
-    group_label: "Source / Category"
-    description: "Horsemen (marketing, ae, sdr or partner) that qualifies opportunity, based on qualifying_source_category"
+  dimension: has_account_csm_manager_at_sqo {
+    group_label: "QSC Parameters"
+    type: yesno
+    description: "Indicates if the account had an assigned CSM at the time of sales qualification."
+    sql: ${TABLE}.has_account_csm_manager_at_sqo ;;
+  }
+
+  dimension: has_sdr_meaningful_connection {
+    group_label: "QSC Parameters"
+    type: yesno
+    description: "Indicates if the opportunity had a meaningful SDR interaction within 60 days prior to MQL date of main POC."
+    sql: ${TABLE}.has_sdr_meaningful_connection ;;
+  }
+
+  dimension: opportunity_created_by_role_group {
+    group_label: "QSC Parameters"
+    description: "Identifies the role group of the user who created the opportunity."
     type: string
-    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound Product', 'Inbound-Marketing Direct', 'Inbound-Product', 'Marketing Direct') then 'Marketing'
-             when ${qualifying_source_category} in ('Outbound AE', 'Outbound-AE') then 'Outbound AE'
-             when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound Partner Influenced', 'Inbound-Marketing Influenced', 'Inbound Marketing Influenced Demo', 'Inbound-Marketing Influenced Demo with Evidence', 'Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
-             when ${qualifying_source_category} in ('Inbound Partner', 'Inbound-Partner') then 'Partner'
-        else 'Other' end;;
+    sql: ${TABLE}.opportunity_created_by_role_group ;;
+  }
+
+  dimension: marketing_qualified_reason_at_sqo {
+    group_label: "QSC Parameters"
+    description: "The specific MQL reason of the main POC at the time the opportunity sales qualified."
+    type: string
+    sql: ${TABLE}.marketing_qualified_reason_at_sqo ;;
+  }
+
+  dimension: marketing_qualified_date_at_sqo {
+    group_label: "QSC Parameters"
+    description: "The most recent date the main POC was marked as MQL at the time the opportunity sales qualified SQO."
+    datatype: date
+    sql: ${TABLE}.marketing_qualified_date_at_sqo ;;
+  }
+
+  dimension: has_mql_to_sqo_within_90d {
+    group_label: "QSC Parameters"
+    type: yesno
+    description: "Indicates if the contact progressed from MQL to SQO status within 90 days."
+    sql: ${TABLE}.has_mql_to_sqo_within_90d ;;
+  }
+
+  dimension: qualifying_horseman {
+    group_label: "Source / Category"
+    description: "Horseman (Marketing, AE, SDR, Partner or CS) that qualifies opportunity, based on qualifying_source_category"
+    type: string
+    sql: ${TABLE}.qualifying_horseman ;;
   }
 
   dimension: qualifying_source_category {
@@ -1871,10 +1908,10 @@ This represents the latest date the client that the client can give Deel notice 
       opportunity_lead_source_category,
       opportunity_lead_source,
       qualifying_source_type,
-      qualifying_horsemen,
+      qualifying_horseman,
       qualifying_source_category,
       partner_lead_source,
-      qualifying_horsemen,
+      qualifying_horseman,
       deal_room_status,
       lost_reason,
       lost_sub_reason,
@@ -1964,10 +2001,10 @@ This represents the latest date the client that the client can give Deel notice 
       opportunity_lead_source_category,
       opportunity_lead_source,
       qualifying_source_type,
-      qualifying_horsemen,
+      qualifying_horseman,
       qualifying_source_category,
       partner_lead_source,
-      qualifying_horsemen,
+      qualifying_horseman,
       deal_room_status,
       lost_reason,
       lost_sub_reason,

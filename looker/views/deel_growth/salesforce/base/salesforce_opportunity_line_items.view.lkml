@@ -172,7 +172,7 @@ view: salesforce_opportunity_line_items {
 
   dimension: qualifying_horseman {
     group_label: "Source / Category"
-    description: "Horseman (Marketing, AE, SDR or Partner) that qualifies opportunity, based on qualifying_source_category"
+    description: "Horseman (Marketing, AE, SDR or Partner, CS) that qualifies opportunity, based on qualifying_source_category"
     type: string
     sql: ${TABLE}.qualifying_horseman ;;
   }
