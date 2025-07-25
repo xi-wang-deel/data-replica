@@ -1,0 +1,123 @@
+version: 2
+
+models:
+  - name: dim_payroll_entities_v2
+    config:
+      group: payroll
+    description:  |
+
+      Dimension table with all entities with payroll settings created, including those without currently active payroll settings.
+      Only EOR, PEO, GP, and USP entities have the concept of a payroll cycle, so entities that
+        only have IC, HRIS, and other contract types other than GP (it includes USP), EOR, and PEO will not be included in the model.
+
+    columns:
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("dim_payroll_entities_v2__payroll_legal_entity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: first_parallel_payroll_event_id
+        description: |
+          {{ doc("dim_payroll_entities_v2__first_parallel_payroll_event_id") }}
+
+      - name: first_payroll_event_id
+        description: |
+          {{ doc("dim_payroll_entities_v2__first_payroll_event_id") }}
+
+      - name: first_regular_payroll_event_id
+        description: |
+          {{ doc("dim_payroll_entities_v2__first_regular_payroll_event_id") }}
+
+      - name: last_payroll_event_id
+        description: |
+          {{ doc("dim_payroll_entities_v2__last_payroll_event_id") }}
+
+      - name: last_regular_payroll_event_id
+        description: |
+          {{ doc("dim_payroll_entities_v2__last_regular_payroll_event_id") }}
+
+      - name: payroll_organization_id
+        description: |
+          {{ doc("dim_payroll_entities_v2__payroll_organization_id") }}
+
+      - name: peo__prism_client_id
+        description: |
+          {{ doc("deel_peo_clients__prism_client_id") }}
+
+      - name: active_payroll_type
+        description: |
+          {{ doc("dim_payroll_entities_v2__active_payroll_type") }}
+
+      - name: count_payroll_contracts_active
+        description: |
+          {{ doc("dim_payroll_entities_v2__count_payroll_contracts_active") }}
+
+      - name: gp__pam_entity_ownership
+        description: |
+          {{ doc("dim_payroll_entities_v2__gp__pam_entity_ownership") }}
+
+      - name: has_active_payroll_settings
+        description: |
+          {{ doc("dim_payroll_entities_v2__has_active_payroll_settings") }}
+
+      - name: has_cycle_last_complete_day
+        description: |
+          {{ doc("dim_payroll_entities_v2__has_cycle_last_complete_day") }}
+
+      - name: non_active_payroll_type
+        description: |
+          {{ doc("dim_payroll_entities_v2__non_active_payroll_type") }}
+
+      - name: payroll_legal_entity_country_code
+        description: |
+          {{ doc("dim_payroll_entities_v2__payroll_legal_entity_country_code") }}
+
+      - name: payroll_legal_entity_name
+        description: |
+          {{ doc("dim_payroll_entities_v2__payroll_legal_entity_name") }}
+
+      - name: payroll_legal_entity_payment_method
+        description: |
+          {{ doc("dim_payroll_entities_v2__payroll_legal_entity_payment_method") }}
+
+      - name: payroll_legal_entity_region
+        description: |
+          {{ doc("dim_payroll_entities_v2__payroll_legal_entity_region") }}
+
+      - name: payroll_legal_entity_region_tier
+        description: |
+          {{ doc("dim_payroll_entities_v2__payroll_legal_entity_region_tier") }}
+
+      - name: payroll_legal_entity_subregion
+        description: |
+          {{ doc("dim_payroll_entities_v2__payroll_legal_entity_subregion") }}
+
+      - name: first_cycle_start_date
+        description: |
+          {{ doc("dim_payroll_entities_v2__first_cycle_start_date") }}
+
+      - name: first_parallel_cycle_start_date
+        description: |
+          {{ doc("dim_payroll_entities_v2__first_parallel_cycle_start_date") }}
+
+      - name: first_regular_cycle_start_date
+        description: |
+          {{ doc("dim_payroll_entities_v2__first_regular_cycle_start_date") }}
+
+      - name: last_cycle_start_date
+        description: |
+          {{ doc("dim_payroll_entities_v2__last_cycle_start_date") }}
+
+      - name: last_regular_cycle_start_date
+        description: |
+          {{ doc("dim_payroll_entities_v2__last_regular_cycle_start_date") }}
+
+      - name: payroll_entity_created_at
+        description: |
+          {{ doc("dim_payroll_entities_v2__payroll_entity_created_at") }}
+
+      - name: has_g2n_cycle_last_complete_day
+        description: |
+          {{ doc("dim_payroll_entities_v2__has_g2n_cycle_last_complete_day") }}          
