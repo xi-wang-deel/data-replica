@@ -31,6 +31,7 @@ with final as (
         bc.invoicing_team_id,
         bc.check_individual_item_id,
         bc.package_id,
+        bc.public_id,
 
         -- Dimensions
         bc.name as requested_check,

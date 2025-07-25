@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("fact_background_checks__package_id") }}
 
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_verifications__background_checks__public_id") }}
+
       - name: requester_id
         description: |
           {{ doc("fact_background_checks__requester_id") }}

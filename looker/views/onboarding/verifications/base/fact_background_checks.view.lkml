@@ -122,6 +122,12 @@ view: fact_background_checks {
     description: "Unique ID for the record"
   }
 
+  dimension: public_id {
+    type: string
+    sql: ${TABLE}.public_id ;;
+    description: "Public Id of the record"
+  }
+
   dimension: requested_check {
     type: string
     sql: ${TABLE}.requested_check ;;
