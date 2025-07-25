@@ -16,7 +16,7 @@
         -- Awareness
         when utm_source = 'facebook' and funnel_stage = 'awareness' then 'Aware - Meta'
         when utm_source in ('google', 'youtube') and funnel_stage = 'awareness' then 'Aware - Google/YT'
-        when campaign_type = 'branding' and utm_source in ('stackadapt', 'mntn', 'linkedin', 'directv') and ad_type = 'video' and campaign_region_tier != 'WW' then 'Aware - CTV'
+        when campaign_type = 'branding' and utm_source in ('stackadapt', 'mntn', 'linkedin', 'directv') and ad_type = 'video' then 'Aware - CTV'
         when utm_source = 'linkedin' and funnel_stage = 'awareness' then 'Aware - LinkedIn'
         when utm_source = 'tiktok' and funnel_stage = 'awareness' then 'Aware - Tiktok'
         when utm_source = 'demandbase' and funnel_stage = 'awareness' then 'Aware - Test Display'
