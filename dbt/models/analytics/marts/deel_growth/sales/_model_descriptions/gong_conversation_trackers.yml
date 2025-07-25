@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: gong_conversation_trackers
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering
+
+      DEV Owner: N/A
+
+      Model Description: This model enriches the Gong conversation data with tracker information.
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+      - name: conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__conversation_key") }}
+      - name: tracker_id_list
+        description: |
+          {{ doc("int_gong_conversation_trackers__tracker_id_list") }}
+      - name: tracker_type
+        description: |
+          {{ doc("stg_gong_data_cloud__trackers__tracker_type") }}
+      - name: tracker_name
+        description: |
+          {{ doc("stg_gong_data_cloud__trackers__tracker_name") }}
+      - name: tracker_count
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_trackers__tracker_count") }}
+      - name: conversation_primary_product_code
+        description: |
+          {{ doc("int_gong_conversation_trackers__conversation_primary_product_code") }}

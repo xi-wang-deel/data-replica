@@ -27,6 +27,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_users__name") }}
 
+      - name: username
+        description: |
+          {{ doc("stg_salesforce_deel_users__username") }}
+
       - name: email
         description: |
           {{ doc("stg_salesforce_deel_users__email") }}

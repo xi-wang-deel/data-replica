@@ -16,6 +16,10 @@ The Gong key that is present in the majority of the tables and can be used to jo
 We only bring in completed calls
 {% enddocs %}
 
+{% docs stg_gong_data_cloud__calls__title %}
+Title or subject of the meeting
+{% enddocs %}
+
 {% docs stg_gong_data_cloud__calls__call_start_date %}
 The start date of the call as provided by Gong
 {% enddocs %}

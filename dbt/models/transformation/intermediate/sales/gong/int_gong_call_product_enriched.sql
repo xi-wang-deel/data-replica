@@ -6,7 +6,7 @@
     tags = ['bi_daily']
 ) }}
 
--- add tracker mapping by tracker name and then aggregate on the tracker mapping to get the total by 9 primary product codes
+-- aggregate on the tracker mapping to get the total by 9 primary product codes
 
 with call_trackers as (
     select *
@@ -20,31 +20,6 @@ call_conversation_contexts as (
     from {{ ref('stg_gong_data_cloud__conversation_contexts') }}
     where object_type = 'opportunity' -- filter for only opportunity objects
 ),
-
-tracker_mapping as (
-    select
-        *,
-        case
-            when call_tracker_name ilike any ('%%gp%%', '%%global payroll%%') then 'gp'
-            when call_tracker_name ilike any ('%%contractor%%') then 'ic'
-            when call_tracker_name like any ('%EOR%') then 'eor'
-            when call_tracker_name = 'Deel Shield' then 'shd'
-            when call_tracker_name = 'PEO' then 'peo'
-            when call_tracker_name like ('%HRIS%') then 'hris'
-            when call_tracker_name = 'Deel Engage' then 'eng'
-            when call_tracker_name in ('US Payroll', 'Embedded Payroll') then 'usp'
-            when call_tracker_name = 'Immigration and Mobility' then 'mob'
-            when
-                call_tracker_name in (
-                    'Hofy + Deel IT', 'Deel IT', 'Deel Equipment', 'Device Lifecycle Management', 'Mobile Device Management', 'End Point Protection'
-                )
-                then 'it'
-            else 'no_primary_product'
-        end as primary_product_code
-
-    from call_trackers
-),
-
 
 salesforce_opp_line_items as ( -- need to add a cte to grab the minimum stage for all opps associated with a call
     select
@@ -72,28 +47,28 @@ salesforce_opp_line_items as ( -- need to add a cte to grab the minimum stage fo
 
 product_enriched as (
     select
-        tm.call_id,
-        tm.conversation_key,
-        tm.call_language,
-        tm.primary_product_code,
+        ct.conversation_id,
+        ct.conversation_key,
+        ct.call_language,
+        ct.conversation_primary_product_code,
         sli.opportunity_id,
         sli.stage_name,
         sli.stage_name_ordered,
-        max(tm.call_duration_minutes) as total_call_duration,
-        max(tm.number_of_attendees) as total_attendees,
-        max(tm.number_of_deel_attendees) as total_deel_attendees,
-        sum(tm.tracker_count) as total_product_mentions,
-        max(tm.call_start_date) as call_start_date
-    from tracker_mapping as tm
+        max(ct.call_duration_minutes) as total_call_duration_minutes,
+        max(ct.number_of_attendees) as total_attendees,
+        max(ct.number_of_deel_attendees) as total_deel_attendees,
+        sum(ct.tracker_count) as total_product_mentions,
+        max(ct.conversation_start_date) as conversation_start_date
+    from call_trackers as ct
 
         left join call_conversation_contexts as cc
-            on tm.conversation_key = cc.conversation_key
+            on ct.conversation_key = cc.conversation_key
 
         left join salesforce_opp_line_items as sli
             on
                 cc.opportunity_id = sli.opportunity_id
-                and tm.call_start_date = sli.partition_date
-                and tm.primary_product_code = sli.primary_product_code
+                and ct.conversation_start_date = sli.partition_date
+                and ct.conversation_primary_product_code = sli.primary_product_code
 
     group by all
 
@@ -102,20 +77,20 @@ product_enriched as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['call_id', 'primary_product_code']) }} as unique_key,
-        call_id,
+        {{ dbt_utils.generate_surrogate_key(['conversation_id', 'conversation_primary_product_code']) }} as unique_key,
+        conversation_id,
         conversation_key,
-        primary_product_code,
+        conversation_primary_product_code,
         opportunity_id,
         call_language,
         stage_name as min_stage_name,
-        total_call_duration,
+        total_call_duration_minutes,
         total_attendees,
         total_deel_attendees,
         total_product_mentions,
-        call_start_date
+        conversation_start_date
     from product_enriched
-    qualify row_number() over (partition by call_id, primary_product_code order by stage_name_ordered) = 1
+    qualify row_number() over (partition by conversation_id, conversation_primary_product_code order by stage_name_ordered) = 1
 
 )
 

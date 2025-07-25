@@ -37,6 +37,9 @@ models:
       - name: sales_role
         description: |
           {{ doc("int_gong_call_speakers__sales_role") }}
+      - name: conversation_start_date
+        description: |
+          {{ doc("int_gong_conversations__conversation_start_date") }}
       - name: user_time_talking_seconds
         description: |
           {{ doc("int_gong_call_speakers__user_time_talking_seconds") }}

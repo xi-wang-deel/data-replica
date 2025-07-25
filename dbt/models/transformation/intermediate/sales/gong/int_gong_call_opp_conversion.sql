@@ -11,9 +11,9 @@ with gong_calls as (
     from {{ ref('int_gong_calls_enriched') }}
 ),
 
-final as ( -- use the parsed opp id to bring opp results to call level data
+final as ( -- use the parsed opp id to bring opp results to conversation level data
     select
-        {{ dbt_utils.generate_surrogate_key(['ct.call_id', 'ct.opportunity_id', 'oli.line_item_id', 'ct.call_tracker_name',
+        {{ dbt_utils.generate_surrogate_key(['ct.conversation_id', 'ct.opportunity_id', 'oli.line_item_id', 'ct.call_tracker_name',
             'ct.call_tracker_type', 'oli.product_code']) }} as unique_key,
         ct.*,
         oli.product_code,

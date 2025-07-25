@@ -12,6 +12,10 @@ ID of the user's manager
 Name of the user
 {% enddocs %}
 
+{% docs stg_salesforce_deel_users__username %}
+Username of the user
+{% enddocs %}
+
 {% docs stg_salesforce_deel_users__email %}
 The user's Deel email address
 {% enddocs %}

@@ -82,7 +82,7 @@ user_stats as (
         gu.first_name,
         gu.last_name,
         gu.job_title,
-        gc.call_start_date,
+        gc.conversation_start_date,
         max(ss.total_time_talking) as user_time_talking_seconds,
         max(ss.call_duration_in_seconds) as call_duration_seconds,
         max(ss.total_time_talking) / max(ss.call_duration_in_seconds) as proportion_time_user_talking
@@ -91,7 +91,7 @@ user_stats as (
         left join {{ ref('stg_gong_data_cloud__users') }} as gu
             on ss.user_id = gu.user_id
 
-        left join {{ ref('int_gong_calls') }} as gc
+        left join {{ ref('int_gong_conversations') }} as gc
             on ss.conversation_key = gc.conversation_key
 
     group by all
@@ -108,7 +108,7 @@ final as (
         us.last_name,
         us.job_title,
         ud.sales_role,
-        us.call_start_date,
+        us.conversation_start_date,
         us.user_time_talking_seconds,
         us.call_duration_seconds,
         us.proportion_time_user_talking,
@@ -122,7 +122,7 @@ final as (
         left join {{ ref('int_salesforce_users_daily') }} as ud
             on
                 us.email_address = ud.email
-                and us.call_start_date = ud.partition_date
+                and us.conversation_start_date = ud.partition_date
     qualify row_number() over (partition by us.conversation_key, us.email_address order by ud.is_active desc) = 1 -- needed to remove duplicated rows that are in the SF users table
 
 )

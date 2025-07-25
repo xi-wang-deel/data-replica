@@ -29,6 +29,9 @@ models:
       - name: status
         description: |
           {{ doc("stg_gong_data_cloud__calls__status") }}
+      - name: title
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__title") }}
       - name: call_start_date
         description: |
           {{ doc("stg_gong_data_cloud__calls__call_start_date") }}

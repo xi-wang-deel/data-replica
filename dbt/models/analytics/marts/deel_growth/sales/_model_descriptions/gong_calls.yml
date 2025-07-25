@@ -13,9 +13,9 @@ models:
         data_tests:
           - unique
           - not_null
-      - name: call_id
+      - name: conversation_id
         description: |
-          {{ doc("int_gong_call_product_enriched__call_id") }}
+          {{ doc("int_gong_conversations__conversation_id") }}
       - name: conversation_key
         description: |
           {{ doc("stg_gong_data_cloud__calls__conversation_key") }}
@@ -29,15 +29,17 @@ models:
         description: |
           {{ doc("gong_calls__primary_non_sales_user_id") }}
       - name: call_language
+        description: |
+          {{ doc("stg_gong_data_cloud__call_recordings__call_language") }}
       - name: min_stage_name
         description: |
           {{ doc("int_gong_call_product_enriched__min_stage_name") }}
       - name: primary_product_code
         description: |
-          {{ doc("int_gong_call_product_enriched__primary_product_code") }}
-      - name: total_call_duration
+          {{ doc("int_gong_conversation_trackers__conversation_primary_product_code") }}
+      - name: total_call_duration_minutes
         description: |
-          {{ doc("int_gong_call_product_enriched__total_call_duration") }}
+          {{ doc("int_gong_call_product_enriched__total_call_duration_minutes") }}
       - name: total_attendees
         description: |
           {{ doc("int_gong_call_product_enriched__total_attendees") }}
@@ -57,4 +59,6 @@ models:
       - name: primary_non_sales_user_proportion_time_talking
         description: |
           {{ doc("gong_calls__primary_non_sales_user_proportion_time_talking") }}
-      - name: call_start_date
+      - name: conversation_start_date
+        description: |
+          {{ doc("int_gong_conversations__conversation_start_date") }}

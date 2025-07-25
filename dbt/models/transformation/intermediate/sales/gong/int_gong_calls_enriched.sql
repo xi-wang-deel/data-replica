@@ -9,7 +9,8 @@
 
 with gong_calls as (
     select *
-    from {{ ref('int_gong_calls') }}
+    from {{ ref('int_gong_conversations') }}
+    where is_call
 ),
 
 gong_users as (
@@ -35,13 +36,13 @@ gong_conversation_trackers as (
 
 final as ( -- join call data to objects to get opp id, bring in tracker and phrase info per call, max aggregation used to remove duplicates due to multiple opps tied to a call
     select
-        {{ dbt_utils.generate_surrogate_key(['gc.call_id', 'gcco.object_id', 'gct.tracker_type', 'gct.tracker_name']) }} as unique_key,
-        gc.call_id,
+        {{ dbt_utils.generate_surrogate_key(['gc.conversation_id', 'gcco.object_id', 'gct.tracker_type', 'gct.tracker_name']) }} as unique_key,
+        gc.conversation_id,
         gcco.object_id as opportunity_id,
         gu.email_address,
         gct.tracker_type as call_tracker_type,
         gct.tracker_name as call_tracker_name,
-        gc.call_start_date,
+        gc.conversation_start_date,
         max(gct.tracker_count) as count_call_tracker -- use max aggregation as its more efficient than avg
     from
         gong_calls as gc

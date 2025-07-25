@@ -16,6 +16,7 @@ with final as (
 
         -- String
         status,
+        title,
 
         --Call Summary
         call_spotlight_brief,

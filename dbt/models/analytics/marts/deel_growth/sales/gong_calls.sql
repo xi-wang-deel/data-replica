@@ -9,17 +9,17 @@
 
 with calls_enriched as (
     select
-        call_id,
+        conversation_id,
         conversation_key,
-        primary_product_code,
+        conversation_primary_product_code as primary_product_code,
         opportunity_id,
         call_language,
         min_stage_name,
-        total_call_duration,
+        total_call_duration_minutes,
         total_attendees,
         total_deel_attendees,
         total_product_mentions,
-        call_start_date
+        conversation_start_date
     from {{ ref('int_gong_call_product_enriched') }}
 ),
 
@@ -40,8 +40,8 @@ speaker_data as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['ce.call_id', 'primary_product_code']) }} as unique_key,
-        ce.call_id,
+        {{ dbt_utils.generate_surrogate_key(['ce.conversation_id', 'primary_product_code']) }} as unique_key,
+        ce.conversation_id,
         ce.conversation_key,
         ce.opportunity_id,
         ce.call_language,
@@ -64,7 +64,7 @@ final as (
         max(case when sd.role_mapping = 'non_sales_user' then sd.proportion_time_user_talking end)
             as primary_non_sales_user_proportion_time_talking,
 
-        ce.call_start_date
+        ce.conversation_start_date
 
     from calls_enriched as ce
 

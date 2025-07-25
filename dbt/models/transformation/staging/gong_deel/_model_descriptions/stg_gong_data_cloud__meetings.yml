@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: stg_gong_data_cloud__meetings
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering      
+
+      DEV Owner: N/A
+
+      This model is for staging the data from the gong_data_cloud.meetings source.
+
+    columns:
+      - name: conversation_key
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__conversation_key") }}
+      - name: conversation_id,
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__conversation_id") }}
+      - name: call_id
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__call_id") }}
+      - name: call_conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__call_conversation_key") }}
+      - name: organizer_user_id
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__organizer_user_id") }}
+      - name: type
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__type") }}
+      - name: title
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__title") }}
+      - name: is_canceled
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__is_canceled") }}
+      - name: is_recurring
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__is_recurring") }}
+      - name: is_internal
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__is_internal") }}
+      - name: is_all_day
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__is_all_day") }}
+      - name: start_datetime
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__start_datetime") }}
+      - name: end_datetime
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__end_datetime") }}
+      - name: modified_datetime
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__modified_datetime") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_gong_data_cloud__meetings__updated_at") }}

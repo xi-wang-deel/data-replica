@@ -44,6 +44,7 @@ with final as (
         -- Strings
         name,
         email,
+        username,
         title,
         country,
         region_c as region,
