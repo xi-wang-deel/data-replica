@@ -160,6 +160,10 @@ Flag indicating if the amount consistency check passes
 Flag indicating if the platform record successfully joined to a TMS transaction
 {% enddocs %}
 
+{% docs int_fintech_payout_payslip__has_multiple_payslips_same_cycle %}
+Flag indicating if the there are more than one payslip for the same cycle (payroll_event_external_id, contract_oid, payroll_event_type)
+{% enddocs %}
+
 {% docs int_fintech_payout_payslip__is_dry_run %}
 Flag indicating if the payment request was a dry run
 {% enddocs %}
@@ -230,4 +234,8 @@ Array of candidate payslip IDs for misallocated transactions
 
 {% docs int_fintech_payout_payslip__possible_reconciliation_id_array %}
 Array of candidate reconciliation identifier arrays for misallocations
+{% enddocs %}
+
+{% docs int_fintech_payout_payslip__payslip_id_same_cycle_array %}
+payslip_ids when has_multiple_payslips_same_cycle = true
 {% enddocs %}

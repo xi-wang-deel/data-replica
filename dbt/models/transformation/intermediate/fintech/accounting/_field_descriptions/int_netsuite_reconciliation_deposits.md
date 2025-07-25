@@ -151,3 +151,7 @@ Array of invoice_id (child_invoice or credit note)
 {% docs int_netsuite_reconciliation_deposits__ns_reconciliation_id_array %}
 Array of reconciliation_ids in NS JE 
 {% enddocs %}
+
+{% docs int_netsuite_reconciliation_deposits__ns_posting_date_array %}
+Array of NS posting date 
+{% enddocs %}

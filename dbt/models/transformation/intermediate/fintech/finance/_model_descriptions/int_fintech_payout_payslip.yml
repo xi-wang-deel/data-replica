@@ -179,6 +179,10 @@ models:
         description: |
           {{ doc("int_fintech_payout_payslip__has_platform_tms_join") }}
 
+      - name: has_multiple_payslips_same_cycle
+        description: |
+          {{ doc("int_fintech_payout_payslip__has_multiple_payslips_same_cycle") }}          
+
       - name: is_dry_run
         description: |
           {{ doc("int_fintech_payout_payslip__is_dry_run") }}
@@ -250,3 +254,7 @@ models:
       - name: possible_reconciliation_id_array
         description: |
           {{ doc("int_fintech_payout_payslip__possible_reconciliation_id_array") }}
+
+      - name: payslip_id_same_cycle_array
+        description: |
+          {{ doc("int_fintech_payout_payslip__payslip_id_same_cycle_array") }}          

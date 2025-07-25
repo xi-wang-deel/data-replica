@@ -170,3 +170,7 @@ models:
       - name: report_type
         description: |
           {{ doc("reconciliation_account_receivable__report_type") }}
+
+      - name: ns_posting_date_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ns_posting_date_array") }}

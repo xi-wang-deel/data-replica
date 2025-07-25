@@ -74,8 +74,12 @@ payslips as ( /*payslips*/
         payroll_event_external_id,
         payslip_publishing_status,
         payslip_status,
+        payroll_event_type,
         net_pay,
-        payslip_published_at
+
+        payslip_published_at,
+        cycle_start_date,
+        cycle_end_date
     from {{ ref('int_payslip_enriched') }}
 ),
 
@@ -83,6 +87,20 @@ payslips_published as ( /*filter only published payslips*/
     select *
     from payslips
     where payslip_status = 'published'
+),
+
+multiple_published_payslip as (
+    select
+        payroll_event_external_id,
+        contract_oid,
+        payroll_event_type,
+        cycle_start_date,
+        cycle_end_date,
+        count(1) as count_payslips,
+        array_agg(distinct payslip_id) as payslip_id_same_cycle_array,
+    from payslips_published
+    group by all
+    having count(1) > 1 --two or more published payslip per cycle
 ),
 
 deleted_payslips as (
@@ -96,12 +114,18 @@ base_payout_packages as ( /* join payout packages with payslips*/
     select
         pr.*,
         ba.*,
-        p.*
+        p.*,
+        mpp.payroll_event_external_id is not null as has_multiple_payslips_same_cycle,
+        mpp.payslip_id_same_cycle_array
     from payment_requests as pr
         inner join payslips_published as p
             on
                 pr.payroll_event_id = p.payroll_event_external_id
                 and pr.beneficiary_id = p.contract_oid
+        left join multiple_published_payslip as mpp
+            on
+                pr.payroll_event_id = mpp.payroll_event_external_id
+                and pr.beneficiary_id = mpp.contract_oid
         left join base_automations as ba
             on pr.request_id = ba.payment_request_id
 ),
@@ -194,6 +218,7 @@ joined_match_case as (/*create match cases and booleans for joined data */
         debtor_provider = 'external' as is_external_debtor_provider,
         has_tms_valid_payslip_id,
         is_deleted_payslip,
+        has_multiple_payslips_same_cycle,
 
         payslip_published_at,
         tms_transaction_created_date,
@@ -202,7 +227,8 @@ joined_match_case as (/*create match cases and booleans for joined data */
 
         tms_amount_array,
         financial_transaction_id_array,
-        reconciliation_id_array
+        reconciliation_id_array,
+        payslip_id_same_cycle_array
     from joined
 ),
 
@@ -273,6 +299,10 @@ final as (
             when
                 payout_package_id is not null and deel_platform_id is null and possible_reconciliation_id_array is not null
                 then '03.03 Payslip only | has possible pair'
+            when
+                payout_package_id is not null and deel_platform_id is null and has_multiple_payslips_same_cycle = true
+                then '03.04 Payslip only | has 2+ payslips per cycle'
+
             when payout_package_id is not null and deel_platform_id is null then '03.01 Payslip only'
             when payout_package_id is null and is_tms_reconciled = true and deel_platform_id is null then '04.01 TMS Only | null deel_platform_id'
             when
@@ -313,6 +343,7 @@ final as (
         is_payslip_with_payroll_test,
         is_external_debtor_provider,
         has_tms_valid_payslip_id,
+        has_multiple_payslips_same_cycle,
         is_payslip_amount_consistent,
         is_package_amount_consistent,
 
@@ -328,7 +359,8 @@ final as (
         financial_transaction_id_array,
         reconciliation_id_array,
         possible_payslip_id_array,
-        possible_reconciliation_id_array
+        possible_reconciliation_id_array,
+        payslip_id_same_cycle_array
     from joined_match_case_with_allocatioon
 )
 

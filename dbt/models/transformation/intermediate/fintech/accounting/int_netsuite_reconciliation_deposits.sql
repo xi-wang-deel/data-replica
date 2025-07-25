@@ -187,7 +187,9 @@ base_ns_invoice_agg as (
         max(ns_transaction_created_at) as ns_transaction_created_at,
 
         sum(ns_lc_amount) as ns_lc_amount,
-        sum(ns_usd_amount) as ns_usd_amount
+        sum(ns_usd_amount) as ns_usd_amount,
+
+        array_agg(distinct ns_posting_date) as ns_posting_date_array,
     from base_ns
     group by all
 ),
@@ -392,6 +394,7 @@ base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
         coalesce(coalesce(ns.ns_usd_amount, ns_shield_gp.ns_usd_amount), 0) as ns_usd_amount,
 
         coalesce(ns.ns_transaction_lines, ns_shield_gp.ns_transaction_lines) as ns_transaction_lines,
+        coalesce(ns.ns_posting_date_array, ns_shield_gp.ns_posting_date_array) as ns_posting_date_array,
         l.invoice_id_array
 
     from base_deposits as l
@@ -450,6 +453,7 @@ base_refunds_joined_ns as (
         coalesce(ns.ns_usd_amount, 0) as ns_usd_amount,
 
         ns.ns_transaction_lines,
+        ns.ns_posting_date_array,
         l.invoice_id_array
 
     from base_refunds as l
@@ -516,6 +520,7 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
         coalesce(ns_usd_amount, 0) as ns_usd_amount,
 
         ns_transaction_lines,
+        array_construct(ns_posting_date) as ns_posting_date_array,
         null as invoice_id_array
 
     from base_ns as b
@@ -573,8 +578,7 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
 final as ( /* add categorical fields and booleans descriptions */
     select
     -- IDs
-        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'ns_invoice_id','ns_journal_entry_id',
-            'deposit_currency', 'ns_transaction_id', 'ns_account_number', 'ns_reversal_date', 'ns_transaction_lines']) }}
+        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'ns_invoice_id','ns_journal_entry_id', 'ns_account_number', 'ns_reversal_date']) }}
             as unique_key,
         coalesce(invoice_id::string, ns_invoice_id::string) as invoice_id,
         ns_journal_entry_id,
@@ -694,6 +698,7 @@ final as ( /* add categorical fields and booleans descriptions */
         ns_reconciliation_id_array,
         ns_transaction_lines,
         ns_journal_entry_id_array,
+        ns_posting_date_array,
         invoice_id_array
 
     from unioned_data_with_invoice_categorization

@@ -64,6 +64,7 @@ with final as (
         is_payslip_with_payroll_test,
         is_external_debtor_provider,
         has_tms_valid_payslip_id,
+        has_multiple_payslips_same_cycle,
         is_payslip_amount_consistent,
         is_package_amount_consistent,
 
@@ -79,7 +80,8 @@ with final as (
         financial_transaction_id_array,
         reconciliation_id_array,
         possible_payslip_id_array,
-        possible_reconciliation_id_array
+        possible_reconciliation_id_array,
+        payslip_id_same_cycle_array
 
     from {{ ref('int_fintech_payout_payslip') }}
 )
