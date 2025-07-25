@@ -54,6 +54,12 @@ view: fact_customer_conversation_interactions {
     description: "Subject of interaction (e.g. Email, Chat, or Ticket) if applicable"
   }
 
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    description: "Organization with whom the interaction took place"
+  }
+
   dimension: organization_id {
     type: string
     sql: ${TABLE}.organization_id ;;
@@ -107,6 +113,54 @@ view: fact_customer_conversation_interactions {
     type: string
     sql: ${TABLE}.url ;;
     description: "URL of the interaction on its respective platform  "
+  }
+
+  dimension: ai_conversation_summary {
+    type: string
+    group_label: "AI-Generated Summary Fields"
+    html: <div style="white-space: pre-wrap;"> {{ rendered_value }} </div> ;;
+    sql: ${TABLE}.ai_conversation_summary ;;
+    description: "AI-inferred Itemized issues summary"
+  }
+
+  dimension: ai_root_cause_category {
+    type: string
+    group_label: "AI-Generated Summary Fields"
+    html: <div style="white-space: pre-wrap;"> {{ rendered_value }} </div> ;;
+    sql: ${TABLE}.ai_root_cause_category ;;
+    description: "High-level root cause category inferred from conversations."
+  }
+
+  dimension: ai_root_cause_subcategory {
+    type: string
+    group_label: "AI-Generated Summary Fields"
+    html: <div style="white-space: pre-wrap;"> {{ rendered_value }} </div> ;;
+    sql: ${TABLE}.ai_root_cause_subcategory ;;
+    description: "Detailed subcategory within the AI-inferred root cause category."
+  }
+
+  dimension: ai_root_cause_summary {
+    type: string
+    group_label: "AI-Generated Summary Fields"
+    html: <div style="white-space: pre-wrap;"> {{ rendered_value }} </div> ;;
+    sql: ${TABLE}.ai_root_cause_summary ;;
+    description: "Summary for the key issue discussed in the subcategory for this conversation."
+  }
+
+  dimension: ai_root_cause_top_issues {
+    type: string
+    group_label: "AI-Generated Summary Fields"
+    html: <div style="white-space: pre-wrap;"> {{ rendered_value }} </div> ;;
+    sql: ${TABLE}.ai_root_cause_top_issues ;;
+    description: "The top 3 user-expressed issues in this subcategory, specific to this conversation context."
+  }
+
+  dimension: ai_confidence_score {
+    type: string
+    group_label: "AI-Generated Summary Fields"
+    html: <div style="white-space: pre-wrap;"> {{ rendered_value }} </div> ;;
+    sql: ${TABLE}.ai_confidence_score ;;
+    description: "Model-assigned confidence score (ranging from 0 to 1) for the AI-inferred subcategory within the root cause taxonomy. This probability indicates how certain the model is that the identified subcategory accurately represents the primary root cause discussed in the conversation."
   }
 
   dimension: gong_call_spotlight_brief {
@@ -214,6 +268,24 @@ view: fact_customer_conversation_interactions {
     html: <div style="white-space: pre-wrap;"> {{ rendered_value }} </div> ;;
     sql: ${TABLE}.deel_ai_resolution_reasoning ;;
     description: "AI-generationed description of resolution within Deel AI"
+  }
+
+  dimension: subject_or_transcript_or_summary_filter {
+    type: string
+    sql:
+      concat(
+        coalesce(${subject}::string, ''), ' ',
+        coalesce(${interaction}::string, ''), ' ',
+        coalesce(${ai_conversation_summary}::string, ''), ' ',
+        coalesce(${ai_root_cause_category}::string, ''), ' ',
+        coalesce(${ai_root_cause_subcategory}::string, ''), ' ',
+        coalesce(${ai_root_cause_summary}::string, ''), ' ',
+        coalesce(${ai_root_cause_top_issues}::string, ''), ' ',
+        coalesce(${gong_call_spotlight_brief}::string, ''), ' ',
+        coalesce(${gong_call_spotlight_key_points}::string, '')
+      )
+    ;;
+    description: "ai-generated description of resolution within deel ai"
   }
 
 #}
