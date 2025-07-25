@@ -183,12 +183,6 @@ explore: peo_contracts {
 
   join: dim_legal_entity {
     from: dim_legal_entity
-    fields: [
-      dim_legal_entity.postal_address_city,
-      dim_legal_entity.postal_address_province,
-      dim_legal_entity.postal_address_province,
-      dim_legal_entity.postal_address_street,
-      dim_legal_entity.postal_address_zip]
     relationship: one_to_many
     sql_on: ${dim_organization.id} = ${dim_legal_entity.organization_id} ;;
   }
