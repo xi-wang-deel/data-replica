@@ -31,7 +31,7 @@ employment_terms as (
         compensation_currency,
         compensation_rate,
         annualized_compensation_estimated,
-        start_date as worker_start_date,
+        start_date as contract_start_date,
         expected_end_date::date as expected_end_date,
         actual_end_date,
         end_date::date as end_date,
@@ -192,8 +192,8 @@ final as (
         wi.work_email,
         et.worker_status as detailed_status,
         case
-            when et.worker_start_date > current_date then 'future start'
-            when et.worker_start_date <= current_date and coalesce(coalesce(et.actual_end_date, et.end_date) > current_date, true) then 'active'
+            when et.contract_start_date > current_date then 'future start'
+            when et.contract_start_date <= current_date and coalesce(coalesce(et.actual_end_date, et.end_date) > current_date, true) then 'active'
             else 'terminated'
         end as worker_status,
         et.contract_status,
@@ -217,7 +217,7 @@ final as (
         c.target_commission_amount_estimated_usd,
         b.target_bonus_amount,
         b.target_bonus_annual_amount_estimated_usd,
-        et.worker_start_date,
+        et.contract_start_date,
         et.expected_end_date::date as expected_end_date,
         et.actual_end_date,
         et.end_date::date as end_date,
