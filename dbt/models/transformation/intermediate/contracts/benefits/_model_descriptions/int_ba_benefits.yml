@@ -397,3 +397,7 @@ models:
       - name: effective_to
         description: |
           {{ doc("int_ba_benefit_history_changelog__effective_to") }}
+
+      - name: eor_termination_completed_at
+        description: |
+          {{ doc("int_ba_benefits__eor_termination_completed_at") }}

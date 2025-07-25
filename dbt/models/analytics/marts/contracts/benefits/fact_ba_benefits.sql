@@ -83,6 +83,7 @@ with final as (
         first_billing_at,
         coverage_start_at,
         billing_ended_at,
+        eor_termination_completed_at,
         is_ben_admin,
         eligibility_start_date,
         eligibility_end_date,

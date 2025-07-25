@@ -138,6 +138,7 @@ contracts as (
         eor_contract.eor_signed_ea_at as deel_countersign_ea_at,
         mile.worker_signed_at as employee_sign_ea_at,
         mile.end_date as contract_end_date,
+        t.deposit_refund_step__confirmed_at as eor_termination_completed_at,
         org.legal_company_name_clean,
         coalesce(tt.schedule_employment_type = 'PART_TIME' or sow_contract.employment_type = 'part time', false) as is_part_time,
         coalesce(tt.work_hours_per_week, sow_contract.work_hours_per_week) as work_hours_per_week
@@ -148,8 +149,8 @@ contracts as (
             on contract.contract_id = mile.contract_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow_contract
             on eor_contract.eor_contract_id = sow_contract.eor_contract_id and sow_contract.status = 'active'
-        left join {{ ref('stg_deel_eor_experience__termination_flows') }} as termination
-            on eor_contract.eor_contract_id = termination.eor_contract_id and termination.status != 'CANCELLED'
+        left join {{ ref('int_eor_termination_flows') }} as t
+            on eor_contract.eor_contract_id = t.eor_contract_id and t.status != 'CANCELLED'
         left join {{ ref('int_eor_contract_org_referential') }} as ref
             on eor_contract.eor_contract_id = ref.eor_contract_id
         left join {{ ref('stg_deel_public__organizations') }} as org
@@ -321,6 +322,7 @@ main_join as (
             else date_trunc(month, dateadd(month, 1, offered_or_contract_started_at))::date
         end as eligibility_start_date,
         last_day(least_ignore_nulls(ba_contract_benefits.offering_ended_at, contracts.contract_end_date), month)::date as eligibility_end_date,
+        contracts.eor_termination_completed_at,
 
         coalesce(be.is_skip_discrimination_enabled and db.benefit_id is not null, false) as is_benefit_exception
 
@@ -464,7 +466,8 @@ final as (
         eligibility_start_date,
         eligibility_end_date,
         effective_from,
-        effective_to
+        effective_to,
+        eor_termination_completed_at
 
     from main_join
 

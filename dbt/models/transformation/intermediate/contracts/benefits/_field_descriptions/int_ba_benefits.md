@@ -380,3 +380,7 @@ Flag indicating if client-selected provider is administered by Deel in BenAdmin.
 {% docs int_ba_benefits__is_employee_selected_provider_administered_by_deel %}
 Flag indicating if employee-selected provider is administered by Deel in BenAdmin.
 {% enddocs %}
+
+{% docs int_ba_benefits__eor_termination_completed_at %}
+Timestamp when the EOR termination was completed in admin, which corresponds to the completion timestamp of the Deposit Refund step
+{% enddocs %}

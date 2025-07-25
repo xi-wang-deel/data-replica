@@ -384,3 +384,7 @@ models:
       - name: is_employee_selected_provider_administered_by_deel
         description: |
           {{ doc("int_ba_benefits__is_employee_selected_provider_administered_by_deel") }}
+
+      - name: eor_termination_completed_at
+        description: |
+          {{ doc("int_ba_benefits__eor_termination_completed_at") }}
