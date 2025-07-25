@@ -237,6 +237,11 @@ view: new_business_attribution {
     description: "Detail of loss of the opportunity on Salesforce"
   }
 
+  dimension: estimated_arr_category {
+    type: string
+    sql: ${TABLE}.estimated_arr_category ;;
+  }
+
   dimension: opportunity_owner_region {
     type: string
     sql: ${TABLE}.opportunity_owner_region ;;
@@ -620,6 +625,36 @@ dimension: d_touched_date {
     description: "Attributed [$] Won ARR of SQOs qualified through marketing influence."
     value_format_name: usd_0
   }
+
+  measure: closed_won_arr_last_month {
+    type: sum
+    group_label: "Estimated ARR Inputs"
+    label: "eARR Input - $ Won Last Month"
+    sql: ${TABLE}.closed_won_arr_last_month ;;
+    description: "Won ARR last 30 days - for estimated ARR calculation"
+    value_format_name: usd_0
+  }
+
+  measure: closed_arr_last_month {
+    type: sum
+    group_label: "Estimated ARR Inputs"
+    label: "eARR Input - $ Decided Last Month"
+    sql: ${TABLE}.closed_arr_last_month ;;
+    description: "Decided ARR last 30 days - for estimated ARR calculation"
+    value_format_name: usd_0
+  }
+
+
+  measure: closed_won_arr_ratio_last_month {
+    type: number
+    group_label: "Estimated ARR Inputs"
+    label: "eARR Input - $ Win Rate Last Month"
+    sql: ${closed_won_arr_last_month} / nullif(${closed_arr_last_month}, 0) ;;
+    description: "% Won ARR last 30 days - for estimated ARR calculation"
+    value_format_name: percent_1
+  }
+
+
 #}
 
 }

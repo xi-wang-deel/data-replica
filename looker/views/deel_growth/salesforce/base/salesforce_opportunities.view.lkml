@@ -593,6 +593,12 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}."DISCOUNT_JUSTIFICATION" ;;
   }
 
+  dimension: estimated_arr_category {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.estimated_arr_category ;;
+  }
+
   dimension: discount_rationale {
     view_label: "Quotes/Order Forms"
     type: string
