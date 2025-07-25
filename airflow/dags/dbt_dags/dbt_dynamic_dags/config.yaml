@@ -158,3 +158,9 @@
   dbt_models_tags: netsuite_accounts
   description: "DAG for snapshotting netsuite accounts models"
   custom_dbt_command: "dbt --use-experimental-parser snapshot -s tag:netsuite_accounts"
+
+- name: workbench_live
+  owner: Ops Analytics
+  schedule_interval: "*/30 * * * *"
+  dbt_models_tags: workbench_live
+  description: "DAG for workbench live models to run at every 30 minutes"
