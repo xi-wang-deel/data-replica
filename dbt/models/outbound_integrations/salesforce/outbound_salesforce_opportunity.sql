@@ -16,7 +16,7 @@ with opportunities as (
     select
         *,
         {{ dbt_utils.generate_surrogate_key(
-            ['qualifying_source_category', 'horseman']
+            ['qualifying_source_category', 'qualifying_horseman']
         ) }} as qsc_key
     from {{ ref('stg_salesforce_deel__opportunities') }}
     where sales_qualified_date >= '{{ start_date }}'
@@ -26,7 +26,7 @@ qualifying_source_category_stamped as (
     select
         *,
         {{ dbt_utils.generate_surrogate_key(
-            ['qualifying_source_category', 'horseman']
+            ['qualifying_source_category', 'qualifying_horseman']
         ) }} as qsc_key
     from {{ ref('int_salesforce_opportunities') }}
     where sales_qualified_date >= '{{ start_date }}'
@@ -38,7 +38,7 @@ final as (
         qsc.sales_qualified_date,
         qsc.qualifying_source_category,
         -- pikclist option doesn't support no_qualifying_horseman_attributed, need to null
-        nullif(qsc.horseman, 'no_qualifying_horseman_attributed') as horseman,
+        nullif(qsc.qualifying_horseman, 'no_qualifying_horseman_attributed') as horseman,
         current_timestamp as updated_at
     from qualifying_source_category_stamped as qsc
     {% if is_incremental() %} --noqa

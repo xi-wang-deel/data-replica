@@ -274,6 +274,7 @@ final as (
         oq.opportunity_mobility_solutions_consultant_id,
         oq.related_associated_opportunity_id,
         oq.renewal_opportunity_id,
+        oqsc.opportunity_main_poc_contact_id_at_sqo,
 
         -- Strings
         oq.opportunity_name,
@@ -300,10 +301,11 @@ final as (
         oq.main_value,
         oq.main_challenge,
         oq.qualifying_source_type,
+        oqsc.opportunity_created_by_role_group,
+        oqsc.marketing_qualified_reason_at_sqo,
         -- historicals prior to 2025-07-01 stamped by salesforce, the ones after 2025-07-01 are stamped by Snowflake
         oqsc.qualifying_source_category,
-        oqsc.horseman,
-        oq.qualifying_horseman,
+        oqsc.horseman as qualifying_horseman,
         oq.deal_room_status,
         oq.loss_stage,
         oq.missing_product_features,
@@ -408,6 +410,10 @@ final as (
         qa.final_quote_approval_status = 'APPROVED' as has_approved_quote,
         datediff(seconds, qa.first_quote_approval_at, qa.last_quote_approval_at) < 60 as has_auto_approved_quote,
         w.opportunity_id is not null as is_winn_ai_opp,
+        oqsc.has_mql_to_sqo_within_90d,
+        oqsc.has_opportunity_sdr_owner_id_at_sqo,
+        oqsc.has_account_csm_manager_at_sqo,
+        oqsc.has_sdr_meaningful_connection,    
 
         -- Dates
         oq.first_demo_date,
@@ -437,6 +443,7 @@ final as (
         oq.opted_out_of_auto_renewal_date,
         oq.quote_start_date,
         oq.quote_end_date,
+        oqsc.marketing_qualified_date_at_sqo,
 
         -- Is Won override
         oq.opportunity_won_date is not null as is_won,

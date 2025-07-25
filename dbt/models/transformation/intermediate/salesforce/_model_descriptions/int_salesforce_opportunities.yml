@@ -379,7 +379,7 @@ models:
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category") }}
 
-      - name: horseman
+      - name: qualifying_horseman
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}
 
@@ -414,3 +414,31 @@ models:
       - name: estimated_arr_category
         description: |
           {{ doc("int_salesforce_opportunities__estimated_arr_category") }}
+
+      - name: marketing_qualified_date_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__marketing_qualified_date_at_sqo") }}
+
+      - name: marketing_qualified_reason_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__marketing_qualified_reason_at_sqo") }}
+
+      - name: has_sdr_meaningful_connection
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_sdr_meaningful_connection") }}
+
+      - name: has_opportunity_sdr_owner_id_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_opportunity_sdr_owner_id_at_sqo") }}
+
+      - name: has_account_csm_manager_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_account_csm_manager_at_sqo") }}
+
+      - name: has_mql_to_sqo_within_90d
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_mql_to_sqo_within_90d") }}
+
+      - name: opportunity_created_by_role_group
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_role_group") }}

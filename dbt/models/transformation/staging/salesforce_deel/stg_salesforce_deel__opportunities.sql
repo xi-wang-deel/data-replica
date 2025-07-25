@@ -72,33 +72,9 @@ with final as (
             'no_qualifying_source_category_attributed'
         ) as qualifying_source_category,
         coalesce(
-            nullif(horseman_c, 'Other'),
+            nullif(horseeman_c, 'Other'),
             'no_qualifying_horseman_attributed'
-        ) as horseman,
-        -- new fields stamped by Snowflake via outbound_salesforce_opportunity
-        coalesce(
-            qualifying_source_category_gtm_c, 'no_qualifying_source_category_attributed'
-        ) as qualifying_source_category_gtm,
-        coalesce(
-            horseman_gtm_c, 'no_qualifying_horseman_attributed'
-        ) as horseman_gtm,
-        case
-            when qualifying_source_category_c in ('Inbound Marketing Direct', 'Inbound Product', 'Direct Website Demo', 'In-App Demo', 'Self Sign Up')
-                then 'Marketing'
-            when qualifying_source_category_c in ('Outbound AE', 'AE Outbound')
-                then 'AE'
-            when
-                qualifying_source_category_c in (
-                    'Outbound SDR', 'Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo',
-                    'Inbound Partner Influenced', 'SDR Outbound', 'Marketing Influenced', 'Partner Influenced', 'CS Influenced'
-                )
-                then 'SDR'
-            when qualifying_source_category in ('Inbound Partner', 'Partner Demo', 'Partner Referral')
-                then 'Partner'
-            when qualifying_source_category = 'CS Direct'
-                then 'CS'
-            else 'no_qualifying_horseman_attributed'
-        end as qualifying_horseman,
+        ) as qualifying_horseman,
         stage_of_opportunity_loss_c as loss_stage,
         missing_product_features_c as missing_product_features,
         missing_product_features_detail_c as missing_product_features_detail,

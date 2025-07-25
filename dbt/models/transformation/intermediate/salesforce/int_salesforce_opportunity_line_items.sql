@@ -32,6 +32,10 @@ opportunities as (
     select * from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
+opportunity_qualifying_source_category as (
+    select * from {{ ref('int_salesforce_opportunity_qualifying_source_category') }}
+),
+
 opportunity_types_gtm as (
     select * from {{ ref('int_salesforce_opportunity_type_gtm') }}
 ),
@@ -96,8 +100,8 @@ final as (
         opportunity_owner.sub_region as opportunity_owner_sub_region,
         opportunity_owner.segment as opportunity_owner_segment,
         opportunity_owner.sub_segment as opportunity_owner_sub_segment,
-        opportunities.qualifying_source_category,
-        opportunities.qualifying_horseman,
+        opportunity_qualifying_source_category.qualifying_source_category,
+        opportunity_qualifying_source_category.horseman as qualifying_horseman,
         line_items.product_code,
         line_items.line_item_name,
         product_codes.product_name,
@@ -154,6 +158,8 @@ final as (
                 and business_units.primary_product_code = lifecycle_opportunity_types.primary_product_code
         left join opportunities
             on line_items.opportunity_id = opportunities.opportunity_id
+        left join opportunity_qualifying_source_category
+            on line_items.opportunity_id = opportunity_qualifying_source_category.opportunity_id
         left join product_codes
             on line_items.product_code = product_codes.product_code
         left join opportunity_types_gtm

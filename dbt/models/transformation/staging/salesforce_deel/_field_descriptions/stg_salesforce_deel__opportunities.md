@@ -197,7 +197,7 @@ The last source that drives opportunity to be sales qualified. It is stamped by 
 It is used by marketing team to identify marketing generated SQOs and marketing assisted SQOs.
 {% enddocs %}
 
-{% docs stg_salesforce_deel_opportunities__horseman %}
+{% docs stg_salesforce_deel_opportunities__qualifying_horseman %}
 Identifies the team qualifying the opportunity, such as Marketing or SDR.
 Used to measure the effectiveness of each team.
 {% enddocs %}
