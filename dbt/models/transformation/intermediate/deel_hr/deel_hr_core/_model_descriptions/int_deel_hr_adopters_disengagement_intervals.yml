@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: int_deel_hr_adopters_disengagement_intervals
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      Intermediate model for Deel HR activation features.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__organization_id') }}
+
+      - name: last_habit_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__last_habit_date') }}
+
+      - name: engagement_decrease_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__engagement_decrease_date') }}
+
+      - name: engagement_decrease_reason
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__engagement_decrease_reason') }}
+
+      - name: reengaged_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__reengaged_date') }}
+
+      - name: reengagement_reason
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__reengagement_reason') }}
+
+      - name: at_risk_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__at_risk_date') }}
+
+      - name: disengaged_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__disengaged_date') }}
+
+      - name: features_used_on_last_engaged_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__features_used_on_last_engaged_date') }}
+
+      - name: disengaged_features_on_current_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__disengaged_features_on_current_date') }}
+
+      - name: features_used_on_current_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__features_used_on_current_date') }}
+
+      - name: number_disengaged_features_on_current_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__number_disengaged_features_on_current_date') }}
+
+      - name: disengaged_features_on_at_risk_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__disengaged_features_on_at_risk_date') }}
+
+      - name: features_used_on_at_risk_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__features_used_on_at_risk_date') }}
+
+      - name: number_disengaged_features_on_at_risk_date
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__number_disengaged_features_on_at_risk_date') }}
+
+      - name: days_from_previous_warning
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__days_from_previous_warning') }}

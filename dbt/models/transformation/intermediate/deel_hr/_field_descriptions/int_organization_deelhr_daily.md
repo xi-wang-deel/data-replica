@@ -334,3 +334,11 @@ The total number of API requests made by the organization to the time tracking e
 {% docs int_organization_deelhr_daily__time_tracking_failed_api_requests %}
 The total number of failed API requests made by the organization to the time tracking endpoint on the reporting date.
 {% enddocs %}
+
+{% docs int_organization_deelhr_daily__number_days_since_engagement_decrease %}
+The number of days that have passed since the organization's engagement status with the Deel HR platform has decreased. Only valid for organizations that have reached Habit moment and whose engagement have since then decreased.
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__habit_organization_engagement_status %}
+The engagement status with the Deel HR platform. Only valid for organizations that have reached Habit moment.
+{% enddocs %}

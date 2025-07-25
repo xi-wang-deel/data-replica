@@ -43,3 +43,7 @@ The earliest date on which a time-off request was approved for the organization.
 {% docs int_deel_hr_activation__is_num_habit_features_used_above_threshold %}
 Whether the organization has used/adopted enough Habit features in last 30 days to qualify for Habit moment.
 {% enddocs %}
+
+{% docs int_deel_hr_activation__is_meeting_habit_conditions %}
+Whether the organization meets all the required qualifications for Habit moment on the said date.
+{% enddocs %}

@@ -15,14 +15,6 @@ models:
           - unique
           - not_null
 
-      - name: daily_sum_features_used
-        description: |
-          {{ doc("int_organization_deelhr_daily__daily_sum_features_used") }}
-
-      - name: sum_features_used_28d
-        description: |
-          {{ doc("int_organization_deelhr_daily__sum_features_used_28d") }}
-
       - name: count_custom_data_reports
         description: |
           {{ doc("int_organization_deelhr_daily__count_custom_data_reports") }}
@@ -110,14 +102,6 @@ models:
       - name: has_setup_moment_on_date
         description: |
           {{ doc('int_deel_hr_activation_setup__has_setup_moment_on_date') }}
-
-      - name: has_aha_moment_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__has_aha_moment_on_date") }}
-
-      - name: has_habit_moment_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__has_habit_moment_on_date") }}
 
       - name: organization_id
         description: |
@@ -291,10 +275,6 @@ models:
         description: |
           {{ doc('int_deel_hr_activation_setup__is_matching_setup_conditions') }}
 
-      - name: is_num_habit_features_used_above_threshold
-        description: |
-          {{ doc('int_deel_hr_activation__is_num_habit_features_used_above_threshold') }}
-
       - name: workforce_source
         description: |
           {{ doc('int_deel_hr_activation_setup__workforce_source') }}
@@ -302,6 +282,10 @@ models:
       - name: percentage_workers_on_deel
         description: |
           {{ doc('int_deel_hr_activation_setup__percentage_workers_on_deel') }}
+
+      - name: is_percentage_workers_on_deel_above_threshold
+        description: |
+          {{ doc('int_deel_hr_activation_setup__is_percentage_workers_on_deel_above_threshold') }}   
 
       - name: has_workforce_decreased
         description: |
@@ -326,3 +310,35 @@ models:
       - name: workforce_source_on_setup_date
         description: |
           {{ doc('int_deel_hr_activation_setup__workforce_source_on_setup_date') }}
+
+      - name: has_aha_moment_on_date
+        description: |
+          {{ doc("int_deel_hr_activation__has_aha_moment_on_date") }}
+
+      - name: has_habit_moment_on_date
+        description: |
+          {{ doc("int_deel_hr_activation__has_habit_moment_on_date") }}          
+
+      - name: is_num_habit_features_used_above_threshold
+        description: |
+          {{ doc('int_deel_hr_activation__is_num_habit_features_used_above_threshold') }}          
+
+      - name: sum_habit_features_adopted_30d
+        description: |
+          {{ doc('int_deel_hr_activation__sum_habit_features_adopted_30d') }}
+
+      - name: is_meeting_habit_conditions
+        description: |
+          {{ doc('int_deel_hr_activation__is_meeting_habit_conditions') }}   
+
+      - name: habit_organization_engagement_status
+        description: |
+          {{ doc('int_organization_deelhr_daily__habit_organization_engagement_status') }}   
+
+      - name: habit_organization_engagement_decrease_reason
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__engagement_decrease_reason') }}   
+
+      - name: number_days_since_engagement_decrease
+        description: |
+          {{ doc('int_organization_deelhr_daily__number_days_since_engagement_decrease') }}

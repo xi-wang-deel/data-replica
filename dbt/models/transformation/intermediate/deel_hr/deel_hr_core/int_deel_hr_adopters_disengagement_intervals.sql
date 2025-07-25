@@ -1,9 +1,8 @@
--- int_deel_hr_engagement.sql
+-- int_deel_hr_adopters_disengagement_intervals.sql
 
 {{ config(
     materialized = 'table',
     unique_key = 'unique_key',
-    transient = false,
     schema = 'deel_hr',
     tags = ['daily']
 ) }}
@@ -78,7 +77,13 @@ activation_with_previous_state as (
             when current_day.percentage_workers_on_deel < 0.7 and previous_day.percentage_workers_on_deel >= 0.7 then 'insufficient_perc_workers'
             when current_day.has_used_hris_integration_l90d and not previous_day.has_used_hris_integration_l90d then 'used_integration'
             when current_day.sum_habit_features_adopted_30d < 3 and previous_day.sum_habit_features_adopted_30d >= 3 then 'less_features_used'
-        end as disengagement_reason,
+        end as engagement_decrease_reason,
+        case
+            when engagement_decrease_reason = 'no_hris_gp_workers' then dateadd(day, 14, current_day.reporting_date)
+            when engagement_decrease_reason = 'insufficient_perc_workers' then dateadd(day, 30, current_day.reporting_date)
+            when engagement_decrease_reason = 'used_integration' then current_day.reporting_date
+            when engagement_decrease_reason = 'less_features_used' then dateadd(day, 30, current_day.reporting_date)
+        end as at_risk_date,
         iff(
             current_day.is_meeting_habit_conditions and not previous_day.is_meeting_habit_conditions,
             true,
@@ -93,7 +98,7 @@ activation_with_previous_state as (
             when
                 not previous_day.is_num_habit_features_used_above_threshold and current_day.is_num_habit_features_used_above_threshold
                 then 'more_features_used'
-        end as reactivation_reason
+        end as reengagement_reason
 
     from activation_base as current_day
         left join activation_base as previous_day
@@ -119,7 +124,7 @@ churn_events as (
     -- Step 3: Isolate only the churn events.
     select
         organization_id,
-        reporting_date as disengagement_date
+        reporting_date as engagement_decrease_date
         -- , lost_engagement_cause
     from activation_with_previous_state
     where has_lost_engagement
@@ -138,19 +143,19 @@ re_engagement_events as (
 churn_and_next_reactivation as (
     select
         ce.organization_id,
-        ce.disengagement_date,
-        min(ree.re_engagement_date) as reactivation_date,
+        ce.engagement_decrease_date,
+        min(ree.re_engagement_date) as reengaged_date,
         max(lhe.last_habit_date) as last_habit_date
 
     from churn_events as ce
         left join re_engagement_events as ree
             on
                 ce.organization_id = ree.organization_id
-                and ce.disengagement_date < ree.re_engagement_date  -- Join a churn to ALL future re-engagements
+                and ce.engagement_decrease_date < ree.re_engagement_date
         left join lost_habit_events as lhe
             on
                 ce.organization_id = lhe.organization_id
-                and ce.disengagement_date > lhe.last_habit_date
+                and ce.engagement_decrease_date > lhe.last_habit_date
     group by all
 ),
 
@@ -158,46 +163,46 @@ churn_and_next_reactivation as (
 churn_intervals as (
     select
         c.organization_id,
-        c.disengagement_date,
-        c.reactivation_date,
-        iff(
-            c.reactivation_date is null, row_number() over (partition by c.organization_id, c.reactivation_date order by c.disengagement_date), null
-        ) as rn,
+        c.engagement_decrease_date,
+        c.reengaged_date,
+        row_number() over (partition by c.organization_id, c.reengaged_date order by c.engagement_decrease_date) as rn,
         c.last_habit_date,
-        act.disengagement_reason,
-        reengagement_date.reactivation_reason,
+        act.engagement_decrease_reason,
+        reengagement.reengagement_reason,
+        -- invalidating the at_risk_date if the org gets re engaged before then
         iff(
-            c.reactivation_date <= at_risk_date.reporting_date, null,
-            at_risk_date.reporting_date
+            c.reengaged_date is not null
+            and c.reengaged_date <= act.at_risk_date, null, act.at_risk_date
         ) as at_risk_date,
         iff(
-            c.reactivation_date <= churn_date.reporting_date, null,
-            churn_date.reporting_date
-        ) as churn_date
+            c.reengaged_date <= disengaged.reporting_date, null,
+            disengaged.reporting_date
+        ) as disengaged_date
 
     from churn_and_next_reactivation as c
         left join activation_with_previous_state as act
             on
                 c.organization_id = act.organization_id
-                and c.disengagement_date = act.reporting_date
-        left join activation_with_previous_state as at_risk_date
+                and c.engagement_decrease_date = act.reporting_date
+        left join activation_with_previous_state as at_risk
             on
-                c.organization_id = at_risk_date.organization_id
-                and c.disengagement_date = dateadd(day, -31, at_risk_date.reporting_date)
-        left join activation_with_previous_state as churn_date
+                c.organization_id = at_risk.organization_id
+                and act.at_risk_date = at_risk.reporting_date
+        -- after 31 days from at_risk_date, we mark the org as disengaged
+        left join activation_with_previous_state as disengaged
             on
-                c.organization_id = churn_date.organization_id
-                and c.disengagement_date = dateadd(day, -61, churn_date.reporting_date)
-        left join activation_with_previous_state as reengagement_date
+                c.organization_id = disengaged.organization_id
+                and act.at_risk_date = dateadd(day, -30, disengaged.reporting_date)
+        left join activation_with_previous_state as reengagement
             on
-                c.organization_id = churn_date.organization_id
-                and c.reactivation_date = act.reporting_date
+                c.organization_id = reengagement.organization_id
+                and c.reengaged_date = reengagement.reporting_date
 ),
 
 features_used_on_current_date as (
     select
         base.organization_id,
-        base.disengagement_date,
+        base.engagement_decrease_date,
         current_feat.feature_name
     from churn_intervals as base
     -- get features used on the previous date
@@ -212,7 +217,7 @@ features_used_on_current_date as (
 features_used_on_last_engaged_date as (
     select
         base.organization_id,
-        base.disengagement_date,
+        base.engagement_decrease_date,
         fuoled.feature_name
     from churn_intervals as base
     -- get features used on the previous date
@@ -226,7 +231,7 @@ features_used_on_last_engaged_date as (
 features_used_on_at_risk_date as (
     select
         base.organization_id,
-        base.disengagement_date,
+        base.engagement_decrease_date,
         warn_date_feat.feature_name
     from churn_intervals as base
     -- get features used on the warning date
@@ -241,13 +246,13 @@ features_with_lost_engagement as (
     -- Find elements in List1Elements that are not in List2Elements
     select
         organization_id,
-        disengagement_date,
+        engagement_decrease_date,
         feature_name
     from features_used_on_last_engaged_date
     except
     select
         organization_id,
-        disengagement_date,
+        engagement_decrease_date,
         feature_name
     from features_used_on_at_risk_date
 ),
@@ -256,63 +261,63 @@ features_with_current_lost_engagement as (
     -- Find elements in List1Elements that are not in List2Elements
     select
         organization_id,
-        disengagement_date,
+        engagement_decrease_date,
         feature_name
     from features_used_on_last_engaged_date
     except
     select
         organization_id,
-        disengagement_date,
+        engagement_decrease_date,
         feature_name
     from features_used_on_current_date
 ),
 
-features_used_on_reactivation_date as (
+features_used_on_reengaged_date as (
     -- Find elements in List1Elements that are not in List2Elements
     select
         base.organization_id,
-        base.disengagement_date,
+        base.engagement_decrease_date,
         react_date_feat.feature_name
     from churn_intervals as base
     -- get features used on the previous date
         left join product_data_hub as react_date_feat
             on
                 base.organization_id = react_date_feat.organization_id
-                and base.reactivation_date = react_date_feat.reporting_date
-    where base.reactivation_date is not null
+                and base.reengaged_date = react_date_feat.reporting_date
+    where base.reengaged_date is not null
 ),
 
 features_reactivated as (
     -- Find elements in List1Elements that are not in List2Elements
     select
         organization_id,
-        disengagement_date,
+        engagement_decrease_date,
         feature_name
-    from features_used_on_reactivation_date
+    from features_used_on_reengaged_date
     except
     select
         base.organization_id,
-        base.disengagement_date,
+        base.engagement_decrease_date,
         diseng_date_feat.feature_name
     from churn_intervals as base
     -- get features used on the warning date
         left join product_data_hub as diseng_date_feat
             on
                 base.organization_id = diseng_date_feat.organization_id
-                and base.disengagement_date = diseng_date_feat.reporting_date
-    where base.reactivation_date is not null
+                and base.engagement_decrease_date = diseng_date_feat.reporting_date
+    where base.reengaged_date is not null
 ),
 
 churn_intervals_with_features as (
     select
         c.organization_id,
         c.last_habit_date,
-        c.disengagement_date,
-        c.disengagement_reason,
-        c.reactivation_date,
-        c.reactivation_reason,
+        c.engagement_decrease_date,
+        c.engagement_decrease_reason,
+        c.reengaged_date,
+        c.reengagement_reason,
         c.at_risk_date,
-        c.churn_date,
+        c.disengaged_date,
         listagg(distinct features_used_on_last_engaged_date.feature_name, ',') within group (
             order by features_used_on_last_engaged_date.feature_name
         ) as features_used_on_last_engaged_date,
@@ -334,29 +339,29 @@ churn_intervals_with_features as (
         left join features_with_current_lost_engagement
             on
                 c.organization_id = features_with_current_lost_engagement.organization_id
-                and c.disengagement_date = features_with_current_lost_engagement.disengagement_date
+                and c.engagement_decrease_date = features_with_current_lost_engagement.engagement_decrease_date
         left join features_with_lost_engagement
             on
                 c.organization_id = features_with_lost_engagement.organization_id
-                and c.disengagement_date = features_with_lost_engagement.disengagement_date
+                and c.engagement_decrease_date = features_with_lost_engagement.engagement_decrease_date
         left join features_used_on_current_date
             on
                 c.organization_id = features_used_on_current_date.organization_id
-                and c.disengagement_date = features_used_on_current_date.disengagement_date
+                and c.engagement_decrease_date = features_used_on_current_date.engagement_decrease_date
         left join features_used_on_at_risk_date
             on
                 c.organization_id = features_used_on_at_risk_date.organization_id
-                and c.disengagement_date = features_used_on_at_risk_date.disengagement_date
+                and c.engagement_decrease_date = features_used_on_at_risk_date.engagement_decrease_date
         left join features_used_on_last_engaged_date
             on
                 c.organization_id = features_used_on_last_engaged_date.organization_id
-                and c.disengagement_date = features_used_on_last_engaged_date.disengagement_date
+                and c.engagement_decrease_date = features_used_on_last_engaged_date.engagement_decrease_date
         left join features_reactivated
             on
                 c.organization_id = features_reactivated.organization_id
-                and c.disengagement_date = features_reactivated.disengagement_date
-    --this condition is to avoid duplicate warnings
-    where c.rn = 1 or c.reactivation_date is not null
+                and c.engagement_decrease_date = features_reactivated.engagement_decrease_date
+    --this condition is to avoid duplicate warnings / overlapping intervals
+    where c.rn = 1
     group by all
 
 
@@ -365,14 +370,14 @@ churn_intervals_with_features as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['ci.disengagement_date', 'ci.organization_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['ci.engagement_decrease_date', 'ci.organization_id']) }} as unique_key,
         ci.*,
         datediff(day, max(cooldown.at_risk_date), ci.at_risk_date) as days_from_previous_warning
     from churn_intervals_with_features as ci
         left join churn_intervals_with_features
             as cooldown on ci.organization_id = cooldown.organization_id
         and cooldown.at_risk_date is not null
-        and ci.disengagement_date > cooldown.disengagement_date
+        and ci.engagement_decrease_date > cooldown.engagement_decrease_date
     group by all
 )
 

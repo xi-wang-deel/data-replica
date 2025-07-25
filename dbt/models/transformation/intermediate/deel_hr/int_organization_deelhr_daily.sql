@@ -479,19 +479,7 @@ legacy_activation_metrics as (
             or count_org_chart
             or is_mass_edits_used_on_date,
             true, false
-        ) as is_deel_hr_feature_active_on_date,
-
-        -- summing the number of features used on the date
-        case when is_custom_fields_used_on_date then 1 else 0 end
-        + case when are_direct_employees_onboarded_on_date then 1 else 0 end
-        + case when are_direct_employees_offboarded_on_date then 1 else 0 end
-        + case when is_workflow_used_on_date then 1 else 0 end
-        + case when is_custom_data_reports_used_on_date then 1 else 0 end
-        + case when is_dashboards_used_on_date then 1 else 0 end
-        + case when are_direct_employees_logged_in_on_date then 1 else 0 end
-        + case when is_time_offs_used_on_date then 1 else 0 end
-        + case when is_org_chart_used_on_date then 1 else 0 end
-        + case when is_mass_edits_used_on_date then 1 else 0 end as daily_sum_features_used
+        ) as is_deel_hr_feature_active_on_date
 
     from legacy_product_data_hub_features
 ),
@@ -522,7 +510,9 @@ activation_metrics as (
         n_days_from_deel_hr_first_snapshot,
         n_days_from_first_workforce_data,
         setup_reached_reason,
-        workforce_source_on_setup_date
+        workforce_source_on_setup_date,
+        is_meeting_habit_conditions,
+        is_percentage_workers_on_deel_above_threshold
 
     from {{ ref('int_deel_hr_activation') }}
 ),
@@ -689,6 +679,56 @@ time_tracking_api as (
     select * from {{ ref('int_deel_hr_time_tracking_api_usage') }}
 ),
 
+habit_orgs_disengagement_intervals as (
+    select *
+    from {{ ref('int_deel_hr_adopters_disengagement_intervals') }}
+),
+
+activation_metrics_with_habit_engagement as (
+    select
+        act.*,
+        case
+            when
+                act.has_habit_moment_on_date
+                and e.organization_id is null then 'engaged'
+            -- if 30 days have past from disengagement and no gp/hris workers, we mark as churned
+            when
+                act.has_habit_moment_on_date
+                and e.engagement_decrease_reason = 'no_hris_gp_workers'
+                and e.disengaged_date is not null
+                and act.reporting_date between e.disengaged_date and coalesce(e.reengaged_date, current_date)
+                and not act.has_gp_or_hris_active_workers then 'churned_from_hris'
+            -- if 30 to 60 days have past from disengagement but features is = 0, we mark as inactive
+            when
+                act.has_habit_moment_on_date
+                and e.engagement_decrease_reason != 'no_hris_gp_workers'
+                and e.disengaged_date is not null
+                and act.reporting_date between e.disengaged_date and coalesce(e.reengaged_date, current_date)
+                and act.sum_habit_features_adopted_30d = 0
+                then 'inactive'
+            -- if 30 to 60 days have past from disengagement but features is >0, we mark as disengaged
+            when
+                act.has_habit_moment_on_date
+                and e.engagement_decrease_reason != 'no_hris_gp_workers'
+                and e.disengaged_date is not null
+                and act.reporting_date between e.disengaged_date and coalesce(e.reengaged_date, current_date)
+                then 'disengaged'
+            -- if reporting_date is disengagement and churn, we mark as at risk
+            when
+                act.has_habit_moment_on_date
+                and act.reporting_date between e.at_risk_date and coalesce(e.disengaged_date, current_date)
+                then 'at_risk'
+        end as habit_organization_engagement_status,
+        e.engagement_decrease_reason as habit_organization_engagement_decrease_reason,
+        datediff(day, e.engagement_decrease_date, act.reporting_date) as number_days_since_engagement_decrease,
+        iff(act.reporting_date = e.reengaged_date, true, false) as has_reengaged_on_date
+    from activation_metrics as act
+        left join habit_orgs_disengagement_intervals as e
+            on
+                act.organization_id = e.organization_id
+                and act.reporting_date between e.at_risk_date and coalesce(e.reengaged_date, current_date)
+),
+
 aggregated_results as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.date',
@@ -803,20 +843,25 @@ aggregated_results as (
         activation_metrics.has_workforce_data,
         activation_metrics.total_workforce,
         activation_metrics.active_count,
-        legacy_activation_metrics.daily_sum_features_used,
         legacy_activation_metrics.is_deel_hr_feature_active_on_date,
         activation_metrics.has_setup_moment_on_date,
         activation_metrics.has_aha_moment_on_date,
         activation_metrics.has_habit_moment_on_date,
+        activation_metrics.is_meeting_habit_conditions,
         activation_metrics.is_num_habit_features_used_above_threshold,
         activation_metrics.workforce_source,
         activation_metrics.percentage_workers_on_deel,
+        activation_metrics.is_percentage_workers_on_deel_above_threshold,
         activation_metrics.has_workforce_decreased,
         activation_metrics.have_active_workers_increased,
         activation_metrics.n_days_from_deel_hr_first_snapshot,
         activation_metrics.n_days_from_first_workforce_data,
         activation_metrics.setup_reached_reason,
         activation_metrics.workforce_source_on_setup_date,
+        activation_metrics.sum_habit_features_adopted_30d,
+        activation_metrics.habit_organization_engagement_status,
+        activation_metrics.habit_organization_engagement_decrease_reason,
+        activation_metrics.number_days_since_engagement_decrease,
 
         -- custom role assignments
         coalesce(custom_role_assignments.count_custom_role_assignments, 0) as count_custom_role_assignments,
@@ -880,12 +925,6 @@ aggregated_results as (
             sum(coalesce(org_chart_settings.count_disabled_org_chart_for_any_worker_type, 0))
                 over (partition by cross_join.organization_id order by cross_join.date)
         ) > 0 as is_org_chart_disabled_for_any_worker_type,
-
-        sum(legacy_activation_metrics.daily_sum_features_used) over (
-            partition by legacy_activation_metrics.organization_id
-            order by legacy_activation_metrics.reporting_date
-            rows between 28 preceding and current row
-        ) as sum_features_used_28d,
 
         --workforce planning
         iff(
@@ -994,7 +1033,7 @@ aggregated_results as (
             on
                 cross_join.organization_id = legacy_activation_metrics.organization_id
                 and cross_join.date = legacy_activation_metrics.reporting_date
-        left join activation_metrics
+        left join activation_metrics_with_habit_engagement as activation_metrics
             on
                 cross_join.organization_id = activation_metrics.organization_id
                 and cross_join.date = activation_metrics.reporting_date
@@ -1078,8 +1117,7 @@ final as (
         is_deel_plugins_enabled,
         has_retained_custom_report_last_30d,
         is_deel_hr_feature_active_on_date,
-        daily_sum_features_used,
-        sum_features_used_28d,
+        sum_habit_features_adopted_30d,
         count_active_workers,
         count_workers_with_assigned_relationships_to_date,
         count_workers_with_assigned_manager_to_date,
@@ -1130,7 +1168,16 @@ final as (
         -- activation moments
         has_setup_moment_on_date,
         has_aha_moment_on_date,
-        has_habit_moment_on_date
+        has_habit_moment_on_date,
+
+        -- habit engagement
+        habit_organization_engagement_status,
+        habit_organization_engagement_decrease_reason,
+        number_days_since_engagement_decrease,
+        --only keeping these not to break downstream
+        '' as sum_features_used_28d,
+        '' as daily_sum_features_used
+
     from aggregated_results
 )
 
