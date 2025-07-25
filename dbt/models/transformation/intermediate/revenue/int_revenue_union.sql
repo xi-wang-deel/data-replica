@@ -793,7 +793,7 @@ with revenue_union as (
         'eor' as type,
         contract_currency,
         amount_usd,
-        amount_usd as amount_in_local_currency,
+        amount_lc as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -866,7 +866,7 @@ with revenue_union as (
         'eor_local_collection' as type,
         contract_currency,
         local_collection_fee_usd,
-        local_collection_fee_usd as amount_in_local_currency,
+        local_collection_fee as amount_in_local_currency,
         fx_rate as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -938,7 +938,7 @@ with revenue_union as (
         'eor_offcycle_payroll_fee' as type,
         contract_currency,
         anytime_payroll_fee_usd,
-        anytime_payroll_fee_usd as amount_in_local_currency,
+        anytime_payroll_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -975,7 +975,7 @@ with revenue_union as (
         'eor_setup_fee' as type,
         contract_currency,
         setup_fee_usd,
-        setup_fee_usd as amount_in_local_currency,
+        setup_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -1011,7 +1011,7 @@ with revenue_union as (
         'eor_wet_ink_fee' as type,
         contract_currency,
         wet_ink_fee_usd,
-        wet_ink_fee_usd as amount_in_local_currency,
+        wet_ink_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -1047,7 +1047,7 @@ with revenue_union as (
         'eor_foreign_currency_contract_fee' as type,
         contract_currency,
         foreign_currency_contract_fee_usd,
-        foreign_currency_contract_fee_usd as amount_in_local_currency,
+        foreign_currency_contract_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -1083,7 +1083,7 @@ with revenue_union as (
         'eor_meal_voucher_fee' as type,
         contract_currency,
         eor_meal_voucher_fee_usd,
-        eor_meal_voucher_fee_usd as amount_in_local_currency,
+        eor_meal_voucher_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -1119,7 +1119,7 @@ with revenue_union as (
         'mental_health_fee' as type,
         contract_currency,
         mental_health_fee_usd,
-        mental_health_fee_usd as amount_in_local_currency,
+        mental_health_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -1155,7 +1155,7 @@ with revenue_union as (
         'fertility_fee_usd' as type,
         contract_currency,
         fertility_fee_usd,
-        fertility_fee_usd as amount_in_local_currency,
+        fertility_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -1227,8 +1227,8 @@ with revenue_union as (
         'eor_pension_fee' as type,
         invoice_currency as currency,
         pension_fee_usd,
-        pension_fee_usd as amount_in_local_currency,
-        1 as fx_rate,
+        pension_fee_amount as amount_in_local_currency,
+        fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_benefit_service_reports') }}
@@ -1263,8 +1263,8 @@ with revenue_union as (
         'eor_health_fee' as type,
         invoice_currency as currency,
         health_fee_usd,
-        health_fee_usd as amount_in_local_currency,
-        1 as fx_rate,
+        health_fee as amount_in_local_currency,
+        fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_benefit_service_reports') }}
@@ -1299,8 +1299,8 @@ with revenue_union as (
         'eor_life_insurance_fee' as type,
         invoice_currency as currency,
         life_insurance_fee_usd,
-        life_insurance_fee_usd as amount_in_local_currency,
-        1 as fx_rate,
+        life_insurance_fee_amount as amount_in_local_currency,
+        fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_benefit_service_reports') }}
@@ -2300,7 +2300,7 @@ with revenue_union as (
         'eor_mass_termination_fee' as type,
         invoice_currency as contract_currency,
         eor_mass_termination_fee_usd,
-        eor_mass_termination_fee_usd as amount_in_local_currency,
+        eor_mass_termination_fee as amount_in_local_currency,
         fx_rate,
         invoice_status,
         'Regular revenue' as modification_category

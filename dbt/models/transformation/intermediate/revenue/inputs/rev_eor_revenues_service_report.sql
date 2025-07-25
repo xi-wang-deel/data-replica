@@ -113,11 +113,11 @@ eor_invoices as (
             case
                 when
                     sr.type = 'eor_management_fee'
-                    and date_trunc('month', invoice_issued_at) < '2025-02-01' then coalesce(eor_pf.amount, ib.eor_monthly_fee) / fx_rate_from_invoice
+                    and date_trunc('month', invoice_issued_at) < '2025-02-01' then coalesce(eor_pf.amount, ib.eor_monthly_fee)
                 when
                     sr.type = 'eor_management_fee'
                     and date_trunc('month', invoice_issued_at) >= '2025-02-01'
-                    then coalesce(eor_pf.amount, ib.eor_monthly_fee, sr.amount) / fx_rate_from_invoice
+                    then coalesce(eor_pf.amount, ib.eor_monthly_fee, sr.amount)
                 else 0
             end
         )
@@ -275,25 +275,35 @@ eor_comission as (
         e.forex_fx_rate,
         e.has_management_line_item,
         e.has_local_collection_line_item,
-        e.management_fee as management_fee_usd,
-        coalesce(e.adjustments, 0) as adjustments_usd,
-        case when e.management_fee > 0 then e.mobility_management_fee_usd else 0 end as mobility_management_fee_usd,
+        coalesce(e.management_fee, 0) as management_fee,
+        coalesce(div0null(e.management_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0) as management_fee_usd,
+        coalesce(e.mobility_management_fee_usd, 0) as mobility_management_fee_usd,
         coalesce(e.immigration_fees, 0) as imm_fees_usd,
         coalesce(e.expense_fees, 0) as expense_fees_usd,
         coalesce(e.documentation_fees, 0) as documentation_fee_usd,
-        -- coalesce(e.standalone_fees, 0) as standalone_fees,
-        -- coalesce(e.standalone_fees / fx_rate, 0) as standalone_fees_usd,
-        coalesce(e.local_collection_fee, 0) as local_collection_fee_usd,
+        coalesce(e.adjustments, 0) as adjustments,
+        coalesce(e.adjustments, 0) as adjustments_usd,
+        coalesce(e.local_collection_fee, 0) as local_collection_fee,
+        coalesce(div0null(e.local_collection_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0) as local_collection_fee_usd,
         coalesce(e.off_boarding_fee, 0) as off_boarding_fee,
         coalesce(div0null(e.off_boarding_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0) as off_boarding_fee_usd,
-        coalesce(e.anytime_payroll_fee, 0) as anytime_payroll_fee_usd,
-        coalesce(e.setup_fee, 0) as setup_fee_usd,
-        coalesce(e.wet_ink_fee, 0) as wet_ink_fee_usd,
-        coalesce(e.foreign_currency_contract_fee, 0) as foreign_currency_contract_fee_usd,
-        coalesce(e.eor_mass_termination_fee, 0) as eor_mass_termination_fee_usd,
-        coalesce(e.eor_meal_voucher_fee, 0) as eor_meal_voucher_fee_usd,
-        coalesce(e.mental_health_fee, 0) as mental_health_fee_usd,
-        coalesce(e.fertility_fee, 0) as fertility_fee_usd,
+        coalesce(e.anytime_payroll_fee, 0) as anytime_payroll_fee,
+        coalesce(div0null(e.anytime_payroll_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0) as anytime_payroll_fee_usd,
+        coalesce(e.setup_fee, 0) as setup_fee,
+        coalesce(div0null(e.setup_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0) as setup_fee_usd,
+        coalesce(e.wet_ink_fee, 0) as wet_ink_fee,
+        coalesce(div0null(e.wet_ink_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0) as wet_ink_fee_usd,
+        coalesce(e.foreign_currency_contract_fee, 0) as foreign_currency_contract_fee,
+        coalesce(div0null(e.foreign_currency_contract_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0)
+            as foreign_currency_contract_fee_usd,
+        coalesce(e.eor_mass_termination_fee, 0) as eor_mass_termination_fee,
+        coalesce(div0null(e.eor_mass_termination_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0) as eor_mass_termination_fee_usd,
+        coalesce(e.eor_meal_voucher_fee, 0) as eor_meal_voucher_fee,
+        coalesce(div0null(e.eor_meal_voucher_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0) as eor_meal_voucher_fee_usd,
+        coalesce(e.mental_health_fee, 0) as mental_health_fee,
+        coalesce(div0null(e.mental_health_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0) as mental_health_fee_usd,
+        coalesce(e.fertility_fee, 0) as fertility_fee,
+        coalesce(div0null(e.fertility_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0) as fertility_fee_usd,
         e.original_eor_management_commission,
         e.has_work_visa,
         e.mgmt_fee_from_eor_sow,
@@ -366,43 +376,52 @@ select
     imm_fees_usd as immigration_fees_usd_split,
     expense_fees_usd,
     documentation_fee_usd,
+    immigration_fees_usd + expense_fees_usd + documentation_fee_usd as mobility_revenue_usd,
     -- standalone_fees,
     -- standalone_fees_usd,
     -- revenue stream id 56
+    local_collection_fee,
     local_collection_fee_usd,
-
-    -- revenue stream id 38
-    immigration_fees_usd + expense_fees_usd + documentation_fee_usd as mobility_revenue_usd,
 
     -- revenue stream id 57
     off_boarding_fee,
     off_boarding_fee_usd,
 
     -- revenue stream id 58
+    anytime_payroll_fee,
     anytime_payroll_fee_usd,
 
     -- revenue stream id 59
+    setup_fee,
     setup_fee_usd,
 
     -- revenue stream id 60
+    wet_ink_fee,
     wet_ink_fee_usd,
 
     -- revenue stream id 62
+    foreign_currency_contract_fee,
     foreign_currency_contract_fee_usd,
 
     -- revenue stream id 75
+    eor_mass_termination_fee,
     eor_mass_termination_fee_usd,
 
     --revenue stream id 132
+    eor_meal_voucher_fee,
     eor_meal_voucher_fee_usd,
 
     --revenue stream 140
+    mental_health_fee,
     mental_health_fee_usd,
 
     --revenue_stream 141
+    fertility_fee,
     fertility_fee_usd,
 
     -- revenue stream id 9
+    management_fee * eor_management_commission + adjustments
+    - iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as amount_lc,
     management_fee_usd * eor_management_commission + adjustments_usd
     - iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as amount_usd
 from
