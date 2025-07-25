@@ -14,7 +14,7 @@ with revenue as (
         r.revenue_stream_id::int as revenue_stream_id,
         r.sales_revenue_date,
         r.revenue_in_usd,
-        iff(r.revenue_stream_id in (111, 44, 81, 84), true, false) as is_credited_each_invoice, -- used when there are crediting rules that apply to every invoice vs only the first invoice
+        iff(r.revenue_stream_id in (111, 44, 81, 84, 144), true, false) as is_credited_each_invoice, -- used when there are crediting rules that apply to every invoice vs only the first invoice
 
         cv.comparison_revenue_stream_id::int as comparison_revenue_stream_id,
         cv.contract_category,
