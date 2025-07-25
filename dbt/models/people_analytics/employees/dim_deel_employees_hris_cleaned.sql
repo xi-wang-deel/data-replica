@@ -247,6 +247,7 @@ consolidated_comp_source as (
         compensation_mid_value,
         commission_split_percentage,
         equity_level,
+        current_equity_target,
         job_level,
         job_level_description,
         job_level_number,
@@ -462,6 +463,7 @@ final as (
         case when ci.contract_type_main != 'ic' then cr.annual_benefits_plan_cost_usd else 0 end as annual_benefits_plan_cost,
         round((ote_usd * flc_multiplier + annual_benefits_plan_cost), 2) as annual_worker_cost_usd_estimated,
         round(annual_worker_cost_usd_estimated / 12, 2) as monthly_worker_cost_usd_estimated,
+        cs.current_equity_target,
 
         -- ## bonus ##
         vc.bonus_effective_date,
@@ -570,7 +572,7 @@ final as (
             on wi.legal_entity_id = le.public_id
     where
         wi.contract_status not in ('cancelled', 'rejected')
-        and coalesce(ci.actual_end_date > wi.contract_start_date, true)
+        and coalesce(coalesce(ci.actual_end_date, t.termination_end_date) > wi.contract_start_date, true)
         and coalesce(t.custom_termination_reason, '') != 'accepted not started (ans)'
         and wi.hris_employment_id is not null
 )

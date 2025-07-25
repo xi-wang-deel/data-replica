@@ -15,3 +15,249 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: job_profile_ranges_sheet
+        description: |
+          {{ doc('dim_deel__consolidated_comp__job_profile_ranges_sheet') }}
+
+      - name: termination_type
+        description: |
+          {{ doc('dim_deel__consolidated_comp__termination_type') }}
+
+      - name: job_title
+        description: |
+          {{ doc('dim_deel__consolidated_comp__job_title') }}
+
+      - name: job_titles_not_used_mapping
+        description: |
+          {{ doc('dim_deel__consolidated_comp__job_titles_not_used_mapping') }}
+
+      - name: work_email
+        description: |
+          {{ doc('dim_deel__consolidated_comp__work_email') }}
+
+      - name: termination_reason
+        description: |
+          {{ doc('dim_deel__consolidated_comp__termination_reason') }}
+
+      - name: legal_full_name
+        description: |
+          {{ doc('dim_deel__consolidated_comp__legal_full_name') }}
+
+      - name: job_level_number
+        description: |
+          {{ doc('dim_deel__consolidated_comp__job_level_number') }}
+
+      - name: employment_status
+        description: |
+          {{ doc('dim_deel__consolidated_comp__employment_status') }}
+
+      - name: _2024_payout_as_a_of_base
+        description: |
+          {{ doc('dim_deel__consolidated_comp___2024_payout_as_a_of_base') }}
+
+      - name: wc_code
+        description: |
+          {{ doc('dim_deel__consolidated_comp__wc_code') }}
+
+      - name: city
+        description: |
+          {{ doc('dim_deel__consolidated_comp__city') }}
+
+      - name: country
+        description: |
+          {{ doc('dim_deel__consolidated_comp__country') }}
+
+      - name: assigned_hrbp
+        description: |
+          {{ doc('dim_deel__consolidated_comp__assigned_hrbp') }}
+
+      - name: eeo_category
+        description: |
+          {{ doc('dim_deel__consolidated_comp__eeo_category') }}
+
+      - name: department_tier
+        description: |
+          {{ doc('dim_deel__consolidated_comp__department_tier') }}
+
+      - name: acquired_org
+        description: |
+          {{ doc('dim_deel__consolidated_comp__acquired_org') }}
+
+      - name: department
+        description: |
+          {{ doc('dim_deel__consolidated_comp__department') }}
+
+      - name: department_head
+        description: |
+          {{ doc('dim_deel__consolidated_comp__department_head') }}
+
+      - name: personal_email
+        description: |
+          {{ doc('dim_deel__consolidated_comp__personal_email') }}
+
+      - name: region
+        description: |
+          {{ doc('dim_deel__consolidated_comp__region') }}
+
+      - name: state
+        description: |
+          {{ doc('dim_deel__consolidated_comp__state') }}
+
+      - name: manager
+        description: |
+          {{ doc('dim_deel__consolidated_comp__manager') }}
+
+      - name: teams
+        description: |
+          {{ doc('dim_deel__consolidated_comp__teams') }}
+
+      - name: manager_route
+        description: |
+          {{ doc('dim_deel__consolidated_comp__manager_route') }}
+
+      - name: equity_level
+        description: |
+          {{ doc('dim_deel__consolidated_comp__equity_level') }}
+
+      - name: compa_ratio
+        description: |
+          {{ doc('dim_deel__consolidated_comp__compa_ratio') }}
+
+      - name: employer_cost
+        description: |
+          {{ doc('dim_deel__consolidated_comp__employer_cost') }}
+
+      - name: managers_email
+        description: |
+          {{ doc('dim_deel__consolidated_comp__managers_email') }}
+
+      - name: job_level
+        description: |
+          {{ doc('dim_deel__consolidated_comp__job_level') }}
+
+      - name: target_annual_bonus
+        description: |
+          {{ doc('dim_deel__consolidated_comp__target_annual_bonus') }}
+
+      - name: employment_type
+        description: |
+          {{ doc('dim_deel__consolidated_comp__employment_type') }}
+
+      - name: job_family
+        description: |
+          {{ doc('dim_deel__consolidated_comp__job_family') }}
+
+      - name: currency
+        description: |
+          {{ doc('dim_deel__consolidated_comp__currency') }}
+
+      - name: job_profile_mapping
+        description: |
+          {{ doc('dim_deel__consolidated_comp__job_profile_mapping') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('dim_deel__consolidated_comp__preferred_name') }}
+
+      - name: job_level_description
+        description: |
+          {{ doc('dim_deel__consolidated_comp__job_level_description') }}
+
+      - name: _row
+        description: |
+          {{ doc('dim_deel__consolidated_comp___row') }}
+
+      - name: compensation_mid_value
+        description: |
+          {{ doc('dim_deel__consolidated_comp__compensation_mid_value') }}
+
+      - name: commission_split_percentage
+        description: |
+          {{ doc('dim_deel__consolidated_comp__commission_split_percentage') }}
+
+      - name: current_equity_target
+        description: |
+          {{ doc('dim_deel__consolidated_comp__current_equity_target') }}
+
+      - name: on_target_commission_usd
+        description: |
+          {{ doc('dim_deel__consolidated_comp__on_target_commission_usd') }}
+
+      - name: on_target_commission_local
+        description: |
+          {{ doc('dim_deel__consolidated_comp__on_target_commission_local') }}
+
+      - name: annual_compensation_usd
+        description: |
+          {{ doc('dim_deel__consolidated_comp__annual_compensation_usd') }}
+
+      - name: target_annual_bonus_usd
+        description: |
+          {{ doc('dim_deel__consolidated_comp__target_annual_bonus_usd') }}
+
+      - name: ote_local
+        description: |
+          {{ doc('dim_deel__consolidated_comp__ote_local') }}
+
+      - name: target_annual_bonus_local
+        description: |
+          {{ doc('dim_deel__consolidated_comp__target_annual_bonus_local') }}
+
+      - name: ote_usd
+        description: |
+          {{ doc('dim_deel__consolidated_comp__ote_usd') }}
+
+      - name: annual_compensation_local
+        description: |
+          {{ doc('dim_deel__consolidated_comp__annual_compensation_local') }}
+
+      - name: _2023_total_variable_payout_in_usd
+        description: |
+          {{ doc('dim_deel__consolidated_comp___2023_total_variable_payout_in_usd') }}
+
+      - name: _2024_total_variable_payout_in_usd
+        description: |
+          {{ doc('dim_deel__consolidated_comp___2024_total_variable_payout_in_usd') }}
+
+      - name: fx_rate
+        description: |
+          {{ doc('dim_deel__consolidated_comp__fx_rate') }}
+
+      - name: tier
+        description: |
+          {{ doc('dim_deel__consolidated_comp__tier') }}
+
+      - name: is_hybrid
+        description: |
+          {{ doc('dim_deel__consolidated_comp__is_hybrid') }}
+
+      - name: is_rehire
+        description: |
+          {{ doc('dim_deel__consolidated_comp__is_rehire') }}
+
+      - name: is_accredited_investor
+        description: |
+          {{ doc('dim_deel__consolidated_comp__is_accredited_investor') }}
+
+      - name: is_manager
+        description: |
+          {{ doc('dim_deel__consolidated_comp__is_manager') }}
+
+      - name: start_date
+        description: |
+          {{ doc('dim_deel__consolidated_comp__start_date') }}
+
+      - name: acquisition_start_date
+        description: |
+          {{ doc('dim_deel__consolidated_comp__acquisition_start_date') }}
+
+      - name: end_date
+        description: |
+          {{ doc('dim_deel__consolidated_comp__end_date') }}
+
+      - name: inserted_at
+        description: |
+          {{ doc('dim_deel__consolidated_comp__inserted_at') }}
+
+

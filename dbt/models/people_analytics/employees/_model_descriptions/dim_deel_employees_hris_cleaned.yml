@@ -679,3 +679,7 @@ models:
       - name: tax_doc_name
         description: |
           {{ doc('dim_deel_workers_tax_info__tax_doc_name') }}
+
+      - name: current_equity_target
+        description: |
+          {{ doc('dim_deel__consolidated_comp__current_equity_target') }}
