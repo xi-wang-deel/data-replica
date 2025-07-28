@@ -16,3 +16,7 @@ Supplementary id for assignments which require two ids
 Assignee full name
 {% enddocs %}
 
+{% docs int_deel_engage_assignments__assignee_email %}
+Assignee email address.
+{% enddocs %}
+

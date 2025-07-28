@@ -155,6 +155,7 @@ names as (
         union_cte.updated_at,
         union_cte.hris_organization_user_id,
         concat(hp.first_name, ' ', hp.last_name) as assignee_name,
+        hp.email as assignee_email,
         union_cte.assigned_by_hris_organization_user_id,
         union_cte.organization_id,
         union_cte.assignment_type
@@ -175,6 +176,7 @@ final as (
         updated_at,
         hris_organization_user_id,
         assignee_name,
+        assignee_email,
         assigned_by_hris_organization_user_id,
         organization_id,
         assignment_type

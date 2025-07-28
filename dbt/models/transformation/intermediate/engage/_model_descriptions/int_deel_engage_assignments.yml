@@ -31,6 +31,10 @@ models:
         description: |
           {{ doc("int_deel_engage_assignments__assignee_name") }}
 
+      - name: assignee_email
+        description: |
+          {{ doc("int_deel_engage_assignments__assignee_email") }}
+
       - name: assignment_type
         description: |
           {{ doc("int_deel_engage_assignments__assignment_type") }}

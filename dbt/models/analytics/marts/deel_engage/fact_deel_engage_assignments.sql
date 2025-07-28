@@ -16,6 +16,7 @@ with final as (
         supplementary_assignment_id,
         hris_organization_user_id,
         assignee_name,
+        assignee_email,
         organization_id,
         assignment_type,
         created_at,

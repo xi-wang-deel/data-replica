@@ -28,9 +28,17 @@ models:
         description: |
           {{ doc("stg_deel_public__hris_organization_users__hris_organization_user_id") }}
 
-      - name: user_id
+      - name: assignee_name
         description: |
-          {{ doc("stg_deel_public__hris_organization_users__user_id") }}
+          {{ doc("int_deel_engage_assignments__assignee_name") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("int_deel_engage_assignments__assignee_email") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
 
       - name: assignment_type
         description: |
@@ -43,8 +51,4 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_hr_suite__assignments__updated_at") }}
-
-      - name: organization_id
-        description: |
-          {{ doc("deel_public_organization__id") }}
 
