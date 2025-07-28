@@ -290,9 +290,7 @@ explore: dim_deel_engage_companies {
     relationship: many_to_one
     sql_on:
       ${completions.user_organization_id} = ${fact_success_organization_monthly.organization_id}
-    ;;
-    sql_where:
-      ${fact_success_organization_monthly.reporting_month} = date_trunc(month, dateadd(month, -1, current_date))
+      and to_char(date_trunc('month', ${fact_success_organization_monthly.reporting_month}), 'YYYY-MM-DD') = to_char(date_trunc('month', dateadd(month, -1, current_date)), 'YYYY-MM-DD')
     ;;
   }
 
