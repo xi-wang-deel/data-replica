@@ -101,14 +101,23 @@ view: contractor_balances_daily {
 
   dimension: is_deel_internal {
     type: yesno
+    group_label: " Booleans"
     sql: ${TABLE}.is_deel_internal ;;
     description: "Boolean to flag if contractor_profile_id is internal [organization_name = 'Deel HQ']          "
   }
 
   dimension: is_last_day_month {
     type: yesno
+    group_label: " Booleans"
     sql: ${TABLE}.is_last_day_month ;;
     description: "boolean, true if balance_date is last day of month"
+  }
+
+  dimension: has_currently_active_contract {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.has_currently_active_contract ;;
+    description: "boolean, whether the contractor profile currently has an active contract"
   }
 
   dimension_group: balance {
