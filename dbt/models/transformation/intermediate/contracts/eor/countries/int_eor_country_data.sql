@@ -59,6 +59,7 @@ final as (
         sd.compliance_docs as compliance_docs_review_lead_time,
         sd.additional_info as additional_info_review_lead_time,
         sd.sign_contract as ea_signing_lead_time,
+        sd.disable_tax_info_review as has_tax_info_review_disabled,
         pb.one_off_payment_buffer,
         pb.odp_payroll_processing_sla,
         pb.odp_payment_processing_sla,

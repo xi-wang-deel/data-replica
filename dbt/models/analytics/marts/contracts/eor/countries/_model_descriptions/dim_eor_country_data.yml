@@ -79,7 +79,9 @@ models:
       - name: is_incentive_plan_allowed
         description: |
           {{ doc("stg_deel_public__eor_country_data__is_incentive_plan_allowed") }}
-          
+
+      - name: disable_tax_info_review
+        description: "Disable the necessity of manual review for tax info and automatically move to the next step when true"
 
       - name: life_insurance_fee_usd
         description: |

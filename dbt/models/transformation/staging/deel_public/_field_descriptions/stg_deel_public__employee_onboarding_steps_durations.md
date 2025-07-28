@@ -23,3 +23,7 @@ Country-scoped lead time to sign contract. Presumably in Days.
 {% docs stg_deel_public__employee_onboarding_steps_durations__same_month_payment %}
 Configures same month payment logic (when we need to pay the same month employee joined)
 {% enddocs %}
+
+{% docs stg_deel_public__employee_onboarding_steps_durations__disable_tax_info_review %}
+Disable the necessity of manual review for tax info and automatically move to the next step when true
+{% enddocs %}

@@ -65,6 +65,7 @@ with final as (
         is_ea_wet_ink_signature_required,
         same_month_payment,
         is_incentive_plan_allowed,
+        has_tax_info_review_disabled,
 
         -- Timestamps
         created_at,

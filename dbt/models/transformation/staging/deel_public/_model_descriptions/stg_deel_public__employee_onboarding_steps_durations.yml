@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__employee_onboarding_steps_durations
+    config:
+      group: eor
     description: |
       Data Owner: Charlie Verrell, EOR Data Team
 
@@ -17,3 +19,5 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: disable_tax_info_review
+        description: "Disable the necessity of manual review for tax info and automatically move to the next step when true"

@@ -25,6 +25,7 @@ with final as (
 
         -- Booleans
         same_month_payment,
+        disable_tax_info_review,
 
         --timestamps
         updated_at,
