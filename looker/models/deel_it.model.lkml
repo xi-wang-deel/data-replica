@@ -119,11 +119,11 @@ explore: fact_deel_it_collection_requests {
       fact_deel_it_assignments.item_ownership,
       fact_deel_it_assignments.supplier_name,
       fact_deel_it_assignments.assigned_user_country_is_core,
-      fact_deel_it_assignments.status, 
-      fact_deel_it_assignments.item_id, 
-      fact_deel_it_assignments.public_item_id, 
-      fact_deel_it_assignments.user_id, 
-      fact_deel_it_assignments.organization_id, 
+      fact_deel_it_assignments.status,
+      fact_deel_it_assignments.item_id,
+      fact_deel_it_assignments.public_item_id,
+      fact_deel_it_assignments.user_id,
+      fact_deel_it_assignments.organization_id,
       fact_deel_it_assignments.organization_name
     ]
   }
@@ -200,7 +200,7 @@ explore: fact_deel_it_invoice_entries {
       fact_deel_it_organizations.deel_organization_uuid,
       fact_deel_it_organizations.is_deel_it_ready,
       fact_deel_it_organizations.is_deel,
-      fact_deel_it_organizations.deel_last_updated_at, 
+      fact_deel_it_organizations.deel_last_updated_at,
       fact_deel_it_organizations.first_terms_and_conditions_name,
       fact_deel_it_organizations.latest_terms_and_conditions_name
     ]
@@ -320,13 +320,7 @@ explore: fact_deel_it_organizations {
       dim_organization.deel_it_activated_at_raw,
       dim_organization.deel_it_activated_at_date,
       dim_organization.deel_it_activated_at_week,
-      dim_organization.deel_it_activated_at_month, 
-      dim_organization.deel_it_csm_owner,
-      dim_organization.deel_it_csm_email, 
-      dim_organization.deel_it_sdr_owner,
-      dim_organization.deel_it_sdr_email,
-      dim_organization.deel_it_solution_consultant,
-      dim_organization.deel_it_solution_consultant_email
+      dim_organization.deel_it_activated_at_month
     ]
   }
 
