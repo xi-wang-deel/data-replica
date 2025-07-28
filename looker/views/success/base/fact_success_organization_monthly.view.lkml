@@ -579,7 +579,6 @@ view: fact_success_organization_monthly {
     sql: ${TABLE}.revenue_usd ;;
     description: "Organization's revenue (USD) in the Reporting Month."
     value_format_name: usd_0
-    hidden: yes
   }
 
   dimension: revenue_usd_0m_ {
@@ -619,7 +618,6 @@ view: fact_success_organization_monthly {
     sql: ${TABLE}.saas_revenue_usd ;;
     description: "Organization's SaaS revenue (USD) in the Reporting Month."
     value_format_name: usd_0
-    hidden: yes
   }
 
   dimension: saas_revenue_usd_0m_ {

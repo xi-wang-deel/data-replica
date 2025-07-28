@@ -75,6 +75,12 @@ view: fact_deel_engage_assignments {
     description: "Assignee full name"
   }
 
+  dimension: assignee_email {
+    type: string
+    sql: ${TABLE}.assignee_email ;;
+    description: "Assignee email address."
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}.organization_id ;;

@@ -346,7 +346,7 @@ explore: fact_retention_worker_monthly {
 }
 
 explore: fact_success_organization_monthly {
-  label: "[IN DEVELOPMENT] Fact Success Organization Monthly"
+  label: "Fact Success Organization Monthly"
   view_label: ">> 1.0. Fact Success Organization Monthly"
   join: dim_organization {
     view_label: "1.1. Dim Organization"

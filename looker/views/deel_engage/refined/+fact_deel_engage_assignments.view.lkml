@@ -40,6 +40,20 @@ view: +fact_deel_engage_assignments {
     ]
   }
 
+  set: detail_2 {
+    fields: [
+      assignment_id,
+      assignment_type,
+      hris_organization_user_id,
+      assignee_name,
+      assignee_email,
+      created_at_date,
+      updated_at_date,
+      completions.user_organization_id,
+      dim_organization_deel_academy.company_name
+    ]
+  }
+
 #}
 
 #########################
@@ -58,9 +72,9 @@ view: +fact_deel_engage_assignments {
 
 #}
 
-#################
-#--- MEASURES ---#
-#################
+################
+#---MEASURES---#
+################
 
 #{
 
@@ -84,7 +98,7 @@ view: +fact_deel_engage_assignments {
     type: count_distinct
     label: "Count distinct - Users with Assignments"
     sql: ${hris_organization_user_id} ;;
-    drill_fields: [detail*]
+    drill_fields: [detail_2*]
     description: "One user can have multiple worker ids attached to them. Every company id corresponds to a separate company the user might have an account to."
     value_format_name: decimal_0
   }
@@ -93,7 +107,7 @@ view: +fact_deel_engage_assignments {
     type: number
     label: "Count distinct - Users with Completions"
     sql: count(distinct case when ${completions.percentage} = 100 then ${assignments.hris_organization_user_id} end);;
-    drill_fields: [detail*]
+    drill_fields: [detail_2*]
     description: "Count of unique users with completed assignments."
     value_format_name: decimal_0
   }

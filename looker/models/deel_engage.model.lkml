@@ -14,6 +14,8 @@ include: "../views/core/*/*dim_hris_organization_users.view.lkml"
 include: "/looker/views/core/*/*dim_hris_profiles.view.lkml"
 include: "../views/core/*/*metrics_engage__bu_product_org_daily.view.lkml"
 
+include: "/looker/views/success/*/*fact_success_organization_monthly.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -280,6 +282,18 @@ explore: dim_deel_engage_companies {
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_organization.organization_id} = ${career_development_plans.organization_id} ;;
+  }
+
+  join: fact_success_organization_monthly {
+    view_label: "Fact Success Organization Monthly"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:
+      ${completions.user_organization_id} = ${fact_success_organization_monthly.organization_id}
+    ;;
+    sql_where:
+      ${fact_success_organization_monthly.reporting_month} = date_trunc(month, dateadd(month, -1, current_date))
+    ;;
   }
 
 }
