@@ -52,6 +52,13 @@ view: dim_account_enriched {
     sql: ${TABLE}.hq_country_name_enriched ;;
   }
 
+  dimension: hq_country_iso_2_enriched {
+    label: "HQ Country ISO Code"
+    type: string
+    group_label: "Company Location"
+    sql: ${TABLE}.hq_country_iso_2_enriched ;;
+  }
+
   dimension: region {
     label: "HQ Region"
     type: string

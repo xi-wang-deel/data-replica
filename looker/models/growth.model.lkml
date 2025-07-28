@@ -134,10 +134,10 @@ explore: new_business_attribution {
   }
 
   join: dim_country {
-    view_label: "Opportunity Owner Geo"
+    view_label: "Account HQ Geo"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${new_business_attribution.country_code} = ${dim_country.alpha_2} ;;
+    sql_on: ${dim_account_enriched.hq_country_iso_2_enriched} = ${dim_country.alpha_2} ;;
   }
 }
 
