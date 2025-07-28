@@ -4,7 +4,8 @@
   config(
     materialized = 'view',
     schema = 'deel_treasury',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 
