@@ -320,7 +320,13 @@ explore: fact_deel_it_organizations {
       dim_organization.deel_it_activated_at_raw,
       dim_organization.deel_it_activated_at_date,
       dim_organization.deel_it_activated_at_week,
-      dim_organization.deel_it_activated_at_month
+      dim_organization.deel_it_activated_at_month, 
+      dim_organization.deel_it_csm_owner,
+      dim_organization.deel_it_csm_email, 
+      dim_organization.deel_it_sdr_owner,
+      dim_organization.deel_it_sdr_email,
+      dim_organization.deel_it_solution_consultant,
+      dim_organization.deel_it_solution_consultant_email
     ]
   }
 
