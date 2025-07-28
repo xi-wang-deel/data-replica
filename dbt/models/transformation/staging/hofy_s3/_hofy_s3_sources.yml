@@ -47,6 +47,10 @@ sources:
       - name: mtr_organization_new_users_equipped_per_day
       - name: mtr_organization_service_uptake_by_day
       - name: int_users
+      - name: salesforce_account
+      - name: salesforce_user
+      - name: salesforce_opportunity
+      - name: salesforce_lead
     freshness:
       warn_after: { count: 24, period: hour }
 

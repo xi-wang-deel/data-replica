@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: int_deel_it_accounts
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive accounts model with enriched data including organization mapping, acquisition channels, industry data, and user information
+
+    columns:
+      - name: id
+        description: '{{ doc("int_deel_it_accounts__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_date
+        description: '{{ doc("int_deel_it_accounts__created_date") }}'
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_accounts__organization_id") }}'
+
+      - name: organization_name
+        description: '{{ doc("int_deel_it_accounts__organization_name") }}'
+
+      - name: admin_panel_url
+        description: '{{ doc("int_deel_it_accounts__admin_panel_url") }}'
+
+      - name: account_owner_name
+        description: '{{ doc("int_deel_it_accounts__account_owner_name") }}'
+
+      - name: territory
+        description: '{{ doc("int_deel_it_accounts__territory") }}'
+
+      - name: company_size_segment
+        description: '{{ doc("int_deel_it_accounts__company_size_segment") }}'
+
+      - name: company_headcount_salesforce
+        description: '{{ doc("int_deel_it_accounts__company_headcount_salesforce") }}'
+
+      - name: company_headcount_linkedin
+        description: '{{ doc("int_deel_it_accounts__company_headcount_linkedin") }}'
+
+      - name: onboarding_status
+        description: '{{ doc("int_deel_it_accounts__onboarding_status") }}'
+
+      - name: onboarding_call_completed_date
+        description: '{{ doc("int_deel_it_accounts__onboarding_call_completed_date") }}'
+
+      - name: onboarding_admin_completed_date
+        description: '{{ doc("int_deel_it_accounts__onboarding_admin_completed_date") }}'
+
+      - name: days_since_onboarded
+        description: '{{ doc("int_deel_it_accounts__days_since_onboarded") }}'
+
+      - name: classification
+        description: '{{ doc("int_deel_it_accounts__classification") }}'
+
+      - name: record_type_id
+        description: '{{ doc("int_deel_it_accounts__record_type_id") }}'
+
+      - name: is_deleted
+        description: '{{ doc("int_deel_it_accounts__is_deleted") }}'
+
+      - name: account_record_type
+        description: '{{ doc("int_deel_it_accounts__account_record_type") }}'
+
+      - name: is_customer
+        description: '{{ doc("int_deel_it_accounts__is_customer") }}'
+
+      - name: is_partner
+        description: '{{ doc("int_deel_it_accounts__is_partner") }}'
+
+      - name: pipeline_stage
+        description: '{{ doc("int_deel_it_accounts__pipeline_stage") }}'
+
+      - name: locations
+        description: '{{ doc("int_deel_it_accounts__locations") }}'
+
+      - name: domain
+        description: '{{ doc("int_deel_it_accounts__domain") }}'
+
+      - name: cognism_id
+        description: '{{ doc("int_deel_it_accounts__cognism_id") }}'
+
+      - name: idx_org_linked_reverse_seq
+        description: '{{ doc("int_deel_it_accounts__idx_org_linked_reverse_seq") }}'
+
+      - name: customer_acquisition_channel_l1
+        description: '{{ doc("int_deel_it_accounts__customer_acquisition_channel_l1") }}'
+
+      - name: industry_l1
+        description: '{{ doc("int_deel_it_accounts__industry_l1") }}'
+
+      - name: industry_l1_source
+        description: '{{ doc("int_deel_it_accounts__industry_l1_source") }}'
+
+      - name: onboarding_specialist_owner
+        description: '{{ doc("int_deel_it_accounts__onboarding_specialist_owner") }}'
+
+      - name: customer_success_owner
+        description: '{{ doc("int_deel_it_accounts__customer_success_owner") }}'
+
+      - name: account_executive_owner
+        description: '{{ doc("int_deel_it_accounts__account_executive_owner") }}'
+
+      - name: handover_date
+        description: '{{ doc("int_deel_it_accounts__handover_date") }}' 

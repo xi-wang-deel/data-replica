@@ -1,0 +1,129 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__salesforce_accounts
+    config:
+      group: deel_it
+    description: |
+
+      Stale export of Hofy S3 Salesforce account data with last update on 2024-11-11. This model is needed to have historical Salesforce account data.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id_deprecated
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__organization_id_deprecated") }}
+
+      - name: organization_id_uuid
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__organization_id_uuid") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__account_owner_id") }}
+
+      - name: record_type_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__record_type_id") }}
+
+      - name: onboarding_specialist_owner_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__onboarding_specialist_owner_id") }}
+
+      - name: customer_success_owner_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__customer_success_owner_id") }}
+
+      - name: account_executive_owner_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__account_executive_owner_id") }}
+
+      - name: cognism_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__cognism_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__organization_name") }}
+
+      - name: admin_panel_url
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__admin_panel_url") }}
+
+      - name: territory
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__territory") }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__company_size_segment") }}
+
+      - name: onboarding_status
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__onboarding_status") }}
+
+      - name: onboarding_notion_card_url
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__onboarding_notion_card_url") }}
+
+      - name: classification
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__classification") }}
+
+      - name: pipeline_stage
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__pipeline_stage") }}
+
+      - name: locations
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__locations") }}
+
+      - name: domain
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__domain") }}
+
+      - name: industry_l1
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__industry_l1") }}
+
+      - name: company_headcount_salesforce
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__company_headcount_salesforce") }}
+
+      - name: company_headcount_linkedin
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__company_headcount_linkedin") }}
+
+      - name: days_since_onboarded
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__days_since_onboarded") }}
+
+      - name: is_deleted
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__is_deleted") }}
+
+      - name: is_hubspot_linked
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__is_hubspot_linked") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__created_date") }}
+
+      - name: handover_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__handover_date") }}
+
+      - name: onboarding_call_completed_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__onboarding_call_completed_date") }}
+
+      - name: onboarding_admin_completed_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_accounts__onboarding_admin_completed_date") }} 

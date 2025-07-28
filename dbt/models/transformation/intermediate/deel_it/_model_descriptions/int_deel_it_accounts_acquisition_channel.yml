@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_deel_it_accounts_acquisition_channel
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that maps Salesforce accounts to their acquisition channels by combining opportunities and leads data with taxonomy mapping
+
+    columns:
+      - name: account_id
+        description: '{{ doc("int_deel_it_accounts_acquisition_channel__account_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: '{{ doc("int_deel_it_accounts_acquisition_channel__created_at") }}'
+
+      - name: lead_source_category
+        description: '{{ doc("int_deel_it_accounts_acquisition_channel__lead_source_category") }}'
+
+      - name: lead_source
+        description: '{{ doc("int_deel_it_accounts_acquisition_channel__lead_source") }}'
+
+      - name: customer_acquisition_channel_l1
+        description: '{{ doc("int_deel_it_accounts_acquisition_channel__customer_acquisition_channel_l1") }}' 

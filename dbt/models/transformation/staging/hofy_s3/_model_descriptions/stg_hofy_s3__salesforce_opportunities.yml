@@ -1,0 +1,277 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__salesforce_opportunities
+    config:
+      group: deel_it
+    description: |
+
+      Stale export of Hofy S3 Salesforce opportunity data with last update on 2024-11-11. This model is needed to have historical Salesforce opportunity data.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__owner_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__account_id") }}
+
+      - name: created_by_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__created_by_id") }}
+
+      - name: last_modified_by_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__last_modified_by_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__created_date") }}
+
+      - name: last_modified_at
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__last_modified_at") }}
+
+      - name: close_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__close_date") }}
+
+      - name: opportunity_name
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__opportunity_name") }}
+
+      - name: opportunity_type
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__opportunity_type") }}
+
+      - name: lead_source_category
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__lead_source_category") }}
+
+      - name: lead_source
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__lead_source") }}
+
+      - name: partner_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__partner_id") }}
+
+      - name: partner_name
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__partner_name") }}
+
+      - name: fiscal_period
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__fiscal_period") }}
+
+      - name: fiscal_quarter
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__fiscal_quarter") }}
+
+      - name: fiscal_year
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__fiscal_year") }}
+
+      - name: stage
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__stage") }}
+
+      - name: forecast_category
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__forecast_category") }}
+
+      - name: gong_count
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__gong_count") }}
+
+      - name: push_count
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__push_count") }}
+
+      - name: probability
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__probability") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__currency") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__amount") }}
+
+      - name: expected_amount
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__expected_amount") }}
+
+      - name: revised_amount
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__revised_amount") }}
+
+      - name: revised_expected_amount
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__revised_expected_amount") }}
+
+      - name: final_deal_target_amount
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__final_deal_target_amount") }}
+
+      - name: volume_discount
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__volume_discount") }}
+
+      - name: discounting_description
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__discounting_description") }}
+
+      - name: is_won
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_won") }}
+
+      - name: won_at
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__won_at") }}
+
+      - name: is_closed
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_closed") }}
+
+      - name: is_deleted
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_deleted") }}
+
+      - name: is_activity_open
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_activity_open") }}
+
+      - name: is_discovery_completed
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_discovery_completed") }}
+
+      - name: is_business_stakeholder_requested
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_business_stakeholder_requested") }}
+
+      - name: is_budget_confirmed
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_budget_confirmed") }}
+
+      - name: is_roi_analysis_completed
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_roi_analysis_completed") }}
+
+      - name: is_deal_spec_confirmed
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_deal_spec_confirmed") }}
+
+      - name: is_custom_discount_approved
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_custom_discount_approved") }}
+
+      - name: is_custom_terms_of_service_approved
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_custom_terms_of_service_approved") }}
+
+      - name: is_credit_request_form_completed
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_credit_request_form_completed") }}
+
+      - name: is_requires_approval
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_requires_approval") }}
+
+      - name: is_pending_approval
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_pending_approval") }}
+
+      - name: is_deal_desk_approved
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_deal_desk_approved") }}
+
+      - name: is_quote_created
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_quote_created") }}
+
+      - name: is_contract_sent
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_contract_sent") }}
+
+      - name: is_signed_contract_uploaded
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_signed_contract_uploaded") }}
+
+      - name: is_org_setup_requested
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_org_setup_requested") }}
+
+      - name: has_opportunity_line_item
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__has_opportunity_line_item") }}
+
+      - name: has_overdue_task
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__has_overdue_task") }}
+
+      - name: is_first_order_date_today
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_first_order_date_today") }}
+
+      - name: was_identified_by_CS
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__was_identified_by_CS") }}
+
+      - name: was_dont_send_instant_contract
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__was_dont_send_instant_contract") }}
+
+      - name: was_project_bitepoint
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__was_project_bitepoint") }}
+
+      - name: was_unbundling_and_purchasing_mvp
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__was_unbundling_and_purchasing_mvp") }}
+
+      - name: credit_check_form_link
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__credit_check_form_link") }}
+
+      - name: is_contract_terms_change
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__is_contract_terms_change") }}
+
+      - name: contract_signed_at
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__contract_signed_at") }}
+
+      - name: contract_signed_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__contract_signed_date") }}
+
+      - name: loss_category
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__loss_category") }}
+
+      - name: loss_category_other
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__loss_category_other") }}
+
+      - name: loss_reason
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__loss_reason") }}
+
+      - name: loss_detail
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_opportunities__loss_detail") }} 

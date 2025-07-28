@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_organization_size_remap
+    config:
+      group: deel_it
+    description: |
+
+      Staging model for Deel IT organization size mapping and standardization.
+
+    columns:
+      - name: original_size
+        description: '{{ doc("stg_seeds__deel_it_organization_size_remap__original_size") }}'
+        data_tests:
+          - not_null
+          - unique
+
+      - name: clean_size
+        description: '{{ doc("stg_seeds__deel_it_organization_size_remap__clean_size") }}'
+        data_tests:
+          - not_null 

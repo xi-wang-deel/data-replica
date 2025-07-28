@@ -1,0 +1,229 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__salesforce_leads
+    config:
+      group: deel_it
+    description: |
+
+      Stale export of Hofy S3 Salesforce lead data with last update on 2024-11-11. This model is needed to have historical Salesforce lead data.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: created_by
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__created_by") }}
+
+      - name: has_linked_account
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__has_linked_account") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__account_id") }}
+
+      - name: is_submitted_for_approval
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__is_submitted_for_approval") }}
+
+      - name: is_converted
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__is_converted") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__opportunity_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__owner_id") }}
+
+      - name: sales_territory
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__sales_territory") }}
+
+      - name: company_name
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__company_name") }}
+
+      - name: contact_job_title
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__contact_job_title") }}
+
+      - name: industry_l1
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__industry_l1") }}
+
+      - name: partner_type
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__partner_type") }}
+
+      - name: website
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__website") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__status") }}
+
+      - name: booking_status
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__booking_status") }}
+
+      - name: disqualified_reason
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__disqualified_reason") }}
+
+      - name: outreach_activity_in_sequence
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__outreach_activity_in_sequence") }}
+
+      - name: outreach_current_sequence_step
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__outreach_current_sequence_step") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__country") }}
+
+      - name: is_approved
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__is_approved") }}
+
+      - name: meeting_type
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__meeting_type") }}
+
+      - name: nurture_reason
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__nurture_reason") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__created_date") }}
+
+      - name: lead_source_category
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__lead_source_category") }}
+
+      - name: lead_source
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__lead_source") }}
+
+      - name: lead_source_priority
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__lead_source_priority") }}
+
+      - name: first_responded_at
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__first_responded_at") }}
+
+      - name: first_responded_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__first_responded_date") }}
+
+      - name: indicated_timeframe
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__indicated_timeframe") }}
+
+      - name: referred_at
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__referred_at") }}
+
+      - name: converted_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__converted_date") }}
+
+      - name: last_email_sent_at
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__last_email_sent_at") }}
+
+      - name: last_remail_received_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__last_remail_received_date") }}
+
+      - name: last_activity_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__last_activity_date") }}
+
+      - name: referral_partner
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__referral_partner") }}
+
+      - name: referral_partner_account_id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__referral_partner_account_id") }}
+
+      - name: hiring_strategy
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__hiring_strategy") }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__company_size_segment") }}
+
+      - name: number_of_employees
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__number_of_employees") }}
+
+      - name: number_of_countries_staff_is_based_in
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__number_of_countries_staff_is_based_in") }}
+
+      - name: number_of_employees_from_linkedin
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__number_of_employees_from_linkedin") }}
+
+      - name: number_of_remote_employees
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__number_of_remote_employees") }}
+
+      - name: number_of_remote_employees_outside_home
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__number_of_remote_employees_outside_home") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__utm_source") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__utm_medium") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__utm_campaign") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__utm_term") }}
+
+      - name: utm_attribution_date
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__utm_attribution_date") }}
+
+      - name: gclid
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__gclid") }}
+
+      - name: do_not_call
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__do_not_call") }}
+
+      - name: is_deleted
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_leads__is_deleted") }} 
