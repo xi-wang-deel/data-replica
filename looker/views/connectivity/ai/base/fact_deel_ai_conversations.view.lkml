@@ -33,7 +33,39 @@ sql_table_name:
       has_asked_for_knowledge,
       has_wanted_perform_action,
       has_asked_for_documents,
+      ai_root_cause_category,
+      ai_root_cause_subcategory,
       chat_support_conversation_status
+
+    ]
+  }
+
+  set: chat_support_detail  {
+    fields: [conversation_content_id,
+      opendeel_link,
+      user_id,
+      user_category,
+      zendesk_ticket_link,
+      channel,
+      worker_type,
+      question,
+      answer,
+      ai_root_cause_category,
+      ai_root_cause_subcategory,
+      ai_root_cause_summary,
+      ai_root_cause_top_issues,
+      chat_support_conversation_status
+    ]
+  }
+
+  set: ai_root_cause  {
+    fields: [conversation_content_id,
+      ai_root_cause_category,
+      ai_root_cause_subcategory,
+      ai_root_cause_summary,
+      ai_root_cause_top_issues,
+      ai_root_cause_category_probability,
+      ai_root_cause_subcategory_probability
 
     ]
   }
@@ -779,6 +811,13 @@ sql_table_name:
     description: "Name of the 'do it for me' workflow."
   }
 
+  dimension: is_sammy_ai_walkthrough {
+    type: yesno
+    sql: ${TABLE}.is_sammy_ai_walkthrough ;;
+    group_label: "Product Features"
+    description: "True if the conversation is about Sammy AI walkthroughs for clients."
+  }
+
   ################# zd root cause #################
 
   dimension: zd_root_cause {
@@ -808,6 +847,7 @@ sql_table_name:
   sql: ${TABLE}.ai_root_cause_category ;;
   group_label: "AI determined contextual root cause"
   description: "High-level root cause category inferred from Deel AI conversations."
+  drill_fields: [ai_root_cause*]
   }
 
   dimension: ai_root_cause_subcategory {
@@ -815,6 +855,7 @@ sql_table_name:
   sql: ${TABLE}.ai_root_cause_subcategory ;;
   group_label: "AI determined contextual root cause"
   description: "Detailed subcategory within the AI-inferred root cause category."
+  drill_fields: [ai_root_cause*]
   }
 
   dimension: ai_root_cause_summary {
@@ -822,6 +863,7 @@ sql_table_name:
     sql: ${TABLE}.ai_root_cause_summary ;;
     group_label: "AI determined contextual root cause"
     description: "Summary for the key issue discussed in the subcategory for this conversation."
+    drill_fields: [ai_root_cause*]
   }
 
   dimension: ai_root_cause_top_issues {
@@ -829,6 +871,7 @@ sql_table_name:
     sql: ${TABLE}.ai_root_cause_top_issues ;;
     group_label: "AI determined contextual root cause"
     description: "The top 3 user-expressed issues in this subcategory, specific to this conversation context."
+    drill_fields: [ai_root_cause*]
   }
 
   dimension: ai_root_cause_category_probability {
@@ -836,6 +879,7 @@ sql_table_name:
   group_label: "AI determined contextual root cause"
   sql: ${TABLE}.ai_root_cause_category_probability ;;
   description: "Model-assigned confidence score (ranging from 0 to 1) for the AI-inferred high-level root cause category. This probability indicates how certain the model is that the identified category accurately represents the primary root cause discussed in the conversation."
+  drill_fields: [ai_root_cause*]
   }
 
   dimension: ai_root_cause_subcategory_probability {
@@ -843,6 +887,7 @@ sql_table_name:
   group_label: "AI determined contextual root cause"
   sql: ${TABLE}.ai_root_cause_subcategory_probability ;;
   description: "Model-assigned confidence score (ranging from 0 to 1) for the AI-inferred high-level root cause subcategory. This probability indicates how certain the model is that the identified category accurately represents the primary root cause discussed in the conversation."
+  drill_fields: [ai_root_cause*]
   }
 
 
@@ -1208,6 +1253,7 @@ sql_table_name:
     group_label: "Chat Support Metrics"
     value_format_name: percent_1
     description: "The percentage of chat support conversations (excluding abandoned conversations) have not resulted in a Zendesk ticket"
+    drill_fields: [chat_support_detail*]
   }
 
   measure: actionable_deflection_rate {
@@ -1216,6 +1262,7 @@ sql_table_name:
     group_label: "Chat Support Metrics"
     value_format_name: percent_1
     description: "The percentage of 'actionable' chat support conversations (excluding immediate / urgent escalations,abandoned conversations, sensitive convos-to be added ) have not resulted in a Zendesk ticket"
+    drill_fields: [chat_support_detail*]
   }
 
   measure: AI_resolve_rate {
@@ -1224,6 +1271,7 @@ sql_table_name:
     group_label: "Chat Support Metrics"
     value_format_name: percent_1
     description: "The percentage of chat support conversations (excluding abandoned conversations) have been resolved by AI with no tickets and no escalations request"
+    drill_fields: [chat_support_detail*]
   }
 
   measure: count_forced_escalations {
