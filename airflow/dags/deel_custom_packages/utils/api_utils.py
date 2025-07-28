@@ -1,5 +1,5 @@
 from deel_custom_packages.utils.airflow_utils import log, is_prod
-from deel_custom_packages.utils.snowflake_utils import create_table, execute_query, get_table_column_names
+from deel_custom_packages.utils.snowflake_utils import create_table, execute_query
 from datetime import datetime
 from typing import Any, Dict
 import inspect
@@ -56,22 +56,28 @@ def log_api_metadata(
     required_cols = list(inspect.signature(log_api_metadata).parameters.keys())
     required_cols.append("created_at")
     required_cols.sort()
-    existing_cols = get_table_column_names(
-        database=raw_db, schema_name=schema, table_name=table, role=role, warehouse=warehouse
-    )
-    existing_cols_lower = [col.lower() for col in existing_cols]
-    new_cols = {col: "varchar" for col in required_cols if col not in existing_cols_lower}
-    print(f"new_cols: {new_cols}, existing_cols: {existing_cols_lower}, required_cols: {required_cols}")
-    if new_cols:
-        log.info(f"adding new columns to the {table} table")
-        execute_query(
-            query=f"""
-                alter table {raw_db}.{schema}.{table}
-                add column if not exists {', '.join([f'{col} {dtype}' for col, dtype in new_cols.items()])}
-            """,
-            warehouse=warehouse,
-            role=role,
-        )
+
+    # LH - comented out this section as it generates ~22k queries per week (10k USD/ year).
+    # see DP-2428 for more details.
+    # select.dev alert:
+    # https://select.dev/app/iawnckz-fk65371/workloads/query-patterns/SELECT/1af71b590479bc0fd3d0a152e1e34666?startDate=2025-06-28&endDate=2025-07-27
+
+    # existing_cols = get_table_column_names(
+    #     database=raw_db, schema_name=schema, table_name=table, role=role, warehouse=warehouse
+    # )
+    # existing_cols_lower = [col.lower() for col in existing_cols]
+    # new_cols = {col: "varchar" for col in required_cols if col not in existing_cols_lower}
+    # print(f"new_cols: {new_cols}, existing_cols: {existing_cols_lower}, required_cols: {required_cols}")
+    # if new_cols:
+    #     log.info(f"adding new columns to the {table} table")
+    #     execute_query(
+    #         query=f"""
+    #             alter table {raw_db}.{schema}.{table}
+    #             add column if not exists {', '.join([f'{col} {dtype}' for col, dtype in new_cols.items()])}
+    #         """,
+    #         warehouse=warehouse,
+    #         role=role,
+    #     )
     created_at = datetime.now()
     parameters = str(parameters) if parameters else None
     payload = str(payload) if payload else None
