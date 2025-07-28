@@ -57,6 +57,21 @@ view: dim_user {
     sql: CAST(${TABLE}."RESETTED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: mfa_first_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.mfa_first_enabled_at ;;
+  }
+
+
   dimension: signup_route {
     type: string
     sql: ${TABLE}."SIGNUP_ROUTE" ;;

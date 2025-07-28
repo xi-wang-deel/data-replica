@@ -39,6 +39,7 @@ view: dim_mobility_document_types {
   dimension: document_type_id {
     type: string
     sql: ${TABLE}.document_type_id ;;
+    primary_key: yes
     description: "Unique ID for the Record"
   }
 

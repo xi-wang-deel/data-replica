@@ -597,7 +597,7 @@ explore: immigration_charges {
     view_label: "Organizations"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_contracts.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${fact_invoices.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
 
