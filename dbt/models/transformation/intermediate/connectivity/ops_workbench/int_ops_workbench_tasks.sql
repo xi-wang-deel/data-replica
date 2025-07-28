@@ -39,6 +39,7 @@ task_milestones as (
         min(iff(log_type = 'STATUS_CHANGED' and current_value = 'TO_DO', created_at, null)) as moved_to_do_at,
         min(iff(log_type = 'ASSIGNEE_CHANGED', created_at, null)) as assigned_at,
         min(iff(log_type = 'STATUS_CHANGED' and current_value = 'ESCALATED', created_at, null)) as escalated_at,
+        min(iff(log_type = 'STATUS_CHANGED' and current_value = 'ON_HOLD', created_at, null)) as on_hold_at,
         min(iff(log_type = 'STATUS_CHANGED', created_at, null)) as first_status_change_at,
         min(iff(log_type = 'STATUS_CHANGED' and current_value in ('CLOSED', 'COMPLETED'), created_at, null)) as first_closed_or_completed_at,
         max(
@@ -297,6 +298,7 @@ final as (
         milestones.moved_to_do_at,
         milestones.assigned_at,
         milestones.escalated_at,
+        milestones.on_hold_at,
         milestones.first_status_change_at,
         reopened.last_reopened_at,
 

@@ -64,6 +64,7 @@ with final as (
         moved_to_do_at,
         assigned_at,
         escalated_at,
+        on_hold_at,
         first_status_change_at,
         last_reopened_at,
 

@@ -48,6 +48,10 @@ First time task was assigned to agent
 First time task status was changed to "ESCALATED"
 {% enddocs %}
 
+{% docs int_ops_workbench_tasks__on_hold_at %}
+First time task status was changed to "ON HOLD"
+{% enddocs %}
+
 {% docs int_ops_workbench_tasks__first_status_change_at %}
 First time task status was changed in the task logs
 {% enddocs %}

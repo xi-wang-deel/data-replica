@@ -172,6 +172,10 @@ models:
         description: |
           {{ doc("int_ops_workbench_tasks__escalated_at") }}
 
+      - name: on_hold_at
+        description: |
+          {{ doc("int_ops_workbench_tasks__on_hold_at") }}
+
       - name: first_status_change_at
         description: |
           {{ doc("int_ops_workbench_tasks__escalated_at") }}
