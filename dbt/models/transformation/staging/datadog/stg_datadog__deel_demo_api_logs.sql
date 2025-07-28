@@ -11,6 +11,7 @@ with final as (
     select
         -- IDs
         log_record:"requestId"::string as request_id,
+        log_record:"opt"."metadata"."usage"."opportunityId"::string as salesforce_opportunity_id,
 
         -- Strings
         lower(log_record:"level"::string) as log_level,
@@ -21,6 +22,7 @@ with final as (
         log_record:"opt"."clientLastName"::string as client_last_name,
         log_record:"opt"."organizationName"::string as organization_name,
         iff(user_email = 'deel@letsdeel.co', 'system-generated', 'user-generated') as account_type,
+        log_record:"opt"."metadata"."usage"."type"::string as usage_type,
 
         -- Numerics
         case when lower(log_message) like '%new fake account successfully generated%' then log_record:"durationInMinutes"::float end

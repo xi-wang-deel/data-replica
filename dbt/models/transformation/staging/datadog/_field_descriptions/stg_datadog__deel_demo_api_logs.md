@@ -138,3 +138,11 @@ True if custom contractor settings were customized.
 {% docs stg_datadog__deel_demo_api_logs__is_eor_settings_customized %}
 True if EOR contracts settings were customized.
 {% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__salesforce_opportunity_id %}
+Salesforce Opportunity ID associated with the event, created for product showcase customer calls.
+{% enddocs %}
+
+{% docs stg_datadog__deel_demo_api_logs__salesforce_usage_type %}
+Type of usage selected. Can be `general_usage`, `internal_practice` or `product_showcase_customer_call`.
+{% enddocs %}

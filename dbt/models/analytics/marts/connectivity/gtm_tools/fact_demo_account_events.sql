@@ -77,6 +77,7 @@ final as (
     select
         events.unique_key,
         events.request_id,
+        events.salesforce_opportunity_id,
         events.log_level,
         events.log_message,
         events.demo_email,
@@ -85,6 +86,7 @@ final as (
         events.client_last_name,
         events.organization_name,
         events.account_type,
+        events.usage_type,
         events.product_combinations,
         flattened_gp_countries.gp_countries,
         flattened_gp_pay_countries.gp_pay_through_deel_countries,

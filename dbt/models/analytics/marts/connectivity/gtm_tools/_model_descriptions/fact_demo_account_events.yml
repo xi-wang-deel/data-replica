@@ -153,3 +153,11 @@ models:
       - name: row_synced_at
         description: |
           {{ doc("common_fields__created_at") }}
+
+      - name: salesforce_opportunity_id
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__salesforce_opportunity_id") }}
+
+      - name: usage_type
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__salesforce_usage_type") }}
