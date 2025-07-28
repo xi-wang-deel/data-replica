@@ -236,10 +236,19 @@ class SnowflakeObjectSyncOperator(BaseOperator):
         """
         Cleans table ddl. Currently, it
             - removes foreign key constraints
+            - removes table comments
         """
         lines = ddl.splitlines()
+        cleaned = []
+        for line in lines:
+            lower_stripped_line = line.strip().lower()
+            if lower_stripped_line.startswith("foreign key"):
+                continue
+            elif lower_stripped_line.startswith(")comment"):
+                cleaned.append(")")
+            else:
+                cleaned.append(line)
 
-        cleaned = [line for line in lines if not line.strip().lower().startswith("foreign key")]
         for i in reversed(range(len(cleaned))):
             line = cleaned[i].strip()
             if line.endswith(')') or line.endswith(');'):
