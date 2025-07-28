@@ -20,10 +20,19 @@ with base_balances as ( -- table of transactions & profile balances from 2019-01
         paid_at,
         date_trunc('day', paid_at) as paid_date,
         is_eod_balance,
+        has_currently_active_contract,
         _fivetran_synced
 
     from {{ ref('int_contractor_balances') }}
     where paid_at >= '2019-01-01'
+),
+
+profile__has_currently_active_contract as (
+    select
+        profile_id,
+        max(has_currently_active_contract) as has_currently_active_contract
+    from base_balances
+    group by all
 ),
 
 base_profiles_min_max as ( -- contractor profile balance date range. it will be used to filter the dates the contractor had a balance <> 0
@@ -161,6 +170,8 @@ base_final as (
         {{ generate_admin_link('user', 'bc.profile_id') }} as admin_link_to_profile,
         last_day(bc.balance_date) = bc.balance_date as is_last_day_month,
         do.name = 'Deel HQ' as is_deel_internal,
+        pac.has_currently_active_contract,
+
         /*
         this will get the last date the contractor had a positive/negative balance
         */
@@ -195,6 +206,8 @@ base_final as (
             on dp.last_organization_id = do.organization_id
         left join base_withdrawals as bw
             on bc.profile_id = bw.profile_id
+        left join profile__has_currently_active_contract as pac
+            on bc.profile_id = pac.profile_id
 ),
 
 final as (
@@ -220,6 +233,7 @@ final as (
         -- Booleans
         is_last_day_month,
         is_deel_internal,
+        has_currently_active_contract,
 
         -- Dates
         balance_date,

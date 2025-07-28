@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: finance_profiles
+    config:
+      group: finance
+    description: |
+      dim_profiles enriched with finance fields
+
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__profile__user_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__profile__team_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_public__profile__profile_type") }}
+
+      - name: adjusted_profile_type
+        description: |
+          {{ doc("int_finance_profiles__adjusted_profile_type") }}          
+
+      - name: profile_category
+        description: |
+          {{ doc("stg_deel_public__profile__profile_category") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}
+
+      - name: kyc
+        description: |
+          {{ doc("stg_deel_public__profile__kyc") }}
+          

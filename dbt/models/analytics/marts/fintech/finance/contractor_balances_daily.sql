@@ -32,6 +32,7 @@ with final as (
         -- Booleans
         is_last_day_month,
         is_deel_internal,
+        has_currently_active_contract,
 
         -- Dates
         balance_date,
