@@ -3065,6 +3065,12 @@ explore: dim_usp_addresses {
 
 }
 
+explore: derived_lifecycle_quality_framework {
+  label: "Lifecycle Quality Framework"
+  view_label: "» Lifecycle Quality Framework"
+  description: "This explore contains the lifecycle quality score. It's a temporary resource for data exploration during development. It will be removed once the final output is implemented"
+}
+
 explore: fact_us_registrations_communications {
   view_label: "» US Registration Communications"
   label: "US Registration Communications"
