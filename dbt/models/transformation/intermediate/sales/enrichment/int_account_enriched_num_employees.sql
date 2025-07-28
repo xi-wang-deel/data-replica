@@ -22,6 +22,7 @@ with override_employee_count as (
 cognism_under_management as (
     select
         salesforce_account_id,
+        cognism_id,
         account_employee_count
     from {{ ref('base_cognism_account') }}
 ),
@@ -35,12 +36,30 @@ employee_clean_up as (
         coalesce(l.associated_members, 0) as linkedin_employee_match,
         greatest(coalesce(sfdc_employees_clean, 0), coalesce(a.sfdc_2_employees, 0)) as sfdc_admin_employee_match,
         case
-            when w.sfdc_zoominfo_domain_match then coalesce(zi.zoominfo_employee_number, a.zoominfo_employees) else 0
+            when w.sfdc_zoominfo_domain_match
+                then
+                    coalesce( --remove linkedin, facebook, gmail, google, instagram, bit.ly, linktr.ee, nowebsite.com, qq.com, na.com
+                        case when
+                            zi.zoominfo_company_id in (168919661, 433622548, 32394811, 410388666,
+                                                       346393175, 535426421, 27902357, 159662254, 352356162, 16400573)
+                            then null else zi.zoominfo_employee_number
+                    end,
+            case when
+                a.zoominfo_id in (168919661, 433622548, 32394811, 410388666,
+                                  346393175, 535426421, 27902357, 159662254, 352356162, 16400573)
+                then null else a.zoominfo_employees end,
+                    0
+            )
+            else 0
         end
             as zoominfo_employee_match,
         case when w.sfdc_duns_and_bradstreet_domain_match then a.duns_and_bradstreet_employees else 0 end as duns_and_bradstreet_employee_match,
         case when w.sfdc_crunchbase_domain_match then coalesce(crunchbase_employees_clean, 0) else 0 end as crunchbase_employee_match,
-        coalesce(cog.account_employee_count, a.total_workforce, 0) as cognism_employee_match, --cognism does not have a domain to match
+        coalesce(
+            case when cog.cognism_id = '49a0d4d8-c590-3cac-ba6b-4882e7d28b92' then null else cog.account_employee_count end, --remove linkedin matches
+            case when a.cognism_id = '49a0d4d8-c590-3cac-ba6b-4882e7d28b92' then null else a.total_workforce end,   --remove linkedin matches
+            0
+        ) as cognism_employee_match, --cognism does not have a domain to match
         a.revops_employees as revops_employee_match,
         coalesce(try_cast(po.override_employee_count as number), 0) as override_employee_match,
         case

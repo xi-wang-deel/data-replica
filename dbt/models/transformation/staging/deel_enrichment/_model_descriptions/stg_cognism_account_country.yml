@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_cognism_account_country
+    config:
+      group: sales
+    description:  |
+
+      Model that represents the number of employees per country from the Cognism Search API
+
+    columns:
+      - name: unique_id
+        description: |
+          {{ doc("stg_cognism_account_country__unique_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: cognism_account_id
+        description: |
+          {{ doc("stg_cognism_account_country__cognism_account_id") }}
+
+      - name: salesforce_account_id
+        description: |
+          {{ doc("stg_cognism_account_country__salesforce_account_id") }}
+
+      - name: country_name
+        description: |
+          {{ doc("stg_cognism_account_country__country_name") }}
+
+      - name: total_employees_in_country
+        description: |
+          {{ doc("stg_cognism_account_country__total_employees_in_country") }}
+
+      - name: enriched_at
+        description: |
+          {{ doc("stg_cognism_account_country__enriched_at") }}

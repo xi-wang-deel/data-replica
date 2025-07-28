@@ -20,16 +20,30 @@ accounts as (
     from {{ ref('stg_deel_public__salesforce_accounts') }}
 ),
 
+cognism_employee_per_country as (
+    select
+        salesforce_account_id,
+        country_name,
+        total_employees_in_country
+    from {{ ref('stg_cognism_account_country') }}
+    qualify 1 = row_number() over (partition by salesforce_account_id, country_name order by enriched_at desc) --get the latest enrichment per country only
+
+),
+
 cognism_countries as (
     select
         sa.organization_id,
         ca.*,
-        c.alpha_2 as country_iso_2
+        c.alpha_2 as country_iso_2,
+        total_employees_in_country
     from {{ ref('int_cognism_account_country') }} as ca
         left join accounts as sa
             on ca.salesforce_account_id = sa.sf_account_id
         left join countries as c
             on ca.country = c.name
+        left join cognism_employee_per_country ce
+            on ca.salesforce_account_id = ce.salesforce_account_id
+            and ca.country = ce.country_name
 ),
 
 linkedin_countries as (
@@ -132,7 +146,7 @@ final as (
             case when rc.revenue_in_usd > 0 then 'admin_revenue; ' else '' end
         ) as country_source_list,
         ctc.contract_product_list,
-        lc.employee_count as estimated_employee_count,
+        round(coalesce(lc.employee_count, cc.total_employees_in_country),0) as estimated_employee_count, --linkedin has priority over cognism
         {% for primary_product_code in primary_product_codes %}
             rc.{{ primary_product_code }}_revenue,
         {% endfor %}

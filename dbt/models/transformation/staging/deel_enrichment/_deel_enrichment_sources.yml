@@ -12,3 +12,4 @@ sources:
     tables:
       - name: cognism_enriched_salesforce_accounts
       - name: cognism_enriched_salesforce_account_users
+      - name: cognism_searching_results
