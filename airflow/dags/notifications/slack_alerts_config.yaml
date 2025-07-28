@@ -1187,3 +1187,15 @@
     More than 5% of opportunity QSC values failed to push to Salesforce <@U04KBREFN0Z> <@U07LB9R6919>
     See the attached CSV file for more details.
   model: alert_salesforce_sync_errors_opportunity_qsc
+
+- name: pdh_feature_adoption_monitoring
+  owner: data_platform 
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C097MNBL519
+  message: |
+    :exclamation: Change in adoption Levels
+    Please find all features that has an adoption level change over 20% from yesterday to today. 
+    We look at the avg output metric value of the given the day per feature when calculating this.
+  model: alert_pdh_feature_adoption_monitoring
+  slack_users_column: slack_user_id

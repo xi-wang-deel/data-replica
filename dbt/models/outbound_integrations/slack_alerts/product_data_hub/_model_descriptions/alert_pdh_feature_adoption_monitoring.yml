@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: alert_pdh_feature_adoption_monitoring
+    config:
+      group: data_platform
+    description: |
+      This alert sends a list of product features that have changed avg output metric value of 20% today when compared to yesterday.
+    columns:
+      - name: date
+        description: |
+          {{ doc("alert_pdh_feature_adoption_monitoring__date") }}
+          
+      - name: feature_name
+        description: |
+          {{ doc("int_pdh_daily__feature_name") }}
+
+      - name: metric_category
+        description: |
+          {{ doc("alert_pdh_feature_adoption_monitoring__metric_category") }}
+
+      - name: output_metric_name
+        description: |
+          {{ doc("int_pdh_daily__output_metric_name") }}
+
+      - name: data_team_ownership
+        description: |
+          {{ doc("alert_pdh_feature_adoption_monitoring__data_team_ownership") }}
+          
+      - name: is_golden_deel_affected
+        description: |
+          {{ doc("alert_pdh_feature_adoption_monitoring__is_golden_deel_affected") }}
+      
+      - name: dod_change_avg_output_metric
+        description: |
+          {{ doc("alert_pdh_feature_adoption_monitoring__dod_change_avg_output_metric") }}
+
+      - name: slack_user_id
+        description: |
+          {{ doc("alert_pdh_feature_adoption_monitoring__slack_user_id") }}
