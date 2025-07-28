@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: fact_payroll_contracts_monthly_monthly
+    config:
+      group: people
+    description: |
+      Unified payroll fact table aggregating contract-level payroll metrics from multiple sources (IC, EOR, GP, HRIS) by contract and month.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - contract_id
+            - base_month
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc('stg_deel_public__contract__contract_id') }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+      - name: contract_oid
+        description: |
+          {{ doc('stg_deel_public__contract__contract_oid') }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+      - name: contract_type_main
+        description: |
+          {{ doc('stg_deel_public__contract__contract_type_main') }}
+        tests:
+          - accepted_values:
+              values: ['eor', 'gp', 'hris', 'ic']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+      - name: base_month
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__base_month') }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+      - name: base_salary
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__base_salary') }}
+      - name: worker_id
+        description: |
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
+      - name: bonus
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__bonus') }}
+      - name: commission
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__commission') }}
+      - name: expenses_reimbursement
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__expenses_reimbursement') }}
+      - name: total_wage_additions
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__total_wage_additions') }}
+      - name: employer_contribution
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__employer_contribution') }}
+      - name: other_adjustments
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__other_adjustments') }}
+      - name: funding_amount
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__funding_amount') }}
+      - name: source
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__source') }}
+        tests:
+          - accepted_values:
+              values: ['G2N', 'Invoices', 'Workers Activity']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+      - name: cost_difference_multiplier
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__cost_difference_multiplier') }}
+      - name: is_payroll_found
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__is_payroll_found') }}
+      - name: is_unpaid_leave
+        description: |
+          {{ doc('fact_payroll_contracts_monthly__is_unpaid_leave') }}
+      - name: termination_end_date
+        description: |
+          {{ doc('int_contract_terminations__termination_end_date') }}
