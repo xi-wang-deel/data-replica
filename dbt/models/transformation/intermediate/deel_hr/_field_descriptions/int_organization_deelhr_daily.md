@@ -227,10 +227,6 @@ True if the organization has created at least one job position.
 True if the organization has created at least one job profile.
 {% enddocs %}
 
-{% docs int_organization_deelhr_daily__sum_features_used_28d %}
-Total count of features used by an organization on a single day, summed over the previous 28 days.
-{% enddocs %}
-
 {% docs int_organization_deelhr_daily__count_custom_fields_used %}
 The number of times custom fields were utilized by the organization on the specified date.
 {% enddocs %}
@@ -315,10 +311,6 @@ Shows if any time-off related features were used by the organization on the spec
 Boolean flag indicating if workflow features were used by the organization on the specified date.
 {% enddocs %}
 
-{% docs int_organization_deelhr_daily__daily_sum_features_used %}
-Total count of features used by an organization on the date.
-{% enddocs %}
-
 {% docs int_organization_deelhr_daily__time_tracking_shift_entries %}
 The total number of distinct shift entries created via the time tracking API for the organization on the reporting date.
 {% enddocs %}
@@ -341,4 +333,20 @@ The number of days that have passed since the organization's engagement status w
 
 {% docs int_organization_deelhr_daily__habit_organization_engagement_status %}
 The engagement status with the Deel HR platform. Only valid for organizations that have reached Habit moment.
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__perc_workers_assigned_manager %}
+Percentage of active worker that have a manager assigned
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__perc_workers_assigned_other_relationships %}
+Percentage of active worker that have a non-manager relation assigned
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__perc_workers_assigned_org_structure %}
+Percentage of active worker that have an org structure assigned
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__perc_workers_assigned_relationships %}
+Percentage of active worker that have a worker relation assigned
 {% enddocs %}

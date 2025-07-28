@@ -5,7 +5,7 @@ models:
     config:
       group: deelhr_engage_onboarding
     description:  |
-      Intermediate model for Deel HR activation features.
+      Intermediate model to track intervals in which Deel HR Habit Organizations are disengaged or at risk of disengagement with the HRIS Platform.
 
     columns:
       - name: unique_key

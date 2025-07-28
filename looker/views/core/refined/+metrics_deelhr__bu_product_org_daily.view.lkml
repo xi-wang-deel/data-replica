@@ -604,13 +604,62 @@ measure: total_time_off_recipients_last_6_months_peo {
     sql: case when ${has_habit_moment_on_date} = 'yes' then ${organization_id} end;;
   }
 
-measure: count_organizations_with_workforce_planning_enabled {
+  measure: organizations_with_all_habit_moment_conditions_respected_to_date {
+    group_label: "Activation Metrics"
+    description: "Count of Organizations that would reach Habit moment on the reporting date because it meets all the requirements"
+    type: count_distinct
+    sql: case when ${is_meeting_habit_conditions} = 'yes' then ${organization_id} end;;
+  }
+
+  measure: organizations_with_80_percent_workforce_on_deel {
+    group_label: "Activation Metrics"
+    description: "Count of Organizations with more than 80% of workforce on Deel"
+    type: count_distinct
+    sql: case when ${is_percentage_workers_on_deel_above_threshold} = 'yes' then ${organization_id} end;;
+  }
+
+  measure: habit_organizations_engaged {
+    group_label: "Activation Metrics"
+    description: "Count of Habit Organizations still engaged with the Deel HRIS"
+    type: count_distinct
+    sql: case when ${habit_organization_engagement_status} = 'engaged' then ${organization_id} end;;
+  }
+
+    measure: habit_organizations_churned_from_hris {
+    group_label: "Activation Metrics"
+    description: "Count of Habit Organizations churned from the Deel HRIS"
+    type: count_distinct
+    sql: case when ${habit_organization_engagement_status} = 'churned_from_hris' then ${organization_id} end;;
+  }
+
+  measure: habit_organizations_inactive {
+    group_label: "Activation Metrics"
+    description: "Count of Habit Organizations inactive on the Deel HRIS"
+    type: count_distinct
+    sql: case when ${habit_organization_engagement_status} = 'inactive' then ${organization_id} end;;
+  }
+
+  measure: habit_organizations_disengaged {
+    group_label: "Activation Metrics"
+    description: "Count of Habit Organizations disengaged with the Deel HRIS"
+    type: count_distinct
+    sql: case when ${habit_organization_engagement_status} = 'disengaged' then ${organization_id} end;;
+  }
+
+  measure: habit_organizations_at_risk {
+    group_label: "Activation Metrics"
+    description: "Count of Habit Organizations at risk of disengaging from the Deel HRIS"
+    type: count_distinct
+    sql: case when ${habit_organization_engagement_status} = 'at_risk' then ${organization_id} end;;
+  }
+
+  measure: count_organizations_with_workforce_planning_enabled {
   group_label: "Deel HR Measures"
   description: "Count of Organizations that had Workforce Planning enabled on date"
   type: count_distinct
   sql: ${organization_id} ;;
   filters: [has_workforce_planning_enabled_on_date: "Yes"]
-}
+  }
 
 
 }

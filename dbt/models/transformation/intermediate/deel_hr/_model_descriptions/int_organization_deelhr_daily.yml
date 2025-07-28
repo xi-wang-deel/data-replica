@@ -342,3 +342,19 @@ models:
       - name: number_days_since_engagement_decrease
         description: |
           {{ doc('int_organization_deelhr_daily__number_days_since_engagement_decrease') }}
+
+      - name: perc_workers_assigned_manager
+        description: |
+          {{ doc('int_organization_deelhr_daily__perc_workers_assigned_manager') }}   
+
+      - name: perc_workers_assigned_other_relationships
+        description: |
+          {{ doc('int_organization_deelhr_daily__perc_workers_assigned_other_relationships') }}   
+
+      - name: perc_workers_assigned_org_structure
+        description: |
+          {{ doc('int_organization_deelhr_daily__perc_workers_assigned_org_structure') }}   
+
+      - name: perc_workers_assigned_relationships
+        description: |
+          {{ doc('int_organization_deelhr_daily__perc_workers_assigned_relationships') }}

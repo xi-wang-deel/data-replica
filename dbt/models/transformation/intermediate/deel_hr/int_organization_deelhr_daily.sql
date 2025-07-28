@@ -1128,6 +1128,10 @@ final as (
         count_workers_with_assigned_structures_to_date,
         has_majority_org_structure_assigned,
         has_reached_org_structure_setup,
+        perc_workers_assigned_manager,
+        perc_workers_assigned_other_relationships,
+        perc_workers_assigned_org_structure,
+        perc_workers_assigned_relationships,
         is_org_chart_enabled,
         is_org_chart_disabled_for_any_worker_type,
         {% for contract_type in contract_types %}
@@ -1155,8 +1159,10 @@ final as (
         time_tracking_api_requests,
         time_tracking_failed_api_requests,
 
+        is_meeting_habit_conditions,
         is_num_habit_features_used_above_threshold,
         workforce_source,
+        is_percentage_workers_on_deel_above_threshold,
         percentage_workers_on_deel,
         has_workforce_decreased,
         have_active_workers_increased,
@@ -1173,10 +1179,7 @@ final as (
         -- habit engagement
         habit_organization_engagement_status,
         habit_organization_engagement_decrease_reason,
-        number_days_since_engagement_decrease,
-        --only keeping these not to break downstream
-        '' as sum_features_used_28d,
-        '' as daily_sum_features_used
+        number_days_since_engagement_decrease
 
     from aggregated_results
 )

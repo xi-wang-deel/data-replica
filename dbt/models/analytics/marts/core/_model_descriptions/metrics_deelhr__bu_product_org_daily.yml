@@ -14,14 +14,6 @@ models:
           - unique
           - not_null
 
-      - name: daily_sum_features_used
-        description: |
-          {{ doc("int_organization_deelhr_daily__daily_sum_features_used") }}
-
-      - name: sum_features_used_28d
-        description: |
-          {{ doc("int_organization_deelhr_daily__sum_features_used_28d") }}
-
       - name: eor_active_workers
         description: |
           {{ doc("int_organization_deelhr_daily__eor_active_workers") }}
@@ -330,6 +322,10 @@ models:
         description: |
           {{ doc('int_deel_hr_activation_setup__percentage_workers_on_deel') }}
 
+      - name: is_percentage_workers_on_deel_above_threshold
+        description: |
+          {{ doc('int_deel_hr_activation_setup__is_percentage_workers_on_deel_above_threshold') }} 
+
       - name: has_workforce_decreased
         description: |
           {{ doc('int_deel_hr_activation_setup__has_workforce_decreased') }}
@@ -353,3 +349,39 @@ models:
       - name: workforce_source_on_setup_date
         description: |
           {{ doc('int_deel_hr_activation_setup__workforce_source_on_setup_date') }}
+
+      - name: perc_workers_assigned_manager
+        description: |
+          {{ doc('int_organization_deelhr_daily__perc_workers_assigned_manager') }}   
+
+      - name: perc_workers_assigned_other_relationships
+        description: |
+          {{ doc('int_organization_deelhr_daily__perc_workers_assigned_other_relationships') }}   
+
+      - name: perc_workers_assigned_org_structure
+        description: |
+          {{ doc('int_organization_deelhr_daily__perc_workers_assigned_org_structure') }}   
+
+      - name: perc_workers_assigned_relationships
+        description: |
+          {{ doc('int_organization_deelhr_daily__perc_workers_assigned_relationships') }} 
+
+      - name: sum_habit_features_adopted_30d
+        description: |
+          {{ doc('int_deel_hr_activation__sum_habit_features_adopted_30d') }}
+
+      - name: is_meeting_habit_conditions
+        description: |
+          {{ doc('int_deel_hr_activation__is_meeting_habit_conditions') }} 
+
+      - name: habit_organization_engagement_status
+        description: |
+          {{ doc('int_organization_deelhr_daily__habit_organization_engagement_status') }} 
+
+      - name: habit_organization_engagement_decrease_reason
+        description: |
+          {{ doc('int_deel_hr_adopters_disengagement_intervals__engagement_decrease_reason') }} 
+
+      - name: number_days_since_engagement_decrease
+        description: |
+          {{ doc('int_organization_deelhr_daily__number_days_since_engagement_decrease') }}

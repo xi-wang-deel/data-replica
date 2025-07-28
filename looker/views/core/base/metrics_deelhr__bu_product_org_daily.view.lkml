@@ -12,7 +12,7 @@ view: metrics_deelhr__bu_product_org_daily {
 
 ## Owner:'FLORIS_EEKEN' ;;
 ## Created date:06/25/24;;
-## Updated date:06/26/25;;
+## Updated date:07/25/25;;
 ## Description:'Daily model for Deel HR metrics at organization level';;
 
 #}
@@ -47,6 +47,18 @@ view: metrics_deelhr__bu_product_org_daily {
     description: "Date of the Deel HR activity"
     type: time
     sql: ${TABLE}.reporting_date ;;
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+  }
+  dimension_group: earliest_time_off_approved {
+    description: "Date of the first Time Off approved"
+    type: time
+    sql: ${TABLE}.earliest_time_off_approved_date ;;
     timeframes: [
       date,
       week,
@@ -293,6 +305,7 @@ view: metrics_deelhr__bu_product_org_daily {
 
   dimension: is_organization_active_on_date {
     type: yesno
+    group_label: "Deel HR Dimensions"
     sql: ${TABLE}.is_organization_active_on_date ;;
     description: "Flag to indicate if an organization is considered active on reporting date."
   }
@@ -397,30 +410,35 @@ view: metrics_deelhr__bu_product_org_daily {
 
   dimension: eor_active_workers {
     type: number
+    group_label: "Workforce and Active Workers"
     sql: ${TABLE}.eor_active_workers ;;
     description: "# Active workers - eor"
   }
 
   dimension: gp_active_workers {
     type: number
+    group_label: "Workforce and Active Workers"
     sql: ${TABLE}.gp_active_workers;;
     description: "# Active workers - gp"
   }
 
   dimension: ic_active_workers {
     type: number
+    group_label: "Workforce and Active Workers"
     sql: ${TABLE}.ic_active_workers ;;
     description: "# Active workers - ic"
   }
 
   dimension: hris_active_workers {
     type: number
+    group_label: "Workforce and Active Workers"
     sql: ${TABLE}.hris_active_workers;;
     description: "# Active workers - hris"
   }
 
   dimension: peo_active_workers {
     type: number
+    group_label: "Workforce and Active Workers"
     sql: ${TABLE}.peo_active_workers ;;
     description: "# Active workers - peo"
   }
@@ -537,23 +555,9 @@ view: metrics_deelhr__bu_product_org_daily {
     description: "Cumulative count of Time Off policies that are assigned to any worker"
   }
 
-  dimension: daily_sum_features_used {
-    type: number
-    group_label: "Deel HR Dimensions"
-    sql: ${TABLE}.daily_sum_features_used ;;
-    description: "Total count of features used by an organization on the date"
-  }
-
-  dimension: sum_features_used_28d {
-    type: number
-    group_label: "Deel HR Dimensions"
-    sql: ${TABLE}.sum_features_used_28d ;;
-    description: "Total count of features used by an organization on a single day, summed over the previous 28 days."
-  }
-
   dimension: count_active_workers {
     type: number
-    group_label: "Deel HR Dimensions"
+    group_label: "Deel HR Activation Funnel"
     sql: ${TABLE}.count_active_workers ;;
     description: "# Active workers - total"
   }
@@ -602,23 +606,235 @@ view: metrics_deelhr__bu_product_org_daily {
 
   dimension: has_setup_moment_on_date {
     type: yesno
-    group_label: "Activation moments"
+    group_label: "Deel HR Activation Funnel"
     sql: ${TABLE}.has_setup_moment_on_date ;;
     description: "The organization has Setup moment achieved on the reporting date"
   }
 
   dimension: has_aha_moment_on_date {
     type: yesno
-    group_label: "Activation moments"
+    group_label: "Deel HR Activation Funnel"
     sql: ${TABLE}.has_aha_moment_on_date ;;
     description: "The organization has Aha moment achieved on the reporting date"
   }
 
   dimension: has_habit_moment_on_date {
     type: yesno
-    group_label: "Activation moments"
+    group_label: "Deel HR Activation Funnel"
     sql: ${TABLE}.has_habit_moment_on_date ;;
     description: "The organization has Habit moment achieved on the reporting date"
+  }
+
+  dimension: has_workforce_data {
+    type: yesno
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.has_workforce_data ;;
+    description: "The organization has total workforce data on the reporting date"
+  }
+
+  dimension: is_deel_plugins_enabled {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.is_deel_plugins_enabled ;;
+    description: "The organization has Plugins enabled on the reporting date"
+  }
+
+  dimension: is_meeting_habit_conditions {
+    type: yesno
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.is_meeting_habit_conditions ;;
+    description: "Whether the organization meets all the required qualifications for Habit moment on the said date."
+  }
+
+  dimension: is_percentage_workers_on_deel_above_threshold {
+    type: yesno
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.is_percentage_workers_on_deel_above_threshold ;;
+    description: "The organization has more than 80% of total workforce on Deel"
+  }
+
+  dimension: time_tracking_shift_entries {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.time_tracking_shift_entries ;;
+    description: "The total number of distinct shift entries created via the time tracking API."
+  }
+
+  dimension: time_tracking_api_base_url {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.time_tracking_api_base_url ;;
+    description: "The base URL of the API endpoint used for time tracking requests."
+  }
+
+  dimension: time_tracking_api_requests {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.time_tracking_api_requests ;;
+    description: "The total number of API requests made by the organization to the time tracking endpoint."
+  }
+
+  dimension: time_tracking_failed_api_requests {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.time_tracking_failed_api_requests ;;
+    description: "The total number of failed API requests made by the organization to the time tracking endpoint."
+  }
+
+  dimension: has_gp_or_hris_active_workers {
+    type: yesno
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.has_gp_or_hris_active_workers ;;
+    description: "This flag indicates whether the organization has active workers associated with either GP (Global Payroll) or HRIS (Human Resource Information System) integrations on the given date. t is derived from the orgs_with_gp_hris CTE, which checks if the count of distinct hris_profile_id is greater than 0."
+  }
+
+  dimension: has_used_hris_integration_l90d {
+    type: yesno
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.has_used_hris_integration_l90d ;;
+    description: "This flag indicates whether the organization has successfully used an HRIS integration in the last 90 days. It is derived from the orgs_with_active_hris_integrations CTE, which checks for successful HRIS syncs within the specified time frame. The flag is set to true if the organization has at least one successful sync; otherwise, it is false."
+  }
+
+  dimension: is_matching_setup_conditions {
+    type: yesno
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.is_matching_setup_conditions ;;
+    description: "This flag indicates whether the organization meets the setup conditions on a given date. The setup conditions are as follows:
+      1. The percentage of active workers on Deel is greater than or equal to 80% of the total workforce.
+      2. The organization has active workers associated with GP or HRIS integrations.
+      3. The organization has not used an HRIS integration in the last 90 days."
+  }
+
+  dimension: is_num_habit_features_used_above_threshold {
+    type: yesno
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.is_num_habit_features_used_above_threshold ;;
+    description: "Whether the organization has used/adopted enough Habit features in last 30 days to qualify for Habit moment."
+  }
+
+  dimension: workforce_source {
+    type: string
+    group_label: "Workforce and Active Workers"
+    sql: ${TABLE}.workforce_source ;;
+    description: "The source of the total workforce information (e.g. cognism, user inputed data)"
+  }
+
+  dimension: percentage_workers_on_deel {
+    type: string
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.percentage_workers_on_deel ;;
+    description: "Active_count / total_workforce"
+  }
+
+  dimension: has_workforce_decreased {
+    type: yesno
+    group_label: "Workforce and Active Workers"
+    sql: ${TABLE}.has_workforce_decreased ;;
+    description: "Whether the org workforce has decreased compared to previous date"
+  }
+
+  dimension: have_active_workers_increased {
+    type: yesno
+    group_label: "Workforce and Active Workers"
+    sql: ${TABLE}.have_active_workers_increased ;;
+    description: "Whether the org's active workers on deel have increased compared to previous date"
+  }
+
+  dimension: n_days_from_deel_hr_first_snapshot {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.n_days_from_deel_hr_first_snapshot ;;
+    description: "Number of days from the first snapshot (first date in which Deel HR was enabled)"
+  }
+
+  dimension: n_days_from_first_workforce_data {
+    type: number
+    group_label: "Workforce and Active Workers"
+    sql: ${TABLE}.n_days_from_first_workforce_data ;;
+    description: "Number of days from the first date in which total workforce is present"
+  }
+
+  dimension: setup_reached_reason {
+    type: string
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.setup_reached_reason ;;
+    description: "The cause of the Setup moment achievement"
+  }
+
+  dimension: workforce_source_on_setup_date {
+    type: string
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.workforce_source_on_setup_date ;;
+    description: "Workforce source on the date the company reached Setup moment"
+  }
+
+  dimension: habit_organization_engagement_decrease_reason {
+    type: string
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.habit_organization_engagement_decrease_reason ;;
+    description: "The primary reason attributed to the decrease in engagement, such as reduced feature usage."
+  }
+
+  dimension: habit_organization_engagement_status {
+    type: string
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.habit_organization_engagement_status ;;
+    description: "The engagement status with the Deel HR platform. Only valid for organizations that have reached Habit moment."
+  }
+
+  dimension: sum_habit_features_adopted_30d {
+    type: number
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.sum_habit_features_adopted_30d ;;
+    description: "Total count of habit features used by an organization over the previous 30 days."
+  }
+  dimension: active_count {
+    type: number
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.active_count ;;
+    description: "Active workers on Deel."
+  }
+
+  dimension: total_workforce {
+    type: number
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.total_workforce ;;
+    description: "Organization total workforce, output of the enrichment engine."
+  }
+
+  dimension: number_days_since_engagement_decrease {
+    type: number
+    group_label: "Deel HR Activation Funnel"
+    sql: ${TABLE}.number_days_since_engagement_decrease ;;
+    description: "The number of days that have passed since the organization's engagement status with the Deel HR platform has decreased. Only valid for organizations that have reached Habit moment and whose engagement have since then decreased."
+  }
+
+  dimension: perc_workers_assigned_manager {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.perc_workers_assigned_manager ;;
+    description: "Percentage of active worker that have a manager assigned"
+  }
+
+  dimension: perc_workers_assigned_org_structure {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.perc_workers_assigned_org_structure ;;
+    description: "Percentage of active worker that have a non-manager relation assigned"
+  }
+
+  dimension: perc_workers_assigned_other_relationships {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.perc_workers_assigned_other_relationships ;;
+    description: "Percentage of active worker that have an org structure assigned"
+  }
+
+  dimension: perc_workers_assigned_relationships {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.perc_workers_assigned_relationships ;;
+    description: "Percentage of active worker that have a worker relation assigned"
   }
 
 #}
@@ -640,105 +856,6 @@ view: metrics_deelhr__bu_product_org_daily {
     group_label: "Deel HR Measures"
     sql: ${TABLE}.count_custom_role_assignments  ;;
     description: "count of custom role assignments"
-  }
-
-  dimension: time_tracking_shift_entries {
-    type: number
-    sql: ${TABLE}.time_tracking_shift_entries ;;
-    description: "The total number of distinct shift entries created via the time tracking API."
-  }
-
-  dimension: time_tracking_api_base_url {
-    type: string
-    sql: ${TABLE}.time_tracking_api_base_url ;;
-    description: "The base URL of the API endpoint used for time tracking requests."
-  }
-
-  dimension: time_tracking_api_requests {
-    type: number
-    sql: ${TABLE}.time_tracking_api_requests ;;
-    description: "The total number of API requests made by the organization to the time tracking endpoint."
-  }
-
-  dimension: time_tracking_failed_api_requests {
-    type: number
-    sql: ${TABLE}.time_tracking_failed_api_requests ;;
-    description: "The total number of failed API requests made by the organization to the time tracking endpoint."
-  }
-
-  dimension: has_gp_or_hris_active_workers {
-    type: yesno
-    sql: ${TABLE}.has_gp_or_hris_active_workers ;;
-    description: "This flag indicates whether the organization has active workers associated with either GP (Global Payroll) or HRIS (Human Resource Information System) integrations on the given date. t is derived from the orgs_with_gp_hris CTE, which checks if the count of distinct hris_profile_id is greater than 0."
-  }
-
-  dimension: has_used_hris_integration_l90d {
-    type: yesno
-    sql: ${TABLE}.has_used_hris_integration_l90d ;;
-    description: "This flag indicates whether the organization has successfully used an HRIS integration in the last 90 days. It is derived from the orgs_with_active_hris_integrations CTE, which checks for successful HRIS syncs within the specified time frame. The flag is set to true if the organization has at least one successful sync; otherwise, it is false."
-  }
-
-  dimension: is_matching_setup_conditions {
-    type: yesno
-    sql: ${TABLE}.is_matching_setup_conditions ;;
-    description: "This flag indicates whether the organization meets the setup conditions on a given date. The setup conditions are as follows:
-      1. The percentage of active workers on Deel is greater than or equal to 80% of the total workforce.
-      2. The organization has active workers associated with GP or HRIS integrations.
-      3. The organization has not used an HRIS integration in the last 90 days."
-  }
-
-  dimension: is_num_habit_features_used_above_threshold {
-    type: yesno
-    sql: ${TABLE}.is_num_habit_features_used_above_threshold ;;
-    description: "Whether the organization has used/adopted enough Habit features in last 30 days to qualify for Habit moment."
-  }
-
-  dimension: workforce_source {
-    type: string
-    sql: ${TABLE}.workforce_source ;;
-    description: "The source of the total workforce information (e.g. cognism, user inputed data)"
-  }
-
-  dimension: percentage_workers_on_deel {
-    type: string
-    sql: ${TABLE}.percentage_workers_on_deel ;;
-    description: "Active_count / total_workforce"
-  }
-
-  dimension: has_workforce_decreased {
-    type: yesno
-    sql: ${TABLE}.has_workforce_decreased ;;
-    description: "Whether the org workforce has decreased compared to previous date"
-  }
-
-  dimension: have_active_workers_increased {
-    type: yesno
-    sql: ${TABLE}.have_active_workers_increased ;;
-    description: "Whether the org's active workers on deel have increased compared to previous date"
-  }
-
-  dimension: n_days_from_deel_hr_first_snapshot {
-    type: number
-    sql: ${TABLE}.n_days_from_deel_hr_first_snapshot ;;
-    description: "Number of days from the first snapshot (first date in which Deel HR was enabled)"
-  }
-
-  dimension: n_days_from_first_workforce_data {
-    type: number
-    sql: ${TABLE}.n_days_from_first_workforce_data ;;
-    description: "Number of days from the first date in which total workforce is present"
-  }
-
-  dimension: setup_reached_reason {
-    type: string
-    sql: ${TABLE}.setup_reached_reason ;;
-    description: "The cause of the Setup moment achievement"
-  }
-
-  dimension: workforce_source_on_setup_date {
-    type: string
-    sql: ${TABLE}.workforce_source_on_setup_date ;;
-    description: "Workforce source on the date the company reached Setup moment"
   }
 
 #}
