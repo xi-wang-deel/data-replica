@@ -16,6 +16,10 @@ A boolean flag that is TRUE if the user has two-factor authentication 2FA enable
 A boolean flag that is TRUE if the user has multi-factor authentication MFA enabled via a registered mobile device.
 {% enddocs %}
 
+{% docs int_user__mfa_first_enabled_at %}
+A timestamp for the first time the user enabled Mobile App MFA method.
+{% enddocs %}
+
 {% docs int_user__totp_used_and_then_disabled %}
 A boolean flag that is TRUE if the user has used TOTP in the past based on the user_snapshot but it is currently disabled.
 {% enddocs %}

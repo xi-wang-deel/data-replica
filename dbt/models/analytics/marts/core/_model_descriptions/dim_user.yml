@@ -104,6 +104,10 @@ models:
         description: |
           {{ doc("int_user__has_mfa") }}
 
+      - name: mfa_first_enabled_at
+        description: |
+          {{ doc("int_user__mfa_first_enabled_at") }}
+
       - name: can_fallback_to_email_otp
         description: |
           {{ doc("stg_deel_public__users__can_fallback_to_email_otp") }}

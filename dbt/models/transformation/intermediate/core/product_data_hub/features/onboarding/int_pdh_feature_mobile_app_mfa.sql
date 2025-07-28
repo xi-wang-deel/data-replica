@@ -24,7 +24,7 @@ feature_specific_logic_cte as (
         events.created_at::date as login_date,
         profiles.last_organization_id as organization_id,
         users.user_id,
-        users.has_mfa
+        users.mfa_first_enabled_at
     from {{ ref('stg_deel_public__profile_events') }} as events
         inner join {{ ref('int_profile') }} as profiles
             on events.profile_id = profiles.profile_id
@@ -38,7 +38,14 @@ joined as (
     select
         spine.reporting_date,
         spine.organization_id,
-        count(distinct case when fs.has_mfa then fs.user_id end) as mfa_distinct_users_last_30d,
+        count(
+            distinct case
+                when
+                    fs.mfa_first_enabled_at is not null
+                    and fs.login_date >= fs.mfa_first_enabled_at::date
+                    then fs.user_id
+            end
+        ) as mfa_distinct_users_last_30d,
         count(distinct fs.user_id) as total_distinct_users_last_30d
     from spine
         left join feature_specific_logic_cte as fs

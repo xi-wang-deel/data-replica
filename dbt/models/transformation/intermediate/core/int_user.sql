@@ -156,8 +156,11 @@ number_profiles as (
 ),
 
 mfa as (
-    select distinct user_id
+    select
+        user_id,
+        min(created_at) as mfa_first_enabled_at
     from {{ ref('stg_deel_public__mobile_mfa_devices') }}
+    group by all
 ),
 
 hris as (
@@ -219,6 +222,7 @@ final as (
         u.password_changed_at,
         uld.last_login_timestamp,
         u.backup_email_verified_at,
+        mfa.mfa_first_enabled_at,
         -- TODO: delete lines after new NavBar release EoQ2 2024
         ----
         iff(top_nav_users.user_id is null, false, true) as was_seed_user_used_in_survey,
