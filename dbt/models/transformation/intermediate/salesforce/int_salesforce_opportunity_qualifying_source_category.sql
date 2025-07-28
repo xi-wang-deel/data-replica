@@ -138,15 +138,18 @@ with_opportunity_history as (
         o.horseman_src,
         o.account_id,
         o.opportunity_created_by_role_group,
-        max_by(oh.main_poc_c, oh.partition_date_corrected) as opportunity_main_poc_contact_id_at_sqo,
-        coalesce(max_by(oh.sdr_owner_user_c, oh.partition_date_corrected) is not null, false) as has_opportunity_sdr_owner_id_at_sqo,
-        coalesce(max_by(oh.account_csm_manager_c, oh.partition_date_corrected) is not null, false) as has_account_csm_manager_at_sqo
+        -- main POC and CSM should be set at the time of qualification
+        max_by(oh.main_poc_c, iff(o.sales_qualified_date >= oh.partition_date_corrected, oh.partition_date_corrected, null)) as opportunity_main_poc_contact_id_at_sqo,
+        coalesce(max_by(oh.account_csm_manager_c, iff(o.sales_qualified_date >= oh.partition_date_corrected, oh.partition_date_corrected, null)) is not null, false) as has_account_csm_manager_at_sqo,
+        -- SDR owner should be set at the time of qualification, but we add 10 days to catch the case when the SDR owner is set after the opportunity is qualified
+        coalesce(max_by(oh.sdr_owner_user_c, oh.partition_date_corrected) is not null, false) as has_opportunity_sdr_owner_id_at_sqo
     from
         opportunities as o
         left join opportunity_history as oh
             on
                 o.opportunity_id = oh.id
-                and o.sales_qualified_date >= oh.partition_date_corrected
+                -- add 10 days to catch the case when the SDR owner is set after the opportunity is qualified
+                and dateadd('days', 10, o.sales_qualified_date) >= oh.partition_date_corrected
     group by all
 ),
 
