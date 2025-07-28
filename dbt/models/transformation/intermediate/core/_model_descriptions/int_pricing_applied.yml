@@ -69,6 +69,10 @@ models:
         description: |
           {{ doc("stg_deel_public__pricing__warranty_amount") }}
 
+      - name: minimum_seats
+        description: |
+          {{ doc("stg_deel_public__pricing__minimum_seats") }}
+
       - name: config_created_at
         description: |
           {{ doc("stg_deel_public__pricing__created_at") }}

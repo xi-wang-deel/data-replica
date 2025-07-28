@@ -13,24 +13,24 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("fact_deel_engage_order_form_seats__unique_key") }}
+          {{ doc("int_deel_engage_order_form_seats__unique_key") }}
         data_tests:
           - unique
           - not_null
 
       - name: date
         description: |
-          {{ doc("fact_deel_engage_order_form_seats__date") }}
+          {{ doc("int_deel_engage_order_form_seats__date") }}
         data_type: date
 
       - name: organization_id
         description: |
-          {{ doc("fact_deel_engage_order_form_seats__organization_id") }}
+          {{ doc("int_deel_engage_order_form_seats__organization_id") }}
         data_type: number
 
       - name: total_seats
         description: |
-          {{ doc("fact_deel_engage_order_form_seats__total_seats") }}
+          {{ doc("int_deel_engage_order_form_seats__total_seats") }}
         data_type: number
 
  

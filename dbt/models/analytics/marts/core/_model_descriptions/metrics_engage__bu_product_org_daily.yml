@@ -65,7 +65,7 @@ models:
 
       - name: total_seats
         description: |
-          {{ doc("fact_deel_engage_order_form_seats__total_seats") }}
+          {{ doc("int_deel_engage_order_form_seats__total_seats") }}
 
       - name: total_active_worker_users_count
         description: |

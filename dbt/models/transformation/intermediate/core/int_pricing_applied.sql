@@ -42,6 +42,7 @@ final as (
         config.expires_after,
         config.trial_expires_after,
         config.warranty_amount,
+        config.minimum_seats,
 
         -- Booleans
         config.is_standard,

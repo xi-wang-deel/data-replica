@@ -78,20 +78,56 @@ order_form_seats as ( --- the number of seats purchased by the organization at t
         order_form_seats.organization_id,
         order_form_seats.date::date as created_date,
         order_form_seats.total_seats
-    from {{ ref('fact_deel_engage_order_form_seats') }} as order_form_seats
+    from {{ ref('int_deel_engage_order_form_seats') }} as order_form_seats
 ),
 
-engage_pricing as ( -- fetching the pricing plan fee for each organization
+pricing_history as (
+    -- This CTE builds a full historical record ONLY for organizations in the changelog
+    with all_changelog_states as (
+        -- Get 'new' pricing states
+        select
+            t.created_at as effective_at,
+            t.new_pricing:organization.id::int as organization_id,
+            t.new_pricing:organization['pricing']['minimumSeats']::int as minimum_seats,
+            bp.value:fee::decimal(10, 2) as pricing_plan_fee
+        from {{ ref('stg_deel_pricing__pricing_changelogs') }} as t,
+            lateral flatten(input => t.new_pricing:organization['pricing']['breakpoints']) as bp
+        where t.new_pricing is not null and t.product in ('DEEL_ENGAGE')
+
+        union distinct
+
+        -- Get 'old' pricing states
+        select
+            t.old_pricing:createdAt as effective_at,
+            t.old_pricing:organization.id::int as organization_id,
+            t.old_pricing:organization['pricing']['minimumSeats']::int as minimum_seats,
+            bp.value:fee::decimal(10, 2) as pricing_plan_fee
+        from {{ ref('stg_deel_pricing__pricing_changelogs') }} as t,
+            lateral flatten(input => t.old_pricing:organization['pricing']['breakpoints']) as bp
+        where t.old_pricing is not null and t.product in ('DEEL_ENGAGE')
+    )
+
     select
-        pricing.pricing_plan_fee,
-        pricing_applied.organization_id,
-        pricing.minimum_seats
-    from {{ ref('stg_deel_public__pricing_applied') }} as pricing_applied
-        inner join {{ ref('stg_deel_public__pricing') }} as pricing
-            on pricing_applied.pricing_id = pricing.pricing_id
-        inner join {{ ref('stg_deel_public__pricing_breakpoint') }} as pricing_bp
-            on pricing.pricing_id = pricing_bp.pricing_id
-    where lower(pricing_applied.product_type) = 'deel_engage'
+        organization_id,
+        coalesce(minimum_seats, 0) as minimum_seats,
+        pricing_plan_fee,
+        effective_at::date as valid_from,
+        coalesce(
+            lead(effective_at, 1) over (partition by organization_id order by effective_at)::date,
+            '9999-12-31'::date
+        ) as valid_to
+    from all_changelog_states
+    where effective_at is not null
+),
+
+current_pricing as (
+    -- Gets the current, single pricing state for ALL orgs to use as a fallback
+    select
+        organization_id,
+        coalesce(minimum_seats, 0) as minimum_seats,
+        pricing_plan_fee
+    from {{ ref('int_pricing_applied') }}
+    where product_type in ('DEEL_ENGAGE') and was_applied
 ),
 
 engage_event_data as ( -- pulling engage product events for the organization
@@ -577,13 +613,13 @@ final as (
         -- misc
         coalesce(hr_suite_active_user_snapshots.total_active_worker_users_count, 0) as total_active_worker_users_count,
         coalesce(order_form_seats.total_seats, 0) as total_seats,
-        engage_pricing.pricing_plan_fee,
-        engage_pricing.minimum_seats,
+        coalesce(pricing_history.pricing_plan_fee, current_pricing.pricing_plan_fee) as pricing_plan_fee,
+        coalesce(pricing_history.minimum_seats, current_pricing.minimum_seats) as minimum_seats,
         ei.invoice_month,
         case
-            when ei.invoiced_users >= engage_pricing.minimum_seats
+            when ei.invoiced_users >= coalesce(pricing_history.minimum_seats, current_pricing.minimum_seats)
                 then ei.invoiced_users
-            else engage_pricing.minimum_seats
+            else coalesce(pricing_history.minimum_seats, current_pricing.minimum_seats)
         end as invoiced_users,
         coalesce(deel_engage_automations.count_automations, 0) as count_automations
     from joined_data_spine
@@ -615,10 +651,13 @@ final as (
             on
                 joined_data_spine.reporting_date = order_form_seats.created_date
                 and joined_data_spine.organization_id = order_form_seats.organization_id
-        -- we don't have historical pricing yet
-        left join engage_pricing
+        left join pricing_history
             on
-                joined_data_spine.organization_id = engage_pricing.organization_id
+                joined_data_spine.organization_id = pricing_history.organization_id
+                and joined_data_spine.reporting_date >= pricing_history.valid_from
+                and joined_data_spine.reporting_date < pricing_history.valid_to
+        left join current_pricing
+            on joined_data_spine.organization_id = current_pricing.organization_id
         left join deel_engage_automations
             on
                 joined_data_spine.reporting_date = deel_engage_automations.created_date
