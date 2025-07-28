@@ -382,3 +382,7 @@ models:
       - name: is_agent
         description: |
           {{ doc("deel_wiki_conversation_content__is_agent") }}
+
+      - name: is_sammy_ai_walkthrough
+        description: |
+          {{ doc("int_deel_ai_conversation_messages__is_sammy_ai_walkthrough") }}

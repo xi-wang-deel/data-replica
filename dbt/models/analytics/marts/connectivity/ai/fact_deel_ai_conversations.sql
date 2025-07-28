@@ -124,6 +124,7 @@ final as (
         messages.is_long_process_request,
         messages.is_difm,
         messages.is_pre_canned,
+        messages.is_sammy_ai_walkthrough,
         messages.is_product_interest,
         messages.is_message_tagged,
         messages.has_asked_for_documents,

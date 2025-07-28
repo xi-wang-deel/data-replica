@@ -222,6 +222,9 @@ final as (
         max(coalesce(messages.ai_type = 'pre_canned', false))
             over (partition by conversations.conversation_id)
             as is_pre_canned,
+        max(coalesce(messages.answer_type = 'sammy_ai_walkthrough', false))
+            over (partition by conversations.conversation_id)
+            as is_sammy_ai_walkthrough,
 
         -- If any message is TRUE, returns TRUE; otherwise FALSE
         max(messages.is_urgent_escalation) over (partition by conversations.conversation_id) as is_urgent_escalation,
