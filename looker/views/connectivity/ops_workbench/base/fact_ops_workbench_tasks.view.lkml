@@ -328,6 +328,24 @@ view: fact_ops_workbench_tasks {
     description: "JSON object mapping each custom field name to its corresponding value for the task"
   }
 
+  dimension: custom_fields_details_document_name{
+    type: string
+    sql: ${TABLE}."CUSTOM_FIELDS_DETAILS":"Document name"::string ;;
+    description: "Document name parsed from custom fields details"
+  }
+
+  dimension: custom_fields_details_entity_id{
+    type: string
+    sql: ${TABLE}."CUSTOM_FIELDS_DETAILS":"Entity ID"::string ;;
+    description: "Entity ID parsed from custom fields details"
+  }
+
+  dimension: custom_fields_details_entity_name{
+    type: string
+    sql: ${TABLE}."CUSTOM_FIELDS_DETAILS":"Entity Name"::string ;;
+    description: "Entity Name parsed from custom fields details"
+  }
+
   dimension: number_of_sales_credits {
     type: number
     sql: ${TABLE}."NUMBER_OF_SALES_CREDITS" ;;
