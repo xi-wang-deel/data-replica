@@ -30,6 +30,7 @@ with final as (
         ) as legal_company_name_clean,
         extracteddomain as extracted_domain,
         type,
+        compliance_review,
         extractedname as extracted_name,
         engage_billing_status,
         financial_poc_full_name,

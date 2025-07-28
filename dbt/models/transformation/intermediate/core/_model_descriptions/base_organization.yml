@@ -937,4 +937,8 @@ models:
 
       - name: tag_name_list
         description: |
-          {{ doc("base_organization__tag_name_list") }}          
+          {{ doc("base_organization__tag_name_list") }} 
+
+      - name: compliance_review
+        description: |
+          {{ doc("deel_public_organization__compliance_review") }}

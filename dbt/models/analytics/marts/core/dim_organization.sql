@@ -325,6 +325,7 @@ final as (
         base_organization.legal_company_name_clean,
         base_organization.domain,
         base_organization.type,
+        base_organization.compliance_review,
         base_organization.organization_admin_emails,
         base_organization.organization_admin_user_ids,
         base_organization.team_manager_emails,

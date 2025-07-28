@@ -742,6 +742,7 @@ final as (
         org.legal_company_name_clean,
         org.domain,
         org.type,
+        org.compliance_review,
         org.deel_it_status,
         org.multiple_signatures,
         org.contract_creation_approval_policy_status,

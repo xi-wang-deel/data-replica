@@ -249,3 +249,7 @@ Useful for understanding when the onboarding status last changed and for trackin
 {% docs deel_public_organization__legal_company_name_clean %}
 Clean and standardised company name
 {% enddocs %}
+
+{% docs deel_public_organization__compliance_review %}
+indicates if the organization has been reviewed by compliance team and approved/rejected
+{% enddocs %}

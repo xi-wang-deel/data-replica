@@ -320,3 +320,7 @@ models:
       - name: poc_products_list
         description: |
           {{ doc("int_profile__poc_products_list") }}
+
+      - name: last_contractor_invoice_at
+        description: |
+          {{ doc("int_profile__last_contractor_invoice_at") }}

@@ -12,6 +12,7 @@ with invoices as (
     select
         profile_id,
         invoice_id,
+        status,
         contractor_profile_id,
         type,
         organization_id,
@@ -23,6 +24,7 @@ with invoices as (
     select
         profile_id,
         invoice_id,
+        status,
         contractor_profile_id,
         type,
         organization_id,
@@ -34,6 +36,7 @@ with invoices as (
     select
         profile_id,
         invoice_id,
+        status,
         contractor_profile_id,
         type,
         organization_id,
@@ -45,6 +48,7 @@ with invoices as (
     select
         profile_id,
         invoice_id,
+        status,
         contractor_profile_id,
         type,
         organization_id,
@@ -416,6 +420,15 @@ deel_expense_cards as (
     from {{ ref('stg_deel_expense_cards__employees') }}
 ),
 
+last_contractor_paid_invoice as (
+    select
+        contractor_profile_id,
+        max(paid_at) as last_contractor_invoice_at
+    from invoices
+    where status = 'paid'
+    group by all
+),
+
 final as (
     select distinct
         bp.profile_id,
@@ -548,6 +561,7 @@ final as (
             when fl.lead_email is not null then 'firstbase'
         end as user_source_type,
         (bc.profile_id is not null) as is_contractor_blocked,
+        pp.last_contractor_invoice_at,
         bc.profile_blocked_at,
         bp.archived_at,
         ebp.employee_has_contractor_profile,
@@ -624,6 +638,8 @@ final as (
             on bp.profile_id = pocs.profile_id
         left join deel_expense_cards as dec
             on bp.profile_id = dec.profile_id
+        left join last_contractor_paid_invoice as pp
+            on bp.profile_id = pp.contractor_profile_id
 )
 
 select *

@@ -1261,3 +1261,7 @@ models:
       - name: has_paid_all_first_invoices_ontime
         description: |
           {{ doc("base_organization__has_paid_all_first_invoices_ontime") }}
+
+      - name: compliance_review
+        description: |
+          {{ doc("deel_public_organization__compliance_review") }}

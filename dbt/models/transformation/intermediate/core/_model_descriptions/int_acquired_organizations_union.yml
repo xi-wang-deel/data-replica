@@ -248,3 +248,6 @@ models:
         description: |
           {{ doc("deel_public_organization__headquarters_country") }}
 
+      - name: compliance_review
+        description: |
+          {{ doc("deel_public_organization__compliance_review") }}
