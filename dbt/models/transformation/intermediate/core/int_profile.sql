@@ -423,7 +423,7 @@ deel_expense_cards as (
 last_contractor_paid_invoice as (
     select
         contractor_profile_id,
-        max(paid_at) as last_contractor_invoice_at
+        max(paid_at) as last_contractor_invoice_paid_at
     from invoices
     where status = 'paid'
     group by all
@@ -561,7 +561,7 @@ final as (
             when fl.lead_email is not null then 'firstbase'
         end as user_source_type,
         (bc.profile_id is not null) as is_contractor_blocked,
-        pp.last_contractor_invoice_at,
+        pp.last_contractor_invoice_paid_at,
         bc.profile_blocked_at,
         bp.archived_at,
         ebp.employee_has_contractor_profile,

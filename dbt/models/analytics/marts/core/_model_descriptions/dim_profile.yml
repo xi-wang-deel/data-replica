@@ -321,6 +321,6 @@ models:
         description: |
           {{ doc("int_profile__poc_products_list") }}
 
-      - name: last_contractor_invoice_at
+      - name: last_contractor_invoice_paid_at
         description: |
-          {{ doc("int_profile__last_contractor_invoice_at") }}
+          {{ doc("int_profile__last_contractor_invoice_paid_at") }}

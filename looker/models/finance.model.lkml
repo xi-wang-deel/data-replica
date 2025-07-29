@@ -215,7 +215,16 @@ explore: contractor_balances_daily {
     sql_on: ${contractor_balances_daily.profile_id} = ${contractor_profile.profile_id} ;;
     fields: [contractor_profile.country,
       contractor_profile.tax_residence_country,
-      contractor_profile.last_organization_id]
+      contractor_profile.last_organization_id,
+      contractor_profile.kyc,
+      contractor_profile.last_contractor_invoice_paid_raw,
+      contractor_profile.last_contractor_invoice_paid_time,
+      contractor_profile.last_contractor_invoice_paid_date,
+      contractor_profile.last_contractor_invoice_paid_week,
+      contractor_profile.last_contractor_invoice_paid_month,
+      contractor_profile.last_contractor_invoice_paid_quarter,
+      contractor_profile.last_contractor_invoice_paid_year
+      ]
   }
   join: contractor_country {
     from: dim_country

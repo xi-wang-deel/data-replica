@@ -1948,6 +1948,13 @@ view: dim_organization {
     description: "Reason of debt handover from CS team to Credit Control team"
   }
 
+  dimension: compliance_review {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}.compliance_review ;;
+    description: "Indicates if the organization has been reviewed by compliance team and approved/rejected"
+  }
+
   dimension: has_mandatory_overdue_fee {
     group_label: "2) Organization Booleans"
     type: yesno

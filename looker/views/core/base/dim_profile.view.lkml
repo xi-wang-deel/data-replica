@@ -253,6 +253,21 @@ view: dim_profile {
     group_label: "Client dimensions"
   }
 
+  dimension_group: last_contractor_invoice_paid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_contractor_invoice_paid_at ;;
+    description: "Max date of last paid invoice for contractor"
+  }
+
   dimension: last_sf_contact_id {
     type: string
     sql: ${TABLE}."LAST_SF_CONTACT_ID" ;;

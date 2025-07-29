@@ -136,6 +136,6 @@ Taking the profile + status from expense cards data, this boolean indicates if a
 A string list of tagged products assigned to the profile separated by `,`
 {% enddocs %}
 
-{% docs int_profile__last_contractor_invoice_at %}
+{% docs int_profile__last_contractor_invoice_paid_at %}
 max date of last paid invoice for contractor
 {% enddocs %}

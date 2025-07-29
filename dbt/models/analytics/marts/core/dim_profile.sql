@@ -112,7 +112,7 @@ final as (
         i.user_source_type,
         iff(ui.email is not null, true, false) as is_unsubscribed,
         i.is_contractor_blocked,
-        i.last_contractor_invoice_at,
+        i.last_contractor_invoice_paid_at,
         i.profile_blocked_at,
         i.archived_at,
         i.employee_has_contractor_profile,
