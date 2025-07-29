@@ -45,6 +45,8 @@ with final as (
         byod_storage_fee_amount,
         byod_storage_fee_currency
     from {{ source('deelit_public_stream', 'organizations') }}
+    --Remove deleted rows
+    where "_meta/op" != 'd'
 
 )
 

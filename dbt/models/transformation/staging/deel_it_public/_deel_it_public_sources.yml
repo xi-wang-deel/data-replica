@@ -47,3 +47,4 @@ sources:
       - name: contract_addons
       - name: addon_discounts
       - name: management_contracts
+      - name: organization_contracts

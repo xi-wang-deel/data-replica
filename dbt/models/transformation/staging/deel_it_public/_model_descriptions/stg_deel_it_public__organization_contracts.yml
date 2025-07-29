@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__organization_contracts
+    config:
+      group: deel_it
+    description: Staging model for organization contracts from the deel_it_public source. This model cleans and prepares the organization contract data for further transformation.
+    columns:
+      - name: contract_id
+        description: '{{ doc("stg_deel_it_public__organization_contracts__contract_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: '{{ doc("stg_deel_it_public__organization_contracts__organization_id") }}'
+
+      - name: addon_id
+        description: '{{ doc("stg_deel_it_public__organization_contracts__addon_id") }}'
+
+      - name: created_by
+        description: '{{ doc("stg_deel_it_public__organization_contracts__created_by") }}'
+
+      - name: updated_by
+        description: '{{ doc("stg_deel_it_public__organization_contracts__updated_by") }}'
+
+      - name: contract_status
+        description: '{{ doc("stg_deel_it_public__organization_contracts__contract_status") }}'
+
+      - name: contract_type
+        description: '{{ doc("stg_deel_it_public__organization_contracts__contract_type") }}'
+
+      - name: contract_term
+        description: '{{ doc("stg_deel_it_public__organization_contracts__contract_term") }}'
+
+      - name: monthly_seat_price_currency
+        description: '{{ doc("stg_deel_it_public__organization_contracts__monthly_seat_price_currency") }}'
+
+      - name: asset_value_currency
+        description: '{{ doc("stg_deel_it_public__organization_contracts__asset_value_currency") }}'
+
+      - name: paid_seats
+        description: '{{ doc("stg_deel_it_public__organization_contracts__paid_seats") }}'
+
+      - name: monthly_seat_price_amount
+        description: '{{ doc("stg_deel_it_public__organization_contracts__monthly_seat_price_amount") }}'
+
+      - name: asset_value_from
+        description: '{{ doc("stg_deel_it_public__organization_contracts__asset_value_from") }}'
+
+      - name: asset_value_to
+        description: '{{ doc("stg_deel_it_public__organization_contracts__asset_value_to") }}'
+
+      - name: start_on
+        description: '{{ doc("stg_deel_it_public__organization_contracts__start_on") }}'
+
+      - name: end_on
+        description: '{{ doc("stg_deel_it_public__organization_contracts__end_on") }}'
+
+      - name: durations_from
+        description: '{{ doc("stg_deel_it_public__organization_contracts__durations_from") }}'
+
+      - name: durations_to
+        description: '{{ doc("stg_deel_it_public__organization_contracts__durations_to") }}'
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__organization_contracts__created_at") }}'
+
+      - name: updated_at
+        description: '{{ doc("stg_deel_it_public__organization_contracts__updated_at") }}'
+
+      - name: payment_schemas
+        description: '{{ doc("stg_deel_it_public__organization_contracts__payment_schemas") }}'
+
+      - name: product_categories
+        description: '{{ doc("stg_deel_it_public__organization_contracts__product_categories") }}'
+
+      - name: platform_tiers
+        description: '{{ doc("stg_deel_it_public__organization_contracts__platform_tiers") }}' 

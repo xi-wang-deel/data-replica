@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: int_deel_it_organizations_tiers
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that determines whether Deel IT organizations are on a free or paid tier based on their contract status.
+      Organizations with active contracts are classified as 'Paid', while those without contracts are classified as 'Free'.
+
+    columns:
+      - name: unique_key
+        description: '{{ doc("int_deel_it_organizations_tiers__unique_key") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_organizations_tiers__organization_id") }}'
+        data_tests:
+          - not_null
+
+      - name: daily_date
+        description: '{{ doc("int_deel_it_organizations_tiers__daily_date") }}'
+        data_tests:
+          - not_null
+
+      - name: organization_created_date
+        description: '{{ doc("int_deel_it_organizations_tiers__organization_created_date") }}'
+        data_tests:
+          - not_null
+
+      - name: contract_created_date
+        description: '{{ doc("int_deel_it_organizations_tiers__contract_created_date") }}'
+
+      - name: contract_start_date
+        description: '{{ doc("int_deel_it_organizations_tiers__contract_start_date") }}'
+
+      - name: contract_end_date
+        description: '{{ doc("int_deel_it_organizations_tiers__contract_end_date") }}'
+
+      - name: organization_status
+        description: '{{ doc("int_deel_it_organizations_tiers__organization_status") }}'
+        data_tests:
+          - not_null
+
+      - name: contract_id
+        description: '{{ doc("int_deel_it_organizations_tiers__contract_id") }}'
+
+      - name: monthly_seat_price_amount
+        description: '{{ doc("int_deel_it_organizations_tiers__monthly_seat_price_amount") }}'
+
+      - name: paid_seats
+        description: '{{ doc("int_deel_it_organizations_tiers__paid_seats") }}'
+
+      - name: organization_tier
+        description: '{{ doc("int_deel_it_organizations_tiers__organization_tier") }}'
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Free', 'Paid']
+
+      - name: daily_contract_rank
+        description: '{{ doc("int_deel_it_organizations_tiers__daily_contract_rank") }}'
+        data_tests:
+          - not_null 

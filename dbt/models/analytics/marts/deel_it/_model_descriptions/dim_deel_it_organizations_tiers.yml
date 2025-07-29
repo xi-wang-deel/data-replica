@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: dim_deel_it_organizations_tiers
+    config:
+      group: deel_it
+    description: |
+      Dimension table that tracks organization tier changes over time using SCD2 (Slowly Changing Dimension Type 2) methodology.
+
+      Business Logic:
+      - Organizations start as 'Free' tier when created
+      - Organizations become 'Paid' tier when they have an active contract within the contract period
+      - Organizations return to 'Free' tier when their contract expires or ends
+      - Each row represents a distinct period when an organization had a specific tier status
+      - Uses valid_from and valid_to dates to track the period each tier was active
+
+      Data Quality:
+      - SCD2 structure ensures no data loss during tier transitions
+      - valid_to = NULL indicates the record is currently active
+      - Each organization can have multiple records representing different tier periods
+
+    columns:
+      - name: unique_key
+        description: '{{ doc("dim_deel_it_organizations_tiers__unique_key") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: '{{ doc("dim_deel_it_organizations_tiers__organization_id") }}'
+        data_tests:
+          - not_null
+
+      - name: organization_created_date
+        description: '{{ doc("dim_deel_it_organizations_tiers__organization_created_date") }}'
+        data_tests:
+          - not_null
+
+      - name: contract_created_date
+        description: '{{ doc("dim_deel_it_organizations_tiers__contract_created_date") }}'
+
+      - name: contract_start_date
+        description: '{{ doc("dim_deel_it_organizations_tiers__contract_start_date") }}'
+
+      - name: contract_end_date
+        description: '{{ doc("dim_deel_it_organizations_tiers__contract_end_date") }}'
+
+      - name: organization_status
+        description: '{{ doc("dim_deel_it_organizations_tiers__organization_status") }}'
+        data_tests:
+          - not_null
+
+      - name: contract_id
+        description: '{{ doc("dim_deel_it_organizations_tiers__contract_id") }}'
+
+      - name: monthly_seat_price_amount
+        description: '{{ doc("dim_deel_it_organizations_tiers__monthly_seat_price_amount") }}'
+
+      - name: paid_seats
+        description: '{{ doc("dim_deel_it_organizations_tiers__paid_seats") }}'
+
+      - name: organization_tier
+        description: '{{ doc("dim_deel_it_organizations_tiers__organization_tier") }}'
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Free', 'Paid']
+
+      - name: valid_from
+        description: '{{ doc("dim_deel_it_organizations_tiers__valid_from") }}'
+        data_tests:
+          - not_null
+
+      - name: valid_to
+        description: '{{ doc("dim_deel_it_organizations_tiers__valid_to") }}'
