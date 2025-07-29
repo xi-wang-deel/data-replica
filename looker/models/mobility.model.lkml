@@ -205,13 +205,6 @@ explore:  deel_mobility_visa_applicants {
     fields: [id, subject, description, via_channel, created_date, status]
   }
 
-  join: metrics_onboarding__product_org_daily {
-    view_label: "SP Product Adoption"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_organization.organization_id} = ${metrics_onboarding__product_org_daily.organization_id} ;;
-  }
-
   ######## Mobility #########
 
   join: applicant_profile {
@@ -301,6 +294,16 @@ explore:  deel_mobility_visa_applicants {
     type: left_outer
     relationship: one_to_many
     sql_on: ${feature_adoption.process_id} = ${processes.process_id};;
+  }
+
+  join: feature_adoption_profiles {
+    from: fact_mobility_feature_adoption_profiles
+    view_label: "MBP Feature Adoption Agents"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${feature_adoption.process_id} = ${feature_adoption_profiles.process_id}
+            and ${feature_adoption.reporting_date} = ${feature_adoption_profiles.reporting_date}
+            and ${feature_adoption.event_name} = ${feature_adoption_profiles.event_name};;
   }
 
   join: shipped_cases {

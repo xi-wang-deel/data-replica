@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fact_mobility_feature_adoption_profiles
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        This model is intended to provide a profile-level view of feature adoption events to supplement the existing feature adoption model.
+
+    columns:
+      - name: activity_event_id
+        description: |
+          {{ doc("fact_mobility_feature_adoption_profiles__activity_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: process_id
+        description: |
+          {{ doc("fact_mobility_feature_adoption_profiles__process_id") }}
+
+      - name: event_name
+        description: |
+          {{ doc("fact_mobility_feature_adoption_profiles__event_name") }}
+
+      - name: profile_name
+        description: |
+          {{ doc("fact_mobility_feature_adoption_profiles__profile_name") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("fact_mobility_feature_adoption_profiles__reporting_date") }}
