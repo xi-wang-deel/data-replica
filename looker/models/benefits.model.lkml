@@ -5,6 +5,7 @@ include: "/looker/views/core/utilities/*/*.view.lkml"
 
 # Specific includes, order alphabetically
 include: "/looker/views/contracts/benefits/*/*dim_ba_benefit_providers_per_country.view.lkml"
+include: "/looker/views/contracts/benefits/*/*fact_ba_benefits_off_cycle_ingests.view.lkml"
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data
@@ -19,6 +20,11 @@ access_grant: can_access_pii_data {
 explore: dim_ba_benefit_providers_per_country {
   from: dim_ba_benefit_providers_per_country
   label: "Benefits Providers Per Country"
+}
+
+explore: fact_ba_benefits_off_cycle_ingests {
+  from: fact_ba_benefits_off_cycle_ingests
+  label: "Benefits Off Cycle"
 }
 
 # VALUE FORMATS
