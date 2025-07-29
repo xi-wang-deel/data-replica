@@ -14,6 +14,7 @@ include: "../views/core/*/*dim_hris_organization_users.view.lkml"
 include: "/looker/views/core/*/*dim_hris_profiles.view.lkml"
 include: "../views/core/*/*metrics_engage__bu_product_org_daily.view.lkml"
 
+include: "/looker/views/success/*/*cs_onboarding.view.lkml"
 include: "/looker/views/success/*/*fact_success_organization_monthly.view.lkml"
 
 
@@ -129,7 +130,8 @@ explore: dim_deel_engage_companies {
     OR (${completions.completable_id} = ${journeys.task_id})
     OR (${completions.completable_id} = ${learning_programs.learning_program_id})
     OR (${assignments.hris_organization_user_id} = ${completions.completion_by_hris_organization_user_id})
-    );;
+    )
+    ;;
   }
 
   join: surveys {
@@ -290,7 +292,16 @@ explore: dim_deel_engage_companies {
     relationship: many_to_one
     sql_on:
       ${completions.user_organization_id} = ${fact_success_organization_monthly.organization_id}
-      and to_char(date_trunc('month', ${fact_success_organization_monthly.reporting_month}), 'YYYY-MM-DD') = to_char(date_trunc('month', dateadd(month, -1, current_date)), 'YYYY-MM-DD')
+      and ${fact_success_organization_monthly.reporting_month} = to_char(date_trunc('month', dateadd(month, -1, current_date)), 'YYYY-MM')
+    ;;
+  }
+
+  join: cs_onboarding {
+    view_label: "CS Onboarding"
+    type: left_outer
+    relationship: many_to_many
+    sql_on:
+      ${completions.user_organization_id} = ${cs_onboarding.organization_id}
     ;;
   }
 

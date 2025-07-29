@@ -784,7 +784,6 @@ view: fact_success_organization_monthly {
     type: number
     sql: ${TABLE}.csm_engagement_framework_score ;;
     description: "Classifies the Client's engagement level into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration."
-    hidden: yes
   }
 
   dimension: csm_engagement_framework_score_2m {
@@ -793,7 +792,6 @@ view: fact_success_organization_monthly {
     type: number
     sql: ${TABLE}.csm_engagement_framework_score_2m ;;
     description: "Classifies the Client's engagement level 2 months prior to the Reporting Month into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration."
-    hidden: yes
   }
 
   dimension: days_since_last_activity {
@@ -933,7 +931,6 @@ view: fact_success_organization_monthly {
     type: number
     sql: ${TABLE}.total_escalations ;;
     description: "Total count of escalations."
-    hidden: yes
   }
 
   dimension: total_escalations_1m {
@@ -942,7 +939,6 @@ view: fact_success_organization_monthly {
     type: number
     sql: ${TABLE}.total_escalations_1m ;;
     description: "Total count of escalations created in the previous Reporting Month."
-    hidden: yes
   }
 
   dimension: total_escalations_2m {
@@ -951,7 +947,6 @@ view: fact_success_organization_monthly {
     type: number
     sql: ${TABLE}.total_escalations_2m ;;
     description: "Total count of escalations created 2 months prior to the Reporting Month."
-    hidden: yes
   }
 
   dimension: open_escalations {

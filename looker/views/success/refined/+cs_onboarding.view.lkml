@@ -425,16 +425,16 @@ view:  +cs_onboarding {
     sql: ${TABLE}.sales_price_cpq ;;
     description: "Sum of sales price"
     drill_fields: [detail*]
-    value_format_name: currency_value_format_2dec
+    value_format_name: usd_0
   }
 
   measure: sum_initial_mrr_sales {
     group_label: "Revenue Metrics"
     type: sum
     sql: ${TABLE}.initial_mrr_sales ;;
-    description: "Sum of the intitial MRR from sales perspective"
+    description: "Sum of the initial MRR from sales perspective"
     drill_fields: [detail*]
-    value_format_name: currency_value_format_2dec
+    value_format_name: usd_0
   }
 
   measure: sum_obm_expected_first_pay_cycle_mrr {
@@ -443,7 +443,7 @@ view:  +cs_onboarding {
     sql: ${TABLE}.obm_expected_first_pay_cycle_mrr ;;
     description: "Sum of the first cycle's expected MRR from the OBM's perspective"
     drill_fields: [detail*]
-    value_format_name: currency_value_format_2dec
+    value_format_name: usd_0
     link: {
       label: "OBM Initial MRR by Product"
       url: "
@@ -458,7 +458,7 @@ view:  +cs_onboarding {
     sql: ${TABLE}.realized_mrr ;;
     description: "Sum of the realized MRR. It is determined by multiplying the activated contracts by the sales price."
     drill_fields: [detail*]
-    value_format_name: currency_value_format_2dec
+    value_format_name: usd_0
   }
 
   measure: sum_realized_mrr_project_duration {
@@ -467,7 +467,7 @@ view:  +cs_onboarding {
     sql: ${TABLE}.realized_mrr_project_duration ;;
     description: "Sum of the realized MRR (project duration). It is determined by multiplying the activated contracts (project duration) by the sales price."
     drill_fields: [detail*]
-    value_format_name: currency_value_format_2dec
+    value_format_name: usd_0
   }
 
   measure: perc_revenue_realization_first_cycle {
@@ -485,7 +485,7 @@ view:  +cs_onboarding {
     sql: ${TABLE}.realized_mrr_first_cycle ;;
     description: "Sum of the realized MRR (first cycle). It is determined by multiplying the activated contracts (first cycle) by the sales price."
     drill_fields: [detail*]
-    value_format_name: currency_value_format_2dec
+    value_format_name: usd_0
   }
 
   ### Contract ###
