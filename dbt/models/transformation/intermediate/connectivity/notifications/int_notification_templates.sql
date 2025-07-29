@@ -35,14 +35,11 @@ merged_channels_per_template as (
 
     select
         template_name,
-        array_to_string(
-            array_agg(distinct channels) within group (order by channels),
-            ', '
-        ) as channels_enabled,
-        array_size(array_agg(distinct channels)) > 1 as is_multi_channel
+        channels,
+        array_size(split(channels, ',')) > 1 as is_multi_channel
     from templates_base
     where channels is not null
-    group by 1
+    group by 1, 2
 
 ),
 
@@ -74,7 +71,7 @@ final as (
         templates.template_name,
         templates.template_description,
         notification_groups.category,
-        merged_channels.channels_enabled as channels,
+        merged_channels.channels,
         templates.audiences,
         owners.owner_team,
         templates.criticality,
