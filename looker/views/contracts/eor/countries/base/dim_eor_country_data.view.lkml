@@ -184,9 +184,27 @@ view: dim_eor_country_data {
     sql: ${TABLE}."EXPECTED_REGISTRATION_DATE_RULE_TYPE" ;;
   }
 
+  dimension: supported_foreign_currencies {
+    type: string
+    sql: ${TABLE}."SUPPORTED_FOREIGN_CURRENCIES" ;;
+    description: "Foreign currencies that are supported in the country as in country settings"
+  }
+  
+  dimension: is_fx_currency_allowed {
+    type: yesno
+    sql: ${TABLE}."IS_FX_CURRENCY_ALLOWED" ;;
+    description: "Flag indicating if foreign currency are allowed in the country as in country settings"
+  }
+
   dimension: is_change_request_limited_to_vacations {
     type: yesno
     sql: ${TABLE}."IS_CHANGE_REQUEST_LIMITED_TO_VACATIONS" ;;
+  }
+
+  dimension: has_tax_info_review_disabled {
+    type: yesno
+    sql: ${TABLE}."HAS_TAX_INFO_REVIEW_DISABLED" ;;
+    description: "Flag indicating if the country has tax info review automated (yes) in country settings"
   }
 
   dimension: is_active {
