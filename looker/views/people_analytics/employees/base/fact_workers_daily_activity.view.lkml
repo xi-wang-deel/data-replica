@@ -227,6 +227,18 @@ view: fact_workers_daily_activity {
     description: "Employment job title"
   }
 
+  dimension: termination_type {
+    type: string
+    sql: ${TABLE}.termination_type ;;
+    description: "Type of termination (Voluntary, Involuntary)"
+  }
+
+  dimension: termination_impact {
+    type: string
+    sql: ${TABLE}.termination_impact ;;
+    description: "Impact termination (Regrettable, Non-Regrettable)"
+  }
+
   dimension: termination_end_date {
     type: date
     sql: ${TABLE}.termination_end_date ;;
@@ -509,7 +521,7 @@ view: fact_workers_daily_activity {
     description: "Org structure which will be used to map General Manager Business Units.
     This will be used to map workers who fall outside of direct orgs/reporting lines but support GM-led initiatives"
   }
-  
+
 #}
 
 }

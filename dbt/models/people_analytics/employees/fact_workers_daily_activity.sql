@@ -78,6 +78,8 @@ deelers_data as (
         completion_date,
         is_manager,
         job_title,
+        termination_type,
+        termination_impact,
         termination_end_date,
         et_effective_from,
         et_effective_to,

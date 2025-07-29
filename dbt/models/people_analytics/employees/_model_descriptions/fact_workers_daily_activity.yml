@@ -35,6 +35,10 @@ models:
       - name: preferred_name
         description: |
           {{ doc('deel_employment_employees__preferred_name') }}
+
+      - name: work_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
           
       - name: contract_country_code
         description: |
@@ -75,6 +79,10 @@ models:
       - name: manager_preferred_name
         description: |
           {{ doc('dim_deel_employees_hris__manager_preferred_name') }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc('ddd_int_workers__manager_work_email') }}
           
       - name: region
         description: |
@@ -87,10 +95,6 @@ models:
       - name: simplified_job_title
         description: |
           {{ doc('fact_workers_monthly_activity__simplified_job_title') }}
-          
-      - name: termination_end_date
-        description: |
-          {{ doc('int_contract_terminations__termination_end_date') }}
           
       - name: legal_entity_name
         description: |
@@ -195,6 +199,14 @@ models:
       - name: division
         description: |
           {{ doc("dim_deel_org_structure__division") }}
+      
+      - name: termination_type
+        description: |
+          {{ doc('int_contract_terminations__termination_type') }}
+
+      - name: termination_impact
+        description: |
+          {{ doc('int_contract_terminations__termination_impact') }}
 
       - name: termination_end_date
         description: |
