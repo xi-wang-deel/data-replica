@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_employees__equity_grants
+    config:
+      group: people
+    description: |
+      This model consolidates the equity grants due to transfers and promotions into a single place.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - worker_id
+            - grant_reason
+            - effective_date_vesting_commencement_date
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc("stg_employees__equity_grants__worker_id") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("stg_employees__equity_grants__amount_usd") }}
+      
+      - name: amendment_sent
+        description: |
+          {{ doc("stg_employees__equity_grants__amendment_sent") }}
+      
+      - name: worker_type
+        description: |
+          {{ doc("stg_employees__equity_grants__worker_type") }}
+      
+      - name: amendment_signed
+        description: |
+          {{ doc("stg_employees__equity_grants__amendment_signed") }}
+      
+      - name: grant_reason
+        description: |
+          {{ doc("stg_employees__equity_grants__grant_reason") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_employees__equity_grants___row") }}
+      
+      - name: effective_date_vesting_commencement_date
+        description: |
+          {{ doc("stg_employees__equity_grants__effective_date_vesting_commencement_date") }}
+      
+      - name: inserted_at
+        description: |
+          {{ doc("stg_employees__equity_grants__inserted_at") }}
+      
