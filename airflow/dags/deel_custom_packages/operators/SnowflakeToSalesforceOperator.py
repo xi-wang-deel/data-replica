@@ -14,7 +14,7 @@ from airflow.exceptions import AirflowSkipException, AirflowFailException
 from airflow.models import BaseOperator, Variable
 from airflow.utils.decorators import apply_defaults
 from deel_custom_packages.utils.airflow_utils import is_prod
-from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.os_utils import OSUtils
 
 # from deel_custom_packages.utils.slack_utils import slack
@@ -247,7 +247,13 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
     def authenticate_salesforce(self):
         """Authenticate to Salesforce and get an access token"""
-        conn = aws_secret("SALESFORCE_AUTH_CREDENTIALS")
+        secret_name = "deel-data-platform-api"
+        if Variable.get("airflow_env", "dev") == "prod":
+            conn = Secrets.get_secret(secret_id="API_SALESFORCE_AUTH_CREDENTIALS", secret_name=secret_name)
+        elif Variable.get("airflow_env", "dev") == "dev":
+            conn = Secrets.get_secret(secret_id="API_DEV_SALESFORCE_AUTH_CREDENTIALS", secret_name=secret_name)
+        else:
+            raise AirflowFailException("Invalid airflow environment")
         conn = json.loads(conn)
         params = {
             "grant_type": "password",
