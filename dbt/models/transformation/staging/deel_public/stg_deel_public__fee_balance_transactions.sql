@@ -15,9 +15,11 @@ with final as (
         id as fee_balance_transaction_id,
         invoice_id,
         organization_id,
+        legal_entity_id,
 
         -- Strings
         type,
+        product_type,
 
         -- Numerics
 
