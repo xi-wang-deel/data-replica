@@ -180,6 +180,7 @@ final as (
         coalesce(lead(b.job_title) over (partition by b.offer_id order by b.offer_version_created_at desc) != b.job_title, false)
             as was_job_title_modified,
         max(b.offer_version_created_at) over (partition by b.offer_id) = b.offer_version_created_at as is_current_offer,
+        max(b.offer_version_created_at) over (partition by b.application_id) = b.offer_version_created_at as is_last_application_offer,
 
         b.start_date,
         b.offer_expiration_date,

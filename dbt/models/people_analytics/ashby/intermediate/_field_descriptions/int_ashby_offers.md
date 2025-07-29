@@ -91,3 +91,11 @@ The date that the candidate should start in Deel
 {% docs int_ashby_offers__offer_version %}
 The version of a given offer. The higher the number, the most recent the offer is
 {% enddocs %}
+
+{% docs int_ashby_offers__is_last_application_offer %}
+Indicates if the offer version is the latest one create for a given application
+{% enddocs %}
+
+{% docs int_ashby_offers__is_current_offer_version %}
+Indicates if the offer version is the latest one create for a given offer
+{% enddocs %}

@@ -130,4 +130,12 @@ models:
       - name: application_id
         description: |
           {{ doc("stg_ashby_deel__offers__application_id") }}
+
+      - name: is_current_offer_version
+        description: |
+          {{ doc("int_ashby_offers__is_current_offer_version") }}
+
+      - name: is_last_application_offer
+        description: |
+          {{ doc("int_ashby_offers__is_last_application_offer") }}
       
