@@ -75,3 +75,11 @@ Churned subreason recorded manually through Vitally UI
 {% docs int_gs_company_history__churned_addressable %}
 Label to distinguish an addressable churn reason from an unaddressable churn reason
 {% enddocs %}
+
+{% docs int_gs_company_history__is_escalations_only %}
+Boolean that defines if organization's CSM Journey is 'Escalations Only'.
+{% enddocs %}
+
+{% docs int_gs_company_history__has_slack_channel %}
+Defines if organization has a Slack channel in the reporting date.
+{% enddocs %}

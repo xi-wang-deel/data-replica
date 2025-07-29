@@ -122,3 +122,23 @@ Percent of growth of number of employees in 1 year time
 {% docs int_client_intelligence_account__employee_growth_2_year_enriched %}
 Percent of growth of number of employees in 2 years time
 {% enddocs %}
+
+{% docs int_client_intelligence_account__total_zendesk_tickets_opened %}
+Total number of zendesk tickets opened by this organization.
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_zendesk_ticket_created_at %}
+Timestamp of the last zendesk ticket created by this organization.
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_scaled_pool_zendesk_ticket_created_at %}
+Timestamp of the last zendesk ticket created by this organization being in scaled pool segment.
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_gainsight_activity_date %}
+Date of last activity registered in gainsight.
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_non_email_gainsight_activity_date %}
+Date of last activity registered in gainsight that was not an email acitivity.
+{% enddocs %}

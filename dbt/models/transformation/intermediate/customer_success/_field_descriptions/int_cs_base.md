@@ -1,22 +1,18 @@
 # int_cs_base
 
-{% docs int_cs_base__csm_id %}
+{% docs int_cs_base__account_csm_id %}
 Identifier for the organization's CSM.
 {% enddocs %}
 
-{% docs int_cs_base__csm_id_current %}
-Identifier for the organization's current CSM.
-{% enddocs %}
-
-{% docs int_cs_base__csm_segment %}
-Organization's segment at the reporting date.
-{% enddocs %}
-
-{% docs int_cs_base__csm_name %}
+{% docs int_cs_base__account_csm_name %}
 Name of the organization's CSM at the reporting date.
 {% enddocs %}
 
-{% docs int_cs_base__csm_manager_name %}
+{% docs int_cs_base__account_csm_email %}
+Email of the organization's CSM at the reporting date.
+{% enddocs %}
+
+{% docs int_cs_base__account_csm_manager_name %}
 Name of the manager of the organization's CSM at the reporting date.
 {% enddocs %}
 
@@ -30,4 +26,44 @@ Defines if organization has completed the onboarding process by the reporting da
 
 {% docs int_cs_base__is_escalations_only %}
 Defines if organization's CSM Journey is 'Escalations Only'.
+{% enddocs %}
+
+{% docs int_cs_base__is_csm_scaled_pooled %}
+Boolean flag that defines if a CSM assigned to the organization at reporting date is 'Scaled Pooled' or 'CSM team'.
+{% enddocs %}
+
+{% docs int_cs_base__normalized_csm_name %}
+Coalesce of account_csm_name and 'other'. Used for downstream analysis.
+{% enddocs %}
+
+{% docs int_cs_base__csm_target_group %}
+Categorizes the type of CSM assigned to an organization based on their name or role, used to determine how engagement targets and job title logic should be applied.
+The possible values are:
+- `scaled_pooled`: The account is handled by a pooled or scaled CSM team (e.g., "CSM Urgent Assist", "Pooled Scale")
+- `no_target`: The account is handled by a general support or shared services team (e.g., "CSM Team", "Support Team", "Other") — no engagement targets apply
+- `assigned`: CSM is assigned to the account (not part of a pooled group)
+{% enddocs %}
+
+{% docs int_cs_base__open_opportunities %}
+Number of open opportunities for the organization as of the Reporting Date.
+{% enddocs %}
+
+{% docs int_cs_base__hris_opportunities %}
+Number of total HRIS opportunities for the organization as of the Reporting Date.
+{% enddocs %}
+
+{% docs int_cs_base__contractor_eor_opportunities %}
+Number of total Contractor / EOR opportunities for the organization as of the Reporting Date.
+{% enddocs %}
+
+{% docs int_cs_base__global_payroll_opportunities %}
+Number of total GP opportunities for the organization as of the Reporting Date.
+{% enddocs %}
+
+{% docs int_cs_base__domestic_payroll_opportunities %}
+Number of total DP opportunities for the organization as of the Reporting Date.
+{% enddocs %}
+
+{% docs int_cs_base__account_csm_job_title %}
+Job title of the account csm.
 {% enddocs %}

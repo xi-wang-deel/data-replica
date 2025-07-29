@@ -35,6 +35,20 @@
     'Global Workforce Consultant'
 ) %}
 
+{% set cs_role_patterns = {
+    'head_of_cs': ['%head%'],
+    'associate_cs_director': ['%associate%director%'],
+    'cs_director': ['%director%'],
+    'cs_lead': ['%lead%'],
+    'cs_advocate': ['%advocate%'],
+    'cs_consultant': ['%consultant%'],
+    'senior_cs_manager': ['senior manager,%', 'senior manager%'],
+    'cs_manager': ['manager,%', 'manager%'],
+    'senior_csm': ['%senior%customer%success%manager%'],
+    'associate_csm': ['%associate%customer%success%manager%', '%customer%success%associate%'],
+    'csm': ['%customer%success%manager%']
+} %}
+
 with final as (
     select
         -- IDs
@@ -69,6 +83,14 @@ with final as (
             when user_role_c in ('Global Workforce Consultant', 'Account Manager') then 'GWC'
             when user_role_c in ('SDR', 'Solutions Consultant') then user_role_c
         end as sales_role,
+        case
+            {% for role, patterns in cs_role_patterns.items() %}
+                {% for pattern in patterns %}
+                    when lower(title) like '{{ pattern }}' then '{{ role }}'
+                {% endfor %}
+            {% endfor %}
+            else 'other'
+        end as cs_role,
         case
             when role_c in {{ sdr_related_roles }} then 'SDR'
             when role_c in {{ ae_related_roles }} then 'AE'

@@ -311,6 +311,7 @@ final as (
         iff(revenue_usd_12m is not null, least(revenue_usd_0m, revenue_usd_12m), null) as least_revenue_usd_0m_12m, -- consider only when there is a window of 12 months
         saas_revenue_usd,
         revenue_usd,
+        prev_saas_revenue_usd_1mth,
 
         -- MRR
         iff(

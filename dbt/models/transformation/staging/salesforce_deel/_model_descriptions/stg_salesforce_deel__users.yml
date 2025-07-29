@@ -129,4 +129,8 @@ models:
 
       - name: role_group
         description: |
-          {{ doc("stg_salesforce_deel_users__role_group") }}        
+          {{ doc("stg_salesforce_deel_users__role_group") }}
+      
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}

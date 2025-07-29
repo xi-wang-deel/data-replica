@@ -119,3 +119,9 @@ Original value of the user_sales_segment_c field in Salesforce (for alignment 's
 {% docs stg_salesforce_deel_users__role_group %}
 Custom field to group roles into categories SDR, AE etc. for Qualifying Source Category logic
 {% enddocs %}
+
+{% docs stg_salesforce_deel_users__cs_role %}
+Standardized classification of CS-related job titles based on the `title` field.
+This field maps raw titles to consistent role categories such as 'csm', 'senior_csm', 'cs_director', etc., 
+using keyword-based logic.
+{% enddocs %}

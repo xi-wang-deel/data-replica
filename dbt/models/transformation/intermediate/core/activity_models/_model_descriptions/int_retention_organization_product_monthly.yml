@@ -190,3 +190,7 @@ models:
       - name: saas_revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
+      
+      - name: prev_saas_revenue_usd_1mth
+        description: |
+          {{ doc("int_retention_organization_monthly__prev_saas_revenue_usd_1mth") }}

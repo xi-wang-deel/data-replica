@@ -81,6 +81,14 @@ escalations_organization_monthly as (
     select * from {{ ref('int_escalations_organization_monthly') }}
 ),
 
+zendesk_tickets as (
+    select * from {{ ref('int_zendesk_support_deel__tickets') }}
+),
+
+gainsight_activities as (
+    select * from {{ ref('int_gainsight_activity_timeline') }}
+),
+
 balance_transactions_by_organization as (
     select
         organization_id,
@@ -219,6 +227,33 @@ weekly_activities as (
     group by 1
 ),
 
+zendesk_tickets_by_organization as (
+    select
+        zdk.ticket_linked_organization_id as organization_id,
+        count(zdk.ticket_id) as total_zendesk_tickets_opened,
+        max(zdk.created_at::date) as last_zendesk_ticket_created_at,
+        max(case when u.name = 'csm urgent assist' then zdk.created_at::date end) as last_scaled_pool_zendesk_ticket_created_at
+    from zendesk_tickets as zdk
+    left join {{ ref('int_salesforce_accounts_daily') }} as sad
+        on 
+            zdk.organization_id = sad.organization_id
+            and zdk.created_at::date = sad.partition_date
+    left join users as u
+        on sad.account_csm_id = u.user_id
+    group by 1
+),
+
+gainsight_activities_by_organization as (
+    select
+        organization_id,
+        max(activity_date) as last_gainsight_activity_date,
+        max(case when type_name != 'Email' then activity_date end) as last_non_email_gainsight_activity_date
+    from gainsight_activities
+    where
+        type_name in ('Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/WhatsApp')
+    group by 1
+),
+
 organization_metrics as (
     select
         ae.account_id,
@@ -240,7 +275,12 @@ organization_metrics as (
         ae.latest_funding_round_enriched,
         ae.ownership_type_enriched,
         ae.employee_growth_1_year_enriched,
-        ae.employee_growth_2_year_enriched
+        ae.employee_growth_2_year_enriched,
+        zdk.total_zendesk_tickets_opened,
+        zdk.last_zendesk_ticket_created_at,
+        zdk.last_scaled_pool_zendesk_ticket_created_at,
+        gao.last_gainsight_activity_date,
+        gao.last_non_email_gainsight_activity_date
     from accounts_enriched as ae
         left join balance_transactions_by_organization as btbo
             on ae.organization_id = btbo.organization_id
@@ -250,6 +290,10 @@ organization_metrics as (
             on ae.organization_id = ebo.organization_id
         left join golden_deel as gd
             on ae.organization_id = gd.organization_id
+        left join zendesk_tickets_by_organization as zdk
+            on ae.organization_id = zdk.organization_id
+        left join gainsight_activities_by_organization as gao
+            on ae.organization_id = gao.organization_id
 ),
 
 final as (
@@ -315,6 +359,7 @@ final as (
         ae.number_of_locations_enriched,
         ae.employee_growth_1_year_enriched,
         ae.employee_growth_2_year_enriched,
+        om.total_zendesk_tickets_opened,
 
         -- Booleans
         coalesce(om.is_golden_organization, false) as is_golden_organization,
@@ -323,6 +368,10 @@ final as (
         alrd.last_saas_revenue_date,
         lci.last_gong_call_start_date,
         ae.latest_funding_date_enriched,
+        om.last_zendesk_ticket_created_at,
+        om.last_scaled_pool_zendesk_ticket_created_at,
+        om.last_gainsight_activity_date,
+        om.last_non_email_gainsight_activity_date,
 
         -- Structured Objects
         wa.activities_json

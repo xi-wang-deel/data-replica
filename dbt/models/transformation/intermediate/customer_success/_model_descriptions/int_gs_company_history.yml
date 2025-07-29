@@ -5,7 +5,7 @@ models:
     config:
       group: customer_success
     description: |
-      This model does small transformations to the stg gainsight company data by day.
+      This model does small transformations to the stg gainsight company data by day. It creates a daily spine a backfills for some specific fields.
     columns:
       - name: unique_key
         description: |
@@ -97,3 +97,11 @@ models:
       - name: last_month_saas_revenue
         description: |
           {{ doc("int_gs_company_history__last_month_saas_revenue") }}
+      
+      - name: is_escalations_only
+        description: |
+          {{ doc("int_gs_company_history__is_escalations_only") }}
+
+      - name: has_slack_channel
+        description: |
+          {{ doc("int_gs_company_history__has_slack_channel") }}

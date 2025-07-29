@@ -142,3 +142,7 @@ models:
       - name: max_partition_date
         description: |
           {{ doc("int_salesforce_users_daily__max_partition_date") }}
+      
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}

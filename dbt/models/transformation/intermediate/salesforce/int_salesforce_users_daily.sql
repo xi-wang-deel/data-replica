@@ -54,6 +54,20 @@
     )
 %}
 
+{% set cs_role_patterns = {
+    'head_of_cs': ['%head%'],
+    'associate_cs_director': ['%associate%director%'],
+    'cs_director': ['%director%'],
+    'cs_lead': ['%lead%'],
+    'cs_advocate': ['%advocate%'],
+    'cs_consultant': ['%consultant%'],
+    'senior_cs_manager': ['senior manager,%', 'senior manager%'],
+    'cs_manager': ['manager,%', 'manager%'],
+    'senior_csm': ['%senior%customer%success%manager%'],
+    'associate_csm': ['%associate%customer%success%manager%', '%customer%success%associate%'],
+    'csm': ['%customer%success%manager%']
+} %}
+
 with users as (
     select * from {{ ref('stg_salesforce_deel__users_daily') }}
 ),
@@ -96,6 +110,14 @@ final as (
             when u.user_role_c in ('Global Workforce Consultant', 'Account Manager') then 'GWC'
             when u.user_role_c in ('SDR', 'Solutions Consultant') then u.user_role_c
         end as sales_role,
+        case
+            {% for role, patterns in cs_role_patterns.items() %}
+                {% for pattern in patterns %}
+                    when lower(title) like '{{ pattern }}' then '{{ role }}'
+                {% endfor %}
+            {% endfor %}
+            else 'other'
+        end as cs_role,
         case
             when u.role_c in {{ sdr_related_roles }} then 'SDR'
             when u.role_c in {{ ae_related_roles }} then 'AE'

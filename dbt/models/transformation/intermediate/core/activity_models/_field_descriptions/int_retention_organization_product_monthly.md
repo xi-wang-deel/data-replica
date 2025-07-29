@@ -83,3 +83,7 @@ Number of products per organization that churned this month, indicating 2 months
 {% docs int_retention_organization_product_monthly__products_win_back_mom %}
 Number of products per organization that were won back this month after previously being churned. Compared to the previous month.
 {% enddocs %}
+
+{% docs int_retention_organization_monthly__prev_saas_revenue_usd_1mth %}
+Previous month’s SaaS revenue (USD), lagged by one month per organization, business_unit and primary_product_code.
+{% enddocs %}

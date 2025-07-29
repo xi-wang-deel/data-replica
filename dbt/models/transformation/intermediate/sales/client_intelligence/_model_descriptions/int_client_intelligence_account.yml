@@ -212,3 +212,28 @@ models:
         data_type: int
         description: |
           {{ doc("int_client_intelligence_account__csm_name") }}
+      
+      - name: total_zendesk_tickets_opened
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__total_zendesk_tickets_opened") }}
+      
+      - name: last_zendesk_ticket_created_at
+        data_type: timestamp
+        description: |
+          {{ doc("int_client_intelligence_account__last_zendesk_ticket_created_at") }}
+      
+      - name: last_scaled_pool_zendesk_ticket_created_at
+        data_type: timestamp
+        description: |
+          {{ doc("int_client_intelligence_account__last_scaled_pool_zendesk_ticket_created_at") }}
+      
+      - name: last_gainsight_activity_date
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__last_gainsight_activity_date") }}
+      
+      - name: last_non_email_gainsight_activity_date
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__last_non_email_gainsight_activity_date") }}

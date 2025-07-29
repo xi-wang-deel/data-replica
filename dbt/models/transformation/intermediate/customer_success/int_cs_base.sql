@@ -7,62 +7,143 @@
 ) }}
 
 with salesforce_users as (
-  select
-    user_id,
-    name,
-    manager_name
-  from {{ ref('salesforce_users') }}
+    select
+        user_id,
+        name,
+        manager_name,
+        email,
+        title,
+        cs_role
+    from {{ ref('int_salesforce_users') }}
 ),
 
-cs_onboarding as (
+account_daily as (
     select
+        ad.account_date_id,
+        ad.account_id,
+        ad.organization_id::string as organization_id,
+        ad.account_csm_id,
+        ad.partition_date
+    from {{ ref('int_salesforce_accounts_daily') }} as ad
+    where ad.organization_id is not null
+),
+
+gs_daily as (
+    select
+        partition_date,
         organization_id,
-        min(actual_go_live_date) as go_live_date
-    from {{ ref('cs_onboarding') }}
-    where organization_id is not null
-    group by 1
+        slack_channel_id,
+        csm_journey,
+        csm_segment,
+        hris_provider_main,
+        hris_provider_other,
+        contractor_eor_provider,
+        global_payroll_provider_main,
+        global_payroll_provider_other,
+        domestic_payroll_provider_main,
+        domestic_payroll_provider_other,
+        applicant_tracking_provider,
+        is_escalations_only,
+        has_slack_channel
+    from {{ ref('int_gs_company_history') }}
+),
+
+opportunities as (
+    select
+        isod.partition_date,
+        iso.account_id,
+        count(isod.opportunity_id) as open_opportunities,
+        count(distinct case
+            when iso.has_dhr then isod.opportunity_id
+        end) as hris_opportunities,
+        count(distinct case
+            when
+                lower(iso.product_code_list) like '%ic%'
+                or lower(iso.product_code_list) like '%eor%'
+                or lower(iso.product_code_list) like '%shd%'
+                then isod.opportunity_id
+        end) as contractor_eor_opportunities,
+        count(case
+            when lower(iso.product_code_list) like '%gp%'
+                then isod.opportunity_id
+        end) as global_payroll_opportunities,
+        count(case
+            when lower(iso.product_code_list) like '%usp%'
+                then isod.opportunity_id
+        end) as domestic_payroll_opportunities
+    from {{ ref('int_salesforce_opportunities_daily') }} as isod
+        inner join {{ ref('int_salesforce_opportunities') }} as iso
+            on
+                isod.opportunity_id = iso.opportunity_id
+                and iso.opportunity_created_at::date <= isod.partition_date
+    where
+        lower(isod.stage_name) not in ('closed lost', 'closed won', 'unqualified', 'won')
+    group by 1, 2
 ),
 
 final as (
     select
         -- pk
-        isad.account_date_id,
+        ad.account_date_id,
         -- id's
-        isad.account_id,
-        isad.organization_id,
-        isad.account_csm_id as csm_id,
-        org.csm_id as csm_id_current,
-        ch.slack_channel_id,
+        ad.account_id,
+        ad.organization_id,
+        ad.account_csm_id,
+        gsd.slack_channel_id,
         -- date
-        isad.partition_date as reporting_date,
-        coalesce(cso.go_live_date, ch.onboarding_completed_at) as onboarding_completion_date,
-        org.name as organization_name,
-        su1.name as csm_name,
-        su1.manager_name as csm_manager_name,
+        ad.partition_date as reporting_date,
         -- string
-        ch.csm_journey,
-        ch.csm_segment,
-        ch.hris_provider_main,
-        ch.hris_provider_other,
-        ch.contractor_eor_provider,
-        ch.global_payroll_provider_main,
-        ch.global_payroll_provider_other,
-        ch.domestic_payroll_provider_main,
-        ch.domestic_payroll_provider_other,
-        ch.applicant_tracking_provider,
-        coalesce(onboarding_completion_date is not null, false) as is_onboarding_complete,
-        coalesce(lower(ch.csm_journey) = 'escalations only', false) as is_escalations_only
-    from {{ ref('int_salesforce_accounts_daily') }} as isad
-    left join {{ ref('int_gs_company_history') }} ch
-        on ch.organization_id = isad.organization_id
-        and ch.partition_date = isad.partition_date
-    left join {{ ref('base_organization') }} org
-        on isad.organization_id = org.organization_id
-    left join cs_onboarding cso
-        on isad.organization_id = cso.organization_id
-    left join salesforce_users su1
-        on isad.account_csm_id = su1.user_id
-    where isad.partition_date >= '2024-01-01'
+        gsd.csm_journey,
+        gsd.csm_segment,
+        gsd.hris_provider_main,
+        gsd.hris_provider_other,
+        gsd.contractor_eor_provider,
+        gsd.global_payroll_provider_main,
+        gsd.global_payroll_provider_other,
+        gsd.domestic_payroll_provider_main,
+        gsd.domestic_payroll_provider_other,
+        gsd.applicant_tracking_provider,
+        su.email as account_csm_email,
+        su.name as account_csm_name,
+        su.title as account_csm_job_title,
+        su.cs_role as cs_role,
+        coalesce(account_csm_name, 'other') as normalized_csm_name,
+        case
+            when normalized_csm_name in ('csm team', 'support team', 'other') then 'no_target'
+            when (
+                normalized_csm_name in (
+                    'csm urgent assist', 'scaled pooled', 'pooled scale', 'pooled', 'scale'
+                )
+            ) then 'scaled_pooled'
+            else 'assigned'
+        end as csm_target_group,
+        su.manager_name as account_csm_manager_name,
+        -- numeric
+        o.open_opportunities,
+        o.hris_opportunities,
+        o.contractor_eor_opportunities,
+        o.global_payroll_opportunities,
+        o.domestic_payroll_opportunities,
+        -- boolean
+        gsd.is_escalations_only,
+        gsd.has_slack_channel,
+        rm.is_active_end_of_month as is_active_in_month,
+        account_csm_name = 'csm urgent assist' as is_csm_scaled_pooled
+    from account_daily as ad
+        left join gs_daily as gsd
+            on
+                ad.organization_id = gsd.organization_id
+                and ad.partition_date = gsd.partition_date
+        left join salesforce_users as su
+            on ad.account_csm_id = su.user_id
+        left join opportunities as o
+            on
+                ad.partition_date = o.partition_date
+                and ad.account_id = o.account_id
+        left join {{ ref('int_retention_organization_monthly') }} as rm
+            on
+                date_trunc('month', ad.partition_date) = rm.reporting_month
+                and ad.organization_id = rm.organization_id
 )
 
 select *

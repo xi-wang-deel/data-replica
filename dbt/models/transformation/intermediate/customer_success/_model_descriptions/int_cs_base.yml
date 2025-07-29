@@ -22,25 +22,33 @@ models:
         description: |
           {{ doc("int_salesforce_accounts_daily__organization_id") }}
       
-      - name: csm_id
+      - name: account_csm_id
         description: |
-          {{ doc("int_cs_base__csm_id") }}
+          {{ doc("int_cs_base__account_csm_id") }}
+
+      - name: slack_channel_id
+        description: |
+          {{ doc("int_gs_company_history__slack_channel_id") }}
       
-      - name: csm_id_current
+      - name: reporting_date
         description: |
-          {{ doc("int_cs_base__csm_id_current") }}
+          {{ doc("int_partition_date") }}
       
-      - name: organization_name
+      - name: account_csm_name
         description: |
-          {{ doc("base_organization__name") }}
+          {{ doc("int_cs_base__account_csm_name") }}
       
-      - name: region_enriched
+      - name: normalized_csm_name
         description: |
-          {{ doc("int_account_enriched_country__region_enriched") }}
+          {{ doc("int_cs_base__normalized_csm_name") }}
+
+      - name: csm_target_group
+        description: |
+          {{ doc("int_cs_base__csm_target_group") }}
       
-      - name: sub_region_enriched
+      - name: account_csm_email
         description: |
-          {{ doc("int_account_enriched_country__sub_region_enriched") }}
+          {{ doc("int_cs_base__account_csm_email") }}
       
       - name: csm_journey
         description: |
@@ -48,32 +56,8 @@ models:
       
       - name: csm_segment
         description: |
-          {{ doc("int_cs_base__csm_segment") }}
+          {{ doc("int_gs_company_history__csm_segment") }}
       
-      - name: csm_name
-        description: |
-          {{ doc("int_cs_base__csm_name") }}
-      
-      - name: csm_manager_name
-        description: |
-          {{ doc("int_cs_base__csm_manager_name") }}
-
-      - name: reporting_date
-        description: |
-          {{ doc("int_partition_date") }}
-
-      - name: onboarding_completion_date
-        description: |
-          {{ doc("int_cs_base__onboarding_completion_date") }}
-
-      - name: is_onboarding_complete
-        description: |
-          {{ doc("int_cs_base__is_onboarding_complete") }}
-      
-      - name: is_escalations_only
-        description: |
-          {{ doc("int_cs_base__is_escalations_only") }}
-
       - name: hris_provider_main
         description: |
           {{ doc("int_gs_company_history__hris_provider_main") }}
@@ -105,7 +89,51 @@ models:
       - name: applicant_tracking_provider
         description: |
           {{ doc("int_gs_company_history__applicant_tracking_provider") }}
-      
-      - name: slack_channel_id
+
+      - name: account_csm_manager_name
         description: |
-          {{ doc("int_gs_company_history__slack_channel_id") }}
+          {{ doc("int_cs_base__account_csm_manager_name") }}
+      
+      - name: open_opportunities
+        description: |
+          {{ doc("int_cs_base__open_opportunities") }}
+
+      - name: hris_opportunities
+        description: |
+          {{ doc("int_cs_base__hris_opportunities") }}
+
+      - name: contractor_eor_opportunities
+        description: |
+          {{ doc("int_cs_base__contractor_eor_opportunities") }}
+
+      - name: global_payroll_opportunities
+        description: |
+          {{ doc("int_cs_base__global_payroll_opportunities") }}
+
+      - name: domestic_payroll_opportunities
+        description: |
+          {{ doc("int_cs_base__domestic_payroll_opportunities") }}
+
+      - name: is_escalations_only
+        description: |
+          {{ doc("int_cs_base__is_escalations_only") }}
+
+      - name: has_slack_channel
+        description: |
+          {{ doc("int_gs_company_history__has_slack_channel") }}
+
+      - name: is_active_in_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_active_end_of_month") }}
+      
+      - name: is_csm_scaled_pooled
+        description: |
+          {{ doc("int_cs_base__is_csm_scaled_pooled") }}
+
+      - name: account_csm_job_title
+        description: |
+          {{ doc("int_cs_base__account_csm_job_title") }}
+      
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}
