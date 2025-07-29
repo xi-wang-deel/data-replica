@@ -2,6 +2,7 @@ import json
 from orchestration.utils.snowflake_utils import execute_query
 import logging
 import sys
+import os
 
 logging.basicConfig(
     level=logging.WARNING, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
@@ -118,8 +119,7 @@ def check_dbt_yml_column_definition(changed_files: list[str]):
 
 
 if __name__ == '__main__':
-    # changed_files_str = os.environ.get("CHANGED_FILES")
-    changed_files_str = "dbt/models/transformation/_deprecated/adhoc/rev_eor_split.sql"
+    changed_files_str = os.environ.get("CHANGED_FILES")
 
     if changed_files_str is None and len(sys.argv) > 1:
         changed_files_str = sys.argv[1]

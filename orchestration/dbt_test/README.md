@@ -135,6 +135,34 @@ See code [here.](dbt_materialization_check.py)
 
 </details>
 
+<details>
+<summary> dbt_project_models_owner_meta_tags.py </summary><p></p>
+
+The `dbt_project_models_owner_meta_tags.py` script ensures that all changed dbt models have an `owner` meta tag defined in the `dbt_project.yml` file. <br> 
+Here is an example of owner meta tag implemented in the `business_control` mart:
+```yaml
+marts:
+  business_control:
+    +meta:
+      owner: fintech_analytics
+```
+This check is critical for attributing proper dbt model ownership used to assign models costs in select.dev
+
+
+**Example Output** <br>
+If models are missing the `owner` meta tag, the script will output:
+```shell
+The following models do not have an owner meta tag added in the dbt_project.yml config file:
+- `<model_path_1>`
+- `<model_path_2>`
+
+⚠ Make sure to build the models before running the `run_dbt_check` command.
+```
+See code [here.](dbt_project_models_owner_meta_tags.py)
+
+</details>
+
+
 
 ### Secondary Checks
 Secondary dbt Checks are scripts that we run outside the `run_dbt_checks` package. These are added to systems like the PR workflow and the local test suite to enhance developers capabilities.
@@ -238,7 +266,7 @@ The check is for alerting developers of file changes that combine different file
 We execute lkml Validation directly in the Looker tool. Without properly validating our code, we can miss syntax errors that have widespread impacts across the Looker platform.
 - Core and non-core dbt models changes: looks for changes that combine both core and non-core dbt model files, as the PR review process is not the same for these two file types.
 
-See code [here.](dbt_yml_column_definition.py)
+See code [here.](files_types_combined_changes_check.py)
 
 </details>
 
@@ -246,8 +274,14 @@ See code [here.](dbt_yml_column_definition.py)
 <details>
 <summary> dbt_yml_column_definition.py </summary><p></p>
 
-The check is for alerting developers that a column is declared in the yml description file but not implemented in the actual sql model.
-See code [here.](files_types_combined_changes_check.py)
+The `dbt_yml_column_definition.py` script ensures consistency between the columns defined in `.yml` files and the actual columns present in the corresponding snowflake tables, ensuring data model accuracy and maintainability.
+
+**Validation Details:**
+1. *Missing Columns in SQL Models*: checks if any columns defined in the `.yml` file are missing in the SQL model.
+2. *Missing Columns in `.yml` Files*: checks if any columns present in the SQL model are not documented in the `.yml` file.
+
+
+See code [here.](dbt_yml_column_definition.py)
 
 </details>
 

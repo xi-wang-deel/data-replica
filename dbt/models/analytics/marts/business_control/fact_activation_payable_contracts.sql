@@ -1,4 +1,4 @@
--- fact_activation_payable_contracts.sql
+-- fact_activation_payable_contracts
 
 {{
   config(

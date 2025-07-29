@@ -133,6 +133,7 @@ test_categories = {
     "dbt_test/dbt_model_reference_test.py": {"status": "active", "type": "warning"},
     "dbt_test/dbt_pdh_models_validation.py": {"status": "active", "type": "error"},
     "dbt_test/dbt_yml_column_definition.py": {"status": "active", "type": "warning"},
+    "dbt_test/dbt_project_models_owner_meta_tags.py": {"status": "active", "type": "error"},
 }
 
 
@@ -155,12 +156,9 @@ def run_tests(dbt_models, specific_test_file=None, test_status="all", test_type=
     if specific_test_file:
         test_files_to_run = [specific_test_file]
     else:
-        test_files_to_run = [
-            test for test, properties in test_categories.items()
-            if (test_status == "all" or properties["status"] == test_status)
-            and (test_type == "all" or properties["type"] == test_type)
-        ]
-
+        test_files_to_run = [test for test, properties in test_categories.items()
+                             if (test_status == "all" or properties["status"] == test_status)
+                             and (test_type == "all" or properties["type"] == test_type)]
     results_log = []
     failed_tests = []
     test_output = []
