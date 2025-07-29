@@ -5,7 +5,7 @@ models:
     config:
       group: connectivity
     description: |
-      This model stores daily aggregated page views per page and event source, enriched with page metadata.
+      This model stores daily aggregated page views on Deel internal wiki pages.
 
     columns:
       - name: unique_key
@@ -30,6 +30,10 @@ models:
       - name: page_title
         description: |
           {{ doc("stg_deel_wiki__pages__page_title") }}
+
+      - name: page_path
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_path") }}
 
       - name: page_description
         description: |

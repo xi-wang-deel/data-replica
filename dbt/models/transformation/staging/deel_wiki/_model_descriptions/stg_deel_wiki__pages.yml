@@ -118,6 +118,10 @@ models:
         description: |
           {{ doc("stg_deel_wiki__pages___fivetran_synced") }}
 
+      - name: _record_synced_at
+        description: |
+          {{ doc("common_fields___record_synced_at") }}
+
       - name: page_path_array
         description: |
           {{ doc("stg_deel_wiki__pages__page_path_array") }}

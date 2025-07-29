@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fact_knowledge_page_views_daily
+    config:
+      group: connectivity
+    description: |
+      Daily aggregated page views across internal wiki and external Knowledge Hub pages.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("common_fields__reporting_date") }}
+
+      - name: page_id
+        description: |
+          {{ doc("int_knowledge_page_views_daily__page_id") }}
+
+      - name: page_title
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_title") }}
+
+      - name: page_path
+        description: |
+          {{ doc("int_knowledge_page_views_daily__page_path") }}
+    
+      - name: page_description
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_description") }}
+
+      - name: origin
+        description: |
+          {{ doc("fact_knowledge_page_views_daily__origin") }}
+
+      - name: channel
+        description: |
+          {{ doc("fact_knowledge_page_views_daily__channel") }}
+
+      - name: page_type
+        description: |
+          {{ doc("fact_knowledge_page_views_daily__page_type") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_knowledge_page_views_daily__country_name") }}
+
+      - name: page_view_count
+        description: |
+          {{ doc("int_knowledge_page_views_daily__page_view_count") }}

@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: int_wiki_page_views_daily
+    config:
+      group: connectivity
+    description: |
+      This model stores daily aggregated page views on Deel internal wiki pages.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("common_fields__reporting_date") }}
+
+      - name: page_id
+        description: |
+          {{ doc("stg_deel_wiki__page_events__page_id") }}
+
+      - name: event_source
+        description: |
+          {{ doc("stg_deel_wiki__page_events__event_source") }}
+
+      - name: page_title
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_title") }}
+
+      - name: page_path
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_path") }}
+
+      - name: page_description
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_description") }}
+
+      - name: page_view_count
+        description: |
+          {{ doc("fact_wiki_page_views_daily__page_view_count") }}
+
+      - name: is_page_published
+        description: |
+          {{ doc("stg_deel_wiki__pages__is_page_published") }}
+
+      - name: is_page_deleted
+        description: |
+          {{ doc("stg_deel_wiki__pages__is_page_deleted") }}
+
+      - name: is_page_private
+        description: |
+          {{ doc("stg_deel_wiki__pages__is_page_private") }}
