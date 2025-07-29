@@ -311,16 +311,20 @@ explore: fact_deel_it_organizations {
     relationship: one_to_one # opting one to one here as there are unique non null tests on the base Deel IT org table for Org ID
     sql_on: ${fact_deel_it_organizations.deel_organization_uuid} = ${dim_organization.organization_uuid} ;;
     fields: [
-      company_name,
-      deel_it_status,
-      is_deel_it_enabled,
-      organization_id,
-      organization_uuid,
-      account_id,
+      dim_organization.company_name,
+      dim_organization.deel_it_status,
+      dim_organization.is_deel_it_enabled,
+      dim_organization.organization_id,
+      dim_organization.organization_uuid,
+      dim_organization.account_id,
       dim_organization.deel_it_activated_at_raw,
       dim_organization.deel_it_activated_at_date,
       dim_organization.deel_it_activated_at_week,
-      dim_organization.deel_it_activated_at_month
+      dim_organization.deel_it_activated_at_month,
+      dim_organization.deel_it_csm_owner,
+      dim_organization.deel_it_csm_email,
+      dim_organization.deel_it_sdr_owner,
+      dim_organization.deel_it_solutions_consultant
     ]
   }
 
