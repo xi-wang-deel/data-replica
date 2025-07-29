@@ -109,9 +109,23 @@ int_refund_statements as (
     from {{ ref('int_refund_statements') }}
 ),
 
+int_fintech_credit_notes as (
+    select *
+    from {{ ref('int_fintech_credit_notes') }}
+),
+
 credit_notes_and_refunds_statements as ( --noqa
     {{ dbt_utils.union_relations([ ref('int_credit_notes'), ref('int_refund_statements') ]) }} --noqa
 ), --noqa
+
+child_invoices_credit_note_amount_status as ( /* flag if the child amount is consistent with the credit note */
+    select
+        refund_for as invoice_id,
+        min(is_child_credit_note_amount_consistent) as is_child_credit_note_amount_consistent, --they should have the same flag
+        max(has_amount_consistent_only_lc) as has_amount_consistent_only_lc
+    from int_fintech_credit_notes
+    group by all
+),
 
 credit_notes_without_refund_statements as (/* list of credit notes with valid child (paid or refunded) without refund statement; excluding shield credit notes*/
     select cn.invoice_id
@@ -189,7 +203,7 @@ base_ns_invoice_agg as (
         sum(ns_lc_amount) as ns_lc_amount,
         sum(ns_usd_amount) as ns_usd_amount,
 
-        array_agg(distinct ns_posting_date) as ns_posting_date_array,
+        array_agg(distinct ns_posting_date) as ns_posting_date_array
     from base_ns
     group by all
 ),
@@ -559,7 +573,8 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
         rf.is_paired as is_refund_tms_paired,
         iff(i.status = 'credited', true, ud.is_credited_deposit) as is_credited_deposit_fixed, /*shield cases where the invoice_id was replaced by the shield_invoice_id*/
         i.contract_id in (-218) and i.amount > 0 as is_refund_statement_with_positive_amount,
-        cnr.invoice_id is not null as is_credit_note_without_refund_statement
+        cnr.invoice_id is not null as is_credit_note_without_refund_statement,
+        coalesce(cn.has_amount_consistent_only_lc, ccn.has_amount_consistent_only_lc) as has_ci_cn_amount_consistent_only_lc
     from unioned_data as ud
         left join int_payment_statements as ps
             on ud.ns_invoice_id = ps.invoice_id
@@ -567,6 +582,10 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
             on ud.invoice_id = cnr.invoice_id
         left join stg_deel_public__invoice as i
             on coalesce(ud.invoice_id, ud.ns_invoice_id) = i.invoice_id
+        left join int_fintech_credit_notes as cn
+            on coalesce(ud.invoice_id, ud.ns_invoice_id) = cn.invoice_id
+        left join child_invoices_credit_note_amount_status as ccn
+            on coalesce(ud.invoice_id, ud.ns_invoice_id) = ccn.invoice_id
         left join deposits_contract_balance as cb
             on ud.contract_id = cb.contract_id
         left join int_fintech_refund_payin as rf
@@ -631,13 +650,25 @@ final as ( /* add categorical fields and booleans descriptions */
                 when is_ns_automated_creation = false and source = 'netsuite' then '04.04 netsuite only: manual JE'
                 when source = 'deposit' and is_refund_tms_paired = false
                     then '03.01 platform only | refunds not yet TMS/CB reconciled'
-                when
-                    source = 'deposit'
-                    and is_credited_deposit_fixed = true
-                    and (is_same_quarter_deposit_refund = true or is_same_quarter_deposit_refund is null)
-                    then '03.03 platform only | credited'
-                when source = 'deposit' and is_credited_deposit_fixed = true and is_same_quarter_deposit_refund = false
-                    then '03.04 platform only | credited | diff quarters'
+
+                /* 03 nested case when for credited invoices*/
+                when source = 'deposit' and is_credited_deposit_fixed = true
+                    then
+                        case
+                            when type = 'shield' then '03.03.00 platform only | credited | shield'
+                            when
+                                is_same_quarter_deposit_refund = true and has_ci_cn_amount_consistent_only_lc = true
+                                then '03.04.01 platform only | credited | fx diff'
+                            when is_same_quarter_deposit_refund = true then '03.03.01 platform only | credited'
+                            when
+                                is_same_quarter_deposit_refund is null and has_ci_cn_amount_consistent_only_lc = true
+                                then '03.05.02 platform only | credited without refund | fx diff'
+                            when is_same_quarter_deposit_refund is null then '03.05.01 platform only | credited without refund'
+                            when
+                                is_same_quarter_deposit_refund = false and has_ci_cn_amount_consistent_only_lc = true
+                                then '03.04.02 platform only | credited | fx diff | diff quarters'
+                            when is_same_quarter_deposit_refund = false then '03.03.02 platform only | credited | diff quarters'
+                        end
                 when source = 'deposit' and is_refund_statement_with_positive_amount = true
                     then '03.05 platform only | refunds with positive amount'
                 when source = 'deposit' and is_credit_note_without_refund_statement = true

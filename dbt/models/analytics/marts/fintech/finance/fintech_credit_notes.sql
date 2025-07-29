@@ -85,6 +85,8 @@ with final as (
         _fivetran_deleted,
         is_currency_consistent,
         is_child_credit_note_amount_consistent,
+        is_child_credit_note_amount_consistent_usd,
+        has_amount_consistent_only_lc,
         is_credit_note_without_parent,
         is_parent_ok,
 

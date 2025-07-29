@@ -17,6 +17,14 @@ Checks whether there are many or one credit notes to one child invoice
 {% enddocs %}
 
 {% docs int_fintech_credit_notes__is_child_credit_note_amount_consistent %}
-Checks if the amount on the child record matches the corresponding credit note amount.
+Checks if the amount on the child record matches the corresponding credit note amount, in LC
 {% enddocs %}
 
+{% docs int_fintech_credit_notes__is_child_credit_note_amount_consistent_usd %}
+Checks if the amount on the child record matches the corresponding credit note amount, in USD
+{% enddocs %}
+
+{% docs int_fintech_credit_notes__has_amount_consistent_only_lc %}
+Checks if is_child_credit_note_amount_consistent = true and is_child_credit_note_amount_consistent_usd = false
+Usually due to FX.
+{% enddocs %}

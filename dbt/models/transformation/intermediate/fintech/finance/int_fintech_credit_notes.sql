@@ -35,7 +35,10 @@ refund_counts as (
 one_to_many as (
     select
         ci.invoice_id,
-        (abs(ci.amount) - abs(sum(cn.amount) over (partition by ci.invoice_id)) < 1) as is_amount_lc_consistent
+        abs(ci.amount) - abs(sum(cn.amount) over (partition by ci.invoice_id)) as diff_lc,
+        abs(diff_lc) < 1 as is_amount_lc_consistent,
+        abs(ci.amount_usd) - abs(sum(cn.amount_usd) over (partition by ci.invoice_id)) as diff_usd,
+        abs(diff_usd) < 1 as is_amount_usd_consistent
     from int_credit_notes as cn
         inner join int_child_invoices as ci
             on cn.refund_for = ci.invoice_id
@@ -44,7 +47,8 @@ one_to_many as (
 one_to_many_slim as (
     select
         invoice_id,
-        max(is_amount_lc_consistent) as is_amount_lc_consistent
+        max(is_amount_lc_consistent) as is_amount_lc_consistent,
+        max(is_amount_usd_consistent) as is_amount_usd_consistent
     from one_to_many
     group by invoice_id
 ),
@@ -132,8 +136,13 @@ final as (
         (cn.currency = ci.currency) as is_currency_consistent,
         case
             when rc.cn_count > 1 then otm.is_amount_lc_consistent
-            else (abs(ci.amount) - abs(cn.amount) < 1)
+            else abs(abs(ci.amount) - abs(cn.amount)) < 1
         end as is_child_credit_note_amount_consistent,
+        case
+            when rc.cn_count > 1 then otm.is_amount_usd_consistent
+            else abs(abs(ci.amount_usd) - abs(cn.amount_usd)) < 1
+        end as is_child_credit_note_amount_consistent_usd,
+        is_child_credit_note_amount_consistent = true and is_child_credit_note_amount_consistent_usd = false as has_amount_consistent_only_lc, /*Used to flag FX credit notes in the NetSuite deposits dashboard*/
         coalesce(
             cn.parent_invoice_id is null
             and ci.status in ('paid', 'refunded')

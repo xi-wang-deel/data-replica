@@ -176,6 +176,14 @@ models:
         description: |
           {{ doc("int_fintech_credit_notes__is_child_credit_note_amount_consistent") }}
 
+      - name: is_child_credit_note_amount_consistent_usd
+        description: |
+          {{ doc("int_fintech_credit_notes__is_child_credit_note_amount_consistent_usd") }}
+
+      - name: has_amount_consistent_only_lc
+        description: |
+          {{ doc("int_fintech_credit_notes__has_amount_consistent_only_lc") }}
+
       - name: is_credit_note_without_parent
         description: |
           {{ doc("int_fintech_credit_notes__is_credit_note_without_parent") }}
