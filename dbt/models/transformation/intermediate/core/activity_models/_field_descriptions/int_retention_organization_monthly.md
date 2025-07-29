@@ -195,3 +195,21 @@ A flag for organizations which are churning in the reporting month (completes th
 {% docs int_retention_organization_monthly__is_churned_end_of_month %}
 A flag for organizations which are already churned in the reporting month (have spent more than 2 months without SaaS revenue).
 {% enddocs %}
+
+{% docs int_retention_organization_monthly__num_saas_core_primary_products_0m %}
+Number of distinct core SaaS primary core products currently attributed to the organization in the given month (`0m`).
+is_core_primary_product defined as not in ('no_primary_product_attributed', 'lp', 'pyg') as per CS vision.
+{% enddocs %}
+
+{% docs int_retention_organization_monthly__num_saas_core_primary_products_12m %}
+Same definition as num_saas_core_primary_products_0m, but attributed to the organization 12 months prior.
+{% enddocs %}
+
+{% docs int_retention_organization_monthly__saas_revenue_core_products_usd_0m %}
+Total SaaS revenue in USD from core primary products for the current month (`0m`). 
+is_core_primary_product defined as not in ('no_primary_product_attributed', 'lp', 'pyg') as per CS vision.
+{% enddocs %}
+
+{% docs int_retention_organization_monthly__saas_revenue_core_products_usd_12m %}
+Same definition as saas_revenue_core_products_usd_0m, but attributed to the organization 12 months prior.
+{% enddocs %}

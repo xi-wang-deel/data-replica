@@ -20,7 +20,8 @@ revenues as ( -- get all revenues records
         round(organization_id,0)::text as organization_id,
         new_revenue_type,
         iff(new_revenue_type = 'SaaS Subscription', revenue_in_usd, null) as saas_revenue_usd,
-        revenue_in_usd
+        revenue_in_usd,
+        primary_product_code
     from {{ ref('fact_revenues_base') }}
     where
         revenue_date is not null
@@ -33,7 +34,9 @@ revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at org 
         organization_id,
         date,
         sum(saas_revenue_usd) as saas_revenue_usd,
-        sum(revenue_in_usd) as revenue_usd
+        sum(revenue_in_usd) as revenue_usd,
+        sum(case when primary_product_code not in ('no_primary_product_attributed', 'lp', 'pyg') then saas_revenue_usd end) as saas_revenue_core_products_usd,
+        count(distinct case when primary_product_code not in ('no_primary_product_attributed', 'lp', 'pyg') then primary_product_code end) as num_saas_core_primary_products
     from revenues
     group by all
 ),
@@ -67,8 +70,10 @@ revenue_base as ( -- combine date spine and key revenue metrics at organization 
         rods.start_date_saas_organization,
         rods.end_date_saas_organization,
         rods.organization_id,
-        rmd.saas_revenue_usd as saas_revenue_usd,
-        rmd.revenue_usd as revenue_usd
+        rmd.saas_revenue_usd,
+        rmd.revenue_usd,
+        rmd.saas_revenue_core_products_usd,
+        rmd.num_saas_core_primary_products
     from
         revenue_org_date_spine as rods
         left join revenue_metrics_monthly as rmd
@@ -146,6 +151,10 @@ enriched_revenue_org as ( -- create lags for nrr and churn
         lag(ras.revenue_usd, 12, null) over (partition by ras.organization_id order by ras.date asc) as revenue_usd_12m,
         coalesce(ras.revenue_usd, 0) as revenue_usd_0m,
         lag(ras.saas_revenue_activity_type, 12) over (partition by ras.organization_id order by ras.date asc) as prev_saas_revenue_activity_type_12m,
+        lag(saas_revenue_core_products_usd, 12, null) over (partition by ras.organization_id order by ras.date asc) as saas_revenue_core_products_usd_12m,
+        coalesce(ras.saas_revenue_core_products_usd, 0) as saas_revenue_core_products_usd_0m,
+        lag(ras.num_saas_core_primary_products, 12, null) over (partition by ras.organization_id order by ras.date asc) as num_saas_core_primary_products_12m,
+        coalesce(ras.num_saas_core_primary_products, 0) as num_saas_core_primary_products_0m,
 
         abs(coalesce(ras.saas_revenue_usd, 0) - coalesce(ras.prev_saas_revenue_usd_1mth, ras.prev_saas_revenue_usd_2mth, 0)) as saas_rev_diff,
 
@@ -212,6 +221,8 @@ final as (
 
             {% if not loop.last %} {% endif %}
         {% endfor %}
+        num_saas_core_primary_products_12m,
+        iff(num_saas_core_primary_products_12m is not null, num_saas_core_primary_products_0m, null) as num_saas_core_primary_products_0m, -- consider only when there is a window of 12 months
 
         -- Revenue
         saas_revenue_usd_12m,
@@ -220,6 +231,9 @@ final as (
         revenue_usd_12m,
         iff(revenue_usd_12m is not null, revenue_usd_0m, null) as revenue_usd_0m, -- consider only when there is a window of 12 months
         iff(revenue_usd_12m is not null, least(revenue_usd_0m, revenue_usd_12m), null) as least_revenue_usd_0m_12m, -- consider only when there is a window of 12 months
+        saas_revenue_core_products_usd_12m,
+        iff(saas_revenue_core_products_usd_12m is not null, saas_revenue_core_products_usd_0m, null) as saas_revenue_core_products_usd_0m, -- consider only when there is a window of 12 months
+
         saas_revenue_usd,
         revenue_usd,
 
