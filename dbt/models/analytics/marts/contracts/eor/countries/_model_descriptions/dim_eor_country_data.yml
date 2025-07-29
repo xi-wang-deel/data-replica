@@ -80,7 +80,7 @@ models:
         description: |
           {{ doc("stg_deel_public__eor_country_data__is_incentive_plan_allowed") }}
 
-      - name: disable_tax_info_review
+      - name: has_tax_info_review_disabled
         description: "Disable the necessity of manual review for tax info and automatically move to the next step when true"
 
       - name: life_insurance_fee_usd
@@ -98,3 +98,7 @@ models:
       - name: meal_voucher_fee_usd
         description: |
             {{ doc("stg_deel_public__eor_country_data__meal_voucher_fee_usd") }}
+
+      - name: supported_foreign_currencies
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__supported_foreign_currencies") }}

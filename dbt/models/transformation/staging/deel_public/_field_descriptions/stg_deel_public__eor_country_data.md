@@ -167,3 +167,7 @@ Pension benefit fee in USD
 {% docs stg_deel_public__eor_country_data__meal_voucher_fee_usd %}
 Meal voucher benefit fee in USD
 {% enddocs %}
+
+{% docs stg_deel_public__eor_country_data__supported_foreign_currencies %}
+Foreign Currencies Supported
+{% enddocs %}

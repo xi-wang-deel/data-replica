@@ -21,6 +21,7 @@ with final as (
         definite_contract,
         adjustments_information_box,
         holidays_rollover_type,
+        supported_foreign_currencies,
 
         -- Numerics
         standard_day_work_hours,

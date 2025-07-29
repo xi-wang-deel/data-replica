@@ -46,6 +46,7 @@ with final as (
         is_active,
         is_reduction_allowed,
         is_foreign_currency_allowed,
+        supported_foreign_currencies,
         foreign_currency_management_fee_usd,
         life_insurance_fee_usd,
         healthcare_fee_usd,

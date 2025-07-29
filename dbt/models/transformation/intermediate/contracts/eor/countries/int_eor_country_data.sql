@@ -32,6 +32,7 @@ final as (
         cd.definite_contract,
         cd.adjustments_information_box,
         cd.holidays_rollover_type,
+        cd.supported_foreign_currencies,
 
         -- Numerics
         cd.standard_day_work_hours,
