@@ -765,6 +765,7 @@ class Snowflake:
         special_cols: list = None,
         warehouse: str = None,
         role: str = None,
+        schema: str = "API",
         strategy: str = "insert",
     ):
         """
@@ -779,7 +780,7 @@ class Snowflake:
                 in the delta table will be updated in the main table
         """
         delta_column_names = self.get_table_column_names(
-            database=db, schema_name="API", table_name=f"{table_name}_delta"
+            database=db, schema_name=schema, table_name=f"{table_name}_delta"
         )
         delta_col_str = ", ".join(f'"{col}"' for col in delta_column_names)
         prefixed_delta_cols_str = ", ".join(
@@ -798,13 +799,14 @@ class Snowflake:
 
         insert_template = Template(
             """
-            insert into {{ db }}.API.{{table_name}} ({{ delta_col_str }}, _audit_created_date, _audit_created_by)
+            insert into {{ db }}.{{ schema }}.{{table_name}}
+            ({{ delta_col_str }}, _audit_created_date, _audit_created_by)
             select
                 {{ prefixed_delta_cols_str }},
                 current_timestamp() as _audit_created_date,
                 'AIRFLOW' as _audit_created_by
-            from {{ db }}.API.{{ table_name }}_delta as delta
-            left join {{ db }}.API.{{ table_name }} as main
+            from {{ db }}.{{ schema }}.{{ table_name }}_delta as delta
+            left join {{ db }}.{{ schema }}.{{ table_name }} as main
                 on true
                 {% for key in unique_keys %}
                     and delta.{{ key }} = main.{{ key }}
@@ -818,8 +820,8 @@ class Snowflake:
 
         merge_template = Template(
             """
-            merge into {{ db }}.API.{{ table_name }} as main
-            using {{ db }}.API.{{ table_name }}_delta as delta
+            merge into {{ db }}.{{ schema }}.{{ table_name }} as main
+            using {{ db }}.{{ schema }}.{{ table_name }}_delta as delta
             on {% for key in unique_keys %}
                 delta.{{ key }} = main.{{ key }} {% if not loop.last %} and {% endif %}
             {% endfor %}
@@ -841,6 +843,7 @@ class Snowflake:
         )
         template_vars = {
             "db": db,
+            "schema": schema,
             "table_name": table_name,
             "delta_col_str": delta_col_str,
             "prefixed_delta_cols_str": prefixed_delta_cols_str,
@@ -853,8 +856,11 @@ class Snowflake:
             query = insert_template.render(**template_vars)
         elif strategy == "merge":
             query = merge_template.render(**template_vars)
+        elif strategy == "truncate_and_insert":
+            self.truncate_table(db=db, schema=schema, table_name=table_name, role=role, warehouse=warehouse)
+            query = insert_template.render(**template_vars)
         else:
-            raise ValueError("Invalid strategy. Available strategies: insert, merge")
+            raise ValueError("Invalid strategy. Available strategies: insert, merge, truncate_and_insert")
 
         logging.info(f"Preparing merge, runing query: {query}")
         self.execute_query(
@@ -894,6 +900,13 @@ class Snowflake:
         ]
 
         self.execute_query(queries, warehouse=warehouse, role=role)
+
+    def truncate_table(self, db: str, schema: str, table_name: str, role: str = None, warehouse: str = None):
+        """
+        Truncates a table.
+        """
+        query = f"TRUNCATE TABLE {db}.{schema}.{table_name}"
+        self.execute_query(query, warehouse=warehouse, role=role)
 
     def bulk_insert(self, sql: str, values: List[Tuple]):
         """
