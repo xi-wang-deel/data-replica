@@ -179,6 +179,7 @@ with_mql_history as (
 with_sdr_meaningful_connection as (
     select
         wmh.*,
+        max(ac.activity_date) as last_sdr_meaningfull_activity_date,
         coalesce(max(ac.activity_date) is not null, false) as has_sdr_meaningful_connection
     from
         with_mql_history as wmh
@@ -186,7 +187,8 @@ with_sdr_meaningful_connection as (
         left join activities as ac
             on
                 wmh.account_id = ac.account_id
-                and ac.activity_date between dateadd('days', -60, wmh.marketing_qualified_date_at_sqo) and wmh.marketing_qualified_date_at_sqo
+                and wmh.marketing_qualified_date_at_sqo > ac.activity_date
+                and dateadd('days', -60, wmh.marketing_qualified_date_at_sqo) <= ac.activity_date
     group by all
 ),
 
@@ -242,6 +244,7 @@ with_qsc_final_reattribution as (
         fr.has_mql_to_sqo_within_90d,
         fr.has_other_mql_reason,
         fr.has_sdr_meaningful_connection,
+        fr.last_sdr_meaningfull_activity_date,
         max(fr.reattribution_case_created_at) as last_reattribution_case_created_at,
         max_by(fr.qsc_reattribution_case, fr.reattribution_case_created_at) as last_qsc_reattribution_case,
         coalesce(

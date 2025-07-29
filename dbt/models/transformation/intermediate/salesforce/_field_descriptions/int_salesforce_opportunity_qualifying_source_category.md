@@ -9,6 +9,14 @@ Used to measure the effectiveness of each source type.
 Stamp by Snowflake, identifies the team responsible for qualifying the opportunity, such as Marketing or SDR
 {% enddocs %}
 
+{% docs int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_src %}
+Stamp by Salesforce, identifies the primary source category qualifying the opportunity, such as Marketing Influenced or Partner Influenced.
+{% enddocs %}
+
+{% docs int_salesforce_opportunity_qualifying_source_category__horseman_src %}
+The source of the opportunity, such as Marketing or SDR.
+{% enddocs %}
+
 {% docs int_salesforce_opportunity_qualifying_source_category__qualifying_source_category %}
 SSOT to identify the primary source category qualifying the opportunity.
 Combines legacy Salesforce values and new Snowflake values to provide a unified view.
@@ -49,4 +57,24 @@ Flags opportunities where the Marketing Qualified (MQL) reason is NOT NULL, Demo
 
 {% docs int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_role_group %}
 Identifies the role group of the user who created the opportunity.
+{% enddocs %}
+
+{% docs int_salesforce_opportunity_qualifying_source_category__last_sdr_meaningfull_activity_date %}
+The most recent timestamp of the SDR had a meaningful activity, if any.
+{% enddocs %}
+
+{% docs int_salesforce_opportunity_qualifying_source_category__last_reattribution_case_created_at %}
+The most recent timestamp of the manual reattribution case, if any.
+{% enddocs %}
+
+{% docs int_salesforce_opportunity_qualifying_source_category__last_qsc_reattribution_case %}
+The type of last qualifying source category reattribution case, if any.
+{% enddocs %}
+
+{% docs int_salesforce_opportunity_qualifying_source_category__opportunity_name %}
+The name of the opportunity.
+{% enddocs %}
+
+{% docs int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_id %}
+The ID of the user who created the opportunity.
 {% enddocs %}

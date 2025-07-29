@@ -33,6 +33,14 @@ models:
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}
 
+      - name: qualifying_source_category_src
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_src") }}
+
+      - name: horseman_src
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman_src") }}
+
       - name: opportunity_main_poc_contact_id_at_sqo
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_main_poc_contact_id") }}
@@ -72,3 +80,28 @@ models:
       - name: opportunity_created_by_role_group
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_role_group") }}
+
+      - name: last_sdr_meaningfull_activity_date
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__last_sdr_meaningfull_activity_date") }}
+
+      - name: last_reattribution_case_created_at
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__last_reattribution_case_created_at") }}
+
+      - name: last_qsc_reattribution_case
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__last_qsc_reattribution_case") }}
+
+      - name: opportunity_name
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_name") }}
+
+      - name: opportunity_created_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_created_date") }}
+
+      - name: opportunity_created_by_id
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_id") }}
+
