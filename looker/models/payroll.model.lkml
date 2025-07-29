@@ -436,6 +436,13 @@ explore: fact_payslips {
     sql_on: ${payroll_packages.payroll_event_external_id} = ${fact_gp_payroll_event_versions.payroll_event_id} and ${payroll_packages.payroll_event_external_version} = ${fact_gp_payroll_event_versions.version} ;;
   }
 
+  join: dim_organization {
+    view_label: "Payroll Organization Dim"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
 
 }
 
@@ -623,7 +630,9 @@ explore: fact_payroll_entities_activity  {
       dim_organization.industry,
       dim_organization.csm_id,
       dim_organization.csm,
-      dim_organization.csm_email
+      dim_organization.csm_email,
+      dim_organization.tag_name_list,
+      dim_organization.has_paygroup_tag
     ]
   }
 
