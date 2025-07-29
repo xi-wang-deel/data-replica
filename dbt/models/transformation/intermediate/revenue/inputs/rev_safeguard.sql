@@ -5,6 +5,7 @@
     tags = ['hourly', 'revenue']
 ) }}
 
+
 with input_source as (
     select * from {{ source('google_sheets_inhouse_ingestion', 'historic_safeguard_revenues') }}
 

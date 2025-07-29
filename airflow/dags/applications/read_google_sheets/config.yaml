@@ -181,7 +181,7 @@
   owner: finance
 
 - table_name: rpt_safeguard_revenues
-  sheet_url: https://docs.google.com/spreadsheets/d/1g7b3mqYbmtRLScv0C9OT9uIypkpRwDNqaCobiAWRotM/edit?gid=0#gid=0
+  sheet_url: https://docs.google.com/spreadsheets/d/1AWFLYtp0cerSqq0DZtomvposexBwup3K76ojLZIZcNI/edit?gid=0#gid=0
   named_range: fivetran_ingestion
   schedule: HOURS_01
   owner: data_platform
