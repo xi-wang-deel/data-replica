@@ -1284,6 +1284,17 @@ This represents the latest date the client that the client can give Deel notice 
         end ;;
   }
 
+  dimension: d_opportunity_decided_date {
+    group_label: "Dynamic Dimension"
+    sql:
+        case
+          when {% parameter salesforce_opportunities.period_component %} = 'Date' then  to_char(${opportunity_decided_date})
+          when {% parameter salesforce_opportunities.period_component %} = 'Week' then  to_char(${opportunity_decided_week})
+          when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${opportunity_decided_month})
+          when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${opportunity_decided_quarter})
+        end ;;
+  }
+
   dimension: d_opportunity_close_date {
     group_label: "Dynamic Dimension"
     sql:
@@ -1971,7 +1982,12 @@ This represents the latest date the client that the client can give Deel notice 
       partner_credits,
       partnership_sub_type,
       in_quarter,
-      is_opportunity_won
+      is_opportunity_won,
+      d_opportunity_sales_qualified_date,
+      d_opportunity_proposal_negotiation_date,
+      d_opportunity_decided_date,
+      d_opportunity_close_date,
+      period_component
     ]
   }
 
