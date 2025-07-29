@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_employees__pmc_calibration_scores
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets_inhouse_ingestion.pmc_calibration_scores source for downstream data modeling.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - worker_id
+            - cycle
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc("stg_employees__pmc_calibration_scores__worker_id") }}
+      
+      - name: cycle
+        description: |
+          {{ doc("stg_employees__pmc_calibration_scores__cycle") }}
+      
+      - name: calibrated_score
+        description: |
+          {{ doc("stg_employees__pmc_calibration_scores__calibrated_score") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_employees__pmc_calibration_scores___row") }}
+      
+      - name: inserted_at
+        description: |
+          {{ doc("stg_employees__pmc_calibration_scores__inserted_at") }}
+      
