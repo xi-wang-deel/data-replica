@@ -15,7 +15,7 @@
     'mobility_immigration_visa_cancellation','mobility_immigration_work_permit', 'mobility_notification_change_of_employer',
     'mobility_business_visa_document_preparation', 'mobility_business_visa_issuance', 'mobility_business_visa_travel_letter',
     'mobility_document_preparation', 'mobility_h1_b_lottery', 'mobility_document_collection', 'mobility_immigration_consultation',
-    'mobility_notification_prefecture')
+    'mobility_notification_prefecture', 'mobility_business_visa_application')
     %}
 
 {% set government_fees = ('mobility_expense_government_fees', 'mobility_expense_mail_transportation',

@@ -2524,7 +2524,7 @@ with revenue_union as (
         type,
         currency,
         miscellaneous_fee_usd as amount_usd,
-        miscellaneous_fee_usd as amount_in_local_currency,
+        miscellaneous_fee as amount_in_local_currency,
         fx_rate,
         status,
         'Regular revenue' as modification_category
