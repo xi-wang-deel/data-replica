@@ -152,4 +152,12 @@ Financial transaction created at
 Financial reconcilation created at
 {% enddocs %}
 
+{% docs int_invoice_payments_allocation__refunded_amount %}
+Refunded amount associated with invoice payments allocation.
+{% enddocs %}
+
+{% docs int_invoice_payments_allocation__organization_id %}
+Unique identifier for the organization associated with the invoice payment allocation.
+{% enddocs %}
+
 

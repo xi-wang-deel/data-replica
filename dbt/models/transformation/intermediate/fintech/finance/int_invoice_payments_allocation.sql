@@ -73,9 +73,11 @@ payments_transaction_allocations__payments_statements as (/*payment statements f
 payments_transaction_allocations__client_balance as (/*client balances from allocation tool*/
     select
         p.*,
-        b.organization_id
+        b.organization_id,
+        b.client_balance_transaction_id,
+        b.adjusted_type
     from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }} as p
-        left join {{ ref('stg_deel_public__client_balance_transactions') }} as b
+        left join {{ ref('int_client_balance_transactions') }} as b
             on p.invoice_id = b.client_balance_transaction_id
     where
         p.resource_type = 'CLIENT_BALANCE'
@@ -87,6 +89,8 @@ base_ipt as (/* payment_transaction and invoice allocated amount */
         i.payments_transaction_id,
         i.invoice_id,
         i.organization_id,
+        null as client_balance_transaction_id,
+        null as adjusted_type,
 
         i.resource_type,
         pt.allocation_status,
@@ -128,6 +132,8 @@ payments_transaction_allocations__client_balance_exclude_ps as (/*keep only clie
         pta.payments_transaction_id,
         null as invoice_id,
         pta.organization_id,
+        pta.client_balance_transaction_id,
+        pta.adjusted_type,
 
         pta.resource_type,
         'FULLY_ALLOCATED' as allocation_status,
@@ -219,6 +225,7 @@ base_tms_grouped_rec_2024 as (
         and is_transaction_or_reconciliation_in_2024
 ),
 
+
 base_ipt_unioned_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
     select
         -- IDs
@@ -227,13 +234,29 @@ base_ipt_unioned_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
         bi.invoice_id,
         bi.organization_id,
         bi.resource_type,
-        coalesce(bt_2024.financial_transaction_id, bt_p.financial_transaction_id, bt_ip.financial_transaction_id, bt_i.financial_transaction_id)
+        coalesce(
+            bt_2024.financial_transaction_id,
+            bt_p.financial_transaction_id,
+            bt_ip.financial_transaction_id,
+            bt_i.financial_transaction_id,
+            bt_cb.financial_transaction_id
+        )
             as financial_transaction_id,
-        coalesce(bt_2024.reconciliation_id, bt_p.reconciliation_id, bt_ip.reconciliation_id, bt_i.reconciliation_id) as reconciliation_id,
-        coalesce(bt_2024.deel_platform_id, bt_p.deel_platform_id, bt_ip.deel_platform_id, bt_i.deel_platform_id) as deel_platform_id,
-        coalesce(bt_2024.financial_account_id, bt_p.financial_account_id, bt_ip.financial_account_id, bt_i.financial_account_id)
+        coalesce(bt_2024.reconciliation_id, bt_p.reconciliation_id, bt_ip.reconciliation_id, bt_i.reconciliation_id, bt_cb.reconciliation_id)
+            as reconciliation_id,
+        coalesce(bt_2024.deel_platform_id, bt_p.deel_platform_id, bt_ip.deel_platform_id, bt_i.deel_platform_id, bt_cb.deel_platform_id)
+            as deel_platform_id,
+        coalesce(
+            bt_2024.financial_account_id, bt_p.financial_account_id, bt_ip.financial_account_id, bt_i.financial_account_id, bt_cb.financial_account_id
+        )
             as financial_account_id,
-        coalesce(bt_2024.netsuite_journal_entry_id, bt_p.netsuite_journal_entry_id, bt_ip.netsuite_journal_entry_id, bt_i.netsuite_journal_entry_id)
+        coalesce(
+            bt_2024.netsuite_journal_entry_id,
+            bt_p.netsuite_journal_entry_id,
+            bt_ip.netsuite_journal_entry_id,
+            bt_i.netsuite_journal_entry_id,
+            bt_cb.netsuite_journal_entry_id
+        )
             as netsuite_journal_entry_id,
         -- Strings
         case
@@ -243,11 +266,13 @@ base_ipt_unioned_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
             when bt_i.financial_transaction_id is not null then 'invoice__invoice_id'
         end as ipt_join_type,
         bif.payment_transaction_type,
-        coalesce(bt_2024.deel_platform_type, bt_p.deel_platform_type, bt_ip.deel_platform_type, bt_i.deel_platform_type) as deel_platform_type,
-        coalesce(bt_2024.provider, bt_p.provider, bt_ip.provider, bt_i.provider) as tms_provider,
-        coalesce(bt_2024.name, bt_p.name, bt_ip.name, bt_i.name) as financial_account_name,
-        coalesce(bt_2024.currency_code, bt_p.currency_code, bt_ip.currency_code, bt_i.currency_code) as financial_account_currency,
-        coalesce(bt_2024.direction, bt_p.direction, bt_ip.direction, bt_i.direction) as direction,
+        coalesce(bt_2024.deel_platform_type, bt_p.deel_platform_type, bt_ip.deel_platform_type, bt_i.deel_platform_type, bt_cb.deel_platform_type)
+            as deel_platform_type,
+        coalesce(bt_2024.provider, bt_p.provider, bt_ip.provider, bt_i.provider, bt_cb.provider) as tms_provider,
+        coalesce(bt_2024.name, bt_p.name, bt_ip.name, bt_i.name, bt_cb.name) as financial_account_name,
+        coalesce(bt_2024.currency_code, bt_p.currency_code, bt_ip.currency_code, bt_i.currency_code, bt_cb.currency_code)
+            as financial_account_currency,
+        coalesce(bt_2024.direction, bt_p.direction, bt_ip.direction, bt_i.direction, bt_cb.direction) as direction,
         bi.allocation_status,
         -- Numerics
         bi.allocated_to_balance,
@@ -256,30 +281,32 @@ base_ipt_unioned_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
         bi.allocated_amount_usd,
         bi.total_allocated_to_invoices_amount,
         bi.reserved_funds_for_invoice,
-        coalesce(bt_2024.amount, bt_p.amount, bt_ip.amount, bt_i.amount) as tms_amount,
-        coalesce(bt_2024.fee, bt_p.fee, bt_ip.fee, bt_i.fee) as tms_fee,
-        coalesce(bt_2024.usd_amount, bt_p.usd_amount, bt_ip.usd_amount, bt_i.usd_amount) as tms_usd_amount,
-        coalesce(bt_2024.usd_fee, bt_p.usd_fee, bt_ip.usd_fee, bt_i.usd_fee) as tms_usd_fee,
+        coalesce(bt_2024.amount, bt_p.amount, bt_ip.amount, bt_i.amount, bt_cb.amount) as tms_amount,
+        coalesce(bt_2024.fee, bt_p.fee, bt_ip.fee, bt_i.fee, bt_cb.fee) as tms_fee,
+        coalesce(bt_2024.usd_amount, bt_p.usd_amount, bt_ip.usd_amount, bt_i.usd_amount, bt_cb.usd_amount) as tms_usd_amount,
+        coalesce(bt_2024.usd_fee, bt_p.usd_fee, bt_ip.usd_fee, bt_i.usd_fee, bt_cb.usd_fee) as tms_usd_fee,
         -- Booleans
         bi.is_automatically_reconciled,
         -- Dates
         -- Timestamps
         bi.created_at,
-        coalesce(bt_2024.created_at, bt_p.created_at, bt_ip.created_at, bt_i.created_at) as tms_created_at,
-        coalesce(bt_2024.reconciled_at, bt_p.reconciled_at, bt_ip.reconciled_at, bt_i.reconciled_at) as tms_reconciled_at
+        coalesce(bt_2024.created_at, bt_p.created_at, bt_ip.created_at, bt_i.created_at, bt_cb.created_at) as tms_created_at,
+        coalesce(bt_2024.reconciled_at, bt_p.reconciled_at, bt_ip.reconciled_at, bt_i.reconciled_at, bt_cb.reconciled_at) as tms_reconciled_at
 
     -- Semi-structured data
 
     from base_ipt_unioned as bi
         left join base_ipt_unioned_flag as bif
             on bi.payments_transaction_id = bif.payments_transaction_id
-        /* The IPT can be joined using 4 different formats:
+        /* The IPT can be joined using 5 different formats:
         0. Only for 2024, where the reconciliations were grouped, use the financial_transaction.payments_transaction_id to join with the ipa payments transaction
         1.	bt_p: for a many-to-many relationship, when deel_platform_type = 'InvoicePaymentTransaction'.
         2.1. bt_ip: for a 1:1 join, using the IPT payments_transaction_id as the key.
         2.2. bt_i: for a 1:1 join, using the TMS deel_platform_id as the key.
             The bt_ip format (2.1) was introduced in 2024 and is more reliable, taking priority over the bt_i format (2.2).
-            There may be some overlap between 2.1 and 2.2 for certain transactions, which is why null checks for bt_ip.payments_transaction_id were included. */
+            There may be some overlap between 2.1 and 2.2 for certain transactions, which is why null checks for bt_ip.payments_transaction_id were included.
+        3. bt_cb: for a 1:1 join with the ClientBalanceTransaction, using the payments_transaction_id as the key.
+         */
         left join base_tms_grouped_rec_2024 as bt_2024
             on bi.payments_transaction_id = bt_2024.transaction_payments_transaction_id
 
@@ -308,6 +335,19 @@ base_ipt_unioned_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
                 and bt_2024.transaction_payments_transaction_id is null
                 and bt_p.transaction_payments_transaction_id is null
                 and bt_ip.payments_transaction_id is null
+        left join base_tms as bt_cb
+            on
+                bi.client_balance_transaction_id = bt_cb.deel_platform_id
+                and bt_cb.deel_platform_type = 'ClientBalance'
+                and bi.adjusted_type = 'BALANCE_TRANSFER'
+
+
+                /*this join should only occur if the joins above do not return results*/
+                and bt_2024.transaction_payments_transaction_id is null
+                and bt_p.deel_platform_id is null
+                and bt_ip.payments_transaction_id is null
+                and bt_i.deel_platform_id is null
+
 ),
 
 duplicated_financial_transaction as ( /*find duplicated financial transactions, this is an error in tms*/
