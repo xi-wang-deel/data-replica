@@ -24,7 +24,11 @@ with final as (
         price_currency,
         payment_schema,
         discount / 100 as discount
+
     from {{ source('deelit_public_stream', 'contract_addons') }}
+
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 
 )
 

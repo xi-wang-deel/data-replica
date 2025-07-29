@@ -5,65 +5,50 @@ models:
     config:
       group: deel_it
 
-    description: |
-      This staging file is for preparing the raw.deel_it_public.management_contracts source for downstream data modeling.
+    description: Staging model for management contracts from the deel_it_public source. This model cleans and prepares the management contracts data for further transformation.
 
     columns:
       - name: id
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__id") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__id") }}'
         data_tests:
           - unique
           - not_null
 
       - name: status
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__status") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__status") }}'
 
       - name: contract_id
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__contract_id") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__contract_id") }}'
 
       - name: organization_id
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__organization_id") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__organization_id") }}'
 
       - name: variant_id
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__variant_id") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__variant_id") }}'
 
       - name: pending_on
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__pending_on") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__pending_on") }}'
 
       - name: created_at
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__created_at") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__created_at") }}'
 
       - name: created_date
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__created_date") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__created_date") }}'
 
       - name: created_by
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__created_by") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__created_by") }}'
 
       - name: updated_at
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__updated_at") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__updated_at") }}'
 
       - name: updated_by
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__updated_by") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__updated_by") }}'
 
       - name: billing_to_address_id
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__billing_to_address_id") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__billing_to_address_id") }}'
 
       - name: billing_entity_id
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__billing_entity_id") }}
+        description: '{{ doc("stg_deel_it_public__management_contracts__billing_entity_id") }}'
 
       - name: hofy_subsidiary_id
-        description: |
-          {{ doc("stg_deel_it_public__management_contracts__hofy_subsidiary_id") }} 
+        description: '{{ doc("stg_deel_it_public__management_contracts__hofy_subsidiary_id") }}' 

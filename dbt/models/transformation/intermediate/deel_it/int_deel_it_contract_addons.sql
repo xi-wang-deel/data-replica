@@ -347,31 +347,29 @@ final as (
             and addon_meta.is_premium
             and not addon_meta.is_public
         ) as is_device_lifecycle_management,
-        (
-            case
-                when
-                    contract_addons.rental_contract_id is not null
-                    and contract_addons.management_contract_id is null
-                    then 'rental'
-                when
-                    contract_addons.rental_contract_id is not null
-                    and contract_addons.management_contract_id is not null
-                    then 'rental and management'
-                when
-                    contract_addons.purchase_contract_id is not null
-                    and contract_addons.management_contract_id is null
-                    then 'purchase'
-                when
-                    contract_addons.purchase_contract_id is not null
-                    and contract_addons.management_contract_id is not null
-                    then 'purchase and managment'
-                when
-                    contract_addons.management_contract_id is not null
-                    and contract_addons.rental_contract_id is null
-                    and contract_addons.purchase_contract_id is null
-                    then 'managment'
-            end
-        ) as sub_contract_type
+        case
+            when
+                contract_addons.rental_contract_id is not null
+                and contract_addons.management_contract_id is null
+                then 'rental'
+            when
+                contract_addons.rental_contract_id is not null
+                and contract_addons.management_contract_id is not null
+                then 'rental and management'
+            when
+                contract_addons.purchase_contract_id is not null
+                and contract_addons.management_contract_id is null
+                then 'purchase'
+            when
+                contract_addons.purchase_contract_id is not null
+                and contract_addons.management_contract_id is not null
+                then 'purchase and management'
+            when
+                contract_addons.management_contract_id is not null
+                and contract_addons.rental_contract_id is null
+                and contract_addons.purchase_contract_id is null
+                then 'management'
+        end as sub_contract_type
     from contract_addons
         left join addon_meta
             on contract_addons.addon_id = addon_meta.id

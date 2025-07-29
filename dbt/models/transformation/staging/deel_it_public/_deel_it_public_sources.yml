@@ -43,8 +43,11 @@ sources:
       - name: suppliers
       - name: purchase_order_items
       - name: purchase_orders
+      - name: invoices
+      - name: invoice_references
       - name: invoice_entries
       - name: contract_addons
       - name: addon_discounts
       - name: management_contracts
+      - name: repayment_plans
       - name: organization_contracts

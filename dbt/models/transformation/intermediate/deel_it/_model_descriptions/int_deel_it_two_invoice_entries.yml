@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_deel_it_two_invoice_entries
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that identifies invoice entries that are or could be two invoices by analyzing contract history and invoice references
+
+    columns:
+      - name: invoice_entry_id
+        description: '{{ doc("int_deel_it_two_invoice_entries__invoice_entry_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: is_or_could_be_two_invoice
+        description: '{{ doc("int_deel_it_two_invoice_entries__is_or_could_be_two_invoice") }}' 

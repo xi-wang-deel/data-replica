@@ -27,6 +27,9 @@ with final as (
         hofy_subsidiary_id
     from {{ source('deelit_public_stream', 'management_contracts') }}
 
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
+
 )
 
 select *

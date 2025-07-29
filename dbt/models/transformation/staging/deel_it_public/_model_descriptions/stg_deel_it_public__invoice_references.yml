@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__invoice_references
+    config:
+      group: deel_it
+
+    description: Staging model for invoice references from the deel_it_public source. This model cleans and prepares the invoice reference data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__invoice_references__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reference
+        description: '{{ doc("stg_deel_it_public__invoice_references__reference") }}'
+
+      - name: two_api
+        description: '{{ doc("stg_deel_it_public__invoice_references__two_api") }}'
+
+      - name: two_spreadsheet
+        description: '{{ doc("stg_deel_it_public__invoice_references__two_spreadsheet") }}' 

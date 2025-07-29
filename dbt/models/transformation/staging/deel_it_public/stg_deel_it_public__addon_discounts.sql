@@ -10,22 +10,17 @@
 
 with source as (
 
-    select *
-    from {{ source('deelit_public_stream', 'addon_discounts') }}
-
-),
-
-renamed as (
-
     select
         id,
         addon_id,
         durations_from,
         durations_to,
         coalesce(durations_to, durations_from, 0) - coalesce(durations_from, 0) as durations,
-        regexp_replace(payment_schemas, '[{}"]', '') as payment_schemas,
+        trim(array_to_string(payment_schemas::array, ', '), '{}') as payment_schemas,
         discount / 100 as discount_percent
-    from source
+    from {{ source('deelit_public_stream', 'addon_discounts') }}
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 
 ),
 
@@ -43,7 +38,7 @@ ranked_by_id as (
             partition by addon_id, durations, payment_schemas
             order by id desc
         ) as idx_desc
-    from renamed
+    from source
 
 ),
 
