@@ -24,6 +24,7 @@ include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
 include: "/looker/views/core/invoices/*/*dim_invoice_attributes.view.lkml"
 include: "/looker/views/core/base/dim_user.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country_extended.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_date.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
@@ -2288,6 +2289,13 @@ explore: fact_payroll_processing {
     type: left_outer
     relationship: one_to_many
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${payroll_packages.payroll_event_external_id} ;;
+  }
+
+  join: dim_country_extended {
+    view_label: "Payroll Legal Entity Country Dim"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_processing.payroll_legal_entity_country_code} = ${dim_country_extended.alpha_2} ;;
   }
 
 }
