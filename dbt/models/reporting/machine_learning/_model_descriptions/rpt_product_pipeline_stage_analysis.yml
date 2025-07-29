@@ -7,7 +7,7 @@ models:
     description: |
       Owner: Daniel Ko
 
-      Table that takes 3 months of Salesforce opportunities to analyse stage flow.
+      Table that takes 6 months of Salesforce opportunities to analyse stage flow.
       Analysis is at opportunity_type/opportunity_owner_region/product_code/stage_name grain.
     columns:
       - name: primary_key
@@ -65,3 +65,6 @@ models:
       - name: days_to_closed_won
         description: |
           {{ doc("rpt_product_pipeline_stage_analysis__days_to_closed_won") }}
+      - name: days_to_go_live
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__days_to_go_live") }}

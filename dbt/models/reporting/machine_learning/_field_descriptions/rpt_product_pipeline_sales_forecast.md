@@ -25,7 +25,7 @@ True if opportunity has not progressed for twice the average stage duration
 {% enddocs %}
 
 {% docs rpt_product_pipeline_sales_forecast__naive_start_date %}
-Coalesce of order_form_start_date and opportunity_close_date in salesforce_opportunity_line_items
+Coalesce of order_form_start_date and opportunity_close_date in salesforce_opportunity_line_items for stages Mutual Agreement/ Onboarding/ Closed Won. For other stages, opportunity_close_date in salesforce_opportunity_line_items 
 {% enddocs %}
 
 {% docs rpt_product_pipeline_sales_forecast__estimated_start_date %}
@@ -66,6 +66,10 @@ Average number of days spent in current Salesforce stage. Calculated at opportun
 
 {% docs rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_onboarding %}
 Average number of days taken from current Salesforce stage to onboarding. Calculated at opportunity_type/opportunity_owner_region/product_code/stage_name grain
+{% enddocs %}
+
+{% docs rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_go_live %}
+Average number of days taken from current Salesforce stage to go live. Calculated at opportunity_type/opportunity_owner_region/product_code/stage_name grain
 {% enddocs %}
 
 {% docs rpt_product_pipeline_sales_forecast__dynamic_avg_winrate_6_month %}

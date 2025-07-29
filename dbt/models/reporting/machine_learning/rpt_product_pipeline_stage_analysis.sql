@@ -16,6 +16,10 @@ with sales_flow as (
     where
         stage_name_ordered is not null
         and stage_name not in ('Proposal\/Negotiation', 'Closed Lost')
+
+    union all
+
+    select 8 as stage_index, 'Go Live' as stage_name
 ),
 
 sales_ops_stages as (
@@ -41,9 +45,37 @@ sales_ops_stages as (
                 so.opportunity_id = isod.opportunity_id
                 and sf.stage_name = isod.stage_name
     where
-        so.sales_qualified_date >= dateadd('month', -11, date_trunc('month', current_date()))
-        and so.sales_qualified_date <= dateadd('month', -8, date_trunc('month', current_date()))
+        so.sales_qualified_date >= dateadd('month', -13, date_trunc('month', current_date()))
+        and so.sales_qualified_date <= dateadd('month', -7, date_trunc('month', current_date()))
     group by all
+),
+
+sales_ops_stages_go_live as (
+    select
+        sos.primary_key,
+        sos.opportunity_id,
+        sos.account_id,
+        sos.opportunity_name,
+        sos.opportunity_owner_region,
+        sos.opportunity_owner_sub_region,
+        sos.opportunity_owner_segment,
+        sos.num_products,
+        sos.product_code_list,
+        sos.opportunity_type,
+        sos.opportunity_close_date,
+        sos.stage_index,
+        sos.stage_name,
+        case
+            when stage_index = 8 then cso.actual_go_live_date
+            else sos.reached_stage_date
+        end as reached_stage_date
+    from sales_ops_stages as sos
+    left join (select sf_opportunity_id, max(actual_go_live_date) as actual_go_live_date
+        from  {{ ref('cs_onboarding') }}
+    where success_plan_type = 'GP'
+    group by 1) as cso
+    on
+        sos.opportunity_id = cso.sf_opportunity_id
 ),
 
 sales_ops_stages_bounds as (
@@ -83,7 +115,7 @@ sales_ops_stages_bounds as (
                 rows between current row and unbounded following
             ) as next_stage_index
     from
-        sales_ops_stages as sos
+        sales_ops_stages_go_live as sos
 ),
 
 sales_ops_stages_interp as (
@@ -133,7 +165,7 @@ select
     datediff(
         'day',
         sosi.reached_stage_date_interp,
-        nth_value(sosi.reached_stage_date_interp, 2) from last over (
+        nth_value(sosi.reached_stage_date_interp, 3) from last over (
             partition by sosi.opportunity_id
             order by sosi.stage_index
         )
@@ -141,10 +173,18 @@ select
     datediff(
         'day',
         sosi.reached_stage_date_interp,
+        nth_value(sosi.reached_stage_date_interp, 2) from last over (
+            partition by sosi.opportunity_id
+            order by sosi.stage_index
+        )
+    ) as days_to_closed_won,
+        datediff(
+        'day',
+        sosi.reached_stage_date_interp,
         last_value(sosi.reached_stage_date_interp) over (
             partition by sosi.opportunity_id
             order by sosi.stage_index
         )
-    ) as days_to_closed_won
+    ) as days_to_go_live
 from
     sales_ops_stages_interp as sosi

@@ -80,6 +80,7 @@ stage_analysis_by_region as (
         count(reached_stage_date) as num_total_opportunities,
         avg(days_to_next_stage) as avg_days_to_next_stage,
         avg(days_to_onboarding) as avg_days_to_onboarding,
+        avg(days_to_go_live) as avg_days_to_go_live,
         count(
             case
                 when
@@ -164,6 +165,7 @@ line_items_stage_analysis as (
         lij.*,
         sum(sabr.avg_days_to_next_stage * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_next_stage,
         sum(sabr.avg_days_to_onboarding * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_onboarding,
+        sum(sabr.avg_days_to_go_live * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_go_live,
         case
             when lij.stage_name in ('Onboarding', 'Closed Won') then 1
             else sum(sabr.winrate_6_month * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities)
@@ -356,13 +358,14 @@ final as (
         -- Onboarding estimation dynamic timing logic
         lisa.avg_days_to_next_stage as dynamic_avg_days_to_next_stage,
         lisa.avg_days_to_onboarding as dynamic_avg_days_to_onboarding,
+        lisa.avg_days_to_go_live as dynamic_avg_days_to_go_live,
         lisa.avg_winrate_6_month as dynamic_avg_winrate_6_month,
         case
             when lisa.stage_name in ('Closed Won', 'Onboarding') then false
             when lisa.num_days_since_last_stage_change > dynamic_avg_days_to_next_stage * 2 then true
             else false
         end as dynamic_is_stale_opportunity,
-        current_date() + dynamic_avg_days_to_onboarding - lisa.num_days_since_last_stage_change as dynamic_estimated_start_date,
+        current_date() + dynamic_avg_days_to_go_live - lisa.num_days_since_last_stage_change as dynamic_estimated_start_date,
         -- Onboarding estimation dynamic timing logic QA
         case
             when

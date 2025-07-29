@@ -128,6 +128,9 @@ models:
       - name: dynamic_avg_days_to_onboarding
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_onboarding") }}
+      - name: dynamic_avg_days_to_go_live
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_go_live") }}
       - name: dynamic_avg_winrate_6_month
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_winrate_6_month") }}
