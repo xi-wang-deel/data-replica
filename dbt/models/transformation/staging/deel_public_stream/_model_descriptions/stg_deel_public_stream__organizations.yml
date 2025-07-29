@@ -70,10 +70,6 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__organizations__compliance_review") }}
       
-      - name: approval_status
-        description: |
-          {{ doc("stg_deel_public_stream__organizations__approval_status") }}
-      
       - name: contract_document_renderer_type
         description: |
           {{ doc("stg_deel_public_stream__organizations__contract_document_renderer_type") }}

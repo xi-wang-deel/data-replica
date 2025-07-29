@@ -30,7 +30,6 @@ with final as (
         extracteddomain,
         extractedname,
         compliance_review,
-        approval_status,
         contract_document_renderer_type,
         website_url,
         financial_poc_full_name,

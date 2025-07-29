@@ -60,10 +60,6 @@ TBD
 TBD
 {% enddocs %}
 
-{% docs stg_deel_public_stream__organizations__approval_status %}
-TBD
-{% enddocs %}
-
 {% docs stg_deel_public_stream__organizations__contract_document_renderer_type %}
 TBD
 {% enddocs %}
