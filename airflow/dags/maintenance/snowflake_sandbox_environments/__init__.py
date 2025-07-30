@@ -19,7 +19,7 @@ sand_dbs = [
     "PEOPLE_ANALYTICS",
     "DATA_SCIENCE",
 ]
-dev_dbs = sand_dbs + ["RAW", "CUSTOMER_ANALYTICS_REPORTING"]
+dev_dbs = sand_dbs + ["RAW"]
 
 
 default_args = {
