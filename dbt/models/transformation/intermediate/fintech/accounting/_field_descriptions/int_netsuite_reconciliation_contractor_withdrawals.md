@@ -97,6 +97,14 @@ Flag if the withdrawal has many reconciliations
 For netsuite only transaction, indicates if it's a valid reconciliation
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_withdrawals__is_netsuite_only_with_failed_withdrawal %}
+For netsuite only transaction, indicates if it's a failed withdrawal
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__is_date_match %}
+Boolean indicating if both ns and platform date are matching.
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_withdrawals__source %}
 Describes from which type of reconciliation this records is coming from.
 {% enddocs %}

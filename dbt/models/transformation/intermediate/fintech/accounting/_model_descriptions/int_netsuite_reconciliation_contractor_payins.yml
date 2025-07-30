@@ -73,6 +73,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__invoice_id") }}
 
+      - name: failed_payout_financial_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__failed_payout_financial_transaction_id") }}
+
       - name: amount_lc
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__amount_lc") }}

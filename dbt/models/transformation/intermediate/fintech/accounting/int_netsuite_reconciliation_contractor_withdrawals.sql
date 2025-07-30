@@ -19,7 +19,8 @@ with load_netsuite as ( /* ns transactions */
 load_netsuite_fx_reevaluation as (
     select *
     from {{ ref('int_netsuite_fx_reevaluation') }}
-    where account_number in ('132001', '132000')
+    where
+        account_number in ('132001', '132000')
         and reversal_date is null
 ),
 
@@ -180,10 +181,14 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        case
+            when ns.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
         iff(count(distinct b.tms_reconciliation_id) over (partition by b.transaction_id) > 1, true, false) as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
+        b.is_subledger_transaction,
 
         -- Dates
         ns.ns_transaction_date,
@@ -239,10 +244,14 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        case
+            when ns.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
+        b.is_subledger_transaction,
 
         -- Dates
         ns.ns_transaction_date,
@@ -302,10 +311,14 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        case
+            when ns.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
+        b.is_subledger_transaction,
 
         -- Dates
         ns.ns_transaction_date,
@@ -360,10 +373,14 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        case
+            when ns.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
+        b.is_subledger_transaction,
 
         -- Dates
         ns.ns_transaction_date,
@@ -421,6 +438,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
+        b.is_subledger_transaction,
 
         -- Dates
         null as ns_transaction_date,
@@ -479,6 +497,7 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
+        b.is_subledger_transaction,
 
         -- Dates
         null as ns_transaction_date,
@@ -494,6 +513,122 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
     from load_contractor_balances as b
     where
         b.transaction_subtype = 'lc_pair advance_out'
+),
+
+pay_out_manual_deduction_from_contractor as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as ns_journal_entry_id,
+        null as ns_profile_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        null as ns_list_transaction_id,
+        null as ns_repayment_id,
+        null as ns_payout_fee_id,
+        null as ns_advance_repayment_id,
+
+        -- Strings
+        'pay_out_manual_deduction_from_contractor' as source,
+        b.transaction_currency,
+        b.contract_contractor_type,
+        null as ns_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        null as ns_amount_lc,
+        null as ns_amount_usd,
+        b.amount_local_currency as diff_lc,
+        b.amount_usd as diff_usd,
+
+        -- Booleans
+        b.is_contractor_blocked,
+        false as ns_is_ns_automated_creation,
+        false as has_same_profile_id,
+        null as is_tms_reconciled,
+        false as is_amount_consistent,
+        false as is_withdrawal_with_many_reconciliations,
+        null as is_netsuite_only_with_existing_reconciliation,
+        null as is_netsuite_only_with_failed_withdrawal,
+        b.is_subledger_transaction,
+
+        -- Dates
+        null as ns_transaction_date,
+        null as ns_reversal_date,
+        b.tms_transaction_date,
+        b.accounting_transaction_at::date as platform_date,
+
+        -- Timestamps
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+    where
+        b.transaction_subtype = 'pay_out manual deduction from contractor'
+),
+
+pay_out_alviere_migration as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as ns_journal_entry_id,
+        null as ns_profile_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        null as ns_list_transaction_id,
+        null as ns_repayment_id,
+        null as ns_payout_fee_id,
+        null as ns_advance_repayment_id,
+
+        -- Strings
+        'pay_out_alviere_migration' as source,
+        b.transaction_currency,
+        b.contract_contractor_type,
+        null as ns_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        null as ns_amount_lc,
+        null as ns_amount_usd,
+        b.amount_local_currency as diff_lc,
+        b.amount_usd as diff_usd,
+
+        -- Booleans
+        b.is_contractor_blocked,
+        false as ns_is_ns_automated_creation,
+        false as has_same_profile_id,
+        null as is_tms_reconciled,
+        false as is_amount_consistent,
+        false as is_withdrawal_with_many_reconciliations,
+        null as is_netsuite_only_with_existing_reconciliation,
+        null as is_netsuite_only_with_failed_withdrawal,
+        b.is_subledger_transaction,
+
+        -- Dates
+        null as ns_transaction_date,
+        null as ns_reversal_date,
+        b.tms_transaction_date,
+        b.accounting_transaction_at::date as platform_date,
+
+        -- Timestamps
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+    where
+        b.transaction_subtype = 'pay_out alviere migration'
 ),
 
 unioned_platform as ( /* union of all logic */
@@ -514,6 +649,12 @@ unioned_platform as ( /* union of all logic */
     union all
     select *
     from lc_pair_advance_out
+    union all
+    select *
+    from pay_out_manual_deduction_from_contractor
+    union all
+    select *
+    from pay_out_alviere_migration
 ),
 
 payout_transaction_not_implemented as (
@@ -556,6 +697,7 @@ payout_transaction_not_implemented as (
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
+        b.is_subledger_transaction,
 
         -- Dates
         null as ns_transaction_date,
@@ -623,6 +765,7 @@ transaction_netsuite_only as (
         false as is_withdrawal_with_many_reconciliations,
         iff(r.reconciliation_id is not null, true, false) as is_netsuite_only_with_existing_reconciliation,
         iff(w.status in ('cancelled', 'failed'), true, false) as is_netsuite_only_with_failed_withdrawal,
+        null as is_subledger_transaction,
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
@@ -693,6 +836,7 @@ netsuite_only_fx_reevaluation as (
         null as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
+        null as is_subledger_transaction,
 
         -- Dates
         transaction_date as ns_transaction_date,
@@ -773,9 +917,22 @@ final as ( /* final table */
         contract_contractor_type,
         ns_currency,
         case
-            when source = 'payout_withdrawals' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
+            when source = 'payout_withdrawals' and is_tms_reconciled = false
+                then
+                    case
+                        when is_subledger_transaction = true then 'Case 01.99: Not TMS Reconciled | is_subledger = TRUE'
+                        else 'Case 01.00: Not TMS Reconciled'
+                    end
             when source = 'payout_withdrawals' and is_withdrawal_with_many_reconciliations = true then 'Case 01: Withdrawal with many reconciliation'
-            when ns_journal_entry_id is null then 'Case 02: Missing in NS'
+            when ns_journal_entry_id is null
+                then
+                    case
+                        when is_subledger_transaction = true then 'Case 02.99: Missing in NS | is_subledger = TRUE'
+                        when
+                            source in ('pay_out_manual_deduction_from_contractor', 'pay_out_alviere_migration')
+                            then 'Case 02.03: Missing in NS (non-implemented payout)'
+                        else 'Case 02.00: Missing in NS'
+                    end
             when transaction_currency = ns_currency
                 then -- Compares USD & LC amount
                     case
@@ -794,7 +951,15 @@ final as ( /* final table */
                             abs(diff_usd) > 10 and has_same_profile_id = false
                             then 'Case 06: LC Amount Matching & USD Amount Not Matching | Currency matching | Not matching profile'
                         -- LC Amount Matching - USD Matching
-                        when has_same_profile_id = true then 'Case 07: LC Amount Matching & USD Amount Matching | Currency matching | Same profile'
+                        when has_same_profile_id = true
+                            then
+                                case
+                                    when
+                                        is_subledger_transaction = true
+                                        then
+                                            'Case 07.99: LC Amount Matching & USD Amount Matching | Currency matching | Same profile | is_subledger = TRUE'
+                                    else 'Case 07.00: LC Amount Matching & USD Amount Matching | Currency matching | Same profile'
+                                end
                         when
                             has_same_profile_id = false
                             then 'Case 08: LC Amount Matching & USD Amount Matching | Currency matching | Not matching profile'

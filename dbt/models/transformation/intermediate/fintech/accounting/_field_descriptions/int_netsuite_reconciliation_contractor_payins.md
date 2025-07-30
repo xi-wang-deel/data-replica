@@ -56,6 +56,10 @@ Platform Transaction ID
 Platform Invoice ID
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_payins__failed_payout_financial_transaction_id %}
+Reconciliation id for failed payout
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_payins__amount_lc %}
 Transaction amount in LKC
 {% enddocs %}

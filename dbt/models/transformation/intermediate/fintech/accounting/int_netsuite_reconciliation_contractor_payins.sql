@@ -16,11 +16,21 @@ with load_netsuite as ( /* ns transactions */
         and reversal_date is null
 ),
 
+int_transactions as (
+    select *
+    from {{ ref('int_transactions') }}
+),
+
+int_contractor_withdrawals_fintech_margin as (
+    select *
+    from {{ ref('int_contractor_withdrawals_fintech_margin') }}
+),
+
 load_netsuite_fx_reevaluation as (
     select *
-
     from {{ ref('int_netsuite_fx_reevaluation') }}
-    where account_number in ('132001', '132000')
+    where
+        account_number in ('132001', '132000')
         and reversal_date is null
 ),
 
@@ -116,6 +126,31 @@ netsuite_by_commision_microserve_transaction as ( /* ns group by transaction id 
     group by all
 ),
 
+netsuite_by_cross_border_refund_transaction as ( /* ns group by transaction id */
+    select
+        ft.transaction_id as ns_transaction_id,
+        tl.external_id as ns_external_id,
+        tl.profile_id as ns_profile_id,
+        tl.invoice_id as ns_invoice_id,
+        tl.transaction_date as ns_transaction_date,
+        tl.is_ns_automated_creation as ns_is_ns_automated_creation,
+        sum(tl.lc_amount) as ns_amount_lc,
+        round(sum(tl.usd_amount), 2) as ns_amount_usd,
+        array_to_string(array_agg(tl.journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(tl.transaction_id), ',') as ns_list_transaction_id,
+        array_to_string(array_agg(tl.currency), ',') as ns_currency
+
+    from load_netsuite as tl
+        left join int_contractor_withdrawals_fintech_margin as wfm
+            on tl.external_id = concat(wfm.withdrawal_id, 'manualup')
+        left join int_transactions as ft
+            on wfm.transaction_id = regexp_substr(ft.item_id, '\\d+')
+    where
+        tl.transaction_date is not null
+        and ft.item_id ilike '%cross_border_refund%'
+    group by all
+),
+
 load_contractor_balances as (
     select
         cb.transaction_id,
@@ -128,6 +163,7 @@ load_contractor_balances as (
         cb.paid_at,
         cb.accounting_transaction_at,
         date_trunc('day', cb.paid_at) as paid_date,
+        cb.is_subledger_transaction,
         cb.is_contractor_blocked,
         ci.invoice_id,
         ci.paid_at as invoice_paid_at,
@@ -194,8 +230,12 @@ payin_invoice as (
         ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        case
+            when ns.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
         null as is_valid_child_invoice,
+        b.is_subledger_transaction,
 
         -- Dates
         ns.ns_transaction_date,
@@ -257,8 +297,12 @@ payin_invoice_reconciled_by_transaction as (
         ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        case
+            when ns.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
         null as is_valid_child_invoice,
+        b.is_subledger_transaction,
 
         -- Dates
         ns.ns_transaction_date,
@@ -321,8 +365,12 @@ pay_in_commission_microverse as (
         ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        case
+            when ns.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
         null as is_valid_child_invoice,
+        b.is_subledger_transaction,
 
         -- Dates
         ns.ns_transaction_date,
@@ -383,8 +431,12 @@ payin_deel_advance as (
         ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        case
+            when ns.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
         null as is_valid_child_invoice,
+        b.is_subledger_transaction,
 
         -- Dates
         ns.ns_transaction_date,
@@ -444,8 +496,12 @@ payin_funding_transaction as (
         ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        case
+            when ns.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
         null as is_valid_child_invoice,
+        b.is_subledger_transaction,
 
         -- Dates
         ns.ns_transaction_date,
@@ -503,8 +559,12 @@ payin_deel_advance as (
         ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        case
+            when ns.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
         null as is_valid_child_invoice,
+        b.is_subledger_transaction,
 
         -- Dates
         ns.ns_transaction_date,
@@ -567,6 +627,7 @@ payin_null_subtype as (
         null as is_tms_reconciled,
         false as is_amount_consistent,
         null as is_valid_child_invoice,
+        b.is_subledger_transaction,
 
         -- Dates
         null as ns_transaction_date,
@@ -627,6 +688,7 @@ lc_pair_advance_in as (
         null as is_tms_reconciled,
         false as is_amount_consistent,
         null as is_valid_child_invoice,
+        b.is_subledger_transaction,
 
         -- Dates
         null as ns_transaction_date,
@@ -688,6 +750,7 @@ pay_in_refund_to_contractor as (
         null as is_tms_reconciled,
         false as is_amount_consistent,
         null as is_valid_child_invoice,
+        b.is_subledger_transaction,
 
         -- Dates
         null as ns_transaction_date,
@@ -705,6 +768,133 @@ pay_in_refund_to_contractor as (
 
     from load_contractor_balances as b
     where b.transaction_subtype = 'pay_in refund to contractor'
+),
+
+pay_in_alviere_migration as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.invoice_id,
+        null as tms_reconciliation_id,
+        null as ns_invoice_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
+        null as ns_journal_entry_id,
+        null as ns_profile_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        null as ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
+
+        -- Strings
+
+        'pay_in_alviere_migration' as source,
+        b.transaction_currency,
+        b.contract_contractor_type,
+        null as ns_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        null as ns_amount_lc,
+        null as ns_amount_usd,
+        b.amount_local_currency as diff_lc,
+        b.amount_usd as diff_usd,
+
+        -- Booleans
+        b.is_contractor_blocked,
+        false as ns_is_ns_automated_creation,
+        false as has_same_profile_id,
+        null as is_tms_reconciled,
+        false as is_amount_consistent,
+        null as is_valid_child_invoice,
+        b.is_subledger_transaction,
+
+        -- Dates
+        null as ns_transaction_date,
+        null as ns_reversal_date,
+        b.invoice_paid_date,
+        b.paid_date,
+        b.accounting_transaction_at::date as platform_date,
+        null as tms_transaction_date,
+
+        -- Timestamps
+        b.invoice_paid_at,
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+    where b.transaction_subtype = 'pay_in alviere migration'
+),
+
+pay_in_cross_border_refund as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.invoice_id,
+        null as tms_reconciliation_id,
+        null as ns_invoice_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
+        nt.ns_journal_entry_id,
+        nt.ns_profile_id,
+        nt.ns_transaction_id,
+        null as ns_transaction_line_id,
+        nt.ns_external_id,
+        nt.ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
+
+        -- Strings
+
+        'pay_in_cross_border_refund' as source,
+        b.transaction_currency,
+        b.contract_contractor_type,
+        nt.ns_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        nt.ns_amount_lc,
+        nt.ns_amount_usd,
+        round(coalesce(b.amount_local_currency, 0) + coalesce(nt.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) + coalesce(nt.ns_amount_usd, 0), 2) as diff_usd,
+
+        -- Booleans
+        b.is_contractor_blocked,
+        nt.ns_is_ns_automated_creation,
+        coalesce(b.profile_id = nt.ns_profile_id, false) as has_same_profile_id,
+        null as is_tms_reconciled,
+        case
+            when nt.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
+        null as is_valid_child_invoice,
+        b.is_subledger_transaction,
+
+        -- Dates
+        nt.ns_transaction_date,
+        null as ns_reversal_date,
+        b.invoice_paid_date,
+        b.paid_date,
+        b.accounting_transaction_at::date as platform_date,
+        null as tms_transaction_date,
+
+        -- Timestamps
+        b.invoice_paid_at,
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+        left join netsuite_by_cross_border_refund_transaction as nt
+            on b.transaction_id = nt.ns_transaction_id
+    where b.transaction_subtype = 'pay_in cross border refund'
 ),
 
 unioned_platform as ( /* union of all logic */
@@ -731,6 +921,12 @@ unioned_platform as ( /* union of all logic */
     union all
     select *
     from lc_pair_advance_in
+    union all
+    select *
+    from pay_in_alviere_migration
+    union all
+    select *
+    from pay_in_cross_border_refund
 ),
 
 payin_transaction_not_implemented as (
@@ -774,6 +970,7 @@ payin_transaction_not_implemented as (
         null as is_tms_reconciled,
         false as is_amount_consistent,
         null as is_valid_child_invoice,
+        b.is_subledger_transaction,
 
         -- Dates
         null as ns_transaction_date,
@@ -842,6 +1039,7 @@ transaction_netsuite_only as (
         null as is_tms_reconciled,
         null as is_amount_consistent,
         iff(i.invoice_id is not null, true, false) as is_valid_child_invoice,
+        null as is_subledger_transaction,
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
@@ -910,6 +1108,7 @@ netsuite_only_fx_reevaluation as (
         null as is_tms_reconciled,
         null as is_amount_consistent,
         null as is_valid_child_invoice,
+        null as is_subledger_transaction,
 
         -- Dates
         transaction_date as ns_transaction_date,
@@ -1000,6 +1199,7 @@ final as (
                 then
                     case
                         when profile_id = 156661 then 'Case 02.00: Missing in NS (profile_id: 156661)'
+                        when is_subledger_transaction = true then 'Case 02.99: Missing in NS (others) | is_subledger = TRUE'
                         else 'Case 02.01: Missing in NS (others)'
                     end
             when transaction_currency = ns_currency
@@ -1020,7 +1220,15 @@ final as (
                             abs(diff_usd) > 10 and has_same_profile_id = false
                             then 'Case 06: LC Amount Matching & USD Amount Not Matching | Currency matching | Not matching profile'
                         -- LC Amount Matching - USD Matching
-                        when has_same_profile_id = true then 'Case 07: LC Amount Matching & USD Amount Matching | Currency matching | Same profile'
+                        when has_same_profile_id = true
+                            then
+                                case
+                                    when is_subledger_transaction = true
+                                        then
+                                            'Case 07.99: LC Amount Matching & USD Amount Matching'
+                                            || ' | Currency matching | Same profile | is_subledger = TRUE'
+                                    else 'Case 07.00: LC Amount Matching & USD Amount Matching | Currency matching | Same profile'
+                                end
                         when
                             has_same_profile_id = false
                             then 'Case 08: LC Amount Matching & USD Amount Matching | Currency matching | Not matching profile'

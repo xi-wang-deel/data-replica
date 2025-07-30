@@ -109,6 +109,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_netsuite_only_with_existing_reconciliation") }}
 
+      - name: is_netsuite_only_with_failed_withdrawal
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_netsuite_only_with_failed_withdrawal") }}
+
       - name: is_tms_reconciled
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_tms_reconciled") }}
@@ -116,6 +120,10 @@ models:
       - name: is_contractor_blocked
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_contractor_blocked") }}
+
+      - name: is_date_match
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_date_match") }}
 
       - name: source
         description: |
