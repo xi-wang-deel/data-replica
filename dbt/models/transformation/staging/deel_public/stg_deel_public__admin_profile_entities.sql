@@ -10,15 +10,26 @@
 
 with entities_snapshot as (
     select
-        *,
+        snapshot.*,
+        (raw.id is null) as is_row_deleted,
         -- a new surrogate key has to be generated here in order to group all rows together before and after the impact in this PR https://github.com/letsdeel/data/pull/15554/files
-        {{ dbt_utils.generate_surrogate_key(['legal_entity_id', 'assignment_id', 'admin_profile_id', 'type']) }}
+        {{ dbt_utils.generate_surrogate_key(['snapshot.legal_entity_id', 'snapshot.assignment_id', 'snapshot.admin_profile_id', 'snapshot.type']) }}
             as entity_role_profile_type_unique_key,
         {{ dbt_utils.generate_surrogate_key([
-            'legal_entity_id', 'admin_profile_id', 'assignment_id', 'type', 'created_at', 'updated_at', 'fivetran_deleted'
+            'snapshot.legal_entity_id', 'snapshot.admin_profile_id', 'snapshot.assignment_id', 'snapshot.type', 'snapshot.created_at', 'snapshot.updated_at', 'snapshot.fivetran_deleted'
         ]) }} as deduplication_key, -- used to deduplicate rows caused by the PR linked above
-        row_number() over (partition by entity_role_profile_type_unique_key order by dbt_valid_from asc) as rank_valid_from --rank to later flag cases deleted before the macro existed
-    from {{ ref('deel_public__base_admin_profile_entities_snapshot') }}
+        row_number() over (partition by entity_role_profile_type_unique_key order by snapshot.dbt_valid_from asc) as rank_valid_from --rank to later flag cases deleted before the macro existed
+    from {{ ref('deel_public__base_admin_profile_entities_snapshot') }} as snapshot
+    -- temp fix to flag rows where the data no longer exists in raw and is not deleted the standard way (flagged by fivetran_deleted)
+    -- the problem is that it creates multiple entries in the snapshot model without deactivating the previous ones
+    -- raised here https://letsdeel.slack.com/archives/C06BXR86VJ7/p1753849705324329
+        left join {{ source('deel_public', 'admin_profile_entities') }} as raw
+            on
+                snapshot.id = raw.id
+                and snapshot.admin_profile_id = raw.admin_profile_id
+                and snapshot.assignment_id = raw.assignment_id
+                and snapshot.legal_entity_id = raw.legal_entity_id
+                and snapshot.type = raw.type
 ),
 
 deduplicate_data as (
@@ -38,11 +49,11 @@ deduplicate_data as (
         admin_profile_id,
         assignment_id,
         type,
-        fivetran_deleted,
+        (is_row_deleted or fivetran_deleted) as combined_deleted_flag,
         created_at,
         updated_at,
         min(iff(rank_valid_from = 1, created_at, dbt_valid_from)) as valid_from, -- to cover cases when the record was deleted before macro or new cases when the dbt_valid_from captures the following day
-        max(iff(fivetran_deleted = true and dbt_valid_to is null, fivetran_synced, dbt_valid_to)) as valid_to -- to cover cases when the record was deleted before macro
+        max(iff(combined_deleted_flag = true and dbt_valid_to is null, fivetran_synced, dbt_valid_to)) as valid_to -- to cover cases when the record was deleted before macro
 
     from entities_snapshot
 
@@ -69,7 +80,7 @@ final as (
         row_number() over (partition by entity_role_profile_unique_key order by valid_from desc) as entity_role_profile_order_desc,
 
         -- Booleans
-        (not fivetran_deleted) as is_entity_profile_assignment_active,
+        (not combined_deleted_flag) as is_entity_profile_assignment_active,
 
         -- Dates
 

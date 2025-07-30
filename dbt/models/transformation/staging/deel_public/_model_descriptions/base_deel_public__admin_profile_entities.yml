@@ -13,9 +13,6 @@ models:
         description: |
           {{ doc("base_deel_public__admin_profile_entities__id") }}
 
-      - name: entity_role_profile_unique_key
-        description: |
-          {{ doc("base_deel_public__admin_profile_entities__entity_role_profile_unique_key") }}
         data_tests:
           - not_null
           - unique

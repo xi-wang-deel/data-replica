@@ -6,7 +6,8 @@
     target_schema = 'deel_public',
     unique_key = 'country_role_profile_unique_key',
     strategy = 'check',
-    check_cols = ['fivetran_deleted']
+    check_cols = ['fivetran_deleted'],
+    hard_deletes = 'invalidate'
   )
 }}
 
