@@ -80,28 +80,29 @@ jira_groups_mapping as (
 ),
 
 gtm_product_feature_details as (
-    select product_feature_list,
-           product_team,
-           product_vertical,
-           product_manager,
-           product_head,
-           product_director,
-           engineering_manager,
-           engineering_director,
-           row_number() over (
-              partition by product_feature_list
-              order by
+    select
+        product_feature_list,
+        product_team,
+        product_vertical,
+        product_manager,
+        product_head,
+        product_director,
+        engineering_manager,
+        engineering_director,
+        row_number() over (
+            partition by product_feature_list
+            order by
                 -- fewest nulls first
                 (
-                  case when product_team is null then 1 else 0 end +
-                  case when product_vertical is null then 1 else 0 end +
-                  case when product_manager is null then 1 else 0 end +
-                  case when product_head is null then 1 else 0 end +
-                  case when product_director is null then 1 else 0 end +
-                  case when engineering_manager is null then 1 else 0 end +
-                  case when engineering_director is null then 1 else 0 end
+                    case when product_team is null then 1 else 0 end
+                    + case when product_vertical is null then 1 else 0 end
+                    + case when product_manager is null then 1 else 0 end
+                    + case when product_head is null then 1 else 0 end
+                    + case when product_director is null then 1 else 0 end
+                    + case when engineering_manager is null then 1 else 0 end
+                    + case when engineering_director is null then 1 else 0 end
                 ) asc
-            ) as row_rank
+        ) as row_rank
     from {{ ref('stg_google_sheets_deel__product_feature_list_and_scope') }}
 ),
 
@@ -608,6 +609,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_17406_offboarding_stage,
         aifhf.customfield_10407_reason_of_escalation,
         aifhf.customfield_17407_reason_for_offboarding,
+        aifhf.customfield_23353_termination_path,
         try_to_number(aifhf.customfield_14642_new_entity_id) as customfield_14642_new_entity_id,
         ---go_to_market_project
         ijc_fields.first_release_date,
@@ -636,13 +638,13 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_release_type,
         aifhf.gtm_rollout_plan,
         aifhf.gtm_product_feature,
-        product_feature_details.product_team product_feature_product_team,
-        product_feature_details.product_vertical product_feature_product_vertical,
-        product_feature_details.product_manager product_feature_product_manager,
-        product_feature_details.product_head product_feature_product_head,
-        product_feature_details.product_director product_feature_product_director,
-        product_feature_details.engineering_manager product_feature_engineering_manager,
-        product_feature_details.engineering_director product_feature_engineering_director,
+        product_feature_details.product_team as product_feature_product_team,
+        product_feature_details.product_vertical as product_feature_product_vertical,
+        product_feature_details.product_manager as product_feature_product_manager,
+        product_feature_details.product_head as product_feature_product_head,
+        product_feature_details.product_director as product_feature_product_director,
+        product_feature_details.engineering_manager as product_feature_engineering_manager,
+        product_feature_details.engineering_director as product_feature_engineering_director,
         aifhf.gtm_this_ticket_is_related_to,
         aifhf.gtm_pmm,
         aifhf.gtm_product_director,
@@ -1632,8 +1634,9 @@ final as ( -- final to combine all CTEs
         left join deel_org_chart as assignee_org
             on ilspr.assignee_email = assignee_org.deel_work_email
         left join gtm_product_feature_details as product_feature_details
-            on aifhf.gtm_product_feature = product_feature_details.product_feature_list
-            and product_feature_details.row_rank = 1
+            on
+                aifhf.gtm_product_feature = product_feature_details.product_feature_list
+                and product_feature_details.row_rank = 1
 
 
 )

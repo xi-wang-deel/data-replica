@@ -126,6 +126,13 @@ Source: JIRA  -customfield_17407 -
 Business Owner: rafaela.tord@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_23353_termination_path %}
+COHD Project: Termination Path
+label: Termination Path - 
+Source: JIRA  -customfield_23353 - 
+Business Owner: kristina.fomina@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_14642_new_entity_id %}
 OSHD Project: New Entity ID
 label: New Entity ID - 

@@ -221,6 +221,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_17407_reason_for_offboarding") }}
 
+      - name: customfield_23353_termination_path
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_23353_termination_path") }}
+
       - name: customfield_14642_new_entity_id
         description: |
           {{ doc("int_jira_deel_issues__customfield_14642_new_entity_id") }}

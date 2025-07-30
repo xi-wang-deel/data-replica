@@ -885,6 +885,7 @@ final as (
         issues.customfield_17406_offboarding_stage,
         issues.customfield_10407_reason_of_escalation,
         issues.customfield_17407_reason_for_offboarding,
+        issues.customfield_23353_termination_path,
         issues.customfield_14642_new_entity_id,
         issues.customfield_18152_time_required_before_automation,
         issues.customfield_18153_time_required_after_automation,
