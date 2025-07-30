@@ -24,7 +24,12 @@ view: prepaid_billing_client_contracts {
 #{
 
   set: detail {
-    fields: [prepaid_billing_client_contract_id
+    fields: [prepaid_billing_client_contract_id,
+      organization_id,
+      status,
+      start_date,
+      end_date,
+      prepaid_amount_total
     ]
   }
 
@@ -103,10 +108,59 @@ view: prepaid_billing_client_contracts {
     description: "How much the client agreed to pay for the whole contract, it will be forecasted by sales depending on products usage"
   }
 
+  dimension: superseding_sync_reference {
+    type: string
+    sql: ${TABLE}.superseding_sync_reference ;;
+    description: "The Salesforce synchronization reference key of the superseded deal to match each contract with its opportunity. Only applicable when `is_superseding` is `true`."
+  }
+
   dimension: amount_granted {
     type: number
     sql: ${TABLE}.amount_granted ;;
     description: "The total amount granted to the client, the client will receive this amount plus the prepaid as credit for fees"
+  }
+
+  dimension: loyalty_credits {
+    type: number
+    sql: ${TABLE}.loyalty_credits ;;
+    description: "Credits offered to clients who bundle multiple products, used to drive product adoption and revenue expansion"
+  }
+
+  dimension: partner_credits {
+    type: number
+    sql: ${TABLE}.partner_credits ;;
+    description: "Credits offered to new clients that were referred by participating partners"
+  }
+
+  dimension: auto_renewal_opt_out_days {
+    type: number
+    sql: ${TABLE}.auto_renewal_opt_out_days ;;
+    description: "Number of days of notice that the client must give to opt out of auto-renewing this contract"
+  }
+
+  dimension: credit_rollover_percent {
+    type: number
+    sql: ${TABLE}.credit_rollover_percent ;;
+    description: "Specifies the percentage of the yearly order form cost than can be rolled over into the next year. Value is between 0 and 1."
+    value_format_name: percent_0
+  }
+
+  dimension: is_superseding {
+    type: yesno
+    sql: ${TABLE}.is_superseding ;;
+    description: "Boolean that marks if the contract is originated by a superseding deal"
+  }
+
+  dimension: has_auto_renewal {
+    type: yesno
+    sql: ${TABLE}.has_auto_renewal ;;
+    description: "Boolean for whether the contract has the auto-renewal clause in the order form terms"
+  }
+
+  dimension: has_credit_rollover {
+    type: yesno
+    sql: ${TABLE}.has_credit_rollover ;;
+    description: "Boolean for whether the contract has the credit rollover clause in the order form terms"
   }
 
   dimension_group: start {
@@ -152,6 +206,19 @@ view: prepaid_billing_client_contracts {
     ]
     sql: ${TABLE}.created_at ;;
     description: "Timestamp when the agreement record was created"
+  }
+
+  dimension_group: auto_renewal_opt_out {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.auto_renewal_opt_out_date ;;
+    description: "If the order form has auto renewal, this is the last date at which the client can give notice not to renew"
   }
 
   dimension_group: canceled {

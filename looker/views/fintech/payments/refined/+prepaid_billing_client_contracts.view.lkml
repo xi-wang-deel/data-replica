@@ -25,10 +25,7 @@ view: +prepaid_billing_client_contracts  {
 ############
 
 #{
-  set: detail {
-    fields: [prepaid_billing_client_contract_id
-    ]
-  }
+
 #}
 
 #########################
