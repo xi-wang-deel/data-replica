@@ -40,6 +40,7 @@ final as (
         f.department_tier_2,
         f.department_tier_3,
         f.department_tier_4,
+        f.division,
         f.contract_country,
         f.simplified_job_title,
         f.job_title,

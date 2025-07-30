@@ -62,3 +62,53 @@ models:
       - name: department_top_level
         description: |
           {{ doc('dim_deel_employees_hris__department_top_level')}}
+
+      - name: division
+        description: |
+          {{ doc("dim_deel_org_structure__division") }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc('ddd_int_workers__manager_work_email') }}
+
+      - name: was_terminated_this_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_terminated_this_month") }}
+
+      - name: ops_department
+        description: |
+          {{ doc('fact_workers_monthly_activity__ops_department') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_preferred_name') }}
+
+      - name: was_active_last_day_of_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_last_day_of_month") }}
+
+      - name: manager_job_title
+        description: ""
+
+      - name: manager_simplified_job_title
+        description: ""
+
+      - name: was_hired_this_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_hired_this_month") }}
+
+      - name: was_active_whole_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_whole_month") }}
+
+      - name: role_type
+        description: |
+          {{ doc("fact_ops_deelers_daily__role_type") }}
+
+      - name: is_active_role_type
+        description: |
+          {{ doc("fact_ops_deelers_daily__is_active_role_type") }}
+
+      - name: is_active_end_of_month_or_now
+        description: |
+          {{ doc("fact_ops_deelers_daily__is_active_end_of_month_or_now") }}

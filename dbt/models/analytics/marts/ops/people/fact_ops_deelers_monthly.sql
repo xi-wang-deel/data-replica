@@ -21,43 +21,10 @@
 with fact_ops_deeler_headcount as (
     select
         *,
-        case
-            when was_terminated_this_month and was_active_last_day_of_month
-                then true
-            else was_terminated_this_month
-        end as was_terminated_this_month_remove_contract_change,
-        case
-            -- for previous months, take the flag for whether the worker was active the last day of the month
-            when base_month < date_trunc(month, current_date) then was_active_last_day_of_month
-            when base_month = date_trunc(month, current_date) then (not was_terminated_this_month_remove_contract_change)
-        end as is_active_end_of_month_or_now,
-        count_if(is_active_end_of_month_or_now) over (partition by ops_department, simplified_job_title, base_month) as monthly_role_type_count,
-        case
-            -- this should obscure any role titles that have less than 3 people working in them by grouping together as "other".
-            -- the reason for this is to protect the salary data
-            when monthly_role_type_count < 3
-                then 'Other'
-            else replace(simplified_job_title, 'Payment Operations Associate', 'Payment Operations Specialist') -- hotfix from this https://letsdeel.slack.com/archives/C08E2N8656V/p1744307361589599?thread_ts=1743766318.902079&cid=C08E2N8656V
-        end as role_type_obscured,
-        case
-        -- this creates a boolean to indicate whether a role type is actively contributing to workload.
-        -- For most teams, this defaults to yes, but for some teams, only a subset of roles are actively contributing
-        -- We determine that list in the set variable above.
-            {% for dept, roles in active_support_roles.items() %}
-                when ops_department = '{{ dept }}' and role_type_obscured in (
-                    {% for role in roles %}
-                        '{{ role }}'{% if not loop.last %}, {% endif %}
-                    {% endfor %}
-                ) then true
-            {% endfor %}
-            when ops_department in (
-                {% for dept in active_support_roles.keys() %}
-                    '{{ dept }}'{% if not loop.last %}, {% endif %}
-                {% endfor %}
-            ) then false
-            else true
-        end as is_active_role_type_obscured
-    from {{ ref('fact_ops_deeler_headcount') }}
+        coalesce(boolor_agg(was_active_last_day_of_month) over (partition by worker_id, base_month), false) as month_was_active_last_day_of_month,
+        coalesce(boolor_agg(was_active_first_day_of_month) over (partition by worker_id, base_month), false) as month_was_active_first_day_of_month,
+        coalesce(boolor_agg(is_active_end_of_month_or_now) over (partition by worker_id, base_month), false) as month_is_active_end_of_month_or_now
+    from {{ ref('fact_ops_deelers_daily') }}
     qualify row_number() over (partition by worker_id, base_month order by base_date desc) = 1 -- take the latest entry per month to get the current/EOM state
 ),
 
@@ -80,25 +47,33 @@ final as (
         department_tier_2,
         department_tier_3,
         department_tier_4,
+        division,
         contract_country,
         simplified_job_title,
         job_title,
-        role_type_obscured as role_type,
+        manager_preferred_name,
+        manager_work_email,
+        manager_job_title,
+        manager_simplified_job_title,
+        role_type,
 
         -- Dates
         base_month,
 
         -- Booleans
-        was_active_first_day_of_month,
-        was_active_last_day_of_month,
+        month_was_active_first_day_of_month as was_active_first_day_of_month,
+        month_was_active_last_day_of_month as was_active_last_day_of_month,
         was_active_whole_month,
         was_hired_this_month,
-        was_terminated_this_month_remove_contract_change as was_terminated_this_month,
-        is_active_end_of_month_or_now,
-        is_active_role_type_obscured as is_active_role_type
+        was_terminated_this_month,
+        month_is_active_end_of_month_or_now as is_active_end_of_month_or_now,
+        is_active_role_type
 
     from fact_ops_deeler_headcount
-    where department_top_level = 'COGS'
+    -- this filter removes any workers that moved to another department this month
+    -- this is to keep it consistent with the current fact_internal_cost numbers
+    -- ultimately we probably want to track these movements instead of removing them
+    where moved_out_of_cogs_this_month = false
 )
 
 select *

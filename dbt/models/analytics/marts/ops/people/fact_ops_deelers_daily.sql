@@ -22,22 +22,44 @@ with fact_ops_deeler_headcount as (
     select
         *,
         case
-            when was_terminated_this_day and was_active_last_day_of_month
-                then true
+            -- this catches contract changes
+            -- when a worker changes contract, their current contract is terminated so they have a termination flag on this day
+            -- for the purposes of this headcount model, we don't care that they changed contract so this logic checks if the worker was still active at the end of the month after being terminated
+            when was_terminated_this_day and lead(worker_id) over (partition by worker_id order by base_date) is not null
+                then false
             else was_terminated_this_day
         end as was_terminated_this_day_remove_contract_change,
-        case
-            when was_terminated_this_month and was_active_last_day_of_month
-                then true
-            else was_terminated_this_month
-        end as was_terminated_this_month_remove_contract_change,
+        coalesce((
+            lead(department_top_level) over (partition by worker_id order by base_date) != 'COGS'
+            and department_top_level = 'COGS'
+        ), false) as moved_out_of_cogs_this_day,
+        coalesce((
+            lag(department_top_level) over (partition by worker_id order by base_date) != 'COGS'
+            and department_top_level = 'COGS'
+        ), false) as moved_into_cogs_this_day
+    from {{ ref('fact_ops_deeler_headcount') }}
+
+),
+
+headcount_terminated_this_month as (
+    select
+        *,
+        boolor_agg(was_terminated_this_day_remove_contract_change)
+            over (partition by worker_id, base_month)
+            as was_terminated_this_month_remove_contract_change
+    from fact_ops_deeler_headcount
+),
+
+headcount_with_role_type as (
+    select
+        *,
         case
             -- for previous months, take the flag for whether the worker was active the last day of the month and apply it only to the final day of the month
             when base_month < date_trunc(month, current_date) and base_date = last_day(base_date)
                 then was_active_last_day_of_month
             -- for this month, check that the worker was not terminated at some point in the month and apply flag to current date
             when base_month = date_trunc(month, current_date) and base_date = current_date
-                then not max(was_terminated_this_month_remove_contract_change)
+                then not was_terminated_this_month_remove_contract_change
         end as is_active_end_of_month_or_now,
         count_if(is_active_end_of_month_or_now) over (partition by ops_department, simplified_job_title, base_month) as monthly_role_type_count,
         case
@@ -65,9 +87,7 @@ with fact_ops_deeler_headcount as (
             ) then false
             else true
         end as is_active_role_type_obscured
-    from {{ ref('fact_ops_deeler_headcount') }}
-
-    group by all
+    from headcount_terminated_this_month
 ),
 
 /*
@@ -86,12 +106,17 @@ final as (
         work_email,
         department_top_level,
         ops_department,
+        division,
         department_tier_2,
         department_tier_3,
         department_tier_4,
         contract_country,
         simplified_job_title,
         job_title,
+        manager_preferred_name,
+        manager_work_email,
+        manager_job_title,
+        manager_simplified_job_title,
         role_type_obscured as role_type,
 
         -- Dates
@@ -113,9 +138,14 @@ final as (
         was_terminated_this_month_remove_contract_change as was_terminated_this_month,
         was_terminated_this_day_remove_contract_change as was_terminated_this_day,
         is_active_end_of_month_or_now,
+        moved_out_of_cogs_this_day,
+        moved_into_cogs_this_day,
+        boolor_agg(moved_out_of_cogs_this_day) over (partition by worker_id, base_month) as moved_out_of_cogs_this_month,
+        boolor_agg(moved_into_cogs_this_day) over (partition by worker_id, base_month) as moved_into_cogs_this_month,
         is_active_role_type_obscured as is_active_role_type
 
-    from fact_ops_deeler_headcount
+
+    from headcount_with_role_type
     where department_top_level = 'COGS'
 )
 
