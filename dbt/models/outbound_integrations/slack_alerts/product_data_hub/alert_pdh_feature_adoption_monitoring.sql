@@ -54,7 +54,9 @@ adoption_comparison as (
         end as pct_change
     from adoption_today as t
         left join adoption_yesterday as y
-            on t.feature_name = y.feature_name
+            on
+                t.feature_name = y.feature_name
+                and t.output_metric_name = y.output_metric_name
 )
 
 select
