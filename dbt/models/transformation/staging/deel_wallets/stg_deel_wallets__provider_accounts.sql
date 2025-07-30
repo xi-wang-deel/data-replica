@@ -32,15 +32,15 @@ with final as (
 
         -- Timestamps
         updated_at,
-        _fivetran_synced,
+        _record_merged_at as _fivetran_synced,
         created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_wallets', 'provider_accounts') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_wallets_stream', 'provider_accounts') }}
+    where "_meta/op" != 'd'
 )
 
 select *

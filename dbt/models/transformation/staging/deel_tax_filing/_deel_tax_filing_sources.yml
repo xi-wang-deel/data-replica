@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_tax_filing
+  - name: deel_tax_filing_stream
     database: raw
     tables:
       - name: tax_payment_files

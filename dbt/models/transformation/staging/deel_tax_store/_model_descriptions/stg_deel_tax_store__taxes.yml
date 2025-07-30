@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_tax_store__taxes
+    config:
+      group: payroll
     description: |
       Data Owner: Lam Dinh, Payroll
       Slack Channel ID: C05BGTUMZ9Q

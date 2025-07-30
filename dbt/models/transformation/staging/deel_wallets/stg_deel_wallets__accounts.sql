@@ -29,7 +29,7 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
+        _record_merged_at as _fivetran_synced,
         created_at,
         updated_at
 
@@ -37,8 +37,8 @@ with final as (
 
         -- Other
 
-    from {{ source('deel_wallets', 'accounts') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_wallets_stream', 'accounts') }}
+    where "_meta/op" != 'd'
 )
 
 select *

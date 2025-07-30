@@ -37,8 +37,8 @@ with final as (
         dropdown_values,
         computed_from_fields
 
-    from {{ source('deel_tax_store', 'registration_output_fields') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_tax_store_stream', 'registration_output_fields') }}
+    where "_meta/op" != 'd'
 )
 
 select *

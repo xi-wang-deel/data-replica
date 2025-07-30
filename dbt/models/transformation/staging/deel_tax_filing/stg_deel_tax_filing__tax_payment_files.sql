@@ -28,7 +28,7 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
+        _record_merged_at as _fivetran_synced,
         created_at,
         updated_at,
 
@@ -38,8 +38,8 @@ with final as (
 
         -- Other
 
-    from {{ source('deel_tax_filing', 'tax_payment_files') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_tax_filing_stream', 'tax_payment_files') }}
+    where "_meta/op" != 'd'
 )
 
 select *

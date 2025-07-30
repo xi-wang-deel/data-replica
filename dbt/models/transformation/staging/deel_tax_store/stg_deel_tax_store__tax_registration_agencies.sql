@@ -37,8 +37,8 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('deel_tax_store', 'tax_registration_agencies') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_tax_store_stream', 'tax_registration_agencies') }}
+    where "_meta/op" != 'd'
 )
 
 select *

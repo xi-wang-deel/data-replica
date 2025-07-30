@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_wallets
+  - name: deel_wallets_stream
     database: raw
     tables:
       - name: accounts
