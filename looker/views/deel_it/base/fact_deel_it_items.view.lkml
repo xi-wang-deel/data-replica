@@ -653,7 +653,7 @@ view: fact_deel_it_items {
 
   dimension: billing_entity_id {
     type: string
-    group_label: "ID"
+    group_label: "IDs"
     sql: ${TABLE}.billing_entity_id;;
     description: "The id of the billing entity that this item is assigned to. This is useful for delineating whether an item is billed under a different entity but the same organization."
   }
@@ -662,7 +662,21 @@ view: fact_deel_it_items {
     type: string
     group_label: "Item"
     sql: ${TABLE}.billing_entity_name;;
-    description: "The name of the billing entity that this item is assigned to. This is useful for delineating whether an item is billed under a different entity but the same organization. ."
+    description: "The name of the billing entity that this item is assigned to. This is useful for delineating whether an item is billed under a different entity but the same organization."
+  }
+
+  dimension: variant_style { 
+    type: string 
+    group_label: "Item" 
+    sql: ${TABLE}.variant_style;; 
+    description: "The variant style for this device, if applicable. Usually applies to laptops." 
+  }
+
+  dimension: os { 
+    type: string 
+    group_label: "Item" 
+    sql: ${TABLE}.os;; 
+    description: "The operating system for this device, if applicable." 
   }
 
   dimension_group: dlm_enrollment_date {
