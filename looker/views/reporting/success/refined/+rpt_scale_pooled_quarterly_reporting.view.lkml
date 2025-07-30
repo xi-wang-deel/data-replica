@@ -108,6 +108,31 @@ view: +rpt_scale_pooled_quarterly_reporting {
     value_format_name: percent_0
   }
 
+  measure: base_arr_usd_excluding_churn_after_contracting_in {
+    group_label: "Revenue Measures"
+    label: "Base ARR USD (exc. Churned after contracting-in)"
+    description: "Sum of ARR at Locking Month, excluding organizations whose Scale Movement in the Reporting Month is '1. Churned (after contracting-in)'."
+    sql: sum(case when ${scale_movement} <> '1. Churned (after contracting-in)' then ${base_arr_usd_} end);;
+    type: number
+    value_format_name: usd_0
+  }
+  measure: arr_usd_excluding_churn_after_contracting_in {
+    group_label: "Revenue Measures"
+    label: "ARR USD (exc. Churned after contracting-in)"
+    description: "Sum of ARR at Reporting Month, excluding organizations whose Scale Movement in the Reporting Month is '1. Churned (after contracting-in)'."
+    sql: sum(case when ${scale_movement} <> '1. Churned (after contracting-in)' then ${arr_usd_} end);;
+    type: number
+    value_format_name: usd_0
+  }
+  measure: snrr_excluding_churn_after_contracting_in {
+    group_label: "Revenue Measures"
+    label: "Scale NRR (exc. Churned after contracting-in)"
+    description: "Ratio between ARR at Reporting Month and ARR at Locking Month, excluding organizations whose Scale Movement in the Reporting Month is '1. Churned (after contracting-in)'."
+    sql: ${arr_usd_excluding_churn_after_contracting_in} / nullif(${base_arr_usd_excluding_churn_after_contracting_in}, 0) ;;
+    type: number
+    value_format_name: percent_0
+  }
+
   ###---CHURN---###
   measure: count_organizations_churned {
     group_label: "Churn Measures"
