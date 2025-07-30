@@ -162,6 +162,14 @@ view: +deposit_reconciliations {
 #################
 
 #{
+  measure: sum_ci_cn_fx_diff_usd {
+    type: sum
+    sql: ${ci_cn_fx_diff_usd} ;;
+    value_format_name: decimal_0
+    description: "Difference between deposit amount and refund amount in USD, when LC = 0"
+    drill_fields: [detail*]
+  }
+
   measure: total_lc_amount {
     type: sum
     sql: ${lc_amount} ;;

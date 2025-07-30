@@ -239,6 +239,13 @@ view: deposit_reconciliations {
     description: "Current contract balance in usd, used as a filter to identify negative balance contracts"
   }
 
+  dimension: ci_cn_fx_diff_usd {
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.ci_cn_fx_diff_usd ;;
+    description: "Difference between deposit amount and refund amount in USD, when LC = 0"
+  }
+
   dimension: close_match {
     type: yesno
     group_label: " Booleans"
