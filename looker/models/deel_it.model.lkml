@@ -18,6 +18,11 @@ access_grant: pii_field_access {
 #---EXPLORES---#
 ################
 
+explore: dim_deel_it_organizations_tiers {
+  view_label: "» Deel IT Organization Tiers"
+  description: "Explore organization tier changes over time using SCD2 methodology. Each record represents a period when an organization had a specific tier status (Free/Paid). Organizations start as Free tier and transition to Paid tier when they have active contracts."
+}
+
 explore: dim_deel_it_users {
   view_label: "» Deel IT Users"
 }
@@ -241,6 +246,30 @@ explore: fact_deel_it_new_user_equip_rate {
 
 explore: fact_deel_it_order_items {
   view_label: "» Deel IT Order Items"
+  description: "Explore for all Deel IT order items with organization tier information at the time of the order"
+
+  join: dim_deel_it_organizations_tiers {
+    from: dim_deel_it_organizations_tiers
+    view_label: "Deel IT Organization Tiers"
+    type: left_outer
+    relationship: many_to_one
+    # Many order items can belong to one tier period. Each order item's created_date falls within exactly one validity period.
+    # The date range logic ensures each order item matches only the tier period that was active when the order item was placed.
+    # For currently active periods (valid_to IS NULL), we use next month's date for flexibility in handling future orders.
+    sql_on: ${fact_deel_it_order_items.organization_id} = ${dim_deel_it_organizations_tiers.organization_id} 
+      AND ${fact_deel_it_order_items.created_at_date} >= ${dim_deel_it_organizations_tiers.valid_from_date}
+      AND ${fact_deel_it_order_items.created_at_date} <= COALESCE(${dim_deel_it_organizations_tiers.valid_to_date}, DATEADD(month, 1, CURRENT_DATE())) ;;
+    fields: [
+      dim_deel_it_organizations_tiers.organization_tier,
+      dim_deel_it_organizations_tiers.valid_from_date,
+      dim_deel_it_organizations_tiers.valid_to_date,
+      dim_deel_it_organizations_tiers.monthly_seat_price_amount,
+      dim_deel_it_organizations_tiers.paid_seats,
+      dim_deel_it_organizations_tiers.is_current_tier_status,
+      dim_deel_it_organizations_tiers.is_paid_tier,
+      dim_deel_it_organizations_tiers.is_free_tier
+    ]
+  }
 }
 
 explore: fact_deel_it_orders {
@@ -303,6 +332,29 @@ explore: fact_deel_it_variants {
 explore: fact_deel_it_organizations {
   view_label: "» Deel IT Organizations (on Hofy Admin)"
   description: "Explore for all legacy Hofy Organizations, joined with Deel IT Organizations when their UUIDs match"
+
+  join: dim_deel_it_organizations_tiers {
+    from: dim_deel_it_organizations_tiers
+    view_label: "Deel IT Organization Tiers (Current Status Only)"
+    type: left_outer
+    relationship: one_to_one
+    # Join only to the current tier status (valid_to IS NULL) to create a 1:1 relationship.
+    # This ensures each organization has at most one current tier record, making it easier
+    # to analyze current organization status without historical tier changes.
+    sql_on: ${fact_deel_it_organizations.hofy_organization_id} = ${dim_deel_it_organizations_tiers.organization_id} 
+      AND ${dim_deel_it_organizations_tiers.valid_to_date} IS NULL ;;
+    fields: [
+      dim_deel_it_organizations_tiers.organization_tier,
+      dim_deel_it_organizations_tiers.valid_from_date,
+      dim_deel_it_organizations_tiers.valid_to_date,
+      dim_deel_it_organizations_tiers.contract_id,
+      dim_deel_it_organizations_tiers.monthly_seat_price_amount,
+      dim_deel_it_organizations_tiers.paid_seats,
+      dim_deel_it_organizations_tiers.is_current_tier_status,
+      dim_deel_it_organizations_tiers.is_paid_tier,
+      dim_deel_it_organizations_tiers.is_free_tier
+    ]
+  }
 
   join: dim_organization {
     from: dim_organization
