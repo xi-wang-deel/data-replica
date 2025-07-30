@@ -76,7 +76,7 @@ equity as ( -- need to consider behavior where grant status and grant date is nu
         deel_people_id,
         grant_date,
         true as was_granted_equity_on_date
-    from {{ ref('dim_equity_source') }}
+    from {{ source('ddd_equity', 'dim_equity_source') }}
     where
         grant_status = 'GRANTED'
         and grant_date is not null
@@ -88,7 +88,7 @@ immigration_cases as (
         created_date,
         expected_completion_date,
         true as has_active_immigration_case_on_date
-    from {{ ref('dim_immigration_cases_source') }}
+    from {{ source('ddd_immigration', 'dim_immigration_cases_source') }}
 ),
 
 immigration_docs as (
@@ -97,7 +97,7 @@ immigration_docs as (
         created_date,
         expiration_date,
         true as has_valid_immigration_document_on_date
-    from {{ ref('dim_immigration_wallets_source') }}
+    from {{ source('ddd_immigration', 'dim_immigration_wallets_source') }}
 ),
 
 employment_terms as ( -- Need to fix an issue with the underlying SCD model

@@ -7,6 +7,7 @@
     unique_key = 'case_id',
     schema = 'ddd_immigration',
     tags = ['ddd', 'ddd_source'],
+    enabled = False
   )
 }}
 

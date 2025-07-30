@@ -36,7 +36,7 @@ last_and_future_ptos as (
         datediff(day, last_pto, current_date) as days_since_last_pto,
         coalesce(days_since_last_pto = 0, false) as is_on_pto
 
-    from {{ ref('dim_time_off_requests_source') }}
+    from {{ source('ddd_time_off', 'dim_time_off_requests_source') }}
     where organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
     group by all
 ),
@@ -83,7 +83,7 @@ final as (
         s.requested_at,
         s.last_approved_at
 
-    from {{ ref('dim_time_off_requests_source') }} as s
+    from {{ source('ddd_time_off', 'dim_time_off_requests_source') }} as s
         left join deelers_info as di_req
             on s.requestor_deel_people_id = di_req.deel_people_id
         left join deelers_info as di_rec

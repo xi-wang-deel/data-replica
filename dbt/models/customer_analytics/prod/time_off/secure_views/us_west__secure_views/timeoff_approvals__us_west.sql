@@ -7,7 +7,8 @@
     schema = 'time_off_us_west',
     tags = ['ddd'],
     secure = True,
-    alias = 'timeoff_approvals'
+    alias = 'timeoff_approvals',
+    enabled = False
     )
 }}
 

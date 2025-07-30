@@ -7,7 +7,8 @@
     schema = 'immigration__eu',
     tags = ['ddd'],
     secure = True,
-    alias = 'equity'
+    alias = 'equity',
+    enabled = False
     )
 }}
 

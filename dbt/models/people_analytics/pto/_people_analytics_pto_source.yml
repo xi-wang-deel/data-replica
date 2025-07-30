@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: ddd_time_off
+    database: "{{env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB')}}"
+    tables:
+      - name: dim_time_off_requests_source
+      - name: fact_time_off_approvals_source

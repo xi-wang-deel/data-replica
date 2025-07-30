@@ -7,6 +7,7 @@
     unique_key = 'immigration_wallet_id',
     schema = 'ddd_immigration',
     tags = ['ddd', 'ddd_source'],
+    enabled = False
   )
 }}
 

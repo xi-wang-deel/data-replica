@@ -7,6 +7,7 @@
     unique_key = 'equity_id',
     schema = 'ddd_equity',
     tags = ['ddd', 'ddd_source'],
+    enabled = False
   )
 }}
 with final as (
