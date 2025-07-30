@@ -22,6 +22,7 @@ include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
 include: "/looker/views/success/base/gainsight_call_to_action.view.lkml"
+include: "/looker/views/ops/people/*/*fact_ops_deelers_daily.view.lkml"
 
 
 ################
@@ -126,11 +127,21 @@ explore: zendesk_support_deel__agent_tickets_daily_activity {
 
   join: agent {
     from: users
-    view_label: "Agent Details"
+    view_label: "Agent Current Details"
     type: left_outer
     sql_on:${zendesk_support_deel__agent_tickets_daily_activity.agent_user_id} = ${agent.id};;
     relationship: many_to_one
     fields: [agent.name,agent.email,agent.support_team, agent.pod_affiliation, agent.user_age, agent.agent_cohort_starting_flag_date, agent.agent_cohort_starting_flag_week, agent.agent_department, agent.agent_direct_manager_email]
+  }
+
+  join: fact_ops_deelers_daily {
+    view_label: "Agent Historic Details"
+    type: left_outer
+    sql_on:
+      ${zendesk_support_deel__agent_tickets_daily_activity.agent_work_email} = ${fact_ops_deelers_daily.work_email}
+      and ${zendesk_support_deel__agent_tickets_daily_activity.reporting_date_date} = ${fact_ops_deelers_daily.base_date} ;;
+    relationship: many_to_one
+    fields: [was_hired_this_month, was_terminated_this_month, was_active_first_day_of_month, is_active_end_of_month_or_now, manager_preferred_name, manager_work_email, manager_job_title, manager_simplified_job_title]
   }
 }
 

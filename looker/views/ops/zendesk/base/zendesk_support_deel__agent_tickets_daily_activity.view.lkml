@@ -42,6 +42,13 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
     description: "Unique ID of the user that is actioning on a ticket eg. breached SLA, solved ticket etc."
   }
 
+  dimension: agent_work_email {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.agent_work_email ;;
+    description: ""
+  }
+
   dimension: eod_assigned_agent_id {
     group_label: "IDs"
     type: string

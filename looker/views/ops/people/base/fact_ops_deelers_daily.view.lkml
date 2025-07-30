@@ -86,6 +86,13 @@ view: fact_ops_deelers_daily {
     description: "The fourth department in the department route hierarchy"
   }
 
+  dimension: division {
+    group_label: "Department"
+    type: string
+    sql: ${TABLE}.division ;;
+    description: "Business unit the employee works in"
+  }
+
   dimension: contract_country {
     group_label: "Contract"
     type: string
@@ -105,6 +112,34 @@ view: fact_ops_deelers_daily {
     type: string
     sql: ${TABLE}.job_title ;;
     description: "Employment job title"
+  }
+
+  dimension: manager_preferred_name {
+    group_label: "Manager"
+    type: string
+    sql: ${TABLE}.manager_preferred_name ;;
+    description: "Manager of employee preferred name"
+  }
+
+  dimension: manager_work_email {
+    group_label: "Manager"
+    type: string
+    sql: ${TABLE}.manager_work_email ;;
+    description: "Manager of user work email"
+  }
+
+  dimension: manager_job_title {
+    group_label: "Manager"
+    type: string
+    sql: ${TABLE}.manager_job_title ;;
+    description: "Manager of employee job title"
+  }
+
+  dimension: manager_simplified_job_title {
+    group_label: "Manager"
+    type: string
+    sql: ${TABLE}.simplified_job_title ;;
+    description: "A simplified version of the manager's job title, i.e. removes any reference to the level or the location of a job title"
   }
 
   dimension_group: base {
