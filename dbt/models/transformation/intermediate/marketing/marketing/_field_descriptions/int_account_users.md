@@ -94,8 +94,21 @@ UTM term for the lead, based on the Salesforce Lead/Contact
 UTM place for the lead, based on the Salesforce Lead/Contact
 {% enddocs %}
 
+{% docs int_account_users__owner_id %}
+User ID of the lead/contact's Owner
+{% enddocs %}
 
+{% docs int_account_users__account_user_phone_number %}
+Phone number of the user
+{% enddocs %}
 
+{% docs int_account_users__is_personal_email %}
+Boolean if the email is personal
+{% enddocs %}
+
+{% docs int_account_users__account_user_status %}
+Status of the user
+{% enddocs %}
 
 
 

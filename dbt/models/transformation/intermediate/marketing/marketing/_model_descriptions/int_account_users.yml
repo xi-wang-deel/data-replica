@@ -135,3 +135,27 @@ models:
       - name: sdr_owner_id
         description: |
           {{ doc("int_account_users__sdr_owner_id") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_salesforce_deel_leads__linkedin_url") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("int_account_users__owner_id") }}
+
+      - name: account_user_phone_number
+        description: |
+          {{ doc("int_account_users__account_user_phone_number") }}
+
+      - name: utm_place
+        description: |
+          {{ doc("int_account_users__utm_place") }}
+
+      - name: is_personal_email
+        description: |
+          {{ doc("int_account_users__is_personal_email") }}
+
+      - name: account_user_status
+        description: |
+          {{ doc("int_account_users__account_user_status") }}

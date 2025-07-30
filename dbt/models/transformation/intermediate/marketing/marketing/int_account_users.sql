@@ -75,6 +75,7 @@ contact_users as (  -- One row for each lead + contact combination. Note that th
         contacts.utm_content,
         contacts.utm_term,
         contacts.utm_place,
+        contacts.linkedin_url,
 
         -- Timestamps
         leads.lead_created_at,
@@ -122,6 +123,7 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
         utm_content,
         utm_term,
         utm_place,
+        linkedin_url,
 
         -- Timestamps
         lead_created_at,
