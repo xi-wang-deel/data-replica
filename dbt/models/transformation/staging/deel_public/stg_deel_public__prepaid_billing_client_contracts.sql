@@ -47,6 +47,7 @@ with final as (
         -- Dates
         start_date::timestamp_tz as start_date,
         end_date::timestamp_tz as end_date,
+        iff(has_auto_renewal = true, dateadd(day, -1 * auto_renewal_opt_out_days, end_date)::date, null) as auto_renewal_opt_out_date,
 
         -- Timestamps
         created_at::timestamp_tz as created_at,

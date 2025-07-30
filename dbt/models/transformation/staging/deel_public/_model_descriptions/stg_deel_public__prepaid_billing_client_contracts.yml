@@ -49,6 +49,14 @@ models:
         description: |
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__amount_granted") }}
 
+      - name: loyalty_credits
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__loyalty_credits") }}
+
+      - name: partner_credits
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__partner_credits") }}
+
       - name: start_date
         description: |
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__start_date") }}
@@ -56,6 +64,10 @@ models:
       - name: end_date
         description: |
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__end_date") }}
+
+      - name: auto_renewal_opt_out_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__auto_renewal_opt_out_date") }}
 
       - name: created_at
         description: |

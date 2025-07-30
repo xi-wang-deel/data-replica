@@ -24,17 +24,26 @@ with final as (
         status,
         billing_frequency,
         sync_reference,
+        superseding_sync_reference,
         creation_method,
 
         -- Numerics
         prepaid_amount_total,
         amount_granted,
+        loyalty_credits,
+        partner_credits,
+        auto_renewal_opt_out_days,
+        credit_rollover_percent,
 
         -- Booleans
+        is_superseding,
+        has_auto_renewal,
+        has_credit_rollover,
 
         -- Dates
         start_date,
         end_date,
+        auto_renewal_opt_out_date,
 
         -- Timestamps
         created_at,

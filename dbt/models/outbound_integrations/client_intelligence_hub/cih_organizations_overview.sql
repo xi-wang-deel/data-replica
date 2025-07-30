@@ -84,14 +84,14 @@ organizations_current_order_form_infos as (
         listagg(distinct upper(li.primary_product_code), ', ') as next_expiring_order_form_product_list,
         round(sum(li.committed_monthly_recurring_revenue)) as ending_mrr,
         booland_agg(coalesce(cc.has_auto_renewal, true)) as has_auto_renewal,
-        min(dateadd(day, -1 * cc.auto_renewal_opt_out_days, cc.end_date)::date) as auto_renewal_opt_out_date,
+        min(cc.auto_renewal_opt_out_date) as min_auto_renewal_opt_out_date,
         case
             when booland_agg(cc.prepaid_billing_client_contract_id is null) then 'unsynced'
             when booland_agg(coalesce(cc.has_auto_renewal, true)) = false then 'no auto renewal'
-            when auto_renewal_opt_out_date < current_date
+            when min_auto_renewal_opt_out_date < current_date
                 then 'no opt out'
-            when auto_renewal_opt_out_date >= current_date
-                then datediff(day, current_date, auto_renewal_opt_out_date) || ' days remaining'
+            when min_auto_renewal_opt_out_date >= current_date
+                then datediff(day, current_date, min_auto_renewal_opt_out_date) || ' days remaining'
         end as auto_renewal_opt_out_status
     from organizations_next_of_end_month as em
         inner join {{ ref('rpt_order_form_line_items') }} as li
@@ -129,7 +129,7 @@ final as (
         ocofi.ending_mrr,
         ocofi.has_auto_renewal,
         ocofi.next_expiring_order_form_product_list,
-        ocofi.auto_renewal_opt_out_date,
+        ocofi.min_auto_renewal_opt_out_date as auto_renewal_opt_out_date,
         ocofi.auto_renewal_opt_out_status,
         oia.due_dbc_amount_usd,
         cia.last_gong_call_link,

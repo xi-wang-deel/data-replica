@@ -32,12 +32,24 @@ How much the client agreed to pay for the whole contract, it will be forecasted 
 The total amount granted to the client, the client will receive this amount plus the prepaid as credit for fees
 {% enddocs %}
 
+{% docs stg_deel_public__prepaid_billing_client_contracts__loyalty_credits %}
+Credits offered to clients who bundle multiple products, used to drive product adoption and revenue expansion
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__partner_credits %}
+Credits offered to new clients that were referred by participating partners
+{% enddocs %}
+
 {% docs stg_deel_public__prepaid_billing_client_contracts__start_date %}
 The contract is going to have this date as start date. At this date the invoice must be created. It could be the same or after the creation date
 {% enddocs %}
 
 {% docs stg_deel_public__prepaid_billing_client_contracts__end_date %}
 Contracts have a duration length, the end date is calculated from the start date
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__auto_renewal_opt_out_date %}
+If the order form has auto renewal, this is the last date at which the client can give notice not to renew
 {% enddocs %}
 
 {% docs stg_deel_public__prepaid_billing_client_contracts__created_at %}
