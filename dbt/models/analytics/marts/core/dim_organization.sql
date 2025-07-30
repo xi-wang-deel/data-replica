@@ -683,6 +683,10 @@ final as (
         base_organization.is_skip_sensitive_severance_deposit_enabled,
         base_organization.first_eor_invoice_due_date,
         base_organization.workforce_planning_last_enabled_at,
+        base_organization.auto_billing_first_enabled_at,
+        base_organization.auto_billing_last_enabled_at,
+        base_organization.autopay_last_enabled_at,
+        base_organization.ewa_activated_at,
 
         -- Timestamps - Integrations
         connected_integrations.min_not_deleted_integration_installed_at,

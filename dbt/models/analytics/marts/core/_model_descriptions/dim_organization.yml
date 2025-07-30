@@ -1265,3 +1265,23 @@ models:
       - name: compliance_review
         description: |
           {{ doc("deel_public_organization__compliance_review") }}
+
+      - name: is_auto_billing_enabled
+        description: |
+          {{ doc("base_organization__is_auto_billing_enabled") }}
+
+      - name: auto_billing_first_enabled_at
+        description: |
+          {{ doc("base_organization__auto_billing_first_enabled_at") }}
+
+      - name: auto_billing_last_enabled_at
+        description: |
+          {{ doc("base_organization__auto_billing_last_enabled_at") }}
+
+      - name: autopay_last_enabled_at
+        description: |
+          {{ doc("base_organization__autopay_last_enabled_at") }}
+
+      - name: ewa_activated_at
+        description: |
+          dbt{{ doc("base_organization__ewa_activated_at") }}

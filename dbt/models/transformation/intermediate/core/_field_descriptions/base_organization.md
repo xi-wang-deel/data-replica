@@ -533,3 +533,23 @@ List of all admin tag names
 {% docs base_organization__has_paid_all_first_invoices_ontime %}
 Boolean showing if all first invoices were paid on time. First invoices are those with the earliest due date for an organization.
 {% enddocs %}
+
+{% docs base_organization__is_auto_billing_enabled %}
+Boolean indicating if auto-billing is currently enabled for the organization.
+{% enddocs %}
+
+{% docs base_organization__auto_billing_first_enabled_at %}
+Timestamp when auto-billing was first enabled for the organization.
+{% enddocs %}
+
+{% docs base_organization__auto_billing_last_enabled_at %}
+Timestamp when auto-billing was most recently enabled for the organization.
+{% enddocs %}
+
+{% docs base_organization__autopay_last_enabled_at %}
+Timestamp when autopay was most recently enabled for the organization.
+{% enddocs %}
+
+{% docs base_organization__ewa_activated_at %}
+Timestamp when Earned Wage Access (currently named Anytime Pay) was first activated for the organization.
+{% enddocs %}

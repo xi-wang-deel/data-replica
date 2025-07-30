@@ -336,8 +336,33 @@ tier_four_release_tag as (
 auto_billing_enabled as (
     select
         organization_id,
-        max(payment_method_type = 'pull') as is_autopay_enabled
-    from {{ ref('int_auto_billing_configurations') }}
+        min(created_at) as auto_billing_first_enabled_at,
+        max(created_at) as auto_billing_last_enabled_at,
+        max(disabled_at) as auto_billing_last_disabled_at,
+        coalesce(
+            ((max(created_at) > max(disabled_at)) or (max(disabled_at) is null))
+            and max(created_at) is not null,
+            false
+        ) as is_auto_billing_enabled,
+        max(iff(payment_method_type = 'pull', created_at, null)) as autopay_last_enabled_at,
+        max(iff(payment_method_type = 'pull', disabled_at, null)) as autopay_last_disabled_at,
+        coalesce(
+            (
+                (
+                    max(iff(payment_method_type = 'pull', created_at, null))
+                    > max(iff(payment_method_type = 'pull', disabled_at, null))
+                )
+                or (
+                    max(iff(payment_method_type = 'pull', disabled_at, null)) is null
+                )
+            )
+            and max(iff(payment_method_type = 'pull', created_at, null)) is not null,
+            false
+        ) as is_autopay_enabled
+    from
+        {{ ref('int_auto_billing_configurations') }}
+    where
+        organization_id is not null
     group by all
 ),
 
@@ -629,7 +654,10 @@ line_item_approval as (
 ),
 
 earned_wage_access_orgs as (
-    select ewa_organizations_id
+    select
+        ewa_organizations_id,
+        status,
+        created_at as ewa_activated_at
     from {{ ref('stg_deel_earned_wage_access__organizations') }}
 ),
 
@@ -856,8 +884,8 @@ final as (
         org.deel_hr_access_status_changed_at,
         org.is_offboarding_fee_waived,
         org.has_insights_enabled,
-        abe.organization_id is not null as is_auto_billing_enabled,
-        coalesce(abe.is_autopay_enabled, false) as is_autopay_enabled,
+        abe.is_auto_billing_enabled,
+        abe.is_autopay_enabled,
         ci.is_churn,
         apiu.organization_id is not null as is_using_api,
         iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
@@ -914,7 +942,7 @@ final as (
         org.is_whitelabel_enabled,
         org.is_skip_severance_deposit_enabled,
         org.is_skip_sensitive_severance_deposit_enabled,
-        iff(ewa.ewa_organizations_id is null, false, true) as is_earned_wage_access_enabled,
+        iff(ewa.ewa_organizations_id is not null and ewa.status = 'active', true, false) as is_earned_wage_access_enabled,
         wfp.is_workforce_planning_enabled,
         ado.organization_id is not null as is_active_deel_talent_partner,
 
@@ -1005,6 +1033,10 @@ final as (
             pa.deel_engage_surveys_last_enabled_at
         )
             as deel_engage_last_enabled_at,
+        abe.auto_billing_first_enabled_at,
+        abe.auto_billing_last_enabled_at,
+        abe.autopay_last_enabled_at,
+        ewa.ewa_activated_at,
         usp.usp_enabled_at,
         equity.first_equity_at,
         case
