@@ -220,9 +220,19 @@ view: +fact_ops_workbench_tasks {
 
   measure: avg_handling_time_from_in_progress_excluding_escalated_and_on_hold {
     type: average
-    sql: datediff(minutes, ${moved_in_progress_raw}, ${completed_raw}) - coalesce(${time_in_escalated_minutes},0) - coalesce(${time_on_hold_minutes},0);;
+    sql:
+    datediff(minutes, ${moved_in_progress_raw}, ${completed_raw})
+    - CASE
+        WHEN ${escalated_time} > ${moved_in_progress_raw} THEN coalesce(${time_in_escalated_minutes}, 0)
+        ELSE 0
+      END
+    - CASE
+        WHEN ${on_hold_at_time} > ${moved_in_progress_raw} THEN coalesce(${time_on_hold_minutes}, 0)
+        ELSE 0
+      END
+  ;;
     drill_fields: [drill_details_2*]
-    description: "Time case was first moved to IN PROGRESS till DONE status excluding escalated and on hold time in minutes"
+    description: "Time case was first moved to IN PROGRESS till DONE status, excluding escalated and on hold time if those happened after it was moved to IN PROGRESS"
     value_format_name: decimal_0
   }
 

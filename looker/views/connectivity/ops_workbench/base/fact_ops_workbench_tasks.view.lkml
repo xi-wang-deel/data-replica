@@ -167,6 +167,13 @@ view: fact_ops_workbench_tasks {
     description: "First time task status was changed to ESCALATED"
   }
 
+  dimension_group: on_hold_at {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."ON_HOLD_AT" AS TIMESTAMP_NTZ) ;;
+    description: "First time task status was changed to ON HOLD"
+  }
+
   dimension_group: first_status_change {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
