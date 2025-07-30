@@ -81,7 +81,7 @@ view: +fact_deel_it_deliveries {
     filters: [was_valid_otd_assignment: "yes"]
     description: "Counts the number of deliveries based on the assignment ID"
     drill_fields: [detail*]
-    value_format_name: decimal_0 
+    value_format_name: decimal_0
   }
 
   measure: count_not_on_time_deliveries{
@@ -92,7 +92,7 @@ view: +fact_deel_it_deliveries {
       was_valid_otd_assignment: "yes"]
     drill_fields: [detail*]
     description: "The number of deliveries that were not on time,based on the assignment ID. Only applicable to deliveries where it is a valid on-time-delivery assignment"
-    value_format_name: decimal_0 
+    value_format_name: decimal_0
   }
 
   measure: count_on_time_deliveries {
@@ -103,7 +103,7 @@ view: +fact_deel_it_deliveries {
       was_valid_otd_assignment: "yes"]
     drill_fields: [detail*]
     description: "The number of deliveries that were on time, based on the assignment ID. Only applicable to deliveries where it is a valid on-time-delivery assignment"
-    value_format_name: decimal_0 
+    value_format_name: decimal_0
   }
 
   measure: median_working_days {
@@ -112,7 +112,40 @@ view: +fact_deel_it_deliveries {
     sql: ${delivery_elapsed_working_days};;
     drill_fields: [detail*]
     description: "Median number of working days elapsed between the order being placed and the item being delivered"
+    value_format_name: decimal_0
   }
+
+  measure: seventy_fifth_percentile_working_days {
+    label: "75th Percentile Delivery Elapsed Working Days"
+    type: percentile
+    percentile: 75
+    sql: ${delivery_elapsed_working_days};;
+    drill_fields: [detail*]
+    description: "75th percentile of working days elapsed between the order being placed and the item being delivered"
+    value_format_name: decimal_0
+  }
+
+  measure: ninetieth_percentile_working_days {
+    label: "90th Percentile Delivery Elapsed Working Days"
+    type: percentile
+    percentile: 90
+    sql: ${delivery_elapsed_working_days};;
+    drill_fields: [detail*]
+    description: "90th percentile of working days elapsed between the order being placed and the item being delivered"
+    value_format_name: decimal_0
+  }
+
+  measure: ninety_ninth_percentile_working_days {
+    label: "99th Percentile Delivery Elapsed Working Days"
+    type: percentile
+    percentile: 99
+    sql: ${delivery_elapsed_working_days};;
+    drill_fields: [detail*]
+    description: "99th percentile of working days elapsed between the order being placed and the item being delivered"
+    value_format_name: decimal_0
+  }
+
+
 
   #}
 
