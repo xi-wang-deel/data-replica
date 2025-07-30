@@ -55,10 +55,41 @@ int_deposits_credited_bool as ( /* identify deposits and refunds with credited s
         r.invoice_id,
         r.refund_for_invoice_id,
         true as is_credited_deposit,
+        d.status as deposit_status,
         date_trunc(quarter, d.transacted_date) = date_trunc(quarter, r.transacted_date) as is_same_quarter_deposit_refund
     from int_deposits as r
         inner join int_deposits_credited as d
             on r.refund_for_invoice_id = d.invoice_id
+),
+
+deposits_agg as (
+    select
+        invoice_id,
+        refund_for_invoice_id,
+        sum(amount) as amount,
+        sum(amount_usd) as amount_usd
+    from int_deposits
+    group by all
+),
+
+ci_cn_joined as ( /* capture if there are deposit <> refunds with diff in USD caused by FX*/
+    select
+        deposits.invoice_id,
+        refunds.refund_for_invoice_id,
+        refunds.invoice_id as refund_invoice_id,
+        deposits.amount as deposit_amount,
+        deposits.amount_usd as deposit_amount_usd,
+        refunds.amount as refund_amount,
+        refunds.amount_usd as refund_amount_usd,
+        sum(refunds.amount) over (partition by deposits.invoice_id) as total_refund_amount,
+        sum(refunds.amount_usd) over (partition by deposits.invoice_id) as total_refund_amount_usd,
+        total_refund_amount + deposits.amount as ci_cn_diff_lc,
+        total_refund_amount_usd + deposits.amount_usd as ci_cn_diff_usd,
+        iff(abs(ci_cn_diff_lc) < 5, ci_cn_diff_usd, 0) as ci_cn_fx_diff_usd
+
+    from deposits_agg as deposits
+        inner join deposits_agg as refunds
+            on deposits.invoice_id = refunds.refund_for_invoice_id
 ),
 
 int_deposits_enriched as (
@@ -574,7 +605,8 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
         iff(i.status = 'credited', true, ud.is_credited_deposit) as is_credited_deposit_fixed, /*shield cases where the invoice_id was replaced by the shield_invoice_id*/
         i.contract_id in (-218) and i.amount > 0 as is_refund_statement_with_positive_amount,
         cnr.invoice_id is not null as is_credit_note_without_refund_statement,
-        coalesce(cn.has_amount_consistent_only_lc, ccn.has_amount_consistent_only_lc) as has_ci_cn_amount_consistent_only_lc
+        coalesce(cn.has_amount_consistent_only_lc, ccn.has_amount_consistent_only_lc) as has_ci_cn_amount_consistent_only_lc,
+        ccj.ci_cn_fx_diff_usd
     from unioned_data as ud
         left join int_payment_statements as ps
             on ud.ns_invoice_id = ps.invoice_id
@@ -586,6 +618,8 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
             on coalesce(ud.invoice_id, ud.ns_invoice_id) = cn.invoice_id
         left join child_invoices_credit_note_amount_status as ccn
             on coalesce(ud.invoice_id, ud.ns_invoice_id) = ccn.invoice_id
+        left join ci_cn_joined as ccj
+            on coalesce(ud.invoice_id, ud.ns_invoice_id) = ccj.refund_invoice_id
         left join deposits_contract_balance as cb
             on ud.contract_id = cb.contract_id
         left join int_fintech_refund_payin as rf
@@ -633,6 +667,7 @@ final as ( /* add categorical fields and booleans descriptions */
         coalesce(usd_amount, 0) - coalesce(ns_usd_amount, 0) as diff_usd,
         contract_deposit_balance_lc,
         contract_deposit_balance_lc * div0(usd_amount, lc_amount) as contract_deposit_balance_usd,
+        ci_cn_fx_diff_usd,
         row_number() over (partition by invoice_id, transaction_type order by rn_order_by asc, abs(diff_usd) asc, transacted_date asc)
             as rn_invoice_filter,
         -- Booleans
@@ -655,19 +690,20 @@ final as ( /* add categorical fields and booleans descriptions */
                 when source = 'deposit' and is_credited_deposit_fixed = true
                     then
                         case
-                            when type = 'shield' then '03.03.00 platform only | credited | shield'
+                            when type = 'shield' then '03.05.00 platform only | credited without refund: shield'
                             when
                                 is_same_quarter_deposit_refund = true and has_ci_cn_amount_consistent_only_lc = true
-                                then '03.04.01 platform only | credited | fx diff'
-                            when is_same_quarter_deposit_refund = true then '03.03.01 platform only | credited'
-                            when
-                                is_same_quarter_deposit_refund is null and has_ci_cn_amount_consistent_only_lc = true
-                                then '03.05.02 platform only | credited without refund | fx diff'
-                            when is_same_quarter_deposit_refund is null then '03.05.01 platform only | credited without refund'
+                                then '03.04.00 platform only | credited: deposit + refund lc OR usd net'
+                            when is_same_quarter_deposit_refund = true then '03.03.00 platform only | credited: deposit + refund lc AND usd net'
                             when
                                 is_same_quarter_deposit_refund = false and has_ci_cn_amount_consistent_only_lc = true
-                                then '03.04.02 platform only | credited | fx diff | diff quarters'
-                            when is_same_quarter_deposit_refund = false then '03.03.02 platform only | credited | diff quarters'
+                                then '03.04.01 platform only | credited | diff quarters: deposit + refund lc OR usd net'
+                            when
+                                is_same_quarter_deposit_refund = false
+                                then '03.03.01 platform only | credited | diff quarters: deposit + refund lc AND usd net'
+                            when
+                                is_same_quarter_deposit_refund is null
+                                then '03.05.01 platform only | credited without refund: deposit refund part of larger refund'
                         end
                 when source = 'deposit' and is_refund_statement_with_positive_amount = true
                     then '03.05 platform only | refunds with positive amount'

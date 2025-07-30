@@ -31,6 +31,10 @@ If this connection is not possible, then we assume the refund currency is the in
 currency that the payment was made in
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_deposits__invoice_status %}
+Status of the invoice
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_deposits__diff_lc %}
 Difference between deposit lc_amount and ns_lc_amount
 {% enddocs %}
@@ -69,6 +73,10 @@ Current contract balance in LC, used as a filter to identify negative balance co
 
 {% docs int_netsuite_reconciliation_deposits__contract_deposit_balance_usd %}
 Current contract balance in usd, used as a filter to identify negative balance contracts
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_deposits__ci_cn_fx_diff_usd %}
+Difference between deposit amount and refund amount in USD, when LC = 0
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_deposits__rn_invoice_filter %}
@@ -120,6 +128,14 @@ Indicates whether an invoice has duplicates by checking if the total count of re
 Indicates whether an NS JE has duplicates by checking if the total count of records within the same NS JE
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_deposits__is_lc_amount_match %}
+Indicates whether the diff between platform and ns amount match in LC
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_deposits__is_usd_amount_match %}
+Indicates whether the diff between platform and ns amount match in LC
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_deposits__usd_amount %}
 USD amount of the deposit, calculated using NetSuite amounts when available
 {% enddocs %}
@@ -134,6 +150,10 @@ Reversal date from NetSuite
 
 {% docs int_netsuite_reconciliation_deposits__transacted_date %}
 Date which is derived from money_received_at
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_deposits__invoice_updated_at %}
+Date which the invoice was last updated
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_deposits__ns_transaction_created_at %}
@@ -154,4 +174,8 @@ Array of reconciliation_ids in NS JE
 
 {% docs int_netsuite_reconciliation_deposits__ns_posting_date_array %}
 Array of NS posting date 
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_deposits__ns_journal_entry_id_array %}
+Array of NS journal_entry_id
 {% enddocs %}

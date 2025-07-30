@@ -49,7 +49,11 @@ models:
 
       - name: payment_currency
         description: |
-          {{ doc("int_netsuite_reconciliation_deposits__payment_currency") }}          
+          {{ doc("int_netsuite_reconciliation_deposits__payment_currency") }}   
+
+      - name: invoice_status
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__invoice_status") }}             
 
       - name: diff_lc
         description: |
@@ -58,6 +62,18 @@ models:
       - name: diff_usd
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__diff_usd") }}
+
+      - name: contract_deposit_balance_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__contract_deposit_balance_lc") }}
+
+      - name: contract_deposit_balance_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__contract_deposit_balance_usd") }}
+
+      - name: ci_cn_fx_diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ci_cn_fx_diff_usd") }}
 
       - name: rn_invoice_filter
         description: |
@@ -74,6 +90,14 @@ models:
       - name: is_deposit_year_month_match
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__is_deposit_year_month_match") }}
+
+      - name: is_lc_amount_match
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__is_lc_amount_match") }}
+
+      - name: is_usd_amount_match
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__is_usd_amount_match") }}
 
       - name: is_lc_amount_approximate_match
         description: |
@@ -145,7 +169,11 @@ models:
 
       - name: money_received_at
         description: |
-          {{ doc("dim_child_invoices__money_received_at") }}          
+          {{ doc("dim_child_invoices__money_received_at") }}
+
+      - name: invoice_updated_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__invoice_updated_at") }}          
 
       - name: ns_posting_date
         description: |
