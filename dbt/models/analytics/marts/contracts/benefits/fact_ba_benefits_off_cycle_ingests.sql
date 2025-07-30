@@ -21,13 +21,15 @@ with final as (
         o.type,
         o.status,
         o.country_code,
+        o.currency,
         o.employee_selected_plan_name,
         o.employee_selected_provider_name,
 
         -- Numerics
-        o.final_client_contribution,
-        o.final_employee_contribution,
-
+        o.final_client_contribution_local,
+        o.final_employee_contribution_local,
+        o.final_client_contribution_usd,
+        o.final_employee_contribution_usd,
         -- Booleans
 
         -- Dates

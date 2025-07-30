@@ -30,6 +30,10 @@ models:
         description: |
           {{ doc("stg_deel_benefits__off_cycle_ingests__country_code") }}
 
+      - name: currency
+        description: |
+          {{ doc("int_ba_benefits_off_cycle_ingests__currency") }}
+
       - name: benefit_name
         description: |
           {{ doc("stg_deel_benefits__off_cycle_ingests__benefit_name") }}
@@ -54,13 +58,21 @@ models:
         description: |
           {{ doc("stg_deel_benefits__off_cycle_ingests__type") }}
 
-      - name: final_client_contribution
+      - name: final_client_contribution_local
         description: |
-          {{ doc("stg_deel_benefits__off_cycle_ingests__final_client_contribution") }}
+          {{ doc("int_ba_benefits_off_cycle_ingests__final_client_contribution_local") }}
 
-      - name: final_employee_contribution
+      - name: final_employee_contribution_local
         description: |
-          {{ doc("stg_deel_benefits__off_cycle_ingests__final_employee_contribution") }}
+          {{ doc("int_ba_benefits_off_cycle_ingests__final_employee_contribution_local") }}
+
+      - name: final_client_contribution_usd
+        description: |
+          {{ doc("int_ba_benefits_off_cycle_ingests__final_client_contribution_usd") }}
+
+      - name: final_employee_contribution_usd
+        description: |
+          {{ doc("int_ba_benefits_off_cycle_ingests__final_employee_contribution_usd") }}
 
       - name: updated_at
         description: |

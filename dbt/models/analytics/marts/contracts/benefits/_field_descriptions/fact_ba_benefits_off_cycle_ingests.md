@@ -36,6 +36,10 @@ Processing status of the Off Cycle ingest.
 Country code of the contract.
 {% enddocs %}
 
+{% docs fact_ba_benefits_off_cycle_ingests__off_cycle_ingests_currency %}
+Currency code of the contract.
+{% enddocs %}
+
 {% docs fact_ba_benefits_off_cycle_ingests__off_cycle_ingests_employee_selected_plan_name %}
 Plan name selected by the employee.
 {% enddocs %}
@@ -44,12 +48,20 @@ Plan name selected by the employee.
 Provider name selected by the employee.
 {% enddocs %}
 
-{% docs fact_ba_benefits_off_cycle_ingests__off_cycle_ingests_final_client_contribution %}
-Final client contribution at for Off Cycle.
+{% docs fact_ba_benefits_off_cycle_ingests__off_cycle_ingests_final_client_contribution_local %}
+Final client contribution at for Off Cycle in local currency.
 {% enddocs %}
 
-{% docs fact_ba_benefits_off_cycle_ingests__off_cycle_ingests_final_employee_contribution %}
-Final employee contribution for Off Cycle.
+{% docs fact_ba_benefits_off_cycle_ingests__off_cycle_ingests_final_client_contribution_usd %}
+Final client contribution at for Off Cycle in US dollars.
+{% enddocs %}
+
+{% docs fact_ba_benefits_off_cycle_ingests__off_cycle_ingests_final_employee_contribution_local %}
+Final employee contribution for Off Cycle in local currency.
+{% enddocs %}
+
+{% docs fact_ba_benefits_off_cycle_ingests__off_cycle_ingests_final_employee_contribution_usd %}
+Final employee contribution for Off Cycle in US dollars.
 {% enddocs %}
 
 {% docs fact_ba_benefits_off_cycle_ingests__off_cycle_ingests_created_at %}
