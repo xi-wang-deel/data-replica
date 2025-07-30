@@ -20,6 +20,14 @@ last_openings_version as ( -- Gets only the last version of the opening version 
     qualify row_number() over (partition by opening_version_id order by opening_version_jobs_updated_at desc) = 1
 ),
 
+opening_applications as ( -- Brings information about the applications for each opening
+    select
+        opening_id,
+        application_id
+    from {{ ref('stg_ashby_deel__opening_applications') }}
+    qualify row_number() over (partition by opening_id order by opening_applications_updated_at desc) = 1
+),
+
 openings as ( -- Brings information about the openings, the jobs a worker can apply to
     select
         o.opening_id,
@@ -52,7 +60,7 @@ openings as ( -- Brings information about the openings, the jobs a worker can ap
             on ov.opening_version_id = ovj.opening_version_id
         left join {{ ref('int_ashby_teams') }} as t
             on ov.team_id = t.team_id
-        left join {{ ref('stg_ashby_deel__opening_applications') }} as oa
+        left join opening_applications as oa
             on o.opening_id = oa.opening_id
     where ov.is_latest_version
 ),

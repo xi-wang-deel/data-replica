@@ -15,9 +15,15 @@ with final as (
         organization_id,
         opening_id,
         application_id,
+        opening_applications_id,
 
         -- Strings
-        opening_applications_type
+        opening_applications_type,
+
+        -- Timestamps
+        opening_applications_created_at,
+        opening_applications_updated_at,
+        ___extracted_at
 
     from
         {{ source('shares', 'opening_applications') }}

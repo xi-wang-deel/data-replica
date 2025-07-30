@@ -66,6 +66,7 @@ openings_applications as (
             on a.archive_reason_id = ar.archive_reason_id
         left join {{ ref('int_ashby_jobs') }} as j
             on a.job_id = j.job_id
+    qualify row_number() over (partition by oa.opening_id order by oa.opening_applications_updated_at desc) = 1
 ),
 
 ashby_users as ( -- Information about the Ashby Users (Deelers)
