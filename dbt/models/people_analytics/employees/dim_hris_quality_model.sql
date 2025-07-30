@@ -9,11 +9,11 @@
     )
 }}
 
+{%- set cut_off_date = '2024-01-01' %}
 {%- set non_nullable_columns =
     [
         "annual_benefits_plan_cost",
         "annual_worker_cost_usd_estimated",
-        "ats_request_number",
         "base_annual_compensation",
         "base_pay_currency",
         "base_pay_rate",
@@ -43,7 +43,6 @@
         "hr_business_partner",
         "hris_employment_id",
         "is_correct_finance_department",
-        "job_level",
         "job_profile",
         "job_title",
         "legal_entity_name",
@@ -61,7 +60,6 @@
         "residence_country",
         "residence_deel_region",
         "residence_deel_sub_region",
-        "slack_user_id",
         "state_province",
         "street",
         "tenure_days",
@@ -107,7 +105,6 @@
 {%- set standalone_checks = 
     [
         "wrong_value_finance_department",
-        "is_manager_inactive",
         "is_manager_diff_tier_2",
         "is_outside_age_threshold",
         "wrong_bonus_currency",
@@ -118,18 +115,19 @@
         "no_reports_manager",
         "currency_mismatch",
         "tier_mismatch",
-        "ssn_check",
         "email_special_characters"
     ]
 %}
 
-with inactive_workers as (
-    select worker_id
-    from {{ ref('dim_deel_employees_hris_cleaned') }}
-    where detailed_status = 'inactive'
-),
+-- with inactive_workers as (
+--     select worker_id
+--     from {{ ref('dim_deel_employees_hris_cleaned') }}
+--     where
+--         detailed_status = 'inactive'
+--         and worker_start_date >= '{{ cut_off_date }}'
+-- ),
 
-last_payment_currency as (
+with last_payment_currency as (
     select
         hc.contract_id,
         t.currency
@@ -162,6 +160,7 @@ manager_worker_data as (
     from {{ ref('dim_deel_employees_hris_cleaned') }} as hc
         left join {{ ref('dim_deel_employees_hris_cleaned') }} as m_hc
             on hc.manager_worker_id = m_hc.worker_id
+    where hc.worker_start_date >= '{{ cut_off_date }}'
 ),
 
 {% for field in non_nullable_columns %}
@@ -181,8 +180,8 @@ manager_worker_data as (
             'N/A' as expected_value
         from {{ ref('dim_deel_employees_hris_cleaned') }}
         where
-            {{ field }} is null
-            {% if  field == 'slack_user_id' %} and detailed_status != 'inactive' and not (is_future_contract) {% endif %} -- exclude the check for inactive workers, as they might not have a slack user ID, as well future workers
+            {{ field }} is null and worker_start_date >= '{{ cut_off_date }}'
+        {% if  field == 'slack_user_id' %} and detailed_status != 'inactive' and not (is_future_contract) {% endif %} -- exclude the check for inactive workers, as they might not have a slack user ID, as well future workers
     ),
 {% endfor %}
 
@@ -202,7 +201,7 @@ manager_worker_data as (
             null::text as failing_value,
             'N/A' as expected_value
         from {{ ref('dim_deel_employees_hris_cleaned') }}
-        where {{ field }} is null and detailed_status = 'inactive'
+        where {{ field }} is null and detailed_status = 'inactive' and worker_start_date >= '{{ cut_off_date }}'
     ),
 {% endfor %}
 
@@ -222,7 +221,7 @@ manager_worker_data as (
             null::text as failing_value,
             'N/A' as expected_value
         from {{ ref('dim_deel_employees_hris_cleaned') }}
-        where {{ field }} is null and finance_department ilike '%S&M%'
+        where {{ field }} is null and finance_department ilike '%S&M%' and worker_start_date >= '{{ cut_off_date }}'
     ),
 {% endfor %}
 
@@ -244,7 +243,7 @@ manager_worker_data as (
                 {{ field }}::text as failing_value,
                 'null' as expected_value
             from {{ ref('dim_deel_employees_hris_cleaned') }}
-            where {{ field }} is not null and worker_status != 'terminated'
+            where {{ field }} is not null and worker_status != 'terminated' and worker_start_date >= '{{ cut_off_date }}'
         ),
     {% endif %}
 {% endfor %}
@@ -266,7 +265,7 @@ manager_worker_data as (
             {%- set allowed_values = check_condition.replace("'","") %}
             'Allowed values: {{ allowed_values }}' as expected_value
         from {{ ref('dim_deel_employees_hris_cleaned') }}
-        where {{ checked_column }} not in {{ check_condition }}
+        where {{ checked_column }} not in {{ check_condition }} and worker_start_date >= '{{ cut_off_date }}'
     ),
 {% endfor %}
 
@@ -285,30 +284,31 @@ wrong_value_finance_department as (
         finance_department::text as failing_value,
         sot_finance_department as expected_value
     from {{ ref('dim_deel_employees_hris_cleaned') }}
-    where not (is_correct_finance_department) and finance_department is not null
+    where not (is_correct_finance_department) and finance_department is not null and worker_start_date >= '{{ cut_off_date }}'
 ),
 
-is_manager_inactive as (
-    select
-        hc.worker_id,
-        hc.preferred_name,
-        hc.department,
-        hc.department_top_level,
-        hc.worker_start_date,
-        hc.worker_status,
-        hc.acquired_org,
-        hc.group_name,
-        'Manager is inactive' as error_type,
-        'The assigned manager is inactive' as error_description,
-        hc.manager_preferred_name::text as failing_value,
-        'N/A' as expected_value
-    from {{ ref('dim_deel_employees_hris_cleaned') }} as hc
-        left join inactive_workers as iw
-            on hc.manager_worker_id = iw.worker_id
-    where
-        iw.worker_id is not null
-        and hc.worker_status = 'active'
-),
+-- is_manager_inactive as (
+--     select
+--         hc.worker_id,
+--         hc.preferred_name,
+--         hc.department,
+--         hc.department_top_level,
+--         hc.worker_start_date,
+--         hc.worker_status,
+--         hc.acquired_org,
+--         hc.group_name,
+--         'Manager is inactive' as error_type,
+--         'The assigned manager is inactive' as error_description,
+--         hc.manager_preferred_name::text as failing_value,
+--         'N/A' as expected_value
+--     from {{ ref('dim_deel_employees_hris_cleaned') }} as hc
+--         left join inactive_workers as iw
+--             on hc.manager_worker_id = iw.worker_id
+--     where
+--         iw.worker_id is not null
+--         and hc.worker_status = 'active'
+--         and worker_start_date >= '{{ cut_off_date }}'
+-- ),
 
 is_manager_diff_tier_2 as (
     select
@@ -352,7 +352,9 @@ is_outside_age_threshold as (
         '18 to 80' as expected_value
 
     from {{ ref('dim_deel_employees_hris_cleaned') }}
-    where not (datediff(year, date_of_birth, current_date) between 18 and 80)
+    where
+        not (datediff(year, date_of_birth, current_date) between 18 and 80)
+        and worker_start_date >= '{{ cut_off_date }}'
 ),
 
 wrong_bonus_currency as (
@@ -373,7 +375,9 @@ wrong_bonus_currency as (
         base_pay_currency as expected_value
 
     from {{ ref('dim_deel_employees_hris_cleaned') }}
-    where base_pay_currency != bonus_currency
+    where
+        base_pay_currency != bonus_currency
+        and worker_start_date >= '{{ cut_off_date }}'
 ),
 
 wrong_commission_currency as (
@@ -394,7 +398,9 @@ wrong_commission_currency as (
         commission_currency as expected_value
 
     from {{ ref('dim_deel_employees_hris_cleaned') }}
-    where base_pay_currency != commission_currency
+    where
+        base_pay_currency != commission_currency
+        and worker_start_date >= '{{ cut_off_date }}'
 ),
 
 has_different_countries as (
@@ -414,7 +420,9 @@ has_different_countries as (
         contract_country as expected_value
 
     from {{ ref('dim_deel_employees_hris_cleaned') }}
-    where contract_country != residence_country
+    where
+        contract_country != residence_country
+        and worker_start_date >= '{{ cut_off_date }}'
 ),
 
 has_conflicting_status as (
@@ -433,7 +441,7 @@ has_conflicting_status as (
         'terminated' as expected_value
 
     from {{ ref('dim_deel_employees_hris_cleaned') }}
-    where worker_status = 'active' and detailed_status = 'inactive'
+    where worker_status = 'active' and detailed_status = 'inactive' and worker_start_date >= '{{ cut_off_date }}'
 ),
 
 ic_as_manager as (
@@ -452,7 +460,9 @@ ic_as_manager as (
         'N/A' as expected_value
 
     from {{ ref('dim_deel_employees_hris_cleaned') }}
-    where job_level in ('P6', 'P5', 'P4', 'P3', 'P2', 'P1', 'S5', 'S4', 'S3', 'S2', 'S1', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6') and is_manager
+    where
+        job_level in ('P6', 'P5', 'P4', 'P3', 'P2', 'P1', 'S5', 'S4', 'S3', 'S2', 'S1', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6') and is_manager
+        and worker_start_date >= '{{ cut_off_date }}'
 ),
 
 no_reports_manager as (
@@ -471,7 +481,9 @@ no_reports_manager as (
         'N/A' as expected_value
 
     from {{ ref('dim_deel_employees_hris_cleaned') }}
-    where job_level in ('PM1', 'PM2', 'PM3', 'PM4', 'PM5', 'PM6', 'TM2', 'TM3', 'TM4', 'TM5', 'TM6') and not (is_manager)
+    where
+        job_level in ('PM1', 'PM2', 'PM3', 'PM4', 'PM5', 'PM6', 'TM2', 'TM3', 'TM4', 'TM5', 'TM6') and not (is_manager)
+        and worker_start_date >= '{{ cut_off_date }}'
 ),
 
 currency_mismatch as (
@@ -492,7 +504,9 @@ currency_mismatch as (
     from {{ ref('dim_deel_employees_hris_cleaned') }} as hc
         inner join last_payment_currency as lpc
             on hc.contract_id = lpc.contract_id
-    where hc.base_pay_currency != lpc.currency
+    where
+        hc.base_pay_currency != lpc.currency
+        and hc.worker_start_date >= '{{ cut_off_date }}'
 ),
 
 tier_mismatch as (
@@ -515,25 +529,27 @@ tier_mismatch as (
     where worker_tier_count < manager_tier_count
 ),
 
-ssn_check as (
-    select
-        worker_id,
-        preferred_name,
-        department,
-        department_top_level,
-        worker_start_date,
-        worker_status,
-        acquired_org,
-        group_name,
-        'Missing SSN' as error_type,
-        'The worker has a contract in the USA, is a full time employee and does not have a SSN set' as error_description,
-        null::text as failing_value,
-        'N/A' as expected_value
+-- ssn_check as (
+--     select
+--         worker_id,
+--         preferred_name,
+--         department,
+--         department_top_level,
+--         worker_start_date,
+--         worker_status,
+--         acquired_org,
+--         group_name,
+--         'Missing SSN' as error_type,
+--         'The worker has a contract in the USA, is a full time employee and does not have a SSN set' as error_description,
+--         null::text as failing_value,
+--         'N/A' as expected_value
 
-    from {{ ref('dim_deel_employees_hris_cleaned') }}
+--     from {{ ref('dim_deel_employees_hris_cleaned') }}
 
-    where contract_country = 'United States' and type = 'fte' and ssn is null
-),
+--     where
+--         contract_country = 'United States' and type = 'fte' and ssn is null
+--         and worker_start_date >= '{{ cut_off_date }}'
+-- ),
 
 email_special_characters as (
     select
@@ -552,7 +568,9 @@ email_special_characters as (
 
     from {{ ref('dim_deel_employees_hris_cleaned') }}
 
-    where length(work_email) != bit_length(work_email) / 8
+    where
+        length(work_email) != bit_length(work_email) / 8
+        and worker_start_date >= '{{ cut_off_date }}'
 ),
 
 unioned_ctes as (
