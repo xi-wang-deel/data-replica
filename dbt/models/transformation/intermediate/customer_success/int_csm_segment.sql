@@ -160,7 +160,7 @@ csm_segment_calculation as (
             -- 1 single EOR and EOR-only always Pooled Scale ---
             when csb.is_one_eor_only then 'Pooled Scale'
             -- More than 1 EOR and EOR-only always L3 ---
-            when csb.is_multiple_eor then 'L3'
+            when csb.is_multiple_eor and csb.total_saas_arr_without_deel_it between 0 and 35000 then 'L3'
             -- ARR ≥ $159K → L1 ---
             when csb.total_saas_arr_without_deel_it >= 159000
                 then 'L1'
