@@ -37,7 +37,7 @@ misclassification_assessments as (
     from {{ ref('stg_deel_public__worker_misclassification_assessments') }}
     where
         is_ai_answered = false
-        and misclassification_assessment_result in ('Employee', 'Ambiguous')
+        and misclassification_assessment_result in ('Employee', 'Ambiguous', 'Independent Contractor')
         and assessment_status = 'COMPLETED'
     {% if is_incremental() %}  --noqa
         and created_at >= (select max(event_at)::date from {{ this }}) - interval '3 days' --noqa
@@ -65,13 +65,13 @@ ic_contracts as (
 ),
 -- Signals
 
-misclassification_assessment_submitted as (
+high_risk_misclassification_assessment as (
     select
         ma.organization_id,
         null as client_profile_id,
         'high_risk_misclassification_assessment_result' as event_category,
         listagg(ma.hris_profile_id::varchar, ', ') as event_label,
-        'eor'  as primary_product_code,
+        'eor' as primary_product_code,
         ma.created_at + interval '3 days' as event_at
     from
         misclassification_assessments as ma
@@ -83,6 +83,30 @@ misclassification_assessment_submitted as (
     where
         ec.organization_id is null
         and ma.created_at + interval '3 days' <= current_date
+        and ma.misclassification_assessment_result in ('Employee', 'Ambiguous')
+    group by all
+),
+
+moderate_risk_misclassification_assessment as (
+    select
+        ma.organization_id,
+        null as client_profile_id,
+        'moderate_risk_misclassification_assessment_result' as event_category,
+        listagg(ma.hris_profile_id::varchar, ', ') as event_label,
+        'cor' as primary_product_code,
+        ma.created_at + interval '3 days' as event_at
+    from
+        misclassification_assessments as ma
+        left join ic_contracts as ic
+            on
+                ma.organization_id = ic.organization_id
+                and ma.hris_profile_id = ic.hris_profile_id
+                and datediff('day', ma.created_at, ic.created_at) <= 3
+                and ic.is_shielded
+    where
+        ic.organization_id is null
+        and ma.created_at + interval '3 days' <= current_date
+        and ma.misclassification_assessment_result = 'Independent Contractor'
     group by all
 ),
 
@@ -151,7 +175,9 @@ active_ic_contract_created_24m as (
 ),
 
 unioned as (
-    select * from misclassification_assessment_submitted
+    select * from high_risk_misclassification_assessment
+    union distinct
+    select * from moderate_risk_misclassification_assessment
     union distinct
     select * from temp_eor_quote_requested
     union distinct
