@@ -186,3 +186,4 @@ final as (
 )
 
 select * from final
+qualify row_number() over (partition by opening_history_id order by opening_created_at desc) = 1
