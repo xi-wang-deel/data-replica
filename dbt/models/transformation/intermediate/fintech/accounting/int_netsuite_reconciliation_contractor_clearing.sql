@@ -166,7 +166,7 @@ platform_ic_invoice_issued as (
         left join load_organization as o on fc.organization_id = o.organization_id
     where
         fc.type = 'PAYMENT'
-        and (fc.contract_aggregation = 'ic')
+        and fc.contract_aggregation in ('ic', 'cor')
         and iff(
             (o.name = 'Deel HQ' and c.team_id not in (3022, 126549, 126558, 121208, 294676)) -- All teams of Deel except acquired
             or (c.team_id in (3022, 126549, 126558) and platform_at > '2024-08-01') -- Teams from Hofy, part of Deel after acquired

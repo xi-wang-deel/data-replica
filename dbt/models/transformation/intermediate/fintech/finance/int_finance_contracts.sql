@@ -21,7 +21,9 @@ with int_contracts as ( /* union deleted contracts to capture contract_type*/
         contract_type_main,
         status,
         is_active_now,
-        false as is_contract_deleted
+        false as is_contract_deleted,
+        created_at,
+        activated_at
     from {{ ref('int_contracts') }}
 
     union all
@@ -38,7 +40,9 @@ with int_contracts as ( /* union deleted contracts to capture contract_type*/
         dc.contract_type_main,
         dc.status,
         null as is_active_now,
-        true as is_contract_deleted
+        true as is_contract_deleted,
+        dc.created_at,
+        dc.activated_at
     from {{ ref('stg_deel_public__deleted_contracts') }} as dc
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts
             on dc.contract_id = eor_contracts.contract_id
@@ -54,28 +58,34 @@ final as ( /* product per contract */
         ic.worker_profile_id,
         ic.client_profile_id,
         ic.client_legal_entity_id,
+
         -- Strings
         ic.contract_type,
         ic.contract_type_main,
         case
-            when ic.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when
-                ic.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks', 'commission', 'milestones')
-                then 'ic'
-            when ic.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
+            when sh.contract_id is not null then 'cor'
+            when ic.contract_type_main is not null then ic.contract_type_main
+            when ic.contract_id < 0 then 'fee'
+            when ic.contract_type in ('gp_client_agreement') then 'gp'
             else 'others'
-        end as contract_aggregation, /* definition from revenue dashboard */
+        end as contract_aggregation,
         ic.status,
         ec.eor_type,
+
         -- Booleans
-        contract_aggregation = 'ic' as is_contract_ic,
+        contract_aggregation in ('ic', 'cor') as is_contract_ic,
         ic.is_contract_deleted,
         ic.is_active_now,
+
         -- Timestamps
+        ic.created_at,
+        ic.activated_at,
         ec.exclusivity_end as eor_contracts_exclusivity_end
     from int_contracts as ic
         left join {{ ref('int_eor_contracts') }} as ec
             on ic.contract_id = ec.contract_id
+        left join {{ ref('stg_deel_public__shield_contracts') }} as sh
+            on ic.contract_id = sh.contract_id
     group by all
 )
 

@@ -26,8 +26,12 @@ int_finance_contracts as (
     from {{ ref('int_finance_contracts') }}
 ),
 
-distinct_contracts as ( -- all types of contracts
-    select distinct contract_aggregation
+distinct_contracts as ( -- all types of contract_aggregation
+    select distinct
+        case when contract_aggregation = 'cor' then 'ic'
+            when contract_aggregation in ('ic', 'eor', 'gp') then contract_aggregation
+            else 'others'
+        end as contract_aggregation
     from int_finance_contracts
 ),
 

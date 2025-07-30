@@ -114,7 +114,3 @@ models:
       - name: accounting_transaction_at
         description: |
           {{ doc("int_deposits__accounting_transaction_at") }}          
-
-      - name: invoice_id_array
-        description: |
-          {{ doc("int_netsuite_reconciliation_deposits__invoice_id_array") }}

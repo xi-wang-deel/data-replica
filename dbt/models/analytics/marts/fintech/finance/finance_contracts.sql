@@ -30,6 +30,8 @@ with final as (
         is_contract_deleted,
         is_active_now,
         -- Timestamps
+        created_at,
+        activated_at,
         eor_contracts_exclusivity_end
     from {{ ref('int_finance_contracts') }}
 )

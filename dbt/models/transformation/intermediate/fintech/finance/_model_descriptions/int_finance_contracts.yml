@@ -64,13 +64,21 @@ models:
         description: |
           {{ doc("int_contract_milestone_dates__is_active_now") }}
 
-      - name: is_deleted_contract
+      - name: is_contract_deleted
         description: |
           {{ doc("int_finance_contracts__is_contract_deleted") }}
 
       - name: eor_type
         description: |
           {{ doc("int_eor_contracts__eor_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("stg_deel_public__contract__activated_at") }}
 
       - name: eor_contracts_exclusivity_end
         description: |

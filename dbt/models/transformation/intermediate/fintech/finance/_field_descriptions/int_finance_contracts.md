@@ -1,11 +1,11 @@
 ## int_finance_contracts
 
 {% docs int_finance_contracts__contract_aggregation %}
-EOR, GP or IC. Logic copied from revenue looker dashboard
+Definition from contract_type_main enriched with shielded ("cor"), negative contract_ids ("fee") etc
 {% enddocs %}
 
 {% docs int_finance_contracts__is_contract_ic %}
-Boolean, True if contract_aggregation = 'ic'
+Boolean, True if contract_aggregation is 'ic' or 'cor' (shield)
 {% enddocs %}
 
 {% docs int_finance_contracts__is_contract_deleted %}
