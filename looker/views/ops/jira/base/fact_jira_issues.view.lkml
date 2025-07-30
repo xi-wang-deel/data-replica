@@ -1143,6 +1143,17 @@ view: fact_jira_issues {
 
   }
 
+  dimension: customfield_23353_termination_path {
+    label: "Termination Path "
+    type: string
+    sql: ${TABLE}.customfield_23353_termination_path ;;
+    description: "COHD Project: Termination Path
+    label: Termination Path -
+    Source: JIRA  -customfield_23353 -
+    Business Owner: kristina.fomina@deel.com."
+
+  }
+
   dimension: customfield_14642_new_entity_id {
     label: "New Entity ID"
     type: number
