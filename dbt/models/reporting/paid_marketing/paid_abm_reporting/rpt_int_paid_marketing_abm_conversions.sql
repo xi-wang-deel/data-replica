@@ -19,8 +19,7 @@ opportunity_attribution as (
         lower(account_name) as account_name
     from {{ ref('int_tmp_attribution') }}
     where
-        marketing_program = 'abm'
-        and account_name not in ('[not provided]', 'na', 'n/a', '-')
+        account_name not in ('[not provided]', 'na', 'n/a', '-')
 ),
 
 -- pre-opportunity attribution
@@ -30,8 +29,7 @@ prospect_attribution as (
         lower(prospect_company) as account_name
     from {{ ref('int_salesforce_prospects') }}
     where
-        marketing_program = 'abm'
-        and account_name not in ('[not provided]', 'na', 'n/a', '-')
+        account_name not in ('[not provided]', 'na', 'n/a', '-')
 ),
 
 -- Aggregate opportunity metrics on the model's grain
