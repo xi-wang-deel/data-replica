@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: int_deel_it_inspections
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive inspections model with enriched data including item details, assignment information, warehouse data, and grading history. Each row represents a single inspection record with enriched metadata about the item, assignment, warehouse location, and inspection results.
+
+    columns:
+      # IDs
+      - name: id
+        description: |
+          {{ doc("int_deel_it_inspections__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_inspections__item_id") }}
+
+      - name: item_public_id
+        description: |
+          {{ doc("int_deel_it_inspections__item_public_id") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_inspections__assignment_id") }}
+
+      - name: assignment_public_id
+        description: |
+          {{ doc("int_deel_it_inspections__assignment_public_id") }}
+
+      - name: warehouse_id
+        description: |
+          {{ doc("int_deel_it_inspections__warehouse_id") }}
+
+      # Strings
+      - name: status
+        description: |
+          {{ doc("int_deel_it_inspections__status") }}
+
+      - name: grade
+        description: |
+          {{ doc("int_deel_it_inspections__grade") }}
+
+      - name: damage_note
+        description: |
+          {{ doc("int_deel_it_inspections__damage_note") }}
+
+      - name: damaged_parts
+        description: |
+          {{ doc("int_deel_it_inspections__damaged_parts") }}
+
+      - name: damaged_parts_note
+        description: |
+          {{ doc("int_deel_it_inspections__damaged_parts_note") }}
+
+      - name: missing_parts
+        description: |
+          {{ doc("int_deel_it_inspections__missing_parts") }}
+
+      - name: missing_parts_note
+        description: |
+          {{ doc("int_deel_it_inspections__missing_parts_note") }}
+
+      - name: device_check_status
+        description: |
+          {{ doc("int_deel_it_inspections__device_check_status") }}
+
+      - name: pin_lock_removal_status
+        description: |
+          {{ doc("int_deel_it_inspections__pin_lock_removal_status") }}
+
+      - name: activation_lock_removal_status
+        description: |
+          {{ doc("int_deel_it_inspections__activation_lock_removal_status") }}
+
+      - name: org_mdm_removal_status
+        description: |
+          {{ doc("int_deel_it_inspections__org_mdm_removal_status") }}
+
+      - name: user_account_removal_status
+        description: |
+          {{ doc("int_deel_it_inspections__user_account_removal_status") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("int_deel_it_inspections__warehouse_name") }}
+
+      - name: warehouse_country_name
+        description: |
+          {{ doc("int_deel_it_inspections__warehouse_country_name") }}
+
+      # Booleans
+      - name: is_new_item
+        description: |
+          {{ doc("int_deel_it_inspections__is_new_item") }}
+
+      - name: is_missing_original_packaging
+        description: |
+          {{ doc("int_deel_it_inspections__is_missing_original_packaging") }}
+
+      - name: is_latest_item_grading
+        description: |
+          {{ doc("int_deel_it_inspections__is_latest_item_grading") }}
+
+      # Dates
+      - name: completed_date
+        description: |
+          {{ doc("int_deel_it_inspections__completed_date") }}
+
+      # Timestamps
+      - name: status_updated_at
+        description: |
+          {{ doc("int_deel_it_inspections__status_updated_at") }}
+
+      - name: pending_at
+        description: |
+          {{ doc("int_deel_it_inspections__pending_at") }}
+
+      - name: in_progress_at
+        description: |
+          {{ doc("int_deel_it_inspections__in_progress_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("int_deel_it_inspections__completed_at") }}
+
+      - name: device_check_status_updated_at
+        description: |
+          {{ doc("int_deel_it_inspections__device_check_status_updated_at") }}
+
+      - name: activation_lock_removal_status_updated_at
+        description: |
+          {{ doc("int_deel_it_inspections__activation_lock_removal_status_updated_at") }}
+
+      - name: org_mdm_removal_status_updated_at
+        description: |
+          {{ doc("int_deel_it_inspections__org_mdm_removal_status_updated_at") }}
+
+      - name: user_account_removal_status_updated_at
+        description: |
+          {{ doc("int_deel_it_inspections__user_account_removal_status_updated_at") }} 

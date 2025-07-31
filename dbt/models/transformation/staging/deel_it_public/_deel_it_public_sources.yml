@@ -49,5 +49,10 @@ sources:
       - name: contract_addons
       - name: addon_discounts
       - name: management_contracts
-      - name: repayment_plans
       - name: organization_contracts
+      - name: repayment_plans
+      - name: inspection_status_updates
+      - name: inspection_activation_lock_removal_status_updates
+      - name: inspection_org_mdm_removal_status_updates
+      - name: inspection_user_account_removal_status_updates
+      - name: item_events

@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: int_deel_it_item_latest_grading
+    config:
+      group: deel_it
+
+    description: |
+      Latest grading information for each item based on the most recent completed inspection.
+
+    columns:
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__item_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: latest_inspection_status
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_status") }}
+
+      - name: latest_inspection_pending_at
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_pending_at") }}
+
+      - name: latest_inspection_in_progress_at
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_in_progress_at") }}
+
+      - name: latest_inspection_completed_at
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_completed_at") }}
+
+      - name: latest_inspection_item_grade
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_item_grade") }}
+
+      - name: latest_inspection_damage_note
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_damage_note") }}
+
+      - name: latest_inspection_damaged_parts
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_damaged_parts") }}
+
+      - name: latest_inspection_damaged_parts_note
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_damaged_parts_note") }}
+
+      - name: latest_inspection_missing_parts
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_missing_parts") }}
+
+      - name: latest_inspection_missing_parts_note
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_missing_parts_note") }}
+
+      - name: latest_inspection_is_missing_original_packaging
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_is_missing_original_packaging") }}
+
+      - name: latest_inspection_device_check_status
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_device_check_status") }}
+
+      - name: latest_inspection_device_check_status_updated_at
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_device_check_status_updated_at") }}
+
+      - name: latest_inspection_activation_lock_removal_status
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_activation_lock_removal_status") }}
+
+      - name: latest_inspection_activation_lock_removal_status_updated_at
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_activation_lock_removal_status_updated_at") }}
+
+      - name: latest_inspection_org_mdm_removal_status
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_org_mdm_removal_status") }}
+
+      - name: latest_inspection_org_mdm_removal_status_updated_at
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_org_mdm_removal_status_updated_at") }}
+
+      - name: latest_inspection_user_account_removal_status
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_user_account_removal_status") }}
+
+      - name: latest_inspection_user_account_removal_status_updated_at
+        description: |
+          {{ doc("int_deel_it_item_latest_grading__latest_inspection_user_account_removal_status_updated_at") }} 
