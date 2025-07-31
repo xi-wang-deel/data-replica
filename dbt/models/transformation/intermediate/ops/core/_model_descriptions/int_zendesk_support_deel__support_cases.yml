@@ -97,6 +97,18 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__distinct_tickets_involved") }}
 
+      - name: distinct_wb_tasks_involved
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__distinct_wb_tasks_involved") }}
+
+      - name: distinct_gainsight_ctas_involved
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__distinct_gainsight_ctas_involved") }}
+
+      - name: distinct_components_involved
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__distinct_components_involved") }}
+
       - name: transfers
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__transfers") }}

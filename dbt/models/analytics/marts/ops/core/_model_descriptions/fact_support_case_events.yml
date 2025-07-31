@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: fact_support_case_events
+    config:
+      group: ops
+    description:  |
+
+      This model aims to allow us to split a support case into the time spent with certain groups, processes, agents and teams.
+      In this marts layer, we enrich the intermediate model with additional fields that still remain constant during each time slice.
+      As soon as one of these measures changes, a new time slice starts.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_support_case_events__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: active_agent_user_id
+        description: |
+          {{ doc("fact_support_case_events__active_agent_user_id") }}
+
+      - name: agent_user_id
+        description: |
+          {{ doc("int_support_case_events__agent_user_id") }}
+
+      - name: root_ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__root_ticket_id") }}
+
+      - name: active_team
+        description: |
+          {{ doc("fact_support_case_events__active_team") }}
+
+      - name: agent_email
+        description: |
+          {{ doc("fact_support_case_events__agent_email") }}
+
+      - name: agent_name
+        description: |
+          {{ doc("fact_support_case_events__agent_name") }}
+
+      - name: duration_seconds
+        description: |
+          {{ doc("int_support_case_events__duration_seconds") }}
+
+      - name: escalation_group
+        description: |
+          {{ doc("int_support_case_events__escalation_group") }}
+
+      - name: escalation_level
+        description: |
+          {{ doc("int_support_case_events__escalation_level") }}
+
+      - name: event
+        description: |
+          {{ doc("int_support_case_events__event") }}
+
+      - name: metric
+        description: |
+          {{ doc("fact_support_case_events__metric") }}
+
+      - name: process
+        description: |
+          {{ doc("fact_support_case_events__process") }}
+
+      - name: side
+        description: |
+          {{ doc("fact_support_case_events__side") }}
+
+      - name: team
+        description: |
+          {{ doc("int_support_case_events__team") }}
+
+      - name: team_level
+        description: |
+          {{ doc("int_support_case_events__team_level") }}
+
+      - name: end_at
+        description: |
+          {{ doc("int_support_case_time_slices__end_at") }}
+
+      - name: start_at
+        description: |
+          {{ doc("int_support_case_time_slices__start_at") }}

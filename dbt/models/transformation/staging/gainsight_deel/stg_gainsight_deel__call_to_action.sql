@@ -49,6 +49,7 @@ with final as (
         -- Timestamps
         created_date as created_at,
         modified_date as updated_at,
+        coalesce(closed_date_time, closed_date) as closed_at,
         _fivetran_synced
 
 

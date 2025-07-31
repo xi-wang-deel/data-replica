@@ -41,6 +41,19 @@ Number of distinct Jira issues linked to the support case
 Number of distinct ZD tickets linked to the support case
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__support_cases__distinct_wb_tasks_involved %}
+Number of distinct WB tasks linked to the support case
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__distinct_gainsight_ctas_involved %}
+Number of distinct Gainsight CTAs linked to the support case
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__distinct_components_involved %}
+Number of distinct tickets/issues/tasks/CTAs linked to the support case.
+The most simple cases just start in ZD and are resolved within one ticket.
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__support_cases__escalations %}
 Number of escalations within the support case (can be to ZD or Jira)
 {% enddocs %}

@@ -115,3 +115,7 @@ Contains the values of the dropdown escalation_rejection_reason.
 {% docs stg_gainsight_deel__call_to_action__ticket_id %}
 Ticket id linked to this CTA.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__closed_at %}
+Timestamp that the CTA is closed. Takes the first not null value of closed_date_time and closed_date.
+{% enddocs %}

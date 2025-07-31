@@ -86,6 +86,24 @@ jira_escalations as (
 --         jira.jira_project_key != 'PF' -- remove Product Feedback jira issues as these aren't linked to the customer support
 ),
 
+workbench_escalations as (
+    select
+        *,
+        lower(replace(standardized_team_name, ' ', '_')) as team_name_formatted
+    from {{ ref('int_ops_workbench__task_zendesk_tickets') }}
+    where link_direction = 'zendesk_to_workbench'
+),
+
+gainsight_escalations as (
+    select
+        *,
+        (escalation_rejection_reason is not null) as is_escalation_declined,
+        lower(replace(escalation_rejection_reason, '_')) as escalation_decline_reason,
+        'L2' as level
+    from {{ ref('int_gainsight_call_to_action') }}
+    where ticket_id is not null -- only escalations from ZD
+),
+
 users as (
     select
         user_id,
@@ -112,8 +130,11 @@ moved_tickets as (
     select
         ticket_id as linked_ticket_id,
         null as escalated_issue_key,
+        null as escalated_wb_task_id,
+        null as escalated_gainsight_cta_id,
         escalated_from_ticket_id as original_ticket_id,
-        'escalation' as movement_type
+        'escalation' as movement_type,
+        'zendesk' as tool
     from tickets
     where escalated_from_ticket_id is not null
 
@@ -122,28 +143,60 @@ moved_tickets as (
     select distinct
         null as linked_ticket_id,
         jira_issue_key as escalated_issue_key,
+        null as escalated_wb_task_id,
+        null as escalated_gainsight_cta_id,
         ticket_id as original_ticket_id,
-        'escalation' as movement_type
+        'escalation' as movement_type,
+        'jira' as tool
     from jira_escalations
 
     union distinct
 
     select distinct
-        ticket_id as linked_ticket_id,
+        null as linked_ticket_id,
         null as escalated_issue_key,
-        transferred_from_ticket_id as original_ticket_id,
-        'transfer' as movement_type
-    from tickets
-    where transferred_from_ticket_id is not null
+        task_id as escalated_wb_task_id,
+        null as escalated_gainsight_cta_id,
+        external_zendesk_ticket_id as original_ticket_id,
+        'escalation' as movement_type,
+        'workbench' as tool
+    from workbench_escalations
 
+    union distinct
+
+    select distinct
+        null as linked_ticket_id,
+        null as escalated_issue_key,
+        null as escalated_wb_task_id,
+        cta_id as escalated_gainsight_cta_id,
+        ticket_id as original_ticket_id,
+        'escalation' as movement_type,
+        'gainsight' as tool
+    from gainsight_escalations
 
     union distinct
 
     select distinct
         ticket_id as linked_ticket_id,
         null as escalated_issue_key,
+        null as escalated_wb_task_id,
+        null as escalated_gainsight_cta_id,
+        transferred_from_ticket_id as original_ticket_id,
+        'transfer' as movement_type,
+        'zendesk' as tool
+    from tickets
+    where transferred_from_ticket_id is not null
+
+    union distinct
+
+    select distinct
+        ticket_id as linked_ticket_id,
+        null as escalated_issue_key,
+        null as escalated_wb_task_id,
+        null as escalated_gainsight_cta_id,
         follow_up_from_ticket_id_filtered as original_ticket_id,
-        'follow_up' as movement_type
+        'follow_up' as movement_type,
+        'zendesk' as tool
     from tickets
     where follow_up_from_ticket_id_filtered is not null
 ),
@@ -154,8 +207,11 @@ chain as (
         o.original_ticket_id as root_ticket_id,  -- Original ticket starts as itself
         o.original_ticket_id,
         null as escalated_issue_key,
+        null as escalated_wb_task_id,
+        null as escalated_gainsight_cta_id,
         'original' as chain_type,
-        0 as chain_depth  -- Initial depth is 0 for the original ticket
+        0 as chain_depth,  -- Initial depth is 0 for the original ticket,
+        'zendesk' as tool
     from original_tickets as o -- Only original tickets, no escalation
 
     union all
@@ -166,8 +222,11 @@ chain as (
         ec.root_ticket_id, -- Keep the original ticket ID from the previous step
         t.original_ticket_id,
         t.escalated_issue_key,
+        t.escalated_wb_task_id,
+        t.escalated_gainsight_cta_id,
         t.movement_type as chain_type,
-        ec.chain_depth + 1 as chain_depth -- Increase the depth for each escalation
+        ec.chain_depth + 1 as chain_depth, -- Increase the depth for each escalation
+        t.tool
     from moved_tickets as t
         inner join chain as ec
             on t.original_ticket_id = ec.linked_ticket_id  -- Follow the escalation chain
@@ -182,34 +241,50 @@ movements as (
         iff(movement_type = 'transfer', null, l.escalator_user_id) as movement_author_id, -- we don't yet have a reliable way to get the user doing the transfer
         iff(l.is_escalated_from_support, 'L1', o.first_group_level) as moved_from_level,
         coalesce(o.first_group_subcategory, o.first_group_category) as moved_from_group,
-        coalesce(l.created_at, j.jira_link_created_at) as moved_at,
+        coalesce(l.created_at, j.jira_link_created_at, w.task_created_at, gs.created_at) as moved_at,
         c.linked_ticket_id,
         c.escalated_issue_key as linked_issue_key,
-        coalesce(l.first_group_level, 'L3') as moved_to_level,
-        coalesce(l.first_group_subcategory, l.first_group_category, j.custom_project_key_issue_type) as moved_to_group,
+        c.escalated_wb_task_id as linked_wb_task_id,
+        c.escalated_gainsight_cta_id as linked_gainsight_cta_id,
+        coalesce(l.first_group_level, gs.level, 'L3') as moved_to_level,
+        coalesce(
+            l.first_group_subcategory,
+            l.first_group_category,
+            j.custom_project_key_issue_type,
+            w.team_name_formatted,
+            iff(c.escalated_gainsight_cta_id is not null, 'customer_success', null) -- escalations to gainsight are always to Customer Success
+        ) as moved_to_group,
         'zendesk' as moved_from_tool,
-        iff(c.escalated_issue_key is not null, 'jira', 'zendesk') as moved_to_tool,
+        c.tool as moved_to_tool,
         c.chain_depth,
         coalesce(
             l.is_escalation_declined, -- new de-escalation macro tags
             l.is_incorrect_escalation, -- old de-escalation macro tags
             j.was_incorrectly_escalated, -- jira de-escalation indicator
+            gs.is_escalation_declined, -- gainsight rejection reason is filled
             false
         ) as is_escalation_declined,
         coalesce(
             l.escalation_declined_at, -- new de-escalation macro tags
             l.incorrect_escalation_at, -- old de-escalation macro tags
-            j.first_incorrectly_escalated_at -- jira de-escalation indicator
+            j.first_incorrectly_escalated_at, -- jira de-escalation indicator
+            gs.updated_at -- proxy for when the CTA was updated to rejected
         ) as escalation_declined_at,
         l.status,
-        coalesce(j.jira_resolved_at, l.solved_at) as linked_movement_solved_at,
+        coalesce(
+            j.jira_resolved_at,
+            l.solved_at,
+            w.task_completed_at,
+            gs.closed_at
+        ) as linked_movement_solved_at,
         coalesce(
             l.escalation_declined_user_id, -- user ID of the agent who added the declined escalation tag
             j.first_incorrectly_escalated_zendesk_user_id -- ZD user ID that aligns with the Jira user declining the escalation
         ) as escalation_declined_user_id,
         coalesce(
             l.escalation_decline_reason, -- new escalation macro reason
-            j.incorrect_escalation_reason -- jira decline reason from "FOR INCORRECTLY REQUESTED - Where this ticket should have been created?" field
+            j.incorrect_escalation_reason, -- jira decline reason from "FOR INCORRECTLY REQUESTED - Where this ticket should have been created?" field
+            gs.escalation_decline_reason
         ) as escalation_decline_reason,
         case
             when l.is_transferred_to_correct_country = true
@@ -218,6 +293,10 @@ movements as (
                 then 'rfi'
             when l.is_customer_escalation = true or l.is_handoff_to_another_team
                 then 'handoff'
+            when w.source_type is not null
+                then lower(w.source_type)
+            when c.escalated_gainsight_cta_id is not null
+                then 'csm_escalation'
             else 'unknown'
         end as movement_reason
     from chain as c
@@ -229,6 +308,14 @@ movements as (
             on
                 c.escalated_issue_key::string = j.jira_issue_key::string
                 and c.original_ticket_id = j.ticket_id
+        left join workbench_escalations as w
+            on
+                c.escalated_wb_task_id::string = w.task_id::string
+                and c.original_ticket_id = w.external_zendesk_ticket_id
+        left join gainsight_escalations as gs
+            on
+                c.escalated_gainsight_cta_id::string = gs.cta_id::string
+                and c.original_ticket_id = gs.ticket_id
     where
         c.chain_depth = 0
         or (
@@ -241,8 +328,11 @@ deescalations as ( -- This CTE creates records for each of the declined escalati
         m.root_ticket_id,
         m.linked_ticket_id as original_ticket_id,
         m.linked_issue_key as original_issue_key,
+        m.linked_gainsight_cta_id as original_gainsight_cta_id,
         m.original_ticket_id as linked_ticket_id,
         null as linked_issue_key,
+        null as linked_wb_task_id,
+        null as linked_gainsight_cta_id,
         m.deel_ai_conversation_id,
         m.escalation_declined_user_id as movement_author_id,
         'deescalation' as movement_type,
@@ -272,8 +362,11 @@ joined_movements as (
         root_ticket_id,
         original_ticket_id,
         null as original_issue_key,
+        null as original_gainsight_cta_id,
         linked_ticket_id,
         linked_issue_key,
+        linked_wb_task_id,
+        linked_gainsight_cta_id,
         deel_ai_conversation_id,
         movement_author_id,
         movement_type,
@@ -300,7 +393,15 @@ joined_movements as (
 movement_end as (
     select
         {{ dbt_utils.generate_surrogate_key(
-            ['movement.original_ticket_id', 'movement.linked_ticket_id', 'movement.linked_issue_key', 'movement.original_issue_key']
+            [
+                'movement.original_ticket_id',
+                'movement.linked_ticket_id',
+                'movement.linked_issue_key',
+                'movement.original_issue_key',
+                'movement.linked_wb_task_id',
+                'movement.linked_gainsight_cta_id',
+                'movement.original_gainsight_cta_id'
+            ]
         ) }} as temp_unique_key,
         movement.root_ticket_id,
         movement.original_ticket_id,
@@ -323,13 +424,24 @@ final as (
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(
-            ['joined.original_ticket_id', 'joined.linked_ticket_id', 'joined.linked_issue_key', 'joined.original_issue_key']
+            [
+                'joined.original_ticket_id',
+                'joined.linked_ticket_id',
+                'joined.linked_issue_key',
+                'joined.original_issue_key',
+                'joined.linked_wb_task_id',
+                'joined.linked_gainsight_cta_id',
+                'joined.original_gainsight_cta_id'
+            ]
         ) }} as unique_key, -- whilst tickets can be deescalated (so original -> new and new -> original), each movement direction should only happen once
         joined.root_ticket_id,
         joined.original_ticket_id,
         joined.original_issue_key,
+        joined.original_gainsight_cta_id,
         joined.linked_ticket_id,
         joined.linked_issue_key,
+        joined.linked_wb_task_id,
+        joined.linked_gainsight_cta_id,
         joined.movement_author_id,
         joined.deel_ai_conversation_id,
 

@@ -98,8 +98,13 @@ ticket_movement_and_linked_ticket_metrics as (
         count(case when e.event_category in ('follow_up') then 1 end) as follow_ups,
         count(case when e.event_category in ('follow_up') and t.requester_role = 'end-user' then 1 end) as follow_ups_by_end_user,
         count(case when e.event_category in ('transfer') then 1 end) as transfers,
+        count(distinct e.event_ending_value_raw::string) as distinct_components_involved,
         count(distinct case when e.movement_event_moved_to_tool = 'zendesk' then e.event_ending_value_raw::string end) as distinct_tickets_involved,
         count(distinct case when e.movement_event_moved_to_tool = 'jira' then e.event_ending_value_raw::string end) as distinct_issues_involved,
+        count(distinct case when e.movement_event_moved_to_tool = 'workbench' then e.event_ending_value_raw::string end)
+            as distinct_wb_tasks_involved,
+        count(distinct case when e.movement_event_moved_to_tool = 'gainsight' then e.event_ending_value_raw::string end)
+            as distinct_gainsight_ctas_involved,
         max(case when e.event_category_activity_rank_desc = 1 then e.event_ending_value_raw::string end) as last_movement_linked_id,
         max(case when e.event_category_activity_rank_desc = 1 then e.event_ending_value_name end) as last_movement_to_group,
         max(case when e.event_category_activity_rank_desc = 1 then e.movement_event_moved_to_tool end) as last_movement_to_tool,
@@ -121,13 +126,13 @@ ticket_movement_and_linked_ticket_metrics as (
         sum(t.ticket_aisat_count) as aisats_submitted,
         negative_agent_aisats_submitted + negative_ai_aisats_submitted as negative_aisats_submitted,
         sum(t.total_final_aisat_score) as aisat_total_score,
-        sum(t.number_of_public_comments) number_of_public_comments,
-        sum(t.number_of_agent_public_comments) number_of_agent_public_comments,
-        sum(t.number_of_requester_public_comments) number_of_requester_public_comments,
-        sum(t.number_of_internal_comments) number_of_internal_comments,
-        sum(t.number_of_agent_internal_comments) number_of_agent_internal_comments,
-        sum(t.number_of_requester_internal_comments) number_of_requester_internal_comments,
-        sum(ji.number_of_comments) jira_number_of_agent_internal_comments
+        sum(t.number_of_public_comments) as number_of_public_comments,
+        sum(t.number_of_agent_public_comments) as number_of_agent_public_comments,
+        sum(t.number_of_requester_public_comments) as number_of_requester_public_comments,
+        sum(t.number_of_internal_comments) as number_of_internal_comments,
+        sum(t.number_of_agent_internal_comments) as number_of_agent_internal_comments,
+        sum(t.number_of_requester_internal_comments) as number_of_requester_internal_comments,
+        sum(ji.number_of_comments) as jira_number_of_agent_internal_comments
     from
         int_events_history as e
         left join int_tickets as t
@@ -231,6 +236,9 @@ final as (
         tm.transfers,
         tm.distinct_tickets_involved,
         tm.distinct_issues_involved,
+        tm.distinct_wb_tasks_involved,
+        tm.distinct_gainsight_ctas_involved,
+        tm.distinct_components_involved,
         tm.csats_submitted,
         tm.negative_csats_submitted,
         tm.csat_total_score::int as csat_total_score,

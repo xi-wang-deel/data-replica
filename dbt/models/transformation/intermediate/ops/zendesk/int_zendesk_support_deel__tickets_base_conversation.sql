@@ -28,14 +28,15 @@ comments_has_attachments as (
         count(att.attachment_id) as number_of_attachments
     from
         ticket_comments as tc
-    left join attachments as att
-        on tc.comment_id = att.ticket_comment_id
+        left join attachments as att
+            on tc.comment_id = att.ticket_comment_id
     group by 1, 2
 ),
 
 base_conversation as (
     select
         tc.comment_id::string as message_id,
+        null as chat_id,
         tc.ticket_id,
         tc.created,
         tc.body,
@@ -58,6 +59,7 @@ base_conversation as (
     union all
     select
         tchat.audit_history_key as message_id,
+        tchat.chat_id,
         tchat.ticket_id,
         tchat.timestamp as created,
         tchat.message as body,
@@ -117,6 +119,7 @@ final as (
         conversation.ticket_id,
         conversation.user_id,
         conversation.message_id,
+        conversation.chat_id,
 
 
         -- Strings
@@ -124,6 +127,7 @@ final as (
         users.email as user_email,
         conversation.type,
         conversation.body,
+        users.name as user_name,
 
 
         -- Numerics

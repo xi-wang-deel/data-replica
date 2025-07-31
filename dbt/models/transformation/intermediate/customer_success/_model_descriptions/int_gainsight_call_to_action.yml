@@ -22,3 +22,7 @@ models:
       - name: ticket_id
         description: |
           {{ doc("stg_gainsight_deel__call_to_action__ticket_id") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__closed_at") }}

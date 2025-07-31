@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_support_case_time_slices
+    config:
+      group: ops
+    description:  |
+
+      This model creates time slices for support cases. These time slices represent segments where something on the support case has changed.
+      Within a time slice, everything tracked in events_history on the support case remains the same.
+
+    columns:
+      - name: time_slice_unique_key
+        description: |
+          {{ doc("int_support_case_time_slices__time_slice_unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: root_ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__root_ticket_id") }}
+
+      - name: end_at
+        description: |
+          {{ doc("int_support_case_time_slices__end_at") }}
+
+      - name: start_at
+        description: |
+          {{ doc("int_support_case_time_slices__start_at") }}
+
+      - name: support_case_closed_at
+        description: |
+          {{ doc("int_support_case_time_slices__support_case_closed_at") }}

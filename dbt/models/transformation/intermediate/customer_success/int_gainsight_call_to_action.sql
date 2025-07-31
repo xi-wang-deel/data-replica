@@ -84,6 +84,7 @@ final as (
 
         -- Timestamps
         cta.created_at,
+        cta.closed_at,
         cta.updated_at,
         cta._fivetran_synced
 
