@@ -599,6 +599,29 @@
         having total_inbound_payroll_support_cases >= 10
     ),
 
+    client_with_rerun as (
+        select
+            dge.legal_entity_name,
+            dge.organization_id,
+            dge.payroll_legal_entity_id as legal_entity_id,
+            fpc.cycle_start_date,
+            regexp_replace(fgr.unique_key, '[^0-9_]') as tech_id,
+            case
+                when fgr.is_change_charged then 'Client Driven'
+                else 'Deel Driven'
+            end as rerun_driver,
+            fgr.cycle_change_reason,
+            fgr.change_reason_detail
+        from {{ ref('fact_payroll_cycles') }} as fpc
+            left join {{ ref('dim_gp_entities') }} as dge
+                on fpc.payroll_legal_entity_id = dge.payroll_legal_entity_id
+            left join {{ ref('fact_gp_reruns') }} as fgr
+                on fpc.payroll_event_id = fgr.payroll_event_id
+        where
+            date_trunc('month', fpc.cycle_start_date) = dateadd('month', -1, date_trunc('month', current_date()))
+            and fgr.payroll_event_id is not null
+    ),
+
     -----------------------
     -----------------------
 
@@ -1359,6 +1382,24 @@
                 'Cycle end month', cycle_end_month
             ) as meta_data
         from payroll_cycle
+
+        union all
+
+        select
+            'Clients with re-run' as event,
+            cycle_start_date as timestamp,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/entities/' || legal_entity_id as admin_link,
+            object_construct(
+                'Legal Entity Name', legal_entity_name,
+                'Re-run Driver', rerun_driver,
+                'Cycle Change Reason', cycle_change_reason,
+                'Change Reason Detail', change_reason_detail
+            ) as meta_data
+        from client_with_rerun
     )
 
     select
