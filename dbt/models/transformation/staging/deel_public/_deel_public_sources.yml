@@ -437,3 +437,7 @@ sources:
       - name: compliance_email_notification_preferences
       - name: contract_upgrades
       - name: prepaid_billing_period_allocations
+      - name: custom_widgets
+      - name: profile_widgets
+      - name: custom_widget_entities
+      - name: custom_widget_links
