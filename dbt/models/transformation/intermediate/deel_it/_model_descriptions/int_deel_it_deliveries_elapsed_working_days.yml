@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_deel_it_deliveries_elapsed_working_days
+    config:
+      group: deel_it
+
+    description: |
+      Calculates the elapsed working days between delivery pending date and actual delivery completion. Uses working day calculations to determine delivery performance metrics.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_deliveries_elapsed_working_days__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: delivery_pending_at
+        description: |
+          {{ doc("int_deel_it_deliveries_elapsed_working_days__delivery_pending_at") }}
+
+      - name: delivered_on
+        description: |
+          {{ doc("int_deel_it_deliveries_elapsed_working_days__delivered_on") }}
+
+      - name: calendar_days_since_order
+        description: |
+          {{ doc("int_deel_it_deliveries_elapsed_working_days__calendar_days_since_order") }}
+
+      - name: delivery_elapsed_working_days
+        description: |
+          {{ doc("int_deel_it_deliveries_elapsed_working_days__delivery_elapsed_working_days") }} 

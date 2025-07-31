@@ -139,7 +139,6 @@ final as (
         raw_inspections.assignment_id,
         assignments.public_id as assignment_public_id,
         raw_inspections.warehouse_id,
-
         -- Strings
         raw_inspections.status,
         raw_inspections.grade,

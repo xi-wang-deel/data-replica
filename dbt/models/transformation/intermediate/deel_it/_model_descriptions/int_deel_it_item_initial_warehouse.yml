@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_deel_it_item_initial_warehouse
+    config:
+      group: deel_it
+
+    description: |
+      Computes the initial warehouse for each item. The initial warehouse is defined as the warehouse where the item was located before it was sent to a customer for the first time. Uses a priority sequence: 1) First warehouse assignment from item events, 2) Origin warehouse from first outbound shipment, 3) Fallback to assigned_warehouse_id from items table.
+
+    columns:
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_item_initial_warehouse__item_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: initial_warehouse_id
+        description: |
+          {{ doc("int_deel_it_item_initial_warehouse__initial_warehouse_id") }}
+
+      - name: initial_warehouse_name
+        description: |
+          {{ doc("int_deel_it_item_initial_warehouse__initial_warehouse_name") }} 

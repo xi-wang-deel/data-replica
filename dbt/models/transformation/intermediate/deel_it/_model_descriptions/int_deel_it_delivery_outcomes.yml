@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: int_deel_it_delivery_outcomes
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive delivery outcomes model that combines all delivery-related metrics including SLA targets, advance notices, elapsed days, on-time delivery performance, customer promises, and OTD validation rules. Provides a complete view of delivery performance for analysis.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sla_target_date_v1
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__sla_target_date_v1") }}
+
+      - name: sla_target_date_v2
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__sla_target_date_v2") }}
+
+      - name: sla_target_date_v3
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__sla_target_date_v3") }}
+
+      - name: was_advance_notice_v1
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__was_advance_notice_v1") }}
+
+      - name: was_advance_notice_v2
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__was_advance_notice_v2") }}
+
+      - name: was_advance_notice_v3
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__was_advance_notice_v3") }}
+
+      - name: was_delivered_before_start
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__was_delivered_before_start") }}
+
+      - name: delivery_elapsed_working_days
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__delivery_elapsed_working_days") }}
+
+      - name: was_on_time_delivery_v1
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__was_on_time_delivery_v1") }}
+
+      - name: was_on_time_delivery_v2
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__was_on_time_delivery_v2") }}
+
+      - name: was_on_time_delivery_v3
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__was_on_time_delivery_v3") }}
+
+      - name: was_customer_promise
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__was_customer_promise") }}
+
+      - name: was_valid_otd_assignment
+        description: |
+          {{ doc("int_deel_it_delivery_outcomes__was_valid_otd_assignment") }} 

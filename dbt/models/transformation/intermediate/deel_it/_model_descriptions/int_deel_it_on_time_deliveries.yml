@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_deel_it_on_time_deliveries
+    config:
+      group: deel_it
+
+    description: |
+      Determines if deliveries were completed on time based on various SLA criteria. Includes multiple versions (v1, v2, v3) of on-time delivery logic and handles advance notice scenarios and OTD invalidation rules.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_on_time_deliveries__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: was_on_time_delivery_v1
+        description: |
+          {{ doc("int_deel_it_on_time_deliveries__was_on_time_delivery_v1") }}
+
+      - name: was_on_time_delivery_v2
+        description: |
+          {{ doc("int_deel_it_on_time_deliveries__was_on_time_delivery_v2") }}
+
+      - name: was_on_time_delivery_v3
+        description: |
+          {{ doc("int_deel_it_on_time_deliveries__was_on_time_delivery_v3") }}
+
+      - name: was_otd_invalidated
+        description: |
+          {{ doc("int_deel_it_on_time_deliveries__was_otd_invalidated") }} 

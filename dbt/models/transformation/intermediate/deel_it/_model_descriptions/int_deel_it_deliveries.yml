@@ -1,0 +1,309 @@
+version: 2
+
+models:
+  - name: int_deel_it_deliveries
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive deliveries model that combines assignment data with shipment information, user details, organization data, item valuations, variant information, and delivery outcomes. Provides a complete view of delivery performance including SLA metrics, timing analysis, and delivery sequences. Each row represents a delivery with full context from order to completion.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_deliveries__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: assignment_public_id
+        description: |
+          {{ doc("int_deel_it_deliveries__assignment_public_id") }}
+
+      - name: order_id
+        description: |
+          {{ doc("int_deel_it_deliveries__order_id") }}
+
+      - name: shipment_id
+        description: |
+          {{ doc("int_deel_it_deliveries__shipment_id") }}
+
+      - name: shipment_public_id
+        description: |
+          {{ doc("int_deel_it_deliveries__shipment_public_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_deliveries__contract_id") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_deliveries__rental_contract_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("int_deel_it_deliveries__user_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_deliveries__organization_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_deliveries__item_id") }}
+
+      - name: item_ownership
+        description: |
+          {{ doc("int_deel_it_deliveries__item_ownership") }}
+
+      - name: valuation_initial_cost_amount_gbp
+        description: |
+          {{ doc("int_deel_it_deliveries__valuation_initial_cost_amount_gbp") }}
+
+      - name: employee_start_date
+        description: |
+          {{ doc("int_deel_it_deliveries__employee_start_date") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_deliveries__organization_name") }}
+
+      - name: partner_organization_id
+        description: |
+          {{ doc("int_deel_it_deliveries__partner_organization_id") }}
+
+      - name: warehouse_id
+        description: |
+          {{ doc("int_deel_it_deliveries__warehouse_id") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("int_deel_it_deliveries__is_main_hofy_warehouse") }}
+
+      - name: warehouse_country_code
+        description: |
+          {{ doc("int_deel_it_deliveries__warehouse_country_code") }}
+
+      - name: to_country
+        description: |
+          {{ doc("int_deel_it_deliveries__to_country") }}
+
+      - name: to_country_name
+        description: |
+          {{ doc("int_deel_it_deliveries__to_country_name") }}
+
+      - name: to_country_state
+        description: |
+          {{ doc("int_deel_it_deliveries__to_country_state") }}
+
+      - name: to_country_region
+        description: |
+          {{ doc("int_deel_it_deliveries__to_country_region") }}
+
+      - name: to_country_is_core
+        description: |
+          {{ doc("int_deel_it_deliveries__to_country_is_core") }}
+
+      - name: delivery_pending_at
+        description: |
+          {{ doc("int_deel_it_deliveries__delivery_pending_at") }}
+
+      - name: order_date
+        description: |
+          {{ doc("int_deel_it_deliveries__order_date") }}
+
+      - name: calendar_days_since_order
+        description: |
+          {{ doc("int_deel_it_deliveries__calendar_days_since_order") }}
+
+      - name: express_delivery_requested
+        description: |
+          {{ doc("int_deel_it_deliveries__express_delivery_requested") }}
+
+      - name: with_courier_on
+        description: |
+          {{ doc("int_deel_it_deliveries__with_courier_on") }}
+
+      - name: delivered_on
+        description: |
+          {{ doc("int_deel_it_deliveries__delivered_on") }}
+
+      - name: days_from_order_date_to_with_courier_on
+        description: |
+          {{ doc("int_deel_it_deliveries__days_from_order_date_to_with_courier_on") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_deliveries__variant_id") }}
+
+      - name: sku
+        description: |
+          {{ doc("int_deel_it_deliveries__sku") }}
+
+      - name: manufacturer_part_code
+        description: |
+          {{ doc("int_deel_it_deliveries__manufacturer_part_code") }}
+
+      - name: product_id
+        description: |
+          {{ doc("int_deel_it_deliveries__product_id") }}
+
+      - name: product_name
+        description: |
+          {{ doc("int_deel_it_deliveries__product_name") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_deel_it_deliveries__product_category") }}
+
+      - name: shipment_status
+        description: |
+          {{ doc("int_deel_it_deliveries__shipment_status") }}
+
+      - name: shipment_type
+        description: |
+          {{ doc("int_deel_it_deliveries__shipment_type") }}
+
+      - name: tracking_link
+        description: |
+          {{ doc("int_deel_it_deliveries__tracking_link") }}
+
+      - name: assignment_status
+        description: |
+          {{ doc("int_deel_it_deliveries__assignment_status") }}
+
+      - name: is_loaner
+        description: |
+          {{ doc("int_deel_it_deliveries__is_loaner") }}
+
+      - name: is_replacement
+        description: |
+          {{ doc("int_deel_it_deliveries__is_replacement") }}
+
+      - name: is_redistribution
+        description: |
+          {{ doc("int_deel_it_deliveries__is_redistribution") }}
+
+      - name: assignment_exception
+        description: |
+          {{ doc("int_deel_it_deliveries__assignment_exception") }}
+
+      - name: was_new_starter_delivery
+        description: |
+          {{ doc("int_deel_it_deliveries__was_new_starter_delivery") }}
+
+      - name: latest_delivery_on
+        description: |
+          {{ doc("int_deel_it_deliveries__latest_delivery_on") }}
+
+      - name: update_otd_reason
+        description: |
+          {{ doc("int_deel_it_deliveries__update_otd_reason") }}
+
+      - name: item_delivery_sequence
+        description: |
+          {{ doc("int_deel_it_deliveries__item_delivery_sequence") }}
+
+      - name: item_delivery_reverse_sequence
+        description: |
+          {{ doc("int_deel_it_deliveries__item_delivery_reverse_sequence") }}
+
+      - name: contract_delivery_reverse_sequence
+        description: |
+          {{ doc("int_deel_it_deliveries__contract_delivery_reverse_sequence") }}
+
+      - name: organization_approved_order_sequence
+        description: |
+          {{ doc("int_deel_it_deliveries__organization_approved_order_sequence") }}
+
+      - name: user_approved_order_sequence
+        description: |
+          {{ doc("int_deel_it_deliveries__user_approved_order_sequence") }}
+
+      - name: organization_user_first_order_sequence
+        description: |
+          {{ doc("int_deel_it_deliveries__organization_user_first_order_sequence") }}
+
+      - name: sla_target_date_v1
+        description: |
+          {{ doc("int_deel_it_deliveries__sla_target_date_v1") }}
+
+      - name: sla_target_date_v2
+        description: |
+          {{ doc("int_deel_it_deliveries__sla_target_date_v2") }}
+
+      - name: sla_target_date_v3
+        description: |
+          {{ doc("int_deel_it_deliveries__sla_target_date_v3") }}
+
+      - name: sla_target_date
+        description: |
+          {{ doc("int_deel_it_deliveries__sla_target_date") }}
+
+      - name: was_advance_notice_v1
+        description: |
+          {{ doc("int_deel_it_deliveries__was_advance_notice_v1") }}
+
+      - name: was_advance_notice_v2
+        description: |
+          {{ doc("int_deel_it_deliveries__was_advance_notice_v2") }}
+
+      - name: was_advance_notice_v3
+        description: |
+          {{ doc("int_deel_it_deliveries__was_advance_notice_v3") }}
+
+      - name: was_advance_notice
+        description: |
+          {{ doc("int_deel_it_deliveries__was_advance_notice") }}
+
+      - name: was_delivered_before_start
+        description: |
+          {{ doc("int_deel_it_deliveries__was_delivered_before_start") }}
+
+      - name: delivery_elapsed_working_days
+        description: |
+          {{ doc("int_deel_it_deliveries__delivery_elapsed_working_days") }}
+
+      - name: was_on_time_delivery_v1
+        description: |
+          {{ doc("int_deel_it_deliveries__was_on_time_delivery_v1") }}
+
+      - name: was_on_time_delivery_v2
+        description: |
+          {{ doc("int_deel_it_deliveries__was_on_time_delivery_v2") }}
+
+      - name: was_on_time_delivery_v3
+        description: |
+          {{ doc("int_deel_it_deliveries__was_on_time_delivery_v3") }}
+
+      - name: was_on_time_delivery
+        description: |
+          {{ doc("int_deel_it_deliveries__was_on_time_delivery") }}
+
+      - name: was_customer_promise
+        description: |
+          {{ doc("int_deel_it_deliveries__was_customer_promise") }}
+
+      - name: was_valid_otd_assignment
+        description: |
+          {{ doc("int_deel_it_deliveries__was_valid_otd_assignment") }}
+
+      - name: is_backorder
+        description: |
+          {{ doc("int_deel_it_deliveries__is_backorder") }}
+
+      - name: configuration_status
+        description: |
+          {{ doc("int_deel_it_deliveries__configuration_status") }}
+
+      - name: configured_at
+        description: |
+          {{ doc("int_deel_it_deliveries__configured_at") }}
+
+      - name: assignment_notes
+        description: |
+          {{ doc("int_deel_it_deliveries__assignment_notes") }}
+
+      - name: supplier_name
+        description: |
+          {{ doc("int_deel_it_deliveries__supplier_name") }} 

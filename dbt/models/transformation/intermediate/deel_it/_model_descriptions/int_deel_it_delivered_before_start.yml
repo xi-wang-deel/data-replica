@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_deel_it_delivered_before_start
+    config:
+      group: deel_it
+
+    description: |
+      Determines if an item was delivered before the employee's start date. This is used to identify advance deliveries where items arrive before the employee officially starts.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_delivered_before_start__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: was_delivered_before_start
+        description: |
+          {{ doc("int_deel_it_delivered_before_start__was_delivered_before_start") }} 

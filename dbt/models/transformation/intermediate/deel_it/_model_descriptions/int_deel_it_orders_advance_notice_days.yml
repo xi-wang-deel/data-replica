@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: int_deel_it_orders_advance_notice_days
+    config:
+      group: deel_it
+
+    description: |
+      Calculates advance notice days for orders and delivery SLAs. Determines if an order was placed with advance notice based on employee start dates and various SLA target calculations. Includes multiple SLA versions (v1, v2, v3) with different working day calculations.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: delivery_pending_at
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__delivery_pending_at") }}
+
+      - name: delivery_pending_dayofweek
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__delivery_pending_dayofweek") }}
+
+      - name: delivered_on
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__delivered_on") }}
+
+      - name: delivered_on_dayofweek
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__delivered_on_dayofweek") }}
+
+      - name: order_date
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__order_date") }}
+
+      - name: is_hofy_core_country
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__is_hofy_core_country") }}
+
+      - name: sla_target_days_v2
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__sla_target_days_v2") }}
+
+      - name: sla_target_days_v3
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__sla_target_days_v3") }}
+
+      - name: sla_target_days
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__sla_target_days") }}
+
+      - name: sla_target_date_v1
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__sla_target_date_v1") }}
+
+      - name: sla_target_date_v2
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__sla_target_date_v2") }}
+
+      - name: sla_target_date_v3
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__sla_target_date_v3") }}
+
+      - name: was_advance_notice_v1
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__was_advance_notice_v1") }}
+
+      - name: was_advance_notice_v2
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__was_advance_notice_v2") }}
+
+      - name: was_advance_notice_v3
+        description: |
+          {{ doc("int_deel_it_orders_advance_notice_days__was_advance_notice_v3") }} 
