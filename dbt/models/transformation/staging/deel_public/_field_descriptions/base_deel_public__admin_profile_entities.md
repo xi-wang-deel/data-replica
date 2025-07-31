@@ -36,3 +36,6 @@ Timestamp when the entity assignment was created
 Timestamp when the entity assignment was updated
 {% enddocs %}
 
+{% docs base_deel_public__admin_profile_entities__assignment_id %}
+Unique ID of the assignment
+{% enddocs %}
