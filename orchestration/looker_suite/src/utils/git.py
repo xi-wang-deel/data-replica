@@ -1,5 +1,6 @@
 import subprocess
 from ..utils.formatters import get_logger
+import sys
 
 logger = get_logger()
 
@@ -34,8 +35,8 @@ def merge_with_master_and_push(current_branch=None):
         try:
             subprocess.run(cmd, shell=True, check=True)
         except subprocess.CalledProcessError as e:
-            logger.error(f"Command failed: {cmd}")
-            raise RuntimeError(f"Git command failed: {cmd}") from e
+            logger.error(f"Command failed: {cmd}\nError: {e}")
+            sys.exit(1)
 
 
 def get_last_commit_unix(branch: str) -> int:
@@ -59,4 +60,5 @@ def get_last_commit_unix(branch: str) -> int:
 
     except subprocess.CalledProcessError as e:
         logger.error(f"Error getting last commit time for branch '{branch}': {e.stderr.strip()}")
+        sys.exit(1)
         return -1

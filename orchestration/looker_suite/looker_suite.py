@@ -58,20 +58,23 @@ def main():
             resp_checkout = pm.run_checkout_branch(args.branch_name)
             mid = time.time()
             resp_lint = pm.run_lint()
+    except SystemExit:
+        return logger.critical("Exiting")
     except Exception as e:
         logger.error(f"An error occurred: {e}")
         mid = time.time()
         resp_lint = str(e) if resp_lint is None and resp_checkout is not None else None
         resp_checkout = str(e) if resp_checkout is None else None
     finally:
-        end = time.time()
-        send_form_data(
-            branch_name=args.branch_name,
-            checkout_duration=mid - start,
-            checkout_response=json.dumps(resp_checkout),
-            lint_duration=end - start,
-            lint_response=resp_lint
-        )
+        if resp_lint is not None:
+            end = time.time()
+            send_form_data(
+                branch_name=args.branch_name,
+                checkout_duration=mid - start,
+                checkout_response=json.dumps(resp_checkout),
+                lint_duration=end - start,
+                lint_response=resp_lint
+            )
 
 
 if __name__ == "__main__":

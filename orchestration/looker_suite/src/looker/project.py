@@ -6,6 +6,7 @@ from ..utils.git import get_last_commit_unix
 from ..utils.formatters import get_logger
 from datetime import datetime, timezone
 import logging
+import sys
 
 
 logger = get_logger()
@@ -42,25 +43,29 @@ class LookerProjectManager:
                     continue
                 else:
                     logging.error(f"Branch '{branch_name}' not found.")
-                    return resp_data
+                    sys.exit(1)
 
             last_commit = get_last_commit_unix(branch_name)
             current_commit = resp_data.get("branch", {}).get("commit_at")
 
-            if last_commit == current_commit:
+            if last_commit != current_commit:
+                expected_utc = (
+                    datetime.fromtimestamp(int(last_commit), tz=timezone.utc)
+                    .strftime('%Y-%m-%d %H:%M:%S UTC')
+                )
+                got_utc = datetime.fromtimestamp(int(current_commit), tz=timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
+                logging.warning(
+                    f"Last commit time mismatch.Expected: {expected_utc}, Got: {got_utc}"
+                )
+
+                if attempt < max_attempts:
+                    self.run_pull_branch()
+                else:
+                    logging.error(f"Failed to switch to branch '{branch_name}' after {max_attempts} attempts.")
+                    sys.exit(1)
+            else:
                 logging.info(f"Successfully switched to branch '{branch_name}' latest version.")
                 return resp_data
-
-            expected_utc = datetime.fromtimestamp(int(last_commit), tz=timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
-            got_utc = datetime.fromtimestamp(int(current_commit), tz=timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
-            logging.warning(
-                f"Last commit time mismatch. Expected: {expected_utc}, Got: {got_utc}"
-            )
-
-            if attempt < max_attempts:
-                self.run_pull_branch()
-
-        return resp_data
 
     @ensure_dev_mode
     def run_pull_active_branches(self) -> str:

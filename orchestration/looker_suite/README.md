@@ -1,4 +1,4 @@
-# Looker CLI Suite
+# Looker Suite 
 
 
 A suite of tools and scripts for interacting with Looker via its reverse-engineered API, enabling streamlined workflows directly from the command line.
@@ -9,6 +9,9 @@ This repository provides a CLI utility to:
 
 - **Checkout Looker Branch**
 - **Validate LookML Code**
+
+## Prerequisites
+Update your `venv` with the latest dependencies. For detailed instructions, refer to the [main README](https://github.com/letsdeel/data?tab=readme-ov-file#data-repository) of the repository.
 
 ## Commands
 
@@ -32,10 +35,13 @@ looker_test_suite lint
 
 All commands support the following parameters:
 
-- `--branch_name`: (Optional) The Looker branch to work with. Defaults to current Git branch if not specified.
-- `--profile`: (Optional) Chrome profile to use for authentication. Defaults to `"Profile 1"`.
-- `--pull_active_branches`: (Optional) Pull all active branches on the Looker project. Defaults to `false`.
-- `--merge_with_master`: (Optional) Automatically merge the selected branch with master before performing operations. Defaults to `false`.
+
+| Parameter                | Description                                                       | Default            |
+| ------------------------ | ----------------------------------------------------------------- | ------------------ |
+| `--branch_name`          | Looker branch to work with.                                       | Git current branch |
+| `--profile`              | Chrome profile used for Looker authentication.                    | `"Profile 1"`      |
+| `--pull_active_branches` | Pull all active branches on the Looker project.                   | `false`            |
+| `--merge_with_master`    | Merge selected branch with `master` before performing operations. | `false`            |
 
 
 ## Notes
@@ -44,5 +50,3 @@ All commands support the following parameters:
 - If no branch is specified, the tool defaults to using your current Git branch
 - If not already in development mode, the script will automatically enter dev mode before switching branches
 - Linting always checks out the specified branch before running validation
-
-
