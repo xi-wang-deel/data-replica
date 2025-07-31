@@ -36,17 +36,41 @@ churn_reason as (
         and regexp_like(trim(wf.organization_id), '^[0-9]+$')
 ),
 
+churn_reason_ranked as (
+    select
+        *,
+        -- select the most meaningful churn reason per org, based on priority selection.
+        row_number() over (
+            partition by organization_id, gsid
+            order by
+                case
+                    -- 1. A valid reason was given
+                    when churn_reason not in (
+                        'No Churn reason identified',
+                        'Disengaged Client - Undisclosed reason'
+                    ) then 1
+                    -- 2. If only 'Disengaged Client - Undisclosed reason' exists → use that
+                    when churn_reason = 'Disengaged Client - Undisclosed reason' then 2
+                    -- 3. Else, fallback to 'No Churn reason identified'
+                    when churn_reason = 'No Churn reason identified' then 3
+                    else 4
+                end
+        ) as priority_rank
+    from churn_reason
+),
+
 task_flags as (
     select
         organization_id,
         gsid,
-        max(churn_reason) as churn_reason,
+        churn_reason,
         max(task_created_at) as process_completed_at,
         count(*) as total_tasks_sent,
         count(case when task_status in ('COMPLETED', 'CLOSED') then 1 end) as num_completed,
         count(case when task_status in ('COMPLETED', 'CLOSED') and churn_reason is not null then 1 end) as num_completed_with_churn_reason
-    from churn_reason
-    group by 1, 2
+    from churn_reason_ranked
+    where priority_rank = 1
+    group by 1, 2, 3
 ),
 
 workbench_tasks as (
@@ -57,9 +81,13 @@ workbench_tasks as (
         replace(split(churn_reason, '-')[1], '"', '') as gsc_churn_sub_reason,
         process_completed_at,
         -- Event for all tasks marked as closed or completed and churn reason not received
-        case when (total_tasks_sent = 3 and num_completed = 3 and churn_reason is null) then true else false end as is_all_tasks_completed_without_churn_reason,
+        (
+            total_tasks_sent = 3
+            and num_completed = 3
+            and churn_reason is null
+        ) as is_all_tasks_completed_without_churn_reason,
         -- Event for when churn reason is received in one task
-        case when num_completed_with_churn_reason >= 1 then true else false end as is_churn_reason_completed
+        (num_completed_with_churn_reason >= 1) as is_churn_reason_completed
     from task_flags
 ),
 
