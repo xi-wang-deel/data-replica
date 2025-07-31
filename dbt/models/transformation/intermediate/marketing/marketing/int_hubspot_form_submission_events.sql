@@ -61,6 +61,7 @@ form_submissions as (
         bs.lead_source_detail_enriched,
         case
             when bs.form_name = 'leadgate growth-tools' then bs.growth_tool_name
+            when bs.form_name = 'whatsapp treble form' then 'whatsapp_direct'
             when bs.partner_lead_source is not null or bs.form_name = 'partners form' then 'partner'
             when bs.utm_medium = 'sdr' then 'sdr_demo'
             when bs.utm_source = 'linkedin' and page_host = 'www.linkedin.com' then 'linkedin_demo'
@@ -78,7 +79,7 @@ form_submissions as (
     from base_submissions as bs
         left join growth_tools_product_mapping as gtpm
             on bs.growth_tool_name = gtpm.growth_tool_name
-    where bs.form_name like any ('partners form', '%demo%', '%deel immigration%', 'leadgate growth-tools')
+    where bs.form_name like any ('partners form', '%demo%', '%deel immigration%', 'leadgate growth-tools', 'whatsapp treble form')
 ),
 
 content_downloads as (

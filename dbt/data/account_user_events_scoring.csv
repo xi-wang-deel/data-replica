@@ -10,6 +10,7 @@ form_submitted,demo,,100,100
 form_submitted,partner,,100,100
 form_submitted,sdr_demo,,100,100
 form_submitted,linkedin_demo,,100,100
+form_submitted,whatsapp_direct,,100,100
 event_attended,partner_sponsored_event,,50,50
 event_attended,partner_sponsored_event,attended_event,50,50
 event_attended,partner_sponsored_event,breakout_session,100,100
