@@ -83,6 +83,12 @@ view: fact_ba_benefits_off_cycle_ingests {
     description: "Country code of the contract."
   }
 
+  dimension: currency {
+    type: string
+    sql: ${TABLE}.currency ;;
+    description: "Currency of the contract."
+  }
+
   dimension: employee_selected_plan_name {
     group_label: "Benefit info"
     type: string
@@ -97,17 +103,31 @@ view: fact_ba_benefits_off_cycle_ingests {
     description: "Provider name selected by the employee."
   }
 
-  dimension: final_client_contribution {
+  dimension: final_client_contribution_local {
     type: number
-    sql: ${TABLE}.final_client_contribution ;;
-    description: "Final client contribution at for Off Cycle."
+    sql: ${TABLE}.final_client_contribution_local ;;
+    description: "Final client contribution in local currency for Off Cycle."
     hidden: yes
   }
 
-  dimension: final_employee_contribution {
+  dimension: final_employee_contribution_local {
     type: number
-    sql: ${TABLE}.final_employee_contribution ;;
-    description: "Final employee contribution for Off Cycle."
+    sql: ${TABLE}.final_employee_contribution_local ;;
+    description: "Final employee contribution in local currency for Off Cycle."
+    hidden: yes
+  }
+
+  dimension: final_client_contribution_usd {
+    type: number
+    sql: ${TABLE}.final_client_contribution_usd ;;
+    description: "Final client contribution in US dollars for Off Cycle."
+    hidden: yes
+  }
+
+  dimension: final_employee_contribution_usd {
+    type: number
+    sql: ${TABLE}.final_employee_contribution_usd ;;
+    description: "Final employee contribution in US dollars for Off Cycle."
     hidden: yes
   }
 

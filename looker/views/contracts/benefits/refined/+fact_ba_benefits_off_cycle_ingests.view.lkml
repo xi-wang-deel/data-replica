@@ -30,16 +30,28 @@ view: +fact_ba_benefits_off_cycle_ingests {
     sql: ${contract_oid} ;;
   }
 
-  measure: sum_employee_period_contribution {
+  measure: sum_employee_period_contribution_local {
     type: sum
-    sql: ${final_employee_contribution} ;;
-    description: "Sum of the employee period contribution"
+    sql: ${final_employee_contribution_local};;
+    description: "Only works when a single currency is selected! Sum of the employee period contribution in local currency"
   }
 
-  measure: sum_client_period_contribution {
+  measure: sum_client_period_contribution_local {
     type: sum
-    sql: ${final_client_contribution} ;;
-    description: "Sum of the client period contribution"
+    sql:${final_client_contribution_local};;
+    description: "Only works when a single currency is selected! Sum of the client period contribution in local currency"
+  }
+
+  measure: sum_employee_period_contribution_usd {
+    type: sum
+    sql: ${final_employee_contribution_usd} ;;
+    description: "Sum of the employee period contribution in US dollars"
+  }
+
+  measure: sum_client_period_contribution_usd {
+    type: sum
+    sql: ${final_client_contribution_usd} ;;
+    description: "Sum of the client period contribution in US dollars"
   }
 
 }
