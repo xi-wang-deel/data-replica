@@ -639,3 +639,11 @@ models:
       - name: expected_csm_client_segment
         description: |
           {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}
+      
+      - name: count_active_pwac
+        description: |
+          {{ doc("gainsight_organizations__count_active_pwac") }}
+
+      - name: count_active_non_pwac
+        description: |
+          {{ doc("gainsight_organizations__count_active_non_pwac") }}

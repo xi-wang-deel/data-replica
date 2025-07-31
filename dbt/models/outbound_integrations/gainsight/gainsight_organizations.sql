@@ -103,6 +103,8 @@ final as (
         count_entities,
         total_reporting_tool_usage,
         total_dlm_enrolled_items,
+        count_active_pwac,
+        count_active_non_pwac,
         -- Contracts
         count_contracts_active_total,
         count_contracts_active_eor,

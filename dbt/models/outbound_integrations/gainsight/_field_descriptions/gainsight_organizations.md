@@ -339,3 +339,11 @@ Main churn reason. Retrieved from GSC project after workbench task created to re
 {% docs gainsight_organizations__gsc_churn_sub_reason %}
 Additional detail for churn reason. Retrieved from GSC project after workbench task created to reach out to POCs to obtain this information.
 {% enddocs %}
+
+{% docs gainsight_organizations__count_active_non_pwac %}
+Count of distinct hris contracts that don't have is_app_experience_lightweight. 
+{% enddocs %}
+
+{% docs gainsight_organizations__count_active_pwac %}
+Count of distinct hris contracts that have is_app_experience_lightweight. 
+{% enddocs %}

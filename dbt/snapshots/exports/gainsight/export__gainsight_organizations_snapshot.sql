@@ -102,7 +102,9 @@
             slack_node,
             is_support_enabled,
             enabled_integrations,
-            key_client_tier_exception
+            key_client_tier_exception,
+            deel_it_csm_email,
+            deel_it_csm_owner
         from {{ ref('dim_organization') }}
     ),
 
@@ -668,6 +670,20 @@
         from {{ ref('int_workbench_gainsight_tasks') }}
     ),
 
+    active_hris_pwac_contracts as (
+        select
+            p.organization_id,
+            count(case when p.is_app_experience_lightweight then p.hris_profile_id end) as count_active_pwac,
+            count(case when not p.is_app_experience_lightweight then p.hris_profile_id end) as count_active_non_pwac
+        from {{ ref('dim_hris_profiles') }} as p
+        left join organizations as org
+            on p.organization_id = org.organization_id
+        where
+            org.is_deel_it_enabled = true
+            and p.is_hris_profile_active = true
+        group by 1
+    ),
+
     -----------------------
     -----------------------
 
@@ -731,6 +747,8 @@
             otu.total_reporting_tool_usage,
             dlm.total_dlm_enrolled_items,
             o.count_eor_overdue_invoices,
+            ahpc.count_active_pwac,
+            ahpc.count_active_non_pwac,
 
             -- Contracts
             o.count_milestone_contracts_active as count_contracts_active_milestone,
@@ -950,6 +968,8 @@
                 on o.organization_id = dcs.organization_id
             left join gsc_churn_project as gsc
                 on o.organization_id::text = gsc.organization_id
+            left join active_hris_pwac_contracts as ahpc
+                on o.organization_id = ahpc.organization_id
     )
 
     select *
