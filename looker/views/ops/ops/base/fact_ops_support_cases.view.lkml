@@ -267,6 +267,13 @@ view: fact_ops_support_cases {
     description: "Number of distinct Jira issues linked to the support case"
   }
 
+  dimension: distinct_wb_tasks {
+    group_label: "Movements"
+    type: number
+    sql: ${TABLE}.distinct_wb_tasks ;;
+    description: "Number of distinct WB tasks linked to the support case"
+  }
+
   dimension: zd_csats_submitted {
     label: "ZD CSATs Submitted"
     group_label: "CSAT"

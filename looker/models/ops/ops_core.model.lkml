@@ -138,6 +138,18 @@ explore: fact_ops_workload_tasks {
   }
 }
 
+explore: fact_support_case_events {
+  label: "Support Case Events"
+  view_label: "» Events"
+
+  join: fact_ops_support_cases {
+    view_label: "Support Cases"
+    sql_on: ${fact_support_case_events.root_ticket_id} = ${fact_ops_support_cases.root_ticket_id} ;;
+    relationship: many_to_one
+    type: left_outer
+  }
+}
+
 explore: fact_ops_deelers_monthly {
   label: "Ops Monthly Headcount"
   view_label: "» Ops Deelers Monthly"
