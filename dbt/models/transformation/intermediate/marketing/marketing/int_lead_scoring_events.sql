@@ -33,6 +33,10 @@ mql_reasons as (
     from {{ ref('lead_scoring_mql_reason_mapping') }}
 ),
 
+primary_products as (
+    select * from {{ ref('stg_seeds_business_units_product_code_mapping') }}
+),
+
 revenue as (
     select * from {{ ref('fact_revenues_base') }}
 ),
@@ -41,16 +45,17 @@ revenue_streams as (
     select * from {{ ref('stg_deel_revenue__revenue_streams') }}
 ),
 
- -- Extract dates where each account had revenue
-revenue_by_date as (
+ -- Extract dates where each account + product had revenue
+revenue_by_product_daily as (
     select
         r.account_id,
+        r.primary_product_code,
         r.revenue_date
     from revenue as r
         inner join revenue_streams as rs
             on r.revenue_stream_id = rs.revenue_stream_id
     where rs.is_saas
-    group by 1, 2
+    group by 1, 2, 3
 ),
 
 events_unioned as (
@@ -96,37 +101,66 @@ events_unioned as (
     from account_product_signals
 ),
 
-events_base as (
+events_primary_product_mapped as (
     select
         eu.*,
-        -- last revenue date before each event
-        max(rbd.revenue_date) as max_account_revenue_date
+        coalesce(pp.primary_product_code, 'general') as event_primary_product_code
     from events_unioned as eu
-        left join revenue_by_date as rbd
-            on eu.account_id = rbd.account_id
-            and rbd.revenue_date < eu.event_at::date
+        left join primary_products as pp
+            on eu.event_products_of_interest = pp.primary_product_code
+),
+
+events_with_revenue_dates as (
+    select
+        eu.*,
+        -- last revenue date before each event at account + product level
+        max(rpd.revenue_date) as max_product_revenue_date,
+        max(rd.revenue_date) as max_account_revenue_date
+    from events_primary_product_mapped as eu
+        left join revenue_by_product_daily as rd
+            on eu.account_id = rd.account_id
+            and rd.revenue_date < eu.event_at::date
+        left join revenue_by_product_daily as rpd
+            on eu.account_id = rpd.account_id
+            and eu.event_primary_product_code = rpd.primary_product_code
+            and rpd.revenue_date < eu.event_at::date
     group by all
 ),
 
 events_scored as (
     select
-        eb.*,
-        iff(
-            datediff('days', eb.max_account_revenue_date, eb.event_at::date) <= 180, 'existing', 'new'
-        ) as event_lifecycle_status,
+        ewrd.*,
+        datediff('days', ewrd.max_product_revenue_date, ewrd.event_at::date) as last_product_revenue_date_diff,
+        datediff('days', ewrd.max_account_revenue_date, ewrd.event_at::date) as last_account_revenue_date_diff,
+        case
+            -- if the account has no revenue or the last revenue date is more than 180 days ago, it's a new logo
+            when last_account_revenue_date_diff > 180 or last_account_revenue_date_diff is null
+                then 'new_logo'
+            -- for general we can't know the product, so we can't know if it's a cross-sell or expansion
+            when last_account_revenue_date_diff <= 180
+                and event_primary_product_code = 'general'
+                then 'existing_business_general'
+            when last_account_revenue_date_diff <= 180
+                and (last_product_revenue_date_diff > 180 or last_product_revenue_date_diff is null)
+                then 'cross_sell'
+            when last_account_revenue_date_diff <= 180
+                and last_product_revenue_date_diff <= 180
+                then 'expansion'
+        end as event_lifecycle_status,
         coalesce(
-            iff(event_lifecycle_status = 'existing', s.existing_business_event_score, s.event_score), 0
+            iff(last_account_revenue_date_diff <= 180, s.existing_business_event_score, s.event_score),
+            0
         ) as event_score,
         mql.marketing_qualified_reason,
         mql.marketing_qualified_reason_group
-    from events_base as eb
+    from events_with_revenue_dates as ewrd
         inner join scores as s
-            on eb.event_unique_key = s.unique_key
+            on ewrd.event_unique_key = s.unique_key
             -- get the right scores for each event given when it happened
-            and eb.event_at >= s.dbt_valid_from
-            and eb.event_at <= coalesce(s.dbt_valid_to, current_timestamp())
+            and ewrd.event_at >= s.dbt_valid_from
+            and ewrd.event_at <= coalesce(s.dbt_valid_to, current_timestamp())
         left join mql_reasons as mql
-            on eb.event_unique_key = mql.unique_key
+            on ewrd.event_unique_key = mql.unique_key
 ),
 
 final as (
@@ -146,7 +180,7 @@ final as (
         event_action,
         event_label,
         event_engagement_level,
-        event_products_of_interest as products_of_interest,
+        event_primary_product_code as products_of_interest,
         marketing_qualified_reason,
         marketing_qualified_reason_group,
         event_lifecycle_status,

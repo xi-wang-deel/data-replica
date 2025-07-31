@@ -13,7 +13,7 @@
 {% set demo_lookback_window = 30 %}
 {% set other_lookback_window = 90 %}
 {% set attributes =
-    ['marketing_qualified_reason', 'marketing_qualified_reason_group', 'event_category', 'products_of_interest', 'event_label', 'utm_campaign', 'utm_medium', 'utm_source', 'utm_content', 'utm_term']
+    ['marketing_qualified_reason', 'marketing_qualified_reason_group', 'event_lifecycle_status', 'event_category', 'products_of_interest', 'event_label', 'utm_campaign', 'utm_medium', 'utm_source', 'utm_content', 'utm_term']
 %}
 
 
@@ -125,7 +125,6 @@ with_previous_events as (
 marketing_qualified_current as (
     select
         account_user_id,
-        event_lifecycle_status,
         marketing_qualified_at,
         -- if the last event doesn't have a direct associated marketing_qualified_reason, fallback to the qualifying events attributes
         {% for attribute in attributes %}  -- noqa

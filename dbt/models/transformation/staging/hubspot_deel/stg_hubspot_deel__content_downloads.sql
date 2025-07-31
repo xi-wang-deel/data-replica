@@ -15,7 +15,7 @@ with raw as (
 
         -- Strings
         lower(property_funnel_type) as funnel_type,
-        lower(property_product_page) as products_of_interest,
+        lower(nullif(property_product_page, ';')) as products_of_interest,
         lower(property_url) as page_url,
         parse_url(page_url, 1) as page_url_struct,
         page_url_struct:path::string as page_path,

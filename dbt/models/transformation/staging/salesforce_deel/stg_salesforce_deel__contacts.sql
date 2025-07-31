@@ -52,6 +52,7 @@ with final as (
         end as organic_lead_source,
         products_of_interest_c as products_of_interest,
         mql_product_category_c as mql_product_category,
+        mql_type_gtm_c as mql_type,
         partner_lead_source_c as partner_lead_source,
         contact_status_details_c as status_details,
         sub_status_details_c as sub_status,

@@ -60,6 +60,7 @@ with final as (
         products_of_interest_c as products_of_interest,
         inbound_product_interest_c as inbound_product_interest,
         mql_product_category_c as mql_product_category,
+        mql_type_gtm_c as mql_type,
         no_of_contractors_c as lead_company_size,
         case
             when no_of_contractors_c in ('1-50', '51-200') then 'SMB'

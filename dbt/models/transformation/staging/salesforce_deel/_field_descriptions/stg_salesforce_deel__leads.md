@@ -330,3 +330,7 @@ from current value on the object in Salesforce
 Target field for enriched city on Salesforce. Used for checking whether current value in the enrichment engine differs 
 from current value on the object in Salesforce 
 {% enddocs %}
+
+{% docs stg_salesforce_deel_leads__mql_type %}
+The type MQL indicating the whether Expansion, Cross-sell or New Logo.
+{% enddocs %}

@@ -322,3 +322,7 @@ models:
       - name: vendor_city
         description: |
           {{ doc("stg_salesforce_deel_leads__vendor_city") }}
+
+      - name: mql_type
+        description: |
+          {{ doc("stg_salesforce_deel_leads__mql_type") }}

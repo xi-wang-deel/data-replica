@@ -87,3 +87,13 @@ models:
       - name: marketing_qualified_reason_group
         description: |
           {{ doc("int_lead_scoring_events__marketing_qualified_reason_group") }}
+
+      - name: products_of_interest
+        description: |
+          {{ doc("int_account_user_events__event_products_of_interest") }}
+
+      - name: event_lifecycle_status
+        description: |
+          {{ doc("int_lead_scoring_events__event_lifecycle_status") }}
+        data_tests:
+          - not_null
