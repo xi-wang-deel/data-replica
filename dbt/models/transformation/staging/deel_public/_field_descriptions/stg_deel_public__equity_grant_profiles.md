@@ -12,6 +12,14 @@ System public id
 Reference to the Hris Profile entity
 {% enddocs %}
 
+{% docs deel_public_equity_grant_profiles__organization_id %}
+Id of the organization
+{% enddocs %}
+
+{% docs deel_public_equity_grant_profiles__contract_id %}
+Reference to the contract entity
+{% enddocs %}
+
 {% docs deel_public_equity_grant_profiles__is_archived %}
 Flag to indicate if the Equity grant profile is archived
 {% enddocs %}
@@ -26,4 +34,12 @@ Timestamp when this record created
 
 {% docs deel_public_equity_grant_profiles__updated_at %}
 Timestamp when this record updated
+{% enddocs %}
+
+{% docs deel_public_equity_grant_profiles__onboarding_source %}
+Source of onboarding the profile to Equity service. (ADMIN_ONBOARDING, SELF_ONBOARDING, CONTRACT_CREATION_ONBOARDING)
+{% enddocs %}
+
+{% docs deel_public_equity_grant_profiles__onboarding_status %}
+Status of the Equity grant profile onboarding
 {% enddocs %}

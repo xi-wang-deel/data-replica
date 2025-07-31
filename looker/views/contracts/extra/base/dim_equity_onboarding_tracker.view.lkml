@@ -80,11 +80,26 @@ view: dim_equity_onboarding_tracker {
     description: "Timestamp when this record updated"
   }
 
+  dimension: onboarding_source {
+    type: string
+    group_label: "Equity grant profile"
+    sql: ${TABLE}.onboarding_source ;;
+    description: "Source of onboarding the profile to Equity service. (ADMIN_ONBOARDING, SELF_ONBOARDING, CONTRACT_CREATION_ONBOARDING)"
+  }
+
+  dimension: onboarding_status {
+    type: string
+    group_label: "Equity grant profile"
+    sql: ${TABLE}.onboarding_status ;;
+    description: "Status of the Equity grant profile onboarding"
+  }
+
+
   dimension: is_eor_onboarded {
     type: yesno
     group_label: "Onboarding Tracker Info"
     sql: ${TABLE}.is_eor_onboarded ;;
-    description: "True if the given contract has an tied hris profile that is equity onboarded meaning that there is a record in equity_enabled_profiles."
+    description: "True if the given contract has a tied hris profile that is equity onboarded meaning that there is a record in equity_enabled_profiles that is enabled"
   }
 
   dimension_group: created_at {
@@ -101,6 +116,22 @@ view: dim_equity_onboarding_tracker {
     ]
     sql: ${TABLE}.created_at ;;
     description: "The displayable name of Equity type"
+  }
+
+  dimension_group: equity_grant_profile_created_at {
+    type: time
+    group_label: "Equity grant profile"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.equity_grant_profile_created_at ;;
+    description: "Timestamp when the equity grant profile is created"
   }
 
   dimension_group: updated_at {

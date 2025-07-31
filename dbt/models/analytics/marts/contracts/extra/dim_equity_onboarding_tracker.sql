@@ -21,6 +21,8 @@ with final as (
         e.status,
         e.current_step,
         e.complexity_level,
+        egp.onboarding_source,
+        egp.onboarding_status,
 
         -- Booleans
         coalesce(p.hris_profile_id is not null, false) as is_eor_onboarded,
@@ -29,6 +31,7 @@ with final as (
         e.created_at,
         e.updated_at,
         e.call_scheduled_at,
+        egp.created_at as equity_grant_profile_created_at,
 
         -- Semi-structured
         e.selected_workers,
@@ -41,6 +44,8 @@ with final as (
             on
                 c.hris_profile_id = p.hris_profile_id
                 and p.is_hris_profile_eor_equity_enabled
+        left join {{ ref('stg_deel_public__equity_grant_profiles') }} as egp
+            on egp.contract_id = c.contract_id
 
 )
 

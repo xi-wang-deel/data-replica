@@ -68,3 +68,15 @@ models:
       - name: is_eor_onboarded
         description: |
           {{ doc("dim_equity_onboarding_tracker__is_eor_onboarded") }}
+
+      - name: onboarding_source
+        description: |
+          {{ doc("deel_public_equity_grant_profiles__onboarding_source") }}
+
+      - name: equity_grant_profile_created_at
+        description: |
+          {{ doc("deel_public_equity_grant_profiles__created_at") }}
+
+      - name: onboarding_status
+        description: |
+          {{ doc("deel_public_equity_grant_profiles__onboarding_status") }}

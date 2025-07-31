@@ -14,6 +14,12 @@ with final as (
         id as equity_grant_profile_id,
         public_id,
         hris_profile_id,
+        organization_id,
+        contract_id,
+
+        -- String
+        onboarding_source,
+        onboarding_status,
 
         -- Booleans
         archived as is_archived,
