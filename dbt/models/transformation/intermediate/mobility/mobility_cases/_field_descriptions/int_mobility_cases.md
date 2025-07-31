@@ -76,6 +76,10 @@ Paralegal agent name
 Sub-region the country is in, as defined by the RevOps team
 {% enddocs %}
 
+{% docs int_mobility_cases__used_petition_ai %}
+Boolean flag to indicate whether the case is connected to any Petition AI records.
+{% enddocs %}
+
 {% docs int_mobility_cases__closed_at %}
 timestamp for record closure
 {% enddocs %}

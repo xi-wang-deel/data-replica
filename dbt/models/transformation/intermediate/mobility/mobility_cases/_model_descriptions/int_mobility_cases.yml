@@ -88,6 +88,10 @@ models:
         description: |
           {{ doc("int_mobility_cases__sub_region") }}
 
+      - name: used_petition_ai
+        description: |
+          {{ doc("int_mobility_cases__used_petition_ai") }}
+
       - name: closed_at
         description: |
           {{ doc("int_mobility_cases__closed_at") }}

@@ -200,6 +200,13 @@ process_status_awaiting_documents as (
     group by 1
 ),
 
+petitions_ai as (
+    select
+        petition_ai_id,
+        case_id
+    from {{ ref('int_mobility_petitions_ai') }}
+),
+
 final as (
     select
         -- ids
@@ -266,6 +273,7 @@ final as (
         purpose.case_purposes,
         psad.number_of_awaiting_documents_statuses,
         lpn.message as last_external_note,
+        iff(pai.petition_ai_id is not null, true, false) as used_petition_ai,
 
         -- slas data
         cases.expected_completion_date,
@@ -368,6 +376,8 @@ final as (
             on cases.case_id = purpose.case_id
         left join process_status_awaiting_documents as psad
             on cases.current_process_id = psad.process_id
+        left join petitions_ai as pai
+            on cases.case_id = pai.case_id
 )
 
 select *

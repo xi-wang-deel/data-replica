@@ -440,6 +440,12 @@ view: fact_mobility_cases {
     description: "The last time the client received an update from the team by means of an external note"
   }
 
+  dimension: used_petition_ai {
+    type: yesno
+    sql: ${TABLE}.used_petition_ai ;;
+    description: "Boolean flag to indicate whether the case is connected to any Petition AI records."
+  }
+
   dimension: last_external_note {
     type: string
     sql: ${TABLE}.last_external_note ;;

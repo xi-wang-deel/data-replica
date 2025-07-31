@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__petition_section_item_ai_groups
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_mobility.petition_section_item_ai_groups source for downstream data modeling.
+    columns:
+      - name: petition_section_item_ai_group_id
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_item_ai_groups__petition_section_item_ai_group_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: summary
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_item_ai_groups__summary") }}
+      
+      - name: strength
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_item_ai_groups__strength") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_item_ai_groups__title") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_item_ai_groups__status") }}
+      
+      - name: ranking
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_item_ai_groups__ranking") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_item_ai_groups___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_item_ai_groups___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_item_ai_groups__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_item_ai_groups__created_at") }}
+      
+      - name: details
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_item_ai_groups__details") }}
+      

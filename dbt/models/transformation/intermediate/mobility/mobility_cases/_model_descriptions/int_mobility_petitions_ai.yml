@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_mobility_petitions_ai
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table containing the AI petitions used in mobility.
+
+    columns:
+      - name: petition_ai_id
+        description: |
+          {{ doc("int_mobility_petitions_ai__petition_ai_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: case_id
+        description: |
+          {{ doc("int_mobility_petitions_ai__case_id") }}
+
+      - name: petition_name
+        description: |
+          {{ doc("int_mobility_petitions_ai__petition_name") }}
+
+      - name: petition_status
+        description: |
+          {{ doc("int_mobility_petitions_ai__petition_status") }}
+
+      - name: petition_created_at
+        description: |
+          {{ doc("int_mobility_petitions_ai__petition_created_at") }}
+
+      - name: petition_updated_at
+        description: |
+          {{ doc("int_mobility_petitions_ai__petition_updated_at") }}

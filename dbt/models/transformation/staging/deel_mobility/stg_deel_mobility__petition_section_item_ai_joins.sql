@@ -1,0 +1,43 @@
+-- stg_deel_mobility__petition_section_item_ai_joins
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_mobility',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- Primary Key
+        id as petition_section_item_ai_join_id,
+
+        -- IDs
+        petition_section_item_ai_id,
+        petition_section_ai_id,
+
+        -- Strings
+
+        -- Numerics
+
+        -- Booleans
+        _fivetran_deleted,
+
+        -- Dates
+
+        -- Timestamps
+        _fivetran_synced,
+        updated_at,
+        created_at
+
+        -- Semi-structured data
+
+        -- Other
+
+    from {{ source('deel_mobility', 'petition_section_section_item_ai_joins') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

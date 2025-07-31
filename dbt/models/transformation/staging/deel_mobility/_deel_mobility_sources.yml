@@ -65,3 +65,8 @@ sources:
       - name: petition_ai_reviews
       - name: case_dates
       - name: case_agents
+      - name: petition_ai
+      - name: petition_ai_sections
+      - name: petition_section_ai_items
+      - name: petition_section_section_item_ai_joins
+      - name: petition_section_item_ai_groups
