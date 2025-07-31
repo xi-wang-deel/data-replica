@@ -58,6 +58,9 @@ models:
       - name: signed_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
+      - name: won_date
+        description: |
+          {{ doc("int_salesforce_opportunities__opportunity_won_date") }}
       - name: prepaid_contract_ids
         description: |
           {{ doc("int_order_forms__prepaid_contract_ids") }}

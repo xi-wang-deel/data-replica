@@ -8,7 +8,7 @@
 with line_items as (
     select
         * exclude (organization_id),
-        date_trunc(month, signed_date)::date as reporting_month, -- TODO: change to opportunity_won_date
+        date_trunc(month, won_date)::date as reporting_month,
         coalesce(organization_id::int::text, 'no_organization_attributed') as organization_id,
         min(line_item_start_month) over (partition by opportunity_id, primary_product_code) as min_line_item_start_month,
         max(line_item_end_month) over (partition by opportunity_id, primary_product_code) as max_line_item_end_month,

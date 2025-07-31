@@ -7,7 +7,7 @@
 
 with monthly as (
     select
-        date_trunc(month, signed_date)::date as reporting_month,
+        date_trunc(month, won_date)::date as reporting_month,
         coalesce(organization_id::int::text, 'no_organization_attributed') as organization_id,
 
         sum(committed_recurring_revenue_usd / (order_form_duration_months / 12)) as total_acv,

@@ -84,7 +84,8 @@ salesforce_order_forms as (
         q.quote_start_date,
         q.quote_end_date,
         o.closed_won_date,
-        coalesce(o.order_form_signed_date, o.opportunity_won_date) as signed_date
+        o.order_form_signed_date as signed_date,
+        o.opportunity_won_date as won_date
 
     from salesforce_opps as o
 
