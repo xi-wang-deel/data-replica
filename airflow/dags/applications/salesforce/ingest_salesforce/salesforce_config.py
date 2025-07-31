@@ -1,6 +1,6 @@
 MODELS_CONFIG = {
     "legal_entities": {
-        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_LEGAL_ENTITY",
+        "table_name": "OUTBOUND_SALESFORCE_LEGAL_ENTITY",
         "pk": "Legal_Entity_ID__c",
         "schedule_interval": "0 */2 * * *",
         "ingestion_type": "upsert",
@@ -19,7 +19,7 @@ MODELS_CONFIG = {
         },
     },
     "accounts": {
-        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT",
+        "table_name": "OUTBOUND_SALESFORCE_ACCOUNT",
         "pk": "ID",
         "schedule_interval": "0 */2 * * *",
         "salesforce_object": "Account",
@@ -58,7 +58,7 @@ MODELS_CONFIG = {
         },
     },
     "cross_sell_eligibility": {
-        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.outbound_salesforce_cross_sell_eligibility",
+        "table_name": "outbound_salesforce_cross_sell_eligibility",
         "pk": "Account__c",
         "schedule_interval": "0 */2 * * *",
         "ingestion_type": "delete_insert",
@@ -70,7 +70,7 @@ MODELS_CONFIG = {
         },
     },
     "referral": {
-        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.outbound_salesforce_referral",
+        "table_name": "outbound_salesforce_referral",
         "pk": "Unique_Key__c",
         "ingestion_type": "upsert",
         "schedule_interval": "0 */2 * * *",
@@ -93,7 +93,7 @@ MODELS_CONFIG = {
         "ignore_errors_list": ["DUPLICATE_VALUE"],
     },
     "account_product_insights": {
-        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_PRODUCT_INSIGHTS",
+        "table_name": "OUTBOUND_SALESFORCE_ACCOUNT_PRODUCT_INSIGHTS",
         "pk": "Unique_Key__c",
         "ingestion_type": "upsert",
         "schedule_interval": "0 */2 * * *",
@@ -108,7 +108,7 @@ MODELS_CONFIG = {
         },
     },
     "accounts_organizations": {
-        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS",
+        "table_name": "OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS",
         "pk": "ID",
         "schedule_interval": "0 */2 * * *",
         "salesforce_object": "Account",
@@ -119,7 +119,7 @@ MODELS_CONFIG = {
         },
     },
     "accounts_organizations_nulls": {
-        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS",
+        "table_name": "OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS",
         "pk": "ID",
         "where_clause": "OLD_ACCOUNT_ID is not null",
         "salesforce_object": "Account",
@@ -132,7 +132,7 @@ MODELS_CONFIG = {
         },
     },
     "accounts_invoice": {
-        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.outbound_salesforce_account_invoice",
+        "table_name": "outbound_salesforce_account_invoice",
         "pk": "Invoice_ID__c",
         "schedule_interval": "0 */2 * * *",
         "salesforce_object": "Installments__c",
@@ -157,7 +157,7 @@ MODELS_CONFIG = {
         },
     },
     "contact": {
-        "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_contact",
+        "table_name": "outbound_salesforce_contact",
         "pk": "ID",
         "schedule_interval": "0 */2 * * *",
         "salesforce_object": "Contact",
@@ -179,7 +179,7 @@ MODELS_CONFIG = {
         },
     },
     "lead": {
-        "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_lead",
+        "table_name": "outbound_salesforce_lead",
         "pk": "ID",
         "schedule_interval": "0 */2 * * *",
         "salesforce_object": "Lead",
@@ -201,7 +201,7 @@ MODELS_CONFIG = {
         },
     },
     "opportunity": {
-        "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_opportunity",
+        "table_name": "outbound_salesforce_opportunity",
         "pk": "ID",
         "schedule_interval": "0 */2 * * *",
         "salesforce_object": "Opportunity",
@@ -214,7 +214,7 @@ MODELS_CONFIG = {
         },
     },
     "contact_admin": {
-        "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_contact_admin",
+        "table_name": "outbound_salesforce_contact_admin",
         "pk": "ID",
         "schedule_interval": "0 */2 * * *",
         "salesforce_object": "Contact",
@@ -235,7 +235,7 @@ MODELS_CONFIG = {
         },
     },
     "account_user_events": {
-        "table_name": "outbound_integrations.dbt_outbound_salesforce.OUTBOUND_SALESFORCE_ACCOUNT_USER_EVENTS_HISTORY",
+        "table_name": "OUTBOUND_SALESFORCE_ACCOUNT_USER_EVENTS_HISTORY",
         "pk": "ID",
         "schedule_interval": "0 */2 * * *",
         "salesforce_object": "Sales_Signal_Events_Tracking__c",
