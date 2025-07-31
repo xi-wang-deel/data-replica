@@ -18,7 +18,12 @@ with entities_snapshot as (
         {{ dbt_utils.generate_surrogate_key([
             'snapshot.legal_entity_id', 'snapshot.admin_profile_id', 'snapshot.assignment_id', 'snapshot.type', 'snapshot.created_at', 'snapshot.updated_at', 'snapshot.fivetran_deleted'
         ]) }} as deduplication_key, -- used to deduplicate rows caused by the PR linked above
-        row_number() over (partition by entity_role_profile_type_unique_key order by snapshot.dbt_valid_from asc) as rank_valid_from --rank to later flag cases deleted before the macro existed
+        row_number() over (partition by entity_role_profile_type_unique_key order by snapshot.dbt_valid_from asc) as rank_valid_from, --rank to later flag cases deleted before the macro existed
+        -- check if the unique key in the snapshot is what it should be. If they are not the same then this record was created before the unique key update
+        entity_role_profile_type_unique_key != snapshot.entity_role_profile_unique_key as is_affected_by_duplication,
+        -- if the row was affected by the duplication, and therefore has a dbt_valid_to value set to '2025-07-31 03:15:27', revert this to null so that we take the fivetran_synced value later
+        iff(is_affected_by_duplication and date_trunc(second, snapshot.dbt_valid_to) = '2025-07-31 03:15:27', null, snapshot.dbt_valid_to)
+            as dbt_valid_to_remove_duplication_issue
     from {{ ref('deel_public__base_admin_profile_entities_snapshot') }} as snapshot
     -- temp fix to flag rows where the data no longer exists in raw and is not deleted the standard way (flagged by fivetran_deleted)
     -- the problem is that it creates multiple entries in the snapshot model without deactivating the previous ones
@@ -53,7 +58,7 @@ deduplicate_data as (
         created_at,
         updated_at,
         min(iff(rank_valid_from = 1, created_at, dbt_valid_from)) as valid_from, -- to cover cases when the record was deleted before macro or new cases when the dbt_valid_from captures the following day
-        max(iff(combined_deleted_flag = true and dbt_valid_to is null, fivetran_synced, dbt_valid_to)) as valid_to -- to cover cases when the record was deleted before macro
+        max(iff(combined_deleted_flag = true and dbt_valid_to_remove_duplication_issue is null, fivetran_synced, dbt_valid_to_remove_duplication_issue)) as valid_to -- to cover cases when the record was deleted before macro
 
     from entities_snapshot
 
