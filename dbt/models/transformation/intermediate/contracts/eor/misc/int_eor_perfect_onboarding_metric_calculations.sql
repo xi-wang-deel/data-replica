@@ -27,7 +27,7 @@ start_date as (
         count(
             distinct
             case
-                when s.start_date_change_reason = 'ea countersignature after original start date'
+                when s.start_date_change_reason = 'EA countersignature after original start date'
                     then s.unique_key
             end
         ) as total_delayed_start_date,
@@ -35,7 +35,7 @@ start_date as (
             distinct
             case
                 when
-                    s.start_date_change_reason = 'client request / amendment'
+                    s.start_date_change_reason = 'Client Request / Amendment'
                     and s.start_date_pushed_at >= e.sign_up_date
                     and s.start_date_pushed_at <= e.eor_signed_ea_at
                     then s.unique_key
@@ -143,7 +143,9 @@ nps as (
         s.answer_label
     from {{ ref('int_eor_contracts') }} as e
         left join {{ ref('int_simplesat__hrx_nps_surveys') }} as s on e.worker_profile_id = s.profile_id
-    where s.survey_name in ('onboarding nps')
+    where
+        s.survey_name in ('Onboarding NPS')
+        and s.previous_customer_session is null
 ),
 
 redlines as (
@@ -156,7 +158,7 @@ redlines as (
         e.eor_signed_ea_at is not null
         -- and r.created_at >= e.sign_up_date --- there are redlines created before sign up date --> remove?
         and r.created_at::date <= e.eor_signed_ea_at::date
-        and r.redline_request_status <> 'cancelled'
+        and r.redline_request_status <> 'CANCELLED'
     group by 1
     order by 2 desc
 ),
@@ -188,7 +190,7 @@ compliance_docs as (
         left join {{ ref('base_eor_employee_onboarding_flows') }} as o on e.eor_contract_id = o.eor_contract_id
         left join {{ ref('base_eor_employee_onboarding_logs') }} as c on o.onboarding_id = c.onboarding_flow_id
     where
-        c.event_name = 'ex reviewed and rejected compliance docs'
+        c.event_name = 'EX reviewed and rejected Compliance Docs'
         and e.eor_signed_ea_at is not null
     group by 1
     order by 2 desc
