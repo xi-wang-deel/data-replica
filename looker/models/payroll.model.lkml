@@ -2730,6 +2730,14 @@ explore: derived_payroll_payslips_per_prm {
     sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
     fields: [is_pay_group, fact_admin_tags.is_tlc_client, fact_admin_tags.tag_name, fact_admin_tags.tag_id, fact_admin_tags.admin_org_link]
   }
+
+  join: rpt_payroll_complexity_by_entity {
+    view_label: "Payroll Complexity by Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_complexity_by_entity.legal_entity_id} = ${derived_payroll_payslips_per_prm.payroll_legal_entity_id}
+    and ${rpt_payroll_complexity_by_entity.activity_month} = ${derived_payroll_payslips_per_prm.cycle_start_month} ;;
+  }
 }
 
 explore: fact_third_party_entity_mappings {
@@ -3091,4 +3099,25 @@ explore: derived_lifecycle_quality_framework {
 explore: fact_us_registrations_communications {
   view_label: "» US Registration Communications"
   label: "US Registration Communications"
+}
+
+explore: rpt_payroll_complexity_by_entity {
+  view_label: "» Payroll Complexity by Entity"
+  label: "Payroll Complexity by Entity"
+
+  join: dim_gp_entities {
+    view_label: "Dim GP Entities"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${rpt_payroll_complexity_by_entity.legal_entity_id} ;;
+  }
+
+    join: derived_payroll_payslips_per_prm {
+      view_label: "PRM Payslips and Cycles"
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${rpt_payroll_complexity_by_entity.legal_entity_id} = ${derived_payroll_payslips_per_prm.payroll_legal_entity_id}
+        and ${rpt_payroll_complexity_by_entity.activity_month} = ${derived_payroll_payslips_per_prm.cycle_start_month} ;;
+  }
+
 }

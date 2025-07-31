@@ -11,12 +11,17 @@ view: derived_payroll_payslips_per_prm {
       left join transformation.ops.int_entity_assignments_activity ea
       on pc.payroll_legal_entity_id = ea.legal_entity_id
       and pc.cycle_end_date = ea.calendar_activity_date
-      and ea.assigned_role = 'PRM'
+      and ea.assigned_role in (
+                                'GP PRM',
+                                'PRM',
+                                'EOR PRM'
+                              )
       group by pc.payroll_event_id
       )
 
       select distinct
              pc.payroll_event_id,
+             pc.experience_type,
              pc.cycle_start_date,
              pc.cycle_end_date,
              pc.payroll_legal_entity_id,
@@ -35,7 +40,11 @@ view: derived_payroll_payslips_per_prm {
       left join transformation.ops.int_entity_assignments_activity ea
       on pc.payroll_legal_entity_id = ea.legal_entity_id
       and pc.cycle_end_date = ea.calendar_activity_date
-      and ea.assigned_role = 'PRM'
+      and ea.assigned_role in (
+                                'GP PRM',
+                                'PRM',
+                                'EOR PRM'
+                              )
       left join agg_cycle ac
       on pc.payroll_event_id = ac.payroll_event_id
       where 1 = 1
@@ -82,6 +91,12 @@ view: derived_payroll_payslips_per_prm {
     type: string
     sql: ${TABLE}."PAYROLL_LEGAL_ENTITY_COUNTRY_CODE" ;;
   }
+
+  dimension: experience_type {
+    type: string
+    sql: ${TABLE}.experience_type ;;
+  }
+
 
   dimension: payroll_legal_entity_id {
     type: number
