@@ -73,13 +73,6 @@ int_aisat_scores as (
     from {{ ref('int_aisat_scores') }}
 ),
 
-ai_rca_grouping as (
-    select
-        ticket_id,
-        ai_rca_summary
-    from {{ ref('stg_data_science_deel__zd_l1_rca_groups') }}
-),
-
 ai_zendesk_ticket_summary as (
     select
         ticket_id,
@@ -316,7 +309,6 @@ final as (
         t.ai_domain,
         t.ai_product_team,
         t.ai_product_vertical,
-        airca.ai_rca_summary,
         ai_summary.issue_summary as ai_ticket_issue_summary,
         ai_summary.issue_itemised as ai_ticket_issue_itemised,
         t.internal_help_reason,
@@ -627,8 +619,6 @@ final as (
             on t.requester_id = requester.user_id
         left join int_aisat_scores as aisat
             on t.ticket_id = aisat.ticket_id
-        left join ai_rca_grouping as airca
-            on t.ticket_id = airca.ticket_id
         left join ai_zendesk_ticket_summary as ai_summary
             on t.ticket_id = ai_summary.ticket_id
         left join payroll_communication_center as pcc

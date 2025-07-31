@@ -5,37 +5,36 @@ models:
     config:
       group: ops
     description:  |
-        This is a legacy model used to map root_cause to a product team and domain for tickets created BEFORE 30th October 2024.
-        It is no longer being refreshed and will serve purely as a reference model for old values.
+        Model to enrich Root Causes Mapping with other dimensions such as domains, product team, etc
 
     columns:
-      - name: ticket_id
+      - name: root_cause_raw_name
         description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__ticket_id") }}
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_raw_name") }}
         data_tests:
           - unique
           - not_null
 
-      - name: domain_product_team_mapping
+      - name: root_cause_display_name
         description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__domain_product_team_mapping") }}
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_display_name") }}
 
-      - name: last_chat_load_root_cause
+      - name: domain_label
         description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__last_chat_load_root_cause") }}
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__domain_label") }}
 
-      - name: program_mapping
+      - name: product_team_label
         description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__program_mapping") }}
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__product_team_label") }}
 
-      - name: root_cause_domain_mapping
+      - name: product_vertical_label
         description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_domain_mapping") }}
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__product_vertical_label") }}
 
-      - name: root_cause_team
+      - name: business_unit
         description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_team") }}
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__business_unit") }}
 
-      - name: last_root_cause_date
+      - name: primary_product_code
         description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__last_root_cause_date") }}
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__primary_product_code") }}

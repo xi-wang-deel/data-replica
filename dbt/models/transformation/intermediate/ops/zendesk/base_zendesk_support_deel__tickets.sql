@@ -40,7 +40,7 @@ legacy_root_cause_mapping as (
     This legacy model should not be referenced anywhere else
     */
     select *
-    from {{ ref('int_zendesk_support_deel__root_cause_mapping') }}
+    from {{ ref('int_zendesk_support_deel__legacy_ticket_root_causes') }}
 ),
 
 root_causes_custom_mappings as (

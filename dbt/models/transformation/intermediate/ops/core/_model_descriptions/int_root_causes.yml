@@ -1,0 +1,142 @@
+version: 2
+
+models:
+  - name: int_root_causes
+    config:
+      group: ops
+    description:  |
+
+      Combines Zendesk (ZD) and Deel AI root cause data into a single unified model.
+  
+      This model merges multiple sources:
+      - Agent-provided root causes from Zendesk, including the legacy selector and the new app-based selector.
+      - AI-generated summaries and itemized issues from both Zendesk agent conversations and Deel AI chatbot interactions.
+      - Contextual tagging outputs from ML models for both ticket and conversation transcripts.
+      - Mappings to domains, product teams, business units, and product verticals based on internal logic and maintained mappings.
+    
+      The final output provides a full outer join between ticket-based (ZD) and conversation-based (AI) data, allowing downstream models to access all available root cause perspectives for each interaction, even when only one source (ticket or conversation) exists.
+
+
+    columns:
+      # PK
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+      # IDs
+      - name: deel_ai_conversation_id
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__deel_ai_conversation_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+
+      # Zendesk RC - Original field
+      - name: zd_rc_0
+        description: |
+          {{ doc("int_root_causes__zd_rc_0") }}
+      - name: zd_rc_0_domain
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_domain") }}
+      - name: zd_rc_0_product_team
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_product_team") }}
+      - name: zd_rc_0_business_unit
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_business_unit") }}
+      - name: zd_rc_0_primary_product_code
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_primary_product_code") }}
+      - name: zd_rc_0_product_vertical
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_product_vertical") }}
+
+      # Zendesk RC - New App Selector
+      - name: zd_rc_from_new_app_0
+        description: |
+          {{ doc("int_root_causes__zd_rc_from_new_app_0") }}
+      - name: zd_rc_from_new_app_0_domain
+        description: |
+          {{ doc("int_root_causes__zd_rc_from_new_app_0_domain") }}
+      - name: zd_rc_from_new_app_0_product_team
+        description: |
+          {{ doc("int_root_causes__zd_rc_from_new_app_0_product_team") }}
+      - name: zd_rc_from_new_app_0_product_vertical
+        description: |
+          {{ doc("int_root_causes__zd_rc_from_new_app_0_product_vertical") }}
+
+      # Zendesk RC - Model RC (3)
+      - name: ds_zd_rc_3
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_3") }}
+      - name: ds_zd_rc_3_domain
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_3_domain") }}
+      - name: ds_zd_rc_3_product_team
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_3_product_team") }}
+      - name: ds_zd_rc_3_product_vertical
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_3_product_vertical") }}
+
+      # Zendesk RC - DS Summary (1)
+      - name: ds_zd_rc_summary_1
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_summary_1") }}
+      - name: ds_zd_rc_itemised_1
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_itemised_1") }}
+
+      # Zendesk RC - DS Contextual (2)
+      - name: ds_zd_rc_contextual_category_2
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_contextual_category_2") }}
+      - name: ds_zd_rc_contextual_subcategory_2
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_contextual_subcategory_2") }}
+      - name: ds_zd_rc_contextual_summary_2
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_contextual_summary_2") }}
+      - name: ds_zd_rc_contextual_top_issues_2
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_contextual_top_issues_2") }}
+      - name: ds_zd_rc_contextual_category_probability_2
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_contextual_category_probability_2") }}
+      - name: ds_zd_rc_contextual_subcategory_probability_2
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_contextual_subcategory_probability_2") }}
+
+      # Deel AI RC - DS Summary (1)
+      - name: ds_ai_rc_summary_1
+        description: |
+          {{ doc("int_root_causes__ds_ai_rc_summary_1") }}
+      - name: ds_ai_rc_itemised_1
+        description: |
+          {{ doc("int_root_causes__ds_ai_rc_itemised_1") }}
+
+      # Deel AI RC - DS Contextual (2)
+      - name: ds_ai_rc_contextual_category_2
+        description: |
+          {{ doc("int_root_causes__ds_ai_rc_contextual_category_2") }}
+      - name: ds_ai_rc_contextual_subcategory_2
+        description: |
+          {{ doc("int_root_causes__ds_ai_rc_contextual_subcategory_2") }}
+      - name: ds_ai_rc_contextual_summary_2
+        description: |
+          {{ doc("int_root_causes__ds_ai_rc_contextual_summary_2") }}
+      - name: ds_ai_rc_contextual_top_issues_2
+        description: |
+          {{ doc("int_root_causes__ds_ai_rc_contextual_top_issues_2") }}
+      - name: ds_ai_rc_contextual_category_probability_2
+        description: |
+          {{ doc("int_root_causes__ds_ai_rc_contextual_category_probability_2") }}
+      - name: ds_ai_rc_contextual_subcategory_probability_2
+        description: |
+          {{ doc("int_root_causes__ds_ai_rc_contextual_subcategory_probability_2") }}
+
+      # Deel AI RC - Model RC (3)
+      - name: ds_ai_rc_3
+        description: |
+          {{ doc("int_root_causes__ds_ai_rc_3") }}

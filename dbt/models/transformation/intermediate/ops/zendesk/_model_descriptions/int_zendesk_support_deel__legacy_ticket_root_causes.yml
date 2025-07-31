@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__legacy_ticket_root_causes
+    config:
+      group: ops
+    description:  |
+        This is a legacy model used to map root_cause to a product team and domain for tickets created BEFORE 30th October 2024.
+        It is no longer being refreshed and will serve purely as a reference model for old values.
+
+    columns:
+      - name: ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__ticket_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: domain_product_team_mapping
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__domain_product_team_mapping") }}
+
+      - name: last_chat_load_root_cause
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__last_chat_load_root_cause") }}
+
+      - name: program_mapping
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__program_mapping") }}
+
+      - name: root_cause_domain_mapping
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_domain_mapping") }}
+
+      - name: root_cause_team
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_team") }}
+
+      - name: last_root_cause_date
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__last_root_cause_date") }}
