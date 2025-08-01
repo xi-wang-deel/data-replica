@@ -502,6 +502,13 @@ view: salesforce_accounts {
     sql: ${TABLE}.account_tags ;;
   }
 
+  dimension: abm_target_quarter {
+    group_label: "Demandbase Fields"
+    label: "ABM Target Quarter"
+    type: string
+    sql: ${TABLE}.quarter ;;
+  }
+
   measure: demandbase_pipeline_prediction_score {
     group_label: "Demandbase Measures"
     description: "Demandbase: Qualification score based on likelihood of account becoming an opportunity in next 30 days."
@@ -586,6 +593,7 @@ view: salesforce_accounts {
       account_status,
       account_type,
       is_demandbase_paid_abm_account,
+      abm_target_quarter,
       demandbase_journey_stage_status,
       demandbase_pipeline_prediction_score_label,
       demandbase_qualification_score_label,

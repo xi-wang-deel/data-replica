@@ -100,6 +100,12 @@ view: rpt_paid_marketing_abm_performance {
     sql: ${TABLE}."NUM_CLICKS" ;;
   }
 
+  dimension: num_clicks_and_engagement_d {
+    hidden: yes
+    type: number
+    sql: ${TABLE}."NUM_CLICKS" + ${TABLE}."NUM_ENGAGEMENTS" ;;
+  }
+
   dimension: prospects_d {
     hidden: yes
     type: number
@@ -134,6 +140,14 @@ view: rpt_paid_marketing_abm_performance {
     description: "Clicks per keyword"
     type: sum
     sql: ${TABLE}."NUM_CLICKS" ;;
+    drill_fields: []
+  }
+
+  measure: num_engagements {
+    group_label: "Platform Metrics"
+    description: "Engagements per keyword"
+    type: sum
+    sql: ${TABLE}."NUM_ENGAGEMENTS" ;;
     drill_fields: []
   }
 
@@ -270,6 +284,15 @@ view: rpt_paid_marketing_abm_performance {
     type: count_distinct
     sql: ${account_name_merged} ;;
     filters: [num_clicks_d: ">0"]
+    value_format_name: decimal_0
+  }
+
+  measure: number_of_accounts_with_click_or_engagement {
+    group_label: "Account Level KPIs"
+    label: "Accounts: Engaged"
+    type: count_distinct
+    sql: ${account_name_merged} ;;
+    filters: [num_clicks_and_engagement_d: ">0"]
     value_format_name: decimal_0
   }
 
