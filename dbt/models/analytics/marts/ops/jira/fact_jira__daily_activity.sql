@@ -39,6 +39,7 @@ issue_day_metrics as (
         eod_assigned_team_name,
         eod_ops_sd_subcategory,
         eod_assigned_agent_name,
+        linked_oshd_what_is_lacking_escalation_reasons,
         max(rolling_processing_time_breach_count) as rolling_processing_time_breach_count,
         boolor_agg(first_reply_breach_count_by_agent > 0) as is_frt_breached,
         boolor_agg(reply_breach_count_by_agent > 0) as is_reply_time_breached,
@@ -66,6 +67,7 @@ final as (
         issues.eod_assigned_team_name as team_assigned,
         issues.eod_ops_sd_subcategory as ops_sd_subcategory,
         issues.eod_assigned_agent_name as assignee,
+        issues.linked_oshd_what_is_lacking_escalation_reasons as linked_oshd_what_is_lacking_escalation_reasons,
         assigned_user.email as assignee_email,
 
         -- Numerics

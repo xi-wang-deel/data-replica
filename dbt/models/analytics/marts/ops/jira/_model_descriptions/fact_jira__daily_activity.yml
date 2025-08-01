@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: fact_jira__daily_activity
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa
 
@@ -77,6 +79,22 @@ models:
       - name: is_solved
         description: |
           {{ doc("int_jira_daily_activity__is_solved") }}
+      
+      - name: is_reply_time_breached
+        description: |
+          {{ doc("fact_jira__daily_activity__is_reply_time_breached") }}
 
+      - name: is_frt_breached
+        description: |
+          {{ doc("fact_jira__daily_activity__is_frt_breached") }}
+          
+      - name: was_escalated
+        description: |
+          {{ doc("fact_jira__daily_activity__was_escalated") }}
+          
       - name: d_date
         description: "Calendar Date"
+      
+      - name: linked_oshd_what_is_lacking_escalation_reasons
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__linked_oshd_what_is_lacking_escalation_reasons") }}
