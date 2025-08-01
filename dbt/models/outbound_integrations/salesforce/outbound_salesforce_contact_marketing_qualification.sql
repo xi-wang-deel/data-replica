@@ -19,6 +19,7 @@
     }
 %}
 
+-- noqa: disable=ST03
 with salesforce_contacts as (
     select
         *,
@@ -28,6 +29,7 @@ with salesforce_contacts as (
         ) }} as mql_key
     from {{ ref('stg_salesforce_deel__contacts') }}
 ),
+-- noqa: enable=ST03
 
 account_users as (
     select * from {{ ref('int_account_users') }}
@@ -63,35 +65,27 @@ last_mql_details as (
     group by all
 ),
 
-with_mql_key as (
-    select
-        {{ dbt_utils.generate_surrogate_key(
-            ['last_marketing_qualified_at::date', 'last_marketing_qualified_reason', 'last_marketing_qualified_reason_details', 'last_mql_product_category', 'last_mql_type']
-        ) }} as mql_key,
-        *
-    from last_mql_details
-),
-
 contacts_base as (
     select
         -- IDs
-        wmk.mql_key,
+        {{ dbt_utils.generate_surrogate_key(
+            ['lmd.last_marketing_qualified_at::date', 'lmd.last_marketing_qualified_reason', 'lmd.last_marketing_qualified_reason_details', 'lmd.last_mql_product_category', 'lmd.last_mql_type']
+        ) }} as mql_key,
         iau.contact_id,
 
         -- Strings
-        wmk.last_marketing_qualified_reason,
-        wmk.last_marketing_qualified_reason_details,
-        wmk.last_mql_product_category,
-        wmk.last_mql_type,
-        
-        -- Timestamps
-        wmk.last_marketing_qualified_at,
-        to_varchar(wmk.last_marketing_qualified_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as last_marketing_qualified_at_formatted,
+        lmd.last_marketing_qualified_reason,
+        lmd.last_marketing_qualified_reason_details,
+        lmd.last_mql_product_category,
+        lmd.last_mql_type,
 
+        -- Timestamps
+        lmd.last_marketing_qualified_at,
+        to_varchar(lmd.last_marketing_qualified_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as last_marketing_qualified_at_formatted
     from
         account_users as iau
-        left join with_mql_key as wmk
-            on iau.contact_id = wmk.contact_id
+        left join last_mql_details as lmd
+            on iau.contact_id = lmd.contact_id
 ),
 
 final as (

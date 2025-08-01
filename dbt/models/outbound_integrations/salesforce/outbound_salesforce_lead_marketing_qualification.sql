@@ -19,6 +19,7 @@
     }
 %}
 
+-- noqa: disable=ST03
 with salesforce_leads as (
     select
         *,
@@ -28,6 +29,7 @@ with salesforce_leads as (
         ) }} as mql_key
     from {{ ref('stg_salesforce_deel__leads') }}
 ),
+-- noqa: enable=ST03
 
 -- Only include leads without a converted contact; those cannot be updated on Salesforce
 account_users as (
@@ -64,34 +66,27 @@ last_mql_details as (
     group by all
 ),
 
-with_mql_key as (
-    select
-        {{ dbt_utils.generate_surrogate_key(
-            ['last_marketing_qualified_at::date', 'last_marketing_qualified_reason', 'last_marketing_qualified_reason_details', 'last_mql_product_category', 'last_mql_type']
-        ) }} as mql_key,
-        *
-    from last_mql_details
-),
-
 leads_base as (
     select
         -- IDs
-        wmk.mql_key,
+        {{ dbt_utils.generate_surrogate_key(
+            ['lmd.last_marketing_qualified_at::date', 'lmd.last_marketing_qualified_reason', 'lmd.last_marketing_qualified_reason_details', 'lmd.last_mql_product_category', 'lmd.last_mql_type']
+        ) }} as mql_key,
         iau.lead_id,
 
         -- Strings
-        wmk.last_marketing_qualified_reason,
-        wmk.last_marketing_qualified_reason_details,
-        wmk.last_mql_product_category,
-        wmk.last_mql_type,
-        
+        lmd.last_marketing_qualified_reason,
+        lmd.last_marketing_qualified_reason_details,
+        lmd.last_mql_product_category,
+        lmd.last_mql_type,
+
         -- Timestamps
-        wmk.last_marketing_qualified_at,
-        to_varchar(wmk.last_marketing_qualified_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as last_marketing_qualified_at_formatted,
+        lmd.last_marketing_qualified_at,
+        to_varchar(lmd.last_marketing_qualified_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as last_marketing_qualified_at_formatted
     from
         account_users as iau
-        left join with_mql_key as wmk
-            on iau.lead_id = wmk.lead_id
+        left join last_mql_details as lmd
+            on iau.lead_id = lmd.lead_id
 ),
 
 final as (
