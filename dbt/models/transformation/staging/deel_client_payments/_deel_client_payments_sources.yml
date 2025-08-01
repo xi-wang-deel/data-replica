@@ -12,3 +12,4 @@ sources:
       - name: auto_billing_configuration_payment_attempts
       - name: payment_statements
       - name: client_withdrawal_details
+      - name: organization_prefunding_limits
