@@ -688,17 +688,14 @@ activation_metrics_with_habit_engagement as (
     select
         act.*,
         case
-            when
-                act.has_habit_moment_on_date
-                and e.organization_id is null then 'engaged'
-            -- if 30 days have past from disengagement and no gp/hris workers, we mark as churned
+            -- if 30+7 days have past from engagement_decrease and no gp/hris workers, we mark as churned
             when
                 act.has_habit_moment_on_date
                 and e.engagement_decrease_reason = 'no_hris_gp_workers'
                 and e.disengaged_date is not null
                 and act.reporting_date between e.disengaged_date and coalesce(e.reengaged_date, current_date)
                 and not act.has_gp_or_hris_active_workers then 'churned_from_hris'
-            -- if 30 to 60 days have past from disengagement but features is = 0, we mark as inactive
+            -- if 30+30 days have past from disengagement but features is = 0, we mark as inactive
             when
                 act.has_habit_moment_on_date
                 and e.engagement_decrease_reason != 'no_hris_gp_workers'
@@ -706,7 +703,7 @@ activation_metrics_with_habit_engagement as (
                 and act.reporting_date between e.disengaged_date and coalesce(e.reengaged_date, current_date)
                 and act.sum_habit_features_adopted_30d = 0
                 then 'inactive'
-            -- if 30 to 60 days have past from disengagement but features is >0, we mark as disengaged
+            -- if 30+30 days have past from disengagement but features is >0, we mark as disengaged
             when
                 act.has_habit_moment_on_date
                 and e.engagement_decrease_reason != 'no_hris_gp_workers'
@@ -718,6 +715,9 @@ activation_metrics_with_habit_engagement as (
                 act.has_habit_moment_on_date
                 and act.reporting_date between e.at_risk_date and coalesce(e.disengaged_date, current_date)
                 then 'at_risk'
+            when
+                act.has_habit_moment_on_date
+                and e.organization_id is null then 'engaged'
         end as habit_organization_engagement_status,
         e.engagement_decrease_reason as habit_organization_engagement_decrease_reason,
         datediff(day, e.engagement_decrease_date, act.reporting_date) as number_days_since_engagement_decrease,

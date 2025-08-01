@@ -51,10 +51,6 @@ models:
         description: |
           {{ doc("int_organization_deelhr_daily__count_time_offs") }}
 
-      - name: count_workflows
-        description: |
-          {{ doc("int_organization_deelhr_daily__count_workflows") }}
-
       - name: are_direct_employees_logged_in_on_date
         description: |
           {{ doc("int_organization_deelhr_daily__are_direct_employees_logged_in_on_date") }}
@@ -126,14 +122,6 @@ models:
       - name: is_deel_hr_enabled
         description: |
           {{ doc("int_organization_deelhr_daily__is_deel_hr_enabled") }}
-
-      - name: aha_activation_date
-        description: |
-          {{ doc("int_organization_deelhr_daily__aha_activation_date") }}
-
-      - name: setup_activation_date
-        description: |
-          {{ doc("int_organization_deelhr_daily__setup_activation_date") }}
 
       - name: has_active_approval_policy_on_date
         description: |

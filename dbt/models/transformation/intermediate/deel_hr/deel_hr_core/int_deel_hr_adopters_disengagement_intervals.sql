@@ -45,7 +45,7 @@ activation_base as (
         iff(
             sum_habit_features_adopted_30d >= 3
             and not has_used_hris_integration_l90d
-            and percentage_workers_on_deel >= 0.7
+            and percentage_workers_on_deel >= 0.5
             and has_gp_or_hris_active_workers,
             true,
             false
@@ -74,15 +74,15 @@ activation_with_previous_state as (
         -- using the columns from the 'current_day' and a CASE statement. (Omitted for brevity).
         case
             when not current_day.has_gp_or_hris_active_workers and previous_day.has_gp_or_hris_active_workers then 'no_hris_gp_workers'
-            when current_day.percentage_workers_on_deel < 0.7 and previous_day.percentage_workers_on_deel >= 0.7 then 'insufficient_perc_workers'
+            when current_day.percentage_workers_on_deel < 0.5 and previous_day.percentage_workers_on_deel >= 0.5 then 'insufficient_perc_workers'
             when current_day.has_used_hris_integration_l90d and not previous_day.has_used_hris_integration_l90d then 'used_integration'
             when current_day.sum_habit_features_adopted_30d < 3 and previous_day.sum_habit_features_adopted_30d >= 3 then 'less_features_used'
         end as engagement_decrease_reason,
         case
-            when engagement_decrease_reason = 'no_hris_gp_workers' then dateadd(day, 14, current_day.reporting_date)
-            when engagement_decrease_reason = 'insufficient_perc_workers' then dateadd(day, 30, current_day.reporting_date)
-            when engagement_decrease_reason = 'used_integration' then current_day.reporting_date
-            when engagement_decrease_reason = 'less_features_used' then dateadd(day, 30, current_day.reporting_date)
+            when engagement_decrease_reason = 'no_hris_gp_workers' then dateadd(day, 7, current_day.reporting_date)
+            when engagement_decrease_reason = 'insufficient_perc_workers' then dateadd(day, 31, current_day.reporting_date)
+            when engagement_decrease_reason = 'used_integration' then dateadd(day, 7, current_day.reporting_date)
+            when engagement_decrease_reason = 'less_features_used' then dateadd(day, 31, current_day.reporting_date)
         end as at_risk_date,
         iff(
             current_day.is_meeting_habit_conditions and not previous_day.is_meeting_habit_conditions,
@@ -184,10 +184,6 @@ churn_intervals as (
             on
                 c.organization_id = act.organization_id
                 and c.engagement_decrease_date = act.reporting_date
-        left join activation_with_previous_state as at_risk
-            on
-                c.organization_id = at_risk.organization_id
-                and act.at_risk_date = at_risk.reporting_date
         -- after 31 days from at_risk_date, we mark the org as disengaged
         left join activation_with_previous_state as disengaged
             on
@@ -334,7 +330,11 @@ churn_intervals_with_features as (
         listagg(distinct features_used_on_at_risk_date.feature_name, ',') within group (
             order by features_used_on_at_risk_date.feature_name)
             as features_used_on_at_risk_date,
-        count(distinct features_with_lost_engagement.feature_name) as number_disengaged_features_on_at_risk_date
+        count(distinct features_with_lost_engagement.feature_name) as number_disengaged_features_on_at_risk_date,
+        listagg(distinct features_reactivated.feature_name, ',') within group (
+            order by features_reactivated.feature_name)
+            as reengaged_features_on_reengaged_date,
+        count(distinct features_reactivated.feature_name) as number_reengaged_features_on_reengaged_date
     from churn_intervals as c
         left join features_with_current_lost_engagement
             on
@@ -378,6 +378,7 @@ final as (
             as cooldown on ci.organization_id = cooldown.organization_id
         and cooldown.at_risk_date is not null
         and ci.engagement_decrease_date > cooldown.engagement_decrease_date
+
     group by all
 )
 

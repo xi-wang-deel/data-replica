@@ -67,3 +67,11 @@ The total count of key features the organization had stopped using when they wer
 {% docs int_deel_hr_adopters_disengagement_intervals__days_from_previous_warning %}
 The number of days that have passed since the organization's previous 'at risk' or 'disengaged' warning.
 {% enddocs %}
+
+{% docs int_deel_hr_adopters_disengagement_intervals__reengaged_features_on_reengaged_date %}
+A list of features the organization restarted using at the moment they re-engaged with deel.
+{% enddocs %}
+
+{% docs int_deel_hr_adopters_disengagement_intervals__number_reengaged_features_on_reengaged_date %}
+The total count of keyfeatures the organization restarted using at the moment they re-engaged with deel.
+{% enddocs %}
