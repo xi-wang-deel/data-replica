@@ -107,6 +107,12 @@ view: fact_jira__daily_activity {
     description: "Custom calculation for unresolved issues: days between creation until now. "
   }
 
+  dimension: linked_oshd_what_is_lacking_escalation_reasons {
+    type: string
+    sql: ${TABLE}.linked_oshd_what_is_lacking_escalation_reasons ;;
+    label: "Linked OSHD Escalation Reasons"
+    description: "Array containing the reasons for escalation in the linked OSHD issues, if applicable."
+  }
 
   dimension: is_tpt_sla_breached {
     type: yesno

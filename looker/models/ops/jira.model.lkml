@@ -349,7 +349,7 @@ explore: fact_jira_sprints_history {
       type: left_outer
       sql_on: ${fact_jira__daily_activity.issue_id} = ${fact_jira_issues.issue_id} ;;
       relationship: many_to_one
-      fields: [fact_jira_issues.issues_view_pure_set*]
+      fields: [fact_jira_issues.issues_view_pure_set*, fact_jira_issues.product_feature_set*]
     }
 
     join: jira_slas {

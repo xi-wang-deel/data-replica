@@ -79,6 +79,19 @@ view: +fact_jira_issues {
     ]
   }
 
+  set: product_feature_set {
+    fields: [
+      gtm_product_feature,
+      product_feature_product_team,
+      product_feature_product_vertical,
+      product_feature_product_manager,
+      product_feature_product_head,
+      product_feature_product_director,
+      product_feature_engineering_manager,
+      product_feature_engineering_director
+    ]
+  }
+
 #}
 
 
