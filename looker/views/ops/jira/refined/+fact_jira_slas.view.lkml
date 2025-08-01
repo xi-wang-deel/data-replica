@@ -281,11 +281,20 @@ view: +fact_jira_slas {
   }
 
   measure: avg_hs_sla_open {
-    type: average
+    type: number
     value_format: "0.0"
     group_label: "SLA Elapsed Time in Business Hs"
-    sql: ${elapsed_time_business_hs_open} ;;
-    description: "Average hours an SLA was open"
+    sql:SUM(${elapsed_time_business_hs_open})/count(distinct ${surrogate_key}) ;;
+    description: "Average hours an SLA was open by each issue and SLA name"
+    drill_fields: [sla_detail*]
+  }
+
+  measure: avg_hs_sla_open_by_instance {
+    type: number
+    value_format: "0.0"
+    group_label: "SLA Elapsed Time in Business Hs"
+    sql:SUM(${elapsed_time_business_hs_open})/count(*) ;;
+    description: "Average hours an SLA was open by instance (each time the ticket is closed/reopened and a new SLA starts)"
     drill_fields: [sla_detail*]
   }
 
@@ -310,10 +319,10 @@ view: +fact_jira_slas {
   }
 
   measure: avg_minutes_sla_open {
-    type: average
+    type: number
     value_format: "0.0"
     group_label: "SLA Elapsed Time in Business Hs"
-    sql: (${elapsed_time_business_hs_open} * 60) ;;
+    sql: (${avg_hs_sla_open} * 60) ;;
     description: "Average minutes an SLA was open"
     drill_fields: [sla_detail*]
   }
