@@ -83,22 +83,25 @@ opportunities_enriched as (
         -- total opportunities
         count(*) as total_opportunities,
         sum(case when region_rev_ops = 'EMEA' then 1 end) as total_emea_opportunities,
-        sum(case when region_rev_ops != 'EMEA' then 1 end) as total_apac_nam_opportunities,
+        sum(case when region_rev_ops = 'AMS' then 1 end) as total_nam_opportunities,
+        sum(case when region_rev_ops = 'APAC' then 1 end) as total_apac_opportunities,
         -- closed won opportunities this week
         sum(case when had_order_form_signed_last_week then 1 end) as tw_closed_won_opportunities,
         sum(case when had_order_form_signed_last_week and region_rev_ops = 'EMEA' then 1 end) as tw_emea_closed_won_opportunities,
-        sum(case when had_order_form_signed_last_week and region_rev_ops != 'EMEA' then 1 end) as tw_apac_nam_closed_won_opportunities,
+        sum(case when had_order_form_signed_last_week and region_rev_ops = 'AMS' then 1 end) as tw_nam_closed_won_opportunities,
+        sum(case when had_order_form_signed_last_week and region_rev_ops = 'APAC' then 1 end) as tw_apac_closed_won_opportunities,
         -- closed won opportunities since start of initiative
         sum(case when had_order_form_signed_since_initiative then 1 end) as total_closed_won_opportunities,
         sum(case when had_order_form_signed_since_initiative and region_rev_ops = 'EMEA' then 1 end) as total_emea_closed_won_opportunities,
-        sum(case when had_order_form_signed_since_initiative and region_rev_ops != 'EMEA' then 1 end) as total_apac_nam_closed_won_opportunities,
+        sum(case when had_order_form_signed_since_initiative and region_rev_ops = 'AMS' then 1 end) as total_nam_closed_won_opportunities,
+        sum(case when had_order_form_signed_since_initiative and region_rev_ops = 'APAC' then 1 end) as total_apac_closed_won_opportunities,
         -- percentages
         total_closed_won_opportunities / total_opportunities * 100 as per_closed_won_opportunities,
         to_char(round(per_closed_won_opportunities, 1), 'FM999.0') || '%' as per_closed_won_opportunities_formatted,
         case
             when per_closed_won_opportunities < 15
                 then
-                    to_char(round(25 - per_closed_won_opportunities, 1), 'FM999.0') || '% gap to target'
+                    to_char(round(15 - per_closed_won_opportunities, 1), 'FM999.0') || '% gap to target'
             else
                 '+' || to_char(round(per_closed_won_opportunities - 15, 1), 'FM999.0') || '% above target'
         end as gap_to_target
@@ -117,11 +120,17 @@ select
         '\n\n',
         '`Closed Won since the beginning of the quarter:` ', coalesce(cast(total_emea_closed_won_opportunities as text), '0'),
         '\n\n',
-        '*NAM & APAC Focus opportunities*:', coalesce(cast(total_apac_nam_opportunities as text), '0'),
+        '*NAM Focus opportunities*:', coalesce(cast(total_nam_opportunities as text), '0'),
         '\n\n',
-        '`Closed Won this week:` ', coalesce(cast(tw_apac_nam_closed_won_opportunities as text), '0'),
+        '`Closed Won this week:` ', coalesce(cast(tw_nam_closed_won_opportunities as text), '0'),
         '\n\n',
-        '`Closed Won since the beginning of the quarter:` ', coalesce(cast(total_apac_nam_closed_won_opportunities as text), '0'),
+        '`Closed Won since the beginning of the quarter:` ', coalesce(cast(total_nam_closed_won_opportunities as text), '0'),
+        '\n\n',
+        '*APAC Focus opportunities*:', coalesce(cast(total_apac_opportunities as text), '0'),
+        '\n\n',
+        '`Closed Won this week:` ', coalesce(cast(tw_apac_closed_won_opportunities as text), '0'),
+        '\n\n',
+        '`Closed Won since the beginning of the quarter:` ', coalesce(cast(total_apac_closed_won_opportunities as text), '0'),
         '\n\n',
         '*Overall progress toward our 25% Closed Won goal by EOQ*:',
         '\n\n',
