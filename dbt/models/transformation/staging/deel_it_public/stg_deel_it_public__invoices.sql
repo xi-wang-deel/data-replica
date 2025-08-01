@@ -41,7 +41,8 @@ with final as (
         invoicing_subsidiary_exchange_rate,
         invoicing_subsidiary_id
     from {{ source('deelit_public_stream', 'invoices') }}
-
+    --Remove deleted rows
+    where "_meta/op" != 'd'
 )
 
 select *

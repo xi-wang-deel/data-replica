@@ -62,3 +62,4 @@ sources:
       - name: item_codes
       - name: hofy_warehouse_bins
       - name: organization_asset_details
+      - name: contract_expiry_settings

@@ -24,7 +24,8 @@ with final as (
         service_duration,
         hardware_policy_id
     from {{ source('deelit_public_stream', 'contract_settings') }}
-
+    --Remove deleted rows
+    where "_meta/op" != 'd'
 )
 
 select *

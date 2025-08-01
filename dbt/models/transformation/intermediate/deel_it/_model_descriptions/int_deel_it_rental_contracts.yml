@@ -1,0 +1,408 @@
+version: 2
+
+models:
+  - name: int_deel_it_rental_contracts
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that provides comprehensive rental contract information including pricing, assignments, 
+      procurement details, and end-of-contract calculations. This model consolidates rental contract data 
+      with related entities to provide a complete view of rental agreements, their status, pricing, and 
+      associated business logic.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: original_rental_contract_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__original_rental_contract_id") }}
+
+      - name: is_main
+        description: |
+          {{ doc("int_deel_it_rental_contracts__is_main") }}
+
+      - name: bundle_type
+        description: |
+          {{ doc("int_deel_it_rental_contracts__bundle_type") }}
+
+      - name: parent_rental_contract_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__parent_rental_contract_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__contract_id") }}
+
+      - name: contract_public_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__contract_public_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__organization_id") }}
+
+      - name: billing_to_address_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__billing_to_address_id") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__billing_entity_id") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__hofy_subsidiary_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_deel_it_rental_contracts__contract_type") }}
+
+      - name: status
+        description: |
+          {{ doc("int_deel_it_rental_contracts__status") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("int_deel_it_rental_contracts__contract_created_at") }}
+
+      - name: contract_created_date
+        description: |
+          {{ doc("int_deel_it_rental_contracts__contract_created_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_rental_contracts__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("int_deel_it_rental_contracts__created_date") }}
+
+      - name: billing_start_date
+        description: |
+          {{ doc("int_deel_it_rental_contracts__billing_start_date") }}
+
+      - name: billing_end_date
+        description: |
+          {{ doc("int_deel_it_rental_contracts__billing_end_date") }}
+
+      - name: remaining_months
+        description: |
+          {{ doc("int_deel_it_rental_contracts__remaining_months") }}
+
+      - name: pending_on
+        description: |
+          {{ doc("int_deel_it_rental_contracts__pending_on") }}
+
+      - name: active_on
+        description: |
+          {{ doc("int_deel_it_rental_contracts__active_on") }}
+
+      - name: expected_ended_on
+        description: |
+          {{ doc("int_deel_it_rental_contracts__expected_ended_on") }}
+
+      - name: ended_on
+        description: |
+          {{ doc("int_deel_it_rental_contracts__ended_on") }}
+
+      - name: was_ended_early
+        description: |
+          {{ doc("int_deel_it_rental_contracts__was_ended_early") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__variant_id") }}
+
+      - name: country_multiplier
+        description: |
+          {{ doc("int_deel_it_rental_contracts__country_multiplier") }}
+
+      - name: storefront_fee
+        description: |
+          {{ doc("int_deel_it_rental_contracts__storefront_fee") }}
+
+      - name: initial_rental_term
+        description: |
+          {{ doc("int_deel_it_rental_contracts__initial_rental_term") }}
+
+      - name: rental_length
+        description: |
+          {{ doc("int_deel_it_rental_contracts__rental_length") }}
+
+      - name: base_price_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__base_price_amount") }}
+
+      - name: base_price_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__base_price_currency") }}
+
+      - name: unit_price_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__unit_price_amount") }}
+
+      - name: unit_price_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__unit_price_currency") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__price_amount") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__price_currency") }}
+
+      - name: equipment_monthly_price_gbp
+        description: |
+          {{ doc("int_deel_it_rental_contracts__equipment_monthly_price_gbp") }}
+
+      - name: equipment_monthly_price_usd
+        description: |
+          {{ doc("int_deel_it_rental_contracts__equipment_monthly_price_usd") }}
+
+      - name: invoice_exchange_rate_date
+        description: |
+          {{ doc("int_deel_it_rental_contracts__invoice_exchange_rate_date") }}
+
+      - name: invoice_exchange_rate_from_local_currency_to_gbp
+        description: |
+          {{ doc("int_deel_it_rental_contracts__invoice_exchange_rate_from_local_currency_to_gbp") }}
+
+      - name: total_contract_initial_value_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__total_contract_initial_value_amount") }}
+
+      - name: total_contract_initial_value_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__total_contract_initial_value_currency") }}
+
+      - name: total_contract_initial_value_gbp
+        description: |
+          {{ doc("int_deel_it_rental_contracts__total_contract_initial_value_gbp") }}
+
+      - name: total_contract_initial_value_usd
+        description: |
+          {{ doc("int_deel_it_rental_contracts__total_contract_initial_value_usd") }}
+
+      - name: total_contract_current_value_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__total_contract_current_value_amount") }}
+
+      - name: total_contract_current_value_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__total_contract_current_value_currency") }}
+
+      - name: total_contract_current_value_gbp
+        description: |
+          {{ doc("int_deel_it_rental_contracts__total_contract_current_value_gbp") }}
+
+      - name: procured_item_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__procured_item_id") }}
+
+      - name: procurement_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__procurement_amount") }}
+
+      - name: procurement_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__procurement_currency") }}
+
+      - name: first_shipment_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__first_shipment_id") }}
+
+      - name: store_and_reuse_fee_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__store_and_reuse_fee_amount") }}
+
+      - name: store_and_reuse_status
+        description: |
+          {{ doc("int_deel_it_rental_contracts__store_and_reuse_status") }}
+
+      - name: store_and_reuse_is_child
+        description: |
+          {{ doc("int_deel_it_rental_contracts__store_and_reuse_is_child") }}
+
+      - name: store_and_reuse_collect_to_location
+        description: |
+          {{ doc("int_deel_it_rental_contracts__store_and_reuse_collect_to_location") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("int_deel_it_rental_contracts__payment_schema") }}
+
+      - name: payment_schema_discount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__payment_schema_discount") }}
+
+      - name: custom_discount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__custom_discount") }}
+
+      - name: discount_reason
+        description: |
+          {{ doc("int_deel_it_rental_contracts__discount_reason") }}
+
+      - name: discount_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__discount_amount") }}
+
+      - name: total_contract_discount_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__total_contract_discount_amount") }}
+
+      - name: discount_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__discount_currency") }}
+
+      - name: list_price_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__list_price_amount") }}
+
+      - name: list_price_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__list_price_currency") }}
+
+      - name: resell_price_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__resell_price_amount") }}
+
+      - name: resell_price_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__resell_price_currency") }}
+
+      - name: end_of_contract_purchase_fee_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__end_of_contract_purchase_fee_amount") }}
+
+      - name: end_of_contract_purchase_fee_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__end_of_contract_purchase_fee_currency") }}
+
+      - name: end_of_contract_cancellation_fee_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__end_of_contract_cancellation_fee_amount") }}
+
+      - name: end_of_contract_cancellation_fee_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__end_of_contract_cancellation_fee_currency") }}
+
+      - name: executed_contract_end_option
+        description: |
+          {{ doc("int_deel_it_rental_contracts__executed_contract_end_option") }}
+
+      - name: has_full_credit_note
+        description: |
+          {{ doc("int_deel_it_rental_contracts__has_full_credit_note") }}
+
+      - name: has_prior_chain_entry_full_credit_note
+        description: |
+          {{ doc("int_deel_it_rental_contracts__has_prior_chain_entry_full_credit_note") }}
+
+      - name: is_rental_contract_root
+        description: |
+          {{ doc("int_deel_it_rental_contracts__is_rental_contract_root") }}
+
+      - name: is_margin_cogs_applicable
+        description: |
+          {{ doc("int_deel_it_rental_contracts__is_margin_cogs_applicable") }}
+
+      - name: was_ever_assigned
+        description: |
+          {{ doc("int_deel_it_rental_contracts__was_ever_assigned") }}
+
+      - name: was_ever_delivered
+        description: |
+          {{ doc("int_deel_it_rental_contracts__was_ever_delivered") }}
+
+      - name: latest_assignment_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__latest_assignment_id") }}
+
+      - name: latest_assignment_item_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__latest_assignment_item_id") }}
+
+      - name: latest_assignment_item_serial_number
+        description: |
+          {{ doc("int_deel_it_rental_contracts__latest_assignment_item_serial_number") }}
+
+      - name: latest_assignment_item_ownership
+        description: |
+          {{ doc("int_deel_it_rental_contracts__latest_assignment_item_ownership") }}
+
+      - name: latest_assignment_user_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__latest_assignment_user_id") }}
+
+      - name: latest_assignment_status
+        description: |
+          {{ doc("int_deel_it_rental_contracts__latest_assignment_status") }}
+
+      - name: latest_assignment_is_loaner
+        description: |
+          {{ doc("int_deel_it_rental_contracts__latest_assignment_is_loaner") }}
+
+      - name: latest_assignment_is_replacement
+        description: |
+          {{ doc("int_deel_it_rental_contracts__latest_assignment_is_replacement") }}
+
+      - name: rollover_price
+        description: |
+          {{ doc("int_deel_it_rental_contracts__rollover_price") }}
+
+      - name: rollover_price_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts__rollover_price_currency") }}
+
+      - name: term_and_condition_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts__term_and_condition_id") }}
+
+      - name: terms_and_conditions_name
+        description: |
+          {{ doc("int_deel_it_rental_contracts__terms_and_conditions_name") }}
+
+      - name: expected_early_cancellation_fee
+        description: |
+          {{ doc("int_deel_it_rental_contracts__expected_early_cancellation_fee") }}
+
+      - name: expected_end_of_contract_purchase_price
+        description: |
+          {{ doc("int_deel_it_rental_contracts__expected_end_of_contract_purchase_price") }}
+
+      - name: sku
+        description: |
+          {{ doc("int_deel_it_rental_contracts__sku") }}
+
+      - name: variant_style
+        description: |
+          {{ doc("int_deel_it_rental_contracts__variant_style") }}
+
+      - name: product_name
+        description: |
+          {{ doc("int_deel_it_rental_contracts__product_name") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("int_deel_it_rental_contracts__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_deel_it_rental_contracts__product_category") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("int_deel_it_rental_contracts__parent_product_category") }}
+
+      - name: cancellation_discount
+        description: |
+          {{ doc("int_deel_it_rental_contracts__cancellation_discount") }} 

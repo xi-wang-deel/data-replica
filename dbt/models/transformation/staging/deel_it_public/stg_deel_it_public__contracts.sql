@@ -27,7 +27,8 @@ with final as (
         rollover_price_amount as rollover_price,
         rollover_price_currency
     from {{ source('deelit_public_stream', 'contracts') }}
-
+    --Remove deleted rows
+    where "_meta/op" != 'd'
 )
 
 select *

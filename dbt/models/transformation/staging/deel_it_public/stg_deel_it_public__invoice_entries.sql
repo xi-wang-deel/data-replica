@@ -39,7 +39,8 @@ with final as (
         revenue_recognition_start_on,
         revenue_recognition_end_on
     from {{ source('deelit_public_stream', 'invoice_entries') }}
-
+    --Remove deleted rows
+    where "_meta/op" != 'd'
 )
 
 select *

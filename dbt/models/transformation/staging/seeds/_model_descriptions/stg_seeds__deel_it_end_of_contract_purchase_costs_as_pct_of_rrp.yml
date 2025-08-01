@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_end_of_contract_purchase_costs_as_pct_of_rrp
+    config:
+      group: deel_it
+    description:  Staging model for Deel IT end of contract purchase costs as percentage of RRP mapping.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_seeds__deel_it_end_of_contract_purchase_costs_as_pct_of_rrp__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_brand
+        description: |
+          {{ doc("stg_seeds__deel_it_end_of_contract_purchase_costs_as_pct_of_rrp__product_brand") }}
+
+      - name: used_months
+        description: |
+          {{ doc("stg_seeds__deel_it_end_of_contract_purchase_costs_as_pct_of_rrp__used_months") }}
+
+      - name: purchase_cost_as_pct_of_rrp
+        description: |
+          {{ doc("stg_seeds__deel_it_end_of_contract_purchase_costs_as_pct_of_rrp__purchase_cost_as_pct_of_rrp") }} 
