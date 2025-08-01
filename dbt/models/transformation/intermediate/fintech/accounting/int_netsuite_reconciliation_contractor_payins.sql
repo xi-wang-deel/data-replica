@@ -468,12 +468,12 @@ payin_funding_transaction as (
         null as ns_invoice_id,
         null as failed_payout_financial_transaction_id,
         null as return_financial_transaction_id,
-        ns.ns_journal_entry_id,
-        ns.ns_profile_id,
-        null as ns_transaction_id,
+        coalesce(nsa.ns_journal_entry_id, ns.ns_journal_entry_id) as ns_journal_entry_id,
+        coalesce(nsa.ns_profile_id, ns.ns_profile_id) as ns_profile_id,
+        nsa.ns_transaction_id as ns_transaction_id,
         null as ns_transaction_line_id,
-        null as ns_external_id,
-        ns.ns_list_transaction_id,
+        nsa.ns_external_id,
+        coalesce(nsa.ns_list_transaction_id, ns.ns_list_transaction_id) as ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
 
@@ -481,30 +481,30 @@ payin_funding_transaction as (
         'payin_funding_transaction' as source,
         b.transaction_currency,
         b.contract_contractor_type,
-        ns.ns_currency,
+        coalesce(nsa.ns_currency, ns.ns_currency) as ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
         b.amount_usd,
-        ns.ns_amount_lc,
-        ns.ns_amount_usd,
-        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
-        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
+        coalesce(nsa.ns_amount_lc, ns.ns_amount_lc) as ns_amount_lc,
+        coalesce(nsa.ns_amount_usd, ns.ns_amount_usd) as ns_amount_usd,
+        round(coalesce(b.amount_local_currency, 0) - coalesce(nsa.ns_amount_lc, ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) - coalesce(nsa.ns_amount_usd, ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
-        ns.ns_is_ns_automated_creation,
-        coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
+        coalesce(nsa.ns_is_ns_automated_creation, ns.ns_is_ns_automated_creation) as ns_is_ns_automated_creation,
+        coalesce(b.profile_id = coalesce(nsa.ns_profile_id, ns.ns_profile_id), false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         case
-            when ns.ns_amount_usd is null then false
+            when coalesce(nsa.ns_amount_usd, ns.ns_amount_usd) is null then false
             else coalesce(abs(diff_usd) <= 15, false)
         end as is_amount_consistent,
         null as is_valid_child_invoice,
         b.is_subledger_transaction,
 
         -- Dates
-        ns.ns_transaction_date,
+        coalesce(nsa.ns_transaction_date, ns.ns_transaction_date) as ns_transaction_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -518,72 +518,8 @@ payin_funding_transaction as (
     from contractor_balances_funding_transaction as b
         left join netsuite_by_reconciliation as ns
             on b.tms_reconciliation_id = ns.ns_reconciliation_id
-),
-
-payin_deel_advance as (
-    select
-        -- IDs
-        b.transaction_id,
-        b.profile_id,
-        b.invoice_id,
-        null as tms_reconciliation_id,
-        null as ns_invoice_id,
-        null as failed_payout_financial_transaction_id,
-        null as return_financial_transaction_id,
-        ns.ns_journal_entry_id,
-        ns.ns_profile_id,
-        null as ns_transaction_id,
-        null as ns_transaction_line_id,
-        null as ns_external_id,
-        ns.ns_list_transaction_id,
-        null as ns_advance_id,
-        null as ns_invoice_paid_to_contractor_id,
-
-        -- Strings
-
-        'payin_deel_advance' as source,
-        b.transaction_currency,
-        b.contract_contractor_type,
-        ns.ns_currency,
-
-        -- Numerics
-        b.amount_local_currency as amount_lc,
-        b.amount_usd,
-        ns.ns_amount_lc,
-        ns.ns_amount_usd,
-        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
-        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
-
-        -- Booleans
-        b.is_contractor_blocked,
-        ns.ns_is_ns_automated_creation,
-        coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
-        null as is_tms_reconciled,
-        case
-            when ns.ns_amount_usd is null then false
-            else coalesce(abs(diff_usd) <= 15, false)
-        end as is_amount_consistent,
-        null as is_valid_child_invoice,
-        b.is_subledger_transaction,
-
-        -- Dates
-        ns.ns_transaction_date,
-        null as ns_reversal_date,
-        b.invoice_paid_date,
-        b.paid_date,
-        b.accounting_transaction_at::date as platform_date,
-        null as tms_transaction_date,
-
-        -- Timestamps
-        b.invoice_paid_at,
-        b.paid_at
-
-        -- Semi-structured data
-
-    from load_contractor_balances as b
-        left join netsuite_by_advance as ns
-            on b.transaction_id = ns.ns_transaction_id
-    where b.transaction_subtype = 'pay_in deel advance'
+        left join netsuite_by_advance as nsa
+            on b.transaction_id = nsa.ns_transaction_id
 ),
 
 payin_null_subtype as (
