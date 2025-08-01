@@ -6,7 +6,8 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'time_off_activity_id',
     schema = 'deel_hr',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 
