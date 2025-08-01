@@ -21,6 +21,11 @@ issues_base as (
     from {{ ref('int_jira_deel__issues') }}
 ),
 
+issue_link as (
+    select *
+    from {{ ref ('stg_jira_deel__issue_link') }}
+),
+
 slas as (
     select *
     from {{ ref('int_jira_deel__slas') }}
@@ -144,6 +149,25 @@ escalations as (
         row_number() over (partition by issue_id order by field_updated_at asc) = 1
 ),
 
+linked_oshd_issues as ( -- get the linked issues that are in the OSHD project and aggregate the what_is_lacking_escalation_reason field
+    select
+        issues_base.issue_id as issue_id,
+        array_agg(distinct linked_issues.what_is_lacking_escalation_reason) as what_is_lacking_escalation_reasons
+    from
+        issues_base
+        left join -- join with issue_link to get the linked issues
+            issue_link
+            on
+                issues_base.issue_id = issue_link.issue_id
+        left join -- join with issues again to get the linked issues details
+            issues_base as linked_issues
+            on
+                issue_link.related_issue_id = linked_issues.issue_id
+                and linked_issues.project_key = 'OSHD'
+    group by
+        1
+),
+
 issues as ( -- gets some basic information about the issue, including the start and end date
     select
         issues_base.issue_id,
@@ -184,35 +208,35 @@ issue_activity_joined as ( -- creates an issue x user x date spine for the days 
         resolved_date as date
     from
         resolved_issues
-    union -- using union instead of union all as we want the unique combinations of issue, user and date
+    union distinct -- using union instead of union all as we want the unique combinations of issue, user and date
     select
         issue_id,
         sla_breach_assignee_id as user_id,
         sla_breach_date as date
     from
         issue_sla_count
-    union
+    union distinct
     select
         issue_id,
         assigned_user_id as user_id,
         first_escalated_date as date
     from
         escalations
-    union
+    union distinct
     select
         issue_id,
         commenter_user_id as user_id,
         comment_created_date as date
     from
         issue_comment_count
-    union
+    union distinct
     select
         issue_id,
         assigned_user_id as user_id,
         assigned_date as date
     from
         assigned_users
-    union
+    union distinct
     select
         issue_id,
         csat_user_id as user_id,
@@ -241,6 +265,7 @@ final as (
         daily_update.assigned_team_name as eod_assigned_team_name,
         daily_update.issue_status_category as eod_status_category,
         daily_update.ops_sd_subcategory as eod_ops_sd_subcategory,
+        linked_oshd_issues.what_is_lacking_escalation_reasons as linked_oshd_what_is_lacking_escalation_reasons,
 
         -- Dates
         date_spine.date as d_date,
@@ -316,6 +341,10 @@ final as (
             on
                 i.issue_id = daily_update.issue_id
                 and date_spine.date between date(daily_update.valid_from_date) and date(daily_update.valid_to_date)
+        -- join linked_oshd_issues
+        left join linked_oshd_issues as linked_oshd_issues
+            on
+                i.issue_id = linked_oshd_issues.issue_id
 
     where i.issue_id is not null
 )

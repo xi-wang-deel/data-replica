@@ -103,6 +103,14 @@ models:
         description: |
           {{ doc("int_jira_deel__agent_issues_daily_activity__times_resolved_by_agent") }}
 
+      - name: times_assigned_to_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__times_assigned_to_agent") }}
+    
+      - name: times_handled_by_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__times_handled_by_agent") }}
+
       - name: was_finally_resolved_by_agent
         description: |
           {{ doc("int_jira_deel__agent_issues_daily_activity__was_finally_resolved_by_agent") }}
@@ -111,10 +119,6 @@ models:
         description: |
           {{ doc("int_jira_deel__agent_issues_daily_activity__was_first_resolved_by_agent") }}
 
-      - name: was_marked_as_resolved
-        description: |
-          {{ doc("int_jira_deel__agent_issues_daily_activity__was_marked_as_resolved") }}
-
       - name: d_date
         description: |
           {{ doc("int_jira_deel__agent_issues_daily_activity__d_date") }}
@@ -122,3 +126,7 @@ models:
       - name: issue_csat_score_for_agent
         description: |
           {{ doc("int_jira_deel__agent_issues_daily_activity__issue_csat_score_for_agent") }}
+      
+      - name: linked_oshd_what_is_lacking_escalation_reasons
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__linked_oshd_what_is_lacking_escalation_reasons") }}

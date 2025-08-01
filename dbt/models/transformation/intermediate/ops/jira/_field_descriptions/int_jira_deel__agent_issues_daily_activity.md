@@ -88,6 +88,14 @@ Number of resolution time SLAs breached by the agent on the issue on each day.
 Number of times the issue was solved by the agent on each day.
 {% enddocs %}
 
+{% docs int_jira_deel__agent_issues_daily_activity__times_assigned_to_agent %}
+Number of times the issue was assigned to the agent on each day.
+{% enddocs %}
+
+{% docs int_jira_deel__agent_issues_daily_activity__times_handled_by_agent %}
+Number of times the issue was handled by the agent on each day.
+{% enddocs %}
+
 {% docs int_jira_deel__agent_issues_daily_activity__was_finally_resolved_by_agent %}
 Boolean to indicate the date that the issue was solved for the last time and by which agent.
 {% enddocs %}
@@ -96,14 +104,14 @@ Boolean to indicate the date that the issue was solved for the last time and by 
 Boolean to indicate the date that the issue was solved for the first time and by which agent.
 {% enddocs %}
 
-{% docs int_jira_deel__agent_issues_daily_activity__was_marked_as_resolved %}
-Boolean to indicate the date that the issue was marked as "resolved" according to JIRA data.
-{% enddocs %}
-
 {% docs int_jira_deel__agent_issues_daily_activity__d_date %}
 Date spine.
 {% enddocs %}
 
 {% docs int_jira_deel__agent_issues_daily_activity__issue_csat_score_for_agent %}
 CSAT score rated for this issue, linked to the agent assigned at the time of the rating.
+{% enddocs %}
+
+{% docs int_jira_deel__agent_issues_daily_activity__linked_oshd_what_is_lacking_escalation_reasons %}
+Array containing the reasons for escalation in the linked OSHD issues, if applicable.
 {% enddocs %}
