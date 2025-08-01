@@ -171,10 +171,10 @@ amendments as (
         left join {{ ref('int_eor_amendment_flows') }} as f on e.eor_contract_id = f.eor_contract_id
         left join {{ ref('int_eor_amendment_flow_items') }} as i on f.amendment_id = i.amendment_flow_id
     where ((
-        i.item = 'start date'
+        i.item = 'Start Date'
         and try_to_date(left(i.new_value, 16), 'dy mon dd yyyy') < try_to_date(i.previous_value)
     )  -- custom start date will not be included
-    or i.item not in ('start date'))
+    or i.item not in ('Start Date'))
     and e.eor_signed_ea_at is not null
     --- and f.created_at >= e.sign_up_date -- there are amendments created before sign up
     and f.created_at::date <= e.eor_signed_ea_at::date
@@ -245,9 +245,9 @@ final as (
         end as satisfaction_csat,
 
         case
-            when nps.answer_label = 'detractor' then 1
-            when nps.answer_label = 'passive' then 2
-            when nps.answer_label = 'promoter' then 3
+            when nps.answer_label = 'Detractor' then 1
+            when nps.answer_label = 'Passive' then 2
+            when nps.answer_label = 'Promoter' then 3
             when nps.answer_label is null then 0
         end as satisfaction_nps,
 
