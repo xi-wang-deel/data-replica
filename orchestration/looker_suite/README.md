@@ -7,25 +7,25 @@ A suite of tools and scripts for interacting with Looker via its reverse-enginee
 
 This repository provides a CLI utility to:
 
-- **Checkout Looker Branch**
-- **Validate LookML Code**
+- **Checkout Looker Branch**: Switch to a specific branch in Looker's development mode
+- **Validate LookML Code**: Run Looker's content validator (equivalent to the "Validate LookML" feature in Looker's UI)
 
 ## Prerequisites
-Update your `venv` with the latest dependencies. For detailed instructions, refer to the [main README](https://github.com/letsdeel/data?tab=readme-ov-file#data-repository) of the repository.
+Update your `venv` with the latest dependencies. For detailed instructions, refer to the main [README](https://github.com/letsdeel/data?tab=readme-ov-file#data-repository) of the repository.
 
 ## Commands
 
 ### 1. Checkout Branch
 
-Switches Looker to the specified branch.
+Switches Looker to the specified branch in development mode.
 
 ```bash
 looker_test_suite checkout
 ```
 
-### 2. Lint LookML
+### 2. Validate LookML (Content Validator)
 
-Switches to the specified branch and runs LookML lint checks.
+**Automatically checks out the specified branch and runs Looker's content validator** - equivalent to clicking `Validate LookML` in Looker's UI. You don't need to manually checkout the branch first.
 
 ```bash
 looker_test_suite lint
@@ -43,10 +43,24 @@ All commands support the following parameters:
 | `--pull_active_branches` | Pull all active branches on the Looker project.                   | `false`            |
 | `--merge_with_master`    | Merge selected branch with `master` before performing operations. | `false`            |
 
+## Workflow Examples
 
-## Notes
-- This script only works if you are using Looker with Chrome.
-- Ensure your Chrome profile is set up and authenticated with Looker, default for authentication is `"Profile 1"`. To find your Chrome profile folder name, go to `chrome://version/` and check the "Profile Path", the last part (e.g., `Profile 1`) is your folder name.
-- If no branch is specified, the tool defaults to using your current Git branch
-- If not already in development mode, the script will automatically enter dev mode before switching branches
-- Linting always checks out the specified branch before running validation
+```bash
+# Example 1: Validate LookML of your current branch
+looker_test_suite lint
+
+# Example 2: Validate LookML of a specific branch
+looker_test_suite lint --branch_name DR-123
+
+# Example 3: Just checkout a branch (without validation)
+looker_test_suite checkout --branch_name DR-123
+```
+
+## Important Notes
+
+- **No Looker UI Required**: All operations are performed via command line - you never need to open Looker's web interface
+- **Automatic Branch Switching**: The `lint` command automatically switches to your specified branch before validation
+- **Chrome Integration**: This script works by automating Chrome browser interactions with Looker
+- **Authentication**: Ensure your Chrome profile is authenticated with Looker (default: `"Profile 1"`). To find your Chrome profile folder name: go to `chrome://version/` and check the "Profile Path" - the last part (e.g., `Profile 1`) is your folder name.
+- **Development Mode**: The script automatically enters Looker's development mode when needed
+
