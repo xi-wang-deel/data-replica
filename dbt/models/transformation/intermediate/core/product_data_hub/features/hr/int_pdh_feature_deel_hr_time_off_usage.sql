@@ -48,7 +48,7 @@ time_offs as (
         p.created_at as event_date,
         p.policy_id as event_id
     from {{ ref('stg_deel_time_off__policies') }} as p
-    where policy_origin_type = 'CLIENT'
+    where p.policy_origin_type in ('CLIENT', 'ONBOARDING')
 
     union all
 
@@ -59,7 +59,7 @@ time_offs as (
         p.policy_id as event_id
 
     from {{ ref('stg_deel_time_off__policies') }} as p
-    where policy_origin_type = 'CLIENT'
+    where p.policy_origin_type in ('CLIENT', 'ONBOARDING')
 ),
 
 joined as (

@@ -332,7 +332,7 @@ manually_created_policies as (
         count(p.policy_id) as policies_created_on_date
     from
         {{ ref('stg_deel_time_off__policies') }} as p
-    where lower(p.policy_origin_type) = 'client' --manually created policies
+    where p.policy_origin_type in ('CLIENT', 'ONBOARDING') --manually created policies
     group by policy_created_date, p.organization_id
 
 ),

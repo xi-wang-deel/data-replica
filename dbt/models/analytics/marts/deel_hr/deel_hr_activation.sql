@@ -56,7 +56,7 @@ base_time_off_policies as (
         policy_first_assigned_at,
         policy_created_at
     from {{ ref('time_off_policies') }}
-    where lower(policy_origin_type) = 'client' --manually created policies
+    where policy_origin_type in ('CLIENT', 'ONBOARDING') --manually created policies
 ),
 
 time_off_data as (

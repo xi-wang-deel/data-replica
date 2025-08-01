@@ -44,7 +44,7 @@ time_off_usage_events as (
         p.created_at::date as event_date,
         'policy_created_' || p.policy_id::text as event_id
     from {{ ref('stg_deel_time_off__policies') }} as p
-    where p.policy_origin_type = 'CLIENT'
+    where p.policy_origin_type in ('CLIENT', 'ONBOARDING')
 
     union all
 
@@ -53,7 +53,7 @@ time_off_usage_events as (
         p.updated_at::date as event_date,
         'policy_updated_' || p.policy_id::text as event_id
     from {{ ref('stg_deel_time_off__policies') }} as p
-    where p.policy_origin_type = 'CLIENT'
+    where p.policy_origin_type in ('CLIENT', 'ONBOARDING')
 ),
 
 time_off_usage_final as (
