@@ -68,6 +68,10 @@ models:
         description: |
           {{ doc("rpt_scale_pooled_quarterly_reporting__arr_usd") }}
 
+      - name: was_scale_pooled_eolq
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__was_scale_pooled_eolq") }}
+
       - name: is_at_risk
         description: |
           {{ doc("rpt_scale_pooled_quarterly_reporting__is_at_risk") }}
@@ -91,6 +95,10 @@ models:
       - name: has_graduated
         description: |
           {{ doc("rpt_scale_pooled_quarterly_reporting__has_graduated") }}
+
+      - name: is_new_client_in_scale
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__is_new_client_in_scale") }}
 
       - name: has_churn_main_reason
         description: |

@@ -42,6 +42,10 @@ Organization's ARR at Locking Month.
 Organization's ARR at Reporting Month.
 {% enddocs %}
 
+{% docs rpt_scale_pooled_quarterly_reporting__was_scale_pooled_eolq %}
+Flag indicating if the organization was in the Scale Pooled segment at the end of the previous quarter.
+{% enddocs %}
+
 {% docs rpt_scale_pooled_quarterly_reporting__is_at_risk %}
 Flag indicating if the organization hasn't churned, but has no ARR in the Reporting Month (organization is at risk of churning).
 {% enddocs %}
@@ -64,6 +68,10 @@ Flag indicating if the organization wasn't in Scale 3 months before the Locking 
 
 {% docs rpt_scale_pooled_quarterly_reporting__has_graduated %}
 Flag indicating if the organization hasn't churned and moved to a higher CSM segment.
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__is_new_client_in_scale %}
+Flag indicating if the organization is new (Organization ID was null at the end of the previous quarter) and is currently in Scale.
 {% enddocs %}
 
 {% docs rpt_scale_pooled_quarterly_reporting__has_churn_main_reason %}

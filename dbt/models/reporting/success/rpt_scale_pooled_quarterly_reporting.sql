@@ -124,6 +124,13 @@ scale_pooled_metrics as (
             when scale_movement in ('3. Contracted', '2. Churned', '1. Churned (after contracting-in)') then '1. Downwards'
             else '0. Other'
         end as scale_movement_simplified,
+        -- This condition must be applied to most reports
+        (
+            selq.csm_client_segment = 'smb - pooled scale'
+            and selq.is_active_start_of_month
+            and not selq.is_churned_end_of_month
+            and selq.was_active_6_months_before
+        ) as was_scale_pooled_eolq,
         (
             fsome.arr_usd = 0
             and not fsome.is_churned_end_of_month
@@ -146,21 +153,30 @@ scale_pooled_metrics as (
             and fsome.csm_client_segment <> base_csm_client_segment
             and fsome.csm_client_segment is not null
         ) as has_graduated,
+        (
+            -- Condition added to track new clients that immediately fall into the segment
+            selq.organization_id is null
+            and fsome.csm_client_segment = 'smb - pooled scale'
+        ) as is_new_client_in_scale,
         iff(has_churned, fsome.churn_main_reason_current_, '') as churn_main_reason_current,
         churn_main_reason_current <> '' as has_churn_main_reason
 
     from
         fact_success_organization_monthly_enriched as fsome
-        inner join fact_success_organization_monthly_enriched as selq
+        left join fact_success_organization_monthly_enriched as selq
             on
                 fsome.organization_id = selq.organization_id
                 and fsome.locking_month = selq.reporting_month
     
     where
-        selq.csm_client_segment = 'smb - pooled scale'
-        and selq.is_active_start_of_month
-        and not selq.is_churned_end_of_month
-        and selq.was_active_6_months_before
+        (
+            selq.csm_client_segment = 'smb - pooled scale'
+            or (
+                -- Condition added to track new clients that immediately fall into the segment
+                selq.organization_id is null
+                and fsome.csm_client_segment = 'smb - pooled scale'
+            )
+        )
 ),
 
 final as (
@@ -186,12 +202,14 @@ final as (
         arr_usd,
 
         -- Booleans
+        was_scale_pooled_eolq,
         is_at_risk,
         has_churned,
         has_churned_in_start_month,
         has_no_arr_since_locking_month,
         has_contracted_in,
         has_graduated,
+        is_new_client_in_scale,
         has_churn_main_reason,
 
         -- Dates
