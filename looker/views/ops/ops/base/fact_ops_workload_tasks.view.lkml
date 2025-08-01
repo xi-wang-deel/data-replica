@@ -112,6 +112,13 @@ view: fact_ops_workload_tasks {
     description: "Subtype of the task, specific to each task type"
   }
 
+  dimension: country_code {
+    group_label: "Task"
+    type: string
+    sql: ${TABLE}.country_code ;;
+    description: "2 letter country code of the country that this task was carried out for"
+  }
+
   dimension: assignee_email {
     group_label: "Assignee"
     type: string
@@ -245,6 +252,7 @@ view: fact_ops_workload_tasks {
   }
 
   dimension_group: sla_target_at {
+    group_label: "OTC"
     type: time
     timeframes: [
       raw,
@@ -285,6 +293,14 @@ view: fact_ops_workload_tasks {
     type: yesno
     sql: ${TABLE}.is_processing_time_sla_breached ;;
     description: "Boolean to indicate if the processing time SLA was breached."
+  }
+
+  dimension: is_on_time_completion_sla_breached {
+    group_label: "OTC"
+    group_item_label: "Is SLA Breached?"
+    type: yesno
+    sql: ${TABLE}.is_on_time_completion_sla_breached ;;
+    description: "Boolean to indicate if the task completion time is after the 'SLA Target time'. ie. was the task completed late"
   }
 
 #}

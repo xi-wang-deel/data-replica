@@ -243,6 +243,56 @@ dimension: is_trt_breached_custom_sla {
     type: yesno
     sql: ${resolution_time_sla_target_seconds} is not null;;
   }
+
+  dimension: has_on_time_completion_sla_target {
+    label: "Has On Time Completion SLA?"
+    group_label: "OTC"
+    type: yesno
+    sql: ${sla_target_at_raw} is not null;;
+    description: "Boolean to indicate if the task has a target date for completion"
+  }
+
+  dimension: on_time_completion_late_seconds {
+    label: "On Time Completion Late Seconds"
+    group_item_label: "Late Completion Seconds"
+    group_label: "OTC"
+    type: number
+    sql: case
+            when ${is_on_time_completion_sla_breached}
+              then datediff(second, ${sla_target_at_raw}, coalesce(${completed_at_raw}, current_timestamp))
+            else null
+            end;;
+    description: "Number of seconds after the target time that the task was completed. Null if there was no delay"
+  }
+
+  dimension: on_time_completion_late_minutes {
+    label: "On Time Completion Late Minutes"
+    group_item_label: "Late Completion Minutes"
+    group_label: "OTC"
+    type: number
+    sql: ${on_time_completion_late_seconds}/60 ;;
+    description: "Number of minutes after the target time that the task was completed. Null if there was no delay"
+    value_format_name: decimal_1
+  }
+
+  dimension: on_time_completion_late_hours {
+    label: "On Time Completion Late Hours"
+    group_item_label: "Late Completion Hours"
+    group_label: "OTC"
+    type: number
+    sql: ${on_time_completion_late_seconds}/3600 ;;
+    description: "Number of hours after the target time that the task was completed. Null if there was no delay"
+    value_format_name: decimal_1
+  }
+
+  dimension: is_on_time_completion_sla_adhered {
+    label: "Is the Task Completed On Time?"
+    group_label: "OTC"
+    group_item_label: "Is Task Completed On Time?"
+    type: yesno
+    sql: iff(${has_on_time_completion_sla_target}, not ${is_on_time_completion_sla_breached}, null) ;;
+    description: "Boolean to indicate if the task completion time is on or before the 'SLA Target time'. ie. was the task completed late"
+  }
 #}
 
 #################
@@ -339,6 +389,16 @@ measure: count_tpt_custom_sla_breached_tasks {
   drill_fields: [task_details*]
 }
 
+  measure: count_otc_sla_breached_tasks {
+    group_label: "SLAs - OTC"
+    group_item_label: "OTC breaches"
+    sql: ${unique_key} ;;
+    filters: [is_on_time_completion_sla_breached: "yes"]
+    type: count_distinct
+    description: "Count number of distinct tasks that breached the OTC SLA"
+    drill_fields: [task_details*]
+  }
+
 measure: count_trt_sla_tasks {
   group_label: "SLAs - TRT"
   group_item_label: "TRT instances"
@@ -359,6 +419,16 @@ measure: count_tpt_sla_tasks {
   drill_fields: [task_details*]
 }
 
+  measure: count_otc_sla_tasks {
+    group_label: "SLAs - OTC"
+    group_item_label: "OTC instances"
+    sql: ${unique_key} ;;
+    filters: [has_on_time_completion_sla_target: "yes"]
+    type: count_distinct
+    description: "Count number of distinct tasks that where the OTC SLA was applied"
+    drill_fields: [task_details*]
+  }
+
 measure: pct_trt_sla_breached_tasks {
   label: "% TRT SLA breached tasks"
   group_label: "SLAs - TRT"
@@ -377,6 +447,28 @@ measure: pct_tpt_sla_breached_tasks {
   sql: ${count_tpt_sla_breached_tasks}/nullif(${count_tpt_sla_tasks}, 0) ;;
   type: number
   description: "Percentage of TPT SLA tasks that breached"
+  drill_fields: [task_details*]
+  value_format_name: percent_2
+}
+
+measure: pct_otc_sla_breached_tasks {
+  label: "% OTC SLA breached tasks"
+  group_label: "SLAs - OTC"
+  group_item_label: "% OTC breached tasks"
+  sql: ${count_otc_sla_breached_tasks}/nullif(${count_otc_sla_tasks}, 0) ;;
+  type: number
+  description: "Percentage of OTC SLA tasks that breached"
+  drill_fields: [task_details*]
+  value_format_name: percent_2
+}
+
+measure: pct_otc_sla_adhered_tasks {
+  label: "% OTC SLA adhered tasks"
+  group_label: "SLAs - OTC"
+  group_item_label: "% OTC adhered tasks"
+  sql: 1 - ${pct_otc_sla_breached_tasks} ;;
+  type: number
+  description: "Percentage of OTC SLA tasks that breached"
   drill_fields: [task_details*]
   value_format_name: percent_2
 }
@@ -443,6 +535,16 @@ measure: pct_tasks_with_tpt_sla {
   sql: ${count_tpt_sla_tasks}/nullif(${count_tasks}, 0) ;;
   type: number
   description: "Percentage of tasks with a TPT SLA applied"
+  drill_fields: [task_details*]
+  value_format_name: percent_2
+}
+
+measure: pct_tasks_with_otc_sla {
+  label: "% Tasks with OTC SLA"
+  group_label: "SLAs - OTC"
+  sql: ${count_otc_sla_tasks}/nullif(${count_tasks}, 0) ;;
+  type: number
+  description: "Percentage of tasks with a OTC SLA applied"
   drill_fields: [task_details*]
   value_format_name: percent_2
 }
@@ -605,6 +707,17 @@ measure: avg_trt_calendar_hours {
   drill_fields: [task_details*]
 }
 
+measure: avg_otc_delay_calendar_hours {
+  label: "Average OTC Delay Calendar Hours"
+  description: "Average On Time Completion delay in calendar hours"
+  group_label: "SLAs - OTC"
+  group_item_label: "Average Delay Calendar Hours"
+  type: average
+  sql: ${on_time_completion_late_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
 ######################################################
 #  Calendar Hours - Medians
 ######################################################
@@ -637,6 +750,17 @@ measure: median_trt_calendar_hours {
   group_item_label: "Median Calendar Hours"
   type: median
   sql: ${resolution_time_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+measure: median_otc_delay_calendar_hours {
+  label: "Median OTC Delay Calendar Hours"
+  description: "Median On Time Completion delay in calendar hours"
+  group_label: "SLAs - OTC"
+  group_item_label: "Median Delay Calendar Hours"
+  type: median
+  sql: ${on_time_completion_late_hours} ;;
   value_format_name: decimal_1
   drill_fields: [task_details*]
 }
@@ -728,6 +852,18 @@ measure: p95_trt_calendar_days {
   percentile: 95
   sql: ${resolution_time_calendar_days} ;;
   value_format_name: decimal_2
+  drill_fields: [task_details*]
+}
+
+measure: p95_otc_delay_calendar_hours {
+  label: "p95 OTC Delay Calendar Hours"
+  description: "p95 On Time Completion delay in calendar hours"
+  group_label: "SLAs - OTC"
+  group_item_label: "p95 Delay Calendar Hours"
+  type: percentile
+  percentile: 95
+  sql: ${on_time_completion_late_hours} ;;
+  value_format_name: decimal_1
   drill_fields: [task_details*]
 }
 
