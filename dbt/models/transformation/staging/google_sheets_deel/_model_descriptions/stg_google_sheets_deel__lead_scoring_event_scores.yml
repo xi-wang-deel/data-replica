@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__lead_scoring_event_scores
+    config:
+      group: marketing
+    description: |
+      Ingestion of Lead Scoring event scores as defined in sheet: https://docs.google.com/spreadsheets/d/11UfwQmKMT4DrsNtdUMZJxzuZuUXg33w7ueOJiLtoDZo/edit?gid=1297383934#gid=1297383934
+
+    columns:
+      - name: record_unique_key
+        description: |
+          {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__record_unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: event_override_key
+        description: |
+          {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__event_override_key") }}
+
+      - name: event_action
+        description: |
+          {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__event_action") }}
+
+      - name: event_category
+        description: |
+          {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__event_category") }}
+
+      - name: event_override_attribute
+        description: |
+          {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__event_override_attribute") }}
+
+      - name: new_business_score
+        description: |
+          {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__new_business_score") }}
+
+      - name: existing_business_score
+        description: |
+          {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__existing_business_score") }}
+
+      - name: start_date
+        description: |
+            {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__start_date") }}
+
+      - name: end_date
+        description: |
+            {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__end_date") }}
+
+      - name: submitted_at
+        description: |
+            {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__submitted_at") }}
+
+      - name: submitted_by
+        description: |
+            {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__submitted_by") }}
+
+      - name: last_updated_at
+        description: |
+            {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__last_updated_at") }}
+
+      - name: last_updated_by
+        description: |
+            {{ doc("stg_google_sheets_deel__lead_scoring_event_scores__last_updated_by") }}
