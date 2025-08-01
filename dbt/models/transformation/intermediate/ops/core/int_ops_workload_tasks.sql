@@ -31,6 +31,11 @@ int_slack_tasks as (
     from {{ ref('int_ops_workload_slack_tasks') }}
 ),
 
+int_prm_portal_tasks as (
+    select *
+    from {{ ref('int_ops_workload_prm_portal_tasks') }}
+),
+
 unioned_tasks as (
     select
         * exclude (tool_assignee_id, deel_user_assignee_id),
@@ -68,6 +73,14 @@ unioned_tasks as (
         tool_assignee_id::string as tool_assignee_id_string,
         deel_user_assignee_id::string as deel_user_assignee_id_string
     from int_slack_tasks
+
+    union all
+
+    select
+        * exclude (tool_assignee_id, deel_user_assignee_id),
+        tool_assignee_id::string as tool_assignee_id_string,
+        deel_user_assignee_id::string as deel_user_assignee_id_string
+    from int_prm_portal_tasks
 ),
 
 final as (
@@ -89,6 +102,7 @@ final as (
         processing_time_sla_name,
         resolution_time_sla_name,
         tool_status,
+        country_code,
 
         -- Numerics
         time_to_complete_calendar_seconds,
@@ -108,7 +122,8 @@ final as (
         is_resolution_time_sla_target_in_business_hours::boolean as is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours::boolean as is_processing_time_sla_target_in_business_hours,
         is_resolution_time_sla_breached::boolean as is_resolution_time_sla_breached,
-        is_processing_time_sla_breached::boolean as is_processing_time_sla_breached
+        is_processing_time_sla_breached::boolean as is_processing_time_sla_breached,
+        is_on_time_completion_sla_breached::boolean as is_on_time_completion_sla_breached
 
     from unioned_tasks
 )

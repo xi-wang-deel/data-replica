@@ -45,7 +45,7 @@ Excluding weekends.
 Number of target seconds for the resolution time SLA.
 {% enddocs %}
 
-{% docs int_ops_workload_tasks__process_time_sla_target_seconds %}
+{% docs int_ops_workload_tasks__processing_time_sla_target_seconds %}
 Number of target seconds for the processing time SLA.
 {% enddocs %}
 
@@ -115,5 +115,21 @@ Unique Deel user ID of the current assignee of the task
 
 {% docs int_ops_workload_tasks__tool_status %}
 Status of the task, specific to the tool. Eg for Zendesk ticket, the ticket status
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__country_code %}
+Two letter code of the country that the task is carried out for
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__is_on_time_completion_sla_breached %}
+Boolean to indicate if the on time completion SLA is breached. This compares the completed at time to the sla target.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__assignee_email %}
+Work email address of the latest assignee of the task
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__sla_target_at %}
+Timestamp when the task is expected to be completed
 {% enddocs %}
 

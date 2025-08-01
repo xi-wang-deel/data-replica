@@ -33,6 +33,7 @@ final as (
         processing_time_sla_name,
         resolution_time_sla_name,
         tool_status,
+        country_code,
 
         -- Numerics
         time_to_complete_calendar_seconds,
@@ -52,7 +53,8 @@ final as (
         is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours,
         is_resolution_time_sla_breached,
-        is_processing_time_sla_breached
+        is_processing_time_sla_breached,
+        is_on_time_completion_sla_breached
 
     from int_workload_tasks
 )

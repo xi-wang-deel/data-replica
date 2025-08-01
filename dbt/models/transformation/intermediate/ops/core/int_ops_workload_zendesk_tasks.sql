@@ -142,6 +142,7 @@ final as (
         t.processing_time_sla_name,
         e.deel_work_email as assignee_email,
         t.status as tool_status,
+        null as country_code,
 
         -- Numerics
         t.time_to_complete_calendar_seconds,
@@ -162,6 +163,7 @@ final as (
         t.is_processing_time_sla_target_in_business_hours,
         t.is_resolution_time_sla_breached,
         t.is_processing_time_sla_breached,
+        null as is_on_time_completion_sla_breached,
 
         -- Primary key
         {{ dbt_utils.generate_surrogate_key(['t.task_id', 'task_id_type', 't.task_type']) }} as unique_key

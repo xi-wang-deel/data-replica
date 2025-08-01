@@ -65,7 +65,8 @@ int_process_steps as (
         sum(tasks.processing_time_calendar_seconds) as process_processing_time_calendar_seconds,
         sum(tasks.processing_time_business_seconds) as process_processing_time_business_seconds,
         sum(tasks.resolution_time_calendar_seconds) as process_resolution_time_calendar_seconds,
-        sum(tasks.resolution_time_business_seconds) as process_resolution_time_business_seconds
+        sum(tasks.resolution_time_business_seconds) as process_resolution_time_business_seconds,
+        processes.process_country as country_code
     from {{ ref('int_ops_workbench_process_steps') }} as processes
     left join int_workbench_tasks as tasks
         on processes.task_id = tasks.task_id
@@ -121,7 +122,7 @@ tasks_from_google_sheet as (
         task_type_name as task_subtype,
         status,
         created_at as started_at,
-        resolution_time_end_at as completed_at,
+        completed_at,
         assignee_id,
         assignee_user_id,
         assignee_email,
@@ -135,7 +136,8 @@ tasks_from_google_sheet as (
         null as is_resolution_time_sla_target_in_business_hours,
         is_sla_in_business_hours as is_processing_time_sla_target_in_business_hours,
         sla_target_at,
-        is_breached_sla
+        is_breached_sla,
+        country as country_code
 
     from int_workbench_tasks
     where task_type is not null
@@ -151,7 +153,7 @@ fincrime_tasks as (
         null as task_subtype,
         status,
         created_at as started_at,
-        resolution_time_end_at as completed_at,
+        completed_at,
         assignee_id,
         assignee_user_id,
         assignee_email,
@@ -165,7 +167,8 @@ fincrime_tasks as (
         is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours,
         sla_target_at,
-        is_breached_sla
+        is_breached_sla,
+        country as country_code
     from int_workbench_tasks
     where
         task_type_name in ('Entity CDD', 'Contractor Entity CDD', 'US PAYROLL RFI', 'AML Screening')
@@ -184,7 +187,7 @@ fincrime_transaction_monitoring as (
         end as task_subtype,
         status,
         created_at as started_at,
-        resolution_time_end_at as completed_at,
+        completed_at,
         assignee_id,
         assignee_user_id,
         assignee_email,
@@ -198,7 +201,8 @@ fincrime_transaction_monitoring as (
         is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours,
         sla_target_at,
-        is_breached_sla
+        is_breached_sla,
+        country as country_code
     from int_workbench_tasks
     where
         source_type in ('TRANSACTION_MONITORING')
@@ -215,7 +219,7 @@ fintech_operations as (
         name as task_subtype,
         status,
         created_at as started_at,
-        resolution_time_end_at as completed_at,
+        completed_at,
         assignee_id,
         assignee_user_id,
         assignee_email,
@@ -229,7 +233,8 @@ fintech_operations as (
         is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours,
         sla_target_at,
-        is_breached_sla
+        is_breached_sla,
+        country as country_code
     from int_workbench_tasks
     where
         team_name in ('FinTech Support ', 'PaymentOps')
@@ -260,7 +265,8 @@ hrx_tasks as ( -- HRX uses processes instead of tasks to measure workload as req
         null as is_resolution_time_sla_target_in_business_hours,
         null as is_processing_time_sla_target_in_business_hours,
         process_estimated_due_at as sla_target_at,
-        is_process_sla_breached as is_breached_sla
+        is_process_sla_breached as is_breached_sla,
+        country_code
     from int_process_steps
     where
         team_name in ('HRX')
@@ -276,7 +282,7 @@ credit_control_tasks as (
         null as task_subtype,
         status,
         created_at as started_at,
-        resolution_time_end_at as completed_at,
+        completed_at,
         assignee_id,
         assignee_user_id,
         assignee_email,
@@ -290,7 +296,8 @@ credit_control_tasks as (
         is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours,
         sla_target_at,
-        is_breached_sla
+        is_breached_sla,
+        country as country_code
     from int_workbench_tasks
     where
         team_name in ('Credit Control')
@@ -344,6 +351,7 @@ final as (
         iff(processing_time_sla_target_seconds is not null, 'Workbench Task Configuration SLA', null) as processing_time_sla_name,
         assignee_email,
         status as tool_status,
+        country_code,
 
         -- Numerics
         time_to_complete_calendar_seconds,
@@ -364,6 +372,7 @@ final as (
         is_processing_time_sla_target_in_business_hours,
         null as is_resolution_time_sla_breached, -- WB has TPT SLAs, not TRT
         is_breached_sla as is_processing_time_sla_breached,
+        is_breached_sla as is_on_time_completion_sla_breached,
 
         -- Primary key
         {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 'task_type']) }} as unique_key

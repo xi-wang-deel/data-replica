@@ -342,6 +342,7 @@ final as (
         t.processing_time_sla_name,
         t.assignee_email,
         t.status_name as tool_status,
+        null as country_code, -- TODO: check for each task what country to use
 
         -- Numerics
         t.time_to_complete_calendar_seconds,
@@ -362,6 +363,7 @@ final as (
         iff(t.processing_time_sla_target_seconds is null, null, true) as is_processing_time_sla_target_in_business_hours, -- always true as calendar seconds is inaccurate
         t.is_resolution_time_sla_breached,
         t.is_processing_time_sla_breached,
+        null as is_on_time_completion_sla_breached,
 
         -- Primary key
         {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 't.task_type', 't.team']) }} as unique_key
