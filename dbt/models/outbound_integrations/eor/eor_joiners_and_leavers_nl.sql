@@ -31,13 +31,6 @@ eor_contracts as (
 
 ),
 
-eor_sow as (
-
-    select *
-    from {{ ref('stg_deel_public_eor__eor_sow') }}
-
-),
-
 personal_information as (
 
     select *
@@ -55,17 +48,21 @@ additional_info as (
 joiners as (
     select
         eor.payroll_legal_entity_id as "Code_Employer",
-        cai.bsn as social_security_number,
+        iff(cai.bsn rlike '^[0-9]+$', cai.bsn, '') as social_security_number,
         eor.contract_oid as "Personnel_Number",
         eor.contract_oid as "EmployeeID",
         eor.worker_last_name as "Birth_surname",
         '' as "Surname_prefix",
         '' as "Partner_surname",
         '' as "Partner_prefix",
-        '' as "Name_notation_preference",
+        1 as "Name_notation_preference",
         i.initials as "Initials",
         eor.worker_first_name as "First_name",
-        pii.gender as "Gender",
+        case
+            when lower(pii.gender) = 'male' then 'M'
+            when lower(pii.gender) = 'female' then 'F'
+            else 'O'
+        end as "Gender",
         to_char(pii.dob, 'DD-MM-YYYY') as "Birth_date",
         '' as "Date_of_death",
         array_to_string(regexp_substr_all(pii.employee_address, '[A-Za-z]+( [A-Za-z]+)?( [A-Za-z]+)?'), ', ') as "address",
@@ -103,10 +100,6 @@ joiners as (
         '' as "Employment_type",
         '' as "No_Risk_status"
     from eor_contracts as eor
-        left join eor_sow as es
-            on
-                eor.eor_contract_id = es.eor_contract_id
-                and es.status = 'active'
         left join personal_information as pii
             on eor.contract_id = pii.contract_id
         left join additional_info as cai
@@ -114,9 +107,9 @@ joiners as (
         left join initials as i
             on eor.contract_oid = i.contract_oid
     where
-        eor.start_date >= current_date() - interval '30 days' and eor.start_date < current_date()
+        eor.start_date < current_date()
         and eor.employment_country = 'NL'
-        and eor.status = 'in_progress'
+        --         and eor.status = 'in_progress'
         and eor.is_internal = false
         and eor.is_probable_fake_quote = false
         and eor.is_duplicate = false
@@ -126,17 +119,21 @@ joiners as (
 leavers as (
     select
         eor.payroll_legal_entity_id as "Code_Employer",
-        cai.bsn as social_security_number,
+        iff(cai.bsn rlike '^[0-9]+$', cai.bsn, '') as social_security_number,
         eor.contract_oid as "Personnel_Number",
         eor.contract_oid as "EmployeeID",
         eor.worker_last_name as "Birth_surname",
         '' as "Surname_prefix",
         '' as "Partner_surname",
         '' as "Partner_prefix",
-        '' as "Name_notation_preference",
+        1 as "Name_notation_preference",
         i.initials as "Initials",
         eor.worker_first_name as "First_name",
-        pii.gender as "Gender",
+        case
+            when lower(pii.gender) = 'male' then 'M'
+            when lower(pii.gender) = 'female' then 'F'
+            else 'O'
+        end as "Gender",
         to_char(pii.dob, 'DD-MM-YYYY') as "Birth_date",
         '' as "Date_of_death",
         array_to_string(regexp_substr_all(pii.employee_address, '[A-Za-z]+( [A-Za-z]+)?( [A-Za-z]+)?'), ', ') as "address",
@@ -144,7 +141,7 @@ leavers as (
         '' as "House_number_suffix",
         pii.zip as "Postal_code",
         pii.city as "City",
-        eor.employment_country as "Land_Code",
+        pii.country as "Land_Code",
         '' as "Phone_work",
         '' as "Phone_private",
         '' as "Phone_mobile",
@@ -154,10 +151,10 @@ leavers as (
         to_char(eor.end_date, 'DD-MM-YYYY') as "End_date_of_labor_contract",
         '' as "SupervisorID",
         eor.contract_oid as "EM_number",
-        '' as "Code_Department",
-        '' as "Name_Department",
-        '' as "Code_Function",
-        '' as "Name_Function",
+        'General' as "Code_Department",
+        'General' as "Name_Department",
+        'General' as "Code_Function",
+        'General' as "Name_Function",
         '' as "Function_Group",
         eor.work_hours_per_week as "Scope_employment",
         to_char(eor.start_date, 'DD-MM-YYYY') as "Start_date_of_employment",
@@ -174,10 +171,6 @@ leavers as (
         '' as "Employment_type",
         '' as "No_Risk_status"
     from eor_contracts as eor
-        left join eor_sow as es
-            on
-                eor.eor_contract_id = es.eor_contract_id
-                and es.status = 'active'
         left join personal_information as pii
             on eor.contract_id = pii.contract_id
         left join additional_info as cai
@@ -185,12 +178,14 @@ leavers as (
         left join initials as i
             on eor.contract_oid = i.contract_oid
     where
-        eor.end_date >= current_date() - interval '30 days' and eor.end_date < current_date()
+        eor.end_date < current_date
         and eor.employment_country = 'NL'
         and eor.is_internal = false
         and eor.is_probable_fake_quote = false
         and eor.is_duplicate = false
         and eor.eor_type = 'deel'
+        -- Keep this status filter because Leavers with these statuses were never reported.
+        -- And unlike the "in_progress" status for joiners, these should never change once the contract is ended.
         and eor.status not in ('rejected', 'cancelled', 'user_cancelled')
 
 ),
