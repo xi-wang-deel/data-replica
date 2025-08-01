@@ -1,0 +1,231 @@
+version: 2
+
+models:
+  - name: int_github_commit
+    config:
+      group: data_platform
+    description: >
+      enriched github commit facts joined to pull requests, issues, users, and
+      aggregated file-change metrics per commit.
+    columns:
+      - name: unique_key
+        description: |
+         {{ doc("int_github_commit__unique_key") }}
+        data_tests:
+        - not_null
+        - unique
+
+      - name: commit_sha
+        description: |
+          {{ doc("stg_github_deel__github_commit__commit_sha") }}
+
+      - name: repository_id
+        description: |
+          {{ doc("stg_github_deel__github_commit__repository_id") }}
+        tests:
+          - not_null
+
+      - name: pull_request_id
+        description: |
+          {{ doc("stg_github_deel__commit_pull_request__pull_request_id") }}
+
+      - name: issue_number
+        description: |
+          {{ doc("stg_github_deel__github_issue__issue_number") }}
+
+      - name: author_commit
+        description: |
+          {{ doc("int_github_commit__author_commit") }}
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+      - name: merge_onto_main_commit
+        description: |
+          {{ doc("int_github_commit__merge_onto_main_commit") }}
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+      - name: merge_commit
+        description: |
+          {{ doc("int_github_commit__merge_commit") }}
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+      - name: pull_request_creator_id
+        description: |
+          {{ doc("int_github_commit__pull_request_creator_id") }}
+
+      - name: author_user_id
+        description: |
+          {{ doc("stg_github_deel__github_user__login") }}
+
+      - name: author_email
+        description: |
+          {{ doc("stg_github_deel__github_commit__author_email") }}
+
+      - name: author_name
+        description: |
+          {{ doc("stg_github_deel__github_commit__author_name") }}
+
+      - name: committer_email
+        description: |
+          {{ doc("stg_github_deel__github_commit__committer_email") }}
+
+      - name: committer_name
+        description: |
+          {{ doc("stg_github_deel__github_commit__committer_name") }}
+
+      - name: message
+        description: |
+          {{ doc("stg_github_deel__github_commit__message") }}
+
+      - name: commit_jira_issue_key
+        description: |
+          {{ doc("int_github_commit__commit_jira_issue_key") }}
+
+      - name: committer_date
+        description: |
+          {{ doc("stg_github_deel__github_commit__committer_date") }}
+
+      - name: author_date
+        description: |
+          {{ doc("stg_github_deel__github_commit__author_date") }}
+
+      - name: root_folder_list
+        description: |
+          {{ doc("int_github_commit__root_folder_list") }}
+
+      - name: edited_file_extension_list
+        description: |
+          {{ doc("int_github_commit__edited_file_extension_list") }}
+
+      - name: lines_added
+        description: |
+          {{ doc("stg_github_deel__github_commit_file__additions") }}
+
+      - name: lines_deleted
+        description: |
+          {{ doc("stg_github_deel__github_commit_file__deletions") }}
+
+      - name: lines_changed
+        description: |
+          {{ doc("stg_github_deel__github_commit_file__changes") }}
+
+      - name: files_changed
+        description: |
+          {{ doc("int_github_commit__files_changed") }}
+
+      - name: tsx_files_changed
+        description: |
+          {{ doc("int_github_commit__tsx_files_changed") }}
+
+      - name: js_files_changed
+        description: |
+          {{ doc("int_github_commit__js_files_changed") }}
+
+      - name: ts_files_changed
+        description: |
+          {{ doc("int_github_commit__ts_files_changed") }}
+
+      - name: json_files_changed
+        description: |
+          {{ doc("int_github_commit__json_files_changed") }}
+
+      - name: sql_files_changed
+        description: |
+          {{ doc("int_github_commit__sql_files_changed") }}
+
+      - name: md_files_changed
+        description: |
+          {{ doc("int_github_commit__md_files_changed") }}
+
+      - name: lkml_files_changed
+        description: |
+          {{ doc("int_github_commit__lkml_files_changed") }}
+
+      - name: lookml_files_changed
+        description: |
+          {{ doc("int_github_commit__lookml_files_changed") }}
+
+      - name: jsx_files_changed
+        description: |
+          {{ doc("int_github_commit__jsx_files_changed") }}
+
+      - name: py_files_changed
+        description: |
+          {{ doc("int_github_commit__py_files_changed") }}
+
+      - name: yaml_files_changed
+        description: |
+          {{ doc("int_github_commit__yaml_files_changed") }}
+
+      - name: yml_files_changed
+        description: |
+          {{ doc("int_github_commit__yml_files_changed") }}
+
+      - name: html_files_changed
+        description: |
+          {{ doc("int_github_commit__html_files_changed") }}
+
+      - name: css_files_changed
+        description: |
+          {{ doc("int_github_commit__css_files_changed") }}
+
+      - name: tsx_lines_added
+        description: |
+          {{ doc("int_github_commit__tsx_lines_added") }}
+
+      - name: js_lines_added
+        description: |
+          {{ doc("int_github_commit__js_lines_added") }}
+
+      - name: ts_lines_added
+        description: |
+          {{ doc("int_github_commit__ts_lines_added") }}
+
+      - name: json_lines_added
+        description: |
+          {{ doc("int_github_commit__json_lines_added") }}
+
+      - name: sql_lines_added
+        description: |
+          {{ doc("int_github_commit__sql_lines_added") }}
+
+      - name: md_lines_added
+        description: |
+          {{ doc("int_github_commit__md_lines_added") }}
+
+      - name: lkml_lines_added
+        description: |
+          {{ doc("int_github_commit__lkml_lines_added") }}
+
+      - name: lookml_lines_added
+        description: |
+          {{ doc("int_github_commit__lookml_lines_added") }}
+
+      - name: jsx_lines_added
+        description: |
+          {{ doc("int_github_commit__jsx_lines_added") }}
+
+      - name: py_lines_added
+        description: |
+          {{ doc("int_github_commit__py_lines_added") }}
+
+      - name: yaml_lines_added
+        description: |
+          {{ doc("int_github_commit__yaml_lines_added") }}
+
+      - name: yml_lines_added
+        description: |
+          {{ doc("int_github_commit__yml_lines_added") }}
+
+      - name: html_lines_added
+        description: |
+          {{ doc("int_github_commit__html_lines_added") }}
+
+      - name: css_lines_added
+        description: |
+          {{ doc("int_github_commit__css_lines_added") }}

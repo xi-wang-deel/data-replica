@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: int_github_pull_request
+    config:
+      group: data_platform
+    description: >
+      enriched github pull request record joined with issue fields and aggregated labels.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__pull_request__unique_key") }}
+        data_tests:
+        - not_null
+        - unique
+
+      - name: pull_request_id
+        description: |
+          {{ doc("stg_github_deel__pull_request__pull_request_id") }}
+
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue__issue_id") }}
+
+      - name: head_repo_id
+        description: |
+          {{ doc("stg_github_deel__pull_request__head_repo_id") }}
+
+      - name: merge_commit_sha
+        description: |
+          {{ doc("stg_github_deel__pull_request__merge_commit_sha") }}
+
+      - name: head_ref
+        description: |
+          {{ doc("stg_github_deel__pull_request__head_ref") }}
+
+      - name: base_ref
+        description: |
+          {{ doc("stg_github_deel__pull_request__base_ref") }}
+
+      - name: head_sha
+        description: |
+          {{ doc("stg_github_deel__pull_request__head_sha") }}
+
+      - name: base_sha
+        description: |
+          {{ doc("stg_github_deel__pull_request__base_sha") }}
+
+      - name: head_label
+        description: |
+          {{ doc("stg_github_deel__pull_request__head_label") }}
+
+      - name: base_label
+        description: |
+          {{ doc("stg_github_deel__pull_request__base_label") }}
+
+      - name: is_draft
+        description: |
+          {{ doc("stg_github_deel__pull_request__is_draft") }}
+
+      - name: is_dev
+        description: |
+          {{ doc("int_github_pull_request__is_dev") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__pull_request__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__pull_request__updated_at") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("stg_github_deel__pull_request__closed_at") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_user__user_id") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_github_deel__github_issue__title") }}
+
+      - name: jira_issue_key
+        description: |
+          {{ doc("int_github_pull_request__jira_issue_key") }}
+
+      - name: body
+        description: |
+          {{ doc("stg_github_deel__github_issue__body") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_github_deel__github_issue__state") }}
+
+      - name: issue_number
+        description: |
+          {{ doc("stg_github_deel__github_issue__issue_number") }}
+
+      - name: issue_closed_at
+        description: |
+          {{ doc("stg_github_deel__github_issue__closed_at") }}
+
+      - name: labels
+        description: |
+          {{ doc("stg_github_deel__github_label__name") }}

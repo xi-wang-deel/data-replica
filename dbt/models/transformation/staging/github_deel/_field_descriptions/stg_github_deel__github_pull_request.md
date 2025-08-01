@@ -45,6 +45,10 @@ Name of the head branch for the pull request.
 SHA hash of the latest commit in the head branch when the pull request was created.
 {% enddocs %}
 
+{% docs stg_github_deel__pull_request__base_sha %}
+SHA hash of the latest commit in the base branch when the pull request was created.
+{% enddocs %}
+
 {% docs stg_github_deel__pull_request__base_label %}
 Label of the base branch in the pull request, in the format `user:branch`.
 {% enddocs %}

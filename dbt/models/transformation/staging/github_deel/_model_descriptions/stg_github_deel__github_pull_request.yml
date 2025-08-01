@@ -50,6 +50,9 @@ models:
       - name: head_sha
         description: |
           {{ doc("stg_github_deel__pull_request__head_sha") }}
+      - name: base_sha
+        description: |
+          {{ doc("stg_github_deel__pull_request__base_sha") }}
       - name: base_label
         description: |
           {{ doc("stg_github_deel__pull_request__base_label") }}
