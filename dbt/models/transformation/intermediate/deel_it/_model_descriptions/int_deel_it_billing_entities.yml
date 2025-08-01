@@ -1,0 +1,137 @@
+version: 2
+
+models:
+  - name: int_deel_it_billing_entities
+    config:
+      group: deel_it
+    description: |
+      Intermediate model that enriches billing entities with address information and default billing entity details for Deel IT. This model joins billing entities with address information to provide geographical context and identifies the default billing entity for each organization.
+    columns:
+
+      - name: id
+        description: |
+          {{ doc("int_deel_it_billing_entities__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_billing_entities__organization_id") }}
+
+      - name: billing_address_id
+        description: |
+          {{ doc("int_deel_it_billing_entities__billing_address_id") }}
+      
+      - name: billing_entity_name
+        description: |
+          {{ doc("int_deel_it_billing_entities__billing_entity_name") }}
+      
+      - name: status
+        description: |
+          {{ doc("int_deel_it_billing_entities__status") }}
+      
+      - name: currency
+        description: |
+          {{ doc("int_deel_it_billing_entities__currency") }}
+      
+      - name: countries
+        description: |
+          {{ doc("int_deel_it_billing_entities__countries") }}
+      
+      - name: payment_terms
+        description: |
+          {{ doc("int_deel_it_billing_entities__payment_terms") }}
+      
+      - name: vat_number
+        description: |
+          {{ doc("int_deel_it_billing_entities__vat_number") }}
+      
+      - name: registered_company_number
+        description: |
+          {{ doc("int_deel_it_billing_entities__registered_company_number") }}
+      
+      - name: billing_entity_state
+        description: |
+          {{ doc("int_deel_it_billing_entities__billing_entity_state") }}
+      
+      - name: billing_entity_country_code
+        description: |
+          {{ doc("int_deel_it_billing_entities__billing_entity_country_code") }}
+      
+      - name: billing_entity_country_name
+        description: |
+          {{ doc("int_deel_it_billing_entities__billing_entity_country_name") }}
+      
+      - name: billing_entity_region
+        description: |
+          {{ doc("int_deel_it_billing_entities__billing_entity_region") }}
+      
+      - name: billing_entity_default_country_name
+        description: |
+          {{ doc("int_deel_it_billing_entities__billing_entity_default_country_name") }}
+      
+      - name: billing_entity_default_country_region
+        description: |
+          {{ doc("int_deel_it_billing_entities__billing_entity_default_country_region") }}
+      
+      - name: two_monthly_credit_currency
+        description: |
+          {{ doc("int_deel_it_billing_entities__two_monthly_credit_currency") }}
+      
+      - name: two_recourse_limit_currency
+        description: |
+          {{ doc("int_deel_it_billing_entities__two_recourse_limit_currency") }}
+      
+      - name: two_monthly_credit_amount
+        description: |
+          {{ doc("int_deel_it_billing_entities__two_monthly_credit_amount") }}
+      
+      - name: two_credit_months
+        description: |
+          {{ doc("int_deel_it_billing_entities__two_credit_months") }}
+      
+      - name: two_recourse_limit_amount
+        description: |
+          {{ doc("int_deel_it_billing_entities__two_recourse_limit_amount") }}
+      
+      # Booleans
+      - name: is_contract_signed
+        description: |
+          {{ doc("int_deel_it_billing_entities__is_contract_signed") }}
+      
+      - name: is_default
+        description: |
+          {{ doc("int_deel_it_billing_entities__is_default") }}
+      
+      - name: billing_entity_region_is_core
+        description: |
+          {{ doc("int_deel_it_billing_entities__billing_entity_region_is_core") }}
+      
+      - name: two_spreadsheet_enabled
+        description: |
+          {{ doc("int_deel_it_billing_entities__two_spreadsheet_enabled") }}
+      
+      - name: two_api_enabled
+        description: |
+          {{ doc("int_deel_it_billing_entities__two_api_enabled") }}
+      
+      - name: two_credit_decision
+        description: |
+          {{ doc("int_deel_it_billing_entities__two_credit_decision") }}
+      
+      - name: two_first_plan_email_sent
+        description: |
+          {{ doc("int_deel_it_billing_entities__two_first_plan_email_sent") }}
+      
+      - name: created_date
+        description: |
+          {{ doc("int_deel_it_billing_entities__created_date") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_billing_entities__created_at") }}
+      
+      - name: two_credit_checked_at
+        description: |
+          {{ doc("int_deel_it_billing_entities__two_credit_checked_at") }} 

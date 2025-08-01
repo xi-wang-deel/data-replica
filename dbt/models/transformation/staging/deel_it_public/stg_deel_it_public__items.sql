@@ -44,6 +44,8 @@ with final as (
         valuation_initial_cost_source,
         is_device_locked
     from {{ source('deelit_public_stream', 'items') }}
+    --Remove deleted rows
+    where "_meta/op" != 'd'
 
 )
 

@@ -56,3 +56,9 @@ sources:
       - name: inspection_org_mdm_removal_status_updates
       - name: inspection_user_account_removal_status_updates
       - name: item_events
+      - name: store_and_reuse_contract_details
+      - name: byod_item_storage_details
+      - name: byod_order_items
+      - name: item_codes
+      - name: hofy_warehouse_bins
+      - name: organization_asset_details
