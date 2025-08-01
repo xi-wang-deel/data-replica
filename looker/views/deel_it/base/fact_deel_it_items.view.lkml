@@ -679,6 +679,13 @@ view: fact_deel_it_items {
     description: "The operating system for this device, if applicable." 
   }
 
+  dimension: is_byod_item {
+    type: yesno
+    group_label: "Item"
+    sql: ${TABLE}.is_byod_item ;;
+    description: "Boolean indicating whether this item is a Bring Your Own Device (BYOD) item."
+  }
+
   dimension_group: dlm_enrollment_date {
     type: time
     group_label: "DLM"
