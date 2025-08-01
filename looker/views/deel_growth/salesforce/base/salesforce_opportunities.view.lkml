@@ -1242,8 +1242,34 @@ This represents the latest date the client that the client can give Deel notice 
     description: "In quarter is an opportunity that is created and closed within the same quarter"
     sql:  case when ${opportunity_created_quarter}=${opportunity_close_quarter}
     then 'In Quarter' else 'Not in Quarter' end ;;
+  }
 
+  dimension: aws_billing_id {
+    group_label: "AWS Marketplace"
+    description: "ID that can be linked to the Billing in AWS Marketplace."
+    type: string
+    sql: ${TABLE}."AWS_BILLING_ID";;
+  }
 
+    dimension: aws_offer_id {
+    group_label: "AWS Marketplace"
+    description: "ID that can be linked to the Offer in AWS Marketplace."
+    type: string
+    sql: ${TABLE}."AWS_OFFER_ID";;
+  }
+
+    dimension: aws_offer_status {
+    group_label: "AWS Marketplace"
+    description: "Status of the Offer in AWS Marketplace. Can Active or null"
+    type: string
+    sql: ${TABLE}."AWS_OFFER_STATUS";;
+  }
+
+    dimension: is_aws_marketplace {
+    group_label: "AWS Marketplace"
+    description: "Boolean to track if an opportunity is in AWS Marketplace"
+    type: string
+    sql: ${TABLE}."IS_AWS_MARKETPLACE";;
   }
 
   ##########################
@@ -1987,7 +2013,8 @@ This represents the latest date the client that the client can give Deel notice 
       d_opportunity_proposal_negotiation_date,
       d_opportunity_decided_date,
       d_opportunity_close_date,
-      period_component
+      period_component,
+      is_aws_marketplace
     ]
   }
 
@@ -2076,7 +2103,8 @@ This represents the latest date the client that the client can give Deel notice 
       medicc_last_updated_date,
       next_step_date,
       closed_won_reason,
-      closed_won_details
+      closed_won_details,
+      is_aws_marketplace
       ]
   }
 
