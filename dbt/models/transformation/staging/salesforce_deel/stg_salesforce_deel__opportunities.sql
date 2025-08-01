@@ -27,6 +27,8 @@ with final as (
         related_associated_opportunity_c as related_associated_opportunity_id,
         renewal_opportunity_c as renewal_opportunity_id,
         record_type_id as opportunity_record_type_id,
+        aws_mpppo_offer_id_c as aws_offer_id,
+        aws_billing_id_c as aws_billing_id,
 
         -- Strings
         billing_term_c as billing_term,
@@ -105,6 +107,7 @@ with final as (
         booking_status_at_sqo_c as booking_status_at_sqo,
         champion_c as winn_ai_champion,
         economic_buyer_1_c as winn_ai_economic_buyer,
+        aws_mppo_offer_status_c as aws_offer_status,
 
         -- Booleans
         is_won,
@@ -120,6 +123,7 @@ with final as (
         client_want_open_market_or_ichra_c as benefit_referrals_client_want_open_market_or_ichra,
         client_want_to_transfer_existing_benefit_c as benefit_referrals_client_want_to_transfer_existing_benefit,
         did_client_request_benefit_referral_c as benefit_referrals_did_client_request_benefit_referral,
+        aws_marketplace_c as is_aws_marketplace,
 
         -- Numeric
         expected_contractors_c as num_expected_ic,

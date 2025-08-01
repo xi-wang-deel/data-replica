@@ -483,3 +483,19 @@ Stamped by Snowflake, identifies the primary source category qualifying the oppo
 {% docs stg_salesforce_deel_opportunities__horseman_gtm %}
 Stamped by Snowflake, identifies the team responsible for qualifying the opportunity, such as Marketing or SDR
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__aws_billing_id %}
+ID that can be linked to the Billing in AWS Marketplace.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__aws_offer_id %}
+ID that can be linked to the Offer in AWS Marketplace.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__aws_offer_status %}
+Status of the Offer in AWS Marketplace. Can Active or null
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__is_aws_marketplace %}
+Boolean to track if an opportunity is in AWS Marketplace
+{% enddocs %}

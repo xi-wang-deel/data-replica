@@ -275,6 +275,8 @@ final as (
         oq.related_associated_opportunity_id,
         oq.renewal_opportunity_id,
         oqsc.opportunity_main_poc_contact_id_at_sqo,
+        oq.aws_offer_id,
+        oq.aws_billing_id,
 
         -- Strings
         oq.opportunity_name,
@@ -349,6 +351,7 @@ final as (
         oq.winn_ai_champion,
         oq.winn_ai_economic_buyer,
         oq.benefit_referrals_benefit_category_type,
+        oq.aws_offer_status,
 
         -- Numeric
         olia.num_products,
@@ -413,7 +416,8 @@ final as (
         oqsc.has_mql_to_sqo_within_90d,
         oqsc.has_opportunity_sdr_owner_id_at_sqo,
         oqsc.has_account_csm_manager_at_sqo,
-        oqsc.has_sdr_meaningful_connection,    
+        oqsc.has_sdr_meaningful_connection,
+        oq.is_aws_marketplace,
 
         -- Dates
         oq.first_demo_date,

@@ -403,3 +403,19 @@ models:
       - name: winn_ai_economic_buyer
         description: |
           {{ doc("stg_salesforce_deel_opportunities__winn_ai_economic_buyer") }}
+
+      - name: aws_billing_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__aws_billing_id") }}
+
+      - name: aws_offer_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__aws_offer_id") }}
+
+      - name: aws_offer_status
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__aws_offer_status") }}
+
+      - name: is_aws_marketplace
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_aws_marketplace") }}

@@ -442,3 +442,19 @@ models:
       - name: opportunity_created_by_role_group
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_role_group") }}
+
+      - name: aws_billing_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__aws_billing_id") }}
+
+      - name: aws_offer_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__aws_offer_id") }}
+
+      - name: aws_offer_status
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__aws_offer_status") }}
+
+      - name: is_aws_marketplace
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_aws_marketplace") }}
