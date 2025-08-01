@@ -134,10 +134,10 @@ view: fact_third_party_entity_mappings {
     drill_fields: [detail*]
   }
 
-  measure: count_entities_mapped {
+  measure: count_third_party_entities_links {
     type: count_distinct
     sql: ${payroll_legal_entity_id} ;;
-    description: "Count distinct leagl entities mapped"
+    description: "Count distinct legal entities mapped"
     drill_fields: [detail*]
   }
 

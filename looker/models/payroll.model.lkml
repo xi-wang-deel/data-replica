@@ -2740,8 +2740,8 @@ explore: derived_payroll_payslips_per_prm {
     view_label: "Payroll Complexity by Entity"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${rpt_payroll_complexity_by_entity.legal_entity_id} = ${derived_payroll_payslips_per_prm.payroll_legal_entity_id}
-    and ${rpt_payroll_complexity_by_entity.activity_month} = ${derived_payroll_payslips_per_prm.cycle_start_month} ;;
+    sql_on:  ${derived_payroll_payslips_per_prm.payroll_legal_entity_id} = ${rpt_payroll_complexity_by_entity.legal_entity_id}
+    and  ${derived_payroll_payslips_per_prm.cycle_start_month} = ${rpt_payroll_complexity_by_entity.activity_month};;
   }
 }
 

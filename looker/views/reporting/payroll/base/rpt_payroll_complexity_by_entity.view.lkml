@@ -27,6 +27,7 @@ view: rpt_payroll_complexity_by_entity {
   dimension: unique_key {
     type: string
     hidden: yes
+    primary_key: yes
     sql: ${TABLE}.unique_key ;;
     description: "Primary key"
   }
