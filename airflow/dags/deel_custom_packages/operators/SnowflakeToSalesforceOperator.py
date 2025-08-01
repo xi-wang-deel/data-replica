@@ -25,7 +25,6 @@ log = logging.getLogger("airflow.task")
 API_TIMEOUT = 60
 API_VERSION = "v62.0"
 RAW_DB = "raw" if is_prod() else "dev_raw"
-SCHEMA = "DBT_OUTBOUND_SALESFORCE"
 SF_ROLE = "loader" if is_prod() else "platform_developer"
 SF_WF = "loading" if is_prod() else "dev"
 SF_USER_ID = "005Vw0000041ItSIAU" if is_prod() else "005V9000006hW9FIAU"
@@ -99,8 +98,6 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         model_name: str,
         salesforce_object: str,
         operation: str = "upsert",
-        db: str = RAW_DB,
-        schema: str = SCHEMA,
         *args,
         **kwargs,
     ):
@@ -109,8 +106,6 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         self.model_name = model_name
         self.salesforce_object = salesforce_object
         self.operation = operation
-        self.db = db
-        self.schema = schema
         self.max_csv_size = 50 * 1024 * 1024  # 50 MB max approximately
         self.field_size_limit = 100000000
         self.AUTH_URL = (
@@ -183,7 +178,6 @@ class SnowflakeToSalesforceOperator(BaseOperator):
     def get_snowflake_data(self, last_updated_at):
         """Fetch data from Snowflake"""
         table_name = self.model_config["table_name"]
-        full_table_name = f"{self.db}.{self.schema}.{table_name}"
         order_by = (
             self.model_config["order_by"] if "order_by" in self.model_config else ""
         )
@@ -199,11 +193,11 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             for x, y in self.model_config["column_mappings"].items()
         ]
 
-        snowflake_query = f"""select {','.join(columns)} from {full_table_name}
+        snowflake_query = f"""select {','.join(columns)} from {table_name}
             where updated_at > '{last_updated_at}' {where_clause} order by updated_at asc {order_by};"""
         if query:
             snowflake_query = query
-        last_update_query = f"select max(updated_at::timestamp_ntz) from {full_table_name}"
+        last_update_query = f"select max(updated_at::timestamp_ntz) from {table_name}"
         log.info(snowflake_query)
 
         with snowflake_connection() as conn:

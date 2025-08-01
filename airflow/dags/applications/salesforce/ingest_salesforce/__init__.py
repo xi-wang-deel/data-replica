@@ -22,7 +22,6 @@ default_args = {
     "retries": 0,
     "params": {
         "full_refresh": False,
-        "db": "OUTBOUND_INTEGRATIONS",
     },
     "retry_delay": timedelta(minutes=1),
     "concurrency": 1,
@@ -71,42 +70,24 @@ for model, config in MODELS_CONFIG.items():
             start_task_obj = start_task()
             end_task_obj = end_task()
 
-            @task(task_id=f"load_salesforce_{model}")
-            def load_salesforce(**kwargs):
-                load_salesforce_task = SnowflakeToSalesforceOperator(
-                    task_id=f"load_salesforce_{model}",
-                    db=kwargs["params"]["db"],
-                    model_config=config,
-                    model_name=model,
-                    operation=config["ingestion_type"],
-                    salesforce_object=config["salesforce_object"],
-                )
-
-                return load_salesforce_task.execute(kwargs)
+            load_salesforce = SnowflakeToSalesforceOperator(
+                task_id=f"load_salesforce_{model}",
+                model_config=config,
+                model_name=model,
+                operation=config["ingestion_type"],
+                salesforce_object=config["salesforce_object"],
+            )
 
             if model == "accounts_organizations":
-                @task
-                def load_salesforce_accounts_organizations_nulls(**kwargs):
-                    accounts_organizations_nulls = SnowflakeToSalesforceOperator(
-                        task_id="load_salesforce_accounts_organizations_nulls",
-                        db=kwargs["params"]["db"],
-                        model_config=MODELS_CONFIG["accounts_organizations_nulls"],
-                        model_name="accounts_organizations_nulls",
-                        operation="upsert",
-                        salesforce_object="Account",
-                    )
-
-                    return accounts_organizations_nulls.execute(kwargs)
-
-                (
-                    start_task_obj
-                    >> create_schema
-                    >> load_salesforce_accounts_organizations_nulls()
-                    >> load_salesforce()
-                    >> end_task_obj
+                accounts_organizations_nulls_task = SnowflakeToSalesforceOperator(
+                    task_id="load_salesforce_accounts_organizations_nulls",
+                    model_config=MODELS_CONFIG["accounts_organizations_nulls"],
+                    model_name="accounts_organizations_nulls",
+                    operation="upsert",
+                    salesforce_object="Account",
                 )
+                create_schema >> accounts_organizations_nulls_task >> load_salesforce
 
-            else:
-                (start_task_obj >> create_schema >> load_salesforce() >> end_task_obj)
+            (start_task_obj >> create_schema >> load_salesforce >> end_task_obj)
 
         main()
