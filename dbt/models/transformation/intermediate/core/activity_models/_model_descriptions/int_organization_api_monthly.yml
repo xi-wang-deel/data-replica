@@ -67,8 +67,8 @@ models:
           {{ doc("int_connectivity_metrics_monthly__count_webhook_subs") }}
         data_tests:
           - dbt_expectations.expect_column_sum_to_be_between:
-              min_value: 220
-              max_value: 450
+              min_value: 280
+              max_value: 600
               row_condition: "has_active_api_usage = true
               and reporting_month = date_trunc('month', current_date - interval '1 month')"
               severity: warn
