@@ -142,6 +142,11 @@ view: dim_payments_method {
     sql: ${TABLE}."PROVIDER" ;;
     description: "Represents the external PSP in which the method belongs. Details in the data column are formatted are stored against the specific payment provider specified"
   }
+  dimension: payment_method {
+    type: string
+    sql: ${TABLE}.payment_method ;;
+    description: "Payment method (bank_transfer, alviere, pay_pal, etc.)"
+  }
   dimension: provider_ref {
     type: string
     sql: ${TABLE}."PROVIDER_REF" ;;
