@@ -30,3 +30,7 @@ Boolean if Cognism is enriching the contact.
 {% docs int_account_users__is_zoominfo_enriched %}
 Boolean if Zoominfo is enriching the contact.
 {% enddocs %}
+
+{% docs int_account_users__is_org_profile_enriched %}
+Boolean if Organization profiles is enriching the contact.
+{% enddocs %}

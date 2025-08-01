@@ -103,3 +103,7 @@ models:
       - name: is_amplitude_enriched
         description: |
           {{ doc("int_account_users__is_amplitude_enriched") }}
+
+      - name: is_org_profile_enriched
+        description: |
+          {{ doc("int_account_users__is_org_profile_enriched") }}

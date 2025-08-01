@@ -93,6 +93,17 @@ amplitude_cities as (
     group by 1
 ),
 
+organization_profiles as (
+    select
+        op.profile_id,
+        dm.department_enriched,
+        op.job_title
+    from {{ ref('stg_deel_public__organization_profiles') }} as op
+        left join department_mapping as dm
+            on op.department = dm.deel_admin_department
+    qualify 1 = row_number() over(partition by op.profile_id order by op.updated_at desc)
+),
+
 final as (
     select
         -- IDs
@@ -115,12 +126,12 @@ final as (
         au.utm_place,
         coalesce(zc.zoominfo_first_name, cc.cognism_prospect_first_name, au.account_user_first_name) as first_name_enriched,
         coalesce(zc.zoominfo_last_name, cc.cognism_prospect_last_name, au.account_user_last_name) as last_name_enriched,
-        coalesce(zc.zoominfo_job_title, cc.cognism_prospect_job_title, dep.job_title) as job_title_enriched,
+        coalesce(op.job_title, zc.zoominfo_job_title, cc.cognism_prospect_job_title, dep.job_title) as job_title_enriched,
         coalesce(zc.zoominfo_management_level, cc.cognism_prospect_management_level) as management_level_enriched,
         coalesce(zc.zoominfo_direct_phone_number, cc.cognism_prospect_direct_phone_number, au.account_user_phone_number)
             as direct_phone_number_enriched,
         coalesce(zc.zoominfo_mobile_phone_number, cc.cognism_prospect_mobile_phone_number) as mobile_phone_number_enriched,
-        coalesce(zc.zoominfo_department, cc.cognism_department_enriched, dm.department_enriched) as department_enriched,
+        coalesce(op.department_enriched, zc.zoominfo_department, cc.cognism_department_enriched, dm.department_enriched) as department_enriched,
 
         --prevent mismatch in address
         case when zc.zoominfo_country is not null then zc.zoominfo_street end as street_enriched,
@@ -162,6 +173,7 @@ final as (
         zc.zoominfo_contact_id is not null as is_zoominfo_enriched,
         cc.salesforce_prospect_id is not null as is_cognism_enriched,
         ac.profile_id is not null as is_amplitude_enriched,
+        op.profile_id is not null as is_org_profile_enriched,
 
         au.account_user_created_at
     from
@@ -186,6 +198,8 @@ final as (
             on country_enriched = c.name
         left join last_revenue_date as lrd
             on au.account_user_id = lrd.account_user_id
+        left join organization_profiles as op
+            on au.deel_client_profile_id = op.profile_id
 )
 
 select * from final
