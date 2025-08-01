@@ -3,6 +3,7 @@ from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest, dbt_post_execution_callback
 from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.airflow_utils import DatasetEnum
 from deel_custom_packages.operators.fivetran import CustomFivetranOperator
 from deel_custom_packages.operators.dbt import DbtCoreOperator
 import logging
@@ -35,6 +36,7 @@ for dbt_run in dbt_configs:
     custom_dbt_command = dbt_run.get("custom_dbt_command")
     start_date = dbt_run.get("start_date", "2024-01-01")
     fivetran_timeout = dbt_run.get("fivetran_timeout", 60)
+    datasets = dbt_run.get("dataset")
 
     sla_time_minutes = timedelta(minutes=sla_time_minutes) if sla_time_minutes else None
 
@@ -108,6 +110,9 @@ for dbt_run in dbt_configs:
             on_failure_callback=dbt_post_execution_callback,
             on_success_callback=dbt_post_execution_callback,
             trigger_rule="one_success",
+            outlets=None if not datasets else [
+                DatasetEnum[dataset].value for dataset in datasets
+            ],  # pushes dataset event to trigger other dags. Throws error if dataset is not found in DatasetEnum.
         )
 
         @task

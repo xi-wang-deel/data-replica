@@ -28,6 +28,7 @@ def define_schema() -> JsonType:
                 "custom_dbt_command": {"type": "string"},
                 "start_date": {"type": "string"},
                 "fivetran_timeout": {"type": "integer"},
+                "dataset": {"type": "array", "items": {"type": "string"}},
             },
             "required": [
                 "name",

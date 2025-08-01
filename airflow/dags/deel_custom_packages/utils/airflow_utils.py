@@ -27,6 +27,9 @@ class DatasetEnum(Enum):
     CORE_DEEL_DATABASES = Dataset(
         uri=f"s3://{S3_BUCKET}/airflow/datasets/core_deel_databases", extra={}
     )
+    DBT_DS_MONTHLY__RUN_DBT_MODELS = Dataset(
+        uri="dbt_ds_monthly.run_dbt_models", extra={}
+    )
 
 
 def is_prod() -> bool:

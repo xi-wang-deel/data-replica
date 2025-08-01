@@ -64,6 +64,8 @@
   schedule_interval: "0 0 2 * *"
   dbt_models_tags: ds_monthly
   description: "Run dbt models monthly, intended only for Data Science team."
+  dataset: 
+    - DBT_DS_MONTHLY__RUN_DBT_MODELS
 
 - name: monthly
   owner: Data Platform

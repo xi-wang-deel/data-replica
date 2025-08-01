@@ -26,3 +26,4 @@ Below is an example of a configuration
 | `custom_dbt_command` | X        | A custom dbt command to be executed.                        | When passed the tags parameter is ignored. Make sure you are passing the tags or another model selector on your command.            |
 | `start_date`         | X        | Overrides the default start date (2024-01-01)               | Pass a date with the YYYY-MM-DD format.                                                                                             |
 | `fivetran_timeout`  | X         | Sets the timeout in minutes for the fivetran sync.          |   Defaults to 60 mins.   
+| `dataset`            | X        | The Airflow dataset(s) this DAG produces                    | Used to trigger downstream DAGs via Airflow's dataset feature. Accepts a string with the value of a DatasetEnum.                            |
