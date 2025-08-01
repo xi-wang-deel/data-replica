@@ -59,8 +59,6 @@ include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
 
 include: "/looker/views/onboarding/verifications/*/*fact_background_check_settings.view.lkml"
 
-include: "/looker/views/revenue/*/*fact_eor_benefit_revenues.view.lkml"
-
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
 
@@ -274,7 +272,6 @@ explore: eor_contracts {
     , -contract_hourly_report.contract_id
     , -contract_invoice.contract_id
     , -contract_personal_information.contract_id
-    , -eor_benefit_revenues.contract_id
     , -eor_contract_statuses_history.contract_id
     , -eor_off_cycle_hourly_report.contract_id
     , -eor_off_cycle_invoices.contract_id
@@ -694,12 +691,6 @@ explore: eor_contracts {
     type: left_outer
     relationship: one_to_many
     sql_on: ${organization.organization_id} = ${organization_tags.organization_id} ;;
-  }
-  join: eor_benefit_revenues {
-    from: fact_eor_benefit_revenues
-    type: left_outer
-    sql_on: ${eor_contracts_base.contract_id} = ${eor_benefit_revenues.contract_id} ;;
-    relationship: one_to_many
   }
   join: contract_deposits {
     from: contract_deposits
