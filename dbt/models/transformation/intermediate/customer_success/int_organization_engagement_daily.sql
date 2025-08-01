@@ -104,6 +104,29 @@ activities_union as ( -- Get the Gainsight activities related to the disengaged 
                 and dco.account_csm_name = 'csm urgent assist'
 
     group by 1
+
+    union all
+
+    select
+        -- Get the gong calls activities
+        do.organization_id,
+        max(conv.conversation_start_date) as last_activity_date,
+        max(case when conv.is_meeting then conv.conversation_start_date end) as last_meeting_activity_date,
+        max(conv.conversation_start_date) as last_non_email_activity_date,
+        null as last_low_engagement_activity_date,
+        max(conv.conversation_start_date) as last_high_engagement_activity_date
+    from {{ ref('int_gong_conversations') }} as conv
+        left join {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cont
+            on
+                cont.conversation_key = coalesce(conv.conversation_key, conv.meeting_key)
+                and cont.object_type = 'account'
+        left join {{ ref('base_organization') }} as do
+            on cont.object_id = do.account_id
+    where
+        conv.only_deel_attendees = false
+        and conv.number_of_attendees > 1
+        and conv.call_duration_minutes is not null
+    group by 1
 ),
 
 activities as (
