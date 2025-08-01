@@ -8,7 +8,8 @@
     incremental_strategy = 'delete+insert',
     on_schema_change = 'sync_all_columns',
     transient = false,
-    tags = ['hourly', 'weekly_full_refresh']
+    tags = ['hourly', 'weekly_full_refresh'],
+    enabled = false
   )
 }}
 
