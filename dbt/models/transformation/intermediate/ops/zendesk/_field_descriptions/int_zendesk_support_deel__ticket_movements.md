@@ -92,3 +92,31 @@ Descending order of the ticket movements on this root ticket
 Reason for ticket movement; for escalations this is either rfi or handoff. For deescalations this is the reason for deescalation
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__ticket_movements__linked_gainsight_cta_id %}
+Unique ID of the gainsight CTA that the zendesk ticket is escalated to
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_movements__linked_wb_task_id %}
+Unique ID of the WB task that the zendesk ticket is escalated to
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_movements__original_gainsight_cta_id %}
+Unique ID of the gainsight CTA that the zendesk ticket came from (normally as a result of an incorrect escalation)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_movements__original_issue_key %}
+Unique ID of the Jira issue that the zendesk ticket came from (normally as a result of an incorrect escalation)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_movements__linked_movement_solved_at %}
+The timestamp when the linked ticket/issue/gainsight/WB task is resolved
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_movements__movement_author_role %}
+Role of the user who initiated the ticket movement
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_movements__movement_author_name %}
+Name of the user who initiated the ticket movement
+{% enddocs %}
+

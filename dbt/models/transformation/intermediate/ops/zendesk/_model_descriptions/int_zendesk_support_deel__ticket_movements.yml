@@ -47,10 +47,6 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__ticket_movements__is_escalation_declined") }}
 
-      - name: is_incorrect_escalation
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__is_incorrect_escalation") }}
-
       - name: moved_from_level
         description: |
           {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_level") }}
@@ -98,3 +94,35 @@ models:
       - name: movement_reason
         description: |
           {{ doc("int_zendesk_support_deel__ticket_movements__movement_reason") }}
+
+      - name: movement_author_role
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__movement_author_role") }}
+
+      - name: movement_author_name
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__movement_author_name") }}
+
+      - name: linked_movement_solved_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__linked_movement_solved_at") }}
+
+      - name: deel_ai_conversation_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__deel_ai_conversation_id") }}
+
+      - name: linked_gainsight_cta_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__linked_gainsight_cta_id") }}
+
+      - name: original_issue_key
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__original_issue_key") }}
+
+      - name: original_gainsight_cta_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__original_gainsight_cta_id") }}
+
+      - name: linked_wb_task_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__linked_wb_task_id") }}

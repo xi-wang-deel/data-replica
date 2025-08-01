@@ -78,7 +78,7 @@ jira_escalations as (
         concat(jira.jira_project_key, ' -- ', jira.issue_type) as custom_project_key_issue_type,
         users.zendesk_user_id as first_incorrectly_escalated_zendesk_user_id,
         lower(replace(jira.correct_team, ' ', '_')) as correct_team_formatted,
-        'wrong_team_should_be_' || correct_team_formatted as incorrect_escalation_reason
+        coalesce('wrong_team_should_be_' || correct_team_formatted, lower(replace(jira.decline_reason, ' ', '_'))) as incorrect_escalation_reason
     from {{ ref('int_zendesk_support_deel__jira_links') }} as jira
         left join {{ ref('int_deel_employees') }} as users
             on jira.first_incorrectly_escalated_jira_user_id = users.jira_user_id

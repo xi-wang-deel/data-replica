@@ -71,3 +71,11 @@ models:
       - name: jira_resolved_at
         description: |
           {{ doc("int_zendesk_support_deel__jira_links__jira_resolved_at") }}
+
+      - name: decline_reason
+        description: |
+          {{ doc("int_jira_deel_issues__decline_reason") }}
+
+      - name: jira_project_key
+        description: |
+          {{ doc("jira_deel_project__key") }}
