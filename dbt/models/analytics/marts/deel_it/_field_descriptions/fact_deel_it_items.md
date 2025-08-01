@@ -411,3 +411,31 @@ purchase value amount of the asset
 {% docs fact_deel_it_items__asset_tracker_purchase_value_currency %}
 currency used for the asset purchase value
 {% enddocs %}
+
+{% docs fact_deel_it_items__variant_style %}
+The specific style or configuration of the product variant, such as color, material, or keyboard layout (e.g., US vs UK).
+{% enddocs %}
+
+{% docs fact_deel_it_items__os %}
+The operating system of the device, for example, macOS, Windows.
+{% enddocs %}
+
+{% docs fact_deel_it_items__valuation_current_value_amount_usd %}
+Current accounting estimate for this item's value in USD. Used for fixed asset and inventory calculation.
+{% enddocs %}
+
+{% docs fact_deel_it_items__valuation_initial_cost_amount_usd %}
+How much we paid to buy this item from our supplier in USD.
+{% enddocs %}
+
+{% docs fact_deel_it_items__billing_entity_id %}
+The ID of the billing entity associated with the item's contract or purchase.
+{% enddocs %}
+
+{% docs fact_deel_it_items__billing_entity_name %}
+The name of the billing entity associated with the item's contract or purchase.
+{% enddocs %}
+
+{% docs fact_deel_it_items__is_byod_item %}
+A boolean flag that is true if the item is bring your own device. I.e. owned and purchased by org, but managed on Deel IT
+{% enddocs %}

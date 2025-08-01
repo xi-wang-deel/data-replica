@@ -408,4 +408,35 @@ The id of the billing entity that this item is assigned to. This is useful for d
 The name of the billing entity that this item is assigned to. This is useful for delineating whether an item is billed under a different entity but the same organization. 
 {% enddocs %}
 
+{% docs stg_hofy_s3__items__asset_tracker_organization_id %}
+The ID of the organization associated with the item in the external asset tracker.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__asset_tracker_organization_name %}
+The name of the organization associated with the item in the external asset tracker.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__asset_tracker_uploaded_at %}
+The timestamp indicating when the item was uploaded or first recorded in the external asset tracker.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__asset_tracker_purchased_at %}
+The purchase date of the item as recorded in the external asset tracker.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__asset_tracker_end_of_life_on %}
+The expected end-of-life date for the item as recorded in the external asset tracker.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__asset_tracker_purchase_value_amount %}
+The purchase value of the item as recorded in the external asset tracker.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__asset_tracker_purchase_value_currency %}
+The currency of the purchase value for the item as recorded in the external asset tracker.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__is_byod_item %}
+A boolean flag that is true if the item is bring your own device. I.e. owned and purchased by org, but managed on Deel IT
+{% enddocs %}
 

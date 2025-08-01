@@ -70,11 +70,11 @@ models:
 
       - name: variant_style
         description: |
-          {{ doc("stg_hofy_s3__items__variant_style") }}
+          {{ doc("fact_deel_it_items__variant_style") }}
 
       - name: os
         description: |
-          {{ doc("stg_hofy_s3__items__os") }}
+          {{ doc("fact_deel_it_items__os") }}
 
       - name: asset_tracker_organization_id
         description: |
@@ -334,7 +334,7 @@ models:
 
       - name: valuation_current_value_amount_usd
         description: |
-          {{ doc("stg_hofy_s3__items__valuation_current_value_amount_usd") }}
+          {{ doc("fact_deel_it_items__valuation_current_value_amount_usd") }}
 
       - name: valuation_current_value_currency
         description: |
@@ -350,7 +350,7 @@ models:
 
       - name: valuation_initial_cost_amount_usd
         description: |
-          {{ doc("stg_hofy_s3__items__valuation_initial_cost_amount_usd") }}
+          {{ doc("fact_deel_it_items__valuation_initial_cost_amount_usd") }}
 
       - name: valuation_initial_cost_currency
         description: |
@@ -442,9 +442,12 @@ models:
 
       - name: billing_entity_id
         description: |
-          {{ doc("stg_hofy_s3__items__billing_entity_id") }}
+          {{ doc("fact_deel_it_items__billing_entity_id") }}
 
       - name: billing_entity_name
         description: |
-          {{ doc("stg_hofy_s3__items__billing_entity_name") }}
+          {{ doc("fact_deel_it_items__billing_entity_name") }}
 
+      - name: is_byod_item
+        description: |
+          {{ doc("fact_deel_it_items__is_byod_item") }}

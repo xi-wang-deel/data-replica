@@ -125,7 +125,8 @@ final as (
         "asset_tracker_purchase_value_currency" as asset_tracker_purchase_value_currency,
         "billing_entity_id" as billing_entity_id,
         "billing_entity_name" as billing_entity_name,
-        "device_age_months" as device_age_months
+        "device_age_months" as device_age_months,
+        "is_byod_item" as is_byod_item
     from source
 
 )
