@@ -105,6 +105,13 @@ view: rpt_scale_pooled_quarterly_reporting {
     value_format_name: usd_0
   }
 
+  dimension: was_scale_pooled_eolq {
+    label: "Was Scale Pooled EOLQ"
+    type: yesno
+    sql: ${TABLE}.was_scale_pooled_eolq ;;
+    description: "Flag indicating if the organization was in the Scale Pooled segment at the end of the previous quarter."
+  }
+
   dimension: is_at_risk {
     label: "Is At Risk"
     type: yesno
@@ -145,6 +152,13 @@ view: rpt_scale_pooled_quarterly_reporting {
     type: yesno
     sql: ${TABLE}.has_graduated ;;
     description: "Flag indicating if the organization hasn't churned and moved to a higher CSM segment."
+  }
+
+  dimension: is_new_client_in_scale {
+    label: "Is New Client In Scale"
+    type: yesno
+    sql: ${TABLE}.is_new_client_in_scale ;;
+    description: "Flag indicating if the organization is new (Organization ID was null at the end of the previous quarter) and is currently in Scale."
   }
 
   dimension: has_churn_main_reason {
