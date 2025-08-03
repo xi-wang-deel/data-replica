@@ -1977,6 +1977,13 @@ view: dim_organization {
     description: "Boolean, whether the organization has reseller tag in the admin platform."
   }
 
+  dimension: has_paid_all_first_invoices_ontime {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean indicating if all first invoices were paid on time."
+    sql: ${TABLE}.has_paid_all_first_invoices_ontime ;;
+  }
+
   dimension: has_paygroup_tag {
     group_label: "2) Organization Booleans"
     type: yesno
@@ -2502,6 +2509,66 @@ view: dim_organization {
       year
     ]
     sql: CAST(${TABLE}.usp_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: auto_billing_first_enabled {
+    description: "Timestamp when auto-billing was first enabled for the organization."
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.auto_billing_first_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: auto_billing_last_enabled {
+    description: "Timestamp when auto-billing was most recently enabled for the organization."
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.auto_billing_last_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: autopay_last_enabled {
+    description: "Timestamp when autopay was most recently enabled for the organization."
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.autopay_last_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ewa_activated {
+    description: "Timestamp when Earned Wage Access (currently named Anytime Pay) was first activated for the organization."
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.ewa_activated_at AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: netx_terms_created {
