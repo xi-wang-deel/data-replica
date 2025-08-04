@@ -96,6 +96,11 @@ base as (
             on r.invoice_id = i.invoice_id
     where
         r.revenue_date <= current_date()
+        and (
+            r.organization_id not in (220727)
+            or r.organization_id is null
+        ) --it's temporary due to the whitelabel revolut testing.
+        --this org was created specially for the revolut whitelabel so don't affect revolut as client
 ),
 
 previous_account_owner_input as (
