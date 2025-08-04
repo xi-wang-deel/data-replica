@@ -14,6 +14,11 @@ with final as (
         id as payment_id,
         payment_request_id,
         client_ref,
+        client_ref rlike '^[0-9]+$' as is_client_ref_numeric,
+        -- if client ref is numeric, it means it joins to a withdrawal id
+        iff(is_client_ref_numeric = true, client_ref, null)::int as transaction_id,
+        -- if client ref is alphanumeric, it means it is a payment, and the payment has a related payment request id
+        iff(is_client_ref_numeric = false, client_ref, null)::varchar as payment_client_ref,
         provider_ref,
         coalesce(data['method']['data']['bic'], data['bic'])::varchar as beneficiary_swift,
         data['method']['data']['intermediary']['bic']::varchar as intermediary_swift,

@@ -16,6 +16,9 @@ with fact_withdrawals as (
 int_payments_payment as (
     select *
     from {{ ref('int_payments_payment') }}
+    where
+        is_treasury_transfer_payment = false
+        and is_payment_request_part_payment = false
 ),
 
 int_contracts as (
@@ -485,7 +488,8 @@ final as (
         w.is_deel_card,
         count(*) over (partition by w.withdrawal_id) > 1 as is_duplicated_withdrawal,
         cbc.transaction_id is not null as is_paired_contractor_balance,
-        coalesce(abs(case when cbc.transaction_id is not null then cbc.amount_local_currency + initial_withdrawal_amount end) < 1, false) as is_contractor_balance_amount_consistent,
+        coalesce(abs(case when cbc.transaction_id is not null then cbc.amount_local_currency + initial_withdrawal_amount end) < 1, false)
+            as is_contractor_balance_amount_consistent,
         -- Dates
 
         -- Timestamps

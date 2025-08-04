@@ -58,6 +58,9 @@ payments as (
         payment_id,
         created_at
     from {{ ref('int_payments_payment') }}
+    where
+        is_treasury_transfer_payment = false
+        and is_payment_request_part_payment = false
 ),
 
 final as (

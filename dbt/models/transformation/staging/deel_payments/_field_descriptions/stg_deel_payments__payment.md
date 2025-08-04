@@ -15,6 +15,18 @@ References:
 * or `payments_admin.payment_request_parts.request_id` when `payments.method.client_type = GP_V2`
 {% enddocs %}
 
+{% docs stg_deel_payments__payment__is_client_ref_numeric %}
+Flags if the client ref is numeric or not, using regex.
+{% enddocs %}
+
+{% docs stg_deel_payments__payment__transaction_id %}
+Column referencing public.transaction.id, this happens when client ref is a numeric column
+{% enddocs %}
+
+{% docs stg_deel_payments__payment__payment_client_ref %}
+Column referencing public.transaction.id, this happens when client ref is an alphanumeric column
+{% enddocs %}
+
 {% docs stg_deel_payments__payment__provider_ref %}
 An unique payment reference from one of the external providers. External provider transaction ref.
 {% enddocs %}
@@ -206,4 +218,8 @@ the date when the payment was initiated by API
 
 {% docs stg_deel_payments__payment__debtor_details %}
 debtor details extracted from data json
+{% enddocs %}
+
+{% docs stg_deel_payments__manual_provider %}
+Payment provider identifier that was used to send the money for this payment manually in the psp portal
 {% enddocs %}

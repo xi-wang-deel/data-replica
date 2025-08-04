@@ -57,6 +57,9 @@ payments as (
         fees_provider_variable as provider_variable,
         fees_provider_cross_border as provider_crossborder
     from {{ ref('int_payments_payment') }}
+    where
+        is_treasury_transfer_payment = false
+        and is_payment_request_part_payment = false
 ),
 
 org_map as (
@@ -128,18 +131,18 @@ joins_payout as (
     from
         {{ ref('stg_deel_client_payments__client_withdrawal_details') }} as wd
         inner join withdrawal as w
-            on w.withdrawal_id = wd.withdrawal_id
+            on wd.withdrawal_id = w.withdrawal_id
         left join conversion as c
             on
                 wd.provider_fee_currency = c.to_currency
                 and wd.created_at::date = c.conversion_date
         inner join transactions as tr
-            on tr.transaction_id = w.transaction_id
+            on w.transaction_id = tr.transaction_id
         left join org_map as om
             on
                 w.paid_at::date = om.date::date
                 and tr.profile_id = om.contractor_profile_id
-        where wd.withdrawal_type = 'CLIENT_BALANCE_WITHDRAWAL'
+    where wd.withdrawal_type = 'CLIENT_BALANCE_WITHDRAWAL'
 ),
 
 union_payout as (

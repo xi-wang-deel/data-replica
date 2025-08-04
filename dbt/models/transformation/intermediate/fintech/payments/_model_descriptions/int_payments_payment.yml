@@ -24,6 +24,14 @@ models:
         description: |
           {{ doc("int_payments_payment__transaction_id") }}
 
+      - name: client_ref
+        description: |
+          {{ doc("stg_deel_payments__payment__client_ref") }}
+        
+      - name: payment_client_ref
+        description: |
+          {{ doc("stg_deel_payments__payment__payment_client_ref") }}
+
       - name: provider_ref
         description: |
           {{ doc("stg_deel_payments__payment__provider_ref") }}
@@ -57,7 +65,7 @@ models:
           {{ doc("stg_deel_payments__payment__status") }}
         data_tests:
           - accepted_values:
-              values: ["NEW", "PENDING", "PROCESSING", "FAILED", "SUCCEEDED"]
+              values: ["NEW", "PENDING", "PROCESSING", "FAILED", "SUCCEEDED", "CANCELLED", "REQUEST_FAILED", "RETRIED"]
               config:
                 severity: warn
 
@@ -188,3 +196,17 @@ models:
       - name: exceeded_limits
         description: |
           {{ doc("stg_deel_payments__payment__exceeded_limits") }}
+
+      - name: client_type
+        description: |
+          {{ doc("stg_deel_payments_method__client_type") }}
+
+      - name: is_treasury_transfer_payment
+        description: |
+          {{ doc("base_deel_payments__payment__is_treasury_transfer_payment") }}
+
+      - name: is_payment_request_part_payment
+        description: |
+          {{ doc("base_deel_payments__payment__is_payment_request_part_payment") }}
+
+

@@ -1,7 +1,7 @@
 -- base_deel_payments__payment.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_payments',
     tags = ['hourly'],
 ) }}
@@ -11,7 +11,10 @@ with final as (
         -- IDs
         p.payment_id,
         p.payment_request_id,
+        p.is_client_ref_numeric,
         p.client_ref,
+        p.transaction_id,
+        p.payment_client_ref,
         p.provider_ref,
         p.beneficiary_swift,
         p.intermediary_swift,
@@ -34,6 +37,7 @@ with final as (
         p.payment_type,
         p.payment_method_aba,
         p.uetr,
+        m.client_type,
 
         -- Numerics
         p.amount,

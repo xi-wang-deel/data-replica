@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'payment_id',
     schema = 'fintech',
     tags = ['hourly']
@@ -14,7 +14,10 @@ with final as (
         -- IDs
         payment_id,
         payment_request_id,
-        client_ref::int as transaction_id,
+        transaction_id,
+        client_ref,
+        payment_client_ref,
+
         provider_ref,
         beneficiary_swift,
         intermediary_swift,
@@ -37,6 +40,7 @@ with final as (
         payment_type,
         payment_method_aba,
         uetr,
+        client_type,
 
         -- Numerics
         amount,
@@ -55,6 +59,9 @@ with final as (
         is_error,
         error_message,
         is_wire,
+        is_treasury_transfer_payment,
+        is_payment_request_part_payment,
+
         -- Dates
 
         -- Timestamps
@@ -67,11 +74,6 @@ with final as (
         data,
         exceeded_limits
     from {{ ref('base_deel_payments__payment') }}
-    where
-        is_treasury_transfer_payment = false
-        and is_payment_request_part_payment = false
-        -- hotfix 2024-08-28: filtering out payments with client_ref that are not numeric to avoid errors
-        and try_to_numeric(client_ref) is not null
 )
 
 select *

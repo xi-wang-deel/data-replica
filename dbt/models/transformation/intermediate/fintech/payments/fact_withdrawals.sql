@@ -77,6 +77,9 @@ payments as (
         is_wire,
         method_uuid
     from {{ ref('int_payments_payment') }}
+    where
+        is_treasury_transfer_payment = false
+        and is_payment_request_part_payment = false
 ),
 
 delayed_withdrawals as (

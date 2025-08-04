@@ -20,9 +20,21 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__payment_request_id") }}
 
+      - name: is_client_ref_numeric
+        description: |
+          {{ doc("stg_deel_payments__payment__is_client_ref_numeric") }}
+
       - name: client_ref
         description: |
           {{ doc("stg_deel_payments__payment__client_ref") }}
+        
+      - name: payment_client_ref
+        description: |
+          {{ doc("stg_deel_payments__payment__payment_client_ref") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_payments__payment__transaction_id") }}
 
       - name: provider_ref
         description: |
@@ -198,5 +210,9 @@ models:
           {{ doc("stg_deel_payments__payment__initiated_at") }}
 
       - name: debtor_details
+        description: |
+          {{ doc("stg_deel_payments__payment__debtor_details") }}
+
+      - name: manual_provider
         description: |
           {{ doc("stg_deel_payments__payment__debtor_details") }}
