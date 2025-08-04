@@ -35,9 +35,9 @@ with final as (
         inserted_at,
 
         -- Semi-structured Data
-        parse_json(query_fields)::array as query_fields,
-        parse_json(query_filters)::array as query_filters,
-        parse_json(query_pivots_used)::array as query_pivots
+        try_parse_json(query_fields)::array as query_fields,
+        try_parse_json(query_filters)::array as query_filters,
+        try_parse_json(query_pivots_used)::array as query_pivots
 
     from {{ source('data_observability', 'looker_history') }}
     qualify row_number() over (partition by looker_history_id order by inserted_at desc) = 1
