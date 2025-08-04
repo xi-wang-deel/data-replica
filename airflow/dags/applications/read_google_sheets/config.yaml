@@ -413,3 +413,9 @@
   named_range: Ingestion
   schedule: HOURS_03
   owner: people
+
+- table_name: ops_performance_kpis
+  sheet_url: https://docs.google.com/spreadsheets/d/1wbZesGmF8nTa1yn4JlE0yw1cbnsI-ttBt8vGcjxtxeI/edit?gid=828703145#gid=828703145
+  named_range: ops_performance_kpis
+  schedule: DAYS_01
+  owner: ops
