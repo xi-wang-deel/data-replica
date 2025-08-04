@@ -299,7 +299,7 @@ explore: fact_jira_issues {
     from: salesforce_users
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
+    sql_on: ${contract_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
   join: fact_payroll_cycles {
