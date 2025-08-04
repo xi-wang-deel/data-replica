@@ -1191,7 +1191,8 @@
 - name: pdh_feature_adoption_monitoring
   owner: data_platform 
   type: send_query_results
-  schedule_interval: '@daily'
+  schedule_datasets:
+    - DBT_PDH_GOLDEN_DEEL_REFRESH__DBT_BUILD
   channel: C097MNBL519
   message: |
     :exclamation: Change in adoption Levels

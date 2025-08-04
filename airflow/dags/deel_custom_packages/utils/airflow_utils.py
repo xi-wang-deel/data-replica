@@ -30,6 +30,9 @@ class DatasetEnum(Enum):
     DBT_DS_MONTHLY__RUN_DBT_MODELS = Dataset(
         uri="dbt_ds_monthly.run_dbt_models", extra={}
     )
+    DBT_PDH_GOLDEN_DEEL_REFRESH__DBT_BUILD = Dataset(
+        uri="dbt_pdh_golden_deel_refresh.dbt_build", extra={}
+    )
 
 
 def is_prod() -> bool:

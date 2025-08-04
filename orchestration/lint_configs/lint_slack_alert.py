@@ -28,6 +28,7 @@ def define_schema() -> JsonType:
                 "owner": {"type": "string"},
                 "type": {"type": "string"},
                 "schedule_interval": {"type": "string"},
+                "schedule_datasets": {"type": "array"},
                 "channel": {"type": "string"},
                 "message": {"type": "string"},
                 "model": {"type": "string"},
@@ -39,10 +40,21 @@ def define_schema() -> JsonType:
                 "name",
                 "owner",
                 "type",
-                "schedule_interval",
                 "channel",
                 "message",
                 "model",
+            ],
+            "oneOf": [
+                {
+                    "required": [
+                        "schedule_interval"
+                    ]
+                },
+                {
+                    "required": [
+                        "schedule_datasets"
+                    ]
+                }
             ],
             "additionalProperties": False,
         },

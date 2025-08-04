@@ -7,6 +7,7 @@ from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import download_latest_manifest, dbt_post_execution_callback
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.operators.dbt import DbtCoreOperator
+from deel_custom_packages.utils.airflow_utils import DatasetEnum
 
 default_args = {
     "owner": get_owner("data_platform"),
@@ -41,7 +42,8 @@ dbt_build = DbtCoreOperator(
     task_id="dbt_build",
     dbt_command="dbt --use-experimental-parser build -s tag:product_data_hub tag:golden_deel",
     on_failure_callback=dbt_post_execution_callback,
-    on_success_callback=dbt_post_execution_callback
+    on_success_callback=dbt_post_execution_callback,
+    outlets=[DatasetEnum.DBT_PDH_GOLDEN_DEEL_REFRESH__DBT_BUILD.value]
 )
 
 start_task >> download_manifest >> dbt_build >> end_task

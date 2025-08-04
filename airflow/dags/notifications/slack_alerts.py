@@ -7,6 +7,7 @@ from dag_owners.owners import get_owner
 from datetime import timedelta, datetime
 from deel_custom_packages.utils.airflow_utils import log, is_prod
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, dbt_post_execution_callback
+from deel_custom_packages.utils.airflow_utils import DatasetEnum
 from deel_custom_packages.utils.slack_utils import (
     SlackMessages,
     dag_failure_callback,
@@ -42,10 +43,40 @@ with open(abs_config_path, "r") as file:
     alert_configs = yaml.safe_load(file)
 
 
+def get_dag_schedule(alert_config: dict):
+    """
+    This function returns the dag interval setup based on the
+    provided alert configuration.
+
+    Args:
+        alert_config (dict): A dictionary containing the base dag configuration.
+
+    Returns:
+        any: A value containing the DAG schedule content.
+    """
+
+    schedule = None
+
+    if alert_config.get('schedule_interval', None):
+        schedule = alert_config["schedule_interval"]
+    elif alert_config.get('schedule_datasets', None):
+        schedule = alert_config["schedule_interval"] = (
+            [DatasetEnum[dataset].value for dataset in alert_config['schedule_datasets']]
+        )
+    else:
+        raise RuntimeError(
+            f"Error when building the DAG {dag_id}, at least schedule_interval or schedule_datasets must be provided."
+        )
+
+    return schedule
+
+
 for alert in alert_configs:
     dag_id = f"{DAG_PREFIX}_{alert['name']}"
+
     if current_dag_id is not None and current_dag_id not in (dag_id, "airflow_cleanup"):
         continue
+
     default_args = {
         "owner": get_owner(alert["owner"]),
         "depends_on_past": False,
@@ -57,11 +88,11 @@ for alert in alert_configs:
 
     @dag(
         dag_id=dag_id,
-        schedule_interval=alert["schedule_interval"],
+        schedule=get_dag_schedule(alert),
         max_active_runs=1,
         catchup=False,
         tags=["slack_alert", "dynamic"],
-        default_args=default_args,
+        default_args=default_args
     )
     def slack_alerts_dag():
         @task
