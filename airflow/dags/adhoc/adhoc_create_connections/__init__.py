@@ -16,6 +16,7 @@ default_args = {
     "depends_on_past": False,
     "start_date": datetime.datetime(2023, 9, 9),
 }
+snowflake_secret_name = "deel-data-platform-snowflake"
 
 
 def create_slack_connections():
@@ -47,14 +48,18 @@ def create_snowflake_connections():
             if conn_id in ("snowflake_dbt_conn"):
                 if "private_key_content" in extras:
                     extras["private_key_content"] = Secrets.get_secret(
-                        extras["private_key_content"]
+                        secret_id=extras["private_key_content"], secret_name=snowflake_secret_name
                     )
                     # extras['private_key_content'] = extras['private_key_content']
                 if "private_key_path" in extras:
-                    extras["private_key_path"] = Secrets.get_secret(extras["private_key_path"])
+                    extras["private_key_path"] = Secrets.get_secret(
+                        secret_id=extras["private_key_path"], secret_name=snowflake_secret_name
+                    )
                     # extras['private_key_path'] = extras['private_key_path']
                 if "password" in details:
-                    details["password"] = Secrets.get_secret(details["password"])
+                    details["password"] = Secrets.get_secret(
+                        secret_id=details["password"], secret_name=snowflake_secret_name
+                    )
                     # details['password'] = details['password']
                 conn = Connection(
                     conn_id=conn_id,

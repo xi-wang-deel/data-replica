@@ -25,7 +25,7 @@ def snowflake_salesforce_enrichment_hook(**kwargs) -> SalesforceSnowflakeEnrichm
 
     return SalesforceSnowflakeEnrichmentHook(
         cognism_api_host="https://app.cognism.com",
-        cognism_api_token=Secrets.get_secret("COGNISM_API_TOKEN"),
+        cognism_api_token=Secrets.get_secret(secret_id="COGNISM_API_TOKEN", secret_name="deel-data-platform-api"),
         source_snowflake_database=os.environ.get("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB", "DEV_OUTBOUND_INTEGRATIONS"),
         target_snowflake_database=os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
         snowflake_config={

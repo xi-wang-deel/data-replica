@@ -50,7 +50,9 @@ def get_service_account_info():
     """
     Fetches the Google Sheets service account secret from AWS Secrets Manager.
     """
-    service_account_info = json.loads(Secrets.get_secret("GOOGLE_SHEET_SERVICE_ACCOUNT"))
+    service_account_info = json.loads(
+        Secrets.get_secret(secret_id="GOOGLE_SHEET_SERVICE_ACCOUNT", secret_name="deel-data-platform-api")
+    )
 
     return service_account_info
 

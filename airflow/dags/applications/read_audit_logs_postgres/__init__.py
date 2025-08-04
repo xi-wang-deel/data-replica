@@ -49,7 +49,9 @@ def audit_logs():
 
         file_path = "/tmp/audit.csv"
         raw_db = os.getenv("SNOWFLAKE_RAW_DB")
-        audit_credentials = json.loads(Secrets.get_secret("AUDIT_DB_CREDENTIALS"))
+        audit_credentials = json.loads(
+            Secrets.get_secret(secret_id="AUDIT_DB_CREDENTIALS", secret_name="deel-data-platform-snowflake")
+        )
         query = f"""
         copy(
             select

@@ -157,7 +157,7 @@ def extract_and_stage(
     """
     type = TABLE_CONFIGS[table_name]["type"]
     metadata_only = TABLE_CONFIGS[table_name].get("metadata_only", False)
-    app = App(token=Secrets.get_secret("SLACK_BOT_USER_TOKEN"))
+    app = App(token=Secrets.get_secret(secret_id="SLACK_BOT_USER_TOKEN", secret_name="deel-data-platform-api"))
 
     try:
         filepath = get_public_channel_analytics(
