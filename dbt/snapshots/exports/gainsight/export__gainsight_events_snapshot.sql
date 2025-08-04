@@ -561,7 +561,7 @@
     gsc_churn_project as (
         select
             t.organization_id,
-            t.process_completed_at,
+            date_trunc('minute', t.process_completed_at) as process_completed_at,
             t.is_all_tasks_completed_without_churn_reason,
             t.is_churn_reason_completed,
             f.value as gsid,
