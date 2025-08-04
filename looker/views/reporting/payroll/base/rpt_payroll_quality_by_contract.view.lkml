@@ -715,6 +715,14 @@ view: rpt_payroll_quality_by_contract {
     description: "Count total rejections"
   }
 
+  dimension: count_total_rejection {
+    type: number
+    group_label: "Accuracy Metrics"
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_rejection ;;
+    description: "Count total rejections"
+  }
+
   measure: count_items_adjusted_on_payroll_report {
     type: sum
     value_format_name: decimal_0
