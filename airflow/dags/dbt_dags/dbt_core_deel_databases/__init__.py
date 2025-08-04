@@ -56,6 +56,7 @@ def on_dbt_success_callback(context):
 
 
 def on_dbt_failure_callback(context):
+    logger.info("=== Starting on_dbt_failure_callback ===")
     logger.info(
         "The dbt core model execution failed. Checking if there are duplicated records."
     )
@@ -63,14 +64,17 @@ def on_dbt_failure_callback(context):
     context["task_instance"].xcom_push(key="dbt_executed_successfully", value=False)
 
     try:
+        logger.info("Checking for snapshot duplicates...")
         delete_query = check_snapshot_duplicates()
 
         if not delete_query:
+            logger.info("No duplicates found, raising AirflowException")
             raise AirflowException(
                 "No duplicates were found! dbt build Failed with another error!"
                 "check the log of dbt build task for details."
             )
 
+        logger.info("Duplicates found, sending Slack message and setting variables")
         msg = ":large_blue_circle: Found duplicated snapshots.\n"
         msg += "These are being deleetd and dbt will get built on the next run."
 
@@ -80,7 +84,9 @@ def on_dbt_failure_callback(context):
 
         dbt_log_path = os.environ["DBT_LOG_PATH"]
         upload_dbt_log_to_s3(dbt_log_path)
+        logger.info("Successfully completed try block")
     except Exception as e:
+        logger.error(f"Exception in try block: {e}")
         Variable.set("delete_dups_query", "")
         raise e
     finally:
