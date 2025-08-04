@@ -140,61 +140,248 @@ view: tickets{
       description: "Hofy Groups use this field to identify the ticket Root Cause, similar to 'Root Cause - Support field' used accross L1/L2 tickets."
     }
 
-    dimension: custom_root_cause_support {
+
+    ######## ROOT CAUSES ############
+    #################################
+    ##### Zendesk RC - Original field | Owner: @steven.underwood | Source: Sourced directly from Zendesk Customfield. Agents can update the AI-assigned root cause in the Zendesk UI.
+
+    dimension: zd_rc_0 {
       label: "Root Cause - Support"
       group_label: "Root Cause"
       type: string
-      sql: ${TABLE}.custom_root_cause_support ;;
-      description: "L1 Support assignes a root cause to identify and address the underlying issues related to the ticket"
+      sql: ${TABLE}.zd_rc_0 ;;
+      description: "L1 Support assignes a root cause to identify and address the underlying issues related to the ticket. Field Name in ZD is Root Cause - Support*"
     }
 
-  dimension: ai_root_cause {
-    label: "Root Cause - AI"
-    group_label: "Root Cause AI"
+    dimension: zd_rc_0_domain {
+      label: "Root Cause - Domain"
+      group_label: "Root Cause"
+      type: string
+      sql: case
+              when ${TABLE}.zd_rc_0_domain = '' then null
+              else ${TABLE}.zd_rc_0_domain
+            end;;
+      description: "Domain linked to the root cause to identify and address the underlying issues related to the ticket. Owner: @steven.underwood | Source: Zendesk object that stores the RC–Domain–Vertical mapping spreadsheet maintained by the Apps & Automations team"
+    }
+
+
+    dimension: zd_rc_0_product_team {
+      label: "Root Cause - Product Team"
+      group_label: "Root Cause"
+      type: string
+      sql: ${TABLE}.zd_rc_0_product_team ;;
+      description: "Product Team linked to the domain & root cause to identify and address the underlying issues related to the ticket. Owner: @steven.underwood | Source: Zendesk object that stores the RC–Domain–Vertical mapping spreadsheet maintained by the Apps & Automations team"
+    }
+
+    dimension: zd_rc_0_product_vertical {
+      label: "Root Cause - Product Vertical"
+      group_label: "Root Cause"
+      type: string
+      sql: ${TABLE}.zd_rc_0_product_vertical ;;
+      description: "Product vertical area linked to root cause to identify and address the underlying issues related to the ticket. Owner: @steven.underwood | Source: Zendesk object that stores the RC–Domain–Vertical mapping spreadsheet maintained by the Apps & Automations team"
+    }
+
+    dimension: product_area {
+      label: "Root Cause - Product Area"
+      group_label: "Root Cause"
+      type: string
+      sql:${TABLE}.product_area;;
+      description: "Product Area Customfield linked to Ticket Root Cause inside the ZD UI"
+    }
+
+  ###### Zendesk RC - New App Selector
+
+    dimension: zd_rc_from_new_app_0 {
+      label: "Root Cause (New App) - Support"
+      group_label: "Root Cause"
+      type: string
+      sql: ${TABLE}.zd_rc_from_new_app_0 ;;
+      description: "L1 Support assigns a root cause using the new app interface to identify and address underlying ticket issues. Field source: Zendesk RC - New App for Root Cause Selection."
+    }
+
+    dimension: zd_rc_from_new_app_0_domain {
+      label: "Root Cause (New App) - Domain"
+      group_label: "Root Cause"
+      type: string
+      sql: CASE
+            WHEN ${TABLE}.zd_rc_from_new_app_0_domain = '' THEN NULL
+            ELSE ${TABLE}.zd_rc_from_new_app_0_domain
+         END ;;
+      description: "Domain linked to the root cause selected via the new app. Owner: @steven.underwood | Source: Zendesk RC - New App (RC–Domain–Vertical mapping spreadsheet maintained by the Apps & Automations team)."
+    }
+
+    dimension: zd_rc_from_new_app_0_product_team {
+      label: "Root Cause (New App) - Product Team"
+      group_label: "Root Cause"
+      type: string
+      sql: ${TABLE}.zd_rc_from_new_app_0_product_team ;;
+      description: "Product Team associated with the domain/root cause from the new app selection. Owner: @steven.underwood | Source: Zendesk RC - New App (RC–Domain–Vertical mapping spreadsheet maintained by the Apps & Automations team)."
+    }
+
+    dimension: zd_rc_from_new_app_0_product_vertical {
+      label: "Root Cause (New App) - Product Vertical"
+      group_label: "Root Cause"
+      type: string
+      sql: ${TABLE}.zd_rc_from_new_app_0_product_vertical ;;
+      description: "Product vertical tied to the root cause selected in the new app. Owner: @steven.underwood | Source: Zendesk RC - New App (RC–Domain–Vertical mapping spreadsheet maintained by the Apps & Automations team)."
+    }
+
+   ##### Zendesk RC - DS Assigned RC (3) | Owner: @andrejs.delmans | Source: ML/AI model assigns a RC to ZD CX Agent conversations every 2 hours -- to be revamped
+
+    dimension: ds_zd_rc_3 {
+      label: "Root Cause (AI) - Support"
+      group_label: "Root Cause"
+      type: string
+      sql: ${TABLE}.ds_zd_rc_3 ;;
+      description: "Root cause automatically assigned by an ML/AI model to Zendesk CX Agent conversations every 2 hours. Owner: @andrejs.delmans | Source: ML/AI model assigns a RC to ZD CX Agent conversations every 2 hours -- to be revamped."
+    }
+
+    dimension: ds_zd_rc_3_domain {
+      label: "Root Cause (AI) - Domain"
+      group_label: "Root Cause"
+      type: string
+      sql: CASE
+            WHEN ${TABLE}.ds_zd_rc_3_domain = '' THEN NULL
+            ELSE ${TABLE}.ds_zd_rc_3_domain
+         END ;;
+      description: "Domain linked to the ML-assigned root cause. Owner: @andrejs.delmans | Source: ML/AI model assigns a RC to ZD CX Agent conversations every 2 hours -- to be revamped."
+    }
+
+    dimension: ds_zd_rc_3_product_team {
+      label: "Root Cause (AI) - Product Team"
+      group_label: "Root Cause"
+      type: string
+      sql: ${TABLE}.ds_zd_rc_3_product_team ;;
+      description: "Product Team associated with the domain/root cause predicted by ML/AI. Owner: @andrejs.delmans | Source: ML/AI model assigns a RC to ZD CX Agent conversations every 2 hours -- to be revamped."
+    }
+
+    dimension: ds_zd_rc_3_product_vertical {
+      label: "Root Cause (AI) - Product Vertical"
+      group_label: "Root Cause"
+      type: string
+      sql: ${TABLE}.ds_zd_rc_3_product_vertical ;;
+      description: "Product vertical associated with the ML-assigned root cause. Owner: @andrejs.delmans | Source: ML/AI model assigns a RC to ZD CX Agent conversations every 2 hours -- to be revamped."
+    }
+
+  ######-- Zendesk RC - DS Summary (1) | Owner: @rhys.thompson | Source: Uses raw Zendesk ticket transcripts between end-users & agents to generate summaries and itemized lists of issues via OpenAI. Serves as the data source for contextual_tagging(2).
+
+  dimension: ds_zd_rc_summary_1 {
+    label: "(1) Summary AI"
+    group_label: "Root Cause Summary AI"
     type: string
-    sql: ${TABLE}.ai_root_cause ;;
-    description: "AI prompt assignes a root cause from the Enablement official Master List to identify the underlying issues related to the ticket"
+    sql: ${TABLE}.ds_zd_rc_summary_1 ;;
+    description: "OpenAI generated summary of the issues discussed in the ticket. This is automatically performed for all Support zendesk tickets, as opposed to agent triggered AI summary. Owner: @rhys.thompson | Source: Uses raw Zendesk ticket transcripts between end-users & agents to generate summaries and itemized lists of issues via OpenAI."
   }
 
-  dimension: ai_domain {
-    label: "Domain AI"
-    group_label: "Root Cause AI"
+  dimension: ds_zd_rc_itemised_1 {
+    label: "(1) Summary Itemised AI"
+    group_label: "Root Cause Summary AI"
     type: string
-    sql: ${TABLE}.ai_domain ;;
-    description: "Domain mapped to the Root Cause assigned by the AI prompt. The RC is taken from the official enablement Master List"
+    sql: ${TABLE}.ds_zd_rc_itemised_1 ;;
+    description: "OpenAI generated detailed breakdown of the issues discussed in the ticket. This is automatically performed for all Support zendesk tickets, as opposed to agent triggered AI summary. Owner: @rhys.thompson | Source: Uses raw Zendesk ticket transcripts between end-users & agents to generate summaries and itemized lists of issues via OpenAI."
   }
 
-  dimension: ai_product_team {
-    label: "Product Team AI"
-    group_label: "Root Cause AI"
+  #####-- Zendesk RC - DS Contextual Summary (2)| Owner: @rhys.thompson | Source: Extracts the contextual root causes from the summaries in stg_ds_zd_summary_1 (1)
+
+  dimension: ds_zd_rc_contextual_category_2 {
+    label: "(2) Category AI"
+    group_label: "Root Cause Summary AI"
     type: string
-    sql: ${TABLE}.ai_product_team ;;
-    description: "Product Team mapped to the Root Cause assigned by the AI prompt. The RC is taken from the official enablement Master List"
+    sql: ${TABLE}.ds_zd_rc_contextual_category_2 ;;
+    description: "Contextual root cause category inferred from Zendesk agent transcripts. Do not come from a predefined list, rather represent recurrent themes in conversations.
+    Owner: @rhys.thompson
+    Model Rationale: Provides model-inferred issue categories to evaluate consistency with agent tagging."
   }
 
-  dimension: ai_product_vertical {
-    label: "Product Vertical AI"
-    group_label: "Root Cause AI"
+  dimension: ds_zd_rc_contextual_subcategory_2 {
+    label: "(2) Subcategory AI"
+    group_label: "Root Cause Summary AI"
     type: string
-    sql: ${TABLE}.ai_product_vertical ;;
-    description: "Product Vertical mapped to the Root Cause assigned by the AI prompt. The RC is taken from the official enablement Master List"
+    sql: ${TABLE}.ds_zd_rc_contextual_subcategory_2 ;;
+    description: "Subcategory of contextual RC inferred from Zendesk agent transcripts. Do not come from a predefined list, rather represent recurrent themes in conversations.
+    Owner: @rhys.thompson
+    Model Rationale: Offers more granular model-based classification for advanced analysis."
   }
 
-  dimension: ai_ticket_issue_summary {
-    label: "Ticket Issue Summary AI"
-    group_label: "Root Cause AI"
+  dimension: ds_zd_rc_contextual_summary_2 {
+    label: "(2) Summary AI"
+    group_label: "Root Cause Summary AI"
     type: string
-    sql: ${TABLE}.ai_ticket_issue_summary ;;
-    description: "AI generated summary of the issues discussed in the ticket. This is automatically performed for all Support zendesk tickets, as opposed to agent triggered AI summary."
+    sql: ${TABLE}.ds_zd_rc_contextual_summary_2 ;;
+    description: "Natural language summary of the contextual root cause (ZD). Do not come from a predefined list, rather represent recurrent themes in conversations.
+    Owner: @rhys.thompson
+    Model Rationale: Used for qualitative review of model inference; may also be shown in internal tools or dashboards."
   }
 
-  dimension: ai_ticket_issue_itemised {
-    label: "Ticket Issue Itemised AI"
-    group_label: "Root Cause AI"
+  dimension: ds_zd_rc_contextual_top_issues_2 {
+    label: "(2) Top Issues AI"
+    group_label: "Root Cause Summary AI"
     type: string
-    sql: ${TABLE}.ai_ticket_issue_itemised ;;
-    description: "AI generated detailed breakdown of the issues discussed in the ticket. This is automatically performed for all Support zendesk tickets, as opposed to agent triggered AI summary."
+    sql: ${TABLE}.ds_zd_rc_contextual_top_issues_2 ;;
+    description: "Top issues identified by contextual tagging in Zendesk ticket data.
+    Owner: @rhys.thompson
+    Model Rationale: Identifies themes within tickets to support proactive issue detection."
   }
+
+  #######-- Zendesk App -Embedded AI in ZD UI
+
+  dimension: ai_urgency_check {
+    label: "AI Urgency Check"
+    group_label: "Urgency AI"
+    type: yesno
+    sql: ${TABLE}.ai_urgency_check;;
+    description: "Field to indicate whether the Support AI flagged a ticket as urgent"
+  }
+
+  dimension: ai_urgency_comment_posted {
+    label: "Urgency Comment Posted"
+    group_label: "Urgency AI"
+    type: yesno
+    sql: ${TABLE}.ai_urgency_comment_posted;;
+    description: "Field to indicate whether the Support AI posted the urgency message in the ticket"
+  }
+
+  dimension: ai_urgency_detector_flow {
+    label: "Urgency Detector Flow"
+    group_label: "Urgency AI"
+    type: yesno
+    sql: ${TABLE}.ai_urgency_detector_flow;;
+    description: "Field to indicate whether the tickets are being checked by the AI to detect the urgency"
+  }
+
+  dimension: ai_sentiment {
+    group_label: "Zendesk AI"
+    label: "AI Sentiment"
+    type: string
+    sql: ${TABLE}.ai_sentiment ;;
+    description: "AI assigns a sentiment to the customer messages in the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
+  }
+
+  dimension: ai_sentiment_reasoning {
+    group_label: "Zendesk AI"
+    label: "AI Sentiment Reasoning"
+    type: string
+    sql: ${TABLE}.ai_sentiment_reasoning ;;
+    description: "AI assigns a reason for the sentiment it assigned to the customer messages in the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
+  }
+
+  dimension: ai_summary {
+    group_label: "Zendesk AI"
+    label: "Agent triggered AI Summary"
+    type: string
+    sql: ${TABLE}.ai_summary ;;
+    description: "AI summary of the ticket. This is generated upon agents request and provides a summary of the ticket for the agent. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
+  }
+
+  dimension: ai_sentiment_comment_count {
+    group_label: "Zendesk AI"
+    label: "AI Sentiment Comment Count"
+    type: number
+    sql: ${TABLE}.ai_sentiment_comment_count ;;
+    description: "Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
+  }
+
+  ####################################################################################
 
   dimension: absorbed_by_level {
     label: " Absorbed by level"
@@ -1111,17 +1298,6 @@ view: tickets{
       description: "Timestamp of the last calcom booking (not cancelled or rejected) start that is linked to the ticket"
     }
 
-
-    dimension: domain {
-      group_label: "Root Cause"
-      type: string
-      sql: case
-            when ${TABLE}.custom_domain = '' then null
-            else ${TABLE}.custom_domain
-          end;;
-      description: "Domain linked to the root cause to identify and address the underlying issues related to the ticket"
-    }
-
     dimension: custom_internal_help_reason {
       group_label: "Internal Help"
       type: string
@@ -1270,20 +1446,6 @@ view: tickets{
       type: string
       sql: ${TABLE}.pod_agent_assigned_atm_incident_raised ;;
       description: "Indicates POD of Agent assigned the moment the incident was raised"
-    }
-
-    dimension: domain_product_team {
-      group_label: "Root Cause"
-      type: string
-      sql: ${TABLE}.domain_product_team_mapping ;;
-      description: "Product Team linked to the domain & root cause to identify and address the underlying issues related to the ticket"
-    }
-
-    dimension: product_vertical {
-      group_label: "Root Cause"
-      type: string
-      sql: ${TABLE}.product_vertical ;;
-      description: "Product vertical area linked to root cause to identify and address the underlying issues related to the ticket"
     }
 
     dimension: custom_employee_country {
@@ -2152,13 +2314,6 @@ view: tickets{
       description: "Tickets that were to Fastlane Slack Channel. True if tickets have the following tags: 'fastlane_approved', 'fastlane_declined'"
     }
 
-    dimension: product_area {
-      group_label: "Root Cause"
-      type: string
-      sql:${TABLE}.product_area;;
-      description: "Product Area linked to Ticket Root Cause"
-    }
-
     dimension: seconds_spent_on_last_ticket_update {
       label: "Seconds Actioning Last Update"
       group_item_label: "Seconds - Last Update"
@@ -2514,38 +2669,6 @@ view: tickets{
       description: "Custom Field to explain the reason for rejecting the proactive call when choosing Other"
     }
 
-    dimension: ai_sentiment {
-      group_label: "Zendesk AI"
-      label: "AI Sentiment"
-      type: string
-      sql: ${TABLE}.ai_sentiment ;;
-      description: "AI assigns a sentiment to the customer messages in the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
-    }
-
-    dimension: ai_sentiment_reasoning {
-      group_label: "Zendesk AI"
-      label: "AI Sentiment Reasoning"
-      type: string
-      sql: ${TABLE}.ai_sentiment_reasoning ;;
-      description: "AI assigns a reason for the sentiment it assigned to the customer messages in the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
-    }
-
-    dimension: ai_summary {
-      group_label: "Zendesk AI"
-      label: "Agent triggered AI Summary"
-      type: string
-      sql: ${TABLE}.ai_summary ;;
-      description: "AI summary of the ticket. This is generated upon agents request and provides a summary of the ticket for the agent. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
-    }
-
-    dimension: ai_sentiment_comment_count {
-      group_label: "Zendesk AI"
-      label: "AI Sentiment Comment Count"
-      type: number
-      sql: ${TABLE}.ai_sentiment_comment_count ;;
-      description: "Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
-    }
-
     dimension: vensure_issue_reporter_name_and_department {
       group_label: "Vensure"
       type: string
@@ -2791,26 +2914,12 @@ view: tickets{
       description: "Issue Type defined in Ticket"
     }
 
-    dimension: manual_kyc_root_cause {
-      group_label: "CX Dimensions"
-      type: string
-      sql: ${TABLE}.manual_kyc_root_cause ;;
-      description: "KYC Root Cause"
-    }
-
     dimension: country {
       label: "Requester Country"
       group_label: "Country"
       type: string
       sql: ${TABLE}.requester_country ;;
       description: "Country Defined in Ticket"
-    }
-
-    dimension: new_kyc_request_root_cause {
-      group_label: "CX Dimensions"
-      type: string
-      sql: ${TABLE}.new_kyc_request_root_cause ;;
-      description: "New KYC Root Cause"
     }
 
     dimension: sunshine_user_id {
@@ -3176,30 +3285,6 @@ view: tickets{
       type: string
       sql: ${TABLE}.manual_long_process_category;;
       description: "Long Process Category indicated by Agent"
-    }
-
-    dimension: ai_urgency_check {
-      label: "AI Urgency Check"
-      group_label: "Urgency AI"
-      type: yesno
-      sql: ${TABLE}.ai_urgency_check;;
-      description: "Field to indicate whether the Support AI flagged a ticket as urgent"
-    }
-
-    dimension: ai_urgency_comment_posted {
-      label: "Urgency Comment Posted"
-      group_label: "Urgency AI"
-      type: yesno
-      sql: ${TABLE}.ai_urgency_comment_posted;;
-      description: "Field to indicate whether the Support AI posted the urgency message in the ticket"
-    }
-
-    dimension: ai_urgency_detector_flow {
-      label: "Urgency Detector Flow"
-      group_label: "Urgency AI"
-      type: yesno
-      sql: ${TABLE}.ai_urgency_detector_flow;;
-      description: "Field to indicate whether the tickets are being checked by the AI to detect the urgency"
     }
 
     dimension: is_on_hold_with_jira_escalated_closed {

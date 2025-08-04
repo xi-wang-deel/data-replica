@@ -63,11 +63,11 @@ view: +tickets {
 
 
   set: tickets_view_pure_set {
-    fields: [created_date, created_month, created_quarter,created_year, priority, custom_root_cause_support, escalated_from_ticket_id, was_resolution_time_sla_breached, was_requester_wait_time_sla_breached, was_first_reply_time_sla_breached,
-      was_resolution_or_frt_breached, was_next_reply_time_sla_breached, average_business_minutes_first_reply_time, average_business_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
+    fields: [created_date, created_month, created_quarter,created_year, priority, zd_rc_0, escalated_from_ticket_id, was_resolution_time_sla_breached, was_requester_wait_time_sla_breached, was_first_reply_time_sla_breached,
+      was_resolution_or_frt_breached, was_next_reply_time_sla_breached, average_business_minutes_first_reply_time, average_business_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, zd_rc_0_domain, zd_rc_0_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
       group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
       last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_public_comment, last_hrx_public_comment_created_at_raw, last_payroll_public_comment_created_at_raw, last_cx_public_comment_created_at_raw, last_hrx_or_payroll_public_comment_created_at_raw, number_of_public_comments, number_of_hrx_public_comments, times_reopened,
-      is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_dsat_remediation, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
+      is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_dsat_remediation, first_escalated_raw, is_jira_active, custom_issue_type, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
       first_assignee_age, count_incorrectly_escalated_tickets, has_tags_escalated_from_support, has_tags_deescalated_to_support, was_first_reply_time_sla_breached, incorrect_level_raise_reason, is_incorrectly_escalated_ticket,
       count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_l1_to_l2, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker, tags, all_comments_list, agent_comments_list, custom_destination_country,number_of_public_comments, number_of_agent_public_comments, number_of_requester_public_comments, number_of_internal_comments, number_of_agent_internal_comments, number_of_requester_internal_comments, number_of_hrx_public_comments, last_agent_public_comment_created_at_time, first_agent_public_comment_created_at_time, last_requester_public_comment_created_at_time, last_public_comment_created_at_time, last_cx_public_comment_created_at_time, last_hrx_public_comment_created_at_time, last_payroll_public_comment_created_at_time, last_hrx_or_payroll_public_comment_created_at_time, agent_comments_list, requester_comments_list, all_comments_list, last_agent_comment_created_at_time, last_requester_comment_created_at_time, last_comment_created_at_time, solved_date,
         distinct_assignees
@@ -77,7 +77,7 @@ view: +tickets {
   }
 
   set: ticket_detail {
-    fields: [ticket_link, created_date, solved_date, status, via_channel, requester.name, subject, assignee.name, groups.name, domain, custom_root_cause_support ]
+    fields: [ticket_link, created_date, solved_date, status, via_channel, requester.name, subject, assignee.name, groups.name, zd_rc_0_domain, zd_rc_0 ]
   }
 
   set: first_solved_detail_hs {
@@ -108,7 +108,7 @@ view: +tickets {
   }
 
   set: side_ticket_escalated_detail {
-    fields: [ticket_link , created_date, solved_date, status, assignee.name, groups.name, custom_root_cause_support, escalated_ticket_assignee]
+    fields: [ticket_link , created_date, solved_date, status, assignee.name, groups.name, zd_rc_0, escalated_ticket_assignee]
   }
 
   set: escalation_detail {
@@ -407,7 +407,7 @@ view: +tickets {
         when {% parameter digital_performance_metrics_breakdown_parameter %} = 'form_name'
           then ${form_name}
         when{% parameter digital_performance_metrics_breakdown_parameter %} = 'product_vertical'
-          then ${product_vertical}
+          then ${zd_rc_0_product_vertical}
       end
     ;;
   }
@@ -6024,12 +6024,12 @@ view: +tickets {
 
   dimension: root_cause_mismatch {
     type: string
-    label: "Agent Vs AI Root Cause Mismatch"
-    group_label: "Root Cause AI"
+    label: "Root Cause (AI) - Agent Vs AI Root Cause Mismatch"
+    group_label: "Root Cause"
     sql: CASE
-         WHEN nullif(${custom_root_cause_support}, '') is not null
-          AND nullif(${ai_root_cause}, '') is not null
-          AND ${custom_root_cause_support} != ${ai_root_cause}
+         WHEN nullif(${zd_rc_0}, '') is not null
+          AND nullif(${ds_zd_rc_3}, '') is not null
+          AND ${zd_rc_0} != ${ds_zd_rc_3}
          THEN 'Yes'
          ELSE 'No'
        END ;;
@@ -6038,33 +6038,33 @@ view: +tickets {
 
   measure: count_ai_root_cause_mismatch {
     label: "Agent Vs AI Root Cause Mismatch #"
-    group_label: "Root Cause AI"
+    group_label: "Root Cause"
     type: count
     filters: [root_cause_mismatch: "Yes"]
     description: "Number of cases where AI assigned a root cause different to Support."
-    drill_fields: [ticket_link, custom_root_cause_support, ai_root_cause]
+    drill_fields: [ticket_link, zd_rc_0, ds_zd_rc_3]
   }
 
   measure: percent_root_cause_mismatch {
     label: "Agent Vs AI Root Cause Mismatches %"
-    group_label: "Root Cause AI"
+    group_label: "Root Cause"
     type: number
     sql: (COUNT(CASE WHEN ${root_cause_mismatch} = 'Yes' THEN 1 END))
-       / NULLIF(COUNT(CASE WHEN nullif(${custom_root_cause_support}, '') is not null
-                            AND nullif(${ai_root_cause}, '') is not null
+       / NULLIF(COUNT(CASE WHEN nullif(${zd_rc_0}, '') is not null
+                            AND nullif(${ds_zd_rc_3}, '') is not null
                       THEN 1 END), 0) ;;
     value_format: "0.0%"
     description: "Percentage of cases where AI and Support root causes are different."
-    drill_fields: [ticket_link, custom_root_cause_support, ai_root_cause]
+    drill_fields: [ticket_link, zd_rc_0, ds_zd_rc_3]
   }
 
   dimension: ai_assigned_but_support_null {
     label: "AI Assigned but Support Null"
-    group_label: "Root Cause AI"
+    group_label: "Root Cause"
     type: string
     sql: CASE
-         WHEN nullif(${ai_root_cause}, '') is not null
-          AND nullif(${custom_root_cause_support}, '') is null
+         WHEN nullif(${ds_zd_rc_3}, '') is not null
+          AND nullif(${zd_rc_0}, '') is null
          THEN 'Yes'
          ELSE 'No'
        END ;;
@@ -6073,22 +6073,22 @@ view: +tickets {
 
   measure: count_ai_assigned_but_support_null {
     label: "AI Assigned but Support Null #"
-    group_label: "Root Cause AI"
+    group_label: "Root Cause"
     type: count
     filters: [ai_assigned_but_support_null: "Yes"]
     description: "Number of cases where AI assigned a root cause but Support did not."
-    drill_fields: [ticket_link, custom_root_cause_support, ai_root_cause]
+    drill_fields: [ticket_link, zd_rc_0, ds_zd_rc_3]
   }
 
   measure: percent_ai_assigned_but_support_null {
     label: "AI Assigned but Support Null %"
-    group_label: "Root Cause AI"
+    group_label: "Root Cause"
     type: number
     sql: (COUNT(CASE WHEN ${ai_assigned_but_support_null} = 'Yes' THEN 1 END))
       / NULLIF(COUNT(*), 0) ;;
     value_format: "0.0%"
     description: "Percentage of cases where AI assigned a root cause but Support did not."
-    drill_fields: [ticket_link, custom_root_cause_support, ai_root_cause]
+    drill_fields: [ticket_link, zd_rc_0, ds_zd_rc_3]
   }
 
   measure: count_ai_urgency_check {
