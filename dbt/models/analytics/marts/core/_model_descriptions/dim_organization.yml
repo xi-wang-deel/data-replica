@@ -1278,6 +1278,10 @@ models:
         description: |
           {{ doc("base_organization__auto_billing_last_enabled_at") }}
 
+      - name: autopay_first_enabled_at
+        description: |
+          {{ doc("base_organization__autopay_first_enabled_at") }}
+
       - name: autopay_last_enabled_at
         description: |
           {{ doc("base_organization__autopay_last_enabled_at") }}

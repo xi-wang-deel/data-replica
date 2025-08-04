@@ -685,6 +685,7 @@ final as (
         base_organization.workforce_planning_last_enabled_at,
         base_organization.auto_billing_first_enabled_at,
         base_organization.auto_billing_last_enabled_at,
+        base_organization.autopay_first_enabled_at,
         base_organization.autopay_last_enabled_at,
         base_organization.ewa_activated_at,
 

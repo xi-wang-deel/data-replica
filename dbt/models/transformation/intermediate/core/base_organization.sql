@@ -344,6 +344,7 @@ auto_billing_enabled as (
             and max(created_at) is not null,
             false
         ) as is_auto_billing_enabled,
+        min(iff(payment_method_type = 'pull', created_at, null)) as autopay_first_enabled_at,
         max(iff(payment_method_type = 'pull', created_at, null)) as autopay_last_enabled_at,
         max(iff(payment_method_type = 'pull', disabled_at, null)) as autopay_last_disabled_at,
         coalesce(
@@ -942,7 +943,7 @@ final as (
         org.is_whitelabel_enabled,
         org.is_skip_severance_deposit_enabled,
         org.is_skip_sensitive_severance_deposit_enabled,
-        iff(ewa.ewa_organizations_id is not null and ewa.status = 'active', true, false) as is_earned_wage_access_enabled,
+        iff(ewa.ewa_organizations_id is not null and ewa.status = 'ACTIVE', true, false) as is_earned_wage_access_enabled,
         wfp.is_workforce_planning_enabled,
         ado.organization_id is not null as is_active_deel_talent_partner,
 
@@ -1035,6 +1036,7 @@ final as (
             as deel_engage_last_enabled_at,
         abe.auto_billing_first_enabled_at,
         abe.auto_billing_last_enabled_at,
+        abe.autopay_first_enabled_at,
         abe.autopay_last_enabled_at,
         ewa.ewa_activated_at,
         usp.usp_enabled_at,

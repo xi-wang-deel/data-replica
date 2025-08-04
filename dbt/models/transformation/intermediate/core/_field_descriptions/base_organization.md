@@ -546,6 +546,10 @@ Timestamp when auto-billing was first enabled for the organization.
 Timestamp when auto-billing was most recently enabled for the organization.
 {% enddocs %}
 
+{% docs base_organization__autopay_first_enabled_at %}
+Timestamp when autopay was first enabled for the organization.
+{% enddocs %}
+
 {% docs base_organization__autopay_last_enabled_at %}
 Timestamp when autopay was most recently enabled for the organization.
 {% enddocs %}
