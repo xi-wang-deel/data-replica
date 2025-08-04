@@ -271,6 +271,36 @@ view: fact_treasury_transactions {
     description: ""
   }
 
+  dimension_group: transaction_value {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.transaction_value_date ;;
+    description: "Date that is used by banks to build the Closing Ledger Balance"
+  }
+
+  dimension_group: transaction_as_of {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.transaction_as_of_date ;;
+    description: "Date that is used by banks to build the EOD Closing Available Balance"
+  }
+
 #}
 
 ##################
