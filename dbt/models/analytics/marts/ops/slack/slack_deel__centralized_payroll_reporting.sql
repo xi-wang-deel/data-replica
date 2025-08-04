@@ -74,13 +74,13 @@ zendesk__country_tickets as (-- Extracts Zendesk ticket information for payroll-
             on t.ticket_id = thf.ticket_id
         left join {{ ref('zendesk_support_deel__satisfaction_rating') }} as sr
             on t.ticket_id = sr.ticket_id
-    where (t.custom_root_cause_support not in (
+    where (t.zd_rc_0 not in (
         'other__random/spam__random/spam',
         'l1_voicemail__spam',
         'platform__account_log_in__2fa__authenticator_app',
         'other__duplicate_conversation__duplicate_conversation'
     )
-    or t.custom_root_cause_support is null)
+    or t.zd_rc_0 is null)
     and g.group_category = 'Payroll'
     and thf.solved >= {{ reporting_start_week }}
 ),

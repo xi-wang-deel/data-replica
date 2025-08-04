@@ -9,7 +9,7 @@
 --0 zendesk_support_deel__tickets sourced directly from ZD, Agent can update the AI-assigned RC in Zendesk UI
 --1 stg_data_science_deel__zendesk_ticket_summary @rhys forms the source of data for (2) so is actively maintained
 --2 stg_data_science_deel__deel_ai_tagging_contextual_root_cause_agent @Rhys do not come from a predefined list, rather represent recurrent themes
---3a stg_data_science_deel__ai_root_cause --ML/AI model assigns a RC to CS Agent conversations every 2 hours to be revamped by @andrei
+--3a stg_data_science_deel__ai_root_cause --ML/AI model assigns a RC from the predefined taxonomy list to CS Agent conversations every 2 hours to be revamped by @andrei
 --3b stg_data_science_deel__deel_ai_root_cause --ML/AI model assigns a RC to Deel-AI conversations 1 day after the most recent message to be revamped by @andrei
 
 with stg_zd_tickets_0 as ( -- Owner: @steven.underwood | Source: Sourced directly from Zendesk. Agents can update the AI-assigned root cause in the Zendesk UI.
@@ -98,7 +98,7 @@ zd_tickets as (
         t.ticket_id,
         t.deel_ai_conversation_id,
 
-        --0
+        --0 Zendesk RC - Original field
         t.zd_rc_0,
         coalesce(legacy_rc.legacy_custom_domain, dptm.domain_label) as zd_rc_0_domain, -- coalesce takes legacy values from before 30th October 2024
         coalesce(legacy_rc.legacy_custom_product_team, dptm.product_team_label) as zd_rc_0_product_team, -- coalesce takes legacy values from before 30th October 2024
@@ -106,23 +106,23 @@ zd_tickets as (
         coalesce(dptm.primary_product_code, 'no_primary_product_attributed') as zd_rc_0_primary_product_code,
         coalesce(legacy_rc.root_cause_team, dptm.product_vertical_label) as zd_rc_0_product_vertical,
 
-        --temp for comparison between original RC field & Root Cause Selector app
+        --0 Zendesk RC - New App Selector temp for comparison between original RC field & Root Cause Selector app
         t.zd_rc_from_new_app_0,
         dptm1.domain_label as zd_rc_from_new_app_0_domain,
         dptm1.product_team_label as zd_rc_from_new_app_0_product_team,
         dptm1.product_vertical_label as zd_rc_from_new_app_0_product_vertical,
 
-        --3
+        --3 Zendesk RC - DS Assigned RC (3)
         zd_rc_3.ds_zd_rc_3,
         dptm2.domain_label as ds_zd_rc_3_domain,
         dptm2.product_team_label as ds_zd_rc_3_product_team,
         dptm2.product_vertical_label as ds_zd_rc_3_product_vertical,
 
-        --1
+        --1 Zendesk RC - DS Summary (1)
         zd_summary_1.ds_zd_rc_summary_1,
         zd_summary_1.ds_zd_rc_itemised_1,
 
-        --2
+        --2 Zendesk RC - DS Contextual (2)
         zd_contextual_2.ds_zd_rc_contextual_category_2,
         zd_contextual_2.ds_zd_rc_contextual_subcategory_2,
         zd_contextual_2.ds_zd_rc_contextual_summary_2,
@@ -151,13 +151,13 @@ zd_tickets as (
 ai_conversations as (
     select
 
-        --1
+        --1 Deel AI RC - DS Summary (1)
         coalesce(ai_summary_1.deel_ai_conversation_id, ai_contextual_2.deel_ai_conversation_id, ai_rc_3.deel_ai_conversation_id)
             as deel_ai_conversation_id,
         ai_summary_1.ds_ai_rc_summary_1,
         ai_summary_1.ds_ai_rc_itemised_1,
 
-        --2
+        --2 Deel AI RC - DS Contextual (2)
         ai_contextual_2.ds_ai_rc_contextual_category_2,
         ai_contextual_2.ds_ai_rc_contextual_subcategory_2,
         ai_contextual_2.ds_ai_rc_contextual_summary_2,
@@ -165,7 +165,7 @@ ai_conversations as (
         ai_contextual_2.ds_ai_rc_contextual_category_probability_2,
         ai_contextual_2.ds_ai_rc_contextual_subcategory_probability_2,
 
-        --3
+        --3 Deel AI RC - DS Assigned RC (3)
         ai_rc_3.ds_ai_rc_3
 
     from

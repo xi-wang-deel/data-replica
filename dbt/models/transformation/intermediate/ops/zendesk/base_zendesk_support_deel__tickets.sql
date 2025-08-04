@@ -31,7 +31,7 @@ with tickets as (
     select *
     from {{ ref('stg_zendesk_support_deel__tickets') }}
 ),
-
+{#
 legacy_root_cause_mapping as (
     /*
     This CTE brings in a the old mapping model for tickets created before 30th october 2024.
@@ -64,7 +64,7 @@ field_option as (
 business_unit_zendesk_mapping as (
     select *
     from {{ ref('business_unit_zendesk_mapping') }}
-),
+),#}
 
 tickets_tags as ( --CTE to filter out the tags used to identify the custom channels
     select
@@ -190,7 +190,7 @@ channel_mappings as (
 
 ),
 
-domain_product_team_matching as (
+{#domain_product_team_matching as (
     select
         rc.root_cause_raw_name,
         rc.root_cause_display_name,
@@ -207,7 +207,7 @@ domain_product_team_matching as (
         left join field_option as product_team
             on rc.formatted_product_team = lower(product_team.name)
     group by all
-),
+),#}
 
 final as (
     select
@@ -255,14 +255,9 @@ final as (
         channel.via_channel_category,
         tickets.via_source_from_title,
         tickets.relationship_to_source,
-        tickets.root_cause_employee_experience,
-        tickets.custom_root_cause_support,
-        tickets.root_cause_selector_app,
         tickets.user_role_in_admin,
         tickets.issue_type,
-        tickets.manual_kyc_root_cause,
         tickets.requester_country,
-        tickets.new_kyc_request_root_cause,
         tickets.employee_country,
         tickets.employee_country_enterprise,
         tickets.support_internal_help_request_type,
@@ -282,7 +277,8 @@ final as (
         tickets.csat_answer1,
         tickets.csat_answer2,
         tickets.csat_additional_feedback,
-        coalesce(legacy_rc.legacy_custom_domain, cm.domain_label) as custom_domain, -- coalesce takes legacy values from before 30th October 2024
+
+        {#coalesce(legacy_rc.legacy_custom_domain, cm.domain_label) as custom_domain, -- coalesce takes legacy values from before 30th October 2024
         coalesce(legacy_rc.legacy_custom_product_team, cm.product_team_label) as custom_product_team, -- coalesce takes legacy values from before 30th October 2024
         coalesce(buzm.business_unit, 'no_business_unit_attributed') as business_unit, -- will update these to the lines below once columns are added to root cause table
         coalesce(buzm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
@@ -293,7 +289,7 @@ final as (
         --temp for comparison between original RC field & Root Cause Selector app
         cm1.domain_label as custom_domain_selector_app,
         cm1.product_team_label as custom_product_team_selector_app,
-        cm1.product_vertical_label as product_vertical_selector_app,
+        cm1.product_vertical_label as product_vertical_selector_app,#}
 
         tickets.internal_help_reason,
         tickets.why_sla_missed,
@@ -316,9 +312,12 @@ final as (
         tickets.incident_comment,
         tickets.what_action_is_required_from_payroll,
         tickets.choose_the_stakeholder,
-        tickets.ai_sentiment,
-        tickets.ai_sentiment_reasoning,
-        tickets.ai_summary,
+        tickets.zd_app_ai_sentiment,
+        tickets.zd_app_ai_sentiment_reasoning,
+        tickets.zd_app_ai_summary,
+        tickets.zd_app_ai_urgency_check,
+        tickets.zd_app_ai_urgency_comment_posted,
+        tickets.zd_app_ai_urgency_detector_flow,
         tickets.vensure_issue_reporter_name_and_department,
         tickets.vensure_escalation_topic,
         tickets.vensure_issue_urgency,
@@ -340,10 +339,10 @@ final as (
         tickets.escalation_macro_type,
         tickets.fintech_escalation_type,
 
-        airc.ai_root_cause,
-        cm2.domain_label as ai_domain,
-        cm2.product_team_label as ai_product_team,
-        cm2.product_vertical_label as ai_product_vertical,
+        --airc.ai_root_cause,
+        --cm2.domain_label as ai_domain,
+        --cm2.product_team_label as ai_product_team,
+        --cm2.product_vertical_label as ai_product_vertical,
 
         sft.sf_tier,
         sfz.sf_team_size,
@@ -361,7 +360,7 @@ final as (
         o.name as organization_name,
 
         -- Numerics
-        tickets.ai_sentiment_comment_count,
+        tickets.zd_app_ai_sentiment_comment_count,
         tickets.seconds_spent_on_last_ticket_update,
         tickets.total_seconds_spent_on_ticket,
 
@@ -373,9 +372,6 @@ final as (
         tickets.was_manager_involved,
         tickets.has_manager_reviewed,
         tickets.is_this_a_long_process,
-        tickets.ai_urgency_check,
-        tickets.ai_urgency_comment_posted,
-        tickets.ai_urgency_detector_flow,
         tickets.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
         tickets.can_be_handled_by_the_support_team,
         tickets.is_long_process_workbench_link_valid,
@@ -396,10 +392,10 @@ final as (
 
     from
         tickets
-        left join domain_product_team_matching as cm
-            on tickets.custom_root_cause_support = cm.root_cause_raw_name
-        left join domain_product_team_matching as cm1
-            on tickets.root_cause_selector_app = cm1.root_cause_raw_name
+        --left join domain_product_team_matching as cm
+        --    on tickets.custom_root_cause_support = cm.root_cause_raw_name
+        --left join domain_product_team_matching as cm1
+        --    on tickets.root_cause_selector_app = cm1.root_cause_raw_name
         left join channel_mappings as channel
             on tickets.ticket_id = channel.ticket_id
         left join sf_tier as sft
@@ -416,14 +412,14 @@ final as (
             on tickets.ticket_id = all_tags.ticket_id
         left join ticket_form
             on tickets.ticket_form_id = ticket_form.form_id
-        left join business_unit_zendesk_mapping as buzm
-            on tickets.custom_product_team = buzm.custom_product_team
-        left join legacy_root_cause_mapping as legacy_rc -- relevant only for ticket before 39th Oct 2024
-            on tickets.ticket_id = legacy_rc.ticket_id
-        left join ai_root_causes as airc
-            on tickets.ticket_id = airc.ticket_id
-        left join domain_product_team_matching as cm2
-            on airc.ai_root_cause = cm2.root_cause_raw_name
+        --left join business_unit_zendesk_mapping as buzm
+        --    on tickets.custom_product_team = buzm.custom_product_team
+        --left join legacy_root_cause_mapping as legacy_rc -- relevant only for ticket before 39th Oct 2024
+        --    on tickets.ticket_id = legacy_rc.ticket_id
+        --left join ai_root_causes as airc
+        --    on tickets.ticket_id = airc.ticket_id
+        --left join domain_product_team_matching as cm2
+        --    on airc.ai_root_cause = cm2.root_cause_raw_name
         left join organizations as o
             on tickets.organization_id = o.organization_id
         left join first_comment_type as c

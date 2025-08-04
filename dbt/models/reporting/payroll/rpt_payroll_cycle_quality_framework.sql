@@ -101,19 +101,19 @@ zendesk_payroll_tickets as (
     select
         date_trunc(month, t.created_at) as month,
         d.alpha_2 as country,
-        sum(iff(t.custom_domain = 'Payroll Payslips', 1, 0)) as count_payslip_tickets,
-        sum(iff(t.custom_domain = 'Payroll Calculations', 1, 0)) as count_payroll_calcs_tickets,
-        sum(iff(t.custom_domain = 'Payroll Invoices', 1, 0)) as count_payroll_invoices_tickets,
-        sum(iff(t.custom_domain = 'Payroll Adjustments', 1, 0)) as count_payroll_adjustments_tickets,
-        sum(iff(t.custom_domain = 'Payroll Payouts', 1, 0)) as count_payroll_payouts_tickets,
+        sum(iff(t.zd_rc_0_domain = 'Payroll Payslips', 1, 0)) as count_payslip_tickets,
+        sum(iff(t.zd_rc_0_domain = 'Payroll Calculations', 1, 0)) as count_payroll_calcs_tickets,
+        sum(iff(t.zd_rc_0_domain = 'Payroll Invoices', 1, 0)) as count_payroll_invoices_tickets,
+        sum(iff(t.zd_rc_0_domain = 'Payroll Adjustments', 1, 0)) as count_payroll_adjustments_tickets,
+        sum(iff(t.zd_rc_0_domain = 'Payroll Payouts', 1, 0)) as count_payroll_payouts_tickets,
         count(*) as count_total_tickets
     from
         {{ ref('zendesk_support_deel__tickets') }} as t
         left join {{ ref('stg_seeds_countries') }} as d
             on t.employee_country = d.zendesk_employee_country
     where
-        t.domain_product_team_mapping in ('Payroll', 'Global Payroll')
-        and t.custom_domain in ('Payroll Payslips', 'Payroll Calculations', 'Payroll Invoices', 'Payroll Payouts', 'Payroll Adjustments')
+        t.zd_rc_0_product_team in ('Payroll', 'Global Payroll')
+        and t.zd_rc_0_domain in ('Payroll Payslips', 'Payroll Calculations', 'Payroll Invoices', 'Payroll Payouts', 'Payroll Adjustments')
     group by date_trunc(month, t.created_at), d.alpha_2
 ),
 
@@ -177,7 +177,7 @@ pcc_messages as (
         left join {{ ref('zendesk_support_deel__tickets') }} as z
             on psm.zendesk_ticket_id = z.ticket_id
         left join {{ ref('payroll_quality_root_causes') }} as rc
-            on z.custom_root_cause_support = rc.root_cause
+            on z.zd_rc_0 = rc.root_cause
     where
         psm.payroll_step in ('PAYROLL_PACKAGE', 'PAYROLL_SUBMISSION')
         and psm.affected_employee_contract_id is not null
@@ -539,8 +539,8 @@ g2n_status as (
 pcc_status as (
     select
         pcc.*,
-        z.custom_domain,
-        z.custom_root_cause_support as last_chat_load_root_cause,
+        z.zd_rc_0_domain,
+        z.zd_rc_0 as last_chat_load_root_cause,
         row_number() over (partition by pcc.payroll_event_id order by pcc.request_created_at desc) as rank_pcc
     from {{ ref('payroll_support_messages') }} as pcc
         left join {{ ref('zendesk_support_deel__tickets') }} as z
@@ -551,7 +551,7 @@ last_pcc as (
     select
         payroll_event_id,
         zendesk_ticket_id,
-        concat('PCC:', custom_domain) as custom_domain,
+        concat('PCC:', zd_rc_0_domain) as custom_domain,
         last_chat_load_root_cause
     from pcc_status
     where rank_pcc = 1
@@ -560,14 +560,14 @@ last_pcc as (
 pcc_error as (
     select
         pcc.*,
-        z.custom_domain,
-        z.custom_root_cause_support as last_chat_load_root_cause,
+        z.zd_rc_0_domain as custom_domain,
+        z.zd_rc_0 as last_chat_load_root_cause,
         row_number() over (partition by pcc.payroll_event_id order by pcc.request_created_at desc) as rank_pcc
     from {{ ref('payroll_support_messages') }} as pcc
         left join {{ ref('zendesk_support_deel__tickets') }} as z
             on pcc.zendesk_ticket_id = z.ticket_id
         inner join {{ ref('payroll_quality_root_causes') }} as rc
-            on z.custom_root_cause_support = rc.root_cause
+            on z.zd_rc_0 = rc.root_cause
 ),
 
 last_pcc_error as (

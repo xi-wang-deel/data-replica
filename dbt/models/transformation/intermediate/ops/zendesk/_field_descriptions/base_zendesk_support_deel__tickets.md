@@ -11,23 +11,6 @@ Category of the channel/Tool they used to communicate with us:
 7.Other: not included in any previous category
 {% enddocs %}
 
-{% docs base_zendesk_support_deel__tickets__business_unit %}
-Business unit used for core modelling
-{% enddocs %}
-
-{% docs base_zendesk_support_deel__tickets__primary_product_code %}
-Primary product code used for core modelling
-1.dhr
-2.eor
-3.gp
-4.ic
-5.mob
-6.no_primary_product_attributed
-7.peo
-8.shd
-9.usp
-{% enddocs %}
-
 {% docs base_zendesk_support_deel__tickets__core_ops_program %}
 Core ops program from manual mapping
 {% enddocs %}

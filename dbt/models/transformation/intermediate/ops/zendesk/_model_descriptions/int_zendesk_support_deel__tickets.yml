@@ -4,14 +4,7 @@ models:
   - name: int_zendesk_support_deel__tickets
     config:
       group: ops
-    meta:
-      impact_analysis_arguments: {
-        dimension: "custom_domain",
-        date_field: "created_at",
-        metrics: {
-          ticket_id: "count_distinct"
-        }
-      }
+
     description: |
       
       Intermediate model on a ticket id granularity (one row per ticket).
@@ -244,21 +237,21 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__agent_resolution") }}
 
-      - name: ai_sentiment
+      - name: zd_app_ai_sentiment
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_sentiment") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_sentiment") }}
 
-      - name: ai_sentiment_comment_count
+      - name: zd_app_ai_sentiment_comment_count
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_sentiment_comment_count") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_sentiment_comment_count") }}
 
-      - name: ai_sentiment_reasoning
+      - name: zd_app_ai_sentiment_reasoning
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_sentiment_reasoning") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_sentiment_reasoning") }}
 
-      - name: ai_summary
+      - name: zd_app_ai_summary
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_summary") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_summary") }}
 
       - name: all_tags_aggregated
         description: |
@@ -343,46 +336,6 @@ models:
       - name: csat_reason
         description: |
           {{ doc("zendesk_support_deel_tickets__csat_reason") }}
-
-      - name: custom_domain
-        description: |
-          {{ doc("zendesk_support_deel_tickets__custom_domain") }}
-
-      - name: custom_product_team
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets__custom_product_team") }}
-
-      - name: product_vertical
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets__product_vertical") }}
-
-      - name: custom_root_cause_support
-        description: |
-          {{ doc("zendesk_support_deel_tickets__custom_root_cause_support") }}
-
-      - name: ai_root_cause
-        description: |
-          {{ doc("stg_data_science_deel__ai_root_cause__ai_root_cause") }}
-
-      - name: ai_domain
-        description: |
-          {{ doc("zendesk_support_deel_tickets__custom_domain") }}
-
-      - name: ai_product_team
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets__custom_product_team") }}
-
-      - name: ai_product_vertical
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets__product_vertical") }}
-
-      - name: ai_ticket_issue_summary
-        description: |
-          {{ doc("stg_data_science_deel__zendesk_ticket_summary__issue_summary") }}
-
-      - name: ai_ticket_issue_itemised
-        description: |
-          {{ doc("stg_data_science_deel__zendesk_ticket_summary__issue_itemised") }}
 
       - name: deel_advance_decision
         description: |
@@ -760,17 +713,17 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__is_this_a_long_process") }}
 
-      - name: ai_urgency_check
+      - name: zd_app_ai_urgency_check
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_urgency_check") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_urgency_check") }}
 
-      - name: ai_urgency_comment_posted
+      - name: zd_app_ai_urgency_comment_posted
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_urgency_comment_posted") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_urgency_comment_posted") }}
 
-      - name: ai_urgency_detector_flow
+      - name: zd_app_ai_urgency_detector_flow
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_urgency_detector_flow") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_urgency_detector_flow") }}
 
       - name: issue_type
         description: |
@@ -800,17 +753,9 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__link_to_open_deel_article_used") }}
 
-      - name: manual_kyc_root_cause
-        description: |
-          {{ doc("zendesk_support_deel_tickets__manual_kyc_root_cause") }}
-
       - name: manual_long_process_category
         description: |
           {{ doc("zendesk_support_deel_tickets__manual_long_process_category") }}
-
-      - name: new_kyc_request_root_cause
-        description: |
-          {{ doc("zendesk_support_deel_tickets__new_kyc_request_root_cause") }}
 
       - name: opening_team_identity
         description: |
@@ -831,10 +776,6 @@ models:
       - name: pod_priority_case
         description: |
           {{ doc("int_zendesk_support_deel__tickets__pod_priority_case") }}
-
-      - name: primary_product_code
-        description: |
-          {{ doc("base_zendesk_support_deel__tickets__primary_product_code") }}
 
       - name: priority
         description: |
@@ -887,10 +828,6 @@ models:
       - name: requester_country
         description: |
           {{ doc("zendesk_support_deel_tickets__requester_country") }}
-
-      - name: root_cause_employee_experience
-        description: |
-          {{ doc("zendesk_support_deel_tickets__root_cause_employee_experience") }}
 
       - name: second_group_ever
         description: |
@@ -1450,4 +1387,73 @@ models:
       - name: number_of_requester_attachments
         description: |
           {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_attachments") }}
+
+      # Zendesk RC - Original field
+      - name: zd_rc_0
+        description: |
+          {{ doc("int_root_causes__zd_rc_0") }}
+      - name: zd_rc_0_domain
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_domain") }}
+      - name: zd_rc_0_product_team
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_product_team") }}
+      - name: zd_rc_0_business_unit
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_business_unit") }}
+      - name: zd_rc_0_primary_product_code
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_primary_product_code") }}
+      - name: zd_rc_0_product_vertical
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_product_vertical") }}
+
+      # Zendesk RC - New App Selector
+      - name: zd_rc_from_new_app_0
+        description: |
+          {{ doc("int_root_causes__zd_rc_from_new_app_0") }}
+      - name: zd_rc_from_new_app_0_domain
+        description: |
+          {{ doc("int_root_causes__zd_rc_from_new_app_0_domain") }}
+      - name: zd_rc_from_new_app_0_product_team
+        description: |
+          {{ doc("int_root_causes__zd_rc_from_new_app_0_product_team") }}
+      - name: zd_rc_from_new_app_0_product_vertical
+        description: |
+          {{ doc("int_root_causes__zd_rc_from_new_app_0_product_vertical") }}
+
+      # Zendesk RC - Model RC (3)
+      - name: ds_zd_rc_3
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_3") }}
+      - name: ds_zd_rc_3_domain
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_3_domain") }}
+      - name: ds_zd_rc_3_product_team
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_3_product_team") }}
+      - name: ds_zd_rc_3_product_vertical
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_3_product_vertical") }}
+
+      # Zendesk RC - DS Summary (1)
+      - name: ds_zd_rc_summary_1
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_summary_1") }}
+      - name: ds_zd_rc_itemised_1
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_itemised_1") }}
+      # Zendesk RC - DS Contextual (2)
+      - name: ds_zd_rc_contextual_category_2
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_contextual_category_2") }}
+      - name: ds_zd_rc_contextual_subcategory_2
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_contextual_subcategory_2") }}
+      - name: ds_zd_rc_contextual_summary_2
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_contextual_summary_2") }}
+      - name: ds_zd_rc_contextual_top_issues_2
+        description: |
+          {{ doc("int_root_causes__ds_zd_rc_contextual_top_issues_2") }}
 

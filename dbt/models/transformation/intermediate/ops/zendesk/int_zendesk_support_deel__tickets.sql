@@ -73,13 +73,18 @@ int_aisat_scores as (
     from {{ ref('int_aisat_scores') }}
 ),
 
-ai_zendesk_ticket_summary as (
+int_root_causes as (
+    select *
+    from {{ ref('int_root_causes') }}
+),
+
+{#ai_zendesk_ticket_summary as (
     select
         ticket_id,
         issue_summary,
         issue_itemised
     from {{ ref('stg_data_science_deel__zendesk_ticket_summary') }}
-),
+),#}
 
 zendesk_ticket_comments as (
     select *
@@ -248,14 +253,11 @@ final as (
         t.via_source_from_id,
         t.via_source_from_title,
         t.relationship_to_source,
-        t.root_cause_employee_experience,
-        t.custom_root_cause_support,
+        --t.custom_root_cause_support,
         t.user_role_in_admin,
         t.issue_type,
-        t.manual_kyc_root_cause,
         t.requester_country,
         requester.role as requester_role,
-        t.new_kyc_request_root_cause,
         coalesce(t.employee_country, t.employee_country_enterprise) as employee_country,
         t.support_internal_help_request_type,
         t.opening_team_identity,
@@ -299,18 +301,42 @@ final as (
         aisat.total_final_aisat_score,
         aisat.ticket_aisat_count,
 
-        -- Custom fields
-        t.custom_domain, --will update name later
-        t.custom_product_team, --will update name later
-        t.business_unit, -- used for core modeling
-        t.primary_product_code, -- used for core modeling
-        t.product_vertical,
-        t.ai_root_cause,
-        t.ai_domain,
-        t.ai_product_team,
-        t.ai_product_vertical,
-        ai_summary.issue_summary as ai_ticket_issue_summary,
-        ai_summary.issue_itemised as ai_ticket_issue_itemised,
+        -- Root Cause details
+        -- Zendesk RC - Original field
+        rootcause.zd_rc_0,
+        rootcause.zd_rc_0_domain,
+        rootcause.zd_rc_0_product_team,
+        rootcause.zd_rc_0_business_unit,
+        rootcause.zd_rc_0_primary_product_code,
+        rootcause.zd_rc_0_product_vertical,
+        -- Zendesk RC - New App Selector
+        rootcause.zd_rc_from_new_app_0,
+        rootcause.zd_rc_from_new_app_0_domain,
+        rootcause.zd_rc_from_new_app_0_product_team,
+        rootcause.zd_rc_from_new_app_0_product_vertical,
+        -- Zendesk RC - DS Assigned RC (3)
+        rootcause.ds_zd_rc_3,
+        rootcause.ds_zd_rc_3_domain,
+        rootcause.ds_zd_rc_3_product_team,
+        rootcause.ds_zd_rc_3_product_vertical,
+        -- Zendesk RC - DS Summary (1)
+        rootcause.ds_zd_rc_summary_1,
+        rootcause.ds_zd_rc_itemised_1,
+        -- Zendesk RC - DS Contextual (2)
+        rootcause.ds_zd_rc_contextual_category_2,
+        rootcause.ds_zd_rc_contextual_subcategory_2,
+        rootcause.ds_zd_rc_contextual_summary_2,
+        rootcause.ds_zd_rc_contextual_top_issues_2,
+        -- Zendesk App -Embedded AI in ZD UI
+        t.zd_app_ai_sentiment,
+        t.zd_app_ai_sentiment_reasoning,
+        t.zd_app_ai_sentiment_comment_count,
+        t.zd_app_ai_summary,
+        t.zd_app_ai_urgency_check,
+        t.zd_app_ai_urgency_comment_posted,
+        t.zd_app_ai_urgency_detector_flow,
+
+        --Others
         t.internal_help_reason,
         t.why_sla_missed,
         t.how_easy_difficult_was_this_to_handle,
@@ -329,9 +355,6 @@ final as (
         t.incident_type,
         t.has_manager_reviewed,
         t.is_this_a_long_process,
-        t.ai_urgency_check,
-        t.ai_urgency_comment_posted,
-        t.ai_urgency_detector_flow,
         t.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
         t.can_be_handled_by_the_support_team,
         t.is_long_process_workbench_link_valid,
@@ -339,13 +362,9 @@ final as (
         t.incident_comment,
         t.what_action_is_required_from_payroll,
         t.choose_the_stakeholder,
-        t.ai_sentiment,
-        t.ai_sentiment_reasoning,
         t.reason_for_fast_lane,
         t.proactive_call_rejection_reason,
         t.proactive_call_rejection_reason_other,
-        t.ai_sentiment_comment_count,
-        t.ai_summary,
         t.vensure_issue_reporter_name_and_department,
         t.vensure_escalation_topic,
         t.vensure_issue_urgency,
@@ -619,8 +638,10 @@ final as (
             on t.requester_id = requester.user_id
         left join int_aisat_scores as aisat
             on t.ticket_id = aisat.ticket_id
-        left join ai_zendesk_ticket_summary as ai_summary
-            on t.ticket_id = ai_summary.ticket_id
+        left join int_root_causes as rootcause
+            on t.ticket_id = rootcause.ticket_id
+        --left join ai_zendesk_ticket_summary as ai_summary
+        --    on t.ticket_id = ai_summary.ticket_id
         left join payroll_communication_center as pcc
             on t.ticket_id = pcc.zendesk_ticket_id
         left join payroll_affected_employee as pae

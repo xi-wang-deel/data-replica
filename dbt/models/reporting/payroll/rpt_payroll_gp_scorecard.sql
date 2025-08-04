@@ -138,9 +138,9 @@ l1_chatload as (
         left join {{ ref('zendesk_support_deel__groups') }} as g
             on t.group_id = g.group_id
     where
-        t.domain_product_team_mapping = 'Global Payroll'
-        and t.domain_product_team_mapping not ilike '%peo%'
-        and t.domain_product_team_mapping not ilike '%eor%'
+        t.zd_rc_0_product_team = 'Global Payroll'
+        and t.zd_rc_0_product_team not ilike '%peo%'
+        and t.zd_rc_0_product_team not ilike '%eor%'
         and g.name ilike '%L1%'
         and t.created_at >= '2023-06-01'
     group by 1

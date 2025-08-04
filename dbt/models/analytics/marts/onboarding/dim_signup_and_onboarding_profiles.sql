@@ -25,7 +25,7 @@ with zendesk_tickets as (
             on zd_support_tickets.requester_id = zd_support_users.user_id
         inner join {{ ref('stg_deel_public__profile') }} as profiles
             on zd_support_users.email = profiles.email
-    where lower(zd_support_tickets.product_vertical) = 'onboarding'
+    where lower(zd_support_tickets.zd_rc_0_product_vertical) = 'onboarding'
     -- getting earliest ticket for each profile
     qualify row_number() over (partition by profiles.profile_id order by zd_support_tickets.created_at asc) = 1
 ),

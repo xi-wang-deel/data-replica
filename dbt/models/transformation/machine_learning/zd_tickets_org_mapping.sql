@@ -13,12 +13,12 @@ with tickets as (
         u.email as submitter_email,
         t.created_at,
         case
-            when t.ai_sentiment = 'positive_sentiment' then 1
-            when t.ai_sentiment = 'negative_sentiment' then 0
+            when t.zd_app_ai_sentiment = 'positive_sentiment' then 1
+            when t.zd_app_ai_sentiment = 'negative_sentiment' then 0
         end
             as ai_sentiment
     from
-        {{ ref('base_zendesk_support_deel__tickets') }} as t
+        {{ ref('int_zendesk_support_deel__tickets') }} as t
         left join {{ ref('stg_zendesk_support_deel__groups') }} as g
             on t.group_id = g.group_id
         left join {{ ref('stg_zendesk_support_deel__users') }} as u
@@ -29,9 +29,9 @@ with tickets as (
         and (t.via_channel != 'side_conversation' or t.via_channel is null)
         and (t.form_name != 'Support Internal requests' or t.form_name is null)
         and g.group_category = 'L1 Support'
-        and t.custom_root_cause_support not like '%other__internal_email'
-        and t.custom_root_cause_support not like '%other__random/spam__random/spam'
-        and t.custom_root_cause_support not like '%other__duplicate_conversation__duplicate_conversation'
+        and t.zd_rc_0 not like '%other__internal_email'
+        and t.zd_rc_0 not like '%other__random/spam__random/spam'
+        and t.zd_rc_0 not like '%other__duplicate_conversation__duplicate_conversation'
 ),
 
 client_to_org as (

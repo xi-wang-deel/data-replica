@@ -240,8 +240,8 @@ customers_contact as (
     where
         psm.payroll_step in ('PAYROLL_PAYMENT', 'OTHER_REQUESTS')
         and psm.affected_employee_contract_id is not null
-        and z.custom_root_cause_support like 'global_payroll%'
-        and z.custom_root_cause_support not like '%question%'
+        and z.zd_rc_0 like 'global_payroll%'
+        and z.zd_rc_0 not like '%question%'
     group by psm.payroll_event_id, c.contract_oid
 ),
 

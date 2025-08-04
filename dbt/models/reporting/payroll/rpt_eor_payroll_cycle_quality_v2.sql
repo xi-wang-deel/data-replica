@@ -127,7 +127,7 @@ pcc_messages as (
         left join {{ ref('zendesk_support_deel__tickets') }} as z
             on psm.zendesk_ticket_id = z.ticket_id
         left join {{ ref('payroll_quality_root_causes') }} as rc
-            on z.custom_root_cause_support = rc.root_cause
+            on z.zd_rc_0 = rc.root_cause
     where
         1 = 1
         -- psm.payroll_step in ('PAYROLL_PACKAGE', 'PAYROLL_SUBMISSION')

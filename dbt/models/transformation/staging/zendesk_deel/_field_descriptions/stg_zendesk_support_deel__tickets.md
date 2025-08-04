@@ -412,15 +412,15 @@ Agent input if screenshare was used with customer
 Destination country for mobility team
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__ai_sentiment %} 
+{% docs zendesk_support_deel_tickets__zd_app_ai_sentiment %} 
 AI assigns a sentiment to the customer messages in the conversation
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__ai_sentiment_reasoning %} 
+{% docs zendesk_support_deel_tickets__zd_app_ai_sentiment_reasoning %} 
 AI assigns a reason for the sentiment it assigned to the customer messages in the conversation
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__ai_summary %} 
+{% docs zendesk_support_deel_tickets__zd_app_ai_summary %} 
 AI summary of the overall ticket.
 {% enddocs %}
 
@@ -436,7 +436,7 @@ Custom Field to explain the reason for rejecting the proactive call
 Custom Field to explain the reason for rejecting the proactive call when choosing "Other"
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__ai_sentiment_comment_count %} 
+{% docs zendesk_support_deel_tickets__zd_app_ai_sentiment_comment_count %} 
 Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. 
 {% enddocs %}
 
@@ -492,15 +492,15 @@ Custom field to indicate whether there is an error related to payslip or payment
 Custom field to indicate whether the ticket is a long process
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__ai_urgency_check %} 
+{% docs zendesk_support_deel_tickets__zd_app_ai_urgency_check %} 
 Custom field to indicate whether the Support AI flagged a ticket as urgent
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__ai_urgency_comment_posted %} 
+{% docs zendesk_support_deel_tickets__zd_app_ai_urgency_comment_posted %} 
 Custom field to indicate whether the Support AI posted the urgency message in the ticket
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__ai_urgency_detector_flow %} 
+{% docs zendesk_support_deel_tickets__zd_app_ai_urgency_detector_flow %} 
 Custom field to indicate whether the tickets are being checked by the AI to detect the urgency
 {% enddocs %}
 

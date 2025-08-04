@@ -247,19 +247,19 @@ zendesk_payroll_tickets as (
     select
         date_trunc(month, t.created_at) as month,
         d.alpha_2 as country,
-        count_if(t.custom_domain = 'Payroll Payslips') as count_payslip_tickets,
-        count_if(t.custom_domain = 'Payroll Calculations') as count_payroll_calcs_tickets,
-        count_if(t.custom_domain = 'Payroll Invoices') as count_payroll_invoices_tickets,
-        count_if(t.custom_domain = 'Payroll Adjustments') as count_payroll_adjustments_tickets,
-        count_if(t.custom_domain = 'Payroll Payouts') as count_payroll_payouts_tickets,
+        count_if(t.zd_rc_0_domain = 'Payroll Payslips') as count_payslip_tickets,
+        count_if(t.zd_rc_0_domain = 'Payroll Calculations') as count_payroll_calcs_tickets,
+        count_if(t.zd_rc_0_domain = 'Payroll Invoices') as count_payroll_invoices_tickets,
+        count_if(t.zd_rc_0_domain = 'Payroll Adjustments') as count_payroll_adjustments_tickets,
+        count_if(t.zd_rc_0_domain = 'Payroll Payouts') as count_payroll_payouts_tickets,
         count(*) as count_total_tickets
     from
         {{ ref('zendesk_support_deel__tickets') }} as t
         left join {{ ref('stg_seeds_countries') }} as d
             on t.employee_country = d.zendesk_employee_country
     where
-        t.domain_product_team_mapping in ('Payroll', 'Global Payroll')
-        and t.custom_domain in ('Payroll Payslips', 'Payroll Calculations', 'Payroll Invoices', 'Payroll Payouts', 'Payroll Adjustments')
+        t.zd_rc_0_product_team in ('Payroll', 'Global Payroll')
+        and t.zd_rc_0_domain in ('Payroll Payslips', 'Payroll Calculations', 'Payroll Invoices', 'Payroll Payouts', 'Payroll Adjustments')
     group by month, country
 ),
 

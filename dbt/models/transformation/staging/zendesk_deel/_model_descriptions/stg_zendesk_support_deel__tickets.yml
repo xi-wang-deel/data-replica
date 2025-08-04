@@ -321,17 +321,17 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__is_this_a_long_process") }}
 
-      - name: ai_urgency_check
+      - name: zd_app_ai_urgency_check
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_urgency_check") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_urgency_check") }}
 
-      - name: ai_urgency_comment_posted
+      - name: zd_app_ai_urgency_comment_posted
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_urgency_comment_posted") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_urgency_comment_posted") }}
 
-      - name: ai_urgency_detector_flow
+      - name: zd_app_ai_urgency_detector_flow
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_urgency_detector_flow") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_urgency_detector_flow") }}
 
       - name: is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment
         description: |
@@ -421,17 +421,17 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__destination_country") }}
 
-      - name: ai_sentiment
+      - name: zd_app_ai_sentiment
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_sentiment") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_sentiment") }}
 
-      - name: ai_sentiment_reasoning
+      - name: zd_app_ai_sentiment_reasoning
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_sentiment_reasoning") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_sentiment_reasoning") }}
 
-      - name: ai_summary
+      - name: zd_app_ai_summary
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_summary") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_summary") }}
 
       - name: reason_for_fast_lane
         description: |
@@ -445,9 +445,9 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__proactive_call_rejection_reason_other") }}
 
-      - name: ai_sentiment_comment_count
+      - name: zd_app_ai_sentiment_comment_count
         description: |
-          {{ doc("zendesk_support_deel_tickets__ai_sentiment_comment_count") }}
+          {{ doc("zendesk_support_deel_tickets__zd_app_ai_sentiment_comment_count") }}
 
       - name: vensure_issue_reporter_name_and_department
         description: |

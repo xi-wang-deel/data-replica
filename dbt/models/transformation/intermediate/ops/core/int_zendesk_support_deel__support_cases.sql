@@ -196,12 +196,12 @@ final as (
         root_ticket.first_group_category_ever as initial_group_category,
         root_ticket.via_channel,
         root_ticket.via_channel_category,
-        root_ticket.custom_root_cause_support as root_cause_support,
-        root_ticket.custom_domain as domain,
-        root_ticket.custom_product_team as product_team, --will update name later
-        root_ticket.product_vertical,
-        root_ticket.business_unit,
-        root_ticket.primary_product_code,
+        root_ticket.zd_rc_0 as root_cause_support,
+        root_ticket.zd_rc_0_domain as domain,
+        root_ticket.zd_rc_0_product_team as product_team, --will update name later
+        root_ticket.zd_rc_0_product_vertical as product_vertical,
+        root_ticket.zd_rc_0_business_unit as business_unit,
+        root_ticket.zd_rc_0_primary_product_code as primary_product_code,
         requester.last_created_profile_type as profile_type,
         requester.worker_type,
         requester.email as requester_email,
@@ -218,7 +218,7 @@ final as (
             end
         ) as support_case_status,
         case
-            when tm.last_group_category = 'Mobility' and root_ticket.custom_domain <> 'Mobility'
+            when tm.last_group_category = 'Mobility' and root_ticket.zd_rc_0_domain <> 'Mobility'
                 then 'Other Mobility'
             {% for group_category, case_type in case_type_mapping.items() %}
                 when tm.last_group_category = '{{ group_category }}'
@@ -226,8 +226,8 @@ final as (
             {% endfor %}
             else tm.last_group_category
         end as case_type,
-        root_ticket.ai_ticket_issue_summary, -- zendesk ticket summary
-        root_ticket.ai_ticket_issue_itemised, -- zendesk ticket itemised
+        root_ticket.ds_zd_rc_summary_1 as ai_ticket_issue_summary, -- zendesk ticket summary
+        root_ticket.ds_zd_rc_itemised_1 as ai_ticket_issue_itemised, -- zendesk ticket itemised
         -- Numerics
         tm.movements,
         tm.escalations,

@@ -52,7 +52,7 @@ zendesk as (
         e.contract_oid,
         count(distinct case
             when
-                z.custom_root_cause_support not in ('other__internal_email') -- exclude welcome email
+                z.zd_rc_0 not in ('other__internal_email') -- exclude welcome email
                 and req.worker_type = 'eor'
                 and z.via_channel <> 'side_conversation'
                 and z.form_name <> 'support internal requests'

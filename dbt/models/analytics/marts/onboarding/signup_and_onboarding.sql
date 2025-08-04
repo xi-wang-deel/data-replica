@@ -212,7 +212,7 @@ zd_tickets as (
     from {{ ref('zendesk_support_deel__tickets') }} as zdt
         inner join {{ ref('int_zendesk_support_deel__users') }} as zdu on zdt.requester_id = zdu.user_id
         inner join {{ ref('dim_profile') }} as dp on zdu.email = dp.email
-    where lower(zdt.product_vertical) = 'onboarding'
+    where lower(zdt.zd_rc_0_product_vertical) = 'onboarding'
     group by 1
 ),
 

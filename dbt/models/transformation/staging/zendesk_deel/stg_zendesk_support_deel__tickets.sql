@@ -55,8 +55,8 @@ with final as (
         tic.custom_role as user_role_in_admin,
         tic.custom_issue_type as issue_type,
         tic.custom_manual_kyc_root_cause as manual_kyc_root_cause,
-        tic.custom_country as requester_country,
         tic.custom_new_kyc_request_root_cause as new_kyc_request_root_cause,
+        tic.custom_country as requester_country,
         tic.custom_employee_country as employee_country,
         split_part(tic.custom_employee_country_enterprise_, '_clone', 1) as employee_country_enterprise,
         tic.custom_support_internal_help_request_type as support_internal_help_request_type,
@@ -135,9 +135,9 @@ with final as (
         tic.custom_incident_comment as incident_comment,
         tic.custom_what_action_is_required_from_payroll_ as what_action_is_required_from_payroll,
         tic.custom_please_choose_the_stakeholder as choose_the_stakeholder,
-        tic.custom_ai_sentiment as ai_sentiment,
-        tic.custom_ai_sentiment_reasoning as ai_sentiment_reasoning,
-        tic.custom_ai_summary as ai_summary,
+        tic.custom_ai_sentiment as zd_app_ai_sentiment,
+        tic.custom_ai_sentiment_reasoning as zd_app_ai_sentiment_reasoning,
+        tic.custom_ai_summary as zd_app_ai_summary,
         nullif(tic.custom_vensure_issue_reporter_name_and_department, '') as vensure_issue_reporter_name_and_department,
         nullif(tic.custom_vensure_escalation_topic, '') as vensure_escalation_topic,
         nullif(tic.custom_vensure_issue_urgency, '') as vensure_issue_urgency,
@@ -164,7 +164,7 @@ with final as (
         tic.custom_fin_tech_client_invoices_and_client_payments_escalation_type as fintech_escalation_type,
 
         -- Numerics
-        tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,
+        tic.custom_ai_sentiment_comment_count as zd_app_ai_sentiment_comment_count,
         tic.custom_time_spent_last_update_sec_ as seconds_spent_on_last_ticket_update,
         tic.custom_total_time_spent_sec_ as total_seconds_spent_on_ticket,
 
@@ -176,9 +176,9 @@ with final as (
         tic.custom_manager_involved as was_manager_involved,
         tic.custom_manager_reviewed as has_manager_reviewed,
         tic.custom_is_this_a_long_process_ as is_this_a_long_process,
-        tic.custom_ai_urgency_check as ai_urgency_check,
-        tic.custom_ai_urgency_comment_posted as ai_urgency_comment_posted,
-        tic.custom_ticket_in_ai_urgency_detector_flow as ai_urgency_detector_flow,
+        tic.custom_ai_urgency_check as zd_app_ai_urgency_check,
+        tic.custom_ai_urgency_comment_posted as zd_app_ai_urgency_comment_posted,
+        tic.custom_ticket_in_ai_urgency_detector_flow as zd_app_ai_urgency_detector_flow,
         case
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'potential_payroll_qa_error' then true
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'no_potential_payroll_qa_error' then false

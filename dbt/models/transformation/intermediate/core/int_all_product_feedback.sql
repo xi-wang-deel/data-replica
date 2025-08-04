@@ -48,8 +48,8 @@ l1 as (
             else ti.description
         end as message,
         case
-            when ti.custom_product_team = 'Mobility' then 'Immigration'
-            else ti.custom_product_team
+            when ti.zd_rc_0_product_team = 'Mobility' then 'Immigration'
+            else ti.zd_rc_0_product_team
         end as team,
         'L1' as type
     from

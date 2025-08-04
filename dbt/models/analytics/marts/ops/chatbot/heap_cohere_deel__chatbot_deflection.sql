@@ -21,12 +21,12 @@ select
     df.enduser_profile_type,
     df.workflow_name as last_workflow_name,
     df.final_root_cause as last_root_cause_in_workflow,
-    t.custom_root_cause_support as zd_ticket_root_cause,
-    coalesce(df.final_root_cause, t.custom_root_cause_support) as root_cause_merged,
+    t.zd_rc_0 as zd_ticket_root_cause,
+    coalesce(df.final_root_cause, t.zd_rc_0) as root_cause_merged,
     df.agent_email,
     u.pod_affiliation as agent_pod,
     df.user_email,
-    t.custom_domain as domain,
+    t.zd_rc_0_domain as domain,
 
     -- Numerics
 
