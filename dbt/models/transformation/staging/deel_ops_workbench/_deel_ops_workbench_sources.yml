@@ -5,23 +5,27 @@ sources:
     database: RAW
     tables:
       - name: activity_logs
-      - name: ops_workbench_tasks
-      - name: ops_workbench_task_logs
-      - name: ops_users
-      - name: task_configurations
-      - name: custom_field_values
-      - name: custom_field_configurations
       - name: ops_team_users
-      - name: ops_teams
       - name: ops_roles
       - name: processes
       - name: process_steps
       - name: process_external_steps
       - name: process_templates
-      - name: custom_task_statuses
-      - name: status_packs
       - name: ops_workbench_task_notes
       - name: task_jira_issues
       - name: jira_issues
       - name: tasks_zendesk_tickets
       - name: zendesk_tickets
+
+  - name: deel_ops_workbench_stream
+    database: raw
+    tables:
+      - name: ops_workbench_task_logs_live
+      - name: custom_task_statuses_live
+      - name: status_packs_live
+      - name: ops_workbench_tasks_live
+      - name: ops_users_live
+      - name: task_configurations_live
+      - name: ops_teams_live
+      - name: custom_field_configurations_live
+      - name: custom_field_values_live

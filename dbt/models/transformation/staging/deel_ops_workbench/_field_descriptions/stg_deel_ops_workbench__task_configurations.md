@@ -56,14 +56,6 @@ Boolean indicating if the task is manually created.
 Boolean indicating if the SLA computation excludes the weekends.
 {% enddocs %}
 
-{% docs stg_deel_ops_workbench__task_configurations__sla_start_statuses %}
-Task statuses for which the SLA should start.
-{% enddocs %}
-
-{% docs stg_deel_ops_workbench__task_configurations__sla_pause_statuses %}
-Task statuses for which the SLA should pause.
-{% enddocs %}
-
 {% docs stg_deel_ops_workbench__task_configurations__jira_request_type_id %}
 The external ID of a Jira Service Desk form migrated to Workbench.
 {% enddocs %}
@@ -74,16 +66,4 @@ Indicates whether the task configuration is mirroring a Jira Service Desk form.
 
 {% docs stg_deel_ops_workbench__task_configurations__is_task_config_archived %}
 Indicates whether the task configuration is archived.
-{% enddocs %}
-
-{% docs stg_deel_ops_workbench__task_configurations__is_sla_paused_by_escalated_status %}
-Indicates whether the task SLA is paused when its moved to ESCALATED
-{% enddocs %}
-
-{% docs stg_deel_ops_workbench__task_configurations__is_sla_paused_by_on_hold_status %}
-Indicates whether the task SLA is paused when its moved to ON HOLD
-{% enddocs %}
-
-{% docs stg_deel_ops_workbench__task_configurations__is_sla_paused_by_status_change %}
-Indicates whether the task SLA is paused by any status change
 {% enddocs %}

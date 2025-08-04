@@ -71,18 +71,6 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations__is_task_config_archived") }}
 
-      - name: is_sla_paused_by_escalated_status
-        description: |
-          {{ doc("stg_deel_ops_workbench__task_configurations__is_sla_paused_by_escalated_status") }}
-
-      - name: is_sla_paused_by_on_hold_status
-        description: |
-          {{ doc("stg_deel_ops_workbench__task_configurations__is_sla_paused_by_on_hold_status") }}
-
-      - name: is_sla_paused_by_status_change
-        description: |
-          {{ doc("stg_deel_ops_workbench__task_configurations__is_sla_paused_by_status_change") }}
-
       - name: task_config_created_at
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations__created_at") }}
@@ -94,11 +82,3 @@ models:
       - name: fivetran_synced_at
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations___fivetran_synced") }}
-
-      - name: sla_start_statuses
-        description: |
-          {{ doc("stg_deel_ops_workbench__task_configurations__sla_start_statuses") }}
-
-      - name: sla_pause_statuses
-        description: |
-          {{ doc("stg_deel_ops_workbench__task_configurations__sla_pause_statuses") }}

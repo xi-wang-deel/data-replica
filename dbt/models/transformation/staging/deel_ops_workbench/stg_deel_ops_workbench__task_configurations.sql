@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_ops_workbench',
-    tags = ['hourly']
+    tags = ['workbench_live']
   )
 }}
 
@@ -33,23 +33,17 @@ with final as (
         is_sla_excluding_weekends,
         jira_request_type_id is not null as is_jira_form_mirrored,
         coalesce(is_archived, false) as is_task_config_archived,
-        array_contains('ESCALATED'::variant, sla_pause_statuses) as is_sla_paused_by_escalated_status,
-        array_contains('ON_HOLD'::variant, sla_pause_statuses) as is_sla_paused_by_on_hold_status,
-        (array_size(sla_pause_statuses) = 0) as is_sla_paused_by_status_change,
 
         -- Dates
         -- Timestamps
-        created_at as task_config_created_at,
-        updated_at as task_config_updated_at,
-        _fivetran_synced as fivetran_synced_at,
+        created_at::timestamp_tz as task_config_created_at,
+        updated_at::timestamp_tz as task_config_updated_at,
+        flow_published_at::timestamp_tz as fivetran_synced_at
 
         -- Semi-structured data
-        sla_start_statuses,
-        sla_pause_statuses
 
-    from {{ source('deel_ops_workbench', 'task_configurations') }}
-    where _fivetran_deleted = false
-
+    from {{ source('deel_ops_workbench_stream', 'task_configurations_live') }}
+    where "_meta/op" != 'd'
 )
 
 select *

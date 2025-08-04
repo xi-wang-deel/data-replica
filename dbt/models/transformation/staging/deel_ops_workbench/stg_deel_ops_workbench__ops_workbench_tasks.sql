@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_ops_workbench',
-    tags = ['hourly']
+    tags = ['workbench_live']
   )
 }}
 
@@ -34,17 +34,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        due_at,
-        updated_at,
-        completed_at,
-        sla_started_at,
-        sla_paused_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        due_at::timestamp_tz as due_at,
+        updated_at::timestamp_tz as updated_at,
+        completed_at::timestamp_tz as completed_at,
+        sla_started_at::timestamp_tz as sla_started_at,
+        sla_paused_at::timestamp_tz as sla_paused_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
-    from {{ source('deel_ops_workbench', 'ops_workbench_tasks') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ops_workbench_stream', 'ops_workbench_tasks_live') }}
+    where "_meta/op" != 'd'
 )
 
 select *

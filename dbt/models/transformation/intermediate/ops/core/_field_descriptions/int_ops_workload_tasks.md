@@ -132,4 +132,3 @@ Work email address of the latest assignee of the task
 {% docs int_ops_workload_tasks__sla_target_at %}
 Timestamp when the task is expected to be completed
 {% enddocs %}
-

@@ -63,3 +63,4 @@ sources:
       - name: transaction_live
       - name: customfields_live
       - name: contractcustomfields_live
+      - name: my_sales_ops_workbench_extras_live

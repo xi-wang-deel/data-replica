@@ -100,3 +100,15 @@ JSON object mapping each custom field name to its corresponding value for the ta
 {% docs int_ops_workbench_tasks__number_of_sales_credits %}
 Count of unique sales credits linked to a Workbench task.
 {% enddocs %}
+
+{% docs int_ops_workbench_tasks__is_sla_paused_by_escalated_status %}
+Set as FALSE bc field was upstream deprecated
+{% enddocs %}
+
+{% docs int_ops_workbench_tasks__is_sla_paused_by_on_hold_status %}
+Set as FALSE bc field was upstream deprecated
+{% enddocs %}
+
+{% docs int_ops_workbench_tasks__is_sla_paused_by_status_change %}
+Set as FALSE bc field was upstream deprecated
+{% enddocs %}

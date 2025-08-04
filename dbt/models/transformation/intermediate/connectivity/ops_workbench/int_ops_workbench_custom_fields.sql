@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'task_id',
     schema = 'connectivity',
-    tags = ['hourly']
+    tags = ['workbench_live']
 ) }}
 
 with final as (

@@ -4,7 +4,7 @@
       config(
         materialized = 'view',
         schema = 'deel_ops_workbench',
-        tags = ['hourly']
+        tags = ['workbench_live']
       )
     }}
 
@@ -24,12 +24,12 @@ with final as (
         -- booleans
 
         -- timestamps
-        created_at as custom_task_status_created_at,
-        updated_at as custom_task_status_updated_at,
-        _fivetran_synced as fivetran_synced_at
+        created_at::timestamp_tz as custom_task_status_created_at,
+        updated_at::timestamp_tz as custom_task_status_updated_at,
+        flow_published_at::timestamp_tz as fivetran_synced_at
         -- Semi-structured data
-    from {{ source('deel_ops_workbench', 'custom_task_statuses') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ops_workbench_stream', 'custom_task_statuses_live') }}
+    where "_meta/op" != 'd'
 
 )
 

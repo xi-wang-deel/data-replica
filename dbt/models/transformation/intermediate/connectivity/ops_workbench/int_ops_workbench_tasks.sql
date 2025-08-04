@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'task_id',
     schema = 'connectivity',
-    tags = ['hourly']
+    tags = ['workbench_live']
 ) }}
 
 with ops_workbench_task_logs as (
@@ -223,7 +223,7 @@ task_credits as (  -- mysales credits per task
         tasks.task_id,
         count(distinct mysales.credit_id) as number_of_credits
     from {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }} as tasks
-    inner join {{ ref('stg_deel_public__my_sales_ops_workbench_extras') }} as mysales
+    inner join {{ ref('stg_deel_public_stream__my_sales_ops_workbench_extras') }} as mysales
         on tasks.source_id = mysales.source_id
         and mysales.credit_id is not null
     group by 1
@@ -267,16 +267,14 @@ final as (
         reopened.task_id is not null as is_reopened,
         task_configs.is_task_config_archived,
         task_configs.is_jira_form_mirrored,
-        coalesce(task_configs.is_sla_paused_by_escalated_status, false) as is_sla_paused_by_escalated_status,
-        coalesce(task_configs.is_sla_paused_by_on_hold_status, false) as is_sla_paused_by_on_hold_status,
-        coalesce(task_configs.is_sla_paused_by_status_change, false) as is_sla_paused_by_status_change,
+        false as is_sla_paused_by_escalated_status,
+        false as is_sla_paused_by_on_hold_status,
+        false as is_sla_paused_by_status_change,
         task_configs.is_sla_excluding_weekends as is_sla_in_business_hours,
 
         -- Numerics
-        iff(is_sla_paused_by_escalated_status, coalesce(status_time.time_in_escalated_seconds, 0), 0) +
-            iff(is_sla_paused_by_on_hold_status, coalesce(status_time.time_on_hold_seconds, 0), 0) as time_paused_seconds,
-        iff(is_sla_paused_by_escalated_status, coalesce(status_time.time_in_escalated_business_seconds, 0), 0) +
-            iff(is_sla_paused_by_on_hold_status, coalesce(status_time.time_on_hold_business_seconds, 0), 0) as time_paused_business_seconds,
+        coalesce(status_time.time_in_escalated_seconds, 0) + coalesce(status_time.time_on_hold_seconds, 0) as time_paused_seconds,
+        coalesce(status_time.time_in_escalated_business_seconds, 0) + coalesce(status_time.time_on_hold_business_seconds, 0) as time_paused_business_seconds,
         floor(status_time.time_in_escalated_seconds/60) as time_in_escalated_minutes,
         floor(status_time.time_on_hold_seconds/60) as time_on_hold_minutes,
         task_configs.sla_time_seconds,

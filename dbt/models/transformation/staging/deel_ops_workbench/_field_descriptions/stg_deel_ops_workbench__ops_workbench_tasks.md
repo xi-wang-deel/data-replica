@@ -79,3 +79,11 @@ Indicates if the task has been marked as completed or closed.
 {% docs stg_deel_ops_workbench__ops_workbench_tasks__task_origin %}
 Origin of the task.
 {% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__sla_paused_at %}
+TBD
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__sla_started_at %}
+TBD
+{% enddocs %}
