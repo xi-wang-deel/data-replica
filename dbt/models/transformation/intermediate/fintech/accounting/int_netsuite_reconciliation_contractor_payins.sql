@@ -126,6 +126,25 @@ netsuite_by_commision_microserve_transaction as ( /* ns group by transaction id 
     group by all
 ),
 
+netsuite_by_paid_to_contractor_transaction as ( /* ns group by transaction id */
+    select
+        iff(external_id like 'INVOICE_PAID_TO_CONTRACTOR:%', regexp_substr(external_id, '[0-9]+')::int, null) as ns_transaction_id,
+        external_id as ns_external_id,
+        profile_id as ns_profile_id,
+        transaction_date as ns_transaction_date,
+        is_ns_automated_creation as ns_is_ns_automated_creation,
+        sum(lc_amount) as ns_amount_lc,
+        round(sum(usd_amount), 2) as ns_amount_usd,
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
+        array_to_string(array_agg(currency), ',') as ns_currency
+
+    from load_netsuite
+    where
+        external_id like 'INVOICE_PAID_TO_CONTRACTOR:%'
+    group by all
+),
+
 netsuite_by_cross_border_refund_transaction as ( /* ns group by transaction id */
     select
         ft.transaction_id as ns_transaction_id,
@@ -532,12 +551,12 @@ payin_null_subtype as (
         null as ns_invoice_id,
         null as failed_payout_financial_transaction_id,
         null as return_financial_transaction_id,
-        null as ns_journal_entry_id,
-        null as ns_profile_id,
-        null as ns_transaction_id,
+        ns.ns_journal_entry_id,
+        ns.ns_profile_id,
+        ns.ns_transaction_id,
         null as ns_transaction_line_id,
-        null as ns_external_id,
-        null as ns_list_transaction_id,
+        ns.ns_external_id,
+        ns.ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
 
@@ -546,19 +565,19 @@ payin_null_subtype as (
         'payin_null_subtype' as source,
         b.transaction_currency,
         b.contract_contractor_type,
-        null as ns_currency,
+        ns.ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
         b.amount_usd,
-        null as ns_amount_lc,
-        null as ns_amount_usd,
-        b.amount_local_currency as diff_lc,
-        b.amount_usd as diff_usd,
+        ns.ns_amount_lc,
+        ns.ns_amount_usd,
+        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
-        false as ns_is_ns_automated_creation,
+        coalesce(ns.ns_is_ns_automated_creation, false) as ns_is_ns_automated_creation,
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
@@ -566,7 +585,7 @@ payin_null_subtype as (
         b.is_subledger_transaction,
 
         -- Dates
-        null as ns_transaction_date,
+        ns.ns_transaction_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -580,6 +599,8 @@ payin_null_subtype as (
         -- Semi-structured data
 
     from load_contractor_balances as b
+        left join netsuite_by_paid_to_contractor_transaction as ns /* matches only a small portion of these transactions */
+            on b.transaction_id = ns.ns_transaction_id
     where b.transaction_subtype is null
 ),
 
