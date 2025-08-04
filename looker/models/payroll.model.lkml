@@ -2037,6 +2037,13 @@ explore: fact_payout_packages {
     relationship: many_to_one
     sql_on: ${fact_payout_packages.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
+  join: fact_payment_requests {
+    view_label: "Payment Requests"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_payout_packages.payroll_event_id} = ${fact_payment_requests.payroll_event_id} ;;
+  }
 }
 
 explore: derived_usp_new_state_per_entity {
