@@ -1,0 +1,116 @@
+version: 2
+
+models:
+  - name: int_deel_it_invoiced_tcv_equipment
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that provides Total Contract Value (TCV) information for invoiced equipment. 
+      This model consolidates invoice entry data with organization, address, country, billing entity, 
+      and subsidiary information to provide a comprehensive view of invoiced equipment values and 
+      associated business context.
+
+    columns:
+      - name: invoice_entry_id
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__invoice_entry_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__contract_id") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__rental_contract_id") }}
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__purchase_contract_id") }}
+
+      - name: contract_addon_id
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__contract_addon_id") }}
+
+      - name: reporting_type
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__reporting_type") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__reporting_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__organization_name") }}
+
+      - name: quantity
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__quantity") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__price_amount") }}
+
+      - name: tcv
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__tcv") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__price_currency") }}
+
+      - name: exchange_rate_date
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__exchange_rate_date") }}
+
+      - name: exchange_rate_from_local_currency_to_gbp
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__exchange_rate_from_local_currency_to_gbp") }}
+
+      - name: gbp_tcv
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__gbp_tcv") }}
+
+      - name: country
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__country") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__country_name") }}
+
+      - name: region
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__region") }}
+
+      - name: is_core
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__is_core") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__billing_entity_id") }}
+
+      - name: billing_entity_name
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__billing_entity_name") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__hofy_subsidiary_id") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__hofy_subsidiary_name") }}
+
+      - name: initial_term
+        description: |
+          {{ doc("int_deel_it_invoiced_tcv_equipment__initial_term") }} 

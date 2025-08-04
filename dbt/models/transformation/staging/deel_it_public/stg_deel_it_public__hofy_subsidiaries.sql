@@ -16,6 +16,8 @@ with final as (
         located_in,
         alias
     from {{ source('deelit_public_stream', 'hofy_subsidiaries') }}
+    --Remove deleted rows
+    where "_meta/op" != 'd'
 
 )
 

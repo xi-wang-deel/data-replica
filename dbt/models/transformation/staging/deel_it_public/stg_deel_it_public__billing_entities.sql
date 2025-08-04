@@ -36,6 +36,8 @@ with final as (
         two_recourse_limit_amount,
         two_recourse_limit_currency
     from {{ source('deelit_public_stream', 'billing_entities') }}
+    --Remove deleted rows
+    where "_meta/op" != 'd'
 
 )
 

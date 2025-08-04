@@ -1,0 +1,217 @@
+version: 2
+
+models:
+  - name: int_deel_it_equipment_tcv
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive intermediate model that provides Total Contract Value (TCV) information for all equipment-related 
+      revenue streams. This model consolidates data from multiple sources including invoiced equipment, original 
+      rental contracts, lost revenue, purchase contracts, and contract addons. It includes quarter-based reporting, 
+      cohort analysis, attainment calculations, and multi-currency conversions to provide a complete view of 
+      equipment revenue and associated business metrics.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: invoice_entry_id
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__invoice_entry_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__contract_id") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__rental_contract_id") }}
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__purchase_contract_id") }}
+
+      - name: contract_addon_id
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__contract_addon_id") }}
+
+      - name: reporting_type
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__reporting_type") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__reporting_date") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__reporting_month") }}
+
+      - name: reporting_quarter
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__reporting_quarter") }}
+
+      - name: reporting_quarter_reverse_age
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__reporting_quarter_reverse_age") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__organization_name") }}
+
+      - name: cohort_start_date
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__cohort_start_date") }}
+
+      - name: cohort_name
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__cohort_name") }}
+
+      - name: is_deel
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__is_deel") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__payment_schema") }}
+
+      - name: quantity
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__quantity") }}
+
+      - name: tcv
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__tcv") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__price_currency") }}
+
+      - name: exchange_rate_date
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__exchange_rate_date") }}
+
+      - name: fx_rate_date
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__fx_rate_date") }}
+
+      - name: fx_rate_to_gbp
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__fx_rate_to_gbp") }}
+
+      - name: fx_rate_to_usd
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__fx_rate_to_usd") }}
+
+      - name: fx_rate_to_eur
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__fx_rate_to_eur") }}
+
+      - name: tcv_gbp
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__tcv_gbp") }}
+
+      - name: tcv_usd
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__tcv_usd") }}
+
+      - name: tcv_eur
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__tcv_eur") }}
+
+      - name: tcv_discount_gbp
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__tcv_discount_gbp") }}
+
+      - name: tcv_discount_usd
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__tcv_discount_usd") }}
+
+      - name: tcv_discount_eur
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__tcv_discount_eur") }}
+
+      - name: gbp_tcv
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__gbp_tcv") }}
+
+      - name: usd_tcv
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__usd_tcv") }}
+
+      - name: end_user_country_code
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__end_user_country_code") }}
+
+      - name: end_user_country_name
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__end_user_country_name") }}
+
+      - name: end_user_region
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__end_user_region") }}
+
+      - name: end_user_is_core_region
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__end_user_is_core_region") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__billing_entity_id") }}
+
+      - name: billing_entity_name
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__billing_entity_name") }}
+
+      - name: billing_entity_region
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__billing_entity_region") }}
+
+      - name: billing_entity_country_name
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__billing_entity_country_name") }}
+
+      - name: billing_entity_default_country_name
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__billing_entity_default_country_name") }}
+
+      - name: billing_entity_default_country_region
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__billing_entity_default_country_region") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__hofy_subsidiary_id") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__hofy_subsidiary_name") }}
+
+      - name: bundle_type
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__bundle_type") }}
+
+      - name: attainment_multiplier
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__attainment_multiplier") }}
+
+      - name: attainment_billing_uplift
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__attainment_billing_uplift") }}
+
+      - name: attainment_gbp
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__attainment_gbp") }}
+
+      - name: attainment_usd
+        description: |
+          {{ doc("int_deel_it_equipment_tcv__attainment_usd") }} 

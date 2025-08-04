@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: int_deel_it_cohorts
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that provides cohort analysis information for organizations. This model determines 
+      when organizations first started using Hofy services by analyzing invoice entries, rental contracts, 
+      and purchase contracts. It calculates quarterly and monthly cohort start dates and identifies 
+      the Deel organization for special handling.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_cohorts__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: cohort_name
+        description: |
+          {{ doc("int_deel_it_cohorts__cohort_name") }}
+
+      - name: quarterly_cohort_name
+        description: |
+          {{ doc("int_deel_it_cohorts__quarterly_cohort_name") }}
+
+      - name: monthly_cohort_name
+        description: |
+          {{ doc("int_deel_it_cohorts__monthly_cohort_name") }}
+
+      - name: cohort_start_date
+        description: |
+          {{ doc("int_deel_it_cohorts__cohort_start_date") }}
+
+      - name: quarterly_cohort_start_date
+        description: |
+          {{ doc("int_deel_it_cohorts__quarterly_cohort_start_date") }}
+
+      - name: monthly_cohort_start_date
+        description: |
+          {{ doc("int_deel_it_cohorts__monthly_cohort_start_date") }}
+
+      - name: is_deel
+        description: |
+          {{ doc("int_deel_it_cohorts__is_deel") }} 

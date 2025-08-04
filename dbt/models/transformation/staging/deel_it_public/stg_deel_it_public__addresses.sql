@@ -15,6 +15,8 @@ with final as (
         state,
         country
     from {{ source('deelit_public_stream', 'addresses') }}
+    --Remove deleted rows
+    where "_meta/op" != 'd'
 
 )
 

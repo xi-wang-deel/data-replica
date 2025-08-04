@@ -1,0 +1,122 @@
+version: 2
+
+models:
+  - name: int_deel_it_rental_contracts_lost_revenue
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that provides Total Contract Value (TCV) information for rental contracts 
+      that ended early, representing lost revenue. This model calculates the revenue lost when 
+      rental contracts end before their initial term, consolidating data with organization, 
+      address, country, billing entity, and subsidiary information.
+
+    columns:
+      - name: invoice_entry_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__invoice_entry_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__rental_contract_id") }}
+        data_tests:
+          - not_null
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__purchase_contract_id") }}
+
+      - name: contract_addon_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__contract_addon_id") }}
+
+      - name: reporting_type
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__reporting_type") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__reporting_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__organization_name") }}
+
+      - name: quantity
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__quantity") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__payment_schema") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__price_amount") }}
+
+      - name: tcv
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__tcv") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__price_currency") }}
+
+      - name: exchange_rate_date
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__exchange_rate_date") }}
+
+      - name: exchange_rate_from_local_currency_to_gbp
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__exchange_rate_from_local_currency_to_gbp") }}
+
+      - name: gbp_tcv
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__gbp_tcv") }}
+
+      - name: country
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__country") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__country_name") }}
+
+      - name: region
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__region") }}
+
+      - name: is_core
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__is_core") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__billing_entity_id") }}
+
+      - name: billing_entity_name
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__billing_entity_name") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__hofy_subsidiary_id") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__hofy_subsidiary_name") }}
+
+      - name: initial_term
+        description: |
+          {{ doc("int_deel_it_rental_contracts_lost_revenue__initial_term") }} 

@@ -1,0 +1,10 @@
+reporting_type,attainment_multiplier
+purchase,0.75
+rental,0.75
+service,3.00
+warranty,3.00
+laptop_config,3.00
+saas,3.00
+early_rental_end,0.00
+cancellation,0.00
+mdm, 3.00

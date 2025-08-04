@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_attainment_multipliers
+    config:
+      group: deel_it
+    description: |
+      Staging model for attainment multipliers seed data. Provides multipliers for different reporting types 
+      used in TCV calculations and attainment analysis.
+    columns:
+      - name: attainment_multiplier_id
+        description: |
+          {{ doc("stg_seeds__deel_it_attainment_multipliers__attainment_multiplier_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: reporting_type
+        description: |
+          {{ doc("stg_seeds__deel_it_attainment_multipliers__reporting_type") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: attainment_multiplier
+        description: |
+          {{ doc("stg_seeds__deel_it_attainment_multipliers__attainment_multiplier") }}
+        data_tests:
+          - not_null 
