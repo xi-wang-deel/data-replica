@@ -22,6 +22,7 @@ models:
               column_name: has_aha_moment_on_date
               organization_column: organization_id
               date_column: reporting_date
+              meta: {'slack_channel_id': 'C08R0AN775J'}
 
       - name: has_habit_moment_on_date
         description: |
