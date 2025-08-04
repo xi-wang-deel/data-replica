@@ -1,20 +1,10 @@
--- rpt_sales_crediting_partners_hub
+-- int_sales_crediting_partner_hub
 
 {{ config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'commissions',
+    schema = 'sales',
     tags = ['daily']
 ) }}
-
-/*=========================================================================================================
-  THIS IS A TEMP MODEL
-  THIS MODEL WAS CREATED BASED ON A POC QUERY FROM AHMED SYED WITH INFORMATION THAT WILL BE USED TO SERVE
-  TO DEEL PARTNERS IN THE PARTENR HUB IN ADMIN
-
-  ONCE THE INITIAL PRODUCT IS VALIDATE WE NEED TO CONVERT IT TO A PROPER MODEL IN OUR SALES INFRA AND
-  REPLACE TEH DOWNSTREAM DEPENDENCY OF THE OUTBOUND TABLE
-=========================================================================================================*/
 
 with
 
@@ -60,9 +50,28 @@ latest_pros as (
         partner_relationship_name,
         type,
         pro_created_date
-    from {{ ref('salesforce_partner_relationship') }}
+    from {{ ref('int_salesforce_partner_relationship') }}
     where partner_account_id is not null
     qualify row_number() over (partition by account_id order by pro_created_date desc nulls last) = 1
+),
+
+partner_account as (
+    select
+        account_id,
+        partner_commercial_model,
+        partner_offer_amount as partner_offer_amount_raw,
+        case
+            when
+                partner_commercial_model = 'Referral - Revenue Share'
+                and partner_offer_amount is null
+                then 0.2
+            when
+                partner_commercial_model = 'Referral - Revenue Share'
+                and partner_offer_amount > 0.25
+                then 0.2
+            else partner_offer_amount
+        end as partner_offer_amount
+    from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
 base as (
@@ -76,28 +85,18 @@ base as (
         lp.partner_relationship_name,
         lp.type,
         lp.pro_created_date,
-        pac.partner_commercial_model_c as partner_commercial_model,
-        pac.partner_offer_amount_c,
-        case
-            when
-                pac.partner_commercial_model_c = 'Referral - Revenue Share'
-                and pac.partner_offer_amount_c is null
-                then 0.2
-            when
-                pac.partner_commercial_model_c = 'Referral - Revenue Share'
-                and pac.partner_offer_amount_c > 0.25
-                then 0.2
-            else pac.partner_offer_amount_c
-        end as partner_offer_amount,
+        cwe.partner_account_id is not null and cwe.crediting_window_months is null as is_perpetuity_eligible,
+        pac.partner_commercial_model,
+        pac.partner_offer_amount,
         date_trunc('month', frb.revenue_date) as revenue_month,
         date_trunc('month', fr.first_revenue_date_after_pro) as first_revenue_month,
         sum(frb.mrr_in_usd) as credited_mrr,
-        iff(frp.is_existing, 'exisiting_product', 'cross_sell') as revenue_type,
+        iff(frp.is_existing, 'existing_product', 'cross_sell') as revenue_type,
         case
-            when pac.partner_commercial_model_c = 'Referral - Revenue Share'
-                then credited_mrr * partner_offer_amount
-            when pac.partner_commercial_model_c = 'Referral - Bonus' and revenue_month = first_revenue_month
-                then pac.partner_offer_amount_c
+            when pac.partner_commercial_model = 'Referral - Revenue Share'
+                then credited_mrr * pac.partner_offer_amount
+            when pac.partner_commercial_model = 'Referral - Bonus' and revenue_month = first_revenue_month
+                then pac.partner_offer_amount
             else 0
         end as partner_payout_amount
     from {{ ref('fact_revenues_base') }} as frb
@@ -109,32 +108,46 @@ base as (
                 and frb.primary_product_code = frp.primary_product_code
         left join latest_pros as lp
             on frb.account_id = lp.account_id
-        left join {{ source('salesforce', 'account') }} as pac
-            on lp.partner_account_id = pac.id
-        {# left join {{ ref('salesforce_accounts') }} as cac
-            on frb.account_id = cac.account_id #}
-        left join {{ ref('base_organization' ) }} as bo
+        left join {{ ref('partnership_crediting_window_exceptions') }} as cwe
+            on lp.partner_account_id = cwe.partner_account_id
+        left join partner_account as pac
+            on lp.partner_account_id = pac.account_id
+        left join {{ ref('base_organization') }} as bo
             on frb.account_id = bo.account_id
-        left join {{ ref('dim_revenue_stream') }} as drs
-            on frb.revenue_stream_id = drs.revenue_stream_id
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
+            on frb.revenue_stream_id = rs.revenue_stream_id
     where
-        frb.revenue_date between fr.first_revenue_date_after_pro
-        and fr.first_revenue_date_after_pro + interval '12 months'
+            frb.revenue_date >= fr.first_revenue_date_after_pro
+        and (
+            -- For partners eligible for perpetuity, there's no end date for the crediting window;
+            is_perpetuity_eligible = true
+            -- otherwise, apply the default 12-month window (overridden if exception exists)
+            or frb.revenue_date <= dateadd(
+                month,
+                coalesce(cwe.crediting_window_months, 12),
+                fr.first_revenue_date_after_pro
+            )
+        )
         and (
             lp.type in ('Partner - Direct', 'Partner - Re-attribution')
             or (
                 lp.type in ('Partner - Expansion', 'Partner - Support - Expansion')
-                and not frp.is_existing
+                and 
+                    (not frp.is_existing
+                    or
+                    -- Klorbo / Tekton exception
+                    (lp.partner_account_id = '001Vw000009lZV0IAM' and frb.account_id = '0014P00003CjEJqQAN')
+                    )
             )
         )
         and (
-            pac.partner_commercial_model_c = 'Referral - Revenue Share'
+            pac.partner_commercial_model = 'Referral - Revenue Share'
             or (
-                pac.partner_commercial_model_c = 'Referral - Bonus'
+                pac.partner_commercial_model = 'Referral - Bonus'
                 and revenue_month = first_revenue_month
             )
         )
-        and drs.is_saas
+        and rs.is_saas
     group by all
 ),
 

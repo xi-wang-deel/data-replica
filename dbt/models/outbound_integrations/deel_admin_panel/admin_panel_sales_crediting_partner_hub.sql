@@ -18,6 +18,7 @@ select
     partner_relationship_name,
     type,
     pro_created_date,
+    is_perpetuity_eligible,
     partner_commercial_model,
     partner_offer_amount,
     revenue_month,
@@ -25,4 +26,4 @@ select
     credited_mrr,
     revenue_type,
     partner_payout_amount
-from {{ ref('rpt_sales_crediting_partners_hub') }}
+from {{ ref('int_sales_crediting_partner_hub') }}

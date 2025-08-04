@@ -129,9 +129,9 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_money_raised_in_usd") }}
 
-      - name: created_at
+      - name: account_created_at
         description: |
-          {{ doc("stg_salesforce_deel_accounts__created_at") }}
+          {{ doc("stg_salesforce_deel_accounts__account_created_at") }}
 
       - name: account
         description: |

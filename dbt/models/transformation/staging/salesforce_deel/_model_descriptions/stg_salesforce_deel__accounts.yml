@@ -78,6 +78,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__partner_sub_channel") }}
 
+      - name: partner_commercial_model
+        description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_commercial_model") }}
+
       - name: partner_lead_source
         description: |
           {{ doc("stg_salesforce_deel_accounts__partner_lead_source") }}
@@ -126,9 +130,9 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__pre_qualification_completion_score") }}
 
-      - name: created_at
+      - name: account_created_at
         description: |
-          {{ doc("stg_salesforce_deel_accounts__created_at") }}
+          {{ doc("stg_salesforce_deel_accounts__account_created_at") }}
 
       - name: bda_account_status
         description: |
@@ -145,6 +149,10 @@ models:
       - name: owned_entities
         description: |
           {{ doc("stg_salesforce_deel_accounts__owned_entities") }}
+
+      - name: partner_offer_amount
+        description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_offer_amount") }}
 
       - name: total_workforce
         description: |
@@ -283,9 +291,6 @@ models:
           {{ doc("stg_salesforce_deel_accounts__duns_and_bradstreet_id") }}
 
       # Website
-      - name: zoominfo_website
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__zoominfo_website") }}
 
       - name: duns_and_bradstreet_website
         description: |

@@ -12,19 +12,23 @@ models:
 
     columns:
       - name: partner_relationship_id
-        data_tests:
-          - not_null
-          - unique
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_id") }}
-
+        data_tests:
+          - unique
+          - not_null
+  
       - name: opportunity_id
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__opportunity_id") }}
 
-      - name: original_partner_account_owner_manager_id
+      - name: account_id
         description: |
-          {{ doc("stg_salesforce_deel_partner_relationship__original_partner_account_owner_manager_id") }}
+          {{ doc("stg_salesforce_deel_partner_relationship__account_id") }}
+
+      - name: partner_account_id 
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_id") }}    
 
       - name: original_partner_account_owner_id
         description: |
@@ -34,6 +38,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__credited_partner_account_owner_id") }}
 
+      - name: original_partner_account_owner_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__original_partner_account_owner_manager_id") }}
+
       - name: partner_account_owner_id
         description: |
           {{ doc("int_salesforce_partner_relationship__partner_account_owner_id") }}
@@ -42,21 +50,25 @@ models:
         description: |
           {{ doc("int_salesforce_partner_relationship__partner_account_owner_manager_id") }}
 
-      - name: partner_account_id
+      - name: partner_relationship_name
         description: |
-          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_id") }}
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_name") }}
 
       - name: partner_channel
         description: |
-          {{ doc("stg_salesforce_deel_accounts__partner_channel") }}
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_channel") }}
+
+      - name: partner_sub_channel
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_sub_channel") }}
 
       - name: partner_lead_source
         description: |
-          {{ doc("stg_salesforce_deel_accounts__partner_lead_source") }}
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_lead_source") }}
 
       - name: partner_priority
         description: |
-          {{ doc("stg_salesforce_deel_accounts__partner_priority") }}
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_priority") }}
 
       - name: partner_type
         description: |
@@ -66,14 +78,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__type") }}
 
-      - name: partner_sub_channel
-        description: |
-          {{ doc("stg_salesforce_deel_partner_relationship__partner_sub_channel") }}
-
-      - name: is_partner_qualifying_source
-        description: |
-          {{ doc("stg_salesforce_deel_partner_relationship__is_partner_qualifying_source") }}
-
       - name: partner_attribution_value
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}
@@ -82,14 +86,18 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}
 
-      - name: account_domain
+      - name: partner_type_order
         description: |
-          {{ doc("stg_salesforce_deel_accounts__account_domain") }}
+          {{ doc("int_salesforce_partner_relationship__partner_type_order") }}
+        
+      - name: is_partner_qualifying_source
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__is_partner_qualifying_source") }}
 
-      - name: opportunity_partner_owner_id
+      - name: pro_created_date
         description: |
-          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+          {{ doc("stg_salesforce_deel_partner_relationship__created_date") }}
 
-      - name: partner_account_name
+      - name: partner_tier
         description: |
-          {{ doc("stg_salesforce_deel_accounts__account_name") }}  
+          {{ doc("stg_salesforce_deel_accounts__partner_tier") }}

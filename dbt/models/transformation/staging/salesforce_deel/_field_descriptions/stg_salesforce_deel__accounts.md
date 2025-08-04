@@ -85,6 +85,10 @@ Priority of partner associated with the account, 1-3 or null. Based on partner_a
 Sub-Channel of the partner account, based on partner_account_id
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__partner_commercial_model %}
+The agreed uppon commercial model for the partnership relation
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__partner_lead_source %}
 Lead source of partner, based on partner_account_id
 {% enddocs %}
@@ -144,7 +148,7 @@ Flag to identify whether the account opted out of reference participation. True 
 % of pre-qual fields filled out
 {% enddocs %}
 
-{% docs stg_salesforce_deel_accounts__created_at %}
+{% docs stg_salesforce_deel_accounts__account_created_at %}
 Time when the account was created
 {% enddocs %}
 
@@ -198,6 +202,10 @@ All investors according to Crunchbase
 
 {% docs stg_salesforce_deel_accounts__crunchbase_latest_round_money_raised_in_usd %}
 Money raised in last round according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_offer_amount %}
+The percentage of revenue share offered to the partner for Revenue Share cases or the total offer value for non revenue-share cases.
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__total_workforce %}
@@ -290,10 +298,6 @@ Unique Cognism ID for the account.
 
 {% docs stg_salesforce_deel_accounts__duns_and_bradstreet_id %}
 Unique Duns & Bradstreet ID for the account.
-{% enddocs %}
-
-{% docs stg_salesforce_deel_accounts__zoominfo_website %}
-Website URL associated with the account in Zoominfo.
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__duns_and_bradstreet_website %}

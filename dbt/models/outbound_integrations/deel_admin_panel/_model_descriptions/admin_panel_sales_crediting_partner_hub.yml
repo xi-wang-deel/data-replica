@@ -7,85 +7,75 @@ models:
     columns:
       - name: uid
         description: |
-            {{ doc("rpt_sales_crediting_partners_hub__uid") }}
-        data_type: varchar
+            {{ doc("int_sales_crediting_partner_hub__uid") }}
+        data_tests:
+          - unique
+          - not_null
 
       - name: account_id
         description: |
             {{ doc("stg_salesforce_deel_accounts__account_id") }}
-        data_type: varchar
 
       - name: organization_id
         description: |
             {{ doc("base_organization__organization_id") }}
-        data_type: varchar
 
       - name: account_name
         description: |
             {{ doc("stg_salesforce_deel_accounts__account_name") }}
-        data_type: varchar
 
       - name: primary_product_code
         description: |
             {{ doc("business_units__primary_product_code") }}
-        data_type: varchar
 
       - name: partner_account_id
         description: |
             {{ doc("stg_salesforce_deel_partner_relationship__partner_account_id") }}
-        data_type: varchar
 
       - name: partner_account_name
         description: |
             {{ doc("int_sales_crediting_resellers_pros__partner_account_name") }}
-        data_type: varchar
 
       - name: partner_relationship_name
         description: |
             {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_name") }}
-        data_type: varchar
 
       - name: type
         description: |
             {{ doc("stg_salesforce_deel_partner_relationship__type") }}
-        data_type: varchar
 
       - name: pro_created_date
         description: |
-            {{ doc("stg_salesforce_deel_partner_relationship__pro_created_date") }}
-        data_type: date
+            {{ doc("stg_salesforce_deel_partner_relationship__created_date") }}
+
+      - name: is_perpetuity_eligible
+        description: |
+            {{ doc("int_sales_crediting_partner_hub__is_perpetuity_eligible") }}
 
       - name: partner_commercial_model
         description: |
-            {{ doc("rpt_sales_crediting_partners_hub__partner_commercial_model_c") }}
-        data_type: varchar
+            {{ doc("stg_salesforce_deel_accounts__partner_commercial_model") }}
 
       - name: partner_offer_amount
         description: |
-            {{ doc("rpt_sales_crediting_partners_hub__partner_offer_amount") }}
-        data_type: float
+            {{ doc("int_sales_crediting_partner_hub__partner_offer_amount") }}
 
       - name: revenue_month
         description: |
-            {{ doc("rpt_sales_crediting_partners_hub__revenue_month") }}
-        data_type: date
+            {{ doc("int_sales_crediting_partner_hub__revenue_month") }}
 
       - name: first_revenue_month
         description: |
-            {{ doc("rpt_sales_crediting_partners_hub__first_revenue_month") }}
-        data_type: date
+            {{ doc("int_sales_crediting_partner_hub__first_revenue_month") }}
 
       - name: credited_mrr
         description: |
-            {{ doc("rpt_sales_crediting_partners_hub__credited_mrr") }}
-        data_type: float
+            {{ doc("int_sales_crediting_partner_hub__credited_mrr") }}
 
       - name: revenue_type
         description: |
-            {{ doc("rpt_sales_crediting_partners_hub__revenue_type") }}
-        data_type: varchar
+            {{ doc("int_sales_crediting_partner_hub__revenue_type") }}
 
       - name: partner_payout_amount
         description: |
-            {{ doc("rpt_sales_crediting_partners_hub__partner_payout_amount") }}
-        data_type: float
+            {{ doc("int_sales_crediting_partner_hub__partner_payout_amount") }}
