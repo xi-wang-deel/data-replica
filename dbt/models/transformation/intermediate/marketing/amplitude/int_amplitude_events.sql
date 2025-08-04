@@ -5,9 +5,10 @@
     materialized = 'incremental',
     transient = false,
     unique_key = 'event_uuid',
-    tags = ['salesforce'],
     on_schema_change='sync_all_columns',
-    snowflake_warehouse = 'TRANSFORMING_S'
+    incremental_predicates = ['DBT_INTERNAL_DEST.event_at = DBT_INTERNAL_SOURCE.event_at'],
+    tags = ['salesforce'],
+    cluster_by = ['date_trunc(\'month\', event_at)', 'date_trunc(\'day\', event_at)', 'date_trunc(\'hour\', event_at)']
 ) }}
 
 with events as (
