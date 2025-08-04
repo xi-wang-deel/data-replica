@@ -153,6 +153,12 @@ explore: dim_deelers_categorization{
   view_label: "Deelers Categorization"
 }
 
+explore: dim_deelers_information{
+  label: "Deelers Information"
+  description: "This model is used to share internal Deel workers' public information, like their department, manager name, job title, among others"
+  view_label: "Deelers Information"
+}
+
 ####### BASE JOIN to add documentation to all Looker Explores #############
 
 explore: fact_looker_model_explores {

@@ -48,6 +48,7 @@ analytics,dbt/models/analytics/marts,revenue,revenue
 analytics,dbt/models/analytics/marts,success,customer_success
 analytics,dbt/models/analytics/marts,deel_it,deel_it
 analytics,dbt/models/analytics/marts,customer_conversations,customer_conversations
+analytics,dbt/models/analytics/marts,people,data_internal
 transformation,dbt/models/transformation/intermediate,business_control,business_control
 transformation,dbt/models/transformation/intermediate,connectivity,connectivity
 transformation,dbt/models/transformation/intermediate,contracts,contracts

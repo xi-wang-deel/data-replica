@@ -128,6 +128,7 @@
 /dbt/models/people_analytics @letsdeel/people-analytics-data-team
 /looker/views/people_analytics/ @letsdeel/people-analytics-data-team
 /looker/models/people_analytics.model.lkml @letsdeel/people-analytics-data-team
+/dbt/models/analytics/marts/people @letsdeel/people-analytics-data-team
 
 # Revenue
 /dbt/models/transformation/intermediate/business_control @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team @letsdeel/fintech-analytics-data-team

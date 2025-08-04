@@ -110,6 +110,9 @@ models:
         payroll:
           +meta:
             owner: payroll_analytics
+        people:
+          +meta:
+            owner: people_analytics
         platform:
           +meta:
             owner: ops_analytics
