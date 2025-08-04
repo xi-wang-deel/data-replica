@@ -12,9 +12,7 @@ with accounting_integrations_churn as (
     select
         integration_id,
         organization_id,
-        iff(
-            integration_name = 'xero_v2', 'Xero 2.0', initcap(integration_name)
-        ) as integration_name,
+        initcap(integration_name) as integration_name,
         is_accounting_integration_churned,
         deleted_month
     from {{ ref('fact_integration_monthly_activity') }}

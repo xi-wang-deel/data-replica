@@ -6,3 +6,16 @@ models:
       group: connectivity
     description: |
       Generates Slack alerts with a table of churned or deleted accounting integrations for clients without an assigned CSM.
+    columns:
+      - name: organization_name
+        description: |
+          {{ doc('alert_accounting_integration_churn_no_csm__org_name') }}
+      - name: integration
+        description: |
+          {{ doc('alert_accounting_integration_churn_no_csm__integration') }}
+      - name: poc_name
+        description: |
+          {{ doc('alert_accounting_integration_churn_no_csm__poc_name') }}
+      - name: poc_email
+        description: |
+          {{ doc('alert_accounting_integration_churn_no_csm__poc_email') }}

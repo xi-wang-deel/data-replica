@@ -12,9 +12,7 @@ with unactivated_accounting_integrations as (
     select
         integration_id,
         organization_id,
-        iff(
-            integration_name = 'xero_v2', 'Xero 2.0', initcap(integration_name)
-        ) as integration_name,
+        initcap(integration_name) as integration_name,
         integration_connected_at
     from {{ ref('fact_integrations') }}
     where

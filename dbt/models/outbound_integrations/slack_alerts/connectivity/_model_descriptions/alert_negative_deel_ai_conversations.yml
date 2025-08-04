@@ -6,3 +6,7 @@ models:
       group: connectivity
     description: |
       Generates Slack alerts for negative feedback on Deel AI conversations, including chat details, user context, and support links.
+    columns:
+      - name: slack_message
+        description: |
+          {{ doc('alert_negative_deel_ai_conversations__slack_message') }}

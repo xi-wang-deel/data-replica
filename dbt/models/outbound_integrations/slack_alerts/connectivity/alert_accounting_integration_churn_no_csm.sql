@@ -12,9 +12,7 @@ with accounting_integrations_churn as (
     select
         integration_id,
         organization_id,
-        iff(
-            integration_name = 'xero_v2', 'Xero 2.0', initcap(integration_name)
-        ) as integration_name,
+        initcap(integration_name) as integration_name,
         is_accounting_integration_churned,
         deleted_month
     from {{ ref('fact_integration_monthly_activity') }}
@@ -73,11 +71,11 @@ joined as (
 
 final as (
 
-    select -- noqa: disable=all
-        org_name as "Organization Name",
-        integration_name as "Integration",
-        poc_first_name || ' ' || poc_last_name as "POC Name",
-        poc_email as "POC Email"
+    select
+        org_name as organization_name,
+        integration_name as integration,
+        poc_first_name || ' ' || poc_last_name as poc_name,
+        poc_email
     from joined
     where slack_user_id is null -- Keep only rows with no Slack user ID
     order by 2, 1

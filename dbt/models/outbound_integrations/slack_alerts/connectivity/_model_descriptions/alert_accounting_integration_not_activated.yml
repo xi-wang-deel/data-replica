@@ -6,3 +6,7 @@ models:
       group: connectivity
     description: |
       Generates Slack alerts for CSMs when a client has connected but not activated their accounting integration after 6 weeks.
+    columns:
+      - name: message
+        description: |
+          {{ doc('alert_accounting_integration_not_activated__message') }}

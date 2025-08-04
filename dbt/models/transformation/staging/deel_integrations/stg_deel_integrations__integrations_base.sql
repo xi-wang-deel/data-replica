@@ -45,7 +45,12 @@ final as (
         integrations.organization_id as organization_uuid,
 
         -- Strings
-        iff(lower(trim(integrations.name)) = 'sap', 'sap successfactors', lower(trim(integrations.name))) as integration_name,
+        case
+            when lower(trim(integrations.name)) = 'sap' then 'sap successfactors'
+            when lower(trim(integrations.name)) = 'xero_v2' then 'xero'
+            else lower(trim(integrations.name))
+        end as integration_name,
+
         coalesce(categories.integration_category, 'unknown') as integration_category,
         case
             when integration_name in ('deel community', 'deel engage') then 'deel'
