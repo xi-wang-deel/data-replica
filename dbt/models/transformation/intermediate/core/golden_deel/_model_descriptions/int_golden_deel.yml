@@ -812,10 +812,6 @@ models:
         description: |
           {{ doc("int_golden_deel__stakeholder_seniority_level_finance") }}
 
-      - name: pct_active_peo_contracts
-        description: |
-          {{ doc("int_golden_deel__pct_active_peo_contracts") }}
-
       - name: hris_contracts_threshold_definition
         description: |
           {{ doc("int_golden_deel__hris_contracts_threshold_definition") }}
@@ -928,10 +924,6 @@ models:
         description: |
           {{ doc("int_golden_deel__has_peo_contracts_adopted") }}
 
-      - name: pct_active_hourly_eor_contracts
-        description: |
-          {{ doc("int_golden_deel__pct_active_hourly_eor_contracts") }}
-
       - name: pct_active_sso_integrations
         description: |
           {{ doc("int_golden_deel__pct_active_sso_integrations") }}
@@ -984,17 +976,9 @@ models:
         description: |
           {{ doc("int_golden_deel__hourly_eor_contracts_threshold_definition") }}
 
-      - name: pct_active_eor_contracts
-        description: |
-          {{ doc("int_golden_deel__pct_active_eor_contracts") }}
-
       - name: has_integration_equity_adopted
         description: |
           {{ doc("int_golden_deel__has_integration_equity_adopted") }}
-
-      - name: pct_active_gp_contracts
-        description: |
-          {{ doc("int_golden_deel__pct_active_gp_contracts") }}
 
       - name: has_integration_company_communications_adopted
         description: |

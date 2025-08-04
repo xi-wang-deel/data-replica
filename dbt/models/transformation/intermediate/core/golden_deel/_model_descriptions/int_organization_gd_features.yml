@@ -527,10 +527,6 @@ models:
         description: |
           {{ doc("int_golden_deel__has_eor_contracts_adopted") }}
 
-      - name: pct_active_ic_contracts
-        description: |
-          {{ doc("int_golden_deel__pct_active_ic_contracts") }}
-
       - name: has_feature_misclassification_assessment_adopted
         description: |
           {{ doc("int_golden_deel__has_feature_misclassification_assessment_adopted") }}
@@ -542,10 +538,6 @@ models:
       - name: has_ic_contracts_adopted
         description: |
           {{ doc("int_golden_deel__has_ic_contracts_adopted") }}
-
-      - name: pct_active_ic_shielded_contracts
-        description: |
-          {{ doc("int_golden_deel__pct_active_ic_shielded_contracts") }}
 
       - name: has_integration_accounting_adopted
         description: |
@@ -562,10 +554,6 @@ models:
       - name: eor_contracts_usage_level
         description: |
           {{ doc("int_golden_deel__eor_contracts_usage_level") }}
-
-      - name: pct_active_hris_contracts
-        description: |
-          {{ doc("int_golden_deel__pct_active_hris_contracts") }}
 
       - name: integrations_hris_usage_level
         description: |

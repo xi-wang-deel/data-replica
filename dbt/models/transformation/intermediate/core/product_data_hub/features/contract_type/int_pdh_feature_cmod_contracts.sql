@@ -26,8 +26,8 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        'pct_cmod_contracts_active' as metric_name,
-        round(spine.cmod_contracts_active / nullif(spine.total_contracts_active, 0), 2) as metric_value,
+        'cmod_contracts_active' as metric_name,
+        spine.cmod_contracts_active as metric_value,
         case
             when metric_value > 0 then 'adopted'
             else 'no_adoption'

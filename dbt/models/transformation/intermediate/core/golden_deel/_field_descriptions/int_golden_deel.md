@@ -772,10 +772,6 @@ Usage level of HRIS contracts.
 Flag (T/F) indicating if the organization has adopted EOR contracts.
 {% enddocs %}
 
-{% docs int_golden_deel__pct_active_ic_contracts %}
-Percentage of active IC contracts within the organization.
-{% enddocs %}
-
 {% docs int_golden_deel__has_feature_misclassification_assessment_adopted %}
 Flag (T/F) indicating if the organization has adopted the misclassification assessment feature.
 {% enddocs %}
@@ -786,10 +782,6 @@ Count of profiles with non-admin roles assigned within the organization.
 
 {% docs int_golden_deel__has_ic_contracts_adopted %}
 Flag (T/F) indicating if the organization has adopted IC contracts.
-{% enddocs %}
-
-{% docs int_golden_deel__pct_active_ic_shielded_contracts %}
-Percentage of active IC shielded contracts within the organization.
 {% enddocs %}
 
 {% docs int_golden_deel__has_integration_accounting_adopted %}
@@ -806,10 +798,6 @@ Flag (T/F) indicating if the organization has adopted EOR mobility contracts.
 
 {% docs int_golden_deel__eor_contracts_usage_level %}
 Usage level of EOR contracts within the organization.
-{% enddocs %}
-
-{% docs int_golden_deel__pct_active_hris_contracts %}
-Percentage of active HRIS contracts within the organization.
 {% enddocs %}
 
 {% docs int_golden_deel__integrations_hris_usage_level %}
@@ -894,10 +882,6 @@ Flag (T/F) indicating if the organization has adopted background check.
 
 {% docs int_golden_deel__stakeholder_seniority_level_finance %}
 Level of seniority of the stakeholder in the finance department.
-{% enddocs %}
-
-{% docs int_golden_deel__pct_active_peo_contracts %}
-Percentage of active PEO contracts within the organization.
 {% enddocs %}
 
 {% docs int_golden_deel__hris_contracts_threshold_definition %}
@@ -1012,10 +996,6 @@ Flag (T/F) indicating if the organization has adopted Deel AI feature.
 Flag (T/F) indicating if the organization has adopted PEO contracts.
 {% enddocs %}
 
-{% docs int_golden_deel__pct_active_hourly_eor_contracts %}
-Percentage of active hourly EOR contracts in the organization.
-{% enddocs %}
-
 {% docs int_golden_deel__pct_active_sso_integrations %}
 Percentage of active SSO integrations in the organization.
 {% enddocs %}
@@ -1068,16 +1048,8 @@ Usage level of EOR mobility contracts in the organization.
 Definition of hourly EOR contracts threshold.
 {% enddocs %}
 
-{% docs int_golden_deel__pct_active_eor_contracts %}
-Percentage of active EOR contracts in the organization.
-{% enddocs %}
-
 {% docs int_golden_deel__has_integration_equity_adopted %}
 Flag (T/F) indicating if the organization has adopted equity integration.
-{% enddocs %}
-
-{% docs int_golden_deel__pct_active_gp_contracts %}
-Percentage of active GP contracts in the organization.
 {% enddocs %}
 
 {% docs int_golden_deel__has_integration_company_communications_adopted %}

@@ -435,8 +435,7 @@ organizations_roles as (
 organizations_ic_contracts as (
     select
         ob.organization_id,
-        coalesce(opud.input_metric_1, 0) as active_ic_contracts,
-        coalesce(opud.output_metric, 0) as pct_active_ic_contracts,
+        coalesce(opud.output_metric, 0) as active_ic_contracts,
         pf.adoption_threshold_definition as ic_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as ic_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_ic_contracts_adopted
@@ -455,8 +454,7 @@ organizations_ic_contracts as (
 organizations_gp_contracts as (
     select
         ob.organization_id,
-        coalesce(opud.input_metric_1, 0) as active_gp_contracts,
-        coalesce(opud.output_metric, 0) as pct_active_gp_contracts,
+        coalesce(opud.output_metric, 0) as active_gp_contracts,
         pf.adoption_threshold_definition as gp_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as gp_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_gp_contracts_adopted
@@ -475,8 +473,7 @@ organizations_gp_contracts as (
 organizations_hris_contracts as (
     select
         ob.organization_id,
-        coalesce(opud.input_metric_1, 0) as active_hris_contracts,
-        coalesce(opud.output_metric, 0) as pct_active_hris_contracts,
+        coalesce(opud.output_metric, 0) as active_hris_contracts,
         pf.adoption_threshold_definition as hris_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as hris_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_hris_contracts_adopted
@@ -496,8 +493,7 @@ organizations_hris_contracts as (
 organizations_eor_contracts as (
     select
         ob.organization_id,
-        coalesce(opud.input_metric_1, 0) as active_eor_contracts,
-        coalesce(opud.output_metric, 0) as pct_active_eor_contracts,
+        coalesce(opud.output_metric, 0) as active_eor_contracts,
         pf.adoption_threshold_definition as eor_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as eor_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_eor_contracts_adopted
@@ -516,8 +512,7 @@ organizations_eor_contracts as (
 organizations_peo_contracts as (
     select
         ob.organization_id,
-        coalesce(opud.input_metric_1, 0) as active_peo_contracts,
-        coalesce(opud.output_metric, 0) as pct_active_peo_contracts,
+        coalesce(opud.output_metric, 0) as active_peo_contracts,
         pf.adoption_threshold_definition as peo_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as peo_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_peo_contracts_adopted
@@ -536,8 +531,7 @@ organizations_peo_contracts as (
 organizations_ic_shielded_contracts as (
     select
         ob.organization_id,
-        coalesce(opud.input_metric_1, 0) as active_ic_shielded_contracts,
-        coalesce(opud.output_metric, 0) as pct_active_ic_shielded_contracts,
+        coalesce(opud.output_metric, 0) as active_ic_shielded_contracts,
         pf.adoption_threshold_definition as ic_shielded_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as ic_shielded_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_ic_shielded_contracts_adopted
@@ -556,8 +550,7 @@ organizations_ic_shielded_contracts as (
 organizations_eor_mobility_contracts as (
     select
         ob.organization_id,
-        coalesce(opud.input_metric_1, 0) as active_eor_contracts_with_mobility,
-        coalesce(opud.output_metric, 0) as pct_eor_contracts_with_mobility,
+        coalesce(opud.output_metric, 0) as active_eor_contracts_with_mobility,
         pf.adoption_threshold_definition as eor_mobility_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as eor_mobility_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_eor_mobility_contracts_adopted

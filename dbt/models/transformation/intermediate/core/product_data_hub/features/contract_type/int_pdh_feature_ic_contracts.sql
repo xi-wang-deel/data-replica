@@ -42,8 +42,8 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        'pct_active_ic_contracts' as metric_name,
-        round(joined.ic_contracts_active / nullif(joined.total_contracts_active, 0), 4) as metric_value,
+        'active_ic_contracts' as metric_name,
+        joined.ic_contracts_active as metric_value,
         case
             when metric_value > 0 then 'adopted'
             else 'no_adoption'
