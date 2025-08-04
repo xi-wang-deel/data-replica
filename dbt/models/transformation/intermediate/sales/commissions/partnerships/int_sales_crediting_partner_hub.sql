@@ -63,11 +63,10 @@ partner_account as (
         case
             when
                 partner_commercial_model = 'Referral - Revenue Share'
-                and partner_offer_amount is null
-                then 0.2
-            when
-                partner_commercial_model = 'Referral - Revenue Share'
-                and partner_offer_amount > 0.25
+                and 
+                    (partner_offer_amount is null
+                    or
+                    partner_offer_amount > 0.25)
                 then 0.2
             else partner_offer_amount
         end as partner_offer_amount
