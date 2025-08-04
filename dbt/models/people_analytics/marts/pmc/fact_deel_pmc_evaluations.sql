@@ -103,13 +103,14 @@
 
 with review_cycle_info as (
     select
-        rc.review_cycle_id,
-        rc.title as review_cycle_title,
-        rc.description as review_cycle_description,
-        rc.starts_at as review_cycle_starts_at,
-        rc.published_at as review_cycle_published_at,
-        rc.created_by_hris_organization_user_id as review_cycle_created_by
-    from {{ ref('stg_deel_hr_suite__review_cycles') }} as rc
+        review_cycle_id,
+        title as review_cycle_title,
+        description as review_cycle_description,
+        starts_at as review_cycle_starts_at,
+        published_at as review_cycle_published_at,
+        created_by_hris_organization_user_id as review_cycle_created_by
+    from {{ ref('stg_deel_hr_suite__review_cycles') }}
+    where review_cycle_title ilike ('Q% 202% PMC Cycle')
 ),
 
 user_table as (
@@ -135,12 +136,11 @@ answer_option_answers as (
         aoa.calibration_for_id
     from {{ ref('stg_deel_hr_suite__answer_option_answers') }} as aoa
         inner join {{ ref('stg_deel_hr_suite__answer_options') }} as ao on aoa.answer_option_id = ao.answer_option_id
-    qualify row_number() over (partition by aoa.answer_id order by aoa.created_at desc) = 1
 ),
 
 user_answers_with_options as (
     select
-        ass.scopeable_id as review_cycle_id,
+        ass.scopeable_id as feedback_id,
         a.form_submission_id,
         a.answer_id,
         a.hris_organization_user_id as user_id,
@@ -160,68 +160,28 @@ user_answers_with_options as (
         left join answer_option_answers as ao on a.answer_id = ao.answer_id
     where
         q.organization_id = 3536
-)
-,
+),
 
 submitted_feedbacks as (
     select
         f.review_cycle_id,
         f.feedback_id,
+        rc.review_cycle_title,
         f.reviewer_hris_organization_user_id as reviewer_id,
         f.reviewee_hris_organization_user_id as reviewee_id,
         f.type_slug as feedback_type,
         f.submitted_at as feedback_submitted_at,
-        f.form_id
+        f.form_id,
+        o.question_text,
+        o.selected_option_value
     from {{ ref('stg_deel_hr_suite__feedbacks') }} as f
+        inner join user_answers_with_options as o
+            on f.feedback_id = o.feedback_id
+        inner join review_cycle_info as rc
+            on f.review_cycle_id = rc.review_cycle_id
     where
         f.submitted_at is not null
         and f.type_slug in ('auto_shared_feedback', 'self_shared_feedback')
-)
-,
-
-reduced_submissions as (
-    select
-        s.*,
-        o.*
-    from {{ ref('stg_deel_hr_suite__form_submissions') }} as s
-        inner join user_answers_with_options as o
-            on s.form_submission_id = o.form_submission_id
-),
-
-answers as (
-    select
-        rci.review_cycle_id,
-        rci.review_cycle_title,
-        rci.review_cycle_description,
-        rci.review_cycle_starts_at,
-        sf.feedback_id,
-        sf.reviewer_id,
-        sf.reviewee_id,
-        sf.feedback_type,
-        sf.feedback_submitted_at,
-        o.question_id,
-        o.question_text,
-        o.answer_id,
-        o.rich_text_answer,
-        o.answer_created_at,
-        o.calibrated_at,
-        o.calibrated_by_hris_organization_user_id,
-        o.selected_option_label as answer_option_label,
-        o.selected_option_value as answer_option_value,
-        o.calibration_for_id,
-        row_number() over (
-            partition by sf.feedback_id, o.question_id
-            order by o.answer_created_at desc
-        ) as rn
-    from submitted_feedbacks as sf
-        inner join review_cycle_info as rci
-            on sf.review_cycle_id = rci.review_cycle_id
-        inner join reduced_submissions as o
-            on
-                sf.form_id = o.form_id
-                and sf.reviewer_id = o.user_id
-    where rci.review_cycle_id in ('bdcfdc45-edc0-46f4-83ea-6aea00d86607', 'ac663ccc-9065-4c73-a8a5-153bca924bed')
-    qualify rn = 1
 )
 ,
 
@@ -236,10 +196,10 @@ base as (
                     {% for q in q_list %}
                         '{{ q }}'{% if not loop.last %}, {% endif %}
                     {% endfor %}
-                ) then answer_option_value
+                ) then selected_option_value
             end), 2) as {{ label }}{% if not loop.last %}, {% endif %}
         {% endfor %}
-    from answers
+    from submitted_feedbacks
     group by all
 ),
 
