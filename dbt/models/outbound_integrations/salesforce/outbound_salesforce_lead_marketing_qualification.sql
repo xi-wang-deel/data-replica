@@ -92,7 +92,7 @@ leads_base as (
 final as (
     select
         lb.*,
-        current_timestamp as mql_updated_at
+        current_timestamp as updated_at
     from
         leads_base as lb
     {% if is_incremental() %} --noqa

@@ -35,9 +35,9 @@ models:
         description: |
           {{ doc("int_lead_scoring_events__event_lifecycle_status") }}
 
-      - name: mql_updated_at
+      - name: updated_at
         description: |
-          {{ doc("outbound_salesforce_lead_marketing_qualification__mql_updated_at") }}
+          {{ doc("outbound_salesforce_lead_marketing_qualification__updated_at") }}
 
       - name: last_marketing_qualified_at_formatted
         description: |

@@ -8,6 +8,6 @@ The key composed of the last marketing qualification details of the lead.
 The last marketing qualification timestamp in Salesforce format.
 {% enddocs %}
 
-{% docs outbound_salesforce_lead_marketing_qualification__mql_updated_at %}
+{% docs outbound_salesforce_lead_marketing_qualification__updated_at %}
 The timestamp of the last update to the marketing qualification details of the lead.
 {% enddocs %}

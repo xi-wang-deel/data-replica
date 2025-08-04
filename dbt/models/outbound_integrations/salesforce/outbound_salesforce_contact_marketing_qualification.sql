@@ -91,7 +91,7 @@ contacts_base as (
 final as (
     select
         cb.*,
-        current_timestamp as mql_updated_at
+        current_timestamp as updated_at
     from
         contacts_base as cb
     {% if is_incremental() %} --noqa
