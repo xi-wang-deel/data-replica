@@ -333,6 +333,13 @@ view: salesforce_prospects {
     sql: ${TABLE}.utm_content ;;
   }
 
+  dimension: utm_term {
+    type: string
+    group_label: "Traffic Source - DO NOT USE FOR ANALYSIS"
+    description: "UTM Term of a contact in Salesforce"
+    sql: ${TABLE}.utm_term ;;
+  }
+
   dimension: prospect_lifecycle_type {
     type: string
     group_label: "Prospect Details"
