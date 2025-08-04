@@ -1056,7 +1056,7 @@ view: rpt_payroll_quality_by_contract {
     group_label: "Satisfactory Cycles"
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles that g2n content changed once"
-    filters: [ count_g2n_content_changed: "2"]
+    filters: [ count_g2n_content_changed: "1"]
     drill_fields: [cycle_details*]
   }
 
@@ -1074,8 +1074,14 @@ view: rpt_payroll_quality_by_contract {
     group_label: "Satisfactory Cycles"
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles that have liability report content changed one time"
-    filters: [ count_liabilities_content_changed: "2"]
+    filters: [ count_liabilities_content_changed: "1"]
     drill_fields: [cycle_details*]
+  }
+
+  measure: count_cycles_g2n_content_changed {
+    type: number
+    sql: ${count_payroll_cycles_g2n_changed_once} + ${count_payroll_cycles_g2n_content_changed_2plus} ;;
+    description: "Count distinct payroll cycles that have any g2n report content changed"
   }
 
   measure: count_cycles_submitted_1_day_late {
