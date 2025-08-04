@@ -9,6 +9,13 @@ models:
       This table exposes the stg model to analytics to be used in looker. Stores monthly credit control analytics default prediction for legal entities
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
       - name: legal_entity_id
         description: |
           {{ doc("stg_data_science_deel__credit_control_analytics_prediction__legal_entity_id") }}

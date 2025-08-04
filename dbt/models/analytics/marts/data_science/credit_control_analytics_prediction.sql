@@ -10,6 +10,7 @@
 with final as (
     select
         -- IDs
+        unique_key,
         legal_entity_id,
 
         -- Strings
