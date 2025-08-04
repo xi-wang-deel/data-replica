@@ -49,6 +49,8 @@ with final as (
         -- Timestamps
         createdat as created_at,
         deletedat as deleted_at,
+        data:valueDate::datetime as transaction_value_date,
+        data:asOfDateTime::datetime as transaction_as_of_date,
         _fivetran_synced,
         -- semi-structured data
         data

@@ -136,6 +136,18 @@ Created at timestamp
 Deleted field timestamp
 {% enddocs %}
 
+{% docs deel_treasury__financial_transactions__transaction_value_date %}
+Date that is used by banks to build the Closing Ledger Balance
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__transaction_as_of_date %}
+Date that is used by banks to build the EOD Closing Available Balance
+{% enddocs %}
+
 {% docs deel_treasury__financial_transactions___fivetran_synced %}
 Timestamp fivetran synced
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__data %}
+raw data of the transaction
 {% enddocs %}

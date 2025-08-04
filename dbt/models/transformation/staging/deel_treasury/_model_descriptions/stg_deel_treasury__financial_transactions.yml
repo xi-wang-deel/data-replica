@@ -144,6 +144,18 @@ models:
         description: |
           {{ doc("deel_treasury__financial_transactions__deleted_at") }}
 
+      - name: transaction_value_date
+        description: |
+          {{ doc("deel_treasury__financial_transactions__transaction_value_date") }}
+
+      - name: transaction_as_of_date
+        description: |
+          {{ doc("deel_treasury__financial_transactions__transaction_as_of_date") }}          
+
       - name: _fivetran_synced
         description: |
           {{ doc("deel_treasury__financial_transactions___fivetran_synced") }}
+
+      - name: data
+        description: |
+          {{ doc("deel_treasury__financial_transactions__data") }}          

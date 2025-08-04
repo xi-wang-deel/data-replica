@@ -48,6 +48,8 @@ with final as (
         reconciliation_created_at,
         created_at,
         deleted_at,
+        transaction_value_date,
+        transaction_as_of_date,
         uploaded_at
 
     from {{ ref('int_treasury_transactions') }}

@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("int_treasury_transactions__payment_transaction_id") }}          
 
+      - name: reconciliation_created_at
+        description: |
+          {{ doc("int_treasury_transactions__reconciliation_created_at") }}
+
       - name: created_at
         description: |
           {{ doc("int_treasury_transactions__created_at") }}
@@ -39,6 +43,14 @@ models:
       - name: deleted_at
         description: |
           {{ doc("int_treasury_transactions__deleted_at") }}
+
+      - name: transaction_value_date
+        description: |
+          {{ doc("deel_treasury__financial_transactions__transaction_value_date") }}
+
+      - name: transaction_as_of_date
+        description: |
+          {{ doc("deel_treasury__financial_transactions__transaction_as_of_date") }}
 
       - name: amount
         description: |
@@ -127,7 +139,11 @@ models:
       - name: is_last_transaction_per_financial_account
         description: |
           {{ doc("int_treasury_transactions__is_last_transaction_per_financial_account") }}
-          
+
+      - name: is_reconciled_within_window
+        description: |
+          {{ doc("int_treasury_transactions__is_reconciled_within_window") }}
+
       - name: is_grouped_reconciliation
         description: |
           {{ doc("int_treasury_transactions__is_grouped_reconciliation") }}

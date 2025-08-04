@@ -20,10 +20,6 @@ models:
         description: |
           {{ doc("int_treasury_transactions__financial_account_id") }}
 
-      - name: external_financial_account_id
-        description: |
-          {{ doc("int_treasury_transactions__external_financial_account_id") }}
-
       - name: reconciliation_id
         description: |
           {{ doc("int_treasury_transactions__reconciliation_id") }}
@@ -43,6 +39,14 @@ models:
       - name: deleted_at
         description: |
           {{ doc("int_treasury_transactions__deleted_at") }}
+
+      - name: transaction_value_date
+        description: |
+          {{ doc("deel_treasury__financial_transactions__transaction_value_date") }}
+
+      - name: transaction_as_of_date
+        description: |
+          {{ doc("deel_treasury__financial_transactions__transaction_as_of_date") }}
 
       - name: uploaded_at
         description: |
@@ -91,14 +95,6 @@ models:
       - name: usd_amount
         description: |
           {{ doc("int_treasury_transactions__usd_amount") }}
-
-      - name: attachments
-        description: |
-          {{ doc("int_treasury_transactions__attachments") }}
-
-      - name: explanation
-        description: |
-          {{ doc("int_treasury_transactions__explanation") }}
 
       - name: counter_party_currency
         description: |

@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'financial_transaction_id',
     schema = 'fintech',
-    tags = ['hourly']
+    tags = ['quicksync']
 ) }}
 
 with financial_transactions as (
@@ -157,6 +157,8 @@ financial_transactions_joined as (
         pt.has_duplicate_payment_transaction_id,
         tft.created_at,
         tft.deleted_at,
+        tft.transaction_value_date,
+        tft.transaction_as_of_date,
         tft._fivetran_synced as uploaded_at
 
     from financial_transactions as tft
@@ -219,6 +221,8 @@ final as (
         r.reconciliation_created_at,
         t.created_at,
         t.deleted_at,
+        t.transaction_value_date,
+        t.transaction_as_of_date,
         t.uploaded_at
 
     from financial_transactions_joined as t
