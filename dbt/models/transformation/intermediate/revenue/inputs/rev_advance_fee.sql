@@ -1,4 +1,4 @@
--- rev_advance_fee
+-- rev_advance_fee.sql
 
 {{ config(
     materialized = 'table',
@@ -23,6 +23,7 @@ transactions as (
         created_at::date as created_date,
         invoice_id,
         team_id,
+        currency,
         used_psp as payment_method,
         advance_id
 
@@ -58,7 +59,7 @@ final as (
         1 as revenue_stream_id,
 
         -- Strings
-        'USD' as currency,
+        currency,
         null as line_item_type,
         null as invoice_status,
         tr.payment_method,

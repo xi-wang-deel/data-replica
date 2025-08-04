@@ -1,4 +1,4 @@
--- rev_fx_advance_fee
+-- rev_fx_advance_fee.sql
 
 {{ config(
     materialized = 'table',
@@ -50,7 +50,7 @@ final as (
         a.advance_id,
 
         -- Strings
-        'USD' as currency,
+        tr.currency,
         null as line_item_type,
         null as invoice_status,
         tr.used_psp as payment_method,
