@@ -90,6 +90,7 @@ content_downloaded,tofu,,50,50
 content_downloaded,partner_contributed_content,,5,5
 signup_completed,in_app,,100,100
 signup_completed,self_sign_up,,100,0
+signup_completed,payroll_product_self_sign_up,,100,100
 email_opened,newsletter,,0,10
 email_clicked,newsletter,,0,50
 banner_clicked,,,0,20

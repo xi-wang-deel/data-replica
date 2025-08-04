@@ -16,7 +16,7 @@
     'has_other_mql_reason',
 ] %}
 
-{% set main_reasons = ('% Demo%', 'PQL', 'WhatsApp Direct Website', 'Free Account Sign Up', 'Activated Product Sign Up') %}
+{% set main_reasons = ('% Demo%', 'PQL', 'WhatsApp Direct Website', 'Free Account Sign Up', 'Product Self Sign Up') %}
 -- starting from when we can attribute QSC, tied to MQL start date
 {% set history_start_date = '2025-03-10' %}
 -- start of the date when we pushing QSC defined by Snowflake to Salesforce

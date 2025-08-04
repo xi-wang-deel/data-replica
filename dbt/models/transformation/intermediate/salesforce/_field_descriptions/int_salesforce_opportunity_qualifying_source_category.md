@@ -52,7 +52,7 @@ Indicates if the contact progressed from Marketing Qualified (MQL) to Sales Qual
 {% enddocs %}
 
 {% docs int_salesforce_opportunity_qualifying_source_category__has_other_mql_reason %}
-Flags opportunities where the Marketing Qualified (MQL) reason is NOT NULL, Demo, PQL, WhatsApp Direct Website, Free Account Sign Up or Activated Product Sign Up.
+Flags opportunities where the Marketing Qualified (MQL) reason is NOT NULL, Demo, PQL, WhatsApp Direct Website, Free Account Sign Up or Product Self Sign Up.
 {% enddocs %}
 
 {% docs int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_role_group %}

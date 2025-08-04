@@ -4,7 +4,7 @@ Marketing Influenced,1,LinkedIn Direct Demo,TRUE,TRUE,TRUE,,,FALSE
 Marketing Influenced,1,Website Direct Demo,TRUE,TRUE,TRUE,,,FALSE
 Marketing Influenced,1,WhatsApp Direct Website,TRUE,TRUE,TRUE,,,FALSE
 Marketing Influenced,1,Free Account Sign Up,TRUE,TRUE,TRUE,,,FALSE
-Marketing Influenced,1,Activated Product Sign Up,TRUE,TRUE,TRUE,,,FALSE
+Marketing Influenced,1,Product Self Sign Up,TRUE,TRUE,TRUE,,,FALSE
 Partner Influenced,2,Partner Demo,TRUE,TRUE,TRUE,,,FALSE
 Partner Influenced,3,Partner Tradeshow,TRUE,,TRUE,,,TRUE
 Partner Influenced,3,Partner Sponsored Event,TRUE,,TRUE,,,TRUE
@@ -31,7 +31,7 @@ Direct Website Demo,10,LinkedIn Direct Demo,TRUE,,,,,FALSE
 Direct Website Demo,10,Website Direct Demo,TRUE,,,,,FALSE
 Direct Website Demo,10,WhatsApp Direct Website,TRUE,,,,,FALSE
 Self Sign Up,11,Free Account Sign Up,TRUE,,,,,FALSE
-Self Sign Up,11,Activated Product Sign Up,TRUE,,,,,FALSE
+Self Sign Up,11,Product Self Sign Up,TRUE,,,,,FALSE
 Marketing Influenced,12,,TRUE,,TRUE,,,TRUE
 Marketing Influenced,13,,TRUE,,FALSE,,SDR,TRUE
 SDR Outbound,14,,FALSE,,TRUE,,,

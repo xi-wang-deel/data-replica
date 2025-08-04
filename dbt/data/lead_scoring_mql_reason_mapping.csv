@@ -87,6 +87,7 @@ content_downloaded,tofu,,Content Download,Marketing Influenced
 content_downloaded,partner_contributed_content,,Partner Content Download,Partner Influenced
 signup_completed,in_app,,In-App Demo,Marketing Direct
 signup_completed,self_sign_up,,Free Account Sign Up,Marketing Direct
+signup_completed,payroll_product_self_sign_up,,Product Self Sign Up,Product
 form_submitted,salary_insights,,Interactive Website Tool,Marketing Influenced
 form_submitted,take_home_salary_calculator,,Interactive Website Tool,Marketing Influenced
 form_submitted,benefits,,Interactive Website Tool,Marketing Influenced

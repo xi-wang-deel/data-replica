@@ -62,11 +62,13 @@ amplitude_events as (
         page_path,
         page_product,
         page_title,
-        page_url_query
+        page_url_query,
+        is_deel_internal,
+        payroll_product
     from {{ ref('int_amplitude_events') }}
     where
         user_id is not null
-        and event_type in ('Page View',
+        and event_type in ('Page View', 'Payroll Activation - Finish Payroll Activation',
         {% for key in ungated_growth_tool_events.keys() %}
             '{{ key }}'
             {% if not loop.last %}, {% endif %}
@@ -108,6 +110,7 @@ page_view_events as (
             when ae.page_path like '%/case-studies%' then 'case_study'
         end as event_category,
         'page_viewed' as event_action,
+        ae.event_at::date as event_date,
         ae.event_at,
         ae.page_url as event_label,
         ae.page_product as event_products_of_interest
@@ -128,7 +131,8 @@ ungated_content_events as (
             {% endfor %}
         end as event_category,
         'content_accessed' as event_action,
-        date_trunc('day', ae.event_at) as event_at, -- get at day level
+        ae.event_at::date as event_date,
+        min(ae.event_at) as event_at, -- get at day level
         ae.page_title as event_label,
         gtpm.primary_product_codes as event_products_of_interest
     from amplitude_events as ae
@@ -141,12 +145,36 @@ ungated_content_events as (
     group by all
 ),
 
+product_signup_events as (
+    select
+        au.account_user_id,
+        au.account_id,
+        'payroll_product_self_sign_up' as event_category,
+        'signup_completed' as event_action,
+        ae.event_at::date as event_date,
+        min(ae.event_at) as event_at, -- get at day level
+        ae.page_title as event_label,
+        case
+            when payroll_product = 'US Payroll' then 'usp'
+            when payroll_product in ('Global Payroll', 'Payroll Connect') then 'gp'
+        end as event_products_of_interest
+    from amplitude_events as ae
+        inner join account_users as au
+            on ae.user_id = au.deel_user_id
+    where
+        ae.event_type = 'Payroll Activation - Finish Payroll Activation'
+        and is_deel_internal = false
+        and payroll_product is not null
+    group by all
+),
+
 paid_ad_click_events as (
     select
         au.account_user_id,
         au.account_id,
         'conversion' as event_category,
         'ad_clicked' as event_action,
+        ams.event_at::date as event_date,
         ams.event_at,
         ams.utm_campaign as event_label,
         -- checking at keyword -> campaign level
@@ -173,6 +201,10 @@ all_events_unioned as (
     union all
 
     select * from ungated_content_events
+
+    union all
+
+    select * from product_signup_events
 ),
 
 final as (
