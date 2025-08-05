@@ -137,7 +137,10 @@ final as (
         nullif(c.data['additionalInfo']['npsCorporateContributionTier2Ccd2']::varchar, '') as nps_ccd2,
         c.data['additionalInfo']['doYouWishToTransferYourCurrentBavToDeel']::boolean as is_bav_transfer_requested,
         coalesce(c.data['taxInfoAutoApproved']::boolean, false) as is_tax_info_auto_approved,
-        c.data['additionalInfo']['ESIRPFRate']::varchar as irpf_spain
+        c.data['additionalInfo']['ESIRPFRate']::varchar as irpf_spain,
+        tax.eor_contract_id is not null as has_tax_relief_questionnaire,
+        tax.status as tax_relief_status,
+        tax.tax_percentage as tax_relief_tax_percentage
 
     from
         {{ ref('stg_deel_public__contract') }} as c
@@ -145,6 +148,8 @@ final as (
             on c.contract_id = empc.employee_contract_id
         left join spain_medical_check as smc
             on c.contract_id = smc.contract_id
+        left join {{ ref('stg_deel_eor_experience__eor_contract_copyright_tax_reliefs') }} as tax
+            on empc.eor_contract_id = tax.eor_contract_id
     where
         c.contract_type in ('employee', 'global_payroll')
 )

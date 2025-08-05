@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: deel_eor_experience
-    database: RAW
+    database: raw
     tables:
       - name: adjustment_categories
       - name: adjustment_category_groups
@@ -25,6 +25,8 @@ sources:
       - name: custom_amendment_items
       - name: custom_employment_verification_letter_types
       - name: downloaded_employee_documents
+      - name: eor_contract_copyright_tax_reliefs
+      - name: eor_contract_copyright_tax_relief_documents
       - name: eor_employee_agreement_template_details
       - name: employee_documents
       - name: employment_verification_letter_requests

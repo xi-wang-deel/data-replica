@@ -273,3 +273,11 @@ models:
       - name: is_tax_info_auto_approved
         description: |
           {{ doc("dim_employee_contract_additional_info__is_tax_info_auto_approved") }}
+
+      - name: tax_relief_status
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_contract_copyright_tax_reliefs__status") }}
+
+      - name: tax_relief_tax_percentage
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_contract_copyright_tax_reliefs__tax_percentage") }}
