@@ -32,7 +32,7 @@ with product_data_hub as (
     where
         is_observed
         and feature_category = 'hr'
-        and feature_category = 'adoption'
+        and metric_category = 'adoption'
         and feature_name in
         (
             'deel_hr_custom_fields',
