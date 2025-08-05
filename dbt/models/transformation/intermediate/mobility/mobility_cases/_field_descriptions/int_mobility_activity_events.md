@@ -32,6 +32,14 @@ Type of agent
 Stores the information about an specific event (can have different information depending on the type of activity event)
 {% enddocs %}
 
+{% docs int_mobility_activity___friendly_name %}
+The user-friendly display of the event
+{% enddocs %}
+
+{% docs int_mobility_activity___kind %}
+The type of activity event, with values such as In progress, Action, Neutral/Negative/Positive Final
+{% enddocs %}
+
 {% docs int_mobility_activity_events__message %}
 Message in the case note
 {% enddocs %}

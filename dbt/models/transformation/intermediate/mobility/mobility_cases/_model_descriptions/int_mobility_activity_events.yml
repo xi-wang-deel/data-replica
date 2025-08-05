@@ -44,6 +44,14 @@ models:
         description: |
           {{ doc("int_mobility_activity_events__details") }}
 
+      - name: friendly_name
+        description: |
+          {{ doc("int_mobility_activity___friendly_name") }}
+
+      - name: kind
+        description: |
+          {{ doc("int_mobility_activity___kind") }}
+
       - name: message
         description: |
           {{ doc("int_mobility_activity_events__message") }}

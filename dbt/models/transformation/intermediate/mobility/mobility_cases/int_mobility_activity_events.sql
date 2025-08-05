@@ -7,12 +7,31 @@
     incremental_strategy='delete+insert',
     transient = false,
     schema = 'mobility',
-    tags = ['daily', 'mobility']
+    tags = ['hourly', 'mobility']
   ) 
 }}
 
 with activity_events as (
-    select *
+    select
+        activity_event_id,
+        process_id,
+        external_profile_id,
+        profile_id,
+        type,
+        resource,
+        action,
+        created_at,
+        updated_at,
+        details,
+        message,
+        note_type,
+        status,
+        agent_type,
+        agent_full_name,
+        prev_agent_full_name,
+        friendly_name,
+        details:kind::varchar as kind
+
     from {{ ref('stg_deel_mobility__activity_events') }}
     where
         process_id is not null
@@ -40,7 +59,9 @@ final as (
         status,
         agent_type,
         agent_full_name,
-        prev_agent_full_name
+        prev_agent_full_name,
+        friendly_name,
+        kind
 
     from activity_events
 )
