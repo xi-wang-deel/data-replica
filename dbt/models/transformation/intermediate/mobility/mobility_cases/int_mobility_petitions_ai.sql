@@ -17,7 +17,9 @@ with petition_ai as (
         created_at as petition_created_at,
         updated_at as petition_updated_at
     from {{ ref('stg_deel_mobility__petition_ai') }}
-    where status <> 'DELETED'
+    where
+        status = 'COMPLETED'
+        and deleted_at is null
 ),
 
 final as (
