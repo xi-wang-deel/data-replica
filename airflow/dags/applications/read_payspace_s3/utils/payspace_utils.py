@@ -53,7 +53,7 @@ STAGE_URL = f"s3://{S3_BUCKET}/payspace/"
 DB = os.getenv("SNOWFLAKE_RAW_DB")
 SCHEMA = "payspace_s3"
 STAGE_NAME = f"{DB}.api.s3_import_payspace"
-FILE_FORMAT = f"{DB}.api.CSV_SKIP_HEADER"
+FILE_FORMAT = f"{DB}.api.s3_payspace_format"
 ROLE = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 WAREHOUSE = "LOADING" if is_prod() else "DEV"
 
@@ -64,6 +64,19 @@ CREATE_STAGE = f"""
             file_format = {FILE_FORMAT};
             """
 CREATE_SCHEMA = f"CREATE SCHEMA IF NOT EXISTS {DB}.{SCHEMA}"
+
+CREATE_FILE_FORMAT = rf"""
+    CREATE FILE FORMAT IF NOT EXISTS {FILE_FORMAT}
+    TYPE = 'CSV'
+    FIELD_OPTIONALLY_ENCLOSED_BY = '"'
+    ESCAPE_UNENCLOSED_FIELD = none
+    ESCAPE = '\\'
+    RECORD_DELIMITER = '\n'
+    FIELD_DELIMITER = ','
+    SKIP_HEADER = 1
+    TRIM_SPACE = true
+    ;
+"""
 
 
 def check_table_schema(table_name, column_dict):
@@ -91,7 +104,7 @@ def check_table_schema(table_name, column_dict):
 def setup_snowflake_objects(table_name, column_dict):
     """creates the required objects in Snowflake"""
 
-    execute_query([CREATE_SCHEMA, CREATE_STAGE], role=ROLE, warehouse=WAREHOUSE)
+    execute_query([CREATE_FILE_FORMAT, CREATE_SCHEMA, CREATE_STAGE,], role=ROLE, warehouse=WAREHOUSE)
     if check_table_schema(table_name, column_dict):
         create_table(
             db=DB,
