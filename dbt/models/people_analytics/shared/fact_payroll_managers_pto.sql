@@ -39,7 +39,7 @@ final as (
         and o.approval_status = 'APPROVED'
         and o.department ilike '%payroll%'
         and o.is_last_approval
-    qualify row_number() over (partition by we.work_email, o.pto_start_date order by o.last_approved_at desc) = 1 
+    qualify row_number() over (partition by we.work_email, o.pto_start_date order by o.last_updated_at desc) = 1 
     -- there are some requests made for the same start date, when the worker changes the amount of requested days, for example
     -- this qualify makes sure to get only the last one approved
 )

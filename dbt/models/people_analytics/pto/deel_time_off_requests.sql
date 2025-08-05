@@ -12,6 +12,7 @@
 with deelers_info as (
     select
         deel_people_id,
+        hris_profile_id,
         worker_id,
         preferred_name,
         manager_preferred_name,
@@ -25,9 +26,18 @@ with deelers_info as (
     from {{ ref('dim_deel_employees_hris_cleaned') }}
 ),
 
-last_and_future_ptos as (
+time_offs as (
     select
-        deel_people_id,
+        time_off_id,
+        time_off_type_id,
+        recipient_profile_id,
+        requester_profile_id,
+        status,
+        reason,
+        amount,
+        requested_at,
+        start_date,
+        end_date,
         max(case
             when status = 'USED' and end_date <= current_date then end_date
             when status = 'USED' and end_date > current_date then current_date
@@ -35,15 +45,44 @@ last_and_future_ptos as (
         coalesce(max(case when status = 'APPROVED' then start_date end) > current_date, false) as has_future_pto,
         datediff(day, last_pto, current_date) as days_since_last_pto,
         coalesce(days_since_last_pto = 0, false) as is_on_pto
-
-    from {{ source('ddd_time_off', 'dim_time_off_requests_source') }}
-    where organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+    from {{ ref('stg_deel_time_off__time_offs') }}
     group by all
+),
+
+time_off_types as (
+    select
+        id as time_off_type_id,
+        policy_id,
+        time_off_type,
+        trim(lower(split_part(time_off_type, '-', 1))) as cleaned_type,
+        case
+            when cleaned_type = 'vacation / personal (deel)' then 'Vacation/Personal'
+            when cleaned_type = 'public holidays (deel)' then 'Holiday'
+            when cleaned_type = 'vacation' then 'Vacation/Personal'
+            when cleaned_type = 'public holidays' then 'Holiday'
+            when cleaned_type = 'sick leave' then 'Sick Leave'
+            when cleaned_type = 'unpaid leave' then 'Unpaid Leave'
+            when cleaned_type = 'bereavement leave (deel)' then 'Bereavement Leave'
+            when cleaned_type = 'bereavement leave' then 'Bereavement Leave'
+            when cleaned_type = 'other leave' then 'Other'
+            else time_off_type
+        end as time_off_category
+    from {{ ref('stg_deel_time_off__time_off_types') }}
+),
+
+policies as (
+    select
+        policy_id,
+        organization_id,
+        name as policy_name,
+        tracking_cadence
+    from {{ ref('stg_deel_time_off__policies') }}
 ),
 
 final as (
     select
         s.time_off_id,
+        di_req.worker_id as requestor_worker_id,
         di_rec.worker_id as recipient_worker_id,
         di_rec.preferred_name,
         di_rec.manager_preferred_name,
@@ -54,13 +93,17 @@ final as (
         di_rec.worker_status,
         di_rec.worker_start_date,
         di_rec.termination_end_date,
-        s.policy_name,
-
-        s.status as pto_status,
+        t.time_off_type,
+        t.time_off_category,
+        p.policy_name,
+        p.tracking_cadence,
+        case
+            when s.status = 'USED' and current_date between s.start_date and s.end_date then 'ONGOING'
+            else s.status
+        end as pto_status,
         s.reason,
         s.amount,
-        lfp.days_since_last_pto,
-
+        s.days_since_last_pto,
         coalesce(date_trunc(week, current_date) between date_trunc(week, s.start_date) and date_trunc(week, s.end_date), false)
             as is_pto_request_this_week,
         coalesce(date_trunc(month, current_date) between date_trunc(month, s.start_date) and date_trunc(month, s.end_date), false)
@@ -71,18 +114,23 @@ final as (
         ) as is_pto_request_this_quarter,
         coalesce(date_trunc(year, current_date) between date_trunc(year, s.start_date) and date_trunc(year, s.end_date), false)
             as is_pto_request_this_year,
-        lfp.has_future_pto,
-        lfp.is_on_pto,
+        s.has_future_pto,
+        s.is_on_pto,
         s.start_date as pto_start_date,
         s.end_date as pto_end_date,
-        s.requested_at
 
-    from {{ source('ddd_time_off', 'dim_time_off_requests_source') }} as s
+        s.requested_at,
+        requestor_worker_id = recipient_worker_id as is_self_requested
+    from time_offs as s
+        inner join time_off_types as t
+            on s.time_off_type_id = t.time_off_type_id
+        inner join policies as p
+            on t.policy_id = p.policy_id
         left join deelers_info as di_rec
-            on s.deel_people_id = di_rec.deel_people_id
-        left join last_and_future_ptos as lfp
-            on s.deel_people_id = lfp.deel_people_id
-    where s.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+            on s.recipient_profile_id = di_rec.hris_profile_id
+        left join deelers_info as di_req
+            on s.requester_profile_id = di_req.hris_profile_id
+        where p.organization_id = 3536
 )
 
 select *
