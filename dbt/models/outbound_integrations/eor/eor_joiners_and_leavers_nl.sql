@@ -45,6 +45,21 @@ additional_info as (
 
 ),
 
+addresses as (
+
+    select
+        eor.eor_contract_id,
+        p.company_data:street::string as street,
+        p.company_data:city::string as city,
+        p.company_data:country::string as country,
+        p.company_data:zip::string as zip,
+        array_to_string([street, city, country], ', ') as address
+    from eor_contracts as eor
+        left join {{ ref('stg_deel_public__profile') }} as p
+            on eor.worker_profile_id = p.profile_id
+
+),
+
 joiners as (
     select
         eor.payroll_legal_entity_id as "Code_Employer",
@@ -65,12 +80,12 @@ joiners as (
         end as "Gender",
         to_char(pii.dob, 'DD-MM-YYYY') as "Birth_date",
         '' as "Date_of_death",
-        array_to_string(regexp_substr_all(pii.employee_address, '[A-Za-z]+( [A-Za-z]+)?( [A-Za-z]+)?'), ', ') as "address",
-        array_to_string(regexp_substr_all(pii.employee_address, '\\b\\w*\\d+\\w*\\b'), ', ') as "house_number",
+        array_to_string(regexp_substr_all(a.address, '[A-Za-z]+( [A-Za-z]+)?( [A-Za-z]+)?'), ', ') as "address",
+        array_to_string(regexp_substr_all(a.address, '\\b\\w*\\d+\\w*\\b'), ', ') as "house_number",
         '' as "House_number_suffix",
-        pii.zip as "Postal_code",
-        pii.city as "City",
-        pii.country as "Land_Code",
+        a.zip as "Postal_code",
+        a.city as "City",
+        coalesce(a.country, right("address", 2)) as "Land_Code",
         '' as "Phone_work",
         '' as "Phone_private",
         '' as "Phone_mobile",
@@ -106,6 +121,8 @@ joiners as (
             on eor.eor_employee_contract_id = cai.employee_contract_id
         left join initials as i
             on eor.contract_oid = i.contract_oid
+        left join addresses as a
+            on eor.eor_contract_id = a.eor_contract_id
     where
         eor.start_date < current_date()
         and eor.employment_country = 'NL'
@@ -114,6 +131,7 @@ joiners as (
         and eor.is_probable_fake_quote = false
         and eor.is_duplicate = false
         and eor.eor_type = 'deel'
+        and eor.is_fully_countersigned = true
 ),
 
 leavers as (
@@ -136,12 +154,12 @@ leavers as (
         end as "Gender",
         to_char(pii.dob, 'DD-MM-YYYY') as "Birth_date",
         '' as "Date_of_death",
-        array_to_string(regexp_substr_all(pii.employee_address, '[A-Za-z]+( [A-Za-z]+)?( [A-Za-z]+)?'), ', ') as "address",
-        array_to_string(regexp_substr_all(pii.employee_address, '\\b\\w*\\d+\\w*\\b'), ', ') as "house_number",
+        array_to_string(regexp_substr_all(a.address, '[A-Za-z]+( [A-Za-z]+)?( [A-Za-z]+)?'), ', ') as "address",
+        array_to_string(regexp_substr_all(a.address, '\\b\\w*\\d+\\w*\\b'), ', ') as "house_number",
         '' as "House_number_suffix",
-        pii.zip as "Postal_code",
-        pii.city as "City",
-        pii.country as "Land_Code",
+        a.zip as "Postal_code",
+        a.city as "City",
+        coalesce(a.country, right("address", 2)) as "Land_Code",
         '' as "Phone_work",
         '' as "Phone_private",
         '' as "Phone_mobile",
@@ -177,6 +195,8 @@ leavers as (
             on eor.eor_employee_contract_id = cai.employee_contract_id
         left join initials as i
             on eor.contract_oid = i.contract_oid
+        left join addresses as a
+            on eor.eor_contract_id = a.eor_contract_id
     where
         eor.end_date < current_date
         and eor.employment_country = 'NL'
@@ -187,6 +207,7 @@ leavers as (
         -- Keep this status filter because Leavers with these statuses were never reported.
         -- And unlike the "in_progress" status for joiners, these should never change once the contract is ended.
         and eor.status not in ('rejected', 'cancelled', 'user_cancelled')
+        and eor.is_fully_countersigned = true
 
 ),
 
