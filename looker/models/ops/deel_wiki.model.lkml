@@ -24,10 +24,10 @@ explore: fact_wiki_pages {
   from: fact_wiki_pages
   view_label: "1. Pages"
 
-  join: fact_wiki_page_views_daily {
-    view_label: "2. Daily User Views"
+  join: fact_knowledge_page_views_daily {
+    view_label: "2. Daily User Views (with page ids)"
     type: left_outer
-    sql_on: ${fact_wiki_pages.page_id} = ${fact_wiki_page_views_daily.page_id};;
+    sql_on: ${fact_wiki_pages.page_id} = ${fact_knowledge_page_views_daily.page_id};;
     relationship: one_to_many
   }
 
@@ -120,6 +120,20 @@ explore: fact_wiki_pages {
     sql_on: lower(${conversation_dim_user.email}) = lower(${conversation_wiki_user.user_email});;
     relationship: one_to_one
   }
-
 }
+
+explore: fact_knowledge_page_views_daily {
+  label: "Knowledge Base Daily Views"
+  description: "This Explore measures the daily direct views of content from knowledge base. Including Knowledge hub, Wiki, Admin, etc"
+  from: fact_knowledge_page_views_daily
+  view_label: "1. Daily Views"
+
+  join: fact_wiki_pages {
+    view_label: "2. Linked Wiki Pages (Knowledge Base)"
+    type: left_outer
+    sql_on: ${fact_wiki_pages.page_id} = ${fact_knowledge_page_views_daily.page_id};;
+    relationship: many_to_one
+  }
+}
+
 #}
