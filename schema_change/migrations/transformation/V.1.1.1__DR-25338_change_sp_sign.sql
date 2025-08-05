@@ -12,7 +12,6 @@ using (
     on
         target_table.dbt_scd_id = source_table.dbt_scd_id
 when matched
-and target_table.date = '2025-07-25'
 then update set
     target_table.platform_amount_usd = source_table.platform_amount_usd,
     target_table.platform_amount_lc = source_table.platform_amount_lc;
