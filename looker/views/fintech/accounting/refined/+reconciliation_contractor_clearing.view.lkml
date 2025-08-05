@@ -112,7 +112,7 @@ set: detail {
 
   dimension: is_transaction_date_within_parameters {
     type: yesno
-    sql: (${ns_posting_date} is not null and
+    sql: (${platform_raw} is not null and
           coalesce({% parameter min_date_parameter %} <= ${platform_raw}, true) and
           coalesce({% parameter max_date_parameter %} > ${platform_raw}, true)) ;;
     hidden: yes
