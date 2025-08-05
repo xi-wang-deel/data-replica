@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: reconciliation_client_balance_transactions
+    config:
+      group: finance
+    description: |
+      Reconciles client balance transactions between the Deel platform and Netsuite, classifying match results and amount differences
+
+    columns:
+      - name: surrogate_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: item_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__item_id") }}
+
+      - name: ns_invoice_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_invoice_id") }}
+
+      - name: ns_client_balance_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_client_balance_transaction_id") }}
+
+      - name: ns_reconciliation_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_reconciliation_id") }}
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_journal_entry_id") }}
+
+      - name: ns_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_transaction_id") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__transaction_type") }}
+
+      - name: join_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__join_type") }}
+
+      - name: client_balance_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__client_balance_type") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__source") }}
+
+      - name: ns_external_id_prefix
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_external_id_prefix") }}
+
+      - name: match_case_subtype
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__match_case_subtype") }}
+
+      - name: match_case_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__match_case_type") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__amount_usd") }}
+
+      - name: amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__amount_lc") }}
+
+      - name: ns_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_amount_usd") }}
+
+      - name: ns_amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_amount_lc") }}
+
+      - name: diff_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__diff_lc") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__diff_usd") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_transaction_date") }}
+
+      - name: ns_posting_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_posting_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__created_at") }}
+
+      - name: available_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__available_at") }}
+
+      - name: client_balance_transaction_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__client_balance_transaction_id_array") }}
+
+      - name: ns_journal_entry_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_journal_entry_id_array") }}
+
+      - name: ns_reconciliation_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_reconciliation_id_array") }}
+
+      - name: ns_transaction_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_transaction_id_array") }}
+
+      - name: ns_posting_date_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_client_balance_transactions__ns_posting_date_array") }}
+
+      - name: dbt_valid_to
+        description: |
+          {{ doc("common_fields__dbt_valid_to") }}
+
+      - name: dbt_valid_from
+        description: |
+          {{ doc("common_fields__dbt_valid_from") }}
+
+      - name: dbt_updated_at
+        description: |
+          {{ doc("common_fields__dbt_updated_at") }}
+
+      - name: dbt_scd_id
+        description: |
+          {{ doc("common_fields__dbt_scd_id") }}
+
+      - name: report_type
+        description: |
+          {{ doc("reconciliation_account_receivable__report_type") }}
