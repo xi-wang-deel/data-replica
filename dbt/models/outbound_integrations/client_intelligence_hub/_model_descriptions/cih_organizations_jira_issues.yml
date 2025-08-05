@@ -76,3 +76,63 @@ models:
         data_type: timestamp_tz
         description: |
                 {{ doc("cih_organizations_jira_issues__sla_date") }}
+
+      - name: assignee_department
+        data_type: string
+        description: |
+                {{ doc("fact_jira_issues__assignee_department") }}
+
+      - name: assignee_direct_manager_email
+        data_type: string
+        description: |
+                {{ doc("fact_jira_issues__assignee_direct_manager_email") }}
+
+      - name: contract_oid
+        data_type: string
+        description: |
+                {{ doc("int_jira_deel_issues__contract_oid") }}
+
+      - name: deel_user_profile_id
+        data_type: string
+        description: |
+                {{ doc("int_jira_deel_issues__deel_user_profile_id") }}
+
+      - name: employment_country
+        data_type: string
+        description: |
+                {{ doc("int_jira_deel_issues__employment_country") }}
+
+      - name: first_assigned_at
+        data_type: timestamp_tz
+        description: |
+                {{ doc("int_jira_deel_issues__first_assigned_at") }}
+
+      - name: first_response_time
+        data_type: timestamp_tz
+        description: |
+                {{ doc("int_jira_deel_issues__first_response_time") }}
+
+      - name: form_name
+        data_type: string
+        description: |
+                {{ doc("base_zendesk_support_deel__tickets__form_name") }}
+
+      - name: issue_domain
+        data_type: string
+        description: |
+                {{ doc("int_jira_deel_issues__issue_domain") }}
+
+      - name: issue_type
+        data_type: string
+        description: |
+                {{ doc("jira_deel_issue__issue_type") }}
+
+      - name: last_comment_date
+        data_type: timestamp_tz
+        description: |
+                {{ doc("int_jira_deel_issues__last_comment_date") }}
+
+      - name: sla_starting_timer
+        data_type: timestamp_tz
+        description: |
+                {{ doc("int_jira_deel_issues__sla_starting_timer") }}

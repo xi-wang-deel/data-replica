@@ -26,9 +26,9 @@ next_jira_sla as (
 organizations as (
     select
         issue_key,
-        cast(contract_organization_id as string) as contract_org,
-        cast(ea_redlining_organization_id as string) as ea_redlining_org,
-        cast(opsf_org_id as string) as opsf_org
+        cast(round(contract_organization_id, 0) as string) as contract_org,
+        cast(round(ea_redlining_organization_id, 0) as string) as ea_redlining_org,
+        cast(round(opsf_org_id, 0) as string) as opsf_org
     from jiras
     where
         ea_redlining_organization_id is not null
@@ -58,7 +58,19 @@ jira_issues as (
         fj.created_at as created_date,
         fj.resolved_at as resolved_date,
         njs.next_sla as sla_date,
-        {{ dbt_utils.generate_surrogate_key(['org.organization_id', 'fj.issue_key']) }} as unique_key
+        {{ dbt_utils.generate_surrogate_key(['org.organization_id', 'fj.issue_key']) }} as unique_key,
+        fj.form_name,
+        fj.issue_type,
+        fj.contract_oid,
+        fj.deel_user_profile_id,
+        fj.employment_country,
+        fj.issue_domain,
+        fj.assignee_department,
+        fj.assignee_direct_manager_email,
+        fj.first_assigned_at,
+        fj.sla_starting_timer,
+        fj.first_response_time,
+        fj.last_comment_date
     from jira_issues_org as org
         left join jiras as fj
             on org.issue_key = fj.issue_key
@@ -88,8 +100,8 @@ workbench_org_id as (
                 then regexp_substr(w.custom_fields_details:"Admin link"::string, '\\d+')
         end as org_4,
         split_part(replace(replace(replace(w.custom_fields_details:"Contract OID"::string, '[', ''), ']', ''), '"', ''), ',', 0) as w_contract_id,
-        cast(coalesce(org_1, org_2, org_3, org_4, c.organization_id) as string) as organization_id
-    from {{ ref('fact_ops_workbench_tasks') }} as w
+        cast(round(coalesce(org_1, org_2, org_3, org_4, c.organization_id), 0) as string) as organization_id
+    from {{ ref('int_ops_workbench_tasks') }} as w
         left join {{ ref('int_contracts') }} as c
             on w_contract_id = c.contract_oid
     where
@@ -101,28 +113,80 @@ workbench_org_id as (
 workbench_issues as (
     select
         organization_id,
-        '' as issue_key,
-        '' as oshd_request_type2,
+        null as oshd_request_type2,
+        null as issue_key,
         'ops-workbench' as project_key,
         name as issue_summary,
-        description as issue_description,
-        created_by_user_email as reporter_name,
-        assignee_email as assignee_name,
-        status as status_name,
+        task_type_name as issue_description,
+        initcap(replace(split_part(created_by_user_email, '@', 1), '.', ' ')) as reporter_name, --convert email into name
+        initcap(replace(split_part(assignee_email, '@', 1), '.', ' ')) as assignee_name, --convert email into name
+        initcap(replace(status, '_', ' ')) as status_name,
         created_at as created_date,
         completed_at as resolved_date,
         dateadd('seconds', sla_time_seconds, created_at) as sla_date,
-        cast(task_id as string) as unique_key
+        cast(task_id as string) as unique_key,
+        null as form_name,
+        null as issue_type,
+        null as contract_oid,
+        null as deel_user_profile_id,
+        null as employment_country,
+        null as issue_domain,
+        null as assignee_department,
+        null as assignee_direct_manager_email,
+        null as first_assigned_at,
+        null as sla_starting_timer,
+        null as first_response_time,
+        null as last_comment_date
     from workbench_org_id
 ),
 
---todo add Zendesk Issues
+zendesk_issues as (
+
+    select
+        cast(round(coalesce(requester.profile_organization_id, t.ticket_linked_organization_id), 0) as string) as organization_id,
+        cast(t.zd_rc_0_domain as string) as oshd_request_type2,
+        cast(t.ticket_id as string) as issue_key,
+        'zendesk' as project_key,
+        t.subject as issue_summary,
+        t.zd_rc_0 as issue_description,
+        requester.name as reporter_name,
+        assignee.name as assignee_name,
+        t.status as status_name,
+        (to_char(to_date(t.created_at), 'YYYY-MM-DD')) as created_date,
+        (to_char(to_date(t.solved_at), 'YYYY-MM-DD')) as resolved_date,
+        null as sla_date,
+        cast(issue_key as string) as unique_key,
+        null as form_name,
+        null as issue_type,
+        null as contract_oid,
+        null as deel_user_profile_id,
+        null as employment_country,
+        null as issue_domain,
+        null as assignee_department,
+        null as assignee_direct_manager_email,
+        null as first_assigned_at,
+        null as sla_starting_timer,
+        null as first_response_time,
+        null as last_comment_date
+    from {{ ref('int_zendesk_support_deel__tickets') }} as t
+        left join {{ ref('int_zendesk_support_deel__users') }} as assignee
+            on t.assignee_id = assignee.user_id
+        left join {{ ref('int_zendesk_support_deel__users') }} as requester
+            on t.requester_id = requester.user_id
+    where
+        (t.via_channel_category <> 'internal' or t.via_channel_category is null)
+        and t.outbound_inbound = 'inbound_ticket' and t.status = 'deleted' = false
+    group by all
+),
 
 final as (
     select * from jira_issues
     union all
     select * from workbench_issues
+    union all
+    select * from zendesk_issues
 )
 
 select *
 from final
+where organization_id is not null
