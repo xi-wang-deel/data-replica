@@ -419,3 +419,15 @@
   named_range: ops_performance_kpis
   schedule: DAYS_01
   owner: ops
+
+- table_name: ops_payroll_entities_employees_factor
+  sheet_url: https://docs.google.com/spreadsheets/d/10NkOqIlp6ttWC8FNkuLjwMKDy4XZZ02M5mmUg7GYSlc/edit?gid=0#gid=0
+  named_range: payroll_entities_employees_factor
+  schedule: DAYS_01
+  owner: ops
+
+- table_name: rnd_github_team_mapping
+  sheet_url: https://docs.google.com/spreadsheets/d/1A5oXsXbMJ6AJrhWfyCngXaLBbmUnz1jlusL0WLVSGPY/edit?gid=1733206502#gid=1733206502
+  named_range: github_team_mapping
+  schedule: DAYS_01
+  owner: ops
