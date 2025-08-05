@@ -40,7 +40,8 @@ view: sales_crediting_partners_arr {
 
   dimension: uid {
     primary_key: yes
-    hidden: yes
+    group_label: "Crediting Details"
+    label: "UID"
     type: string
     sql: ${TABLE}.uid ;;
     description: "UID created from the comp arr uid and the pro id"
@@ -132,6 +133,13 @@ Implemented by adding `crediting_window_length` to `crediting_window_end_`."
     description: "The revenue stream ID as defined in the revenue tables"
   }
 
+  dimension: is_first_credit_for_product {
+    group_label: "Booleans"
+    type: yesno
+    sql: ${TABLE}.is_first_credit_for_product ;;
+    description: "True if this credit is on the same date as when the primary product was first credited on this account"
+  }
+
   dimension: revenue_type {
     group_label: "Crediting Details"
     type: string
@@ -221,6 +229,13 @@ Implemented by adding `crediting_window_length` to `crediting_window_end_`."
     type: yesno
     sql: ${TABLE}.is_sales_rep_credited ;;
     description: "boolean to say if the creidt will be paid out to the rep or not"
+  }
+
+  dimension: segment_rev_ops {
+    group_label: "Crediting Details"
+    type: string
+    sql: ${TABLE}.segment_rev_ops ;;
+    description: "Account segment as recorded by RevOps"
   }
 
   dimension: is_sor_extension {
