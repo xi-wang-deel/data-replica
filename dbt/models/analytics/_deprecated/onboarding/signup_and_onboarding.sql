@@ -4,7 +4,8 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "onboarding",
-    tags = ["hourly", "product"]
+    tags = ["hourly", "product"],
+    enabled = false
 ) }}
 
 with child_invoices_and_payment_statements as (

@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'onboarding',
-    tags = ['hourly', 'product']
+    tags = ['hourly', 'product'],
+    enabled = false
 ) }}
 
 with remove_duplicates as (
