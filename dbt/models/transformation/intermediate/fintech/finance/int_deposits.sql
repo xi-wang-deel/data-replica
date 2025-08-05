@@ -539,7 +539,7 @@ final as (
         coalesce(cb.invoice_id is not null, false) as is_from_client_balance,
         case
             when hr.type = c.contract_aggregation then true
-            when c.contract_aggregation = 'cor' and hr.type = 'shield' then true
+            when c.contract_aggregation in ('cor', 'cor_fee') and hr.type = 'shield' then true
             else false
         end as is_matching_type,
         -- Dates

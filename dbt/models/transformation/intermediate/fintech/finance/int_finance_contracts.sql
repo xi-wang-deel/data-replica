@@ -67,13 +67,14 @@ final as ( /* product per contract */
             when ic.contract_type_main is not null then ic.contract_type_main
             when ic.contract_id < 0 then 'fee'
             when ic.contract_type in ('gp_client_agreement') then 'gp'
+            when ic.contract_type = 'shield_msa' then 'cor_fee'
             else 'others'
         end as contract_aggregation,
         ic.status,
         ec.eor_type,
 
         -- Booleans
-        contract_aggregation in ('ic', 'cor') as is_contract_ic,
+        contract_aggregation in ('ic', 'cor', 'cor_fee') as is_contract_ic,
         ic.is_contract_deleted,
         ic.is_active_now,
 

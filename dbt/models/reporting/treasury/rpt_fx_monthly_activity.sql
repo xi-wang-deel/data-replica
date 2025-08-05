@@ -28,7 +28,8 @@ int_finance_contracts as (
 
 distinct_contracts as ( -- all types of contract_aggregation
     select distinct
-        case when contract_aggregation = 'cor' then 'ic'
+        case
+            when contract_aggregation in ('cor', 'cor_fee') then 'ic'
             when contract_aggregation in ('ic', 'eor', 'gp') then contract_aggregation
             else 'others'
         end as contract_aggregation
@@ -169,21 +170,21 @@ base_fx_hedge as ( -- join source and destination transactions per currency and 
 
 base_rates as ( -- end of month rate for each currency
     select
-        date,
-        source_currency,
-        destination_currency,
+        fx.date,
+        fx.source_currency,
+        fx.destination_currency,
         case
-            when provider = 'XE' then 1
+            when fx.provider = 'XE' then 1
             else 99
         end as provider_priotization,
-        row_number() over (partition by date, destination_currency order by provider_priotization asc, rate asc) as rn,
-        rate
+        row_number() over (partition by fx.date, fx.destination_currency order by provider_priotization asc, fx.rate asc) as rn,
+        fx.rate
 
-    from {{ ref('stg_deel_fx_rate_mesh__exchange_rates') }}
+    from {{ ref('stg_deel_fx_rate_mesh__exchange_rates') }} as fx
     where
         -- last day of the only OR max date in current month
-        last_day(date) = date
-        or date = (select max(date) from {{ ref('stg_deel_fx_rate_mesh__exchange_rates') }})
+        last_day(fx.date) = fx.date
+        or fx.date = (select max(fx2.date) from {{ ref('stg_deel_fx_rate_mesh__exchange_rates') }} as fx2)
     qualify
         -- In cases with many providers for the destination currency, it will prioritize the XE provider and return only one rate per day
         rn = 1
