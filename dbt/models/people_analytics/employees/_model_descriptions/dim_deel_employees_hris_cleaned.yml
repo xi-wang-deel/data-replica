@@ -679,3 +679,7 @@ models:
       - name: current_equity_target
         description: |
           {{ doc('dim_deel__consolidated_comp__current_equity_target') }}
+
+      - name: last_date_of_work
+        description: |
+          {{ doc("stg_deel_public__hris_profile_static__worker_termination_last_date_of_work") }}

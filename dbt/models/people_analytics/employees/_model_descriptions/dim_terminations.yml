@@ -83,3 +83,7 @@ models:
       - name: custom_termination_reason
         description: |
           {{ doc("ddd_int_terminations__custom_termination_reason") }}
+
+      - name: last_date_of_work
+        description: |
+          {{ doc("stg_deel_public__hris_profile_static__worker_termination_last_date_of_work") }}

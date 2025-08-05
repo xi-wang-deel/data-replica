@@ -294,6 +294,7 @@ final as (
             else 'terminated'
         end as worker_status,
         coalesce(ci.actual_end_date, t.end_date) as termination_end_date,
+        coalesce(t.last_date_of_work, termination_end_date) as last_date_of_work,
         t.termination_impact,
         t.termination_reason,
         t.custom_termination_reason,

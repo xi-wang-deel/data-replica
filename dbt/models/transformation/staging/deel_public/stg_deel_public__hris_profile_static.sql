@@ -25,6 +25,7 @@ with final as (
         worker_entity_type,
 
         has_contract_on_probation,
+        worker_termination_last_date_of_work::date as worker_termination_last_date_of_work,
 
         created_at,
         updated_at,

@@ -27,7 +27,7 @@ with deelers_info as (
 
 last_and_future_ptos as (
     select
-        recipient_deel_people_id,
+        deel_people_id,
         max(case
             when status = 'USED' and end_date <= current_date then end_date
             when status = 'USED' and end_date > current_date then current_date
@@ -44,8 +44,6 @@ last_and_future_ptos as (
 final as (
     select
         s.time_off_id,
-        s.policy_id,
-        di_req.worker_id as requestor_worker_id,
         di_rec.worker_id as recipient_worker_id,
         di_rec.preferred_name,
         di_rec.manager_preferred_name,
@@ -56,10 +54,8 @@ final as (
         di_rec.worker_status,
         di_rec.worker_start_date,
         di_rec.termination_end_date,
-        s.time_off_type,
         s.policy_name,
 
-        s.tracking_cadence,
         s.status as pto_status,
         s.reason,
         s.amount,
@@ -77,19 +73,15 @@ final as (
             as is_pto_request_this_year,
         lfp.has_future_pto,
         lfp.is_on_pto,
-        requestor_worker_id = recipient_worker_id as is_self_requested,
         s.start_date as pto_start_date,
         s.end_date as pto_end_date,
-        s.requested_at,
-        s.last_approved_at
+        s.requested_at
 
     from {{ source('ddd_time_off', 'dim_time_off_requests_source') }} as s
-        left join deelers_info as di_req
-            on s.requestor_deel_people_id = di_req.deel_people_id
         left join deelers_info as di_rec
-            on s.recipient_deel_people_id = di_rec.deel_people_id
+            on s.deel_people_id = di_rec.deel_people_id
         left join last_and_future_ptos as lfp
-            on s.recipient_deel_people_id = lfp.recipient_deel_people_id
+            on s.deel_people_id = lfp.deel_people_id
     where s.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 )
 
