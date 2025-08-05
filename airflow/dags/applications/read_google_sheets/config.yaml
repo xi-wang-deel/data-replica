@@ -333,7 +333,7 @@
 - table_name: lead_scoring_event_scores
   sheet_url: https://docs.google.com/spreadsheets/d/11UfwQmKMT4DrsNtdUMZJxzuZuUXg33w7ueOJiLtoDZo/edit?gid=1297383934#gid=1297383934
   named_range: snowflake_ingestion_range
-  schedule: HOURS_12
+  schedule: MINUTES_30
   owner: marketing
 
 - table_name: termination_tracker
