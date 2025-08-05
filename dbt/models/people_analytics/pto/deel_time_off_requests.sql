@@ -26,12 +26,19 @@ with deelers_info as (
     from {{ ref('dim_deel_employees_hris_cleaned') }}
 ),
 
+time_off_profiles as (
+    select
+        time_off_profile_id,
+        hris_profile_id
+    from {{ ref('stg_deel_time_off__profiles') }}
+),
+
 time_offs as (
     select
         time_off_id,
         time_off_type_id,
-        recipient_profile_id,
-        requester_profile_id,
+        to_rec.hris_profile_id as recipient_profile_id,
+        to_req.hris_profile_id as requester_profile_id,
         status,
         reason,
         amount,
@@ -45,7 +52,9 @@ time_offs as (
         coalesce(max(case when status = 'APPROVED' then start_date end) > current_date, false) as has_future_pto,
         datediff(day, last_pto, current_date) as days_since_last_pto,
         coalesce(days_since_last_pto = 0, false) as is_on_pto
-    from {{ ref('stg_deel_time_off__time_offs') }}
+    from {{ ref('stg_deel_time_off__time_offs') }} as t
+        left join time_off_profiles as to_rec on t.recipient_profile_id = to_rec.time_off_profile_id
+        left join time_off_profiles as to_req on t.recipient_profile_id = to_req.time_off_profile_id
     group by all
 ),
 
@@ -127,10 +136,10 @@ final as (
         inner join policies as p
             on t.policy_id = p.policy_id
         left join deelers_info as di_rec
-            on s.recipient_profile_id = di_rec.hris_profile_id
+            on s.recipient_profile_id = di_rec.deel_people_id
         left join deelers_info as di_req
-            on s.requester_profile_id = di_req.hris_profile_id
-        where p.organization_id = 3536
+            on s.requester_profile_id = di_req.deel_people_id
+    where p.organization_id = 3536
 )
 
 select *
