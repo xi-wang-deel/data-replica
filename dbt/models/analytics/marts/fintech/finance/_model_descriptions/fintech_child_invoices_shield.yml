@@ -1,0 +1,181 @@
+version: 2
+
+models:
+  - name: fintech_child_invoices_shield
+    config:
+      group: finance
+    description: |
+      
+        A table that summarizes shield child invoices calculation.
+        For the same transaction, there will be 2 shield invoices (One for the client and one for the contractor)
+        This model will join these invoices. 
+        The process has been restructured and there is a legacy logic (shield_msa_invoice_id from fact_invoices) and a new logic (shield_source_invoice_id from hourly_report)
+        The new logic generates shield child invoices without a parent_invoice_id
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("deel_invoicing_line_item__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__root_invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__invoice__contract_id") }}
+
+      - name: shield_child_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_child_invoice_id") }}
+
+      - name: shield_parent_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_parent_invoice_id") }}
+
+      - name: adjusted_parent_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__adjusted_parent_invoice_id") }}
+
+      - name: shield_contract_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_contract_id") }}
+
+      - name: extra_shield_source_contract_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__extra_shield_source_contract_id") }}
+
+      - name: shield_deposit_refund_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_deposit_refund_id") }}
+
+      - name: credit_note_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__credit_note_invoice_id") }}
+
+      - name: shield_credit_note_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_credit_note_invoice_id") }}
+
+      - name: refund_statement_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__refund_statement_invoice_id") }}          
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__invoice__type") }}
+
+      - name: shield_payment_method
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_payment_method") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__invoice__status") }}
+
+      - name: shield_status
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_status") }}
+
+      - name: refund_status
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__refund_status") }}
+
+      - name: deposit_refund_source
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deposit_refund_source") }}
+
+      - name: amount
+        description: |
+          {{ doc("int_fintech_child_invoices__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__amount_usd") }}
+
+      - name: shield_amount
+        description: |
+          {{ doc("int_fintech_child_invoices__shield_amount") }}
+
+      - name: shield_amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__shield_amount_usd") }}
+
+      - name: total_shield_service_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_service_usd") }}
+
+      - name: total_shield_service_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_service_lc") }}
+
+      - name: total_shield_deposit_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_deposit_usd") }}
+
+      - name: total_shield_deposit_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_deposit_lc") }}
+
+      - name: total_shield_refund_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_refund_usd") }}
+
+      - name: total_shield_refund_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_refund_lc") }}
+
+      - name: deel_shield_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_lc") }}
+
+      - name: deel_shield_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_usd") }}
+
+      - name: count_shield_child_invoice
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__count_shield_child_invoice") }}
+
+      - name: rn_count_shield_child_invoice
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__rn_count_shield_child_invoice") }}          
+
+      - name: deel_shield_extra_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_extra_fee_lc") }}
+
+      - name: deel_shield_extra_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_extra_fee_usd") }}
+
+      - name: refunded_off_platform
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__refunded_off_platform") }}
+
+      - name: has_deposit_refund
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__has_deposit_refund") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}
+
+      - name: shield_issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: shield_paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}
+
+      - name: payment_processed_at
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__payment_processed_at") }}
