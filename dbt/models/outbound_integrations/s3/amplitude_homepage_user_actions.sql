@@ -118,7 +118,7 @@ final as (
         a.action_count,
         a.rank_within_user_profile
     from action_counts as a
-        left join {{ ref('dim_profile') }} as dim
+        inner join {{ ref('dim_profile') }} as dim
             on a.profile_uuid = dim.profile_uuid
     where a.rank_within_user_profile <= 5
 )
