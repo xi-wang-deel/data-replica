@@ -12,20 +12,43 @@ with product_data_hub as (
     select
         reporting_date,
         organization_id,
-        feature_name
-
+        case
+            when feature_name = 'deel_hr_custom_fields' then '>10% workers with Custom Fields filled'
+            when feature_name = 'deel_hr_org_structure_usage' then 'Org Structure/Worker Relations'
+            when feature_name = 'deel_hr_custom_reports' then 'Custom Reports'
+            when feature_name = 'deel_hr_direct_employee_offboarding' then 'Direct Employees Offboarded'
+            when feature_name = 'deel_hr_time_tracking' then 'Time Tracking'
+            when feature_name = 'deel_hr_direct_employee_logins' then 'Direct Employees Logging In'
+            when feature_name = 'documents_engagement' then 'Documents'
+            when feature_name = 'deel_hr_dashboards' then 'Dashboards'
+            when feature_name = 'deel_hr_time_off_usage' then 'New Time Off requests/policies'
+            when feature_name = 'deel_hr_org_chart_adoption' then '>5% Workers using Org Chart'
+            when feature_name = 'deel_hr_direct_employee_onboarding' then 'Direct Employees Onboarded'
+            when feature_name = 'deel_hr_workflows_adoption' then '>=2 Active Workflows'
+            when feature_name = 'deel_hr_org_chart_usage' then 'Org Chart'
+            when feature_name = 'deel_hr_time_off' then '>20% Workers with Time Off requests last 180 days'
+        end as feature_name
     from {{ ref('int_pdh_daily') }}
     where
         is_observed
         and feature_category = 'hr'
-        and feature_name not in
+        and feature_category = 'adoption'
+        and feature_name in
         (
-            'engagement_stakeholder_seniority_hr',
-            'engagement_stakeholder_seniority_finance',
-            'deel_hr',
-            'deel_hr_features_discovery',
-            'deel_hr_org_chart_relationships',
-            'deel_hr_workflows_engagement'
+            'deel_hr_custom_fields',
+            'deel_hr_org_structure_usage',
+            'deel_hr_custom_reports',
+            'deel_hr_direct_employee_offboarding',
+            'deel_hr_time_tracking',
+            'deel_hr_direct_employee_logins',
+            'documents_engagement',
+            'deel_hr_dashboards',
+            'deel_hr_time_off_usage',
+            'deel_hr_org_chart_adoption',
+            'deel_hr_direct_employee_onboarding',
+            'deel_hr_workflows_adoption',
+            'deel_hr_org_chart_usage',
+            'deel_hr_time_off'
         )
     group by all
 ),
@@ -304,6 +327,22 @@ features_reactivated as (
     where base.reengaged_date is not null
 ),
 
+syncs as (
+    select
+        organization_id,
+        listagg(distinct integration_name, ',') within group (order by integration_name) as integration_name,
+        listagg(distinct sync_item, ',') within group (order by sync_item) as sync_items,
+        sync_created_at::date as sync_date,
+        count(sync_id) as synced_elements
+    from {{ ref('int_integration_syncs') }}
+    where
+        integration_category = 'hris'
+        and sync_item <> 'sync_test'
+        and is_synced
+        and sync_created_at > '2025-01-01'
+    group by all
+),
+
 churn_intervals_with_features as (
     select
         c.organization_id,
@@ -334,7 +373,13 @@ churn_intervals_with_features as (
         listagg(distinct features_reactivated.feature_name, ',') within group (
             order by features_reactivated.feature_name)
             as reengaged_features_on_reengaged_date,
-        count(distinct features_reactivated.feature_name) as number_reengaged_features_on_reengaged_date
+        count(distinct features_reactivated.feature_name) as number_reengaged_features_on_reengaged_date,
+        syncs.integration_name as integration_used_on_engagement_decrease_date,
+        syncs.sync_items as integration_items_synced_on_engagement_decrease_date,
+        syncs.synced_elements as number_integration_elements_synced_on_engagement_decrease_date,
+        max(last_sync.sync_date) as latest_hris_integration_sync_date,
+        datediff(day, latest_hris_integration_sync_date, coalesce(c.reengaged_date, current_date)) as number_days_last_sync_to_reengaged_date_or_now,
+        max_by(last_sync.integration_name, last_sync.sync_date) as latest_hris_integration_sync_used
     from churn_intervals as c
         left join features_with_current_lost_engagement
             on
@@ -360,6 +405,14 @@ churn_intervals_with_features as (
             on
                 c.organization_id = features_reactivated.organization_id
                 and c.engagement_decrease_date = features_reactivated.engagement_decrease_date
+        left join syncs
+            on
+                c.engagement_decrease_reason = 'used_integration' and c.organization_id = syncs.organization_id
+                and c.engagement_decrease_date = syncs.sync_date
+        left join syncs as last_sync
+            on
+                c.organization_id = last_sync.organization_id
+                and last_sync.sync_date between c.engagement_decrease_date and coalesce(c.reengaged_date, current_date)
     --this condition is to avoid duplicate warnings / overlapping intervals
     where c.rn = 1
     group by all

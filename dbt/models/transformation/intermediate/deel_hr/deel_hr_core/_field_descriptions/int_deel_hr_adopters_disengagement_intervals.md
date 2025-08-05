@@ -75,3 +75,27 @@ A list of features the organization restarted using at the moment they re-engage
 {% docs int_deel_hr_adopters_disengagement_intervals__number_reengaged_features_on_reengaged_date %}
 The total count of keyfeatures the organization restarted using at the moment they re-engaged with deel.
 {% enddocs %}
+
+{% docs int_deel_hr_adopters_disengagement_intervals__latest_hris_integration_sync_used %}
+Name of the last HRIS integration used after disengagement.
+{% enddocs %}
+
+{% docs int_deel_hr_adopters_disengagement_intervals__integration_used_on_engagement_decrease_date %}
+Name of the HRIS integration that prompted the engagement decrease.
+{% enddocs %}
+
+{% docs int_deel_hr_adopters_disengagement_intervals__number_days_last_sync_to_reengaged_date_or_now %}
+Number of days between the last HRIS integration use and the reengagement or, if no reengagement, the current date.
+{% enddocs %}
+
+{% docs int_deel_hr_adopters_disengagement_intervals__latest_hris_integration_sync_date %}
+Date of the last HRIS integration used after disengagement.
+{% enddocs %}
+
+{% docs int_deel_hr_adopters_disengagement_intervals__number_integration_elements_synced_on_engagement_decrease_date %}
+Number of elements (e.g. workers) synced with the HRIS integration sync that prompted the engagement decrease.
+{% enddocs %}
+
+{% docs int_deel_hr_adopters_disengagement_intervals__integration_items_synced_on_engagement_decrease_date %}
+List of the items (e.g. workers data, time off) synced with the HRIS integration sync that prompted the engagement decrease.
+{% enddocs %}
