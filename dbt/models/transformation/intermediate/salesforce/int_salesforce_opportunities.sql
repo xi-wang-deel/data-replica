@@ -204,6 +204,7 @@ sqo_to_closed_won as (
                 and ds.is_expansion = oq.is_expansion
                 and ds.is_big_deal_size = oq.is_big_deal_size
                 and ds.contains_gp = oq.contains_gp
+                and oq.qualifying_source_category not like '%Outbound%'
         left join opportunity_revenue as orev
             on oq.opportunity_id = orev.opportunity_id
     group by all
