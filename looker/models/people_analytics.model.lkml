@@ -213,6 +213,19 @@ explore: dim_deel_employees_hris_cleaned {
     }
   }
 
+  explore: im_time_off {
+    label: "PTO"
+    view_label: "Time Off"
+    description: "Explore containing information about time off of workers"
+
+    join: dim_deel_employees_hris_cleaned {
+      view_label: "Recipient Worker Data"
+      relationship: many_to_one
+      sql_on: ${im_time_off.recipient_worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
+    }
+
+  }
+
   ### SHARED SCHEMA EXPLORES ###
   
 explore: fact_internal_department_costs {
