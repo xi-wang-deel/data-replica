@@ -57,7 +57,7 @@ models:
           {{ doc("stg_deel_payments__payment__status") }}
         data_tests:
           - accepted_values:
-              values: ["NEW", "PENDING", "PROCESSING", "FAILED", "SUCCEEDED"]
+              values: ["NEW", "PENDING", "PROCESSING", "FAILED", "SUCCEEDED", "CANCELLED", "REQUEST_FAILED", "RETRIED"]
               config:
                 severity: warn
 
