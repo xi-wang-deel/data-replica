@@ -96,16 +96,8 @@ Count number of total G2N
 Count number of G2N generated after payroll has been published
 {% enddocs %}
 
-{% docs rpt_payroll_quality_by_contract__count_items_adjusted_on_payslip %}
-Count items adjusted on payslips
-{% enddocs %}
-
 {% docs rpt_payroll_quality_by_contract__count_payslips_deleted_after_publishing %}
 Count payslips deleted after publishing
-{% enddocs %}
-
-{% docs rpt_payroll_quality_by_contract__count_pcc_messages_per_contract %}
-Count pcc messages per contract
 {% enddocs %}
 
 {% docs rpt_payroll_quality_by_contract__count_rejected_by_client %}
@@ -137,10 +129,6 @@ starter - A new employee who has recently joined the company
 Employer total cost is the total expense incurred by the employer for an employee, including the gross salary, employer contributions, and any other additional costs such as bonuses or allowances.
 {% enddocs %}
 
-{% docs rpt_payroll_quality_by_contract__error_pcc_messages_per_contract %}
-Count error pcc messages per contract
-{% enddocs %}
-
 {% docs rpt_payroll_quality_by_contract__experience_type %}
 Identifies the type of experience (GP or EOR) these settings refer to
 {% enddocs %}
@@ -159,10 +147,6 @@ Boolean field indicates whether the client sent messages about this contract
 
 {% docs rpt_payroll_quality_by_contract__has_embedded_payroll_enabled %}
 Boolean flag to identify if the payroll setting has embedded payroll enabled. Embedded payroll is an internal term for US Payroll. More information: https://wiki.deel.network/en/internal/pkb/Embedded-payroll/us-embedded-payroll
-{% enddocs %}
-
-{% docs rpt_payroll_quality_by_contract__has_g2n_generated_after_payroll_published %}
-Boolean flag indicates if the contract has g2n generated after payroll published
 {% enddocs %}
 
 {% docs rpt_payroll_quality_by_contract__has_payslip_published_ontime %}
@@ -262,10 +246,6 @@ The payslip publishing status can be:
 5. on_time: the payslip was published on the expected date
 6. early: the payslip was published before the expected date
 7. late: the payslip was published after the expected date
-{% enddocs %}
-
-{% docs rpt_payroll_quality_by_contract__was_cycle_accurate %}
-Boolean flag indicates if the contract was process accurately in the payroll cycle
 {% enddocs %}
 
 {% docs rpt_payroll_quality_by_contract__was_payment_ontime %}
@@ -512,4 +492,23 @@ TRUE to identify metrics related to organization with SGP Insource tag name in a
 
 {% docs rpt_payroll_quality_by_contract__is_paygroup_org %}
 TRUE to identify metrics related to organization with Pay Group tags in admin
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__was_cycle_accurate %}
+TRUE if the cycle was accurate in processing:
+        no items adjusted on payroll report
+        no payslips deleted after publishing
+        no rejection by clients
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__count_reruns %}
+Count the total number of reruns per cycle
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__rerun_driver %}
+The reason why the rerun was excecuted per cycle: Deel, Client or Both.
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__count_items_adjusted_on_payroll_report %}
+Count the number of items that were adjusted on the payroll report of the cycle
 {% enddocs %}

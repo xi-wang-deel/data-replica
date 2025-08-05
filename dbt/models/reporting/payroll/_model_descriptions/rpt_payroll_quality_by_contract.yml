@@ -100,17 +100,9 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__count_g2n_after_payroll_published") }}
 
-      - name: count_items_adjusted_on_payslip
-        description: |
-          {{ doc("rpt_payroll_quality_by_contract__count_items_adjusted_on_payslip") }}
-
       - name: count_payslips_deleted_after_publishing
         description: |
           {{ doc("rpt_payroll_quality_by_contract__count_payslips_deleted_after_publishing") }}
-
-      - name: count_pcc_messages_per_contract
-        description: |
-          {{ doc("rpt_payroll_quality_by_contract__count_pcc_messages_per_contract") }}
 
       - name: count_rejected_by_client
         description: |
@@ -136,10 +128,6 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__employer_cost") }}
 
-      - name: error_pcc_messages_per_contract
-        description: |
-          {{ doc("rpt_payroll_quality_by_contract__error_pcc_messages_per_contract") }}
-
       - name: experience_type
         description: |
           {{ doc("rpt_payroll_quality_by_contract__experience_type") }}
@@ -163,10 +151,6 @@ models:
       - name: has_cycle_g2n_blocking_errors
         description: |
           {{ doc("fact_payroll_processing__has_cycle_g2n_blocking_errors") }}
-
-      - name: has_g2n_generated_after_payroll_published
-        description: |
-          {{ doc("rpt_payroll_quality_by_contract__has_g2n_generated_after_payroll_published") }}
 
       - name: has_payslip_published_ontime
         description: |
@@ -251,10 +235,6 @@ models:
       - name: payslip_publishing_status
         description: |
           {{ doc("rpt_payroll_quality_by_contract__payslip_publishing_status") }}
-
-      - name: was_cycle_accurate
-        description: |
-          {{ doc("rpt_payroll_quality_by_contract__was_cycle_accurate") }}
 
       - name: was_payment_ontime
         description: |
@@ -498,4 +478,20 @@ models:
   
       - name: is_paygroup_org
         description: |
-          {{ doc("rpt_payroll_quality_by_contract__is_paygroup_org") }}          
+          {{ doc("rpt_payroll_quality_by_contract__is_paygroup_org") }}
+
+      - name: count_reruns
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_reruns") }}
+
+      - name: count_items_adjusted_on_payroll_report
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_items_adjusted_on_payroll_report") }}
+
+      - name: rerun_driver
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__rerun_driver") }}
+
+      - name: was_cycle_accurate
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_cycle_accurate") }}

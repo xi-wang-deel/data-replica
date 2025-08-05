@@ -539,9 +539,17 @@ quality_join as (
         lr.count_liability_packages,
         rcc.count_liabilities_content_changed,
         iff(
-            rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
+            pp.experience_type in ('GP', 'EOR') and pp.payroll_legal_entity_country_code = 'US',
             false,
-            coalesce(rcc.count_liabilities_content_changed >= 2, false)
+            iff(
+                rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
+                false,
+                iff(
+                    rcc.count_liabilities_content_changed >= 2,
+                    true,
+                    false
+                )
+            )
         ) as liability_content_changed_2plus,
         iff(
             rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
@@ -549,9 +557,17 @@ quality_join as (
             coalesce(gcc.count_g2n_content_changed >= 2, false)
         ) as has_g2n_content_changed_2plus,
         iff(
-            rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
+            pp.experience_type in ('GP', 'EOR') and pp.payroll_legal_entity_country_code = 'US',
             true,
-            coalesce(rcc.count_liabilities_content_changed = 0, false)
+            iff(
+                rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
+                true,
+                iff(
+                    coalesce(rcc.count_liabilities_content_changed, 0) = 0,
+                    true,
+                    false
+                )
+            )
         ) as has_single_liability_uploaded,
         r.count_rejection,
         r.count_rejected_by_client,
@@ -833,8 +849,6 @@ final as (
         count_packages_rejected,
         count_payslips_deleted_after_publishing,
         count_payslips_uploaded_after_publishing_date,
-        count_error_pcc_messages_per_contract,
-        count_flags_before_published,
         count_reruns,
         count_variances_post_approval,
         count_rejection_events,
@@ -865,6 +879,8 @@ final as (
         has_single_liability_uploaded,
         liability_content_changed_2plus,
         has_g2n_content_changed_2plus,
+        was_cycle_accurate,
+        was_rejected,
         was_rejected_by_client,
         was_rejected_by_client_2plus,
         was_payroll_reverted,
