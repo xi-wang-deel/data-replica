@@ -12,98 +12,90 @@ with client_intelligence_account as (
     from {{ ref('int_client_intelligence_account') }}
 ),
 
+prepaid_billing_client_contracts as (
+    select *
+    from {{ ref('stg_deel_public__prepaid_billing_client_contracts') }}
+    where status in ('ACTIVE', 'NOT_STARTED', 'COMPLETED')
+),
+
 organizations_last_month_revenue as (
     select
         organization_id,
-        round(sum(committed_recurring_revenue)) as committed_recurring_revenue,
-        round(sum(net_activated_recurring_revenue_estimate)) as net_activated_recurring_revenue,
-        round(sum(gross_activated_recurring_revenue_estimate)) as gross_activated_recurring_revenue
-    from {{ ref('rpt_order_form_revenue_comparison_monthly') }}
-    where reporting_month = date_trunc(month, current_date) - interval '1 month'
+        round(sum(committed_recurring_revenue_usd))::number as committed_recurring_revenue,
+        round(sum(net_activated_recurring_revenue_usd))::number as net_activated_recurring_revenue,
+        round(sum(gross_activated_recurring_revenue_usd))::number as gross_activated_recurring_revenue
+    from {{ ref('int_order_form_product_realization_monthly') }}
+    where
+        reporting_month = date_trunc(month, current_date) - interval '1 month'
+        and organization_id != 'no_organization_attributed'
     group by organization_id
 ),
 
 of_end_month as (
     -- last committed revenue month per order form, i.e. the ending month of the order form
-    -- TODO: move logic upstream to order form models
     select
         organization_id,
-        coalesce(opportunity_id, prepaid_contract_id) as identifier, -- not all order forms have an opp id, and we can use contract_id as fallback
-        max(committed_revenue_end_month) as order_form_revenue_end_month
-    from {{ ref('rpt_order_form_line_items') }}
+        prepaid_billing_client_contract_id,
+        sync_reference,
+        has_auto_renewal,
+        auto_renewal_opt_out_date,
+        end_date,
+        date_trunc(month, end_date)::date as end_month,
+        dense_rank() over (partition by organization_id order by end_month) as end_month_rank
+    from prepaid_billing_client_contracts
     where
-        is_recurring
-        and committed_revenue_end_month >= date_trunc(month, current_date)
-    group by organization_id, identifier
+        end_month > date_trunc(month, current_date)
 ),
 
-organizations_next_of_end_month as (
-    -- month of each org's next expiring order form
-    select
-        organization_id,
-        min(order_form_revenue_end_month) as next_committed_revenue_end_month
-    from of_end_month
-    group by organization_id
+opps_in_end_month as (
+    -- opportunity IDs of order forms that have a contract in the next end month of the org
+    select distinct iof.opportunity_id
+    from {{ ref('int_order_forms') }} as iof,
+        lateral flatten(input => iof.prepaid_billing_client_contract_ids_array) as f
+    where exists (
+        select 1
+        from of_end_month as oem
+        where
+            oem.end_month_rank = 1
+            and oem.prepaid_billing_client_contract_id = f.value
+    )
 ),
 
-organizations_prepaid_contracts_in_scope as (
+agg_line_items_in_end_month as (
+    -- run rate of the opp's line items
     select
         li.organization_id,
-        li.prepaid_contract_id
-    from organizations_next_of_end_month as em
-        inner join {{ ref('rpt_order_form_line_items') }} as li
-            on
-                em.organization_id = li.organization_id
-                and em.next_committed_revenue_end_month = li.committed_revenue_end_month
-    group by li.organization_id, li.prepaid_contract_id
-),
+        listagg(distinct upper(li.primary_product_code), ', ') as next_expiring_order_form_product_list,
+        round(sum(li.committed_monthly_run_rate_usd))::number as ending_mrr
+    from {{ ref('int_order_form_line_items') }} as li
+    where
+        li.primary_product_code != 'no_primary_product_attributed'
+        and exists (
+            select 1
+            from opps_in_end_month as oiem
+            where oiem.opportunity_id = li.opportunity_id
+        )
 
-invoices as (
-    {{ dbt_utils.union_relations([
-        ref('int_child_invoices'),
-        ref('int_payment_statements')
-    ]) }}
-),
-
-organizations_invoices_amount as (
-    select
-        p.organization_id,
-        sum(iff(fi.due_date < current_date, fi.amount_usd, 0)) as due_dbc_amount_usd
-    from organizations_prepaid_contracts_in_scope as p
-        left join {{ ref('stg_deel_public__prepaid_billing_client_contracts') }} as cc
-            on p.prepaid_contract_id = cc.prepaid_billing_client_contract_id
-        left join {{ ref('prepaid_billing_periods') }} as bp
-            on cc.prepaid_billing_client_contract_id = bp.prepaid_billing_client_contract_id
-        left join invoices as fi on bp.invoice_id = fi.invoice_id
-    group by p.organization_id
+    group by li.organization_id
 ),
 
 organizations_current_order_form_infos as (
     select
-        em.organization_id,
-        listagg(distinct upper(li.primary_product_code), ', ') as next_expiring_order_form_product_list,
-        round(sum(li.committed_monthly_recurring_revenue)) as ending_mrr,
-        booland_agg(coalesce(cc.has_auto_renewal, true)) as has_auto_renewal,
-        min(cc.auto_renewal_opt_out_date) as min_auto_renewal_opt_out_date,
+        organization_id,
+        min(end_month) as renewal_month,
+        booland_agg(coalesce(has_auto_renewal, true)) as has_auto_renewal,
+        min(auto_renewal_opt_out_date) as min_auto_renewal_opt_out_date,
         case
-            when booland_agg(cc.prepaid_billing_client_contract_id is null) then 'unsynced'
-            when booland_agg(coalesce(cc.has_auto_renewal, true)) = false then 'no auto renewal'
+            when booland_agg(sync_reference is null) then 'no sync reference'
+            when booland_agg(coalesce(has_auto_renewal, true)) = false then 'no auto renewal'
             when min_auto_renewal_opt_out_date < current_date
                 then 'no opt out'
             when min_auto_renewal_opt_out_date >= current_date
                 then datediff(day, current_date, min_auto_renewal_opt_out_date) || ' days remaining'
         end as auto_renewal_opt_out_status
-    from organizations_next_of_end_month as em
-        inner join {{ ref('rpt_order_form_line_items') }} as li
-            on
-                em.organization_id = li.organization_id
-                and em.next_committed_revenue_end_month = li.committed_revenue_end_month
-        left join {{ ref('stg_deel_public__prepaid_billing_client_contracts') }} as cc
-            on
-                li.prepaid_contract_id = cc.prepaid_billing_client_contract_id
-                and cc.status in ('ACTIVE', 'NOT_STARTED', 'COMPLETED')
-    where li.committed_recurring_revenue > 0
-    group by em.organization_id
+    from of_end_month
+    where end_month_rank = 1
+    group by organization_id
 ),
 
 final as (
@@ -124,14 +116,14 @@ final as (
         cia.pbc_balance_usd,
         cia.pending_not_overdue_usd,
         cia.pbc_balance_usd + cia.overdue_amount_usd + cia.pending_not_overdue_usd as remaining_performance_obligation_usd,
-        date_trunc(month, onoem.next_committed_revenue_end_month + interval '1 month')::date as renewal_month,
+        ocofi.renewal_month,
         cia.renewal_status,
-        ocofi.ending_mrr,
+        aliei.ending_mrr,
+        aliei.next_expiring_order_form_product_list,
         ocofi.has_auto_renewal,
-        ocofi.next_expiring_order_form_product_list,
         ocofi.min_auto_renewal_opt_out_date as auto_renewal_opt_out_date,
         ocofi.auto_renewal_opt_out_status,
-        oia.due_dbc_amount_usd,
+        cia.overdue_amount_usd + cia.pending_not_overdue_usd as due_dbc_amount_usd,
         cia.last_gong_call_link,
         cia.last_gong_call_start_date,
         cia.last_gong_call_participants,
@@ -148,10 +140,8 @@ final as (
     from client_intelligence_account as cia
         left join organizations_last_month_revenue as olmr
             on cia.organization_id = olmr.organization_id
-        left join organizations_invoices_amount as oia
-            on cia.organization_id = oia.organization_id
-        left join organizations_next_of_end_month as onoem
-            on cia.organization_id = onoem.organization_id
+        left join agg_line_items_in_end_month as aliei
+            on cia.organization_id = aliei.organization_id
         left join organizations_current_order_form_infos as ocofi
             on cia.organization_id = ocofi.organization_id
 

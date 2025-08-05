@@ -21,13 +21,13 @@ models:
         data_type: date
 
       - name: committed_recurring_revenue
-        data_type: double
+        data_type: number
 
       - name: net_realized_recurring_commitment
-        data_type: float
+        data_type: number
 
       - name: actual_recurring_revenue
-        data_type: float
+        data_type: number
 
       - name: saas_revenue
-        data_type: float
+        data_type: number

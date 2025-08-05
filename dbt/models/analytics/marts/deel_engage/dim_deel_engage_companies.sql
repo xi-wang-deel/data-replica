@@ -64,9 +64,9 @@ engage_enabled as (
 order_form as (
     select
         organization_id,
-        coalesce(min(date(signed_at)), min(product_start_date)) as signed_date,
+        coalesce(min(date(signed_date)), min(product_start_date)) as signed_date,
         min(product_start_date) as product_start_date
-    from {{ ref('rpt_order_form_line_items') }}
+    from {{ ref('int_order_form_line_items') }}
     where product_code = 'ENG'
     group by 1
 

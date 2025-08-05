@@ -13,7 +13,11 @@ Boolean flag for whether the order form is superseded or not
 {% enddocs %}
 
 {% docs int_order_forms__prepaid_contract_ids %}
-List of all contract ids on an order form
+A string list of all contract ids and status on an order form
+{% enddocs %}
+
+{% docs int_order_forms__prepaid_billing_client_contract_ids_array %}
+An array of all distinct contract ids on an order form
 {% enddocs %}
 
 {% docs int_order_forms__first_contract_created_date %}

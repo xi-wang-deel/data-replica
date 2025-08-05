@@ -21,19 +21,21 @@ with dates as (
 seats as (
     select distinct
         organization_id::number(38, 0) as organization_id,
-        committed_revenue_start_month,
-        committed_revenue_end_month,
+        line_item_start_month,
+        line_item_end_month,
         committed_quantity
-    from {{ ref('rpt_order_form_line_items') }}
-    where product_code = 'ENG'
+    from {{ ref('int_order_form_line_items') }}
+    where
+        product_code = 'ENG'
+        and has_valid_contract = true
 ),
 
 cross_join as (
     select distinct
         d.date,
         s.organization_id,
-        s.committed_revenue_start_month,
-        s.committed_revenue_end_month,
+        s.line_item_start_month,
+        s.line_item_end_month,
         s.committed_quantity
     from dates as d
         cross join seats as s
@@ -46,6 +48,6 @@ select
     sum(committed_quantity) as total_seats
 from cross_join
 where
-    committed_revenue_start_month <= date
-    and committed_revenue_end_month >= date
+    line_item_start_month <= date
+    and line_item_end_month >= date
 group by all

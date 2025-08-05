@@ -13,11 +13,14 @@ with organization_product_committed_infos as (
         organization_id,
         primary_product_code,
         coalesce(sum(committed_primary_recurring_quantity), 0) as committed_quantity,
-        coalesce(sum(committed_recurring_revenue), 0) as committed_recurring_revenue,
-        coalesce(sum(actual_recurring_revenue), 0) as actual_recurring_revenue,
-        coalesce(sum(activatable_recurring_revenue), 0) as activatable_recurring_revenue
-    from {{ ref('rpt_order_form_revenue_comparison_monthly') }}
-    where reporting_month = date_trunc(month, current_date) - interval '1 month'
+        coalesce(sum(committed_recurring_revenue_usd), 0) as committed_recurring_revenue,
+        coalesce(sum(recurring_revenue_usd), 0) as actual_recurring_revenue,
+        coalesce(sum(activatable_recurring_revenue_usd), 0) as activatable_recurring_revenue
+    from {{ ref('int_order_form_product_realization_monthly') }}
+    where
+        reporting_month = date_trunc(month, current_date) - interval '1 month'
+        and organization_id != 'no_organization_attributed'
+        and primary_product_code != 'no_primary_product_attributed'
     group by organization_id, primary_product_code
 ),
 

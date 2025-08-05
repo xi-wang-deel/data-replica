@@ -57,6 +57,10 @@ If all expiring order forms have auto renewal, then show the number of days rema
 If one or all expiring order forms do not have auto renewal, then it will display as "no auto renewal".
 {% enddocs %}
 
+{% docs cih_organizations_overview__due_dbc_amount_usd %}
+Sum of overdue and pending_not_overdue prepaid billing invoices.
+{% enddocs %}
+
 {% docs cih_organizations_overview__call_link %}
 Gong Link to latest call.
 {% enddocs %}

@@ -67,15 +67,15 @@ models:
       - name: prepaid_contract_ids
         description: |
           {{ doc("int_order_forms__prepaid_contract_ids") }}
+      - name: prepaid_billing_client_contract_ids_array
+        description: |
+          {{ doc("int_order_forms__prepaid_billing_client_contract_ids_array") }}
       - name: first_contract_created_date
         description: |
           {{ doc("int_order_forms__first_contract_created_date") }}
       - name: first_payment_date
         description: |
           {{ doc("int_order_forms__first_payment_date") }}
-      - name: first_contract_created_at_local
-        description: |
-          {{ doc("int_order_forms__first_contract_created_date_local") }}
       - name: first_payment_date_local
         description: |
           {{ doc("int_order_forms__first_payment_date_local") }}

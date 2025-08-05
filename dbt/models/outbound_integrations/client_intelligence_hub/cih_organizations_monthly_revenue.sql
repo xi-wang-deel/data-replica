@@ -12,7 +12,8 @@ with revenues as (
     select
         reporting_month,
         try_to_numeric(organization_id) as organization_id,
-        sum(saas_revenue_usd) as saas_revenue
+        round(sum(saas_revenue_usd))::number as saas_revenue,
+        round(sum(recurring_revenue_usd))::number as actual_recurring_revenue
     from {{ ref('int_organization_revenue_monthly') }}
     where
         reporting_month between date_trunc(month, current_date) - interval '6 months' and date_trunc(month, current_date) + interval '12 months'
@@ -24,12 +25,13 @@ with revenues as (
 order_form as (
     select
         reporting_month,
-        organization_id,
-        nullif(round(sum(committed_recurring_revenue)), 0) as committed_recurring_revenue,
-        nullif(round(sum(net_realized_recurring_commitment)), 0) as net_realized_recurring_commitment,
-        nullif(round(sum(actual_recurring_revenue)), 0) as actual_recurring_revenue
-    from {{ ref('rpt_order_form_revenue_comparison_monthly') }}
-    where reporting_month between current_date - interval '6 months' and current_date + interval '12 months'
+        try_to_numeric(organization_id) as organization_id,
+        nullif(round(sum(committed_recurring_revenue_usd)), 0)::number as committed_recurring_revenue,
+        nullif(round(sum(net_realized_recurring_commitment_usd)), 0)::number as net_realized_recurring_commitment
+    from {{ ref('int_order_form_product_realization_monthly') }}
+    where
+        reporting_month between current_date - interval '6 months' and current_date + interval '12 months'
+        and organization_id != 'no_organization_attributed'
     group by reporting_month, organization_id
 ),
 
@@ -37,8 +39,7 @@ final as (
     select
         r.*,
         o.committed_recurring_revenue,
-        o.net_realized_recurring_commitment,
-        o.actual_recurring_revenue
+        o.net_realized_recurring_commitment
     from revenues as r
         left join order_form as o
             on

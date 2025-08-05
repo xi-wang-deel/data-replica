@@ -39,17 +39,17 @@ models:
         data_type: string
 
       - name: net_activated_recurring_revenue
-        data_type: double
+        data_type: number
         description: |
           {{ doc("cih_organizations_overview__net_activated_recurring_revenue") }}
 
       - name: gross_activated_recurring_revenue
-        data_type: double
+        data_type: number
         description: |
           {{ doc("cih_organizations_overview__gross_activated_recurring_revenue") }}
 
       - name: committed_recurring_revenue
-        data_type: double
+        data_type: number
         description: |
           {{ doc("cih_organizations_overview__committed_recurring_revenue") }}
 
@@ -84,7 +84,7 @@ models:
           {{ doc("cih_organizations_overview__renewal_status") }}
 
       - name: ending_mrr
-        data_type: double
+        data_type: number
         description: |
           {{ doc("cih_organizations_overview__ending_mrr") }}
 
@@ -111,7 +111,7 @@ models:
       - name: due_dbc_amount_usd
         data_type: double
         description: |
-          {{ doc("cih_organizations_overview__rpo") }}
+          {{ doc("cih_organizations_overview__due_dbc_amount_usd") }}
 
       - name: last_gong_call_link
         data_type: string

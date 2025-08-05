@@ -14,6 +14,7 @@ aggregated_admin_inv as (
         opportunity_id,
         boolor_agg(is_superseding) as is_superseding, -- One Opp cannot create superseding and non-superseding contracts
         not booland_agg(contract_status in ('CANCELLED', 'TERMINATED')) as has_valid_contract,
+        array_agg(distinct prepaid_billing_client_contract_id) as prepaid_billing_client_contract_ids_array,
         listagg(distinct contract_id_with_status, ', ') within group (order by contract_id_with_status) as prepaid_contract_ids,
 
         array_agg(distinct organization_id) as organization_ids_array,
@@ -110,6 +111,7 @@ order_forms as (
         coalesce(a.superseded_opportunity_id, s.renewed_opportunity_id) as original_opportunity_id,
         coalesce(a.is_superseding, false) as is_superseding,
         a.superseded_opportunity_id,
+        a.prepaid_billing_client_contract_ids_array,
         a.prepaid_contract_ids,
         a.first_contract_created_date,
         a.first_payment_date,
