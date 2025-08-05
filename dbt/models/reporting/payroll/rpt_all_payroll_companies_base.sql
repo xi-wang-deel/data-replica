@@ -142,36 +142,6 @@ payslips_data as (
         sgp.organization_id is not null as is_sgp_insource_org,
         pyg.organization_id is not null as is_paygroup_org,
 
-        count(distinct case when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = false then p.payslip_id end)
-            as count_gp_payslips,
-        count(
-            distinct case
-                when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = false and pc.payroll_event_type = 'REGULAR' then p.payslip_id
-            end
-        )
-            as count_gp_regular_payslips,
-        count(
-            distinct case
-                when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = false and pc.payroll_event_type = 'OFFCYCLE' then p.payslip_id
-            end
-        )
-            as count_gp_offcycle_payslips,
-
-        count(distinct case when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = true then p.payslip_id end)
-            as count_usp_payslips,
-        count(
-            distinct case
-                when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = true and pc.payroll_event_type = 'REGULAR' then p.payslip_id
-            end
-        )
-            as count_usp_regular_payslips,
-        count(
-            distinct case
-                when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = true and pc.payroll_event_type = 'OFFCYCLE' then p.payslip_id
-            end
-        )
-            as count_usp_offcycle_payslips,
-
         count(distinct case when p.contract_type_main = 'eor' then p.payslip_id end) as count_eor_payslips,
         count(distinct case when p.contract_type_main = 'eor' and pc.payroll_event_type = 'REGULAR' then p.payslip_id end)
             as count_eor_regular_payslips,
@@ -209,54 +179,6 @@ cycle_data as (
         pp.payroll_legal_entity_country_code as country,
         sgp.organization_id is not null as is_sgp_insource_org,
         pyg.organization_id is not null as is_paygroup_org,
-
-        count(
-            distinct case
-                when
-                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = false
-                    then pp.payroll_event_id
-            end
-        ) as count_gp_cycles,
-
-        count(
-            distinct case
-                when
-                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = false
-                    and pp.payroll_event_type = 'REGULAR' then pp.payroll_event_id
-            end
-        ) as count_gp_regular_cycles,
-
-        count(
-            distinct case
-                when
-                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = false
-                    and pp.payroll_event_type = 'OFFCYCLE' then pp.payroll_event_id
-            end
-        ) as count_gp_offcycles,
-
-        count(
-            distinct case
-                when
-                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = true
-                    then pp.payroll_event_id
-            end
-        ) as count_usp_cycles,
-
-        count(
-            distinct case
-                when
-                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = true
-                    and pp.payroll_event_type = 'REGULAR' then pp.payroll_event_id
-            end
-        ) as count_usp_regular_cycles,
-
-        count(
-            distinct case
-                when
-                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = true
-                    and pp.payroll_event_type = 'OFFCYCLE' then pp.payroll_event_id
-            end
-        ) as count_usp_offcycles,
 
         count(distinct case when pp.experience_type = 'EOR' and pp.cycle_state = 'CLOSED' then pp.payroll_event_id end) as count_eor_cycles,
         count(
@@ -356,64 +278,85 @@ peo_deel_data as (
 gp_deel_data as (
 
     select
-        date_trunc('month', ea.activity_date) as month,
+        date_trunc('month', pp.cycle_start_date) as month,
         'Deel' as company_name,
         'GP' as subsidiary_name,
-        e.country_code as country,
+        pp.payroll_legal_entity_country_code as country,
         sgp.organization_id is not null as is_sgp_insource_org,
         pyg.organization_id is not null as is_paygroup_org,
-        count(distinct ea.payroll_organization_id) as count_organizations,
-        count(distinct ea.payroll_legal_entity_id) as count_entities,
-        count(distinct ea.contract_oid) as count_employees
-    from {{ ref('fact_gp_employments_activity') }} as ea
-        left join {{ ref('dim_gp_entities') }} as e
-            on ea.payroll_legal_entity_id = e.payroll_legal_entity_id
+        count(distinct pp.payroll_organization_id) as count_organizations,
+        count(distinct pp.payroll_legal_entity_id) as count_entities,
+        count(distinct pp.contract_oid) as count_employees,
+        count(distinct case when pp.last_payslip_status = 'published' then pp.payslip_id end) as count_payslips,
+        count(distinct case when pp.last_payslip_status = 'published' and pp.payroll_event_type = 'REGULAR' then pp.payslip_id end)
+            as count_regular_payslips,
+        count(distinct case when pp.last_payslip_status = 'published' and pp.payroll_event_type = 'OFFCYCLE' then pp.payslip_id end)
+            as count_offcycle_payslips,
+        count(distinct pp.payroll_event_id) as count_cycles,
+        count(distinct case when pp.payroll_event_type = 'REGULAR' then pp.payroll_event_id end) as count_regular_cycles,
+        count(distinct case when pp.payroll_event_type = 'OFFCYCLE' then pp.payroll_event_id end) as count_offcycles
+    from {{ ref('fact_payroll_processing') }} as pp
         left join {{ ref('fact_payroll_cycles') }} as pc
-            on ea.payroll_event_id = pc.payroll_event_id
-        left join deel_internal_contracts as int_c
-            on ea.contract_oid = int_c.contract_oid
+            on pp.payroll_event_id = pc.payroll_event_id
         left join sgp_insourced_orgs as sgp
-            on ea.payroll_organization_id = sgp.organization_id
+            on pp.payroll_organization_id = sgp.organization_id
         left join paygroup_orgs as pyg
-            on ea.payroll_organization_id = pyg.organization_id
+            on pp.payroll_organization_id = pyg.organization_id
+        left join deel_internal_contracts as int_c
+            on pp.contract_oid = int_c.contract_oid
     where
         1 = 1
-        and (e.is_soft_gp_enabled = false or e.is_soft_gp_enabled is null)
-        and (e.has_embedded_payroll_enabled = false or e.has_embedded_payroll_enabled is null)
+        and pp.is_soft_gp_enabled = false
+        and pp.has_embedded_payroll_enabled = false
         and month >= '2024-01-01'
-        and pc.experience_type = 'GP'
-        -- filter out Deel internal employees
+        and pp.experience_type = 'GP'
+        and pc.first_payroll_approved_at is not null
+        and pp.payroll_event_type in ('OFFCYCLE', 'PARALLEL', 'REGULAR')
+        and pp.cycle_state = 'CLOSED'
+        and pp.net_pay > 0
         and int_c.contract_oid is null
     group by all
+
 ),
 
 usp_deel_data as (
     select
-        date_trunc('month', ca.date) as month,
+        date_trunc('month', pp.cycle_start_date) as month,
         'Deel' as company_name,
         'USP' as subsidiary_name,
-        ca.contract_country as country,
+        pp.payroll_legal_entity_country_code as country,
         sgp.organization_id is not null as is_sgp_insource_org,
         pyg.organization_id is not null as is_paygroup_org,
-        count(distinct ca.organization_id) as count_organizations,
-        count(distinct c.client_legal_entity_id) as count_entities,
-        count(distinct ca.contract_oid) as count_employees
-    from {{ ref('fact_contracts_activity') }} as ca
-        left join {{ ref('dim_contracts') }} as c
-            on ca.contract_oid = c.contract_oid
-        left join deel_internal_contracts as int_c
-            on ca.contract_oid = int_c.contract_oid
+        count(distinct pp.payroll_organization_id) as count_organizations,
+        count(distinct pp.payroll_legal_entity_id) as count_entities,
+        count(distinct pp.contract_oid) as count_employees,
+        count(distinct case when pp.last_payslip_status = 'published' then pp.payslip_id end) as count_payslips,
+        count(distinct case when pp.last_payslip_status = 'published' and pp.payroll_event_type = 'REGULAR' then pp.payslip_id end)
+            as count_regular_payslips,
+        count(distinct case when pp.last_payslip_status = 'published' and pp.payroll_event_type = 'OFFCYCLE' then pp.payslip_id end)
+            as count_offcycle_payslips,
+        count(distinct pp.payroll_event_id) as count_cycles,
+        count(distinct case when pp.payroll_event_type = 'REGULAR' then pp.payroll_event_id end) as count_regular_cycles,
+        count(distinct case when pp.payroll_event_type = 'OFFCYCLE' then pp.payroll_event_id end) as count_offcycles
+    from {{ ref('fact_payroll_processing') }} as pp
+        left join {{ ref('fact_payroll_cycles') }} as pc
+            on pp.payroll_event_id = pc.payroll_event_id
         left join sgp_insourced_orgs as sgp
-            on ca.organization_id = sgp.organization_id
+            on pp.payroll_organization_id = sgp.organization_id
         left join paygroup_orgs as pyg
-            on ca.organization_id = pyg.organization_id
+            on pp.payroll_organization_id = pyg.organization_id
+        left join deel_internal_contracts as int_c
+            on pp.contract_oid = int_c.contract_oid
     where
         1 = 1
-        and ca.date >= '2024-01-01'
-        and ca.contract_type_main = 'gp'
-        and ca.is_usp_embedded_contract = true
-        and ca.is_active_on_date = true
-        -- filter out Deel internal employees
+        and pp.is_soft_gp_enabled = false
+        and pp.has_embedded_payroll_enabled = true
+        and month >= '2024-01-01'
+        and pp.experience_type = 'GP'
+        and pc.first_payroll_approved_at is not null
+        and pp.payroll_event_type in ('OFFCYCLE', 'PARALLEL', 'REGULAR')
+        and pp.cycle_state = 'CLOSED'
+        and pp.net_pay > 0
         and int_c.contract_oid is null
     group by all
 ),
@@ -449,70 +392,6 @@ eor_deel_final as (
                 and eor_deel_data.country = cycle_data.country
                 and eor_deel_data.is_sgp_insource_org = cycle_data.is_sgp_insource_org
                 and eor_deel_data.is_paygroup_org = cycle_data.is_paygroup_org
-),
-
-gp_deel_final as (
-    select
-        gp_deel_data.month,
-        gp_deel_data.company_name,
-        gp_deel_data.subsidiary_name,
-        gp_deel_data.country,
-        gp_deel_data.is_sgp_insource_org,
-        gp_deel_data.is_paygroup_org,
-        gp_deel_data.count_organizations,
-        gp_deel_data.count_entities,
-        gp_deel_data.count_employees,
-        payslips_data.count_gp_payslips as count_payslips,
-        payslips_data.count_gp_regular_payslips as count_regular_payslips,
-        payslips_data.count_gp_offcycle_payslips as count_offcycle_payslips,
-        cycle_data.count_gp_cycles as count_cycles,
-        cycle_data.count_gp_regular_cycles as count_regular_cycles,
-        cycle_data.count_gp_offcycles as count_offcycles
-    from gp_deel_data
-        left join payslips_data
-            on
-                gp_deel_data.month = payslips_data.month
-                and gp_deel_data.country = payslips_data.country
-                and gp_deel_data.is_sgp_insource_org = payslips_data.is_sgp_insource_org
-                and gp_deel_data.is_paygroup_org = payslips_data.is_paygroup_org
-        left join cycle_data
-            on
-                gp_deel_data.month = cycle_data.month
-                and gp_deel_data.country = cycle_data.country
-                and gp_deel_data.is_sgp_insource_org = cycle_data.is_sgp_insource_org
-                and gp_deel_data.is_paygroup_org = cycle_data.is_paygroup_org
-),
-
-usp_deel_final as (
-    select
-        usp_deel_data.month,
-        usp_deel_data.company_name,
-        usp_deel_data.subsidiary_name,
-        usp_deel_data.country,
-        usp_deel_data.is_sgp_insource_org,
-        usp_deel_data.is_paygroup_org,
-        usp_deel_data.count_organizations,
-        usp_deel_data.count_entities,
-        usp_deel_data.count_employees,
-        payslips_data.count_usp_payslips as count_payslips,
-        payslips_data.count_usp_regular_payslips as count_regular_payslips,
-        payslips_data.count_usp_offcycle_payslips as count_offcycle_payslips,
-        cycle_data.count_usp_cycles as count_cycles,
-        cycle_data.count_usp_regular_cycles as count_regular_cycles,
-        cycle_data.count_usp_offcycles as count_offcycles
-    from usp_deel_data
-        left join payslips_data
-            on
-                usp_deel_data.month = payslips_data.month
-                and usp_deel_data.country = payslips_data.country
-                and usp_deel_data.is_sgp_insource_org = payslips_data.is_sgp_insource_org
-                and usp_deel_data.is_paygroup_org = payslips_data.is_paygroup_org
-        left join cycle_data
-            on
-                usp_deel_data.month = cycle_data.month
-                and usp_deel_data.country = cycle_data.country
-                and usp_deel_data.is_sgp_insource_org = cycle_data.is_sgp_insource_org
-                and usp_deel_data.is_paygroup_org = cycle_data.is_paygroup_org
 ),
 
 peo_deel_final as (
@@ -584,10 +463,10 @@ union_final as (
     from eor_deel_final
     union all
     select *
-    from gp_deel_final
+    from gp_deel_data
     union all
     select *
-    from usp_deel_final
+    from usp_deel_data
     union all
     select *
     from peo_deel_final
