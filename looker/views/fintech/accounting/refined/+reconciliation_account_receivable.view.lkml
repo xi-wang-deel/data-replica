@@ -432,7 +432,7 @@ view: +reconciliation_account_receivable {
   dimension: diff_platform_minus_netsuite_max_date_lc {
     type: number
     group_label: "Amounts"
-    sql: ${platform_amount_lc} - ${netsuite_amount_max_date_lc} ;;
+    sql: ${platform_amount_lc} + ${netsuite_amount_max_date_lc} ;;
     value_format_name: decimal_2
     description: "Difference between platform and netsuite at max date in LC."
     drill_fields: [detail*]
@@ -450,7 +450,7 @@ view: +reconciliation_account_receivable {
   dimension: diff_platform_minus_netsuite_max_date_usd {
     type: number
     group_label: "Amounts"
-    sql: ${platform_amount_usd} - ${netsuite_amount_max_date_usd} ;;
+    sql: ${platform_amount_usd} + ${netsuite_amount_max_date_usd} ;;
     value_format_name: decimal_2
     description: "Difference between platform and netsuite at max date in USD."
     drill_fields: [detail*]
@@ -587,7 +587,7 @@ view: +reconciliation_account_receivable {
     type: number
     group_label: "Amounts"
     value_format_name: decimal_2
-    sql: iff(${match_case_description} like '%Unexplained difference%', coalesce(${platform_amount_usd}, 0) + coalesce(${netsuite_amount_max_date_usd}, 0), null) ;;
+    sql: iff(${match_case_description} like '%Unexplained difference%',  coalesce(${netsuite_amount_max_date_usd}, 0) - coalesce(${platform_amount_usd}, 0), null) ;;
     description: "Platform amount with unexplained difference in USD"
     drill_fields: [detail*]
   }
@@ -596,7 +596,7 @@ view: +reconciliation_account_receivable {
     type: number
     group_label: "Amounts"
     value_format_name: decimal_2
-    sql: iff(${match_case_description} like '%Unexplained difference%', coalesce(${platform_amount_lc}, 0) + coalesce(${netsuite_amount_max_date_lc}, 0), null) ;;
+    sql: iff(${match_case_description} like '%Unexplained difference%',  coalesce(${netsuite_amount_max_date_lc}, 0) - coalesce(${platform_amount_lc}, 0), null) ;;
     description: "Platform amount with unexplained difference in LC"
     drill_fields: [detail*]
   }
