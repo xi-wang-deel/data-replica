@@ -96,6 +96,12 @@
   schedule: HOURS_06
   owner: ops
 
+- table_name: ops_process_changelog
+  sheet_url: https://docs.google.com/spreadsheets/d/1vS2ca6IMOm3sa76JYsDDWTQPw8PTQz3-jTKKy0kBl0o/edit?gid=280599562#gid=280599562
+  named_range: process_changelog
+  schedule: HOURS_06
+  owner: ops
+
 - table_name: gsheet_ops_workbench_tasks
   sheet_url: https://docs.google.com/spreadsheets/d/1vS2ca6IMOm3sa76JYsDDWTQPw8PTQz3-jTKKy0kBl0o/edit?gid=1562710407#gid=1562710407
   named_range: workbench_tasks
