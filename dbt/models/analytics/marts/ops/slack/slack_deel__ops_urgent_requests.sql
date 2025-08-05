@@ -20,12 +20,16 @@ with final as (
         urgent_request_root_cause,
         urgent_request_team,
         urgent_request_slack_link,
+        urgent_request_priority,
+        urgent_request_submitted_by,
 
 
         -- Numbers
+        urgent_request_reassignment_count,
 
 
         -- Booleans
+        urgent_request_is_non_urgent,
 
 
         -- Dates

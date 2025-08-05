@@ -32,6 +32,22 @@ Timestamp for the first response to the urgent request. This tracks the First Re
 Timestamp for the resolution to the urgent request. This tracks the Total Resolution Time (FRT), which is the second or last button the team presses depending on the workflow setup.
 {% enddocs %}
 
+{% docs stg_google_sheets_deel_ops_urgent_requests__urgent_request_reassignment_count %}
+The number of times this urgent request was reassigned between team members or departments. This helps track complex cases that require multiple handoffs and can indicate workflow inefficiencies or complexity.
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_ops_urgent_requests__urgent_request_is_non_urgent %}
+Boolean flag indicating whether this request was incorrectly categorized as urgent. This helps identify false positives in the urgent request workflow and can be used to improve triage processes.
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_ops_urgent_requests__urgent_request_priority %}
+The priority level assigned to the urgent request, helping categorize urgency and prioritize resolution efforts.
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_ops_urgent_requests__urgent_request_submitted_by %}
+The email of the person who submitted the urgent request, providing accountability and contact information for follow-up.
+{% enddocs %}
+
 {% docs stg_google_sheets_deel_ops_urgent_requests___fivetran_synced %}
 Indicates when the record was last synced with Fivetran, ensuring data consistency and freshness.
 {% enddocs %}

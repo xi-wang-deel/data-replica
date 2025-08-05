@@ -47,6 +47,22 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_resolved_at") }}
 
+      - name: urgent_request_reassignment_count
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_reassignment_count") }}
+
+      - name: urgent_request_is_non_urgent
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_is_non_urgent") }}
+
+      - name: urgent_request_priority
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_priority") }}
+
+      - name: urgent_request_submitted_by
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_submitted_by") }}
+
       - name: _fivetran_synced
         description: |
           {{ doc("stg_google_sheets_deel_ops_urgent_requests___fivetran_synced") }}

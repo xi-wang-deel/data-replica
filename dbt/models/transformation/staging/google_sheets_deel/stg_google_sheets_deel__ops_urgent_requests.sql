@@ -18,12 +18,16 @@ with final as (
         root_cause as urgent_request_root_cause,
         team as urgent_request_team,
         assist_link as urgent_request_slack_link,
+        priority as urgent_request_priority,
+        submitted_by as urgent_request_submitted_by,
 
 
         -- Numbers
+        try_to_number(reassignment_count) as urgent_request_reassignment_count,
 
 
         -- Booleans
+        try_to_boolean(non_urgent) as urgent_request_is_non_urgent,
 
 
         -- Dates
