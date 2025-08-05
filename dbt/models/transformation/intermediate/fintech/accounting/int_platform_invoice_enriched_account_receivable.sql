@@ -127,8 +127,8 @@ child_invoices_joined as (
          child_invoices.updated_at,
          child_invoices.contract_type,
          child_invoices.contract_type_main,
-         child_invoices.amount_usd as platform_amount_usd,
-         child_invoices.amount as platform_amount_lc,
+         child_invoices.amount_usd * -1 as platform_amount_usd,
+         child_invoices.amount * -1 as platform_amount_lc,
 
          -- Shield invoice
          iff(shield_invoice.shield_child_invoice_id is not null, true, false) as is_shield_invoice,
