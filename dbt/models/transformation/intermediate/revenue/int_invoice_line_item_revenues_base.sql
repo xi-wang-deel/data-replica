@@ -8,7 +8,6 @@
 {% set manual_stream_ids = ('115', '144', '78')
     %}
 --Manual streams have inputs from Payroll Add-ons, Mobility Services and Deel Engage that can impact in line item reporting
-
 {% set ready_to_switch =
     ('9', '28', '34', '5','76',
     '135','57','10','59',

@@ -10,7 +10,6 @@
 -- Make model incremental
 -- Get missing contract IDs
 -- We could use a loop to simplify the unions
-
 {% set ready_to_switch = ('9', '28', '34', '5','76',
     '135','57','10','59',
     '133','136','34',
