@@ -622,6 +622,55 @@
             and fgr.payroll_event_id is not null
     ),
 
+    payroll_cycle_quality_pct as (
+        select
+            payroll_event_id,
+            contract_payroll_quality_v2 as payroll_cycle_quality,
+            count(distinct contract_oid) as count_contracts,
+            count_contracts / sum(count_contracts) over (partition by payroll_event_id) as quality_pct
+        from {{ ref('rpt_payroll_quality_by_contract') }}
+        where
+            net_pay > 0
+            and net_pay is not null
+        group by 1, 2
+    ),
+
+    payroll_cycle_quality as (
+        select
+            payroll_event_id,
+            payroll_cycle_quality
+        from payroll_cycle_quality_pct
+        qualify row_number() over (partition by payroll_event_id order by quality_pct desc) = 1
+    ),
+
+    bad_payroll_cycle_quality as (
+        select
+            fpc.organization_id,
+            org.name as company_name,
+            fpc.payroll_legal_entity_id as legal_entity_id,
+            fpc.payroll_submission_datediff,
+            fpc.payroll_current_version,
+            fpc.cycle_end_date::date as cycle_end_date,
+            (
+                fpc.organization_id || legal_entity_id || abs(coalesce(fpc.payroll_submission_datediff, 0)
+                ) || coalesce(fpc.payroll_current_version, 0) || replace(cycle_end_date, '-')
+            )::int as tech_id,
+            count(distinct fpsc.support_case_id) as count_support_cases,
+            array_agg(fpsc.support_case_id) as support_cases_ids
+        from {{ ref('fact_payroll_cycles') }} as fpc
+            left join {{ ref('dim_organization') }} as org
+                on fpc.organization_id = org.organization_id
+            left join {{ ref('fact_ops_support_cases') }} as fpsc
+                on
+                    fpc.payroll_event_id = fpsc.payroll_event_id
+                    and org.organization_id = fpsc.organization_id
+            left join payroll_cycle_quality as pcq
+                on fpc.payroll_event_id = pcq.payroll_event_id
+        -- only bad payroll cycle quality
+        where pcq.payroll_cycle_quality = 'bad'
+        group by 1, 2, 3, 4, 5, 6, 7
+    ),
+
     -----------------------
     -----------------------
 
@@ -1400,6 +1449,25 @@
                 'Change Reason Detail', change_reason_detail
             ) as meta_data
         from client_with_rerun
+
+        union all
+
+        select
+            'Bad payroll cycle quality' as event,
+            cycle_end_date as timestamp,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/entities/' || legal_entity_id as admin_link,
+            object_construct(
+                'Company name', company_name,
+                'Payroll submission datediff', payroll_submission_datediff,
+                'Payroll versions', payroll_current_version,
+                'Count of support cases', count_support_cases,
+                'Ids of support cases', support_cases_ids
+            ) as meta_data
+        from bad_payroll_cycle_quality
     )
 
     select
