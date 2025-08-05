@@ -321,3 +321,11 @@ models:
       - name: generation_bucket
         description: |
           {{ doc("dim_deel_employees_hris_cleaned__generation_bucket") }}
+
+      - name: residence_country_code
+        description: |
+          {{ doc('ddd_int_workers__residence_country_code') }}
+
+      - name: residence_country
+        description: |
+          {{ doc('dim_deel_employees_hris__residence_country') }}

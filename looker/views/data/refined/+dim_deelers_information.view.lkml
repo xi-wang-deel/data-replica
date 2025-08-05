@@ -298,6 +298,14 @@ view: +dim_deelers_information {
     group_label: "Geographical & Sales Related"
   }
 
+  dimension: residence_country {
+    group_label: "Geographical & Sales Related"
+  }
+
+  dimension: residence_country_code {
+    group_label: "Geographical & Sales Related"
+  }
+
   dimension: sales_product_line {
     group_label: "Geographical & Sales Related"
   }

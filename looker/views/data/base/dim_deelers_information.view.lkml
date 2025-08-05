@@ -528,6 +528,18 @@ view: dim_deelers_information {
     description: "The generation that the worker belongs depending on their year of birth"
   }
 
+  dimension: residence_country {
+    type: string
+    sql: ${TABLE}.residence_country ;;
+    description: "Residence country of the worker"
+  }
+
+  dimension: residence_country_code {
+    type: string
+    sql: ${TABLE}.residence_country_code ;;
+    description: "Residence country code of the worker"
+  }
+
 #}
 
 }

@@ -49,11 +49,11 @@ The full address (street, city, state_province, zip, country) of the worker
 {% enddocs %}
 
 {% docs dim_deel_employees_hris__residence_country_code %}
-Employment country code
+Residence country code of the worker
 {% enddocs %}
 
 {% docs dim_deel_employees_hris__residence_country %}
-Employment country
+Residence country of the worker
 {% enddocs %}
 
 {% docs dim_deel_employees_hris__contract_country %}

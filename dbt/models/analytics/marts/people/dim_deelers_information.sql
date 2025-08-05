@@ -108,6 +108,8 @@ with final as (
         -- GEOGRAPHICAL & SALES RELATED
         timezone,
         region,
+        residence_country,
+        residence_country_code,
         sales_product_line,
         sales_region,
         sales_segment,
