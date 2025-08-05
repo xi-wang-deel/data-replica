@@ -878,6 +878,13 @@ explore: eor_contracts {
     relationship: one_to_one
     sql_on: ${eor_contracts_base.contract_oid} = ${eor_perfect_onboarding_metric_calculations.contract_oid} ;;
   }
+  join: dim_eor_contract_copyright_tax_relief_documents {
+    from: dim_eor_contract_copyright_tax_relief_documents
+    view_label: "EOR Copyright Tax Relief Documents"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${dim_eor_contract_copyright_tax_relief_documents.eor_contract_id} ;;
+  }
 }
 
 explore: eor_contracts_expected_to_start_aggregated {
