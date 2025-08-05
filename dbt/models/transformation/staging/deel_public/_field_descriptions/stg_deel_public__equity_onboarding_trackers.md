@@ -5,7 +5,7 @@ PK of the table
 {% enddocs %}
 
 {% docs stg_deel_public__equity_onboarding_trackers__created_by_profile_id %}
-P
+Profile id of the user who initiated this onboarding 
 {% enddocs %}
 
 {% docs stg_deel_public__equity_onboarding_trackers__organization_id %}
@@ -17,33 +17,33 @@ Reference to the Contract which the equity is created for.
 {% enddocs %}
 
 {% docs stg_deel_public__equity_onboarding_trackers__status %}
-Order of the Equity type
+Current status of the onboarding process
 {% enddocs %}
 
 {% docs stg_deel_public__equity_onboarding_trackers__current_step %}
-Timestamp when this record created
+Current active step in the onboarding process
 {% enddocs %}
 
 {% docs stg_deel_public__equity_onboarding_trackers__complexity_level %}
-Timestamp when this record updated
+Level of the complexity of the onboarding tracker
 {% enddocs %}
 
 {% docs stg_deel_public__equity_onboarding_trackers__created_at %}
-The displayable name of Equity type
+Date when the onboarding tracker was created
 {% enddocs %}
 
 {% docs stg_deel_public__equity_onboarding_trackers__updated_at %}
-Order of the Equity type
+Date when the onboarding tracker was updated
 {% enddocs %}
 
 {% docs stg_deel_public__equity_onboarding_trackers__selected_signatories %}
-Timestamp when this record created
+Temporary storage for selected signatories during onboarding process, includes client and legal entity IDs
 {% enddocs %}
 
 {% docs stg_deel_public__equity_onboarding_trackers__selected_workers %}
-Timestamp when this record updated
+Temporary storage for selected workers during onboarding process, includes equity and service type preferences
 {% enddocs %}
 
 {% docs stg_deel_public__equity_onboarding_trackers__call_scheduled_at %}
-Timestamp when this record updated
+The date on which the customer would like to have an onboarding call
 {% enddocs %}

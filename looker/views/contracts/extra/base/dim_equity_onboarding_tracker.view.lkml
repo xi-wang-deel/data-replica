@@ -42,7 +42,7 @@ view: dim_equity_onboarding_tracker {
     type: number
     group_label: "Ids"
     sql: ${TABLE}.created_by_profile_id ;;
-    description: "P"
+    description: "Profile id of the user who initiated this onboarding "
   }
 
   dimension: organization_id {
@@ -63,21 +63,21 @@ view: dim_equity_onboarding_tracker {
     type: string
     group_label: "Onboarding Tracker Info"
     sql: ${TABLE}.status ;;
-    description: "Order of the Equity type"
+    description: "Current status of the onboarding process"
   }
 
   dimension: current_step {
     type: string
     group_label: "Onboarding Tracker Info"
     sql: ${TABLE}.current_step ;;
-    description: "Timestamp when this record created"
+    description: "Current active step in the onboarding process"
   }
 
   dimension: complexity_level {
     type: string
     group_label: "Onboarding Tracker Info"
     sql: ${TABLE}.complexity_level ;;
-    description: "Timestamp when this record updated"
+    description: "Level of the complexity of the onboarding tracker"
   }
 
   dimension: onboarding_source {
@@ -115,7 +115,7 @@ view: dim_equity_onboarding_tracker {
       year
     ]
     sql: ${TABLE}.created_at ;;
-    description: "The displayable name of Equity type"
+    description: "Date when the onboarding tracker was created"
   }
 
   dimension_group: equity_grant_profile_created_at {
@@ -147,7 +147,7 @@ view: dim_equity_onboarding_tracker {
       year
     ]
     sql: ${TABLE}.updated_at ;;
-    description: "Order of the Equity type"
+    description: "Date when the onboarding tracker was updated"
   }
 
   dimension_group: call_scheduled_at {
@@ -163,21 +163,21 @@ view: dim_equity_onboarding_tracker {
       year
     ]
     sql: ${TABLE}.call_scheduled_at ;;
-    description: "Timestamp when this record updated"
+    description: "The date on which the customer would like to have an onboarding call"
   }
 
   dimension: selected_workers {
     type: string
     group_label: "Onboarding Tracker Info"
     sql: ${TABLE}.selected_workers ;;
-    description: "Timestamp when this record updated"
+    description: "Temporary storage for selected workers during onboarding process, includes equity and service type preferences"
   }
 
   dimension: selected_signatories {
     type: string
     group_label: "Onboarding Tracker Info"
     sql: ${TABLE}.selected_signatories ;;
-    description: "Timestamp when this record created"
+    description: "Temporary storage for selected signatories during onboarding process, includes client and legal entity IDs"
   }
 
 #}
