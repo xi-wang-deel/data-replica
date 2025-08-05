@@ -1,9 +1,9 @@
 -- stg_paid_platforms__funnel_data_linkedin_account_breakdown.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'paid_platforms_deel',
-    tags = ['salesforce']
+    tags = ['daily']
   )
 }}
 
@@ -19,9 +19,9 @@ with final as (
         ) }} as unique_key,
         date as traffic_date,
         campaign_id__linkedin as campaign_id,
-        campaign__linkedin as campaign_name,
+        lower(campaign__linkedin) as campaign_name,
         company_id__linkedin as account_id,
-        company__linkedin as account_name,
+        lower(company__linkedin) as account_name,
         sum(total_engagements__linkedin) as num_engagements,
         sum(clicks) as num_clicks,
         sum(landing_page_clicks__linkedin) as num_lp_clicks,

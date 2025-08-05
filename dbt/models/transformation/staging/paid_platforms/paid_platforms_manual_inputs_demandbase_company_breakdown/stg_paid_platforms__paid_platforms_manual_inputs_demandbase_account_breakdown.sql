@@ -3,18 +3,18 @@
 {{ config(
     materialized = 'table',
     schema = 'paid_platforms_deel',
-    tags = ['salesforce']
+    tags = ['daily']
   )
 }}
 
 with demandbase_company_breakdown as (
     select distinct
         try_to_date(date) as traffic_date,
-        source as platform_source,
-        medium as platform_medium,
-        campaign as campaign_name,
+        lower(source) as platform_source,
+        lower(medium) as platform_medium,
+        lower(campaign) as campaign_name,
         salesforce_account_id as account_id,
-        salesforce_company_name as account_name,
+        lower(salesforce_company_name) as account_name,
         nullif(replace(click, ',', ''), '')::float as num_clicks,
         nullif(replace(impression, ',', ''), '')::float as num_impressions,
         nullif(replace(replace(cost, ',', ''), '$', ''), '')::float as cost

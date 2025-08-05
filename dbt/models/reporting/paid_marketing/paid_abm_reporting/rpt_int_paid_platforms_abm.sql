@@ -7,20 +7,30 @@
     tags = ['daily']
   ) }}
 
-with linkedin_account_data as (
+with linkedin_campaign_stats as (
+    select * from {{ ref('stg_paid_platforms__funnel_data_linkedin_account_breakdown') }}
+),
+
+demandbase_campaign_stats as (
+    select * from {{ ref('stg_paid_platforms__paid_platforms_manual_inputs_demandbase_account_breakdown') }}
+),
+
+linkedin_account_data as (
     select
         traffic_date,
         campaign_id,
         campaign_name,
         account_id,
         account_name,
-        platform_source,
-        num_engagements,
-        num_clicks,
-        num_lp_clicks,
-        num_impressions,
-        cost
-    from {{ ref('rpt_int_paid_platforms_linkedin_account_breakdown') }}
+        'linkedin' as platform_source,
+        sum(num_engagements) as num_engagements,
+        sum(num_clicks) as num_clicks,
+        sum(num_lp_clicks) as num_lp_clicks,
+        sum(num_impressions) as num_impressions,
+        sum(cost) as cost
+    from linkedin_campaign_stats
+    where traffic_date is not null
+    group by all
 ),
 
 demandbase_account_data as (
@@ -32,11 +42,12 @@ demandbase_account_data as (
         account_name,
         platform_source,
         null as num_engagements,
-        num_clicks,
+        sum(num_clicks) as num_clicks,
         null as num_lp_clicks,
-        num_impressions,
-        cost
-    from {{ ref('rpt_int_paid_platforms_demandbase_account_breakdown') }}
+        sum(num_impressions) as num_impressions,
+        sum(cost) as cost
+    from demandbase_campaign_stats
+    group by all
 ),
 
 platform_data_unioned as (
@@ -50,8 +61,8 @@ platform_data_unioned as (
 platform_data_agg as (
     select
         traffic_date as reporting_date,
-        lower(campaign_name) as campaign_join_key,
-        lower(account_name) as account_name,
+        campaign_name as campaign_join_key,
+        account_name,
         platform_source as traffic_source,
         'abm' as marketing_program,
         sum(num_engagements) as num_engagements,
