@@ -192,7 +192,7 @@ gsc_tax_documents as (
         doc.employee_tax_document_id::string as task_id,
         'employee_tax_document_id' as task_id_type,
         'Global Service Center' as team,
-        'Payroll' as operational_unit,
+        'Payroll Operations' as operational_unit,
         'tax_forms' as task_type,
         null as task_subtype,
         doc.created_at as started_at,

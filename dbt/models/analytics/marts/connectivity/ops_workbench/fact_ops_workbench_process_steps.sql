@@ -16,9 +16,6 @@ with final as (
         ops_owner_user_id,
         organization_id,
         worker_hris_profile_id,
-        task_id,
-        assignee_id,
-        assignee_user_id,
 
         process_template_name,
         process_name,
@@ -29,29 +26,25 @@ with final as (
         team_name,
         process_owner_email,
         step_type,
-        assignee_email,
-        task_url,
-        task_status,
-        task_description,
 
         step_number,
         activation_delay_hours,
 
         is_process_completed,
         is_process_sla_breached,
-        is_task_completed,
-        is_task_sla_breached,
-        is_task_config_archived,
+        are_all_tasks_completed,
+        tasks_count,
+        sla_breached_tasks_count,
+        completed_tasks_count,
 
         process_started_at,
         process_estimated_due_at,
         process_completed_at,
         process_created_at,
         process_updated_at,
-        task_created_at,
-        task_updated_at,
-        task_due_at,
-        task_completed_at
+        first_task_created_at,
+        first_task_due_at,
+        first_task_completed_at
     from {{ ref('int_ops_workbench_process_steps') }}
 
 )

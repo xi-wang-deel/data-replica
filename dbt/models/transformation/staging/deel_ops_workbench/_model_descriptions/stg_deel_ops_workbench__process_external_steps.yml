@@ -16,6 +16,10 @@ models:
           - unique
           - not_null
 
+      - name: process_step_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_external_steps__process_step_id") }}
+
       - name: internal_description
         description: |
           {{ doc("stg_deel_ops_workbench__process_external_steps__internal_description") }}

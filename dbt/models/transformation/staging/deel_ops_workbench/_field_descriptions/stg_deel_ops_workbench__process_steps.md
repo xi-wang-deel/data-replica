@@ -1,9 +1,5 @@
 # stg_deel_ops_workbench__process_steps
 
-{% docs stg_deel_ops_workbench__process_steps__ops_workbench_task_id %}
-Reference to the Task entity
-{% enddocs %}
-
 {% docs stg_deel_ops_workbench__process_steps__process_external_step_id %}
 Reference to the External step entity
 {% enddocs %}

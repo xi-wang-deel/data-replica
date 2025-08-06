@@ -13,7 +13,6 @@ with final as (
         -- IDs
         id as process_step_id,
         process_id,
-        ops_workbench_task_id,
         process_external_step_id,
 
         -- strings

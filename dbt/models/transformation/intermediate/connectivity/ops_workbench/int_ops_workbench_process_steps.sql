@@ -43,7 +43,6 @@ steps as (
     select
         process_step_id,
         process_id,
-        ops_workbench_task_id,
         step_type,
         step_number,
         activation_delay_hours,
@@ -59,6 +58,7 @@ tasks as (
         task_id,
         assignee_id,
         assignee_user_id,
+        process_step_id,
         assignee_email,
         admin_link as task_url,
         description as task_description,
@@ -95,9 +95,6 @@ final as (
         processes.ops_owner_user_id,
         processes.organization_id,
         processes.worker_hris_profile_id,
-        tasks.task_id,
-        tasks.assignee_id,
-        tasks.assignee_user_id,
 
         processes.process_template_name,
         processes.process_name,
@@ -108,34 +105,32 @@ final as (
         processes.team_name,
         ops_users.email as process_owner_email,
         steps.step_type,
-        tasks.assignee_email,
-        tasks.task_url,
-        tasks.task_status,
-        tasks.task_description,
 
         steps.step_number,
         steps.activation_delay_hours,
 
         processes.is_process_completed,
         processes.is_process_sla_breached,
-        tasks.is_task_completed,
-        tasks.is_task_sla_breached,
-        tasks.is_task_config_archived,
+        booland_agg(tasks.is_task_completed) as are_all_tasks_completed,
+        count(tasks.task_id) as tasks_count,
+        count_if(tasks.is_task_sla_breached) as sla_breached_tasks_count,
+        count_if(tasks.is_task_completed) as completed_tasks_count,
 
         processes.process_started_at,
         processes.process_estimated_due_at,
         processes.process_completed_at,
         processes.process_created_at,
         processes.process_updated_at,
-        tasks.task_created_at,
-        tasks.task_updated_at,
-        tasks.task_due_at,
-        tasks.task_completed_at
+        min(tasks.task_created_at) as first_task_created_at,
+        min(tasks.task_due_at) as first_task_due_at,
+        min(tasks.task_completed_at) as first_task_completed_at
 
     from processes
         inner join steps on processes.process_id = steps.process_id
-        left join tasks on steps.ops_workbench_task_id = tasks.task_id
+        left join tasks on steps.process_step_id = tasks.process_step_id
         left join ops_users on processes.ops_owner_user_id = ops_users.ops_user_id
+
+    group by all
 
 )
 

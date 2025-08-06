@@ -228,7 +228,7 @@ gsc_cases as (
         issue_key::string as issue_id,
         'Global Service Center' as team,
         case
-            when custom_gsc_ops_case_category_cleaned = 'triage' then 'Payroll'
+            when custom_gsc_ops_case_category_cleaned = 'triage' then 'Payroll Operations'
             when custom_gsc_ops_case_category_cleaned in ('rfp', 'deal_desk') then 'Sales' --map this to teams/tasks in google sheet
             else team
         end as operational_unit,

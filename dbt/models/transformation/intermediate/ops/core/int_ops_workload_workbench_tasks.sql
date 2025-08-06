@@ -57,9 +57,9 @@ int_process_steps as (
         processes.process_completed_at,
         processes.is_process_sla_breached,
         processes.process_estimated_due_at,
-        max_by(processes.assignee_id, case when processes.assignee_id is not null then processes.task_updated_at end) as assignee_id,
-        max_by(processes.assignee_user_id, case when processes.assignee_id is not null then processes.task_updated_at end) as assignee_user_id,
-        max_by(processes.assignee_email, case when processes.assignee_id is not null then processes.task_updated_at end) as assignee_email,
+        max_by(tasks.assignee_id, case when tasks.assignee_id is not null then tasks.updated_at end) as assignee_id,
+        max_by(tasks.assignee_user_id, case when tasks.assignee_id is not null then tasks.updated_at end) as assignee_user_id,
+        max_by(tasks.assignee_email, case when tasks.assignee_id is not null then tasks.updated_at end) as assignee_email,
         datediff(second, processes.process_started_at, processes.process_completed_at) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('processes.process_started_at', 'processes.process_completed_at') }} as time_to_complete_business_seconds,
         sum(tasks.processing_time_calendar_seconds) as process_processing_time_calendar_seconds,
@@ -69,7 +69,7 @@ int_process_steps as (
         processes.process_country as country_code
     from {{ ref('int_ops_workbench_process_steps') }} as processes
     left join int_workbench_tasks as tasks
-        on processes.task_id = tasks.task_id
+        on processes.process_step_id = tasks.process_step_id
     group by all
 ),
 

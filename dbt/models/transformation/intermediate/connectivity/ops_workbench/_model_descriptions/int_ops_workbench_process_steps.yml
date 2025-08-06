@@ -36,18 +36,6 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__processes__worker_hris_profile_id") }}
 
-      - name: task_id
-        description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__task_id") }}
-
-      - name: assignee_id
-        description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__assignee_id") }}
-
-      - name: assignee_user_id
-        description: |
-          {{ doc("stg_deel_ops_workbench__ops_users__user_id") }}
-
       - name: process_template_name
         description: |
           {{ doc("stg_deel_ops_workbench__process_templates__process_template_name") }}
@@ -84,22 +72,6 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__process_steps__step_type") }}
 
-      - name: assignee_email
-        description: |
-          {{ doc("int_ops_workbench_tasks__assignee_email") }}
-
-      - name: task_url
-        description: |
-          {{ doc("int_ops_workbench_tasks__admin_link") }}
-
-      - name: task_status
-        description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__status") }}
-
-      - name: task_description
-        description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__description") }}
-
       - name: step_number
         description: |
           {{ doc("stg_deel_ops_workbench__process_steps__step_number") }}
@@ -116,17 +88,21 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__processes__is_process_sla_breached") }}
 
-      - name: is_task_completed
+      - name: are_all_tasks_completed
         description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__is_task_completed") }}
+          {{ doc("int_ops_workbench_process_steps__are_all_tasks_completed") }}
 
-      - name: is_task_sla_breached
+      - name: sla_breached_tasks_count
         description: |
-          {{ doc("int_ops_workbench_tasks__is_breached_sla") }}
+          {{ doc("int_ops_workbench_process_steps__sla_breached_tasks_count") }}
 
-      - name: is_task_config_archived
+      - name: tasks_count
         description: |
-          {{ doc("stg_deel_ops_workbench__task_configurations__is_task_config_archived") }}
+          {{ doc("int_ops_workbench_process_steps__tasks_count") }}
+
+      - name: completed_tasks_count
+        description: |
+          {{ doc("int_ops_workbench_process_steps__completed_tasks_count") }}
 
       - name: process_started_at
         description: |
@@ -148,18 +124,14 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__processes__updated_at") }}
 
-      - name: task_created_at
+      - name: first_task_created_at
         description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__created_at") }}
+          {{ doc("int_ops_workbench_process_steps__first_task_created_at") }}
 
-      - name: task_updated_at
+      - name: first_task_due_at
         description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__updated_at") }}
+          {{ doc("int_ops_workbench_process_steps__first_task_due_at") }}
 
-      - name: task_due_at
+      - name: first_task_completed_at
         description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__due_at") }}
-
-      - name: task_completed_at
-        description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__completed_at") }}
+          {{ doc("int_ops_workbench_process_steps__first_task_completed") }}

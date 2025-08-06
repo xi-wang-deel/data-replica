@@ -229,7 +229,6 @@ task_credits as (  -- mysales credits per task
     group by 1
 ),
 
-
 final as (
     select
         -- IDs
@@ -241,6 +240,8 @@ final as (
         assignee_ops.user_id as assignee_user_id,
         regexp_substr(tasks.description, 'User ID: (\\d+)', 1, 1, 'e') as requester_profile_id,
         tasks.created_by_user_id,
+        tasks.process_step_id,
+        steps.process_id,
 
         -- Strings
         'https://admin.deel.network/ops-workbench/' || tasks.task_id as admin_link,
@@ -327,6 +328,8 @@ final as (
         left join {{ ref('stg_deel_ops_workbench__custom_task_statuses') }} as custom_task_statuses
             on tasks.custom_task_status_id = custom_task_statuses.custom_task_status_id
         left join task_credits on tasks.task_id = task_credits.task_id
+        left join {{ ref('stg_deel_ops_workbench__process_steps') }} as steps
+            on tasks.process_step_id = steps.process_step_id
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa
 )

@@ -35,3 +35,7 @@ Process external step start date
 {% docs stg_deel_ops_workbench__process_external_steps___fivetran_synced %}
 fivetran synced at
 {% enddocs %}
+
+{% docs stg_deel_ops_workbench__process_external_steps__process_step_id %}
+ID linking to the process step
+{% enddocs %}

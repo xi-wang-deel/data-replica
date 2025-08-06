@@ -18,6 +18,8 @@ with final as (
         team_id,
         requester_profile_id,
         created_by_user_id,
+        process_step_id,
+        process_id,
 
         -- Strings
         admin_link,

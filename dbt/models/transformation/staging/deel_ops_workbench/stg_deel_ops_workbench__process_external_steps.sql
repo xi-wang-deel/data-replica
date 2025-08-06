@@ -12,6 +12,7 @@ with final as (
     select
         -- IDs
         id as process_external_step_id,
+        process_step_id,
         -- strings
         name,
         status,
