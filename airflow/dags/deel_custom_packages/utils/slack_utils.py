@@ -20,6 +20,7 @@ import requests
 
 
 TEST_SLACK_CHANNEL = "C06E8Q1SF1R"  # test-airflow-alert
+DATA_PIPELINE_CHANNEL = "C06BXR86VJ7"  # data-pipeline-error-alerts
 
 
 class SlackMessages:
@@ -329,7 +330,7 @@ class SlackMessages:
                 self.send_message(
                     message=final_msg,
                     context=context,
-                    channel=slack_channel if self.is_prod else TEST_SLACK_CHANNEL,
+                    channel=DATA_PIPELINE_CHANNEL if self.is_prod else TEST_SLACK_CHANNEL,
                 )
 
     def send_dbt_failure_alert(
@@ -363,7 +364,7 @@ class SlackMessages:
             dbt_target = os.getenv("DBT_TARGET_PATH")
 
         log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
-        channel = "C06BXR86VJ7" if self.is_prod else TEST_SLACK_CHANNEL  # data-pipeline-error-alerts
+        channel = DATA_PIPELINE_CHANNEL if self.is_prod else TEST_SLACK_CHANNEL
         msg = (
             f"The DAG *_{ti.dag_id}_* failed!\n"
             f"Task: *_{ti.task_id}_*\n"
