@@ -419,7 +419,21 @@ view: fact_deel_it_assignments {
     type: yesno
     group_label: "User"
     sql: ${TABLE}.was_new_starter_delivery ;;
-    description: ""
+    description: "Whether the assignment delivery is to a new joiner"
+  }
+
+  dimension: is_on_hold {
+    type: yesno
+    group_label: "Assignment"
+    sql: ${TABLE}.is_on_hold ;;
+    description: "Whether an item is on hold due to the organization not having made payment"
+  }
+
+    dimension: collection_reason {
+    type: string
+    group_label: "Assignment"
+    sql: ${TABLE}.collection_reason;;
+    description: "The reason for collection if the assignment was collected back (e.g. end of rental term etc.)"
   }
 
   dimension_group: collection_shipment_booked_on {
