@@ -7499,6 +7499,90 @@ dimension_group: sla_starting_timer{
     Business Owner: nadia.serhrouchni@deel.com."
   }
 
+
+  ###--PEOPLE fields - IPO/HCP
+
+  dimension: customfield_13386_reason_for_role {
+    label: "Reason For Role"
+    group_label: "People"
+    type: string
+    sql: ${TABLE}.customfield_13386_reason_for_role ;;
+    description: "People - Reason For Role | Source: JIRA - customfield_13386 | Business Owner: miguel.manzano@deel.com."
+  }
+
+  dimension: customfield_18037_org_department_peop {
+    label: "Org Department (PEOP)"
+    group_label: "People"
+    type: string
+    sql: ${TABLE}.customfield_18037_org_department_peop ;;
+    description: "People - Org Department (PEOP) | Source: JIRA - customfield_18037 | Business Owner: miguel.manzano@deel.com."
+  }
+
+  dimension: customfield_18040_country_peop {
+    label: "Country (PEOP)"
+    group_label: "People"
+    type: string
+    sql: ${TABLE}.customfield_18040_country_peop ;;
+    description: "People - Country (PEOP) | Source: JIRA - customfield_18040 | Business Owner: miguel.manzano@deel.com."
+  }
+
+  dimension: customfield_18042_department_head_peop {
+    label: "Department Head (PEOP)"
+    group_label: "People"
+    type: string
+    sql: ${TABLE}.customfield_18042_department_head_peop ;;
+    description: "People - Department Head (PEOP) | Source: JIRA - customfield_18042 | Business Owner: miguel.manzano@deel.com."
+  }
+
+  dimension: customfield_18064_region_peop {
+    label: "Region (PEOP)"
+    group_label: "People"
+    type: string
+    sql: ${TABLE}.customfield_18064_region_peop ;;
+    description: "People - Region (PEOP) | Source: JIRA - customfield_18064 | Business Owner: miguel.manzano@deel.com."
+  }
+
+  dimension: customfield_18072_hrbp_job_title_peop {
+    label: "HRBP Job Title (PEOP)"
+    group_label: "People"
+    type: string
+    sql: ${TABLE}.customfield_18072_hrbp_job_title_peop ;;
+    description: "People - HRBP Job Title (PEOP) | Source: JIRA - customfield_18072 | Business Owner: miguel.manzano@deel.com."
+  }
+
+  dimension: customfield_18171_payroll_country_peop {
+    label: "Payroll Country (PEOP)"
+    group_label: "People"
+    type: string
+    sql: ${TABLE}.customfield_18171_payroll_country_peop ;;
+    description: "People - Payroll Country (PEOP) | Source: JIRA - customfield_18171 | Business Owner: miguel.manzano@deel.com."
+  }
+
+  dimension: customfield_18172_payroll_region_peop {
+    label: "Payroll Region (PEOP)"
+    group_label: "People"
+    type: string
+    sql: ${TABLE}.customfield_18172_payroll_region_peop ;;
+    description: "People - Payroll Region (PEOP) | Source: JIRA - customfield_18172 | Business Owner: miguel.manzano@deel.com."
+  }
+
+  dimension: customfield_18173_payroll_subregion_peop {
+    label: "Payroll Subregion (PEOP)"
+    group_label: "People"
+    type: string
+    sql: ${TABLE}.customfield_18173_payroll_subregion_peop ;;
+    description: "People - Payroll Subregion (PEOP) | Source: JIRA - customfield_18173 | Business Owner: miguel.manzano@deel.com."
+  }
+
+  dimension: customfield_18174_payroll_entity_peop {
+    label: "Payroll Entity (PEOP)"
+    group_label: "People"
+    type: string
+    sql: ${TABLE}.customfield_18174_payroll_entity_peop ;;
+    description: "People - Payroll Entity (PEOP) | Source: JIRA - customfield_18174 | Business Owner: miguel.manzano@deel.com."
+  }
+
+
 #}
 
 }
