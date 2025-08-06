@@ -38,6 +38,18 @@ view: fact_ops_workbench_tasks {
     description: "Primary key"
   }
 
+  dimension: process_step_id {
+    type: string
+    sql: ${TABLE}.process_step_id ;;
+    description: "Unique ID of the process step"
+  }
+
+  dimension: process_id {
+    type: string
+    sql: ${TABLE}.process_id ;;
+    description: "Unique ID of the process"
+  }
+
   dimension: task_configuration_id {
     type: string
     sql: ${TABLE}."TASK_CONFIGURATION_ID" ;;

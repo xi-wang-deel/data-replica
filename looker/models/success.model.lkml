@@ -252,12 +252,19 @@ explore: cs_workforce_management {
 
 explore: fact_ops_workbench_process_steps {
   label: "Ops Workbench Process Steps"
-  view_label: "Fact Ops Workbench Process Steps"
+  view_label: "» Fact Ops Workbench Process Steps"
+
+  join: fact_ops_workbench_tasks {
+    view_label: "Tasks"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_ops_workbench_tasks.process_step_id} = ${fact_ops_workbench_process_steps.process_step_id} ;;
+  }
 }
 
 explore: fact_ops_workbench_process_templates {
   label: "Fact Ops Workbench Process Templates"
-  view_label: "Fact Ops Workbench Process Templates"
+  view_label: "» Fact Ops Workbench Process Templates"
 }
 
 explore: fact_ops_workbench_tasks {
@@ -290,7 +297,7 @@ explore: fact_ops_workbench_tasks {
       fact_ops_workbench_process_steps.process_template_name,
       fact_ops_workbench_process_steps.process_name,
       fact_ops_workbench_process_steps.team_name]
-    sql_on: ${fact_ops_workbench_tasks.task_id} = ${fact_ops_workbench_process_steps.task_id};;
+    sql_on: ${fact_ops_workbench_tasks.process_step_id} = ${fact_ops_workbench_process_steps.process_step_id};;
   }
   join: payment_issues {
     view_label: "Payment Issues"
