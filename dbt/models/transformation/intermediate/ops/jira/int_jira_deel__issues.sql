@@ -1317,6 +1317,24 @@ final as ( -- final to combine all CTEs
         --PEO fields
         aifhf.customfield_11252_domain,
 
+        --Payroll success project
+        aifhf.customfield_20277_product_line,
+        aifhf.customfield_20279_responsible_team,
+        aifhf.customfield_20280_hours_saved,
+        aifhf.customfield_20281_gap,
+
+        --PEOPLE fields - IPO/HCP
+        aifhf.customfield_13386_reason_for_role,
+        aifhf.customfield_18037_org_department_peop,
+        aifhf.customfield_18040_country_peop,
+        aifhf.customfield_18042_department_head_peop,
+        aifhf.customfield_18064_region_peop,
+        aifhf.customfield_18072_hrbp_job_title_peop,
+        aifhf.customfield_18171_payroll_country_peop,
+        aifhf.customfield_18172_payroll_region_peop,
+        aifhf.customfield_18173_payroll_subregion_peop,
+        aifhf.customfield_18174_payroll_entity_peop,
+
         -----issue_field_history_fields
         ijc_fields.first_assigned_at,
         ijc_fields.was_ever_onhold_on_3rd_party,
@@ -1337,18 +1355,13 @@ final as ( -- final to combine all CTEs
         ijc_fields.last_status_updated_by_user,
         ilspr.first_sprint_added_time,
 
-        --Payroll success project
-        aifhf.customfield_20277_product_line,
-        aifhf.customfield_20279_responsible_team,
-        aifhf.customfield_20280_hours_saved,
-        aifhf.customfield_20281_gap,
-
-        --Others
+        --Labels/Tags
         ilspr.labels_array,
         iff(ilspr.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated,
         iff(ilspr.labels_array::text ilike '%escalated-engineering%', true, null) as label_was_escalated_to_engineering,
         iff(ilspr.labels_array::text ilike '%escalated-fintech-ops%', true, null) as label_was_escalated_to_fintechops,
         iff(ilspr.labels_array::text ilike '%escalated-tech-ops%', true, null) as label_was_escalated_to_techops,
+        iff(ilspr.labels_array::text ilike '%not-worked-by-gsc%', true, null) as label_was_not_worked_by_gsc,
         iff(ilspr.labels_array::text ilike '%Declined%', true, null) as label_was_declined,
         iff(ilspr.labels_array::text ilike '%re-opened%', true, null) as label_was_reopened,
 
@@ -1414,6 +1427,7 @@ final as ( -- final to combine all CTEs
                 and not array_contains('rfp_productivity'::variant, ilspr.labels_array)
                 and not array_contains('paygroup'::variant, ilspr.labels_array)
                 and not array_contains('declined'::variant, ilspr.labels_array)
+                and not array_contains('not-worked-by-gsc'::variant, ilspr.labels_array)
                 then 'RFP'
         end as custom_gsc_ops_case_category,
         case

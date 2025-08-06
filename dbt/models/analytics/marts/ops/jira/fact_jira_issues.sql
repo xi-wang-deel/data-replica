@@ -738,6 +738,21 @@ final as (
         issues.assignee_department,
         issues.assignee_direct_manager_email,
         issues.assignee_direct_manager_name,
+        issues.customfield_20277_product_line,
+        issues.customfield_20279_responsible_team,
+        issues.customfield_20280_hours_saved,
+        issues.customfield_20281_gap,
+        issues.customfield_13386_reason_for_role,
+        issues.customfield_18037_org_department_peop,
+        issues.customfield_18040_country_peop,
+        issues.customfield_18042_department_head_peop,
+        issues.customfield_18064_region_peop,
+        issues.customfield_18072_hrbp_job_title_peop,
+        issues.customfield_18171_payroll_country_peop,
+        issues.customfield_18172_payroll_region_peop,
+        issues.customfield_18173_payroll_subregion_peop,
+        issues.customfield_18174_payroll_entity_peop,
+
         report_org.department as reporter_department,
         report_org.manager_deel_work_email as reporter_direct_manager_email,
         report_org.manager_name as reporter_direct_manager_name,
@@ -810,10 +825,6 @@ final as (
         tier_mapping.integrations_oshd_tier,
         tier_mapping.api_oshd_tier,
         tier_mapping.eor_oshd_tier,
-        issues.customfield_20277_product_line,
-        issues.customfield_20279_responsible_team,
-        issues.customfield_20280_hours_saved,
-        issues.customfield_20281_gap,
 
 
         -- Numerics

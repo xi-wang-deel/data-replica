@@ -110,7 +110,7 @@ final as (
         issues.created_at,
         issues.due_date as due_date,
         issues.key as issue_key,
-        issues.summary as issue_summary,
+        iff(project.key in ('IPO', 'HCP'), '#### - protected content', issues.summary) as issue_summary, -- People Analytics sensitive data, dont expose in mart/Looker
         issues.description as issue_description,
         iff(status_category.name = 'Done', coalesce(issues.resolved, issues.status_category_changed), issues.resolved) as resolved_at,
         issues.parent_id,

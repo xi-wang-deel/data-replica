@@ -106,6 +106,11 @@ field_option as (
     from {{ ref('stg_jira_deel__field_option') }}
 ),
 
+asset_object as (
+    select *
+    from {{ ref('stg_jira_deel__asset_object') }}
+),
+
 jira_user as (
     select *
     from {{ ref('stg_jira_deel__user') }}
@@ -128,7 +133,7 @@ active_issue_field_history_fields_mappings as (
                 {% elif row[3].startswith('main_category__') %}
                     and field_opt.field_option_name is not null and active_fh.l2_and_l3_main_or_sub_category_field_updated_order_asc = 1, field_opt.field_option_name,-- noqa: PRS
                 {% else %}
-                    , field_opt.field_option_name,--noqa
+                    , coalesce(field_opt.field_option_name, asset.asset_object_label),--noqa
                 {% endif %}
                 null
             )) as {{ row[3] }}{% if not loop.last %},{% endif %}
@@ -138,6 +143,8 @@ active_issue_field_history_fields_mappings as (
         issue_field_history as active_fh
         left join field_option as field_opt
             on field_opt.id::string = active_fh.value::string
+        left join asset_object as asset
+            on asset.asset_object_value::string = active_fh.value::string
         left join jira_user as jira_user
             on active_fh.value = jira_user.id
         left join jira_user as jira_author
@@ -161,18 +168,19 @@ active_issue_multiselect_history_fields_mappings as (
                     {% elif row[4] == 'jira_user_name' %}
                         jira_user.user_name, --noqa
                     {% else %}
-                        field_opt.field_option_name,
+                        coalesce(field_opt.field_option_name, asset_object_label),
                     {% endif %}
                     null
                 ),
                 ', '
-            ) within group (order by
-                {% if row[4] == 'value' %}
-                    active_imh.{{ row[4] }}
-                {% elif row[4] == 'jira_user_name' %}
+            ) within group (
+                order by
+                    {% if row[4] == 'value' %}
+                        active_imh.{{ row[4] }}
+                    {% elif row[4] == 'jira_user_name' %}
                     jira_user.user_name
                 {% else %}
-                    field_opt.field_option_name
+                    coalesce(field_opt.field_option_name, asset.asset_object_label)
                 {% endif %}
             ) as {{ row[3] }}{% if not loop.last %},{% endif %}
         {% endfor %}
@@ -181,6 +189,8 @@ active_issue_multiselect_history_fields_mappings as (
         active_issue_multiselect_history as active_imh
         left join field_option as field_opt
             on field_opt.id::string = active_imh.value::string
+        left join asset_object as asset
+            on asset.asset_object_value::string = active_imh.value::string
         left join jira_user as jira_user
             on active_imh.value = jira_user.id
         left join jira_user as jira_author

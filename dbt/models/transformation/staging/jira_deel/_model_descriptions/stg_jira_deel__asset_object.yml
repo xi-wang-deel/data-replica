@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_jira_deel__asset_object
+    config:
+      group: ops
+    description: |
+            Staging model for Jira asset objects containing IDs, strings, and timestamps from the `jira.asset_object` source.
+
+    columns:
+      - name: asset_object_id
+        description: |
+          {{ doc("stg_jira_deel__asset_object_asset_object_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: asset_object_workspace_id
+        description: |
+          {{ doc("stg_jira_deel__asset_object_asset_object_workspace_id") }}
+
+      - name: asset_object_type_id
+        description: |
+          {{ doc("stg_jira_deel__asset_object_asset_object_type_id") }}
+
+      - name: asset_object_key
+        description: |
+          {{ doc("stg_jira_deel__asset_object_asset_object_key") }}
+
+      - name: asset_object_link
+        description: |
+          {{ doc("stg_jira_deel__asset_object_asset_object_link") }}
+
+      - name: asset_object_label
+        description: |
+          {{ doc("stg_jira_deel__asset_object_asset_object_label") }}
+
+      - name: asset_object_name
+        description: |
+          {{ doc("stg_jira_deel__asset_object_asset_object_name") }}
+
+      - name: asset_object_value
+        description: |
+          {{ doc("stg_jira_deel__asset_object_asset_object_value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_jira_deel__asset_object_created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_jira_deel__asset_object_updated_at") }}
+
+      - name: asset_object_event_ts
+        description: |
+          {{ doc("stg_jira_deel__asset_object_asset_object_event_ts") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_jira_deel__asset_object__fivetran_synced") }}

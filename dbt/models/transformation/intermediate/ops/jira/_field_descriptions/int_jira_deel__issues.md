@@ -4223,6 +4223,12 @@ Source: JIRA  - label escalated-tech-ops in issue_multiselect_history -
 Business Owner: .
 {% enddocs %}
 
+{% docs int_jira_deel_issues__label_was_not_worked_by_gsc %}
+Service Desk:  Yes if is not-worked-by-gsc inside JIRA (Issue has tag not-worked-by-gsc) -
+Source: JIRA  - label not-worked-by-gsc in issue_multiselect_history - 
+Business Owner: .
+{% enddocs %}
+
 {% docs int_jira_deel_issues__label_was_declined %}
 Service Desk:  Yes if is Declined inside JIRA (Issue has tag Declined) -
 Source: JIRA  - label Declined in issue_multiselect_history - 
@@ -4569,4 +4575,65 @@ Payroll Success: GAP
 Source: JIRA - customfield_20281_gap
 Business Owner: nadia.serhrouchni@deel.com.
 {% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_13386_reason_for_role %}
+People - Reason For Role  
+Source: JIRA - customfield_13386  
+Business Owner: miguel.manzano@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18037_org_department_peop %}
+People - Org Department (PEOP)  
+Source: JIRA - customfield_18037  
+Business Owner: miguel.manzano@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18040_country_peop %}
+People - Country (PEOP)  
+Source: JIRA - customfield_18040  
+Business Owner: miguel.manzano@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18042_department_head_peop %}
+People - Department Head (PEOP)  
+Source: JIRA - customfield_18042  
+Business Owner: miguel.manzano@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18064_region_peop %}
+People - Region (PEOP)  
+Source: JIRA - customfield_18064  
+Business Owner: miguel.manzano@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18072_hrbp_job_title_peop %}
+People - HRBP Job Title (PEOP)  
+Source: JIRA - customfield_18072  
+Business Owner: miguel.manzano@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18171_payroll_country_peop %}
+People - Payroll Country (PEOP)  
+Source: JIRA - customfield_18171  
+Business Owner: miguel.manzano@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18172_payroll_region_peop %}
+People - Payroll Region (PEOP)  
+Source: JIRA - customfield_18172  
+Business Owner: miguel.manzano@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18173_payroll_subregion_peop %}
+People - Payroll Subregion (PEOP)  
+Source: JIRA - customfield_18173  
+Business Owner: miguel.manzano@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18174_payroll_entity_peop %}
+People - Payroll Entity (PEOP)  
+Source: JIRA - customfield_18174  
+Business Owner: miguel.manzano@deel.com.  
+{% enddocs %}
+
 

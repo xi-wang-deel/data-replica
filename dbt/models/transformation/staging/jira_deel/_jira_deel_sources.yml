@@ -29,3 +29,4 @@ sources:
       - name: version
       - name: issue_link
       - name: service
+      - name: asset_object

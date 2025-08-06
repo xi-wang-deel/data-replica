@@ -3095,3 +3095,43 @@ models:
       - name: contract_organization_id
         description: |
           {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: customfield_13386_reason_for_role
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_13386_reason_for_role") }}
+
+      - name: customfield_18037_org_department_peop
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18037_org_department_peop") }}
+
+      - name: customfield_18040_country_peop
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18040_country_peop") }}
+
+      - name: customfield_18042_department_head_peop
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18042_department_head_peop") }}
+
+      - name: customfield_18064_region_peop
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18064_region_peop") }}
+
+      - name: customfield_18072_hrbp_job_title_peop
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18072_hrbp_job_title_peop") }}
+
+      - name: customfield_18171_payroll_country_peop
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18171_payroll_country_peop") }}
+
+      - name: customfield_18172_payroll_region_peop
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18172_payroll_region_peop") }}
+
+      - name: customfield_18173_payroll_subregion_peop
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18173_payroll_subregion_peop") }}
+
+      - name: customfield_18174_payroll_entity_peop
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18174_payroll_entity_peop") }}
