@@ -21,6 +21,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__has_same_profile_id") }}
 
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__transactions__contract_id") }}
+
       - name: ns_profile_id
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_profile_id") }}
@@ -73,9 +77,17 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__transaction_id") }}
 
+      - name: ns_account_number
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_number") }}
+
       - name: ns_currency
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_currency") }}
+
+      - name: ns_created_by_email
+        description: |
+          {{ doc("stg_netsuite_deel__employee__email") }}
 
       - name: amount_lc
         description: |
@@ -152,6 +164,10 @@ models:
       - name: ns_transaction_date
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_transaction_date") }}
+
+      - name: ns_posting_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_posting_date") }}
 
       - name: ns_reversal_date
         description: |

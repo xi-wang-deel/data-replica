@@ -110,11 +110,15 @@ Currency of the transactions in Netsuite
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_contractor_payins__unique_key %}
-Unique key generated from transaction_id, invoice_id, ns_journal_entry_id, paid_date, ns_transaction_date.
+Unique key generated from transaction_id, invoice_id, ns_journal_entry_id
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_contractor_payins__ns_transaction_date %}
 netsuite transaction date
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_payins__ns_posting_date %}
+netsuite posting date
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_contractor_payins__ns_reversal_date %}

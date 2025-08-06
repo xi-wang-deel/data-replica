@@ -9,6 +9,41 @@ models:
       Union model of int_netsuite_reconciliation_contractor_payins and int_netsuite_reconciliation_contractor_withdrawals. Helps the reporting in Looker.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_union__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__transactions__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: ns_external_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_external_id") }}
+
+      - name: ns_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_id") }}
+
+      - name: ns_profile_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_profile_id") }}
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_journal_entry_id") }}
+
+      - name: ns_account_number
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_number") }}
+
       - name: amount_usd
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__amount_usd") }}
@@ -33,9 +68,9 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__source") }}
 
-      - name: unique_key
+      - name: ns_created_by_email
         description: |
-          {{ doc("int_netsuite_reconciliation_contractor_payins__unique_key") }}
+          {{ doc("stg_netsuite_deel__employee__email") }}
 
       - name: upstream_unique_key
         description: |
@@ -44,6 +79,10 @@ models:
       - name: ns_transaction_date
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_date") }}
+
+      - name: ns_posting_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_posting_date") }}
 
       - name: ns_reversal_date
         description: |

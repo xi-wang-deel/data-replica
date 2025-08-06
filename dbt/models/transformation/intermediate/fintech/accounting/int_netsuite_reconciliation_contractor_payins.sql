@@ -39,12 +39,15 @@ netsuite_by_invoice as ( /* ns group by invoice_id */
         invoice_id as ns_invoice_id,
         profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         is_ns_automated_creation as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
-        array_to_string(array_agg(currency), ',') as ns_currency
+        array_to_string(array_agg(currency), ',') as ns_currency,
+        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
+        account_number as ns_account_number
 
     from load_netsuite
     where invoice_id is not null
@@ -57,12 +60,15 @@ netsuite_payin_invoice_by_transaction_before_2023 as ( /* ns group by transactio
         external_id as ns_external_id,
         profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         is_ns_automated_creation as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
-        array_to_string(array_agg(currency), ',') as ns_currency
+        array_to_string(array_agg(currency), ',') as ns_currency,
+        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
+        account_number as ns_account_number
 
     from load_netsuite
     where
@@ -76,12 +82,15 @@ netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
         profile_id as ns_profile_id,
         reconciliation_id as ns_reconciliation_id,
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         is_ns_automated_creation as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
-        array_to_string(array_agg(currency), ',') as ns_currency
+        array_to_string(array_agg(currency), ',') as ns_currency,
+        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
+        account_number as ns_account_number
 
     from load_netsuite
     where reconciliation_id is not null
@@ -94,12 +103,15 @@ netsuite_by_advance as ( /* ns group by transaction id */
         external_id as ns_external_id,
         profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         is_ns_automated_creation as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
-        array_to_string(array_agg(currency), ',') as ns_currency
+        array_to_string(array_agg(currency), ',') as ns_currency,
+        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
+        account_number as ns_account_number
 
     from load_netsuite
     where external_id like 'ADVANCE:%'
@@ -112,12 +124,15 @@ netsuite_by_commision_microserve_transaction as ( /* ns group by transaction id 
         external_id as ns_external_id,
         profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         is_ns_automated_creation as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
-        array_to_string(array_agg(currency), ',') as ns_currency
+        array_to_string(array_agg(currency), ',') as ns_currency,
+        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
+        account_number as ns_account_number
 
     from load_netsuite
     where
@@ -132,12 +147,15 @@ netsuite_by_paid_to_contractor_transaction as ( /* ns group by transaction id */
         external_id as ns_external_id,
         profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         is_ns_automated_creation as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
-        array_to_string(array_agg(currency), ',') as ns_currency
+        array_to_string(array_agg(currency), ',') as ns_currency,
+        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
+        account_number as ns_account_number
 
     from load_netsuite
     where
@@ -152,12 +170,16 @@ netsuite_by_cross_border_refund_transaction as ( /* ns group by transaction id *
         tl.profile_id as ns_profile_id,
         tl.invoice_id as ns_invoice_id,
         tl.transaction_date as ns_transaction_date,
+        tl.reversal_date as ns_reversal_date,
+        tl.posting_date as ns_posting_date,
         tl.is_ns_automated_creation as ns_is_ns_automated_creation,
         sum(tl.lc_amount) as ns_amount_lc,
         round(sum(tl.usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(tl.journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(tl.transaction_id), ',') as ns_list_transaction_id,
-        array_to_string(array_agg(tl.currency), ',') as ns_currency
+        array_to_string(array_agg(tl.currency), ',') as ns_currency,
+        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
+        account_number as ns_account_number
 
     from load_netsuite as tl
         left join int_contractor_withdrawals_fintech_margin as wfm
@@ -174,6 +196,7 @@ load_contractor_balances as (
     select
         cb.transaction_id,
         cb.profile_id,
+        cb.contract_id,
         cb.transaction_currency,
         cb.amount_usd,
         cb.amount_local_currency,
@@ -216,6 +239,7 @@ payin_invoice as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.invoice_id,
         null as tms_reconciliation_id,
         ns.ns_invoice_id,
@@ -229,12 +253,14 @@ payin_invoice as (
         ns.ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        ns.ns_account_number,
 
         -- Strings
         'payin_invoice' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         ns.ns_currency,
+        ns.ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -258,6 +284,7 @@ payin_invoice as (
 
         -- Dates
         ns.ns_transaction_date,
+        ns.ns_posting_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -283,6 +310,7 @@ payin_invoice_reconciled_by_transaction as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_invoice_id,
@@ -296,12 +324,14 @@ payin_invoice_reconciled_by_transaction as (
         ns.ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        ns.ns_account_number,
 
         -- Strings
         'payin_invoice_reconciled_by_transaction' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         ns.ns_currency,
+        ns.ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -325,6 +355,7 @@ payin_invoice_reconciled_by_transaction as (
 
         -- Dates
         ns.ns_transaction_date,
+        ns.ns_posting_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -351,6 +382,7 @@ pay_in_commission_microverse as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_invoice_id,
@@ -364,12 +396,14 @@ pay_in_commission_microverse as (
         ns.ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        ns.ns_account_number,
 
         -- Strings
         'pay_in_commission_microverse' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         ns.ns_currency,
+        ns.ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -393,6 +427,7 @@ pay_in_commission_microverse as (
 
         -- Dates
         ns.ns_transaction_date,
+        ns.ns_posting_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -417,6 +452,7 @@ payin_deel_advance as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_invoice_id,
@@ -430,12 +466,14 @@ payin_deel_advance as (
         ns.ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        ns.ns_account_number,
 
         -- Strings
         'payin_deel_advance' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         ns.ns_currency,
+        ns.ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -459,6 +497,7 @@ payin_deel_advance as (
 
         -- Dates
         ns.ns_transaction_date,
+        ns.ns_posting_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -482,6 +521,7 @@ payin_funding_transaction as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.invoice_id,
         b.tms_reconciliation_id,
         null as ns_invoice_id,
@@ -495,12 +535,14 @@ payin_funding_transaction as (
         coalesce(nsa.ns_list_transaction_id, ns.ns_list_transaction_id) as ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        ns.ns_account_number,
 
         -- Strings
         'payin_funding_transaction' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         coalesce(nsa.ns_currency, ns.ns_currency) as ns_currency,
+        coalesce(nsa.ns_created_by_email, ns.ns_created_by_email) as ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -524,6 +566,7 @@ payin_funding_transaction as (
 
         -- Dates
         coalesce(nsa.ns_transaction_date, ns.ns_transaction_date) as ns_transaction_date,
+        coalesce(nsa.ns_posting_date, ns.ns_posting_date) as ns_posting_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -546,6 +589,7 @@ payin_null_subtype as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_invoice_id,
@@ -559,6 +603,7 @@ payin_null_subtype as (
         ns.ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        ns.ns_account_number,
 
         -- Strings
 
@@ -566,6 +611,7 @@ payin_null_subtype as (
         b.transaction_currency,
         b.contract_contractor_type,
         ns.ns_currency,
+        ns.ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -586,6 +632,7 @@ payin_null_subtype as (
 
         -- Dates
         ns.ns_transaction_date,
+        ns.ns_posting_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -609,6 +656,7 @@ lc_pair_advance_in as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_invoice_id,
@@ -622,6 +670,7 @@ lc_pair_advance_in as (
         null as ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        null as ns_account_number,
 
         -- Strings
 
@@ -629,6 +678,7 @@ lc_pair_advance_in as (
         b.transaction_currency,
         b.contract_contractor_type,
         null as ns_currency,
+        null as ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -649,6 +699,7 @@ lc_pair_advance_in as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_posting_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -671,6 +722,7 @@ pay_in_refund_to_contractor as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_invoice_id,
@@ -684,6 +736,7 @@ pay_in_refund_to_contractor as (
         null as ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        null as ns_account_number,
 
         -- Strings
 
@@ -691,6 +744,7 @@ pay_in_refund_to_contractor as (
         b.transaction_currency,
         b.contract_contractor_type,
         null as ns_currency,
+        null as ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -711,6 +765,7 @@ pay_in_refund_to_contractor as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_posting_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -732,6 +787,7 @@ pay_in_alviere_migration as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_invoice_id,
@@ -745,6 +801,7 @@ pay_in_alviere_migration as (
         null as ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        null as ns_account_number,
 
         -- Strings
 
@@ -752,6 +809,7 @@ pay_in_alviere_migration as (
         b.transaction_currency,
         b.contract_contractor_type,
         null as ns_currency,
+        null as ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -772,6 +830,7 @@ pay_in_alviere_migration as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_posting_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -793,6 +852,7 @@ pay_in_cross_border_refund as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_invoice_id,
@@ -806,6 +866,7 @@ pay_in_cross_border_refund as (
         nt.ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        nt.ns_account_number,
 
         -- Strings
 
@@ -813,6 +874,7 @@ pay_in_cross_border_refund as (
         b.transaction_currency,
         b.contract_contractor_type,
         nt.ns_currency,
+        nt.ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -836,6 +898,7 @@ pay_in_cross_border_refund as (
 
         -- Dates
         nt.ns_transaction_date,
+        nt.ns_posting_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -891,6 +954,7 @@ payin_transaction_not_implemented as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_invoice_id,
@@ -904,6 +968,7 @@ payin_transaction_not_implemented as (
         null as ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        null as ns_account_number,
 
         -- Strings
 
@@ -911,6 +976,7 @@ payin_transaction_not_implemented as (
         b.transaction_currency,
         b.contract_contractor_type,
         null as ns_currency,
+        null as ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -931,6 +997,7 @@ payin_transaction_not_implemented as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_posting_date,
         null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
@@ -960,6 +1027,7 @@ transaction_netsuite_only as (
     -- IDs
         null as transaction_id,
         null as profile_id,
+        null as contract_id,
         null as invoice_id,
         ns.reconciliation_id as tms_reconciliation_id,
         ns.invoice_id as ns_invoice_id,
@@ -974,12 +1042,14 @@ transaction_netsuite_only as (
         iff(ns.external_id like 'ADVANCE%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_advance_id,
         iff(ns.external_id like 'INVOICE_PAID_TO_CONTRACTOR%', regexp_substr(ns.external_id, '[0-9]+')::int, null)
             as ns_invoice_paid_to_contractor_id,
+        ns.account_number as ns_account_number,
 
         -- Strings
         'netsuite_only' as source,
         null as transaction_currency,
         null as contract_contractor_type,
         ns.currency as ns_currency,
+        ns.created_by_email as ns_created_by_email,
 
         -- Numerics
         null as amount_lc,
@@ -1000,6 +1070,7 @@ transaction_netsuite_only as (
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
+        ns.posting_date as ns_posting_date,
         ns.reversal_date as ns_reversal_date,
         null as invoice_paid_date,
         null as paid_date,
@@ -1030,6 +1101,7 @@ netsuite_only_fx_reevaluation as (
         -- IDs
         null as transaction_id,
         null as profile_id,
+        null as contract_id,
         null as invoice_id,
         null as tms_reconciliation_id,
         null as ns_invoice_id,
@@ -1043,12 +1115,14 @@ netsuite_only_fx_reevaluation as (
         ns_transaction_id::varchar as ns_list_transaction_id,
         null as ns_advance_id,
         null as ns_invoice_paid_to_contractor_id,
+        account_number as ns_account_number,
 
         -- Strings
         'netsuite_only_fx_reevaluation' as source,
         null as transaction_currency,
         null as contract_contractor_type,
         transaction_currency as ns_currency,
+        null as ns_created_by_email,
 
         -- Numerics
         null as amount_lc,
@@ -1069,6 +1143,7 @@ netsuite_only_fx_reevaluation as (
 
         -- Dates
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         null as ns_reversal_date,
         null as invoice_paid_date,
         null as paid_date,
@@ -1126,11 +1201,10 @@ final as (
                                             'return_financial_transaction_id',
                                             'ns_transaction_line_id',
                                             'ns_journal_entry_id',
-                                            'ns_transaction_id',
-                                            'ns_transaction_date',
-                                            'paid_date']) }} as unique_key,
+                                            'ns_transaction_id']) }} as unique_key,
         transaction_id,
         profile_id,
+        contract_id,
         invoice_id,
         tms_reconciliation_id,
         ns_invoice_id,
@@ -1144,12 +1218,14 @@ final as (
         ns_list_transaction_id,
         ns_advance_id,
         ns_invoice_paid_to_contractor_id,
+        ns_account_number,
 
         -- Strings
         source,
         transaction_currency,
         contract_contractor_type,
         ns_currency,
+        ns_created_by_email,
         case
             when source = 'payin_funding_transaction' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
             when ns_journal_entry_id is null
@@ -1241,6 +1317,7 @@ final as (
 
         -- Dates
         ns_transaction_date,
+        ns_posting_date,
         ns_reversal_date,
         platform_date,
         invoice_paid_date,

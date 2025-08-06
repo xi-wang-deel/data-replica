@@ -13,6 +13,7 @@ with int_contracts as ( /* union deleted contracts to capture contract_type*/
         contract_id,
         contract_oid,
         eor_contract_id,
+        organization_id,
         team_id,
         worker_profile_id,
         client_profile_id,
@@ -32,6 +33,7 @@ with int_contracts as ( /* union deleted contracts to capture contract_type*/
         dc.contract_id,
         dc.contract_oid,
         null as eor_contract_id,
+        coalesce(bt.organization_id, eo.organization_id) as organization_id,
         dc.team_id,
         eor_contracts.employee_profile_id as worker_profile_id,
         dc.client_profile_id,
@@ -46,6 +48,10 @@ with int_contracts as ( /* union deleted contracts to capture contract_type*/
     from {{ ref('stg_deel_public__deleted_contracts') }} as dc
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts
             on dc.contract_id = eor_contracts.contract_id
+        left join {{ ref('base_team') }} as bt
+            on dc.team_id = bt.team_id
+        left join {{ ref('int_eor_contract_org_referential') }} as eo
+            on dc.contract_id = eo.employee_contract_id
 ),
 
 final as ( /* product per contract */
@@ -54,6 +60,7 @@ final as ( /* product per contract */
         ic.contract_id,
         ic.contract_oid,
         ic.eor_contract_id,
+        ic.organization_id,
         ic.team_id,
         ic.worker_profile_id,
         ic.client_profile_id,

@@ -29,12 +29,15 @@ netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
         profile_id as ns_profile_id,
         reconciliation_id as ns_reconciliation_id,
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         boolor_agg(is_ns_automated_creation) as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
-        array_to_string(array_agg(currency), ',') as ns_currency
+        array_to_string(array_agg(currency), ',') as ns_currency,
+        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
+        account_number as ns_account_number
 
     from load_netsuite
     where reconciliation_id is not null
@@ -48,12 +51,15 @@ netsuite_by_repayment as ( /* ns group by repayment and transaction */
         profile_id as ns_profile_id,
         transaction_id as ns_transaction_id,
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         boolor_agg(is_ns_automated_creation) as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
-        array_to_string(array_agg(currency), ',') as ns_currency
+        array_to_string(array_agg(currency), ',') as ns_currency,
+        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
+        account_number as ns_account_number
 
     from load_netsuite
     where external_id like 'CLIENT_BALANCE_REFUND:%'
@@ -67,12 +73,15 @@ netsuite_by_payout_fee as ( /* ns group by early payout fee id and transaction *
         profile_id as ns_profile_id,
         transaction_id as ns_transaction_id,
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         boolor_agg(is_ns_automated_creation) as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
-        array_to_string(array_agg(currency), ',') as ns_currency
+        array_to_string(array_agg(currency), ',') as ns_currency,
+        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
+        account_number as ns_account_number
 
     from load_netsuite
     where external_id like 'EARLY_PAYOUT_FEE:%'
@@ -85,12 +94,15 @@ netsuite_by_advance_repayment as ( /* ns group by early payout fee id and transa
         external_id as ns_external_id,
         profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         boolor_agg(is_ns_automated_creation) as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
-        array_to_string(array_agg(currency), ',') as ns_currency
+        array_to_string(array_agg(currency), ',') as ns_currency,
+        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
+        account_number as ns_account_number
 
     from load_netsuite
     where external_id like 'ADVANCE_REPAYMENT:%'
@@ -150,6 +162,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.tms_reconciliation_id,
         null as failed_payout_financial_transaction_id,
         ns.ns_journal_entry_id,
@@ -161,12 +174,14 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         null as ns_repayment_id,
         null as ns_payout_fee_id,
         null as ns_advance_repayment_id,
+        ns.ns_account_number,
 
         -- Strings
         'payout_withdrawals' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         ns.ns_currency,
+        ns.ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -192,6 +207,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
 
         -- Dates
         ns.ns_transaction_date,
+        ns.ns_posting_date,
         null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
@@ -213,6 +229,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.tms_reconciliation_id,
         null as failed_payout_financial_transaction_id,
         ns.ns_journal_entry_id,
@@ -224,12 +241,14 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         ns.ns_repayment_id,
         null as ns_payout_fee_id,
         null as ns_advance_repayment_id,
+        ns.ns_account_number,
 
         -- Strings
         'payout_client_refund' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         ns.ns_currency,
+        ns.ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -255,6 +274,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
 
         -- Dates
         ns.ns_transaction_date,
+        ns.ns_posting_date,
         null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
@@ -280,6 +300,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.tms_reconciliation_id,
         null as failed_payout_financial_transaction_id,
         ns.ns_journal_entry_id,
@@ -291,12 +312,14 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         null as ns_repayment_id,
         ns.ns_payout_fee_id,
         null as ns_advance_repayment_id,
+        ns.ns_account_number,
 
         -- Strings
         'early_payout_revenue' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         ns.ns_currency,
+        ns.ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -322,6 +345,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
 
         -- Dates
         ns.ns_transaction_date,
+        ns.ns_posting_date,
         null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
@@ -342,6 +366,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.tms_reconciliation_id,
         null as failed_payout_financial_transaction_id,
         ns.ns_journal_entry_id,
@@ -353,12 +378,14 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         null as ns_repayment_id,
         null as ns_payout_fee_id,
         ns.ns_advance_repayment_id,
+        ns.ns_account_number,
 
         -- Strings
         'deel_advance_payout_and_fee' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         ns.ns_currency,
+        ns.ns_created_by_email,
 
         -- Numerics
         b.deel_advance_payout_and_fee_amount as amount_lc,
@@ -384,6 +411,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
 
         -- Dates
         ns.ns_transaction_date,
+        ns.ns_posting_date,
         null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
@@ -403,6 +431,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.tms_reconciliation_id,
         null as failed_payout_financial_transaction_id,
         null as ns_journal_entry_id,
@@ -414,12 +443,14 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         null as ns_repayment_id,
         null as ns_payout_fee_id,
         null as ns_advance_repayment_id,
+        null as ns_account_number,
 
         -- Strings
         'payout_null_subtype' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         null as ns_currency,
+        null as ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -442,6 +473,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_posting_date,
         null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
@@ -462,6 +494,7 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.tms_reconciliation_id,
         null as failed_payout_financial_transaction_id,
         null as ns_journal_entry_id,
@@ -473,12 +506,14 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
         null as ns_repayment_id,
         null as ns_payout_fee_id,
         null as ns_advance_repayment_id,
+        null as ns_account_number,
 
         -- Strings
         'lc_pair_advance_out' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         null as ns_currency,
+        null as ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -501,6 +536,7 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_posting_date,
         null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
@@ -520,6 +556,7 @@ pay_out_manual_deduction_from_contractor as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.tms_reconciliation_id,
         null as failed_payout_financial_transaction_id,
         null as ns_journal_entry_id,
@@ -531,12 +568,14 @@ pay_out_manual_deduction_from_contractor as (
         null as ns_repayment_id,
         null as ns_payout_fee_id,
         null as ns_advance_repayment_id,
+        null as ns_account_number,
 
         -- Strings
         'pay_out_manual_deduction_from_contractor' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         null as ns_currency,
+        null as ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -559,6 +598,7 @@ pay_out_manual_deduction_from_contractor as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_posting_date,
         null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
@@ -578,6 +618,7 @@ pay_out_alviere_migration as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.tms_reconciliation_id,
         null as failed_payout_financial_transaction_id,
         null as ns_journal_entry_id,
@@ -589,12 +630,14 @@ pay_out_alviere_migration as (
         null as ns_repayment_id,
         null as ns_payout_fee_id,
         null as ns_advance_repayment_id,
+        null as ns_account_number,
 
         -- Strings
         'pay_out_alviere_migration' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         null as ns_currency,
+        null as ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -617,6 +660,7 @@ pay_out_alviere_migration as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_posting_date,
         null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
@@ -662,6 +706,7 @@ payout_transaction_not_implemented as (
         -- IDs
         b.transaction_id,
         b.profile_id,
+        b.contract_id,
         b.tms_reconciliation_id,
         null as failed_payout_financial_transaction_id,
         null as ns_journal_entry_id,
@@ -673,12 +718,14 @@ payout_transaction_not_implemented as (
         null as ns_repayment_id,
         null as ns_payout_fee_id,
         null as ns_advance_repayment_id,
+        null as ns_account_number,
 
         -- Strings
         'payout_transaction_not_implemented' as source,
         b.transaction_currency,
         b.contract_contractor_type,
         null as ns_currency,
+        null as ns_created_by_email,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -701,6 +748,7 @@ payout_transaction_not_implemented as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_posting_date,
         null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
@@ -729,6 +777,7 @@ transaction_netsuite_only as (
     -- IDs
         null as transaction_id,
         null as profile_id,
+        null as contract_id,
         ns.reconciliation_id as tms_reconciliation_id,
         pfr.financial_transaction_id_payout as failed_payout_financial_transaction_id,
         ns.journal_entry_id as ns_journal_entry_id,
@@ -740,6 +789,7 @@ transaction_netsuite_only as (
         iff(ns.external_id like 'CLIENT_BALANCE_REFUND%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_repayment_id,
         iff(ns.external_id like 'EARLY_PAYOUT_FEE%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_payout_fee_id,
         iff(ns.external_id like 'ADVANCE_REPAYMENT%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_advance_repayment_id,
+        ns.account_number as ns_account_number,
 
 
         -- Strings
@@ -747,6 +797,7 @@ transaction_netsuite_only as (
         null as transaction_currency,
         null as contract_contractor_type,
         ns.currency as ns_currency,
+        ns.created_by_email as ns_created_by_email,
 
         -- Numerics
         null as amount_lc,
@@ -769,6 +820,7 @@ transaction_netsuite_only as (
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
+        ns.posting_date as ns_posting_date,
         ns.reversal_date as ns_reversal_date,
         null as tms_transaction_date,
         null::date as platform_date,
@@ -800,6 +852,7 @@ netsuite_only_fx_reevaluation as (
         -- IDs
         null as transaction_id,
         null as profile_id,
+        null as contract_id,
         null as tms_reconciliation_id,
         null as failed_payout_financial_transaction_id,
         journal_entry_id as ns_journal_entry_id,
@@ -811,13 +864,14 @@ netsuite_only_fx_reevaluation as (
         null as ns_repayment_id,
         null as ns_payout_fee_id,
         null as ns_advance_repayment_id,
-
+        account_number as ns_account_number,
 
         -- Strings
         'netsuite_only_fx_reevaluation' as source,
         null as transaction_currency,
         null as contract_contractor_type,
         transaction_currency as ns_currency,
+        null as ns_created_by_email,
 
         -- Numerics
         null as amount_lc,
@@ -840,6 +894,7 @@ netsuite_only_fx_reevaluation as (
 
         -- Dates
         transaction_date as ns_transaction_date,
+        posting_date as ns_posting_date,
         null as ns_reversal_date,
         null as tms_transaction_date,
         null::date as platform_date,
@@ -899,6 +954,7 @@ final as ( /* final table */
                                             'tms_transaction_date']) }} as unique_key,
         transaction_id,
         profile_id,
+        contract_id,
         tms_reconciliation_id,
         failed_payout_financial_transaction_id,
         ns_journal_entry_id,
@@ -910,12 +966,14 @@ final as ( /* final table */
         ns_repayment_id,
         ns_payout_fee_id,
         ns_advance_repayment_id,
+        ns_account_number,
 
         -- Strings
         source,
         transaction_currency,
         contract_contractor_type,
         ns_currency,
+        ns_created_by_email,
         case
             when source = 'payout_withdrawals' and is_tms_reconciled = false
                 then
@@ -1014,6 +1072,7 @@ final as ( /* final table */
 
         -- Dates
         ns_transaction_date,
+        ns_posting_date,
         ns_reversal_date,
         platform_date,
         tms_transaction_date,

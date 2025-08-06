@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__team_id") }}
 
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
       - name: worker_profile_id
         description: |
           {{ doc("int_contracts__worker_profile_id") }}
