@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_qa_runs
+    config:
+      group: payroll
+    description:  |
+
+       This model is for storing the source records for the deel_payroll_qa runs database.
+
+    columns:
+      - name: payroll_qa_run_id
+        description: |
+          {{ doc("stg_deel_payroll_qa_runs__payroll_qa_run_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_payroll_qa_runs__payroll_event_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_payroll_qa_runs__public_id") }}
+
+      - name: aggregator_alias
+        description: |
+          {{ doc("stg_deel_payroll_qa_runs__aggregator_alias") }}
+
+      - name: last_report_flags_count
+        description: |
+          {{ doc("stg_deel_payroll_qa_runs__last_report_flags_count") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_payroll_qa_runs__metadata") }}
+
+      - name: overruled_flags_count
+        description: |
+          {{ doc("stg_deel_payroll_qa_runs__overruled_flags_count") }}
+
+      - name: pending_flags_count
+        description: |
+          {{ doc("stg_deel_payroll_qa_runs__pending_flags_count") }}
+
+      - name: qa_type
+        description: |
+          {{ doc("stg_deel_payroll_qa_runs__qa_type") }}
+
+      - name: solved_flags_count
+        description: |
+          {{ doc("stg_deel_payroll_qa_runs__solved_flags_count") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_qa_runs__created_at") }}

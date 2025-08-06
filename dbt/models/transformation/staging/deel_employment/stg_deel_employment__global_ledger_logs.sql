@@ -13,15 +13,21 @@ with final as (
         -- IDs
         id as global_ledger_log_id,
         payroll_legal_entity_id,
+        payroll_settings_id,
+        global_ledger_report_template_id,
 
         -- strings
         type,
+        run_mode,
+        source,
+        status
 
         -- numerics
         -- booleans
         -- dates
         -- timestamps
-        created_at
+        created_at,
+        updated_at
 
         -- Semi-structured data
 

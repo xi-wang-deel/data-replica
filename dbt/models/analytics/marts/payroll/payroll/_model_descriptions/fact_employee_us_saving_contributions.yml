@@ -65,3 +65,7 @@ models:
       - name: output_value
         description: |
           {{ doc("fact_employee_us_saving_contributions__output_value") }}
+      
+      - name: contract_oid
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__contract_oid") }}

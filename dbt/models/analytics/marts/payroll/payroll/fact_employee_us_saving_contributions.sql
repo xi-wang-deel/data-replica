@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'unique_key',
     schema = 'payroll',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with items as (

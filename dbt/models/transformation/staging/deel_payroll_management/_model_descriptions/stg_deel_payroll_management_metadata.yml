@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_management_metadata
+    config:
+      group: payroll
+    description:  |
+
+      Staging table for payroll management metadata
+
+    columns:
+      - name: metadata_id
+        description: |
+          {{ doc("stg_deel_payroll_management_metadata__metadata_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_deel_payroll_management_metadata__entity_id") }}
+
+      - name: entity_type
+        description: |
+          {{ doc("stg_deel_payroll_management_metadata__entity_type") }}
+
+      - name: key
+        description: |
+          {{ doc("stg_deel_payroll_management_metadata__key") }}
+
+      - name: searchable_value
+        description: |
+          {{ doc("stg_deel_payroll_management_metadata__searchable_value") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_payroll_management_metadata__value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_management_metadata__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_management_metadata__updated_at") }}

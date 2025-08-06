@@ -47,3 +47,4 @@ sources:
       - name: payroll_events_to_payment_packages
       - name: payroll_report_preferences
       - name: payroll_tax_report_job_items
+      - name: global_ledger_log_details

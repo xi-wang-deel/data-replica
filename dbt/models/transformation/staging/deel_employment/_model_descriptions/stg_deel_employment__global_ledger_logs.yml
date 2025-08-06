@@ -16,9 +16,25 @@ models:
           - not_null
           - unique
 
+      - name: global_ledger_report_template_id
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_logs__global_ledger_report_template_id") }}
+
       - name: payroll_legal_entity_id
         description: |
           {{ doc("stg_deel_employment__global_ledger_logs__payroll_legal_entity_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_logs__payroll_settings_id") }}
+
+      - name: run_mode
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_logs__run_mode") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_logs__source") }}
 
       - name: type
         description: |
@@ -27,3 +43,7 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_deel_employment__global_ledger_logs__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_logs__updated_at") }}

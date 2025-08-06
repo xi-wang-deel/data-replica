@@ -1,5 +1,3 @@
-
-
 # fact_employee_us_saving_contributions
 
 {% docs fact_employee_us_saving_contributions__unique_key %}
@@ -52,4 +50,8 @@ Item label
 
 {% docs fact_employee_us_saving_contributions__output_value %}
 Output value
+{% enddocs %}
+
+{% docs fact_employee_us_saving_contributions__contract_oid %}
+Employment id
 {% enddocs %}
