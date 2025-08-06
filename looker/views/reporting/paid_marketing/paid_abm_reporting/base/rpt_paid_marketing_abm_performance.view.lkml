@@ -217,10 +217,19 @@ view: rpt_paid_marketing_abm_performance {
     value_format_name: usd_0
   }
 
+  measure: pipeline_arr {
+    group_label: "Conversion KPIs"
+    description: "ARR [$]"
+    label: "ARR [$]"
+    type: sum
+    sql: ${TABLE}.pipeline_mrr * 12 ;;
+    value_format_name: usd_0
+  }
+
   measure: estimated_arr_forecast {
     group_label: "Conversion KPIs"
     description: "Forecasted ARR [$]"
-    label: "ARR [$]"
+    label: "Estimated ARR [$]"
     type: sum
     sql: ${TABLE}.estimated_arr_forecast ;;
     value_format_name: usd_0
