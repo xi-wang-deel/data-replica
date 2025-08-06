@@ -90,8 +90,9 @@ final as (
         "update_otd_reason" as update_otd_reason,
         "user_id" as user_id,
         "variant_id" as variant_id,
-        "was_new_starter_delivery" as was_new_starter_delivery
-
+        "was_new_starter_delivery" as was_new_starter_delivery,
+        "is_on_hold" as is_on_hold,
+        "collection_reason" as collection_reason
     from source
 
 )

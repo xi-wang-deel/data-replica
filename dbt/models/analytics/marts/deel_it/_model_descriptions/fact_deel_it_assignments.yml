@@ -304,3 +304,17 @@ models:
         description: |
           {{ doc("fact_deel_it_assignments__status_updated_at") }}
 
+      - name: collection_reason
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_reason") }}
+
+      - name: is_on_hold
+        description: |
+          {{ doc("stg_hofy_s3__assignments__is_on_hold") }}
+
+      - name: was_new_starter_delivery
+        description: |
+          {{ doc("stg_hofy_s3__assignments__was_new_starter_delivery") }}
+
+
+

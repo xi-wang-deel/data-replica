@@ -56,6 +56,7 @@ with final as (
         status,
         supplier_name,
         update_otd_reason,
+        collection_reason,
 
         -- numerics
         item_assignment_sequence,
@@ -75,6 +76,7 @@ with final as (
         is_store_and_reuse_delivery,
         is_substitution,
         was_new_starter_delivery,
+        is_on_hold,
 
         -- dates
         collection_shipment_booked_on,

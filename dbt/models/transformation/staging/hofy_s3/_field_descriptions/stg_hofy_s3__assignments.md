@@ -1,3 +1,5 @@
+# stg_hofy_s3__assignments
+
 {% docs stg_hofy_s3__assignments__collection_shipment_public_id %}
 Public id for the collection shipment as shown on the admin panel.
 {% enddocs %}
@@ -293,4 +295,12 @@ Employee start date if we know it. Used to make sure new joiners get their items
 
 {% docs stg_hofy_s3__assignments__status_updated_at %}
 When the assignment status was last updated
+{% enddocs %}
+
+{% docs stg_hofy_s3__assignments__is_on_hold %}
+Boolean that indicates item is on hold: an item can be on hold when the self serve customer hasn't paid for the item yet
+{% enddocs %}
+
+{% docs stg_hofy_s3__assignments__collection_reason %}
+Reason for collection, if applicable to the item 
 {% enddocs %}

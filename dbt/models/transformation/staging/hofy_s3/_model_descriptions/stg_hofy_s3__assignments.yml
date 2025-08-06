@@ -308,3 +308,11 @@ models:
         description: |
           {{ doc("stg_hofy_s3__assignments__status_updated_at") }}
 
+      - name: collection_reason
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_reason") }}
+
+      - name: is_on_hold
+        description: |
+          {{ doc("stg_hofy_s3__assignments__is_on_hold") }}
+
