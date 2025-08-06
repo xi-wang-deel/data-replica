@@ -44,6 +44,8 @@ with final as (
         -- Other
 
     from {{ source('deel_benefits', 'off_cycle_ingests') }}
+    where
+        _fivetran_deleted = false
 )
 
 select *
