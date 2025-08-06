@@ -26,7 +26,6 @@ with approvals as (
 time_off_requests as (
     select
         time_off_id,
-        requestor_worker_id,
         recipient_worker_id,
         preferred_name,
         manager_preferred_name,
@@ -37,10 +36,21 @@ time_off_requests as (
         worker_status,
         worker_start_date,
         termination_end_date,
-        time_off_type,
-        time_off_category,
-        tracking_cadence,
         pto_status,
+        time_off_type,
+        trim(lower(split_part(time_off_type, '-', 1))) as cleaned_type,
+        case
+            when cleaned_type = 'vacation / personal (deel)' then 'Vacation/Personal'
+            when cleaned_type = 'public holidays (deel)' then 'Holiday'
+            when cleaned_type = 'vacation' then 'Vacation/Personal'
+            when cleaned_type = 'public holidays' then 'Holiday'
+            when cleaned_type = 'sick leave' then 'Sick Leave'
+            when cleaned_type = 'unpaid leave' then 'Unpaid Leave'
+            when cleaned_type = 'bereavement leave (deel)' then 'Bereavement Leave'
+            when cleaned_type = 'bereavement leave' then 'Bereavement Leave'
+            when cleaned_type = 'other leave' then 'Other'
+            else time_off_type
+        end as time_off_category,
         amount,
         is_pto_request_this_week,
         is_pto_request_this_month,
@@ -49,7 +59,6 @@ time_off_requests as (
         has_future_pto,
         days_since_last_pto,
         is_on_pto,
-        is_self_requested,
         pto_start_date,
         pto_end_date,
         requested_at
@@ -61,7 +70,6 @@ final as (
         {{ dbt_utils.generate_surrogate_key (['r.time_off_id', 'a.time_off_approval_id']) }} as unique_key,
         r.time_off_id,
         a.time_off_approval_id,
-        r.requestor_worker_id,
         r.recipient_worker_id,
         a.reviewer_worker_id,
         r.preferred_name,
@@ -74,10 +82,10 @@ final as (
         r.worker_start_date,
         r.termination_end_date,
         a.reviewer_preferred_name,
+
+        r.pto_status,
         r.time_off_type,
         r.time_off_category,
-        r.tracking_cadence,
-        r.pto_status,
         a.approval_status,
         r.amount,
         r.is_pto_request_this_week,
@@ -87,9 +95,7 @@ final as (
         r.has_future_pto,
         r.days_since_last_pto,
         r.is_on_pto,
-        r.is_self_requested,
         a.is_reviewer_manager,
-        a.reviewer_worker_id = r.recipient_worker_id as is_recipient_reviewer,
         a.is_last_approval,
         r.pto_start_date,
         r.pto_end_date,

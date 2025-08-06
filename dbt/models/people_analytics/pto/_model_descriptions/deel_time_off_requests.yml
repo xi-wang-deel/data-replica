@@ -68,12 +68,7 @@ models:
       - name: requestor_worker_id
         description: |
           {{ doc("deel_time_off_requests__requestor_worker_id") }}
-        tests:
-          - dbt_utils.not_null_proportion:
-              at_least: 0.99
-              config:
-                severity: warn
-                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
 
       - name: recipient_worker_id
         description: |
