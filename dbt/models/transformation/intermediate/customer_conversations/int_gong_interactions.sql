@@ -41,6 +41,17 @@ with base as (
 
 ),
 
+participants as (
+
+    select
+        conversation_key,
+        listagg(distinct participant_email, ', ') as participants,
+        array_agg(distinct participant_email) as participants_array
+    from {{ ref('int_gong_conversation_participants') }}
+    group by 1
+
+),
+
 final as (
 
     select
@@ -50,6 +61,7 @@ final as (
         null as subject,
         g.organization_id::string as organization_id,
         p.participants,
+        p.participants_array,
         min(g.start_at) as start_at,
         max(g.end_at) as end_at,
         listagg(g.start_at || '\n' || cp.participant_email || ': "' || g.sentence || '"', '\n\n')
@@ -60,16 +72,11 @@ final as (
         g.call_spotlight_next_steps
 
     from base as g
-        left join {{ ref('stg_gong_data_cloud__conversation_participants') }} as cp
+        left join {{ ref('int_gong_conversation_participants') }} as cp
             on
                 g.conversation_key = cp.conversation_key
                 and g.speaker_id = cp.speaker_id
-        left join
-            (select
-                conversation_key,
-                listagg(distinct participant_email, ', ') as participants
-            from {{ ref('stg_gong_data_cloud__conversation_participants') }}
-            group by 1) as p
+        left join participants as p
             on g.conversation_key = p.conversation_key
     group by all
 

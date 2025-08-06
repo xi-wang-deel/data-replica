@@ -54,3 +54,15 @@ models:
       - name: activity_owner_role
         description: |
           {{ doc("int_salesforce_email_interactions__activity_owner_role") }}
+          
+      - name: participants_array
+        description: |
+          {{ doc("int_salesforce_email_interactions__participants_array") }}
+
+      - name: sender_email
+        description: |
+          {{ doc("int_salesforce_email_interactions__sender_email") }}
+
+      - name: sender_profile_id
+        description: |
+          {{ doc("int_salesforce_email_interactions__sender_profile_id") }}

@@ -51,3 +51,15 @@ AI-generationed description of resolution within Deel AI
 {% docs int_deel_ai_interactions__url %}
 URL of Deel AI Conversation
 {% enddocs %}
+
+{% docs int_deel_ai_interactions__participants_array %}
+Array of emails of interaction participants
+{% enddocs %}
+
+{% docs int_deel_ai_interactions__sender_email %}
+Email of sender of interaction
+{% enddocs %}
+
+{% docs int_deel_ai_interactions__sender_profile_id %}
+Deel Profile ID of sender of interaction
+{% enddocs %}

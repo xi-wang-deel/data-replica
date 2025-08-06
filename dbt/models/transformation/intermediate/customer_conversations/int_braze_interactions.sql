@@ -16,6 +16,7 @@ with final as (
         'WIP' as subject,
         c.last_organization_id::string as organization_id,
         listagg(distinct b.email_address, ', ') as participants,
+        array_agg(distinct b.email_address) as participants_array,
         to_timestamp_ntz(min(a.minimum_campaign_traffic_date)) as start_at,
         to_timestamp_ntz(max(a.traffic_date)) as end_at,
         --         concat('Campaign with ', a.email_sends::string, ' emails sent and ', a.unique_email_opens_in_campaign_all_time::string, ' emails opened') as interaction

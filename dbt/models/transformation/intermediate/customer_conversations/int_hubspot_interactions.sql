@@ -10,6 +10,7 @@ with last_org_id as (
 
     select
         account_user_email,
+        deel_client_profile_id,
         organization_id
     from {{ ref('int_account_users') }}
     qualify row_number() over (partition by account_user_email order by coalesce(lead_created_at, contact_created_at) desc) = 1
@@ -25,6 +26,7 @@ final as (
         a.email_subject as subject,
         b.organization_id as organization_id,
         a.email_address as participants,
+        [a.email_address] as participants_array,
         to_timestamp_ntz(a.email_created_at) as start_at,
         to_timestamp_ntz(a.email_created_at) as end_at,
         null as interaction

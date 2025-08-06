@@ -39,3 +39,15 @@ Time when interaction started
 {% docs fact_customer_conversation_interactions__url %}
 URL of the interaction on its respective platform
 {% enddocs %}
+
+{% docs fact_customer_conversation_interactions__participants_array %}
+Array of emails of interaction participants
+{% enddocs %}
+
+{% docs fact_customer_conversation_interactions__sender_email %}
+Email of sender of interaction
+{% enddocs %}
+
+{% docs fact_customer_conversation_interactions__sender_profile_id %}
+Deel Profile ID of sender of interaction
+{% enddocs %}

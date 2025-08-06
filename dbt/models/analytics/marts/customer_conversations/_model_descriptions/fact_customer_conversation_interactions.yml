@@ -53,6 +53,18 @@ models:
         description: |
           {{ doc("fact_customer_conversation_interactions__url") }}  
 
+      - name: participants_array
+        description: |
+          {{ doc("fact_customer_conversation_interactions__participants_array") }}  
+
+      - name: sender_email
+        description: |
+          {{ doc("fact_customer_conversation_interactions__sender_email") }}  
+
+      - name: sender_profile_id
+        description: |
+          {{ doc("fact_customer_conversation_interactions__sender_profile_id") }}  
+
       - name: deel_ai_customer_sentiment_reasoning
         description: |
           {{ doc("int_deel_ai_interactions__customer_sentiment_reasoning") }}

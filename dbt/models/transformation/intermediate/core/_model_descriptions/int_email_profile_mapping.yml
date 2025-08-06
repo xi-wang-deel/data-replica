@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_email_profile_mapping
+    config:
+      group: eor
+    description:  |
+
+      Table containing mappings of emails to their respective profile ID's. A single email can be linked to multiple profile ID's.
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("int_email_profile_mapping__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("int_email_profile_mapping__profile_id") }}
+
+      - name: email
+        description: |
+          {{ doc("int_email_profile_mapping__email") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_email_profile_mapping__created_at") }}
+

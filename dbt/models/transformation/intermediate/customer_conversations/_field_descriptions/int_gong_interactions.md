@@ -39,3 +39,7 @@ Time when interaction started
 {% docs int_gong_interactions__url %}
 URL of Gong Call Recording
 {% enddocs %}
+
+{% docs int_gong_interactions__participants_array %}
+Array of emails of interaction participants
+{% enddocs %}

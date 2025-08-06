@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: int_interaction_participants
+    config:
+      group: eor
+    description:  |
+
+      Table containing all participants in all interactions. One row corresponds to one participant in one interaction
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("int_interaction_participants__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: interaction_key
+        description: |
+          {{ doc("fact_customer_conversation_interactions__interaction_key") }}
+        data_tests:
+          - not_null
+
+      - name: conversation_key
+        description: |
+          {{ doc("fact_customer_conversation_interactions__conversation_key") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_customer_conversation_interactions__organization_id") }}
+
+      - name: channel
+        description: |
+          {{ doc("fact_customer_conversation_interactions__channel") }}
+
+      - name: participant_email
+        description: |
+          {{ doc("int_interaction_participants__participant_email") }}
+
+      - name: is_deel
+        description: |
+          {{ doc("int_interaction_participants__is_deel") }}
+
+      - name: is_sender
+        description: |
+          {{ doc("int_interaction_participants__is_sender") }}
+
+      - name: last_profile_id
+        description: |
+          {{ doc("int_interaction_participants__last_profile_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_interaction_participants__profile_type") }}
+
+      - name: profile_category
+        description: |
+          {{ doc("int_interaction_participants__profile_category") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_interaction_participants__contract_oid") }}
+
+      - name: job_title
+        description: |
+          {{ doc("int_interaction_participants__job_title") }}

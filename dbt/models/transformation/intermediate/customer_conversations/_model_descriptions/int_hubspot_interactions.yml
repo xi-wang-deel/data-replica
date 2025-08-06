@@ -50,3 +50,7 @@ models:
       - name: start_at
         description: |
           {{ doc("int_hubspot_interactions__start_at") }}
+
+      - name: participants_array
+        description: |
+          {{ doc("int_hubspot_interactions__participants_array") }}

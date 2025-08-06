@@ -39,3 +39,15 @@ Time when interaction started
 {% docs int_salesforce_email_interactions__activity_owner_role %}
 Role of Salesforce Activity Owner
 {% enddocs %}
+
+{% docs int_salesforce_email_interactions__participants_array %}
+Array of emails of interaction participants
+{% enddocs %}
+
+{% docs int_salesforce_email_interactions__sender_email %}
+Email of sender of interaction
+{% enddocs %}
+
+{% docs int_salesforce_email_interactions__sender_profile_id %}
+Deel Profile ID of sender of interaction
+{% enddocs %}

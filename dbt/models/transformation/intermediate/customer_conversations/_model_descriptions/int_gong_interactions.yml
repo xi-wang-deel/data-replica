@@ -66,3 +66,7 @@ models:
       - name: url
         description: |
           {{ doc("int_gong_interactions__url") }}
+
+      - name: participants_array
+        description: |
+          {{ doc("int_gong_interactions__participants_array") }}

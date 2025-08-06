@@ -51,3 +51,15 @@ Captures the second answer related to customer feedback on how the ticket was ha
 {% docs int_zendesk_interactions__csat_additional_feedback %}
 Captures free-text customer feedback on how the ticket was handled
 {% enddocs %}
+
+{% docs int_zendesk_interactions__participants_array %}
+Array of emails of interaction participants
+{% enddocs %}
+
+{% docs int_zendesk_interactions__sender_email %}
+Email of sender of interaction
+{% enddocs %}
+
+{% docs int_zendesk_interactions__sender_profile_id %}
+Deel Profile ID of sender of interaction
+{% enddocs %}

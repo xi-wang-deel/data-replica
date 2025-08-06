@@ -16,6 +16,7 @@ with final as (
         e.email_subject as subject,
         e.last_organization_id::string as organization_id,
         e.email_address as participants,
+        [e.email_address] as participants_array,
         to_timestamp_ntz(e.email_sent_at) as start_at,
         to_timestamp_ntz(e.email_sent_at) as end_at,
         concat(

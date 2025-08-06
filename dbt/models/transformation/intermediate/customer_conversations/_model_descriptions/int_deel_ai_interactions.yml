@@ -86,3 +86,15 @@ models:
       - name: ai_confidence_score
         description: |
          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory_probability") }}
+          
+      - name: participants_array
+        description: |
+          {{ doc("int_deel_ai_interactions__participants_array") }}
+
+      - name: sender_email
+        description: |
+          {{ doc("int_deel_ai_interactions__sender_email") }}
+
+      - name: sender_profile_id
+        description: |
+          {{ doc("int_deel_ai_interactions__sender_profile_id") }}

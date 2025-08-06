@@ -80,3 +80,15 @@ models:
       - name: csat_additional_feedback
         description: |
           {{ doc("int_zendesk_interactions__csat_additional_feedback") }}
+
+      - name: participants_array
+        description: |
+          {{ doc("int_zendesk_interactions__participants_array") }}
+
+      - name: sender_email
+        description: |
+          {{ doc("int_zendesk_interactions__sender_email") }}
+
+      - name: sender_profile_id
+        description: |
+          {{ doc("int_zendesk_interactions__sender_profile_id") }}

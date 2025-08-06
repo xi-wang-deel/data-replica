@@ -35,3 +35,7 @@ Time when interaction ended
 {% docs int_aws_email_interactions__start_at %}
 Time when interaction started
 {% enddocs %}
+
+{% docs int_aws_email_interactions__participants_array %}
+Array of emails of interaction participants
+{% enddocs %}
