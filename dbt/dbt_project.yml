@@ -100,7 +100,7 @@ models:
             owner: hr_onb_mob_analytics
         mobility:
           +meta:
-            owner: payroll_analytics
+            owner: hr_onb_mob_analytics
         onboarding:
           +meta:
             owner: hr_onb_mob_analytics
@@ -194,7 +194,7 @@ models:
             owner: hr_onb_mob_analytics
         mobility:
           +meta:
-            owner: payroll_analytics
+            owner: hr_onb_mob_analytics
         onboarding:
           +meta:
             owner: hr_onb_mob_analytics
