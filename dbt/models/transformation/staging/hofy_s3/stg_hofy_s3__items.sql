@@ -118,9 +118,15 @@ final as (
         "dlm_remaining_months" as dlm_remaining_months,
         "asset_tracker_organization_id" as asset_tracker_organization_id,
         "asset_tracker_organization_name" as asset_tracker_organization_name,
-        try_to_timestamp("asset_tracker_uploaded_at"::varchar, 'YYYY-MM-DD HH24:MI:SS.FF6 TZD') as asset_tracker_uploaded_at,
-        try_to_timestamp("asset_tracker_purchased_at"::varchar, 'YYYY-MM-DD HH24:MI:SS.FF6 TZD') as asset_tracker_purchased_at,
-        try_to_timestamp("asset_tracker_end_of_life_on"::varchar, 'YYYY-MM-DD HH24:MI:SS.FF6 TZD') as asset_tracker_end_of_life_on,
+        coalesce(
+            try_to_timestamp("asset_tracker_uploaded_at"::varchar, 'YYYY-MM-DD HH24:MI:SS.FF UTC'),
+            try_to_timestamp("asset_tracker_uploaded_at"::varchar, 'YYYY-MM-DD HH24:MI:SS UTC')
+        ) as asset_tracker_uploaded_at,
+        coalesce(
+            try_to_timestamp("asset_tracker_purchased_at"::varchar, 'YYYY-MM-DD HH24:MI:SS.FF UTC'),
+            try_to_timestamp("asset_tracker_purchased_at"::varchar, 'YYYY-MM-DD HH24:MI:SS UTC')
+        ) as asset_tracker_purchased_at,
+        try_to_date("asset_tracker_end_of_life_on"::varchar) as asset_tracker_end_of_life_on,
         "asset_tracker_purchase_value_amount" as asset_tracker_purchase_value_amount,
         "asset_tracker_purchase_value_currency" as asset_tracker_purchase_value_currency,
         "billing_entity_id" as billing_entity_id,
