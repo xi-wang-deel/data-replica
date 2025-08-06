@@ -715,8 +715,14 @@ explore: deel_hr {
     relationship: one_to_many
     sql_on: ${dim_hris_profile_demographics.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
   }
+  join: fact_time_off_managers_monthly_amplitude_events {
 
-  # check join
+    view_label: "Time Off - Managers Monthly Usage"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_time_off_managers_monthly_amplitude_events.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
+  }
+
   join: fact_hris_profile_monthly {
 
     view_label: ">> HRIS Profiles - Monthly KPIs"
