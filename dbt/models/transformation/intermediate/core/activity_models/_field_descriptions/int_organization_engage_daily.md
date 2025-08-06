@@ -283,3 +283,35 @@ The number of unique assignees who received learning program assignments for the
 {% docs int_organization_engage_daily__count_assignees_assignments %}
 The total number of unique assignees who received any type of assignment for the organization.
 {% enddocs %}
+
+{% docs int_organization_engage_daily__had_deel_engage_temporary_activation %}
+Flag indicating if Org had any module temporarily activated during the day.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_career_career_level_resources %}
+The count of resources associated with career levels.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__total_seats %}
+The total number of seats available for the organization in Deel Engage.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_learning_program_assignments %}
+The count of assignments related to learning programs.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_survey_submissions %}
+The total number of survey submissions received.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__engage_survey_status %}
+The current status of the organization's engagement with surveys (e.g., active, inactive).
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_feedback_cycles %}
+The count of performance feedback cycles initiated.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goals %}
+The total count of performance goals created within the organization.
+{% enddocs %}

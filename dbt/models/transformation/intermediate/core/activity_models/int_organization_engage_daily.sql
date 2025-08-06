@@ -140,6 +140,28 @@ engage_event_data as ( -- pulling engage product events for the organization
     where lower(payload['product']::varchar) in ('{{ products | join("','") }}')
 ),
 
+product_daily_activation_status as (
+    select
+        organization_id,
+        product,
+        created_at::date as activity_date,
+        max(status = 'activated') as had_activation_event,
+        array_agg(status) within group (order by created_at desc)[0] as final_status_of_day
+    from engage_event_data
+    group by all
+),
+
+org_temporary_activation as (
+    select
+        organization_id,
+        activity_date,
+        max(
+            coalesce(had_activation_event and final_status_of_day = 'deactivated', false)
+        ) as had_temporary_activation_flag
+    from product_daily_activation_status
+    group by 1, 2
+),
+
 performance_product_usage as ( -- usage periods for performance product
     select
         organization_id,
@@ -283,7 +305,7 @@ engage_performance_locf as ( -- last observation carried forward for performance
             from engage_event_data
             where product = 'deel_engage_performance'
         ) as engage_performance_data
-            match_condition(joined_data_spine.reporting_date >= engage_performance_data.created_at)
+            match_condition (joined_data_spine.reporting_date >= engage_performance_data.created_at)
             on joined_data_spine.organization_id = engage_performance_data.organization_id
 ),
 
@@ -298,7 +320,7 @@ engage_career_locf as ( -- last observation carried forward for career product
             from engage_event_data
             where product = 'deel_engage_career'
         ) as engage_career_data
-            match_condition(joined_data_spine.reporting_date >= engage_career_data.created_at)
+            match_condition (joined_data_spine.reporting_date >= engage_career_data.created_at)
             on joined_data_spine.organization_id = engage_career_data.organization_id
 ),
 
@@ -313,7 +335,7 @@ engage_learning_locf as ( -- last observation carried forward for learning produ
             from engage_event_data
             where product = 'deel_engage_learning'
         ) as engage_learning_data
-            match_condition(joined_data_spine.reporting_date >= engage_learning_data.created_at)
+            match_condition (joined_data_spine.reporting_date >= engage_learning_data.created_at)
             on joined_data_spine.organization_id = engage_learning_data.organization_id
 ),
 
@@ -328,7 +350,7 @@ engage_survey_locf as ( -- last observation carried forward for surveys product
             from engage_event_data
             where product = 'deel_engage_surveys'
         ) as engage_survey_data
-            match_condition(joined_data_spine.reporting_date >= engage_survey_data.created_at)
+            match_condition (joined_data_spine.reporting_date >= engage_survey_data.created_at)
             on joined_data_spine.organization_id = engage_survey_data.organization_id
 ),
 
@@ -530,6 +552,7 @@ final as (
                 then false
             else false
         end as is_deel_engage_enabled,
+        coalesce(org_temporary_activation.had_temporary_activation_flag, false) as had_deel_engage_temporary_activation,
 
         -- career
         coalesce(uad.count_career_paths, 0) as count_career_paths,
@@ -670,6 +693,10 @@ final as (
             on
                 joined_data_spine.reporting_date = uad.reporting_date
                 and joined_data_spine.organization_id = uad.organization_id
+        left join org_temporary_activation
+            on
+                joined_data_spine.reporting_date = org_temporary_activation.activity_date
+                and joined_data_spine.organization_id = org_temporary_activation.organization_id
 )
 
 

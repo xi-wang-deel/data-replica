@@ -23,6 +23,7 @@ with final as (
         engage_learning_status,
         engage_survey_status,
         is_deel_engage_enabled,
+        had_deel_engage_temporary_activation,
 
         -- career
         count_career_paths,

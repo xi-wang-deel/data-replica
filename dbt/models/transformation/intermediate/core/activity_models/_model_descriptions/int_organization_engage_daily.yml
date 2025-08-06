@@ -83,10 +83,6 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_users_created_career_competencies") }}
 
-      - name: count_career_career_path_competencies
-        description: |
-          {{ doc("int_organization_engage_daily__count_career_career_path_competencies") }}
-
       - name: count_users_assigned_career_development_plans
         description: |
           {{ doc("int_organization_engage_daily__count_users_assigned_career_development_plans") }}
@@ -304,3 +300,39 @@ models:
       - name: count_assignees_assignments
         description: |
           {{ doc("int_organization_engage_daily__count_assignees_assignments") }}
+
+      - name: had_deel_engage_temporary_activation
+        description: |
+          {{ doc("int_organization_engage_daily__had_deel_engage_temporary_activation") }}      
+
+      - name: count_career_career_level_resources
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_career_level_resources") }}
+
+      - name: count_ai_created_career_competencies
+        description: |
+          {{ doc("int_organization_engage_daily__count_ai_created_career_competencies") }}
+
+      - name: total_seats
+        description: |
+          {{ doc("int_organization_engage_daily__total_seats") }}
+
+      - name: count_learning_program_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_learning_program_assignments") }}
+
+      - name: count_survey_submissions
+        description: |
+          {{ doc("int_organization_engage_daily__count_survey_submissions") }}
+
+      - name: engage_survey_status
+        description: |
+          {{ doc("int_organization_engage_daily__engage_survey_status") }}
+
+      - name: count_performance_feedback_cycles
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_feedback_cycles") }}
+
+      - name: count_performance_goals
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goals") }}
