@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_api__floqast_checklists
+    config:
+      group: finance
+    description: |
+      This staging file is for preparing the raw.api.floqast_checklists source for downstream data modeling.
+    columns:
+      - name: entity_id
+        description: |
+          {{ doc("stg_api__floqast_checklists__entity_id") }}
+      
+      - name: template_id
+        description: |
+          {{ doc("stg_api__floqast_checklists__template_id") }}
+      
+      - name: floqast_checklist_id
+        description: |
+          {{ doc("stg_api__floqast_checklists__floqast_checklist_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: description
+        description: |
+          {{ doc("stg_api__floqast_checklists__description") }}
+      
+      - name: period
+        description: |
+          {{ doc("stg_api__floqast_checklists__period") }}
+      
+      - name: _audit_created_by
+        description: |
+          {{ doc("stg_api__floqast_checklists___audit_created_by") }}
+      
+      - name: signatures
+        description: |
+          {{ doc("stg_api__floqast_checklists__signatures") }}
+      
+      - name: tags
+        description: |
+          {{ doc("stg_api__floqast_checklists__tags") }}
+      
+      - name: folder
+        description: |
+          {{ doc("stg_api__floqast_checklists__folder") }}
+      
+      - name: _audit_created_date
+        description: |
+          {{ doc("stg_api__floqast_checklists___audit_created_date") }}
+      

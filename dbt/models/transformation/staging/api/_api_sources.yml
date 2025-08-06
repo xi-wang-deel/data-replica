@@ -87,6 +87,8 @@ sources:
       - name: api_audit_log
       - name: jiffy_trc
       - name: salesforce_failures
+      - name: floqast_checklists
+      - name: floqast_reconciliations
 
   - name: slack_api
     database: RAW

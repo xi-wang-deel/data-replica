@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: dim_floqast_reconciliations
+    config:
+      group: finance
+    description: |
+      The Month-End Close involves a series of tasks that the Finance team executes within FloQast. We pull reconciliation data from this software in this model 
+
+    columns:
+      - name: template_id
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__template_id") }}
+
+      - name: floqast_reconciliation_id
+        description: |
+          {{ doc("stg_api__floqast_reconciliations___floqast_reconciliation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: currency
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__currency") }}
+
+      - name: period
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__period") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__tags") }}
+
+      - name: accounts
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__accounts") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__type") }}
+
+      - name: folder
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__folder") }}
+
+      - name: gl
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__gl") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__name") }}
+
+      - name: glbalance
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__glbalance") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__updated_at") }}
+
+      - name: signatures
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__signatures") }}
+
+      - name: entity
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__entity") }}
+
+      - name: journalsource
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__journalsource") }}
+
+      - name: _audit_created_by
+        description: |
+          {{ doc("stg_api__floqast_reconciliations___audit_created_by") }}
+
+      - name: _audit_created_date
+        description: |
+          {{ doc("stg_api__floqast_reconciliations___audit_created_date") }}
+      
