@@ -38,7 +38,7 @@ with base as (
         _row,
         market_tier,
         _fivetran_synced,
-        null as linked_issues,
+        linked_issues,
         reason_for_role as reason_for_role
     from {{ ref('stg_deel__hcp_requests') }}
 

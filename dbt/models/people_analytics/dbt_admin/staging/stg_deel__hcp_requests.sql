@@ -39,6 +39,7 @@ with final as (
         country,
         sales_segment_text as sales_segment,
         reason_for_role,
+        linked_issues,
 
         -- Numerics
         nullif(number_of_headcount_requested, '')::number as number_of_headcount_requested,
