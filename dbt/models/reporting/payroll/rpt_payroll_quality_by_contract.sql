@@ -562,11 +562,7 @@ quality_join as (
             iff(
                 rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
                 true,
-                iff(
-                    coalesce(rcc.count_liabilities_content_changed, 0) = 0,
-                    true,
-                    false
-                )
+                coalesce(rcc.count_liabilities_content_changed = 0, false)
             )
         ) as has_single_liability_uploaded,
         r.count_rejection,
