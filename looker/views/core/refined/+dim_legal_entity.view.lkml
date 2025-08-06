@@ -24,12 +24,12 @@ view: +dim_legal_entity {
 
     dimension: credit_score_cleaned {
       type: string
-      sql: iff(try_to_number(left(${credit_score}, 1)) >= 0,
-        case when left(${credit_score}, 1) = 0 then 'E'
-             when left(${credit_score}, 1) <= 29 then 'D'
-             when left(${credit_score}, 1) <= 50 then 'C'
-             when left(${credit_score}, 1) <= 70 then 'B'
-             when left(${credit_score}, 1) <= 100 then 'A' end, upper(left(${credit_score}, 1))) ;;
+      sql: iff(try_to_number(${credit_score}) >= 0,
+        case when ${credit_score} = 0 then 'E'
+             when ${credit_score} <= 29 then 'D'
+             when ${credit_score} <= 50 then 'C'
+             when ${credit_score} <= 70 then 'B'
+             when ${credit_score} > 70 then 'A' end, upper(left(${credit_score}, 1)))
       description: "Cleaning credit score values based on attribution rules from CreditSafe."
     }
 
