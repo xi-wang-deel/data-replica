@@ -42,8 +42,8 @@ final as (
 
         -- Numerics
         pm.funds_distribution,
-        count(distinct iff(pm.archived_at is null and pm.is_active_version = true, pm.payment_method_chain_id, null))
-            over (partition by pm.profile_id)
+        count(distinct iff(pm.archived_at is null and pm.is_active_version = true, pm.payment_method_id, null))
+            over (partition by pm.client_ref)
             as active_methods_count,
 
         -- Booleans
