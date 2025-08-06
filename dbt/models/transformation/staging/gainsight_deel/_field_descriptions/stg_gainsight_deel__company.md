@@ -86,3 +86,7 @@ Manager responsible for the assigned Customer Success Manager (CSM).
 {% docs stg_gainsight_deel__company__contractor_eor_provider %}
 Vendor or platform used by the client to manage EOR contractors.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__company__global_payroll %}
+Global payroll used by the client.
+{% enddocs %}

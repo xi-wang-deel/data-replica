@@ -27,10 +27,11 @@ gs_inbound_orgs as (
         region_rev_ops,
         csm_manager,
         status,
-        contractor_eor_provider
+        contractor_eor_provider,
+        global_payroll
     from {{ ref('stg_gainsight_deel__company') }}
     where
-        hris = 'Rippling'
+        (hris = 'Rippling' or contractor_eor_provider = 'Rippling' or global_payroll = 'Rippling')
         and region_rev_ops is not null
         and status = 'Active'
 ),
@@ -58,7 +59,7 @@ opportunities as (
         gsi.organization_name,
         gsi.organization_id,
         gso.csm_client_segment,
-        gsi.region_rev_ops,
+        case when gsi.region_rev_ops = 'NAM' then 'AMS' else gsi.region_rev_ops end as region_rev_ops,
         gsi.hris as hris_provider,
         gsi.contractor_eor_provider,
         gso.csm_name,
@@ -120,7 +121,7 @@ select
         '\n\n',
         '`Closed Won since the beginning of the quarter:` ', coalesce(cast(total_emea_closed_won_opportunities as text), '0'),
         '\n\n',
-        '*NAM Focus opportunities*:', coalesce(cast(total_nam_opportunities as text), '0'),
+        '*NAM/AMS Focus opportunities*:', coalesce(cast(total_nam_opportunities as text), '0'),
         '\n\n',
         '`Closed Won this week:` ', coalesce(cast(tw_nam_closed_won_opportunities as text), '0'),
         '\n\n',

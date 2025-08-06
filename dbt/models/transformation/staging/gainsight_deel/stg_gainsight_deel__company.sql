@@ -30,6 +30,7 @@ with final as (
         status as status,
         csm_manager_gc as csm_manager,
         contractor_eor_provider_gc as contractor_eor_provider,
+        global_payroll_gc as global_payroll,
 
         -- Dates
         created_date::date as created_date,

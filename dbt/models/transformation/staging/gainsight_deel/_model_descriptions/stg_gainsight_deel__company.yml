@@ -25,11 +25,11 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__company__organization_name") }}
 
-      - name: finance_sponsor_score_gc
+      - name: stakeholder_seniority_level_finance
         description: |
           {{ doc("stg_gainsight_deel__company__stakeholder_seniority_level_finance") }}
 
-      - name: hr_sponsor_score_gc
+      - name: stakeholder_seniority_level_hr
         description: |
           {{ doc("stg_gainsight_deel__company__stakeholder_seniority_level_hr") }}
 
@@ -69,3 +69,34 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__company__contractor_eor_provider") }}
 
+      - name: global_payroll
+        description: |
+          {{ doc("stg_gainsight_deel__company__global_payroll") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_gainsight_deel__company__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_gainsight_deel__company__created_at") }}
+      
+      - name: created_date
+        description: |
+          {{ doc("stg_gainsight_deel__company__created_date") }}
+      
+      - name: gs_onboarding_stage
+        description: |
+          {{ doc("stg_gainsight_deel__company__gs_onboarding_stage") }}
+      
+      - name: total_workforce
+        description: |
+          {{ doc("stg_gainsight_deel__company__total_workforce") }}
+      
+      - name: sf_account_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__sf_account_id") }}
+          
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_gainsight_deel__company___fivetran_synced") }}

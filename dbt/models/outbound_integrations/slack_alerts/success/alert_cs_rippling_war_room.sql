@@ -27,10 +27,11 @@ gs_inbound_orgs as (
         region_rev_ops,
         csm_manager,
         status,
-        contractor_eor_provider
+        contractor_eor_provider,
+        global_payroll
     from {{ ref('stg_gainsight_deel__company') }}
     where
-        hris = 'Rippling'
+        (hris = 'Rippling' or contractor_eor_provider = 'Rippling' or global_payroll = 'Rippling')
         and region_rev_ops is not null
         and status = 'Active'
 ),
@@ -61,6 +62,7 @@ opportunities as (
         gsi.region_rev_ops,
         gsi.hris as hris_provider,
         gsi.contractor_eor_provider,
+        gsi.global_payroll,
         gso.csm_name,
         gso.total_arr,
         gso.total_arr_saas,
