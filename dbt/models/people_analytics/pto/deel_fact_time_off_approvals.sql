@@ -35,7 +35,6 @@ final as (
     from {{ source('ddd_time_off', 'fact_time_off_approvals_source') }} as s
         left join deelers_info as di
             on s.reviewer_deel_people_id = di.deel_people_id
-    where s.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 )
 
 select *
