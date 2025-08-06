@@ -239,7 +239,7 @@ inactive - Worker is no longer active"
     description: ""
   }
 
-  dimension: pto_start_date {
+  dimension_group: pto_start_date {
     type: time
     timeframes: [
       raw,
@@ -254,7 +254,7 @@ inactive - Worker is no longer active"
     description: "The start date of the requested time off period."
   }
 
-  dimension: pto_end_date {
+  dimension_group: pto_end_date {
     type: time
     timeframes: [
       raw,

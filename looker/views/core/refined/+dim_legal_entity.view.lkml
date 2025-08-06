@@ -29,7 +29,7 @@ view: +dim_legal_entity {
              when ${credit_score} <= 29 then 'D'
              when ${credit_score} <= 50 then 'C'
              when ${credit_score} <= 70 then 'B'
-             when ${credit_score} > 70 then 'A' end, upper(left(${credit_score}, 1)))
+             when ${credit_score} > 70 then 'A' end, upper(left(${credit_score}, 1))) ;;
       description: "Cleaning credit score values based on attribution rules from CreditSafe."
     }
 
