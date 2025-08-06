@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fact_partner_portal_users_activity
+    config:
+      group: connectivity
+    description: |
+      This table provides details of partner portal user activity, with one row per user activity event.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_partner_portal_users_activity__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_partner_portal_users_activity__profile_id") }}
+
+      - name: event_uuid
+        description: |
+          {{ doc("int_partner_portal_users_activity__event_uuid") }}
+
+      - name: role
+        description: |
+          {{ doc("int_partner_portal_users_activity__role") }}
+
+      - name: department
+        description: |
+          {{ doc("int_partner_portal_users_activity__department") }}
+
+      - name: job_title
+        description: |
+          {{ doc("int_partner_portal_users_activity__job_title") }}
+
+      - name: is_active
+        description: |
+          {{ doc("int_partner_portal_users_activity__is_active") }}
+
+      - name: page_path
+        description: |
+          {{ doc("int_partner_portal_users_activity__page_path") }}
+
+      - name: page_url
+        description: |
+          {{ doc("int_partner_portal_users_activity__page_url") }}
+
+      - name: partner_portal_enabled_at
+        description: |
+          {{ doc("int_partner_portal_users_activity__partner_portal_enabled_at") }}
+
+      - name: event_at
+        description: |
+          {{ doc("int_partner_portal_users_activity__event_at") }} 
