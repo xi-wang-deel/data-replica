@@ -111,3 +111,7 @@ models:
       - name: recognition_date_source
         description: |
           {{ doc("stg_deel_revenue__recognition_date_source") }}
+
+      - name: is_unrealized_commitment_fee
+        description: |
+          {{ doc("stg_deel_revenue__is_unrealized_commitment_fee") }}

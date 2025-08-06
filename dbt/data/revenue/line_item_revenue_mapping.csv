@@ -131,3 +131,5 @@ EOR_LIFE_INSURANCE,148,benefits_premium_employer_contribution,special
 EOR_VISA_MANAGEMENT_FEE,38,mobility_monthly_fee,special
 ANON_REPORT_FEE,178,anonymous_report_fee,standard
 DEEL_COMPENSATION_FEE,179,deel_compensation_fee,standard
+DEEL_TALENT_TP_SAAS_FEE_ONE_OFF,180,deel_talent_partner_fee,special
+DEEL_TALENT_CLIENT_SAAS_FEE_ONE_OFF,181,deel_talent_client_fee,special

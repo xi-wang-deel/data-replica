@@ -76,3 +76,7 @@ models:
       - name: is_revenue_recognizable
         description: |
           {{ doc("int_rev_eor_monthly_fee__is_revenue_recognizable") }}
+
+      - name: is_ready_to_switch
+        description: |
+          {{ doc("stg_deel_revenue__is_ready_to_switch") }}

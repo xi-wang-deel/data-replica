@@ -1,6 +1,6 @@
 --fact_invoice_line_item_revenues.sql
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'revenue',
     tags = ['daily'],
@@ -18,6 +18,8 @@ with base_line_items as (
     select * from {{ ref('int_rev_eor_monthly_fee') }}
     union all
     select * from {{ ref('int_rev_benefits') }}
+    union all
+    select * from {{ ref('int_rev_deel_talent') }}
 ),
 
 manual_inputs as (

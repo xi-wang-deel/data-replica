@@ -89,3 +89,11 @@ Revenue stream name with underscores
 {% docs stg_deel_revenue__recognition_date_source %}
 Source of the recognition date. It can be invoice issued date, service report period, cycle end date, etc   
 {% enddocs %}
+
+{% docs stg_deel_revenue__is_unrealized_commitment_fee %}
+Indicating if the revenue stream is an Unrealized Commitment Fee
+{% enddocs %}
+
+{% docs stg_deel_revenue__is_ready_to_switch %}
+True when the revenue is ready to be reported under line items
+{% enddocs %}

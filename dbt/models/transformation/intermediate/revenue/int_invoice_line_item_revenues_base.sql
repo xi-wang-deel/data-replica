@@ -17,7 +17,7 @@
     '63','113','43','58','112',
     '62','85','60','111','114',
     '139','67','69','84','149',
-    '75','137','42','131',
+    '75','137','42','131', '180', '181',
     '138', '132', '140', '141', '178',
     '179', '176', '177', '145', '81',
     '79', '65', '64', '46', '36', '147', '148')
@@ -31,6 +31,8 @@ with base_line_items as (
     select * from {{ ref('int_rev_eor_monthly_fee') }}
     union all
     select * from {{ ref('int_rev_benefits') }}
+    union all
+    select * from {{ ref('int_rev_deel_talent') }}
 ),
 
 manual_inputs as (

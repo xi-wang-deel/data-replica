@@ -10,7 +10,6 @@ with final as (
     select
         -- IDs
         revenue_stream_id,
-
         -- Strings
         revenue_stream,
         description,
