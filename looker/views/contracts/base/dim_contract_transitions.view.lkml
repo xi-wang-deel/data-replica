@@ -64,6 +64,20 @@ view: dim_contract_transitions {
     group_label: "Contract Transitions"
   }
 
+  dimension: mass_contract_transition_id {
+    type: string
+    sql: ${TABLE}.mass_contract_transition_id ;;
+    description: "ID of the mass transition, null if not a mass transition"
+    group_label: "Contract Transitions"
+  }
+
+  dimension: is_mass_transition {
+    type: yesno
+    sql: ${mass_contract_transition_id} is not null ;;
+    description: "Yes if transition was a mass transition"
+    group_label: "Contract Transitions"
+  }
+
   dimension: old_contract_oid {
     type: string
     sql: ${TABLE}.old_contract_oid ;;
