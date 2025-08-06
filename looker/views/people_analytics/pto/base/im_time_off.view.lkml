@@ -240,13 +240,31 @@ inactive - Worker is no longer active"
   }
 
   dimension: pto_start_date {
-    type: date
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.pto_start_date ;;
     description: "The start date of the requested time off period."
   }
 
   dimension: pto_end_date {
-    type: date
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.pto_end_date ;;
     description: "The end date of the requested time off period."
   }
