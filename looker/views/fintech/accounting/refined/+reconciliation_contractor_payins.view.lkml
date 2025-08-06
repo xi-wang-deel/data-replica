@@ -74,6 +74,7 @@ view: +reconciliation_contractor_payins {
         tms_reconciliation_id,
         return_financial_transaction_id,
         profile_id,
+        contract_id,
         contract_contractor_type,
         source,
         match_case_description,
@@ -84,6 +85,8 @@ view: +reconciliation_contractor_payins {
         ns_transaction_id,
         ns_external_id,
         ns_list_transaction_id,
+        ns_account_number,
+        ns_created_by_email,
         transaction_currency,
         amount_lc,
         amount_usd,
@@ -99,7 +102,8 @@ view: +reconciliation_contractor_payins {
         paid_date,
         invoice_paid_date,
         ns_transaction_date,
-        tms_transaction_date
+        tms_transaction_date,
+        ns_posting_date
     ]
   }
 #}

@@ -62,6 +62,24 @@ view: reconciliation_contractor_payins {
     description: "Contractor profile ID"
   }
 
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}.contract_id ;;
+    description: "ID of the contract"
+  }
+
+  dimension: ns_account_number {
+    type: string
+    sql: ${TABLE}.ns_account_number ;;
+    description: "NetSuite account number"
+  }
+
+  dimension: ns_created_by_email {
+    type: string
+    sql: ${TABLE}.ns_created_by_email ;;
+    description: "NS employee email"
+  }
+
   dimension: invoice_id {
     type: string
     sql: ${TABLE}.invoice_id ;;
@@ -292,6 +310,21 @@ view: reconciliation_contractor_payins {
     ]
     sql: ${TABLE}.tms_transaction_date ;;
     description: "Invoice paid at"
+  }
+
+  dimension_group: ns_posting {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ns_posting_date ;;
+    description: "Netsuite posting date"
   }
 
   dimension_group: ns_reversal {

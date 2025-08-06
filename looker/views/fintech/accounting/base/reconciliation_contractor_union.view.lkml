@@ -42,6 +42,54 @@ view: reconciliation_contractor_union {
     description: "Direction of the transaction: pay_in or pay_out"
   }
 
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}.contract_id ;;
+    description: "ID of the contract"
+  }
+
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "Related id to the organization table. Unique identifier of an organization"
+  }
+
+  dimension: ns_journal_entry_id {
+    type: string
+    sql: ${TABLE}.ns_journal_entry_id ;;
+    description: "NetSuite journal entry id"
+  }
+
+  dimension: ns_transaction_id {
+    type: string
+    sql: ${TABLE}.ns_transaction_id ;;
+    description: "NetSuite transaction id"
+  }
+
+  dimension: ns_profile_id {
+    type: string
+    sql: ${TABLE}.ns_profile_id ;;
+    description: "Profile_id from netsuite"
+  }
+
+  dimension: ns_external_id {
+    type: string
+    sql: ${TABLE}.ns_external_id ;;
+    description: "NetSuite external id"
+  }
+
+  dimension: ns_account_number {
+    type: string
+    sql: ${TABLE}.ns_account_number ;;
+    description: "NetSuite account number"
+  }
+
+  dimension: ns_created_by_email {
+    type: string
+    sql: ${TABLE}.ns_created_by_email ;;
+    description: "NS employee email"
+  }
+
   dimension: source {
     type: string
     sql: ${TABLE}.source ;;
@@ -103,6 +151,21 @@ view: reconciliation_contractor_union {
     ]
     sql: ${TABLE}.ns_transaction_date ;;
     description: "netsuite transaction date"
+  }
+
+  dimension_group: ns_posting {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ns_posting_date ;;
+    description: "netsuite posting date"
   }
 
   dimension_group: ns_reversal {

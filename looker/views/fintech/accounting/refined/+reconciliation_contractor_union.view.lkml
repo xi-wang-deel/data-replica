@@ -43,6 +43,13 @@ view: +reconciliation_contractor_union {
 
     set: detail {
         fields: [
+            ns_transaction_id,
+            ns_journal_entry_id,
+            ns_account_number,
+            ns_profile_id,
+            ns_external_id,
+            contract_id,
+            organization_id,
             direction,
             source,
             match_case_description,
@@ -50,7 +57,9 @@ view: +reconciliation_contractor_union {
             ns_amount_usd,
             diff_usd,
             platform_date,
-            ns_transaction_date
+            ns_transaction_date,
+            ns_posting_date,
+            ns_created_by_email
         ]
     }
 

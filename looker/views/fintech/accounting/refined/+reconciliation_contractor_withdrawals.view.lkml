@@ -70,6 +70,7 @@ view: +reconciliation_contractor_withdrawals {
         unique_key,
         transaction_id,
         profile_id,
+        contract_id,
         tms_reconciliation_id,
         ns_repayment_id,
         ns_journal_entry_id,
@@ -77,6 +78,8 @@ view: +reconciliation_contractor_withdrawals {
         ns_external_id,
         ns_transaction_id,
         ns_list_transaction_id,
+        ns_account_number,
+        ns_created_by_email,
         transaction_currency,
         contract_contractor_type,
         source,
@@ -95,6 +98,7 @@ view: +reconciliation_contractor_withdrawals {
         is_date_match,
         paid_at_date,
         ns_transaction_at_date,
+        ns_posting_date,
         tms_transaction_at_date
     ]
   }
