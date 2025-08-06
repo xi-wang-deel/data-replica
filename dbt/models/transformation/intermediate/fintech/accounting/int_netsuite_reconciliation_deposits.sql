@@ -682,11 +682,10 @@ final as ( /* add categorical fields and booleans descriptions */
         cast(
             case
                 when ns_journal_entry_id = 'JEINC71826449' then '04.05 netsuite only: manual JE revaluation'
-                when is_ns_automated_creation = false and source = 'netsuite' then '04.04 netsuite only: manual JE'
                 when source = 'deposit' and is_refund_tms_paired = false
                     then '03.01 platform only | refunds not yet TMS/CB reconciled'
 
-                /* 03 nested case when for credited invoices*/
+                /* 03. Platform Only credited invoices*/
                 when source = 'deposit' and is_credited_deposit_fixed = true
                     then
                         case
@@ -705,44 +704,62 @@ final as ( /* add categorical fields and booleans descriptions */
                                 is_same_quarter_deposit_refund is null
                                 then '03.05.01 platform only | credited without refund: deposit refund part of larger refund'
                         end
-                when source = 'deposit' and is_refund_statement_with_positive_amount = true
-                    then '03.05 platform only | refunds with positive amount'
-                when source = 'deposit' and is_credit_note_without_refund_statement = true
-                    then '03.06 platform only | credit note without refund statement'
-                when source = 'deposit' and invoice_status = 'open'
-                    then '03.07 platform only | refund statement status = open'
-                when source = 'deposit' and transaction_type = 'refund' then '03.01 platform only | refund'
-                when source = 'deposit' and transaction_type = 'deposit' then '03.00 platform only | deposit'
-                when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
-                    then '04.02 netsuite only: refund without invoice_id'
-                when source = 'netsuite' and ns_invoice_id is null then '04.02 netsuite only: without invoice_id'
-                when source = 'netsuite' and is_parent_invoice = true then '04.03 netsuite only: ns input is parent invoice'
-                when source = 'netsuite' and ns_only_invoice_status in ('failed', 'cancelled')
-                    then '04.06 netsuite only: not paid invoice | failed, cancelled'
-                when source = 'netsuite' and ns_only_invoice_status is null then '04.07 netsuite only | test invoices (null status)'
-                when source = 'netsuite' and invoice_type = 'PAYGROUP' then '04.08 netsuite only | paygroup'
-                when source = 'netsuite' and transaction_type = 'refund' then '04.01 netsuite only | refund'
-                when source = 'netsuite' and transaction_type = 'deposit' then '04.00 netsuite only | deposit'
+
+                /*03. Platform only*/
+                when source = 'deposit'
+                    then
+                        case
+                            when is_refund_statement_with_positive_amount = true then '03.05 platform only | refunds with positive amount'
+                            when is_credit_note_without_refund_statement = true then '03.06 platform only | credit note without refund statement'
+                            when invoice_status = 'open' then '03.07 platform only | refund statement status = open'
+                            when transaction_type = 'refund' then '03.01 platform only | refund'
+                            when transaction_type = 'deposit' then '03.00 platform only | deposit'
+                        end
+
+                /*04. NS only*/
+                when source = 'netsuite'
+                    then
+                        case
+                            when is_parent_invoice = true then '04.03 netsuite only: ns input is parent invoice'
+                            when ns_only_invoice_status in ('failed', 'cancelled') then '04.06 netsuite only: not paid invoice | failed, cancelled'
+                            when ns_only_invoice_status is null then '04.07 netsuite only | test invoices (null status)'
+                            when ns_only_invoice_status is null then '04.07 netsuite only | test invoices (null status)'
+                            when invoice_type = 'PAYGROUP' then '04.08 netsuite only | paygroup'
+                            when invoice_type = 'PAYGROUP' then '04.08 netsuite only | paygroup'
+                            when is_ns_automated_creation = false then '04.04 netsuite only: manual JE'
+                            when ns_invoice_id is null and transaction_type = 'refund' then '04.02 netsuite only: refund without invoice_id'
+                            when ns_invoice_id is null then '04.02 netsuite only: without invoice_id'
+                            when transaction_type = 'refund' then '04.01 netsuite only | refund'
+                            when transaction_type = 'deposit' then '04.00 netsuite only | deposit'
+                        end
+
+                /*01. match without issues*/
                 when is_lc_amount_match = true and is_usd_amount_match = true then '01.01 match without issues: lc and usd amount matching'
                 when is_lc_amount_match = true or is_usd_amount_match = true then '01.02 match without issues: lc or usd amount matching'
                 when (is_lc_amount_approximate_match = true or is_usd_amount_approximate_match = true)
                     then '01.03 match without issues: lc or usd close amount matching'
-                when is_usd_amount_approximate_match = false and abs(ns_usd_amount) < 1 and is_refund_tms_paired = false
-                    then '02.01.2 match with issues: refunds not yet TMS/CB reconciled | abs(ns_usd_amount) < 1'
-                when is_usd_amount_approximate_match = false and div0(ns_usd_amount, usd_amount) < 0.05 and is_refund_tms_paired = false
-                    then '02.01.1 match with issues: refunds not yet TMS/CB reconciled | ns_usd_amount/usd_amount < 5%'
-                when is_usd_amount_approximate_match = false and is_refund_tms_paired = false
-                    then '02.01.0 match with issues: refunds not yet TMS/CB reconciled'
-                when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false and is_ns_automated_creation = false
-                    then '02.02 match with issues: amount not matching | manual JE'
-                when is_usd_amount_approximate_match = false and invoice_status = 'open'
-                    then '02.05 match with issues: refund statement status = open'
-                when is_usd_amount_approximate_match = false and abs(ns_usd_amount) < 1
-                    then '02.04 match with issues: abs(ns_usd_amount) < 1'
-                when is_usd_amount_approximate_match = false and (abs(ns_usd_amount + usd_amount) < 1 or abs(ns_lc_amount + lc_amount) < 1)
-                    then '02.03 match with issues: amount not matching | ns opposite sign'
-                when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false
-                    then '02.00 match with issues: amount not matching'
+
+                /* 02. match with issues */
+                when is_usd_amount_approximate_match = false
+                    then
+                        case
+                            when
+                                abs(ns_usd_amount) < 1 and is_refund_tms_paired = false
+                                then '02.01.2 match with issues: refunds not yet TMS/CB reconciled | abs(ns_usd_amount) < 1'
+                            when
+                                div0(ns_usd_amount, usd_amount) < 0.05 and is_refund_tms_paired = false
+                                then '02.01.1 match with issues: refunds not yet TMS/CB reconciled | ns_usd_amount/usd_amount < 5%'
+                            when is_refund_tms_paired = false then '02.01.0 match with issues: refunds not yet TMS/CB reconciled'
+                            when
+                                is_lc_amount_approximate_match = false and is_ns_automated_creation = false
+                                then '02.02 match with issues: amount not matching | manual JE'
+                            when invoice_status = 'open' then '02.05 match with issues: refund statement status = open'
+                            when abs(ns_usd_amount) < 1 then '02.04 match with issues: abs(ns_usd_amount) < 1'
+                            when
+                                (abs(ns_usd_amount + usd_amount) < 1 or abs(ns_lc_amount + lc_amount) < 1)
+                                then '02.03 match with issues: amount not matching | ns opposite sign'
+                            when is_lc_amount_approximate_match = false then '02.00 match with issues: amount not matching'
+                        end
                 else 'Case 99: other'
             end
             as varchar(100)

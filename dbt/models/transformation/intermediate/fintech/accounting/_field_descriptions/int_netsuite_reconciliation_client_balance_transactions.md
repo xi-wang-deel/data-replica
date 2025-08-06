@@ -115,3 +115,7 @@ Array listing all related Netsuite transaction IDs
 {% docs int_netsuite_reconciliation_client_balance_transactions__ns_posting_date_array %}
 Array listing all related Netsuite posting_date
 {% enddocs %}
+
+{% docs int_netsuite_reconciliation_client_balance_transactions__ns_created_by_email_array %}
+Array listing NS created_by_email
+{% enddocs %}

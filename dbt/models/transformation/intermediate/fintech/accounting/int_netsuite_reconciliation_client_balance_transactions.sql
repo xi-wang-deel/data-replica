@@ -87,7 +87,9 @@ netsuite_client_balance__invoice_id as (
         min(transaction_date) as ns_transaction_date,
         min(posting_date) as ns_posting_date,
         min(reversal_date) as ns_reversal_date,
-        array_agg(distinct posting_date::date) as ns_posting_date_array
+        array_agg(distinct posting_date::date) as ns_posting_date_array,
+        max(is_ns_automated_creation) as ns_is_ns_automated_creation,
+        array_agg(distinct created_by_email) as ns_created_by_email_array
 
     from load_netsuite
     group by all
@@ -106,7 +108,9 @@ netsuite_client_balance__external_id as (
         min(transaction_date) as ns_transaction_date,
         min(posting_date) as ns_posting_date,
         min(reversal_date) as ns_reversal_date,
-        array_agg(distinct posting_date::date) as ns_posting_date_array
+        array_agg(distinct posting_date::date) as ns_posting_date_array,
+        max(is_ns_automated_creation) as ns_is_ns_automated_creation,
+        array_agg(created_by_email) as ns_created_by_email_array
 
     from load_netsuite
     group by all
@@ -125,7 +129,9 @@ netsuite_client_balance__reconciliation_id as (
         min(transaction_date) as ns_transaction_date,
         min(posting_date) as ns_posting_date,
         min(reversal_date) as ns_reversal_date,
-        array_agg(distinct posting_date::date) as ns_posting_date_array
+        array_agg(distinct posting_date::date) as ns_posting_date_array,
+        max(is_ns_automated_creation) as ns_is_ns_automated_creation,
+        array_agg(created_by_email) as ns_created_by_email_array
     from load_netsuite
     group by all
 ),
@@ -154,6 +160,7 @@ joined_netsuite_platform__item_id as (
         -- Booleans
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         p.is_amount_lc_consistent as platform_is_amount_lc_consistent,
+        ns.ns_is_ns_automated_creation,
         -- Dates
         ns.ns_transaction_date,
         ns.ns_posting_date,
@@ -166,14 +173,21 @@ joined_netsuite_platform__item_id as (
         ns.ns_journal_entry_id_array,
         ns.ns_reconciliation_id_array,
         ns.ns_transaction_id_array,
-        ns.ns_posting_date_array
-
+        ns.ns_posting_date_array,
+        ns.ns_created_by_email_array
 
     from client_balance_transactions_reconciliation__item_id as p
         inner join netsuite_client_balance__invoice_id as ns
             on try_to_number(ns.ns_invoice_id) = p.item_id
     where
         ns.ns_external_id_prefix not in ('CLIENT_BALANCE_ALLOCATION', 'CLIENT_BALANCE_APPLIED_ON_WITHDRAWAL')
+),
+
+
+list_joined_netsuite_platform__item_id as ( /* list all client_balance_transaction with a join with NS */
+    select distinct f.value::string as client_balance_transaction_id
+    from joined_netsuite_platform__item_id as u,
+        lateral flatten(input => u.client_balance_transaction_id_array) as f
 ),
 
 joined_netsuite_platform__client_balance_id as (
@@ -199,6 +213,7 @@ joined_netsuite_platform__client_balance_id as (
         -- Booleans
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         p.is_amount_lc_consistent as platform_is_amount_lc_consistent,
+        ns.ns_is_ns_automated_creation,
         -- Dates
         ns.ns_transaction_date,
         ns.ns_posting_date,
@@ -211,14 +226,20 @@ joined_netsuite_platform__client_balance_id as (
         ns.ns_journal_entry_id_array,
         ns.ns_reconciliation_id_array,
         ns.ns_transaction_id_array,
-        ns.ns_posting_date_array
-
+        ns.ns_posting_date_array,
+        ns.ns_created_by_email_array
 
     from client_balance_transactions_reconciliation__id as p
         inner join netsuite_client_balance__external_id as ns
             on try_to_number(ns.external_id_suffix) = p.client_balance_transaction_id
     where
         ns.ns_external_id_prefix in ('CLIENT_BALANCE_ALLOCATION', 'CLIENT_BALANCE_TRANSFER')
+        and not exists ( /* not allow double join of the same client_balance_transaction_id */
+            select 1
+            from list_joined_netsuite_platform__item_id as j
+            where
+                p.client_balance_transaction_id = j.client_balance_transaction_id
+        )
 ),
 
 joined_netsuite_platform__tms_reconciliation_id as (
@@ -244,6 +265,7 @@ joined_netsuite_platform__tms_reconciliation_id as (
         -- Booleans
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         p.is_amount_lc_consistent as platform_is_amount_lc_consistent,
+        ns.ns_is_ns_automated_creation,
         -- Dates
         ns.ns_transaction_date,
         ns.ns_posting_date,
@@ -256,7 +278,8 @@ joined_netsuite_platform__tms_reconciliation_id as (
         ns.ns_journal_entry_id_array,
         ns.ns_reconciliation_id_array,
         ns.ns_transaction_id_array,
-        ns.ns_posting_date_array
+        ns.ns_posting_date_array,
+        ns.ns_created_by_email_array
 
 
     from client_balance_transactions_reconciliation__reconciliation_id as p
@@ -272,6 +295,12 @@ union_all_joined_netsuite_platform as ( /* union all cases with NS platform join
     select * from joined_netsuite_platform__client_balance_id
     union all
     select * from joined_netsuite_platform__tms_reconciliation_id
+),
+
+list_union_all_joined_netsuite_platform_with_pair as ( /* list all client_balance_transaction_id with a NS join */
+    select f.value::string as client_balance_transaction_id
+    from union_all_joined_netsuite_platform as u,
+        lateral flatten(input => u.client_balance_transaction_id_array) as f
 ),
 
 platform_only as ( /* capture all client_balance_transaction_id that are platform only */
@@ -297,6 +326,7 @@ platform_only as ( /* capture all client_balance_transaction_id that are platfor
         -- Booleans
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         p.is_amount_consistent_lc as platform_is_amount_lc_consistent,
+        null as ns_is_ns_automated_creation,
         -- Dates
         null as ns_transaction_date,
         null as ns_posting_date,
@@ -309,8 +339,8 @@ platform_only as ( /* capture all client_balance_transaction_id that are platfor
         null as ns_journal_entry_id_array,
         null as ns_reconciliation_id_array,
         null as ns_transaction_id_array,
-        null as ns_posting_date_array
-
+        null as ns_posting_date_array,
+        null as ns_created_by_email_array
 
     from load_client_balance_transactions_reconciliation as p
     where
@@ -350,6 +380,7 @@ netsuite_only as (
         -- Booleans
         null as is_amount_consistent,
         null as platform_is_amount_lc_consistent,
+        is_ns_automated_creation as ns_is_ns_automated_creation,
         -- Dates
         ns.transaction_date as ns_transaction_date,
         ns.posting_date as ns_posting_date,
@@ -362,7 +393,8 @@ netsuite_only as (
         to_array(ns.journal_entry_id) as ns_journal_entry_id_array,
         to_array(ns.reconciliation_id) as ns_reconciliation_id_array,
         to_array(ns.transaction_id) as ns_transaction_id_array,
-        to_array(ns.posting_date) as ns_posting_date_array
+        to_array(ns.posting_date) as ns_posting_date_array,
+        to_array(created_by_email) as ns_created_by_email_array
 
     from load_netsuite as ns
     where
@@ -390,10 +422,13 @@ union_all_platform_netsuite_enriched as ( /* with the final union all, enrich th
         date_trunc(quarter, array_min(pn.ns_posting_date_array)::date)
         != date_trunc(quarter, array_max(pn.ns_posting_date_array)::date) as has_same_quarter_posting_date,
         array_size(pn.ns_journal_entry_id_array) > 1 as has_many_je,
-        array_size(pn.client_balance_transaction_id_array) > 1 as has_many_client_transactions
+        array_size(pn.client_balance_transaction_id_array) > 1 as has_many_client_transactions,
+        pn.amount_usd is null and npp.client_balance_transaction_id is not null as is_ns_only_with_platform_pair
     from union_all_platform_netsuite as pn
         left join load_client_balance_transactions_reconciliation as cb
             on pn.client_balance_transaction_id = cb.client_balance_transaction_id
+        left join list_union_all_joined_netsuite_platform_with_pair as npp
+            on pn.client_balance_transaction_id = npp.client_balance_transaction_id
 ),
 
 final as (
@@ -416,8 +451,16 @@ final as (
             when ns_journal_entry_id_array is null and client_balance_type in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT')
                 then '03.01 platform only | eor_funding'
             when ns_journal_entry_id_array is null then '03.00 platform only'
-            when source = 'netsuite_only' and abs(ns_amount_usd) < 10 then '04.02 netsuite only | small amount'
-            when source = 'netsuite_only' then '04.00 netsuite only'
+
+            /*04. NS only*/
+            when source = 'netsuite_only'
+                then
+                    case
+                        when is_ns_only_with_platform_pair = true then '04.03 ns only | client_balance_transaction_id already joined'
+                        when abs(ns_amount_usd) < 10 then '04.02 ns only | small amount'
+                        when ns_is_ns_automated_creation = false then '04.01 ns only | manual entry'
+                        else '04.00 netsuite only'
+                    end
 
             when
                 has_same_quarter_posting_date = true and (abs(diff_usd) <= 1 or abs(diff_lc) <= 1)
@@ -461,7 +504,8 @@ final as (
         ns_journal_entry_id_array,
         ns_reconciliation_id_array,
         ns_transaction_id_array,
-        ns_posting_date_array
+        ns_posting_date_array,
+        ns_created_by_email_array
 
     from union_all_platform_netsuite_enriched
 )
