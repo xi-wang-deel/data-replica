@@ -11,67 +11,61 @@ models:
     columns:
       - name: onboarding_step_id
         description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__onboarding_step_id") }}
+          {{ doc("int_organization_onboarding_steps__onboarding_step_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__organization_id") }}
-
-      - name: checklist_type
-        description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__checklist_type") }}
+          {{ doc("int_organization_onboarding_steps__organization_id") }}
 
       - name: is_dismissible
         description: |
           {{ doc("int_organization_onboarding_steps__is_dismissible") }}
 
+      - name: checklist_type
+        description: |
+          {{ doc("int_organization_onboarding_steps__checklist_type") }}
+        data_tests:
+          - not_null
+
       - name: current_step
         description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__current_step") }}
-
-      - name: groups_minutes_spent_on_each_step
-        description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__groups_minutes_spent_on_each_step") }}
-
-      - name: groups_minutes_spent_on_each_step_number
-        description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__groups_minutes_spent_on_each_step_number") }}
-
-      - name: minutes_spent_at_each_step
-        description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__minutes_spent_at_each_step") }}
+          {{ doc("int_organization_onboarding_steps__current_step") }}
 
       - name: previous_step
         description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__previous_step") }}
-
-      - name: profile_type
-        description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__profile_type") }}
-
-      - name: seconds_spent_at_each_step
-        description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__seconds_spent_at_each_step") }}
-
-      - name: total_time_spent_on_all_steps
-        description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__total_time_spent_on_all_steps") }}
-
+          {{ doc("int_organization_onboarding_steps__previous_step") }}
+          
       - name: current_step_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__current_step_completed_at") }}
-
-      - name: organization_created_at
-        description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__organization_created_at") }}
+          {{ doc("int_organization_onboarding_steps__current_step_completed_at") }}
 
       - name: previous_step_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__previous_step_completed_at") }}
-        
+          {{ doc("int_organization_onboarding_steps__previous_step_completed_at") }}
+
+      - name: organization_created_at
+        description: |
+          {{ doc("int_organization_onboarding_steps__organization_created_at") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_organization_onboarding_steps__profile_type") }}
+
+      - name: seconds_spent_at_each_step
+        description: |
+          {{ doc("int_organization_onboarding_steps__seconds_spent_at_each_step") }}
+
+      - name: minutes_spent_at_each_step
+        description: |
+          {{ doc("int_organization_onboarding_steps__minutes_spent_at_each_step") }}
+
       - name: minutes_spent_since_org_creation
         description: |
-          {{ doc("dim_signup_and_onboarding_organization_steps__minutes_spent_since_org_creation") }}
+          {{ doc("int_organization_onboarding_steps__minutes_spent_since_org_creation") }}
+
+      - name: total_time_spent_on_all_steps
+        description: |
+          {{ doc("int_organization_onboarding_steps__total_time_spent_on_all_steps") }}

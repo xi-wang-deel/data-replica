@@ -61,14 +61,6 @@ new_onboarding_framework_org_events as ( -- obtaining the onboarding steps from 
         )
         and lower(entity.type) = 'organization'
         and step.visible
-    -- fetching the most recent checklist (temporary until product finds solution)
-    qualify
-        rank()
-            over (
-                partition by product.product_slug, entity.external_id
-                order by checklist.created_at desc
-            )
-        = 1
 ),
 
 all_events as ( -- combining the setup steps with the new onboarding framework steps
@@ -77,19 +69,74 @@ all_events as ( -- combining the setup steps with the new onboarding framework s
     select * from new_onboarding_framework_org_events
 ),
 
-final as (
+base as (
     select
         {{ dbt_utils.generate_surrogate_key(['all_events.organization_id','all_events.current_step']) }} as onboarding_step_id,
         'organization' as profile_type,
         all_events.organization_id,
         all_events.current_step,
-        all_events.current_step_completed_at,
         all_events.is_dismissible,
         all_events.checklist_type,
-        dor.platform_created_at::timestamp_ntz as organization_created_at
+        dor.platform_created_at::timestamp_ntz as organization_created_at,
+        case
+            when all_events.checklist_type = 'signup_step'
+                then all_events.current_step_completed_at -- For signup steps, use the original timestamp
+            else greatest(all_events.current_step_completed_at, dor.platform_created_at::timestamp_ntz) -- For all others, apply the fix
+        end as current_step_completed_at
+
     from all_events
         left join {{ ref('base_organization') }} as dor
             on all_events.organization_id = dor.organization_id
+),
+
+step_lag as (
+    select
+        *,
+        coalesce(
+            lag(current_step)
+                over (partition by organization_id order by current_step_completed_at asc),
+            'organization_created'
+        ) as previous_step,
+        coalesce(
+            lag(current_step_completed_at)
+                over (partition by organization_id order by current_step_completed_at asc),
+            organization_created_at
+        ) as previous_step_completed_at
+
+    from base
+),
+
+step_durations as (
+    select
+        *,
+        datediff(
+            second,
+            previous_step_completed_at,
+            current_step_completed_at
+        ) as seconds_spent_at_each_step
+    from step_lag
+),
+
+final as (
+    select
+        onboarding_step_id,
+        organization_id,
+        current_step,
+        is_dismissible,
+        checklist_type,
+        current_step_completed_at,
+        organization_created_at,
+        datediff(minute, organization_created_at, current_step_completed_at) as minutes_spent_since_org_creation,
+        profile_type,
+        previous_step,
+        previous_step_completed_at,
+        seconds_spent_at_each_step,
+        seconds_spent_at_each_step / 60 as minutes_spent_at_each_step,
+        sum(coalesce(seconds_spent_at_each_step / 60, 0))
+            over (partition by organization_id order by current_step_completed_at asc)
+            as total_time_spent_on_all_steps
+    from
+        step_durations
 )
 
 select * from final

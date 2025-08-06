@@ -35,10 +35,38 @@ models:
         description: |
           {{ doc("int_organization_onboarding_steps__current_step") }}
 
+      - name: previous_step
+        description: |
+          {{ doc("int_organization_onboarding_steps__previous_step") }}
+          
       - name: current_step_completed_at
         description: |
           {{ doc("int_organization_onboarding_steps__current_step_completed_at") }}
 
+      - name: previous_step_completed_at
+        description: |
+          {{ doc("int_organization_onboarding_steps__previous_step_completed_at") }}
+
       - name: organization_created_at
         description: |
           {{ doc("int_organization_onboarding_steps__organization_created_at") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_organization_onboarding_steps__profile_type") }}
+
+      - name: seconds_spent_at_each_step
+        description: |
+          {{ doc("int_organization_onboarding_steps__seconds_spent_at_each_step") }}
+
+      - name: minutes_spent_at_each_step
+        description: |
+          {{ doc("int_organization_onboarding_steps__minutes_spent_at_each_step") }}
+
+      - name: minutes_spent_since_org_creation
+        description: |
+          {{ doc("int_organization_onboarding_steps__minutes_spent_since_org_creation") }}
+
+      - name: total_time_spent_on_all_steps
+        description: |
+          {{ doc("int_organization_onboarding_steps__total_time_spent_on_all_steps") }}
