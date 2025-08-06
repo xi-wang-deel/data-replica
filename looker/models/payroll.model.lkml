@@ -1802,6 +1802,12 @@ explore: dim_third_parties {
     sql_on: ${dim_third_parties.third_party_id} = ${fact_third_party_entity_mappings.third_party_id} ;;
   }
 
+  join: fact_payment_requests {
+      view_label: "Payment Requests"
+      type: left_outer
+      relationship: many_to_many
+      sql_on: ${dim_third_parties.third_party_id} = ${fact_payment_requests.method_client_ref} ;;
+  }
 
 }
 

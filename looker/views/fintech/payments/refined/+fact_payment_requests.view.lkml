@@ -409,16 +409,28 @@ view: +fact_payment_requests {
     sql: max(${request_completed_date}) ;;
   }
 
-  measure: max_request_approved_date {
+  measure: max_request_initiated_date {
     type: date
     description: "Last date when the request was approved"
-    sql: max(${request_approved_date}) ;;
+    sql: max(${request_initiated_date}) ;;
   }
 
   measure: max_request_execution_date {
     type: date
     description: "Last date when the request was executed"
     sql: max(${last_execution_date}) ;;
+  }
+
+  measure: max_request_created_date {
+    type: date
+    description: "Last date when the request was created"
+    sql: max(${request_created_date}) ;;
+  }
+
+  measure: max_suceeded_request_created_date {
+    type: string
+    description: "Last date when the successful request was created"
+    sql: max(case when ${status} in ('SUCCEEDED', 'PENDING') then ${request_created_date} end) ;;
   }
 
   measure: count_assignees {

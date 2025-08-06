@@ -1443,7 +1443,7 @@ explore: withdrawal_notifications {
 
 explore: payments_method_validations {
   join: dim_payments_method {
-    type: left_outer
+    type: full_outer
     relationship: one_to_many
     sql_on: ${dim_payments_method.payment_method_uuid} = ${payments_method_validations.payment_method_uuid} ;;
   }
@@ -1466,10 +1466,19 @@ explore: payments_method_validations {
     sql_on: ${withdrawal_notifications.payment_id} = ${withdrawals_payments.payment_id};;
   }
   join: contractor_contracts {
+    view_label: "Contracts"
     from: dim_contracts
     type: left_outer
     relationship: many_to_many
-    sql_on: ${dim_payments_method.profile_id} = ${contractor_contracts.worker_profile_id};;
+    # CONTRACTOR_V1 - public.profile.id
+    # EOR_V1 - public.profile.id
+    # GP_V1 - employment.employees.id
+    # GP_V2 - public.contract.oid
+    # HRIS_V1 - public.hris_profiles.id
+    # PEO_V1 - public.profile.id
+    sql_on: case when ${dim_payments_method.client_type} in ('CONTRACTOR_V1', 'EOR_V1', 'PEO_V1', 'GP_V1') then ${dim_payments_method.client_ref} = ${contractor_contracts.worker_profile_id}::text
+                 when ${dim_payments_method.client_type} in ('GP_V2') then ${dim_payments_method.client_ref} = ${contractor_contracts.contract_oid}
+                 when ${dim_payments_method.client_type} in ('HRIS_V1') then ${dim_payments_method.client_ref} = ${contractor_contracts.hris_profile_id}::text end;;
   }
 }
 
