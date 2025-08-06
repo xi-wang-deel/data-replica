@@ -36,7 +36,10 @@ time_off_requests as (
         worker_status,
         worker_start_date,
         termination_end_date,
-        pto_status,
+        case
+            when pto_status = 'USED' and current_date between pto_start_date and pto_end_date then 'ONGOING'
+            else pto_status
+        end as pto_status,
         time_off_type,
         trim(lower(split_part(time_off_type, '-', 1))) as cleaned_type,
         case
