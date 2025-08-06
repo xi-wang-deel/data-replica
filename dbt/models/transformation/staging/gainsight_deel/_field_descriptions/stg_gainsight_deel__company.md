@@ -90,3 +90,7 @@ Vendor or platform used by the client to manage EOR contractors.
 {% docs stg_gainsight_deel__company__global_payroll %}
 Global payroll used by the client.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__company___domestic_payroll %}
+Domestic payroll used by the client.
+{% enddocs %}

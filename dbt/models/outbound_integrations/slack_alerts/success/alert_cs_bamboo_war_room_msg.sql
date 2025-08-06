@@ -21,18 +21,20 @@ with gs_outbound_orgs as (
 
 gs_inbound_orgs as (
     select
-        organization_name,
-        organization_id,
-        hris,
-        region_rev_ops,
-        csm_manager,
-        status,
-        contractor_eor_provider
-    from {{ ref('stg_gainsight_deel__company') }}
+        c.organization_name,
+        c.organization_id,
+        c.hris,
+        coalesce(c.region_rev_ops, iae.region_enriched) as region_revops,
+        c.csm_manager,
+        c.status,
+        c.contractor_eor_provider
+    from {{ ref('stg_gainsight_deel__company') }} as c
+    left join {{ ref('int_account_enriched') }} as iae
+            on c.organization_id = iae.organization_id
     where
-        hris in ('bamboohr', 'Bamboo')
-        and region_rev_ops is not null
-        and status = 'Active'
+        c.hris in ('bamboohr', 'Bamboo')
+        and region_revops is not null
+        and c.status = 'Active'
 ),
 
 order_form as (
@@ -58,7 +60,7 @@ opportunities as (
         gsi.organization_name,
         gsi.organization_id,
         gso.csm_client_segment,
-        case when gsi.region_rev_ops = 'NAM' then 'AMS' else gsi.region_rev_ops end as region_rev_ops,
+        case when gsi.region_revops = 'NAM' then 'AMS' else gsi.region_revops end as region_revops,
         gsi.hris as hris_provider,
         gsi.contractor_eor_provider,
         gso.csm_name,
@@ -82,19 +84,19 @@ opportunities_enriched as (
     select
         -- total opportunities
         count(*) as total_opportunities,
-        sum(case when region_rev_ops = 'EMEA' then 1 end) as total_emea_opportunities,
-        sum(case when region_rev_ops = 'AMS' then 1 end) as total_nam_opportunities,
-        sum(case when region_rev_ops = 'APAC' then 1 end) as total_apac_opportunities,
+        sum(case when region_revops = 'EMEA' then 1 end) as total_emea_opportunities,
+        sum(case when region_revops = 'AMS' then 1 end) as total_nam_opportunities,
+        sum(case when region_revops = 'APAC' then 1 end) as total_apac_opportunities,
         -- closed won opportunities this week
         sum(case when had_order_form_signed_last_week then 1 end) as tw_closed_won_opportunities,
-        sum(case when had_order_form_signed_last_week and region_rev_ops = 'EMEA' then 1 end) as tw_emea_closed_won_opportunities,
-        sum(case when had_order_form_signed_last_week and region_rev_ops = 'AMS' then 1 end) as tw_nam_closed_won_opportunities,
-        sum(case when had_order_form_signed_last_week and region_rev_ops = 'APAC' then 1 end) as tw_apac_closed_won_opportunities,
+        sum(case when had_order_form_signed_last_week and region_revops = 'EMEA' then 1 end) as tw_emea_closed_won_opportunities,
+        sum(case when had_order_form_signed_last_week and region_revops = 'AMS' then 1 end) as tw_nam_closed_won_opportunities,
+        sum(case when had_order_form_signed_last_week and region_revops = 'APAC' then 1 end) as tw_apac_closed_won_opportunities,
         -- closed won opportunities since start of initiative
         sum(case when had_order_form_signed_since_initiative then 1 end) as total_closed_won_opportunities,
-        sum(case when had_order_form_signed_since_initiative and region_rev_ops = 'EMEA' then 1 end) as total_emea_closed_won_opportunities,
-        sum(case when had_order_form_signed_since_initiative and region_rev_ops = 'AMS' then 1 end) as total_nam_closed_won_opportunities,
-        sum(case when had_order_form_signed_since_initiative and region_rev_ops = 'APAC' then 1 end) as total_apac_closed_won_opportunities,
+        sum(case when had_order_form_signed_since_initiative and region_revops = 'EMEA' then 1 end) as total_emea_closed_won_opportunities,
+        sum(case when had_order_form_signed_since_initiative and region_revops = 'AMS' then 1 end) as total_nam_closed_won_opportunities,
+        sum(case when had_order_form_signed_since_initiative and region_revops = 'APAC' then 1 end) as total_apac_closed_won_opportunities,
         -- percentages
         total_closed_won_opportunities / total_opportunities * 100 as per_closed_won_opportunities,
         to_char(round(per_closed_won_opportunities, 1), 'FM999.0') || '%' as per_closed_won_opportunities_formatted,
@@ -114,19 +116,19 @@ select
         '\n\n',
         'W/C ', dateadd(day, -5, current_date), '- Weekly Bamboo War Room Update',
         '\n\n',
-        '*EMEA Focus opportunities*:', coalesce(cast(total_emea_opportunities as text), '0'),
+        '*EMEA Focus opportunities*: ', coalesce(cast(total_emea_opportunities as text), '0'),
         '\n\n',
         '`Closed Won this week:` ', coalesce(cast(tw_emea_closed_won_opportunities as text), '0'),
         '\n\n',
         '`Closed Won since the beginning of the quarter:` ', coalesce(cast(total_emea_closed_won_opportunities as text), '0'),
         '\n\n',
-        '*NAM/AMS Focus opportunities*:', coalesce(cast(total_nam_opportunities as text), '0'),
+        '*NAM/AMS Focus opportunities*: ', coalesce(cast(total_nam_opportunities as text), '0'),
         '\n\n',
         '`Closed Won this week:` ', coalesce(cast(tw_nam_closed_won_opportunities as text), '0'),
         '\n\n',
         '`Closed Won since the beginning of the quarter:` ', coalesce(cast(total_nam_closed_won_opportunities as text), '0'),
         '\n\n',
-        '*APAC Focus opportunities*:', coalesce(cast(total_apac_opportunities as text), '0'),
+        '*APAC Focus opportunities*: ', coalesce(cast(total_apac_opportunities as text), '0'),
         '\n\n',
         '`Closed Won this week:` ', coalesce(cast(tw_apac_closed_won_opportunities as text), '0'),
         '\n\n',

@@ -15,7 +15,7 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__company__organization_name") }}
 
-      - name: region_rev_ops
+      - name: region_revops
         description: |
           {{ doc("stg_gainsight_deel__company__region_rev_ops") }}
 

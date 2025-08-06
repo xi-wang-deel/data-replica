@@ -100,3 +100,7 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_gainsight_deel__company___fivetran_synced") }}
+      
+      - name: domestic_payroll
+        description: |
+          {{ doc("stg_gainsight_deel__company___domestic_payroll") }}

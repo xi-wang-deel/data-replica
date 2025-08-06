@@ -21,19 +21,21 @@ with gs_outbound_orgs as (
 
 gs_inbound_orgs as (
     select
-        organization_name,
-        organization_id,
-        hris,
-        region_rev_ops,
-        csm_manager,
-        status,
-        contractor_eor_provider,
-        global_payroll
-    from {{ ref('stg_gainsight_deel__company') }}
+        c.organization_name,
+        c.organization_id,
+        c.hris,
+        coalesce(c.region_rev_ops, iae.region_enriched) as region_revops,
+        c.csm_manager,
+        c.status,
+        c.contractor_eor_provider,
+        c.global_payroll
+    from {{ ref('stg_gainsight_deel__company') }} as c
+        left join {{ ref('int_account_enriched') }} as iae
+            on c.organization_id = iae.organization_id
     where
-        (hris = 'Rippling' or contractor_eor_provider = 'Rippling' or global_payroll = 'Rippling')
-        and region_rev_ops is not null
-        and status = 'Active'
+        (c.hris = 'Rippling' or c.contractor_eor_provider = 'Rippling' or c.global_payroll = 'Rippling' or c.domestic_payroll in ('Rippling Payroll', 'Rippling PEO', 'Rippling'))
+        and region_revops is not null
+        and c.status = 'Active'
 ),
 
 order_form as (
@@ -59,7 +61,7 @@ opportunities as (
         gsi.organization_name,
         gsi.organization_id,
         gso.csm_client_segment,
-        gsi.region_rev_ops,
+        gsi.region_revops,
         gsi.hris as hris_provider,
         gsi.contractor_eor_provider,
         gsi.global_payroll,

@@ -234,7 +234,7 @@
   owner: customer_success 
   type: send_query_results
   schedule_interval: '30 14 * * 4'
-  channel: C096TSTMBE2
+  channel: C089VMP74RZ
   message: |
     :bar_chart: Weekly Opportunity Report
     Please find all the opportunities flagged for this week below.
@@ -244,7 +244,7 @@
   owner: customer_success 
   type: query_output_to_message
   schedule_interval: '30 14 * * 4'
-  channel: C096TSTMBE2
+  channel: C089VMP74RZ
   message: ''
   model: alert_cs_rippling_war_room_msg
 

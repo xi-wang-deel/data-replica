@@ -15,11 +15,11 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__company__organization_name") }}
 
-      - name: region_rev_ops
+      - name: region_revops
         description: |
           {{ doc("stg_gainsight_deel__company__region_rev_ops") }}
       
-      - name: hris
+      - name: hris_provider
         description: |
           {{ doc("stg_gainsight_deel__company__hris") }}
 
@@ -51,10 +51,14 @@ models:
         description: |
           {{ doc("dim_organization__count_eor_contracts_active") }}
       
-      - name: has_active_order_form
+      - name: had_order_form_signed_last_week
         description: |
-          {{ doc("dim_organization__has_active_order_form") }}
+          {{ doc("alert_cs_personio_war_room__had_order_form_signed_last_week") }}
       
-      - name: client_engagement_status
+      - name: had_order_form_signed_since_initiative
+        description: |
+          {{ doc("alert_cs_personio_war_room__had_order_form_signed_since_initiative") }}
+      
+      - name: engagement_curve
         description: |
           {{ doc("int_organization_engagement_daily__client_engagement_status") }}
