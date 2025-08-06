@@ -145,13 +145,6 @@
         where month_date = date_trunc(month, current_date) - interval '6 Month'
     ),
 
-    deel_it_organizations as (
-        select distinct
-            organization_id,
-            organization_uuid as deel_it_organization_id
-        from {{ ref('base_hofy_organizations') }}
-    ),
-
     --------- Import contract core model ---------
     -- Todo: All of this logic should be moved to fact_contracts  - or have it added to an activity model
     --  -- possibly a column for is_terminated and a timestamp for creation
@@ -599,19 +592,10 @@
         from {{ ref('int_csm_segment') }}
     ),
 
-    deel_it_booleans as (
-        select
-            deel_organization_uuid as organization_uuid,
-            mdm_enabled as is_mdm_enabled,
-            host_agent_enabled as is_host_agent_enabled
-        from {{ ref('fact_deel_it_organizations') }}
-        where organization_uuid is not null
-        qualify (row_number() over( partition by organization_uuid order by created_at desc)) = 1
-    ),
-
     dlm_enrollment as (
         select
             assigned_organization_id as organization_uuid,
+            is_dlm_enrolled,
             count(distinct id) as total_dlm_enrolled_items
         from {{ ref('fact_deel_it_items') }}
         where
@@ -619,7 +603,36 @@
             and is_dlm_enrolled
             and dlm_enrollment_date >= ((dateadd('month', -12, date_trunc('month', current_date()))))
             and organization_uuid is not null
-        group by 1
+        group by 1, 2
+    ),
+
+    deel_it as (
+        select
+            bho.organization_id,
+            bho.organization_uuid as deel_it_organization_id,
+            bho.hofy_organization_id,
+            'https://admin.app.hofy.com/organizations/' || bho.hofy_organization_id || '/details' as hofy_admin_link,
+            -- booleans
+            dio.mdm_enabled as is_mdm_enabled,
+            dio.host_agent_enabled as is_host_agent_enabled,
+            dio.has_used_rentals,
+            dio.service_desk_enabled as is_service_desk_enabled,
+            case when dio.byod_activation_fee_amount is not null then true end as has_byod,
+            case when sum(diot.paid_seats) > 1 then true end as has_deel_it_policies_outside_default,
+            count(case when inv.status = 'overdue' then inv.id end) as count_deel_it_overdue_invoices
+        from {{ ref('fact_deel_it_organizations') }} as dio
+            left join {{ ref('base_hofy_organizations') }} as bho
+                on dio.deel_organization_uuid = deel_it_organization_id
+            left join {{ ref('dim_deel_it_organizations_tiers') }} as diot
+                on bho.hofy_organization_id = diot.organization_id
+            left join {{ ref('fact_deel_it_invoices') }} as inv
+                on bho.hofy_organization_id = inv.organization_id
+        group by all
+        -- There are multiple hofy_organization_id per organization_id. Retrieve only one of them.
+        qualify row_number() over (
+            partition by bho.organization_id
+            order by bho.hofy_organization_id desc
+        ) = 1
     ),
 
     safeguard_migration_status as (
@@ -698,7 +711,7 @@
             o.organization_uuid,
             o.sf_account_id,
             o.slack_channel_id,
-            deel_it_organizations.deel_it_organization_id,
+            deel_it.deel_it_organization_id,
 
             -- Strings
             o.admin_link,
@@ -719,6 +732,7 @@
             gsc.gsc_churn_reason,
             gsc.gsc_churn_sub_reason,
             business_unit_metrics.expected_csm_client_segment,
+            deel_it.hofy_admin_link,
             -- Numbers
             -- Misc
             o.org_age_in_months,
@@ -752,6 +766,7 @@
             o.count_eor_overdue_invoices,
             ahpc.count_active_pwac,
             ahpc.count_active_non_pwac,
+            deel_it.count_deel_it_overdue_invoices,
 
             -- Contracts
             o.count_milestone_contracts_active as count_contracts_active_milestone,
@@ -868,13 +883,18 @@
             high_growth_flag.is_high_growth_client_6m_based_on_initial_segment,
             high_growth_flag.is_high_growth_client_12m_based_on_initial_segment,
             coalesce(pfrl.organization_id is not null, false) as is_in_payroll_funding_reminders_list,
-            dit.is_mdm_enabled,
-            dit.is_host_agent_enabled,
+            deel_it.is_mdm_enabled,
+            deel_it.is_host_agent_enabled,
+            deel_it.is_service_desk_enabled,
+            deel_it.has_byod,
+            deel_it.has_used_rentals,
+            deel_it.has_deel_it_policies_outside_default,
             sms.is_sgp,
             sorg.is_churned_end_of_month,
             sorg.is_active_start_of_month,
             sorg.is_missing_churn_main_reason,
             case when dcs.is_churned = 1 then 'Churned' else 'Not churned' end as deel_it_churn_status,
+            dlm.is_dlm_enrolled,
 
             -- Dates
             o.min_payment_date,
@@ -943,8 +963,6 @@
                 on o.organization_id = ic_pending.organization_id
             left join gp_soft_hard_churn as gp_churn
                 on o.organization_id = gp_churn.organization_id
-            left join deel_it_organizations
-                on o.organization_id = deel_it_organizations.organization_id
             left join usp_overdue
                 on o.organization_id = usp_overdue.organization_id
             left join high_growth_flag
@@ -959,8 +977,6 @@
                 on o.organization_id = business_unit_metrics.organization_id
             left join csm_segment
                 on o.organization_id = csm_segment.organization_id
-            left join deel_it_booleans as dit
-                on o.organization_uuid = dit.organization_uuid
             left join dlm_enrollment as dlm
                 on o.organization_uuid = dlm.organization_uuid
             left join safeguard_migration_status as sms
@@ -973,6 +989,8 @@
                 on o.organization_id::text = gsc.organization_id
             left join active_hris_pwac_contracts as ahpc
                 on o.organization_id = ahpc.organization_id
+            left join deel_it
+                on o.organization_id = deel_it.organization_id
     )
 
     select *

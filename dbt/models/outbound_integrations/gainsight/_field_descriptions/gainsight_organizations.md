@@ -347,3 +347,19 @@ Count of distinct hris contracts that don't have is_app_experience_lightweight.
 {% docs gainsight_organizations__count_active_pwac %}
 Count of distinct hris contracts that have is_app_experience_lightweight. 
 {% enddocs %}
+
+{% docs gainsight_organizations__has_byod %}
+Boolean from byod activation fee (if not null then has_byod is true)
+{% enddocs %}
+
+{% docs gainsight_organizations__has_deel_it_policies_outside_default %}
+Boolean to flag if they have created IT policies outside of default. Logic is true if the number of paid seats is bigger than 1.
+{% enddocs %}
+
+{% docs gainsight_organizations__count_deel_it_overdue_invoices %}
+Total number of overdue invoices for deel IT contracts
+{% enddocs %}
+
+{% docs gainsight_organizations__hofy_admin_link %}
+Link to admin in hofy, formed by url + hofy_uuid
+{% enddocs %}

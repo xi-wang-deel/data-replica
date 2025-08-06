@@ -647,3 +647,31 @@ models:
       - name: count_active_non_pwac
         description: |
           {{ doc("gainsight_organizations__count_active_non_pwac") }}
+      
+      - name: has_used_rentals
+        description: |
+          {{ doc("fact_deel_it_organizations__has_used_rentals") }}
+      
+      - name: is_service_desk_enabled
+        description: |
+          {{ doc("fact_deel_it_organizations__service_desk_enabled") }}
+      
+      - name: has_byod
+        description: |
+          {{ doc("gainsight_organizations__has_byod") }}
+      
+      - name: is_dlm_enrolled
+        description: |
+          {{ doc("fact_deel_it_items__is_dlm_enrolled") }}
+      
+      - name: has_deel_it_policies_outside_default
+        description: |
+          {{ doc("gainsight_organizations__has_deel_it_policies_outside_default") }}
+      
+      - name: count_deel_it_overdue_invoices
+        description: |
+          {{ doc("gainsight_organizations__count_deel_it_overdue_invoices") }}
+      
+      - name: hofy_admin_link
+        description: |
+          {{ doc("gainsight_organizations__hofy_admin_link") }}

@@ -74,6 +74,7 @@ final as (
         expected_csm_client_segment,
         -- Numbers
         count_eor_overdue_invoices,
+        count_deel_it_overdue_invoices,
         -- Misc
         org_age_in_months,
         churn_predicted_probability,
@@ -206,6 +207,11 @@ final as (
         is_active_start_of_month,
         is_missing_churn_main_reason,
         deel_it_churn_status,
+        has_used_rentals,
+        is_service_desk_enabled,
+        has_byod,
+        is_dlm_enrolled,
+        has_deel_it_policies_outside_default,
         -- Dates
         min_payment_date,
         max_payment_date,
