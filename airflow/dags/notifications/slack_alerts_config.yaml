@@ -1200,3 +1200,14 @@
     We look at the avg output metric value of the given the day per feature when calculating this.
   model: alert_pdh_feature_adoption_monitoring
   slack_users_column: slack_user_id
+
+- name: alert_revenue_new_deel_it_line_item_types
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@weekly'
+  channel: C08UM8K15E1
+  message: |
+    New Deel IT line item type which is not present in the revenue models:
+    
+    cc: <@U044KT6KV9R> <@U055JM3494J>
+  model: alert_revenue_new_deel_it_line_item_types
