@@ -6,7 +6,8 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_wiki',
     unique_key = 'unique_key',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 
