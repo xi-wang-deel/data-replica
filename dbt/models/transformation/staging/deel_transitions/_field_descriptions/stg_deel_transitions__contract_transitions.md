@@ -4,6 +4,10 @@
 PK of the table
 {% enddocs %}
 
+{% docs deel_transitions__contract_transitions__mass_contract_transition_id %}
+ID of mass transition null if not a mass transition
+{% enddocs %}
+
 {% docs deel_transitions__contract_transitions__old_contract_oid %}
 The contract id that the transition is initiated from
 {% enddocs %}

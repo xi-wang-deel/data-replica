@@ -533,6 +533,10 @@ or
 based on whether the contract has been flagged as fake upon manual review.
 {% enddocs %}
 
+{% docs int_contracts__is_deel_internal_worker %}
+Flag indicating if contract is from a deel internal worker or not
+{% enddocs %}
+
 {% docs int_contracts__is_contract_created_via_deel_talent %}
 Flag indicating if the given contract is created for the candidate sourced through the Deel Talent (vms) flow.
 {% enddocs %}
@@ -624,4 +628,46 @@ Flag (T/F) indicating if fertility benefit is mandatory for the employee, empty 
 
 {% docs int_contracts__is_mental_health_benefit_mandatory %}
 Flag (T/F) indicating if mental health benefit is mandatory for the employee, empty for IC and PEO contracts
+{% enddocs %}
+
+{% docs int_contracts__employment_country_common_name %}
+Common name of employment country
+{% enddocs %}
+
+{% docs int_contracts__employment_country_full_name %}
+full name of employment country
+{% enddocs %}
+
+{% docs int_contracts__employment_country_official_name %}
+official name of employment country
+{% enddocs %}
+
+{% docs int_contracts__employment_country_deel_region %}
+deel region of employment country
+{% enddocs %}
+
+{% docs int_contracts__employment_country_sub_region %}
+sub region of employment country
+{% enddocs %}
+
+employment_country_deel_region
+
+{% docs int_contracts__employment_state_final %}
+final employment state
+{% enddocs %}
+
+{% docs int_contracts__org_first_payment_date %}
+organizations first payment date
+{% enddocs %}
+
+{% docs int_contracts__salary_insight_evaluation_score %}
+Full name of employment country
+{% enddocs %}
+
+{% docs int_contracts__is_contract_misclassification_assesment_eligible %}
+Flag (T/F) indicating if contract is eligible for misclassification assessment
+{% enddocs %}
+
+{% docs int_contracts__client_last_login_at %}
+Last login time of client
 {% enddocs %}

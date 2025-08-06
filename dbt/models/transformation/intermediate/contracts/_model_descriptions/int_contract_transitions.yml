@@ -18,6 +18,10 @@ models:
           - unique
           - not_null
 
+      - name: mass_contract_transition_id
+        description: |
+          {{ doc("deel_transitions__contract_transitions__mass_contract_transition_id") }}
+
       - name: old_contract_oid
         description: |
           {{ doc("deel_transitions__contract_transitions__old_contract_oid") }}

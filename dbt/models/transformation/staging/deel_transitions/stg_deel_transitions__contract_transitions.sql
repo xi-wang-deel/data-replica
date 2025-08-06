@@ -12,6 +12,7 @@ with final as (
     select
         -- IDs
         id as contract_transition_id,
+        mass_contract_transition_id,
         old_contract_oid,
         new_contract_oid,
 

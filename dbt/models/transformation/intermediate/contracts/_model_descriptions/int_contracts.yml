@@ -24,10 +24,6 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__client_profile_id") }}
 
-      - name: contractor_profile_id
-        description: |
-          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
-
       - name: creator_profile_id
         description: |
           {{ doc("stg_deel_public__contract__creator_profile_id") }}
@@ -35,10 +31,6 @@ models:
       - name: hris_profile_id
         description: |
           {{ doc("stg_deel_public__contract__hris_profile_id") }}
-
-      - name: employee_profile_id
-        description: |
-          {{ doc("stg_deel_public__eor_contracts__employee_profile_id") }}
 
       - name: organization_id
         description: |
@@ -131,10 +123,6 @@ models:
       - name: is_currently_draft
         description: |
           {{ doc("int_contracts__is_currently_draft") }}
-
-      - name: eor_employee_contract_status
-        description: |
-          {{ doc("int_eor_contract_mapping__eor_employee_contract_status") }}
 
       - name: people_list_status
         description: |
@@ -260,10 +248,6 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__termination_notice_days_group") }}
 
-      - name: contract_po_number
-        description: |
-          {{ doc("int_contracts__contract_po_number") }}
-
       - name: hiring_objective
         description: |
           {{ doc("int_contracts__hiring_objective") }}
@@ -291,10 +275,6 @@ models:
       - name: ic_withholding_tax_percentage
         description: |
           {{ doc("stg_deel_public__contract__withholding_tax_percentage") }}
-
-      - name: approves
-        description: |
-          {{ doc("stg_deel_public__contract__approves") }}
 
       - name: is_active_now
         description: |
@@ -376,10 +356,6 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
 
-      - name: signed_completion_date
-        description: |
-          {{ doc("stg_deel_public__contract__signed_completion_date") }}
-
       - name: effective_date
         description: |
           {{ doc("stg_deel_public__contract__effective_date") }}
@@ -407,14 +383,6 @@ models:
       - name: eor_expected_pay_date
         description: |
           {{ doc("int_contracts__eor_expected_pay_date") }}
-
-      - name: ic_paid_work_last_complete_month
-        description: |
-          {{ doc("int_contracts__ic_paid_work_last_complete_month") }}
-
-      - name: ic_contractor_invited_at
-        description: |
-          {{ doc("int_contracts__ic_contractor_invited_at") }}
 
       - name: ic_client_invited_at
         description: |
@@ -499,10 +467,6 @@ models:
       - name: deel_hr_access_status_changed_at
         description: |
           {{ doc("base_organization__deel_hr_access_status_changed_at") }}
-
-      - name: first_payment_date
-        description: |
-          {{ doc("base_organization__first_payment_date") }}
 
       - name: worker_user_id
         description: |
@@ -628,17 +592,9 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__created_at") }}
 
-      - name: client_last_login
-        description: |
-          {{ doc("stg_deel_public__profile__last_login") }}
-
       - name: client_email_onboarded_at
         description: |
           {{ doc("int_contracts__email_onboarded_at") }}
-
-      - name: is_contract_terminated
-        description: |
-          {{ doc("int_contracts__is_contract_terminated") }}
 
       - name: is_termination_addressable
         description: |
@@ -1038,11 +994,7 @@ models:
 
       - name: paid_work_last_complete_month_amount_usd
         description: |
-          {{ doc("int_contract_payment_aggregates__paid_work_last_complete_month_amount_usd") }}
-
-      - name: first_payment_date
-        description: |
-          {{ doc("base_organization__first_payment_date") }}           
+          {{ doc("int_contract_payment_aggregates__paid_work_last_complete_month_amount_usd") }}         
 
       - name: termination_updated_at
         description: |
@@ -1152,10 +1104,6 @@ models:
         description: |
           {{ doc("int_mobility_contract_documents__case_type_id") }}
 
-      - name: case_type_name
-        description: |
-          {{ doc("int_mobility_contract_documents__case_type_name") }}
-
       - name: document_type_id
         description: |
           {{ doc("int_mobility_contract_documents__document_type_id") }}
@@ -1236,10 +1184,6 @@ models:
         description: |
           {{ doc("int_contract_movements__is_activated_before_reactivation") }}
 
-      - name: avg_monthly_revenue_next
-        description: |
-          {{ doc("int_contract_movements__avg_monthly_revenue_next") }}
-
       - name: contract_id_next
         description: |
           {{ doc("int_contract_movements__contract_id_next") }}
@@ -1267,10 +1211,6 @@ models:
       - name: reactivation_is_within_abs90_days
         description: |
           {{ doc("int_contract_movements__reactivation_is_within_abs90_days") }}
-
-      - name: total_revenue_diff
-        description: |
-          {{ doc("int_contract_movements__total_revenue_diff") }}
 
       - name: is_contract_payable_current_month
         description: |
@@ -1304,10 +1244,6 @@ models:
         description: |
           {{ doc("int_contracts__is_working_remotely") }}
 
-      - name: first_payment_date
-        description: |
-          {{ doc("base_organization__first_payment_date") }}
-
       - name: shield_has_early_termination_mta
         description: |
           {{ doc("int_contracts__shield_has_early_termination_mta") }}
@@ -1315,6 +1251,10 @@ models:
       - name: is_likely_fake_contract
         description: |
           {{ doc("int_contracts__is_likely_fake_contract") }}
+
+      - name: is_deel_internal_worker
+        description: |
+          {{ doc("int_contracts__is_deel_internal_worker") }}
 
       - name: signature_request_id
         description: |
@@ -1324,6 +1264,10 @@ models:
         description: |
           {{ doc("int_contracts__is_contract_created_via_deel_talent") }}
       
+      - name: worker_name_birthdate_id
+        description: |
+          {{ doc("int_contracts__worker_name_birthdate_id") }}
+
       - name: worker_name_birthdate_id
         description: |
           {{ doc("int_contracts__worker_name_birthdate_id") }}
@@ -1419,3 +1363,43 @@ models:
       - name: is_mental_health_benefit_mandatory
         description: |
               {{ doc("int_contracts__is_mental_health_benefit_mandatory") }}
+
+      - name: employment_country_common_name
+        description: |
+          {{ doc("int_contracts__employment_country_common_name") }}
+
+      - name: salary_insight_evaluation_score
+        description: |
+          {{ doc("int_salary_insights_evaluation__salary_insight_evaluation_score") }}
+
+      - name: is_contract_misclassification_assesment_eligible
+        description: |
+          {{ doc("int_contracts__is_contract_misclassification_assesment_eligible") }}
+
+      - name: client_last_login_at
+        description: |
+          {{ doc("int_contracts__client_last_login_at") }}
+          
+      - name: employment_country_full_name
+        description: |
+          {{ doc("int_contracts__employment_country_full_name") }}
+
+      - name: employment_country_official_name
+        description: |
+          {{ doc("int_contracts__employment_country_official_name") }}
+
+      - name: org_first_payment_date
+        description: |
+          {{ doc("int_contracts__org_first_payment_date") }}
+
+      - name: employment_state_final
+        description: |
+          {{ doc("int_contracts__employment_state_final") }}
+
+      - name: employment_country_deel_region
+        description: |
+          {{ doc("int_contracts__employment_country_deel_region") }}
+
+      - name: employment_country_sub_region
+        description: |
+          {{ doc("int_contracts__employment_country_sub_region") }}

@@ -25,6 +25,7 @@ final as (
 
         -- Ids
         t.contract_transition_id,
+        t.mass_contract_transition_id,
         t.old_contract_oid,
         t.old_organization_id,
         t.old_hris_profile_id,

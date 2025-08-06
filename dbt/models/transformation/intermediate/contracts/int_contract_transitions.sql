@@ -30,6 +30,7 @@ final as (
 
         -- IDs
         ct.contract_transition_id,
+        ct.mass_contract_transition_id,
         ct.old_contract_oid,
         c_old.contract_id as old_contract_id,
         c_old.organization_id as old_organization_id,
@@ -46,7 +47,7 @@ final as (
         ct.new_contract_type_main,
         ct.transition_status,
 
-        -- Booelans
+        -- Booleans
         c_old.is_shielded as is_old_contract_shielded,
         c_new.is_shielded as is_new_contract_shielded,
 
