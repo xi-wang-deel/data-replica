@@ -40,7 +40,7 @@ misclassification_assessments as (
         and misclassification_assessment_result in ('Employee', 'Ambiguous', 'Independent Contractor')
         and assessment_status = 'COMPLETED'
     {% if is_incremental() %}  --noqa
-        and created_at >= (select max(event_at)::date from {{ this }}) - interval '3 days' --noqa
+        and created_at >= (select max(event_at)::date from {{ this }}) - interval '4 days' --noqa
     {% endif %}  --noqa
 ),
 
@@ -48,7 +48,7 @@ eor_contracts as (
     select *
     from {{ ref('int_eor_contracts') }}
     {% if is_incremental() %}  --noqa
-    where quote_requested_at >= (select max(event_at)::date from {{ this }}) - interval '3 days' --noqa
+    where quote_requested_at >= (select max(event_at)::date from {{ this }}) - interval '6 days' --noqa
     {% endif %}  --noqa
 ),
 
