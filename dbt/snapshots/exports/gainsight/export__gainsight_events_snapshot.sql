@@ -667,7 +667,9 @@
             left join payroll_cycle_quality as pcq
                 on fpc.payroll_event_id = pcq.payroll_event_id
         -- only bad payroll cycle quality
-        where pcq.payroll_cycle_quality = 'bad'
+        where
+            pcq.payroll_cycle_quality = 'bad'
+            and cycle_end_date <= current_date
         group by 1, 2, 3, 4, 5, 6, 7
     ),
 
