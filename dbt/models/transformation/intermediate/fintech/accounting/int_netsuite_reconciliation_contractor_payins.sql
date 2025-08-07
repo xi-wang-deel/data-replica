@@ -50,7 +50,12 @@ netsuite_by_invoice as ( /* ns group by invoice_id */
         account_number as ns_account_number
 
     from load_netsuite
-    where invoice_id is not null
+    where
+        invoice_id is not null
+        and (
+            external_id_prefix in ('INVOICE_PAID_TO_CONTRACTOR', 'INVOICE_PAID_TO_INTERNAL_CONTRACTOR', 'INVOICE_PAID_TO_VENDOR')
+            or external_id_prefix is null
+        )
     group by all
 ),
 
@@ -178,8 +183,8 @@ netsuite_by_cross_border_refund_transaction as ( /* ns group by transaction id *
         array_to_string(array_agg(tl.journal_entry_id), ',') as ns_journal_entry_id,
         array_to_string(array_agg(tl.transaction_id), ',') as ns_list_transaction_id,
         array_to_string(array_agg(tl.currency), ',') as ns_currency,
-        array_to_string(array_agg(created_by_email), ',') as ns_created_by_email,
-        account_number as ns_account_number
+        array_to_string(array_agg(tl.created_by_email), ',') as ns_created_by_email,
+        tl.account_number as ns_account_number
 
     from load_netsuite as tl
         left join int_contractor_withdrawals_fintech_margin as wfm
