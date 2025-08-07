@@ -6,6 +6,15 @@
     tags = ['bi_daily']
 ) }}
 
+{% set primary_product_mapping = {
+    'deel it': 'it',
+    'deel engage': 'eng',
+    'immigration': 'mob',
+    'recruitment': 'eor',
+    'us payroll': 'usp',
+    'compensation': 'comp'
+} %}
+
 with leads as (
     select * from {{ ref('stg_salesforce_deel__leads') }}
 ),
@@ -96,7 +105,10 @@ lead_contact as (
         coalesce(contacts.lead_source_assets, leads.lead_source_assets) as lead_source_assets,
         coalesce(contacts.organic_lead_source, leads.organic_lead_source) as organic_lead_source,
         coalesce(contacts.partner_lead_source, leads.partner_lead_source) as partner_lead_source,
-        lower(coalesce(contacts.products_of_interest, leads.products_of_interest)) as products_of_interest,
+        {% for i in range(primary_product_mapping|length) %} -- noqa
+        replace({% endfor %}lower(coalesce(contacts.products_of_interest, leads.products_of_interest)) -- noqa
+        {% for key, value in primary_product_mapping.items() %}, '{{ key }}', '{{ value }}') -- noqa
+        {% endfor %} as products_of_interest, -- noqa
         coalesce(contacts.status, leads.status) as prospect_status,
         coalesce(contacts.sub_status, leads.sub_status) as prospect_sub_status,
         coalesce(contacts.status_details, leads.status_details) as prospect_status_details,
