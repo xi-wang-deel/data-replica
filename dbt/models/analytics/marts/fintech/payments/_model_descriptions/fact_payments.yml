@@ -188,3 +188,19 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_payments__payment__updated_at") }}
+
+      - name: is_successful_retry
+        description: |
+          {{ doc("int_payments_payment__is_successful_retry") }}
+
+      - name: has_retry_new_method
+        description: |
+          {{ doc("int_payments_payment__has_retry_new_method") }}
+
+      - name: is_successful_retry_new_bank_details
+        description: |
+          {{ doc("int_payments_payment__is_successful_retry_new_bank_details") }}
+
+      - name: funds_distribution
+        description: |
+          {{ doc("stg_deel_payments_method__funds_distribution") }}

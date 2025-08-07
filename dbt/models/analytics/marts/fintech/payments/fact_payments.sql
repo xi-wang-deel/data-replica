@@ -51,9 +51,13 @@ select
     fees_provider_cost_transaction,
     fees_provider_cross_border,
     fees_user_rate,
+    funds_distribution,
 
     -- Booleans
     is_error,
+    has_retry_new_method,
+    is_successful_retry,
+    is_successful_retry_new_bank_details,
 
     -- Dates
 

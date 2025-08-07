@@ -51,6 +51,7 @@ with final as (
         p.fees_provider_cost_transaction,
         p.fees_provider_cross_border,
         p.fees_user_rate,
+        m.funds_distribution,
 
         -- Booleans
         p.is_error,

@@ -211,3 +211,7 @@ models:
       - name: client_type
         description: |
           {{ doc("stg_deel_payments_method__client_type") }}
+
+      - name: funds_distribution
+        description: |
+          {{ doc("stg_deel_payments_method__funds_distribution") }}

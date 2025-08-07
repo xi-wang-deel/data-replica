@@ -106,10 +106,14 @@ select
     p.fees_provider_cost_transaction,
     p.fees_provider_cross_border,
     p.fees_user_rate,
+    p.funds_distribution,
 
     -- Booleans
     p.is_error,
     p.error_message,
+    p.has_retry_new_method,
+    p.is_successful_retry,
+    p.is_successful_retry_new_bank_details,
 
     -- Dates
 
