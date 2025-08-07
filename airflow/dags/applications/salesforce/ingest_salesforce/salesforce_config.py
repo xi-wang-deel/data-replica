@@ -165,10 +165,6 @@ MODELS_CONFIG = {
         "skip_old_failed": True,
         "column_mappings": {
             "contact_id": "ID",
-            "mql_product_category": "MQL_Product_Category__c",
-            "last_marketing_qualified_at": "Sales_Ready_Lead_Date__c",
-            "last_marketing_qualified_reason": "MQL_Reason__c",
-            "last_marketing_qualified_reason_details": "MQL_Reason_Details__c",
             "country_enriched": "Location_Data_Vendor__c",
             "job_title_enriched": "Job_Title_Data_Vendor__c",
             "linkedin_profile_url_enriched": "Linkedin_URL_Data_Vendor__c",
@@ -176,6 +172,22 @@ MODELS_CONFIG = {
             "management_level_enriched": "Seniority_Data_Vendor__c",
             "department_enriched": "Department_Data_Vendor__c",
             "city_enriched": "City_Data_Vendor__c",
+        },
+    },
+    "contact_marketing_qualification": {
+        "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_contact_marketing_qualification",  # noqa: E501
+        "pk": "ID",
+        "schedule_interval": "0 */2 * * *",
+        "salesforce_object": "Contact",
+        "ingestion_type": "upsert",
+        "skip_old_failed": True,
+        "column_mappings": {
+            "contact_id": "ID",
+            "last_marketing_qualified_at_formatted": "Sales_Ready_Lead_Date__c",
+            "last_marketing_qualified_reason": "MQL_Reason__c",
+            "last_marketing_qualified_reason_details": "MQL_Reason_Details__c",
+            "last_mql_product_category": "MQL_Product_Category__c",
+            "last_mql_type": "MQL_TYPE_GTM__c",
         },
     },
     "lead": {
@@ -187,10 +199,6 @@ MODELS_CONFIG = {
         "skip_old_failed": True,
         "column_mappings": {
             "lead_id": "ID",
-            "mql_product_category": "MQL_Product_Category__c",
-            "last_marketing_qualified_at": "Sales_Ready_Lead_Date__c",
-            "last_marketing_qualified_reason": "MQL_Reason__c",
-            """concat('"',last_marketing_qualified_reason_details, '"')""": "MQL_Reason_Details__c",
             "country_enriched": "Location_Data_Vendor__c",
             "job_title_enriched": "Job_Title_Data_Vendor__c",
             "linkedin_profile_url_enriched": "Linkedin_URL_Data_Vendor__c",
@@ -198,6 +206,22 @@ MODELS_CONFIG = {
             "management_level_enriched": "Seniority_Data_Vendor__c",
             "city_enriched": "City_Data_Vendor__c",
             "department_enriched": "Department_Data_Vendor__c",
+        },
+    },
+    "lead_marketing_qualification": {
+        "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_lead_marketing_qualification",  # noqa: E501
+        "pk": "ID",
+        "schedule_interval": "0 */2 * * *",
+        "salesforce_object": "Lead",
+        "ingestion_type": "upsert",
+        "skip_old_failed": True,
+        "column_mappings": {
+            "lead_id": "ID",
+            "last_marketing_qualified_at_formatted": "Sales_Ready_Lead_Date__c",
+            "last_marketing_qualified_reason": "MQL_Reason__c",
+            "last_marketing_qualified_reason_details": "MQL_Reason_Details__c",
+            "last_mql_product_category": "MQL_Product_Category__c",
+            "last_mql_type": "MQL_TYPE_GTM__c",
         },
     },
     "opportunity": {
