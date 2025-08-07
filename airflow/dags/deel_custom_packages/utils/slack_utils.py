@@ -327,11 +327,25 @@ class SlackMessages:
                     f"\n{SlackFormatter.format_slack_id('S07LYSCM3PZ')}"  # slack id for Data Platform AE team
                     f"\n\n```\n{table} ```"
                 )
-                self.send_message(
-                    message=final_msg,
-                    context=context,
-                    channel=DATA_PIPELINE_CHANNEL if self.is_prod else TEST_SLACK_CHANNEL,
-                )
+                try:
+                    self.send_message(
+                        message=final_msg,
+                        context=context,
+                        channel=slack_channel if self.is_prod else TEST_SLACK_CHANNEL
+                    )
+
+                except Exception as e:
+                    log.error(f"Error sending message to Slack, sending to data-pipeline-error-alerts instead. {e}")
+                    warning_msg = (
+                        f"This message could not be sent to the configured slack channel {slack_channel}."
+                        "\nPlease check that the channel exists\n"
+                    )
+                    warning_msg += final_msg
+                    self.send_message(
+                        message=warning_msg,
+                        context=context,
+                        channel=DATA_PIPELINE_CHANNEL if self.is_prod else TEST_SLACK_CHANNEL
+                    )
 
     def send_dbt_failure_alert(
         self,
