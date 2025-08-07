@@ -33,7 +33,7 @@ view: derived_payroll_payslips_per_prm {
              ea.assigned_full_name,
              ac.count_published_payslips,
              ac.count_prm_assigned,
-             eef.factor_adjustment as nomalized_entity_size,
+             eef.factor_adjustment as normalized_entity_size,
              ac.count_published_payslips/nullif(ac.count_prm_assigned,0) as count_payslips_per_prm,
              1/nullif(ac.count_prm_assigned,0)  as count_cycles_per_prm,
              eef.factor_adjustment/nullif(ac.count_prm_assigned,0)  as count_norm_entities_per_prm
@@ -152,7 +152,7 @@ view: derived_payroll_payslips_per_prm {
     sql: ${TABLE}."COUNT_CYCLES_PER_PRM" ;;
   }
 
-  dimension: nomalized_entity_size {
+  dimension: normalized_entity_size {
     type: number
     sql: ${TABLE}."NORMALIZED_ENTITY_SIZE" ;;
   }
@@ -172,9 +172,10 @@ view: derived_payroll_payslips_per_prm {
 
 
   measure: sum_normalized_entities {
-    type: sum
-    sql: ${nomalized_entity_size} ;;
-    description: "number of normalized entities"
+    type: number
+    # Division by count to dedupe multiple assignees per payroll event
+    sql: SUM(${normalized_entity_size}) / COUNT(${payroll_event_id}) ;;
+    description: "total normalized entities"
     drill_fields: [payroll_event_id, dim_legal_entity.legal_entity_name, payroll_legal_entity_id, payroll_legal_entity_country_code, cycle_start_date, cycle_start_date, cycle_action_state, cycle_state]
   }
 
@@ -199,11 +200,19 @@ view: derived_payroll_payslips_per_prm {
     drill_fields: [payroll_event_id, dim_legal_entity.legal_entity_name, payroll_legal_entity_id, payroll_legal_entity_country_code, cycle_start_date, cycle_start_date, count_payslips_per_prm, count_published_payslips]
   }
 
-  measure: count_norm_entities_by_prm {
-    type: sum
-    sql: ${count_norm_entities_per_prm} ;;
-    description: "total published payslips by PRM"
-    drill_fields: [payroll_event_id, dim_legal_entity.legal_entity_name, payroll_legal_entity_id, payroll_legal_entity_country_code, cycle_start_date, cycle_start_date, count_norm_entities_per_prm]
+  measure: sum_prm_assigned {
+    type: count_distinct
+    sql: ${assigned_email} ;;
+    description: "total number of unique PRMs assigned across all cycles (count distinct assignee emails)"
+    drill_fields: [assigned_email, assigned_full_name, payroll_event_id, dim_legal_entity.legal_entity_name, payroll_legal_entity_id, payroll_legal_entity_country_code, cycle_start_date]
+  }
+
+  measure: avg_normalized_entities_per_prm {
+    type: number
+    sql: ${sum_normalized_entities} / NULLIF(${sum_prm_assigned}, 0) ;;
+    description: "average normalized entities per PRM when aggregated at any granularity (total normalized entities ÷ total PRMs)"
+    value_format_name: decimal_2
+    drill_fields: [payroll_event_id, dim_legal_entity.legal_entity_name, payroll_legal_entity_id, payroll_legal_entity_country_code, cycle_start_date, cycle_start_date, normalized_entity_size, count_prm_assigned]
   }
 
 
@@ -218,7 +227,7 @@ view: derived_payroll_payslips_per_prm {
       assigned_user_id,
       assigned_email,
       assigned_full_name,
-      nomalized_entity_size,
+      normalized_entity_size,
       count_published_payslips,
       count_prm_assigned,
       count_payslips_per_prm,
