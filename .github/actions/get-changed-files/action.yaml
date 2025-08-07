@@ -19,6 +19,8 @@ runs:
             - '**.py'
           every:
             - '**'
+          pdh:
+            - dbt/models/transformation/intermediate/core/product_data_hub/features/**
         include_all_old_new_renamed_files: true
 
     - name: Set Changed Files Outputs
@@ -31,6 +33,7 @@ runs:
         DELETED_FILES: ${{ steps.changed-files.outputs.every_deleted_files }}
         RENAMED_FILES: ${{ steps.changed-files.outputs.all_old_new_renamed_files }}
         CHANGED_FILES: ${{ steps.changed-files.outputs.every_all_changed_files }}
+        DBT_PDH_ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.pdh_all_changed_files }}
       shell: bash
       run: |
         echo "dbt changed files:\n $DBT_ALL_CHANGED_FILES"
@@ -38,6 +41,7 @@ runs:
         echo "PYTHON changed files:\n $PYTHON_ALL_CHANGED_FILES"
         echo "AIRFLOW changed files:\n $AIRFLOW_ALL_CHANGED_FILES"
         echo "CHANGED FILES:\n $CHANGED_FILES"
+        echo "PDH changed files:\n $DBT_PDH_ALL_CHANGED_FILES"
 
         # Handle renamed files
         IFS=' ' read -r -a renamed_files_array <<< "$RENAMED_FILES"
@@ -64,7 +68,8 @@ runs:
         echo "changed_dbt_models=$changed_dbt_models" >> "$GITHUB_ENV"
         echo "changed_airflow_files=$AIRFLOW_ALL_CHANGED_FILES" >> "$GITHUB_ENV"
         echo "deleted_files=${all_deleted_files[@]}" >> "$GITHUB_ENV"
-        
+        echo "changed_pdh_files=$DBT_PDH_ALL_CHANGED_FILES" >> "$GITHUB_ENV"
+
         # Set branching checkers
         if [ "${PYTHON_ALL_CHANGED_FILES[*]}" != "" ]; then
           echo "run_py_checks=true" >> "$GITHUB_ENV"
@@ -88,4 +93,10 @@ runs:
           echo "run_airflow_checks=true" >> "$GITHUB_ENV"
         else
           echo "run_airflow_checks=false" >> "$GITHUB_ENV"
+        fi
+        
+        if [ "${DBT_PDH_ALL_CHANGED_FILES[*]}" != "" ]; then
+          echo "run_pdh_checks=true" >> "$GITHUB_ENV"
+        else
+          echo "run_pdh_checks=false" >> "$GITHUB_ENV"
         fi
