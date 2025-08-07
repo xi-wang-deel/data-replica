@@ -1,11 +1,11 @@
-import os
-
 from deel_custom_packages.utils.airflow_utils import is_prod
 
 from deel_custom_packages.hooks.snowflake_estuary_persistence_hook import SnowflakeEstuaryPersistenceHook
 
 
-def get_ingestion_config() -> list[dict]:
+# The environment parameter is a temporary fix to make it suitable to two different DAGS: PROD and DEMO, which
+# are currently running in the same Airflow deployment, but ideally it should be handled by environment variables
+def get_ingestion_config(environment: str = "PROD") -> list[dict]:
     """
     This function returns a list of objects containing the data ingestion configurations
     separated by source DB, all of these ingestinons are related to tables ingested by
@@ -24,11 +24,15 @@ def get_ingestion_config() -> list[dict]:
             estuary_materialization_prefix (str): The prefix of the Estuary's materilizations to search for DB reference
     """
 
+    normalized_environment: str = environment.upper()
+    landing_database: str = f"{normalized_environment}_LANDING" if normalized_environment != 'PROD' else "LANDING"
+    raw_database: str = f"{normalized_environment}_RAW" if normalized_environment != 'PROD' else "RAW"
+
     return [
         {
             "source_db": "deel",
-            "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
-            "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
+            "snowflake_landing_database": landing_database,
+            "snowflake_raw_database": raw_database,
             "snowflake_schema_pattern": "DEEL_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
@@ -38,8 +42,8 @@ def get_ingestion_config() -> list[dict]:
         },
         {
             "source_db": "time_and_attendance",
-            "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
-            "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
+            "snowflake_landing_database": landing_database,
+            "snowflake_raw_database": raw_database,
             "snowflake_schema_pattern": "TIME_AND_ATTENDANCE_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
@@ -51,8 +55,8 @@ def get_ingestion_config() -> list[dict]:
         },
         {
             "source_db": "compensation_management",
-            "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
-            "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
+            "snowflake_landing_database": landing_database,
+            "snowflake_raw_database": raw_database,
             "snowflake_schema_pattern": "COMPENSATION_MANAGEMENT_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
@@ -64,8 +68,8 @@ def get_ingestion_config() -> list[dict]:
         },
         {
             "source_db": "wikijs",
-            "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
-            "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
+            "snowflake_landing_database": landing_database,
+            "snowflake_raw_database": raw_database,
             "snowflake_schema_pattern": "WIKIJS_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
@@ -75,8 +79,8 @@ def get_ingestion_config() -> list[dict]:
         },
         {
             "source_db": "deel_it",
-            "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
-            "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
+            "snowflake_landing_database": landing_database,
+            "snowflake_raw_database": raw_database,
             "snowflake_schema_pattern": "DEELIT_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
@@ -86,8 +90,8 @@ def get_ingestion_config() -> list[dict]:
         },
         {
             "source_db": "general_ledger",
-            "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
-            "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
+            "snowflake_landing_database": landing_database,
+            "snowflake_raw_database": raw_database,
             "snowflake_schema_pattern": "GENERAL_LEDGER_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
@@ -99,8 +103,8 @@ def get_ingestion_config() -> list[dict]:
         },
         {
             "source_db": "mail_db",
-            "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
-            "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
+            "snowflake_landing_database": landing_database,
+            "snowflake_raw_database": raw_database,
             "snowflake_schema_pattern": "MAIL_DB_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",

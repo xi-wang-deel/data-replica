@@ -24,77 +24,80 @@ from data_ingestion.estuary_cdc_raw_ingestion.config.estuary_flow_config import 
     get_snowflake_persistence_hook
 )
 
+dag_base_name: str = get_current_folder_name()  # estuary_raw_ingestion
+environment_schedules = {"demo": "0 0 * * *", "prod": "*/30 * * * *"}
 
-@dag(
-    dag_id=get_current_folder_name(),  # estuary_raw_ingestion
-    max_active_runs=1,
-    start_date=datetime(2025, 4, 10),
-    schedule_interval="0 * * * *" if is_prod() else None,
-    tags=["ingestion", "streaming"],
-    catchup=False,
-    default_args={
-        "owner": get_owner("data_platform")
-    },
-    on_failure_callback=dag_failure_callback,
-    doc_md=__doc__
-)
-def main():
+for environment, schedule in environment_schedules.items():
 
-    logger = logging.getLogger("airflow.task")
+    @dag(
+        dag_id=f"{environment}_{dag_base_name}",
+        max_active_runs=1,
+        start_date=datetime(2025, 4, 10),
+        schedule_interval=schedule if is_prod() else None,
+        tags=["ingestion", "streaming"],
+        catchup=False,
+        default_args={
+            "owner": get_owner("data_platform")
+        },
+        on_failure_callback=dag_failure_callback,
+        doc_md=__doc__
+    )
+    def main():
 
-    @task
-    def start():
-        logger.info("Starting DAG Execution.")
+        logger = logging.getLogger("airflow.task")
 
-    @task
-    def end():
-        logger.info("Finishing DAG Execution.")
+        @task
+        def start():
+            logger.info("Starting DAG Execution.")
 
-    @task
-    def create_snowflake_streams(snowflake_schema_pattern: str, snowflake_streaming_hook):
-        snowflake_streaming_hook.create_snowflake_streams(
-            snowflake_schema_pattern=snowflake_schema_pattern
-        )
+        @task
+        def end():
+            logger.info("Finishing DAG Execution.")
 
-    @task
-    def create_snowflake_raw_objects(snowflake_schema_pattern: str, snowflake_streaming_hook):
-        snowflake_streaming_hook.create_snowflake_raw_tables(
-            snowflake_schema_pattern=snowflake_schema_pattern
-        )
-
-    @task
-    def add_new_columns_to_raw_objects(snowflake_schema_pattern, snowflake_streaming_hook):
-        snowflake_streaming_hook.add_new_columns_to_raw(
-            snowflake_schema_pattern=snowflake_schema_pattern
-        )
-
-    @task
-    def merge_snowflake_raw_data(snowflake_schema_pattern, snowflake_streaming_hook):
-        snowflake_streaming_hook.merge_raw_data(
-            snowflake_schema_pattern=snowflake_schema_pattern
-        )
-
-    _start = start()
-    _end = end()
-
-    for ingestion_config in get_ingestion_config():
-
-        with TaskGroup(group_id=f"{ingestion_config.get('source_db', '')}_ingestion") as ingestion_tasks:
-
-            snowflake_streaming_hook_instance = get_snowflake_persistence_hook(ingestion_config=ingestion_config)
-            ingestion_schema_pattern = ingestion_config.get('snowflake_schema_pattern')
-
-            (
-                [
-                    create_snowflake_streams(ingestion_schema_pattern, snowflake_streaming_hook_instance),
-                    (
-                        create_snowflake_raw_objects(ingestion_schema_pattern, snowflake_streaming_hook_instance) >>
-                        add_new_columns_to_raw_objects(ingestion_schema_pattern, snowflake_streaming_hook_instance)
-                    )
-                ] >> merge_snowflake_raw_data(ingestion_schema_pattern, snowflake_streaming_hook_instance)
+        @task
+        def create_snowflake_streams(snowflake_schema_pattern: str, snowflake_streaming_hook):
+            snowflake_streaming_hook.create_snowflake_streams(
+                snowflake_schema_pattern=snowflake_schema_pattern
             )
 
-        _start >> ingestion_tasks >> _end
+        @task
+        def create_snowflake_raw_objects(snowflake_schema_pattern: str, snowflake_streaming_hook):
+            snowflake_streaming_hook.create_snowflake_raw_tables(
+                snowflake_schema_pattern=snowflake_schema_pattern
+            )
 
+        @task
+        def add_new_columns_to_raw_objects(snowflake_schema_pattern, snowflake_streaming_hook):
+            snowflake_streaming_hook.add_new_columns_to_raw(
+                snowflake_schema_pattern=snowflake_schema_pattern
+            )
 
-main()
+        @task
+        def merge_snowflake_raw_data(snowflake_schema_pattern, snowflake_streaming_hook):
+            snowflake_streaming_hook.merge_raw_data(
+                snowflake_schema_pattern=snowflake_schema_pattern
+            )
+
+        _start = start()
+        _end = end()
+
+        for ingestion_config in get_ingestion_config(environment=environment):
+
+            with TaskGroup(group_id=f"{ingestion_config.get('source_db', '')}_ingestion") as ingestion_tasks:
+
+                snowflake_streaming_hook_instance = get_snowflake_persistence_hook(ingestion_config=ingestion_config)
+                ingestion_schema_pattern = ingestion_config.get('snowflake_schema_pattern')
+
+                (
+                    [
+                        create_snowflake_streams(ingestion_schema_pattern, snowflake_streaming_hook_instance),
+                        (
+                            create_snowflake_raw_objects(ingestion_schema_pattern, snowflake_streaming_hook_instance) >>
+                            add_new_columns_to_raw_objects(ingestion_schema_pattern, snowflake_streaming_hook_instance)
+                        )
+                    ] >> merge_snowflake_raw_data(ingestion_schema_pattern, snowflake_streaming_hook_instance)
+                )
+
+            _start >> ingestion_tasks >> _end
+
+    main()
