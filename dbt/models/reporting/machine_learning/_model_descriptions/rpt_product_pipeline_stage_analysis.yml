@@ -65,6 +65,9 @@ models:
       - name: days_to_closed_won
         description: |
           {{ doc("rpt_product_pipeline_stage_analysis__days_to_closed_won") }}
+      - name: days_to_activation
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__days_to_activation") }}
       - name: days_to_go_live
         description: |
           {{ doc("rpt_product_pipeline_stage_analysis__days_to_go_live") }}

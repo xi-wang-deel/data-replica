@@ -19,7 +19,11 @@ with sales_flow as (
 
     union all
 
-    select 8 as stage_index, 'Go Live' as stage_name
+    select 8 as stage_index, 'Activation' as stage_name
+
+    union all
+
+    select 9 as stage_index, 'Go Live' as stage_name
 ),
 
 sales_ops_stages as (
@@ -50,6 +54,16 @@ sales_ops_stages as (
     group by all
 ),
 
+onboarding_steps as (
+select
+    sf_opportunity_id,
+    max(actual_go_live_date) as actual_go_live_date,
+    max(active_date) as active_date,
+from {{ ref('cs_onboarding') }}
+where success_plan_type = 'GP'
+group by 1
+),
+
 sales_ops_stages_go_live as (
     select
         sos.primary_key,
@@ -66,14 +80,12 @@ sales_ops_stages_go_live as (
         sos.stage_index,
         sos.stage_name,
         case
-            when stage_index = 8 then cso.actual_go_live_date
+            when stage_index = 8 then cso.active_date
+            when stage_index = 9 then cso.actual_go_live_date
             else sos.reached_stage_date
         end as reached_stage_date
     from sales_ops_stages as sos
-    left join (select sf_opportunity_id, max(actual_go_live_date) as actual_go_live_date
-        from  {{ ref('cs_onboarding') }}
-    where success_plan_type = 'GP'
-    group by 1) as cso
+    left join onboarding_steps as cso
     on
         sos.opportunity_id = cso.sf_opportunity_id
 ),
@@ -165,7 +177,7 @@ select
     datediff(
         'day',
         sosi.reached_stage_date_interp,
-        nth_value(sosi.reached_stage_date_interp, 3) from last over (
+        nth_value(sosi.reached_stage_date_interp, 4) from last over (
             partition by sosi.opportunity_id
             order by sosi.stage_index
         )
@@ -173,12 +185,20 @@ select
     datediff(
         'day',
         sosi.reached_stage_date_interp,
-        nth_value(sosi.reached_stage_date_interp, 2) from last over (
+        nth_value(sosi.reached_stage_date_interp, 3) from last over (
             partition by sosi.opportunity_id
             order by sosi.stage_index
         )
     ) as days_to_closed_won,
-        datediff(
+    datediff(
+        'day',
+        sosi.reached_stage_date_interp,
+        nth_value(sosi.reached_stage_date_interp, 2) from last over (
+            partition by sosi.opportunity_id
+            order by sosi.stage_index
+        )
+    ) as days_to_activation,
+     datediff(
         'day',
         sosi.reached_stage_date_interp,
         last_value(sosi.reached_stage_date_interp) over (

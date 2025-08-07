@@ -12,7 +12,39 @@
     "brunei": "Brunei Darussalam"
 } %}
 
-with dim_organization as (
+with buffer_raw_data as (
+    select *
+    from
+        values
+        ('Pre-Qualification', 120, 150, 180),
+        ('Sales Qualified', 90, 120, 150),
+        ('Evaluation', 90, 120, 150),
+        ('Proposal \\ Negotiation', 60, 90, 120),
+        ('Mutual Agreement', 30, 90, 120)
+            as t (stage_name, smb, mm, ent)
+),
+
+buffer_values as (
+    select
+        stage_name,
+        'SMB' as segment,
+        smb as buffer_value
+    from buffer_raw_data
+    union all
+    select
+        stage_name,
+        'MM' as segment,
+        mm as buffer_value
+    from buffer_raw_data
+    union all
+    select
+        stage_name,
+        'ENT' as segment,
+        ent as buffer_value
+    from buffer_raw_data
+),
+
+dim_organization as (
     select
         account_id,
         organization_id,
@@ -80,7 +112,9 @@ stage_analysis_by_region as (
         count(reached_stage_date) as num_total_opportunities,
         avg(days_to_next_stage) as avg_days_to_next_stage,
         avg(days_to_onboarding) as avg_days_to_onboarding,
+        avg(days_to_activation) as avg_days_to_activation,
         avg(days_to_go_live) as avg_days_to_go_live,
+        avg(days_to_go_live - days_to_activation) as avg_implementation_duration,
         count(
             case
                 when
@@ -165,7 +199,9 @@ line_items_stage_analysis as (
         lij.*,
         sum(sabr.avg_days_to_next_stage * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_next_stage,
         sum(sabr.avg_days_to_onboarding * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_onboarding,
+        sum(sabr.avg_days_to_activation * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_activation,
         sum(sabr.avg_days_to_go_live * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_go_live,
+        sum(sabr.avg_implementation_duration * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_implementation_duration,
         case
             when lij.stage_name in ('Onboarding', 'Closed Won') then 1
             else sum(sabr.winrate_6_month * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities)
@@ -179,7 +215,7 @@ line_items_stage_analysis as (
                     (
                         lij.line_item_region = sabr.opportunity_owner_region
                         and lij.product_code_list = sabr.product_code_list
-                        and sabr.num_total_opportunities >= 30
+                        and sabr.num_total_opportunities >= 20
                     )
                     or (
                         sabr.opportunity_owner_region = 'GLOBAL'
@@ -187,7 +223,7 @@ line_items_stage_analysis as (
                             (
                                 -- enough product code data
                                 lij.product_code_list = sabr.product_code_list
-                                and sabr.num_total_opportunities >= 30
+                                and sabr.num_total_opportunities >= 20
                             )
                             or (
                                 -- not enough product code data
@@ -201,7 +237,7 @@ line_items_stage_analysis as (
     group by all
 ),
 
-final as (
+gld_estimation as (
     -- Estimating onboarding start dates from Salesforce line items
     select
         -- Basic client information
@@ -233,17 +269,8 @@ final as (
         lisa.order_form_year,
         lisa.coalesced_line_item_quantity,
         lisa.median_net_price,
-        case
-            when lisa.stage_name in (
-                'Pre-Qualification',
-                'Sales Qualified',
-                'Evaluation'
-            ) then 'Early Sales Pipeline'
-            when lisa.stage_name in ('Proposal \\ Negotiation', 'Mutual Agreement') then 'Late Sales Pipeline'
-            when lisa.stage_name in ('Onboarding', 'Closed Won') then 'Signed'
-        end as pipeline_class,
 
-        -- Onboarding estimation business logic
+        -- num days estimated to onboarding hard coded
         case
             when lisa.segment = 'ENT'
                 then (
@@ -268,7 +295,78 @@ final as (
                     when lisa.stage_name = 'Closed Won' then 0
                 end
             )
-        end as num_days_estimated_to_onboarding,
+        end as num_days_estimated_to_onboarding_hard_coded,
+
+        -- num days estimated to implementation hard coded
+        case
+            when lisa.segment = 'ENT' then 120
+            else 100
+        end as num_days_estimated_implementation_hard_coded,
+
+        --  num days estimated to onboarding dynamic
+        lisa.avg_days_to_onboarding as num_days_estimated_to_onboarding_dynamic,
+        -- num days estimated to implementation dynamic
+        lisa.avg_implementation_duration as num_days_estimated_implementation_dynamic,
+
+
+        -- switch1: estimated start date hard coded
+        current_date() + num_days_estimated_to_onboarding_hard_coded + num_days_estimated_implementation_hard_coded as estimated_gld_hard_coded,
+        -- switch1: estimated start date dynamic
+        current_date() + num_days_estimated_to_onboarding_dynamic + num_days_estimated_implementation_dynamic as estimated_gld_dynamic,
+
+
+        -- switch2: naive GLD
+        case
+            when
+                lisa.stage_name in ('Mutual Agreement', 'Onboarding', 'Closed Won')
+                then coalesce(lisa.order_form_start_date, lisa.opportunity_close_date)
+            else lisa.opportunity_close_date
+        end as naive_gld,
+        -- switch2: later_naive_or_estimated_GLD hard coded
+        case
+            when
+                estimated_gld_hard_coded is not null
+                and naive_gld < estimated_gld_hard_coded then estimated_gld_hard_coded
+            else naive_gld
+        end as later_naive_or_estimated_gld_hard_coded,
+        -- switch2: later_naive_or_estimated_GLD dynamic
+        case
+            when
+                estimated_gld_dynamic is not null
+                and naive_gld < estimated_gld_dynamic then estimated_gld_dynamic
+            else naive_gld
+        end as later_naive_or_estimated_gld_dynamic,
+
+        case
+            when lisa.stage_name in ('Onboarding', 'Closed Won') then 1
+            when lisa.product_code_list like '%gp%'
+                then
+                    case lisa.stage_name
+                        when 'Sales Qualified' then 0.0371
+                        when 'Evaluation' then 0.0811
+                        when 'Proposal \\ Negotiation' then 0.2116
+                        when 'Mutual Agreement' then 0.61
+                    end
+            when lisa.product_code_list like '%eor%'
+                then
+                    case lisa.stage_name
+                        when 'Sales Qualified' then 0.1642
+                        when 'Evaluation' then 0.2070
+                        when 'Proposal \\ Negotiation' then 0.3727
+                        when 'Mutual Agreement' then 0.7667
+                    end
+        end as winrate,
+        lisa.coalesced_line_item_quantity * winrate as adjusted_quantity,
+        winrate as adjusted_entity_quantity,
+        adjusted_quantity * lisa.median_net_price as mrr,
+        lisa.avg_winrate_6_month as dynamic_avg_winrate_6_month,
+
+
+        -- Onboarding estimation dynamic quantity logic
+        lisa.coalesced_line_item_quantity * dynamic_avg_winrate_6_month as dynamic_adjusted_quantity,
+        dynamic_avg_winrate_6_month as dynamic_adjusted_entity_quantity,
+        dynamic_adjusted_quantity * lisa.median_net_price as dynamic_mrr,
+
         case
             when lisa.segment = 'ENT'
                 then (
@@ -293,125 +391,64 @@ final as (
                     when lisa.stage_name = 'Closed Won' then 0
                 end
             )
-        end as num_days_estimated_in_stage,
+        end as hardcoded_days_estimated_in_stage,
+
         case
             when lisa.stage_name in ('Closed Won', 'Onboarding') then false
-            when lisa.num_days_since_last_stage_change > num_days_estimated_in_stage * 2 then true
+            when lisa.num_days_since_last_stage_change > hardcoded_days_estimated_in_stage * 2 then true
             else false
-        end as is_stale_opportunity,
-        case
-            when
-                lisa.stage_name in ('Mutual Agreement', 'Onboarding', 'Closed Won')
-                then coalesce(lisa.order_form_start_date, lisa.opportunity_close_date)
-            else lisa.opportunity_close_date
-        end as naive_start_date,
-        case
-            when lisa.opportunity_type = 'New Business' then dateadd('day', 60, current_date())
-            else dateadd('day', 30, current_date())
-        end + num_days_estimated_to_onboarding - lisa.num_days_since_last_stage_change as estimated_start_date,
-        case
-            when
-                estimated_start_date is not null
-                and naive_start_date < estimated_start_date then estimated_start_date
-            else naive_start_date
-        end as later_naive_or_estimated_start_date,
-        coalesce(
-            datediff('day', current_date(), later_naive_or_estimated_start_date) > 0
-            and datediff('day', current_date(), later_naive_or_estimated_start_date) <= 60
-            and lisa.stage_name not in ('Closed Won', 'Onboarding'), false
-        ) as is_unrealistic_later_start_date,
-        case
-            when
-                pipeline_class = 'Early Sales Pipeline'
-                and datediff('month', current_date(), later_naive_or_estimated_start_date) <= 4 then dateadd('day', 90, current_date())
-            when
-                pipeline_class = 'Late Sales Pipeline'
-                and datediff('month', current_date(), later_naive_or_estimated_start_date) <= 3 then dateadd('day', 60, current_date())
-            when
-                pipeline_class = 'Signed'
-                and datediff('month', current_date(), later_naive_or_estimated_start_date) <= 2 then dateadd('day', 30, current_date())
-            else later_naive_or_estimated_start_date
-        end as adjusted_estimated_start_date,
-        case
-            when lisa.stage_name in ('Onboarding', 'Closed Won') then 1
-            when lisa.product_code_list like '%gp%'
-                then
-                    case lisa.stage_name
-                        when 'Sales Qualified' then 0.0371
-                        when 'Evaluation' then 0.0811
-                        when 'Proposal \\ Negotiation' then 0.2116
-                        when 'Mutual Agreement' then 0.61
-                    end
-            when lisa.product_code_list like '%eor%'
-                then
-                    case lisa.stage_name
-                        when 'Sales Qualified' then 0.1642
-                        when 'Evaluation' then 0.2070
-                        when 'Proposal \\ Negotiation' then 0.3727
-                        when 'Mutual Agreement' then 0.7667
-                    end
-        end as winrate,
-        lisa.coalesced_line_item_quantity * winrate as adjusted_quantity,
-        winrate as adjusted_entity_quantity,
-        adjusted_quantity * lisa.median_net_price as mrr,
+        end as hardcoded_is_stale_opportunity,
 
-        -- Onboarding estimation dynamic timing logic
         lisa.avg_days_to_next_stage as dynamic_avg_days_to_next_stage,
         lisa.avg_days_to_onboarding as dynamic_avg_days_to_onboarding,
         lisa.avg_days_to_go_live as dynamic_avg_days_to_go_live,
-        lisa.avg_winrate_6_month as dynamic_avg_winrate_6_month,
+
         case
             when lisa.stage_name in ('Closed Won', 'Onboarding') then false
             when lisa.num_days_since_last_stage_change > dynamic_avg_days_to_next_stage * 2 then true
             else false
-        end as dynamic_is_stale_opportunity,
-        current_date() + dynamic_avg_days_to_go_live - lisa.num_days_since_last_stage_change as dynamic_estimated_start_date,
-        -- Onboarding estimation dynamic timing logic QA
-        case
-            when
-                dynamic_estimated_start_date is not null
-                and naive_start_date < dynamic_estimated_start_date then dynamic_estimated_start_date
-            else naive_start_date
-        end as dynamic_adjusted_estimated_start_date_no_buffer,
-        --
-        case
-            when lisa.opportunity_type = 'New Business' then 60 + dynamic_estimated_start_date
-            else 30 + dynamic_estimated_start_date
-        end as dynamic_estimated_start_date_single_buffer,
-        case
-            when
-                dynamic_estimated_start_date_single_buffer is not null
-                and naive_start_date < dynamic_estimated_start_date_single_buffer then dynamic_estimated_start_date_single_buffer
-            else naive_start_date
-        end as dynamic_later_naive_or_estimated_start_date,
-        -- Onboarding estimation dynamic timing logic QA
-        dynamic_later_naive_or_estimated_start_date as dynamic_adjusted_estimated_start_date_single_buffer,
-        --
-        coalesce(
-            datediff('day', current_date(), dynamic_later_naive_or_estimated_start_date) > 0
-            and datediff('day', current_date(), dynamic_later_naive_or_estimated_start_date) <= 30
-            and lisa.stage_name not in ('Closed Won', 'Onboarding'), false
-        ) as dynamic_is_unrealistic_later_start_date,
-        case
-            when
-                pipeline_class = 'Early Sales Pipeline'
-                and datediff('month', current_date(), dynamic_later_naive_or_estimated_start_date) <= 3 then dateadd('day', 90, current_date())
-            when
-                pipeline_class = 'Late Sales Pipeline'
-                and datediff('month', current_date(), dynamic_later_naive_or_estimated_start_date) <= 2 then dateadd('day', 60, current_date())
-            when
-                pipeline_class = 'Signed'
-                and datediff('month', current_date(), dynamic_later_naive_or_estimated_start_date) <= 1 then dateadd('day', 30, current_date())
-            else dynamic_later_naive_or_estimated_start_date
-        end as dynamic_adjusted_estimated_start_date_double_buffer,
+        end as dynamic_is_stale_opportunity
 
 
-        -- Onboarding estimation dynamic quantity logic
-        lisa.coalesced_line_item_quantity * dynamic_avg_winrate_6_month as dynamic_adjusted_quantity,
-        dynamic_avg_winrate_6_month as dynamic_adjusted_entity_quantity,
-        dynamic_adjusted_quantity * lisa.median_net_price as dynamic_mrr
     from
         line_items_stage_analysis as lisa
+),
+
+final as (
+    select
+        e.*,
+        bv.buffer_value,
+
+        -- switch3: later_naive_or_estimated_GLD hard coded buffer
+        case
+            when e.later_naive_or_estimated_gld_hard_coded is null then null
+            when bv.buffer_value is null then null
+            else greatest(dateadd(day, bv.buffer_value, current_date), e.later_naive_or_estimated_gld_hard_coded)
+        end as later_naive_or_estimated_gld_hard_coded_buffer,
+        -- switch3: later_naive_or_estimated_GLD hard coded no buffer
+        e.later_naive_or_estimated_gld_hard_coded as later_naive_or_estimated_gld_hard_coded_no_buffer,
+
+        -- switch3: later_naive_or_estimated_GLD dynamic buffer
+        case
+            when e.later_naive_or_estimated_gld_dynamic is null then null
+            when bv.buffer_value is null then null
+            else greatest(dateadd(day, bv.buffer_value, current_date), e.later_naive_or_estimated_gld_dynamic)
+        end as later_naive_or_estimated_gld_dynamic_buffer,
+        -- switch3: later_naive_or_estimated_GLD dynamic no buffer
+        e.later_naive_or_estimated_gld_dynamic as later_naive_or_estimated_gld_dynamic_no_buffer,
+
+        -- switch3: later_naive_or_estimated_GLD dynamic buffer
+        case
+            when e.naive_gld is null then null
+            when bv.buffer_value is null then null
+            else greatest(dateadd(day, bv.buffer_value, current_date), e.naive_gld)
+        end as naive_gld_buffer,
+        -- switch3: later_naive_or_estimated_GLD dynamic no buffer
+        e.naive_gld as naive_gld_no_buffer
+
+    from gld_estimation as e
+        left join buffer_values as bv
+            on e.segment = bv.segment and e.stage_name = bv.stage_name
 )
 
 select *

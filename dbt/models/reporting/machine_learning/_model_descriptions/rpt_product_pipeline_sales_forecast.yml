@@ -83,33 +83,6 @@ models:
       - name: median_net_price
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__median_net_price") }}
-      - name: pipeline_class
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__pipeline_class") }}
-      - name: num_days_estimated_to_onboarding
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_to_onboarding") }}
-      - name: num_days_estimated_in_stage
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_in_stage") }}
-      - name: is_stale_opportunity
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__is_stale_opportunity") }}
-      - name: naive_start_date
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__naive_start_date") }}
-      - name: estimated_start_date
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__estimated_start_date") }}
-      - name: later_naive_or_estimated_start_date
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__later_naive_or_estimated_start_date") }}
-      - name: is_unrealistic_later_start_date
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__is_unrealistic_later_start_date") }}
-      - name: adjusted_estimated_start_date
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__adjusted_estimated_start_date") }}
       - name: winrate
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__winrate") }}
@@ -122,26 +95,98 @@ models:
       - name: mrr
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__mrr") }}
-      - name: dynamic_avg_days_to_next_stage
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_next_stage") }}
-      - name: dynamic_avg_days_to_onboarding
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_onboarding") }}
-      - name: dynamic_avg_days_to_go_live
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_go_live") }}
       - name: dynamic_avg_winrate_6_month
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_winrate_6_month") }}
-      - name: dynamic_is_stale_opportunity
-      - name: dynamic_estimated_start_date
-      - name: dynamic_adjusted_estimated_start_date_no_buffer
-      - name: dynamic_estimated_start_date_single_buffer
-      - name: dynamic_later_naive_or_estimated_start_date
-      - name: dynamic_adjusted_estimated_start_date_single_buffer
-      - name: dynamic_is_unrealistic_later_start_date
-      - name: dynamic_adjusted_estimated_start_date_double_buffer
+
       - name: dynamic_adjusted_quantity
       - name: dynamic_adjusted_entity_quantity
       - name: dynamic_mrr
+
+      - name: num_days_estimated_to_onboarding_hard_coded
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_to_onboarding_hard_coded") }} 
+
+      - name: num_days_estimated_to_onboarding_dynamic
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_to_onboarding_dynamic") }} 
+
+      - name: num_days_estimated_implementation_hard_coded
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_implementation_hard_coded") }} 
+
+      - name: num_days_estimated_implementation_dynamic
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_implementation_dynamic") }} 
+
+      - name: estimated_gld_hard_coded
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__estimated_gld_hard_coded") }} 
+
+      - name: estimated_gld_dynamic
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__estimated_gld_dynamic") }} 
+
+      - name: naive_gld
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__naive_gld") }} 
+
+      - name: later_naive_or_estimated_gld_hard_coded
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__later_naive_or_estimated_gld_hard_coded") }} 
+
+      - name: later_naive_or_estimated_gld_dynamic
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__later_naive_or_estimated_gld_dynamic") }}
+
+      - name: later_naive_or_estimated_gld_hard_coded_buffer
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__later_naive_or_estimated_gld_hard_coded_buffer") }}
+
+      - name: later_naive_or_estimated_gld_hard_coded_no_buffer
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__later_naive_or_estimated_gld_hard_coded_no_buffer") }}
+
+      - name: later_naive_or_estimated_gld_dynamic_buffer
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__later_naive_or_estimated_gld_dynamic_buffer") }}
+
+      - name: later_naive_or_estimated_gld_dynamic_no_buffer
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__later_naive_or_estimated_gld_dynamic_no_buffer") }}
+
+      - name: buffer_value
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__buffer_value") }}
+
+      - name: naive_gld_buffer
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__naive_gld_buffer") }}
+
+      - name: naive_gld_no_buffer
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__naive_gld_no_buffer") }}
+
+      - name: hardcoded_days_estimated_in_stage
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__hardcoded_days_estimated_in_stage") }}
+
+      - name: hardcoded_is_stale_opportunity
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__hardcoded_is_stale_opportunity") }}
+
+      - name: dynamic_avg_days_to_next_stage
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_next_stage") }}
+
+      - name: dynamic_avg_days_to_onboarding
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_onboarding") }}
+
+      - name: dynamic_avg_days_to_go_live
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_go_live") }}
+
+      - name: dynamic_is_stale_opportunity
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__dynamic_is_stale_opportunity") }}
