@@ -77,6 +77,10 @@ include: "/looker/views/data/*/*dbt_monitoring_alerts.view.lkml"
 include: "/looker/views/data/*/*dim_deel_org_chart_relationships.view.lkml"
 include: "/looker/views/data/*/*dim_looker_users.view.lkml"
 include: "/looker/views/data/*/*fact_dbt_model_executions.view.lkml"
+include: "/looker/views/data/github/refined/+fact_github_pull_requests.view.lkml"
+include: "/looker/views/data/github/base/dim_github_user.view.lkml"
+include: "/looker/views/data/github/base/dim_github_repository.view.lkml"
+
 
 include: "/looker/views/deel_growth/sales/*/*.view.lkml"
 
@@ -2967,6 +2971,40 @@ explore: contractor_wallets {
       dim_payments_method.funds_distribution
     ]
     relationship: one_to_many
+  }
+}
+
+access_grant: can_view_github_data {
+  user_attribute: user_email
+  allowed_values: [
+    "slava.biriuk@deel.com",
+    "aviv@deel.com",
+    "rene.pedersen@deel.com",
+    "nick@deel.com",
+    "aaron.goldsmid@deel.com",
+    "yaron@deel.com",
+    "ben.cohen@deel.com",
+    "javier.gamboa@deel.com",
+    "simon.chami@deel.com"
+  ]
+}
+
+explore: fact_github_pull_requests {
+  required_access_grants: [can_view_github_data]
+  label: "Github"
+  join: authors_contributions {
+    sql: LEFT JOIN LATERAL FLATTEN(input => fact_github_pull_requests.authors_contributions) AS authors_contributions ;;
+    relationship: one_to_many
+  }
+
+  join: dim_github_user {
+    sql_on: ${authors_contributions.author_user_id} = ${dim_github_user.user_id} ;;
+    relationship: many_to_one
+  }
+
+  join: dim_github_repository {
+    sql_on: ${fact_github_pull_requests.repository_id} = ${dim_github_repository.repository_id} ;;
+    relationship: many_to_one
   }
 }
 
