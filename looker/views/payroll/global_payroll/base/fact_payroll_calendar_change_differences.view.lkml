@@ -116,6 +116,13 @@ view: fact_payroll_calendar_change_differences {
     description: "Free text for the PRM to fill with the reason for rejection or approval of the request"
   }
 
+  dimension: is_latest_version {
+    type: yesno
+    group_label: "Change Requested Related Fields"
+    sql: iff(${TABLE}.is_latest_version = 1, true, false) ;;
+    description: "If a calendar change is modified before the review, then another version is created and the previous gets canceled. This field indicates if it's the latest version of the change"
+  }
+
 #}
 
 ##################
@@ -126,47 +133,89 @@ view: fact_payroll_calendar_change_differences {
 
   measure: count_total_changes_requested {
     label: "Count Total Changes Requested"
-    description: "Number of total changes requested from the requests submitted"
+    description: "Number of total changes requested (only latest version)"
     type: count_distinct
-    sql: ${payroll_calendar_change_id} ;;
+    sql: case
+         when ${is_latest_version} = 1 then ${unique_key}
+         else null
+       end ;;
   }
 
   measure: avg_seconds_to_review {
     label: "AVG Seconds to Review"
-    description: "AVG Minutes from Change Requested to Reviewed"
+    description: "AVG Seconds from Change Requested to Reviewed (latest version only)"
     type: average
-    sql: DATEDIFF('second', CAST(${TABLE}.created_at AS TIMESTAMP_NTZ), CAST(${TABLE}.reviewed_at AS TIMESTAMP_NTZ)) ;;
+    sql: case
+         when ${is_latest_version} = 1
+         then DATEDIFF('second', CAST(${TABLE}.created_at as TIMESTAMP_NTZ), CAST(${TABLE}.reviewed_at as TIMESTAMP_NTZ))
+         else null
+       end ;;
   }
 
   measure: avg_minutes_to_review {
     label: "AVG Minutes to Review"
-    description: "AVG Minutes from Change Requested to Reviewed"
+    description: "AVG Minutes from Change Requested to Reviewed (latest version only)"
     type: average
-    sql: avg_seconds_to_review / 60 ;;
+    sql: case
+         when ${is_latest_version} = 1
+         then DATEDIFF('second', CAST(${TABLE}.created_at as TIMESTAMP_NTZ), CAST(${TABLE}.reviewed_at as TIMESTAMP_NTZ)) / 60.0
+         else null
+       end ;;
   }
 
   measure: count_total_changes_approved {
     label: "Count Total Changes Approved"
-    description: "Number of total changes requested that were approved"
+    description: "Number of total approved changes (latest version only)"
     type: count_distinct
-    sql: ${payroll_calendar_change_id} ;;
-    filters: [change_status: "APPROVED, AUTO_APPROVED"]
+    sql: case
+         when ${is_latest_version} = 1 and ${change_status} in ('APPROVED', 'AUTO_APPROVED')
+         then ${unique_key}
+         else null
+       end ;;
   }
 
   measure: count_total_changes_auto_approved {
     label: "Count Total Changes Auto-Approved"
-    description: "Number of total changes requested that were auto-approved"
+    description: "Number of auto-approved changes (latest version only)"
     type: count_distinct
-    sql: ${payroll_calendar_change_id} ;;
-    filters: [change_status: "AUTO_APPROVED"]
+    sql: case
+         when ${is_latest_version} = 1 and ${change_status} = 'AUTO_APPROVED'
+         then ${unique_key}
+         else null
+       end ;;
+  }
+
+  measure: count_total_changes_manually_approved {
+    label: "Count Total Changes Manually Approved"
+    description: "Number of manually approved changes (latest version only)"
+    type: count_distinct
+    sql: case
+         when ${is_latest_version} = 1 and ${change_status} = 'APPROVED'
+         then ${unique_key}
+         else null
+       end ;;
   }
 
   measure: count_total_changes_rejected {
     label: "Count Total Changes Rejected"
-    description: "Number of total changes requested that were rejected"
+    description: "Number of rejected changes (latest version only)"
     type: count_distinct
-    sql: ${payroll_calendar_change_id} ;;
-    filters: [change_status: "REJECTED"]
+    sql: case
+         when ${is_latest_version} = 1 and ${change_status} = 'REJECTED'
+         then ${unique_key}
+         else null
+       end ;;
+  }
+
+  measure: count_total_changes_canceled {
+    label: "Count Total Changes Canceled"
+    description: "Number of changes canceled by the user"
+    type: count_distinct
+    sql: case
+         when ${is_latest_version} = 1 and ${change_status} = 'CANCELED'
+         then ${unique_key}
+         else null
+       end ;;
   }
 
 #}
