@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__github_team_mapping
+    config:
+      group: ops
+    description: |
+      Table containing the mapping of each Github user to their corresponding team and role.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_google_sheets_deel__github_team_mapping__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: github_username
+        description: |
+          {{ doc("stg_google_sheets_deel__github_team_mapping__github_username") }}
+
+      - name: user_email
+        description: |
+          {{ doc("stg_google_sheets_deel__github_team_mapping__user_email") }}
+
+      - name: user_name
+        description: |
+          {{ doc("stg_google_sheets_deel__github_team_mapping__user_name") }}
+
+      - name: user_role
+        description: |
+          {{ doc("stg_google_sheets_deel__github_team_mapping__user_role") }}
+
+      - name: user_team
+        description: |
+          {{ doc("stg_google_sheets_deel__github_team_mapping__user_team") }}

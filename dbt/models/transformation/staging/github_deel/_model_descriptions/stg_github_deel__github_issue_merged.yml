@@ -17,13 +17,13 @@ models:
           {{ doc("stg_github_deel__github_issue_merged__actor_id") }}
       - name: commit_sha
         description: |
-          Commit SHA associated with the merge event.
+          {{ doc("stg_github_deel__github_issue_merged__commit_sha") }}
       - name: merged_at
         description: |
-          Timestamp when the issue was merged.
+          {{ doc("stg_github_deel__github_issue_merged__merged_at") }}
       - name: unique_key
         description: |
-          Surrogate key generated from issue_id, actor_id, and merged_at.
+          {{ doc("stg_github_deel__github_issue_merged__unique_key") }}
         data_tests:
           - unique
           - not_null

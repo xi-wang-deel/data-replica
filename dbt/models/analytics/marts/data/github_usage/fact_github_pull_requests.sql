@@ -1,0 +1,165 @@
+--fact_github_pull_requests.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'data_internal',
+    tags = ['daily']
+) }}
+
+{% set file_extension =
+    (
+    'tsx',
+    'js',
+    'ts',
+    'json',
+    'sql',
+    'md',
+    'jsx',
+    'py',
+    'lkml',
+    'lookml',
+    'yml',
+    'yaml',
+    'html',
+    'css'
+    )
+%}
+
+with pull_requests as (
+    select *
+    from {{ ref('int_github_pull_request') }}
+),
+
+commits as (
+    select * from {{ ref('int_github_commit') }}
+    where not (merge_commit = true and merge_onto_main_commit = false) -- Exclude imported merge commits
+),
+
+repository as (
+    select * from {{ ref('dim_github_repository') }}
+),
+
+users as (
+    select * from {{ ref('dim_github_user') }}
+),
+
+-- Get changes made on each pull request using the summary from the final merge commit
+changes_by_pr as (
+    select
+        c.pull_request_id as pull_request_id,
+        c.root_folder_list as root_folder_list,
+        c.lines_added as lines_added,
+        c.lines_changed as lines_changed,
+        c.lines_deleted as lines_deleted,
+        {% for extension in file_extension %}
+            c.{{ extension }}_files_changed as {{ extension }}_files_changed,
+        {% endfor %}
+        {% for extension in file_extension %}
+            c.{{ extension }}_lines_added as {{ extension }}_lines_added,
+        {% endfor %}
+    from
+        commits as c
+    where
+        c.merge_onto_main_commit = true -- only final merge commits onto main branch
+),
+
+-- Get changes made on each pull request by each author
+commits_by_pr_author as (
+    select
+        c.pull_request_id as pull_request_id,
+        c.author_user_id as author_user_id,
+        c.author_name as author_name,
+        c.author_email as author_email,
+        u.user_team as author_team,
+        u.user_department as author_department,
+        u.user_job_title as author_job_title,
+        u.is_worker_active as author_is_active,
+        count(distinct c.commit_sha) as author_n_commits,
+        sum(c.lines_added) as author_lines_added,
+        sum(c.lines_changed) as author_lines_changed,
+        sum(c.lines_deleted) as author_lines_deleted
+    from
+        commits as c
+        left join users as u
+            on c.author_user_id = u.user_id
+    where
+        c.merge_commit = false -- Exclude merge commits
+    group by
+        all
+),
+
+-- Aggregate author commits by pull request
+commits_by_pr as (
+    select
+        commit_author.pull_request_id as pull_request_id,
+        sum(commit_author.author_n_commits) as n_commits,
+        array_agg(object_construct(
+            'author_user_id', commit_author.author_user_id,
+            'author_name', commit_author.author_name,
+            'author_email', commit_author.author_email,
+            'author_team', commit_author.author_team,
+            'author_job_title', commit_author.author_job_title,
+            'author_is_active', commit_author.author_is_active,
+            'author_n_commits', commit_author.author_n_commits,
+            'lines_added', commit_author.author_lines_added,
+            'lines_changed', commit_author.author_lines_changed,
+            'lines_deleted', commit_author.author_lines_deleted
+        )) as authors -- Array-struct containing author details and their contributions
+    from
+        commits_by_pr_author as commit_author
+    group by
+        all
+),
+
+final as (
+    select
+        -- IDs
+        pr.pull_request_id as pull_request_id,
+        pr.issue_number as issue_number,
+        pr.head_repo_id as repository_id,
+        -- Strings
+        repo.repository_name,
+        pr.title as title,
+        pr.body as body,
+        pr.state as state,
+        pr.head_ref as head_ref,
+        pr.base_ref as base_ref,
+        pr.is_draft as is_draft,
+        pr.is_dev as is_dev,
+        pr.labels as labels,
+        changes_by_pr.root_folder_list as root_folder_list,
+        -- Numerics
+        commit_pr.n_commits as n_commits,
+        changes_by_pr.lines_added as lines_added,
+        changes_by_pr.lines_changed as lines_changed,
+        changes_by_pr.lines_deleted as lines_deleted,
+        {% for extension in file_extension %}
+            changes_by_pr.{{ extension }}_files_changed as {{ extension }}_files_changed,
+        {% endfor %}
+        {% for extension in file_extension %}
+            changes_by_pr.{{ extension }}_lines_added as {{ extension }}_lines_added,
+        {% endfor %}
+        -- Booleans
+        iff(pr.merged_at is not null, true, false) as is_merged,
+        -- Timestamps
+        pr.created_at as created_at,
+        pr.updated_at as updated_at,
+        pr.closed_at as closed_at,
+        pr.merged_at as merged_at,
+        pr.issue_closed_at as issue_closed_at,
+        -- Semi-structured data
+        commit_pr.authors as authors_contributions
+    from
+        pull_requests as pr
+        left join changes_by_pr as changes_by_pr
+            on pr.pull_request_id = changes_by_pr.pull_request_id
+        left join commits_by_pr as commit_pr
+            on pr.pull_request_id = commit_pr.pull_request_id
+        left join repository as repo
+            on pr.head_repo_id = repo.repository_id
+)
+
+
+select *
+from final

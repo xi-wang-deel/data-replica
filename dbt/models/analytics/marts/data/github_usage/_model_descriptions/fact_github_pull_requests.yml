@@ -1,0 +1,256 @@
+version: 2
+
+models:
+  - name: fact_github_pull_requests
+    config:
+      group: ops
+    description:  |
+      Table containing one row for each pull request made on GitHub, including details about the pull request, the repository it belongs to, and the changes made in the pull request, with the corresponding authors.
+
+    columns:
+      - name: pull_request_id
+        description: |
+          {{ doc("fact_github_pull_requests__pull_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: repository_id
+        description: |
+          {{ doc("fact_github_pull_requests__repository_id") }}
+
+      - name: base_ref
+        description: |
+          {{ doc("fact_github_pull_requests__base_ref") }}
+
+      - name: body
+        description: |
+          {{ doc("fact_github_pull_requests__body") }}
+
+      - name: css_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__css_files_changed") }}
+
+      - name: css_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__css_lines_added") }}
+
+      - name: head_ref
+        description: |
+          {{ doc("fact_github_pull_requests__head_ref") }}
+
+      - name: html_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__html_files_changed") }}
+
+      - name: html_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__html_lines_added") }}
+
+      - name: is_dev
+        description: |
+          {{ doc("fact_github_pull_requests__is_dev") }}
+
+      - name: is_draft
+        description: |
+          {{ doc("fact_github_pull_requests__is_draft") }}
+
+      - name: is_merged
+        description: |
+          {{ doc("fact_github_pull_requests__is_merged") }}
+
+      - name: issue_number
+        description: |
+          {{ doc("fact_github_pull_requests__issue_number") }}
+
+      - name: js_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__js_files_changed") }}
+
+      - name: js_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__js_lines_added") }}
+
+      - name: json_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__json_files_changed") }}
+
+      - name: json_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__json_lines_added") }}
+
+      - name: jsx_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__jsx_files_changed") }}
+
+      - name: jsx_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__jsx_lines_added") }}
+
+      - name: labels
+        description: |
+          {{ doc("fact_github_pull_requests__labels") }}
+
+      - name: lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__lines_added") }}
+
+      - name: lines_changed
+        description: |
+          {{ doc("fact_github_pull_requests__lines_changed") }}
+
+      - name: lines_deleted
+        description: |
+          {{ doc("fact_github_pull_requests__lines_deleted") }}
+
+      - name: lkml_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__lkml_files_changed") }}
+
+      - name: lkml_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__lkml_lines_added") }}
+
+      - name: lookml_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__lookml_files_changed") }}
+
+      - name: lookml_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__lookml_lines_added") }}
+
+      - name: md_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__md_files_changed") }}
+
+      - name: md_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__md_lines_added") }}
+
+      - name: n_commits
+        description: |
+          {{ doc("fact_github_pull_requests__n_commits") }}
+
+      - name: py_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__py_files_changed") }}
+
+      - name: py_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__py_lines_added") }}
+
+      - name: repository_name
+        description: |
+          {{ doc("fact_github_pull_requests__repository_name") }}
+
+      - name: root_folder_list
+        description: |
+          {{ doc("fact_github_pull_requests__root_folder_list") }}
+
+      - name: sql_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__sql_files_changed") }}
+
+      - name: sql_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__sql_lines_added") }}
+
+      - name: state
+        description: |
+          {{ doc("fact_github_pull_requests__state") }}
+
+      - name: title
+        description: |
+          {{ doc("fact_github_pull_requests__title") }}
+
+      - name: ts_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__ts_files_changed") }}
+
+      - name: ts_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__ts_lines_added") }}
+
+      - name: tsx_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__tsx_files_changed") }}
+
+      - name: tsx_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__tsx_lines_added") }}
+
+      - name: yaml_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__yaml_files_changed") }}
+
+      - name: yaml_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__yaml_lines_added") }}
+
+      - name: yml_files_changed
+        description: |
+          {{ doc("fact_github_pull_requests__yml_files_changed") }}
+
+      - name: yml_lines_added
+        description: |
+          {{ doc("fact_github_pull_requests__yml_lines_added") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("fact_github_pull_requests__closed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_github_pull_requests__created_at") }}
+
+      - name: issue_closed_at
+        description: |
+          {{ doc("fact_github_pull_requests__issue_closed_at") }}
+
+      - name: merged_at
+        description: |
+          {{ doc("fact_github_pull_requests__merged_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_github_pull_requests__updated_at") }}
+
+      - name: authors_contributions
+        description: |
+          {{ doc("fact_github_pull_requests__authors_contributions") }}
+        fields:
+          - name: author_user_id
+            description: |
+              {{ doc("fact_github_pull_requests__authors_contributions__author_user_id") }}
+          - name: author_name
+            description: |
+              {{ doc("fact_github_pull_requests__authors_contributions__author_name") }}
+          - name: author_email
+            description: |
+              {{ doc("fact_github_pull_requests__authors_contributions__author_email") }}
+          - name: author_team
+            description: |
+              {{ doc("fact_github_pull_requests__authors_contributions__author_team") }}
+          - name: author_department
+            description: |
+              {{ doc('dim_deelers_categorization__department') }}
+          - name: author_job_title
+            description: |
+              {{ doc("fact_github_pull_requests__authors_contributions__author_job_title") }}
+          - name: author_is_active
+            description: |
+              {{ doc("fact_github_pull_requests__authors_contributions__author_is_active") }}
+          - name: n_commits
+            description: |
+              {{ doc("fact_github_pull_requests__authors_contributions__n_commits") }}
+          - name: lines_added
+            description: |
+              {{ doc("fact_github_pull_requests__authors_contributions__lines_added") }}
+          - name: lines_changed
+            description: |
+              {{ doc("fact_github_pull_requests__authors_contributions__lines_changed") }}
+          - name: lines_deleted
+            description: |
+              {{ doc("fact_github_pull_requests__authors_contributions__lines_deleted") }}
+
+

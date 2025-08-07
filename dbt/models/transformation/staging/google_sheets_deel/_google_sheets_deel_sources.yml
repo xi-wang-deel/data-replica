@@ -108,3 +108,4 @@ sources:
       - name: product_feature_list_and_scope
       - name: lead_scoring_event_scores
       - name: ops_process_changelog
+      - name: rnd_github_team_mapping

@@ -73,7 +73,10 @@ models:
       - name: closed_at
         description: |
           {{ doc("stg_github_deel__pull_request__closed_at") }}
-
+      - name: merged_at
+        description: |
+          {{ doc("stg_github_deel__github_issue_merged__merged_at") }}
+          
       - name: user_id
         description: |
           {{ doc("stg_github_deel__github_user__user_id") }}
