@@ -25,7 +25,7 @@ def get_ingestion_config(environment: str = "PROD") -> list[dict]:
     """
 
     upper_environment: str = environment.upper()
-    lower_environment: str = environment.upper()
+    lower_environment: str = environment.lower()
     landing_database: str = f"{upper_environment}_LANDING" if upper_environment != 'PROD' else "LANDING"
     raw_database: str = f"{upper_environment}_RAW" if upper_environment != 'PROD' else "RAW"
 
