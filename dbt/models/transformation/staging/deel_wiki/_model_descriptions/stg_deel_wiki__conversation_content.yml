@@ -45,7 +45,8 @@ models:
         data_tests:
           - accepted_values:
               values: ['amazing', 'inaccurate', 'incorrect', 'irrelevant',
-                'no_answer', 'not_enough_details', 'other', 'thumbs_down', 'wrong_topic']
+                'no_answer', 'not_enough_details', 'other', 'thumbs_down', 'wrong_topic',
+                'accurate', 'clear_answer']
               config:
                 severity: warn
                 meta: {'slack_channel_id': 'C089V7M657X'}
