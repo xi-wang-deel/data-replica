@@ -1638,6 +1638,13 @@ For SELF payment cycles the right order is: cycle start date > publishing/proces
     description: "Indicates whether the client funds their payroll and the funds are available in PayPro"
   }
 
+  dimension: pms_state {
+    group_label: "PMS dimensions"
+    type: string
+    sql: ${TABLE}.pms_state ;;
+    description: "State of the cycle from PMS"
+  }
+
 #}
 
 ##################
