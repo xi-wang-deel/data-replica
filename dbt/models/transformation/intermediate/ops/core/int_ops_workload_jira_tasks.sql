@@ -20,54 +20,20 @@ int_deel_employees as (
     from {{ ref('int_deel_employees') }}
 ),
 
-int_jira_slas as (
-    select
-        *,
-        case
-            when sla_name = 'Total Processing Time - GSC'
-                then 1
-            when sla_name = 'Department Processing Time'
-                then 2
-            when sla_name = 'Total Processing Time'
-                then 3
-            else 4
-        end as processing_time_sla_rank,
-        case
-            when sla_name = 'Department Resolution Time'
-                then 1
-            when sla_name = 'Total Resolution Time'
-                then 2
-            when sla_name = 'Time to resolution'
-                then 3
-            when sla_name = 'Time to done'
-                then 4
-            else 5
-        end as resolution_time_sla_rank
-    from {{ ref('int_jira_deel__slas') }}
+stg_ops_process_changelog as (
+    select *
+    from {{ ref('stg_google_sheets_deel__ops_process_changelog') }}
     where
-        sla_category in ('total_processing_time', 'total_resolution_time')
-    qualify
-        row_number() over (partition by issue_id, sla_category order by processing_time_sla_rank, resolution_time_sla_rank, sla_goal_duration_seconds)
-        = 1
+        not (jira_tpt_sla is null and jira_trt_sla is null)
 ),
 
-jira_issues_and_slas as (
+int_jira_slas as (
     select
-        i.*,
-        max(case when s.sla_category = 'total_resolution_time' then s.sla_name end) as resolution_time_sla_name, -- these are all set to business seconds as calendar seconds is inaccurate
-        max(case when s.sla_category = 'total_processing_time' then s.sla_name end) as processing_time_sla_name,
-        max(case when s.sla_category = 'total_resolution_time' then s.elapsed_time_business_seconds_open end) as resolution_time_calendar_seconds, -- these are all set to business seconds as calendar seconds is inaccurate
-        max(case when s.sla_category = 'total_processing_time' then s.elapsed_time_business_seconds_open end) as processing_time_calendar_seconds, -- these are all set to business seconds as calendar seconds is inaccurate
-        max(case when s.sla_category = 'total_resolution_time' then s.elapsed_time_business_seconds_open end) as resolution_time_business_seconds,
-        max(case when s.sla_category = 'total_processing_time' then s.elapsed_time_business_seconds_open end) as processing_time_business_seconds,
-        max(case when s.sla_category = 'total_resolution_time' then s.sla_goal_duration_seconds end) as resolution_time_sla_target_seconds,
-        max(case when s.sla_category = 'total_processing_time' then s.sla_goal_duration_seconds end) as processing_time_sla_target_seconds,
-        max(case when s.sla_category = 'total_resolution_time' then s.is_sla_breached end) as is_resolution_time_sla_breached,
-        max(case when s.sla_category = 'total_processing_time' then s.is_sla_breached end) as is_processing_time_sla_breached
-    from int_jira_issues as i
-        left join int_jira_slas as s
-            on i.issue_id = s.issue_id
-    group by all
+        sla.*,
+        issues.issue_key
+    from {{ ref('int_jira_deel__slas') }} as sla
+        inner join int_jira_issues as issues
+            on sla.issue_id = issues.issue_id
 ),
 
 hrx_requests as (
@@ -82,18 +48,8 @@ hrx_requests as (
         resolved_at as completed_at,
         assignee_id,
         assignee_email,
-        seconds_to_resolution as time_to_complete_calendar_seconds,
-        resolution_time_calendar_seconds,
-        processing_time_calendar_seconds,
-        resolution_time_business_seconds,
-        processing_time_business_seconds,
-        resolution_time_sla_target_seconds,
-        processing_time_sla_target_seconds,
-        is_resolution_time_sla_breached,
-        is_processing_time_sla_breached,
-        resolution_time_sla_name,
-        processing_time_sla_name
-    from jira_issues_and_slas
+        seconds_to_resolution as time_to_complete_calendar_seconds
+    from int_jira_issues
     where
         custom_hrx_ops_case_category is not null
 ),
@@ -113,18 +69,8 @@ techops_requests as (
         resolved_at as completed_at,
         assignee_id,
         assignee_email,
-        seconds_to_resolution as time_to_complete_calendar_seconds,
-        resolution_time_calendar_seconds,
-        processing_time_calendar_seconds,
-        resolution_time_business_seconds,
-        processing_time_business_seconds,
-        resolution_time_sla_target_seconds,
-        processing_time_sla_target_seconds,
-        is_resolution_time_sla_breached,
-        is_processing_time_sla_breached,
-        resolution_time_sla_name,
-        processing_time_sla_name
-    from jira_issues_and_slas
+        seconds_to_resolution as time_to_complete_calendar_seconds
+    from int_jira_issues
     where
         project_key = 'OSHD'
         and ops_service_help_desk_subgroup = 'TechOps - Product Bug Reporting & Technical Operations Request'
@@ -143,18 +89,8 @@ fincrime_cases as (
         resolved_at as completed_at,
         assignee_id,
         assignee_email,
-        seconds_to_resolution as time_to_complete_calendar_seconds,
-        resolution_time_calendar_seconds,
-        processing_time_calendar_seconds,
-        resolution_time_business_seconds,
-        processing_time_business_seconds,
-        resolution_time_sla_target_seconds,
-        processing_time_sla_target_seconds,
-        is_resolution_time_sla_breached,
-        is_processing_time_sla_breached,
-        resolution_time_sla_name,
-        processing_time_sla_name
-    from jira_issues_and_slas
+        seconds_to_resolution as time_to_complete_calendar_seconds
+    from int_jira_issues
     where
         custom_fincrime_ops_case_category is not null
         and custom_fincrime_ops_case_category != 'FTI'
@@ -172,18 +108,8 @@ fincrime_fti_accounts as (
         i.resolved_at as completed_at,
         i.assignee_id,
         i.assignee_email,
-        i.seconds_to_resolution as time_to_complete_calendar_seconds,
-        i.resolution_time_calendar_seconds,
-        i.processing_time_calendar_seconds,
-        i.resolution_time_business_seconds,
-        i.processing_time_business_seconds,
-        i.resolution_time_sla_target_seconds,
-        i.processing_time_sla_target_seconds,
-        i.is_resolution_time_sla_breached,
-        i.is_processing_time_sla_breached,
-        i.resolution_time_sla_name,
-        i.processing_time_sla_name
-    from jira_issues_and_slas as i,
+        i.seconds_to_resolution as time_to_complete_calendar_seconds
+    from int_jira_issues as i,
         lateral flatten(input => array_generate_range(0, i.fincrime_accounts_count)) as seq
     where i.custom_fincrime_ops_case_category = 'FTI'
 ),
@@ -206,18 +132,8 @@ fintech_operations_cases as (
         resolved_at as completed_at,
         assignee_id,
         assignee_email,
-        seconds_to_resolution as time_to_complete_calendar_seconds,
-        resolution_time_calendar_seconds,
-        processing_time_calendar_seconds,
-        resolution_time_business_seconds,
-        processing_time_business_seconds,
-        resolution_time_sla_target_seconds,
-        processing_time_sla_target_seconds,
-        is_resolution_time_sla_breached,
-        is_processing_time_sla_breached,
-        resolution_time_sla_name,
-        processing_time_sla_name
-    from jira_issues_and_slas
+        seconds_to_resolution as time_to_complete_calendar_seconds
+    from int_jira_issues
     where
         sop_team in ('Fintech Support', 'Payments Operations')
         and issue_type not like 'Credit Control%'
@@ -239,18 +155,8 @@ gsc_cases as (
         resolved_at as completed_at,
         assignee_id,
         assignee_email,
-        seconds_to_resolution as time_to_complete_calendar_seconds,
-        resolution_time_calendar_seconds,
-        processing_time_calendar_seconds,
-        resolution_time_business_seconds,
-        processing_time_business_seconds,
-        resolution_time_sla_target_seconds,
-        processing_time_sla_target_seconds,
-        is_resolution_time_sla_breached,
-        is_processing_time_sla_breached,
-        resolution_time_sla_name,
-        processing_time_sla_name
-    from jira_issues_and_slas
+        seconds_to_resolution as time_to_complete_calendar_seconds
+    from int_jira_issues
     where
         custom_gsc_ops_case_category_cleaned is not null
 ),
@@ -272,18 +178,8 @@ credit_control_cases as (
         resolved_at as completed_at,
         assignee_id,
         assignee_email,
-        seconds_to_resolution as time_to_complete_calendar_seconds,
-        resolution_time_calendar_seconds,
-        processing_time_calendar_seconds,
-        resolution_time_business_seconds,
-        processing_time_business_seconds,
-        resolution_time_sla_target_seconds,
-        processing_time_sla_target_seconds,
-        is_resolution_time_sla_breached,
-        is_processing_time_sla_breached,
-        resolution_time_sla_name,
-        processing_time_sla_name
-    from jira_issues_and_slas
+        seconds_to_resolution as time_to_complete_calendar_seconds
+    from int_jira_issues
     where
         project_key in ('OSHD', 'COHD', 'FNNC', 'RSD', 'CRED')
         and issue_type in ('Credit Control - Credit Control', 'Credit Control - Deel Advance Repayment', 'Credit Control - Escalations')
@@ -322,6 +218,89 @@ unioned_tasks as (
 
     select *
     from credit_control_cases
+),
+
+tasks_with_ranked_slas as (
+    select
+        tasks.*,
+        sla.elapsed_time_business_seconds_open,
+        sla.sla_name,
+        sla.sla_goal_duration_seconds,
+        sla.is_sla_breached,
+        sla.sla_category,
+        case
+            when sla.sla_name = changelog.jira_tpt_sla
+                then 1
+            when sla.sla_name = 'Total Processing Time - GSC'
+                then 2
+            when sla.sla_name = 'Department Processing Time'
+                then 3
+            when sla.sla_name = 'Total Processing Time'
+                then 4
+            else 5
+        end as processing_time_sla_rank,
+        case
+            when sla.sla_name = changelog.jira_trt_sla
+                then 1
+            when sla.sla_name = 'Department Resolution Time'
+                then 2
+            when sla.sla_name = 'Total Resolution Time'
+                then 3
+            when sla.sla_name = 'Time to resolution'
+                then 4
+            when sla.sla_name = 'Time to done'
+                then 5
+            else 6
+        end as resolution_time_sla_rank
+
+    from unioned_tasks as tasks
+
+        left join int_jira_slas as sla
+            on
+                tasks.issue_id = sla.issue_key
+                and sla.sla_category in ('total_processing_time', 'total_resolution_time')
+
+        left join stg_ops_process_changelog as changelog
+            on
+                iff(changelog.granularity = 'sub_process', tasks.task_subtype, tasks.task_type) = changelog.process_join_key
+                and tasks.started_at between changelog.effective_from and changelog.effective_to
+
+    qualify
+        row_number()
+            over (
+                partition by tasks.issue_id, sla.sla_category
+                order by processing_time_sla_rank, resolution_time_sla_rank, sla.sla_goal_duration_seconds
+            )
+        = 1
+),
+
+tasks_with_aggregated_slas as (
+    select
+        issue_id,
+        assignee_id,
+        team,
+        operational_unit,
+        task_type,
+        task_subtype,
+        assignee_email,
+        status_name,
+        started_at,
+        completed_at,
+        time_to_complete_calendar_seconds,
+        max(case when sla_category = 'total_resolution_time' then sla_name end) as resolution_time_sla_name,
+        max(case when sla_category = 'total_processing_time' then sla_name end) as processing_time_sla_name,
+        max(case when sla_category = 'total_resolution_time' then elapsed_time_business_seconds_open end) as resolution_time_calendar_seconds, -- these are all set to business seconds as calendar seconds is inaccurate
+        max(case when sla_category = 'total_processing_time' then elapsed_time_business_seconds_open end) as processing_time_calendar_seconds, -- these are all set to business seconds as calendar seconds is inaccurate
+        max(case when sla_category = 'total_resolution_time' then elapsed_time_business_seconds_open end) as resolution_time_business_seconds,
+        max(case when sla_category = 'total_processing_time' then elapsed_time_business_seconds_open end) as processing_time_business_seconds,
+        max(case when sla_category = 'total_resolution_time' then sla_goal_duration_seconds end) as resolution_time_sla_target_seconds,
+        max(case when sla_category = 'total_processing_time' then sla_goal_duration_seconds end) as processing_time_sla_target_seconds,
+        max(case when sla_category = 'total_resolution_time' then is_sla_breached end) as is_resolution_time_sla_breached,
+        max(case when sla_category = 'total_processing_time' then is_sla_breached end) as is_processing_time_sla_breached
+
+    from tasks_with_ranked_slas
+
+    group by all
 ),
 
 final as (
@@ -368,7 +347,7 @@ final as (
         -- Primary key
         {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 't.task_type', 't.team']) }} as unique_key
 
-    from unioned_tasks as t
+    from tasks_with_aggregated_slas as t
 
         left join int_deel_employees as e
             on t.assignee_id = e.jira_user_id

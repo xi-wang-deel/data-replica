@@ -1,0 +1,142 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__ops_process_changelog
+    config:
+      group: ops
+    description:  |
+
+      Staging modelling surfacing the google sheet used to track changes to ops processes.
+      This tracks key features such as owning team, workbench configurations, SLA etc.
+      One row per process/sub process per activated timestamp
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: granular_process_id
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__granular_process_id") }}
+
+      - name: parent_process_id
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__parent_process_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__process_id") }}
+        data_tests:
+          - not_null
+
+      - name: sub_process_id
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__sub_process_id") }}
+
+      - name: effective_from
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__effective_from") }}
+
+      - name: effective_to
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__effective_to") }}
+
+      - name: formatted_sla_name
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__formatted_sla_name") }}
+
+      - name: granularity
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__granularity") }}
+
+      - name: is_sla_in_business_hours
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__is_sla_in_business_hours") }}
+
+      - name: is_workbench_assignee_required
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__is_workbench_assignee_required") }}
+
+      - name: jira_tpt_sla
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__jira_tpt_sla") }}
+
+      - name: jira_trt_sla
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__jira_trt_sla") }}
+
+      - name: operational_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__operational_unit") }}
+
+      - name: owner_name
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__owner_name") }}
+
+      - name: process_changelog_order
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__process_changelog_order") }}
+
+      - name: process_join_key
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__process_join_key") }}
+
+      - name: process_key
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__process_key") }}
+
+      - name: process_name
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__process_name") }}
+
+      - name: sla_name
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__sla_name") }}
+
+      - name: sla_target_seconds
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__sla_target_seconds") }}
+
+      - name: sla_value_target
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__sla_value_target") }}
+
+      - name: sla_value_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__sla_value_unit") }}
+
+      - name: sub_process_key
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__sub_process_key") }}
+
+      - name: sub_process_name
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__sub_process_name") }}
+
+      - name: team
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__team") }}
+
+      - name: tool
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__tool") }}
+
+      - name: workbench_comparison_type
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__workbench_comparison_type") }}
+
+      - name: workbench_task_filter
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__workbench_task_filter") }}
+
+      - name: workbench_team
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__workbench_team") }}
+
+      - name: row_inserted_at
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__row_inserted_at") }}
+

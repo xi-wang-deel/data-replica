@@ -8,15 +8,16 @@
 
 {% set get_wb_task_mapping %}
      select
-        cleaned_process_name,
-        trim(task_type_name) as task_type_name,
-        trim(workbench_team_name) as workbench_team_name,
-        task_type_comparison,
+        process_join_key,
+        trim(workbench_task_filter) as task_type_name,
+        trim(workbench_team) as workbench_team_name,
+        workbench_comparison_type,
         operational_unit,
-        is_assignee_required,
-        activated_at,
-        deactivated_at
-     from {{ ref('stg_google_sheets_deel__gsheet_ops_workbench_tasks') }}
+        is_workbench_assignee_required,
+        effective_from,
+        effective_to
+     from {{ ref('stg_google_sheets_deel__ops_process_changelog') }}
+     where tool = 'workbench'
 {% endset %}
 
 {% set task_mapping_logic = run_query(get_wb_task_mapping) %}
