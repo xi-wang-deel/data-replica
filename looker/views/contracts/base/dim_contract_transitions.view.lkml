@@ -318,6 +318,13 @@ view: dim_contract_transitions {
     drill_fields: [detail*]
   }
 
+  measure: count_all_mass_transitions {
+    type: count_distinct
+    sql: ${mass_contract_transition_id} ;;
+    description: "Count all distinct mass transitions"
+    drill_fields: [detail*]
+  }
+
   measure: count_old_contracts {
     type: count_distinct
     sql: ${old_contract_oid} ;;
