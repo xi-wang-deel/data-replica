@@ -231,6 +231,13 @@ explore: cs_onboarding {
     relationship: many_to_one
     sql_on: ${cs_onboarding.success_plan_id} = ${cs_csat.success_plan_gs_id};;
   }
+  join: opportunity_owner {
+    from: salesforce_users
+    view_label: "1.15. Opportunity Owner"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner.user_id};;
+  }
 }
 
 explore: cs_tech_stack {
