@@ -35,3 +35,23 @@ Timestamp of contract creation
 {% docs int_contract_checklist_onboarding_steps__current_step_completed_at %}
 Timestamp of when the current step was completed
 {% enddocs %}
+
+{% docs int_contract_checklist_onboarding_steps__minutes_spent_at_each_step %}
+Number of minutes that it took the client to complete the step
+{% enddocs %}
+
+{% docs int_contract_checklist_onboarding_steps__previous_step %}
+What was the previous step
+{% enddocs %}
+
+{% docs int_contract_checklist_onboarding_steps__seconds_spent_at_each_step %}
+Number of seconds that it took the client to complete the step
+{% enddocs %}
+
+{% docs int_contract_checklist_onboarding_steps__total_time_spent_on_all_steps %}
+Rolling sum of minutes that it took the client to complete the steps
+{% enddocs %}
+
+{% docs int_contract_checklist_onboarding_steps__previous_step_completed_at %}
+Timestamp for previous step completion
+{% enddocs %}

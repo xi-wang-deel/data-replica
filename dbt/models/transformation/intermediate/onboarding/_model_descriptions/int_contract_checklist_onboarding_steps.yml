@@ -47,3 +47,23 @@ models:
       - name: current_step_completed_at
         description: |
           {{ doc("int_contract_checklist_onboarding_steps__current_step_completed_at") }}
+
+      - name: minutes_spent_at_each_step
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__minutes_spent_at_each_step") }}
+
+      - name: previous_step
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__previous_step") }}
+
+      - name: seconds_spent_at_each_step
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__seconds_spent_at_each_step") }}
+
+      - name: total_time_spent_on_all_steps
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__total_time_spent_on_all_steps") }}
+
+      - name: previous_step_completed_at
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__previous_step_completed_at") }}

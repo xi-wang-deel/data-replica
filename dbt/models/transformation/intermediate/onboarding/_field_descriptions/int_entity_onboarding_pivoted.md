@@ -127,3 +127,7 @@ Step completion Timestamp
 {% docs int_entity_onboarding_pivoted__peo_enroll_in_benefits_step_at %}
 Step completion Timestamp
 {% enddocs %}
+
+{% docs int_entity_onboarding_pivoted__peo_first_enabled_at %}
+Timestamp for the first time an Org enabled PEO
+{% enddocs %}

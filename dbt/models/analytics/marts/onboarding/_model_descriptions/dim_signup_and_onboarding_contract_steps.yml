@@ -50,20 +50,20 @@ models:
 
       - name: minutes_spent_at_each_step
         description: |
-          {{ doc("dim_signup_and_onboarding_contract_steps__minutes_spent_at_each_step") }}
+          {{ doc("int_contract_checklist_onboarding_steps__minutes_spent_at_each_step") }}
 
       - name: previous_step
         description: |
-          {{ doc("dim_signup_and_onboarding_contract_steps__previous_step") }}
+          {{ doc("int_contract_checklist_onboarding_steps__previous_step") }}
 
       - name: seconds_spent_at_each_step
         description: |
-          {{ doc("dim_signup_and_onboarding_contract_steps__seconds_spent_at_each_step") }}
+          {{ doc("int_contract_checklist_onboarding_steps__seconds_spent_at_each_step") }}
 
       - name: total_time_spent_on_all_steps
         description: |
-          {{ doc("dim_signup_and_onboarding_contract_steps__total_time_spent_on_all_steps") }}
+          {{ doc("int_contract_checklist_onboarding_steps__total_time_spent_on_all_steps") }}
 
       - name: previous_step_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_contract_steps__previous_step_completed_at") }}
+          {{ doc("int_contract_checklist_onboarding_steps__previous_step_completed_at") }}

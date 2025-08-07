@@ -21,7 +21,20 @@
         default=['None']
 ) %}
 
-with entity_data as (
+with peo_activation_dates as (
+    select
+        organization_id,
+        min(created_at)::timestamp_ntz as peo_first_enabled_at
+    from {{ ref('stg_deel_public__organization_events') }}
+    where
+        lower(event_type) = 'product_activation'
+        and payload['activated']::boolean = true
+        and lower(payload['product']::string) = 'deel_peo'
+    group by
+        all
+),
+
+entity_data as (
     select
         entity.external_id as legal_entity_id,
         entity.entity_id as entity_id,
@@ -96,6 +109,7 @@ pivot_checklist_completions as (
 pivot_steps as (
     select
         legal_entity_id,
+        organization_id,
         legal_entity_created_at,
         profile_type,
         {% for step in steps %}
@@ -108,12 +122,13 @@ pivot_steps as (
     from
         {{ ref('int_entity_onboarding_steps') }}
     group by
-        legal_entity_id, legal_entity_created_at, profile_type
+        all
 ),
 
 pre_final as (
     select
         pivot_steps.legal_entity_id,
+        pivot_steps.organization_id,
         pivot_steps.profile_type,
         pivot_steps.legal_entity_created_at,
         {% for checklist_type in checklist_types %}
@@ -136,39 +151,42 @@ pre_final as (
 
 final as (
     select
-        legal_entity_id,
-        profile_type,
-        legal_entity_created_at,
-        global_payroll_completed_at,
-        payroll_activation_completed_at,
-        peo_post_activation_completed_at,
-        is_global_payroll_completed,
-        is_payroll_activation_completed,
-        is_peo_post_activation_completed,
-        gp_activate_gp_step_at,
-        activate_payroll_step_at,
-        gp_add_people_step_at,
-        gp_upload_documents_step_at,
-        gp_first_payroll_cycle_step_at,
-        gp_pay_deposit_step_at,
-        gp_parallel_run_step_at,
-        peo_add_people_step_at,
-        peo_upload_documents_step_at,
-        peo_enroll_in_benefits_step_at,
-        is_gp_activate_gp_step_completed,
-        is_activate_payroll_step_completed,
-        is_gp_add_people_step_completed,
-        is_gp_upload_documents_step_completed,
-        is_gp_first_payroll_cycle_step_completed,
-        is_gp_pay_deposit_step_completed,
-        is_gp_parallel_run_step_completed,
-        is_peo_add_people_step_completed,
-        is_peo_upload_documents_step_completed,
-        is_peo_enroll_in_benefits_step_completed,
-        datediff(minute, payroll_activation_completed_at, global_payroll_completed_at) as minutes_in_global_payroll,
-        datediff(minute, legal_entity_created_at, payroll_activation_completed_at) as minutes_in_payroll_activation,
-        datediff(minute, legal_entity_created_at, peo_post_activation_completed_at) as minutes_in_peo_post_activation
+        pre_final.legal_entity_id,
+        pre_final.profile_type,
+        pre_final.legal_entity_created_at,
+        peo_activation.peo_first_enabled_at,
+        pre_final.global_payroll_completed_at,
+        pre_final.payroll_activation_completed_at,
+        pre_final.peo_post_activation_completed_at,
+        pre_final.is_global_payroll_completed,
+        pre_final.is_payroll_activation_completed,
+        pre_final.is_peo_post_activation_completed,
+        pre_final.gp_activate_gp_step_at,
+        pre_final.activate_payroll_step_at,
+        pre_final.gp_add_people_step_at,
+        pre_final.gp_upload_documents_step_at,
+        pre_final.gp_first_payroll_cycle_step_at,
+        pre_final.gp_pay_deposit_step_at,
+        pre_final.gp_parallel_run_step_at,
+        pre_final.peo_add_people_step_at,
+        pre_final.peo_upload_documents_step_at,
+        pre_final.peo_enroll_in_benefits_step_at,
+        pre_final.is_gp_activate_gp_step_completed,
+        pre_final.is_activate_payroll_step_completed,
+        pre_final.is_gp_add_people_step_completed,
+        pre_final.is_gp_upload_documents_step_completed,
+        pre_final.is_gp_first_payroll_cycle_step_completed,
+        pre_final.is_gp_pay_deposit_step_completed,
+        pre_final.is_gp_parallel_run_step_completed,
+        pre_final.is_peo_add_people_step_completed,
+        pre_final.is_peo_upload_documents_step_completed,
+        pre_final.is_peo_enroll_in_benefits_step_completed,
+        datediff(minute, pre_final.payroll_activation_completed_at, pre_final.global_payroll_completed_at) as minutes_in_global_payroll,
+        datediff(minute, pre_final.legal_entity_created_at, pre_final.payroll_activation_completed_at) as minutes_in_payroll_activation,
+        datediff(minute, peo_activation.peo_first_enabled_at, pre_final.peo_post_activation_completed_at) as minutes_in_peo_post_activation
     from pre_final
+        left join peo_activation_dates as peo_activation
+            on pre_final.organization_id = peo_activation.organization_id
 )
 
 select *

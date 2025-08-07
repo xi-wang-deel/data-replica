@@ -136,3 +136,7 @@ models:
       - name: peo_upload_documents_step_at
         description: |
           {{ doc("int_entity_onboarding_pivoted__peo_upload_documents_step_at") }}
+
+      - name: peo_first_enabled_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__peo_first_enabled_at") }}

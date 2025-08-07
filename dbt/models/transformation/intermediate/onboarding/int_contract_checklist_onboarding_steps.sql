@@ -35,15 +35,13 @@ with new_onboarding_framework_events as ( -- obtaining the onboarding steps from
         and lower(entity.type) = 'contract'
         and step.visible
     qualify rank() over (
-        partition by product.product_slug, entity.external_public_id
+        partition by step.default_step_id, entity.external_public_id
         order by checklist.created_at desc
     ) = 1
 ),
 
-final as (
+base_data as (
     select
-        {{ dbt_utils.generate_surrogate_key(['new_onboarding_framework_events.contract_oid','new_onboarding_framework_events.current_step']) }}
-            as onboarding_step_id,
         replace(new_onboarding_framework_events.checklist_type, '_onboarding', '') as profile_type,
         new_onboarding_framework_events.contract_oid,
         new_onboarding_framework_events.current_step,
@@ -55,6 +53,48 @@ final as (
     from new_onboarding_framework_events
         left join {{ ref('stg_deel_public__contract') }} as con
             on new_onboarding_framework_events.contract_oid = con.contract_oid
+),
+
+step_durations as (
+    select
+        contract_oid,
+        current_step,
+        is_dismissible,
+        checklist_type,
+        is_migrated,
+        current_step_completed_at,
+        contract_created_at,
+        profile_type,
+        lag(current_step) over (partition by contract_oid order by current_step_completed_at asc) as previous_step,
+        lag(current_step_completed_at) over (partition by contract_oid order by current_step_completed_at asc) as previous_step_completed_at,
+        datediff(
+            second,
+            lag(current_step_completed_at) over (partition by contract_oid order by current_step_completed_at asc),
+            current_step_completed_at
+        ) as seconds_spent_at_each_step
+    from base_data
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['contract_oid','current_step']) }} as onboarding_step_id,
+        contract_oid,
+        current_step,
+        is_dismissible,
+        checklist_type,
+        is_migrated,
+        current_step_completed_at,
+        contract_created_at,
+        profile_type,
+        previous_step,
+        previous_step_completed_at,
+        seconds_spent_at_each_step,
+        seconds_spent_at_each_step / 60 as minutes_spent_at_each_step,
+        sum(coalesce(seconds_spent_at_each_step / 60, 0))
+            over (partition by contract_oid order by current_step_completed_at asc)
+            as total_time_spent_on_all_steps
+    from
+        step_durations
 )
 
 select *
