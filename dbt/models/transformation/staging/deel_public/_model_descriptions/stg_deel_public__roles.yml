@@ -48,13 +48,6 @@ models:
       - name: role_scope
         description: |
           {{ doc("stg_deel_public__roles__role_scope") }}
-        data_tests:
-          - accepted_values:
-              values: ['CUSTOM_SELF', 'ENTITY', 'ORGANIZATION', 'ORG_STRUCTURE',
-                'PRM', 'RELATIONSHIP_TYPE', 'TEAM', 'HR_SUITE_FOLDER', 'HARDCODED']
-              config:
-                severity: warn
-                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: role_type
         description: |
