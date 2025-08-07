@@ -7582,6 +7582,14 @@ dimension_group: sla_starting_timer{
     description: "People - Payroll Entity (PEOP) | Source: JIRA - customfield_18174 | Business Owner: miguel.manzano@deel.com."
   }
 
+  dimension: customfield_18062_hrbp_org_department_peop {
+    label: "HRBP Org Department (PEOP)"
+    group_label: "People"
+    type: string
+    sql: ${TABLE}.customfield_18062_hrbp_org_department_peop ;;
+    description: "People - HRBP Org Department (PEOP) | Source: JIRA - customfield_18062 | Business Owner: miguel.manzano@deel.com."
+  }
+
 
 #}
 

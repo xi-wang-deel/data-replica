@@ -106,6 +106,14 @@ models:
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_suggestions") }}
 
+      - name: zd_is_enduser_disconnected_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_enduser_disconnected_reasoning") }}
+
+      - name: zd_is_escalated_by_agent_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_escalated_by_agent_reasoning") }}
+
       - name: zd_resolution_reasoning
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__resolution_reasoning") }}
@@ -141,3 +149,11 @@ models:
       - name: ticket_aisat_count
         description: |
           {{ doc("int_aisat_scores__ticket_aisat_count") }}
+
+      - name: zd_is_enduser_disconnected
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_enduser_disconnected") }}
+
+      - name: zd_is_escalated_by_agent
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_escalated_by_agent") }}

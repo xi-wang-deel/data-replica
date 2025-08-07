@@ -3135,3 +3135,7 @@ models:
       - name: customfield_18174_payroll_entity_peop
         description: |
           {{ doc("int_jira_deel_issues__customfield_18174_payroll_entity_peop") }}
+
+      - name: customfield_18062_hrbp_org_department_peop
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18062_hrbp_org_department_peop") }}

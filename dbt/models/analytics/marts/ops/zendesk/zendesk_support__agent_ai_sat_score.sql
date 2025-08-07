@@ -33,10 +33,13 @@ zd_users as (
 
 final as (
     select
+
+        -- IDs
         ai_sat_scores.ticket_id,
         ai_sat_scores.deel_ai_conversation_id,
         zd_tickets.csat_owner_agent_id,
 
+        -- Strings
         zd_users.email as csat_agent_email,
         ai_sat_scores.customer_sentiment_reasoning,
         ai_sat_scores.agent_communication_reasoning,
@@ -46,7 +49,10 @@ final as (
         ai_sat_scores.agent_communication_suggestions,
         ai_sat_scores.resolution_suggestions,
         ai_sat_scores.operational_metrics_suggestions,
+        is_enduser_disconnected_reasoning,
+        is_escalated_by_agent_reasoning,
 
+        -- Numerics
         ai_sat_scores.customer_sentiment_score,
         ai_sat_scores.agent_communication_score,
         ai_sat_scores.resolution_score,
@@ -54,8 +60,14 @@ final as (
         ai_sat_scores.final_sat_score,
         zd_tickets.agent_csat_score,
 
+        -- Booleans
+        is_enduser_disconnected,
+        is_escalated_by_agent,
+
+        -- Timestamps
         ai_sat_scores.ticket_updated_at,
         ai_sat_scores.sat_score_created_at
+
     from ai_sat_scores
         left join zd_tickets
             on ai_sat_scores.ticket_id = zd_tickets.ticket_id

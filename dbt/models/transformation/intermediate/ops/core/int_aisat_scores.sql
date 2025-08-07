@@ -34,6 +34,8 @@ final as (
         zd.agent_communication_suggestions as zd_agent_communication_suggestions,
         zd.resolution_suggestions as zd_resolution_suggestions,
         zd.operational_metrics_suggestions as zd_operational_metrics_suggestions,
+        zd.is_enduser_disconnected_reasoning as zd_is_enduser_disconnected_reasoning,
+        zd.is_escalated_by_agent_reasoning as zd_is_escalated_by_agent_reasoning,
 
         ai.customer_sentiment_reasoning as ai_customer_sentiment_reasoning,
         ai.agent_communication_reasoning as ai_agent_communication_reasoning,
@@ -58,6 +60,11 @@ final as (
 
         round(coalesce(zd.final_sat_score, 0) + coalesce(ai.final_sat_score, 0), 2) as total_final_aisat_score,
         iff(zd.final_sat_score is not null, 1, 0) + iff(ai.final_sat_score is not null, 1, 0) as ticket_aisat_count,
+
+
+        -- Booleans
+        zd.is_enduser_disconnected as zd_is_enduser_disconnected,
+        zd.is_escalated_by_agent as zd_is_escalated_by_agent,
 
         -- Timestamps
         zd.ticket_updated_at,

@@ -752,6 +752,7 @@ final as (
         issues.customfield_18172_payroll_region_peop,
         issues.customfield_18173_payroll_subregion_peop,
         issues.customfield_18174_payroll_entity_peop,
+        issues.customfield_18062_hrbp_org_department_peop,
 
         report_org.department as reporter_department,
         report_org.manager_deel_work_email as reporter_direct_manager_email,

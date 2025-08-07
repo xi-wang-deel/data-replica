@@ -4636,4 +4636,10 @@ Source: JIRA - customfield_18174
 Business Owner: miguel.manzano@deel.com.  
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_18062_hrbp_org_department_peop %}
+People - HRBP Org Department (PEOP)  
+Source: JIRA - customfield_18062 
+Business Owner: miguel.manzano@deel.com.  
+{% enddocs %}
+
 

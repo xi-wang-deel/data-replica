@@ -1334,6 +1334,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_18172_payroll_region_peop,
         aifhf.customfield_18173_payroll_subregion_peop,
         aifhf.customfield_18174_payroll_entity_peop,
+        aifhf.customfield_18062_hrbp_org_department_peop,
 
         -----issue_field_history_fields
         ijc_fields.first_assigned_at,

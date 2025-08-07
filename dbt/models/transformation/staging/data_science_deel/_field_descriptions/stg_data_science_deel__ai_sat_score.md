@@ -44,6 +44,22 @@ A detailed explanation of the customer sentiment score.
 Suggestions for improving customer sentiment during future interactions, based on the AI's sentiment analysis.
 {% enddocs %}
 
+{% docs stg_data_science_deel__ai_sat_score__is_enduser_disconnected_reasoning %}
+Indicates whether there is any evidence in the conversation that the end user disconnected or stopped responding prematurely. This reasoning is extracted from the conversation transcript and explains why the disconnection was or was not detected.
+{% enddocs %}
+
+{% docs stg_data_science_deel__ai_sat_score__is_escalated_by_agent_reasoning %}
+Provides the reasoning behind whether the agent escalated the case. This includes references to the agent handing off the issue to a specialized or higher support team, which qualifies as an escalation.
+{% enddocs %}
+
+{% docs stg_data_science_deel__ai_sat_score__is_enduser_disconnected %}
+Boolean flag indicating whether the end user disconnected or stopped responding before the conversation ended. A value of `true` means the user disengaged prematurely; `false` means the conversation ended naturally.
+{% enddocs %}
+
+{% docs stg_data_science_deel__ai_sat_score__is_escalated_by_agent %}
+Boolean flag indicating whether the agent escalated the case to another team or support tier. A value of `true` means the agent handed the issue off to a specialized team; `false` means the agent handled the issue directly.
+{% enddocs %}
+
 {% docs stg_data_science_deel__ai_sat_score__operational_metrics_score %}
 A score representing the operational efficiency of the support process.
 {% enddocs %}

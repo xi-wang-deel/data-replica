@@ -51,6 +51,14 @@ models:
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_suggestions") }}
 
+      - name: is_enduser_disconnected_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_enduser_disconnected_reasoning") }}
+
+      - name: is_escalated_by_agent_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_escalated_by_agent_reasoning") }}
+
       - name: customer_sentiment_score
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_score") }}
@@ -74,6 +82,14 @@ models:
       - name: total_cost
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__total_cost") }}
+
+      - name: is_enduser_disconnected
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_enduser_disconnected") }}
+
+      - name: is_escalated_by_agent
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_escalated_by_agent") }}
 
       - name: ticket_updated_at
         description: |

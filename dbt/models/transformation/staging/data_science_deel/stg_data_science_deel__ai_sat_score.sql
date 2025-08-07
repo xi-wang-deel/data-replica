@@ -23,6 +23,8 @@ with final as (
         agent_communication_suggestions,
         resolution_suggestions,
         operational_metrics_suggestions,
+        is_user_disconnect_reasoning as is_enduser_disconnected_reasoning,
+        is_escalated_by_agent_reasoning,
 
         -- Numerics
         customer_sentiment_score,
@@ -33,6 +35,8 @@ with final as (
         total_cost,
 
         -- Booleans
+        is_user_disconnect as is_enduser_disconnected,
+        is_escalated_by_agent,
 
         -- Timestamps
         ticket_updated_at::timestamp as ticket_updated_at,
