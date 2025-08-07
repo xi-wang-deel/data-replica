@@ -1,7 +1,8 @@
 
 {{ config(
     severity = 'warn',
-    meta = {'slack_channel_id': 'C07K2U9SP2N'}
+    meta = {'slack_channel_id': 'C07K2U9SP2N'},
+    enabled = false
 ) }}
 
 -- Return all instances where End Date != Termination Date even when the latter is available

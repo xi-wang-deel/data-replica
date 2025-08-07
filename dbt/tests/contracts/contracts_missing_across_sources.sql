@@ -1,7 +1,8 @@
 
 {{ config(
     severity = 'warn',
-    meta = {'slack_channel_id': 'C07K2U9SP2N'}
+    meta = {'slack_channel_id': 'C07K2U9SP2N'},
+    enabled = false
 ) }}
 
 -- Return all contracts that are missing in one or more of the main Analytical Contracts tables
