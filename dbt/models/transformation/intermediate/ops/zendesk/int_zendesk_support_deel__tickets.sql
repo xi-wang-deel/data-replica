@@ -256,6 +256,7 @@ final as (
         --t.custom_root_cause_support,
         t.user_role_in_admin,
         t.issue_type,
+        t.entry_point,
         t.requester_country,
         requester.role as requester_role,
         coalesce(t.employee_country, t.employee_country_enterprise) as employee_country,

@@ -729,6 +729,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__issue_type") }}
 
+      - name: entry_point
+        description: |
+          {{ doc("zendesk_support_deel_tickets__entry_point") }}
+
       - name: last_group_category_ever
         description: |
           {{ doc("int_zendesk_support_deel__tickets__last_group_category_ever") }}

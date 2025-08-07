@@ -77,6 +77,7 @@ with final as (
         tic.custom_csat_answer_1 as csat_answer1,
         tic.custom_csat_answer_2 as csat_answer2,
         tic.custom_csat_additional_feedback as csat_additional_feedback,
+        tic.custom_entry_point as entry_point,
         tic.custom_domain, -- this is used in many places downstream, will update name separately
         nullif(tic.custom_product_team, 'contracts_contractor_of_record_product_team') as custom_product_team, -- this is used in many places downstream, will update name separately
         tic.custom_internal_help_reason as internal_help_reason,

@@ -245,6 +245,7 @@ select
     t.user_role_in_admin,
     t.via_source_from_title,
     t.issue_type,
+    t.entry_point,
     t.requester_country,
     t.employee_country,
     t.support_internal_help_request_type,

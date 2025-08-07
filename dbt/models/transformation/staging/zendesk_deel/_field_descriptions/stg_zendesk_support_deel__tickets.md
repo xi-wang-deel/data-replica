@@ -148,6 +148,10 @@ If ticket is linked to a JIRA Issue is true.
 Detail about type of issue (question, task,  problem, n/a) 
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__entry_point %} 
+The method by which the ticket was created in Zendesk, indicating the source or channel used to submit the ticket (e.g., email, web form, API, chat, phone, etc.)
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__manual_kyc_root_cause %} 
 Shows the manually inserted kyc root cause 
 {% enddocs %}

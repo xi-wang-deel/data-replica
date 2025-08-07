@@ -257,6 +257,7 @@ final as (
         tickets.relationship_to_source,
         tickets.user_role_in_admin,
         tickets.issue_type,
+        tickets.entry_point,
         tickets.requester_country,
         tickets.employee_country,
         tickets.employee_country_enterprise,

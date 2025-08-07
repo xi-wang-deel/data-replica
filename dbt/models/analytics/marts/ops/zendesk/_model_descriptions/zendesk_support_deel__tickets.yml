@@ -790,6 +790,10 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__issue_type") }}
 
+    - name: entry_point
+      description: |
+        {{ doc("zendesk_support_deel_tickets__entry_point") }}
+
     - name: jira_escalated_team_owner
       description: |
         {{ doc("zendesk_support_deel__tickets__jira_escalated_team_owner") }}
