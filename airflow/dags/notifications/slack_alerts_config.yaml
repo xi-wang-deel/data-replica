@@ -1201,6 +1201,16 @@
   model: alert_pdh_feature_adoption_monitoring
   slack_users_column: slack_user_id
 
+- name: new_contracts_through_deel_talent
+  owner: contractors 
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08JB14A8HX
+  message: |
+    Following contracts were activated via Deel talent yesterday.
+    cc <@U0802D6AD0D>, <@U06L907PLJZ>, <@U04L2J9NU9G>
+  model: alert_new_contracts_through_deel_talent
+
 - name: review_payroll_calendar_changes
   owner: payroll
   type: send_query_results
