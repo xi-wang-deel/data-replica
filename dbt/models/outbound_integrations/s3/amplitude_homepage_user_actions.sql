@@ -27,7 +27,6 @@ with events as (
     from {{ ref('int_amplitude_events') }}
     where
         event_at >= current_date - interval '30 day'
-        and not is_deel_internal
         and page_path = '/'
 ),
 
