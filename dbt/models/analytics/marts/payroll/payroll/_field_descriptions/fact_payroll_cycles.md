@@ -477,10 +477,6 @@ Flag if cycle has contracts with 'Leaver' label
 Flag if cycle has pre submission documents uploaded
 {% enddocs %}
 
-{% docs fact_payroll_cycles__has_gp_expenses %}
-Flag if cycle has gp expenses
-{% enddocs %}
-
 {% docs fact_payroll_cycles__has_time_off_report %}
 Flag if cycle has time off report uploaded
 {% enddocs %}
@@ -558,4 +554,65 @@ TRUE for cycles with payslip retrieval for Deel Local (PAYSPACE)
 
 {% docs fact_payroll_cycles__icp_name %}
 Name for the ICP
+{% enddocs %}
+
+{% docs fact_payroll_cycles__employments_w_recurring_items %}
+Count of cycle employees with recurring payroll items
+{% enddocs %}
+
+{% docs fact_payroll_cycles__days_till_expected_payment_receipt_date %}
+Number of days between current date and the expected date for payment receipt
+{% enddocs %}
+
+{% docs fact_payroll_cycles__organization_id %}
+The organization ID of the payroll entity
+{% enddocs %}
+
+{% docs fact_payroll_cycles__recurring_items_amount %}
+The amount of recurring items per cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__auto_publish_created_at %}
+Creation date of the auto publish settings
+{% enddocs %}
+
+{% docs fact_payroll_cycles__auto_published_at %}
+Publishing date of the auto publish settings
+{% enddocs %}
+
+{% docs fact_payroll_cycles__payment_receipt_datediff %}
+Days difference between the actual and expected payment receipt date
+{% enddocs %}
+
+{% docs fact_payroll_cycles__total_recurring_items %}
+The total of employee recurring items per payroll cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_expenses %}
+TRUE identifies if the payroll cycle has expenses as a component of payroll
+{% enddocs %}
+
+{% docs fact_payroll_cycles__is_first_parallel_cycle %}
+TRUE for the entity's first parallel cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__is_first_regular_cycle %}
+TRUE for the entity's first regular cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__payment_receipt_date %}
+The salary payment receipt date 
+{% enddocs %}
+
+{% docs fact_payroll_cycles__is_auto_published %}
+TRUE for cycles with auto publish configuration published
+{% enddocs %}
+
+{% docs fact_payroll_cycles__payment_receipt_status %}
+Categorizes the status of a payment based on the difference between the actual receipt date and the expected payment date, 
+or the proximity to the expected date if the payment hasn’t yet been received.
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_active_autopublish_setting %}
+TRUE for cycles with ACTIVE auto publish configuration
 {% enddocs %}

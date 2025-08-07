@@ -576,6 +576,14 @@ salary_payout_package as (
     group by all
 ),
 
+pms_cycle_actual_states as (
+    select
+        cycle_id,
+        state
+    from {{ ref('int_pms_cycle_state_log') }}
+    where is_last_state
+),
+
 final as (
     select
         -- IDs
@@ -598,6 +606,7 @@ final as (
         pe.payroll_payment_method,
         pe.cycle_state,
         pe.cycle_action_state,
+        pmsc.state as pms_state,
         pe.cycle_type,
         pe.experience_type,
         pe.payroll_event_type,
@@ -840,6 +849,8 @@ final as (
             on pe.payroll_event_id = payslip_dl.payroll_event_external_id
         left join icp
             on pe.icp_id = icp.icp_id
+        left join pms_cycle_actual_states as pmsc
+            on pe.payroll_event_id = pmsc.cycle_id
 )
 
 select *

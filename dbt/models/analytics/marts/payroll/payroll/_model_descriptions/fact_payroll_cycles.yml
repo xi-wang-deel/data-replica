@@ -486,10 +486,6 @@ models:
         description: |
           {{ doc("stg_deel_public__payroll_funding__funding_created_at") }} 
 
-      - name: funding_money_received_at
-        description: |
-          {{ doc("stg_deel_public__payroll_funding__funding_updated_at") }}    
-
       - name: expected_auto_published_date
         description: |
           {{ doc("fact_payroll_cycles__expected_auto_published_date") }}  
@@ -537,10 +533,6 @@ models:
       - name: has_pre_submission_documents
         description: |
           {{ doc("fact_payroll_cycles__has_pre_submission_documents") }} 
-
-      - name: has_gp_expenses
-        description: |
-          {{ doc("fact_payroll_cycles__has_gp_expenses") }} 
 
       - name: has_time_off_report
         description: |
@@ -665,3 +657,71 @@ models:
       - name: is_entity_country_deel_enabled
         description: |
           {{ doc("int_payroll_events__is_entity_country_deel_enabled") }}
+
+      - name: pms_state
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__state") }}
+
+      - name: employments_w_recurring_items
+        description: |
+          {{ doc("fact_payroll_cycles__employments_w_recurring_items") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__has_embedded_payroll_enabled") }}
+
+      - name: days_till_expected_payment_receipt_date
+        description: |
+          {{ doc("fact_payroll_cycles__days_till_expected_payment_receipt_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_payroll_cycles__organization_id") }}
+
+      - name: recurring_items_amount
+        description: |
+          {{ doc("fact_payroll_cycles__recurring_items_amount") }}
+
+      - name: auto_publish_created_at
+        description: |
+          {{ doc("fact_payroll_cycles__auto_publish_created_at") }}
+
+      - name: auto_published_at
+        description: |
+          {{ doc("fact_payroll_cycles__auto_published_at") }}
+
+      - name: payment_receipt_datediff
+        description: |
+          {{ doc("fact_payroll_cycles__payment_receipt_datediff") }}
+
+      - name: total_recurring_items
+        description: |
+          {{ doc("fact_payroll_cycles__total_recurring_items") }}
+
+      - name: has_expenses
+        description: |
+          {{ doc("fact_payroll_cycles__has_expenses") }}
+
+      - name: is_first_parallel_cycle
+        description: |
+          {{ doc("fact_payroll_cycles__is_first_parallel_cycle") }}
+
+      - name: is_first_regular_cycle
+        description: |
+          {{ doc("fact_payroll_cycles__is_first_regular_cycle") }}
+
+      - name: payment_receipt_date
+        description: |
+          {{ doc("fact_payroll_cycles__payment_receipt_date") }}
+
+      - name: is_auto_published
+        description: |
+          {{ doc("fact_payroll_cycles__is_auto_published") }}
+
+      - name: payment_receipt_status
+        description: |
+          {{ doc("fact_payroll_cycles__payment_receipt_status") }}
+
+      - name: has_active_autopublish_setting
+        description: |
+          {{ doc("fact_payroll_cycles__has_active_autopublish_setting") }}
