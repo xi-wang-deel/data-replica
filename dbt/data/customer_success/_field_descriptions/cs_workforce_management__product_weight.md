@@ -1,5 +1,9 @@
 # cs_workforce_management__product_weight
 
+{% docs cs_workforce_management__product_weight__region %}
+Region code.
+{% enddocs %}
+
 {% docs cs_workforce_management__product_weight__product %}
 Product code.
 {% enddocs %}

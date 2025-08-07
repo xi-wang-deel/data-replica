@@ -17,72 +17,194 @@ Email address of the CSM.
 {% enddocs %}
 
 {% docs cs_workforce_management__csm_region_final %}
-CSM region, based on the most popular account owner region of their organizations (or their Salesforce region, as a fallback).
+CSM Region, based on the most popular Account Owner Region among their organizations.
 {% enddocs %}
 
 {% docs cs_workforce_management__csm_sub_region_final %}
-CSM sub-region, based on the most popular account owner sub-region of their organizations (or their Salesforce sub-region, as a fallback).
+CSM Sub-Region, based on the most popular Account Owner Sub-Region among their organizations.
 {% enddocs %}
 
 {% docs cs_workforce_management__csm_manager_name %}
 Name of the manager of the CSM.
 {% enddocs %}
 
-{% docs cs_workforce_management__csm_job_title %}
-The job title of the CSM assigned to that Account in the reporting month.
-{% enddocs %}
-
 {% docs cs_workforce_management__csm_job_title_adjusted %}
 The simplified job title of the CSM assigned to that Account in the reporting month.
 {% enddocs %}
 
-{% docs cs_workforce_management__csm_main_segment %}
-CSM main segment, based on the most popular segment of their organizations.
+{% docs cs_workforce_management__csm_job_title_client_revenue_segment %}
+CSM's client revenue segment, based on their job title:
+* Associate CSM: L3
+* CSM: L2
+* Senior CSM: L1
 {% enddocs %}
 
-{% docs cs_workforce_management__csm_main_segment_adjusted %}
-CSM main segment adjusted to contain only the level for organizations in North America (e.g. 'l1' instead of 'ent l1')
+{% docs cs_workforce_management__csm_bob_client_ts_segment %}
+CSM's client team-size segment, based on the most popular team-size among their book-of-business (ENT / MM / SMB).
+{% enddocs %}
+
+{% docs cs_workforce_management__csm_client_csm_segment_final %}
+CSM's client CSM segment, a combination of CSM BoB Client TS Segment and CSM Job Title Client Revenue Segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count %}
 Number of organizations managed by the CSM at the Reporting Month.
 {% enddocs %}
 
-{% docs cs_workforce_management__organization_count_excluding_outliers %}
-Number of organizations managed by the CSM at the Reporting Month, excluding outliers (IQR method).
+{% docs cs_workforce_management__organization_count_excluding_scale %}
+Number of organizations managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
 {% enddocs %}
 
-{% docs cs_workforce_management__csm_product_factor %}
+{% docs cs_workforce_management__organization_count_product_weight %}
 Organization count adjusted considering the type of products contracted (considering the product with the highest weight per organization):
 * PEO: 1.50
-* GP / USP: 1.25
+* GP: 1.50
+* USP: 1.25
 * EOR: 1.00
-* IC: 0.75
-* SHD: 0.5
+* IC: 0.50
+* (Other): 0.25
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_product_weight_excluding_scale %}
+Organization count adjusted considering the type of products contracted (considering the product with the highest weight per organization), excluding clients in the Scale segment:
+* PEO: 1.50
+* GP: 1.50
+* USP: 1.25
+* EOR: 1.00
+* IC: 0.50
+* (Other): 0.25
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_entl1 %}
+Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Month.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_entl2 %}
+Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Month.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_entl3 %}
+Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Month.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_mml1 %}
+Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Month.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_mml2 %}
+Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Month.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_mml3 %}
+Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Month.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_smbl1 %}
+Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Month.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_smbl2 %}
+Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Month.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_smbl3 %}
+Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Month.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_entl1_excluding_scale %}
+Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_entl2_excluding_scale %}
+Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_entl3_excluding_scale %}
+Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_mml1_excluding_scale %}
+Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_mml2_excluding_scale %}
+Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_mml3_excluding_scale %}
+Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_smbl1_excluding_scale %}
+Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_smbl2_excluding_scale %}
+Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+{% enddocs %}
+
+{% docs cs_workforce_management__organization_count_smbl3_excluding_scale %}
+Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__csm_book_size_usd %}
 ARR in USD of the organizations managed by the CSM.
 {% enddocs %}
 
-{% docs cs_workforce_management__csm_book_size_usd_excluding_outliers %}
-ARR in USD of the organizations managed by the CSM, excluding outliers (IQR method).
+{% docs cs_workforce_management__csm_book_size_usd_excluding_scale %}
+ARR in USD of the organizations managed by the CSM, excluding clients in the Scale segment.
+{% enddocs %}
+
+{% docs cs_workforce_management__max_logos %}
+Maximum number of organizations per CSM, taking into account their region and CSM segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__segment_weight %}
-Organization weight within a CSM's portfolio, based on their maximum number organizations taking into account their segment (e.g. CSMs managing an 'ent l1' company in North America should have a maximum of 8 organizations therefore the segment weight is 1 / 8 = 0.125, meaning that each organization represents 12.5% of their portfolio).
+Organization weight within a CSM's portfolio, based on their maximum number organizations taking into account their region and CSM segment (e.g. CSMs managing an 'ent l1' company in North America should have a maximum of 8 organizations therefore the segment weight is 1 / 8 = 0.125, meaning that each organization represents 12.5% of their portfolio).
 {% enddocs %}
 
 {% docs cs_workforce_management__ideal_book_size_usd %}
-Ideal book size (ARR in USD) for a well-balanced workload based on the CSM's main segment.
+Ideal book size (ARR in USD) for a well-balanced workload based on the CSM's region and CSM segment.
 {% enddocs %}
 
-{% docs cs_workforce_management__pushing_book_size_usd %}
-Pushing book size (ARR in USD) for a high-intensity workload based on the CSM's main segment.
+{% docs cs_workforce_management__entl1_weight %}
+BoB weight of an organization in the 'ENT L1' segment - to be used for pivoting in Looker.
 {% enddocs %}
 
-{% docs cs_workforce_management__extreme_book_size_usd %}
-Extreme book size (ARR in USD) for an extreme-intensity workload based on the CSM's main segment.
+{% docs cs_workforce_management__entl2_weight %}
+BoB weight of an organization in the 'ENT L2' segment - to be used for pivoting in Looker.
+{% enddocs %}
+
+{% docs cs_workforce_management__entl3_weight %}
+BoB weight of an organization in the 'ENT L3' segment - to be used for pivoting in Looker.
+{% enddocs %}
+
+{% docs cs_workforce_management__mml1_weight %}
+BoB weight of an organization in the 'MM L1' segment - to be used for pivoting in Looker.
+{% enddocs %}
+
+{% docs cs_workforce_management__mml2_weight %}
+BoB weight of an organization in the 'MM L2' segment - to be used for pivoting in Looker.
+{% enddocs %}
+
+{% docs cs_workforce_management__mml3_weight %}
+BoB weight of an organization in the 'MM L3' segment - to be used for pivoting in Looker.
+{% enddocs %}
+
+{% docs cs_workforce_management__smbl1_weight %}
+BoB weight of an organization in the 'SMB L1' segment - to be used for pivoting in Looker.
+{% enddocs %}
+
+{% docs cs_workforce_management__smbl2_weight %}
+BoB weight of an organization in the 'SMB L2' segment - to be used for pivoting in Looker.
+{% enddocs %}
+
+{% docs cs_workforce_management__smbl3_weight %}
+BoB weight of an organization in the 'SMB L3' segment - to be used for pivoting in Looker.
+{% enddocs %}
+
+{% docs cs_workforce_management__has_ten_peo_orgs %}
+Flag indicating whether or not the CSM has 10 or more organizations with PEO.
 {% enddocs %}
 
 {% docs cs_workforce_management__reporting_month %}

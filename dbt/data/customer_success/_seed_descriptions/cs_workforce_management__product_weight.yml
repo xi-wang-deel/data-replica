@@ -7,6 +7,10 @@ seeds:
     description: |
       This seed contains product-level weights for the CSM product-based workload calculation in CS Workforce Management.
     columns:
+      - name: region
+        description: |
+          {{ doc("cs_workforce_management__product_weight__region") }}
+
       - name: product
         description: |
           {{ doc("cs_workforce_management__product_weight__product") }}

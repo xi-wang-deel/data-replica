@@ -9,11 +9,14 @@
 with salesforce_users as (
     select
         user_id,
+        region,
+        sub_region,
         name,
         manager_name,
         email,
         title,
-        cs_role
+        cs_role,
+        is_currently_active,
     from {{ ref('int_salesforce_users') }}
 ),
 
@@ -23,6 +26,7 @@ account_daily as (
         ad.account_id,
         ad.organization_id::string as organization_id,
         ad.account_csm_id,
+        ad.account_owner_id,
         ad.partition_date
     from {{ ref('int_salesforce_accounts_daily') }} as ad
     where ad.organization_id is not null
@@ -89,6 +93,7 @@ final as (
         ad.account_id,
         ad.organization_id,
         ad.account_csm_id,
+        ad.account_owner_id,
         gsd.slack_channel_id,
         -- date
         ad.partition_date as reporting_date,
@@ -103,10 +108,10 @@ final as (
         gsd.domestic_payroll_provider_main,
         gsd.domestic_payroll_provider_other,
         gsd.applicant_tracking_provider,
-        su.email as account_csm_email,
-        su.name as account_csm_name,
-        su.title as account_csm_job_title,
-        su.cs_role as cs_role,
+        csm.email as account_csm_email,
+        csm.name as account_csm_name,
+        csm.title as account_csm_job_title,
+        csm.cs_role as cs_role,
         coalesce(account_csm_name, 'other') as normalized_csm_name,
         case
             when normalized_csm_name in ('csm team', 'support team', 'other') then 'no_target'
@@ -117,7 +122,9 @@ final as (
             ) then 'scaled_pooled'
             else 'assigned'
         end as csm_target_group,
-        su.manager_name as account_csm_manager_name,
+        csm.manager_name as account_csm_manager_name,
+        account_owner.region as account_owner_region,
+        account_owner.sub_region as account_owner_sub_region,
         -- numeric
         o.open_opportunities,
         o.hris_opportunities,
@@ -128,14 +135,17 @@ final as (
         gsd.is_escalations_only,
         gsd.has_slack_channel,
         rm.is_active_end_of_month as is_active_in_month,
-        account_csm_name = 'csm urgent assist' as is_csm_scaled_pooled
+        account_csm_name = 'csm urgent assist' as is_csm_scaled_pooled,
+        csm.is_currently_active as is_csm_currently_active,
     from account_daily as ad
         left join gs_daily as gsd
             on
                 ad.organization_id = gsd.organization_id
                 and ad.partition_date = gsd.partition_date
-        left join salesforce_users as su
-            on ad.account_csm_id = su.user_id
+        left join salesforce_users as csm
+            on ad.account_csm_id = csm.user_id
+        left join salesforce_users as account_owner
+            on ad.account_owner_id = account_owner.user_id
         left join opportunities as o
             on
                 ad.partition_date = o.partition_date

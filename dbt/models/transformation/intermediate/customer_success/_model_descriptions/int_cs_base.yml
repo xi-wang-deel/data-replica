@@ -26,6 +26,10 @@ models:
         description: |
           {{ doc("int_cs_base__account_csm_id") }}
 
+      - name: account_owner_id
+        description: |
+          {{ doc("int_cs_base__account_owner_id") }}
+
       - name: slack_channel_id
         description: |
           {{ doc("int_gs_company_history__slack_channel_id") }}
@@ -93,6 +97,14 @@ models:
       - name: account_csm_manager_name
         description: |
           {{ doc("int_cs_base__account_csm_manager_name") }}
+
+      - name: account_owner_region
+        description: |
+          {{ doc("int_cs_base__account_owner_region") }}
+
+      - name: account_owner_sub_region
+        description: |
+          {{ doc("int_cs_base__account_owner_sub_region") }}
       
       - name: open_opportunities
         description: |
@@ -129,6 +141,10 @@ models:
       - name: is_csm_scaled_pooled
         description: |
           {{ doc("int_cs_base__is_csm_scaled_pooled") }}
+
+      - name: is_csm_currently_active
+        description: |
+          {{ doc("int_cs_base__is_csm_currently_active") }}
 
       - name: account_csm_job_title
         description: |

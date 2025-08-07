@@ -4,6 +4,10 @@
 Identifier for the organization's CSM.
 {% enddocs %}
 
+{% docs int_cs_base__account_owner_id %}
+Identifier for the organization's Account Owner.
+{% enddocs %}
+
 {% docs int_cs_base__account_csm_name %}
 Name of the organization's CSM at the reporting date.
 {% enddocs %}
@@ -14,6 +18,14 @@ Email of the organization's CSM at the reporting date.
 
 {% docs int_cs_base__account_csm_manager_name %}
 Name of the manager of the organization's CSM at the reporting date.
+{% enddocs %}
+
+{% docs int_cs_base__account_owner_region %}
+Region of the organization's Account Owner.
+{% enddocs %}
+
+{% docs int_cs_base__account_owner_sub_region %}
+Sub-Region of the organization's Account Owner.
 {% enddocs %}
 
 {% docs int_cs_base__onboarding_completion_date %}
@@ -30,6 +42,10 @@ Defines if organization's CSM Journey is 'Escalations Only'.
 
 {% docs int_cs_base__is_csm_scaled_pooled %}
 Boolean flag that defines if a CSM assigned to the organization at reporting date is 'Scaled Pooled' or 'CSM team'.
+{% enddocs %}
+
+{% docs int_cs_base__is_csm_currently_active %}
+Boolean flag that defines if a CSM assigned to the organization at reporting date is currently employed at Deel.
 {% enddocs %}
 
 {% docs int_cs_base__normalized_csm_name %}

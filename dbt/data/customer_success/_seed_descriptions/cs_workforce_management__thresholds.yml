@@ -11,17 +11,13 @@ seeds:
         description: |
           {{ doc("cs_workforce_management__thresholds__region") }}
 
-      - name: sub_region
-        description: |
-          {{ doc("cs_workforce_management__thresholds__sub_region") }}
-
       - name: segment
         description: |
           {{ doc("cs_workforce_management__thresholds__segment") }}
 
-      - name: segment_adjusted
+      - name: has_ten_peo_orgs
         description: |
-          {{ doc("cs_workforce_management__thresholds__segment_adjusted") }}
+          {{ doc("cs_workforce_management__thresholds__has_ten_peo_orgs") }}
 
       - name: max_logos
         description: |
@@ -34,11 +30,3 @@ seeds:
       - name: ideal_book_size
         description: |
           {{ doc("cs_workforce_management__thresholds__ideal_book_size") }}
-
-      - name: pushing_book_size
-        description: |
-          {{ doc("cs_workforce_management__thresholds__pushing_book_size") }}
-
-      - name: extreme_book_size
-        description: |
-          {{ doc("cs_workforce_management__thresholds__extreme_book_size") }}
