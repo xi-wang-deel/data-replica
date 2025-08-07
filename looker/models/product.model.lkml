@@ -300,6 +300,76 @@ explore: fact_partner_portal_agreements {
   }
 }
 
+explore: fact_parent_child_organizations {
+  label: "Parent Child Organization Relationships"
+  group_label: "Connectivity - Partner Portals"
+  from: fact_parent_child_organizations
+  view_label: "» Parent Child Organization Relationships"
+description: "This model returns parent-child relationships between organizations, one row per relationship."
+
+  join: parent_organization {
+    from: dim_organization
+    relationship: one_to_many
+    view_label: "Parent Organization Details"
+    type: left_outer
+    sql_on: ${parent_organization.organization_id} = ${fact_parent_child_organizations.parent_organization_id} ;;
+  }
+
+  join: child_organization {
+    from: dim_organization
+    relationship: one_to_many
+    view_label: "Child Organization Details"
+    type: left_outer
+    sql_on: ${child_organization.organization_id} = ${fact_parent_child_organizations.child_organization_id} ;;
+  }
+}
+
+explore: fact_partner_portal_referrals {
+  label: "Partner Portal Referrals"
+  group_label: "Connectivity - Partner Portals"
+  from: fact_partner_portal_referrals
+  view_label: "» Partner Portal Referrals"
+  description: "This model returns partner portal referrals, one row per referral."
+
+  join: partner_organization {
+    from: dim_organization
+    relationship: one_to_many
+    view_label: "Partner Organization Details"
+    type: left_outer
+    sql_on: ${partner_organization.organization_id} = ${fact_partner_portal_referrals.partner_organization_id} ;;
+  }
+
+  join: referral_organization {
+    from: dim_organization
+    relationship: one_to_many
+    view_label: "Referral Organization Details"
+    type: left_outer
+    sql_on: ${referral_organization.organization_id} = ${fact_partner_portal_referrals.referral_organization_id} ;;
+  }
+}
+
+explore: fact_partner_portal_users_activity {
+  label: "Partner Portal Users Activity"
+  group_label: "Connectivity - Partner Portals"
+  from: fact_partner_portal_users_activity
+  view_label: "» Partner Portal Users Activity"
+  description: "This model returns partner portal users activity, one row per user activity."
+
+  join: organization {
+    from: dim_organization
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${fact_partner_portal_users_activity.organization_id} = ${organization.organization_id} ;;
+  }
+
+  join: profile {
+    from: dim_profile
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${fact_partner_portal_users_activity.profile_id} = ${profile.profile_id} ;;
+  }
+}
+
 explore: fact_api_requests {
   label: "API Activity"
   group_label: "Connectivity - API"
