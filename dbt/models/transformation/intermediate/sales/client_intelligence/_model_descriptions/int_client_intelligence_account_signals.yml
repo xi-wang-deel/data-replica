@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: int_client_intelligence_account_signals
+    config:
+      group: sales
+    description: |
+        Model that combines all organization signals to be surfaced in CIH and Salesforce
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_client_intelligence_account_signals__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_client_intelligence_account_signals__organization_id") }}
+
+      - name: signal_id
+        description: |
+          {{ doc("int_client_intelligence_account_signals__signal_id") }}
+
+      - name: signal_description
+        description: |
+          {{ doc("int_client_intelligence_account_signals__signal_description") }}
+
+      - name: signal_name
+        description: |
+          {{ doc("int_client_intelligence_account_signals__signal_name") }}
+
+      - name: signal_object
+        description: |
+          {{ doc("int_client_intelligence_account_signals__signal_object") }}
+
+      - name: signal_priority
+        description: |
+          {{ doc("int_client_intelligence_account_signals__signal_priority") }}
+
+      - name: object_type
+        description: |
+          {{ doc("int_client_intelligence_account_signals__object_type") }}
+
+      - name: signal_summary
+        description: |
+          {{ doc("int_client_intelligence_account_signals__signal_summary") }}
+
+      - name: signal_title
+        description: |
+          {{ doc("int_client_intelligence_account_signals__signal_title") }}
+
+      - name: signal_type
+        description: |
+          {{ doc("int_client_intelligence_account_signals__signal_type") }}
+
+      - name: valid_num_days
+        description: |
+          {{ doc("int_client_intelligence_account_signals__valid_num_days") }}
+
+      - name: event_date
+        description: |
+          {{ doc("int_client_intelligence_account_signals__event_date") }}
+
+      - name: object_id
+        description: |
+          {{ doc("int_client_intelligence_account_signals__object_id") }}
+
+      - name: profile_name
+        description: |
+          {{ doc("int_client_intelligence_account_signals__profile_name") }}
+
+      - name: org_name
+        description: |
+          {{ doc("int_client_intelligence_account_signals__org_name") }}
+
+      - name: signal_report_text_clean
+        description: |
+          {{ doc("int_client_intelligence_account_signals__signal_report_text_clean") }}
