@@ -1055,6 +1055,9 @@ adoption_self_serve_calendar_auto_approval_rate as (
     from dim_date as d
         left join auto_approval_rate as aar
             on d.date = aar.change_requested_date
+    where
+        -- Release date
+        d.date >= '2025-07-30'
 ),
 
 /* UNION ALL FEATURES

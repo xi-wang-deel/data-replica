@@ -33,14 +33,6 @@ models:
         description: |
           {{ doc("fact_payroll_features_adoption__adoption_rate_numerator") }}
 
-      - name: count_active_gp_entities
-        description: |
-          {{ doc("fact_payroll_features_adoption__count_active_gp_entities") }}
-
-      - name: cum_template_gp_entities
-        description: |
-          {{ doc("fact_payroll_features_adoption__cum_template_gp_entities") }}
-
       - name: date
         description: |
           {{ doc("fact_payroll_features_adoption__date") }}
@@ -76,3 +68,8 @@ models:
       - name: gtm_data_task
         description: |
           {{ doc("fact_payroll_features_adoption__gtm_data_task")}}
+
+      - name: ops_hours_saved
+        description: |
+          {{ doc("fact_payroll_features_adoption__ops_hours_saved")}}
+

@@ -1,4 +1,3 @@
-
 # fact_payroll_features_adoption
 
 {% docs fact_payroll_features_adoption__adoption_metric_name %}
@@ -15,15 +14,6 @@ Denominator value used in adoption_rate calculation
 
 {% docs fact_payroll_features_adoption__adoption_rate_numerator %}
 Numerator value used in adoption_rate calculation
-{% enddocs %}
-
-{% docs fact_payroll_features_adoption__count_active_gp_entities %}
-Number of active gp entities per day. Active GP entities means the GP entity is running a global payroll cycle in the selected day.
-Last day show the actual number of active GP entities.
-{% enddocs %}
-
-{% docs fact_payroll_features_adoption__cum_template_gp_entities %}
-Cumulative number of gp entities with at least one payroll report template created. Feature name: Payroll report item template
 {% enddocs %}
 
 {% docs fact_payroll_features_adoption__date %}
@@ -64,4 +54,8 @@ GTM epic key
 
 {% docs fact_payroll_features_adoption__gtm_data_task %}
 GTM data task key
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__ops_hours_saved %}
+The operational hours saved attributed to the specific feature
 {% enddocs %}
