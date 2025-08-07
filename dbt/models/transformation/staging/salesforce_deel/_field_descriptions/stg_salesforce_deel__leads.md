@@ -334,3 +334,7 @@ from current value on the object in Salesforce
 {% docs stg_salesforce_deel_leads__mql_type %}
 The type MQL indicating the whether Expansion, Cross-sell or New Logo.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_leads__is_converted %}
+True if the lead has been converted and not available in Salesforce app anymore.
+{% enddocs %}

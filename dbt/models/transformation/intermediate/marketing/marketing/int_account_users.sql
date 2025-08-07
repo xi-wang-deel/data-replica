@@ -130,7 +130,10 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
         null as contact_created_at
 
     from leads
-    where contact_id is null
+    where
+        contact_id is null
+        -- there are lead with contact_id NULL but is_converted flagged, these are not available in Salesforce app anymore
+        and is_converted = false
 ),
 
 unioned as (
