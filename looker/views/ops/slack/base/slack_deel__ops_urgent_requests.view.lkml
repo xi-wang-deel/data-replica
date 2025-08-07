@@ -67,6 +67,38 @@ view: slack_deel__ops_urgent_requests {
     description: "The link to the Slack thread where the request is being handled. It facilitates displaying the thread in Looker."
   }
 
+  dimension: urgent_request_priority {
+    label: "Priority"
+    group_label: "1 - Requests Details"
+    type: string
+    sql: ${TABLE}.urgent_request_priority ;;
+    description: "The priority level assigned to the urgent request, helping categorize urgency and prioritize resolution efforts."
+  }
+
+  dimension: urgent_request_submitted_by {
+    label: "Submitted By"
+    group_label: "1 - Requests Details"
+    type: string
+    sql: ${TABLE}.urgent_request_submitted_by ;;
+    description: "The email of the person who submitted the urgent request, providing accountability and contact information for follow-up."
+  }
+
+  dimension: urgent_request_reassignment_count {
+    label: "Reassignment Count"
+    group_label: "1 - Requests Details"
+    type: number
+    sql: ${TABLE}.urgent_request_reassignment_count ;;
+    description: "The number of times this urgent request was reassigned between team members or departments. This helps track complex cases that require multiple handoffs and can indicate workflow inefficiencies or complexity."
+  }
+
+  dimension: urgent_request_is_non_urgent {
+    label: "Is Non-Urgent"
+    group_label: "1 - Requests Details"
+    type: yesno
+    sql: ${TABLE}.urgent_request_is_non_urgent ;;
+    description: "Boolean flag indicating whether this request was incorrectly categorized as urgent. This helps identify false positives in the urgent request workflow and can be used to improve triage processes."
+  }
+
   dimension_group: urgent_request_created_at {
     label: "Created"
     group_label: "2 - Created At Timeframes"

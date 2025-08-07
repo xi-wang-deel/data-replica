@@ -174,6 +174,14 @@ view: +slack_deel__ops_urgent_requests {
     description: "True if  time for Interaction is higher than threshold Parameter"
   }
 
+  dimension: is_high_reassignment {
+    label: "High Reassignment Case"
+    group_label: "4 - Request Classification"
+    type: yesno
+    sql: ${urgent_request_reassignment_count} >= 2 ;;
+    description: "True if the request was reassigned 2 or more times, indicating complexity"
+  }
+
 #}
 
 ##################
@@ -323,6 +331,45 @@ view: +slack_deel__ops_urgent_requests {
     sql: 100 - 1.00 * ${count_requests_breach_trt_threshold}/nullif(${count},0) * 100 ;;
     drill_fields: [detail*]
     description: "Percentage of Requests where Resolution Time SLA was not breached"
+  }
+
+  measure: total_reassignments {
+    label: "Total Reassignments"
+    group_label: "Workflow Efficiency"
+    type: sum
+    sql: ${urgent_request_reassignment_count} ;;
+    drill_fields: [detail*]
+    description: "Total count of all reassignments across requests"
+  }
+
+  measure: avg_reassignments_per_request {
+    label: "Avg Reassignments per Request"
+    group_label: "Workflow Efficiency"
+    type: average
+    sql: ${urgent_request_reassignment_count} ;;
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average number of reassignments per request"
+  }
+
+  measure: count_false_positives {
+    label: "False Positive Count"
+    group_label: "Workflow Quality"
+    type: count_distinct
+    sql: ${urgent_request_id} ;;
+    filters: [urgent_request_is_non_urgent: "Yes"]
+    drill_fields: [detail*]
+    description: "Count of requests incorrectly categorized as urgent"
+  }
+
+  measure: false_positive_rate {
+    label: "False Positive Rate %"
+    group_label: "Workflow Quality"
+    type: number
+    value_format_name: percent_2
+    sql: ${count_false_positives}/nullif(${count},0) ;;
+    drill_fields: [detail*]
+    description: "Percentage of requests incorrectly categorized as urgent"
   }
 
 #}
