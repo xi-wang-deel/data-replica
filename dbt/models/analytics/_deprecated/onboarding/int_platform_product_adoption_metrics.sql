@@ -4,7 +4,8 @@
     materialized = 'table',
     schema = 'onboarding',
     unique_key = ['profile_id'],
-    tags = ['hourly', 'product']
+    tags = ['hourly', 'product'],
+    enabled = false
 ) }}
 
 with orgs_and_dates as (
