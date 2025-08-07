@@ -678,11 +678,13 @@
     gsc_churn_project as (
         select
             organization_id,
-            case when
-                gsc_churn_reason = 'No Churn reason identified' then 'Disengaged Client - Undisclosed reason'
+            case when gsc_churn_reason = 'No Churn reason identified' then true end as is_undisclosed,
+            case when is_undisclosed then 'Disengaged Client'
                 else gsc_churn_reason
             end as gsc_churn_reason,
-            gsc_churn_sub_reason
+            case when is_undisclosed then 'Undisclosed reason'
+                else gsc_churn_sub_reason
+            end as gsc_churn_sub_reason,
         from {{ ref('int_workbench_gainsight_tasks') }}
     ),
 

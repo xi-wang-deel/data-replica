@@ -77,8 +77,8 @@ workbench_tasks as (
     select
         organization_id,
         gsid,
-        replace(split(churn_reason, '-')[0], '"', '') as gsc_churn_reason,
-        replace(split(churn_reason, '-')[1], '"', '') as gsc_churn_sub_reason,
+        trim(replace(split(churn_reason, '-')[0], '"', '')) as gsc_churn_reason,
+        trim(replace(split(churn_reason, '-')[1], '"', '')) as gsc_churn_sub_reason,
         process_completed_at,
         -- Event for all tasks marked as closed or completed and churn reason not received
         (
