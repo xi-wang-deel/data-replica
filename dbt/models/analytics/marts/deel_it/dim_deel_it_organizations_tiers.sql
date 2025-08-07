@@ -23,6 +23,7 @@ with filtered_organizations_tiers as (
         contract_id,
         monthly_seat_price_amount,
         paid_seats,
+        contract_term,
         organization_tier
     from {{ ref('int_deel_it_organizations_tiers') }}
     --filtering to most relevant contract per day
@@ -45,6 +46,7 @@ tier_changes as (
         contract_id,
         monthly_seat_price_amount,
         paid_seats,
+        contract_term,
         organization_tier,
         -- Detect tier changes by comparing current tier with previous tier
         lag(organization_tier) over (
@@ -75,6 +77,7 @@ tier_change_events as (
         contract_id,
         monthly_seat_price_amount,
         paid_seats,
+        contract_term,
         organization_tier
     from tier_changes
     where
@@ -100,6 +103,7 @@ scd2_periods as (
         contract_id,
         monthly_seat_price_amount,
         paid_seats,
+        contract_term,
         organization_tier,
         -- Set valid_to to the next tier change date, or NULL if this is the current active period
         lead(daily_date) over (
@@ -125,6 +129,7 @@ final as (
         contract_id,
         monthly_seat_price_amount,
         paid_seats,
+        contract_term,
         organization_tier
     from scd2_periods
 

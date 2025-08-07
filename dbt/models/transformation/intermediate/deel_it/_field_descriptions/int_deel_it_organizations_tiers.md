@@ -28,6 +28,10 @@ TBD
 TBD
 {% enddocs %}
 
+{% docs int_deel_it_organizations_tiers__contract_term %}
+For organizations on paid tier, the length of their per_seat contract term. 
+{% enddocs %} 
+
 {% docs int_deel_it_organizations_tiers__organization_status %}
 TBD
 {% enddocs %}

@@ -24,6 +24,10 @@ Date when the contract period officially begins and the organization transitions
 Date when the contract period ends. 
 {% enddocs %}
 
+{% docs dim_deel_it_organizations_tiers__contract_term %}
+For organizations on paid tier, the length of their per_seat contract term. 
+{% enddocs %}
+
 {% docs dim_deel_it_organizations_tiers__organization_status %}
 Current status of the organization (e.g., 'active', 'inactive'). Indicates if the organization is operational.
 {% enddocs %}

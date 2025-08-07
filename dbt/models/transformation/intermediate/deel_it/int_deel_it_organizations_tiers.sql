@@ -19,6 +19,18 @@ with organizations as (
 
 ),
 
+-- this free/paid tier logic is only applicable for organizations on the new 'per_seat' platform tier
+-- previously we had bundled orgs with tiers like org_pro_based_lite, pro etc. these are legacy and will be phased out in preference of the new 'per_seat' tier
+platform_tier_configs as (
+
+    select
+        organization_id,
+        platform_tier
+    from {{ ref('stg_deel_it_public__platform_tier_configs') }}
+    where platform_tier = 'per_seat'
+
+),
+
 organization_contracts as (
 
     select
@@ -28,7 +40,8 @@ organization_contracts as (
         start_on::date as contract_start_date,
         end_on::date as contract_end_date,
         monthly_seat_price_amount,
-        paid_seats
+        paid_seats,
+        contract_term -- added here as it's likely we need it when calculating churn in next 1-2 months. 
     from {{ ref('stg_deel_it_public__organization_contracts') }}
 
 ),
@@ -46,10 +59,14 @@ organizations_with_contracts as (
         oc.contract_start_date,
         oc.contract_end_date,
         oc.monthly_seat_price_amount,
-        oc.paid_seats
+        oc.paid_seats,
+        oc.contract_term
     from organizations as org
         left join organization_contracts as oc
             on org.organization_id = oc.organization_id
+        inner join platform_tier_configs as ptc -- only include orgs with 'per_seat' tier
+            on org.organization_id = ptc.organization_id
+
 
 ),
 
@@ -77,7 +94,8 @@ daily_spine as (
         org.organization_status,
         org.contract_id,
         org.monthly_seat_price_amount,
-        org.paid_seats
+        org.paid_seats,
+        org.contract_term
     from organizations_with_contracts as org
         cross join date_spine as ds
     where
@@ -100,6 +118,7 @@ tier_logic as (
         contract_id,
         monthly_seat_price_amount,
         paid_seats,
+        contract_term,
         case
             when
                 contract_start_date is not null
@@ -126,6 +145,7 @@ final as (
         iff(organization_tier = 'Paid', monthly_seat_price_amount, 0) as monthly_seat_price_amount,
         iff(organization_tier = 'Paid', paid_seats, 0) as paid_seats,
         iff(organization_tier = 'Paid', contract_id, null) as contract_id,
+        iff(organization_tier = 'Paid', contract_term, null) as contract_term,
         -- Rank contracts by start date to identify the most relevant contract for each day
         -- Only needed when there are multiple overlapping contracts for the same organization
         -- Use daily_contract_rank = 1 to get the most recent/active contract per day

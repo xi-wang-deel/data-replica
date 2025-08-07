@@ -45,6 +45,9 @@ models:
       - name: contract_end_date
         description: '{{ doc("dim_deel_it_organizations_tiers__contract_end_date") }}'
 
+      - name: contract_term
+        description: '{{ doc("dim_deel_it_organizations_tiers__contract_term") }}'
+
       - name: organization_status
         description: '{{ doc("dim_deel_it_organizations_tiers__organization_status") }}'
         data_tests:
