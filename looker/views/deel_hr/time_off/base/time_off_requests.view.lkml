@@ -70,6 +70,21 @@ view: time_off_requests {
     sql: ${TABLE}."CREATED_AT";;
   }
 
+  dimension_group: registered_by_icp_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REGISTERED_BY_ICP_AT";;
+    description: "Timestamp when time off request has been marked in PRM portal"
+  }
+
   dimension: contract_type {
     type: string
     sql: ${TABLE}."CONTRACT_TYPE" ;;
