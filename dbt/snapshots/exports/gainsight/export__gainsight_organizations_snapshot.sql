@@ -702,6 +702,14 @@
         group by 1
     ),
 
+    renewal_date as (
+        select
+            organization_id,
+            min(coalesce(auto_renewal_opt_out_date, end_date)) as auto_renewal_or_end_date
+        from {{ ref('prepaid_billing_client_contracts') }}
+        group by 1
+    ),
+
     -----------------------
     -----------------------
 
@@ -915,6 +923,7 @@
             ic_pending.min_invoice_ic_pending_date,
             pfrd.first_expected_payroll_funding_date,
             pfrd.next_expected_payroll_funding_date,
+            rwd.auto_renewal_or_end_date,
 
             -- Timestamps
             eor_overdue.min_invoice_eor_outstanding_at,
@@ -993,6 +1002,8 @@
                 on o.organization_id = ahpc.organization_id
             left join deel_it
                 on o.organization_id = deel_it.organization_id
+            left join renewal_date as rwd
+                on o.organization_id = rwd.organization_id
     )
 
     select *

@@ -229,6 +229,7 @@ final as (
         min_invoice_ic_pending_date,
         first_expected_payroll_funding_date,
         next_expected_payroll_funding_date,
+        auto_renewal_or_end_date,
 
         -- Timestamps
         min_invoice_eor_outstanding_at,

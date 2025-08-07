@@ -363,3 +363,7 @@ Total number of overdue invoices for deel IT contracts
 {% docs gainsight_organizations__hofy_admin_link %}
 Link to admin in hofy, formed by url + hofy_uuid
 {% enddocs %}
+
+{% docs gainsight_organizations__auto_renewal_or_end_date %}
+Coalesce between renewal opt out date or end date. Renewal opt out date is the last date at which the client can give notice not to renew if the order form has auto renewal. End date is just the end date of the contract. Since an organization can have multiple contracts, this shows the earliest one.
+{% enddocs %}
