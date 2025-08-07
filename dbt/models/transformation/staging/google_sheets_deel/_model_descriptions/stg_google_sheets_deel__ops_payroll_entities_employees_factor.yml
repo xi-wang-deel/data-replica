@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__ops_payroll_entities_employees_factor
+    config:
+      group: ops
+    description: |
+      This model normalizes the workload distribution across Payroll Resource Managers (PRMs) based on the volume of employees each PRM processes across entities. 
+      
+      It serves as a lookup table to adjust the number of "normalized" entities processed for a given payroll cycle across PRMs. The factor adjustment accounts for the complexity and workload differences based on entity size. For example, an entity with 1-9 employees counts as one normalized entity, but an entity with 10-19 employees counts as 1.47 normalized entities.
+      
+      The model includes temporal versioning through valid_from_date and valid_to_date fields, allowing for historical tracking and "snapshot" capabilities when factor definitions change over time.
+
+      OPS Owner: Ops Analytics Team
+      
+      Granularity: One row per employee range and validity period
+
+    columns:
+      - name: payroll_entities_employees_factor_id
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_entities_employees_factor__payroll_entities_employees_factor_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: employees_from
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_entities_employees_factor__employees_from") }}
+        data_tests:
+          - not_null
+
+      - name: employees_to
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_entities_employees_factor__employees_to") }}
+        data_tests:
+          - not_null
+
+      - name: factor_adjustment
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_entities_employees_factor__factor_adjustment") }}
+        data_tests:
+          - not_null
+
+      - name: valid_from_date
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_entities_employees_factor__valid_from_date") }}
+        data_tests:
+          - not_null
+
+      - name: valid_to_date
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_entities_employees_factor__valid_to_date") }}
+
+      - name: data_ingested_at
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_entities_employees_factor__data_ingested_at") }}
