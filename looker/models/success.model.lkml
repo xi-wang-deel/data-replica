@@ -255,6 +255,20 @@ explore: cs_tech_stack {
 explore: cs_workforce_management {
   label: "[IN DEVELOPMENT] CS Workforce Management"
   view_label: ">> 1.0. CS Workforce Management"
+  join: csm {
+    view_label: "CSM"
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_workforce_management.csm_id} = ${csm.user_id} ;;
+  }
+  join: csm_manager {
+    view_label: "CSM Manager"
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${csm.manager_id} = ${csm_manager.user_id} ;;
+  }
 }
 
 explore: fact_ops_workbench_process_steps {

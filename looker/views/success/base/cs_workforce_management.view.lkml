@@ -25,6 +25,7 @@ view: cs_workforce_management {
 
   dimension: unique_key {
     group_label: "Identifiers"
+    label: "Unique Key"
     type: string
     sql: ${TABLE}.unique_key ;;
     description: "Unique key of the model, granular to reporting month & CSM ID."
@@ -32,6 +33,7 @@ view: cs_workforce_management {
 
   dimension: csm_id {
     group_label: "Identifiers"
+    label: "CSM ID"
     type: string
     sql: ${TABLE}.csm_id ;;
     description: "Salesforce identifier for the CSM."
@@ -39,6 +41,7 @@ view: cs_workforce_management {
 
   dimension: csm_name {
     group_label: "String Dimensions"
+    label: "CSM Name"
     type: string
     sql: ${TABLE}.csm_name ;;
     description: "Name of the CSM."
@@ -46,6 +49,7 @@ view: cs_workforce_management {
 
   dimension: csm_email {
     group_label: "String Dimensions"
+    label: "CSM Email"
     type: string
     sql: ${TABLE}.csm_email ;;
     description: "Email address of the CSM."
@@ -53,123 +57,397 @@ view: cs_workforce_management {
 
   dimension: csm_region_final {
     group_label: "String Dimensions"
+    label: "CSM Region Final"
     type: string
     sql: ${TABLE}.csm_region_final ;;
-    description: "CSM region, based on the most popular account owner region of their organizations (or their Salesforce region, as a fallback)."
+    description: "CSM Region, based on the most popular Account Owner Region among their organizations."
   }
 
   dimension: csm_sub_region_final {
     group_label: "String Dimensions"
+    label: "CSM Sub-Region Final"
     type: string
     sql: ${TABLE}.csm_sub_region_final ;;
-    description: "CSM sub-region, based on the most popular account owner sub-region of their organizations (or their Salesforce sub-region, as a fallback)."
+    description: "CSM Sub-Region, based on the most popular Account Owner Sub-Region among their organizations."
   }
 
   dimension: csm_manager_name {
     group_label: "String Dimensions"
+    label: "CSM Manager Name"
     type: string
     sql: ${TABLE}.csm_manager_name ;;
     description: "Name of the manager of the CSM."
   }
 
-  dimension: csm_main_segment {
+  dimension: csm_job_title_adjusted {
     group_label: "String Dimensions"
+    label: "CSM Job Title Adjusted"
     type: string
-    sql: ${TABLE}.csm_main_segment ;;
-    description: "CSM main segment, based on the most popular segment of their organizations."
+    sql: ${TABLE}.csm_job_title_adjusted ;;
+    description: "The simplified job title of the CSM assigned to that Account in the reporting month."
   }
 
-  dimension: expected_csm_client_segment {
+  dimension: csm_job_title_client_revenue_segment {
     group_label: "String Dimensions"
+    label: "CSM Job Title Client Revenue Segment"
     type: string
-    sql: ${TABLE}.expected_csm_client_segment ;;
-    description: "Field set from Salesforce, values are the following: SMB L1, MM L3, SMB L2, MM L1, SMB - Pooled Scale, SMB L3, MM L2 or ENT L3."
+    sql: ${TABLE}.csm_job_title_client_revenue_segment ;;
+    description: "CSM's client revenue segment, based on their job title:
+    * Associate CSM: L3
+    * CSM: L2
+    * Senior CSM: L1"
   }
 
-  dimension: csm_main_segment_adjusted {
+  dimension: csm_bob_client_ts_segment {
     group_label: "String Dimensions"
+    label: "CSM BoB Client Team-Size Segment"
     type: string
-    sql: ${TABLE}.csm_main_segment_adjusted ;;
-    description: "CSM main segment adjusted to contain only the level for organizations in North America (e.g. 'l1' instead of 'ent l1')"
+    sql: ${TABLE}.csm_bob_client_ts_segment ;;
+    description: "CSM's client team-size segment, based on the most popular team-size among their book-of-business (ENT / MM / SMB)."
   }
 
-  dimension: organization_count {
+  dimension: csm_client_csm_segment_final {
+    group_label: "String Dimensions"
+    label: "CSM Segment Final"
+    type: string
+    sql: ${TABLE}.csm_client_csm_segment_final ;;
+    description: "CSM's client CSM segment, a combination of CSM BoB Client TS Segment and CSM Job Title Client Revenue Segment."
+  }
+
+  dimension: organization_count_ {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count ;;
     description: "Number of organizations managed by the CSM at the reporting date."
     value_format_name: decimal_0
+    hidden: yes
   }
 
-  dimension: organization_count_excluding_outliers {
+  dimension: organization_count_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_excluding_outliers ;;
-    description: "Number of organizations managed by the CSM at the reporting date, excluding outliers (IQR method based on revenue)."
+    sql: ${TABLE}.organization_count_excluding_scale ;;
+    description: "Number of organizations managed by the CSM at the reporting date, excluding clients in the Scale segment.."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: csm_product_factor {
+  dimension: organization_count_product_weight_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.csm_product_factor ;;
+    sql: ${TABLE}.organization_count_product_weight ;;
     description: "Organization count adjusted considering the type of products contracted (considering the product with the highest weight per organization):
     * PEO: 1.50
-    * GP / USP: 1.25
+    * GP: 1.50
+    * USP: 1.25
     * EOR: 1.00
-    * IC: 0.75
-    * COR: 0.5"
+    * IC: 0.50
+    * (Other): 0.25"
     value_format_name: decimal_0
+    hidden: yes
   }
 
-  dimension: csm_book_size_usd {
+  dimension: organization_count_product_weight_excluding_scale_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_product_weight_excluding_scale ;;
+    description: "Organization count adjusted considering the type of products contracted (considering the product with the highest weight per organization), excluding clients in the Scale segment:
+    * PEO: 1.50
+    * GP: 1.50
+    * USP: 1.25
+    * EOR: 1.00
+    * IC: 0.50
+    * (Other): 0.25"
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_entl1_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_entl1 ;;
+    description: "Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Month."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_entl2_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_entl2 ;;
+    description: "Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Month."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_entl3_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_entl3 ;;
+    description: "Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Month."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_mml1_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_mml1 ;;
+    description: "Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Month."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_mml2_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_mml2 ;;
+    description: "Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Month."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_mml3_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_mml3 ;;
+    description: "Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Month."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_smbl1_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_smbl1 ;;
+    description: "Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Month."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_smbl2_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_smbl2 ;;
+    description: "Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Month."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_smbl3_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_smbl3 ;;
+    description: "Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Month."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_entl1_excluding_scale_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_entl1_excluding_scale ;;
+    description: "Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_entl2_excluding_scale_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_entl2_excluding_scale ;;
+    description: "Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_entl3_excluding_scale_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_entl3_excluding_scale ;;
+    description: "Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_mml1_excluding_scale_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_mml1_excluding_scale ;;
+    description: "Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_mml2_excluding_scale_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_mml2_excluding_scale ;;
+    description: "Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_mml3_excluding_scale_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_mml3_excluding_scale ;;
+    description: "Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_smbl1_excluding_scale_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_smbl1_excluding_scale ;;
+    description: "Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_smbl2_excluding_scale_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_smbl2_excluding_scale ;;
+    description: "Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: organization_count_smbl3_excluding_scale_ {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.organization_count_smbl3_excluding_scale ;;
+    description: "Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: csm_book_size_usd_ {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.csm_book_size_usd ;;
     description: "ARR in USD of the organizations managed by the CSM."
     value_format_name: usd_0
+    hidden: yes
   }
 
-  dimension: csm_book_size_usd_excluding_outliers {
+  dimension: csm_book_size_usd_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.csm_book_size_usd_excluding_outliers ;;
-    description: "ARR in USD of the organizations managed by the CSM, excluding outliers (IQR method)."
+    sql: ${TABLE}.csm_book_size_usd_excluding_scale ;;
+    description: "ARR in USD of the organizations managed by the CSM, excluding clients in the Scale segment."
     value_format_name: usd_0
     hidden: yes
   }
 
+  dimension: max_logos {
+    group_label: "Variables"
+    label: "Max Logos"
+    type: number
+    sql: ${TABLE}.max_logos ;;
+    description: "Maximum number of organizations per CSM, taking into account their region and CSM segment."
+    value_format_name: decimal_0
+  }
+
   dimension: segment_weight {
     group_label: "Variables"
+    label: "Segment Weight"
     type: number
     sql: ${TABLE}.segment_weight ;;
-    description: "Organization weight within a CSM's portfolio, based on their maximum number organizations taking into account their segment (e.g. CSMs managing an 'ent l1' company in North America should have a maximum of 8 organizations therefore the segment weight is 1 / 8 = 0.125, meaning that each organization represents 12.5% of their portfolio)."
+    description: "Organization weight within a CSM's portfolio, based on their maximum number organizations taking into account their region and CSM segment (e.g. CSMs managing an 'ent l1' company in North America should have a maximum of 8 organizations therefore the segment weight is 1 / 8 = 0.125, meaning that each organization represents 12.5% of their portfolio)."
     value_format_name: decimal_4
   }
 
   dimension: ideal_book_size_usd {
     group_label: "Variables"
+    label: "Ideal Book Size USD"
     type: number
     sql: ${TABLE}.ideal_book_size_usd ;;
-    description: "Ideal book size (ARR in USD) for a well-balanced workload based on the CSM's main segment."
+    description: "Ideal book size (ARR in USD) for a well-balanced workload based on the CSM's region and CSM segment."
     value_format_name: usd_0
   }
 
-  dimension: pushing_book_size_usd {
+  dimension: entl1_weight {
     group_label: "Variables"
     type: number
-    sql: ${TABLE}.pushing_book_size_usd ;;
-    description: "Pushing book size (ARR in USD) for a high-intensity workload based on the CSM's main segment."
+    sql: ${TABLE}.entl1_weight ;;
+    description: "BoB weight of an organization in the 'ENT L1' segment - to be used for pivoting in Looker."
     value_format_name: usd_0
+    hidden: yes
   }
 
-  dimension: extreme_book_size_usd {
+  dimension: entl2_weight {
     group_label: "Variables"
     type: number
-    sql: ${TABLE}.extreme_book_size_usd ;;
-    description: "Extreme book size (ARR in USD) for an extreme-intensity workload based on the CSM's main segment."
+    sql: ${TABLE}.entl2_weight ;;
+    description: "BoB weight of an organization in the 'ENT L2' segment - to be used for pivoting in Looker."
     value_format_name: usd_0
+    hidden: yes
+  }
+
+  dimension: entl3_weight {
+    group_label: "Variables"
+    type: number
+    sql: ${TABLE}.entl3_weight ;;
+    description: "BoB weight of an organization in the 'ENT L3' segment - to be used for pivoting in Looker."
+    value_format_name: usd_0
+    hidden: yes
+  }
+
+  dimension: mml1_weight {
+    group_label: "Variables"
+    type: number
+    sql: ${TABLE}.mml1_weight ;;
+    description: "BoB weight of an organization in the 'MM L1' segment - to be used for pivoting in Looker."
+    value_format_name: usd_0
+    hidden: yes
+  }
+
+  dimension: mml2_weight {
+    group_label: "Variables"
+    type: number
+    sql: ${TABLE}.mml2_weight ;;
+    description: "BoB weight of an organization in the 'MM L2' segment - to be used for pivoting in Looker."
+    value_format_name: usd_0
+    hidden: yes
+  }
+
+  dimension: mml3_weight {
+    group_label: "Variables"
+    type: number
+    sql: ${TABLE}.mml3_weight ;;
+    description: "BoB weight of an organization in the 'MM L3' segment - to be used for pivoting in Looker."
+    value_format_name: usd_0
+    hidden: yes
+  }
+
+  dimension: smbl1_weight {
+    group_label: "Variables"
+    type: number
+    sql: ${TABLE}.smbl1_weight ;;
+    description: "BoB weight of an organization in the 'SMB L1' segment - to be used for pivoting in Looker."
+    value_format_name: usd_0
+    hidden: yes
+  }
+
+  dimension: smbl2_weight {
+    group_label: "Variables"
+    type: number
+    sql: ${TABLE}.smbl2_weight ;;
+    description: "BoB weight of an organization in the 'SMB L2' segment - to be used for pivoting in Looker."
+    value_format_name: usd_0
+    hidden: yes
+  }
+
+  dimension: smbl3_weight {
+    group_label: "Variables"
+    type: number
+    sql: ${TABLE}.smbl3_weight ;;
+    description: "BoB weight of an organization in the 'SMB L3' segment - to be used for pivoting in Looker."
+    value_format_name: usd_0
+    hidden: yes
   }
 
   dimension_group: reporting {
