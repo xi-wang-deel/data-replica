@@ -33,8 +33,10 @@ view: derived_payroll_payslips_per_prm {
              ea.assigned_full_name,
              ac.count_published_payslips,
              ac.count_prm_assigned,
+             eef.factor_adjustment as nomalized_entity_size,
              ac.count_published_payslips/nullif(ac.count_prm_assigned,0) as count_payslips_per_prm,
-             1/nullif(ac.count_prm_assigned,0)  as count_cycles_per_prm
+             1/nullif(ac.count_prm_assigned,0)  as count_cycles_per_prm,
+             eef.factor_adjustment/nullif(ac.count_prm_assigned,0)  as count_norm_entities_per_prm
 
       from analytics.payroll.fact_payroll_cycles as pc
       left join transformation.ops.int_entity_assignments_activity ea
@@ -47,6 +49,8 @@ view: derived_payroll_payslips_per_prm {
                               )
       left join agg_cycle ac
       on pc.payroll_event_id = ac.payroll_event_id
+      left join transformation.ops.int_payroll_entities_employees_factor eef
+      on ac.count_published_payslips between eef.employees_from and eef.employees_to
       where 1 = 1
       and pc.payroll_event_type = 'REGULAR'
       and pc.cycle_action_state = 'COMPLETE'
@@ -148,6 +152,16 @@ view: derived_payroll_payslips_per_prm {
     sql: ${TABLE}."COUNT_CYCLES_PER_PRM" ;;
   }
 
+  dimension: nomalized_entity_size {
+    type: number
+    sql: ${TABLE}."NORMALIZED_ENTITY_SIZE" ;;
+  }
+
+  dimension: count_norm_entities_per_prm {
+    type: number
+    sql: ${TABLE}."COUNT_NORM_ENTITIES_PER_PRM" ;;
+  }
+
 #}
 
 ##################
@@ -155,6 +169,14 @@ view: derived_payroll_payslips_per_prm {
 ##################
 
 #{
+
+
+  measure: sum_normalized_entities {
+    type: sum
+    sql: ${nomalized_entity_size} ;;
+    description: "number of normalized entities"
+    drill_fields: [payroll_event_id, dim_legal_entity.legal_entity_name, payroll_legal_entity_id, payroll_legal_entity_country_code, cycle_start_date, cycle_start_date, cycle_action_state, cycle_state]
+  }
 
   measure: count_completed_payroll_cycles {
     type: count_distinct
@@ -177,6 +199,14 @@ view: derived_payroll_payslips_per_prm {
     drill_fields: [payroll_event_id, dim_legal_entity.legal_entity_name, payroll_legal_entity_id, payroll_legal_entity_country_code, cycle_start_date, cycle_start_date, count_payslips_per_prm, count_published_payslips]
   }
 
+  measure: count_norm_entities_by_prm {
+    type: sum
+    sql: ${count_norm_entities_per_prm} ;;
+    description: "total published payslips by PRM"
+    drill_fields: [payroll_event_id, dim_legal_entity.legal_entity_name, payroll_legal_entity_id, payroll_legal_entity_country_code, cycle_start_date, cycle_start_date, count_norm_entities_per_prm]
+  }
+
+
 
   set: detail {
     fields: [
@@ -188,10 +218,12 @@ view: derived_payroll_payslips_per_prm {
       assigned_user_id,
       assigned_email,
       assigned_full_name,
+      nomalized_entity_size,
       count_published_payslips,
       count_prm_assigned,
       count_payslips_per_prm,
-      count_cycles_per_prm
+      count_cycles_per_prm,
+      count_norm_entities_per_prm
     ]
   }
 }
