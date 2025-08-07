@@ -135,3 +135,7 @@
 {% docs time_off_start_end_timezone %}
 "the local start / end time off timezone"
 {% enddocs %}
+
+{% docs registered_by_icp_at %}
+"timestamp when time off has been marked at PRM portal"
+{% enddocs %}

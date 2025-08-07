@@ -42,7 +42,8 @@ time_off_event_details as ( --creating a base table with key time off columns
         case when e.time_off_amount < 0 then e.time_off_amount else 0 end as time_off_granted_amount,
         e.event_date,
         t.created_at,
-        t.updated_at
+        t.updated_at,
+        t.registered_by_icp_at
     from
         time_off as t
         left join {{ ref('stg_deel_time_off__events') }} as e
@@ -143,6 +144,7 @@ time_off_details as ( --combining all tables from above
         ed.event_date,
         ed.created_at,
         ed.updated_at,
+        ed.registered_by_icp_at,
         rp.requestor_profile_id,
         rp.organization_id,
         rp.is_client_profile,
@@ -227,6 +229,7 @@ final as (
         --dates
         start_date,
         end_date,
+        registered_by_icp_at,
 
         --timestamps
         tracking_period,

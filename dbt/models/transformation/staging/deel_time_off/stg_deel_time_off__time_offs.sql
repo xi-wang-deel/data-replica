@@ -36,6 +36,7 @@ with final as (
         end_date,
         half_start_date,
         half_end_date,
+        registered_by_icp_at,
 
         -- Timestamps
         requested_at,

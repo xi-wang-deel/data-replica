@@ -61,3 +61,7 @@ Timestamp for record creation
 {% docs deel_time_off_time_offs__updated_at %}
 Timestamp for record last update
 {% enddocs %}
+
+{% docs deel_time_off_time_offs__registered_by_icp_at %}
+Timestamp when time off has been marked at PRM portal
+{% enddocs %}

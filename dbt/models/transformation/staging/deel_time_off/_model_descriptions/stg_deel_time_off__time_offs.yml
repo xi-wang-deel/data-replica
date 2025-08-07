@@ -78,3 +78,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_time_off_time_offs__updated_at") }}
+
+      - name: registered_by_icp_at
+        description: |
+          {{ doc("deel_time_off_time_offs__registered_by_icp_at") }}
