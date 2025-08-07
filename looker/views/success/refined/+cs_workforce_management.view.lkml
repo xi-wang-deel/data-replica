@@ -383,6 +383,23 @@ view: +cs_workforce_management {
     value_format_name: decimal_0
     drill_fields: [workload_detail*]
   }
+
+  measure: dynamic_used_team_capacity {
+    group_label: "Org-Count Metrics"
+    label: "Dynamic Used Team Capacity"
+    description: "Percentage of Max Logos that is already being 'used', taking into account the organization count total based on the selected parameter."
+    sql:
+      {% if organization_count_total_calculation_parameter._parameter_value == 'organization_count' %}
+        ${organization_count_total}
+      {% elsif organization_count_total_calculation_parameter._parameter_value == 'organization_count_product_weight' %}
+        ${organization_count_product_weight_total}
+      {% endif %}
+      /
+      nullif(${max_logos_total}, 0) ;;
+    type: number
+    value_format_name: percent_0
+    drill_fields: [workload_detail*]
+  }
   #-----------------------#
 
   #---REVENUE METRICS---#

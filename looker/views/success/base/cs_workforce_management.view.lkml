@@ -450,6 +450,13 @@ view: cs_workforce_management {
     hidden: yes
   }
 
+  dimension: has_ten_peo_orgs {
+    group_label: "Booleans"
+    type: yesno
+    sql: ${TABLE}.has_ten_peo_orgs ;;
+    description: "Flag indicating whether or not the CSM has 10 or more organizations with PEO."
+  }
+
   dimension_group: reporting {
     group_label: "Reporting Timeframes"
     type: time
