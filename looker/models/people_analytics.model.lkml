@@ -223,7 +223,18 @@ explore: dim_deel_employees_hris_cleaned {
       relationship: many_to_one
       sql_on: ${im_time_off.recipient_worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
     }
+  }
 
+  explore: dim_hris_quality_model {
+    label: "Data Quality"
+    view_label: "HRIS Data Quality"
+    description: "Explore containing Data Quality of the HRIS data"
+
+    join: dim_deel_employees_hris_cleaned {
+      view_label: "Worker Data"
+      relationship: many_to_one
+      sql_on: ${dim_hris_quality_model.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
+    }
   }
 
   ### SHARED SCHEMA EXPLORES ###
