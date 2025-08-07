@@ -59,3 +59,7 @@ Timestamp when the change was reviewed
 {% docs int_payroll_calendar_changes__updated_at %}
 Timestamp when the record was updated
 {% enddocs %}
+
+{% docs int_payroll_calendar_changes__is_latest_version %}
+Flag indicating if it's the latest version of the change
+{% enddocs %}

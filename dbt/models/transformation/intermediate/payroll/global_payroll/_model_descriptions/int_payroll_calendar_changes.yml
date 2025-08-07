@@ -75,3 +75,7 @@ models:
       - name: reason
         description: |
           {{ doc("stg_deel_public__payroll_calendar_changes__reason") }}
+
+      - name: is_latest_version
+        description: |
+          {{ doc("int_payroll_calendar_changes__is_latest_version") }}

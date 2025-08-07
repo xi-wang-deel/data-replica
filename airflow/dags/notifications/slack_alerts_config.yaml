@@ -1201,6 +1201,18 @@
   model: alert_pdh_feature_adoption_monitoring
   slack_users_column: slack_user_id
 
+- name: review_payroll_calendar_changes
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 * * * *'
+  channel: C07EXSDQ6BE
+  message: |
+    :bell: *Pending Payroll Calendar Changes*
+    The following calendar change requests have been open for 64 hours and are approaching the 72-hour SLA deadline
+    *Action Required:* Review pending requests in the PRM portal
+    *Go to PRM Portal:* <https://prm.deel.com/|Link>
+  model: alert_review_payroll_calendar_changes
+
 - name: alert_revenue_new_deel_it_line_item_types
   owner: finance
   type: send_query_results

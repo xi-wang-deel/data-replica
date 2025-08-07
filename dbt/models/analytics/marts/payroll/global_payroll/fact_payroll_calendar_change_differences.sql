@@ -25,6 +25,9 @@ with final as (
         -- Numerics
         version,
 
+        -- Booleans
+        is_latest_version,
+
         -- Timestamps
         new_value,
         old_value,

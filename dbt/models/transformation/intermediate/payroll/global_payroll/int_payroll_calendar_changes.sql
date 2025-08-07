@@ -14,6 +14,18 @@ with calendar_changes as (
     from {{ ref('stg_deel_public__payroll_calendar_changes') }}
 ),
 
+calendar_changes_with_flag as (
+    select
+        *,
+        case
+            when version = max(version) over (
+                partition by payroll_calendar_change_request_id
+            ) then 1
+            else 0
+        end as is_latest_version
+    from calendar_changes
+),
+
 final as (
     select
         -- IDs
@@ -33,6 +45,9 @@ final as (
         -- Numerics
         c.version,
 
+        -- Booleans
+        c.is_latest_version,
+
         -- Timestamps
         f.value:newValue::string as new_value,
         f.value:oldValue::string as old_value,
@@ -40,7 +55,7 @@ final as (
         c.created_at,
         c.updated_at
 
-    from calendar_changes as c,
+    from calendar_changes_with_flag as c,
         lateral flatten(input => parse_json(c.difference)) as f
 )
 
