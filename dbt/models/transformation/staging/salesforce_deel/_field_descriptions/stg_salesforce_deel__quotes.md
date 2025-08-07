@@ -4,6 +4,10 @@
 Identifier for a quote, coming from Dealhub
 {% enddocs %}
 
+{% docs stg_salesforce_deel_quotes__quote_number %}
+Quote number
+{% enddocs %}
+
 {% docs stg_salesforce_deel_quotes__quote_status %}
 Status of a quote, possible values:
 - Approved

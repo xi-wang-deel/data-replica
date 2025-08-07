@@ -34,12 +34,18 @@ models:
       - name: quote_id
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_id") }}
+      - name: quote_number
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_number") }} 
       - name: quote_status
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_status") }}
       - name: quote_agreement_term
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_agreement_term") }}
+      - name: quote_payment_frequency
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_payment_frequency") }} 
       - name: is_superseding
         description: |
           {{ doc("int_salesforce_opportunities__is_superseding_quote") }}

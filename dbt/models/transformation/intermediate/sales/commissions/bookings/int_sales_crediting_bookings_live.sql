@@ -102,10 +102,14 @@ final as (
         round(prior_commitment_usd, 8) as prior_commitment_usd,
         round(incremental_commitment_usd, 8) as incremental_commitment_usd,
         case
-            when crediting_owner_type = 'CORE' and is_credited and is_monthly_in_arrears then signed_date
-            when crediting_owner_type = 'CORE' and is_credited then first_payment_date
-            when crediting_owner_type = 'SPECIALIST' then least_ignore_nulls(signed_date, first_contract_created_date)
-            when not is_credited and not is_payment_initiated and has_valid_contract then current_date::date
+            when crediting_owner_type = 'CORE' and is_credited and is_monthly_in_arrears
+                then signed_date
+            when crediting_owner_type = 'CORE' and is_credited
+                then first_payment_date
+            when crediting_owner_type = 'SPECIALIST' and product_category_comp != 'ENGAGE'
+                then least_ignore_nulls(signed_date, first_contract_created_date)
+            when not is_credited and not is_payment_initiated and has_valid_contract
+                then current_date::date
             else coalesce(first_payment_date, signed_date)
         end as crediting_date,
         date_trunc(month, crediting_date) as crediting_month,

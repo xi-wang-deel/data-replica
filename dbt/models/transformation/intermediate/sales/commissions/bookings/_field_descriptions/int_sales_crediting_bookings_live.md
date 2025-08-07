@@ -15,3 +15,7 @@ Month for crediting date
 Boolean to determine if the order form is creditable or not. If the crediting owner is the core AE then he product needs to be credit eligible and either synced and payment initiated and has a valid contract or superseded OR it needs to be is_monthly_in_arrears = true and signed. 
 If it's a specialist crediting owner then the product needs to be credit eligible and signed or synced
 {% enddocs %}
+
+{% docs int_sales_crediting_bookings_live__current_date_crediting_date %}
+Adjusted crediting date to ensure data availability for the current day. If the crediting date is today, it is shifted back by one day to reflect the end-of-day snapshot logic.
+{% enddocs %}

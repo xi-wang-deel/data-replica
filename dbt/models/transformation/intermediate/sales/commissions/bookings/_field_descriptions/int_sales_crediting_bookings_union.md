@@ -74,16 +74,28 @@ Owner of the credit, either the core AE or the specialist
 Total order form amount for the product line in year 1
 {% enddocs %}
 
+{% docs int_sales_crediting_bookings_union__year_2 %}
+Total order form amount for the product line in year 2
+{% enddocs %}
+
+{% docs int_sales_crediting_bookings_union__year_3 %}
+Total order form amount for the product line in year 3
+{% enddocs %}
+
+{% docs int_sales_crediting_bookings_union__year_4 %}
+Total order form amount for the product line in year 4
+{% enddocs %}
+
+{% docs int_sales_crediting_bookings_union__year_5 %}
+Total order form amount for the product line in year 5
+{% enddocs %}
+
 {% docs int_sales_crediting_bookings_union__total_comittment_usd %}
 Total overall commitment across all years inc
 {% enddocs %}
 
 {% docs int_sales_crediting_bookings_union__prior_commitment_usd %}
 Total commitment for any renewed or superseded order forms 
-{% enddocs %}
-
-{% docs int_sales_crediting_bookings_union__incremental_commitment_usd %}
-Difference between Total commitment and prior commitment 
 {% enddocs %}
 
 {% docs int_sales_crediting_bookings_union__crediting_date %}
@@ -95,4 +107,16 @@ If the credit isn't credited and not is_payment_initiated then current_date
 
 {% docs int_sales_crediting_bookings_union__crediting_month %}
 Month for crediting date 
+{% enddocs %}
+
+{% docs int_sales_crediting_bookings_union__company_name %}
+Company name associated with the account, using 'account_name' from Salesforce when available, otherwise falling back to the name from the Base Organization table.
+{% enddocs %}
+
+{% docs int_sales_crediting_bookings_union__incremental_commitment_usd %}
+Incremental committed amount in USD, included only if the deal is superseding or a sales-led renewal. Otherwise, returns zero.
+{% enddocs %}
+
+{% docs int_sales_crediting_bookings_union__product_first_start_month %}
+Month of the earliest product start date (product_first_start_date) for each opportunity ID and product.
 {% enddocs %}

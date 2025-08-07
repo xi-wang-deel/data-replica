@@ -21,13 +21,21 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
 
+      - name: quote_number
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_number") }} 
+
       - name: quote_status
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_status") }}     
 
       - name: quote_agreement_term
         description: |
-          {{ doc("stg_salesforce_deel_quotes__quote_agreement_term") }}   
+          {{ doc("stg_salesforce_deel_quotes__quote_agreement_term") }}
+
+      - name: quote_payment_frequency
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_payment_frequency") }} 
 
       - name: discount_justification
         description: |

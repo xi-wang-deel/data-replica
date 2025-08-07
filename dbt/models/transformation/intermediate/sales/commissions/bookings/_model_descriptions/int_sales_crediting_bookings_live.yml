@@ -15,84 +15,110 @@ models:
       - name: account_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
       - name: organization_id
         description: |
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__organization_id") }}
+
       - name: is_credited
         description: |
           {{ doc("int_sales_crediting_bookings_live__is_credited") }}
+
       - name: is_monthly_in_arrears
         description: |
           {{ doc("int_sales_crediting_bookings_union__is_monthly_in_arrears") }}
+
       - name: is_superseding
         description: |
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__is_superseding") }}
+
       - name: is_product_credit_eligible
         description: |
           {{ doc("int_sales_crediting_bookings_union__is_product_credit_eligible") }}
+
       - name: is_signed
         description: |
           {{ doc("int_sales_crediting_bookings_union__is_signed") }}
+
       - name: is_closed_won
         description: |
           {{ doc("int_sales_crediting_bookings_union__is_closed_won") }}
+
       - name: is_synced
         description: |
           {{ doc("int_sales_crediting_bookings_union__is_synced") }}
+
       - name: is_payment_initiated
         description: |
           {{ doc("int_sales_crediting_bookings_union__is_payment_initiated") }}
+
       - name: is_superseded
         description: |
           {{ doc("int_sales_crediting_bookings_union__is_superseded") }}
+
       - name: is_contract_in_other_org
         description: |
           {{ doc("int_sales_crediting_bookings_union__is_contract_in_other_org") }}
+
       - name: opportunity_stage
         description: |
           {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+
       - name: opportunity_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
       - name: original_opportunity_id
         description: |
           {{ doc("int_order_forms__original_opportunity_id") }}
+
       - name: quote_status
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_status") }}
+
       - name: quote_agreement_term
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_agreement_term") }}
+
       - name: closed_won_date
         description: |
           {{ doc("deel_marketing_int_salesforce_opportunities__closed_won_date") }}
+
       - name: signed_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
+
       - name: first_contract_created_date
         description: |
           {{ doc("int_order_forms__first_contract_created_date") }}
+
       - name: product_category_comp
         description: |
           {{ doc("int_sales_crediting_bookings_union__product_category_comp") }}
+
       - name: product_code
         description: |
           {{ doc("int_sales_crediting_bookings_union__product_code") }}
+
       - name: product_credit_type
         description: |
           {{ doc("int_order_form_line_items__product_credit_type") }}
+
       - name: superseding_product_type
         description: |
           {{ doc("int_sales_crediting_bookings_union__superseding_product_type") }}
+
       - name: is_product_sor
         description: |
           {{ doc("int_sales_crediting_bookings_union__is_product_sor") }}
+
       - name: crediting_owner_type
         description: |
           {{ doc("int_sales_crediting_bookings_union__crediting_owner_type") }}
       - name: crediting_owner_subtype
         description: |
           {{ doc("int_sales_crediting_bookings_union__crediting_owner_subtype") }}
+
       - name: crediting_owner_id
         description: |
           {{ doc("int_sales_crediting_bookings_union__crediting_owner_id") }}
@@ -100,19 +126,83 @@ models:
       - name: year_1
         description: |
           {{ doc("int_sales_crediting_bookings_union__year_1") }}
-      
+
+      - name: year_2
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__year_2") }}
+
+      - name: year_3
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__year_3") }}
+
+      - name: year_4
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__year_4") }}
+
+      - name: year_5
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__year_5") }}
+
       - name: total_commitment_usd
         description: |
           {{ doc("int_sales_crediting_bookings_union__total_comittment_usd") }}
+
       - name: prior_commitment_usd
         description: |
           {{ doc("int_sales_crediting_bookings_union__prior_commitment_usd") }}
+
       - name: crediting_date
         description: |
           {{ doc("int_sales_crediting_bookings_live__crediting_date") }}
+
       - name: crediting_month
         description: |
           {{ doc("int_sales_crediting_bookings_live__crediting_month") }}
+
       - name: prior_commitment_usd
         description: |
           {{ doc("int_sales_crediting_bookings_union__prior_commitment_usd") }}
+
+      - name: company_name
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__company_name") }}
+
+      - name: has_valid_contract
+        description: |
+          {{ doc("int_order_forms__has_valid_contract") }}
+
+      - name: first_payment_date
+        description: |
+          {{ doc("int_order_forms__first_payment_date") }}
+
+      - name: incremental_commitment_usd
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__incremental_commitment_usd") }}
+
+      - name: prepaid_contract_ids
+        description: |
+          {{ doc("int_order_forms__prepaid_contract_ids") }}
+
+      - name: quote_number
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_number") }}
+        
+      - name: product_first_start_month
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__product_first_start_month") }}
+
+      - name: current_date_crediting_date
+        description: |
+          {{ doc("int_sales_crediting_bookings_live__current_date_crediting_date") }}
+
+      - name: product_name_sfdc
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+      - name: quote_payment_frequency
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_payment_frequency") }} 
