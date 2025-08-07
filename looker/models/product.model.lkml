@@ -351,7 +351,6 @@ explore: fact_partner_portal_referrals {
 explore: fact_partner_portal_users_activity {
   label: "Partner Portal Users Activity"
   group_label: "Connectivity - Partner Portals"
-  from: fact_partner_portal_users_activity
   view_label: "» Partner Portal Users Activity"
   description: "This model returns partner portal users activity, one row per user activity."
 

@@ -1,5 +1,5 @@
 view: fact_partner_portal_users_activity {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.connectivity.fact_partner_portal_users_activity
    -- if prod -- analytics.connectivity.fact_partner_portal_users_activity
    ;;
@@ -7,7 +7,7 @@ view: fact_partner_portal_users_activity {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'MARCO_MONG' ;;
@@ -20,7 +20,7 @@ view: fact_partner_portal_users_activity {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
@@ -121,7 +121,7 @@ view: fact_partner_portal_users_activity {
 ##################
 #---MEASUERS---#
 ##################
-    
+
 #{
   measure: total_profiles {
     type: count_distinct
@@ -151,16 +151,16 @@ view: fact_partner_portal_users_activity {
 
   measure: active_profile_pct {
     type: number
-    sql: ${active_profiles} / NULLIF(${total_profiles}, 0) ;;  
+    sql: ${active_profiles} / NULLIF(${total_profiles}, 0) ;;
     value_format_name: percent_1
     description: "Percentage of user profiles that have been active on the partner portal."
-  };
+  }
 
   measure: active_org_pct {
     type: number
-    sql: ${active_orgs} / NULLIF(${total_orgs}, 0) ;;  
+    sql: ${active_orgs} / NULLIF(${total_orgs}, 0) ;;
     value_format_name: percent_1
     description: "Percentage of organizations with active user profiles on the partner portal."
-  };
+  }
 #}
 }
