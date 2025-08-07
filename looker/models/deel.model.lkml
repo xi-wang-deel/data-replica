@@ -2975,7 +2975,7 @@ explore: contractor_wallets {
 }
 
 access_grant: can_view_github_data {
-  user_attribute: user_email
+  user_attribute: email
   allowed_values: [
     "slava.biriuk@deel.com",
     "aviv@deel.com",
