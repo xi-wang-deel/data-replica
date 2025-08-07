@@ -24,9 +24,10 @@ def get_ingestion_config(environment: str = "PROD") -> list[dict]:
             estuary_materialization_prefix (str): The prefix of the Estuary's materilizations to search for DB reference
     """
 
-    normalized_environment: str = environment.upper()
-    landing_database: str = f"{normalized_environment}_LANDING" if normalized_environment != 'PROD' else "LANDING"
-    raw_database: str = f"{normalized_environment}_RAW" if normalized_environment != 'PROD' else "RAW"
+    upper_environment: str = environment.upper()
+    lower_environment: str = environment.upper()
+    landing_database: str = f"{upper_environment}_LANDING" if upper_environment != 'PROD' else "LANDING"
+    raw_database: str = f"{upper_environment}_RAW" if upper_environment != 'PROD' else "RAW"
 
     return [
         {
@@ -37,7 +38,11 @@ def get_ingestion_config(environment: str = "PROD") -> list[dict]:
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
             "estuary_collection_prefix": "deel/prod/source/aurora_postegres/data/deel_db/",
-            "estuary_materialization_prefix": "deel/prod/materialization/snowflake/landing/deel/",
+            "estuary_materialization_prefix": (
+                "deel/prod/materialization/snowflake/landing/deel/"
+                if upper_environment == 'PROD'
+                else f"deel/{lower_environment}/source/aurora_postgres/data/deel_db"
+            ),
             "default_parallelism": 30
         },
         {
@@ -47,9 +52,11 @@ def get_ingestion_config(environment: str = "PROD") -> list[dict]:
             "snowflake_schema_pattern": "TIME_AND_ATTENDANCE_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
-            "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/time_and_attendance/",
+            "estuary_collection_prefix": (
+                f"deel/{lower_environment}/source/aurora_postgres/data_platform/time_and_attendance/"
+            ),
             "estuary_materialization_prefix": (
-                "deel/prod/materialization/snowflake/landing/time_and_attendance/real-time-sync/"
+                f"deel/{lower_environment}/materialization/snowflake/landing/time_and_attendance/"
             ),
             "default_parallelism": 30
         },
@@ -60,9 +67,11 @@ def get_ingestion_config(environment: str = "PROD") -> list[dict]:
             "snowflake_schema_pattern": "COMPENSATION_MANAGEMENT_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
-            "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/compensation_management/",
+            "estuary_collection_prefix": (
+                f"deel/{lower_environment}/source/aurora_postgres/data_platform/compensation_management/"
+            ),
             "estuary_materialization_prefix": (
-                "deel/prod/materialization/snowflake/landing/compensation_management/real-time-sync/"
+                f"deel/{lower_environment}/materialization/snowflake/landing/compensation_management/"
             ),
             "default_parallelism": 30
         },
@@ -73,8 +82,8 @@ def get_ingestion_config(environment: str = "PROD") -> list[dict]:
             "snowflake_schema_pattern": "WIKIJS_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
-            "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/wikijs/",
-            "estuary_materialization_prefix": "deel/prod/materialization/snowflake/landing/wikijs/real-time-sync/",
+            "estuary_collection_prefix": f"deel/{lower_environment}/source/aurora_postgres/data_platform/wikijs/",
+            "estuary_materialization_prefix": f"deel/{lower_environment}/materialization/snowflake/landing/wikijs/",
             "default_parallelism": 30
         },
         {
@@ -84,8 +93,8 @@ def get_ingestion_config(environment: str = "PROD") -> list[dict]:
             "snowflake_schema_pattern": "DEELIT_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
-            "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/deel_it/",
-            "estuary_materialization_prefix": "deel/prod/materialization/snowflake/landing/deel_it/real-time-sync/",
+            "estuary_collection_prefix": f"deel/{lower_environment}/source/aurora_postgres/data_platform/deel_it/",
+            "estuary_materialization_prefix": f"deel/{lower_environment}/materialization/snowflake/landing/deel_it/",
             "default_parallelism": 30
         },
         {
@@ -95,9 +104,11 @@ def get_ingestion_config(environment: str = "PROD") -> list[dict]:
             "snowflake_schema_pattern": "GENERAL_LEDGER_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
-            "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/general_ledger/",
+            "estuary_collection_prefix": (
+                f"deel/{lower_environment}/source/aurora_postgres/data_platform/general_ledger/"
+            ),
             "estuary_materialization_prefix": (
-                "deel/prod/materialization/snowflake/landing/general_ledger/real-time-sync/"
+                f"deel/{lower_environment}/materialization/snowflake/landing/general_ledger/"
             ),
             "default_parallelism": 30
         },
@@ -108,9 +119,9 @@ def get_ingestion_config(environment: str = "PROD") -> list[dict]:
             "snowflake_schema_pattern": "MAIL_DB_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
-            "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/mail_db/",
+            "estuary_collection_prefix": f"deel/{lower_environment}/source/aurora_postgres/data_platform/mail_db/",
             "estuary_materialization_prefix": (
-                "deel/prod/materialization/snowflake/landing/mail_db/real-time-sync/"
+                f"deel/{lower_environment}/materialization/snowflake/landing/mail_db/"
             ),
             "default_parallelism": 30
         }
