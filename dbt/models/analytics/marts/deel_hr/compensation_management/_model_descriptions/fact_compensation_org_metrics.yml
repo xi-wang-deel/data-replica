@@ -80,3 +80,27 @@ models:
       - name: org_created_at
         description: |
           {{ doc("fact_compensation_org_metrics__org_created_at") }}
+
+      - name: subscription_status
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__status") }}
+
+      - name: min_seats_committed
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__min_seats_committed") }}
+
+      - name: min_period_committed
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__min_period_committed") }}
+
+      - name: subscription_start_date
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__start_date") }}
+
+      - name: subscription_expiration_date
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__expiration_date") }}
+
+      - name: subscription_cancelled_at
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__cancelled_at") }}

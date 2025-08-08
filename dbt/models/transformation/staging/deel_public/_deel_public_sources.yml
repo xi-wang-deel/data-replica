@@ -442,3 +442,5 @@ sources:
       - name: custom_widget_entities
       - name: custom_widget_links
       - name: parent_child_organizations
+      - name: products
+      - name: product_subscriptions
