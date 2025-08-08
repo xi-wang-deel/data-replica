@@ -688,10 +688,10 @@ view: cs_onboarding {
     description: "Complexity index of the success plan."
   }
 
-  dimension: count_parallel_reuns {
+  dimension: count_parallel_runs {
     group_label: "SP Dimensions"
     type: number
-    sql: ${TABLE}.count_parallel_reuns ;;
+    sql: ${TABLE}.count_parallel_runs ;;
     description: "Count of parallel runs associated with the success plan."
   }
 
