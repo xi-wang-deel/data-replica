@@ -23,21 +23,42 @@ view: rpt_product_pipeline_sales_forecast {
 
 #{
 
-  parameter: sales_timing_forecast_type {
-    label: "Sales Timing Business Logic"
+  parameter: forecast_type_switch {
+    label: "Switch1: hard coded vs dynamic"
     type: string
     allowed_value: { value: "Hardcoded" }
-    allowed_value: { value: "Dynamic no buffer" }
-    allowed_value: { value: "Dynamic single buffer" }
-    allowed_value: { value: "Dynamic double buffer" }
+    allowed_value: { value: "Dynamic" }
   }
 
-  parameter: sales_winrate_forecast_type {
+  parameter: gld_estimation_switch {
+    label: "Switch2: naive gld vs conservative approach"
+    type: string
+    allowed_value: { value: "Naive" }
+    allowed_value: { value: "Conservative" }
+  }
+
+
+  parameter: buffer_switch {
+    label: "Switch3: buffer vs no buffer"
+    type: string
+    allowed_value: { value: "Buffer" }
+    allowed_value: { value: "No Buffer" }
+  }
+
+  parameter: winrate_switch {
     label: "Sales Winrate Business Logic"
     type: string
     allowed_value: { value: "Hardcoded" }
     allowed_value: { value: "Dynamic" }
   }
+
+  parameter: stale_opportunity_switch {
+    label: "Stale opportunity Business Logic"
+    type: string
+    allowed_value: { value: "Hardcoded" }
+    allowed_value: { value: "Dynamic" }
+  }
+
 
 #}
 
@@ -252,74 +273,147 @@ view: rpt_product_pipeline_sales_forecast {
     description: "Median net price at product name/country grain"
   }
 
-  dimension: pipeline_class {
-    group_label: "Forecast Timings"
-    type: string
-    sql: ${TABLE}.pipeline_class ;;
-    description: "Classification of how far along a contract is on the sales->onboarding pipeline"
-  }
-
-  dimension: num_days_estimated_to_onboarding {
+  dimension: num_days_estimated_to_onboarding_hard_coded {
     group_label: "Forecast Timings"
     type: number
     value_format_name: decimal_0
-    sql: ${TABLE}.num_days_estimated_to_onboarding ;;
-    description: "Typical number of days to onboarding from stage"
+    sql: ${TABLE}.num_days_estimated_to_onboarding_hard_coded ;;
+    description: "Typical number of days to onboarding from stage hard coded"
   }
 
-  dimension: num_days_estimated_in_stage {
+  dimension: num_days_estimated_implementation_hard_coded {
     group_label: "Forecast Timings"
     type: number
     value_format_name: decimal_0
-    sql: ${TABLE}.num_days_estimated_in_stage ;;
-    description: "Typical number of days on current stage"
+    sql: ${TABLE}.num_days_estimated_implementation_hard_coded ;;
+    description: "Typical number of days in implmenetation hard coded"
   }
 
-  dimension: is_stale_opportunity {
+  dimension: num_days_estimated_to_onboarding_dynamic {
+    group_label: "Forecast Timings"
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.num_days_estimated_to_onboarding_dynamic ;;
+    description: "Typical number of days to onboarding from stage dynamic"
+  }
+
+  dimension: num_days_estimated_implementation_dynamic {
+    group_label: "Forecast Timings"
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.num_days_estimated_implementation_dynamic ;;
+    description: "Typical number of days in implmenetation dynamic"
+  }
+
+  dimension: hardcoded_days_estimated_in_stage {
+    group_label: "Forecast Timings"
+    type: number
+    sql: ${TABLE}.hardcoded_days_estimated_in_stage ;;
+    description: "Typical number of days in stage hard coded"
+  }
+
+  dimension: hardcoded_is_stale_opportunity {
     group_label: "Forecast Timings"
     type: yesno
-    sql: ${TABLE}.is_stale_opportunity ;;
-    description: "True if opportunity has not progressed for twice the average stage duration"
+    sql: ${TABLE}.hardcoded_is_stale_opportunity ;;
+    description: "True if opportunity has not progressed for twice the average stage duration hard coded"
   }
 
-  dimension_group: naive_start {
+  dimension: dynamic_is_stale_opportunity {
+    group_label: "Forecast Timings"
+    type: yesno
+    sql: ${TABLE}.dynamic_is_stale_opportunity ;;
+    description: "True if opportunity has not progressed for twice the average stage duration dynamic"
+  }
+
+  dimension_group: naive_gld {
     group_label: "Forecast Timings"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.naive_start_date ;;
+    sql: ${TABLE}.naive_gld ;;
     description: "Coalesce of order_form_start_date and opportunity_close_date in salesforce_opportunity_line_items"
   }
 
-  dimension_group: estimated_start {
+  dimension_group: estimated_gld_hard_coded {
     group_label: "Forecast Timings"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.estimated_start_date ;;
-    description: "Estimate of onboarding start date based on current opportunity stage"
+    sql: ${TABLE}.estimated_gld_hard_coded ;;
+    description: "Hard coded estimate of gld start date"
   }
 
-  dimension_group: later_naive_or_estimated_start {
+  dimension_group: estimated_gld_dynamic {
     group_label: "Forecast Timings"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.later_naive_or_estimated_start_date ;;
-    description: "Maximum of naive_start_date and estimated_start_date"
+    sql: ${TABLE}.estimated_gld_dynamic ;;
+    description: "Dynamic estimate of gld start date"
   }
 
-  dimension: is_unrealistic_later_start_date {
-    group_label: "Forecast Timings"
-    type: yesno
-    sql: ${TABLE}.is_unrealistic_later_start_date ;;
-    description: "True if later_naive_or_estimated_start_date is unrealistic"
-  }
-
-  dimension_group: adjusted_estimated_start {
+  dimension_group: later_naive_or_estimated_gld_hard_coded {
     group_label: "Forecast Timings"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.adjusted_estimated_start_date ;;
-    description: "Final estimate of onboarding's start date"
+    sql: ${TABLE}.later_naive_or_estimated_gld_hard_coded ;;
+    description: "Maximum between naive and estimated_gld_hard_coded"
   }
+
+  dimension_group: later_naive_or_estimated_gld_dynamic {
+    group_label: "Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.later_naive_or_estimated_gld_dynamic ;;
+    description: "Maximum between naive and estimated_gld_dynamic"
+  }
+
+  dimension_group: later_naive_or_estimated_gld_hard_coded_buffer {
+    group_label: "Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.later_naive_or_estimated_gld_hard_coded_buffer ;;
+    description: "Maximum between naive and estimated_gld_hard_coded with buffer"
+  }
+
+  dimension_group: later_naive_or_estimated_gld_hard_coded_no_buffer {
+    group_label: "Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.later_naive_or_estimated_gld_hard_coded_no_buffer ;;
+    description: "Maximum between naive and estimated_gld_hard_coded"
+  }
+
+  dimension_group: later_naive_or_estimated_gld_dynamic_buffer {
+    group_label: "Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.later_naive_or_estimated_gld_dynamic_buffer ;;
+    description: "Maximum between naive and estimated_gld_dynamic with buffer"
+  }
+
+  dimension_group: later_naive_or_estimated_gld_dynamic_no_buffer {
+    group_label: "Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.later_naive_or_estimated_gld_dynamic_no_buffer ;;
+    description: "Maximum between naive and estimated_gld_dynamic"
+  }
+
+  dimension_group: naive_gld_buffer {
+    group_label: "Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.naive_gld_buffer ;;
+    description: "Naive gld with buffer"
+  }
+
+  dimension_group: naive_gld_no_buffer {
+    group_label: "Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.naive_gld_no_buffer ;;
+    description: "Naive gld no buffer"
+  }
+
 
   dimension: winrate {
     group_label: "Forecast Quantities"
@@ -373,68 +467,6 @@ view: rpt_product_pipeline_sales_forecast {
     description: "Average winrate at current Salesforce stage. Calculated at opportunity_type/opportunity_owner_region/product_code/stage_name grain"
   }
 
-  dimension: dynamic_is_stale_opportunity {
-    group_label: "Dynamic Forecast Timings"
-    type: yesno
-    sql: ${TABLE}.dynamic_is_stale_opportunity ;;
-    description: ""
-  }
-
-  dimension_group: dynamic_estimated_start {
-    group_label: "Dynamic Forecast Timings"
-    type: time
-    timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.dynamic_estimated_start_date ;;
-    description: ""
-  }
-
-  dimension_group: dynamic_adjusted_estimated_start_date_no_buffer {
-    group_label: "Dynamic Forecast Timings"
-    type: time
-    timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.dynamic_adjusted_estimated_start_date_no_buffer ;;
-    description: ""
-  }
-
-  dimension_group: dynamic_estimated_start_date_single_buffer {
-    group_label: "Dynamic Forecast Timings"
-    type: time
-    timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.dynamic_estimated_start_date_single_buffer ;;
-    description: ""
-  }
-
-  dimension_group: dynamic_later_naive_or_estimated_start {
-    group_label: "Dynamic Forecast Timings"
-    type: time
-    timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.dynamic_later_naive_or_estimated_start_date ;;
-    description: ""
-  }
-
-  dimension_group: dynamic_adjusted_estimated_start_date_single_buffer {
-    group_label: "Dynamic Forecast Timings"
-    type: time
-    timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.dynamic_adjusted_estimated_start_date_single_buffer ;;
-    description: ""
-  }
-
-  dimension: dynamic_is_unrealistic_later_start_date {
-    group_label: "Dynamic Forecast Timings"
-    type: yesno
-    sql: ${TABLE}.dynamic_is_unrealistic_later_start_date ;;
-    description: ""
-  }
-
-  dimension_group: dynamic_adjusted_estimated_start_date_double_buffer {
-    group_label: "Dynamic Forecast Timings"
-    type: time
-    timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.dynamic_adjusted_estimated_start_date_double_buffer ;;
-    description: ""
-  }
-
   dimension: dynamic_adjusted_quantity {
     group_label: "Dynamic Forecast Quantities"
     type: number
@@ -464,10 +496,63 @@ view: rpt_product_pipeline_sales_forecast {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     sql: case
-        when {% parameter sales_timing_forecast_type %} = 'Hardcoded' then ${adjusted_estimated_start_raw}
-        when {% parameter sales_timing_forecast_type %} = 'Dynamic no buffer' then ${dynamic_adjusted_estimated_start_date_no_buffer_raw}
-        when {% parameter sales_timing_forecast_type %} = 'Dynamic single buffer' then ${dynamic_adjusted_estimated_start_date_single_buffer_raw}
-        when {% parameter sales_timing_forecast_type %} = 'Dynamic double buffer' then ${dynamic_adjusted_estimated_start_date_double_buffer_raw}
+        -- 1. Hardcoded - Conservative - Buffer
+        when {% parameter forecast_type_switch %} = 'Hardcoded'
+        and {% parameter gld_estimation_switch %} = 'Conservative'
+        and {% parameter buffer_switch %} = 'Buffer'
+        then ${later_naive_or_estimated_gld_hard_coded_buffer_raw}
+
+        -- 2. Dynamic - Conservative - No Buffer
+        when {% parameter forecast_type_switch %} = 'Hardcoded'
+        and {% parameter gld_estimation_switch %} = 'Conservative'
+        and {% parameter buffer_switch %} = 'No Buffer'
+        then ${later_naive_or_estimated_gld_hard_coded_no_buffer_raw}
+
+        -- 3. Dynamic - Conservative - Buffer
+        when {% parameter forecast_type_switch %} = 'Dynamic'
+        and {% parameter gld_estimation_switch %} = 'Conservative'
+        and {% parameter buffer_switch %} = 'Buffer'
+        then ${later_naive_or_estimated_gld_dynamic_buffer_raw}
+
+        -- 4. Dynamic - Conservative - No Buffer
+        when {% parameter forecast_type_switch %} = 'Dynamic'
+        and {% parameter gld_estimation_switch %} = 'Conservative'
+        and {% parameter buffer_switch %} = 'No Buffer'
+        then ${later_naive_or_estimated_gld_dynamic_no_buffer_raw}
+
+        -- 5. Naive - Buffer
+        when {% parameter forecast_type_switch %} = 'Hardcoded'
+        and {% parameter gld_estimation_switch %} = 'Naive'
+        and {% parameter buffer_switch %} = 'Buffer'
+        then ${naive_gld_buffer_raw}
+
+        -- 6. Naive - No Buffer
+        when {% parameter forecast_type_switch %} = 'Hardcoded'
+        and {% parameter gld_estimation_switch %} = 'Naive'
+        and {% parameter buffer_switch %} = 'No Buffer'
+        then ${naive_gld_no_buffer_raw}
+
+        -- 7. Naive - Buffer
+        when {% parameter forecast_type_switch %} = 'Dynamic'
+        and {% parameter gld_estimation_switch %} = 'Naive'
+        and {% parameter buffer_switch %} = 'Buffer'
+        then ${naive_gld_buffer_raw}
+
+        -- 8. Naive - No Buffer
+        when {% parameter forecast_type_switch %} = 'Dynamic'
+        and {% parameter gld_estimation_switch %} = 'Naive'
+        and {% parameter buffer_switch %} = 'No Buffer'
+        then ${naive_gld_no_buffer_raw}
+      end;;
+    description: ""
+  }
+
+  dimension: is_stale_opportunity {
+    group_label: "Parameterised Forecast"
+    type: yesno
+    sql: case
+        when {% parameter stale_opportunity_switch %} = 'Hardcoded' then ${hardcoded_is_stale_opportunity}
+        when {% parameter stale_opportunity_switch %} = 'Dynamic' then ${dynamic_is_stale_opportunity}
       end ;;
     description: ""
   }
@@ -477,8 +562,8 @@ view: rpt_product_pipeline_sales_forecast {
     type: number
     value_format_name: decimal_2
     sql: case
-        when {% parameter sales_winrate_forecast_type %} = 'Hardcoded' then ${adjusted_quantity}
-        when {% parameter sales_winrate_forecast_type %} = 'Dynamic' then ${dynamic_adjusted_quantity}
+        when {% parameter winrate_switch %} = 'Hardcoded' then ${adjusted_quantity}
+        when {% parameter winrate_switch %} = 'Dynamic' then ${dynamic_adjusted_quantity}
       end ;;
     description: ""
   }
@@ -488,8 +573,8 @@ view: rpt_product_pipeline_sales_forecast {
     type: number
     value_format_name: usd
     sql: case
-        when {% parameter sales_winrate_forecast_type %} = 'Hardcoded' then ${mrr}
-        when {% parameter sales_winrate_forecast_type %} = 'Dynamic' then ${dynamic_mrr}
+        when {% parameter winrate_switch %} = 'Hardcoded' then ${mrr}
+        when {% parameter winrate_switch %} = 'Dynamic' then ${dynamic_mrr}
       end ;;
     description: ""
   }
@@ -499,8 +584,8 @@ view: rpt_product_pipeline_sales_forecast {
     type: number
     value_format_name: decimal_2
     sql: case
-          when {% parameter sales_winrate_forecast_type %} = 'Hardcoded' then ${adjusted_entity_quantity}
-          when {% parameter sales_winrate_forecast_type %} = 'Dynamic' then ${dynamic_adjusted_entity_quantity}
+          when {% parameter winrate_switch %} = 'Hardcoded' then ${adjusted_entity_quantity}
+          when {% parameter winrate_switch %} = 'Dynamic' then ${dynamic_adjusted_entity_quantity}
         end ;;
     description: ""
   }
