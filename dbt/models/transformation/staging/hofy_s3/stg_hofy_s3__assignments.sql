@@ -89,6 +89,7 @@ final as (
         "supplier_name" as supplier_name,
         "update_otd_reason" as update_otd_reason,
         "user_id" as user_id,
+        "user_name" as user_name,
         "variant_id" as variant_id,
         "was_new_starter_delivery" as was_new_starter_delivery,
         "is_on_hold" as is_on_hold,

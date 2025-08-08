@@ -15,6 +15,7 @@ with final as (
         -- IDs
         "byod_order_item_id" as byod_order_item_id,
         "byod_order_id" as byod_order_id,
+        "byod_order_public_id" as byod_order_public_id,
         "order_reference" as order_reference,
         "courier_reference" as courier_reference,
         "variant_id" as variant_id,

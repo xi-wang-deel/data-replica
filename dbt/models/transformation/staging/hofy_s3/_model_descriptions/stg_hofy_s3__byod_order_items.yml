@@ -21,6 +21,10 @@ models:
         description: |
           {{ doc('stg_hofy_s3__byod_order_items_byod_order_id') }}
 
+      - name: byod_order_public_id
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_byod_order_public_id') }}
+
       - name: storage_fee_amount
         description: |
           {{ doc('stg_hofy_s3__byod_order_items_storage_fee_amount') }}
@@ -68,10 +72,6 @@ models:
       - name: completed_at
         description: |
           {{ doc('stg_hofy_s3__byod_order_items_completed_at') }}
-
-      - name: cancelled_at
-        description: |
-          {{ doc('stg_hofy_s3__byod_order_items_cancelled_at') }}
 
       - name: updated_at
         description: |

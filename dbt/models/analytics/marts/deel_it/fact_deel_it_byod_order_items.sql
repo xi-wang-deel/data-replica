@@ -14,6 +14,7 @@ with final as (
         -- ids
         byod_order_item_id,
         byod_order_id,
+        byod_order_public_id,
         order_reference,
         courier_reference,
         variant_id,
@@ -28,7 +29,7 @@ with final as (
         status,
         tracking_link,
         variant_style,
-        os, 
+        os,
         product_name,
         product_brand,
         product_category,

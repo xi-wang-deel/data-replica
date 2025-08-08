@@ -57,6 +57,7 @@ with final as (
         supplier_name,
         update_otd_reason,
         collection_reason,
+        user_name,
 
         -- numerics
         item_assignment_sequence,

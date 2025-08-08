@@ -304,3 +304,7 @@ Boolean that indicates item is on hold: an item can be on hold when the self ser
 {% docs stg_hofy_s3__assignments__collection_reason %}
 Reason for collection, if applicable to the item 
 {% enddocs %}
+
+{% docs stg_hofy_s3__assignments__user_name %}
+The user name that the assignment/item is assigned to. 
+{% enddocs %}

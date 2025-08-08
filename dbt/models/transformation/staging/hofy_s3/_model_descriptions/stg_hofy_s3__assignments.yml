@@ -316,3 +316,7 @@ models:
         description: |
           {{ doc("stg_hofy_s3__assignments__is_on_hold") }}
 
+      - name: user_name
+        description: |
+          {{ doc("stg_hofy_s3__assignments__user_name") }}
+

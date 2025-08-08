@@ -167,3 +167,7 @@ The classification or type of the customer organization associated with the orde
 {% docs stg_hofy_s3__byod_order_items_organization_status %}
 The current contractual status of the customer organization (e.g., Active, Trial etc.).
 {% enddocs %}
+
+{% docs stg_hofy_s3__byod_order_items_byod_order_public_id %}
+Public ID for the BYOD order
+{% enddocs %}
