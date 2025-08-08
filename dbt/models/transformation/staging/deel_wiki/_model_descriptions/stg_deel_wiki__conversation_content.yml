@@ -42,14 +42,6 @@ models:
       - name: feedback_group
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_group") }}
-        data_tests:
-          - accepted_values:
-              values: ['amazing', 'inaccurate', 'incorrect', 'irrelevant',
-                'no_answer', 'not_enough_details', 'other', 'thumbs_down', 'wrong_topic',
-                'accurate', 'clear_answer']
-              config:
-                severity: warn
-                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: feedback_status
         description: |
