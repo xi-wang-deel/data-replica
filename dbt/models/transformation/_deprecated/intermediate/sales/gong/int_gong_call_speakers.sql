@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = ['bi_daily']
+    tags = ['bi_daily'],
+    enabled = false
 ) }}
 
 
