@@ -1,4 +1,4 @@
--- int_signup_and_onboarding_steps_pivoted
+-- int_signup_and_onboarding_pivoted
 
 {{ config(
     materialized = 'table',
@@ -62,7 +62,7 @@ final as (
         latest_step.current_step_completed_at,
         -- calculating the time spent between the first and last step
         datediff(minute, profiles.created_at, pivoting_table.profile_completed) as signup_minutes_start_to_finish,
-        datediff(minute, pivoting_table.profile_completed, pivoting_table.onboarding_completed) as onboarding_minutes_start_to_finish
+        datediff(minute, profiles.created_at, pivoting_table.onboarding_completed) as onboarding_minutes_start_to_finish
     from pivoting_table
         left join latest_step
             on pivoting_table.profile_id = latest_step.profile_id

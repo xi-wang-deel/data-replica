@@ -801,46 +801,10 @@ view: signup_and_onboarding {
     description: "has the profile been activated"
   }
 
-  dimension: zd_ticket_in_30day_activation {
-    type: yesno
-    sql: ${TABLE}.is_zd_ticket_activated_in_30_days ;;
-    description: "boolean for has the user created a zd ticket in the first 30 days"
-  }
-
   dimension: completed_signup_no_onboarding_started {
     type: yesno
     sql: ${TABLE}.completed_signup_but_no_onboarding_started ;;
     description: "Booolean for when a user has completed signup but not onboarding"
-  }
-
-  dimension: minutes_from_sign_up_end_to_contractor_signed {
-    type: number
-    sql: ${TABLE}.minutes_from_sign_up_end_to_contractor_signed ;;
-    description: "how many minutes it took for the user to sign a contract after signup completion"
-  }
-
-  dimension: minutes_from_sign_up_start_to_first_invoice {
-    type: number
-    sql: ${TABLE}.minutes_from_sign_up_start_to_first_invoice ;;
-    description: "how many minutes it took for the user to sign a contract after signup start"
-  }
-
-  dimension: minutes_from_sign_up_end_to_first_invoice {
-    type: number
-    sql: ${TABLE}.minutes_from_sign_up_end_to_first_invoice ;;
-    description: "how many minutes it took for the user to create the first invoice after signup completion"
-  }
-
-  dimension: activated_30days_after_onboarding {
-    type: yesno
-    sql: ${TABLE}.is_activated_30_days_after_onboarding ;;
-    description: ""
-  }
-
-  dimension: activated_60days_after_onboarding {
-    type: yesno
-    sql: ${TABLE}.is_activated_60_days_after_onboarding ;;
-    description: ""
   }
 
 #}
