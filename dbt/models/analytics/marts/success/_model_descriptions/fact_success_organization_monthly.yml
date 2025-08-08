@@ -54,6 +54,14 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__is_active_start_of_last_month") }}
 
+      - name: is_active_start_of_2m_ago
+        description: |
+          {{ doc("fact_success_organization_monthly__is_active_start_of_2m_ago") }}
+
+      - name: is_active_start_of_3m_ago
+        description: |
+          {{ doc("fact_success_organization_monthly__is_active_start_of_3m_ago") }}
+
       - name: is_active_end_of_month
         description: |
           {{ doc("int_retention_organization_monthly__is_active_end_of_month") }}
@@ -65,6 +73,14 @@ models:
       - name: is_churning_end_of_last_month
         description: |
           {{ doc("fact_success_organization_monthly__is_churning_end_of_last_month") }}
+
+      - name: is_churning_end_of_2m_ago
+        description: |
+          {{ doc("fact_success_organization_monthly__is_churning_end_of_2m_ago") }}
+
+      - name: is_churning_end_of_3m_ago
+        description: |
+          {{ doc("fact_success_organization_monthly__is_churning_end_of_3m_ago") }}
 
       - name: is_churned_end_of_month
         description: |
@@ -141,6 +157,10 @@ models:
       - name: had_escalations_previous_month
         description: |
           {{ doc("fact_success_organization_monthly__had_escalations_previous_month") }}
+
+      - name: had_escalations_3m_ago
+        description: |
+          {{ doc("fact_success_organization_monthly__had_escalations_3m_ago") }}
 
       - name: is_surprise_churn
         description: |
@@ -442,6 +462,10 @@ models:
       - name: total_escalations_2m
         description: |
           {{ doc("fact_success_organization_monthly__total_escalations_2m") }}
+
+      - name: total_escalations_3m
+        description: |
+          {{ doc("fact_success_organization_monthly__total_escalations_3m") }}
 
       - name: open_escalations
         description: |

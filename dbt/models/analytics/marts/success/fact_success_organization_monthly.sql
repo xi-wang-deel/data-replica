@@ -400,7 +400,11 @@ irome_lagged as (
     select
         *,
         lag(is_active_start_of_month, 1, 0) over (partition by organization_id order by reporting_month asc) as is_active_start_of_last_month,
+        lag(is_active_start_of_month, 2, 0) over (partition by organization_id order by reporting_month asc) as is_active_start_of_2m_ago,
+        lag(is_active_start_of_month, 3, 0) over (partition by organization_id order by reporting_month asc) as is_active_start_of_3m_ago,
         lag(is_churning_end_of_month, 1, 0) over (partition by organization_id order by reporting_month asc) as is_churning_end_of_last_month,
+        lag(is_churning_end_of_month, 2, 0) over (partition by organization_id order by reporting_month asc) as is_churning_end_of_2m_ago,
+        lag(is_churning_end_of_month, 3, 0) over (partition by organization_id order by reporting_month asc) as is_churning_end_of_3m_ago,
         lag(revenue_usd, 1, 0) over (partition by organization_id order by reporting_month asc) as revenue_usd_1m,
         lag(saas_revenue_usd, 1, 0) over (partition by organization_id order by reporting_month asc) as saas_revenue_usd_1m,
         lag(client_engagement_status, 2, null) over (partition by organization_id order by reporting_month asc) as client_engagement_status_2m,
@@ -421,6 +425,7 @@ irome_lagged as (
         lag(is_golden_organization, 12, null) over (partition by organization_id order by reporting_month asc) as is_golden_organization_12m,
         lag(total_escalations, 1, null) over (partition by organization_id order by reporting_month asc) as total_escalations_1m,
         lag(total_escalations, 2, null) over (partition by organization_id order by reporting_month asc) as total_escalations_2m,
+        lag(total_escalations, 3, null) over (partition by organization_id order by reporting_month asc) as total_escalations_3m,
         lag(avg_csat_score, 2, null) over (partition by organization_id order by reporting_month asc) as avg_csat_score_2m
 
     from
@@ -446,9 +451,13 @@ final as (
         iromel.is_under_500_usd,
         iromel.is_active_start_of_month,
         iromel.is_active_start_of_last_month,
+        iromel.is_active_start_of_2m_ago,
+        iromel.is_active_start_of_3m_ago,
         iromel.is_active_end_of_month,
         iromel.is_churning_end_of_month,
         iromel.is_churning_end_of_last_month,
+        iromel.is_churning_end_of_2m_ago,
+        iromel.is_churning_end_of_3m_ago,
         iromel.is_churned_end_of_month,
         iromel.is_at_risk,
         iromel.is_churn,
@@ -468,10 +477,19 @@ final as (
         iromel.is_golden_organization,
         iromel.is_golden_organization_12m,
         coalesce(iromel.total_escalations_1m, 0) > 0 as had_escalations_previous_month,
+        coalesce(iromel.total_escalations_3m, 0) > 0 as had_escalations_3m_ago,
         (
-            coalesce(iromel.total_escalations_1m, 0) > 0
+            coalesce(iromel.total_escalations_3m, 0) > 0
             and (
                 (
+                    iromel.is_active_start_of_3m_ago
+                    and iromel.is_churning_end_of_3m_ago
+                )
+                or (
+                    iromel.is_active_start_of_2m_ago
+                    and iromel.is_churning_end_of_2m_ago
+                )
+                or (
                     iromel.is_active_start_of_last_month
                     and iromel.is_churning_end_of_last_month
                 )
@@ -554,6 +572,7 @@ final as (
         iromel.total_escalations,
         iromel.total_escalations_1m,
         iromel.total_escalations_2m,
+        iromel.total_escalations_3m,
         iromel.open_escalations,
         iromel.closed_escalations,
         iromel.total_days_to_close,

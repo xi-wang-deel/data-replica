@@ -24,8 +24,24 @@ Month to which the data pertains (taken on the last available day).
 A flag that determines whether or not the organization was active at the beginning of the previous reporting month.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__is_active_start_of_2m_ago %}
+A flag that determines whether or not the organization was active at the beginning of the month, 2 months prior to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_active_start_of_3m_ago %}
+A flag that determines whether or not the organization was active at the beginning of the month, 3 months prior to the Reporting Month.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__is_churning_end_of_last_month %}
-A flag for organizations which are churning in the previous reporting month (completed their second month without SaaS revenue).
+A flag for organizations which are churning in the previous Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_churning_end_of_2m_ago %}
+A flag for organizations which are churning in the 2 months prior the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_churning_end_of_3m_ago %}
+A flag for organizations which are churning in the 3 months prior the Reporting Month.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__is_at_risk %}
@@ -84,8 +100,12 @@ Defines if organization had Golden status, 12 months prior to the Reporting Mont
 Defines if the organization had escalations in the previous month.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__had_escalations_3m_ago %}
+Defines if the organization had escalations 3 months prior to the Reporting Month.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__is_surprise_churn %}
-Defines if the organization has a surprise churn (organization had at least 1 escalation created in the previous Reporting Month and churned in the previous or current Reporting Month).
+Defines if the organization has a surprise churn (organization had at least 1 escalation created 3 months prior to the Reporting Month and churned within the last 4 months - including the Reporting Month).
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__has_order_form %}
@@ -209,11 +229,11 @@ Number of SaaS revenue generating primary products increased when compared with 
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__overdue_invoices_count %}
-Count of overdue invoices (due date in the reporting month).
+Count of overdue invoices (due date in the Reporting Month).
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__overdue_invoices_amount %}
-Amount in USD of overdue invoices (due date in the reporting month).
+Amount in USD of overdue invoices (due date in the Reporting Month).
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__total_escalations_1m %}
@@ -222,4 +242,8 @@ Total count of escalations created in the previous Reporting Month.
 
 {% docs fact_success_organization_monthly__total_escalations_2m %}
 Total count of escalations created 2 months prior to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__total_escalations_3m %}
+Total count of escalations created 3 months prior to the Reporting Month.
 {% enddocs %}
