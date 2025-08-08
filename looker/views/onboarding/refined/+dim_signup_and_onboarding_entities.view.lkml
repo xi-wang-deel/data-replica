@@ -21,23 +21,7 @@ view: +dim_signup_and_onboarding_entities {
 
 #{
 
-  # dimension: minutes_in_onboarding_organization {
-  #   type: number
-  #   sql: datediff(minute,${organization_created_at_raw},${global_payroll_onboarding_completed_at_raw}) ;;
-  #   description: "How many minutes it took the organization to complete the gp onboarding of the entity since org creation"
-  # }
 
-  dimension: minutes_in_onboarding_entity {
-    type: number
-    sql: datediff(minute,${payroll_activation_completed_at_raw},${global_payroll_completed_at_raw}) ;;
-    description: "How many minutes it took the organization to complete the gp onboarding of the entity since global payroll was activated"
-  }
-
-  dimension: minutes_in_peo_entity {
-    type: number
-    sql: datediff(minute,${legal_entity_created_at_raw}, ${peo_post_activation_completed_at_raw}) ;;
-    description: "How many minutes it took the organization to complete the PEO activation of the entity since the legal entity is created"
-  }
 
 #}
 
@@ -81,34 +65,25 @@ view: +dim_signup_and_onboarding_entities {
   measure: AVG_days_in_onboarding_entity {
     type: average
     value_format: "0.00"
-    sql: ${minutes_in_onboarding_entity}/1440 ;;
+    sql: ${minutes_in_global_payroll}/1440 ;;
   }
 
   measure: median_days_in_onboarding_entity {
     type: median
     value_format: "0.00"
-    sql: ${minutes_in_onboarding_entity}/1440 ;;
+    sql: ${minutes_in_global_payroll}/1440 ;;
   }
 
   measure: AVG_days_in_peo_entity {
     type: average
     value_format: "0.00"
-    sql: ${minutes_in_peo_entity}/1440 ;;
+    sql: ${minutes_in_peo_post_activation}/1440 ;;
   }
 
   measure: median_days_in_peo_entity {
     type: median
     value_format: "0.00"
-    sql: ${minutes_in_peo_entity}/1440 ;;
-  }
-
-## Ratio Metrics
-
-  measure: entities_total_onboarded_out_of_total_created {
-    label: "Total Onboarded over Total Created Entities"
-    type: number
-    value_format_name: percent_0
-    sql:  ${count_entity_gp_onboarding_completions} / nullif(${total_entities},0);;
+    sql: ${minutes_in_peo_post_activation}/1440 ;;
   }
 
 }

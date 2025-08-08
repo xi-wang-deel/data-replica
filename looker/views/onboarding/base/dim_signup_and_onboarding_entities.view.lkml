@@ -67,6 +67,22 @@ view: dim_signup_and_onboarding_entities {
     description: ""
   }
 
+  dimension_group: peo_first_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.peo_first_enabled_at ;;
+    group_label: "PEO Onboarding"
+    description: "Date the organization activated PEO for the first time"
+  }
+
   dimension_group: payroll_activation_completed_at {
     type: time
     timeframes: [
