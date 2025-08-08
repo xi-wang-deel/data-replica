@@ -30,6 +30,10 @@ view: +dim_deel_engage_companies {
 
   set: detail {
     fields: [
+      organization_id,
+      engage_enabled_date_date,
+      churn_date_date,
+      churned_before_success_handoff
     ]
   }
 

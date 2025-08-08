@@ -607,6 +607,12 @@ view: metrics_engage__bu_product_org_daily {
     description: "The invoice month on a given date"
   }
 
+  dimension: had_deel_engage_temporary_activation {
+    group_label: "Core Metrics"
+    type: yesno
+    sql: ${TABLE}.had_deel_engage_temporary_activation ;;
+    description: "Flag indicating if Org had any module temporarily activated during the day"
+  }
 
  ###### ###### ###### ######
 ###### MEASURES ######

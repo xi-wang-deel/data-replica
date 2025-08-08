@@ -594,7 +594,4 @@ view: +metrics_engage__bu_product_org_daily {
     sql: ${TABLE}.count_active_users_surveys ;;
     description: "The number of distinct users who performed any Survey-related action on the given date, including creation, submission and related assignments. If used across multiple dates the same user can be counted multiple times"
   }
-
-
-
 }
