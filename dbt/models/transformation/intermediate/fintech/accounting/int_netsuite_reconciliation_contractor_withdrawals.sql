@@ -114,7 +114,8 @@ load_contractor_balances as (  /* contractor balances joined with withdrawals an
         b.*,
         m.tms_reconciliation_id,
         m.tms_transaction_date,
-        ft.item_id,
+        iff(b.contract_id = -218, try_cast(ft.item_id as int), ft.invoice_id) as invoice_id, /* for this contract, the invoice_id is null in int_transactions */
+        cn.parent_invoice_id as refund_statement_id,
         count(iff(b.transaction_subtype = 'pay_out deel advance', b.transaction_id, null))
             over (partition by b.advance_id)
             as count_transaction_per_payout_deel_advance
@@ -122,7 +123,10 @@ load_contractor_balances as (  /* contractor balances joined with withdrawals an
     from {{ ref('int_contractor_balances') }} as b
         left join {{ ref('int_contractor_withdrawals_fintech_margin') }} as m
             on b.transaction_id = m.transaction_id
-        left join {{ ref('int_transactions') }} as ft on b.transaction_id = ft.transaction_id
+        left join {{ ref('int_transactions') }} as ft
+            on b.transaction_id = ft.transaction_id
+        left join {{ ref('int_credit_notes') }} as cn
+            on iff(b.contract_id = -218, try_cast(ft.item_id as int), ft.invoice_id) = cn.invoice_id
     where b.transaction_type = 'pay_out'
 ),
 
@@ -286,12 +290,9 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
 
     from load_contractor_balances as b
         left join netsuite_by_repayment as ns
-            on b.profile_id = ns.ns_profile_id and (
-                ns.ns_repayment_id = (try_to_number(b.item_id) + 1)
-                or ns.ns_repayment_id = (try_to_number(b.item_id) + 2)
-                or ns.ns_repayment_id = (try_to_number(b.item_id) + 3)
-                or ns.ns_repayment_id = (try_to_number(b.item_id) + 4)
-            )
+            on
+                b.profile_id = ns.ns_profile_id
+                and b.refund_statement_id = ns.ns_repayment_id
     where b.contract_id = -218
 ),
 
@@ -1015,7 +1016,8 @@ final as ( /* final table */
                                     when
                                         is_subledger_transaction = true
                                         then
-                                            'Case 07.99: LC Amount Matching & USD Amount Matching | Currency matching | Same profile | is_subledger = TRUE'
+                                            'Case 07.99: LC Amount Matching & USD Amount Matching | Currency matching '
+                                            || '| Same profile | is_subledger = TRUE'
                                     else 'Case 07.00: LC Amount Matching & USD Amount Matching | Currency matching | Same profile'
                                 end
                         when

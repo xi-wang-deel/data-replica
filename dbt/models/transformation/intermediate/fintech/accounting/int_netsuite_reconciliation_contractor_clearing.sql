@@ -20,21 +20,25 @@ with load_ns as (
 
 load_fintech_child_invoices as (
     select
-        invoice_id,
-        organization_id,
-        contractor_tx_id,
-        type,
-        contract_aggregation,
-        amount_usd,
-        amount as amount_lc,
-        shield_child_invoice_id,
-        issued_at,
-        shield_issued_at,
-        paid_at
+        ci.invoice_id,
+        ci.organization_id,
+        ci.contractor_tx_id,
+        ci.type,
+        ci.contract_aggregation,
+        ci.amount_usd,
+        ci.amount as amount_lc,
+        ci.shield_child_invoice_id,
+        ci.issued_at,
+        ci.shield_issued_at,
+        ci.paid_at,
+        coalesce(cis.paid_at, cis.shield_paid_at) as shield_paid_at
 
-    from {{ ref('int_fintech_child_invoices') }}
+    from {{ ref('int_fintech_child_invoices') }} as ci
+        left join {{ ref('int_fintech_child_invoices_shield') }} as cis
+            on ci.invoice_id = cis.invoice_id
     where
-        paid_at is not null --For this accounting we're only looking for the amount 'in transit' between issued and paid
+        ci.paid_at is not null
+        or coalesce(cis.paid_at, cis.shield_paid_at) is not null --For this accounting we're only looking for the amount 'in transit' between issued and paid
 ),
 
 load_parent_invoices as (

@@ -17,6 +17,28 @@ with load_netsuite as (
         and reversal_date is null
 ),
 
+int_payment_statements as (
+    select *
+    from {{ ref('int_payment_statements') }}
+),
+
+int_fintech_parent_invoices as (
+    select *
+    from {{ ref('int_fintech_parent_invoices') }}
+    where
+        unique_invoice_filter = true
+),
+
+fintech_payout_failed_and_returned as (
+    select distinct reconciliation_id_payout as reconciliation_id
+    from {{ ref('int_fintech_payout_failed_and_returned') }}
+
+    union all
+
+    select distinct reconciliation_id_return as reconciliation_id
+    from {{ ref('int_fintech_payout_failed_and_returned') }}
+),
+
 load_client_balance_transactions_reconciliation as (
     select
         ct.*,
@@ -25,6 +47,9 @@ load_client_balance_transactions_reconciliation as (
     from {{ ref('int_client_balance_transactions_reconciliation') }} as ct
         left join {{ ref('int_treasury_transactions') }} as ftt
             on ct.financial_transaction_id = ftt.financial_transaction_id
+    where
+        ct.type not in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT')
+        or ct.type is null
 ),
 
 /* the join with NS can happen using 3 different IDs: item_id, client_balance_transaction_id and tms_reconciliation_id */
@@ -423,12 +448,22 @@ union_all_platform_netsuite_enriched as ( /* with the final union all, enrich th
         != date_trunc(quarter, array_max(pn.ns_posting_date_array)::date) as has_same_quarter_posting_date,
         array_size(pn.ns_journal_entry_id_array) > 1 as has_many_je,
         array_size(pn.client_balance_transaction_id_array) > 1 as has_many_client_transactions,
-        pn.amount_usd is null and npp.client_balance_transaction_id is not null as is_ns_only_with_platform_pair
+        pn.amount_usd is null and npp.client_balance_transaction_id is not null as is_ns_only_with_platform_pair,
+        ps.status in ('cancelled') as is_ps_cancelled,
+        fps.invoice_id and fps.is_paired_tms_transaction as is_paid_and_paired_invoice,
+        pfr.reconciliation_id is not null as is_tms_failed_or_returned,
+        cb.financial_transaction_id is not null as is_cb_tms_reconciled
     from union_all_platform_netsuite as pn
         left join load_client_balance_transactions_reconciliation as cb
             on pn.client_balance_transaction_id = cb.client_balance_transaction_id
         left join list_union_all_joined_netsuite_platform_with_pair as npp
             on pn.client_balance_transaction_id = npp.client_balance_transaction_id
+        left join int_payment_statements as ps
+            on pn.ns_invoice_id = ps.invoice_id
+        left join int_fintech_parent_invoices as fps
+            on pn.ns_invoice_id = fps.invoice_id
+        left join fintech_payout_failed_and_returned as pfr
+            on pn.reconciliation_id = pfr.reconciliation_id
 ),
 
 final as (
@@ -450,15 +485,28 @@ final as (
         case
             when ns_journal_entry_id_array is null and client_balance_type in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT')
                 then '03.01 platform only | eor_funding'
-            when ns_journal_entry_id_array is null then '03.00 platform only'
+            when ns_journal_entry_id in ('JEINC56405274', 'JEINC60116742') then '04.01.02 ns only | manual with pair'
+
+            /*03. platform only*/
+            when source = 'platform_only'
+                then
+                    case
+                        when client_balance_type = 'MANUAL_ADJUSTMENT' then '03.01 platform only | manual adjustment'
+                        when abs(diff_usd) > 10000 then '03.02 platform only | big diff'
+                        when is_cb_tms_reconciled = false then '03.03 platform only | not tms reconciled'
+                        else '03.00 platform only'
+                    end
 
             /*04. NS only*/
             when source = 'netsuite_only'
                 then
                     case
                         when is_ns_only_with_platform_pair = true then '04.03 ns only | client_balance_transaction_id already joined'
+                        when is_ps_cancelled = true then '04.04 ns only | cancelled invoice'
+                        when is_paid_and_paired_invoice = true then '04.05 ns only | paid and paired invoice, but not client balance'
+                        when is_tms_failed_or_returned = true then '04.06 ns only | tms failed or returned'
                         when abs(ns_amount_usd) < 10 then '04.02 ns only | small amount'
-                        when ns_is_ns_automated_creation = false then '04.01 ns only | manual entry'
+                        when ns_is_ns_automated_creation = false then '04.01.01 ns only | manual entry'
                         else '04.00 netsuite only'
                     end
 
@@ -469,12 +517,19 @@ final as (
             when abs(diff_lc) <= 1 then '01.02 match without issues: lc amount matching'
             when abs(diff_usd) <= 1 then '01.03 match without issues: usd amount matching'
             when source = 'both' and platform_is_amount_lc_consistent = false then '02.02 match with issues: not reconciled transaction or has erros'
-            when abs(diff_usd) > 1 and abs(diff_lc) > 1 and has_many_je then '02.04.01 match with issues: amount not matching | many JE'
-            when
-                abs(diff_usd) > 1 and abs(diff_lc) > 1 and has_many_client_transactions
-                then '02.04.02 match with issues: amount not matching | many client_transaction_ids'
-            when abs(diff_usd) > 100000 and abs(diff_lc) > 1 then '02.03 match with issues: amount not matching | big diff -+100.000'
-            when abs(diff_usd) > 1 and abs(diff_lc) > 1 then '02.01 match with issues: amount not matching'
+
+            /* 02. match with issues*/
+            when abs(diff_usd) > 1 and abs(diff_lc) > 1
+                then
+                    case
+                        when has_many_je and abs(diff_usd) > 10000 then '02.04.01 match with issues: amount not matching | many JE big diff'
+                        when has_many_je then '02.04.02 match with issues: amount not matching | many JE '
+                        when
+                            has_many_client_transactions and abs(diff_usd) > 100000
+                            then '02.04.03 match with issues: amount not matching | many client_transaction_ids big diff'
+                        when has_many_client_transactions then '02.04.04 match with issues: amount not matching | many client_transaction_ids'
+                        else '02.01 match with issues: amount not matching'
+                    end
             else '99: other'
         end as match_case_subtype,
         case
