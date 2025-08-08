@@ -104,9 +104,12 @@ bookings_attainment as (
         bm.crediting_date,
         uc.user_id as crediting_owner_id, --not all bookings have owner id, so we use email to map it
         'Bookings' as credit_type,
-        bm.product_credit_type as credit_status,
+        case
+            when uc.sales_role = 'AE' and bm.product_credit_type = 'cross_sell' then'new_logo'
+            else bm.product_credit_type
+        end as credit_status,
         sum(bm.modified_credit) as attainment
-    from {{ ref('int_bookings_multipliers') }} as bm
+    from {{ ref('stg_deel_public__my_sales_bookings_modifiers') }} as bm
         left join users_current as uc --adding this join as the credit_owner_id is not populated in the bookings table
             on bm.credited_owner_email = uc.email
     where bm.is_credited

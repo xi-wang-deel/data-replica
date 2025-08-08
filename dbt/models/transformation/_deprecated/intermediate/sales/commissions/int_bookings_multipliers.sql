@@ -2,7 +2,8 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 -- this model needs to replicate the calculation in MySales. Before doing updates please reach out to the MySales Dev Team

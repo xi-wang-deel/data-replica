@@ -1,0 +1,128 @@
+version: 2
+models:
+  - name: stg_deel_public__my_sales_bookings_modifiers
+    description: |
+    config:
+      group: sales
+    columns:
+      - name: my_sales_booking_id
+        description: |
+           { { doc("stg_deel_public__my_sales_bookings_modifiers__my_sales_booking_id") } }
+        data_tests:
+          - unique
+          - not_null
+
+      - name: credit_id
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__credit_id") } }
+      - name: is_credited
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__is_credited") } }
+      - name: is_signed
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__is_signed") } }
+      - name: is_synced
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__is_synced") } }
+      - name: is_payment_initiated
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__is_payment_initiated") } }
+      - name: has_valid_contract
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__has_valid_contract") } }
+      - name: crediting_month
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__crediting_month") } }
+      - name: crediting_date
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__crediting_date") } }
+      - name: company_name
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__company_name") } }
+      - name: prepaid_contract_ids
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__prepaid_contract_ids") } }
+      - name: quote_payment_frequency
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__quote_payment_frequency") } }
+      - name: first_payment_date
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__first_payment_date") } }
+      - name: first_contract_created_date
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__first_contract_created_date") } }
+      - name: opportunity_id
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__opportunity_id") } }
+      - name: organization_id
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__organization_id") } }
+      - name: product_name_sfdc
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__product_name_sfdc") } }
+      - name: product_category_comp
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__product_category_comp") } }
+      - name: product_credit_type
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__product_credit_type") } }
+      - name: is_product_sor
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__is_product_sor") } }
+      - name: year_1
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__year_1") } }
+      - name: year_2
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__year_2") } }
+      - name: year_3
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__year_3") } }
+      - name: year_4
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__year_4") } }
+      - name: year_5
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__year_5") } }
+      - name: years_total
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__years_total") } }
+      - name: total_sor
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__total_sor") } }
+      - name: total_core
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__total_core") } }
+      - name: total_products
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__total_products") } }
+      - name: multiplier
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__multiplier") } }
+      - name: modified_credit
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__modified_credit") } }
+      - name: multi_year_modified_credit
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__multi_year_modified_credit") } }
+      - name: credited_owner_name
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__credited_owner_name") } }
+      - name: credited_owner_type
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__credited_owner_type") } }
+      - name: credited_owner_id
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__credited_owner_id") } }
+      - name: credited_owner_email
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__credited_owner_email") } }
+      - name: is_audited
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__is_audited") } }
+      - name: created_at
+        description: |
+          { { doc("stg_deel_public__my_sales_bookings_modifiers__created_at") } }
+      - name: updated_at
+        description: |
+         { { doc("stg_deel_public__my_sales_bookings_modifiers__updated_at") } }
