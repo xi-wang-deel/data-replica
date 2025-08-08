@@ -3,6 +3,18 @@ include: "../base/fact_github_pull_requests.view.lkml"
 view: +fact_github_pull_requests {
 
 ##################
+#---DIMENSIONS---#
+##################
+
+  dimension_group: time_to_merge {
+    type: duration
+    sql_start: ${first_commit_at_time} ;;
+    sql_end: ${merged_at_time} ;;
+    intervals: [hour, day]
+    description: "Time difference between the first commit made on the pull request and the merge."
+  }
+
+##################
 #---- model MEASURES----#
 ##################
 
@@ -11,28 +23,201 @@ view: +fact_github_pull_requests {
     description: "Total number of pull requests"
   }
 
+  measure: count_merged_pull_requests {
+    type: count
+    filters: [is_merged: "Yes"]
+    description: "Total number of merged pull requests"
+  }
+
+  # Statistics for Commits
   measure: total_commits {
     type: sum
+    group_label: "Commits"
     sql: ${n_commits} ;;
     description: "Total number of commits across all pull requests"
   }
 
+  measure: average_commits_per_pr {
+    type: average
+    group_label: "Commits"
+    value_format_name: decimal_1
+    sql: ${n_commits} ;;
+    description: "Average number of commits per pull request"
+  }
+
+  measure: median_commits_per_pr {
+    type: median
+    group_label: "Commits"
+    value_format_name: decimal_1
+    sql: ${n_commits} ;;
+    description: "Median number of commits per pull request"
+  }
+
+  measure: p95_commits_per_pr {
+    type: percentile
+    percentile: 95
+    group_label: "Commits"
+    value_format_name: decimal_1
+    sql: ${n_commits} ;;
+    description: "95th percentile number of commits per pull request"
+  }
+
+# Statistics for Authors
+  measure: total_authors {
+    type: sum
+    group_label: "Authors"
+    sql: ${n_authors} ;;
+    description: "Total number of authors across all pull requests"
+  }
+
+  measure: average_authors_per_pr {
+    type: average
+    group_label: "Authors"
+    value_format_name: decimal_1
+    sql: ${n_authors} ;;
+    description: "Average number of authors per pull request"
+  }
+
+  measure: median_authors_per_pr {
+    type: median
+    group_label: "Authors"
+    value_format_name: decimal_1
+    sql: ${n_authors} ;;
+    description: "Median number of authors per pull request"
+  }
+
+  measure: p95_authors_per_pr {
+    type: percentile
+    percentile: 95
+    group_label: "Authors"
+    value_format_name: decimal_1
+    sql: ${n_authors} ;;
+    description: "95th percentile number of authors per pull request"
+  }
+
+  # Statistics for Lines Added
   measure: total_lines_added {
     type: sum
+    group_label: "Lines Added"
     sql: ${lines_added} ;;
     description: "Total number of lines added across all pull requests"
   }
 
+  measure: average_lines_added_per_pr {
+    type: average
+    group_label: "Lines Added"
+    value_format_name: decimal_1
+    sql: ${lines_added} ;;
+    description: "Average number of lines added per pull request"
+  }
+
+  measure: median_lines_added_per_pr {
+    type: median
+    group_label: "Lines Added"
+    value_format_name: decimal_1
+    sql: ${lines_added} ;;
+    description: "Median number of lines added per pull request"
+  }
+
+  measure: p95_lines_added_per_pr {
+    type: percentile
+    percentile: 95
+    group_label: "Lines Added"
+    value_format_name: decimal_1
+    sql: ${lines_added} ;;
+    description: "95th percentile number of lines added per pull request"
+  }
+
+  # Statistics for Lines Changed
   measure: total_lines_changed {
     type: sum
+    group_label: "Lines Changed"
     sql: ${lines_changed} ;;
     description: "Total number of lines changed across all pull requests"
   }
 
+  measure: average_lines_changed_per_pr {
+    type: average
+    group_label: "Lines Changed"
+    value_format_name: decimal_1
+    sql: ${lines_changed} ;;
+    description: "Average number of lines changed per pull request"
+  }
+
+  measure: median_lines_changed_per_pr {
+    type: median
+    group_label: "Lines Changed"
+    value_format_name: decimal_1
+    sql: ${lines_changed} ;;
+    description: "Median number of lines changed per pull request"
+  }
+
+  measure: p95_lines_changed_per_pr {
+    type: percentile
+    percentile: 95
+    group_label: "Lines Changed"
+    value_format_name: decimal_1
+    sql: ${lines_changed} ;;
+    description: "95th percentile number of lines changed per pull request"
+  }
+
+  # Statistics for Lines Deleted
   measure: total_lines_deleted {
     type: sum
+    group_label: "Lines Deleted"
     sql: ${lines_deleted} ;;
     description: "Total number of lines deleted across all pull requests"
+  }
+
+  measure: average_lines_deleted_per_pr {
+    type: average
+    group_label: "Lines Deleted"
+    value_format_name: decimal_1
+    sql: ${lines_deleted} ;;
+    description: "Average number of lines deleted per pull request"
+  }
+
+  measure: median_lines_deleted_per_pr {
+    type: median
+    group_label: "Lines Deleted"
+    value_format_name: decimal_1
+    sql: ${lines_deleted} ;;
+    description: "Median number of lines deleted per pull request"
+  }
+
+  measure: p95_lines_deleted_per_pr {
+    type: percentile
+    percentile: 95
+    group_label: "Lines Deleted"
+    value_format_name: decimal_1
+    sql: ${lines_deleted} ;;
+    description: "95th percentile number of lines deleted per pull request"
+  }
+
+  # Time to merge
+  measure: average_time_to_merge_hours {
+    type: average
+    group_label: "Time to merge"
+    value_format_name: decimal_1
+    sql: ${hours_time_to_merge} ;;
+    description: "Average time in hours from first commit to merge"
+  }
+
+  measure: median_time_to_merge_hours {
+    type: median
+    group_label: "Time to merge"
+    value_format_name: decimal_1
+    sql: ${hours_time_to_merge} ;;
+    description: "Median time in hours from first commit to merge"
+  }
+
+  measure: p95_time_to_merge_hours {
+    type: percentile
+    percentile: 95
+    group_label: "Time to merge"
+    value_format_name: decimal_1
+    sql: ${hours_time_to_merge} ;;
+    description: "95th percentile of hours from first commit to merge"
   }
 
   # File type change measures
@@ -240,46 +425,155 @@ view: +authors_contributions {
 ##################
 
   # Hide change-related dimensions
-  dimension: author_n_commits { 
-    hidden: yes 
+  dimension: author_n_commits {
+    hidden: yes
     }
-  dimension: lines_added { 
-    hidden: yes 
+  dimension: lines_added {
+    hidden: yes
     }
-  dimension: lines_changed { 
-    hidden: yes 
+  dimension: lines_changed {
+    hidden: yes
     }
-  dimension: lines_deleted { 
-    hidden: yes 
+  dimension: lines_deleted {
+    hidden: yes
     }
 
   measure: count_authors {
     type: count_distinct
+    group_label: "Authors"
     sql: ${author_user_id} ;;
     description: "Total number of unique authors"
   }
 
+  # Statistics for Author Commits
   measure: total_author_commits {
     type: sum
+    group_label: "Author Commits"
     sql: ${author_n_commits} ;;
     description: "Total number of commits by authors"
   }
+  measure: average_author_commits {
+    type: average
+    group_label: "Author Commits"
+    value_format_name: decimal_1
+    sql: ${author_n_commits} ;;
+    description: "Average number of commits per author"
+  }
 
+  measure: median_author_commits {
+    type: median
+    group_label: "Author Commits"
+    value_format_name: decimal_1
+    sql: ${author_n_commits} ;;
+    description: "Median number of commits per author"
+  }
+
+  measure: p95_author_commits {
+    type: percentile
+    percentile: 95
+    group_label: "Author Commits"
+    value_format_name: decimal_1
+    sql: ${author_n_commits} ;;
+    description: "95th percentile number of commits per author"
+  }
+
+  # Statistics for Author Lines Added
   measure: total_author_lines_added {
     type: sum
+    group_label: "Author Lines Added"
     sql: ${lines_added} ;;
     description: "Total number of lines added by authors"
   }
 
+  measure: average_author_lines_added {
+    type: average
+    group_label: "Author Lines Added"
+    value_format_name: decimal_1
+    sql: ${lines_added} ;;
+    description: "Average number of lines added per author"
+  }
+
+  measure: median_author_lines_added {
+    type: median
+    group_label: "Author Lines Added"
+    value_format_name: decimal_1
+    sql: ${lines_added} ;;
+    description: "Median number of lines added per author"
+  }
+
+  measure: p95_author_lines_added {
+    type: percentile
+    percentile: 95
+    group_label: "Author Lines Added"
+    value_format_name: decimal_1
+    sql: ${lines_added} ;;
+    description: "95th percentile number of lines added per author"
+  }
+
+
+  # Statistics for Author Lines Changed
   measure: total_author_lines_changed {
     type: sum
+    group_label: "Author Lines Changed"
     sql: ${lines_changed} ;;
     description: "Total number of lines changed by authors"
   }
 
+  measure: average_author_lines_changed {
+    type: average
+    group_label: "Author Lines Changed"
+    value_format_name: decimal_1
+    sql: ${lines_changed} ;;
+    description: "Average number of lines changed per author"
+  }
+
+  measure: median_author_lines_changed {
+    type: median
+    group_label: "Author Lines Changed"
+    value_format_name: decimal_1
+    sql: ${lines_changed} ;;
+    description: "Median number of lines changed per author"
+  }
+
+  measure: p95_author_lines_changed {
+    type: percentile
+    percentile: 95
+    group_label: "Author Lines Changed"
+    value_format_name: decimal_1
+    sql: ${lines_changed} ;;
+    description: "95th percentile number of lines changed per author"
+  }
+
+
+  # Statistics for Author Lines Deleted
   measure: total_author_lines_deleted {
     type: sum
+    group_label: "Author Lines Deleted"
     sql: ${lines_deleted} ;;
     description: "Total number of lines deleted by authors"
+  }
+  measure: average_author_lines_deleted {
+    type: average
+    group_label: "Author Lines Deleted"
+    value_format_name: decimal_1
+    sql: ${lines_deleted} ;;
+    description: "Average number of lines deleted per author"
+  }
+
+  measure: median_author_lines_deleted {
+    type: median
+    group_label: "Author Lines Deleted"
+    value_format_name: decimal_1
+    sql: ${lines_deleted} ;;
+    description: "Median number of lines deleted per author"
+  }
+
+  measure: p95_author_lines_deleted {
+    type: percentile
+    percentile: 95
+    group_label: "Author Lines Deleted"
+    value_format_name: decimal_1
+    sql: ${lines_deleted} ;;
+    description: "95th percentile number of lines deleted per author"
   }
 }

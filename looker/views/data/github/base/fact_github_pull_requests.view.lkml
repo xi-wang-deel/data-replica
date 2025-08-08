@@ -105,6 +105,13 @@ view: fact_github_pull_requests {
     description: "array of top-level folders touched by the pull request"
   }
 
+  dimension: n_authors {
+    label: "Number of authors in the PR."
+    type: number
+    sql: ${TABLE}.n_authors ;;
+    description: "Number of authors on the pull request (excluding merge commits)."
+  }
+
   dimension: n_commits {
     label: "Number of commits in the PR."
     type: number
@@ -408,6 +415,21 @@ view: fact_github_pull_requests {
     ]
     sql: ${TABLE}.issue_closed_at ;;
     description: "Timestamp when the issue was closed."
+  }
+
+  dimension_group: first_commit_at{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_commit_at ;;
+    description: "Timestamp of the first commit on the pull request."
   }
 
   dimension: authors_contributions {
