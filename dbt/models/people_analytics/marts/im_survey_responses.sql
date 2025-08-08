@@ -18,7 +18,7 @@ with user_table as (
         ps.worker_id
     from
         {{ ref('stg_deel_public__hris_organization_users') }} as ou
-        left join {{ ref('dim_workers_source') }} as ps on ou.hris_profile_id = ps.user_id
+        left join {{ source('ddd_people', 'dim_workers_source') }} as ps on ou.hris_profile_id = ps.user_id
     where
         ou.organization_id = 3536
         and ou.hris_profile_id is not null

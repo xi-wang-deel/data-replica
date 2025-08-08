@@ -164,7 +164,7 @@ with final as (
 
         end as tax_doc_number
     from {{ ref('stg_deel_public__contract') }} as c
-        inner join {{ ref('dim_workers_source') }} as wi
+        inner join {{ source('ddd_people', 'dim_workers_source') }} as wi
             on c.contract_oid = wi.contract_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on c.contract_id = ec.contract_id

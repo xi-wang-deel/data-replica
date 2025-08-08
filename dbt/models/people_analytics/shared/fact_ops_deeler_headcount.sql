@@ -14,7 +14,7 @@ with work_emails as (
         worker_id,
         work_email
     from
-        {{ ref('dim_workers_source') }}
+        {{ source('ddd_people', 'dim_workers_source') }}
     where organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 ),
 

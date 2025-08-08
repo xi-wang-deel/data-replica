@@ -32,7 +32,7 @@ payslips_source as (
     from {{ ref('stg_deel_public__payslips') }} as payslips
         left join {{ ref('stg_deel_public__eor_contracts') }} as eorc
             on payslips.eor_contract_id = eorc.eor_contract_id
-        left join {{ ref('ddd_int_worker_contracts') }} as contracts
+        left join {{ source('int_ddd_people', 'ddd_int_worker_contracts') }} as contracts
             on
                 coalesce(eorc.contract_id, payslips.global_payroll_contract_id, payslips.peo_contract_id, payslips.hris_contract_id)
                 = contracts.contract_id
@@ -78,7 +78,7 @@ compensation_currency as (
         compensation_currency,
         effective_from,
         effective_to
-    from {{ ref('ddd_int_employment_terms_scd') }}
+    from {{ source('int_ddd_people', 'ddd_int_employment_terms_scd') }}
 ),
 
 organizations as (

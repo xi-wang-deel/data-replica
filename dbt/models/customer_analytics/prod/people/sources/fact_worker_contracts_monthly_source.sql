@@ -5,7 +5,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'ddd_people',
-    tags = ['ddd', 'ddd_source']
+    tags = ['ddd', 'ddd_source'],
+    enabled = False
     )
 }}
 

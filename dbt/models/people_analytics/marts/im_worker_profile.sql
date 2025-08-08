@@ -65,10 +65,10 @@ with final as (
         greatest(datediff(month, wi.start_date, coalesce(hr.termination_end_date, current_date())), 0) as tenure_months,
         current_date() as data_load_date
 
-    from {{ ref('dim_workers_source') }} as wi
+    from {{ source('ddd_people', 'dim_workers_source') }} as wi
         left join {{ ref('dim_deel_employees_hris_cleaned') }} as hr
             on wi.worker_id = hr.worker_id
-        left join {{ ref('dim_worker_contracts_source') }} as cs
+        left join {{ source('ddd_people', 'dim_worker_contracts_source') }} as cs
             on wi.contract_id = cs.contract_id
     where
         wi.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'

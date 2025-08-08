@@ -7,7 +7,8 @@
     schema = 'people_eu',
     tags = ['ddd'],
     secure = True,
-    alias = 'workers'
+    alias = 'workers',
+    enabled = False
     )
 }}
 

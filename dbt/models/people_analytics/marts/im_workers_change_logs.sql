@@ -55,7 +55,7 @@ fact_changes as (
         row_number() over (partition by s.deel_people_id, s.field_name order by s.changed_at asc) as attribution_order
     from
         {{ ref('fact_worker_change_logs_source') }} as s
-        left join {{ ref('dim_workers_source') }} as d
+        left join {{ source('ddd_people',  'dim_workers_source') }} as d
             on s.deel_people_id = d.deel_people_id
     where
         s.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'

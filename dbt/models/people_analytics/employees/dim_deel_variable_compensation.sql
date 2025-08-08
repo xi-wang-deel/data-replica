@@ -72,7 +72,7 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
 last_variable_compensation as ( -- As we don't have an 'inactive' status for bonus and commissions and a worker can just have one of them at time, we need to get the last entry
     select b.*
     from variable_compensation_base as b
-        left join {{ ref('ddd_int_employment_terms') }} as et
+        left join {{ source('int_ddd_people', 'ddd_int_employment_terms') }} as et
             on b.work_statement_id = et.work_statement_id
     where
         lower(b.title) in ('bonus', 'commission', 'commissions')

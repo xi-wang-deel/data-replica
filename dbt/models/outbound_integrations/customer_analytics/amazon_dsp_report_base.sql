@@ -64,16 +64,16 @@ final as (
         wc.first_work_date::date as first_work_date,
         wc.actual_end_date::date as actual_end_date
 
-    from {{ ref('dim_workers_source') }} as w
+    from {{ source('ddd_people', 'dim_workers_source') }} as w
         inner join dsp_orgs
             on w.organization_id = dsp_orgs.dsp_organization_uuid
-        left join {{ ref('dim_worker_contracts_source') }} as wc
+        left join {{ source('ddd_people', 'dim_worker_contracts_source') }} as wc
             on w.contract_id = wc.contract_id
-        left join {{ ref('dim_worker_terminations_source') }} as wt
+        left join {{ source('ddd_people', 'dim_worker_terminations_source') }} as wt
             on wc.contract_id = wt.contract_id
         left join {{ ref('stg_deel_public_stream__contract') }} as c
             on w.contract_id = c.contract_oid
-        left join {{ ref('dim_time_tracking_schedules_source') }} as tts
+        left join {{ source('ddd_time_tracking', 'dim_time_tracking_schedules_source') }} as tts
             on wc.contract_id = tts.contract_id
         left join employment_type as et
             on wc.contract_id = et.contract_oid

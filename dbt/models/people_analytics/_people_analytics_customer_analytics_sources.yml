@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: ddd_time_off
+    database: customer_analytics_reporting
+    tables:
+      - name: dim_time_off_requests_source
+      - name: fact_time_off_approvals_source
+
+  - name: ddd_people
+    database: customer_analytics_reporting
+    tables:
+      - name: dim_workers_source
+      - name: dim_worker_contracts_source
+      - name: dim_worker_employment_terms_source
+      - name: dim_worker_terminations_source
+      - name: dim_customer_legal_entities_source
+      - name: fact_worker_contracts_monthly_source
+      - name: fact_worker_contract_daily_source
+
+  - name: int_ddd_people
+    database: customer_analytics_reporting
+    tables:
+      - name: ddd_int_employment_terms_scd
+      - name: ddd_int_employment_terms
+      - name: ddd_int_worker_contracts
+      - name: ddd_int_workers
+
+  - name: ddd_time_tracking
+    database: customer_analytics_reporting
+    tables:
+      - name: dim_time_tracking_shifts_source
+      - name: dim_time_tracking_schedules_source

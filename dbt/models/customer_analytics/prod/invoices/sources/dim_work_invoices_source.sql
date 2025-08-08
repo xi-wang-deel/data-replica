@@ -170,7 +170,7 @@ final as (
             on i.organization_id = orgs.organization_id
         left join payment_statements as pays
             on i.root_invoice_id = pays.invoice_id
-        left join {{ ref('ddd_int_worker_contracts') }} as c
+        left join {{ source('int_ddd_people', 'ddd_int_worker_contracts') }} as c
             on i.contract_id = c.contract_id
         left join legal_entities as le
             on coalesce(c.legal_entity_id_internal, i.recipient_legal_entity_id) = le.legal_entity_id

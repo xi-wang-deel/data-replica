@@ -140,7 +140,7 @@ final as (
             on i.organization_id = orgs.organization_id
         left join refund_statements as refunds
             on i.root_invoice_id = refunds.invoice_id
-        left join {{ ref('ddd_int_worker_contracts') }} as c
+        left join {{ source('int_ddd_people', 'ddd_int_worker_contracts') }} as c
             on i.contract_id = c.contract_id
         left join legal_entities as sender_entity
             on i.sender_legal_entity_id = sender_entity.legal_entity_id

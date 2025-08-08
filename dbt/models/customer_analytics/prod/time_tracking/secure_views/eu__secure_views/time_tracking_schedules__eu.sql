@@ -7,7 +7,8 @@
     schema = 'time_tracking_eu',
     tags = ['ddd'],
     secure = True,
-    alias = 'time_tracking_schedules'
+    alias = 'time_tracking_schedules',
+    enabled = False
     )
 }}
 

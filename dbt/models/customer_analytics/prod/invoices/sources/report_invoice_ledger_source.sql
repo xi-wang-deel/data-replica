@@ -133,7 +133,7 @@ child_invoices as ( -- Getting all child invoices, and joining in payment_statem
                 and items.refund_for_invoice_id is null
         left join fee_credits as credits
             on ps.payment_statement_id = credits.payment_statement_id
-        left join {{ ref('dim_worker_contracts_source') }} as contracts
+        left join {{ source('ddd_people', 'dim_worker_contracts_source') }} as contracts
             on coalesce(items.contract_id, inv.contract_id) = contracts.contract_id
     where true
         and items.line_item_type is not null
@@ -176,7 +176,7 @@ credit_notes as ( -- Selecting all credit notes, this is like selecting all chil
                 dc.invoice_id = items.invoice_id
                 and items.refund_for_invoice_id is not null
 
-        left join {{ ref('dim_worker_contracts_source') }} as contracts
+        left join {{ source('ddd_people', 'dim_worker_contracts_source') }} as contracts
             on coalesce(items.contract_id, dc.contract_id) = contracts.contract_id
 ),
 
@@ -195,7 +195,7 @@ final as ( -- Filter out internal shield records
         {{ dbt_utils.generate_surrogate_key(['cob.line_item_id', 'cob.invoice_id']) }} as unique_key,
         cob.*
     from combine_objects as cob
-        left join {{ ref('dim_worker_contracts_source') }} as wc
+        left join {{ source('ddd_people', 'dim_worker_contracts_source') }} as wc
             on cob.contract_id = wc.contract_id
     where
         not (

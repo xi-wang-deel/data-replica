@@ -85,8 +85,8 @@ final as (
 
         coalesce(line_item_spend.total_usd, gplit.total_usd) as total_usd
 
-    from {{ ref('fact_worker_contracts_monthly_source') }} as monthly
-        left join {{ ref('dim_workers_source') }} as workers
+    from {{ source('ddd_people', 'fact_worker_contracts_monthly_source') }} as monthly
+        left join {{ source('ddd_people', 'dim_workers_source') }} as workers
             on monthly.contract_id = workers.contract_id
         left join spend_by_contract_line_item as line_item_spend
             on

@@ -6,6 +6,7 @@
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'ddd_time_tracking',
     tags = ['ddd', 'ddd_source'],
+    enabled = False
     )
 }}
 
@@ -25,7 +26,7 @@ with schedules as (
         sd.end_time,
         sd.work_hours
     from {{ ref('stg_deel_time_tracking_stream__contracts') }} as ttc
-        inner join {{ ref('ddd_int_worker_contracts') }} as c
+        inner join {{ source('ddd_people', 'dim_worker_contracts_source') }} as c
             on ttc.contract_oid = c.contract_oid
         inner join {{ ref('stg_deel_time_tracking_stream__schedules') }} as s
             on ttc.schedule_id = s.schedule_id

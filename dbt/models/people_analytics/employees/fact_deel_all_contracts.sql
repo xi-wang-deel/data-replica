@@ -36,7 +36,7 @@ employment_terms as (
         coalesce(actual_end_date, end_date::date) as end_date,
         effective_from::date as effective_from,
         effective_to::date as effective_to
-    from {{ ref('ddd_int_employment_terms') }}
+    from {{ source('int_ddd_people', 'ddd_int_employment_terms') }}
     where organization_id = 3536
 
 ),
@@ -175,7 +175,7 @@ workers_info as (
         preferred_full_name as preferred_name,
         work_email
     from
-        {{ ref('dim_workers_source') }}
+        {{ source('ddd_people', 'dim_workers_source') }}
     where organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 ),
 

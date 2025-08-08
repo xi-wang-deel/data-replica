@@ -26,8 +26,8 @@ contracts as (
         workers.worker_status,
         contracts.group_name,
         contracts.contract_country_code
-    from {{ ref('dim_worker_contracts_source') }} as contracts
-        left join {{ ref('dim_workers_source') }} as workers
+    from {{ source('ddd_people', 'dim_worker_contracts_source') }} as contracts
+        left join {{ source('ddd_people', 'dim_workers_source') }} as workers
             on contracts.deel_people_id = workers.deel_people_id
     where
         contracts.organization_id = '47cb961a-e5e3-4f04-a2e7-b7e0792c97e5'

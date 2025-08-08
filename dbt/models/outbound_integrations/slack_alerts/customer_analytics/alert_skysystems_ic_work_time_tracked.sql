@@ -9,7 +9,7 @@
 
 with contracts as ( -- Get Sky Systems PAYG contract ID's
     select contract_id
-    from {{ ref('dim_worker_contracts_source') }}
+    from {{ source('ddd_people', 'dim_worker_contracts_source') }}
     where
         organization_id = '8d4c177a-29f8-40da-ad3a-bbb5d9cce978'
         and contract_category = 'independent_contractor'
@@ -75,12 +75,12 @@ final as (
             on i.invoice_id = h.invoice_id
         left join ic_work_sum as iws
             on i.invoice_id = iws.invoice_id
-        left join customer_analytics_reporting.ddd_people.dim_worker_contracts_source as dwc
+        left join {{ source('ddd_people', 'dim_worker_contracts_source') }} as dwc
             on i.contract_id = dwc.contract_id
-        left join customer_analytics_reporting.ddd_people.dim_workers_source as ws
+        left join {{ source('ddd_people', 'dim_workers_source') }} as ws
             on dwc.deel_people_id = ws.deel_people_id
-        left join customer_analytics_reporting.ddd_people.dim_customer_legal_entities_source as le
-            on ws.client_legal_entity_id = le.legal_entity_id
+        left join {{ source('ddd_people', 'dim_customer_legal_entities_source') }} as le
+            on ws.legal_entity_id = le.legal_entity_id
     where i.status = 'paid'
 )
 

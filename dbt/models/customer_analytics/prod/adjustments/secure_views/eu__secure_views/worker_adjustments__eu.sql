@@ -7,7 +7,8 @@
     schema = 'adjustments_eu',
     tags = ['ddd'],
     secure = True,
-    alias = 'worker_adjustments'
+    alias = 'worker_adjustments',
+    enabled = False
     )
 }}
 

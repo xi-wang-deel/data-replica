@@ -6,6 +6,7 @@
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'ddd_adjustments',
     tags = ['ddd', 'ddd_source'],
+    enabled = False
     )
 }}
 
@@ -56,7 +57,7 @@ profile_id_mapping as (
     select
         contractor_profile_id as profile_id,
         deel_people_id
-    from {{ ref('ddd_int_worker_contracts') }}
+    from {{ source('int_ddd_people', 'ddd_int_worker_contracts') }}
     qualify row_number() over (partition by profile_id order by is_contract_active desc, created_at desc) = 1
 
 ),
@@ -98,9 +99,9 @@ result_eor as (
         c.contract_country_code,
         ar.vendor_name as vendor
     from {{ ref('stg_deel_adjustments__adjustments') }} as ar
-        inner join {{ ref('ddd_int_worker_contracts') }} as c
+        inner join {{ source('int_ddd_people','ddd_int_worker_contracts') }} as c
             on ar.contract_oid = c.contract_oid
-        inner join {{ ref('ddd_int_workers') }} as w
+        inner join {{ source('int_ddd_people', 'ddd_int_workers') }} as w
             on c.hris_profile_id = w.hris_profile_id
         inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
@@ -196,9 +197,9 @@ result_ic as (
         c.contract_country_code,
         '' as vendor
     from {{ ref('stg_deel_public__hourly_report') }} as hr
-        left join {{ ref('ddd_int_worker_contracts') }} as c
+        left join {{ source('int_ddd_people', 'ddd_int_worker_contracts') }} as c
             on coalesce(hr.shield_source_contract_id, hr.contract_id) = c.contract_id
-        left join {{ ref('ddd_int_workers') }} as w
+        left join {{ source('int_ddd_people', 'ddd_int_workers') }} as w
             on c.hris_profile_id = w.hris_profile_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on c.legal_entity_id = le.public_id

@@ -115,7 +115,7 @@ final as (
         u.change_order 
 
     from unioned_changes as u
-    left join {{ ref('ddd_int_worker_contracts') }} as c
+    left join {{ source('int_ddd_people', 'ddd_int_worker_contracts') }} as c
         on c.hris_profile_id =  u.hris_profile_id
     where c.organization_uuid = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
     and c.is_primary_employment

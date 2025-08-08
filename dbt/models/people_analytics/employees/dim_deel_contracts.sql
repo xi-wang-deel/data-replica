@@ -50,7 +50,7 @@ final as (
             when cs.compensation_scale = 'weekly' then round(52.143 * estimated_usd_rate, 2) --1y= 52.143 weeks (copied from int_employment_terms)
         end as estimated_usd_base_annual_compensation
     from
-        {{ ref('dim_worker_contracts_source') }} as cs
+        {{ source('ddd_people', 'dim_worker_contracts_source') }} as cs
         left join last_currency_exchange_rates as fx_t
             on cs.compensation_currency = fx_t.to_currency
     where cs.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'

@@ -70,7 +70,7 @@ final as (
         t.termination_end_date,
         dw.last_date_of_work
 
-    from {{ ref('dim_worker_terminations_source') }} as t
+    from {{ source('ddd_people', 'dim_worker_terminations_source') }} as t
         left join termination_reasons_mapping as tm
             on lower(tm.old_reason) = lower(coalesce(t.custom_termination_reason, t.termination_reason))
         left join {{ ref('termination_reasons_types') }} as trt

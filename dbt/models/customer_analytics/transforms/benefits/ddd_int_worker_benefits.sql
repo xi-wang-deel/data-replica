@@ -146,8 +146,8 @@ final as (
         ecb.rejection_reason as employee_rejection_reason,
         oe.starts_at <= current_date and oe.ends_at >= current_date as is_current_open_enrollment
     from
-        {{ ref('ddd_int_worker_contracts') }} as c
-        left join {{ ref('ddd_int_workers') }} as w on c.deel_people_id = w.deel_people_id
+        {{ source('int_ddd_people', 'ddd_int_worker_contracts') }} as c
+        left join {{ source('ddd_people', 'dim_workers_source') }} as w on c.deel_people_id = w.deel_people_id
 
         -- EOR Benefits
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contract on c.contract_id = eor_contract.contract_id

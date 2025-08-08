@@ -42,7 +42,7 @@ with final as (
             on egp.hris_profile_id = hp.hris_profile_id
         left join {{ ref('stg_deel_public__organizations') }} as o
             on eq.organization_id = o.organization_id
-        left join {{ ref('ddd_int_workers') }} as workers
+        left join {{ source('ddd_people', 'dim_workers_source') }} as workers
             on hp.hris_profile_oid = workers.deel_people_id
 )
 

@@ -9,7 +9,7 @@
 
 with ic as (
     select distinct worker_id
-    from {{ ref('dim_worker_contracts_source') }}
+    from {{ source('ddd_people', 'dim_worker_contracts_source') }}
     where
         organization_id = '0febade9-fcd0-4aea-995c-1a2398c9fcd4'
         and is_contract_active = true
@@ -96,7 +96,7 @@ select
     w.provider_fixed_fees_usd + w.provider_variable_fees_usd + w.provider_cross_border_fees_usd + w.total_fx_spread_usd + w.exchange_fixed_fees_usd + w.exchange_variable_fees_usd
         as total_fees_usd
 
-from {{ ref('dim_workers_source') }} as dw
+from {{ source('ddd_people', 'dim_workers_source') }} as dw
     left join profiles as p
         on dw.deel_people_id = p.hris_profile_oid
     left join withdrawals as w

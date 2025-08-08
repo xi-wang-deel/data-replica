@@ -7,7 +7,8 @@
     snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'ddd_people',
     tags = ['ddd', 'ddd_source'],
-    cluster_by=['year', 'month', 'organization_id']
+    cluster_by=['year', 'month', 'organization_id'],
+    enabled = False
     )
 }}
 

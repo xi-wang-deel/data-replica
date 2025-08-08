@@ -6,13 +6,14 @@
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'ddd_time_tracking',
     tags = ['ddd', 'ddd_source'],
+    enabled = False
     )
 }}
 
 with worker_contracts as (
 
     select *
-    from {{ ref('ddd_int_worker_contracts') }}
+    from {{ source('int_ddd_people', 'ddd_int_worker_contracts') }}
 
 ),
 
@@ -63,7 +64,7 @@ final as (
     from {{ ref('stg_deel_time_tracking__shifts') }} as s -- todo: change to estuary stream once raw table is loaded to snowflake
         inner join worker_contracts as c
             on s.contract_id = c.contract_oid
-        inner join {{ ref('ddd_int_workers') }} as w
+        inner join {{ source('int_ddd_people', 'ddd_int_workers') }} as w
             on c.hris_profile_id = w.hris_profile_id
         left join {{ ref('stg_deel_public_stream__legalentities') }} as le
             on c.legal_entity_id = le.public_id

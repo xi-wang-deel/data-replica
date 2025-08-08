@@ -69,7 +69,7 @@ final as (
     from {{ ref('stg_deel_public_stream__invoice_line_item') }} as ili
         left join {{ ref('ddd_int_invoice_report_union') }} as reports
             on ili.report_id = reports.report_public_id
-        left join {{ ref('ddd_int_workers') }} as workers
+        left join {{ source('int_ddd_people', 'ddd_int_workers') }} as workers
             on reports.hris_profile_id = workers.hris_profile_id
         inner join {{ ref('stg_deel_public_stream__invoice') }} as inv
             on coalesce(ili.invoice_id, reports.invoice_id) = inv.invoice_id

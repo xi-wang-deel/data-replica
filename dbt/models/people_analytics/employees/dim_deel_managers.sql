@@ -17,7 +17,7 @@ with recursive managers_multilayers as (
         ws.manager_worker_id,
         concat(ws.manager_preferred_name, ' * ', ws.manager_worker_id, ' * ', ws.manager_work_email) as manager_route
     from
-        {{ ref('dim_workers_source') }} as ws
+        {{ source('ddd_people', 'dim_workers_source') }} as ws
     where
         ws.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 
@@ -30,7 +30,7 @@ with recursive managers_multilayers as (
         ws.manager_worker_id,
         concat(mh.manager_route, ' / ', ws.manager_preferred_name, ' * ', ws.manager_worker_id, ' * ', ws.manager_work_email) as manager_route
     from managers_multilayers as mh
-        inner join {{ ref('dim_workers_source') }} as ws on mh.manager_worker_id = ws.worker_id
+        inner join {{ source('ddd_people', 'dim_workers_source') }} as ws on mh.manager_worker_id = ws.worker_id
     where
         mh.manager_worker_id is not null
         and ws.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
