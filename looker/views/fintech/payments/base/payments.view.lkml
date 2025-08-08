@@ -102,6 +102,24 @@ view: payments {
     sql: ${TABLE}."TO_CURRENCY_AMOUNT" ;;
   }
 
+  dimension: has_retry_new_method  {
+    type: yesno
+    description: "Flags if the payment retry, within the same payment request, has a new payment method (different method uuid)"
+    sql: ${TABLE}."HAS_RETRY_NEW_METHOD" ;;
+  }
+
+  dimension: is_successful_retry  {
+    type: yesno
+    description: "Flags if a payment is a successful retry within a payment request -> this means status of the payment is SUCCESSFUL, while the status of the previoys payment was RETRIED"
+    sql: ${TABLE}."IS_SUCCESSFUL_RETRY" ;;
+  }
+
+  dimension: is_successful_retry_new_bank_details  {
+    type: yesno
+    description: "Flags if the retry, within the same payment request, is successful. We consider the bank details to be new if the method used for the successful retry is different to the previous retried payment"
+    sql: ${TABLE}."IS_SUCCESSFUL_RETRY_NEW_BANK_DETAILS" ;;
+  }
+
   dimension_group: first_succeeded {
     type: time
     timeframes: [
