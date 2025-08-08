@@ -487,7 +487,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
     from load_contractor_balances as b
     where
         b.transaction_subtype is null
-        and b.contract_id not in (-204, -218)
+        and (b.contract_id not in (-204, -218) or b.contract_id is null)
 ),
 
 lc_pair_advance_out as ( /* source: lc_pair_advance_out  */

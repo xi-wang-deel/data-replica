@@ -164,6 +164,10 @@ models:
         description: |
           {{ doc("int_contractor_balances__is_amount_consistent") }}
 
+      - name: is_alviere
+        description: |
+          {{ doc("int_contractor_balances__is_alviere") }}
+
       - name: currently_active_contract_oids
         description: |
           {{ doc("int_contractor_balances_cumulative__currently_active_contract_oids") }}
@@ -175,6 +179,10 @@ models:
       - name: paid_at
         description: |
           {{ doc("int_contractor_balances_cumulative__paid_at") }}
+
+      - name: accounting_transaction_at
+        description: |
+          {{ doc("int_contractor_balances__accounting_transaction_at") }}
 
       - name: _fivetran_synced
         description: |

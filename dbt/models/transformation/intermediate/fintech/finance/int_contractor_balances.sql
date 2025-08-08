@@ -259,6 +259,16 @@ base_deel_advance as (
         cb.is_deel_advance = true
 ),
 
+alviere_migration_pairing as (
+    select profile_id as profile_id_check,
+        sum(amount_usd) as amt_check,
+        count(case when transaction_type = 'pay_in' then 1 end) as cnt_payins,
+        count(case when transaction_type = 'pay_out' then 1 end) as cnt_payouts
+    from base_contractors_balance
+    where contract_id = -205 -- alviere migration
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -307,6 +317,7 @@ final as (
             when br.transaction_id is not null then cb.amount_usd + br.revenue_usd --early payout rev
             when cb.payment_method = 'internal' then cb.amount_local_currency - cb.invoice_amount --shield invoices
             when cb.is_cross_border_refund then cb.amount_local_currency - cwb.provider_cross_border_revenue -- cross border refund
+            when transaction_subtype ilike '%alviere%' then amp.amt_check -- alviere migration; total unmatched amount per profile
         end as amount_diff,
         -- Booleans
         cb.is_current_balance,
@@ -325,8 +336,10 @@ final as (
         coalesce(ba.advance_type_id is not null, false) as is_deel_advance,
         coalesce(cb.is_cross_border_refund and cwb.transaction_id is not null, false) as is_payin_contractor_refund,
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, false) as is_paired_margin_model,
+        iff(transaction_subtype ilike '%alviere%', true, false) as is_alviere,
         coalesce(
-            is_payout_client_refund
+            (is_alviere and amp.cnt_payins > 0 and amp.cnt_payouts > 0)
+            or is_payout_client_refund
             or is_deel_shield
             or is_invoice
             or is_funding_transaction
@@ -337,6 +350,7 @@ final as (
         ) as is_paired_transaction,
 
         case
+            when is_alviere then abs(amp.amt_check) < 1
             when is_deel_advance then abs(ba.advance_amount_diff) < 3 -- the amount comparison is less restrict for advances
             else abs(amount_diff) < 1
         end as is_amount_consistent,
@@ -378,6 +392,9 @@ final as (
             on
                 cb.transaction_id = re.transaction_id
                 and cb.transaction_type = 'pay_out'
+        left join alviere_migration_pairing as amp
+            on cb.profile_id = amp.profile_id_check
+                and cb.contract_id = -205 -- alviere migration
 )
 
 select *

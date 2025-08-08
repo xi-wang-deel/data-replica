@@ -56,4 +56,13 @@ boolean to check if amount is consistent.
 It can compare amounts for: margin models, deel cards (TMS amount), and deel advance.
 {% enddocs %}
 
+{% docs int_contractor_balances__is_alviere %}
+boolean to check if transaction is related to Alviere migration. 
+{% enddocs %}
+
+{% docs int_contractor_balances__accounting_transaction_at %}
+Timestamp of the accounting transaction.
+For 'pay_out withdrawal' and 'payin_funding_transaction', this is the TMS date; for all other cases, it is the paid date.
+{% enddocs %}
+
 
