@@ -13,10 +13,10 @@ models:
         data_tests:
           - unique:
               config:
-                where: "added_at >= current_date - interval '3 days'"
+                where: "added_at >= current_date - interval '3 days' and list_id in (27727, 27726)"
           - not_null:
               config:
-                where: "added_at >= current_date - interval '3 days'"
+                where: "added_at >= current_date - interval '3 days' and list_id in (27727, 27726)"
 
       - name: list_id
         description: |

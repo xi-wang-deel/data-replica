@@ -17,6 +17,9 @@ models:
       - name: fivetran_id
         description: |
           {{ doc("stg_paid_platforms__traffic_date") }}
+        data_tests:
+          - unique
+          - not_null
 
       - name: traffic_date
         description: |

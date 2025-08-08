@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: salesforce_users_daily
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
 
@@ -12,6 +14,13 @@ models:
       to see current values.
 
     columns:
+      - name: user_date_id
+        description: |
+          {{ doc("int_salesforce_users_daily__user_date_id") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: user_id
         description: |
           {{ doc("stg_salesforce_deel_users__user_id") }}
