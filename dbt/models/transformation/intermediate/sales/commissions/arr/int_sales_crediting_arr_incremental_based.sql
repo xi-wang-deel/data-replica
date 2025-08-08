@@ -1,5 +1,5 @@
 -- int_sales_crediting_arr_incremental_based.sql
--- used for peo, engage, usp, shield payg, gp
+-- used for peo, engage, usp, shield payg, gp, comp
 {{ config(
     materialized = 'table',
     schema = 'sales',
@@ -61,7 +61,7 @@ monthly_revenue as (
         left join {{ ref('int_sales_crediting_arr_contracts') }} as c
             on frb.contract_id = c.contract_id
     where
-        frb.revenue_stream_id in (5, 115, 63, 36, 137, 138, 145)
+        frb.revenue_stream_id in (5, 115, 63, 36, 137, 138, 145, 179)
         and (c.contract_type_group is null or c.contract_type_group != 'fixed')
         and frb.crediting_sales_revenue_date is not null
 
