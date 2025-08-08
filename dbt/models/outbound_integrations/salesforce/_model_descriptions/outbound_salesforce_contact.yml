@@ -15,26 +15,6 @@ models:
           - unique
           - not_null
 
-      - name: last_marketing_qualified_reason
-        description: |
-          {{ doc("int_account_user_marketing_qualification__marketing_qualified_reason") }}
-
-      - name: last_marketing_qualified_at
-        description: |
-          {{ doc("int_account_user_marketing_qualification__marketing_qualified_at") }}
-
-      - name: sales_accepted_date
-        description: |
-          {{ doc("int_account_user_conversions__first_sales_activity_at") }}
-
-      - name: last_marketing_qualified_reason_details
-        description: |
-          {{ doc("int_account_user_events__event_category") }}
-
-      - name: mql_product_category
-        description: |
-          {{ doc("int_account_user_marketing_qualification__products_of_interest") }}
-
       - name: job_title_enriched
         description: |
           {{ doc("int_account_user_enriched__job_title_enriched") }}

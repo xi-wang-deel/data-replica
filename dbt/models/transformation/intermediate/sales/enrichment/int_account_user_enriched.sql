@@ -175,7 +175,9 @@ final as (
         ac.profile_id is not null as is_amplitude_enriched,
         op.profile_id is not null as is_org_profile_enriched,
 
-        au.account_user_created_at
+        au.account_user_created_at,
+        au.lead_created_at,
+        au.contact_created_at
     from
         account_users as au
         left join zoominfo_contacts_accounts as zc

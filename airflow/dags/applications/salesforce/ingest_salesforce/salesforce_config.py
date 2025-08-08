@@ -159,7 +159,7 @@ MODELS_CONFIG = {
     "contact": {
         "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_contact",
         "pk": "ID",
-        "schedule_interval": "0 */2 * * *",
+        "schedule_interval": "@daily",
         "salesforce_object": "Contact",
         "ingestion_type": "upsert",
         "skip_old_failed": True,
@@ -193,7 +193,7 @@ MODELS_CONFIG = {
     "lead": {
         "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_lead",
         "pk": "ID",
-        "schedule_interval": "0 */2 * * *",
+        "schedule_interval": "@daily",
         "salesforce_object": "Lead",
         "ingestion_type": "upsert",
         "skip_old_failed": True,
