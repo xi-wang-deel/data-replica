@@ -380,6 +380,14 @@ The number of Tasks that are open in a success plan.
 The number of Tasks that are closed in a success plan (Closed tasks from all objectives in a success plan).
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__complexity_index %}
+Complexity index of the success plan.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__count_parallel_runs %}
+Count of parallel runs associated with the success plan.
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__is_created %}
 Returns TRUE if the Success Plan was created on the current date.
 {% enddocs %}

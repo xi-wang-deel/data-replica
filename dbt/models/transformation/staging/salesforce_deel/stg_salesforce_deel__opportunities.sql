@@ -124,6 +124,7 @@ with final as (
         client_want_to_transfer_existing_benefit_c as benefit_referrals_client_want_to_transfer_existing_benefit,
         did_client_request_benefit_referral_c as benefit_referrals_did_client_request_benefit_referral,
         aws_marketplace_c as is_aws_marketplace,
+        rfp_required_c as is_rfp_required,
 
         -- Numeric
         expected_contractors_c as num_expected_ic,

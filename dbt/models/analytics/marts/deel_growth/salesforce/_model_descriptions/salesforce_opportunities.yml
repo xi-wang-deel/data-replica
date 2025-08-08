@@ -419,3 +419,7 @@ models:
       - name: is_aws_marketplace
         description: |
           {{ doc("stg_salesforce_deel_opportunities__is_aws_marketplace") }}
+
+      - name: is_rfp_required
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_rfp_required") }}

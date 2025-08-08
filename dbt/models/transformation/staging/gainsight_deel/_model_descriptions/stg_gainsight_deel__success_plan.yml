@@ -391,6 +391,14 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__task_closed") }}
 
+      - name: complexity_index
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__complexity_index") }}
+
+      - name: count_parallel_runs
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__count_parallel_runs") }}
+
       - name: is_created
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_created") }}

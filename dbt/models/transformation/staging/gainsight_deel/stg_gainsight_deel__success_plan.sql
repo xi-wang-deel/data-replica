@@ -133,6 +133,8 @@ with final as (
         total_objective_count as objective_total,
         open_task_count as task_open,
         closed_task_count as task_closed,
+        complexity_index_gc as complexity_index,
+        count_parallel_runs_gc as count_parallel_runs,
 
         -- Booleans
         created_date::date = current_date() as is_created,

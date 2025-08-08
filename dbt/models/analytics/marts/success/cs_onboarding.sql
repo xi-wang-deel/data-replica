@@ -549,6 +549,8 @@ final as (
         speeec.days_onboarding_delay,
         speeec.days_onboarding_delay_forecast,
         speeec.days_onboarding_delay_full,
+        speeec.complexity_index,
+        speeec.count_parallel_runs,
 
         -- Booleans
         speeec.is_created,

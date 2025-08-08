@@ -42,6 +42,14 @@ final as (
 
 
         -- Numbers --
+        (
+            -- Pure count of days
+            datediff(day, op.created_date, op.onboarding_assignment_date)
+            -- Subtracting weekends (count of weeks * 2 days)
+            - datediff(week, op.created_date, op.onboarding_assignment_date) * 2
+            -- Adding buffer in case the window starts on a Sunday
+            + iff(date_part(dow, op.created_date) = 0, 1, 0)
+        ) as business_days_to_assign,
         datediff(day, op.created_date, op.onboarding_assignment_date) as days_to_assign,
         datediff(hour, op.created_timestamp, current_timestamp) as hours_since_creation,
         datediff(day, op.created_date, current_date) as days_since_creation,

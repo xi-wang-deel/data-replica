@@ -16,6 +16,10 @@ Segment of the opportunity owner.
 Regional onboarding director.
 {% enddocs %}
 
+{% docs rpt_onboarding_project__business_days_to_assign %}
+Number of business days between Created Date and Onboarding Assignment Date.
+{% enddocs %}
+
 {% docs rpt_onboarding_project__days_to_assign %}
 Number of days between Created Date and Onboarding Assignment Date.
 {% enddocs %}

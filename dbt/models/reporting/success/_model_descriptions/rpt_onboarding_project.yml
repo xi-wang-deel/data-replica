@@ -60,6 +60,10 @@ models:
         description: |
           {{ doc("rpt_onboarding_project__onboarding_assignment_team") }}
 
+      - name: business_days_to_assign
+        description: |
+          {{ doc("rpt_onboarding_project__business_days_to_assign") }}
+
       - name: days_to_assign
         description: |
           {{ doc("rpt_onboarding_project__days_to_assign") }}

@@ -419,6 +419,7 @@ final as (
         oqsc.has_account_csm_manager_at_sqo,
         oqsc.has_sdr_meaningful_connection,
         oq.is_aws_marketplace,
+        oq.is_rfp_required,
 
         -- Dates
         oq.first_demo_date,

@@ -499,3 +499,7 @@ Status of the Offer in AWS Marketplace. Can Active or null
 {% docs stg_salesforce_deel_opportunities__is_aws_marketplace %}
 Boolean to track if an opportunity is in AWS Marketplace
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__is_rfp_required %}
+Boolean to track if an opportunity requires RFP.
+{% enddocs %}
