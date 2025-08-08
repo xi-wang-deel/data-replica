@@ -1,11 +1,157 @@
 version: 2
-
 models:
   - name: rev_eor_benefit_hourly_reports
     config:
       group: finance
+    description: Model dedicated to the benefits eor data from hourly reports
     columns:
       - name: report_id
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__report_id") }
         data_tests:
           - unique
           - not_null
+
+      - name: invoice_id
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__invoice_id") }
+
+      - name: invoice_oid
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__invoice_oid") }
+
+      - name: contract_id
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__contract_id") }
+
+      - name: invoice_status
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__invoice_status") }
+
+      - name: transaction_id
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__transaction_id") }
+
+      - name: invoice_created_at
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__invoice_created_at") }
+
+      - name: invoice_issued_at
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__invoice_issued_at") }
+
+      - name: invoice_paid_at
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__invoice_paid_at") }
+
+      - name: profile_id
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__profile_id") }
+
+      - name: team_id
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__team_id") }
+
+      - name: organization_id
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__organization_id") }
+
+      - name: invoice_currency
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__invoice_currency") }
+
+      - name: fx_risks
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__fx_risks") }
+
+      - name: fx_rate
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__fx_rate") }
+
+      - name: fx_rate_from_forex
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__fx_rate") }
+
+      - name: contract_oid
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__contract_oid") }
+
+      - name: contract_currency
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__contract_currency") }
+
+      - name: client_name
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__client_name") }
+
+      - name: client_email
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__client_email") }
+
+      - name: client_country
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__client_country") }
+
+      - name: job_title
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__job_title") }
+
+      - name: employee_legal_name
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__employee_legal_name") }
+
+      - name: employee_email
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__employee_email") }
+
+      - name: employment_type
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__employment_type") }
+
+      - name: employment_country
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__employment_country") }
+
+      - name: health_benefit_usd
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__health_benefit_usd") }
+
+      - name: health_fee
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__health_fee") }
+
+      - name: health_fee_usd
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__health_fee_usd") }
+
+      - name: health_allowance_usd
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__health_allowance_usd") }
+
+      - name: pension_fee
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__pension_fee_amount") }
+
+      - name: pension_fee_usd
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__pension_fee_usd") }
+
+      - name: life_insurance_fee
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__life_insurance_fee_amount") }
+
+      - name: life_insurance_fee_usd
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__life_insurance_fee_usd") }
+
+      - name: insurance_premium_paid
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__insurance_premium_paid") }
+
+      - name: insurance_premium_paid_usd
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__insurance_premium_paid_usd") }
+
+      - name: date_month
+        description: |
+          { doc("rev_eor_benefit_hourly_reports__date_month") }

@@ -49,7 +49,7 @@ invoice_data as (
             end
         ) as pension_fee,
         --sum(iff(hr.type in ('pension', 'pension_fee'), iff(hr.total = 0, 0, 15), 0)) as pension_fee_usd,
-        sum(iff(hr.type not in ('pension_fee'), hr.total, 0)) as health_fee
+        sum(iff(hr.type not in ('pension_fee', 'life_insurance_fee'), hr.total, 0)) as health_fee
     from
         {{ ref('stg_deel_public__invoice') }} as inv
         inner join {{ ref('stg_deel_public__hourly_report') }} as hr

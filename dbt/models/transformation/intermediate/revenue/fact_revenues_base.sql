@@ -14,7 +14,6 @@ with account_owners as (
     from {{ ref('int_salesforce_accounts_daily') }}
 ),
 
-
 first_account_owners as (
     -- We need a separate CTE that can be joined on organization_id only, for when revenue date comes before the org's
     -- first partition_date
