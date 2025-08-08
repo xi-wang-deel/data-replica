@@ -12,7 +12,7 @@ view: fact_deel_it_byod_order_items {
 
 ## Owner:'ALCAN_SNG' ;;
 ## Created date:04/03/25;;
-## Updated date:04/03/25;;
+## Updated date:07/08/25;;
 ## Description:'';;
 
 #}
@@ -261,6 +261,13 @@ view: fact_deel_it_byod_order_items {
     sql: ${TABLE}.is_deel_it_ready ;;
     group_label: "Organization"
     description: "Boolean flag or status indicating Deel IT configuration and sync status."
+  }
+
+  dimension: byod_order_public_id { 
+    type: string
+    sql: ${TABLE}.byod_order_public_id ;;
+    group_label: "IDs"
+    description: "Public ID corresponding to Hofy admin panel for BYOD orders"
   }
 
   dimension_group: created_at {

@@ -429,12 +429,20 @@ view: fact_deel_it_assignments {
     description: "Whether an item is on hold due to the organization not having made payment"
   }
 
-    dimension: collection_reason {
+  dimension: collection_reason {
     type: string
     group_label: "Assignment"
     sql: ${TABLE}.collection_reason;;
     description: "The reason for collection if the assignment was collected back (e.g. end of rental term etc.)"
   }
+
+  dimension: user_name{
+    type: string
+    group_label: "User"
+    sql: ${TABLE}.user_name;;
+    description: "The name of the user this item/assignment is assigned to"
+  }
+  
 
   dimension_group: collection_shipment_booked_on {
     type: time

@@ -10,7 +10,7 @@ view: fact_deel_it_order_items {
     
 #{
 
-## Owner:'PETE_OWLETT' ;;
+## Owner:'Alcan Sng' ;;
 ## Created date:10/23/24;;
 ## Updated date:10/23/24;;
 ## Description:'For an order, what items were ordered. Overlaps a lot with request_items (approved requests become orders). Used for compute order level metrics.';;

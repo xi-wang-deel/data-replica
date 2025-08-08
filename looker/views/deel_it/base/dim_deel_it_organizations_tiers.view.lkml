@@ -70,6 +70,14 @@ view: dim_deel_it_organizations_tiers {
     description: "Number of paid seats included in the contract. NULL for Free tier periods."
   }
 
+  dimension: contract_term{
+    type: number
+    label: "Contract Term"
+    group_label: "Contract"
+    sql: ${TABLE}.contract_term ;;
+    description: "If the organization purcahsed paid seats, for how long did they lock in this contract"
+  }
+
   dimension_group: valid_from {
     type: time
     timeframes: [
