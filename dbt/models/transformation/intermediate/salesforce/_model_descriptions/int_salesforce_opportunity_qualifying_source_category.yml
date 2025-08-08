@@ -81,9 +81,9 @@ models:
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_role_group") }}
 
-      - name: last_sdr_meaningfull_activity_date
+      - name: last_sdr_meaningful_activity_date
         description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__last_sdr_meaningfull_activity_date") }}
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__last_sdr_meaningful_activity_date") }}
 
       - name: last_reattribution_case_created_at
         description: |

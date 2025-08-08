@@ -72,7 +72,13 @@ opportunity_history as (
 ),
 
 activities as (
-    select * from {{ ref('int_salesforce_activities') }}
+    select
+        *,
+        -- for auto personal schedule use created_date, not activity_date
+        iff(meeting_type = 'SDR Outbound Demo', created_date, activity_date) as meaningful_activity_date,
+        -- for auto personal schedule, no need to check owner but for other should be SDR by the time of activity
+        coalesce(meeting_type = 'SDR Outbound Demo' or activity_owner_role_group = 'SDR', false) as has_correct_meaningful_activity_owner
+    from {{ ref('int_salesforce_activities') }}
     where
         (
             -- activity calls
@@ -89,8 +95,10 @@ activities as (
             )
             -- activity gifts
             or startswith(subject, '[Reachdesk] claim')
+            -- auto personal schedule
+            or meeting_type = 'SDR Outbound Demo'
         )
-        and activity_owner_role_group = 'SDR' -- by the time of activity should have sales role
+        and has_correct_meaningful_activity_owner = true
         -- only activities of contacts with accounts
         and contact_id is not null
         and account_id is not null
@@ -179,16 +187,16 @@ with_mql_history as (
 with_sdr_meaningful_connection as (
     select
         wmh.*,
-        max(ac.activity_date) as last_sdr_meaningfull_activity_date,
-        coalesce(max(ac.activity_date) is not null, false) as has_sdr_meaningful_connection
+        max(ac.meaningful_activity_date) as last_sdr_meaningful_activity_date,
+        coalesce(max(ac.meaningful_activity_date) is not null, false) as has_sdr_meaningful_connection
     from
         with_mql_history as wmh
         -- get activities of all contacts linked to the account of the opportunity
         left join activities as ac
             on
                 wmh.account_id = ac.account_id
-                and wmh.marketing_qualified_date_at_sqo > ac.activity_date
-                and dateadd('days', -60, wmh.marketing_qualified_date_at_sqo) <= ac.activity_date
+                and wmh.marketing_qualified_date_at_sqo > ac.meaningful_activity_date
+                and dateadd('days', -60, wmh.marketing_qualified_date_at_sqo) <= ac.meaningful_activity_date
     group by all
 ),
 
@@ -244,7 +252,7 @@ with_qsc_final_reattribution as (
         fr.has_mql_to_sqo_within_90d,
         fr.has_other_mql_reason,
         fr.has_sdr_meaningful_connection,
-        fr.last_sdr_meaningfull_activity_date,
+        fr.last_sdr_meaningful_activity_date,
         max(fr.reattribution_case_created_at) as last_reattribution_case_created_at,
         max_by(fr.qsc_reattribution_case, fr.reattribution_case_created_at) as last_qsc_reattribution_case,
         coalesce(

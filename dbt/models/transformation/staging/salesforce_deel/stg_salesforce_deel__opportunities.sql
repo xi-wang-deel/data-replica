@@ -164,7 +164,6 @@ with final as (
         medicc_last_updated_c as medicc_last_updated
 
     from {{ source('salesforce', 'opportunity') }}
-
     where
         not is_deleted
         and not _fivetran_deleted

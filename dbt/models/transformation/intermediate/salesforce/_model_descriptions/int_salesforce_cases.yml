@@ -83,6 +83,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel__record_types__record_type") }}
 
+      - name: case_owner_role_group
+        description: |
+          {{ doc("int_salesforce_cases__case_owner_role_group") }}
+
       - name: qsc_reattribution_case
         description: |
           {{ doc("int_salesforce_cases__qsc_reattribution_case") }}

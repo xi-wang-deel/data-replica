@@ -59,7 +59,7 @@ Flags opportunities where the Marketing Qualified (MQL) reason is NOT NULL, Demo
 Identifies the role group of the user who created the opportunity.
 {% enddocs %}
 
-{% docs int_salesforce_opportunity_qualifying_source_category__last_sdr_meaningfull_activity_date %}
+{% docs int_salesforce_opportunity_qualifying_source_category__last_sdr_meaningful_activity_date %}
 The most recent timestamp of the SDR had a meaningful activity, if any.
 {% enddocs %}
 
