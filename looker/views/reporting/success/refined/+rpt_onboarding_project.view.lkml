@@ -112,6 +112,16 @@ view: +rpt_onboarding_project {
     drill_fields: [onboarding_project_detail*]
   }
 
+  measure: avg_business_days_to_assign {
+    group_label: "Assignment Metrics"
+    label: "AVG Business Days to Assign"
+    description: "Average number of business days between Created Date and Onboarding Assignment Date."
+    sql: ${business_days_to_assign} ;;
+    type: average
+    value_format_name: decimal_2
+    drill_fields: [onboarding_project_detail*]
+  }
+
   measure: avg_days_to_assign {
     group_label: "Assignment Metrics"
     label: "AVG Days to Assign"

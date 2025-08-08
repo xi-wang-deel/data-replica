@@ -1251,25 +1251,32 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}."AWS_BILLING_ID";;
   }
 
-    dimension: aws_offer_id {
+  dimension: aws_offer_id {
     group_label: "AWS Marketplace"
     description: "ID that can be linked to the Offer in AWS Marketplace."
     type: string
     sql: ${TABLE}."AWS_OFFER_ID";;
   }
 
-    dimension: aws_offer_status {
+  dimension: aws_offer_status {
     group_label: "AWS Marketplace"
     description: "Status of the Offer in AWS Marketplace. Can Active or null"
     type: string
     sql: ${TABLE}."AWS_OFFER_STATUS";;
   }
 
-    dimension: is_aws_marketplace {
+  dimension: is_aws_marketplace {
     group_label: "AWS Marketplace"
     description: "Boolean to track if an opportunity is in AWS Marketplace"
     type: string
     sql: ${TABLE}."IS_AWS_MARKETPLACE";;
+  }
+
+  dimension: is_rfp_required {
+    group_label: "RFP"
+    description: "Boolean to track if an opportunity requires RFP."
+    type: yesno
+    sql: ${TABLE}.is_rfp_required;;
   }
 
   ##########################

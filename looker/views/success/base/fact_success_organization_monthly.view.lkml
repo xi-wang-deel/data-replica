@@ -111,6 +111,22 @@ view: fact_success_organization_monthly {
     description: "A flag that determines whether or not the organization was active at the beginning of the previous reporting month."
   }
 
+  dimension: is_active_start_of_2m_ago {
+    group_label: "Organization Flags"
+    label: "Is Active Start of 2M Ago"
+    type: yesno
+    sql: ${TABLE}.is_active_start_of_2m_ago ;;
+    description: "A flag that determines whether or not the organization was active at the beginning of the month, 2 months prior to the Reporting Month."
+  }
+
+  dimension: is_active_start_of_3m_ago {
+    group_label: "Organization Flags"
+    label: "Is Active Start of 3M Ago"
+    type: yesno
+    sql: ${TABLE}.is_active_start_of_3m_ago ;;
+    description: "A flag that determines whether or not the organization was active at the beginning of the month, 3 months prior to the Reporting Month."
+  }
+
   dimension: is_active_end_of_month {
     group_label: "Organization Flags"
     label: "Is Active End of Month"
@@ -132,7 +148,23 @@ view: fact_success_organization_monthly {
     label: "Is Churning End of Last Month"
     type: yesno
     sql: ${TABLE}.is_churning_end_of_last_month ;;
-    description: "A flag for organizations which are churning in the previous reporting month (completed their second month without SaaS revenue)."
+    description: "A flag for organizations which are churning in the previous reporting month."
+  }
+
+  dimension: is_churning_end_of_2m_ago {
+    group_label: "Organization Flags"
+    label: "Is Churning End of 2M Ago"
+    type: yesno
+    sql: ${TABLE}.is_churning_end_of_2m_ago ;;
+    description: "A flag for organizations which are churning in the 2 months prior the Reporting Month."
+  }
+
+  dimension: is_churning_end_of_3m_ago {
+    group_label: "Organization Flags"
+    label: "Is Churning End of 3M Ago"
+    type: yesno
+    sql: ${TABLE}.is_churning_end_of_3m_ago ;;
+    description: "A flag for organizations which are churning in the 3 months prior the Reporting Month."
   }
 
   dimension: is_churned_end_of_month {
@@ -287,12 +319,20 @@ view: fact_success_organization_monthly {
     description: "Defines if the organization had escalations in the previous month."
   }
 
+  dimension: had_escalations_3m_ago {
+    group_label: "Organization Flags"
+    label: "Had Escalations 3M Ago"
+    type: yesno
+    sql: ${TABLE}.had_escalations_3m_ago ;;
+    description: "Defines if the organization had escalations 3 months prior to the Reporting Month."
+  }
+
   dimension: is_surprise_churn {
     group_label: "Organization Flags"
     label: "Is Surprise Churn Baseline"
     type: yesno
     sql: ${TABLE}.is_surprise_churn ;;
-    description: "Defines if the organization has a surprise churn (organization had at least 1 escalation created in the previous Reporting Month and churned in the previous or current Reporting Month)."
+    description: "Defines if the organization has a surprise churn (organization had at least 1 escalation created 3 months prior to the Reporting Month and churned within the last 4 months - including the Reporting Month)."
   }
 
   dimension: has_order_form {
@@ -947,6 +987,14 @@ view: fact_success_organization_monthly {
     type: number
     sql: ${TABLE}.total_escalations_2m ;;
     description: "Total count of escalations created 2 months prior to the Reporting Month."
+  }
+
+  dimension: total_escalations_3m {
+    group_label: "CS Dimensions"
+    label: "Total Escalations 3M"
+    type: number
+    sql: ${TABLE}.total_escalations_3m ;;
+    description: "Total count of escalations created 3 months prior to the Reporting Month."
   }
 
   dimension: open_escalations {

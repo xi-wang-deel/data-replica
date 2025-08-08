@@ -109,6 +109,14 @@ view: rpt_onboarding_project {
     description: "Regional onboarding director."
   }
 
+  dimension: business_days_to_assign {
+    group_label: "Numeric Dimensions"
+    label: "Business Days to Assign"
+    type: number
+    sql: ${TABLE}.business_days_to_assign ;;
+    description: "Number of business days between Created Date and Onboarding Assignment Date."
+  }
+
   dimension: days_to_assign {
     group_label: "Numeric Dimensions"
     label: "Days to Assign"

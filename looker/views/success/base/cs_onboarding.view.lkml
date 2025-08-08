@@ -681,6 +681,20 @@ view: cs_onboarding {
     description: "Number of days between Target Go-Live Date and Actual Go-Live Date, for delayed success plans only."
   }
 
+  dimension: complexity_index {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.complexity_index ;;
+    description: "Complexity index of the success plan."
+  }
+
+  dimension: count_parallel_reuns {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.count_parallel_reuns ;;
+    description: "Count of parallel runs associated with the success plan."
+  }
+
   dimension: is_created {
     group_label: "SP Flags"
     type: yesno

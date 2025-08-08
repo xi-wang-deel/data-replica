@@ -349,6 +349,7 @@ view: cs_workforce_management {
     sql: ${TABLE}.max_logos ;;
     description: "Maximum number of organizations per CSM, taking into account their region and CSM segment."
     value_format_name: decimal_0
+    hidden: yes
   }
 
   dimension: segment_weight {

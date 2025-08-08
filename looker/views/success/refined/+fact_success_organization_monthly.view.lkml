@@ -541,19 +541,19 @@ view: +fact_success_organization_monthly {
   measure: count_organizations_surprise_churn {
     group_label: "Churn Metrics"
     label: "Count Organizations Surprise Churn"
-    description: "Count of organizations that had a surprise churn (organization had at least 1 escalation created in the previous Reporting Month and churned in the previous or current Reporting Month)."
+    description: "Count of organizations that had a surprise churn (organization had at least 1 escalation created 3 months prior to the Reporting Month and churned within the last 4 months - including the Reporting Month)."
     sql: ${organization_id};;
     filters: [is_surprise_churn: "Yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
 
-  measure: count_organizations_with_escalations_previous_month {
+  measure: count_organizations_with_escalations_3m_ago {
     group_label: "Churn Metrics"
-    label: "Count Organizations With Escalations Previous Month"
-    description: "Count of organizations that had escalations in the previous month."
+    label: "Count Organizations With Escalations 3M Ago"
+    description: "Count of organizations that had escalations 3 months prior to the Reporting Month."
     sql: ${organization_id};;
-    filters: [had_escalations_previous_month: "Yes"]
+    filters: [had_escalations_3m_ago: "Yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -561,8 +561,8 @@ view: +fact_success_organization_monthly {
   measure: perc_organizations_surprise_churn {
     group_label: "Churn Metrics"
     label: "% Surprise Churn"
-    description: "Percentage of organizations that had a surprise churn (organization had at least 1 escalation created in the previous Reporting Month and churned in the previous or current Reporting Month), out of all organizations that had at least 1 escalation created in the previous Reporting Month."
-    sql: ${count_organizations_surprise_churn} / nullif(${count_organizations_with_escalations_previous_month},0) ;;
+    description: "Percentage of organizations that had a surprise churn (organization had at least 1 escalation created 3 months prior to the Reporting Month and churned within the last 4 months - including the Reporting Month), out of all organizations that had at least 1 escalation created in the previous Reporting Month."
+    sql: ${count_organizations_surprise_churn} / nullif(${count_organizations_with_escalations_3m_ago},0) ;;
     type: number
     value_format_name: percent_2
   }
