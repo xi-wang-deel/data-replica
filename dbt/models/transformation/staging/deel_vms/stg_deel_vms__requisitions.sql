@@ -31,6 +31,8 @@ with final as (
         close_reason,
         close_note,
         locations,
+        job_family,
+        industry,
 
         -- Numerics
         quantity,

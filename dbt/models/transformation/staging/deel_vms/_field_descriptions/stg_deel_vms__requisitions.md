@@ -75,7 +75,7 @@ Min rate of requisition salary range
 Rate scale of requisition salary range
 {% enddocs %}
 
-{% docs stg_deel_vms__requisitions__requisitions_status %}
+{% docs stg_deel_vms__requisitions__requisition_status %}
 Status of requisition
 {% enddocs %}
 
@@ -117,5 +117,13 @@ Timestamp when requisition is live, as in shared with at least 1 vendor.
 
 {% docs stg_deel_vms__requisitions__deactivated_at %}
 Timestamp when no vendor can submit the given requistion (reaches status closed).
+{% enddocs %}
+
+{% docs stg_deel_vms__requisitions__job_family %}
+Job family of the requisition
+{% enddocs %}
+
+{% docs stg_deel_vms__requisitions__industry %}
+Industry of the requisition
 {% enddocs %}
 

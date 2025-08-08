@@ -31,6 +31,8 @@ with final as (
         r.close_note,
         r.locations,
         array_agg(distinct case when vr.status = 'APPROVED' then v.vendor_name end) as active_assigned_partners,
+        r.job_family,
+        r.industry,
 
         -- Booleans
         max(iff(c.candidate_id is not null, true, false)) as has_any_candidate,

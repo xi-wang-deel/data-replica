@@ -90,9 +90,9 @@ models:
         description: |
           {{ doc("stg_deel_vms__requisitions__rate_scale") }}
 
-      - name: requisitions_status
+      - name: requisition_status
         description: |
-          {{ doc("stg_deel_vms__requisitions__requisitions_status") }}
+          {{ doc("stg_deel_vms__requisitions__requisition_status") }}
 
       - name: title
         description: |
@@ -166,3 +166,10 @@ models:
         description: |
           {{ doc("int_requisitions__count_of_accepted_automatching_suggestions") }}
 
+      - name: job_family
+        description: |
+          {{ doc("stg_deel_vms__requisitions__job_family") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_deel_vms__requisitions__industry") }}

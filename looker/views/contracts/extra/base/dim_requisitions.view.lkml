@@ -233,6 +233,22 @@ view: dim_requisitions {
     description: "Max rate of requisition salary range"
   }
 
+  dimension: job_family {
+    group_label: "Requisition data"
+    type: string
+    sql: ${TABLE}.job_family ;;
+    description: "Job family of the requisition"
+  }
+
+
+  dimension: industry {
+    group_label: "Requisition data"
+    type: string
+    sql: ${TABLE}.industry ;;
+    description: "Industry of the requisition"
+  }
+
+
   dimension: rate_min {
     group_label: "Requisition data"
     type: string

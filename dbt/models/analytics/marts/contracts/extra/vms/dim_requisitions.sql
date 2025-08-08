@@ -31,6 +31,8 @@ with final as (
         close_note,
         locations,
         active_assigned_partners,
+        industry,
+        job_family,
 
         -- Booleans
         has_any_candidate,
