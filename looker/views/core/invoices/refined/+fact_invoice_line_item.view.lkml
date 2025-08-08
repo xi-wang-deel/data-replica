@@ -54,6 +54,12 @@ view: +fact_invoice_line_item {
       description: "Sum of >0 total amount"
     }
 
+    measure: sum_total_usd {
+      type: sum
+      sql: ${amount_usd} ;;
+      filters: [total: ">0"]
+      description: "Sum of >0 total amount in usd"
+  }
 
 #}
 

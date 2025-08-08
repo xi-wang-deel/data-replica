@@ -120,6 +120,12 @@ view: fact_invoice_line_item {
     description: "Total amount already refunded on this invoice"
   }
 
+  dimension: amount_usd {
+    type: number
+    sql: ${TABLE}.amount_usd ;;
+    description: "Total amount in USD"
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
