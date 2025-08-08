@@ -1704,6 +1704,13 @@ view: tickets{
       ('side_conversation', 'sample_ticket') => 'internal'"
     }
 
+  dimension: entry_point {
+    group_label: "Channel"
+    type: string
+    sql: ${TABLE}.entry_point ;;
+    description: "The method by which the ticket was created in Zendesk, indicating the source or channel used to submit the ticket (e.g., internal_support_form, instant_call, scheduled_call, messaging_whatsapp, twitter_directly, login_support_form, etc.)"
+  }
+
     dimension: via_source_from_id {
       label: "Source Ticket ID"
       group_label: "Source"
