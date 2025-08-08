@@ -1,5 +1,4 @@
 --int_standard_line_item_revenues.sql
-
 {{ config(
     materialized = 'table',
     schema = 'revenue',

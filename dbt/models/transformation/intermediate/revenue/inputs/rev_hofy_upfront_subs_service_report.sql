@@ -64,9 +64,10 @@ invoices as (
         date_trunc('month', issued_at) + interval '5 month' as end_month --5 months considering the first month is counted in start month
     from {{ ref('stg_deel_public__invoice') }}
     where
-        status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
+        status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and contract_id in (-224, -227, -234, -235)
         and type in ('EOR_MANAGEMENT_FEE', 'PAYMENT')
+        and organization_id != 3536 --excluding deel hq
 ),
 
 

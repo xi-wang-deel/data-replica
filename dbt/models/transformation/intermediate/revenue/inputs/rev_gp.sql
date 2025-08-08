@@ -14,8 +14,7 @@
     'gp_new_reports_and_modifications')
     %}
 --rev stream id 78 addons
-{% set gp_add_ons = ('gp_payroll_connect_fee',
-    'gp_add_on_fee', 'gp_meal_vouchers',
+{% set gp_add_ons = ('gp_add_on_fee', 'gp_meal_vouchers',
     'gp_work_visas', 'gp_advance_payments','gp_electronic_safe_payslips',
     'gp_bank_accounts_opened', 'gp_china_declarations',
     'gp_non_automated_lodgements', 'gp_employee_agreements',
@@ -165,6 +164,7 @@ final as (
             when si.gp_fee_type = 'gp_payroll_fee_per_country' then 145
             when si.gp_fee_type = 'bank_file_fee' then 170
             when si.gp_fee_type = 'gl_custom_configuration' then 171
+            when si.gp_fee_type = 'gp_payroll_connect_fee' then 182
         end as revenue_stream_id,
         si.paid_at,
         si.issued_at,
