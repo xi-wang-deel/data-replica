@@ -11,36 +11,37 @@
 
 with snowflake_grants as (
     select
-        ua.name as grantee_name,
+        isg.grantee_name,
         'USER' as grantee_type,
         ua.disabled as is_grantee_disabled,
         isg.role_name,
         isg.granted_by,
         isg.granted_on
-    from {{ ref('stg_snowflake_security_monitoring__users_active') }} as ua
-        inner join {{ ref('int_snowflake_grants') }} as isg
-            on ua.name = isg.grantee_name
+    from {{ ref('int_snowflake_grants') }} as isg
+        inner join {{ ref('stg_snowflake_security_monitoring__users_active') }} as ua
+            on isg.grantee_name = ua.name
     where
         isg.is_active = true
         -- This condition removes cases of role owners to help us to track roles with no assignees
         and (isg.grantee_name != isg.granted_by or isg.granted_by is null)
     union all
     select
-        r.role_name as grantee_name,
+        isg.grantee_name,
         'ROLE' as grantee_type,
         not r.is_active as is_grantee_disabled,
         isg.role_name,
         isg.granted_by,
         isg.granted_on
-    from {{ ref('stg_snowflake_public__roles') }} as r
-        inner join {{ ref('int_snowflake_grants') }} as isg
-            on r.role_name = isg.grantee_name
+    from {{ ref('int_snowflake_grants') }} as isg
+        inner join {{ ref('stg_snowflake_public__roles') }} as r
+            on isg.grantee_name = r.role_name
     where
         isg.is_active = true
         -- This condition removes cases of role owners to help us to track roles with no assignees
         and (isg.grantee_name != isg.granted_by or isg.granted_by is null)
         -- This condition removes cases of roles that are managed by Snowflake
         and coalesce(r.role_owner, '') != 'SNOWFLAKE'
+        and r.is_active = true
 ),
 
 final as (
