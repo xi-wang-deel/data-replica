@@ -9,7 +9,7 @@
 
 with source as (
     select *
-    from {{ ref('attribution') }}
+    from {{ ref('new_business_attribution') }}
     where
         touched_at >= current_date - 8
         and (utm_source not in ('direct', 'Partner') or utm_source is null)

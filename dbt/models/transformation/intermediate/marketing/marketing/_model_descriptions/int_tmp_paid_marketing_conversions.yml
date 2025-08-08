@@ -47,11 +47,19 @@ models:
 
       - name: prospects
         description: |
-          {{ doc("marketing_deel_paid_marketing_performance__num_prospects") }}
+          {{ doc("int_paid_marketing_conversions__prospects") }}
 
-      - name: sales_working
+      - name: prospects_sales_working
         description: |
-          {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
+          {{ doc("int_paid_marketing_conversions__sales_working") }}
+
+      - name: prospects_sales_ready
+        description: |
+          {{ doc("int_paid_marketing_conversions__prospects_sales_ready") }}
+
+      - name: prospects_demo_occurred
+        description: |
+          {{ doc("int_paid_marketing_conversions__prospects_demo_occurred") }}
 
       - name: opportunities_new_logo_sales_qualified
         description: |

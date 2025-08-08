@@ -3,7 +3,8 @@
 {{ config(
     schema = 'salesforce',
     materialized = 'table',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = False
 ) }}
 
 with prospects_base as (

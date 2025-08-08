@@ -68,16 +68,11 @@ models:
 
       - name: prospects
         description: |
-          {{ doc("marketing_deel_paid_marketing_performance__num_prospects") }}
-
-      - name: marketing_qualified
-        description: |
-          {{ doc("deel_marketing_int_attribution_prospects__marketing_qualified") }}
+          {{ doc("int_acquisition_marketing_conversions__prospects") }}
 
       - name: sales_working
         description: |
-          {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
-
+          {{ doc("int_acquisition_marketing_conversions__prospects_sales_working") }}
 
       - name: opportunities_new_logo_sales_qualified
         description: |
@@ -126,7 +121,3 @@ models:
       - name: estimated_arr_forecast_expansion
         description: |
           {{ doc("int_paid_marketing_conversions__estimated_arr_forecast") }}   
-
-
-
-

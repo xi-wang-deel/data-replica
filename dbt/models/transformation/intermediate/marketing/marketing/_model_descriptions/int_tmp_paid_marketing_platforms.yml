@@ -17,17 +17,9 @@ models:
           - unique
           - not_null
 
-    columns:
-      - name: unique_key
-        description: |
-          {{ doc('int_tmp_paid_marketing_conversions__unique_key') }}
-        data_tests:
-          - unique
-          - not_null
-
       - name: reporting_date
         description: |
-          {{ doc("marketing_deel_paid_marketing_performance__traffic_date") }}
+          {{ doc("int_tmp_paid_marketing_platforms__reporting_date") }}
 
       - name: funnel_stage
         description: |
@@ -43,7 +35,7 @@ models:
 
       - name: country_code
         description: |
-          {{ doc("marketing_deel_paid_marketing_performance__iso_country_code_2") }}
+          {{ doc("int_tmp_paid_marketing_platforms__country_code") }}
 
       - name: campaign_join_key
         description: |

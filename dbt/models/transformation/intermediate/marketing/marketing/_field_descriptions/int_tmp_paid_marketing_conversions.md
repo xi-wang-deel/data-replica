@@ -19,3 +19,19 @@ Total $ pipeline for opportunities of the specified type
 {% docs int_paid_marketing_conversions__estimated_arr_forecast %}
 Total $ estimated ARR for opportunities of the specified type
 {% enddocs %}
+
+{% docs int_paid_marketing_conversions__prospects %}
+Number of prospects.
+{% enddocs %}
+
+{% docs int_paid_marketing_conversions__sales_working %}
+Number of prospects having been worked by our sales team
+{% enddocs %}
+
+{% docs int_paid_marketing_conversions__prospects_sales_ready %}
+Number of prospects deemed as ready to be contacted by our sales team
+{% enddocs %}
+
+{% docs int_paid_marketing_conversions__prospects_demo_occurred %}
+Number of prospects that have had a demo with our sales team
+{% enddocs %}

@@ -4,7 +4,8 @@
     schema = "marketing",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = "table",
-    tags = ["daily"]
+    tags = ["daily"],
+    enabled = False
 ) }}
 
 with paid_search_keywords_platform_stats as (

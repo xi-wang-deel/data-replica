@@ -32,6 +32,10 @@ OBSOLETE_DBT_MODEL_EXCEPTIONS = [
     "stg_snowflake_security_monitoring__users_active",
     "internal_jobtitles",
     "external_salary_jobtitles",
+    "attribution",
+    "marketing_campaigns",
+    "paid_search_keywords",
+    "paid_marketing_performance"
 ]
 
 OBSOLETE_SNOWFLAKE_TABLES_EXCEPTIONS = {

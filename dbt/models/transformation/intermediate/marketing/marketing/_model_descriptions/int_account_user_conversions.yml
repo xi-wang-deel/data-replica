@@ -107,12 +107,12 @@ models:
 
       - name: funnel_stage
         description: |
-          {{ doc("int_tmp_marketing_campaigns__funnel_stage") }}
+          {{ doc("int_marketing_campaigns__funnel_stage") }}
 
       - name: marketing_program
         description: |
-          {{ doc("int_tmp_marketing_campaigns__marketing_program") }}
+          {{ doc("int_marketing_campaigns__marketing_program") }}
 
       - name: marketing_team
         description: |
-          {{ doc("int_tmp_marketing_campaigns__marketing_team") }}
+          {{ doc("int_marketing_campaigns__marketing_team") }}

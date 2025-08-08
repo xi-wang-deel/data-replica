@@ -163,4 +163,3 @@ models:
       - name: products_of_interest
         description: |
           {{ doc("deel_marketing_sales_prospects__products_of_interest") }}
-          
