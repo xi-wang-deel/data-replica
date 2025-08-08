@@ -75,6 +75,7 @@ commits_by_pr_author as (
         u.user_department as author_department,
         u.user_job_title as author_job_title,
         u.is_worker_active as author_is_active,
+        min(c.author_date) as first_commit_at,
         count(distinct c.commit_sha) as author_n_commits,
         sum(c.lines_added) as author_lines_added,
         sum(c.lines_changed) as author_lines_changed,
@@ -93,6 +94,8 @@ commits_by_pr_author as (
 commits_by_pr as (
     select
         commit_author.pull_request_id as pull_request_id,
+        count(distinct commit_author.author_user_id) as n_authors,
+        min(commit_author.first_commit_at) as first_commit_at,
         sum(commit_author.author_n_commits) as n_commits,
         array_agg(object_construct(
             'author_user_id', commit_author.author_user_id,
@@ -130,6 +133,7 @@ final as (
         pr.labels as labels,
         changes_by_pr.root_folder_list as root_folder_list,
         -- Numerics
+        commit_pr.n_authors as n_authors,
         commit_pr.n_commits as n_commits,
         changes_by_pr.lines_added as lines_added,
         changes_by_pr.lines_changed as lines_changed,
@@ -143,6 +147,7 @@ final as (
         -- Booleans
         iff(pr.merged_at is not null, true, false) as is_merged,
         -- Timestamps
+        commit_pr.first_commit_at as first_commit_at,
         pr.created_at as created_at,
         pr.updated_at as updated_at,
         pr.closed_at as closed_at,

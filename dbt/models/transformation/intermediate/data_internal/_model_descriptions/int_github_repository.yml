@@ -18,15 +18,15 @@ models:
         description: |
           {{ doc("stg_github_deel__github_repository__owner_id") }}
 
-      - name: name
+      - name: repository_name
         description: |
           {{ doc("stg_github_deel__github_repository__name") }}
 
-      - name: description
+      - name: repository_description
         description: |
           {{ doc("stg_github_deel__github_repository__description") }}
 
-      - name: language
+      - name: repository_language
         description: |
           {{ doc("stg_github_deel__github_repository__language") }}
 
@@ -42,6 +42,6 @@ models:
         description: |
           {{ doc("stg_github_deel__github_repository__created_at") }}
 
-      - name: topic_name
+      - name: repository_topic
         description: |
           {{ doc("stg_github_deel__github_repository_topic__name") }}

@@ -126,6 +126,10 @@ models:
       - name: md_lines_added
         description: |
           {{ doc("fact_github_pull_requests__md_lines_added") }}
+      
+      - name: n_authors
+        description: |
+          {{ doc("fact_github_pull_requests__n_authors") }}
 
       - name: n_commits
         description: |
@@ -214,6 +218,10 @@ models:
       - name: updated_at
         description: |
           {{ doc("fact_github_pull_requests__updated_at") }}
+
+      - name: first_commit_at
+        description: |
+          {{ doc("fact_github_pull_requests__first_commit_at") }}
 
       - name: authors_contributions
         description: |

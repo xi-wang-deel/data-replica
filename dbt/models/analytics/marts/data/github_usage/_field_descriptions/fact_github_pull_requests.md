@@ -116,6 +116,10 @@ number of markdown files changed in the pull request
 total markdown additions (lines added) in the pull request.
 {% enddocs %}
 
+{% docs fact_github_pull_requests__n_authors %}
+Number of authors on the pull request (excluding merge commits).
+{% enddocs %}
+
 {% docs fact_github_pull_requests__n_commits %}
 Number of commits on the pull request (excluding merge commits).
 {% enddocs %}
@@ -202,6 +206,10 @@ Timestamp when the issue was merged.
 
 {% docs fact_github_pull_requests__updated_at %}
 Timestamp of the last update to the pull request.
+{% enddocs %}
+
+{% docs fact_github_pull_requests__first_commit_at %}
+Timestamp of the first commit on the pull request.
 {% enddocs %}
 
 {% docs fact_github_pull_requests__authors_contributions %}

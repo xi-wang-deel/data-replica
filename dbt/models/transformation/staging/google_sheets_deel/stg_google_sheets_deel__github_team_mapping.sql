@@ -24,7 +24,7 @@ final as (
     qualify row_number() over (
         partition by name, email, githubusername
         order by _row
-    ) = 1
+    ) = 1 -- There are very few duplicates from the soruce with two different roles, so we keep the first one
 )
 
 select *
