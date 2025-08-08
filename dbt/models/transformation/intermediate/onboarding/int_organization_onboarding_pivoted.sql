@@ -53,11 +53,6 @@ base_steps as (
         inner join {{ ref('stg_deel_onboarding__default_steps') }} as de_step
             on step.default_step_id = de_step.default_step_id
     where step.visible
-    -- fetching the most recent checklist (temporary until product finds solution)
-    qualify rank() over (
-        partition by entity_data.organization_id, product.product_slug
-        order by checklist.created_at desc
-    ) = 1
 ),
 
 steps_completed as ( -- getting the count of mandatory total steps and completed steps for each organization
@@ -65,13 +60,13 @@ steps_completed as ( -- getting the count of mandatory total steps and completed
         checklist_type,
         organization_id,
         count(case
-            when not is_dismissible then 1
+            when checklist_type != 'setup_basic' or not is_dismissible then 1
         end) as total_steps,
         count(case
-            when step_completed_at is not null and not is_dismissible then 1
+            when step_completed_at is not null and (checklist_type != 'setup_basic' or not is_dismissible) then 1
         end) as completed_steps,
         max(case
-            when not is_dismissible then step_completed_at
+            when checklist_type != 'setup_basic' or not is_dismissible then step_completed_at
         end) as onboarding_completed_at
     from base_steps
     group by checklist_type, organization_id

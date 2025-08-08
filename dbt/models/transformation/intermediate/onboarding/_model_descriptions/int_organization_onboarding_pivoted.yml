@@ -38,25 +38,9 @@ models:
         description: |
           {{ doc("int_organization_onboarding_pivoted__is_basic_create_client_account_step_completed") }}
 
-      - name: is_basic_link_service_step_completed
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__is_basic_link_service_step_completed") }}
-
       - name: is_basic_setup_payment_step_completed
         description: |
           {{ doc("int_organization_onboarding_pivoted__is_basic_setup_payment_step_completed") }}
-
-      - name: is_deel_hr_add_people_step_completed
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__is_deel_hr_add_people_step_completed") }}
-
-      - name: is_deel_hr_setup_organization_step_completed
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__is_deel_hr_setup_organization_step_completed") }}
-
-      - name: is_deel_hr_setup_time_off_step_completed
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__is_deel_hr_setup_time_off_step_completed") }}
 
       - name: is_first_personal_details_completed_step_completed
         description: |
@@ -94,21 +78,9 @@ models:
         description: |
           {{ doc("int_organization_onboarding_pivoted__is_hris_activation_setup_time_off_step_completed") }}
 
-      - name: is_hris_activation_setup_worker_relations_step_completed
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__is_hris_activation_setup_worker_relations_step_completed") }}
-
-      - name: is_hris_completed
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__is_hris_completed") }}
-
       - name: is_setup_basic_completed
         description: |
           {{ doc("int_organization_onboarding_pivoted__is_setup_basic_completed") }}
-
-      - name: minutes_in_deel_hr
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__minutes_in_deel_hr") }}
 
       - name: minutes_in_onboarding
         description: |
@@ -130,25 +102,9 @@ models:
         description: |
           {{ doc("int_organization_onboarding_pivoted__basic_create_client_account_step_at") }}
 
-      - name: basic_link_service_step_at
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__basic_link_service_step_at") }}
-
       - name: basic_setup_payment_step_at
         description: |
           {{ doc("int_organization_onboarding_pivoted__basic_setup_payment_step_at") }}
-
-      - name: deel_hr_add_people_step_at
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__deel_hr_add_people_step_at") }}
-
-      - name: deel_hr_setup_organization_step_at
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__deel_hr_setup_organization_step_at") }}
-
-      - name: deel_hr_setup_time_off_step_at
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__deel_hr_setup_time_off_step_at") }}
 
       - name: first_paid_invoice_at
         description: |
@@ -189,14 +145,6 @@ models:
       - name: hris_activation_setup_time_off_step_at
         description: |
           {{ doc("int_organization_onboarding_pivoted__hris_activation_setup_time_off_step_at") }}
-
-      - name: hris_activation_setup_worker_relations_step_at
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__hris_activation_setup_worker_relations_step_at") }}
-
-      - name: hris_completed_at
-        description: |
-          {{ doc("int_organization_onboarding_pivoted__hris_completed_at") }}
 
       - name: organization_created_at
         description: |
