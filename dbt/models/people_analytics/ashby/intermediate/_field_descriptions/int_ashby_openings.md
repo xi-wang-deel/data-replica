@@ -227,3 +227,7 @@ The date of a specific change recorded in the change history.
 {% docs int_ashby_openings__audit_test %}
 A field used for auditing or testing purposes.
 {% enddocs %}
+
+{% docs int_ashby_openings__was_found_in_hris %}
+Boolean indicating if the hired worker was found in Deel HRIS table.
+{% enddocs %}

@@ -32,6 +32,39 @@ team_mapped as ( -- Maps the teams in Ashby to our HC Planning Group
     from {{ ref('int_ashby_teams') }}
 ),
 
+
+deelers_info as (
+    select
+        personal_email,
+        worker_id,
+        work_email,
+        preferred_name,
+        manager_preferred_name,
+        manager_worker_id
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+),
+
+hired_candidates as ( -- The openings are 1:1 to headcount, so each opening can only have at max 1 hired candidate
+    select distinct
+        oa.opening_id,
+        coalesce(di.preferred_name, c.candidate_name) as hired_worker,
+        di.worker_id,
+        di.work_email as hired_worker_email,
+        di.manager_preferred_name,
+        di.manager_worker_id
+    from
+        {{ ref('stg_ashby_deel__opening_applications') }} as oa
+        inner join {{ ref('stg_ashby_deel__applications') }} as a
+            on oa.application_id = a.application_id
+        inner join {{ ref('int_ashby_candidates') }} as c
+            on a.candidate_id = c.candidate_id
+        left join deelers_info as di
+            on
+                c.candidate_email_address = di.personal_email
+                -- or trim(lower(c.candidate_name)) = trim(lower(di.preferred_name)) -- we have homonymous, the data was being duplicated 
+    where a.application_status = 'hired'
+),
+
 openings as ( -- Brings information about the openings, the jobs a worker can apply to
     select
         o.opening_id,
@@ -40,6 +73,11 @@ openings as ( -- Brings information about the openings, the jobs a worker can ap
         t.team_name,
         ovj.job_id,
         ov.identifier,
+        hc.hired_worker,
+        hc.worker_id,
+        hc.hired_worker_email,
+        hc.manager_preferred_name,
+        hc.manager_worker_id,
         ov.opening_version_description as description,
         cjr.reason_text as close_reason_text,
         o.opening_state,
@@ -61,6 +99,8 @@ openings as ( -- Brings information about the openings, the jobs a worker can ap
             on ov.opening_version_id = ovj.opening_version_id
         left join team_mapped as t
             on ov.team_id = t.team_id
+        left join hired_candidates as hc
+            on o.opening_id = hc.opening_id
     where ov.is_latest_version
 ),
 
@@ -90,7 +130,8 @@ job_user_id as ( -- Gets the name of the Deeler responsible for each role in the
     group by all
 ),
 
-applications as ( -- Each application has an opening linked to it. People apply for openings
+applications as ( -- Each application has an opening linked to it. People apply for openings (this will be refactored, 
+    -- as the openings in Deel are only linked to an application for offer or hired candidates)
     select
         o.opening_id,
         ah.is_job_confidential,
@@ -118,6 +159,7 @@ final as (
         o.team_id,
         o.job_id,
         o.identifier,
+        o.worker_id,
 
         -- Core Opening Details
         o.description,
@@ -182,6 +224,8 @@ final as (
         b.prm_pim_country,
 
         -- People & Roles
+        o.hired_worker,
+        o.hired_worker_email,
         au.user_name as author_name,
         au.author_global_role,
         b.department_head,
@@ -192,6 +236,8 @@ final as (
         jui.recruiter,
         jui.sourcer,
         jui.recruiting_coordinator,
+        o.manager_preferred_name,
+        o.manager_worker_id,
 
         --  Compensation
         b.compensation_range,
@@ -199,8 +245,9 @@ final as (
         -- Audit & Change Tracking
         b.change_history,
         b.change_date,
-        b.audit_test
+        b.audit_test,
 
+        iff(o.worker_id is not null, true, false) as was_found_in_hris
     from openings as o
         left join base as b
             on o.opening_id = b.opening_id

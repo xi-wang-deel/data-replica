@@ -288,3 +288,27 @@ models:
       - name: audit_test
         description: |
           {{ doc('int_ashby_openings__audit_test') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+
+      - name: hired_worker
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: hired_worker_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: manager_worker_id
+        description: |
+          {{ doc('ddd_int_workers__manager_worker_id') }}
+
+      - name: was_found_in_hris
+        description: |
+          {{ doc('int_ashby_openings__was_found_in_hris') }}

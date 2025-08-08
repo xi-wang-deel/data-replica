@@ -16,6 +16,7 @@ with final as (
         job_id,
         team_id,
         identifier,
+        worker_id,
 
         -- Core Opening Details
         description,
@@ -51,8 +52,13 @@ with final as (
         prm_pim_country,
 
         -- People & Roles
+        hired_worker,
+        hired_worker_email,
         department_head,
         director,
+        manager_preferred_name,
+        manager_worker_id,
+
 
         -- Compensation
         compensation_range,
