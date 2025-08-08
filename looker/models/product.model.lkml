@@ -58,6 +58,7 @@ include: "/looker/views/core/utilities/*/*dim_date.view.lkml"
 include: "/looker/views/deel_growth/analyses/base/*.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
 
 include: "/looker/views/deel_hr/*/*dim_custom_data_reports.view.lkml"
 
@@ -1663,7 +1664,11 @@ explore: fact_deel_ai_wiki_sop_gaps_alerts {
 explore: fact_demo_account_events {
   view_label: "Demo Account Events"
   description: "Data regarding demo account generation attempts"
-  from: fact_demo_account_events
+  join: salesforce_opportunities {
+    type: left_outer
+    sql_on: ${fact_demo_account_events.salesforce_opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: fact_mysales_users_daily {

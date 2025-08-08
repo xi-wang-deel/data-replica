@@ -219,6 +219,18 @@ view: fact_demo_account_events {
     description: "Boolean flag indicating if EOR settings customized is enabled"
   }
 
+  dimension: salesforce_opportunity_id {
+    type: string
+    sql: ${TABLE}.salesforce_opportunity_id ;;
+    description: "Salesforce Opportunity ID associated with the event, created for product showcase customer calls"
+  }
+
+  dimension: usage_type {
+    type: string
+    sql: ${TABLE}.usage_type ;;
+    description: "Type of usage selected. Can be `general_usage`, `internal_practice` or `product_showcase_customer_call'"
+  }
+
   dimension_group: log_saved_at {
     type: time
     timeframes: [
