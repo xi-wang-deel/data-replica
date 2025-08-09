@@ -6,7 +6,8 @@
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     unique_key = 'invoice_line_item_id',
     schema = 'ddd_invoices',
-    tags = ['ddd', 'ddd_source']
+    tags = ['ddd', 'ddd_source'],
+    enabled = False
   )
 }}
 

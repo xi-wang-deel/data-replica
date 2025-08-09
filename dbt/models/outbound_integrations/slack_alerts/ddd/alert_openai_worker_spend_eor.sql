@@ -9,7 +9,7 @@
 
 with child_invoices as (
     select *
-    from {{ ref('dim_work_invoices_source') }}
+    from {{ source('ddd_invoices', 'dim_work_invoices_source') }}
     where
         organization_id = '47cb961a-e5e3-4f04-a2e7-b7e0792c97e5'
         and issued_date between
@@ -46,7 +46,7 @@ final as (
         sum(iff(li.type in ('EOR_WORK'), li.total_usd, 0)) as eor_work_usd,
         sum(iff(li.type not in ('EOR_WORK', 'EOR_MANAGEMENT_FEE', 'BACKGROUND_CHECK_FEE'), li.total_usd, 0)) as other_spend_usd,
         sum(li.total_usd) as total_usd
-    from {{ ref('fact_invoice_line_items_source') }} as li
+    from {{ source('ddd_invoices', 'fact_invoice_line_items_source') }} as li
         inner join child_invoices as cinv
             on li.invoice_id = cinv.invoice_id
         inner join contracts as c

@@ -7,7 +7,8 @@
     schema = 'invoices_us_west',
     tags = ['ddd'],
     secure = True,
-    alias = 'payment_statements'
+    alias = 'payment_statements',
+    enabled = False
     )
 }}
 

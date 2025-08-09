@@ -18,7 +18,7 @@ with contracts as ( -- Get Sky Systems PAYG contract ID's
 
 work_line_items as ( -- Get IC_WORK invoice line items
     select *
-    from {{ ref('fact_invoice_line_items_source') }}
+    from {{ source('ddd_invoices', 'fact_invoice_line_items_source') }}
     where
         contract_id in (select * from contracts)
         and type in ('IC_WORK')
@@ -70,7 +70,7 @@ final as (
         dwc.compensation_rate,
         dwc.compensation_currency,
         iws.total_usd_paid_for_ic_work
-    from customer_analytics_reporting.ddd_invoices.dim_work_invoices_source as i
+    from {{ source('ddd_invoices', 'dim_work_invoices_source') }} as i
         inner join hours_worked as h
             on i.invoice_id = h.invoice_id
         left join ic_work_sum as iws

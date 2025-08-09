@@ -7,7 +7,8 @@
     schema = 'invoices_us_west',
     tags = ['ddd'],
     secure = True,
-    alias = 'report_invoice_ledger'
+    alias = 'report_invoice_ledger',
+    enabled = False
     )
 }}
 

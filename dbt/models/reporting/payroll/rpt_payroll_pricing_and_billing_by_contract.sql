@@ -36,7 +36,7 @@ with all_invoices as (
         left join {{ ref('stg_deel_public__gp_invoice_inputs') }} as inp on pe.payroll_event_id = inp.payroll_event_id
         -- invoice's sequence id is the fee billing invoice id in the billing input
         left join {{ ref('stg_deel_billing__fee_billing_invoices') }} as fbi on finput.fee_billing_invoice_id = fbi.sequence_id
-        left join {{ ref('fact_invoice_line_items_source') }} as i
+        left join {{ source('ddd_invoices', 'fact_invoice_line_items_source') }} as i
             on
                 fbi.invoice_oid = i.invoice_id
         left join {{ ref('looker_dim_invoices') }} as inv

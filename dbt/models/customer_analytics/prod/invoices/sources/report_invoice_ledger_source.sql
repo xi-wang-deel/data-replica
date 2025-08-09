@@ -7,6 +7,7 @@
     unique_key = '',
     schema = 'ddd_invoices',
     tags = ['ddd', 'ddd_source'],
+    enabled = False
   )
 }}
 

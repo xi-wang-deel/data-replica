@@ -7,7 +7,8 @@
     schema = 'benefits_us_west',
     tags = ['ddd'],
     secure = True,
-    alias = 'worker_benefits'
+    alias = 'worker_benefits',
+    enabled = False
     )
 }}
 

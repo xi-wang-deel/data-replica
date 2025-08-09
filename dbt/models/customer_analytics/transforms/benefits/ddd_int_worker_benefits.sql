@@ -6,6 +6,7 @@
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'int_ddd_benefits',
     tags = ['ddd', 'ddd_source'],
+    enabled = False
     )
 }}
 

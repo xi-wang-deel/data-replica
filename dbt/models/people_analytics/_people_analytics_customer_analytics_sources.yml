@@ -31,3 +31,9 @@ sources:
     tables:
       - name: dim_time_tracking_shifts_source
       - name: dim_time_tracking_schedules_source
+
+  - name: ddd_invoices
+    database: customer_analytics_reporting
+    tables:
+      - name: dim_work_invoices_source
+      - name: fact_invoice_line_items_source

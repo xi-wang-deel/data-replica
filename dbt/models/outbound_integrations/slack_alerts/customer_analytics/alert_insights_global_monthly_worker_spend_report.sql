@@ -13,13 +13,13 @@ with spend_by_contract_line_item as ( -- Aggregating line item spend to contract
         rep.contract_id,
         rep.type as line_item_type,
         sum(rep.total_usd) as total_usd
-    from {{ ref('fact_invoice_line_items_source') }} as rep
-        left join {{ ref('dim_work_invoices_source') }} as inv
+    from {{ source('ddd_invoices', 'fact_invoice_line_items_source') }} as rep
+        left join {{ source('ddd_invoices', 'dim_work_invoices_source') }} as inv
             on rep.invoice_id = inv.invoice_id
     where
         rep.invoice_id in (
             select invoice_id
-            from {{ ref('dim_work_invoices_source') }}
+            from {{ source('ddd_invoices', 'dim_work_invoices_source') }}
             where organization_id = '1a2b43ce-44a1-40fc-9de0-f2620ad52e4c'
         )
         and rep.invoice_status in ('paid', 'processing')
