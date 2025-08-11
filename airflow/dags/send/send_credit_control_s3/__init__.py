@@ -63,7 +63,7 @@ def main():
         analysed_month = context["params"].get("analysed_month")
 
         if not analysed_month:
-            analysed_month = context.get("data_interval_start").strftime("%Y-%m-%d")
+            analysed_month = context.get("data_interval_start").strftime("%Y-%m-01")
 
         unload_sql = f"""
             USE SCHEMA {raw_db}.API;
