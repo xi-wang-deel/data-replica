@@ -22,6 +22,7 @@ include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
+include: "/looker/views/payroll/payroll/*/adjustments_ocr_results.view.lkml"
 
 
 
@@ -399,6 +400,13 @@ explore: unified_adjustments {
     type: left_outer
     relationship: many_to_one
     sql_on: ${unified_adjustments.contract_oid} = ${dim_eor_contracts.contract_oid} ;;
+  }
+  join: adjustments_ocr_results {
+    from: adjustments_ocr_results
+    view_label: "OCR Results"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${adjustments_ai_verify_adjustment_histories.attachment_id} = ${adjustments_ocr_results.attachment_id} ;;
   }
 }
 
