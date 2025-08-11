@@ -15,7 +15,7 @@ with accounting_integrations_churn as (
         initcap(integration_name) as integration_name,
         is_accounting_integration_churned,
         deleted_month
-    from {{ ref('fact_integration_monthly_activity') }}
+    from {{ ref('fact_integration_monthly_activity') }} as churn
     -- Filter to churns or deletions occurred in the previous month
     where
         activity_month = date_trunc('month', dateadd(month, -1, current_date))
@@ -23,6 +23,18 @@ with accounting_integrations_churn as (
         and (
             is_accounting_integration_churned = true
             or deleted_month = date_trunc('month', dateadd(month, -1, current_date))
+        )
+        -- Exclude churns where the same organization still has active integrations of the same type
+        and not exists (
+            select 1
+            from {{ ref('fact_integration_monthly_activity') }} as active
+            where
+                active.organization_id = churn.organization_id
+                and active.integration_name = churn.integration_name
+                and active.activity_month = date_trunc('month', dateadd(month, -1, current_date))
+                and active.integration_category = 'accounting'
+                and active.is_accounting_integration_churned = false
+                and active.deleted_month is null
         )
 
 ),
