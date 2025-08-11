@@ -168,3 +168,7 @@ Sum of prepaid billing credits, in USD. Comes from hourly report, data only avai
 {% docs int_invoice_attributes__invoice_categories %}
 Extra categorization for invoices with custom logic, using the invoice category field, contract id, custom_contract_type and product_category_custom
 {% enddocs %}
+
+{% docs int_invoice_attributes__is_paid_on_time %}
+Flags if an invoice is paid on time. True if paid on time (on or before due date), false if paid late (after due date)
+{% enddocs %}

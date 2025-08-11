@@ -196,3 +196,7 @@ models:
       - name: invoice_categories
         description: |
           {{ doc("int_invoice_attributes__invoice_categories") }}
+
+      - name: is_paid_on_time
+        description: |
+          {{ doc("int_invoice_attributes__is_paid_on_time") }}

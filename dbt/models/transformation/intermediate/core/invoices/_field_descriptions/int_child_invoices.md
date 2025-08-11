@@ -431,3 +431,7 @@ Number of days until invoice is due
 {% docs int_child_invoices__invoice_pdf_document_label %}
 The document label id that is displayed on the invoice PDF, in the format "INV-XXXX-XXXXXX"
 {% enddocs %}
+
+{% docs int_invoice_attributes__is_paid_with_autopay %}
+Flags if an invoice is paid with autopay -> true if the invoice is paid with autobilling and the payment method type is pull
+{% enddocs %}

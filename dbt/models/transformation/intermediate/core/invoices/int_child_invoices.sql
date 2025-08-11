@@ -266,6 +266,7 @@ final as (
         i.is_payable_off_platform,
         i._fivetran_deleted,
         autobilling.payment_statement_id is not null as is_paid_with_auto_billing,
+        iff(is_paid_with_auto_billing = true and i.payment_method_type = 'pull', true, false) as is_paid_with_autopay,
         -- Dates
         i.released_by_date,
         i.period_end,

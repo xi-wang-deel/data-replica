@@ -112,6 +112,7 @@ final as (
         terminate_contract_after_payment,
         is_payable_off_platform,
         is_paid_with_auto_billing,
+        is_paid_with_autopay,
         _fivetran_deleted,
         -- Dates
         released_by_date,

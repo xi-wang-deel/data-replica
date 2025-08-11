@@ -407,8 +407,7 @@ org_invoice_rank as (
     select
         i.organization_id,
         i.invoice_id,
-        ia.days_paid_before_due,
-        rank() over (partition by i.organization_id order by i.due_date asc) as invoice_rank
+        ia.is_paid_on_time
     from {{ ref('int_child_invoices') }} as i
         left join {{ ref('int_invoice_attributes') }} as ia
             on i.invoice_id = ia.invoice_id
@@ -416,17 +415,16 @@ org_invoice_rank as (
         i.due_date is not null
         and i.type not ilike 'payment_processing_fee'
         and i.due_date <= current_date()
+    qualify rank() over (partition by i.organization_id order by i.due_date asc) = 1
 ),
 
-org_has_first_invoices_paid_on_time as (
+-- we get the list of orgs that had at least 1 invoice paid late in their first batch of invoices
+org_has_first_invoices_not_paid_on_time as (
     select distinct organization_id
     from org_invoice_rank
     where
-        -- getting only first batch of invoices
-        invoice_rank = 1
-        -- invoices paid before they were due, nulls are excluded because they mean
-        -- they have null due date or pay / money received at, which would mean not paid
-        and days_paid_before_due > 0
+        -- invoices paid after they were due
+        is_paid_on_time = false
 ),
 
 ea_redlining_enabled_date as (
@@ -982,7 +980,7 @@ final as (
         cca.is_eor_contract_onboarding_blocked,
         cca.is_increasing_eor_spending_blocked,
         cca.is_gp_deposit_refunds_blocked,
-        iff(fip.organization_id is null, false, true) as has_paid_all_first_invoices_ontime,
+        iff(fip.organization_id is null, true, false) as has_paid_all_first_invoices_ontime,
 
 
         -- Dates
@@ -1182,7 +1180,7 @@ final as (
             on org.organization_id = tpo.organization_id
         left join active_deel_talent_orgs as ado
             on org.organization_id = ado.organization_id
-        left join org_has_first_invoices_paid_on_time as fip
+        left join org_has_first_invoices_not_paid_on_time as fip
             on org.organization_id = fip.organization_id
         left join orgs_not_paying_engage_plugins as onpep
             on org.organization_id = onpep.organization_id

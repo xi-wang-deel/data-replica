@@ -529,6 +529,8 @@ invoice_contract_type_attributes as (
                 then
                     datediff('day', coalesce(i.money_received_at, i.paid_at), i.due_date)
         end as days_paid_before_due,
+        -- coalescing because null means -> no paid at / money received at
+        iff(coalesce(days_paid_before_due, -100) > 0, true, false) as is_paid_on_time,
         cbt.client_balance_transactions_amount,
         sum(i.payment_amount) over (partition by transactions_totals.payments_transaction_id) as total_payment_amount,
         transactions_totals.invoice_transactions_amount * i.payment_amount / total_payment_amount as invoice_transactions_amount,
@@ -765,6 +767,7 @@ final as (
         is_gp_one_off_invoice,
         is_issued_via_billing_service,
         has_payment_adjustment,
+        is_paid_on_time,
 
         -- Dates
         days_since_due_date,
