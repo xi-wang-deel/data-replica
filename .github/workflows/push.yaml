@@ -56,8 +56,8 @@ jobs:
       - name: Append renamed files
         id: append-renamed-files
         env:
-          DELETED_FILES: ${{ steps.changed-files.outputs.deleted_files }}
-          RENAMED_FILES: ${{ steps.changed-files.outputs.renamed_files }}
+          DELETED_FILES: ${{ env.deleted_files }}
+          RENAMED_FILES: ${{ env.renamed_files }}
         run: | 
           IFS=' ' read -r -a array <<< "$RENAMED_FILES"
           new_deleted_files=""
@@ -72,7 +72,7 @@ jobs:
       - name: Get change dbt files
         id: changed-dbt-files
         env:
-          CHANGED_FILES: ${{ steps.changed-files.outputs.changed_files }}
+          CHANGED_FILES: ${{ env.changed_files }}
         run: |
           EMPTY_ARRAY=()
           echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
@@ -142,8 +142,8 @@ jobs:
           AIRFLOW_VERSION: ${{ env.AIRFLOW_VERSION }}
           S3_PATH: ${{ env.S3_PATH }}
           SYNC_MODE: ${{ env.SYNC_MODE }}
-          CHANGED_FILES: ${{ steps.changed-files.outputs.changed_files }}
-          DELETED_FILES: ${{ steps.append-renamed-files.outputs.deleted_files }}
+          CHANGED_FILES: ${{ env.changed_files }}
+          DELETED_FILES: ${{ env.deleted_files }}
           SYNC_DBT_METADATA: ${{ env.SYNC_DBT_METADATA }}
       
       - name: dbt clean
