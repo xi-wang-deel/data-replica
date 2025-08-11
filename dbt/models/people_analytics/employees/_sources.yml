@@ -21,3 +21,4 @@ sources:
       - name: equity_promotions_grant
       - name: equity_transfers_grant
       - name: pmc_calibration_scores
+      - name: new_hires_equity
