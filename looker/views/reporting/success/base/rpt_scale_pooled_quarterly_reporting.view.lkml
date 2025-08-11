@@ -105,6 +105,22 @@ view: rpt_scale_pooled_quarterly_reporting {
     value_format_name: usd_0
   }
 
+  dimension: csqls_generated_ {
+    label: "CSQLs Generated"
+    type: number
+    sql: ${TABLE}.csqls_generated ;;
+    description: "Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: csqls_generated_in_quarter_ {
+    label: "CSQLs Generated in Quarter"
+    type: number
+    sql: ${TABLE}.csqls_generated_in_quarter ;;
+    description: "Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Quarter."
+    value_format_name: decimal_0
+  }
+
   dimension: was_scale_pooled_eolq {
     label: "Was Scale Pooled EOLQ"
     type: yesno
@@ -119,17 +135,24 @@ view: rpt_scale_pooled_quarterly_reporting {
     description: "Flag indicating if the organization hasn't churned, but has no ARR in the Reporting Month (organization is at risk of churning)."
   }
 
-  dimension: has_churned {
-    label: "Has Churned"
+  dimension: is_churned {
+    label: "Is Churned"
     type: yesno
-    sql: ${TABLE}.has_churned ;;
-    description: "Flag indicating if the organization has churned during the Reporting Quarter."
+    sql: ${TABLE}.is_churned ;;
+    description: "Flag indicating if the organization is churned as of the Reporting Month."
   }
 
-  dimension: has_churned_in_start_month {
+  dimension: is_churning {
+    label: "Is Churning"
+    type: yesno
+    sql: ${TABLE}.is_churning ;;
+    description: "Flag indicating if the organization is churning in the Reporting Month."
+  }
+
+  dimension: is_churned_in_start_month {
     label: "Has Churned In Start Month"
     type: yesno
-    sql: ${TABLE}.has_churned_in_start_month ;;
+    sql: ${TABLE}.is_churned_in_start_month ;;
     description: "Flag indicating if the organization has churned in the 1st month of the Reporting Quarter."
   }
 
@@ -158,7 +181,7 @@ view: rpt_scale_pooled_quarterly_reporting {
     label: "Is New Client In Scale"
     type: yesno
     sql: ${TABLE}.is_new_client_in_scale ;;
-    description: "Flag indicating if the organization is new (Organization ID was null at the end of the previous quarter) and is currently in Scale."
+    description: "Flag indicating if the organization is new (Organization ID was null or hadn't recorded any SaaS revenue ever as of the end of the previous quarter) and is currently in Scale."
   }
 
   dimension: has_churn_main_reason {

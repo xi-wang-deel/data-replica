@@ -80,6 +80,24 @@ view: +rpt_scale_pooled_quarterly_reporting {
     value_format_name: percent_0
   }
 
+  measure: csqls_generated {
+    group_label: "General Measures"
+    label: "CSQLs Generated"
+    description: "Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Month."
+    sql: ${csqls_generated_} ;;
+    type: sum
+    value_format_name: decimal_0
+  }
+
+  measure: csqls_generated_in_quarter {
+    group_label: "General Measures"
+    label: "CSQLs Generated in Quarter"
+    description: "Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Quarter."
+    sql: ${csqls_generated_in_quarter_} ;;
+    type: sum
+    value_format_name: decimal_0
+  }
+
   ###---REVENUE---###
   measure: base_arr_usd {
     group_label: "Revenue Measures"
@@ -139,7 +157,7 @@ view: +rpt_scale_pooled_quarterly_reporting {
     label: "Count Organizations Churned"
     description: "Count of unique churned organizations."
     sql: ${organization_id} ;;
-    filters: [has_churned: "Yes"]
+    filters: [is_churned: "Yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -158,7 +176,7 @@ view: +rpt_scale_pooled_quarterly_reporting {
     label: "Count Organizations Churned (excl. contracting-in)"
     description: "Count of unique churned organizations, excluding the ones that have contracted-in."
     sql: ${organization_id} ;;
-    filters: [has_churned: "Yes", has_contracted_in: "No"]
+    filters: [is_churned: "Yes", has_contracted_in: "No"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -177,7 +195,7 @@ view: +rpt_scale_pooled_quarterly_reporting {
     label: "Count Organizations Churned (after contracting-in)"
     description: "Count of unique churned organizations that have contracted-in."
     sql: ${organization_id} ;;
-    filters: [has_churned: "Yes", has_contracted_in: "Yes"]
+    filters: [is_churned: "Yes", has_contracted_in: "Yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -196,7 +214,7 @@ view: +rpt_scale_pooled_quarterly_reporting {
     label: "Count Organizations Churned (With Main Reason)"
     description: "Count of unique churned organizations that have a churn main reason associated."
     sql: ${organization_id} ;;
-    filters: [has_churned: "Yes", has_churn_main_reason: "Yes"]
+    filters: [is_churned: "Yes", has_churn_main_reason: "Yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -208,6 +226,44 @@ view: +rpt_scale_pooled_quarterly_reporting {
     sql: ${count_organizations_churned_with_main_reason} / nullif(${count_organizations_churned}, 0) ;;
     type: number
     value_format_name: percent_0
+  }
+
+  measure: count_organizations_churning {
+    group_label: "Churn Measures"
+    label: "Count Organizations Churning"
+    description: "Count of unique churning organizations."
+    sql: ${organization_id} ;;
+    filters: [is_churning: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: perc_organizations_churning {
+    group_label: "Churn Measures"
+    label: "% Organizations Churning"
+    description: "% of churning organizations."
+    sql: ${count_organizations_churning} / nullif(${count_organizations}, 0) ;;
+    type: number
+    value_format_name: percent_1
+  }
+
+  measure: count_organizations_churning_excl_contracting_in {
+    group_label: "Churn Measures"
+    label: "Count Organizations Churning (excl. contracting-in)"
+    description: "Count of unique churning organizations, excluding the ones that have contracted-in."
+    sql: ${organization_id} ;;
+    filters: [is_churning: "Yes", has_contracted_in: "No"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: perc_organizations_churning_excl_contracting_in {
+    group_label: "Churn Measures"
+    label: "% Organizations Churning (excl. contracting-in)"
+    description: "% of churning organizations, excluding the ones that have contracted-in."
+    sql: ${count_organizations_churning_excl_contracting_in} / nullif(${count_organizations}, 0) ;;
+    type: number
+    value_format_name: percent_1
   }
 
 #}
