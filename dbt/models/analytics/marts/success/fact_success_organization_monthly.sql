@@ -297,6 +297,20 @@ cs_csat as (
         1, 2
 ),
 
+-- Retrieve CSQL generation
+csql_generation as (
+    select
+        account_id,
+        date_trunc(month, referral_created_at) as csql_generation_month,
+        count(referral_id) as count_csqls_generated
+
+    from {{ ref('salesforce_referrals') }}
+
+    where lower(referral_stage) not in ('unqualified', 'submitted')
+
+    group by all
+),
+
 /**********************************************************************
 **                         CALCULATION CTEs                          **
 **********************************************************************/
@@ -597,7 +611,8 @@ final as (
         irwm.mrr_expanded_workers_mom,
         irwm.mrr_new_workers_mom,
         irwm.mrr_returned_workers_mom,
-        irwm.mrr_won_back_workers_mom
+        irwm.mrr_won_back_workers_mom,
+        cg.count_csqls_generated
 
     from irome_lagged as iromel
         left join order_forms as ofs
@@ -621,6 +636,10 @@ final as (
             on
                 iromel.organization_id = irwm.organization_id
                 and iromel.reporting_month = irwm.reporting_month
+        left join csql_generation as cg
+            on
+                iromel.account_id = cg.account_id
+                and iromel.reporting_month = cg.csql_generation_month
 )
 
 select *

@@ -42,6 +42,14 @@ Organization's ARR at Locking Month.
 Organization's ARR at Reporting Month.
 {% enddocs %}
 
+{% docs rpt_scale_pooled_quarterly_reporting__count_csqls_generated %}
+Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Month.
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__count_csqls_generated_in_quarter %}
+Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Quarter.
+{% enddocs %}
+
 {% docs rpt_scale_pooled_quarterly_reporting__was_scale_pooled_eolq %}
 Flag indicating if the organization was in the Scale Pooled segment at the end of the previous quarter.
 {% enddocs %}
@@ -50,11 +58,15 @@ Flag indicating if the organization was in the Scale Pooled segment at the end o
 Flag indicating if the organization hasn't churned, but has no ARR in the Reporting Month (organization is at risk of churning).
 {% enddocs %}
 
-{% docs rpt_scale_pooled_quarterly_reporting__has_churned %}
-Flag indicating if the organization has churned during the Reporting Quarter.
+{% docs rpt_scale_pooled_quarterly_reporting__is_churned %}
+Flag indicating if the organization is churned as of the Reporting Month.
 {% enddocs %}
 
-{% docs rpt_scale_pooled_quarterly_reporting__has_churned_in_start_month %}
+{% docs rpt_scale_pooled_quarterly_reporting__is_churning %}
+Flag indicating if the organization is churning in the Reporting Month.
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__is_churned_in_start_month %}
 Flag indicating if the organization has churned in the 1st month of the Reporting Quarter.
 {% enddocs %}
 
@@ -71,7 +83,7 @@ Flag indicating if the organization hasn't churned and moved to a higher CSM seg
 {% enddocs %}
 
 {% docs rpt_scale_pooled_quarterly_reporting__is_new_client_in_scale %}
-Flag indicating if the organization is new (Organization ID was null at the end of the previous quarter) and is currently in Scale.
+Flag indicating if the organization is new (Organization ID was null or hadn't recorded any SaaS revenue ever as of the end of the previous quarter) and is currently in Scale.
 {% enddocs %}
 
 {% docs rpt_scale_pooled_quarterly_reporting__has_churn_main_reason %}

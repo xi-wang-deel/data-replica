@@ -247,3 +247,7 @@ Total count of escalations created 2 months prior to the Reporting Month.
 {% docs fact_success_organization_monthly__total_escalations_3m %}
 Total count of escalations created 3 months prior to the Reporting Month.
 {% enddocs %}
+
+{% docs fact_success_organization_monthly__count_csqls_generated %}
+Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Month.
+{% enddocs %}

@@ -546,3 +546,7 @@ models:
       - name: mrr_won_back_workers_mom
         description: |
           {{ doc("int_retention_worker_monthly__mrr_won_back_mom") }}
+
+      - name: count_csqls_generated
+        description: |
+          {{ doc("fact_success_organization_monthly__count_csqls_generated") }}

@@ -7,12 +7,10 @@
     tags = ['daily'],
 ) }}
 
--- query
-
 with
 
 fact_success_organization_monthly_enriched as (
-    select distinct
+    select
         dateadd(day, -1, date_trunc(quarter, reporting_month)) as locking_date,
         dateadd(month, -1, date_trunc(quarter, reporting_month)) as locking_month,
         reporting_month,
@@ -23,6 +21,10 @@ fact_success_organization_monthly_enriched as (
         csm_client_segment,
         csm_journey,
         ifnull(saas_revenue_usd * 12, 0) as arr_usd,
+        sum(saas_revenue_usd) over 
+            (partition by organization_id order by reporting_month asc rows between unbounded preceding and current row)
+        as historical_saas_revenue_usd,
+        ifnull(historical_saas_revenue_usd, 0) = 0 as had_no_revenue_ever,
         is_active_start_of_month,
         is_churning_end_of_month,
         is_churned_end_of_month,
@@ -30,7 +32,9 @@ fact_success_organization_monthly_enriched as (
         lag(csm_client_segment, 3, null) 
             over (partition by organization_id order by reporting_month asc) as csm_client_segment_3m,
         lag(is_active_start_of_month, 6, 0) 
-            over (partition by organization_id order by reporting_month asc) as was_active_6_months_before
+            over (partition by organization_id order by reporting_month asc) as was_active_6_months_before,
+        count_csqls_generated,
+        sum(count_csqls_generated) over (partition by organization_id, locking_month) as count_csqls_generated_in_quarter
 
     from
         {{ ref('fact_success_organization_monthly') }}
@@ -41,9 +45,9 @@ scale_pooled_metrics as (
         fsome.organization_id,
         fsome.locking_date,
         fsome.locking_month,
-        selq.csm_client_segment as base_csm_client_segment,
-        selq.csm_client_segment_3m as base_csm_client_segment_3m,
-        selq.arr_usd as base_arr_usd,
+        eolq.csm_client_segment as base_csm_client_segment,
+        eolq.csm_client_segment_3m as base_csm_client_segment_3m,
+        eolq.arr_usd as base_arr_usd,
         fsome.reporting_month,
         fsome.csm_id,
         fsome.csm_name,
@@ -126,20 +130,21 @@ scale_pooled_metrics as (
         end as scale_movement_simplified,
         -- This condition must be applied to most reports
         (
-            selq.csm_client_segment = 'smb - pooled scale'
-            and selq.is_active_start_of_month
-            and not selq.is_churned_end_of_month
-            and selq.was_active_6_months_before
+            eolq.csm_client_segment = 'smb - pooled scale'
+            and eolq.is_active_start_of_month
+            and not eolq.is_churned_end_of_month
+            and eolq.was_active_6_months_before
         ) as was_scale_pooled_eolq,
         (
             fsome.arr_usd = 0
             and not fsome.is_churned_end_of_month
         ) as is_at_risk,
-        fsome.is_churned_end_of_month as has_churned,
+        fsome.is_churned_end_of_month as is_churned,
+        fsome.is_churning_end_of_month as is_churning,
         (
             fsome.reporting_month = dateadd(month, 1, fsome.locking_month)
             and fsome.is_churned_end_of_month
-        ) as has_churned_in_start_month,
+        ) as is_churned_in_start_month,
         (
             fsome.arr_usd = 0
             and base_arr_usd = 0
@@ -155,25 +160,31 @@ scale_pooled_metrics as (
         ) as has_graduated,
         (
             -- Condition added to track new clients that immediately fall into the segment
-            selq.organization_id is null
+            (
+                eolq.organization_id is null
+                or eolq.had_no_revenue_ever
+            )
             and fsome.csm_client_segment = 'smb - pooled scale'
         ) as is_new_client_in_scale,
-        iff(has_churned, fsome.churn_main_reason_current_, '') as churn_main_reason_current,
-        churn_main_reason_current <> '' as has_churn_main_reason
+        iff(is_churned, fsome.churn_main_reason_current_, '') as churn_main_reason_current,
+        churn_main_reason_current <> '' as has_churn_main_reason,
+        fsome.count_csqls_generated,
+        fsome.count_csqls_generated_in_quarter
 
     from
         fact_success_organization_monthly_enriched as fsome
-        left join fact_success_organization_monthly_enriched as selq
+        -- End Of Last Quarter
+        left join fact_success_organization_monthly_enriched as eolq
             on
-                fsome.organization_id = selq.organization_id
-                and fsome.locking_month = selq.reporting_month
+                fsome.organization_id = eolq.organization_id
+                and fsome.locking_month = eolq.reporting_month
     
     where
         (
-            selq.csm_client_segment = 'smb - pooled scale'
+            eolq.csm_client_segment = 'smb - pooled scale'
             or (
                 -- Condition added to track new clients that immediately fall into the segment
-                selq.organization_id is null
+                eolq.organization_id is null
                 and fsome.csm_client_segment = 'smb - pooled scale'
             )
         )
@@ -200,12 +211,15 @@ final as (
         -- Numerics
         base_arr_usd,
         arr_usd,
+        count_csqls_generated,
+        count_csqls_generated_in_quarter,
 
         -- Booleans
         was_scale_pooled_eolq,
         is_at_risk,
-        has_churned,
-        has_churned_in_start_month,
+        is_churned,
+        is_churning,
+        is_churned_in_start_month,
         has_no_arr_since_locking_month,
         has_contracted_in,
         has_graduated,
