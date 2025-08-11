@@ -25,7 +25,7 @@ payroll_submission as (
         min(created_at) as first_payroll_submitted_at,
         max(created_at) as last_payroll_submitted_at
     from payroll_event_steps
-    where action = 'SUBMIT_REPORT'
+    where action in ('SUBMIT_REPORT', 'PAYROLL_SUBMISSION_CLIENT_APPROVE')
     group by 1
 ),
 
