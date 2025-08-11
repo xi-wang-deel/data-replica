@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: int_deel_it_contracts_to_users
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that maps contracts to users with their contract sequence and product category information.
+      This model provides a comprehensive view of user contract history, including first contract dates
+      and product categories for both rental and purchase contracts.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_contracts_to_users__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("int_deel_it_contracts_to_users__user_id") }}
+
+      - name: created_date
+        description: |
+          {{ doc("int_deel_it_contracts_to_users__created_date") }}
+
+      - name: idx_contract_users
+        description: |
+          {{ doc("int_deel_it_contracts_to_users__idx_contract_users") }}
+
+      - name: first_contract_date
+        description: |
+          {{ doc("int_deel_it_contracts_to_users__first_contract_date") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_deel_it_contracts_to_users__product_category") }} 

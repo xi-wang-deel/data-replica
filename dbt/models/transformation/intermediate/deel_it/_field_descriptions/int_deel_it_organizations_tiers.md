@@ -1,8 +1,6 @@
 # int_deel_it_organizations_tiers
 
-{% docs int_deel_it_organizations_tiers__unique_key %}
-Surrogate key generated from organization_id, contract_id, and daily_date to ensure unique identification of each daily organization tier record.
-{% enddocs %}
+
 
 {% docs int_deel_it_organizations_tiers__organization_id %}
 TBD

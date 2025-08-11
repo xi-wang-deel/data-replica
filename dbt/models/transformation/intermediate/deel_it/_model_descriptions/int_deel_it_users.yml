@@ -1,0 +1,171 @@
+version: 2
+
+models:
+  - name: int_deel_it_users
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive intermediate model that consolidates user information including profile details,
+      location data, contract history, equipment status, and policy information. This model provides
+      a complete view of users with their organizational context, equipment history, and policy details.
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("int_deel_it_users__user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deel_profile_uuid
+        description: |
+          {{ doc("int_deel_it_users__deel_profile_uuid") }}
+
+      - name: deel_hris_profile_uuid
+        description: |
+          {{ doc("int_deel_it_users__deel_hris_profile_uuid") }}
+
+      - name: user_name
+        description: |
+          {{ doc("int_deel_it_users__user_name") }}
+
+      - name: work_email
+        description: |
+          {{ doc("int_deel_it_users__work_email") }}
+
+      - name: personal_email
+        description: |
+          {{ doc("int_deel_it_users__personal_email") }}
+
+      - name: work_email_domain
+        description: |
+          {{ doc("int_deel_it_users__work_email_domain") }}
+
+      - name: email_target
+        description: |
+          {{ doc("int_deel_it_users__email_target") }}
+
+      - name: created_date
+        description: |
+          {{ doc("int_deel_it_users__created_date") }}
+
+      - name: employee_start_date
+        description: |
+          {{ doc("int_deel_it_users__employee_start_date") }}
+
+      - name: state
+        description: |
+          {{ doc("int_deel_it_users__state") }}
+
+      - name: country_code
+        description: |
+          {{ doc("int_deel_it_users__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_deel_it_users__country_name") }}
+
+      - name: region
+        description: |
+          {{ doc("int_deel_it_users__region") }}
+
+      - name: is_core
+        description: |
+          {{ doc("int_deel_it_users__is_core") }}
+
+      - name: is_offboarded
+        description: |
+          {{ doc("int_deel_it_users__is_offboarded") }}
+
+      - name: offboarded_at
+        description: |
+          {{ doc("int_deel_it_users__offboarded_at") }}
+
+      - name: offboarded_date
+        description: |
+          {{ doc("int_deel_it_users__offboarded_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_users__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_users__organization_name") }}
+
+      - name: zendesk_id
+        description: |
+          {{ doc("int_deel_it_users__zendesk_id") }}
+
+      - name: hardware_policy_name
+        description: |
+          {{ doc("int_deel_it_users__hardware_policy_name") }}
+
+      - name: hardware_allowance_amount
+        description: |
+          {{ doc("int_deel_it_users__hardware_allowance_amount") }}
+
+      - name: hardware_allowance_currency
+        description: |
+          {{ doc("int_deel_it_users__hardware_allowance_currency") }}
+
+      - name: budget_used
+        description: |
+          {{ doc("int_deel_it_users__budget_used") }}
+
+      - name: is_manager
+        description: |
+          {{ doc("int_deel_it_users__is_manager") }}
+
+      - name: user_first_contract_date
+        description: |
+          {{ doc("int_deel_it_users__user_first_contract_date") }}
+
+      - name: has_been_equipped
+        description: |
+          {{ doc("int_deel_it_users__has_been_equipped") }}
+
+      - name: first_login_at
+        description: |
+          {{ doc("int_deel_it_users__first_login_at") }}
+
+      - name: last_login_at
+        description: |
+          {{ doc("int_deel_it_users__last_login_at") }}
+
+      - name: has_logged_on
+        description: |
+          {{ doc("int_deel_it_users__has_logged_on") }}
+
+      - name: has_logged_on_more_then_once
+        description: |
+          {{ doc("int_deel_it_users__has_logged_on_more_then_once") }}
+
+      - name: user_first_laptop_contract_date
+        description: |
+          {{ doc("int_deel_it_users__user_first_laptop_contract_date") }}
+
+      - name: user_last_laptop_contract_end_date
+        description: |
+          {{ doc("int_deel_it_users__user_last_laptop_contract_end_date") }}
+
+      - name: has_been_equipped_with_laptop
+        description: |
+          {{ doc("int_deel_it_users__has_been_equipped_with_laptop") }}
+
+      - name: dse_completed
+        description: |
+          {{ doc("int_deel_it_users__dse_completed") }}
+
+      - name: first_dse_submission_date
+        description: |
+          {{ doc("int_deel_it_users__first_dse_submission_date") }}
+
+      - name: latest_dse_submission_date
+        description: |
+          {{ doc("int_deel_it_users__latest_dse_submission_date") }}
+
+      - name: seat_policy_type
+        description: |
+          {{ doc("int_deel_it_users__seat_policy_type") }} 

@@ -1,8 +1,6 @@
 # int_deel_it_item_procurement_prices
 
-{% docs int_deel_it_item_procurement_prices__unique_key %}
-TBD
-{% enddocs %}
+
 
 {% docs int_deel_it_item_procurement_prices__rental_contract_id %}
 TBD

@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__emails
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.emails source for downstream data modeling.
+      It cleans and transforms email data including domain extraction and login sequence ranking.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__emails__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: identity_id
+        description: |
+          {{ doc("stg_deel_it_public__emails__identity_id") }}
+      
+      - name: email_type
+        description: |
+          {{ doc("stg_deel_it_public__emails__email_type") }}
+      
+      - name: email_address
+        description: |
+          {{ doc("stg_deel_it_public__emails__email_address") }}
+      
+      - name: email_domain
+        description: |
+          {{ doc("stg_deel_it_public__emails__email_domain") }}
+      
+      - name: invited_at
+        description: |
+          {{ doc("stg_deel_it_public__emails__invited_at") }}
+      
+      - name: last_login_at
+        description: |
+          {{ doc("stg_deel_it_public__emails__last_login_at") }}
+      
+      - name: login_enabled
+        description: |
+          {{ doc("stg_deel_it_public__emails__login_enabled") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__emails__organization_id") }}
+      
+      - name: sign_in_provider
+        description: |
+          {{ doc("stg_deel_it_public__emails__sign_in_provider") }}
+      
+      - name: idx_identity_type_login_seq
+        description: |
+          {{ doc("stg_deel_it_public__emails__idx_identity_type_login_seq") }} 

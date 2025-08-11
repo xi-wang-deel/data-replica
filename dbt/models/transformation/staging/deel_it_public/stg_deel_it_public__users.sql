@@ -35,7 +35,8 @@ with final as (
         coalesce(first_login is not null, false) as has_logged_on,
         coalesce(cast(last_login as timestamp) > cast(first_login as timestamp), false) as has_logged_on_more_then_once
     from {{ source('deelit_public_stream', 'users') }}
-
+    --Remove deleted rows
+    where "_meta/op" != 'd'
 )
 
 select *

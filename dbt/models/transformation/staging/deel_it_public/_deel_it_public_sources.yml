@@ -63,3 +63,6 @@ sources:
       - name: hofy_warehouse_bins
       - name: organization_asset_details
       - name: contract_expiry_settings
+      - name: emails
+      - name: dse_assessment_results
+      - name: hardware_policies

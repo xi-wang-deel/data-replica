@@ -1,8 +1,6 @@
 # int_deel_it_item_inventory_daily
 
-{% docs int_deel_it_item_inventory_daily__unique_key %}
-TBD
-{% enddocs %}
+
 
 {% docs int_deel_it_item_inventory_daily__date_day %}
 TBD

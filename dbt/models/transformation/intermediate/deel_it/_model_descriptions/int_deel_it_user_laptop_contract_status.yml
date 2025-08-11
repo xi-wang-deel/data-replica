@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: int_deel_it_user_laptop_contract_status
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that tracks laptop contract status for users, including first laptop booking dates
+      and last contract end dates. This model consolidates both rental and purchase laptop contracts
+      to provide a comprehensive view of user laptop contract history and current status.
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("int_deel_it_user_laptop_contract_status__user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: first_laptop_booked
+        description: |
+          {{ doc("int_deel_it_user_laptop_contract_status__first_laptop_booked") }}
+
+      - name: last_laptop_contract_ended
+        description: |
+          {{ doc("int_deel_it_user_laptop_contract_status__last_laptop_contract_ended") }} 

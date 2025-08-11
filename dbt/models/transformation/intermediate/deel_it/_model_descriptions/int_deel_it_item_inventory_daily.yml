@@ -11,7 +11,7 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("int_deel_it_item_inventory_daily__unique_key") }}
+          {{ doc("common_fields__unique_key") }}
         data_tests:
           - unique
           - not_null
