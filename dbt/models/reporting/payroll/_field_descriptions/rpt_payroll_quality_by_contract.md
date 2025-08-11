@@ -512,3 +512,11 @@ The reason why the rerun was excecuted per cycle: Deel, Client or Both.
 {% docs rpt_payroll_quality_by_contract__count_items_adjusted_on_payroll_report %}
 Count the number of items that were adjusted on the payroll report of the cycle
 {% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__was_payroll_approved_late %}
+TRUE if the cycle was approved after the expected approved date
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_payslip_published_ontime_justified %}
+If the cycle was approved late then the payslips is justified to be ontime even if it was late
+{% enddocs %}

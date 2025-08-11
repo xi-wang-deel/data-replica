@@ -495,3 +495,11 @@ models:
       - name: was_cycle_accurate
         description: |
           {{ doc("rpt_payroll_quality_by_contract__was_cycle_accurate") }}
+      
+      - name: was_payroll_approved_late
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_payroll_approved_late") }}
+
+      - name: has_payslip_published_ontime_justified
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_payslip_published_ontime_justified") }}

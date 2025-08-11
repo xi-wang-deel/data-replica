@@ -492,7 +492,14 @@ quality_join as (
             when date_trunc(day, coalesce(pr.request_created_at, pp.last_request_created_at)) <= pc.expected_pay_date then 'on_time'
             when date_trunc(day, coalesce(pr.request_created_at, pp.last_request_created_at)) > pc.expected_pay_date then 'late'
         end as payment_request_status,
+        coalesce(date_trunc(day, pc.first_payroll_approved_at) > pc.expected_payroll_approval_date, false) as was_payroll_approved_late,
         coalesce(date_trunc(day, pp.last_payslip_published_at) <= pp.expected_payslips_published_date, false) as has_payslip_published_ontime,
+        case
+            when pp.last_payslip_published_at is null then false
+            when date_trunc('day', pc.first_payroll_approved_at) > pc.expected_payroll_approval_date then true
+            when date_trunc('day', pp.last_payslip_published_at) <= pp.expected_payslips_published_date then true
+            else false
+        end as has_payslip_published_ontime_justified,
         coalesce(gc.count_g2n_after_payroll_published > 0, false) as has_g2n_generated_after_payroll_published,
         coalesce(
             coalesce(i.count_items_adjusted_on_payroll_report, 0) = 0
@@ -684,7 +691,7 @@ quality_cat as (
             when payment_request_status = 'missing_calendar' then 'missing_calendar'
             when payment_request_status = 'missing_payment' then 'missing_payment'
             when
-                has_payslip_published_ontime = true
+                has_payslip_published_ontime_justified = true
                 and was_payment_ontime = true
                 and has_g2n_generated_after_payroll_published = false
                 and has_customer_contact = false
@@ -703,7 +710,8 @@ quality_cat as (
                 or was_payroll_not_published = true
                 then 'bad'
             when
-                has_payslip_published_ontime = true
+                has_payslip_published_ontime_justified
+                = true
                 and was_payment_ontime = true
                 and was_payroll_published_ontime_check = true
                 then 'perfect'
@@ -742,7 +750,7 @@ quality_cat as (
                 or was_payroll_not_published = true
                 then 'bad'
             when
-                has_payslip_published_ontime = true
+                has_payslip_published_ontime_justified = true
                 and was_rejected_by_client = false
                 and was_payment_ontime = true
                 and has_single_g2n_uploaded = true
@@ -867,6 +875,7 @@ final as (
         was_payroll_submission_late,
         was_payroll_submission_late_more_than_2days,
         has_payslip_published_ontime,
+        has_payslip_published_ontime_justified,
         has_payslip_reuploaded_after_publishing_date,
         has_package_rejected,
         has_payslip_deleted,
@@ -893,6 +902,7 @@ final as (
         was_payroll_published_late_1day_plus,
         has_net_pay_variance_post_approval,
         was_payroll_cycle_approved,
+        was_payroll_approved_late,
         has_payroll_component_enabled,
         is_sgp_insource_org,
         is_paygroup_org,
