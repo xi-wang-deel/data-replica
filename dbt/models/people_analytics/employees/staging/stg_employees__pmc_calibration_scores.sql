@@ -40,3 +40,4 @@ with final as (
 
 select *
 from final
+qualify row_number() over (partition by worker_id, cycle, calibrated_score order by calibrated_score desc) = 1
