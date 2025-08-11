@@ -52,6 +52,10 @@ Boolean indicating whether the pull request is merged.
 Sequential issue number within the repository.
 {% enddocs %}
 
+{% docs fact_github_pull_requests__jira_issue_key %}
+Parsed jira key from the title when present (e.g., abc-123).
+{% enddocs %}
+
 {% docs fact_github_pull_requests__js_files_changed %}
 number of js files changed in the pull request
 {% enddocs %}

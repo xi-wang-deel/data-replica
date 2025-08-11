@@ -1,6 +1,7 @@
 include: "../base/fact_github_pull_requests.view.lkml"
 
 view: +fact_github_pull_requests {
+  drill_fields: [issue_number, title, repository_name, created_at_date, merged_at_date, closed_at_date, n_commits, n_authors, lines_added]
 
 ##################
 #---DIMENSIONS---#
@@ -12,6 +13,14 @@ view: +fact_github_pull_requests {
     sql_end: ${merged_at_time} ;;
     intervals: [hour, day]
     description: "Time difference between the first commit made on the pull request and the merge."
+  }
+
+  dimension: issue_number {
+    type: string
+    link: {
+      label: "View Pull Request"
+      url: "https://github.com/letsdeel/{{ repository_name }}/pull/{{ issue_number }}"
+    }
   }
 
 ##################

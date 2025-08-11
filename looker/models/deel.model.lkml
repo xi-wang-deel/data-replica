@@ -188,11 +188,11 @@ include: "/looker/views/onboarding/verifications/*/*fact_cdd2_checks.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_poa_verifications.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_screenings.view.lkml"
 
+include: "/looker/views/ops/jira/refined/+fact_jira_issues.view.lkml"
 
 include: "/looker/views/reporting/product/onboarding/*/*rpt_product_adoption_date.view.lkml"
 include: "/looker/views/reporting/product/onboarding/*/**/*rpt_product_recommendation_ab_test.view.lkml"
 include: "/looker/views/reporting/product/deel_public/*/**/*rpt_organization_document_summary.view.lkml"
-
 
 
 
@@ -2991,6 +2991,7 @@ access_grant: can_view_github_data {
 
 explore: fact_github_pull_requests {
   required_access_grants: [can_view_github_data]
+  view_label: "» Pull Requests"
   label: "Github"
   join: authors_contributions {
     sql: LEFT JOIN LATERAL FLATTEN(input => fact_github_pull_requests.authors_contributions) AS authors_contributions ;;
@@ -3006,6 +3007,16 @@ explore: fact_github_pull_requests {
     sql_on: ${fact_github_pull_requests.repository_id} = ${dim_github_repository.repository_id} ;;
     relationship: many_to_one
   }
+
+  join: fact_jira_issues {
+    view_label: "JIRA Issues Details"
+    type: left_outer
+    sql_on: ${fact_github_pull_requests.jira_issue_key} = ${fact_jira_issues.issue_key} ;;
+    relationship: many_to_one
+    fields: [fact_jira_issues.issues_view_pure_set*]
+  }
+
+
 }
 
 # VALUE FORMATS

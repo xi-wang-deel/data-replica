@@ -93,6 +93,12 @@ view: fact_github_pull_requests {
     description: "is the PR made on dev or prod"
   }
 
+  dimension: jira_issue_key {
+    type: string
+    sql: ${TABLE}.jira_issue_key ;;
+    description: "Parsed jira key from the title when present (e.g., abc-123)."
+  }
+
   dimension: labels {
     type: string
     sql: ${TABLE}.labels ;;

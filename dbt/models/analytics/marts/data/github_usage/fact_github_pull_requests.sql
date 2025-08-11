@@ -128,6 +128,7 @@ final as (
         pr.state as state,
         pr.head_ref as head_ref,
         pr.base_ref as base_ref,
+        pr.jira_issue_key as jira_issue_key,
         pr.is_draft as is_draft,
         pr.is_dev as is_dev,
         pr.labels as labels,
