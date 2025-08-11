@@ -1806,7 +1806,8 @@ explore: dim_third_parties {
       view_label: "Payment Requests"
       type: left_outer
       relationship: many_to_many
-      sql_on: ${dim_third_parties.third_party_id} = ${fact_payment_requests.method_client_ref} ;;
+      sql_on: ${dim_third_parties.third_party_id} = ${fact_payment_requests.method_client_ref}
+              and ${dim_third_parties.legal_entity_id} = ${fact_payment_requests.legal_entity_id};;
   }
 
 }
