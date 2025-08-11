@@ -35,6 +35,7 @@ salesforce_contact_history as (
         left join account_users as au
             on ch.contact_id = au.contact_id
     where ch.field_changed = 'Contact_Status__c'
+        and ch.new_value in ('Unqualified', 'Nurture')
 ),
 
 salesforce_lead_history as (
@@ -45,6 +46,7 @@ salesforce_lead_history as (
         left join account_users as au
             on lh.lead_id = au.lead_id
     where lh.field_changed = 'Status'
+        and lh.new_value in ('Unqualified', 'Nurture')
 ),
 
 marketing_campaigns as (
@@ -210,6 +212,7 @@ final as (
         me.marketing_qualified_reason,
         me.marketing_qualified_reason_group,
         me.event_category as qualifying_event_category,
+        me.event_engagement_level as qualifying_event_engagement_level,
         me.event_label as qualifying_event_label,
         coalesce(me.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
         coalesce(me.marketing_program, 'no_marketing_program_attributed') as marketing_program,

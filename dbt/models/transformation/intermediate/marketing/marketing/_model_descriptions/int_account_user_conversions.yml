@@ -37,6 +37,10 @@ models:
         description: |
           {{ doc("int_account_user_events__event_label") }}
 
+      - name: qualifying_event_engagement_level
+        description: |
+          {{ doc("int_account_user_events__event_engagement_level") }}
+
       - name: marketing_qualified_reason
         description: |
           {{ doc("int_account_user_marketing_qualification__marketing_qualified_reason") }}
