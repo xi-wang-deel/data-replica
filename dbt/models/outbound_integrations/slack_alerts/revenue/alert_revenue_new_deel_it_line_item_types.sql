@@ -30,7 +30,7 @@ previous_alerts as (
     select f.value['TYPE']::string as type
     from {{ ref('stg_deel_airflow__slack_alert_results') }} as r,
         lateral flatten(input => r.query_results) as f
-    where r.dag_name = 'z_alert_revenue_new_deel_it_line_item_types'
+    where r.dag_name = 'z_alert_alert_revenue_new_deel_it_line_item_types'
 )
 
 
