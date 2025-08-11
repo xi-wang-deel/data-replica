@@ -12,16 +12,16 @@ class GithubHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the GithubHook with the specified arguments and keyword arguments.
     """
-    host = "https://api.github.com/"
 
     def __init__(self, *args, **kwargs):
-
+        host = "https://api.github.com/"
+        headers = {
+            "Authorization": f"token {Secrets.get_secret('GITHUB_AUTH_TOKEN')}",
+            "Accept": "application/vnd.github.v3+json",
+        }
         super().__init__(
-            host=self.host,
-            headers={
-                "Authorization": f"token {Secrets.get_secret('GITHUB_AUTH_TOKEN')}",
-                "Accept": "application/vnd.github.v3+json",
-            },
+            host=host,
+            headers=headers,
             *args,
             **kwargs
         )

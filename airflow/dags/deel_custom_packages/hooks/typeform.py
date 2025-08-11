@@ -12,10 +12,10 @@ class TypeformHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the TypeformHook with the specified arguments and keyword arguments.
     """
-    host = "https://api.typeform.com/"
-    token = Secrets.get_secret("TYPEFORM_API_TOKEN")
-    headers = {"Authorization": f"Bearer {token}"}
 
     def __init__(self, *args, **kwargs):
+        host = "https://api.typeform.com/"
+        token = Secrets.get_secret("TYPEFORM_API_TOKEN")
+        headers = {"Authorization": f"Bearer {token}"}
 
-        super().__init__(host=self.host, headers=self.headers, *args, **kwargs)
+        super().__init__(host=host, headers=headers, *args, **kwargs)
