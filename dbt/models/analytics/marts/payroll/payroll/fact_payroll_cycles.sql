@@ -576,6 +576,12 @@ salary_payout_package as (
     group by all
 ),
 
+auto_cycles as (
+    select entity_id as payroll_event_id
+    from {{ ref('stg_deel_payroll_management_metadata') }}
+    where key = 'isAutomated'
+),
+
 pms_cycle_actual_states as (
     select
         cycle_id,
@@ -733,6 +739,7 @@ final as (
         pe.is_rtp_automated,
         pe.is_entity_country_deel_enabled,
         pe.has_deel_local_enabled,
+        ac.payroll_event_id is not null as is_offcycle_automated,
 
         -- Dates
         pe.cycle_start_date,
@@ -849,6 +856,8 @@ final as (
             on pe.payroll_event_id = payslip_dl.payroll_event_external_id
         left join icp
             on pe.icp_id = icp.icp_id
+        left join auto_cycles as ac
+            on pe.payroll_event_id = ac.payroll_event_id
         left join pms_cycle_actual_states as pmsc
             on pe.payroll_event_id = pmsc.cycle_id
 )

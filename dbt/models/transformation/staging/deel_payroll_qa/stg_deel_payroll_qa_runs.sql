@@ -20,7 +20,7 @@ with final as (
         solved_flags_count,
         last_report_flags_count,
         pending_flags_count,
-        fixed_flags_count
+        fixed_flags_count,
         qa_type,
         aggregator_alias,
 
@@ -32,7 +32,7 @@ with final as (
 
         -- Timestamps
         created_at,
-        updated_at
+        updated_at,
 
         -- Semi-structured data
         metadata

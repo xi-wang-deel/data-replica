@@ -616,3 +616,7 @@ or the proximity to the expected date if the payment hasn’t yet been received.
 {% docs fact_payroll_cycles__has_active_autopublish_setting %}
 TRUE for cycles with ACTIVE auto publish configuration
 {% enddocs %}
+
+{% docs fact_payroll_cycles__is_offcycle_automated %}
+TRUE if the cycle was generated automatically using the Instant Offcycle feature
+{% enddocs %}

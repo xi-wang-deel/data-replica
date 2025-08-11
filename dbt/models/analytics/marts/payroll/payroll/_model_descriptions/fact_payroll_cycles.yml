@@ -658,6 +658,10 @@ models:
         description: |
           {{ doc("int_payroll_events__is_entity_country_deel_enabled") }}
 
+      - name: is_offcycle_automated
+        description: |
+          {{ doc("fact_payroll_cycles__is_offcycle_automated") }}
+          
       - name: pms_state
         description: |
           {{ doc("stg_landing__deel_payroll_management__cycles__state") }}

@@ -43,3 +43,11 @@ Solved flags count
 {% docs stg_deel_payroll_qa_runs__created_at %}
 QA runs created at
 {% enddocs %}
+
+{% docs stg_deel_payroll_qa_runs__updated_at %}
+QA runs updated at
+{% enddocs %}
+
+{% docs stg_deel_payroll_qa_runs__fixed_flags_count %}
+Fixed flags count
+{% enddocs %}
