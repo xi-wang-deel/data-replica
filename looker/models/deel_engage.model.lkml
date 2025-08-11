@@ -12,7 +12,7 @@ include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "../views/core/*/*dim_organization.view.lkml"
 include: "../views/core/*/*dim_hris_organization_users.view.lkml"
 include: "/looker/views/core/*/*dim_hris_profiles.view.lkml"
-include: "../views/core/*/*metrics_engage__bu_product_org_daily.view.lkml"
+include: "../views/deel_engage/*/*metrics_engage__bu_product_org_daily.view.lkml"
 
 include: "/looker/views/success/*/*cs_onboarding.view.lkml"
 include: "/looker/views/success/*/*fact_success_organization_monthly.view.lkml"

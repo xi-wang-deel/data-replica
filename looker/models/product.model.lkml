@@ -41,7 +41,7 @@ include: "/looker/views/core/*/*dim_organization_profiles.view.lkml"
 include: "/looker/views/core/*/*dim_shareholders.view.lkml"
 include: "/looker/views/core/*/*dim_team_profiles.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
-include: "/looker/views/core/*/*metrics_onboarding__product_org_daily.view.lkml"
+include: "/looker/views/onboarding/*/*metrics_onboarding__product_org_daily.view.lkml"
 include: "/looker/views/core/*/*churn_and_retention.view.lkml"
 include: "/looker/views/core/*/*fact_profile_events.view.lkml"
 

@@ -17,7 +17,7 @@ include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
 include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
-include: "/looker/views/core/*/*metrics_onboarding__product_org_daily.view.lkml"
+include: "/looker/views/onboarding/*/*metrics_onboarding__product_org_daily.view.lkml"
 include: "/looker/views/core/*/*dim_organization_settings.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
