@@ -49,11 +49,13 @@ success_plan as (
             dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.current_expected_go_live_date))),
             null
         ) as delay_cutoff_date_current,
-        iff(
-            lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'gp', 'embedded payroll', 'managed usp', 'peo'),
-            dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.target_go_live_date))),
-            null
-        ) as delay_cutoff_date_target,
+        case
+            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'gp', 'embedded payroll', 'managed usp', 'peo')
+                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.target_go_live_date)))
+            when lower(sp.success_plan_type) in ('hris', 'deel engage', 'deel ats', 'wfp', 'compensation')
+                then dateadd(day, 14, sp.target_go_live_date)
+            else null
+        end as delay_cutoff_date_target,
 
         coalesce(
             delay_cutoff_date_target is not null
@@ -62,7 +64,23 @@ success_plan as (
         ) as is_included_in_delay_analysis,
 
         fsm.first_status_movement_date,
-        datediff(day, sp.created_date, fsm.first_status_movement_date) as days_obm_assigned_to_first_status_movement
+        datediff(day, sp.created_date, fsm.first_status_movement_date) as days_obm_assigned_to_first_status_movement,
+
+        lower(success_plan_type) in (
+            'core',
+            'ic',
+            'eor',
+            'cor',
+            'peo',
+            'gp',
+            'embedded payroll',
+            'managed usp',
+            'hris',
+            'deel engage',
+            'deel ats',
+            'wfp',
+            'compensation'
+        ) as is_included_in_timeliness_analysis
 
     from
         {{ ref('int_gainsight_success_plan_by_product') }} as sp
@@ -95,8 +113,13 @@ sp_enriched_by_entity as (
     select
         sp.*,
         case
-            when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp') then dge.first_regular_approved_cycle_start_date::date
-            when lower(sp.success_plan_type) = 'peo' then dle.first_peo_regular_cycle_start_date::date
+            when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp') 
+                then dge.first_regular_approved_cycle_start_date::date
+            when lower(sp.success_plan_type) = 'peo' 
+                then dle.first_peo_regular_cycle_start_date::date
+            when lower(sp.success_plan_type) in ('hris', 'deel engage', 'deel ats', 'wfp', 'compensation')
+                then sp.closed_date
+            else null
         end as actual_go_live_date,
 
         -- Since there is no direct way to connect success plans with contracts, we must use a date based approach
@@ -273,7 +296,7 @@ spee_enriched_by_contract_payroll as (
             and spee.attribution_window_end_payroll >= contracts.contract_attribution_date_payroll
 
     where
-        spee.product in ('gp', 'peo', 'usp')
+        lower(spee.success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
 
     group by all
 ),
@@ -284,7 +307,7 @@ spee_enriched_by_contract_payroll as (
 -- * Actual Go-Live Date also depends on contract attribution
 -- Therefore, we must start by calculating Actual Go-Live Date 
 -- by looking at the minimum Contract Attribution Date within the attribution window...
-spee_enriched_by_contract_other_stg1 as (
+spee_enriched_by_contract_core_stg1 as (
     select
         spee.* exclude (actual_go_live_date),
         min(contracts.contract_attribution_date_other) as actual_go_live_date,
@@ -299,13 +322,13 @@ spee_enriched_by_contract_other_stg1 as (
             and spee.attribution_window_end_other >= contracts.contract_attribution_date_other
 
     where
-        spee.product not in ('gp', 'peo', 'usp')
+        lower(spee.success_plan_type) in ('core', 'ic', 'eor', 'cor')
 
     group by all
 ),
 
 -- ... and only then can we calculate Activated Contracts Project Duration / Activated Contracts First Cycle
-spee_enriched_by_contract_other_stg2 as (
+spee_enriched_by_contract_core_stg2 as (
     select
         speeeco1.*,
         count(distinct case
@@ -335,7 +358,7 @@ spee_enriched_by_contract_other_stg2 as (
         end) as activated_contracts_first_cycle
 
     from
-        spee_enriched_by_contract_other_stg1 as speeeco1
+        spee_enriched_by_contract_core_stg1 as speeeco1
         left join contracts_activity as contracts on
             speeeco1.organization_id = contracts.organization_id
             and speeeco1.product = contracts.contract_type_main_adjusted
@@ -345,12 +368,31 @@ spee_enriched_by_contract_other_stg2 as (
     group by all
 ),
 
+spee_enriched_by_contract_other as (
+    select
+        spee.* exclude (actual_go_live_date),
+        spee.actual_go_live_date,
+        null as activated_contracts,
+        null as activated_contracts_project_duration,
+        null as activated_contracts_first_cycle
+    
+    from
+        sp_enriched_by_entity as spee
+
+    where
+        lower(success_plan_type) not in ('gp', 'embedded payroll', 'managed usp', 'peo', 'core', 'ic', 'eor', 'cor')
+),
+
 spee_enriched_by_contract_union as (
     select * from spee_enriched_by_contract_payroll
 
     union all
 
-    select * from spee_enriched_by_contract_other_stg2
+    select * from spee_enriched_by_contract_core_stg2
+
+    union all
+
+    select * from spee_enriched_by_contract_other
 ),
 
 spee_enriched_by_contract as (
@@ -358,15 +400,13 @@ spee_enriched_by_contract as (
         * exclude (attribution_window_end_payroll, attribution_window_beginning_other, attribution_window_end_other),
         actual_go_live_date is not null as is_onboarding_completed,
 
-        -- Compares Sales Expected Go-live to Actual Go-live
-        -- For Payroll: Both should be in the same month 
-        -- For Core: Actual should be max 35 days after Initial Expected
+        -- Compares Target Expected Go-live to Actual Go-live
         case
-            when
-                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+            when 
+                not is_included_in_timeliness_analysis
                 then null
-            when
-                lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+            when 
+                is_included_in_timeliness_analysis
                 and target_go_live_date is not null
                 and actual_go_live_date is not null
                 and actual_go_live_date <= delay_cutoff_date_target
@@ -374,8 +414,6 @@ spee_enriched_by_contract as (
             else false
         end as is_completed_on_time,
         -- Compares Current Expected Go-live to Actual Go-live
-        -- For Payroll: Both should be in the same month 
-        -- For Core: Actual should be max 35 days after Current Expected
         case
             when
                 lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
@@ -389,11 +427,11 @@ spee_enriched_by_contract as (
         end as is_commitment_delivery,
 
         case
-            when
-                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+            when 
+                not is_included_in_timeliness_analysis
                 then null
             when
-                lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                is_included_in_timeliness_analysis
                 and coalesce(actual_go_live_date, current_date) > delay_cutoff_date_target
                 then true
             else false
@@ -401,37 +439,41 @@ spee_enriched_by_contract as (
 
         case
             when
-                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                not is_included_in_timeliness_analysis
                 then null
-            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+            when 
+                is_included_in_timeliness_analysis
                 then datediff(day, active_date, actual_go_live_date)
         end as days_onboarding_go_live,
 
         case
             when
-                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                not is_included_in_timeliness_analysis
                 or not is_onboarding_delayed
                 then 0
-            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+            when 
+                is_included_in_timeliness_analysis
                 then datediff(day, delay_cutoff_date_target, coalesce(actual_go_live_date, current_date))
         end as days_onboarding_delay,
 
         case
             when
-                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                not is_included_in_timeliness_analysis
                 or current_expected_go_live_date is null
                 or current_expected_go_live_date <= delay_cutoff_date_target
                 then 0
-            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+            when
+                is_included_in_timeliness_analysis
                 then datediff(day, delay_cutoff_date_target, current_expected_go_live_date)
         end as days_onboarding_delay_forecast,
 
         case
             when
-                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                not is_included_in_timeliness_analysis
                 or not is_onboarding_delayed
                 then 0
-            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+            when 
+                is_included_in_timeliness_analysis
                 then datediff(day, target_go_live_date, coalesce(actual_go_live_date, current_date))
         end as days_onboarding_delay_full
 
