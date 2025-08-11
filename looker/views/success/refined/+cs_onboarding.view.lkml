@@ -264,7 +264,8 @@ view:  +cs_onboarding {
     sql: ${TABLE}.success_plan_id ;;
     description: "Count distinct success plans completed on time.
     * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
-    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date.
+    * HRIS, Deel Engage, Deel ATS, WFP, Compensation: Actual Go-Live Date is within 14 days of Target Go-Live Date."
     filters: [is_completed_on_time: "yes"]
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_0
@@ -277,7 +278,8 @@ view:  +cs_onboarding {
     sql: ${count_success_plan_completed_on_time} / nullif(${count_success_plan},0) ;;
     description: "Percentage of success plans completed on time.
     * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
-    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date.
+    * HRIS, Deel Engage, Deel ATS, WFP, Compensation: Actual Go-Live Date is within 14 days of Target Go-Live Date."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: percent_0
   }
@@ -289,7 +291,8 @@ view:  +cs_onboarding {
     sql: ${TABLE}.success_plan_id ;;
     description: "Count distinct success plans completed on time, excluding OBM preventable delays.
     * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
-    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date.
+    * HRIS, Deel Engage, Deel ATS, WFP, Compensation: Actual Go-Live Date is within 14 days of Target Go-Live Date."
     filters: [is_completed_on_time_excluding_delays: "yes"]
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_0
@@ -302,7 +305,8 @@ view:  +cs_onboarding {
     sql: ${count_success_plan_completed_on_time_excluding_delays} / nullif(${count_success_plan},0) ;;
     description: "Percentage of success plans completed on time, excluding OBM preventable delays.
     * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
-    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date.
+    * HRIS, Deel Engage, Deel ATS, WFP, Compensation: Actual Go-Live Date is within 14 days of Target Go-Live Date."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: percent_0
   }

@@ -764,7 +764,8 @@ view: cs_onboarding {
     sql: ${TABLE}.is_completed_on_time ;;
     description: "Boolean that determines whether a success plan was completed on time. The evaluation is based on the type of success plan (core, ic, eor, cor, peo, gp, or embedded payroll) and associated milestone dates. The key conditions are:
     * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
-    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date.
+    * HRIS, Deel Engage, Deel ATS, WFP, Compensation: Actual Go-Live Date is within 14 days of Target Go-Live Date."
   }
 
   dimension: is_completed_on_time_excluding_delays {
@@ -773,7 +774,8 @@ view: cs_onboarding {
     sql: ${TABLE}.is_completed_on_time_excluding_delays ;;
     description: "Boolean that determines whether a success plan was completed on time, excluding OBM preventable delays. If there is at least 1 JIRA ticket where is_delay_obm_preventable = 'Yes' associated with the organization, it defaults to TRUE. Otherwise, it follows the same logic as is_completed_on_time:
     * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
-    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date.
+    * HRIS, Deel Engage, Deel ATS, WFP, Compensation: Actual Go-Live Date is within 14 days of Target Go-Live Date."
   }
 
   dimension: is_commitment_delivery {
@@ -799,7 +801,8 @@ view: cs_onboarding {
     type: yesno
     sql: ${TABLE}.is_onboarding_delayed ;;
     description: "Depends on the success plan type, and returns TRUE if:
-    * Core, IC, EOR & COR, PEO, GP, Embedded Payroll: Actual Go-Live Month (or Current Month, if it hasn't gone live yet) is later than Target Go-Live Month"
+    * Core, IC, EOR & COR, PEO, GP, Embedded Payroll: Actual Go-Live Month (or Current Month, if it hasn't gone live yet) is later than Target Go-Live Month
+    * HRIS, Deel Engage, Deel ATS, WFP, Compensation: Actual Go-Live Date (or Current Month, if it hasn't gone live yet) is 14 days or more later than Target Go-Live Date."
     link: {
       label: "View Onboarding Timeline Updates JIRA log"
       url: "https://deel.cloud.looker.com/looks/11510?f[fact_jira_issues.customfield_16746_onboarding_success_plan_name]= {{ success_plan_name._value }}"
@@ -1007,7 +1010,8 @@ view: cs_onboarding {
     ]
     sql: ${TABLE}.delay_cutoff_date_target ;;
     description: "This date represents the cutoff point from which a success plan is considered delayed (based on Target Go-Live Date):
-    * Core, IC, EOR & COR, PEO, GP, USP: After Target Go-Live Month."
+    * Core, IC, EOR & COR, PEO, GP, USP: After Target Go-Live Month.
+    * HRIS, Deel Engage, Deel ATS, WFP, Compensation: 14 days after Target Go-Live Date"
   }
 
   dimension_group: actual_go_live {
@@ -1023,7 +1027,8 @@ view: cs_onboarding {
     description: "True Go-live Date marked by product-specific indicators confirming client is live with intended scope:
     * Core, IC, EOR & COR: Closed Date.
     * PEO: First PEO Regular Cycle Start Date.
-    * GP, Embedded Payroll, Managed USP: First Regular Approved Cycle Start Date."
+    * GP, Embedded Payroll, Managed USP: First Regular Approved Cycle Start Date.
+    * HRIS, Deel Engage, Deel ATS, WFP, Compensation: Closed Date."
   }
 
   dimension_group: gainsight_latest_activity {
