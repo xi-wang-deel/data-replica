@@ -1,5 +1,5 @@
 -- int_pdh_feature_contracts_multiple_signatories_enablement.sql
-
+--test
 {{ config(
     materialized = 'incremental',
     schema = 'core',

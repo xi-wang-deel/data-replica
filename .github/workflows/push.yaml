@@ -179,3 +179,9 @@ jobs:
             uv pip install --no-build-isolation -r orchestration/workflow_failure/requirements.txt
             python3 orchestration/workflow_failure/workflow_failure.py
           fi
+
+      - name: send pdh feature changes alert
+        if: ${{ env.run_pdh_checks == 'true' }}
+        run: |
+          uv pip install --no-build-isolation -r orchestration/generate_pdh_files/requirements.txt
+          python3 orchestration/generate_pdh_files/alert_pdh_feature_changes.py
