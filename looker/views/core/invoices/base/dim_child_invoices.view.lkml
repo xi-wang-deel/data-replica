@@ -619,7 +619,13 @@ view: dim_child_invoices {
   dimension: is_paid_with_auto_billing {
     type: yesno
     sql: ${TABLE}.is_paid_with_auto_billing ;;
-    description: "Boolean, true if the parent invoice is paid with autobilling"
+    description: "Boolean, true if the parent invoice is paid with autobilling (push)"
+  }
+
+  dimension: is_paid_with_autopay {
+    type: yesno
+    sql: ${TABLE}.is_paid_with_autopay ;;
+    description: "Boolean, true if the parent invoice is paid with autopay (pull)"
   }
 
   dimension_group: released_by {

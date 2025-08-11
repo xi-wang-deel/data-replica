@@ -2541,6 +2541,21 @@ view: dim_organization {
     sql: CAST(${TABLE}.auto_billing_last_enabled_at AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: autopay_first_enabled {
+    description: "Timestamp when autopay was first enabled for the organization."
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.autopay_first_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: autopay_last_enabled {
     description: "Timestamp when autopay was most recently enabled for the organization."
     type: time
