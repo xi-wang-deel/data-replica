@@ -37,7 +37,6 @@ processes_with_sla as (
                 ps.process_status_id = dd.process_status_id
                 and
                 ps.created_at <= dd.created_at
-    qualify row_number() over (partition by ps.process_status_id, ps.created_at order by dd.due_date asc) = 1
 ),
 
 clean_process_updates as (
@@ -83,23 +82,8 @@ agent_activity_events as (
         process_id,
         date(created_at) as created_date,
         details:fullName as processing_agent_name
-    from {{ ref('stg_deel_mobility__activity_events') }}
-    where -- Most recent logic, updated April 2025
-        lower(action) = 'assigned'
-        and lower(resource) = 'agent'
-        and process_id is not null
-
-    union all
-
-    select
-        process_id,
-        date(created_at) as created_date,
-        details:fullName as processing_agent_name
-    from {{ ref('stg_deel_mobility__activity_events') }}
-    where -- Legacy logic, prior to change April 2025
-        type = 'PERSON_ASSIGNMENT'
-        and process_id is not null
-
+    from {{ ref('int_mobility_activity_events') }}
+    where action = 'AGENT_ASSIGNED'
 ),
 
 joined as (

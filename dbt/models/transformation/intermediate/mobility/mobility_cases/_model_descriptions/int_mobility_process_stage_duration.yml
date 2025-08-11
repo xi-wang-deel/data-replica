@@ -10,7 +10,7 @@ models:
     columns:
       - name: process_state_duration_id
         description: |
-          {{ doc("int_deel_mobility__process_stage_duration__process_state_duration_id") }}
+          {{ doc("int_mobility_process_stage_duration__process_state_duration_id") }}
         data_tests:
           - not_null
           - unique
@@ -19,46 +19,58 @@ models:
         description: |
           {{ doc("stg_deel_mobility__processes__process_id") }}
 
+      - name: process_status_id
+        description: |
+          {{ doc("int_mobility_process_stage_duration__process_status_id") }}
+
       - name: is_last_stage
         description: |
-          {{ doc("int_deel_mobility__process_stage_duration__is_last_stage") }}
+          {{ doc("int_mobility_process_stage_duration__is_last_stage") }}
 
       - name: is_sla_breached
         description: |
-          {{ doc("int_deel_mobility__process_stage_duration__is_sla_breached") }}
+          {{ doc("int_mobility_process_stage_duration__is_sla_breached") }}
+
+      - name: is_stage_completed
+        description: |
+          {{ doc("int_mobility_process_stage_duration__is_stage_completed") }}
 
       - name: minutes_in_status
         description: |
-          {{ doc("int_deel_mobility__process_stage_duration__minutes_in_status") }}
+          {{ doc("int_mobility_process_stage_duration__minutes_in_status") }}
 
       - name: next_status
         description: |
-          {{ doc("int_deel_mobility__process_stage_duration__next_status") }}
+          {{ doc("int_mobility_process_stage_duration__next_status") }}
 
       - name: process_status_name
         description: |
-          {{ doc("stg_deel_mobility__process_statuses__process_status_name") }}
+          {{ doc("int_mobility_process_stage_duration__process_status_name") }}
 
       - name: process_status_order
         description: |
-          {{ doc("stg_deel_mobility__process_statuses__process_status_order") }}
-
-      - name: next_status_updated_at
-        description: |
-          {{ doc("int_deel_mobility__process_stage_duration__next_status_updated_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("stg_deel_mobility__process_status_updates__updated_at") }}
-
-      - name: due_date
-        description: |
-          {{ doc("stg_deel_mobility__process_status_updates__due_date") }}
-
-      - name: sla_days
-        description: |
-          {{ doc("stg_deel_mobility__process_status_updates__sla_days") }}
+          {{ doc("int_mobility_process_stage_duration__process_status_order") }}
 
       - name: processing_agent_name
         description: |
-          {{ doc("int_deel_mobility__process_stage_duration__processing_agent_name") }}
+          {{ doc("int_mobility_process_stage_duration__processing_agent_name") }}
+
+      - name: sla_days
+        description: |
+          {{ doc("int_mobility_process_stage_duration__sla_days") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_mobility_process_stage_duration__created_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("int_mobility_process_stage_duration__due_date") }}
+
+      - name: next_status_updated_at
+        description: |
+          {{ doc("int_mobility_process_stage_duration__next_status_updated_at") }}
+
+      - name: sla_due_date
+        description: |
+          {{ doc("int_mobility_process_stage_duration__sla_due_date") }}
