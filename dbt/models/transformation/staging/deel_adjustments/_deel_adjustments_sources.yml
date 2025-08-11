@@ -22,3 +22,4 @@ sources:
       - name: adjustment_groups
       - name: adjustment_compliance_issues
       - name: adjustment_ocr_issues
+      - name: ocr_results

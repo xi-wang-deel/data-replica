@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: adjustments_ocr_results
+    config:
+      group: payroll
+    description:  |
+
+      Model containing the results from the OCR on adjustments
+
+    columns:
+      - name: adjustment_ocr_result_id
+        description: |
+          {{ doc("adjustments_ocr_results__adjustment_ocr_result_id") }}
+
+      - name: attachment_id
+        description: |
+          {{ doc("adjustments_ocr_results__attachment_id") }}
+
+      - name: ocr_result
+        description: |
+          {{ doc("adjustments_ocr_results__ocr_result") }}
+
+      - name: ocr_result_key
+        description: |
+          {{ doc("adjustments_ocr_results__ocr_result_key") }}
+
+      - name: created_at
+        description: |
+          {{ doc("adjustments_ocr_results__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("adjustments_ocr_results__updated_at") }}
