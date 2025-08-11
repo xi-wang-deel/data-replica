@@ -11,12 +11,12 @@ class FloqastHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the FloqastHook with the specified arguments and keyword arguments.
     """
-    host = "https://fq-api.floqast.app"
-    headers = {
-        "x-api-key": Secrets.get_secret(secret_id="API_FLOQAST_KEY", secret_name="deel-data-platform-api"),
-    }
-    wait_time = 60
 
     def __init__(self, *args, **kwargs):
+        host = "https://fq-api.floqast.app"
+        headers = {
+            "x-api-key": Secrets.get_secret(secret_id="API_FLOQAST_KEY", secret_name="deel-data-platform-api"),
+        }
+        wait_time = 60
 
-        super().__init__(host=self.host, headers=self.headers, wait_time=self.wait_time, *args, **kwargs)
+        super().__init__(host=host, headers=headers, wait_time=wait_time, *args, **kwargs)

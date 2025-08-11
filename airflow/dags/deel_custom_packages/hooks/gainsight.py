@@ -12,18 +12,18 @@ class GainsightHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the GainsightHook with the specified arguments and keyword arguments.
     """
-    host = "https://deel.eu.gainsightcloud.com/"
 
     def __init__(self, *args, **kwargs):
-
+        host = "https://deel.eu.gainsightcloud.com/"
+        headers = {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "accesskey": Secrets.get_secret("GAINSIGHT_API_KEY"),
+            "x-gs-host": "GAINSIGHT",
+        }
         super().__init__(
-            host=self.host,
-            headers={
-                "accept": "application/json",
-                "content-type": "application/json",
-                "accesskey": Secrets.get_secret("GAINSIGHT_API_KEY"),
-                "x-gs-host": "GAINSIGHT",
-            },
+            host=host,
+            headers=headers,
             *args,
             **kwargs
         )

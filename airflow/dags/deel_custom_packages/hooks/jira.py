@@ -12,15 +12,15 @@ class JiraHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the JiraHook with the specified arguments and keyword arguments.
     """
-    host = "https://letsdeel.atlassian.net/"
-    email = Secrets.get_secret("JIRA_AUTH_EMAIL")
-    token = Secrets.get_secret("JIRA_AUTH_TOKEN")
-    headers = {"Accept": "application/json"}
-    auth = (email, token)
 
     def __init__(self, *args, **kwargs):
+        host = "https://letsdeel.atlassian.net/"
+        email = Secrets.get_secret("JIRA_AUTH_EMAIL")
+        token = Secrets.get_secret("JIRA_AUTH_TOKEN")
+        headers = {"Accept": "application/json"}
+        auth = (email, token)
 
-        super().__init__(host=self.host, headers=self.headers, auth=self.auth, *args, **kwargs)
+        super().__init__(host=host, headers=headers, auth=auth, *args, **kwargs)
 
 
 class JiraAdminHook(BaseApiHook):
@@ -33,13 +33,13 @@ class JiraAdminHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the JiraAdminHook with the specified arguments and keyword arguments.
     """
-    host = "https://api.atlassian.com/"
-    api_key = Secrets.get_secret("JIRA_API_KEY")  # Expires 2025-02-19
-    headers = {
-        "Accept": "application/json",
-        "Authorization": f"Bearer {api_key}",
-    }
 
     def __init__(self, *args, **kwargs):
+        host = "https://api.atlassian.com/"
+        api_key = Secrets.get_secret("JIRA_API_KEY")  # Expires 2025-02-19
+        headers = {
+            "Accept": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        }
 
-        super().__init__(host=self.host, headers=self.headers, *args, **kwargs)
+        super().__init__(host=host, headers=headers, *args, **kwargs)

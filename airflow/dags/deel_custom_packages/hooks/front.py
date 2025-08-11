@@ -12,14 +12,14 @@ class FrontHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the FrontHook with the specified arguments and keyword arguments.
     """
-    host = "https://api2.frontapp.com/"
-    token = Secrets.get_secret("FRONT_API_TOKEN_AIRFLOW")
-    headers = {
-        "accept": "application/json",
-        "content-type": "application/json",
-        "authorization": f"Bearer {token}",
-    }
 
     def __init__(self, *args, **kwargs):
+        host = "https://api2.frontapp.com/"
+        token = Secrets.get_secret("FRONT_API_TOKEN_AIRFLOW")
+        headers = {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "authorization": f"Bearer {token}",
+        }
 
-        super().__init__(host=self.host, headers=self.headers, *args, **kwargs)
+        super().__init__(host=host, headers=headers, *args, **kwargs)

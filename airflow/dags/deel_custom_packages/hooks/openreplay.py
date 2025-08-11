@@ -12,12 +12,12 @@ class OpenReplayHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the OpenReplayHook with the specified arguments and keyword arguments.
     """
-    host = "https://openreplay-new.deel.tools/"
-    token = Secrets.get_secret("OPENREPLAY_AUTH_HEADER")
-    headers = {
-        "authorization": token,
-    }
 
     def __init__(self, *args, **kwargs):
+        host = "https://openreplay-new.deel.tools/"
+        token = Secrets.get_secret("OPENREPLAY_AUTH_HEADER")
+        headers = {
+            "authorization": token,
+        }
 
-        super().__init__(host=self.host, headers=self.headers, *args, **kwargs)
+        super().__init__(host=host, headers=headers, *args, **kwargs)

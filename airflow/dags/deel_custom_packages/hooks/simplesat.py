@@ -12,13 +12,13 @@ class SimplesatHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the SimplesatHook with the specified arguments and keyword arguments.
     """
-    host = "https://api.simplesat.io/"
-    token = Secrets.get_secret("SIMPLESAT_TOKEN")
-    headers = {
-        "X-Simplesat-Token": token,
-        'Content-Type': 'application/json'
-    }
 
     def __init__(self, *args, **kwargs):
+        host = "https://api.simplesat.io/"
+        token = Secrets.get_secret("SIMPLESAT_TOKEN")
+        headers = {
+            "X-Simplesat-Token": token,
+            'Content-Type': 'application/json'
+        }
 
-        super().__init__(host=self.host, headers=self.headers, *args, **kwargs)
+        super().__init__(host=host, headers=headers, *args, **kwargs)

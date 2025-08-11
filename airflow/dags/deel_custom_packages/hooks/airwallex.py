@@ -12,10 +12,10 @@ class AirwallexHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the AirwallexHook with the specified arguments and keyword arguments.
     """
-    host = "https://api.airwallex.com"
-    wait_time = 60
 
     def __init__(self, *args, **kwargs):
+        host = "https://api.airwallex.com"
+        wait_time = 60
         credentials = json.loads(
             Secrets.get_secret(secret_id="API_AIRWALLEX", secret_name="deel-data-platform-api")
         )
@@ -24,4 +24,4 @@ class AirwallexHook(BaseApiHook):
             "x-api-key": credentials["api_key"],
         }
 
-        super().__init__(host=self.host, headers=headers, wait_time=self.wait_time, *args, **kwargs)
+        super().__init__(host=host, headers=headers, wait_time=wait_time, *args, **kwargs)

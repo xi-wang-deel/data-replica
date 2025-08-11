@@ -12,10 +12,10 @@ class CaptivateIQHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the CaptiveIQHook with the specified arguments and keyword arguments.
     """
-    host = "https://api.captivateiq.com/"
-    token = Secrets.get_secret("CAPTIVATEIQ_AUTH_TOKEN")
-    headers = {"Authorization": f"Token {token}"}
 
     def __init__(self, *args, **kwargs):
+        host = "https://api.captivateiq.com/"
+        token = Secrets.get_secret("CAPTIVATEIQ_AUTH_TOKEN")
+        headers = {"Authorization": f"Token {token}"}
 
-        super().__init__(host=self.host, headers=self.headers, *args, **kwargs)
+        super().__init__(host=host, headers=headers, *args, **kwargs)

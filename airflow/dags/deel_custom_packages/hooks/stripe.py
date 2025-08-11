@@ -12,16 +12,11 @@ class StripeHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the StripeHook with the specified arguments and keyword arguments.
     """
-    host = "https://api.stripe.com/"
 
     def __init__(self, *args, **kwargs):
-
-        super().__init__(
-            host=self.host,
-            headers={
-                "authorization": f"Bearer {Secrets.get_secret('STRIPE_API_KEY')}",
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            *args,
-            **kwargs
-        )
+        host = "https://api.stripe.com/"
+        headers = {
+            "authorization": f"Bearer {Secrets.get_secret('STRIPE_API_KEY')}",
+            "Content-Type": "application/x-www-form-urlencoded"
+        }
+        super().__init__(host=host, headers=headers, *args, **kwargs)

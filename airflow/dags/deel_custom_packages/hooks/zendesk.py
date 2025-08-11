@@ -12,13 +12,8 @@ class ZendeskHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the ZendeskHook with the specified arguments and keyword arguments.
     """
-    host = "https://letsdeel.zendesk.com/"
 
     def __init__(self, *args, **kwargs):
-
-        super().__init__(
-            host=self.host,
-            auth=(Secrets.get_secret("ZENDES_USER"), Secrets.get_secret("ZENDESK_PASSWORD")),
-            *args,
-            **kwargs
-        )
+        host = "https://letsdeel.zendesk.com/"
+        auth = (Secrets.get_secret("ZENDES_USER"), Secrets.get_secret("ZENDESK_PASSWORD"))
+        super().__init__(host=host, auth=auth, *args, **kwargs)

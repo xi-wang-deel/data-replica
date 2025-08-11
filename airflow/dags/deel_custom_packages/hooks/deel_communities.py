@@ -12,12 +12,12 @@ class DeelCommunitiesHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs):Initializes the DeelCommunitiesHook with the specified arguments and keyword arguments
     """
-    host = "https://api.lithium.com/"
-    token = Secrets.get_secret("DEEL_COMMUNITIES_TOKEN")
-    client_id = Secrets.get_secret("DEEL_COMMUNITIES_CLIENT_ID")
-    headers = {"client-id": client_id, "Accept": "text/csv"}
-    auth = (token, "")
 
     def __init__(self, *args, **kwargs):
+        host = "https://api.lithium.com/"
+        token = Secrets.get_secret("DEEL_COMMUNITIES_TOKEN")
+        client_id = Secrets.get_secret("DEEL_COMMUNITIES_CLIENT_ID")
+        headers = {"client-id": client_id, "Accept": "text/csv"}
+        auth = (token, "")
 
-        super().__init__(host=self.host, headers=self.headers, auth=self.auth, *args, **kwargs)
+        super().__init__(host=host, headers=headers, auth=auth, *args, **kwargs)

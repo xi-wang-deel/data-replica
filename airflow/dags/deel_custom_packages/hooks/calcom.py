@@ -12,14 +12,13 @@ class CalcomHook(BaseApiHook):
     Methods:
         __init__(*args, **kwargs): Initializes the CalcomHook with the specified arguments and keyword arguments.
     """
-    host = "https://api.cal.com/"
-    api_key = Secrets.get_secret("CAL_COM_API_KEY")
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/x-www-form-urlencoded",
-    }
-    wait_time = 60
 
     def __init__(self, *args, **kwargs):
-
-        super().__init__(host=self.host, headers=self.headers, wait_time=self.wait_time, *args, **kwargs)
+        wait_time = 60
+        host = "https://api.cal.com/"
+        api_key = Secrets.get_secret("CAL_COM_API_KEY")
+        headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/x-www-form-urlencoded",
+        }
+        super().__init__(host=host, headers=headers, wait_time=wait_time, *args, **kwargs)
