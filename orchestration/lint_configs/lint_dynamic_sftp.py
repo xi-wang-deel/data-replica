@@ -3,6 +3,7 @@ import sys
 from typing import Any, Dict, List
 from jsonschema import Draft7Validator
 import yaml
+from orchestration.utils.linting_utils import validate_cron_schedule
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s")
 
@@ -95,12 +96,14 @@ def main():
     configs = get_config_yaml(file_path)
     schema = define_schema()
 
-    # Validate schema and unique names
-    is_valid_schema = validate_configs(configs, schema)
-    has_unique_names = check_unique_names(configs)
+    combined_check = [
+        validate_configs(configs, schema),
+        check_unique_names(configs),
+        validate_cron_schedule(configs),
+    ]
 
     # Exit with error code if validation fails
-    if not is_valid_schema or not has_unique_names:
+    if not all(combined_check):
         sys.exit(1)
 
 

@@ -2,6 +2,7 @@ import sys
 from typing import Collection, Dict
 from typing_extensions import TypeAlias
 from orchestration.utils.config_lint import get_config_yaml, get_script_directory, validate_configs
+from orchestration.utils.linting_utils import validate_cron_schedule
 
 
 JsonType: TypeAlias = Dict[str, Collection[str]]
@@ -45,9 +46,11 @@ def define_schema() -> JsonType:
 def main() -> None:
     yaml_path = get_script_directory(relative_path=relative_path)
     configs = get_config_yaml(yaml_path)
-    schema = define_schema()
-    valid = validate_configs(configs, schema)
-    if not valid:
+    combined_check = [
+        validate_configs(configs, define_schema()),
+        validate_cron_schedule(configs),
+    ]
+    if not all(combined_check):
         sys.exit(1)
 
 
