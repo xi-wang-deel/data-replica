@@ -19,6 +19,10 @@ models:
           description: |
             {{ doc("int_organization_onboarding_daily__organization_id") }}
 
+        - name: reporting_date
+          description: |
+            {{ doc("int_organization_onboarding_daily__reporting_date") }}
+
         - name: active_contracts_with_background_checks
           description: |
             {{ doc("int_organization_onboarding_daily__active_contracts_with_background_checks") }}
@@ -26,10 +30,6 @@ models:
         - name: background_checks_revenue_usd
           description: |
             {{ doc("int_organization_onboarding_daily__background_checks_revenue_usd") }}
-
-        - name: business_unit
-          description: |
-            {{ doc("int_organization_onboarding_daily__business_unit") }}
 
         - name: count_background_checks
           description: |
@@ -83,10 +83,6 @@ models:
           description: |
             {{ doc("int_organization_onboarding_daily__total_mobility_visa_cases") }}
 
-        - name: count_mobility_non_visa_cases
-          description: |
-            {{ doc("int_organization_onboarding_daily__total_mobility_non_visa_cases") }}
-
         - name: total_mobility_completed_cases
           description: |
             {{ doc("int_organization_onboarding_daily__total_mobility_completed_cases") }}
@@ -130,10 +126,6 @@ models:
         - name: count_termination_reasons
           description: |
             {{ doc("int_organization_onboarding_daily__count_termination_reasons") }}
-
-        - name: date
-          description: |
-            {{ doc("int_organization_onboarding_daily__date") }}
 
         - name: is_background_checks_adopted
           description: |
@@ -182,10 +174,6 @@ models:
         - name: pctg_active_contracts_with_background_checks
           description: |
             {{ doc("int_organization_onboarding_daily__pctg_active_contracts_with_background_checks") }}
-
-        - name: onbaording_services_revenue_usd
-          description: |
-            {{ doc("int_organization_onboarding_daily__onboarding_services_revenue_usd") }}
 
         - name: primary_product_code
           description: |
@@ -270,3 +258,11 @@ models:
         - name: is_dpa_adopted
           description: |
             {{ doc("int_organization_onboarding_daily__is_dpa_adopted") }}
+        
+        - name: onboarding_services_revenue_usd
+          description: |
+            {{ doc("int_organization_onboarding_daily__onboarding_services_revenue_usd") }}
+
+        - name: total_mobility_non_visa_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__total_mobility_non_visa_cases") }}

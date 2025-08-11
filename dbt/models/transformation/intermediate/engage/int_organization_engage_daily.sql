@@ -3,8 +3,8 @@
 {{
   config(
     materialized = 'table',
-    schema = 'core',
-    tags = ['daily', 'core', 'engage']
+    schema = 'engage',
+    tags = ['daily', 'engage']
   )
 }}
 

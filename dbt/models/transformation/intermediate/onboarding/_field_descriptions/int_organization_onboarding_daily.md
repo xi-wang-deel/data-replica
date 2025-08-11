@@ -8,6 +8,10 @@ Primary key
 Unique key of the organization
 {% enddocs %}
 
+{% docs int_organization_onboarding_daily__reporting_date %}
+Day that the organization's Onboarding activity occurred
+{% enddocs %}
+
 {% docs int_organization_onboarding_daily__active_contracts_with_background_checks %}
 The number of active contracts with background checks owned by the organization on the specified date.
 {% enddocs %}
@@ -259,3 +263,4 @@ Total number of completed Mobility Non Sponsored Cases by organization up until 
 {% docs int_organization_onboarding_daily__count_mobility_completed_non_sponsored_cases %}
 The number of non sponsored mobility cases completed by the organization on the specified date.
 {% enddocs %}
+

@@ -1,7 +1,7 @@
 view: metrics_onboarding__product_org_daily {
   sql_table_name:
-   -- if dev -- dev_analytics.core.metrics_onboarding__product_org_daily
-   -- if prod -- analytics.core.metrics_onboarding__product_org_daily
+   -- if dev -- dev_analytics.onboarding.metrics_onboarding__product_org_daily
+   -- if prod -- analytics.onboarding.metrics_onboarding__product_org_daily
    ;;
 
 ##################

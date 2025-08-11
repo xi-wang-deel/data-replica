@@ -4,9 +4,9 @@
   config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'core',
+    schema = 'engage',
     unique_key = 'unique_key',
-    tags = ['daily', 'core']
+    tags = ['daily', 'engage']
   )
 }}
 
