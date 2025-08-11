@@ -32,6 +32,7 @@ view: account_user_marketing_qualification {
     allowed_value: {label: "MQL Reason" value: "marketing_qualified_reason"}
     allowed_value: {label: "Qualifying Event Category" value: "qualifying_event_category"}
     allowed_value: {label: "Qualifying Event Label" value: "qualifying_event_label"}
+    allowed_value: {label: "Qualifying Event Engagement Level" value: "qualifying_event_engagement_level"}
     default_value: ""
   }
 
@@ -44,6 +45,7 @@ view: account_user_marketing_qualification {
           when {% parameter dim_component %} = 'marketing_qualified_reason' then ${marketing_qualified_reason}
           when {% parameter dim_component %} = 'qualifying_event_category' then ${qualifying_event_category}
           when {% parameter dim_component %} = 'qualifying_event_label' then ${qualifying_event_label}
+          when {% parameter dim_component %} = 'qualifying_event_engagement_level' then ${qualifying_event_engagement_level}
           else null
         end ;;
   }
@@ -110,6 +112,12 @@ view: account_user_marketing_qualification {
     type: string
     sql: ${TABLE}.qualifying_event_label ;;
     description: "The label of the event that qualified the prospect"
+  }
+
+  dimension: qualifying_event_engagement_level {
+    type: string
+    sql: ${TABLE}.qualifying_event_engagement_level ;;
+    description: "Describes the engagement level associated with the event, providing contextual information about user interaction e.g., demo, hot lead. This data is available exclusively for a defined subset of user actions."
   }
 
   dimension: is_unrouted {
@@ -299,7 +307,7 @@ view: account_user_marketing_qualification {
 
 
   set: drill_set {
-    fields: [account_user_id, dim_account_user_enriched.contact_id, dim_account_user_enriched.lead_id, lifecycle_status, marketing_qualified_reason, qualifying_event_category, qualifying_event_label, marketing_qualified_date, num_marketing_qualified, num_sales_accepted, num_demos_booked, num_demos_occurred, num_sales_qualified]
+    fields: [account_user_id, dim_account_user_enriched.contact_id, dim_account_user_enriched.lead_id, lifecycle_status, marketing_qualified_reason, qualifying_event_category, qualifying_event_label, qualifying_event_engagement_level,  marketing_qualified_date, num_marketing_qualified, num_sales_accepted, num_demos_booked, num_demos_occurred, num_sales_qualified]
   }
 
   measure: num_account_users {
