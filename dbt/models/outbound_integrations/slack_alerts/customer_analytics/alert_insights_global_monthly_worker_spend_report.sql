@@ -34,7 +34,7 @@ base_gp_data as (
         sum(net_pay_usd) as net_pay_usd,
         sum(employer_contribution_usd) as employer_contribution_usd,
         sum(employer_other_liabilities_usd) as employer_other_liabilities_usd
-    from {{ ref('fact_worker_payslips_source') }}
+    from {{ source('ddd_payroll', 'fact_worker_payslips_source') }}
     where organization_id = '1a2b43ce-44a1-40fc-9de0-f2620ad52e4c'
     group by all
 ),

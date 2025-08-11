@@ -7,7 +7,8 @@
     schema = 'payroll_us_west',
     tags = ['ddd'],
     secure = True,
-    alias = 'worker_payslips'
+    alias = 'worker_payslips',
+    enabled = False
     )
 }}
 

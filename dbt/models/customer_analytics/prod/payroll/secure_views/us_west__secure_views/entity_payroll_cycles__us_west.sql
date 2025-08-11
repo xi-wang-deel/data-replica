@@ -7,7 +7,8 @@
     schema = 'payroll_us_west',
     tags = ['ddd'],
     secure = True,
-    alias = 'entity_payroll_cyles'
+    alias = 'entity_payroll_cyles',
+    enabled = False
     )
 }}
 

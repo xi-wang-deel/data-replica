@@ -8,6 +8,7 @@
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'int_ddd_payroll',
     tags = ['ddd', 'ddd_source'],
+    enabled = False,
     on_schema_change = 'sync_all_columns',
     post_hook = [
     "

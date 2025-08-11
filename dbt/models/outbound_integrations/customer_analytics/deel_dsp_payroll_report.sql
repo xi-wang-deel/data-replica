@@ -77,11 +77,11 @@ final as (
         pd.total
 
     from dsp_report_base as drb
-        left join {{ ref('fact_worker_payslips_source') }} as wp
+        left join {{ source('ddd_payroll', 'fact_worker_payslips_source') }} as wp
             on
                 drb.contract_id = wp.contract_id
                 and wp.payslip_status = 'published'
-        left join {{ ref('fact_entity_payroll_cycles_source') }} as fep
+        left join {{ source('ddd_payroll', 'fact_entity_payroll_cycles_source') }} as fep
             on wp.payroll_event_external_id = fep.payroll_event_id
         inner join payroll_data as pd
             on

@@ -18,7 +18,7 @@ cycle_date_base as (
         wp.contract_id,
         wp.cycle_start_date,
         wp.cycle_end_date
-    from {{ ref('fact_worker_payslips_source') }} as wp
+    from {{ source('ddd_payroll', 'fact_worker_payslips_source') }} as wp
         inner join dsp_report_base as drb
             on
                 drb.contract_id = wp.contract_id
@@ -94,7 +94,7 @@ final as (
         -- leave_accrual
 
     from dsp_report_base as drb
-        left join {{ ref('fact_worker_payslips_source') }} as wp
+        left join {{ source('ddd_payroll', 'fact_worker_payslips_source') }} as wp
             on
                 drb.contract_id = wp.contract_id
                 and wp.payslip_status = 'published'

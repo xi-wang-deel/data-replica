@@ -37,3 +37,9 @@ sources:
     tables:
       - name: dim_work_invoices_source
       - name: fact_invoice_line_items_source
+
+  - name: ddd_payroll
+    database: customer_analytics_reporting
+    tables:
+      - name: fact_worker_payslips_source
+      - name: fact_entity_payroll_cycles_source
