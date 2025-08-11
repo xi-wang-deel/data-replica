@@ -105,18 +105,18 @@ view: rpt_scale_pooled_quarterly_reporting {
     value_format_name: usd_0
   }
 
-  dimension: csqls_generated_ {
-    label: "CSQLs Generated"
+  dimension: count_csqls_generated_ {
+    label: "Count CSQLs Generated"
     type: number
-    sql: ${TABLE}.csqls_generated ;;
+    sql: ${TABLE}.count_csqls_generated ;;
     description: "Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Month."
     value_format_name: decimal_0
   }
 
-  dimension: csqls_generated_in_quarter_ {
-    label: "CSQLs Generated in Quarter"
+  dimension: count_csqls_generated_in_quarter_ {
+    label: "Count CSQLs Generated in Quarter"
     type: number
-    sql: ${TABLE}.csqls_generated_in_quarter ;;
+    sql: ${TABLE}.count_csqls_generated_in_quarter ;;
     description: "Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Quarter."
     value_format_name: decimal_0
   }
