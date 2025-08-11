@@ -437,3 +437,9 @@
   named_range: github_team_mapping
   schedule: DAYS_01
   owner: ops
+
+- table_name: new_hires_equity
+  sheet_url: https://docs.google.com/spreadsheets/d/1crbpjPCv5Yq6HNpeL-vYOl_oDy5PUptYAgcffN2yxPQ/edit?gid=0#gid=0
+  named_range: Ingestion
+  schedule: HOURS_03
+  owner: people
