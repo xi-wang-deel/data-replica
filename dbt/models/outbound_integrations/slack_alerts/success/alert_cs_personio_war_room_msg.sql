@@ -41,7 +41,7 @@ order_form as (
     select
         organization_id,
         case when last_order_form_signed_date between current_date() - interval '7 day' and current_date() then true end as had_of_signed_last_week,
-        case when last_order_form_signed_date > '2025-06-01' then true end as had_of_signed_since_initiative
+        case when last_order_form_signed_date >= '2025-06-01' then true end as had_of_signed_since_initiative
     from {{ ref('dim_organization') }}
 ),
 
