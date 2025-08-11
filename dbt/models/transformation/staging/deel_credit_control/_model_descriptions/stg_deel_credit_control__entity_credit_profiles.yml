@@ -100,3 +100,16 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_credit_control__entity_credit_profiles__updated_at") }}
+
+      - name: letter_credit_score
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__letter_credit_score") }}
+
+      - name: numerical_credit_score
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__numerical_credit_score") }}
+
+      - name: is_credit_score_numeric
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__is_credit_score_numeric") }}
+

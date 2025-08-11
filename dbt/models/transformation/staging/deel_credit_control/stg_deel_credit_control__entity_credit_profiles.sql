@@ -5,7 +5,7 @@
     materialized = 'view',
     schema = 'deel_credit_control',
     unique_key = 'entity_credit_profile_id',
-    tags = ['hourly']
+    tags = ['daily']
   )
 }}
 
@@ -20,6 +20,9 @@ with final as (
 
         -- Strings
         credit_score,
+        regexp_like(credit_score, '^-?\\d+$') as is_credit_score_numeric,
+        iff(is_credit_score_numeric = true, credit_score, null)::numeric(38, 2) as numerical_credit_score,
+        iff(is_credit_score_numeric = false, upper(left(credit_score, 1)), null)::varchar as letter_credit_score,
         credit_limit_currency,
         company_status::string as company_status,
         sic_code,

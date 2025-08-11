@@ -1,0 +1,140 @@
+version: 2
+
+models:
+  - name: int_legal_entity_credit_profiles
+    config:
+      group: payments
+    description:  |
+
+      Intermediate table built on top of the snapshot of credit profiles.
+      It adds a few fields to understand which is the first and most recent credit score
+
+    columns:
+      - name: entity_credit_profile_id
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__entity_credit_profile_id") }}
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                  where: "dbt_valid_to is null"
+
+      - name: insurance_buyer_id
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__insurance_buyer_id") }}
+
+      - name: credit_report_metadata_id
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__credit_report_metadata_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__organization_id") }}
+
+      - name: business_name
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__business_name") }}
+
+      - name: company_status
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__company_status") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__country") }}
+
+      - name: credit_limit
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__credit_limit") }}
+
+      - name: credit_limit_currency
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__credit_limit_currency") }}
+
+      - name: days_beyond_term
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__days_beyond_term") }}
+
+      - name: derogatory_legal_findings_count
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__derogatory_legal_findings_count") }}
+
+      - name: insurance_amount
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__insurance_amount") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__is_active") }}
+
+      - name: is_bankruptcy
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__is_bankruptcy") }}
+
+      - name: registered_company_name
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__registered_company_name") }}
+
+      - name: registration_number
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__registration_number") }}
+
+      - name: sic_code
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__sic_code") }}
+
+      - name: vat_registration_number
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__vat_registration_number") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__updated_at") }}
+
+      - name: credit_score_cleaned
+        description: |
+          {{ doc("int_legal_entity_credit_profiles__credit_score_cleaned") }}
+
+      - name: previous_credit_score_cleaned
+        description: |
+          {{ doc("int_legal_entity_credit_profiles__previous_credit_score_cleaned") }}
+
+      - name: credit_score_index
+        description: |
+          {{ doc("int_legal_entity_credit_profiles__credit_score_index") }}
+
+      - name: days_since_previous_score
+        description: |
+          {{ doc("int_legal_entity_credit_profiles__days_since_previous_score") }}
+
+      - name: is_current_score
+        description: |
+          {{ doc("int_legal_entity_credit_profiles__is_current_score") }}
+
+      - name: is_first_score
+        description: |
+          {{ doc("int_legal_entity_credit_profiles__is_first_score") }}
+
+      - name: dbt_valid_from
+        description: |
+          {{ doc("int_legal_entity_credit_profiles__dbt_valid_from") }}
+
+      - name: dbt_valid_to
+        description: |
+          {{ doc("int_legal_entity_credit_profiles__dbt_valid_to") }}
+
+      - name: conversion_rate
+        description: |
+          {{ doc("int_legal_entity_credit_profiles__conversion_rate") }}
+
+      - name: credit_limit_usd
+        description: |
+          {{ doc("int_legal_entity_credit_profiles__credit_limit_usd") }}

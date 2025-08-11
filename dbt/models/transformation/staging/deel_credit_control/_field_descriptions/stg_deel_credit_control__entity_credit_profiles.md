@@ -90,3 +90,14 @@ Timestamp when the record was created
 Timestamp when the record was updated
 {% enddocs %}
 
+{% docs stg_deel_credit_control__entity_credit_profiles__letter_credit_score %}
+Field holding the credit scores that come through as a letter, as the field holds both letters and numbers. Formatted to uppercase, only first letter in the string.
+{% enddocs %}
+
+{% docs stg_deel_credit_control__entity_credit_profiles__numerical_credit_score %}
+Field holding the credit scores that come through as a numer, as the field holds both letters and numbers. 
+{% enddocs %}
+
+{% docs stg_deel_credit_control__entity_credit_profiles__is_credit_score_numeric %}
+Flags if the credit score is numeric using regex
+{% enddocs %}

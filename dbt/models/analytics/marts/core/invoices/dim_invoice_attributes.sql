@@ -61,6 +61,7 @@ with final as (
         is_gp_one_off_invoice,
         is_issued_via_billing_service,
         has_payment_adjustment,
+        is_paid_on_time,
 
         -- Dates
         days_since_due_date,
