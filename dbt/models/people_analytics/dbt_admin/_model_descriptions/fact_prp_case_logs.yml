@@ -66,10 +66,6 @@ models:
         description: |
           {{ doc("stg_deel__prp_case_logs__manager") }}
       
-      - name: case_sub_type
-        description: |
-          {{ doc("stg_deel__prp_case_logs__case_sub_type") }}
-      
       - name: exit_interview_status
         description: |
           {{ doc("stg_deel__prp_case_logs__exit_interview_status") }}
@@ -117,5 +113,17 @@ models:
       - name: tenure_months
         description: |
           {{ doc("stg_deel__prp_case_logs__tenure_months") }}
+
+      - name: disciplinary_action
+        description: |
+          {{ doc("stg_deel__prp_case_logs__disciplinary_action") }}
+      
+      - name: pip_start_date
+        description: |
+          {{ doc("stg_deel__prp_case_logs__pip_start") }}
+
+      - name: pip_close_date
+        description: |
+          {{ doc("stg_deel__prp_case_logs__pip_close") }}
 
       

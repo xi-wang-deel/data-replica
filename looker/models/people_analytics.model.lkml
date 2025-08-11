@@ -237,6 +237,18 @@ explore: dim_deel_employees_hris_cleaned {
     }
   }
 
+  explore: fact_prp_case_logs {
+    label: "PRP"
+    view_label: "PRP Case Logs"
+    description: "Explore containing PRP case logs"
+
+    join: dim_deel_employees_hris_cleaned {
+      view_label: "Worker Data"
+      relationship: many_to_one
+      sql_on: ${fact_prp_case_logs.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
+    }
+  }
+
   ### SHARED SCHEMA EXPLORES ###
   
 explore: fact_internal_department_costs {

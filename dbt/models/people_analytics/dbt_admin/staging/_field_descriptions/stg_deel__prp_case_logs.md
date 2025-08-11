@@ -115,3 +115,15 @@ A reference to a specific row within a dataset or table.
 {% docs stg_deel__prp_case_logs___fivetran_synced %}  
 A timestamp or flag indicating when the data was last synced by Fivetran.  
 {% enddocs %}  
+
+{% docs stg_deel__prp_case_logs__disciplinary_action %}  
+Description of the disciplinary action.
+{% enddocs %}  
+
+{% docs stg_deel__prp_case_logs__pip_start %}  
+The date when the PIP started.
+{% enddocs %}  
+
+{% docs stg_deel__prp_case_logs__pip_close %}  
+The date when the PIP closed.
+{% enddocs %}  

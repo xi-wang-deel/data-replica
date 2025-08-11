@@ -116,7 +116,19 @@ models:
       - name: tenure_months
         description: |
           {{ doc("stg_deel__prp_case_logs__tenure_months") }}
+
+      - name: disciplinary_action
+        description: |
+          {{ doc("stg_deel__prp_case_logs__disciplinary_action") }}
       
+      - name: pip_start
+        description: |
+          {{ doc("stg_deel__prp_case_logs__pip_start") }}
+
+      - name: pip_close
+        description: |
+          {{ doc("stg_deel__prp_case_logs__pip_close") }}
+          
       - name: _row
         description: |
           {{ doc("stg_deel__prp_case_logs___row") }}
