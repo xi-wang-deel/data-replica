@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_deel_it_lead_acquisition_costs
+    config:
+      group: deel_it
+
+    description: |
+      Lead acquisition costs model without Google Ads sources, providing UTM attribution data and counts for marketing analysis
+
+    columns:
+      - name: lead_id
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__lead_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: attribution_date
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__attribution_date") }}'
+
+      - name: lead_cost_amount
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__lead_cost_amount") }}'
+
+      - name: lead_cost_currency
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__lead_cost_currency") }}'
+
+      - name: utm_source
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__utm_source") }}'
+
+      - name: utm_medium
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__utm_medium") }}'
+
+      - name: utm_campaign
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__utm_campaign") }}'
+
+      - name: utm_content
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__utm_content") }}'
+
+      - name: utm_term
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__utm_term") }}'
+
+      - name: utm_campaign_count
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__utm_campaign_count") }}'
+
+      - name: utm_content_count
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__utm_content_count") }}'
+
+      - name: utm_term_count
+        description: '{{ doc("int_deel_it_lead_acquisition_costs__utm_term_count") }}'

@@ -1,0 +1,253 @@
+version: 2
+
+models:
+  - name: int_deel_it_opportunities
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive opportunities model with enriched data including organization mapping, acquisition channels, FX rates, and business logic
+
+    columns:
+      - name: id
+        description: '{{ doc("int_deel_it_opportunities__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: owner_id
+        description: '{{ doc("int_deel_it_opportunities__owner_id") }}'
+
+      - name: hofy_opportunity_owner
+        description: '{{ doc("int_deel_it_opportunities__hofy_opportunity_owner") }}'
+
+      - name: hofy_opportunity_owner_department
+        description: '{{ doc("int_deel_it_opportunities__hofy_opportunity_owner_department") }}'
+
+      - name: account_id
+        description: '{{ doc("int_deel_it_opportunities__account_id") }}'
+
+      - name: created_by_id
+        description: '{{ doc("int_deel_it_opportunities__created_by_id") }}'
+
+      - name: last_modified_by_id
+        description: '{{ doc("int_deel_it_opportunities__last_modified_by_id") }}'
+
+      - name: created_at
+        description: '{{ doc("int_deel_it_opportunities__created_at") }}'
+
+      - name: created_date
+        description: '{{ doc("int_deel_it_opportunities__created_date") }}'
+
+      - name: last_modified_at
+        description: '{{ doc("int_deel_it_opportunities__last_modified_at") }}'
+
+      - name: close_date
+        description: '{{ doc("int_deel_it_opportunities__close_date") }}'
+
+      - name: opportunity_name
+        description: '{{ doc("int_deel_it_opportunities__opportunity_name") }}'
+
+      - name: opportunity_type
+        description: '{{ doc("int_deel_it_opportunities__opportunity_type") }}'
+
+      - name: lead_source_category
+        description: '{{ doc("int_deel_it_opportunities__lead_source_category") }}'
+
+      - name: lead_source
+        description: '{{ doc("int_deel_it_opportunities__lead_source") }}'
+
+      - name: referral_partner_account_id
+        description: '{{ doc("int_deel_it_opportunities__referral_partner_account_id") }}'
+
+      - name: referral_partner_organization_name
+        description: '{{ doc("int_deel_it_opportunities__referral_partner_organization_name") }}'
+
+      - name: deel_customer_type
+        description: '{{ doc("int_deel_it_opportunities__deel_customer_type") }}'
+
+      - name: fiscal_period
+        description: '{{ doc("int_deel_it_opportunities__fiscal_period") }}'
+
+      - name: fiscal_quarter
+        description: '{{ doc("int_deel_it_opportunities__fiscal_quarter") }}'
+
+      - name: fiscal_year
+        description: '{{ doc("int_deel_it_opportunities__fiscal_year") }}'
+
+      - name: stage
+        description: '{{ doc("int_deel_it_opportunities__stage") }}'
+
+      - name: forecast_category
+        description: '{{ doc("int_deel_it_opportunities__forecast_category") }}'
+
+      - name: gong_count
+        description: '{{ doc("int_deel_it_opportunities__gong_count") }}'
+
+      - name: push_count
+        description: '{{ doc("int_deel_it_opportunities__push_count") }}'
+
+      - name: probability
+        description: '{{ doc("int_deel_it_opportunities__probability") }}'
+
+      - name: currency
+        description: '{{ doc("int_deel_it_opportunities__currency") }}'
+
+      - name: amount
+        description: '{{ doc("int_deel_it_opportunities__amount") }}'
+
+      - name: expected_amount
+        description: '{{ doc("int_deel_it_opportunities__expected_amount") }}'
+
+      - name: revised_amount
+        description: '{{ doc("int_deel_it_opportunities__revised_amount") }}'
+
+      - name: revised_expected_amount
+        description: '{{ doc("int_deel_it_opportunities__revised_expected_amount") }}'
+
+      - name: final_deal_target_amount
+        description: '{{ doc("int_deel_it_opportunities__final_deal_target_amount") }}'
+
+      - name: exchange_rate_to_gbp
+        description: '{{ doc("int_deel_it_opportunities__exchange_rate_to_gbp") }}'
+
+      - name: final_deal_target_amount_gbp
+        description: '{{ doc("int_deel_it_opportunities__final_deal_target_amount_gbp") }}'
+
+      - name: volume_discount
+        description: '{{ doc("int_deel_it_opportunities__volume_discount") }}'
+
+      - name: discounting_description
+        description: '{{ doc("int_deel_it_opportunities__discounting_description") }}'
+
+      - name: won_at
+        description: '{{ doc("int_deel_it_opportunities__won_at") }}'
+
+      - name: is_closed
+        description: '{{ doc("int_deel_it_opportunities__is_closed") }}'
+
+      - name: is_deleted
+        description: '{{ doc("int_deel_it_opportunities__is_deleted") }}'
+
+      - name: is_activity_open
+        description: '{{ doc("int_deel_it_opportunities__is_activity_open") }}'
+
+      - name: is_discovery_completed
+        description: '{{ doc("int_deel_it_opportunities__is_discovery_completed") }}'
+
+      - name: is_business_stakeholder_requested
+        description: '{{ doc("int_deel_it_opportunities__is_business_stakeholder_requested") }}'
+
+      - name: is_budget_confirmed
+        description: '{{ doc("int_deel_it_opportunities__is_budget_confirmed") }}'
+
+      - name: is_roi_analysis_completed
+        description: '{{ doc("int_deel_it_opportunities__is_roi_analysis_completed") }}'
+
+      - name: is_deal_spec_confirmed
+        description: '{{ doc("int_deel_it_opportunities__is_deal_spec_confirmed") }}'
+
+      - name: is_custom_discount_approved
+        description: '{{ doc("int_deel_it_opportunities__is_custom_discount_approved") }}'
+
+      - name: is_custom_terms_of_service_approved
+        description: '{{ doc("int_deel_it_opportunities__is_custom_terms_of_service_approved") }}'
+
+      - name: is_credit_request_form_completed
+        description: '{{ doc("int_deel_it_opportunities__is_credit_request_form_completed") }}'
+
+      - name: is_requires_approval
+        description: '{{ doc("int_deel_it_opportunities__is_requires_approval") }}'
+
+      - name: is_pending_approval
+        description: '{{ doc("int_deel_it_opportunities__is_pending_approval") }}'
+
+      - name: is_deal_desk_approved
+        description: '{{ doc("int_deel_it_opportunities__is_deal_desk_approved") }}'
+
+      - name: is_quote_created
+        description: '{{ doc("int_deel_it_opportunities__is_quote_created") }}'
+
+      - name: is_contract_sent
+        description: '{{ doc("int_deel_it_opportunities__is_contract_sent") }}'
+
+      - name: is_signed_contract_uploaded
+        description: '{{ doc("int_deel_it_opportunities__is_signed_contract_uploaded") }}'
+
+      - name: is_org_setup_requested
+        description: '{{ doc("int_deel_it_opportunities__is_org_setup_requested") }}'
+
+      - name: has_opportunity_line_item
+        description: '{{ doc("int_deel_it_opportunities__has_opportunity_line_item") }}'
+
+      - name: has_overdue_task
+        description: '{{ doc("int_deel_it_opportunities__has_overdue_task") }}'
+
+      - name: is_first_order_date_today
+        description: '{{ doc("int_deel_it_opportunities__is_first_order_date_today") }}'
+
+      - name: was_identified_by_cs
+        description: '{{ doc("int_deel_it_opportunities__was_identified_by_cs") }}'
+
+      - name: was_dont_send_instant_contract
+        description: '{{ doc("int_deel_it_opportunities__was_dont_send_instant_contract") }}'
+
+      - name: was_project_bitepoint
+        description: '{{ doc("int_deel_it_opportunities__was_project_bitepoint") }}'
+
+      - name: was_unbundling_and_purchasing_mvp
+        description: '{{ doc("int_deel_it_opportunities__was_unbundling_and_purchasing_mvp") }}'
+
+      - name: credit_check_form_link
+        description: '{{ doc("int_deel_it_opportunities__credit_check_form_link") }}'
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_opportunities__organization_id") }}'
+
+      - name: customer_acquisition_channel_l1
+        description: '{{ doc("int_deel_it_opportunities__customer_acquisition_channel_l1") }}'
+
+      - name: company_size_segment
+        description: '{{ doc("int_deel_it_opportunities__company_size_segment") }}'
+
+      - name: industry_l1
+        description: '{{ doc("int_deel_it_opportunities__industry_l1") }}'
+
+      - name: industry_l1_source
+        description: '{{ doc("int_deel_it_opportunities__industry_l1_source") }}'
+
+      - name: is_sales_qualified_lead
+        description: '{{ doc("int_deel_it_opportunities__is_sales_qualified_lead") }}'
+
+      - name: is_won
+        description: '{{ doc("int_deel_it_opportunities__is_won") }}'
+
+      - name: is_closed_and_won
+        description: '{{ doc("int_deel_it_opportunities__is_closed_and_won") }}'
+
+      - name: is_closed_and_lost
+        description: '{{ doc("int_deel_it_opportunities__is_closed_and_lost") }}'
+
+      - name: idx_org_account_reverse_seq
+        description: '{{ doc("int_deel_it_opportunities__idx_org_account_reverse_seq") }}'
+
+      - name: contract_signed_date
+        description: '{{ doc("int_deel_it_opportunities__contract_signed_date") }}'
+
+      - name: elapsed_calendar_days_to_close
+        description: '{{ doc("int_deel_it_opportunities__elapsed_calendar_days_to_close") }}'
+
+      - name: elapsed_working_days_to_close
+        description: '{{ doc("int_deel_it_opportunities__elapsed_working_days_to_close") }}'
+
+      - name: loss_category
+        description: '{{ doc("int_deel_it_opportunities__loss_category") }}'
+
+      - name: loss_category_other
+        description: '{{ doc("int_deel_it_opportunities__loss_category_other") }}'
+
+      - name: loss_reason
+        description: '{{ doc("int_deel_it_opportunities__loss_reason") }}'
+
+      - name: loss_detail
+        description: '{{ doc("int_deel_it_opportunities__loss_detail") }}'

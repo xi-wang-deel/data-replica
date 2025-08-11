@@ -228,9 +228,9 @@ models:
         description: |
           {{ doc("stg_hofy_s3__salesforce_opportunities__is_first_order_date_today") }}
 
-      - name: was_identified_by_CS
+      - name: was_identified_by_cs
         description: |
-          {{ doc("stg_hofy_s3__salesforce_opportunities__was_identified_by_CS") }}
+          {{ doc("stg_hofy_s3__salesforce_opportunities__was_identified_by_cs") }}
 
       - name: was_dont_send_instant_contract
         description: |

@@ -216,7 +216,7 @@ TBD
 TBD
 {% enddocs %}
 
-{% docs stg_hofy_s3__salesforce_opportunities__was_identified_by_CS %}
+{% docs stg_hofy_s3__salesforce_opportunities__was_identified_by_cs %}
 TBD
 {% enddocs %}
 

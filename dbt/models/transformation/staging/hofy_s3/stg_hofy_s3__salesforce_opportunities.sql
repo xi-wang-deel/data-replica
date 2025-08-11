@@ -17,9 +17,9 @@ with final as (
         "CreatedById" as created_by_id,
         "LastModifiedById" as last_modified_by_id,
         "CreatedDate" as created_at,
-        cast("CreatedDate" as date) as created_date,
+        try_to_timestamp_ntz("CreatedDate", 'YYYY-MM-DD HH24:MI:SS UTC')::date as created_date,
         "LastModifiedDate" as last_modified_at,
-        "CloseDate" as close_date,
+        "CloseDate"::date as close_date,
         "Name" as opportunity_name,
         case
             when "RecordTypeId" = '0128d000000xkBVAAY' then 'Existing Customer'
@@ -78,7 +78,7 @@ with final as (
         "WIP_Credit_check_link__c" as credit_check_form_link,
         lower("Name") like '%unbundled terms%' as is_contract_terms_change,
         "Signed_At__c" as contract_signed_at,
-        cast("Signed_At__c" as date) as contract_signed_date,
+        "Signed_At__c" as contract_signed_date,
         "Loss_Category__c" as loss_category,
         "Loss_Category_Other__c" as loss_category_other,
         "Loss_Reason__c" as loss_reason,
