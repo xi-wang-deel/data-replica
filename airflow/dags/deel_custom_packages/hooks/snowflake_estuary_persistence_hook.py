@@ -342,6 +342,43 @@ class SnowflakeEstuaryPersistenceHook():
                 f"Details: {ex}."
             )
 
+    def __get_table_primary_keys(
+        self,
+        estuary_collection_primary_keys: dict,
+        source_schema: str,
+        source_table: str
+    ) -> list[str]:
+        """
+        This function extracts the primary key list from a given table
+        based on a previously provided list of Estuary flow collection
+        obtained from Estuary Flowctl.
+
+        Args:
+            estuary_collection_primary_keys (dict): A dictionary of collections coming from Estuary
+            source_schema (str): Source table database schema.
+            source_table (str): Source table name.
+
+        Returns:
+            list[str]: A list of string contaning the table's primary keys.
+        """
+
+        table_primary_keys: list = (
+            estuary_collection_primary_keys.get(source_schema, {}).get(source_table, [])
+        )
+
+        table_primary_keys = map(
+            lambda primary_key: f'{str(primary_key).removeprefix("/")}', table_primary_keys
+        )
+
+        table_primary_keys = list(
+            map(
+                lambda primary_key: str(primary_key).lower() if "/" in str(primary_key) else str(primary_key).upper(),
+                table_primary_keys
+            )
+        )
+
+        return table_primary_keys
+
     def create_snowflake_live_view(
         self,
         snowflake_schema: str,
@@ -370,8 +407,10 @@ class SnowflakeEstuaryPersistenceHook():
                 snowflake_table=snowflake_table
             )
 
-            table_primary_keys: list = (
-                estuary_collection_primary_keys.get(snowflake_schema.upper(), {}).get(snowflake_table.upper(), [])
+            table_primary_keys = self.__get_table_primary_keys(
+                estuary_collection_primary_keys=estuary_collection_primary_keys,
+                source_schema=snowflake_schema,
+                source_table=snowflake_table
             )
 
             if len(table_primary_keys) == 0:
@@ -384,17 +423,6 @@ class SnowflakeEstuaryPersistenceHook():
                     f"No landing columns found for table {snowflake_schema}.{snowflake_table}."
                 )
 
-            table_primary_keys = map(
-                lambda primary_key: f'{str(primary_key).removeprefix("/")}', table_primary_keys
-            )
-
-            table_primary_keys = list(
-                map(
-                    lambda primary_key: str(primary_key).lower() if "/" in str(primary_key) else str(primary_key).upper(),  # noqa: E501
-                    table_primary_keys
-                )
-            )
-
             landing_column_types: dict = eval(landing_columns[0]["COLUMN_TYPES"])
 
             landing_column_types = {
@@ -402,61 +430,113 @@ class SnowflakeEstuaryPersistenceHook():
                 for column_type in landing_column_types.items() if column_type[0] not in table_primary_keys
             }
 
-            landing_columns = landing_column_types.keys()
-
-            raw_columns = map(lambda column: f'"{column}"', landing_columns)
-
-            landing_columns_typed = map(
-                lambda column: f'get_ignore_case(flow_document, \'{column}\')::{landing_column_types[column]} as "{column}"',  # noqa: E501
-                landing_columns
-            )
-
-            table_primary_keys = list(
-                map(lambda primary_key: f'"{primary_key}"', table_primary_keys)
-            )
+            landing_column_types_items = landing_column_types.items()
 
             primary_keys_statement: str = ",".join(table_primary_keys)
 
-            raw_columns_statement = ", ".join(raw_columns)
-            landing_columns_statement = ", ".join(landing_columns_typed)
+            landing_source_columns_statement = map(
+                lambda column: f"""
+                    case
+                        when not (array_to_string(object_keys(flow_document), '|') ilike '%|{column[0]}|%' or array_to_string(object_keys(flow_document), '|') ilike '%|{column[0]}%' or array_to_string(object_keys(flow_document), '|') ilike '%{column[0]}|%')  then null
+                        when get_ignore_case(flow_document, '{column[0]}')::varchar is null then 'ACTUAL_NULL'
+                        else get_ignore_case(flow_document, '{column[0]}')::varchar
+                    end as "{column[0]}"
+                """.strip(),  # noqa: E501
+                landing_column_types_items
+            )
+            landing_source_columns_statement = ",".join(landing_source_columns_statement)
+
+            landing_union_columns_statement = map(
+                lambda column: f"""
+                    "{column[0]}"
+                """.strip(),
+                landing_column_types_items
+            )
+            landing_union_columns_statement = ",".join(landing_union_columns_statement)
+
+            raw_union_columns_statement = map(
+                lambda column: f"""
+                    "{column[0]}"::varchar
+                """.strip(),
+                landing_column_types_items
+            )
+            raw_union_columns_statement = ",".join(raw_union_columns_statement)
+
+            toastless_state_columns_statement = map(
+                lambda column: f"""
+                    last_value({column[0]} ignore nulls) over (partition by {primary_keys_statement} order by _source_ts_ms asc, _wal_position asc rows unbounded preceding) as "{column[0]}"
+                """.strip(),  # noqa: E501
+                landing_column_types_items
+            )
+            toastless_state_columns_statement = ",".join(toastless_state_columns_statement)
+
+            result_columns_statement = map(
+                lambda column: f"""
+                    decode("{column[0]}", \'ACTUAL_NULL\', null, "{column[0]}")::{column[1]} as "{column[0]}"
+                """.strip(),
+                landing_column_types_items
+            )
+            result_columns_statement = ",".join(result_columns_statement)
 
             snowflake_live_view_statement = f"""
                 create or replace view {self.snowflake_raw_database}.{snowflake_schema}.{snowflake_table}_LIVE as
-                with last_merged_record as (
+                with source_landing_data as (
                     select
-                        max((flow_document:_meta:source:ts_ms/1000)::integer)::timestamp_tz as last_record_merged
-                    from {self.snowflake_raw_database}.{snowflake_schema}.{snowflake_table}
-                ),
-                landing_content as (
-                    select *
-                    from {self.snowflake_landing_database}.{snowflake_schema}.{snowflake_table}
-                    full join last_merged_record
-                    where (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz >= coalesce(last_record_merged, (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz)
-                    or ((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is null and last_record_merged is null)
+                        {primary_keys_statement},
+                        {landing_source_columns_statement + "," if len(landing_source_columns_statement) > 0 else ""}
+                        coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, '1970-01-01T00:00:00+00:00'::timestamp_tz) as _source_ts_ms,
+                        coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position,
+                        flow_document,
+                        flow_published_at,
+                        "_meta/op"
+                    from {self.snowflake_landing_database}.{snowflake_schema}.STREAM_{snowflake_table}
                 ),
                 full_content as (
                     select
                         {primary_keys_statement},
-                        {raw_columns_statement + "," if len(raw_columns_statement) > 0 else ""}
-                        "_meta/op",
-                        "FLOW_PUBLISHED_AT",
-                        (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms,
-                        coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position
-                    from {self.snowflake_raw_database}.{snowflake_schema}.{snowflake_table}
+                        {landing_union_columns_statement + "," if len(landing_union_columns_statement) > 0 else ""}
+                        _source_ts_ms,
+                        _wal_position,
+                        flow_document,
+                        flow_published_at,
+                        "_meta/op"
+                    from source_landing_data
                     union all
                     select
                         {primary_keys_statement},
-                        {landing_columns_statement + "," if len(landing_columns_statement) > 0 else ""}
-                        "_meta/op",
-                        "FLOW_PUBLISHED_AT",
-                        (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms,
-                        coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position
-                    from landing_content
+                        {raw_union_columns_statement + "," if len(raw_union_columns_statement) > 0 else ""}
+                        coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, '1970-01-01T00:00:00+00:00'::timestamp_tz) as _source_ts_ms,
+                        coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position,
+                        flow_document,
+                        flow_published_at,
+                        "_meta/op"
+                    from {self.snowflake_raw_database}.{snowflake_schema}.{snowflake_table}
+                ),
+                toastless_content as (
+                    select
+                        {primary_keys_statement},
+                        {toastless_state_columns_statement + "," if len(toastless_state_columns_statement) > 0 else ""}
+                        _source_ts_ms,
+                        _wal_position,
+                        flow_document,
+                        flow_published_at,
+                        "_meta/op"
+                    from full_content
+                ),
+                final as (
+                    select
+                        {primary_keys_statement},
+                        {result_columns_statement + "," if len(result_columns_statement) > 0 else ""}
+                        _source_ts_ms,
+                        flow_published_at,
+                        "_meta/op"
+                    from toastless_content
+                    qualify row_number() over (partition by {primary_keys_statement} order by _source_ts_ms desc, _wal_position desc) = 1
                 )
-                select * exclude (_source_ts_ms, _wal_position)
-                from full_content
-                qualify row_number() over (partition by {primary_keys_statement} order by coalesce(_source_ts_ms, '1970-01-01T00:00:00+00:00'::timestamp_tz) desc, _wal_position desc) = 1; -- Keep only the latest version of the given record.
-            """  # noqa: E501
+
+                select *
+                from final
+            """.strip()  # noqa: E501
 
             snu.execute_query(
                 query=snowflake_live_view_statement,
@@ -784,19 +864,10 @@ class SnowflakeEstuaryPersistenceHook():
                     table_schema = landing_table.get("TABLE_SCHEMA", "").upper()
                     table_name = landing_table.get("TABLE_NAME", "").upper()
 
-                    table_primary_keys = (
-                        estuary_collection_primary_keys.get(table_schema, {}).get(table_name, [])
-                    )
-
-                    table_primary_keys = map(
-                        lambda primary_key: f'{str(primary_key).removeprefix("/")}', table_primary_keys
-                    )
-
-                    table_primary_keys = list(
-                        map(
-                            lambda primary_key: str(primary_key).lower() if "/" in str(primary_key) else str(primary_key).upper(),  # noqa: E501
-                            table_primary_keys
-                        )
+                    table_primary_keys = self.__get_table_primary_keys(
+                        estuary_collection_primary_keys=estuary_collection_primary_keys,
+                        source_schema=table_schema,
+                        source_table=table_name
                     )
 
                     table_columns_type: dict = eval(landing_table.get("COLUMN_TYPES", "{}"))
@@ -806,69 +877,120 @@ class SnowflakeEstuaryPersistenceHook():
                         for column_type in table_columns_type.items() if column_type[0] not in table_primary_keys  # noqa: E501
                     }
 
-                    table_primary_keys = list(
+                    table_column_type_items = table_columns_type.items()
+
+                    table_primary_keys_statement = list(
                         map(lambda primary_key: f'"{primary_key}"', table_primary_keys)
                     )
 
-                    primary_keys_statement: str = ",".join(table_primary_keys)
+                    table_primary_keys_statement: str = ",".join(table_primary_keys_statement)
+
+                    primary_keys_filter_statement = map(
+                        lambda primary_key: f'source.{primary_key} = target.{primary_key}', table_primary_keys
+                    )
 
                     primary_keys_filter_statement = (
-                        " and ".join(
-                            map(lambda primary_key: f'source.{primary_key} = target.{primary_key}', table_primary_keys)  # noqa: E501
-                        )
+                        " and ".join(primary_keys_filter_statement)
                     )
 
-                    table_columns_statement = map(lambda column: f'"{column[0]}"', table_columns_type.items())
-                    table_columns_statement = ",".join(table_columns_statement)
+                    source_query_statement = map(
+                        lambda column: f"""
+                            case
+                                when not (array_to_string(object_keys(flow_document), '|') ilike '%|{column[0]}|%' or array_to_string(object_keys(flow_document), '|') ilike '%|{column[0]}%' or array_to_string(object_keys(flow_document), '|') ilike '%{column[0]}|%')  then null
+                                when get_ignore_case(flow_document, \'{column[0]}\')::varchar is null then 'ACTUAL_NULL'
+                                else get_ignore_case(flow_document, \'{column[0]}\')::varchar
+                            end as "{column[0]}"
+                        """,  # noqa: E501
+                        table_column_type_items
+                    )
+                    source_query_statement = ",".join(source_query_statement)
 
-                    table_column_type_items = table_columns_type.items()
+                    toastless_query_statement = map(
+                        lambda column: f'''
+                            last_value({column[0]} ignore nulls) over (partition by {table_primary_keys_statement} order by _source_ts_ms asc, _wal_position asc rows unbounded preceding) as "{column[0]}"
+                        ''',  # noqa: E501
+                        table_column_type_items
+                    )
+                    toastless_query_statement = ",".join(toastless_query_statement)
 
                     update_values_statement = map(
-                        lambda column: f'target."{column[0]}" = get_ignore_case(source.flow_document, \'{column[0]}\')::{column[1]}',  # noqa: E501
+                        lambda column: f'target."{column[0]}" = decode(source."{column[0]}", null, target."{column[0]}", \'ACTUAL_NULL\', null, source."{column[0]}")::{column[1]}',  # noqa: E501
                         table_column_type_items
                     )
+                    update_values_statement = "\n,".join(update_values_statement)
 
-                    insert_primary_keys_values_statement = map(
-                        lambda primary_key: f'source.{primary_key}',
-                        table_primary_keys
-                    )
+                    insert_target_table_columns_statement = map(lambda column: f'"{column[0]}"', table_columns_type.items())  # noqa: E501
+                    insert_target_table_columns_statement = ",".join(insert_target_table_columns_statement)
+
+                    insert_primary_keys_values_statement = map(lambda primary_key: f'source.{primary_key}', table_primary_keys)  # noqa: E501
+                    insert_primary_keys_values_statement = ",".join(insert_primary_keys_values_statement)
 
                     insert_values_statement = map(
-                        lambda column: f'get_ignore_case(source.flow_document, \'{column[0]}\')::{column[1]}',
+                        lambda column: f'decode(source."{column[0]}", \'ACTUAL_NULL\', null, source."{column[0]}")::{column[1]}',  # noqa: E501
                         table_column_type_items
                     )
-
-                    source_columns_statement = map(
-                        lambda column: f'get_ignore_case(source.flow_document, \'{column[0]}\')::{column[1]} as "{column[0]}"',  # noqa: E501
-                        table_column_type_items
-                    )
-
-                    update_values_statement = ",".join(update_values_statement)
-                    insert_primary_keys_values_statement = ",".join(insert_primary_keys_values_statement)
                     insert_values_statement = ",".join(insert_values_statement)
-                    source_columns_statement = ",".join(source_columns_statement)
 
-                    if primary_keys_statement == "":
+                    if table_primary_keys_statement == "":
                         raise RuntimeError(
                             f"There were no primary keys found for the table {table_schema}.{table_name}."
                         )
 
                     snowflake_merge_statement = f"""
+                        with landing_data as (
+                            select
+                                {table_primary_keys_statement},
+                                {source_query_statement},
+                                coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, '1970-01-01T00:00:00+00:00'::timestamp_tz) as _source_ts_ms,
+                                coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position,
+                                flow_document,
+                                flow_published_at,
+                                "_meta/op"
+                            from {self.snowflake_landing_database}.{table_schema}.stream_{table_name}
+                        ),
+                        toastless_landing_data as (
+                            select
+                                {table_primary_keys_statement},
+                                {toastless_query_statement},
+                                flow_document,
+                                flow_published_at,
+                                "_meta/op",
+                                _source_ts_ms,
+                                _wal_position
+                            from landing_data
+                        )
                         merge into {self.snowflake_raw_database}.{table_schema}.{table_name} as target
                         using (
-                            select
-                                {primary_keys_statement}, flow_document, flow_published_at, "_meta/op"
-                            from {self.snowflake_landing_database}.{table_schema}.stream_{table_name}
-                            qualify row_number() over (partition by {primary_keys_statement} order by coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, '1970-01-01T00:00:00+00:00'::timestamp_tz) desc, coalesce(flow_document:_meta:source:loc[1], 1) desc) = 1
+                            select *
+                            from toastless_landing_data
+                            qualify row_number() over (partition by {table_primary_keys_statement} order by _source_ts_ms desc, _wal_position desc) = 1
                         ) as source
                         on {primary_keys_filter_statement}
                         when matched
-                            and (
-                                    ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz) >= ((target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz)
-                                or ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is not null and (target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is null)
-                            )
-                        then update set {update_values_statement + (', ' if update_values_statement != '' else '')} target.flow_document = source.flow_document, target._record_merged_at = current_timestamp(), target.flow_published_at = source.flow_published_at, target."_meta/op" = source."_meta/op"
-                        when not matched then insert ({primary_keys_statement}, {table_columns_statement + (', ' if table_columns_statement != '' else '')} flow_document, flow_published_at, "_meta/op", _record_merged_at) values ({insert_primary_keys_values_statement}, {insert_values_statement + (', ' if insert_values_statement != '' else '')} source.flow_document, source.flow_published_at, source."_meta/op", current_timestamp())
+                        and (
+                                source._source_ts_ms >= ((target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz)
+                            or (source._source_ts_ms is not null and (target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is null)
+                        )
+                        then update set {update_values_statement + (', ' if update_values_statement != '' else '')}
+                                        target.flow_document = source.flow_document,
+                                        target._record_merged_at = current_timestamp(),
+                                        target.flow_published_at = source.flow_published_at,
+                                        target."_meta/op" = source."_meta/op"
+                        when not matched then insert (
+                            {table_primary_keys_statement},
+                            {insert_target_table_columns_statement + (', ' if insert_target_table_columns_statement != '' else '')}
+                            flow_document,
+                            flow_published_at,
+                            "_meta/op",
+                            _record_merged_at
+                        ) values (
+                            {insert_primary_keys_values_statement},
+                            {insert_values_statement + (', ' if insert_values_statement != '' else '')}
+                            source.flow_document,
+                            source.flow_published_at,
+                            source."_meta/op",
+                            current_timestamp()
+                        )
                     """  # noqa: E501
 
                     executor_tasks.append(
