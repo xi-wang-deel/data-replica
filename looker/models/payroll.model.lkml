@@ -632,7 +632,14 @@ explore: fact_payroll_entities_activity  {
       dim_organization.csm,
       dim_organization.csm_email,
       dim_organization.tag_name_list,
-      dim_organization.has_paygroup_tag
+      dim_organization.has_paygroup_tag,
+      dim_organization.poc_email,
+      dim_organization.poc_emails_list,
+      dim_organization.poc_first_name,
+      dim_organization.poc_last_name,
+      dim_organization.poc_full_names_list,
+      dim_organization.sf_onboarding_manager_id,
+      dim_organization.sf_onboarding_manager_name
     ]
   }
 
