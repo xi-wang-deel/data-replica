@@ -1221,6 +1221,8 @@
     The following calendar change requests have been open for 64 hours and are approaching the 72-hour SLA deadline
     *Action Required:* Review pending requests in the PRM portal
     *Go to PRM Portal:* <https://prm.deel.com/|Link>
+
+    cc: <!subteam^S07G2EE8AV7|@payroll-urgent-assist-team>
   model: alert_review_payroll_calendar_changes
 
 - name: alert_revenue_new_deel_it_line_item_types
