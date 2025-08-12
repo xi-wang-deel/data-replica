@@ -1,0 +1,236 @@
+version: 2
+
+models:
+  - name: int_vendor_invoices
+    config:
+      group: finance
+    description: |
+      One row per vendor bill enriched with vendor, bank, payment and treasury attributes, including route classification and a reconciliation match category
+
+    columns:
+      - name: vendor_bill_id
+        description: |
+          {{ doc("int_vendor_invoices__vendor_bill_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: vendor_payment_id
+        description: |
+          {{ doc("int_vendor_invoices__vendor_payment_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("int_vendor_invoices__financial_transaction_id") }}
+
+      - name: deel_legal_entity_id
+        description: |
+          {{ doc("int_vendor_invoices__deel_legal_entity_id") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("int_vendor_invoices__financial_account_id") }}
+
+      - name: beneficiary_vendor_bank_account_id
+        description: |
+          {{ doc("int_vendor_invoices__beneficiary_vendor_bank_account_id") }}
+
+      - name: bill_netsuite_id
+        description: |
+          {{ doc("int_vendor_invoices__bill_netsuite_id") }}
+
+      - name: vendor_id
+        description: |
+          {{ doc("int_vendor_invoices__vendor_id") }}
+
+      - name: vendor_client_ref
+        description: |
+          {{ doc("int_vendor_invoices__vendor_client_ref") }}
+
+      - name: payment_route_type
+        description: |
+          {{ doc("int_vendor_invoices__payment_route_type") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_vendor_invoices__match_case_description") }}
+
+      - name: bill_status
+        description: |
+          {{ doc("int_vendor_invoices__bill_status") }}
+
+      - name: vendor_payment_status
+        description: |
+          {{ doc("int_vendor_invoices__vendor_payment_status") }}
+
+      - name: legal_entity_country
+        description: |
+          {{ doc("int_vendor_invoices__legal_entity_country") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("int_vendor_invoices__legal_entity_name") }}
+
+      - name: financial_account_name
+        description: |
+          {{ doc("int_vendor_invoices__financial_account_name") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("int_vendor_invoices__payment_type") }}
+
+      - name: bill_currency
+        description: |
+          {{ doc("int_vendor_invoices__bill_currency") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("int_vendor_invoices__payment_currency") }}
+
+      - name: vendor_currency
+        description: |
+          {{ doc("int_vendor_invoices__vendor_currency") }}
+
+      - name: bill_reference
+        description: |
+          {{ doc("int_vendor_invoices__bill_reference") }}
+
+      - name: bill_memo
+        description: |
+          {{ doc("int_vendor_invoices__bill_memo") }}
+
+      - name: vendor_memo
+        description: |
+          {{ doc("int_vendor_invoices__vendor_memo") }}
+
+      - name: vendor_company_name
+        description: |
+          {{ doc("int_vendor_invoices__vendor_company_name") }}
+
+      - name: vendor_status
+        description: |
+          {{ doc("int_vendor_invoices__vendor_status") }}
+
+      - name: vendor_country
+        description: |
+          {{ doc("int_vendor_invoices__vendor_country") }}
+
+      - name: vendor_bank_currency
+        description: |
+          {{ doc("int_vendor_invoices__vendor_bank_currency") }}
+
+      - name: vendor_bank_country
+        description: |
+          {{ doc("int_vendor_invoices__vendor_bank_country") }}
+
+      - name: bill_amount_total_lc
+        description: |
+          {{ doc("int_vendor_invoices__bill_amount_total_lc") }}
+
+      - name: bill_amount_total_usd
+        description: |
+          {{ doc("int_vendor_invoices__bill_amount_total_usd") }}
+
+      - name: credit_amount_total_lc
+        description: |
+          {{ doc("int_vendor_invoices__credit_amount_total_lc") }}
+
+      - name: credit_amount_total_usd
+        description: |
+          {{ doc("int_vendor_invoices__credit_amount_total_usd") }}
+
+      - name: credit_amount_unapplied_total_lc
+        description: |
+          {{ doc("int_vendor_invoices__credit_amount_unapplied_total_lc") }}
+
+      - name: credit_amount_unapplied_total_usd
+        description: |
+          {{ doc("int_vendor_invoices__credit_amount_unapplied_total_usd") }}
+
+      - name: amount_total_from_bills_lc
+        description: |
+          {{ doc("int_vendor_invoices__amount_total_from_bills_lc") }}
+
+      - name: amount_total_from_bills_usd
+        description: |
+          {{ doc("int_vendor_invoices__amount_total_from_bills_usd") }}
+
+      - name: amount_total_from_credits_lc
+        description: |
+          {{ doc("int_vendor_invoices__amount_total_from_credits_lc") }}
+
+      - name: amount_total_from_credits_usd
+        description: |
+          {{ doc("int_vendor_invoices__amount_total_from_credits_usd") }}
+
+      - name: is_approved_bill
+        description: |
+          {{ doc("int_vendor_invoices__is_approved_bill") }}
+
+      - name: has_netsuite_bill
+        description: |
+          {{ doc("int_vendor_invoices__has_netsuite_bill") }}
+
+      - name: has_financial_transaction
+        description: |
+          {{ doc("int_vendor_invoices__has_financial_transaction") }}
+
+      - name: is_synced_from_netsuite
+        description: |
+          {{ doc("int_vendor_invoices__is_synced_from_netsuite") }}
+
+      - name: has_payment_join
+        description: |
+          {{ doc("int_vendor_invoices__has_payment_join") }}
+
+      - name: is_same_currency_bill_payment
+        description: |
+          {{ doc("int_vendor_invoices__is_same_currency_bill_payment") }}
+
+      - name: is_same_currency_payment_vendor
+        description: |
+          {{ doc("int_vendor_invoices__is_same_currency_payment_vendor") }}
+
+      - name: is_same_country_le_vendor
+        description: |
+          {{ doc("int_vendor_invoices__is_same_country_le_vendor") }}
+
+      - name: is_same_country_le_vendor_bank
+        description: |
+          {{ doc("int_vendor_invoices__is_same_country_le_vendor_bank") }}
+
+      - name: is_vendor_with_bank_details
+        description: |
+          {{ doc("int_vendor_invoices__is_vendor_with_bank_details") }}
+
+      - name: bill_due_date
+        description: |
+          {{ doc("int_vendor_invoices__bill_due_date") }}
+
+      - name: bill_posting_period
+        description: |
+          {{ doc("int_vendor_invoices__bill_posting_period") }}
+
+      - name: bill_issued_at
+        description: |
+          {{ doc("int_vendor_invoices__bill_issued_at") }}
+
+      - name: bill_created_at
+        description: |
+          {{ doc("int_vendor_invoices__bill_created_at") }}
+
+      - name: vendor_authorized_at
+        description: |
+          {{ doc("int_vendor_invoices__vendor_authorized_at") }}
+
+      - name: vendor_created_at
+        description: |
+          {{ doc("int_vendor_invoices__vendor_created_at") }}
+
+      - name: vendor_updated_at
+        description: |
+          {{ doc("int_vendor_invoices__vendor_updated_at") }}
+
+      - name: vendor_first_failed_at
+        description: |
+          {{ doc("int_vendor_invoices__vendor_first_failed_at") }}
