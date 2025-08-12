@@ -17,7 +17,7 @@ with final as (
         is_revenue_generating,
         recommendation_ownership,
         adoption_threshold_definition,
-        product_definition
+        product_definition 
     from {{ ref('product_features_attributes') }}
 )
 
