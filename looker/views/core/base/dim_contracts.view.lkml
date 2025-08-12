@@ -1865,6 +1865,13 @@ for the last three months from the last paid invoice. The field is pulled from i
       description: "Csm email"
     }
 
+    dimension: csm_region {
+      group_label: "Salesforce Fields"
+      type: string
+      sql: ${TABLE}.csm_region ;;
+      description: "Csm region"
+    }
+
     dimension: csm_manager_name {
       group_label: "Salesforce Fields"
       type: string
