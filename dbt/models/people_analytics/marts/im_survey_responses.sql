@@ -9,16 +9,15 @@
 }}
 
 
-
 with user_table as (
     select
         ou.hris_profile_id,
         ou.hris_organization_user_id,
         ou.organization_id,
-        ps.worker_id
+        e.worker_id
     from
         {{ ref('stg_deel_public__hris_organization_users') }} as ou
-        left join {{ source('ddd_people', 'dim_workers_source') }} as ps on ou.hris_profile_id = ps.user_id
+        left join {{ ref('dim_deel_employees_hris_cleaned') }} as e on ou.hris_profile_id = e.hris_profile_id
     where
         ou.organization_id = 3536
         and ou.hris_profile_id is not null
@@ -106,7 +105,10 @@ final as (
         inner join user_answers_with_options
             as ua on uss.survey_id = ua.answer_survey_id
         and uss.user_id = ua.user_id
+    qualify
+        row_number()
+            over (partition by ua.worker_id, uss.submission_id, uss.survey_id, ua.answer_id, ua.question_id order by ua.answer_created_at desc)
+        = 1
 )
 
 select * from final
-qualify row_number() over (partition by worker_id, submission_id, survey_id, answer_id, question_id order by answer_created_at desc) = 1
