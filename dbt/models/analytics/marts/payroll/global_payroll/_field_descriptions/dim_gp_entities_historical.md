@@ -296,3 +296,11 @@ The entity ownership for GP and USP entities follows the following rule since Ju
 Admin link with Ownership data point following the same logic:
 https://admin.deel.network/ticket-assignment-manager/gp-entities?includeDeelEntities=false
 {% enddocs %}
+
+{% docs dim_gp_entities_historical__days_since_last_submission %}
+Datediff in days from the entity's most recent submission timestamp to current date
+{% enddocs %}
+
+{% docs dim_gp_entities_historical__last_payroll_submitted_at %}
+The most recent submission timestamp of the entity
+{% enddocs %}

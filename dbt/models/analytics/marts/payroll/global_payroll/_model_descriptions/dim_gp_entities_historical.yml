@@ -312,3 +312,11 @@ models:
       - name: pam_entity_ownership
         description: |
           {{ doc("dim_gp_entities_historical__pam_entity_ownership") }}
+      
+      - name: days_since_last_submission
+        description: |
+          {{ doc("dim_gp_entities_historical__days_since_last_submission") }}
+
+      - name: last_payroll_submitted_at
+        description: |
+          {{ doc("dim_gp_entities_historical__last_payroll_submitted_at") }}

@@ -306,6 +306,18 @@ regular_complete_cycle_entities as (
     having min(cycle_start_date) is not null
 ),
 
+most_recent_submitted_by_entity as (
+    select
+        payroll_legal_entity_id,
+        max(last_payroll_submitted_at) as last_payroll_submitted_at
+    from {{ ref('int_payroll_calendar_steps_mapped') }}
+    where
+        --removes current month and future cycles
+        cycle_start_date < date_trunc(month, current_date())
+        and experience_type = 'GP'
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -374,6 +386,7 @@ final as (
         eelc.count_gp_employees_in_last_approved_cycle,
         frce.first_regular_active_pg_cycle_start_date,
         regular_approved.first_regular_approved_cycle_start_date,
+        datediff(day, mrs.last_payroll_submitted_at, current_date()) as days_since_last_submission,
 
         -- Timestamps
 
@@ -416,6 +429,7 @@ final as (
         frce.first_regular_payroll_cycle_generated_at,
         frce.first_regular_payroll_cycle_completed_at,
         frce.first_regular_payroll_submitted_at,
+        mrs.last_payroll_submitted_at,
         frce.first_regular_payroll_approved_at,
         /*
            To get the first regular payment timestamp, should check payout request for DEEL payments (EXECUTIONAL payout packages)
@@ -506,6 +520,8 @@ final as (
             on settings.icp_id = icp.icp_id
         left join most_recent_approved_cycle_by_entity as mrc
             on settings.payroll_legal_entity_id = mrc.payroll_legal_entity_id
+        left join most_recent_submitted_by_entity as mrs
+            on settings.payroll_legal_entity_id = mrs.payroll_legal_entity_id
         left join cost_centers as cc
             on settings.payroll_legal_entity_id = cc.client_legal_entity_id
         left join gp_enabled_date
