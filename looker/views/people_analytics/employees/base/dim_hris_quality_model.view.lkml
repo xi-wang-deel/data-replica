@@ -26,6 +26,7 @@ view: dim_hris_quality_model {
   dimension: unique_key {
     type: string
     sql: ${TABLE}.unique_key ;;
+    primary_key: yes
     description: "The unique key of the table. Surrogate of Worker ID and error type"
   }
 
@@ -53,10 +54,17 @@ view: dim_hris_quality_model {
     description: ""
   }
 
-  dimension: worker_start_date {
-    type: date
+    dimension_group: worker_start_date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.worker_start_date ;;
-    description: ""
+    description: "Start date of the worker. May differ from the Contract Start date if the worker has changed contracts in the past."
   }
 
   dimension: worker_status {

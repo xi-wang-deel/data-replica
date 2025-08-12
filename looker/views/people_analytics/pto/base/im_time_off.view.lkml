@@ -119,8 +119,15 @@ offboarding - Worker is offboarding
 inactive - Worker is no longer active"
   }
 
-  dimension: worker_start_date {
-    type: date
+    dimension_group: worker_start_date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.worker_start_date ;;
     description: "Start date of the worker. May differ from the Contract Start date if the worker has changed contracts in the past."
   }
