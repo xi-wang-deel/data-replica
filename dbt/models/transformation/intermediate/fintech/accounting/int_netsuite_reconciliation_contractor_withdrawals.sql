@@ -16,14 +16,6 @@ with load_netsuite as ( /* ns transactions */
         and reversal_date is null
 ),
 
-load_netsuite_fx_reevaluation as (
-    select *
-    from {{ ref('int_netsuite_fx_reevaluation') }}
-    where
-        account_number in ('132001', '132000')
-        and reversal_date is null
-),
-
 netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
     select
         profile_id as ns_profile_id,
@@ -848,71 +840,7 @@ transaction_netsuite_only as (
         and ns.usd_amount < 0
 ),
 
-netsuite_only_fx_reevaluation as (
-    select
-        -- IDs
-        null as transaction_id,
-        null as profile_id,
-        null as contract_id,
-        null as tms_reconciliation_id,
-        null as failed_payout_financial_transaction_id,
-        journal_entry_id as ns_journal_entry_id,
-        profile_id as ns_profile_id,
-        transaction_id as ns_transaction_id,
-        transaction_line_id as ns_transaction_line_id,
-        null as ns_external_id,
-        null as ns_list_transaction_id,
-        null as ns_repayment_id,
-        null as ns_payout_fee_id,
-        null as ns_advance_repayment_id,
-        account_number as ns_account_number,
-
-        -- Strings
-        'netsuite_only_fx_reevaluation' as source,
-        null as transaction_currency,
-        null as contract_contractor_type,
-        transaction_currency as ns_currency,
-        null as ns_created_by_email,
-
-        -- Numerics
-        null as amount_lc,
-        null as amount_usd,
-        null as ns_amount_lc,
-        usd_amount as ns_amount_usd,
-        null as diff_lc,
-        -usd_amount as diff_usd,
-
-        -- Booleans
-        null as is_contractor_blocked,
-        true as ns_is_ns_automated_creation,
-        null as has_same_profile_id,
-        null as is_tms_reconciled,
-        null as is_amount_consistent,
-        null as is_withdrawal_with_many_reconciliations,
-        null as is_netsuite_only_with_existing_reconciliation,
-        null as is_netsuite_only_with_failed_withdrawal,
-        null as is_subledger_transaction,
-
-        -- Dates
-        transaction_date as ns_transaction_date,
-        posting_date as ns_posting_date,
-        null as ns_reversal_date,
-        null as tms_transaction_date,
-        null::date as platform_date,
-
-        -- Timestamps
-        null as paid_at
-
-        -- Semi-structured data
-
-    from load_netsuite_fx_reevaluation
-    where usd_amount < 0
-),
-
 unioned_platform_and_netsuite as (
-    select *
-    from netsuite_only_fx_reevaluation
-    union all
     select *
     from payout_transaction_not_implemented
     union all
@@ -1049,7 +977,6 @@ final as ( /* final table */
                     end
             when source = 'netsuite_only' and is_netsuite_only_with_existing_reconciliation = false then 'Case 17: Un-valid tms reconciliation_id'
             when source = 'netsuite_only' and is_netsuite_only_with_failed_withdrawal = true then 'Case 18: Failed withdrawal without tms return'
-            when source = 'netsuite_only_fx_reevaluation' then 'Case 98: Automated fx reevaluation'
             else 'Case 99: other'
         end as match_case_description,
 

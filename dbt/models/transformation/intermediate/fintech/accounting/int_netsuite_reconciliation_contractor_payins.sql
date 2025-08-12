@@ -26,14 +26,6 @@ int_contractor_withdrawals_fintech_margin as (
     from {{ ref('int_contractor_withdrawals_fintech_margin') }}
 ),
 
-load_netsuite_fx_reevaluation as (
-    select *
-    from {{ ref('int_netsuite_fx_reevaluation') }}
-    where
-        account_number in ('132001', '132000')
-        and reversal_date is null
-),
-
 netsuite_by_invoice as ( /* ns group by invoice_id */
     select
         invoice_id as ns_invoice_id,
@@ -1101,74 +1093,7 @@ transaction_netsuite_only as (
         and ns.usd_amount > 0
 ),
 
-netsuite_only_fx_reevaluation as (
-    select
-        -- IDs
-        null as transaction_id,
-        null as profile_id,
-        null as contract_id,
-        null as invoice_id,
-        null as tms_reconciliation_id,
-        null as ns_invoice_id,
-        null as failed_payout_financial_transaction_id,
-        null as return_financial_transaction_id,
-        journal_entry_id::varchar as ns_journal_entry_id,
-        profile_id::varchar as ns_profile_id,
-        transaction_id::varchar as ns_transaction_id,
-        transaction_line_id as ns_transaction_line_id,
-        null as ns_external_id,
-        ns_transaction_id::varchar as ns_list_transaction_id,
-        null as ns_advance_id,
-        null as ns_invoice_paid_to_contractor_id,
-        account_number as ns_account_number,
-
-        -- Strings
-        'netsuite_only_fx_reevaluation' as source,
-        null as transaction_currency,
-        null as contract_contractor_type,
-        transaction_currency as ns_currency,
-        null as ns_created_by_email,
-
-        -- Numerics
-        null as amount_lc,
-        null as amount_usd,
-        null as ns_amount_lc,
-        usd_amount as ns_amount_usd,
-        null as diff_lc,
-        -usd_amount as diff_usd,
-
-        -- Booleans
-        null as is_contractor_blocked,
-        true as ns_is_ns_automated_creation,
-        null as has_same_profile_id,
-        null as is_tms_reconciled,
-        null as is_amount_consistent,
-        null as is_valid_child_invoice,
-        null as is_subledger_transaction,
-
-        -- Dates
-        transaction_date as ns_transaction_date,
-        posting_date as ns_posting_date,
-        null as ns_reversal_date,
-        null as invoice_paid_date,
-        null as paid_date,
-        null as platform_date,
-        null as tms_transaction_date,
-
-        -- Timestamps
-        null as invoice_paid_at,
-        null as paid_at
-
-        -- Semi-structured data
-
-    from load_netsuite_fx_reevaluation
-    where usd_amount > 0
-),
-
 unioned_platform_and_netsuite as (
-    select *
-    from netsuite_only_fx_reevaluation
-    union all
     select *
     from payin_transaction_not_implemented
     union all
@@ -1300,7 +1225,6 @@ final as (
                 source = 'netsuite_only' and ns_external_id like 'INVOICE_PAID_TO_CONTRACTOR:%' and ns_invoice_id is null
                 then 'Case 30: INVOICE_PAID_TO_CONTRACTOR missing invoice_id'
             when source = 'netsuite_only' and is_valid_child_invoice = false then 'Case 90: Invalid child invoice_id'
-            when source = 'netsuite_only_fx_reevaluation' then 'Case 98: Automated fx reevaluation'
             else 'Case 99: other'
         end as match_case_description,
 
