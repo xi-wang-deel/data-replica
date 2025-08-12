@@ -47,3 +47,11 @@ PK - Surrogate of platform_invoice_id and netsuite_invoice_id
 {% docs int_netsuite_reconciliation_contractor_clearing__platform_at %}
 Platform timestamp
 {% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor__ns_journal_entry_id_array %}
+Array of NS journal_entry_id
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor__ns_posting_date_array %}
+Array of NS posting_date
+{% enddocs %}

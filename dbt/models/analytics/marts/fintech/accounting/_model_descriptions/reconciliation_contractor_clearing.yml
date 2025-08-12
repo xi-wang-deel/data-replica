@@ -115,3 +115,11 @@ models:
       - name: platform_at
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_clearing__platform_at") }}
+
+      - name: ns_journal_entry_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor__ns_journal_entry_id_array") }}
+
+      - name: ns_posting_date_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor__ns_posting_date_array") }}          

@@ -722,9 +722,8 @@ final as ( /* add categorical fields and booleans descriptions */
                         case
                             when is_parent_invoice = true then '04.03 netsuite only: ns input is parent invoice'
                             when ns_only_invoice_status in ('failed', 'cancelled') then '04.06 netsuite only: not paid invoice | failed, cancelled'
+                            when ns_only_invoice_status in ('credited') then '04.09 netsuite only: credited'
                             when ns_only_invoice_status is null then '04.07 netsuite only | test invoices (null status)'
-                            when ns_only_invoice_status is null then '04.07 netsuite only | test invoices (null status)'
-                            when invoice_type = 'PAYGROUP' then '04.08 netsuite only | paygroup'
                             when invoice_type = 'PAYGROUP' then '04.08 netsuite only | paygroup'
                             when is_ns_automated_creation = false then '04.04 netsuite only: manual JE'
                             when ns_invoice_id is null and transaction_type = 'refund' then '04.02 netsuite only: refund without invoice_id'

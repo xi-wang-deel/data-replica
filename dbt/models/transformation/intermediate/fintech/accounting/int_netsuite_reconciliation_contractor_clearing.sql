@@ -105,22 +105,45 @@ ns_adjusted_invoice as (
         journal_entry_id as ns_journal_entry_id,
         memo as ns_memo,
         created_by_email as ns_created_by_email,
-        is_ns_automated_creation as ns_is_ns_automated_creation
+        is_ns_automated_creation as ns_is_ns_automated_creation,
+        external_id_prefix in (
+            'INVOICE_ISSUED_CLIENT_CONTRACTOR',
+            'INVOICE_ISSUED_AUTOMATION',
+            'CLIENT_PAYMENT',
+            'INVOICE_ISSUED_SHIELD_MSA',
+            'CONTRACTOR_WITHDRAWAL_IC_PARENT',
+            'LETS_DEEL_3_WITHDRAWAL_IC_PARENT',
+            'CLIENT_BALANCE_APPLIED_ON_INVOICE',
+            'PAYMENT_STATEMENT_ALLOCATION',
+            'INVOICE_ISSUED_CLIENT_SHIELD',
+            'CONTRACTOR_WITHDRAWAL_IC_CHILD'
+        ) as is_ns_prefix_issued,
+        external_id_prefix in (
+            'INVOICE_PAID_TO_CONTRACTOR',
+            'SUBSIDIARY_CONTRACTOR_WITHDRAWAL',
+            'CLIENT_BALANCE_REFUND',
+            'CLIENT_PAYMENT_FAILED',
+            'CONTRACTOR_WITHDRAWAL_IC_CHILD_REVERSAL'
+        ) as is_ns_prefix_paid,
+        external_id_prefix is null as is_ns_prefix_null,
+        not(is_ns_prefix_issued or is_ns_prefix_paid or is_ns_prefix_null) as is_ns_prefix_invalid
 
     from load_ns
 ),
 
-ns_invoice_issued as (
+ns_invoice_issued as (/*all JE with issued, null or not standardized prefix and NS amount > 0 */
     select
         ns_invoice_id,
-        ns_transaction_date,
-        ns_posting_date,
-        ns_link_to_inv_invoice_id,
-        ns_external_id,
+        min(ns_transaction_date) as ns_transaction_date,
+        min(ns_posting_date) as ns_posting_date,
+        array_agg(distinct ns_posting_date) as ns_posting_date_array,
+        array_agg(distinct ns_link_to_inv_invoice_id)[0]::string as ns_link_to_inv_invoice_id,
+        array_agg(distinct ns_external_id)[0]::string as ns_external_id,
         array_to_string(array_agg(distinct ns_external_id_prefix), ',') as ns_unique_key,
         array_to_string(array_agg(distinct ns_external_id_prefix), ',') as ns_external_id_prefix,
         array_to_string(array_agg(distinct ns_external_id_suffix), ',') as ns_external_id_suffix,
-        array_to_string(array_agg(distinct ns_journal_entry_id), ',') as ns_journal_entry_id,
+        array_agg(distinct ns_journal_entry_id) as ns_journal_entry_id_array,
+        array_to_string(ns_journal_entry_id_array, ',') as ns_journal_entry_id,
         array_to_string(array_agg(distinct ns_created_by_email), ',') as ns_created_by_email,
         max(ns_is_ns_automated_creation) as ns_is_ns_automated_creation,
         array_to_string(array_agg(distinct ns_transaction_id), ',') as ns_transaction_id,
@@ -128,32 +151,49 @@ ns_invoice_issued as (
         sum(ns_amount_lc) as ns_amount_lc
 
     from ns_adjusted_invoice
+    where
+        is_ns_prefix_issued or is_ns_prefix_null or is_ns_prefix_invalid
     group by all
     having
         sum(ns_amount_lc) > 0
 ),
 
-ns_ic_payin as (
+netsuite_transaction_issued as (
+    select f.value::string as ns_journal_entry_id
+    from ns_invoice_issued as u,
+        lateral flatten(input => u.ns_journal_entry_id_array) as f
+),
+
+ns_ic_payin as ( /* JE with NS amount < 0 and are not in the ns_invoice_issued cte*/
     select
-        ns_invoice_id,
-        ns_transaction_date,
-        ns_posting_date,
-        ns_link_to_inv_invoice_id,
-        ns_external_id,
+        ns.ns_invoice_id,
+        min(ns_transaction_date) as ns_transaction_date,
+        min(ns_posting_date) as ns_posting_date,
+        array_agg(distinct ns_posting_date) as ns_posting_date_array,
+        array_agg(distinct ns_link_to_inv_invoice_id)[0]::string as ns_link_to_inv_invoice_id,
+        array_agg(distinct ns_external_id)[0]::string as ns_external_id,
         array_to_string(array_agg(distinct ns_external_id_prefix), ',') as ns_unique_key,
         array_to_string(array_agg(distinct ns_external_id_prefix), ',') as ns_external_id_prefix,
         array_to_string(array_agg(distinct ns_external_id_suffix), ',') as ns_external_id_suffix,
-        array_to_string(array_agg(distinct ns_journal_entry_id), ',') as ns_journal_entry_id,
+        array_agg(distinct ns_journal_entry_id) as ns_journal_entry_id_array,
+        array_to_string(ns_journal_entry_id_array, ',') as ns_journal_entry_id,
         array_to_string(array_agg(distinct ns_created_by_email), ',') as ns_created_by_email,
         max(ns_is_ns_automated_creation) as ns_is_ns_automated_creation,
         array_to_string(array_agg(distinct ns_transaction_id), ',') as ns_transaction_id,
         sum(ns_amount_usd) as ns_amount_usd,
         sum(ns_amount_lc) as ns_amount_lc
 
-    from ns_adjusted_invoice
+    from ns_adjusted_invoice as ns
+    where
+        not exists ( /* not use twice the same JE in issued */
+            select 1
+            from netsuite_transaction_issued as i
+            where
+                ns.ns_journal_entry_id = i.ns_journal_entry_id
+        )
     group by all
     having
-        sum(ns_amount_lc) <= 0
+        sum(ns.ns_amount_lc) <= 0
 ),
 
 platform_ic_invoice_issued as (
@@ -251,17 +291,63 @@ platform_joined_ic_payin as (
         full outer join ns_ic_payin as ns on p.platform_invoice_id = ns.ns_invoice_id
 ),
 
-unioned as (
+platform_joined_union as (
     select * from platform_joined_invoice_issued
     union all
     select * from platform_joined_ic_payin
+),
+
+platform_joined_union_used_je as ( /* list JE that were already used to filter what's NS only*/
+    select f.value::string as ns_journal_entry_id
+    from platform_joined_union as u,
+        lateral flatten(input => u.ns_journal_entry_id_array) as f
+),
+
+ns_only as (
+    select
+        'netsuite_only' as source,
+        null as platform_invoice_id,
+        null as platform_amount_usd,
+        null as platform_amount_lc,
+        null as platform_at,
+        ns_invoice_id,
+        min(ns_transaction_date) as ns_transaction_date,
+        min(ns_posting_date) as ns_posting_date,
+        array_agg(distinct ns_posting_date) as ns_posting_date_array,
+        array_agg(distinct ns_link_to_inv_invoice_id)[0]::string as ns_link_to_inv_invoice_id,
+        array_agg(distinct ns_external_id)[0]::string as ns_external_id,
+        array_to_string(array_agg(distinct ns_external_id_prefix), ',') as ns_unique_key,
+        array_to_string(array_agg(distinct ns_external_id_prefix), ',') as ns_external_id_prefix,
+        array_to_string(array_agg(distinct ns_external_id_suffix), ',') as ns_external_id_suffix,
+        array_agg(distinct ns_journal_entry_id) as ns_journal_entry_id_array,
+        array_to_string(ns_journal_entry_id_array, ',') as ns_journal_entry_id,
+        array_to_string(array_agg(distinct ns_created_by_email), ',') as ns_created_by_email,
+        max(ns_is_ns_automated_creation) as ns_is_ns_automated_creation,
+        array_to_string(array_agg(distinct ns_transaction_id), ',') as ns_transaction_id,
+        sum(ns_amount_usd) as ns_amount_usd,
+        sum(ns_amount_lc) as ns_amount_lc
+
+    from ns_adjusted_invoice as ns
+    where
+        not exists ( /* check which are NS only*/
+            select 1
+            from platform_joined_union_used_je as i
+            where
+                i.ns_journal_entry_id = ns.ns_journal_entry_id
+        )
+    group by all
+),
+
+unioned as (
+    select * from platform_joined_union
+    union all
+    select * from ns_only
 ),
 
 unioned_enriched as (
     select
         u.*,
         iff(coalesce(u.ns_amount_lc, u.platform_amount_lc) > 0, 'issued', 'paid') as transaction_type,
-
         iff(u.platform_invoice_id is null, c.status, null) as ns_invoice_status,
         c.contract_type_main,
         c.type as invoice_type,
@@ -269,7 +355,8 @@ unioned_enriched as (
         c.contractor_tx_id is null as null_contractor_tx_id,
         o.name = 'Deel HQ' and c.team_id not in (3022, 126549, 126558, 121208, 294676) as is_deel_internal, -- All teams of Deel except acquired
         c.team_id in (3022, 126549, 126558) and coalesce(u.platform_at, u.ns_transaction_date) > '2024-08-01' as is_hofy,-- Teams from Hofy, part of Deel after acquired
-        c.team_id in (121208, 294676) and coalesce(u.platform_at, u.ns_transaction_date) > '2024-12-01' as is_atlantic_money -- Teams from Atlantic Money, part of Deel after acquired
+        c.team_id in (121208, 294676) and coalesce(u.platform_at, u.ns_transaction_date) > '2024-12-01' as is_atlantic_money, -- Teams from Atlantic Money, part of Deel after acquired
+        array_size(u.ns_journal_entry_id_array) > 1 as has_many_je
     from unioned as u
         left join load_child_invoices as c
             on coalesce(u.platform_invoice_id, u.ns_invoice_id) = c.invoice_id
@@ -300,7 +387,15 @@ unioned_enriched_mach_case as (
                         when null_contractor_tx_id then '04.07 ns only: missing invoice contractor_tx_id'
                         else '04.00 ns only: '
                     end
-            when is_amount_consistent = false then '02. match with issues: amount not matching'
+            when is_amount_consistent = false
+                then
+                    case
+                        when
+                            abs(abs(platform_amount_usd) - abs(diff_usd)) < 5 and abs(platform_amount_usd) > 20 and has_many_je
+                            then '02.01 match with issues: many JE, probably duplicated'
+                        when has_many_je then '02.02 match with issues: many JE'
+                        else '02.00 match with issues: amount not matching'
+                    end
             when is_amount_consistent = true then '01. match without issues'
         end as match_case_description,
         *
@@ -311,7 +406,7 @@ unioned_enriched_mach_case as (
 final as (
     select
         -- PK
-        {{ dbt_utils.generate_surrogate_key(['platform_invoice_id', 'ns_invoice_id', 'source', 'ns_journal_entry_id', 'ns_unique_key']) }}
+        {{ dbt_utils.generate_surrogate_key(['platform_invoice_id', 'ns_invoice_id', 'source', 'ns_journal_entry_id']) }}
             as unique_key,
 
         -- IDs
@@ -342,15 +437,16 @@ final as (
         -- Booleans
         is_amount_consistent,
         ns_is_ns_automated_creation,
-
         -- Dates
         ns_transaction_date,
         ns_posting_date,
 
         -- Timestamps
-        platform_at
+        platform_at,
 
         -- Semi-structured data
+        ns_journal_entry_id_array,
+        ns_posting_date_array
 
     from unioned_enriched_mach_case
 )
