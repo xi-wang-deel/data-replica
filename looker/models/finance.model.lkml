@@ -274,6 +274,19 @@ explore: fintech_child_invoices {
   view_label: "» Fintech Child Invoices"
 }
 
+explore: dim_floqast_checklists {
+  description: "This model captures all Floqast checklists and signatures"
+  label: "Floqast Checklists"
+  view_label: "» Floqast Checklists"
+  join: dim_floqast_signatures {
+    from: dim_floqast_signatures
+    type: left_outer
+    relationship: one_to_many
+    view_label: "Floqast Signatures"
+    sql_on: ${dim_floqast_signatures.floqast_checklist_id} = ${dim_floqast_checklists.floqast_checklist_id} ;;
+  }
+}
+
 explore: rpt_fintech_revenue_monthly_rev_stream_diff {
   description: ""
   label: "Finance | Fintech Pay-in Revenue per Rev Stream"
