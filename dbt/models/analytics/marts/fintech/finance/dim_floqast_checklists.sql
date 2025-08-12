@@ -5,6 +5,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'finance',
+    unique_key = 'floqast_checklist_id',
     tags = ['daily']
   )
 }}
@@ -12,34 +13,40 @@
 with final as (
     select
         -- Primary Key
+        floqast_checklist_id,
 
         -- IDs
-        floqast_checklist_id,
         entity_id,
         template_id,
+        folder_id,
 
         -- Strings
         description,
-        period,
         _audit_created_by,
-        signatures,
         tags,
-        folder,
+        folder_name,
 
         -- Numerics
 
         -- Booleans
+        has_reviewer_signature,
+        has_preparer_signature,
+        has_both_signature,
 
         -- Dates
+        period_date,
 
         -- Timestamps
-        _audit_created_date
+        _audit_created_date,
 
         -- Semi-structured data
+        period_json,
+        folder_json,
+        signatures_json
 
         -- Other
 
-    from {{ ref('stg_api__floqast_checklists') }}
+    from {{ ref('int_floqast_checklists') }}
 )
 
 select *

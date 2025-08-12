@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: int_floqast_checklists
+    config:
+      group: finance
+    description:  |
+
+      The Month-End Close involves a series of tasks that the Finance team executes within FloQast. We pull checklist data from this software in this model
+
+    columns:
+      - name: floqast_checklist_id
+        description: |
+          {{ doc("int_floqast_checklists__floqast_checklist_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: entity_id
+        description: |
+          {{ doc("int_floqast_checklists__entity_id") }}
+
+      - name: folder_id
+        description: |
+          {{ doc("int_floqast_checklists__folder_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("int_floqast_checklists__template_id") }}
+
+      - name: description
+        description: |
+          {{ doc("int_floqast_checklists__description") }}
+
+      - name: folder_json
+        description: |
+          {{ doc("int_floqast_checklists__folder_json") }}
+
+      - name: folder_name
+        description: |
+          {{ doc("int_floqast_checklists__folder_name") }}
+
+      - name: period_json
+        description: |
+          {{ doc("int_floqast_checklists__period_json") }}
+
+      - name: signatures_json
+        description: |
+          {{ doc("int_floqast_checklists__signatures_json") }}
+
+      - name: tags
+        description: |
+          {{ doc("int_floqast_checklists__tags") }}
+
+      - name: _audit_created_date
+        description: |
+          {{ doc("int_floqast_checklists___audit_created_date") }}
+
+      - name: period_date
+        description: |
+          {{ doc("int_floqast_checklists__period_date") }}
+
+      - name: _audit_created_by
+        description: |
+          {{ doc("int_floqast_checklists___audit_created_by") }}
+
+      - name: has_both_signature
+        description: |
+          {{ doc("int_floqast_checklists__has_both_signature") }}
+
+      - name: has_preparer_signature
+        description: |
+          {{ doc("int_floqast_checklists__has_preparer_signature") }}
+
+      - name: has_reviewer_signature
+        description: |
+          {{ doc("int_floqast_checklists__has_reviewer_signature") }}
