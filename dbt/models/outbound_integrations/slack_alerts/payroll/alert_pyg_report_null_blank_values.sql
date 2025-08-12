@@ -7,6 +7,10 @@
     tags = ['slack_alerts']
 ) }}
 
+-- code below will return all rows:
+    -- with null values;
+    -- null or empty values in string columns;
+    -- #VALUE! string value in COUNT_EMPLOYEES or COUNT_PAYSLIPS columns
 
 with final as (
     {%- set source_relation = ref('stg_google_sheets_deel__paygroup_managed_payroll_input') -%}
@@ -20,9 +24,11 @@ with final as (
             {%- set col_name = '"' ~ col.name ~ '"' %}
             {%- set data_type = col.data_type | lower %}
 
-            {%- if 'char' in data_type or 'text' in data_type or 'string' in data_type -%}
-      {%- do checks.append(col_name ~ " is null or trim(" ~ col_name ~ ") = ''") -%}
-    {%- else -%}
+            {%- if col.name in ['COUNT_EMPLOYEES', 'COUNT_PAYSLIPS'] -%}
+                {%- do checks.append(col_name ~ " is null or trim(" ~ col_name ~ ") = '' or " ~ col_name ~ " = '#VALUE!'") -%}
+            {%- elif 'char' in data_type or 'text' in data_type or 'string' in data_type -%}
+                {%- do checks.append(col_name ~ " is null or trim(" ~ col_name ~ ") = ''") -%}
+            {%- else -%}
                 {%- do checks.append(col_name ~ " is null") -%}
             {%- endif -%}
         {%- endfor -%}

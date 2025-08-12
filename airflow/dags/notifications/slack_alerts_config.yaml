@@ -1124,9 +1124,10 @@
   schedule_interval: 0 12 * * 1,4
   channel: C07LP5C6R50
   message: |
-    :exclamation: <@U04BV81RWTU> <@U04APUWJRDZ> <@U04AQ2HGA9G> The Paygroup Gsheets report has one or more rows with null or empty values, see the attached CSV file
-    Please, go to Gsheets and fix the rows with the right input - <https://docs.google.com/spreadsheets/d/1iLEpPLbTc0ryIklV8jllWljTlKQ0TuTj0a-fFUx_SF4/edit?gid=1048445877#gid=1048445877|Gsheets Link>
+    :exclamation: <@U04BV81RWTU> <@U04APUWJRDZ> <@U04AQ2HGA9G> The Paygroup Gsheets report has one or more rows with null, empty or '#VALUE!' values
+    Please, go to Gsheets and fix the rows - <https://docs.google.com/spreadsheets/d/1iLEpPLbTc0ryIklV8jllWljTlKQ0TuTj0a-fFUx_SF4/edit?gid=1048445877#gid=1048445877|Gsheets Link>
 
+    cc: <@U05H5BBV8H2>
   model: alert_pyg_report_null_blank_values
 
 - name: salesforce_sync_perc_contact

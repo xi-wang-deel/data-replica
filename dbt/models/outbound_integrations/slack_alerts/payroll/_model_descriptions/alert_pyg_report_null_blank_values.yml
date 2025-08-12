@@ -6,7 +6,8 @@ models:
       group: payroll
     description:  |
 
-      Alert model to retrieve records with columns with null values or text columns with null or empty values
+      Alert model to retrieve records with columns with null values, text columns with null or empty values and specific columns with '#VALUE!' string values.
+      The alert sent a message in the slack channel #pyg-mngd_payroll-reporting asking data owners to fix the report in Gsheets
 
     columns:
       - name: company_group_name
