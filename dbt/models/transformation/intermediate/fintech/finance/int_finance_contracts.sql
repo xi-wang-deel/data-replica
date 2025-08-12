@@ -35,7 +35,7 @@ with int_contracts as ( /* union deleted contracts to capture contract_type*/
         null as eor_contract_id,
         coalesce(bt.organization_id, eo.organization_id) as organization_id,
         dc.team_id,
-        eor_contracts.employee_profile_id as worker_profile_id,
+        coalesce(eor_contracts.employee_profile_id, dc.contractor_profile_id) as worker_profile_id,
         dc.client_profile_id,
         dc.client_legal_entity_id,
         dc.contract_type,

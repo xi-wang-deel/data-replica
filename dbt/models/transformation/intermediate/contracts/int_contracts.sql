@@ -629,7 +629,7 @@ final as (
         contracts.hris_profile_id,
         hris_profiles.hris_profile_oid,
         contracts.creator_profile_id,
-        coalesce(worker_profiles.profile_id, eor_contracts.employee_profile_id) as worker_profile_id,
+        coalesce(worker_profiles.profile_id, eor_contracts.employee_profile_id, contracts.contractor_profile_id) as worker_profile_id,
         worker_profiles.user_id as worker_user_id,
         worker_country.country_id as worker_country_id, -- TODO: rename to worker_residential_country_id
         client_profiles.profile_id as client_profile_id,
@@ -738,7 +738,7 @@ final as (
         iff(ctr_new.new_contract_oid is not null, true, false) as is_created_through_contract_transition_flow,
         coalesce(deel_talent_candidates.email is not null, false) as is_contract_created_via_deel_talent,
         coalesce(fake.is_manually_reviewed_fake_contract or fake.is_probable_fake_contract, false) as is_likely_fake_contract,
-        iff(coalesce(base_team.organization_id, employee_org.organization_id)=3536, true, false) as is_deel_internal_worker,
+        iff(coalesce(base_team.organization_id, employee_org.organization_id) = 3536, true, false) as is_deel_internal_worker,
         rank() over (partition by pi.worker_name_birthdate_id order by milestones.activated_at asc) as rank_of_contract,
 
         -- Contract Main Milestones
