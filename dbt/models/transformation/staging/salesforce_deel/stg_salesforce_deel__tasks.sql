@@ -19,7 +19,7 @@ with final as (
         -- Strings
         'Task' as activity_category,
         task_subtype as activity_sub_category,
-        type as activity_type,
+        iff(task_subtype = 'Email', 'Email', type) as activity_type,
         meeting_type_cp_c as meeting_type,
         inbound_product_interest_c as inbound_product_interest,
         response_status_cp_c as response_status,
