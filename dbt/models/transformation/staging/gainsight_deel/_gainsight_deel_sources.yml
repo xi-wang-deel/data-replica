@@ -2,13 +2,9 @@ version: 2
 
 sources:
   - name: gainsight_customer_success
-    freshness:
-      warn_after:
-        count: 1
-        period: day
-    loaded_at_field: _fivetran_synced
-    database: RAW
+    database: raw
     tables:
+      - name: activity_attendee
       - name: call_to_action
       - name: success_plan
       - name: activity_timeline

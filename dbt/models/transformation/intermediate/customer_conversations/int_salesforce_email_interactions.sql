@@ -114,7 +114,7 @@ final as (
         pf.participants,
         pf.participants_array,
         pf.sender_email,
-        max_by(a.deel_client_profile_id, a.account_user_created_at) as sender_profile_id,
+        max_by(a.deel_client_profile_id, a.account_user_created_at)::string as sender_profile_id,
         pf.start_at,
         pf.end_at,
         pf.interaction,

@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: int_gainsight_interactions
+    config:
+      group: eor
+    description:  |
+
+      Table containing all customer interactions via gainsight
+
+    columns:
+
+      - name: interaction_key
+        description: |
+          {{ doc("int_gainsight_interactions__interaction_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: conversation_key
+        description: |
+          {{ doc("int_gainsight_interactions__conversation_key") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_gainsight_interactions__organization_id") }}
+
+      - name: channel
+        description: |
+          {{ doc("int_gainsight_interactions__channel") }}
+
+      - name: interaction
+        description: |
+          {{ doc("int_gainsight_interactions__interaction") }}
+
+      - name: participants
+        description: |
+          {{ doc("int_gainsight_interactions__participants") }}
+
+      - name: subject
+        description: |
+          {{ doc("int_gainsight_interactions__subject") }}
+
+      - name: end_at
+        description: |
+          {{ doc("int_gainsight_interactions__end_at") }}
+
+      - name: start_at
+        description: |
+          {{ doc("int_gainsight_interactions__start_at") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__source") }}
+
+      - name: type_name
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__type_name") }}
+
+      - name: url
+        description: |
+          {{ doc("int_gainsight_interactions__url") }}
+
+      - name: participants_array
+        description: |
+          {{ doc("int_gainsight_interactions__participants_array") }}
+
+      - name: sender_email
+        description: |
+          {{ doc("int_gainsight_interactions__sender_email") }}
+
+      - name: sender_profile_id
+        description: |
+          {{ doc("int_gainsight_interactions__sender_profile_id") }}

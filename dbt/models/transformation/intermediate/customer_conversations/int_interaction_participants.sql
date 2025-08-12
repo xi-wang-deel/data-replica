@@ -97,6 +97,19 @@ with interactions_flattened as (
     from {{ ref('int_hubspot_interactions') }} as i,
         lateral flatten(input => i.participants_array) as f
 
+    union all
+
+    select
+        i.interaction_key,
+        i.conversation_key,
+        i.channel,
+        i.organization_id,
+        f.value::string as participant_email,
+        f.value::string ilike '%@deel.co%' as is_deel,
+        false as is_sender
+    from {{ ref('int_gainsight_interactions') }} as i,
+        lateral flatten(input => i.participants_array) as f
+
 ),
 
 final as (

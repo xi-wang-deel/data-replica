@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__activity_attendee
+    config:
+      group: eor
+    description: |
+      This staging file is for preparing the raw.gainsight_customer_success.activity_attendee source for downstream data modeling.
+    columns:
+      - name: activity_attendee_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_attendee___activity_attendee_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: relationship_person_gsid
+        description: |
+          {{ doc("stg_gainsight_deel__activity_attendee__relationship_person_gsid") }}
+      
+      - name: internal_attendee_sfdc_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_attendee__internal_attendee_sfdc_id") }}
+      
+      - name: external_attendee_gs_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_attendee__external_attendee_gs_id") }}
+      
+      - name: activity_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_attendee__activity_id") }}
+      
+      - name: company_person_gsid
+        description: |
+          {{ doc("stg_gainsight_deel__activity_attendee__company_person_gsid") }}
+      
+      - name: internal_attendee_gs_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_attendee__internal_attendee_gs_id") }}
+      
+      - name: associated_object_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_attendee__associated_object_id") }}
+      
+      - name: attendee_type
+        description: |
+          {{ doc("stg_gainsight_deel__activity_attendee__attendee_type") }}
+      
+      - name: email_address
+        description: |
+          {{ doc("stg_gainsight_deel__activity_attendee__email_address") }}
+      

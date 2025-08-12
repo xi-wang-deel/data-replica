@@ -65,7 +65,7 @@ zendesk_chats as (
         ) as participants,
         array_distinct(array_flatten([[min(b.submitter_email)], [min(b.recipient_email)], array_agg(distinct b.user_email)])) as participants_array,
         min(b.user_email) as sender_email,
-        min_by(epm.profile_id, b.user_email) as sender_profile_id,
+        min_by(epm.profile_id, b.user_email)::string as sender_profile_id,
         to_timestamp_ntz(min(b.created)) as start_at,
         to_timestamp_ntz(max(b.created)) as end_at,
         listagg(b.created || '\n' || b.user_email || ': "' || b.body || '"', '\n\n')
@@ -93,7 +93,7 @@ zendesk_comments as (
         ) as participants,
         array_distinct([t.submitter_email, t.recipient_email, c.user_email]) as participants_array,
         c.user_email as sender_email,
-        max_by(epm.profile_id, epm.created_at) as sender_profile_id,
+        max_by(epm.profile_id, epm.created_at)::string as sender_profile_id,
         to_timestamp_ntz(c.created) as start_at,
         to_timestamp_ntz(c.created) as end_at,
         c.user_email || ': ' || c.body::string as interaction,

@@ -17,7 +17,7 @@ with final as (
         coalesce('Email: ' || coalesce(b.email, ''), 'Profile ID: ' || coalesce(a.profile_id, '')) as participants,
         [b.email] as participants_array,
         b.email as sender_email,
-        a.profile_id as sender_profile_id,
+        a.profile_id::string as sender_profile_id,
         min(a.message_created_at) as start_at,
         max(a.message_created_at) as end_at,
         listagg(
