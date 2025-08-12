@@ -105,11 +105,11 @@ Defines if the organization's CSM journey was 'Escalations Only' at the end of t
 {% enddocs %}
 
 {% docs int_engagement_score__has_new_saas_primary_product_added %}
-Defines if organization has started using a new SaaS revenue generating primary product when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months.
+Defines if organization has started using a new primary product when compared with 12 months before.
 {% enddocs %}
 
 {% docs int_engagement_score__has_saas_expansion %}
-Defines if organization grew its SaaS Revenue in 25% or more when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months.
+Defines if organization grew its SaaS Revenue in 25% or more when compared with 12 months before.
 {% enddocs %}
 
 {% docs int_engagement_score__has_order_form %}
@@ -153,11 +153,11 @@ Number of points remaining for the Organization to reach Golden status.
 {% enddocs %}
 
 {% docs int_engagement_score__saas_revenue_growth_in_window %}
-SaaS Revenue growth when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months.
+SaaS Revenue growth when compared with 12 months before.
 {% enddocs %}
 
 {% docs int_engagement_score__num_saas_primary_products_added %}
-Number of SaaS revenue generating primary products increased when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months.
+Number of distinct primary products compared with 12 months before.
 {% enddocs %}
 
 {% docs int_engagement_score__latest_order_form_end_date %}

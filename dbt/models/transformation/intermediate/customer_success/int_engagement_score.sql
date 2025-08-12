@@ -75,7 +75,6 @@ revenue_monthly as (
         coalesce(sum(saas_revenue_usd), 0) as saas_revenue_usd_m0,
         sum(prev_saas_revenue_usd_1mth) as saas_revenue_usd_m1,
         coalesce(saas_revenue_usd_m1, 0) * 12 as annualized_mrr,
-        count(distinct primary_product_code) as num_saas_primary_products_m0,
         listagg(distinct primary_product_code, ' | ') within group (order by 1) as saas_primary_product_codes_m0
     from {{ ref('int_retention_organization_product_monthly') }}
     where
@@ -84,31 +83,19 @@ revenue_monthly as (
     having sum(saas_revenue_usd) > 0
 ),
 
-lagged_revenue_monthly as ( -- Check revenues and products for a 12-month window or first month of less than 12
+retention_org_monthly as (
     select
-        *,
-        -- Uses `first_value` because in case the org doesn't have the full window yet, we take from its first available month
-        first_value(num_saas_primary_products_m0)
-            over (
-                partition by organization_id
-                order by reporting_month
-                rows between 12 preceding and current row
-            ) as num_saas_primary_products_window_start,
-        first_value(saas_revenue_usd_m0)
-            over (
-                partition by organization_id
-                order by reporting_month
-                rows between 12 preceding and current row
-            ) as saas_revenue_usd_window_start,
+        reporting_month,
+        organization_id,
         case
-            when saas_revenue_usd_window_start = 0
-                then sign(saas_revenue_usd_m0)
-            else div0(saas_revenue_usd_m0, saas_revenue_usd_window_start) - 1
+            when saas_revenue_core_products_usd_12m = 0
+                then sign(saas_revenue_core_products_usd_0m)
+            else div0(saas_revenue_core_products_usd_0m, saas_revenue_core_products_usd_12m) - 1
         end as saas_growth,
-        num_saas_primary_products_m0 - num_saas_primary_products_window_start as num_saas_primary_products_added,
-        num_saas_primary_products_m0 - num_saas_primary_products_window_start > 0 as has_new_saas_primary_product_added,
+        num_saas_core_primary_products_0m - num_saas_core_primary_products_12m as num_saas_primary_products_added,
+        num_saas_core_primary_products_0m - num_saas_core_primary_products_12m > 0 as has_new_saas_primary_product_added,
         saas_growth > 0.25 as has_saas_expansion -- 25% growth as defined by Luke, Head of CS
-    from revenue_monthly
+    from {{ ref('int_retention_organization_monthly') }}
 ),
 
 daily_client_engagement_base as ( -- Defines required fields on Org daily used for the engagement status classification
@@ -118,12 +105,12 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
         coalesce(os.has_order_form, false) as has_order_form,
         os.latest_order_form_end_date,
         -- revenue
-        coalesce(rm.has_new_saas_primary_product_added, false) as has_new_saas_primary_product_added,
-        coalesce(rm.has_saas_expansion, false) as has_saas_expansion,
+        coalesce(rom.has_new_saas_primary_product_added, false) as has_new_saas_primary_product_added,
+        coalesce(rom.has_saas_expansion, false) as has_saas_expansion,
         rm.saas_revenue_usd_m0,
         rm.saas_revenue_usd_m1,
-        rm.saas_growth as saas_revenue_growth_in_window,
-        rm.num_saas_primary_products_added,
+        rom.saas_growth as saas_revenue_growth_in_window,
+        rom.num_saas_primary_products_added,
         nullif(rm.saas_primary_product_codes_m0, '') as saas_primary_product_codes_m0,
         -- golden
         gd.is_golden_organization,
@@ -145,10 +132,14 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
             on
                 dc.organization_id = gd.organization_id
                 and dc.reporting_date = gd.reporting_date
-        left join lagged_revenue_monthly as rm
+        left join revenue_monthly as rm
             on
                 dc.organization_id = rm.organization_id
                 and dc.adjusted_month = rm.reporting_month
+        left join retention_org_monthly as rom
+            on
+                dc.organization_id = rom.organization_id
+                and dc.adjusted_month = rom.reporting_month
 ),
 
 daily_engagement as ( -- Defines engagement level booleans
