@@ -81,3 +81,11 @@ models:
       - name: utm_place
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_utm_place") }}
+
+      - name: event_override_attribute
+        description: |
+          {{ doc("int_hubspot_form_submission_events_event_override_attribute") }}
+
+      - name: last_modified_at
+        description: |
+          {{ doc("int_hubspot_touchpoints__last_modified_at") }}

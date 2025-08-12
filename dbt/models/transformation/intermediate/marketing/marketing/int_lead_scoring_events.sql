@@ -10,31 +10,30 @@
 -- The date scoring is starting from
 {% set start_date = '2025-03-10' %}
 
-with account_user_events as (
-    select * from {{ ref('int_account_user_events') }}
-    where event_at >= '{{ start_date }}'
+with account_users as (
+    select * from {{ ref('int_account_users') }}
 ),
 
 account_product_signals as (
     select * from {{ ref('int_account_product_signals') }}
-    where event_at >= '{{ start_date }}'
+    where event_date >= '{{ start_date }}'
+),
+
+account_user_events as (
+    select * from {{ ref('int_account_user_events') }}
+    where event_date >= '{{ start_date }}'
 ),
 
 scores as (
-    select * from {{ ref('account_user_events_scoring_snapshot') }}
+    select * from {{ ref('stg_google_sheets_deel__lead_scoring_event_scores') }}
 ),
 
 mql_reasons as (
-    select
-        {{ dbt_utils.generate_surrogate_key(
-            ['event_action', 'event_category', 'event_engagement_level']
-        ) }} as unique_key,
-        *
-    from {{ ref('lead_scoring_mql_reason_mapping') }}
+    select * from {{ ref('lead_scoring_mql_reason_mapping') }}
 ),
 
 primary_products as (
-    select * from {{ ref('stg_seeds_business_units_product_code_mapping') }}
+    select distinct primary_product_code from {{ ref('stg_seeds_business_units_product_code_mapping') }}
 ),
 
 revenue as (
@@ -62,20 +61,20 @@ events_unioned as (
     select
         unique_key,
         account_user_id,
-        account_id,
         utm_campaign,
         utm_medium,
         utm_source,
         utm_content,
         utm_term,
         utm_place,
-        event_unique_key,
+        event_override_key,
         event_category,
         event_action,
         event_label,
         event_engagement_level,
         event_products_of_interest,
-        event_at
+        event_at,
+        event_date
     from account_user_events
     
     union
@@ -83,7 +82,6 @@ events_unioned as (
     select
         unique_key,
         account_user_id,
-        account_id,
         -- UTMs for product signals not important
         null as utm_campaign,
         null as utm_medium,
@@ -91,23 +89,30 @@ events_unioned as (
         null as utm_content,
         null as utm_term,
         null as utm_place,
-        event_unique_key,
+        event_override_key,
         event_category,
         event_action,
         event_label,
         event_engagement_level,
         event_products_of_interest,
-        event_at
+        event_at,
+        event_date
     from account_product_signals
 ),
 
-events_primary_product_mapped as (
+-- include users with accepted email domains or personal email domains only for immigration demo events
+events_cleaned as (
     select
         eu.*,
+        au.account_id,
         coalesce(pp.primary_product_code, 'general') as event_primary_product_code
     from events_unioned as eu
+        inner join account_users as au
+            on eu.account_user_id = au.account_user_id
         left join primary_products as pp
             on eu.event_products_of_interest = pp.primary_product_code
+    where au.has_excluded_email_domain = false
+        or (au.is_personal_email and eu.event_category = 'immigration_direct')
 ),
 
 events_with_revenue_dates as (
@@ -116,7 +121,7 @@ events_with_revenue_dates as (
         -- last revenue date before each event at account + product level
         max(rpd.revenue_date) as max_product_revenue_date,
         max(rd.revenue_date) as max_account_revenue_date
-    from events_primary_product_mapped as eu
+    from events_cleaned as eu
         left join revenue_by_product_daily as rd
             on eu.account_id = rd.account_id
             and rd.revenue_date < eu.event_at::date
@@ -148,19 +153,18 @@ events_scored as (
                 then 'expansion'
         end as event_lifecycle_status,
         coalesce(
-            iff(last_account_revenue_date_diff <= 180, s.existing_business_event_score, s.event_score),
+            iff(last_account_revenue_date_diff <= 180, s.existing_business_score, s.new_business_score),
             0
         ) as event_score,
         mql.marketing_qualified_reason,
         mql.marketing_qualified_reason_group
     from events_with_revenue_dates as ewrd
-        inner join scores as s
-            on ewrd.event_unique_key = s.unique_key
-            -- get the right scores for each event given when it happened
-            and ewrd.event_at >= s.dbt_valid_from
-            and ewrd.event_at <= coalesce(s.dbt_valid_to, current_timestamp())
+        left join scores as s
+            on ewrd.event_override_key = s.event_override_key
+            and ewrd.event_date >= s.start_date
+            and ewrd.event_date <= coalesce(s.end_date, current_date())
         left join mql_reasons as mql
-            on ewrd.event_unique_key = mql.unique_key
+            on ewrd.event_category = mql.event_category
 ),
 
 final as (

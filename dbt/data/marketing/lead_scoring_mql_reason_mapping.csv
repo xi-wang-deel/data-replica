@@ -1,0 +1,53 @@
+event_category,marketing_qualified_reason,marketing_qualified_reason_group
+lead_purchase,Lead Purchase,Marketing Influenced
+website_direct,Website Direct Demo,Marketing Direct
+immigration_direct,Website Direct Demo,Marketing Direct
+partner,Partner Demo,Partner Direct
+sdr_outbound,SDR Outbound Demo,SDR
+linkedin_direct,LinkedIn Direct Demo,Marketing Direct
+whatsapp_direct,WhatsApp Direct Website,Marketing Direct
+in_app,In-App Demo,Marketing Direct
+self_sign_up,Free Account Sign Up,Marketing Direct
+webinar,Deel Hosted Webinar,Marketing Influenced
+partner_sponsored_event,Partner Sponsored Event,Partner Influenced
+partner_tradeshow,Partner Tradeshow,Partner Influenced
+partner_hosted_event,Partner Hosted Event,Partner Influenced
+partner_webinar,Partner Hosted Webinar,Partner Influenced
+tradeshow,Tradeshow,Marketing Influenced
+deel_hosted_event,Deel Hosted Event,Marketing Influenced
+take_home_salary_calculator,Interactive Website Tool,Marketing Influenced
+benefits,Interactive Website Tool,Marketing Influenced
+hris_calculator,Interactive Website Tool,Marketing Influenced
+eor_vs_entity_calculator,Interactive Website Tool,Marketing Influenced
+eor_comparison_tool,Interactive Website Tool,Marketing Influenced
+employee_cost_calculator,Interactive Website Tool,Marketing Influenced
+employee_salary_calculator,Interactive Website Tool,Marketing Influenced
+misclassification_quiz,Interactive Website Tool,Marketing Influenced
+salary_insights,Interactive Website Tool,Marketing Influenced
+bofu,Content Download,Marketing Influenced
+mofu,Content Download,Marketing Influenced
+tofu,Content Download,Marketing Influenced
+partner_contributed,Partner Content Download,Partner Influenced
+temp_eor_quote_opening_entity,PQL,Product
+eor_quote_not_accepted_5_days,PQL,Product
+ic_contract_18m,PQL,Product
+ic_contract_24m,PQL,Product
+employee_misclassification_assessment,PQL,Product
+navattic_demo,Product Tour,Product
+content_syndication,Content Syndication,Marketing Influenced
+ungated_take_home_pay_calculator,Interactive Website Tool,Marketing Influenced
+ungated_benefits,Interactive Website Tool,Marketing Influenced
+ungated_hris_calculator,Interactive Website Tool,Marketing Influenced
+ungated_eor_vs_entity_calculator,Interactive Website Tool,Marketing Influenced
+ungated_eor_comparison_tool,Interactive Website Tool,Marketing Influenced
+ungated_employee_cost_calculator,Interactive Website Tool,Marketing Influenced
+ungated_misclassification_quiz,Interactive Website Tool,Marketing Influenced
+ungated_salary_insights,Interactive Website Tool,Marketing Influenced
+take_home_pay_calculator,Interactive Website Tool,Marketing Influenced
+global_hiring_insights,Interactive Website Tool,Marketing Influenced
+benefits_tool,Interactive Website Tool,Marketing Influenced
+employment_comparison,Interactive Website Tool,Marketing Influenced
+misclassification_assesment,Interactive Website Tool,Marketing Influenced
+high_risk_misclassification_assessment_result,PQL,Product
+moderate_risk_misclassification_assessment_result,PQL,Product
+payroll_product_self_sign_up,Product Self Sign Up,Product

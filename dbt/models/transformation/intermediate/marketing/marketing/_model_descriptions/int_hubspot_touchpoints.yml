@@ -72,3 +72,11 @@ models:
       - name: products_of_interest
         description: |
           {{ doc("int_hubspot_marketing_events_products_of_interest") }}
+
+      - name: event_override_attribute
+        description: |
+          {{ doc("int_hubspot_form_submission_events_event_override_attribute") }}
+
+      - name: last_modified_at
+        description: |
+          {{ doc("int_hubspot_touchpoints__last_modified_at") }}

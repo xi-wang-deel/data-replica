@@ -41,3 +41,7 @@ models:
       - name: event_category
         description: |
           {{ doc("int_hubspot_list_memberships_events_unique_key_event_category") }}
+
+      - name: event_override_attribute
+        description: |
+          {{ doc("int_hubspot_form_submission_events_event_override_attribute") }}

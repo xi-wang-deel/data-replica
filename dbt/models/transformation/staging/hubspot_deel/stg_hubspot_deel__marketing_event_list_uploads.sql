@@ -15,7 +15,7 @@ with final as (
         -- Strings
         lower(property_event_status) as event_status,
         lower(property_marketing_event_list_upload) as event_name,
-        lower(replace(property_engagement_level, ' ', '_')) as event_engagement_level,
+        lower(replace(property_engagement_level, ' ', '_')) as engagement_level,
         lower(replace(property_event_type, ' ', '_')) as event_type,
         lower(replace(property_conversion, '-', '_')) as conversion_type,
         lower(property_utm_campaign) as utm_campaign,

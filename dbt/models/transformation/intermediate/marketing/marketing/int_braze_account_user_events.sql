@@ -48,6 +48,10 @@ marketing_campaigns as (
         and campaign_id is not null
 ),
 
+account_users as (
+    select * from {{ ref('int_account_users') }}
+),
+
 email_events as (
     select
         external_user_id,
@@ -69,11 +73,13 @@ email_events as (
 -- Currently only Newsletter opens and clicks
 email_events_mapped as (
     select
-        eu.external_user_id,
+        eu.external_user_id as user_id,
         eu.event_at,
+        eu.event_at::date as event_date,
         eu.event_action,
         'newsletter' as event_category,
         mc.campaign_name as event_label,
+        null as event_override_attribute,
         nullif(mc.primary_product_code, 'no_primary_product_attributed') as event_products_of_interest
     from email_events as eu
     inner join marketing_campaigns as mc
@@ -85,11 +91,13 @@ email_events_mapped as (
 -- Any banner clicks
 banner_events_mapped as (
     select distinct
-        bc.external_user_id,
+        bc.external_user_id as user_id,
         bc.click_time::timestamp_ntz as event_at,
+        bc.click_time::date as event_date,
         'banner_clicked' as event_action,
         null event_category,
         mc.campaign_name as event_label,
+        null as event_override_attribute,
         nullif(mc.primary_product_code, 'no_primary_product_attributed') as event_products_of_interest
     from banners_clicked as bc
     inner join marketing_campaigns as mc
@@ -104,14 +112,23 @@ events_unioned as (
     select * from banner_events_mapped
 ),
 
+with_account_users as (
+    select
+        eu.*,
+        au.account_user_id,
+        greatest_ignore_nulls(eu.event_at, au.account_user_created_at) as last_modified_at
+    from events_unioned as eu
+        inner join account_users as au
+            on eu.user_id = au.deel_user_id
+),
 
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(
-            ['external_user_id', 'event_action', 'event_category', 'event_label', 'event_at']
+            ['account_user_id', 'event_action', 'event_category', 'event_label', 'event_at']
         ) }} as unique_key,
         *
-    from events_unioned
+    from with_account_users
 )
 
 select * from final

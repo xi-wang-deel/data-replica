@@ -96,10 +96,6 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_campaign_name") }}
 
-      - name: form_type
-        description: |
-          {{ doc("int_hubspot_form_submission_events_form_type") }}
-
       - name: form_name
         description: |
           {{ doc("stg_hubspot_deel__forms_form_name") }}
@@ -115,3 +111,7 @@ models:
       - name: partner_lead_source
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_partner_lead_source") }}
+
+      - name: event_override_attribute
+        description: |
+          {{ doc("int_hubspot_form_submission_events_event_override_attribute") }}

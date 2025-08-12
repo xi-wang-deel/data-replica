@@ -8,8 +8,39 @@
   )
 }}
 
-with base_submissions as (
-    select * from {{ ref('base_hubspot_deel__form_submissions') }}
+-- only the forms that are tracked in lead scoring
+{% set forms_whitelist = ('partners form', '%demo%', '%deel immigration%', '%download%', 'leadgate growth-tools', 'whatsapp treble form') %}
+
+with source_submissions as (
+    select * from {{ ref('stg_hubspot_deel__form_submissions') }}
+    -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
+    where form_submitted_at::date <= current_date
+),
+
+form_submissions_to_contacts as (
+    select * from {{ ref('stg_hubspot_deel__form_submissions_to_contacts') }}
+),
+
+forms as (
+    select * from {{ ref('stg_hubspot_deel__forms') }}
+    where form_name like any {{ forms_whitelist }}
+),
+
+-- clean genuine form submissions from the updates on submitted forms  
+base_submissions as (
+    select
+        foc.hubspot_id,
+        fs.*,
+        coalesce(nullif(fs.lead_source_detail, 'standard'), fs.lead_source_detail_v2) as lead_source_detail_enriched,
+        f.form_name
+    from source_submissions as fs
+        inner join form_submissions_to_contacts as foc
+            on fs.form_submission_id = foc.form_submission_id
+        inner join forms as f
+            on fs.form_id = f.form_id
+    -- flag genuine form submissions from the updates on submitted forms
+    qualify
+        row_number() over (partition by foc.hubspot_id, fs.form_id, fs.form_submitted_at::date, fs.page_url order by fs.form_submitted_at) = 1
 ),
 
 funnel_type_mapping_fallback as (
@@ -40,7 +71,6 @@ growth_tools_product_mapping as (
 form_submissions as (
     select
         -- IDs
-        bs.unique_key,
         bs.form_submission_id,
         bs.hubspot_id,
 
@@ -63,17 +93,19 @@ form_submissions as (
             when bs.form_name = 'leadgate growth-tools' then bs.growth_tool_name
             when bs.form_name = 'whatsapp treble form' then 'whatsapp_direct'
             when bs.partner_lead_source is not null or bs.form_name = 'partners form' then 'partner'
-            when bs.utm_medium = 'sdr' then 'sdr_demo'
-            when bs.utm_source = 'linkedin' and page_host = 'www.linkedin.com' then 'linkedin_demo'
-            else 'demo'
+            when bs.form_name like ('%deel immigration%') then 'immigration_direct'
+            when bs.utm_medium = 'sdr' then 'sdr_outbound'
+            when bs.utm_source = 'linkedin' and page_host = 'www.linkedin.com' then 'linkedin_direct'
+            else 'website_direct'
         end as event_category,
         'form_submitted' as event_action,
         bs.form_name as event_label,
+        null as event_override_attribute,
         coalesce(bs.products_of_interest, gtpm.primary_product_codes) as products_of_interest,
 
         -- Dates
         bs.form_submitted_at::date as event_date,
-
+        
         -- Timestamps
         bs.form_submitted_at as event_at
     from base_submissions as bs
@@ -85,7 +117,6 @@ form_submissions as (
 content_downloads as (
     select
         -- IDs
-        bs.unique_key,
         bs.form_submission_id,
         bs.hubspot_id,
 
@@ -107,11 +138,12 @@ content_downloads as (
         coalesce(ftmf.funnel_type, bs.funnel_type) as event_category,
         'content_downloaded' as event_action,
         bs.content_name as event_label,
+        null as event_override_attribute,
         cfpm.products_of_interest,
-        
+
         -- Dates
         bs.form_submitted_at::date as event_date,
-
+        
         -- Timestamps
         bs.form_submitted_at as event_at
     from base_submissions as bs
@@ -123,12 +155,19 @@ content_downloads as (
         and event_category in ('bofu', 'mofu', 'tofu')
 ),
 
-final as (
+unioned as (
     select * from form_submissions
 
     union all
 
     select * from content_downloads
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['hubspot_id', 'event_at']) }} as unique_key,
+        *
+    from unioned
 )
 
 select * from final

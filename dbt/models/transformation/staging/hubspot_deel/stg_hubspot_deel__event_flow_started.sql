@@ -25,6 +25,9 @@ with raw as (
             when event_project_name like any ('%engage%', '%performance management%', '%career management%', '%learning management%') then 'eng'
             when event_project_name like ('%deel it%') then 'it'
         end as products_of_interest,
+        'page_clicked' as event_action,
+        'navattic_demo' as event_category,
+        null as event_override_attribute,
 
         -- Dates
         occurredat::date as event_date,

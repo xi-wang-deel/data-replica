@@ -8,6 +8,6 @@ The specific action associated with the form submission.
 The category of the action. It provides further details to action.
 {% enddocs %}
 
-{% docs int_hubspot_form_submission_events_form_type %}
-Categorization of form based on the context.
+{% docs int_hubspot_form_submission_events_event_override_attribute %}
+The attribute that overrides the default score of the event. It is the event_engagement_level for in-person events and event_category for other events.
 {% enddocs %}

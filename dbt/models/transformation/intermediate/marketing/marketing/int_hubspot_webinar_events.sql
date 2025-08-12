@@ -27,6 +27,7 @@ cleaned as (
         'webinar' as event_category,
         iff(a.event_attendance_status in ('registered', 'attended'), concat('event_', a.event_attendance_status), null) as event_action,
         a.event_label,
+        null as event_override_attribute,
 
         -- Dates
         a.event_attended_at::date as event_date,
@@ -36,7 +37,7 @@ cleaned as (
     from attendances as a
         inner join attendances_to_contacts as atc
             on a.attendance_id = atc.attendance_id
-    qualify row_number() over (partition by atc.hubspot_id, event_action, a.event_label order by a.event_attended_at asc) = 1
+    qualify row_number() over (partition by atc.hubspot_id, event_action, a.event_label, event_date order by a.event_attended_at asc) = 1
 ),
 
 final as (

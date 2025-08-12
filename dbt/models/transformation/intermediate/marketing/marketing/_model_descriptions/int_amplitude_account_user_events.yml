@@ -47,3 +47,11 @@ models:
       - name: event_products_of_interest
         description: |
           {{ doc("stg_amplitude_events__page_product") }}
+
+      - name: event_override_attribute
+        description: |
+          {{ doc("int_hubspot_form_submission_events_event_override_attribute") }}
+
+      - name: last_modified_at
+        description: |
+          {{ doc("int_hubspot_touchpoints__last_modified_at") }}

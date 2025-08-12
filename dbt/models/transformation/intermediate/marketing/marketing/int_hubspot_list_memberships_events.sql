@@ -25,6 +25,7 @@ list_memberships as (
     -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
     where
         added_at::date <= current_date
+        and list_id in (27727, 27726)
     {% if is_incremental() %}
         and added_at >= (select max(a.event_at) from {{ this }} as a) -- noqa
     {% endif %}
@@ -39,13 +40,14 @@ final as (
 
         -- Strings
         l.list_name as event_label,
+        'list_uploaded' as event_action,
         case
             when l.list_name = 'lead buy list uploaded for lead scoring'
-                then 'list_uploaded'
+                then 'lead_purchase'
             when l.list_name = 'content syndication engaged'
-                then 'content_syndication_engaged'
-        end as event_action,
-        iff(l.list_name = 'lead buy list uploaded for lead scoring', 'leadbuy', null) as event_category,
+                then 'content_syndication'
+        end as event_category,
+        null as event_override_attribute,
 
         -- Dates
         lm.added_at::date as event_date,

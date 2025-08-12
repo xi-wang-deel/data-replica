@@ -20,7 +20,7 @@ Refers to the object the action is performed on. e.g., page path if the action i
 The timestamp of when the event occurred. This is critical for tracking the temporal sequence of events.
 {% enddocs %}
 
-{% docs int_braze_account_user_events__external_user_id %}
+{% docs int_braze_account_user_events__user_id %}
 Identifier for the user in Braze. This is used to link events to specific Deel users.
 {% enddocs %}
 

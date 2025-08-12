@@ -35,3 +35,8 @@ models:
       - name: event_label
         description: |
           {{ doc("stg_hubspot_deel__marketing_events_attendances_event_label") }}
+
+      - name: event_override_attribute
+        description: |
+          {{ doc("int_hubspot_form_submission_events_event_override_attribute") }}
+  

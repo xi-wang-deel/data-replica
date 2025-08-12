@@ -24,7 +24,6 @@ account_users as (
         account_id,
         max_by(account_user_id, account_user_created_at) as account_user_id
     from {{ ref('int_account_users') }}
-    where has_excluded_email_domain = false -- only include users with accepted email domains
     group by 1, 2, 3
 ),
 
@@ -64,7 +63,6 @@ ic_contracts as (
         and contract_type_group in ('fixed', 'payg')
 ),
 -- Signals
-
 high_risk_misclassification_assessment as (
     select
         ma.organization_id,
@@ -116,7 +114,7 @@ temp_eor_quote_requested as (
         null as client_profile_id,
         'temp_eor_quote_opening_entity' as event_category,
         listagg(hris_profile_id::varchar, ', ') as event_label,
-        'eor' as primary_product_code,
+        'gp' as primary_product_code, -- specifically asked to be gp
         quote_requested_at as event_at
     from eor_contracts
     where hiring_objective = 'TEMP_EOR_OPENING_ENTITY'
@@ -198,8 +196,10 @@ account_product_signal_contact as (
         'product_lead_qualified' as event_action,
         u.event_label,
         null as event_engagement_level,
+        null as event_override_attribute,
         u.primary_product_code as event_products_of_interest,
-        u.event_at::timestamp_tz as event_at
+        u.event_at::timestamp_tz as event_at,
+        u.event_at::date as event_date,
     from
         unioned as u
         left join accounts as a
@@ -224,8 +224,8 @@ final as (
             ['account_user_id', 'event_action', 'event_category', 'event_engagement_level', 'event_label', 'event_at']
         ) }} as unique_key,
         {{ dbt_utils.generate_surrogate_key(
-            ['event_action', 'event_category', 'event_engagement_level']
-        ) }} as event_unique_key,
+            ['event_action', 'event_category', 'event_override_attribute']
+        ) }} as event_override_key,
         *
     from account_product_signal_contact
     where account_user_id is not null and event_at::date <= current_date

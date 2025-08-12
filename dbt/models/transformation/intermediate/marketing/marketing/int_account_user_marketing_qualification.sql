@@ -151,7 +151,6 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['account_user_id', 'marketing_qualified_at']) }} as unique_key,
         *
     from marketing_qualified
-    qualify row_number() over (partition by unique_key order by marketing_qualified_at desc, event_category desc) = 1
 )
 
 select * from final

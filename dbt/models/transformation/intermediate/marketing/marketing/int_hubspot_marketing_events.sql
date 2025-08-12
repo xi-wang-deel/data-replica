@@ -37,6 +37,7 @@ signups as (
         conversion_type as event_category,
         null as event_engagement_level,
         null as event_label,
+        null as event_override_attribute,
         utm_campaign,
         utm_medium,
         utm_source,
@@ -62,13 +63,16 @@ attendances as (
         hubspot_id,
 
         -- Strings
-        case
-            when event_status in ('registered', 'attended')
-                then concat('event_', event_status)
-        end as event_action,
+        concat('event_', event_status) as event_action,
         event_type as event_category,
-        iff(event_type != 'partner_webinar', event_engagement_level, null) as event_engagement_level,
+        -- Set engagement level based on event status and type
+        case
+            when event_status = 'registered' then null
+            when event_type = 'partner_webinar' then null
+            else coalesce(engagement_level, 'attended_event')
+        end as event_engagement_level,
         event_name as event_label,
+        event_engagement_level as event_override_attribute,
         utm_campaign,
         utm_medium,
         utm_source,
@@ -84,6 +88,7 @@ attendances as (
     where
         event_type in
         ('deel_hosted_event', 'partner_hosted_event', 'tradeshow', 'partner_tradeshow', 'partner_sponsored_event', 'partner_webinar')
+        and event_status in ('registered', 'attended')
     -- dedup same events happening on the same day
     qualify row_number() over (
         partition by hubspot_id, event_at, event_action, event_category order by created_at desc
@@ -97,9 +102,10 @@ downloads as (
 
         -- Strings
         'content_downloaded' as event_action,
-        event_type  as event_category,
+        'partner_contributed'  as event_category,
         null as event_engagement_level,
         event_name as event_label,
+        null as event_override_attribute,
         utm_campaign,
         utm_medium,
         utm_source,
