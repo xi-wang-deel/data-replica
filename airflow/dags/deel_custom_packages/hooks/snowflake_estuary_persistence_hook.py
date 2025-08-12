@@ -886,7 +886,7 @@ class SnowflakeEstuaryPersistenceHook():
                     table_primary_keys_statement: str = ",".join(table_primary_keys_statement)
 
                     primary_keys_filter_statement = map(
-                        lambda primary_key: f'source.{primary_key} = target.{primary_key}', table_primary_keys
+                        lambda primary_key: f'source."{primary_key}" = target."{primary_key}"', table_primary_keys
                     )
 
                     primary_keys_filter_statement = (
