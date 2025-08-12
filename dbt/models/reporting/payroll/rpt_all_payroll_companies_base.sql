@@ -74,7 +74,10 @@ final_paygroup as (
     from {{ ref('fact_paygroup_entity_data') }} as pg
         left join {{ ref('dim_country') }} as c
             on lower(c.name) = lower(pg.legal_entity_country)
-    where trim(pg.month) != ''
+    where
+        trim(pg.month) != ''
+        and pg.count_employees != '#VALUE!'
+        and pg.count_payslips != '#VALUE!'
     group by all
 ),
 
