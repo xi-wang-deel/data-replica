@@ -290,7 +290,6 @@ view: fact_treasury_transactions {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
@@ -299,6 +298,17 @@ view: fact_treasury_transactions {
     ]
     sql: ${TABLE}.transaction_as_of_date ;;
     description: "Date that is used by banks to build the EOD Closing Available Balance"
+  }
+
+  dimension_group: transaction_as_of_time {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: ${TABLE}.transaction_as_of_date_time ;;
+    description: "Date that is used by banks to build the EOD Closing Available Balance, with date time"
   }
 
 #}
