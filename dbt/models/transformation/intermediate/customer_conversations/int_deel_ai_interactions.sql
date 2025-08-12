@@ -14,7 +14,7 @@ with final as (
         'ai' as channel,
         null as subject,
         a.organization_id::string as organization_id,
-        coalesce('Email: ' || b.email, 'Profile ID: ' || a.profile_id) as participants,
+        coalesce('Email: ' || coalesce(b.email, ''), 'Profile ID: ' || coalesce(a.profile_id, '')) as participants,
         [b.email] as participants_array,
         b.email as sender_email,
         a.profile_id as sender_profile_id,
@@ -48,7 +48,14 @@ with final as (
             on a.profile_id = b.profile_id
         left join {{ ref('stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai') }} as conv_tags
             on a.conversation_id = conv_tags.conversation_id
-    where a.organization_id is not null
+    where
+        a.organization_id is not null
+
+        -- Remove interactions by Deel employees
+        and a.organization_id != 3536
+        and coalesce(b.is_deel_employee, false) = false
+        and coalesce(b.email, '') not ilike '%deel.co%'
+
     group by all
 
 )
