@@ -667,6 +667,11 @@ explore: signup_and_onboarding {
     sql_on: ${signup_and_onboarding.profile_id} = ${profiles.profile_id} ;;
   }
 
+  join: fact_admin_tags {
+    relationship: one_to_many
+    sql_on: ${signup_and_onboarding.profile_id} = ${fact_admin_tags.profile_id} ;;
+  }
+
   join: csat_ratings {
     from: fact_csat_ratings
     type: left_outer

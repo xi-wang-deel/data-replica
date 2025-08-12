@@ -37,6 +37,7 @@ view: signup_and_onboarding {
 
   dimension: profile_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}.profile_id ;;
     description: "The id associated with one of the users' profiles which can only be associated
     with a single user_id. This id is only used in the back-end of the app"
