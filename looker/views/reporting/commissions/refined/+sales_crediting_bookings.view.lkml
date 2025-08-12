@@ -214,6 +214,8 @@ view: +sales_crediting_bookings {
     type: median
     sql: ${TABLE}.year_4 ;;
     description: "Amount planned for Year 4 in Order Form"
+    value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: median_year_5 {
@@ -252,12 +254,12 @@ view: +sales_crediting_bookings {
 
   filter: credited_filter {
     type: yesno
-    sql: ${TABLE}.is_credited = TRUE ;;
+    sql: ${is_credited} = TRUE ;;
   }
 
   filter: crediting_owner_type_filter {
     type: string
-    sql: ${TABLE}.crediting_owner_type = 'CORE' ;;
+    sql: ${crediting_owner_type} = 'CORE' ;;
   }
 
 }

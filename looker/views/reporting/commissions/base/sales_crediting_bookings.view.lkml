@@ -47,9 +47,18 @@ view: sales_crediting_bookings {
 
 #{
 
-  dimension: credit_id {
+  dimension: my_sales_booking_id {
+    group_label: "IDs"
+    label: "My Sales Booking ID"
     primary_key: yes
-    hidden: yes
+    type: string
+    sql: ${TABLE}.my_sales_booking_id ;;
+    description: "MySales Booking ID"
+  }
+
+  dimension: credit_id {
+    group_label: "IDs"
+    label: "Credit ID"
     type: string
     sql: ${TABLE}.credit_id ;;
     description: "Credit ID"
@@ -136,14 +145,14 @@ view: sales_crediting_bookings {
   dimension: crediting_owner_type {
     group_label: "Sales Rep"
     type: string
-    sql: ${TABLE}.crediting_owner_type ;;
+    sql: ${TABLE}.credited_owner_type ;;
     description: "Defines the Owner type of the credit. Can be Core or Specialist."
   }
 
   dimension: credited_owner_id {
     group_label: "IDs"
     type: string
-    sql: ${TABLE}.crediting_owner_id ;;
+    sql: ${TABLE}.credited_owner_id ;;
     description: "SFDC Id of the credit owner"
   }
 
@@ -280,6 +289,13 @@ view: sales_crediting_bookings {
     type: string
     sql: ${TABLE}.modified_credit ;;
     description: "Modified credit after multiplier"
+  }
+
+  dimension: is_audited {
+    group_label: "Booleans"
+    type: yesno
+    sql: ${TABLE}.is_audited ;;
+    description: "Whether the credit has been audited"
   }
 
 #}
