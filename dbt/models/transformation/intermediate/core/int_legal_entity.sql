@@ -221,6 +221,13 @@ entity_management as (
     where em.status = 'ACTIVE'
 ),
 
+peo_entities as (
+    select distinct
+        peoe.deel_entity_id,
+        peoe.prism_client_id
+        from {{ ref('stg_deel_peo__peo_clients')}} as peoe
+),
+
 final as (
     select
         -- IDs
@@ -230,6 +237,7 @@ final as (
         le.vat_id,
         cs.insurance_buyer_id,
         le.payroll_implementation_tracker_board_id,
+        pe.prism_client_id,
 
         -- Strings
         le.name as legal_entity_name,
@@ -392,6 +400,8 @@ final as (
             on le.legal_entity_id = cpr.legal_entity_id
         left join entity_management as em
             on le.legal_entity_id = em.legal_entity_id
+        left join peo_entities as pe
+            on pe.deel_entity_id = le.legal_entity_id
 )
 
 select *

@@ -74,14 +74,8 @@ models:
       - name: gp_plugin_enabled_at
         description: "Time when legal entity enabled GP plugin integration"
 
-      - name: has_allowed_gp_employee_app_access
-        description: "TRUE if legal entity has allowed gp employee app access"
-
       - name: is_gp_customer_deliverables_enabled
         description: "TRUE if legal entity has enabled gp customer deliverables"
-
-      - name: gp_employee_app_access_allowed_at
-        description: "Time when legal entity allowed GP employee app access"
 
       - name: gp_customer_deliverables_enabled_at
         description: "Time when legal entity enabled GP customer deliverables"
@@ -320,3 +314,115 @@ models:
       - name: has_embedded_managed_experience_enabled
         description: |
           {{ doc("stg_deel_public__legal_entities__has_embedded_managed_experience_enabled") }}
+
+      - name: prism_client_id
+        description: |
+            {{ doc("deel_peo_clients__prism_client_id") }}
+
+      - name: has_cor
+        description: |
+            {{ doc("dim_legal_entity__has_cor") }}
+
+      - name: has_eor
+        description: |
+            {{ doc("dim_legal_entity__has_eor") }}
+
+      - name: updated_at
+        description: |
+            {{ doc("dim_legal_entity__updated_at") }}
+
+      - name: has_mob
+        description: |
+            {{ doc("dim_legal_entity__has_mob") }}
+
+      - name: alviere_updated_at
+        description: |
+            {{ doc("dim_legal_entity__alviere_updated_at") }}
+
+      - name: has_gp
+        description: |
+            {{ doc("dim_legal_entity__has_gp") }}
+
+      - name: alviere_approval_duration_mins
+        description: |
+            {{ doc("dim_legal_entity__alviere_approval_duration_mins") }}
+
+      - name: zip
+        description: |
+            {{ doc("dim_legal_entity__zip") }}
+
+      - name: has_usp
+        description: |
+            {{ doc("dim_legal_entity__has_usp") }}
+
+      - name: payment_method
+        description: |
+            {{ doc("dim_legal_entity__payment_method") }}
+
+      - name: has_it
+        description: |
+            {{ doc("dim_legal_entity__has_it") }}
+
+      - name: has_peo
+        description: |
+            {{ doc("dim_legal_entity__has_peo") }}
+
+      - name: alviere_start_at
+        description: |
+            {{ doc("dim_legal_entity__alviere_start_at") }}
+
+      - name: has_ic
+        description: |
+            {{ doc("dim_legal_entity__has_ic") }}
+
+      - name: is_gp_expenses_enabled
+        description: |
+            {{ doc("dim_legal_entity__is_gp_expenses_enabled") }}
+
+      - name: is_entity_management_enabled
+        description: |
+            {{ doc("dim_legal_entity__is_entity_management_enabled") }}
+
+      - name: was_onboarded_with_existing_payroll_provider
+        description: |
+            {{ doc("dim_legal_entity__was_onboarded_with_existing_payroll_provider") }}
+
+      - name: sequence_number_of_entity_per_org
+        description: |
+            {{ doc("dim_legal_entity__sequence_number_of_entity_per_org") }}
+
+      - name: has_dhr
+        description: |
+            {{ doc("dim_legal_entity__has_dhr") }}
+
+      - name: has_other
+        description: |
+            {{ doc("dim_legal_entity__has_other") }}
+
+      - name: product_codes
+        description: |
+            {{ doc("dim_legal_entity__product_codes") }}
+
+      - name: created_at
+        description: |
+            {{ doc("dim_legal_entity__created_at") }}
+
+      - name: street
+        description: |
+            {{ doc("dim_legal_entity__street") }}
+
+      - name: phone_number
+        description: |
+            {{ doc("dim_legal_entity__phone_number") }}
+
+      - name: deleted_at
+        description: |
+            {{ doc("dim_legal_entity__deleted_at") }}
+
+      - name: has_eng
+        description: |
+            {{ doc("dim_legal_entity__has_eng") }}
+
+      - name: entity_management_enabled_at
+        description: |
+            {{ doc("dim_legal_entity__entity_management_enabled_at") }}

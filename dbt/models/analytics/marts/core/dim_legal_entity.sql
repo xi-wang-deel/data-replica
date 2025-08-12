@@ -18,6 +18,7 @@ with final as (
         vat_id,
         insurance_buyer_id,
         payroll_implementation_tracker_board_id,
+        prism_client_id,
 
         -- Strings
         legal_entity_name,
