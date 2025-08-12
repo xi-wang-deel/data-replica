@@ -3120,6 +3120,14 @@ explore: derived_lifecycle_quality_framework {
   label: "Lifecycle Quality Framework"
   view_label: "» Lifecycle Quality Framework"
   description: "This explore contains the lifecycle quality score. It's a temporary resource for data exploration during development. It will be removed once the final output is implemented"
+
+  join: derived_lifecycle_quality_framework_unaggregated {
+    view_label: "Unaggregated Data"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${derived_lifecycle_quality_framework.payroll_legal_entity_id} = ${derived_lifecycle_quality_framework_unaggregated.payroll_legal_entity_id} ;;
+  }
+
 }
 
 explore: fact_us_registrations_communications {

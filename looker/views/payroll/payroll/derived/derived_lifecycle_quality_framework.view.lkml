@@ -17,7 +17,7 @@ view: derived_lifecycle_quality_framework {
                 on cs.sf_opportunity_id = so.opportunity_id
         where
                 cs.success_plan_status is null or cs.success_plan_status not in ('Created in Error', 'False Handoff')
-            and cs.is_cancelled = FALSE
+            --and cs.is_cancelled = FALSE
         group by all
 ),
 
@@ -106,12 +106,13 @@ orgs_and_zd_tickets as (
         gpe.payroll_legal_entity_id,
         zd.support_case_id,
         zd.support_root_cause,
-        zd.support_case_closed_by
+        zd.support_case_closed_by,
+        gpe.onboarding_completed_date
     from gp_entities as gpe
         left join entities_opened_zd_ticket as zd
             on gpe.organization_id = zd.organization_id
     where
-        zd.ticket_created_date <= gpe.onboarding_completed_date
+        zd.ticket_created_date::date <= gpe.onboarding_completed_date
 ),
 
 zendesk_tickets_agg as (
@@ -408,15 +409,18 @@ time_to_first_payroll_passed_criteria as (
 ee_time_to_onboard as (
     select
         gpe.payroll_legal_entity_id,
-        gpe.contract_oid,
-        gpe.contract_status,
-        gpe.contract_created_at,
-        gpe.onboarding_completed_at,
-        round(gpe.hours_to_onboard / 24,2) as days_to_onboard
-    from analytics.payroll.dim_gp_employments as gpe
+        gpem.contract_oid,
+        gpem.contract_status,
+        gpem.contract_created_at,
+        gpem.onboarding_completed_at,
+        round(gpem.hours_to_onboard / 24,2) as days_to_onboard
+    from gp_entities as gpe
+        left join analytics.payroll.dim_gp_employments as gpem
+            on gpe.payroll_legal_entity_id = gpem.payroll_legal_entity_id
     where
-            gpe.is_profiles_first_gp_contract = TRUE
-        and gpe.contract_status in ('in_progress', 'completed', 'scheduled', 'onboarded')
+            gpem.contract_created_at < gpe.first_regular_payroll_cycle_completed_at
+        and gpem.is_profiles_first_gp_contract = TRUE
+        and gpem.contract_status in ('in_progress', 'completed', 'scheduled', 'onboarded')
 ),
 
 avg_days_to_ee_onboarding as (
@@ -529,7 +533,9 @@ ee_contracts_created_before_onboarding_completed as (
         left join analytics.payroll.dim_gp_employments as gpem
             on gpe.payroll_legal_entity_id = gpem.payroll_legal_entity_id
     where
-        gpem.contract_created_at < first_regular_payroll_cycle_completed_at
+            gpem.contract_created_at < first_regular_payroll_cycle_completed_at
+        and gpem.is_profiles_first_gp_contract = TRUE
+        and gpem.contract_status in ('in_progress', 'completed', 'scheduled', 'onboarded')
 ),
 
 time_to_create_ee_contracts as (
@@ -547,6 +553,7 @@ time_to_create_ee_contracts_passed_criteria as (
     select
         payroll_legal_entity_id,
         number_of_contracts as contracts_created_before_onboarding_completed,
+        seconds_to_create_contracts/86400 as days_between_first_last_contract_created,
         case when seconds_to_create_contracts/86400 <= 5 then 1 else 0 end as metric_12_passed
     from time_to_create_ee_contracts
 ),
@@ -629,6 +636,7 @@ avg_time_to_complete_first_three_cycles as (
         payroll_legal_entity_id,
         avg(total_time_to_complete_cycle) as avg_time_to_complete_first_three_cycles
     from three_first_cycles
+    where numer_of_payroll_cycle <= 3
     group by all
 ),
 
@@ -673,7 +681,7 @@ timeliness_passed_critera as (
         pit_task_completion.metric_11_1_passed as pit_tasks_passed_criteria,
 
         -- Time to Contracts Creation
-        time_to_create_contract.contracts_created_before_onboarding_completed,
+        time_to_create_contract.days_between_first_last_contract_created,
         time_to_create_contract.metric_12_passed as time_to_create_contract_passed_criteria,
 
         -- Launch Date Met
@@ -968,13 +976,6 @@ thresholds as (
     2 as pillar_order,
     7 as metric_order
   union all
-  select
-    '⏱ Timeliness' as pillar,
-    'Launch Date Met' as metric,
-    'Onboarding completed before Expected date' as threshold,
-    2 as pillar_order,
-    8 as metric_order
-  union all
 
   -- Accuracy
   select
@@ -1116,7 +1117,7 @@ final as (
     )
 select *
 from final;;
- }
+}
 
   dimension: organization_id {
     group_label: "Entity Related Fields"
@@ -1284,10 +1285,10 @@ from final;;
     sql: ${TABLE}.pit_tasks_completion_passed_criteria ;;
   }
 
-  dimension: contracts_created_before_onboarding_completed {
+  dimension: days_between_first_last_contract_created {
     group_label: "Timeliness Metrics"
     type: number
-    sql: ${TABLE}.contracts_created_before_onboarding_completed ;;
+    sql: ${TABLE}.days_between_first_last_contract_created ;;
   }
 
   dimension: time_to_create_contract_passed_criteria {
