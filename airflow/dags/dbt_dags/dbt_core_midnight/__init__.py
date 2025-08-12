@@ -36,12 +36,20 @@ download_manifest = PythonOperator(
     python_callable=download_latest_manifest,
 )
 
-dbt_build = DbtCoreOperator(
+dbt_build_daily = DbtCoreOperator(
     dag=dag,
-    task_id="dbt_build",
+    task_id="dbt_build_daily",
     dbt_command=f"dbt --use-experimental-parser build -s tag:daily {DBT_CONFIG}",
     on_failure_callback=dbt_post_execution_callback,
     on_success_callback=dbt_post_execution_callback
 )
 
-start_task >> download_manifest >> dbt_build >> end_task
+dbt_build_daily_full_refresh = DbtCoreOperator(
+    dag=dag,
+    task_id="dbt_build_daily_full_refresh",
+    dbt_command=f"dbt --use-experimental-parser --full-refresh build -s tag:daily_full_refresh {DBT_CONFIG}",
+    on_failure_callback=dbt_post_execution_callback,
+    on_success_callback=dbt_post_execution_callback
+)
+
+start_task >> download_manifest >> [dbt_build_daily, dbt_build_daily_full_refresh] >> end_task
