@@ -922,7 +922,7 @@ class SnowflakeEstuaryPersistenceHook():
                     insert_target_table_columns_statement = map(lambda column: f'"{column[0]}"', table_columns_type.items())  # noqa: E501
                     insert_target_table_columns_statement = ",".join(insert_target_table_columns_statement)
 
-                    insert_primary_keys_values_statement = map(lambda primary_key: f'source.{primary_key}', table_primary_keys)  # noqa: E501
+                    insert_primary_keys_values_statement = map(lambda primary_key: f'source."{primary_key}"', table_primary_keys)  # noqa: E501
                     insert_primary_keys_values_statement = ",".join(insert_primary_keys_values_statement)
 
                     insert_values_statement = map(
