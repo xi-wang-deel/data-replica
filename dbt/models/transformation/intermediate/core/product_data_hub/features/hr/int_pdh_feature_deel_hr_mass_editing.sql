@@ -28,7 +28,7 @@ joined as (
         left join {{ ref('stg_deel_hr__mass_edit_requests') }} as mer
             on
                 org.organization_id = mer.organization_id
-                and date_trunc(day, mer.created_at) between org.reporting_date::date - 30 and org.reporting_date::date
+                and date_trunc(day, mer.created_at) between org.reporting_date::date - 180 and org.reporting_date::date
     where org.total_contracts_active > 0
     group by all
 ),
@@ -41,7 +41,7 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category, -- replace here metric category
-        'count_mass_edits_30d' as metric_name, -- replace here metric name
+        'count_mass_edits_180d' as metric_name, -- replace here metric name
         joined.metric_result::numeric(38, 6) as metric_value, -- implement here metric value (coming from feature_specific_logic_cte)
         case
             when metric_value >= 1 then 'adopted'

@@ -19,23 +19,40 @@ with spine as (
     {% endif %} --noqa
 ),
 
-workflows as (
+workflows_base as (
+    select * from {{ ref('stg_deel_public__hris_workflows') }}
+),
+
+workflows_created_edited as (
+    -- count all workflows created
     select
         hris_workflows.organization_id as organization_id,
         hris_workflows.created_at::date as event_date,
-        'WORKFLOW_' || hris_workflows.hris_workflow_id as workflow_id
-    from {{ ref('stg_deel_public__hris_workflows') }} as hris_workflows
+        hris_workflows.hris_workflow_id
+    from workflows_base as hris_workflows
 
     union all
 
+    -- count all workflows edited
     select
         hris_workflows.organization_id as organization_id,
-        workflow_histories.execution_date::date as event_date,
-        'WORKFLOW_EXEC_' || workflow_histories.hris_workflow_execution_id as workflow_id
-    from {{ ref('stg_deel_public__hris_workflows') }} as hris_workflows
+        hris_workflows.modified_at::date as event_date,
+        hris_workflows.hris_workflow_id
+    from workflows_base as hris_workflows
+
+),
+
+valid_workflow_events as (
+    -- exclude_non_triggered_workflows
+    select
+        workflows_created_edited.organization_id,
+        workflows_created_edited.event_date,
+        workflows_created_edited.hris_workflow_id
+
+    from workflows_created_edited
         inner join {{ ref('stg_deel_public__hris_workflow_histories') }} as workflow_histories
             on
-                hris_workflows.hris_workflow_id = workflow_histories.hris_workflow_id
+                workflows_created_edited.hris_workflow_id = workflow_histories.hris_workflow_id
                 and workflow_histories.status = 'SUCCESS'
 ),
 
@@ -43,9 +60,9 @@ joined as (
     select
         spine.reporting_date,
         spine.organization_id,
-        count(distinct workflows.workflow_id) as count_workflows_30d
+        count(workflows.hris_workflow_id) as count_workflows_30d
     from spine
-        left join workflows
+        left join valid_workflow_events as workflows
             on
                 spine.organization_id = workflows.organization_id
                 and date_trunc(day, workflows.event_date) between spine.reporting_date::date - 30 and spine.reporting_date::date

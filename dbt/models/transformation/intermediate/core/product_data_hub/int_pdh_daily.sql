@@ -63,6 +63,8 @@
 'deel_hr_time_tracking',
 'deel_hr_workflows_adoption',
 'deel_hr_workflows_engagement',
+'deel_hr_plugins',
+'deel_hr_de_contract_edits',
 'documents_engagement',
 'early_withdrawals',
 'eor_benefits',

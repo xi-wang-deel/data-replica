@@ -61,18 +61,31 @@ feature_discovery as (
     group by all
 ),
 
+completed_steps_30d as (
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        sum(thirtyd.completed_steps) as completed_steps_30d
+    from spine
+        left join feature_discovery as thirtyd
+            on
+                spine.organization_id = thirtyd.organization_id
+                and greatest(thirtyd.completion_date, thirtyd.deel_hr_onboarding_completed_date) between spine.reporting_date - 30 and spine.reporting_date
+    where spine.total_contracts_active > 0
+    group by all
+),
+
 joined as (--for each org we only select days after the onboarding is completed + in which the org had at least 1 contract
     select
         spine.reporting_date,
         spine.organization_id,
-        sum(feature_discovery.completed_steps) as completed_steps
+        sum(feature_discovery.completed_steps) as completed_steps -- all time
     from spine
         inner join feature_discovery
             on
                 spine.organization_id = feature_discovery.organization_id
                 and spine.reporting_date >= greatest(feature_discovery.completion_date, feature_discovery.deel_hr_onboarding_completed_date)
-    where
-        spine.total_contracts_active > 0
+    where spine.total_contracts_active > 0
     group by all
 ),
 
@@ -96,12 +109,37 @@ adoption_metric as (
             on pf.feature_name = 'deel_hr_features_discovery'
 ),
 
+activation_metric as (
+    select
+        completed_steps_30d.reporting_date,
+        completed_steps_30d.organization_id,
+        pf.category as feature_category,
+        pf.feature_name,
+        'activation' as metric_category,
+        'count_discovery_steps_completed_30d' as metric_name,
+        coalesce(completed_steps_30d.completed_steps_30d, 0) as metric_value,
+        case
+            when metric_value >= 1 then 'activated'
+            else 'no_activation'
+        end as feature_metric_status,
+        coalesce(feature_metric_status = 'activated', false) as is_observed
+    from completed_steps_30d
+        inner join {{ ref('int_product_features') }} as pf
+            on pf.feature_name = 'deel_hr_features_discovery'
+),
+
+unioned as (
+    select * from adoption_metric
+    union all
+    select * from activation_metric
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id', 'feature_name',
          'metric_category']) }} as unique_key,
         *
-    from adoption_metric
+    from unioned
 )
 
 select *
