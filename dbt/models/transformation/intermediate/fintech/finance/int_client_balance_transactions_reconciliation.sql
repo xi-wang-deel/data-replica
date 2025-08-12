@@ -75,12 +75,17 @@ int_client_balance_transactions_cumulative as ( /*calculate cumulative sum and f
         *,
         sum(amount) over (partition by organization_id, currency order by created_at) as cumulative_sum_amount_local_currency,
         cumulative_sum_amount_local_currency * div0(amount_usd, amount) as cumulative_sum_amount_usd,
-        case when type in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT') then 'eor_early_invoicing'
+        case
+            when type in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT') then 'eor_early_invoicing'
             else 'general_funds'
         end as balance_type,
-        sum(case when balance_type = 'general_funds' then amount else 0 end) over (partition by organization_id, currency order by created_at) as general_funds_local_currency,
+        sum(case when balance_type = 'general_funds' then amount else 0 end)
+            over (partition by organization_id, currency order by created_at)
+            as general_funds_local_currency,
         general_funds_local_currency * div0(amount_usd, amount) as general_funds_usd,
-        sum(case when balance_type = 'eor_early_invoicing' then amount else 0 end) over (partition by organization_id, currency order by created_at) as eor_early_invoicing_funds_local_currency,
+        sum(case when balance_type = 'eor_early_invoicing' then amount else 0 end)
+            over (partition by organization_id, currency order by created_at)
+            as eor_early_invoicing_funds_local_currency,
         eor_early_invoicing_funds_local_currency * div0(amount_usd, amount) as eor_early_invoicing_funds_usd,
         row_number() over (partition by organization_id, currency order by created_at desc) = 1 as is_current_balance,
         row_number()
@@ -133,7 +138,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             when cb.adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT') then 'fintech__margin_payin'
             when cb.adjusted_type in ('WITHDRAWAL') then 'tms_withdrawls'
             when cb.adjusted_type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT') then 'fintech_margin_refund_payin'
-            when cb.adjusted_type in ('EOR_FUNDING_PAY_IN', 'ONE_OFF_FUNDING') then 'fintech_child_invoices'
+            when cb.adjusted_type in ('EOR_FUNDING_PAY_IN', 'ONE_OFF_FUNDING', 'EOR_FUNDING_TO_GB_TRANSFER') then 'fintech_child_invoices'
             when cb.adjusted_type in ('EOR_FUNDING_PAY_IN_NETTING', 'EOR_FUNDING_PAY_OUT_NETTING') then 'client_balance_netting'
         end as join_type,
         pa.payments_transaction_id is not null as is_payments_transaction_allocations,
@@ -183,7 +188,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         left join int_fintech_child_invoices as ci
             on
                 cb.adjusted_item_id = ci.invoice_id
-                and cb.adjusted_type in ('EOR_FUNDING_PAY_IN', 'ONE_OFF_FUNDING')
+                and cb.adjusted_type in ('EOR_FUNDING_PAY_IN', 'ONE_OFF_FUNDING', 'EOR_FUNDING_TO_GB_TRANSFER')
 
         left join base_client_withdrawals as w
             on

@@ -37,6 +37,11 @@ int_credit_notes as (
     from {{ ref('int_credit_notes') }}
 ),
 
+int_child_invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+),
+
 payments_transaction_from_client_balance as (/* payments allocation from client balance */
     select distinct
         pta.invoice_id as client_balance_transaction_id,
@@ -94,6 +99,7 @@ final as (
         cbt.type,
         case
             when pcb.is_client_balance_transaction and cbt.type = 'OVERPAYMENT' then 'BALANCE_TRANSFER'
+            when cbt.type = 'MANUAL_ADJUSTMENT' and ci.type = 'EOR_FUNDING_STATEMENT' then 'EOR_FUNDING_TO_GB_TRANSFER' /* Manual adjustments where money from EOR funds were moved to the client general balance*/
             when
                 cbt.idempotency_key like '%FutureEORBalance%' and cbt.type in ('EOR_FUNDING_PAY_OUT', 'EOR_FUNDING_PAY_IN')
                 then concat(cbt.type, '_NETTING')
@@ -135,6 +141,10 @@ final as (
             on
                 cbt.item_id = cn.invoice_id
                 and cbt.type = 'REFUND'
+        left join int_child_invoices as ci
+            on
+                cbt.item_id = ci.invoice_id
+                and cbt.type = 'MANUAL_ADJUSTMENT'
 )
 
 select * from final

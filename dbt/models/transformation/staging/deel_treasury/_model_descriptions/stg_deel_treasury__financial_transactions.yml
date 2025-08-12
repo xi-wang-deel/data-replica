@@ -150,7 +150,11 @@ models:
 
       - name: transaction_as_of_date
         description: |
-          {{ doc("deel_treasury__financial_transactions__transaction_as_of_date") }}          
+          {{ doc("deel_treasury__financial_transactions__transaction_as_of_date") }}
+
+      - name: transaction_as_of_date_time
+        description: |
+          {{ doc("deel_treasury__financial_transactions__transaction_as_of_date_time") }}          
 
       - name: _fivetran_synced
         description: |

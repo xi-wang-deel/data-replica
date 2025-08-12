@@ -144,6 +144,11 @@ Date that is used by banks to build the Closing Ledger Balance
 Date that is used by banks to build the EOD Closing Available Balance
 {% enddocs %}
 
+{% docs deel_treasury__financial_transactions__transaction_as_of_date_time %}
+Date Time that is used by banks to build the EOD Closing Available Balance
+It can be different than transaction_as_of_date
+{% enddocs %}
+
 {% docs deel_treasury__financial_transactions___fivetran_synced %}
 Timestamp fivetran synced
 {% enddocs %}

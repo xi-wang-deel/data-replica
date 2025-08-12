@@ -50,7 +50,8 @@ with final as (
         createdat as created_at,
         deletedat as deleted_at,
         data:valueDate::datetime as transaction_value_date,
-        data:asOfDateTime::datetime as transaction_as_of_date,
+        data:asOfDate::datetime as transaction_as_of_date,
+        data:asOfDateTime::datetime as transaction_as_of_date_time,
         _fivetran_synced,
         -- semi-structured data
         data

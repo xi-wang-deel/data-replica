@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("deel_treasury__financial_transactions__transaction_as_of_date") }}
 
+      - name: transaction_as_of_date_time
+        description: |
+          {{ doc("deel_treasury__financial_transactions__transaction_as_of_date_time") }}
+
       - name: amount
         description: |
           {{ doc("int_treasury_transactions__amount") }}

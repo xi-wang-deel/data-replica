@@ -159,6 +159,7 @@ financial_transactions_joined as (
         tft.deleted_at,
         tft.transaction_value_date,
         tft.transaction_as_of_date,
+        tft.transaction_as_of_date_time,
         tft._fivetran_synced as uploaded_at
 
     from financial_transactions as tft
@@ -223,6 +224,7 @@ final as (
         t.deleted_at,
         t.transaction_value_date,
         t.transaction_as_of_date,
+        t.transaction_as_of_date_time,
         t.uploaded_at
 
     from financial_transactions_joined as t
