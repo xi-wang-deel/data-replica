@@ -907,7 +907,7 @@ class SnowflakeEstuaryPersistenceHook():
 
                     toastless_query_statement = map(
                         lambda column: f'''
-                            last_value({column[0]} ignore nulls) over (partition by {table_primary_keys_statement} order by _source_ts_ms asc, _wal_position asc rows unbounded preceding) as "{column[0]}"
+                            last_value("{column[0]}" ignore nulls) over (partition by {table_primary_keys_statement} order by _source_ts_ms asc, _wal_position asc rows unbounded preceding) as "{column[0]}"
                         ''',  # noqa: E501
                         table_column_type_items
                     )
