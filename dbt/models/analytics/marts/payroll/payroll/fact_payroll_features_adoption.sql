@@ -1060,6 +1060,53 @@ adoption_self_serve_calendar_auto_approval_rate as (
         d.date >= '2025-07-30'
 ),
 
+-- Instant EOR features
+instant_eor as (
+    select
+        pe.payroll_legal_entity_id,
+        min(mt.created_at::date) as instant_eor_created_date
+    from {{ ref('stg_deel_payroll_management_metadata') }} as mt
+        left join {{ ref('int_payroll_events') }} as pe
+            on mt.entity_id = pe.payroll_event_id
+    where mt.key = 'isAutomated'
+    group by 1
+),
+
+agg_instant_cycle as (
+    select
+        t.instant_eor_created_date,
+        count(distinct t.payroll_legal_entity_id) as count_eor_entities_instant_cycle_created
+    from instant_eor as t
+    group by 1
+),
+
+cum_instant_cycle as (
+    select
+        dim_date.date,
+        sum(agg_instant_cycle.count_eor_entities_instant_cycle_created) over (order by dim_date.date) as cum_eor_entities_instant_cycle_created
+    from dim_date
+        left join agg_instant_cycle
+            on dim_date.date = agg_instant_cycle.instant_eor_created_date
+),
+
+adoption_instant_cycle as (
+    select
+        cic.date,
+        round(cic.cum_eor_entities_instant_cycle_created / ee.count_active_eor_entities, 4) as adoption_rate,
+        cic.cum_eor_entities_instant_cycle_created as adoption_rate_numerator,
+        ee.count_active_eor_entities as adoption_rate_denominator,
+        'Instant EOR Offcycle' as feature_name,
+        'EOR Entities Adopted Instant Offcycle' as adoption_metric_name,
+        'PRMs' as feature_users,
+        'GTM-60644' as gtm_epic,
+        'GTM-75403' as gtm_data_task,
+        0 as ops_hours_saved
+    from cum_instant_cycle as cic
+        left join active_eor_entities as ee
+            on cic.date = ee.date
+),
+
+
 /* UNION ALL FEATURES
     Right now, table only have one feature.
     So the union all will be created with next feature data
@@ -1141,6 +1188,9 @@ union_all_features as (
     union all
     select *
     from adoption_self_serve_calendar_auto_approval_rate
+    union all
+    select *
+    from adoption_instant_cycle
 ),
 
 final as (
