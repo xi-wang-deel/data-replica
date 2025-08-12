@@ -296,6 +296,7 @@ with final as (
         contracts.csm_segment,
         contracts.csm_title,
         contracts.csm_sub_department,
+        contracts.csm_region,
 
         -- Terminations
         -- Fields related to the termination flow of the contract.

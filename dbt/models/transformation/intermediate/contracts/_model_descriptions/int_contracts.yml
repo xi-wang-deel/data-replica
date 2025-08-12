@@ -1403,3 +1403,7 @@ models:
       - name: employment_country_sub_region
         description: |
           {{ doc("int_contracts__employment_country_sub_region") }}
+      
+      - name: csm_region
+        description: |
+          {{ doc("stg_salesforce_deel_users__region") }}

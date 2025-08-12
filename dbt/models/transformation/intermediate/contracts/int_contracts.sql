@@ -993,6 +993,7 @@ final as (
         csm_user.segment as csm_segment,
         csm_user.title as csm_title,
         csm_user.sub_department as csm_sub_department,
+        csm_user.region as csm_region,
 
         -- Terminations
         -- Fields related to the termination flow of the contract.
