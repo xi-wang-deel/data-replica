@@ -88,15 +88,20 @@ for environment, schedule in environment_schedules.items():
                 snowflake_streaming_hook_instance = get_snowflake_persistence_hook(ingestion_config=ingestion_config)
                 ingestion_schema_pattern = ingestion_config.get('snowflake_schema_pattern')
 
-                (
-                    [
-                        create_snowflake_streams(ingestion_schema_pattern, snowflake_streaming_hook_instance),
-                        (
-                            create_snowflake_raw_objects(ingestion_schema_pattern, snowflake_streaming_hook_instance) >>
-                            add_new_columns_to_raw_objects(ingestion_schema_pattern, snowflake_streaming_hook_instance)
-                        )
-                    ] >> merge_snowflake_raw_data(ingestion_schema_pattern, snowflake_streaming_hook_instance)
+                _create_snowflake_streams = (
+                    create_snowflake_streams(ingestion_schema_pattern, snowflake_streaming_hook_instance)
                 )
+                _create_snowflake_raw_objects = (
+                    create_snowflake_raw_objects(ingestion_schema_pattern, snowflake_streaming_hook_instance)
+                )
+                _add_new_columns_to_raw_objects = (
+                    add_new_columns_to_raw_objects(ingestion_schema_pattern, snowflake_streaming_hook_instance)
+                )
+                _merge_snowflake_raw_data = (
+                    merge_snowflake_raw_data(ingestion_schema_pattern, snowflake_streaming_hook_instance)
+                )
+
+                _create_snowflake_streams >> _create_snowflake_raw_objects >> _add_new_columns_to_raw_objects >> _merge_snowflake_raw_data  # noqa: E501
 
             _start >> ingestion_tasks >> _end
 

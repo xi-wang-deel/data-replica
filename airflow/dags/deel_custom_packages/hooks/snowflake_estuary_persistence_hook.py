@@ -937,30 +937,30 @@ class SnowflakeEstuaryPersistenceHook():
                         )
 
                     snowflake_merge_statement = f"""
-                        with landing_data as (
-                            select
-                                {table_primary_keys_statement},
-                                {source_query_statement},
-                                coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, '1970-01-01T00:00:00+00:00'::timestamp_tz) as _source_ts_ms,
-                                coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position,
-                                flow_document,
-                                flow_published_at,
-                                "_meta/op"
-                            from {self.snowflake_landing_database}.{table_schema}.stream_{table_name}
-                        ),
-                        toastless_landing_data as (
-                            select
-                                {table_primary_keys_statement},
-                                {toastless_query_statement},
-                                flow_document,
-                                flow_published_at,
-                                "_meta/op",
-                                _source_ts_ms,
-                                _wal_position
-                            from landing_data
-                        )
                         merge into {self.snowflake_raw_database}.{table_schema}.{table_name} as target
                         using (
+                            with landing_data as (
+                                select
+                                    {table_primary_keys_statement},
+                                    {source_query_statement},
+                                    coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, '1970-01-01T00:00:00+00:00'::timestamp_tz) as _source_ts_ms,
+                                    coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position,
+                                    flow_document,
+                                    flow_published_at,
+                                    "_meta/op"
+                                from {self.snowflake_landing_database}.{table_schema}.stream_{table_name}
+                            ),
+                            toastless_landing_data as (
+                                select
+                                    {table_primary_keys_statement},
+                                    {toastless_query_statement},
+                                    flow_document,
+                                    flow_published_at,
+                                    "_meta/op",
+                                    _source_ts_ms,
+                                    _wal_position
+                                from landing_data
+                            )
                             select *
                             from toastless_landing_data
                             qualify row_number() over (partition by {table_primary_keys_statement} order by _source_ts_ms desc, _wal_position desc) = 1
