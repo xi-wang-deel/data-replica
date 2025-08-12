@@ -196,7 +196,7 @@ view: rpt_paid_marketing_abm_performance {
     group_label: "Conversion KPIs"
     label: "# Closed Won"
     type: sum
-    sql: ${TABLE}.opportunities_closed_won;;
+    sql: ${TABLE}.opportunities_won;;
     value_format_name: decimal_1
   }
 
