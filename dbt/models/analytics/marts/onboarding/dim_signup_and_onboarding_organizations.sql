@@ -67,10 +67,18 @@ final as (
         onb.profile_type,
         onb.signup_completed_at,
         onb.first_paid_invoice_at,
+
+        -- Checklist completion timestamps
         onb.setup_basic_completed_at,
         onb.hris_activation_list_completed_at,
+        onb.deel_ats_completed_at,
+
+        -- Checklist completion flags
         onb.is_setup_basic_completed,
         onb.is_hris_activation_list_completed,
+        onb.is_deel_ats_completed,
+
+        -- Step completion timestamps
         onb.basic_create_client_account_step_at,
         onb.first_user_verified_step_at,
         onb.first_team_created_step_at,
@@ -79,10 +87,21 @@ final as (
         onb.basic_add_people_step_at,
         onb.basic_setup_payment_step_at,
         onb.first_personal_details_completed_step_at,
+        onb.basic_setup_time_off_step_at,
+        onb.tell_us_about_your_organization_step_at,
         onb.hris_activation_setup_time_off_step_at,
+        onb.hris_activation_invite_admins_step_at,
         onb.hris_activation_add_more_people_step_at,
         onb.hris_activation_create_workflow_step_at,
         onb.hris_activation_customize_worker_data_step_at,
+        onb.hris_activation_create_documents_step_at,
+        onb.hris_activation_create_custom_report_step_at,
+        onb.hris_activation_setup_worker_relations_step_at,
+        onb.hris_activation_create_custom_widget_step_at,
+        onb.deel_ats_explore_ats_step_at,
+        onb.deel_ats_set_up_admin_step_at,
+
+        -- Step completion flags
         onb.is_basic_create_client_account_step_completed,
         onb.is_first_user_verified_step_completed,
         onb.is_first_team_created_step_completed,
@@ -91,13 +110,27 @@ final as (
         onb.is_basic_add_people_step_completed,
         onb.is_basic_setup_payment_step_completed,
         onb.is_first_personal_details_completed_step_completed,
+        onb.is_basic_setup_time_off_step_completed,
+        onb.is_tell_us_about_your_organization_step_completed,
         onb.is_hris_activation_setup_time_off_step_completed,
+        onb.is_hris_activation_invite_admins_step_completed,
         onb.is_hris_activation_add_more_people_step_completed,
         onb.is_hris_activation_create_workflow_step_completed,
         onb.is_hris_activation_customize_worker_data_step_completed,
+        onb.is_hris_activation_create_documents_step_completed,
+        onb.is_hris_activation_create_custom_report_step_completed,
+        onb.is_hris_activation_setup_worker_relations_step_completed,
+        onb.is_hris_activation_create_custom_widget_step_completed,
+        onb.is_deel_ats_explore_ats_step_completed,
+        onb.is_deel_ats_set_up_admin_step_completed,
+
+        -- Calculated metrics from pivoted model
         onb.minutes_in_onboarding,
         onb.is_activated_30days_after_onboarding,
         onb.is_activated_60days_after_onboarding,
+        onb.minutes_in_deel_ats,
+
+        -- Columns from other models
         po.has_perfect_onboarding,
         po.has_support_ticket,
         po.has_bad_csat_review,
@@ -105,7 +138,7 @@ final as (
         po.has_escalation,
         po.has_contact_support,
 
-        -- the following fields are used to check if the organization onboarded with no prospects, no account_owner or both (self serve)
+        -- The following fields are used to check if the organization onboarded with no prospects, no account_owner or both (self serve)
         sso.organization_id is null as is_no_prospect_onboarding,
         noa.organization_id is null as is_no_account_owner_onboarding,
         iff(sso.organization_id is null or noa.organization_id is null, true, false) as is_no_prospect_no_owner_onboarding,

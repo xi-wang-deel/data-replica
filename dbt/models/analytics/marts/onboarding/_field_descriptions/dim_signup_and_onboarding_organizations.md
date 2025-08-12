@@ -17,3 +17,7 @@ Boolean for the organization self-serving during onboarding, the current definit
 
 Take into account that there is an issue with account duplications, where some prospects are attached to a different account (same company) while onboarding and this might skew results
 {% enddocs %}
+
+{% docs dim_signup_and_onboarding_organizations__interest_products %}
+What products the client is interested in, excluding HRIS
+{% enddocs %}

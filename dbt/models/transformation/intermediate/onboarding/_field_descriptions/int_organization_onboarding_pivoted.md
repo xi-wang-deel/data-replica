@@ -195,3 +195,83 @@ Checklist completion Timestamp
 {% docs int_organization_onboarding_pivoted__signup_completed_at %}
 Signup completion Timestamp
 {% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__deel_ats_completed_at %}
+Timestamp when the 'deel_ats' checklist was completed.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__basic_setup_time_off_step_at %}
+Step completion timestamp.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__tell_us_about_your_organization_step_at %}
+Step completion timestamp.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__hris_activation_invite_admins_step_at %}
+Step completion timestamp.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__hris_activation_create_documents_step_at %}
+Step completion timestamp.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__hris_activation_create_custom_report_step_at %}
+Step completion timestamp.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__hris_activation_create_custom_widget_step_at %}
+Step completion timestamp.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__deel_ats_explore_ats_step_at %}
+Step completion timestamp.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__deel_ats_set_up_admin_step_at %}
+Step completion timestamp.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_deel_ats_completed %}
+Checklist completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_basic_setup_time_off_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_tell_us_about_your_organization_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_hris_activation_invite_admins_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_hris_activation_create_documents_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_hris_activation_create_custom_report_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_hris_activation_create_custom_widget_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_deel_ats_explore_ats_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_deel_ats_set_up_admin_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_eor_ic_onboarding %}
+Is the onboarding tailored just for IC or EOR products
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__minutes_in_deel_ats %}
+Time spent in checklist onboarding
+{% enddocs %}

@@ -150,6 +150,21 @@ at_least_one_client as (
     group by org_profiles.organization_id
 ),
 
+ats_enabled as (
+    select
+        org.organization_id,
+        min(f.created_at) as enabled_timestamp
+    from {{ ref('stg_deel_ats__organization_features') }} as f
+        left join {{ ref('base_organization') }} as org
+            on f.organization_id = org.organization_uuid
+        left join {{ ref('stg_deel_ats__features') }} as d
+            on f.feature_id = d.features_id
+    where
+        d.slug = 'ats_base'
+        and f.deleted_at is null
+    group by all
+),
+
 pre_final as (
     select
         pivot_steps.organization_id,
@@ -187,43 +202,76 @@ pre_final as (
 
 final as (
     select
-        organization_id,
-        organization_created_at,
-        profile_type,
-        signup_completed_at,
-        first_paid_invoice_at,
-        setup_basic_completed_at,
-        hris_activation_list_completed_at,
-        is_setup_basic_completed,
-        is_hris_activation_list_completed,
-        basic_create_client_account_step_at,
-        first_user_verified_step_at,
-        first_team_created_step_at,
-        basic_company_details_step_at,
-        first_profile_completed_step_at,
-        basic_add_people_step_at,
-        basic_setup_payment_step_at,
-        first_personal_details_completed_step_at,
-        hris_activation_setup_time_off_step_at,
-        hris_activation_add_more_people_step_at,
-        hris_activation_create_workflow_step_at,
-        hris_activation_customize_worker_data_step_at,
-        is_basic_create_client_account_step_completed,
-        is_first_user_verified_step_completed,
-        is_first_team_created_step_completed,
-        is_basic_company_details_step_completed,
-        is_first_profile_completed_step_completed,
-        is_basic_add_people_step_completed,
-        is_basic_setup_payment_step_completed,
-        is_first_personal_details_completed_step_completed,
-        is_hris_activation_setup_time_off_step_completed,
-        is_hris_activation_add_more_people_step_completed,
-        is_hris_activation_create_workflow_step_completed,
-        is_hris_activation_customize_worker_data_step_completed,
-        datediff(minute, signup_completed_at, setup_basic_completed_at) as minutes_in_onboarding,
-        datediff(day, first_paid_invoice_at, setup_basic_completed_at) <= 30 as is_activated_30days_after_onboarding,
-        datediff(day, first_paid_invoice_at, setup_basic_completed_at) <= 60 as is_activated_60days_after_onboarding
+        pre_final.organization_id,
+        pre_final.organization_created_at,
+        pre_final.profile_type,
+        pre_final.signup_completed_at,
+        pre_final.first_paid_invoice_at,
+
+        -- Checklist completion timestamps
+        pre_final.setup_basic_completed_at,
+        pre_final.hris_activation_list_completed_at,
+        pre_final.deel_ats_completed_at,
+
+        -- Checklist completion flags
+        pre_final.is_setup_basic_completed,
+        pre_final.is_hris_activation_list_completed,
+        pre_final.is_deel_ats_completed,
+
+        -- Step completion timestamps
+        pre_final.basic_create_client_account_step_at,
+        pre_final.first_user_verified_step_at,
+        pre_final.first_team_created_step_at,
+        pre_final.basic_company_details_step_at,
+        pre_final.first_profile_completed_step_at,
+        pre_final.basic_add_people_step_at,
+        pre_final.basic_setup_payment_step_at,
+        pre_final.first_personal_details_completed_step_at,
+        pre_final.basic_setup_time_off_step_at,
+        pre_final.tell_us_about_your_organization_step_at,
+        pre_final.hris_activation_setup_time_off_step_at,
+        pre_final.hris_activation_invite_admins_step_at,
+        pre_final.hris_activation_add_more_people_step_at,
+        pre_final.hris_activation_create_workflow_step_at,
+        pre_final.hris_activation_customize_worker_data_step_at,
+        pre_final.hris_activation_create_documents_step_at,
+        pre_final.hris_activation_create_custom_report_step_at,
+        pre_final.hris_activation_setup_worker_relations_step_at,
+        pre_final.hris_activation_create_custom_widget_step_at,
+        pre_final.deel_ats_explore_ats_step_at,
+        pre_final.deel_ats_set_up_admin_step_at,
+
+        -- Step completion flags
+        pre_final.is_basic_create_client_account_step_completed,
+        pre_final.is_first_user_verified_step_completed,
+        pre_final.is_first_team_created_step_completed,
+        pre_final.is_basic_company_details_step_completed,
+        pre_final.is_first_profile_completed_step_completed,
+        pre_final.is_basic_add_people_step_completed,
+        pre_final.is_basic_setup_payment_step_completed,
+        pre_final.is_first_personal_details_completed_step_completed,
+        pre_final.is_basic_setup_time_off_step_completed,
+        pre_final.is_tell_us_about_your_organization_step_completed,
+        pre_final.is_hris_activation_setup_time_off_step_completed,
+        pre_final.is_hris_activation_invite_admins_step_completed,
+        pre_final.is_hris_activation_add_more_people_step_completed,
+        pre_final.is_hris_activation_create_workflow_step_completed,
+        pre_final.is_hris_activation_customize_worker_data_step_completed,
+        pre_final.is_hris_activation_create_documents_step_completed,
+        pre_final.is_hris_activation_create_custom_report_step_completed,
+        pre_final.is_hris_activation_setup_worker_relations_step_completed,
+        pre_final.is_hris_activation_create_custom_widget_step_completed,
+        pre_final.is_deel_ats_explore_ats_step_completed,
+        pre_final.is_deel_ats_set_up_admin_step_completed,
+
+        -- Calculated metrics
+        datediff(minute, pre_final.signup_completed_at, pre_final.setup_basic_completed_at) as minutes_in_onboarding,
+        datediff(day, pre_final.first_paid_invoice_at, pre_final.setup_basic_completed_at) <= 30 as is_activated_30days_after_onboarding,
+        datediff(day, pre_final.first_paid_invoice_at, pre_final.setup_basic_completed_at) <= 60 as is_activated_60days_after_onboarding,
+        datediff(minute, ats_enabled.enabled_timestamp, pre_final.deel_ats_completed_at) as minutes_in_deel_ats
     from pre_final
+        left join ats_enabled
+            on pre_final.organization_id = ats_enabled.organization_id
 )
 
 select *
