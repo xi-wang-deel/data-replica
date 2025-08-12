@@ -900,15 +900,15 @@ class SnowflakeEstuaryPersistenceHook():
                                 when get_ignore_case(flow_document, \'{column[0]}\')::varchar is null then 'ACTUAL_NULL'
                                 else get_ignore_case(flow_document, \'{column[0]}\')::varchar
                             end as "{column[0]}"
-                        """,  # noqa: E501
+                        """.strip(),  # noqa: E501
                         table_column_type_items
                     )
                     source_query_statement = ",".join(source_query_statement)
 
                     toastless_query_statement = map(
-                        lambda column: f'''
+                        lambda column: f"""
                             last_value("{column[0]}" ignore nulls) over (partition by {table_primary_keys_statement} order by _source_ts_ms asc, _wal_position asc rows unbounded preceding) as "{column[0]}"
-                        ''',  # noqa: E501
+                        """.strip(),  # noqa: E501
                         table_column_type_items
                     )
                     toastless_query_statement = ",".join(toastless_query_statement)
@@ -942,7 +942,7 @@ class SnowflakeEstuaryPersistenceHook():
                             with landing_data as (
                                 select
                                     {table_primary_keys_statement},
-                                    {source_query_statement},
+                                    {source_query_statement + "," if len(source_query_statement) > 0 else ""}
                                     coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, '1970-01-01T00:00:00+00:00'::timestamp_tz) as _source_ts_ms,
                                     coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position,
                                     flow_document,
@@ -953,7 +953,7 @@ class SnowflakeEstuaryPersistenceHook():
                             toastless_landing_data as (
                                 select
                                     {table_primary_keys_statement},
-                                    {toastless_query_statement},
+                                    {toastless_query_statement + "," if len(toastless_query_statement) > 0 else ""}
                                     flow_document,
                                     flow_published_at,
                                     "_meta/op",
