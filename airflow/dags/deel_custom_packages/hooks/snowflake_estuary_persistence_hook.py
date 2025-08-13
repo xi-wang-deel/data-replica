@@ -317,7 +317,7 @@ class SnowflakeEstuaryPersistenceHook():
             landing_tables.table_database,
             landing_tables.table_schema,
             landing_tables.table_name,
-            array_agg(landing_tables.column_name || ' ' || landing_tables.table_column_data_type) as missing_columns
+            array_agg('"' || landing_tables.column_name || '"' || ' ' || landing_tables.table_column_data_type) as missing_columns
         from landing_tables
         left join raw_tables
             on landing_tables.table_schema = raw_tables.table_schema
@@ -325,7 +325,7 @@ class SnowflakeEstuaryPersistenceHook():
             and landing_tables.column_name = raw_tables.column_name
         where raw_tables.column_name is null
         group by landing_tables.table_database, landing_tables.table_schema, landing_tables.table_name
-        """
+        """  # noqa: E501
 
         try:
             query_results = snu.execute_query(
@@ -771,7 +771,7 @@ class SnowflakeEstuaryPersistenceHook():
 
                     alter_table_commands = list(
                         map(
-                            lambda column: f'alter table {self.snowflake_raw_database}.{table_schema}.{table_name} add column if not exists "{column}";',  # noqa: E501
+                            lambda column: f'alter table {self.snowflake_raw_database}.{table_schema}.{table_name} add column if not exists {column};',  # noqa: E501
                             missing_columns
                         )
                     )
