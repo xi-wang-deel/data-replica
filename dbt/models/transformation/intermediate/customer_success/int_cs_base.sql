@@ -20,6 +20,19 @@ with salesforce_users as (
     from {{ ref('int_salesforce_users') }}
 ),
 
+employment_terms as (
+    select
+        hp.work_email,
+        min(iet.start_date) as start_date
+
+    from
+        {{ ref('int_employment_terms') }} as iet
+        inner join {{ ref('stg_deel_public__hris_profiles') }} as hp
+            on iet.hris_profile_id = hp.hris_profile_id
+    
+    group by 1
+),
+
 account_daily as (
     select
         ad.account_date_id,
@@ -97,6 +110,7 @@ final as (
         gsd.slack_channel_id,
         -- date
         ad.partition_date as reporting_date,
+        csm_et.start_date as csm_start_date,
         -- string
         gsd.csm_journey,
         gsd.csm_segment,
@@ -144,6 +158,8 @@ final as (
                 and ad.partition_date = gsd.partition_date
         left join salesforce_users as csm
             on ad.account_csm_id = csm.user_id
+        left join employment_terms as csm_et
+            on csm.email = csm_et.work_email
         left join salesforce_users as account_owner
             on ad.account_owner_id = account_owner.user_id
         left join opportunities as o

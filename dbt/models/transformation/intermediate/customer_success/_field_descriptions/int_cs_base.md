@@ -8,6 +8,10 @@ Identifier for the organization's CSM.
 Identifier for the organization's Account Owner.
 {% enddocs %}
 
+{% docs int_cs_base__csm_start_date %}
+Date when the CSM's employment started.
+{% enddocs %}
+
 {% docs int_cs_base__account_csm_name %}
 Name of the organization's CSM at the reporting date.
 {% enddocs %}

@@ -1,7 +1,7 @@
 # cs_workforce_management
 
 {% docs cs_workforce_management__unique_key %}
-Unique key of the model, granular to Reporting Month & CSM ID.
+Unique key of the model, granular to Reporting Date & CSM ID.
 {% enddocs %}
 
 {% docs cs_workforce_management__csm_id %}
@@ -43,16 +43,20 @@ CSM's client revenue segment, based on their job title:
 CSM's client team-size segment, based on the most popular team-size among their book-of-business (ENT / MM / SMB).
 {% enddocs %}
 
-{% docs cs_workforce_management__csm_client_csm_segment_final %}
+{% docs cs_workforce_management__csm_segment_final %}
 CSM's client CSM segment, a combination of CSM BoB Client TS Segment and CSM Job Title Client Revenue Segment.
 {% enddocs %}
 
+{% docs cs_workforce_management__csm_segment_final_with_peo %}
+Same as CSM Segment Final, but breaking out 'PEO' as a separate segment for clients with 10 or more PEO orgs in their BoB.
+{% enddocs %}
+
 {% docs cs_workforce_management__organization_count %}
-Number of organizations managed by the CSM at the Reporting Month.
+Number of organizations managed by the CSM at the Reporting Date.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_excluding_scale %}
-Number of organizations managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+Number of organizations managed by the CSM at the Reporting Date, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_product_weight %}
@@ -76,83 +80,83 @@ Organization count adjusted considering the type of products contracted (conside
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_entl1 %}
-Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Month.
+Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Date.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_entl2 %}
-Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Month.
+Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Date.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_entl3 %}
-Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Month.
+Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Date.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_mml1 %}
-Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Month.
+Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Date.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_mml2 %}
-Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Month.
+Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Date.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_mml3 %}
-Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Month.
+Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Date.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_smbl1 %}
-Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Month.
+Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Date.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_smbl2 %}
-Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Month.
+Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Date.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_smbl3 %}
-Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Month.
+Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Date.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_entl1_excluding_scale %}
-Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_entl2_excluding_scale %}
-Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_entl3_excluding_scale %}
-Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_mml1_excluding_scale %}
-Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_mml2_excluding_scale %}
-Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_mml3_excluding_scale %}
-Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_smbl1_excluding_scale %}
-Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_smbl2_excluding_scale %}
-Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count_smbl3_excluding_scale %}
-Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment.
+Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__csm_book_size_usd %}
-ARR in USD of the organizations managed by the CSM.
+ARR in USD of the organizations managed by the CSM in the last complete month.
 {% enddocs %}
 
 {% docs cs_workforce_management__csm_book_size_usd_excluding_scale %}
-ARR in USD of the organizations managed by the CSM, excluding clients in the Scale segment.
+ARR in USD of the organizations managed by the CSM in the last complete month, excluding clients in the Scale segment.
 {% enddocs %}
 
 {% docs cs_workforce_management__max_logos %}
@@ -203,10 +207,22 @@ BoB weight of an organization in the 'SMB L2' segment - to be used for pivoting 
 BoB weight of an organization in the 'SMB L3' segment - to be used for pivoting in Looker.
 {% enddocs %}
 
+{% docs cs_workforce_management__is_csm_ramping_up %}
+Flag indicating whether or not the CSM has started their employment within the previous 45 days.
+{% enddocs %}
+
 {% docs cs_workforce_management__has_ten_peo_orgs %}
 Flag indicating whether or not the CSM has 10 or more organizations with PEO.
 {% enddocs %}
 
-{% docs cs_workforce_management__reporting_month %}
-Month for which the information is extracted.
+{% docs cs_workforce_management__is_last_available_reporting_date %}
+Flag indicating whether or not the Reporting Date is the last available (to be used as a filter in dashboards).
+{% enddocs %}
+
+{% docs cs_workforce_management__is_csm_segment_overridden %}
+Flag indicating whether or not the CSM's segment has been manually overriden.
+{% enddocs %}
+
+{% docs cs_workforce_management__reporting_date %}
+Date for which the information is extracted.
 {% enddocs %}

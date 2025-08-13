@@ -1,0 +1,17 @@
+version: 2
+
+seeds:
+  - name: cs_workforce_management__csm_segment_override
+    config:
+      group: customer_success
+    description: |
+      This seed contains csm-level CSM segments defined by CS leadership on 2025-08-13,
+      which should prevail over the segment calculated in the CS Workforce Management model.
+    columns:
+      - name: csm_id
+        description: |
+          {{ doc("cs_workforce_management__csm_segment_override__csm_id") }}
+
+      - name: csm_segment_override
+        description: |
+          {{ doc("cs_workforce_management__csm_segment_override__csm_segment_override") }}

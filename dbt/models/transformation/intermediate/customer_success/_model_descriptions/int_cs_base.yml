@@ -37,6 +37,10 @@ models:
       - name: reporting_date
         description: |
           {{ doc("int_partition_date") }}
+
+      - name: csm_start_date
+        description: |
+          {{ doc("int_cs_base__csm_start_date") }}
       
       - name: account_csm_name
         description: |

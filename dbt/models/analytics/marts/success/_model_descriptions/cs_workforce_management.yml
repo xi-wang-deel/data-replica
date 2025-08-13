@@ -50,9 +50,13 @@ models:
         description: |
           {{ doc("cs_workforce_management__csm_bob_client_ts_segment") }}
 
-      - name: csm_client_csm_segment_final
+      - name: csm_segment_final
         description: |
-          {{ doc("cs_workforce_management__csm_client_csm_segment_final") }}
+          {{ doc("cs_workforce_management__csm_segment_final") }}
+
+      - name: csm_segment_final_with_peo
+        description: |
+          {{ doc("cs_workforce_management__csm_segment_final_with_peo") }}
 
       - name: organization_count
         description: |
@@ -198,10 +202,22 @@ models:
         description: |
           {{ doc("cs_workforce_management__smbl3_weight") }}
 
+      - name: is_csm_ramping_up
+        description: |
+          {{ doc("cs_workforce_management__is_csm_ramping_up") }}
+
       - name: has_ten_peo_orgs
         description: |
           {{ doc("cs_workforce_management__has_ten_peo_orgs") }}
 
-      - name: reporting_month
+      - name: is_last_available_reporting_date
         description: |
-          {{ doc("cs_workforce_management__reporting_month") }}
+          {{ doc("cs_workforce_management__is_last_available_reporting_date") }}
+
+      - name: is_csm_segment_overridden
+        description: |
+          {{ doc("cs_workforce_management__is_csm_segment_overridden") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("cs_workforce_management__reporting_date") }}
