@@ -586,8 +586,8 @@ pms_cycle_actual_states as (
     select
         cycle_id,
         state
-    from {{ ref('int_pms_cycle_state_log') }}
-    where is_last_state
+    from {{ ref('int_pms_cycle_state_transitions') }}
+    where is_last_state_change
 ),
 
 final as (

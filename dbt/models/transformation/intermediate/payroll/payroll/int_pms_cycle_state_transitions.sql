@@ -1,4 +1,4 @@
--- int_pms_cycle_state_log.sql
+-- int_pms_cycle_state_transitions.sql
 
 {{
   config(
@@ -46,7 +46,7 @@ base as (
         cycle_id,
         updated_at,
         state,
-        estuary_meta_operation = 'c' as is_first_state,
+        estuary_meta_operation = 'c' as is_first_state_change,
         lag(state) over (partition by cycle_id order by updated_at) as prev_state
     from data_source
 ),
@@ -58,8 +58,8 @@ state_changes as (
         cycle_id,
         state,
         prev_state,
-        is_first_state,
-        updated_at as effective_from
+        is_first_state_change,
+        updated_at as state_created_at
     from base
     where state != prev_state or prev_state is null
 ),
@@ -68,8 +68,8 @@ state_changes as (
 with_next as (
     select
         *,
-        coalesce(lead(effective_from) over (partition by cycle_id order by effective_from), current_timestamp) as effective_to,
-        row_number() over (partition by cycle_id order by effective_from desc) = 1 as is_last_state
+        lag(state_created_at) over (partition by cycle_id order by state_created_at) as prev_state_created_at,
+        row_number() over (partition by cycle_id order by state_created_at desc) = 1 as is_last_state_change
     from state_changes
 ),
 
@@ -81,11 +81,11 @@ classified_states as (
         so.state_order as state_order,
         po.state_order as prev_state_order,
         -- calculate state duration in minutes
-        round(datediff(second, w.effective_from, w.effective_to) / 60, 2) as state_elapsed_minutes,
+        round(datediff(second, w.prev_state_created_at, w.state_created_at) / 60.0, 2) as elapsed_minutes,
         case
             when po.state_order < so.state_order then 'ADVANCEMENT'
             when po.state_order > so.state_order then 'REVERSION'
-        end as state_change_type
+        end as change_type
     from with_next as w
         left join state_order as so on w.state = so.state_name
         left join state_order as po on w.prev_state = po.state_name
@@ -100,22 +100,22 @@ final as (
         -- Strings
         prev_state,
         state,
-        state_change_type,
+        change_type,
 
         -- Numerics
-        state_elapsed_minutes,
         prev_state_order,
         state_order,
+        elapsed_minutes,
 
         -- Booleans
-        is_first_state,
-        is_last_state,
+        is_first_state_change,
+        is_last_state_change,
 
         -- Dates
 
         -- Timestamps
-        effective_from,
-        effective_to
+        prev_state_created_at,
+        state_created_at
 
     from classified_states
 )

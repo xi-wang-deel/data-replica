@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: int_pms_cycle_state_transitions
+    config:
+      group: payroll
+    description:  |
+
+      Table to store all payroll cycle state transitions from Payroll Management System (PMS)
+      One row per state transition per cycle.
+      A cycle could have the same state change due to reversion movements.
+
+    columns:
+      - name: uuid
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__uuid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: cycle_id
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__cycle_id") }}
+
+      - name: prev_state_created_at
+        description: |
+          {{ doc("int_pms_cycle_state_transitions__prev_state_created_at") }}
+
+      - name: state_created_at
+        description: |
+          {{ doc("int_pms_cycle_state_transitions__state_created_at") }}
+
+      - name: is_first_state_change
+        description: |
+          {{ doc("int_pms_cycle_state_transitions__is_first_state_change") }}
+
+      - name: is_last_state_change
+        description: |
+          {{ doc("int_pms_cycle_state_transitions__is_last_state_change") }}
+
+      - name: prev_state
+        description: |
+          {{ doc("int_pms_cycle_state_transitions__prev_state") }}
+
+      - name: prev_state_order
+        description: |
+          {{ doc("int_pms_cycle_state_transitions__prev_state_order") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__state") }}
+
+      - name: change_type
+        description: |
+          {{ doc("int_pms_cycle_state_transitions__change_type") }}
+
+      - name: elapsed_minutes
+        description: |
+          {{ doc("int_pms_cycle_state_transitions__elapsed_minutes") }}
+
+      - name: state_order
+        description: |
+          {{ doc("int_pms_cycle_state_transitions__state_order") }}
