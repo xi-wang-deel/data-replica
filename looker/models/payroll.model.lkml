@@ -3173,3 +3173,44 @@ explore: rpt_payroll_complexity_by_entity {
   }
 
 }
+
+explore: fact_admin_tags {
+  view_label: "» PYG Migration Reporting"
+  label: "PYG Migration Reporting"
+  sql_always_where: ${fact_admin_tags.tag_id} in ('1732', '2999', '2565', '2966', '3032', '2564', '3033', '2566') and  ${fact_admin_tags.organization_id} is not null;;
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_admin_tags.organization_id} = ${dim_legal_entity.organization_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_admin_tags.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
+  }
+
+  join: derived_payroll_quality_by_cycle_v2 {
+    view_label: "Payroll Cycles Quality"
+    type: left_outer
+    relationship: one_to_one
+    sql_on:  ${fact_payroll_cycles.payroll_event_id} = ${derived_payroll_quality_by_cycle_v2.payroll_event_id};;
+  }
+
+  join: gainsight_success_plan {
+    view_label: "GS Success Plan"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${gainsight_success_plan.organization_id} ;;
+  }
+}
