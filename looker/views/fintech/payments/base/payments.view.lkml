@@ -225,6 +225,13 @@ view: payments {
     sql_end: ${TABLE}."LAST_SUCCEEDED_AT" ;;
   }
 
+  dimension_group: time_to_process {
+    type: duration
+    intervals: [minute, hour, day, week, month, year]
+    sql_start: ${TABLE}."CREATED_AT" ;;
+    sql_end: ${TABLE}."LAST_SUCCEEDED_AT" ;;
+  }
+
   parameter: timeframe_picker {
     label: "Date Aggregation"
     type: string

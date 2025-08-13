@@ -338,6 +338,18 @@ view: withdrawal_notifications {
     drill_fields: [detail*]
   }
 
+  measure: count_eta_updates_notifications {
+    type: count_distinct
+    sql: case when  ${notification_type} = 'ETA_UPDATE' then ${withdrawal_notification_id} end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_payments_with_eta_updates_notifications {
+    type: count_distinct
+    sql: case when  ${notification_type} = 'ETA_UPDATE' then ${payment_id} end ;;
+    drill_fields: [detail*]
+  }
+
   measure: pct_completed {
     type: number
     sql: ${count_completed} / nullif(${count}, 0) ;;
