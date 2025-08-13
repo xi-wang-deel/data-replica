@@ -32,10 +32,6 @@ The CSM Segment on the last day of the previous quarter.
 The job title (at the end of the previous quarter) of the CSM assigned to that Account in the reporting date; If the CSM joined during the quarter, this field retrieves their job title at reporting date.
 {% enddocs %}
 
-{% docs int_engagement_score__account_csm_job_title_adjusted_end_last_quarter %}
-The simplified job title (at the end of the previous quarter) of the CSM assigned to that Account in the reporting date; If the CSM joined during the quarter, this field retrieves their simplified job title at reporting date.
-{% enddocs %}
-
 {% docs int_engagement_score__engagement_score_target_level %}
 The level of the target Engagement score, based on the seniority (at the end of the previous quarter) of the CSM assigned to that Account in the reporting date (team members above Senior CSM are assigned the same level as Senior CSMs); If the CSM joined during the quarter, this field retrieves the level of the target based on the CSM's seniority at reporting date.
 {% enddocs %}
@@ -50,6 +46,10 @@ Last date of the previous quarter.
 
 {% docs int_engagement_score__last_activity_date %}
 Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type names: 'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/WhatsApp'.
+{% enddocs %}
+
+{% docs int_engagement_score__last_meeting_activity_date %}
+Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type 'Meeting'.
 {% enddocs %}
 
 {% docs int_engagement_score__last_non_email_activity_date %}
@@ -70,10 +70,6 @@ Number of days between the the engagement qualifying activity recorded in Gainsi
 
 {% docs int_engagement_score__csm_engagement_framework_score %}
 Classifies the Client's engagement level into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration.
-{% enddocs %}
-
-{% docs int_engagement_score__is_last_available_reporting_date %}
-Boolean that defines if the Reporting Date corresponds to the last available (to be used as a filter in Looker in order to see the latest data).
 {% enddocs %}
 
 {% docs int_engagement_score__is_first_date_reporting_quarter %}
@@ -168,6 +164,31 @@ Date on which the latest Order Form of the Organization ends.
 Engagement Framework score at the baseline date, where the baseline date is the last date of the previous quarter. This baseline is used to calculate targets in Looker.
 {% enddocs %}
 
+{% docs int_engagement_score__has_exec_engagement %}
+Boolean to flag if a meeting or client visit occurred from an executive.
+This is based on segment, if L1 -> Director+, L2 -> CSM Manager, L3 -> CSM.
+{% enddocs %}
 
+{% docs int_engagement_score__days_since_last_exec_activity %}
+Number of days since the last executive activity was held.
+{% enddocs %}
 
+{% docs int_engagement_score__last_high_engagement_activity_date %}
+Date of the last high engagement qualifying activity recorded in Gainsight, before the reporting date. High engagement qualifying activity type names: 'Meeting', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit'.
+{% enddocs %}
 
+{% docs int_engagement_score__last_low_engagement_activity_date %}
+Date of the last low engagement qualifying activity recorded in Gainsight, before the reporting date. Low engagement qualifying activity type names: 'Email', 'Slack/WhatsApp'.
+{% enddocs %}
+
+{% docs int_engagement_score__days_since_last_meeting_activity %}
+Number of days between the last engagement qualifying activity recorded in Gainsight that is of type 'Meeting', before the reporting date.
+{% enddocs %}
+
+{% docs int_engagement_score__days_since_last_high_engagement_activity %}
+Number of days between the last high engagement qualifying activity recorded in Gainsight and the reporting date. High engagement qualifying activity type names: 'Meeting', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit'.
+{% enddocs %}
+
+{% docs int_engagement_score__days_since_last_low_engagement_activity %}
+Number of days between the last high engagement qualifying activity recorded in Gainsight and the reporting date. Low engagement qualifying activity type names: 'Email', 'Slack/WhatsApp'.
+{% enddocs %}

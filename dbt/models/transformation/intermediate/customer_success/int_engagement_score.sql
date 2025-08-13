@@ -41,31 +41,52 @@ activities as (
     select
         organization_id,
         greatest(
-            last_gainsight_activity_date,
-            last_scaled_pool_zendesk_ticket_created_at
+            last_cs_activity_date,
+            last_scaled_pool_zendesk_ticket_created_at,
+            last_gong_call_start_date
         ) as last_activity_date,
-        max(last_non_email_gainsight_activity_date) as last_non_email_activity_date
+        max(last_meeting_cs_activity_date) as last_meeting_activity_date,
+        max(last_non_email_cs_activity_date) as last_non_email_activity_date,
+        max(last_low_engagement_cs_activity_date) as last_low_engagement_activity_date,
+        max(last_high_engagement_cs_activity_date) as last_high_engagement_activity_date,
+        max(last_cs_director_activity_date) as last_director_activity_date,
+        max(last_cs_manager_activity_date) as last_manager_activity_date,
+        max(last_cs_csm_activity_date) as last_csm_activity_date,
     from {{ ref('int_client_intelligence_account') }}
     group by 1, 2
 ),
 
 daily_clients_with_activities as (
     select
-        dc.*,
+        cb.*,
         -- activities
         ac.last_activity_date,
+        ac.last_meeting_activity_date,
         ac.last_non_email_activity_date,
+        ac.last_low_engagement_activity_date,
+        ac.last_high_engagement_activity_date,
+        -- executive engagement
+        case 
+            when cb.csm_segment like '%l1%' then last_director_activity_date
+            when cb.csm_segment like '%l2%' then last_manager_activity_date
+            when cb.csm_segment like '%l3%' then last_csm_activity_date
+        end as last_executive_engagement_activity_date,
+        last_executive_engagement_activity_date is not null has_exec_engagement,
         -- date diff
-        datediff('day', ac.last_activity_date, dc.reporting_date) as days_since_last_activity,
-        datediff('day', ac.last_non_email_activity_date, dc.reporting_date) as days_since_last_non_email_activity,
+        datediff('day', ac.last_activity_date, cb.reporting_date) as days_since_last_activity,
+        datediff('day', ac.last_meeting_activity_date, cb.reporting_date) as days_since_last_meeting_activity,
+        datediff('day', ac.last_non_email_activity_date, cb.reporting_date) as days_since_last_non_email_activity,
+        datediff('day', ac.last_low_engagement_activity_date, cb.reporting_date) as days_since_last_low_engagement_activity,
+        datediff('day', ac.last_high_engagement_activity_date, cb.reporting_date) as days_since_last_high_engagement_activity,
+        datediff('day', last_executive_engagement_activity_date, cb.reporting_date) as days_since_last_exec_activity,
         case
-            when date_trunc('month', dc.reporting_date) = date_trunc('month', current_date)
-                then date_trunc('month', dc.reporting_date) - interval '1 month'
-            else date_trunc('month', dc.reporting_date)
+            when date_trunc('month', cb.reporting_date) = date_trunc('month', current_date)
+                then date_trunc('month', cb.reporting_date) - interval '1 month'
+            else date_trunc('month', cb.reporting_date)
         end as adjusted_month
-    from cs_base as dc
+    from cs_base as cb
         left join activities as ac
-            on dc.organization_id = ac.organization_id
+            on cb.organization_id = ac.organization_id
 ),
 
 revenue_monthly as (
@@ -255,10 +276,6 @@ final as (
             else de.account_csm_job_title
         end as account_csm_job_title_end_last_quarter,
         case
-            when de.csm_target_group = 'scaled_pooled' then ''
-            else de.cs_role
-        end as cs_role_end_last_quarter,
-        case
             when de.csm_target_group != 'assigned' then de.csm_target_group
             else iff(de.cs_role in ('senior_csm', 'csm', 'associate_csm'), de.cs_role, 'senior_csm')
         end as engagement_score_target_level,
@@ -266,6 +283,10 @@ final as (
         de.engagement_window_length,
         de.days_since_last_activity,
         de.days_since_last_non_email_activity,
+        de.days_since_last_meeting_activity,
+        de.days_since_last_high_engagement_activity,
+        de.days_since_last_low_engagement_activity,
+        de.days_since_last_exec_activity,
         de.csm_engagement_framework_score,
         coalesce(deq.target_baseline_csm_engagement_framework_score, 0) as target_baseline_csm_engagement_framework_score,
         de.total_golden_points,
@@ -312,12 +333,16 @@ final as (
             de.normalized_csm_name not in ('csm urgent assist', 'csm team', 'support team', 'other')
             and de.account_csm_email is null
         ) as is_csm_new_joiner_in_quarter,
+        de.has_exec_engagement,
         -- Dates
         de.reporting_date,
         date_trunc('quarter', de.reporting_date) as first_date_reporting_quarter,
         deq.date_end_last_quarter,
         de.last_activity_date,
         de.last_non_email_activity_date,
+        de.last_meeting_activity_date,
+        de.last_low_engagement_activity_date,
+        de.last_high_engagement_activity_date,
         de.latest_order_form_end_date
     from
         daily_engagement as de

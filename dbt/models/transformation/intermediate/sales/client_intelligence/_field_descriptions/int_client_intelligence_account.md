@@ -135,10 +135,34 @@ Timestamp of the last zendesk ticket created by this organization.
 Timestamp of the last zendesk ticket created by this organization being in scaled pool segment.
 {% enddocs %}
 
-{% docs int_client_intelligence_account__last_gainsight_activity_date %}
-Date of last activity registered in gainsight.
+{% docs int_client_intelligence_account__last_cs_activity_date %}
+Date of last activity registered in cs.
 {% enddocs %}
 
-{% docs int_client_intelligence_account__last_non_email_gainsight_activity_date %}
-Date of last activity registered in gainsight that was not an email acitivity.
+{% docs int_client_intelligence_account__last_non_email_cs_activity_date %}
+Date of last activity registered in cs that was not an email acitivity.
+{% enddocs %}
+
+{% docs int_organization_engagement_daily__last_meeting_cs_activity_date %}
+Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type 'Meeting'.
+{% enddocs %}
+
+{% docs int_organization_engagement_daily__last_high_engagement_cs_activity_date %}
+Date of the last high engagement qualifying activity recorded in Gainsight, before the reporting date. High engagement qualifying activity type names: 'Meeting', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit'.
+{% enddocs %}
+
+{% docs int_organization_engagement_daily__last_low_engagement_cs_activity_date %}
+Date of the last low engagement qualifying activity recorded in Gainsight, before the reporting date. Low engagement qualifying activity type names: 'Email', 'Slack/WhatsApp'.
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_cs_director_activity_date %}
+Date of last activity registered in cs lead by a CS director.
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_cs_manager_activity_date %}
+Date of last activity registered in cs lead by a CS manager.
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_cs_csm_activity_date %}
+Date of last activity registered in cs lead by a CSM.
 {% enddocs %}

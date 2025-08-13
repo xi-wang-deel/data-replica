@@ -243,14 +243,38 @@ zendesk_tickets_by_organization as (
     group by 1
 ),
 
+categorized_gainsight_activities as (
+    select
+        organization_id,
+        activity_date,
+        type_name,
+        is_director_lead,
+        is_manager_lead,
+        is_csm_lead,
+        case when type_name != 'Email' then 1 else 0 end as is_non_email,
+        case when type_name = 'Meeting' then 1 else 0 end as is_meeting,
+        case when type_name in ('Email', 'Slack/WhatsApp') then 1 else 0 end as is_low_engagement,
+        case when type_name not in ('Email', 'Slack/WhatsApp') then 1 else 0 end as is_high_engagement,
+        case when type_name in ('Meeting', 'Client Visit', 'Client Business Review', 'Call')
+             then 1 else 0 end as is_high_touch_meeting
+    from gainsight_activities
+    where type_name in (
+        'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/WhatsApp'
+    )
+),
+
 gainsight_activities_by_organization as (
     select
         organization_id,
-        max(activity_date) as last_gainsight_activity_date,
-        max(case when type_name != 'Email' then activity_date end) as last_non_email_gainsight_activity_date
-    from gainsight_activities
-    where
-        type_name in ('Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/WhatsApp')
+        max(activity_date) as last_cs_activity_date,
+        max(case when is_non_email = 1 then activity_date end) as last_non_email_cs_activity_date,
+        max(case when is_meeting = 1 then activity_date end) as last_meeting_cs_activity_date,
+        max(case when is_low_engagement = 1 then activity_date end) as last_low_engagement_cs_activity_date,
+        max(case when is_high_engagement = 1 then activity_date end) as last_high_engagement_cs_activity_date,
+        max(case when is_high_touch_meeting = 1 and is_director_lead then activity_date end) as last_cs_director_activity_date,
+        max(case when is_high_touch_meeting = 1 and is_manager_lead then activity_date end) as last_cs_manager_activity_date,
+        max(case when is_high_touch_meeting = 1 and is_csm_lead then activity_date end) as last_cs_csm_activity_date
+    from categorized_gainsight_activities
     group by 1
 ),
 
@@ -279,8 +303,14 @@ organization_metrics as (
         zdk.total_zendesk_tickets_opened,
         zdk.last_zendesk_ticket_created_at,
         zdk.last_scaled_pool_zendesk_ticket_created_at,
-        gao.last_gainsight_activity_date,
-        gao.last_non_email_gainsight_activity_date
+        gao.last_cs_activity_date,
+        gao.last_non_email_cs_activity_date,
+        gao.last_meeting_cs_activity_date,
+        gao.last_low_engagement_cs_activity_date,
+        gao.last_high_engagement_cs_activity_date,
+        gao.last_cs_director_activity_date,
+        gao.last_cs_manager_activity_date,
+        gao.last_cs_csm_activity_date
     from accounts_enriched as ae
         left join balance_transactions_by_organization as btbo
             on ae.organization_id = btbo.organization_id
@@ -370,8 +400,14 @@ final as (
         ae.latest_funding_date_enriched,
         om.last_zendesk_ticket_created_at,
         om.last_scaled_pool_zendesk_ticket_created_at,
-        om.last_gainsight_activity_date,
-        om.last_non_email_gainsight_activity_date,
+        om.last_cs_activity_date,
+        om.last_meeting_cs_activity_date,
+        om.last_non_email_cs_activity_date,
+        om.last_low_engagement_cs_activity_date,
+        om.last_high_engagement_cs_activity_date,
+        om.last_cs_director_activity_date,
+        om.last_cs_manager_activity_date,
+        om.last_cs_csm_activity_date,
 
         -- Structured Objects
         wa.activities_json

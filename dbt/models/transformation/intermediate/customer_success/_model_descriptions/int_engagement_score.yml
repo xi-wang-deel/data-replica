@@ -65,10 +65,6 @@ models:
         description: |
           {{ doc("int_engagement_score__account_csm_job_title_end_last_quarter") }}
 
-      - name: account_csm_job_title_adjusted_end_last_quarter
-        description: |
-          {{ doc("int_engagement_score__account_csm_job_title_adjusted_end_last_quarter") }}
-
       - name: engagement_score_target_level
         description: |
           {{ doc("int_engagement_score__engagement_score_target_level") }}
@@ -109,26 +105,6 @@ models:
         description: |
           {{ doc("int_engagement_score__csm_engagement_framework_score") }}
 
-      - name: is_last_available_reporting_date
-        description: |
-          {{ doc("int_engagement_score__is_last_available_reporting_date") }}
-
-      - name: is_week_last_day_or_now
-        description: |
-          {{ doc("int_date__is_week_last_day_or_now") }}
-
-      - name: is_month_last_day_or_now
-        description: |
-          {{ doc("int_date__is_month_last_day_or_now") }}
-
-      - name: is_quarter_last_day_or_now
-        description: |
-          {{ doc("int_date__is_quarter_last_day_or_now") }}
-
-      - name: is_year_last_day_or_now
-        description: |
-          {{ doc("int_date__is_year_last_day_or_now") }}
-
       - name: is_first_date_reporting_quarter
         description: |
           {{ doc("int_engagement_score__is_first_date_reporting_quarter") }}
@@ -160,10 +136,6 @@ models:
       - name: is_escalations_only
         description: |
           {{ doc("int_cs_base__is_escalations_only") }}
-
-      - name: was_escalations_only_end_last_quarter
-        description: |
-          {{ doc("int_engagement_score__was_escalations_only_end_last_quarter") }}
 
       - name: has_new_saas_primary_product_added
         description: |
@@ -244,3 +216,39 @@ models:
       - name: account_csm_job_title
         description: |
           {{ doc("int_cs_base__account_csm_job_title") }}
+      
+      - name: days_since_last_exec_activity
+        description: |
+          {{ doc("int_engagement_score__days_since_last_exec_activity") }}
+      
+      - name: has_exec_engagement
+        description: |
+          {{ doc("int_engagement_score__has_exec_engagement") }}
+      
+      - name: last_meeting_activity_date
+        description: |
+          {{ doc("int_engagement_score__last_meeting_activity_date") }}
+
+      - name: last_high_engagement_activity_date
+        description: |
+          {{ doc("int_engagement_score__last_high_engagement_activity_date") }}
+
+      - name: last_low_engagement_activity_date
+        description: |
+          {{ doc("int_engagement_score__last_low_engagement_activity_date") }}
+
+      - name: days_since_last_meeting_activity
+        description: |
+          {{ doc("int_organization_engagement_daily__days_since_last_meeting_activity") }}
+
+      - name: days_since_last_high_engagement_activity
+        description: |
+          {{ doc("int_organization_engagement_daily__days_since_last_high_engagement_activity") }}
+
+      - name: days_since_last_low_engagement_activity
+        description: |
+          {{ doc("int_organization_engagement_daily__days_since_last_low_engagement_activity") }}
+      
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}

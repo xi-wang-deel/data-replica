@@ -228,12 +228,39 @@ models:
         description: |
           {{ doc("int_client_intelligence_account__last_scaled_pool_zendesk_ticket_created_at") }}
       
-      - name: last_gainsight_activity_date
+      - name: last_cs_activity_date
         data_type: date
         description: |
-          {{ doc("int_client_intelligence_account__last_gainsight_activity_date") }}
+          {{ doc("int_client_intelligence_account__last_cs_activity_date") }}
       
-      - name: last_non_email_gainsight_activity_date
+      - name: last_non_email_cs_activity_date
         data_type: date
         description: |
-          {{ doc("int_client_intelligence_account__last_non_email_gainsight_activity_date") }}
+          {{ doc("int_client_intelligence_account__last_non_email_cs_activity_date") }}
+      
+      - name: last_meeting_cs_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_meeting_cs_activity_date") }}
+
+      - name: last_high_engagement_cs_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_high_engagement_cs_activity_date") }}
+
+      - name: last_low_engagement_cs_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_low_engagement_cs_activity_date") }}
+
+      - name: last_cs_director_activity_date
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__last_cs_director_activity_date") }}
+
+      - name: last_cs_manager_activity_date
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__last_cs_manager_activity_date") }}
+
+      - name: last_cs_csm_activity_date
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__last_cs_csm_activity_date") }}

@@ -64,83 +64,23 @@ daily_csm_owner as (
                 and isad.partition_date = isud.partition_date
 ),
 
-activities_union as ( -- Get the Gainsight activities related to the disengaged clients definition
-    select
-        organization_id,
-        max(activity_date) as last_activity_date,
-        max(case when type_name = 'Meeting' then activity_date end) as last_meeting_activity_date,
-        max(case when type_name != 'Email' then activity_date end) as last_non_email_activity_date,
-        max(case when type_name in ('Email', 'Slack/WhatsApp') then activity_date end) as last_low_engagement_activity_date,
-        max(case when type_name not in ('Email', 'Slack/WhatsApp') then activity_date end) as last_high_engagement_activity_date
-
-    from {{ ref('int_gainsight_activity_timeline') }}
-
-    where
-        type_name in ( -- Event types defined in the Disengaged Clients definition
-            'Meeting', 'Email', 'Call',
-            'Client Business Review',
-            'Success Plan & Meeting',
-            'Client Visit', 'Slack/WhatsApp'
-        )
-    group by 1
-
-    union all
-
-    select
-        izsdt.ticket_linked_organization_id as organization_id,
-        max(izsdt.created_at::date) as last_activity_date,
-        max(izsdt.created_at::date) as last_meeting_activity_date,
-        max(izsdt.created_at::date) as last_non_email_activity_date,
-        null as last_low_engagement_activity_date,
-        null as last_high_engagement_activity_date
-
-    from
-        {{ ref('int_zendesk_support_deel__tickets') }} as izsdt
-        inner join daily_csm_owner as dco
-            on
-                izsdt.organization_id = dco.organization_id
-                and izsdt.created_at::date = dco.partition_date
-                -- we can only take into account ZD tickets if the client was assigned to Pooled Scale at the time the ticket was created
-                and dco.account_csm_name = 'csm urgent assist'
-
-    group by 1
-
-    union all
-
-    select
-        -- Get the gong calls activities
-        do.organization_id,
-        max(conv.conversation_start_date) as last_activity_date,
-        max(case when conv.is_meeting then conv.conversation_start_date end) as last_meeting_activity_date,
-        max(conv.conversation_start_date) as last_non_email_activity_date,
-        null as last_low_engagement_activity_date,
-        max(conv.conversation_start_date) as last_high_engagement_activity_date
-    from {{ ref('int_gong_conversations') }} as conv
-        left join {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cont
-            on
-                cont.conversation_key = coalesce(conv.conversation_key, conv.meeting_key)
-                and cont.object_type = 'account'
-        left join {{ ref('base_organization') }} as do
-            on cont.object_id = do.account_id
-    where
-        conv.only_deel_attendees = false
-        and conv.number_of_attendees > 1
-        and conv.call_duration_minutes is not null
-    group by 1
-),
-
 activities as (
     select
         organization_id,
-        max(last_activity_date) as last_activity_date,
-        max(last_meeting_activity_date) as last_meeting_activity_date,
-        max(last_non_email_activity_date) as last_non_email_activity_date,
-        max(last_low_engagement_activity_date) as last_low_engagement_activity_date,
-        max(last_high_engagement_activity_date) as last_high_engagement_activity_date
-
-    from activities_union
-
-    group by 1
+        greatest(
+            last_cs_activity_date,
+            last_scaled_pool_zendesk_ticket_created_at,
+            last_gong_call_start_date
+        ) as last_activity_date,
+        max(last_meeting_cs_activity_date) as last_meeting_activity_date,
+        max(last_non_email_cs_activity_date) as last_non_email_activity_date,
+        max(last_low_engagement_cs_activity_date) as last_low_engagement_activity_date,
+        max(last_high_engagement_cs_activity_date) as last_high_engagement_activity_date,
+        max(last_cs_director_activity_date) as last_director_activity_date,
+        max(last_cs_manager_activity_date) as last_manager_activity_date,
+        max(last_cs_csm_activity_date) as last_csm_activity_date,
+    from {{ ref('int_client_intelligence_account') }}
+    group by 1, 2
 ),
 
 revenue_monthly_product_filter as (
@@ -234,6 +174,13 @@ daily_clients_segment_lagged as ( -- Takes the last available segment if a GS sn
 daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS activities
     select
         dc.*,
+        -- executive engagement
+        case 
+            when dc.csm_client_segment like '%l1%' then last_director_activity_date
+            when dc.csm_client_segment like '%l2%' then last_manager_activity_date
+            when dc.csm_client_segment like '%l3%' then last_csm_activity_date
+        end as last_executive_engagement_activity_date,
+        last_executive_engagement_activity_date is not null has_exec_engagement,
         -- csm owner
         coalesce(co.account_csm_id, co_fallback.account_csm_id) as account_csm_id,
         coalesce(co.account_csm_name, co_fallback.account_csm_name) as account_csm_name,
@@ -250,6 +197,7 @@ daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS act
         datediff('day', ac.last_non_email_activity_date, dc.reporting_date) as days_since_last_non_email_activity,
         datediff('day', ac.last_low_engagement_activity_date, dc.reporting_date) as days_since_last_low_engagement_activity,
         datediff('day', ac.last_high_engagement_activity_date, dc.reporting_date) as days_since_last_high_engagement_activity,
+        datediff('day', last_executive_engagement_activity_date, dc.reporting_date) as days_since_last_exec_activity,
         ac.last_activity_date is null as had_no_activity,
         (
             ac.last_high_engagement_activity_date is not null
@@ -471,6 +419,7 @@ final as ( -- Classify the engagement status on daily level
         days_since_last_non_email_activity,
         days_since_last_high_engagement_activity,
         days_since_last_low_engagement_activity,
+        days_since_last_exec_activity,
         total_golden_points,
         total_points_to_golden,
         saas_revenue_growth_in_window,
@@ -496,6 +445,7 @@ final as ( -- Classify the engagement status on daily level
         has_saas_expansion,
         has_order_form,
         is_deel_advocate,
+        has_exec_engagement,
 
         -- Dates
         reporting_date,

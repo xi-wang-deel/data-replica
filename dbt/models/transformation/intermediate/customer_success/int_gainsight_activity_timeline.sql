@@ -33,6 +33,14 @@ gs_user as (
     from {{ ref('stg_gainsight_deel__user') }}
 ),
 
+salesforce_users as (
+    select
+        user_id,
+        title,
+        cs_role
+    from {{ ref('int_salesforce_users') }}
+),
+
 gs_company as (
     select
         gs_company_id,
@@ -58,12 +66,17 @@ final as (
 
         -- Strings
         act.user_email,
+        act.user_name,
+        su.title as account_csm_job_title,
+        su.cs_role as cs_role,
+        case when su.cs_role like '%director%' or su.cs_role = 'head_of_cs' then 1 end as is_director_lead,
+        case when su.cs_role like '%manager%' then 1 end as is_manager_lead,
+        case when su.cs_role like '%csm%' then 1 end as is_csm_lead,
         act.notes_plain_text,
         act.type_name,
         act.reporting_category,
         act.source,
         act.notes,
-        act.user_name,
         act.subject,
         act.notes_context,
         act.notes_one_line_description,
@@ -109,6 +122,8 @@ final as (
             on act.gs_company_id = gs_company.gs_company_id
         left join current_onboarding_timeline as onboarding
             on act.context_id = onboarding.context_id
+        left join salesforce_users as su
+            on gs_user.sf_user_id = su.user_id
 )
 
 select *
