@@ -395,7 +395,8 @@ with final as (
         contracts.is_pension_benefit_mandatory,
         contracts.is_meal_voucher_benefit_mandatory,
         contracts.is_fertility_benefit_mandatory,
-        contracts.is_mental_health_benefit_mandatory
+        contracts.is_mental_health_benefit_mandatory,
+        contracts.is_ben_admin
 
     from
         {{ ref('int_contracts') }} as contracts

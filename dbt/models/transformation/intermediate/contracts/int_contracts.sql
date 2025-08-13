@@ -610,7 +610,10 @@ benefits_flags as (
         ) as is_fertility_benefit_mandatory,
         boolor_agg(
             is_benefit_mandatory = true and coalesce(benefit_type, employee_selected_benefit_type) = 'MENTAL_HEALTH'
-        ) as is_mental_health_benefit_mandatory
+        ) as is_mental_health_benefit_mandatory,
+        boolor_agg(
+            is_ben_admin = true
+        ) as is_ben_admin
     from {{ ref('int_ba_benefits') }}
     group by 1
 ),
@@ -1097,7 +1100,8 @@ final as (
         bf.is_pension_benefit_mandatory,
         bf.is_meal_voucher_benefit_mandatory,
         bf.is_fertility_benefit_mandatory,
-        bf.is_mental_health_benefit_mandatory
+        bf.is_mental_health_benefit_mandatory,
+        bf.is_ben_admin
 
     from
         -- Main Table
