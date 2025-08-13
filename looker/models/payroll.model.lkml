@@ -639,7 +639,11 @@ explore: fact_payroll_entities_activity  {
       dim_organization.poc_last_name,
       dim_organization.poc_full_names_list,
       dim_organization.sf_onboarding_manager_id,
-      dim_organization.sf_onboarding_manager_name
+      dim_organization.sf_onboarding_manager_name,
+      dim_organization.account_id,
+      dim_organization.account_name,
+      dim_organization.account_owner,
+      dim_organization.account_owner_email
     ]
   }
 
@@ -680,6 +684,13 @@ explore: fact_payroll_entities_activity  {
     relationship: one_to_one
     sql_on: ${dim_payroll_entities.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
     fields: [dim_payroll_entities.has_regular_cycle_closed]
+  }
+  join: gainsight_success_plan {
+    view_label: "Gainsight Success Plan"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gainsight_success_plan.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [gainsight_success_plan.success_plan_id, gainsight_success_plan.success_plan_name, gainsight_success_plan.success_plan_status, gainsight_success_plan.success_plan_type, gainsight_success_plan.success_plan_url]
   }
 
 }
