@@ -94,4 +94,12 @@ models:
 
       - name: app_experience
         description: |
-          {{ doc('deel_public_hris_profiles__app_experience') }}    
+          {{ doc('deel_public_hris_profiles__app_experience') }}   
+
+      - name: date_of_birth
+        description: |
+          {{ doc('deel_public_hris_profiles__date_of_birth') }}
+
+      - name: address_id
+        description: |
+          {{ doc('deel_public_hris_profiles__address_id') }}

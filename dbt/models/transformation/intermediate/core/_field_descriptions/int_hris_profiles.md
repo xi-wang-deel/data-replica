@@ -80,3 +80,8 @@ Count of the worker's child hris_profile_ids with active contracts. Derived from
 {% docs int_hris_profiles__has_active_direct_reports %}
 True if the worker has any child hris_profile_id with active contracts (active_direct_reports > 0)
 {% enddocs %}
+
+{% docs int_hris_profiles__has_active_manager %}
+True if the worker has any parent hris_profile_id with active contracts (active_direct_reports > 0)
+{% enddocs %}
+

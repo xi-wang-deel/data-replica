@@ -16,6 +16,10 @@ Related id to the organization table. Unique identifier of an organization.
 User id to profile table
 {% enddocs %}
 
+{% docs deel_public_hris_profiles__address_id %}
+ID of the address
+{% enddocs %}
+
 {% docs deel_public_hris_profiles__external_id %}
 External ID provided by customer to point to 3rd party system of record
 {% enddocs %}
@@ -50,6 +54,10 @@ User work email
 
 {% docs deel_public_hris_profiles__nationality %}
 User nationality
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__date_of_birth %}
+Date of birth
 {% enddocs %}
 
 {% docs deel_public_hris_profiles__slack_user_id %}

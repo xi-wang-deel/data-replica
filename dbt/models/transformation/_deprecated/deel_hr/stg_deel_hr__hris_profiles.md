@@ -25,6 +25,10 @@ Slack user ID of the hris profile
 Address ID of the hris profile
 {% enddocs %}
 
+{% docs deel_hr__hris_profiles__external_id %}
+Id used by clients external to deel
+{% enddocs %}
+
 {% docs deel_hr__hris_profiles__worker_id %}
 Worker ID of the hris profile
 {% enddocs %}

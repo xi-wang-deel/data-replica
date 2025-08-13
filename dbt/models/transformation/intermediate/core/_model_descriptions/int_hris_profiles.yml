@@ -15,7 +15,7 @@ models:
           - unique
           - not_null
 
-      - name: oid
+      - name: hris_profile_oid
         description: |
           {{ doc("deel_public_hris_profiles__oid") }}
 
@@ -158,3 +158,27 @@ models:
       - name: has_active_direct_reports
         description: |
           {{ doc("int_hris_profiles__has_active_direct_reports") }}
+
+      - name: external_id
+        description: |
+          {{ doc("deel_public_hris_profiles__external_id") }}
+
+      - name: has_active_manager
+        description: |
+          {{ doc("int_hris_profiles__has_active_manager") }}
+
+      - name: is_app_experience_lightweight
+        description: |
+          {{ doc("int_hris_profiles__is_app_experience_lightweight") }}
+
+      - name: app_experience
+        description: |
+          {{ doc('deel_public_hris_profiles__app_experience') }}   
+
+      - name: date_of_birth
+        description: |
+          {{ doc('deel_public_hris_profiles__date_of_birth') }}
+
+      - name: address_id
+        description: |
+          {{ doc('deel_public_hris_profiles__address_id') }}

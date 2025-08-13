@@ -63,6 +63,13 @@ view: dim_hris_profiles {
     description: "User Address ID"
     group_label: "IDs"
   }
+  
+  dimension: external_id {
+    type: number
+    sql: ${TABLE}.external_id ;;
+    description: "Id used by clients external to deel"
+    group_label: "IDs"
+  }
 
   dimension: slack_user_id {
     type: string
@@ -117,6 +124,7 @@ view: dim_hris_profiles {
     required_access_grants: [can_access_pii_data]
     group_label: "HRIS Profile info"
   }
+
 
   dimension: work_email {
     type: string
@@ -246,6 +254,13 @@ Profiles are not eligible if any of the below is met:
     sql: ${TABLE}.has_misclassification_assessment ;;
     description: "Boolean returns true if hris profile has a misclassification_assessment"
     group_label: "Misclassification info"
+  }
+  
+  dimension: has_active_manager {
+    type: yesno
+    sql: ${TABLE}.has_active_manager ;;
+    description: "True if the worker has any parent hris_profile_id with active contracts (active_direct_reports > 0)"
+    group_label: "HRIS Profile info"
   }
 
   dimension: date_of_birth {

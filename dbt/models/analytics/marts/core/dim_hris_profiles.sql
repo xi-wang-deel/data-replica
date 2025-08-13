@@ -19,6 +19,7 @@ with final as (
         user_id,
         address_id,
         slack_user_id,
+        external_id,
 
         -- Strings
         first_name,
@@ -44,11 +45,12 @@ with final as (
         is_hris_profile_equity_eligible,
         is_hris_profile_eor_equity_enabled,
         has_approved_master_equity_grant,
-        is_hris_profile_misclass_assesment_eligible,
+        is_hris_profile_misclass_assesment_eligible as class_assesment_eligible,
         has_misclassification_assessment,
         is_app_experience_lightweight,
         has_ic_health_insurance,
         has_active_direct_reports,
+        has_active_manager,
 
         -- Dates
         date_of_birth,
