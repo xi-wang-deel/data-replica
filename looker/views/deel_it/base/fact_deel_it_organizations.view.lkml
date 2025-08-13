@@ -896,12 +896,7 @@ view: fact_deel_it_organizations {
     description: "Whether the organization is deel itself"
   }
 
-  dimension: is_revenue_generating {
-    type: yesno
-    group_label: "Financial"
-    sql: ${TABLE}.is_revenue_generating ;;
-    description: "Whether this organization has generated any revenue that should be reported in Deel revenue reporting"
-  }
+
 
   dimension: is_self_service {
     type: yesno
