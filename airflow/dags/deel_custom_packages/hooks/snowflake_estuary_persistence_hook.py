@@ -769,15 +769,20 @@ class SnowflakeEstuaryPersistenceHook():
                     table_name = table['TABLE_NAME']
                     missing_columns = eval(table["MISSING_COLUMNS"])
 
-                    alter_table_commands = map(
-                        lambda column: f'alter table {self.snowflake_raw_database}.{table_schema}.{table_name} add column if not exists "{column}";',  # noqa: E501
-                        missing_columns
+                    alter_table_commands = list(
+                        map(
+                            lambda column: f'alter table {self.snowflake_raw_database}.{table_schema}.{table_name} add column if not exists "{column}";',  # noqa: E501
+                            missing_columns
+                        )
                     )
+
+                    self.logger.info("The following tables will be changed:")
+                    self.logger.info(alter_table_commands)
 
                     alter_table_executor_tasks.append(
                         executor.submit(
                             snu.execute_query,
-                            query=list(alter_table_commands),
+                            query=alter_table_commands,
                             role=self.snowflake_role,
                             warehouse=self.snowflake_warehouse
                         )
