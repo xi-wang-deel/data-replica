@@ -4,7 +4,8 @@
   config(
     materialized = 'table',
     schema = 'hubspot_deel',
-    tags = ['salesforce']
+    tags = ['salesforce'],
+    enabled = False
   )
 }}
 

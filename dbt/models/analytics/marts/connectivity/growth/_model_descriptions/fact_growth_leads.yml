@@ -33,7 +33,7 @@ models:
 
       - name: lead_source_detail_filled
         description: |
-          {{ doc("base_hubspot_deel__form_submissions_lead_source_detail_enriched") }}
+          {{ doc("int_hubspot_form_submission_events_lead_source_detail_enriched") }}
 
       - name: lead_source
         description: |
