@@ -140,3 +140,7 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__ops_process_changelog__row_inserted_at") }}
 
+      - name: main_sla_metric
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_process_changelog__main_sla_metric") }}
+

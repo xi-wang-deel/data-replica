@@ -126,3 +126,7 @@ Workbench configuration; WB team that carries out the task
 Timestamp when this row in the sheet was inserted
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__ops_process_changelog__main_sla_metric %}
+This is the SLA that is mainly used to assess this task's performance. A lot of tasks have multiple SLAs and this indicates which is considered 'main'
+{% enddocs %}
+

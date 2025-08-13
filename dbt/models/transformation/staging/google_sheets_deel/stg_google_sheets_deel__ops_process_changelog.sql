@@ -62,6 +62,7 @@ with final as (
             sla_value_target is null, null,
             team || ' - ' || process_name || ' - TPT ' || coalesce(sla_name, '')
         ) as formatted_sla_name,
+        main_sla_metric,
 
         -- Numerics
         sla_value_target,

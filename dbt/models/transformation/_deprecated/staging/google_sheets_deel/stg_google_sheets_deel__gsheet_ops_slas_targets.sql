@@ -4,7 +4,8 @@
   config(
     materialized = 'view',
     schema = 'google_sheets_deel',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 

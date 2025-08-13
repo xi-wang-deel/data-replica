@@ -33,9 +33,9 @@ int_payslip_enriched as (
         on events.payroll_event_id = pcc_activity.payroll_event_id
 ),
 
-stg_ops_sla_targets as (
+stg_ops_process_changelog as (
     select *
-    from {{ ref('stg_google_sheets_deel__gsheet_ops_slas_targets') }}
+    from {{ ref('stg_google_sheets_deel__ops_process_changelog') }}
     where sla_target_seconds is not null
 ),
 
@@ -145,10 +145,11 @@ final as (
 
     from unioned_tasks as t
 
-    left join stg_ops_sla_targets as sla
+    left join stg_ops_process_changelog as sla
         on
-            t.task_type = sla.cleaned_process
+            iff(sla.granularity = 'sub_process', t.task_subtype, t.task_type) = sla.process_join_key
             and t.team = sla.team
+            and t.started_at between sla.effective_from and sla.effective_to
 )
 
 select *

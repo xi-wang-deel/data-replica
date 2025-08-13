@@ -34,7 +34,7 @@ mobility_process_timestamps as ( -- CTE to get relevant mobility timestamps for 
     select
         process_id,
         min(case when process_status_name = 'New' then created_at end) as new_started_at,
-        min(case when process_status_name = 'Case_Assignment' then created_at end) as case_assignment_started_at,
+        min(case when process_status_name = 'Case_Assignment' then created_at end) as case_assignment_started_at
     from {{ ref('int_mobility_process_stage_duration') }}
     group by all
 ),
@@ -117,9 +117,11 @@ hrx_amendment_tasks as (
         a.amendment_ea_sent_signed_by_employee_timestamp as completed_at,
         null as assignee_id,
         datediff(second, started_at, a.amendment_ea_sent_signed_by_employee_timestamp) as time_to_complete_calendar_seconds,
-        {{ datediff_seconds_excluding_weekends('started_at', 'a.amendment_ea_sent_signed_by_employee_timestamp') }} as time_to_complete_business_seconds,
+        {{ datediff_seconds_excluding_weekends('started_at', 'a.amendment_ea_sent_signed_by_employee_timestamp') }}
+            as time_to_complete_business_seconds,
         datediff(second, started_at, a.amendment_ea_sent_to_employee_first_timestamp) as processing_time_calendar_seconds,
-        {{ datediff_seconds_excluding_weekends('started_at', 'a.amendment_ea_sent_to_employee_first_timestamp') }} as processing_time_business_seconds,
+        {{ datediff_seconds_excluding_weekends('started_at', 'a.amendment_ea_sent_to_employee_first_timestamp') }}
+            as processing_time_business_seconds,
         e.contract_country as country_code,
         null as sla_target_at
     from {{ ref('int_eor_amendment_flows') }} as a
@@ -217,7 +219,7 @@ gsc_tax_documents as (
         left join {{ ref('int_profile') }} as last_approver
             on doc.last_approval_user_id = last_approver.user_id
     where
-        first_approval_user_id not in (-123) -- only count manual approvals
+        doc.first_approval_user_id not in (-123) -- only count manual approvals
         and first_approver.email ilike '%deel.com'
         and last_approver.email ilike '%deel.com'
     group by all
@@ -277,8 +279,8 @@ gsc_mobility_cases as (
         'Immigration & Mobility' as operational_unit,
         'us_application' as task_type,
         doc.document_type_name as task_subtype,
-        new_started_at as started_at,
-        case_assignment_started_at as completed_at,
+        process_timestamp.new_started_at as started_at,
+        process_timestamp.case_assignment_started_at as completed_at,
         null as assignee_id,
         datediff(second, started_at, completed_at) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('started_at', 'completed_at') }} as time_to_complete_business_seconds,
@@ -287,12 +289,12 @@ gsc_mobility_cases as (
         cases.country as country_code,
         null as sla_target_at
     from mobility_process_timestamps as process_timestamp
-    left join {{ ref('int_mobility_processes') }} as process
-        on process_timestamp.process_id = process.process_id
-    left join {{ ref('int_mobility_cases') }} as cases
-        on process.case_id = cases.case_id
-    left join {{ ref('stg_deel_mobility__document_types') }} as doc
-        on cases.document_type_id = doc.document_type_id
+        left join {{ ref('int_mobility_processes') }} as process
+            on process_timestamp.process_id = process.process_id
+        left join {{ ref('int_mobility_cases') }} as cases
+            on process.case_id = cases.case_id
+        left join {{ ref('stg_deel_mobility__document_types') }} as doc
+            on cases.document_type_id = doc.document_type_id
     where
         process_timestamp.new_started_at is not null -- only capture cases that went through NEW
         and process_timestamp.new_started_at > '2025-03-31' -- GSC tasks started in April for this
@@ -383,14 +385,14 @@ final as (
         -- Timestamps
         t.started_at,
         t.completed_at,
-        sla_target_at,
+        t.sla_target_at,
 
         -- Booleans
         null as is_resolution_time_sla_target_in_business_hours,
         sla.is_sla_in_business_hours as is_processing_time_sla_target_in_business_hours, -- temp until next PR when i update to admin SLAs
         null as is_resolution_time_sla_breached, -- temp until next PR when i update to admin SLAs
-        sla.sla_target_seconds < iff(sla.is_sla_in_business_hours, processing_time_business_seconds, processing_time_calendar_seconds) as is_processing_time_sla_breached, -- temp until next PR when i update to admin SLAs
-        null as is_on_time_completion_sla_breached,
+        sla.sla_target_seconds < iff(sla.is_sla_in_business_hours, t.processing_time_business_seconds, t.processing_time_calendar_seconds) as is_processing_time_sla_breached, -- temp until next PR when i update to admin SLAs
+        (t.sla_target_at < coalesce(t.completed_at, current_timestamp)) as is_on_time_completion_sla_breached,
 
         -- Primary key
         {{ dbt_utils.generate_surrogate_key(['t.task_id', 't.task_id_type', 't.task_type', 't.started_at']) }} as unique_key
