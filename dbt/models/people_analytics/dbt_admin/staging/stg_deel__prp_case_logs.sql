@@ -23,7 +23,6 @@ with final as (
         case_type,
         hod as department_head,
         pipdpc_close as pip_close,
-        prp_closed_date,
         disciplinary_action,
         case_status,
         prp_case_owner,
@@ -32,14 +31,11 @@ with final as (
         currency,
         department,
         job_title,
-        intake_date,
         team_member_name as name,
         hrbp as assigned_hrbp,
         case_details,
-        start_date,
         outcome,
         region,
-        planned_or_actual_term_date_mmddyyyy as planned_term_date,
         exit_interview as exit_interview_status,
 
         -- Numerics
@@ -50,6 +46,10 @@ with final as (
         -- Booleans
         nullif(people_manager_yesno, '')::boolean as is_manager,
         -- Dates
+        prp_closed_date::date as prp_closed_date,
+        intake_date::date as intake_date,
+        start_date::date as start_date,
+        planned_or_actual_term_date_mmddyyyy::date as planned_term_date,
 
         -- Timestamps
         inserted_at::timestamp_tz as _fivetran_synced
