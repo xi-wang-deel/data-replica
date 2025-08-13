@@ -148,3 +148,4 @@ final as (
 )
 
 select * from final
+where opportunity_id != '006Vw000007fwnBIAQ'
