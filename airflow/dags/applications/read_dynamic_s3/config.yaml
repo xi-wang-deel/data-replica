@@ -16,4 +16,4 @@
   stage_name: jiffi
   files_organized_by: date
   files_folder_date_format: "%Y-%m-%d"
-  file_format_name: null
+  file_format_name: jiffy_trc_format

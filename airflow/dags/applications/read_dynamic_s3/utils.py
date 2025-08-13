@@ -24,6 +24,18 @@ default_args = {
     "retry_delay": timedelta(minutes=5),
 }
 
+
+jiffy_trc_file_format = """
+    CREATE FILE FORMAT IF NOT EXISTS {raw_db}.{schema_name}.jiffy_trc_format
+    TYPE = 'CSV'
+    FIELD_OPTIONALLY_ENCLOSED_BY = '\"'
+    RECORD_DELIMITER = '\\n'
+    FIELD_DELIMITER = ','
+    SKIP_HEADER = 1
+    TRIM_SPACE = true
+    ;
+"""
+
 master_tax_company_file_format = """
     CREATE FILE FORMAT IF NOT EXISTS {raw_db}.{schema_name}.mastertax_company_tax_format
     TYPE = 'CSV'
@@ -43,7 +55,13 @@ file_formats = [
         "file_format_name": "mastertax_company_tax_format",
         "table_creation_file_type": "CSV_TAB_SEPARATED",
         "file_format_query": master_tax_company_file_format.format(raw_db=raw_db, schema_name=schema_name),
-    }
+    },
+    {
+        "integration_name": "jiffy_trc",
+        "file_format_name": "jiffy_trc_format",
+        "table_creation_file_type": "CSV",
+        "file_format_query": jiffy_trc_file_format.format(raw_db=raw_db, schema_name=schema_name),
+    },
 ]
 
 

@@ -139,7 +139,7 @@ class Snowflake:
             "JSON": "RAW.API.json_format_strip_array",
             "CSV": "RAW.API.csv_format_parse_header",
             "CSV_PIPE_SEPARATED": "RAW.API.csv_pipe_separated",
-            "CSV_TAB_SEPARATED": "RAW.API.csv_tab_separated",
+            "CSV_TAB_SEPARATED": "RAW.API.csv_tab_format_parse_header",
         }
         self.snowflake_env = snowflake_env
 
