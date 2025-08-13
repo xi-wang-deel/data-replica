@@ -62,6 +62,7 @@ with final as (
         is_issued_via_billing_service,
         has_payment_adjustment,
         is_paid_on_time,
+        is_ic_auto_approved,
 
         -- Dates
         days_since_due_date,

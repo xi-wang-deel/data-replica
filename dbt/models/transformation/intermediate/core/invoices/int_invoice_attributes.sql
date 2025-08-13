@@ -408,6 +408,18 @@ dbc_used_service_report as (
     group by all
 ),
 
+ic_hourly_report_details as (
+    select
+        i.invoice_id,
+        coalesce(max(ic.is_auto_approved), false) as is_ic_auto_approved
+    from invoices as i
+        left join {{ ref('stg_deel_public__hourly_report') }} as hr
+            on i.invoice_id = hr.invoice_id
+        left join {{ ref('stg_deel_public__ic_hourly_report_details') }} as ic
+            on hr.hourly_report_id = ic.hourly_report_id
+    group by all
+),
+
 invoice_contract_type_attributes as (
     select
         i.invoice_id,
@@ -640,7 +652,8 @@ invoice_contract_type_attributes as (
         psfr.failure_description,
         psfr.payload,
         coalesce(dbchr.prepaid_billing_credits_amount_usd, 0)
-        + coalesce(dbcsr.prepaid_billing_credits_amount_usd, 0) as prepaid_billing_credits_amount_usd
+        + coalesce(dbcsr.prepaid_billing_credits_amount_usd, 0) as prepaid_billing_credits_amount_usd,
+        ic_hr.is_ic_auto_approved
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -705,6 +718,8 @@ invoice_contract_type_attributes as (
             on i.invoice_id = dbchr.invoice_id
         left join dbc_used_service_report as dbcsr
             on i.invoice_id = dbcsr.invoice_id
+        left join ic_hourly_report_details as ic_hr
+            on i.invoice_id = ic_hr.invoice_id
 ),
 
 final as (
@@ -768,6 +783,7 @@ final as (
         is_issued_via_billing_service,
         has_payment_adjustment,
         is_paid_on_time,
+        is_ic_auto_approved,
 
         -- Dates
         days_since_due_date,

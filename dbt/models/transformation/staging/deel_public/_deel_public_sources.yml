@@ -445,3 +445,4 @@ sources:
       - name: parent_child_organizations
       - name: products
       - name: product_subscriptions
+      - name: ic_hourly_report_details

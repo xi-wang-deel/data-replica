@@ -172,3 +172,7 @@ Extra categorization for invoices with custom logic, using the invoice category 
 {% docs int_invoice_attributes__is_paid_on_time %}
 Flags if an invoice is paid on time. True if paid on time (on or before due date), false if paid late (after due date)
 {% enddocs %}
+
+{% docs int_invoice_attributes__is_ic_auto_approved %}
+True if the one of the ic hourly reports that are assoicated with this invoice is auto approved.
+{% enddocs %}
