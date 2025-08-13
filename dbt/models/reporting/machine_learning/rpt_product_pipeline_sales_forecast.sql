@@ -114,7 +114,6 @@ stage_analysis_by_region as (
         avg(days_to_onboarding) as avg_days_to_onboarding,
         avg(days_to_activation) as avg_days_to_activation,
         avg(days_to_go_live) as avg_days_to_go_live,
-        avg(days_to_go_live - days_to_activation) as avg_implementation_duration,
         count(
             case
                 when
@@ -134,6 +133,30 @@ stage_analysis_by_region as (
     )
 ),
 
+implementation_by_segment_base as (
+    select
+        cs.*,
+        o.account_owner_segment,
+        coalesce(o.account_owner_segment, 'no_segment_attributed') as segment_modified,
+        datediff(day, cs.active_date, cs.actual_go_live_date) as implementation_duration
+    from {{ ref('cs_onboarding') }} as cs
+        left join {{ ref('dim_organization') }} as o
+            on cs.organization_id = o.organization_id
+    where
+        cs.success_plan_type = 'GP'
+        and cs.success_plan_status not in ('Cancelled', 'Handoff', 'False Handoff')
+        and cs.actual_go_live_date >= dateadd(month, -6, current_date)
+),
+
+implementation_by_segment as (
+    select
+        segment_modified,
+        avg(implementation_duration) as avg_implementation_duration,
+        count(*) as num_total_opportunities
+    from implementation_by_segment_base
+    group by 1
+),
+
 line_items_joined as (
     -- Salesforce line items for estimating future onboardings
     select
@@ -148,6 +171,7 @@ line_items_joined as (
         c.payroll_region_tier,
 
         do.company_segment as segment,
+        coalesce(do.company_segment, 'no_segment_attributed') as segment_modified,
         li.opportunity_id,
         so.opportunity_name,
         so.opportunity_type,
@@ -201,12 +225,14 @@ line_items_stage_analysis as (
         sum(sabr.avg_days_to_onboarding * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_onboarding,
         sum(sabr.avg_days_to_activation * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_activation,
         sum(sabr.avg_days_to_go_live * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_go_live,
-        sum(sabr.avg_implementation_duration * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_implementation_duration,
+        sum(ibs.avg_implementation_duration * ibs.num_total_opportunities) / sum(ibs.num_total_opportunities) as avg_implementation_duration,
         case
             when lij.stage_name in ('Onboarding', 'Closed Won') then 1
             else sum(sabr.winrate_6_month * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities)
         end as avg_winrate_6_month
     from line_items_joined as lij
+        left join implementation_by_segment as ibs
+            on lij.segment_modified = ibs.segment_modified
         left join stage_analysis_by_region as sabr
             on (
                 lij.opportunity_type = sabr.opportunity_type
