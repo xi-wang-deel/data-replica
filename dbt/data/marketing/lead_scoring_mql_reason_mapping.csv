@@ -24,6 +24,7 @@ employee_cost_calculator,Interactive Website Tool,Marketing Influenced
 employee_salary_calculator,Interactive Website Tool,Marketing Influenced
 misclassification_quiz,Interactive Website Tool,Marketing Influenced
 salary_insights,Interactive Website Tool,Marketing Influenced
+entity_setup_calculator,Interactive Website Tool,Marketing Influenced
 bofu,Content Download,Marketing Influenced
 mofu,Content Download,Marketing Influenced
 tofu,Content Download,Marketing Influenced
@@ -47,7 +48,7 @@ take_home_pay_calculator,Interactive Website Tool,Marketing Influenced
 global_hiring_insights,Interactive Website Tool,Marketing Influenced
 benefits_tool,Interactive Website Tool,Marketing Influenced
 employment_comparison,Interactive Website Tool,Marketing Influenced
-misclassification_assesment,Interactive Website Tool,Marketing Influenced
+misclassification_assessment,Interactive Website Tool,Marketing Influenced
 high_risk_misclassification_assessment_result,PQL,Product
 moderate_risk_misclassification_assessment_result,PQL,Product
 payroll_product_self_sign_up,Product Self Sign Up,Product
