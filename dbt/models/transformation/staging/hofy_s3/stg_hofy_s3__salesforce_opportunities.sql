@@ -78,7 +78,7 @@ with final as (
         "WIP_Credit_check_link__c" as credit_check_form_link,
         lower("Name") like '%unbundled terms%' as is_contract_terms_change,
         "Signed_At__c" as contract_signed_at,
-        "Signed_At__c" as contract_signed_date,
+        try_to_timestamp_ntz("Signed_At__c", 'YYYY-MM-DD HH24:MI:SS UTC')::date as contract_signed_date,
         "Loss_Category__c" as loss_category,
         "Loss_Category_Other__c" as loss_category_other,
         "Loss_Reason__c" as loss_reason,

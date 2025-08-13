@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_pursuits
+    config:
+      group: deel_it
+
+    description: |
+      Organization pursuit tracking including lead and opportunity creation dates to determine when customer acquisition process began
+
+    columns:
+      - name: organization_id
+        description: '{{ doc("int_deel_it_organization_pursuits__organization_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: is_partner_api
+        description: '{{ doc("int_deel_it_organization_pursuits__is_partner_api") }}'
+
+      - name: is_self_service
+        description: '{{ doc("int_deel_it_organization_pursuits__is_self_service") }}'
+
+      - name: created_at
+        description: '{{ doc("int_deel_it_organization_pursuits__created_at") }}'
+
+      - name: pursuit_started_date
+        description: '{{ doc("int_deel_it_organization_pursuits__pursuit_started_date") }}'

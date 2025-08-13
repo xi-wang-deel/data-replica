@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__audit_logs
+    config:
+      group: deel_it
+
+    description: |
+      Staging model for audit logs with minimal flattened JSON fields from stored_data column
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__audit_logs__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__audit_logs__created_at") }}'
+
+      - name: stored_data
+        description: '{{ doc("stg_deel_it_public__audit_logs__stored_data") }}'
+
+      - name: table_name
+        description: '{{ doc("stg_deel_it_public__audit_logs__table_name") }}'
+
+      - name: model_id
+        description: '{{ doc("stg_deel_it_public__audit_logs__model_id") }}'
+
+      - name: sku
+        description: '{{ doc("stg_deel_it_public__audit_logs__sku") }}'
+
+      - name: product_id
+        description: '{{ doc("stg_deel_it_public__audit_logs__product_id") }}'
+
+      - name: internal_in_organization_id
+        description: '{{ doc("stg_deel_it_public__audit_logs__internal_in_organization_id") }}'
+
+      - name: availability
+        description: '{{ doc("stg_deel_it_public__audit_logs__availability") }}'
+
+      - name: is_active
+        description: '{{ doc("stg_deel_it_public__audit_logs__is_active") }}'

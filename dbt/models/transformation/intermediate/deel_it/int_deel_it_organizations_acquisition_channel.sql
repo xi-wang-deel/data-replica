@@ -65,17 +65,20 @@ final as (
                     'org_based_trial'
                 )
                 then 'Inbound'
-            else coalesce(
-                api_partners.customer_acquisition_channel_l1,
-                accounts.customer_acquisition_channel_l1,
-                'Unknown (Not in Hofy Salesforce)'
-            )
+            else
+                coalesce(
+                    api_partners.customer_acquisition_channel_l1,
+                    accounts.customer_acquisition_channel_l1,
+                    'Unknown (Not in Hofy Salesforce)'
+                )
         end as customer_acquisition_channel_l1
     from organizations
         left join accounts as accounts
             on organizations.id = accounts.organization_id
         left join api_partners
-            on organizations.partner_organization_id = api_partners.organization_id
+            on
+                organizations.partner_organization_id
+                = api_partners.organization_id
         left join platform_tier_configs
             on organizations.id = platform_tier_configs.organization_id
 

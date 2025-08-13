@@ -1,0 +1,277 @@
+version: 2
+
+models:
+  - name: int_deel_it_organizations
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive organization model that consolidates organization data with user counts, TCV metrics, contract information, and various business metrics
+
+    columns:
+      - name: id
+        description: '{{ doc("int_deel_it_organizations__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deel_uuid
+        description: '{{ doc("int_deel_it_organizations__deel_uuid") }}'
+
+      - name: is_deel_it_ready
+        description: '{{ doc("int_deel_it_organizations__is_deel_it_ready") }}'
+
+      - name: deel_last_updated_at
+        description: '{{ doc("int_deel_it_organizations__deel_last_updated_at") }}'
+
+      - name: id_deprecated
+        description: '{{ doc("int_deel_it_organizations__id_deprecated") }}'
+
+      - name: partner_organization_id
+        description: '{{ doc("int_deel_it_organizations__partner_organization_id") }}'
+
+      - name: organization_name
+        description: '{{ doc("int_deel_it_organizations__organization_name") }}'
+
+      - name: organization_type
+        description: '{{ doc("int_deel_it_organizations__organization_type") }}'
+
+      - name: status
+        description: '{{ doc("int_deel_it_organizations__status") }}'
+
+      - name: created_at
+        description: '{{ doc("int_deel_it_organizations__created_at") }}'
+
+      - name: cohort_start_date
+        description: '{{ doc("int_deel_it_organizations__cohort_start_date") }}'
+
+      - name: created_date
+        description: '{{ doc("int_deel_it_organizations__created_date") }}'
+
+      - name: customer_since
+        description: '{{ doc("int_deel_it_organizations__customer_since") }}'
+
+      - name: customer_starting_terms_type
+        description: '{{ doc("int_deel_it_organizations__customer_starting_terms_type") }}'
+
+      - name: hofy_opportunity_owner
+        description: '{{ doc("int_deel_it_organizations__hofy_opportunity_owner") }}'
+
+      - name: first_order_date
+        description: '{{ doc("int_deel_it_organizations__first_order_date") }}'
+
+      - name: first_order_plus_3_months
+        description: '{{ doc("int_deel_it_organizations__first_order_plus_3_months") }}'
+
+      - name: handover_date
+        description: '{{ doc("int_deel_it_organizations__handover_date") }}'
+
+      - name: currency
+        description: '{{ doc("int_deel_it_organizations__currency") }}'
+
+      - name: mdm_enabled
+        description: '{{ doc("int_deel_it_organizations__mdm_enabled") }}'
+
+      - name: mdm_count
+        description: '{{ doc("int_deel_it_organizations__mdm_count") }}'
+
+      - name: mdm_fee_amount
+        description: '{{ doc("int_deel_it_organizations__mdm_fee_amount") }}'
+
+      - name: mdm_fee_currency
+        description: '{{ doc("int_deel_it_organizations__mdm_fee_currency") }}'
+
+      - name: device_config_required
+        description: '{{ doc("int_deel_it_organizations__device_config_required") }}'
+
+      - name: laptop_config_fee_amount
+        description: '{{ doc("int_deel_it_organizations__laptop_config_fee_amount") }}'
+
+      - name: laptop_config_fee_currency
+        description: '{{ doc("int_deel_it_organizations__laptop_config_fee_currency") }}'
+
+      - name: credit_limit_amount
+        description: '{{ doc("int_deel_it_organizations__credit_limit_amount") }}'
+
+      - name: credit_limit_currency
+        description: '{{ doc("int_deel_it_organizations__credit_limit_currency") }}'
+
+      - name: welcome_packs_enabled
+        description: '{{ doc("int_deel_it_organizations__welcome_packs_enabled") }}'
+
+      - name: service_desk_enabled
+        description: '{{ doc("int_deel_it_organizations__service_desk_enabled") }}'
+
+      - name: count_all_contracts
+        description: '{{ doc("int_deel_it_organizations__count_all_contracts") }}'
+
+      - name: count_managers
+        description: '{{ doc("int_deel_it_organizations__count_managers") }}'
+
+      - name: count_managers_logged_in
+        description: '{{ doc("int_deel_it_organizations__count_managers_logged_in") }}'
+
+      - name: count_managers_logged_in_more_then_once
+        description: '{{ doc("int_deel_it_organizations__count_managers_logged_in_more_then_once") }}'
+
+      - name: count_all_users
+        description: '{{ doc("int_deel_it_organizations__count_all_users") }}'
+
+      - name: count_users_first_three_months
+        description: '{{ doc("int_deel_it_organizations__count_users_first_three_months") }}'
+
+      - name: count_equipped_users
+        description: '{{ doc("int_deel_it_organizations__count_equipped_users") }}'
+
+      - name: tcv_gbp_per_user_equipped
+        description: '{{ doc("int_deel_it_organizations__tcv_gbp_per_user_equipped") }}'
+
+      - name: org_tcv_all_time_usd
+        description: '{{ doc("int_deel_it_organizations__org_tcv_all_time_usd") }}'
+
+      - name: org_tcv_all_time_gbp
+        description: '{{ doc("int_deel_it_organizations__org_tcv_all_time_gbp") }}'
+
+      - name: org_tcv_first_56days_usd
+        description: '{{ doc("int_deel_it_organizations__org_tcv_first_56days_usd") }}'
+
+      - name: org_tcv_first_7days_gbp
+        description: '{{ doc("int_deel_it_organizations__org_tcv_first_7days_gbp") }}'
+
+      - name: org_tcv_first_30days_gbp
+        description: '{{ doc("int_deel_it_organizations__org_tcv_first_30days_gbp") }}'
+
+      - name: org_tcv_first_56days_gbp
+        description: '{{ doc("int_deel_it_organizations__org_tcv_first_56days_gbp") }}'
+
+      - name: org_tcv_first_90days_gbp
+        description: '{{ doc("int_deel_it_organizations__org_tcv_first_90days_gbp") }}'
+
+      - name: org__mdm__tcv_first_90days_gbp
+        description: '{{ doc("int_deel_it_organizations__org__mdm__tcv_first_90days_gbp") }}'
+
+      - name: org__laptop_config__tcv_first_90days_gbp
+        description: '{{ doc("int_deel_it_organizations__org__laptop_config__tcv_first_90days_gbp") }}'
+
+      - name: org__store_and_reuse__tcv_first_90days_gbp
+        description: '{{ doc("int_deel_it_organizations__org__store_and_reuse__tcv_first_90days_gbp") }}'
+
+      - name: final_deal_target_amount_gbp
+        description: '{{ doc("int_deel_it_organizations__final_deal_target_amount_gbp") }}'
+
+      - name: first_90_days_pct_of_target
+        description: '{{ doc("int_deel_it_organizations__first_90_days_pct_of_target") }}'
+
+      - name: deel_customer_type
+        description: '{{ doc("int_deel_it_organizations__deel_customer_type") }}'
+
+      - name: is_deel
+        description: '{{ doc("int_deel_it_organizations__is_deel") }}'
+
+      - name: default_payment_type
+        description: '{{ doc("int_deel_it_organizations__default_payment_type") }}'
+
+      - name: referral_partner_account_id
+        description: '{{ doc("int_deel_it_organizations__referral_partner_account_id") }}'
+
+      - name: referral_partner_organization_name
+        description: '{{ doc("int_deel_it_organizations__referral_partner_organization_name") }}'
+
+      - name: is_currently_inactive
+        description: '{{ doc("int_deel_it_organizations__is_currently_inactive") }}'
+
+      - name: pursuit_started_date
+        description: '{{ doc("int_deel_it_organizations__pursuit_started_date") }}'
+
+      - name: contract_signed_date
+        description: '{{ doc("int_deel_it_organizations__contract_signed_date") }}'
+
+      - name: opportunity_close_date
+        description: '{{ doc("int_deel_it_organizations__opportunity_close_date") }}'
+
+      - name: number_of_assets
+        description: '{{ doc("int_deel_it_organizations__number_of_assets") }}'
+
+      - name: number_of_devices
+        description: '{{ doc("int_deel_it_organizations__number_of_devices") }}'
+
+      - name: number_of_devices_added_last_6m
+        description: '{{ doc("int_deel_it_organizations__number_of_devices_added_last_6m") }}'
+
+      - name: number_of_assets_uploaded
+        description: '{{ doc("int_deel_it_organizations__number_of_assets_uploaded") }}'
+
+      - name: number_of_devices_uploaded
+        description: '{{ doc("int_deel_it_organizations__number_of_devices_uploaded") }}'
+
+      - name: device_acquisition_type
+        description: '{{ doc("int_deel_it_organizations__device_acquisition_type") }}'
+
+      - name: device_rental_term
+        description: '{{ doc("int_deel_it_organizations__device_rental_term") }}'
+
+      - name: device_rental_payment_schema
+        description: '{{ doc("int_deel_it_organizations__device_rental_payment_schema") }}'
+
+      - name: device_service_bundle_name
+        description: '{{ doc("int_deel_it_organizations__device_service_bundle_name") }}'
+
+      - name: device_service_length
+        description: '{{ doc("int_deel_it_organizations__device_service_length") }}'
+
+      - name: device_service_has_loaner
+        description: '{{ doc("int_deel_it_organizations__device_service_has_loaner") }}'
+
+      - name: device_service_payment_schema
+        description: '{{ doc("int_deel_it_organizations__device_service_payment_schema") }}'
+
+      - name: device_has_extended_warranty
+        description: '{{ doc("int_deel_it_organizations__device_has_extended_warranty") }}'
+
+      - name: device_warranty_payment_schema
+        description: '{{ doc("int_deel_it_organizations__device_warranty_payment_schema") }}'
+
+      - name: first_terms_and_conditions_name
+        description: '{{ doc("int_deel_it_organizations__first_terms_and_conditions_name") }}'
+
+      - name: latest_terms_and_conditions_name
+        description: '{{ doc("int_deel_it_organizations__latest_terms_and_conditions_name") }}'
+
+      - name: count_laptop_equipped_users
+        description: '{{ doc("int_deel_it_organizations__count_laptop_equipped_users") }}'
+
+      - name: is_self_sign_up
+        description: '{{ doc("int_deel_it_organizations__is_self_sign_up") }}'
+
+      - name: company_size_segment
+        description: '{{ doc("int_deel_it_organizations__company_size_segment") }}'
+
+      - name: id_to_md5_to_hex
+        description: '{{ doc("int_deel_it_organizations__id_to_md5_to_hex") }}'
+
+      - name: host_agent_enabled
+        description: '{{ doc("int_deel_it_organizations__host_agent_enabled") }}'
+
+      - name: devices_with_hofy_agent_installed
+        description: '{{ doc("int_deel_it_organizations__devices_with_hofy_agent_installed") }}'
+
+      - name: rental_cancellation_discount
+        description: '{{ doc("int_deel_it_organizations__rental_cancellation_discount") }}'
+
+      - name: count_dse_completed_users
+        description: '{{ doc("int_deel_it_organizations__count_dse_completed_users") }}'
+
+      - name: domain
+        description: '{{ doc("int_deel_it_organizations__domain") }}'
+
+      - name: byod_activation_fee_amount
+        description: '{{ doc("int_deel_it_organizations__byod_activation_fee_amount") }}'
+
+      - name: byod_activation_fee_currency
+        description: '{{ doc("int_deel_it_organizations__byod_activation_fee_currency") }}'
+
+      - name: byod_storage_fee_amount
+        description: '{{ doc("int_deel_it_organizations__byod_storage_fee_amount") }}'
+
+      - name: byod_storage_fee_currency
+        description: '{{ doc("int_deel_it_organizations__byod_storage_fee_currency") }}'
