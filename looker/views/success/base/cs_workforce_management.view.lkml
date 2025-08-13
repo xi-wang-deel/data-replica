@@ -13,7 +13,7 @@ view: cs_workforce_management {
 ## Owner:'GONCALO_REBELO' ;;
 ## Created date:02/04/25;;
 ## Updated date:02/04/25;;
-## Description:'This view reflects a monthly view on the workload of the CSMs, based on factors such as region and segment, as well as number of organizations, types of product and ARR managed; The granularity is Reporting Month & CSM ID';;
+## Description:'This view reflects a monthly view on the workload of the CSMs, based on factors such as region and segment, as well as number of organizations, types of product and ARR managed; The granularity is Reporting Date & CSM ID';;
 
 #}
 
@@ -28,7 +28,7 @@ view: cs_workforce_management {
     label: "Unique Key"
     type: string
     sql: ${TABLE}.unique_key ;;
-    description: "Unique key of the model, granular to reporting month & CSM ID."
+    description: "Unique key of the model, granular to Reporting Date & CSM ID."
   }
 
   dimension: csm_id {
@@ -84,7 +84,7 @@ view: cs_workforce_management {
     label: "CSM Job Title Adjusted"
     type: string
     sql: ${TABLE}.csm_job_title_adjusted ;;
-    description: "The simplified job title of the CSM assigned to that Account in the reporting month."
+    description: "The simplified job title of the CSM assigned to that Account in the Reporting Date."
   }
 
   dimension: csm_job_title_client_revenue_segment {
@@ -106,12 +106,20 @@ view: cs_workforce_management {
     description: "CSM's client team-size segment, based on the most popular team-size among their book-of-business (ENT / MM / SMB)."
   }
 
-  dimension: csm_client_csm_segment_final {
+  dimension: csm_segment_final {
     group_label: "String Dimensions"
     label: "CSM Segment Final"
     type: string
-    sql: ${TABLE}.csm_client_csm_segment_final ;;
+    sql: ${TABLE}.csm_segment_final ;;
     description: "CSM's client CSM segment, a combination of CSM BoB Client TS Segment and CSM Job Title Client Revenue Segment."
+  }
+
+  dimension: csm_segment_final_with_peo {
+    group_label: "String Dimensions"
+    label: "CSM Segment Final (with PEO)"
+    type: string
+    sql: ${TABLE}.csm_segment_final_with_peo ;;
+    description: "Same as CSM Segment Final, but breaking out 'PEO' as a separate segment for clients with 10 or more PEO orgs in their BoB."
   }
 
   dimension: organization_count_ {
@@ -166,7 +174,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_entl1 ;;
-    description: "Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Month."
+    description: "Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -175,7 +183,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_entl2 ;;
-    description: "Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Month."
+    description: "Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -184,7 +192,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_entl3 ;;
-    description: "Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Month."
+    description: "Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -193,7 +201,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_mml1 ;;
-    description: "Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Month."
+    description: "Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -202,7 +210,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_mml2 ;;
-    description: "Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Month."
+    description: "Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -211,7 +219,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_mml3 ;;
-    description: "Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Month."
+    description: "Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -220,7 +228,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_smbl1 ;;
-    description: "Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Month."
+    description: "Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -229,7 +237,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_smbl2 ;;
-    description: "Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Month."
+    description: "Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -238,7 +246,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_smbl3 ;;
-    description: "Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Month."
+    description: "Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -247,7 +255,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_entl1_excluding_scale ;;
-    description: "Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    description: "Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -256,7 +264,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_entl2_excluding_scale ;;
-    description: "Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    description: "Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -265,7 +273,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_entl3_excluding_scale ;;
-    description: "Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    description: "Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -274,7 +282,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_mml1_excluding_scale ;;
-    description: "Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    description: "Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -283,7 +291,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_mml2_excluding_scale ;;
-    description: "Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    description: "Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -292,7 +300,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_mml3_excluding_scale ;;
-    description: "Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    description: "Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -301,7 +309,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_smbl1_excluding_scale ;;
-    description: "Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    description: "Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -310,7 +318,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_smbl2_excluding_scale ;;
-    description: "Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    description: "Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -319,7 +327,7 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.organization_count_smbl3_excluding_scale ;;
-    description: "Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Month, excluding clients in the Scale segment."
+    description: "Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
@@ -328,8 +336,8 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.csm_book_size_usd ;;
-    description: "ARR in USD of the organizations managed by the CSM."
-    value_format_name: usd_0
+    description: "ARR in USD of the organizations managed by the CSM in the last complete month."
+    value_format: "[>=1000000000]$#,##0.0,,,'B';[>=1000000]$#,##0.0,,\"M\";[>=1000]$#,##0.0,\"K\";$#"
     hidden: yes
   }
 
@@ -337,8 +345,8 @@ view: cs_workforce_management {
     group_label: "Metrics"
     type: number
     sql: ${TABLE}.csm_book_size_usd_excluding_scale ;;
-    description: "ARR in USD of the organizations managed by the CSM, excluding clients in the Scale segment."
-    value_format_name: usd_0
+    description: "ARR in USD of the organizations managed by the CSM in the last complete month, excluding clients in the Scale segment."
+    value_format: "[>=1000000000]$#,##0.0,,,'B';[>=1000000]$#,##0.0,,\"M\";[>=1000]$#,##0.0,\"K\";$#"
     hidden: yes
   }
 
@@ -358,7 +366,7 @@ view: cs_workforce_management {
     type: number
     sql: ${TABLE}.segment_weight ;;
     description: "Organization weight within a CSM's portfolio, based on their maximum number organizations taking into account their region and CSM segment (e.g. CSMs managing an 'ent l1' company in North America should have a maximum of 8 organizations therefore the segment weight is 1 / 8 = 0.125, meaning that each organization represents 12.5% of their portfolio)."
-    value_format_name: decimal_4
+    value_format_name: decimal_3
   }
 
   dimension: ideal_book_size_usd {
@@ -367,7 +375,7 @@ view: cs_workforce_management {
     type: number
     sql: ${TABLE}.ideal_book_size_usd ;;
     description: "Ideal book size (ARR in USD) for a well-balanced workload based on the CSM's region and CSM segment."
-    value_format_name: usd_0
+    value_format: "[>=1000000000]$#,##0.0,,,'B';[>=1000000]$#,##0.0,,\"M\";[>=1000]$#,##0.0,\"K\";$#"
   }
 
   dimension: entl1_weight {
@@ -375,7 +383,7 @@ view: cs_workforce_management {
     type: number
     sql: ${TABLE}.entl1_weight ;;
     description: "BoB weight of an organization in the 'ENT L1' segment - to be used for pivoting in Looker."
-    value_format_name: usd_0
+    value_format_name: decimal_3
     hidden: yes
   }
 
@@ -384,7 +392,7 @@ view: cs_workforce_management {
     type: number
     sql: ${TABLE}.entl2_weight ;;
     description: "BoB weight of an organization in the 'ENT L2' segment - to be used for pivoting in Looker."
-    value_format_name: usd_0
+    value_format_name: decimal_3
     hidden: yes
   }
 
@@ -393,7 +401,7 @@ view: cs_workforce_management {
     type: number
     sql: ${TABLE}.entl3_weight ;;
     description: "BoB weight of an organization in the 'ENT L3' segment - to be used for pivoting in Looker."
-    value_format_name: usd_0
+    value_format_name: decimal_3
     hidden: yes
   }
 
@@ -402,7 +410,7 @@ view: cs_workforce_management {
     type: number
     sql: ${TABLE}.mml1_weight ;;
     description: "BoB weight of an organization in the 'MM L1' segment - to be used for pivoting in Looker."
-    value_format_name: usd_0
+    value_format_name: decimal_3
     hidden: yes
   }
 
@@ -411,7 +419,7 @@ view: cs_workforce_management {
     type: number
     sql: ${TABLE}.mml2_weight ;;
     description: "BoB weight of an organization in the 'MM L2' segment - to be used for pivoting in Looker."
-    value_format_name: usd_0
+    value_format_name: decimal_3
     hidden: yes
   }
 
@@ -420,7 +428,7 @@ view: cs_workforce_management {
     type: number
     sql: ${TABLE}.mml3_weight ;;
     description: "BoB weight of an organization in the 'MM L3' segment - to be used for pivoting in Looker."
-    value_format_name: usd_0
+    value_format_name: decimal_3
     hidden: yes
   }
 
@@ -429,7 +437,7 @@ view: cs_workforce_management {
     type: number
     sql: ${TABLE}.smbl1_weight ;;
     description: "BoB weight of an organization in the 'SMB L1' segment - to be used for pivoting in Looker."
-    value_format_name: usd_0
+    value_format_name: decimal_3
     hidden: yes
   }
 
@@ -438,7 +446,7 @@ view: cs_workforce_management {
     type: number
     sql: ${TABLE}.smbl2_weight ;;
     description: "BoB weight of an organization in the 'SMB L2' segment - to be used for pivoting in Looker."
-    value_format_name: usd_0
+    value_format_name: decimal_3
     hidden: yes
   }
 
@@ -447,26 +455,53 @@ view: cs_workforce_management {
     type: number
     sql: ${TABLE}.smbl3_weight ;;
     description: "BoB weight of an organization in the 'SMB L3' segment - to be used for pivoting in Looker."
-    value_format_name: usd_0
+    value_format_name: decimal_3
     hidden: yes
+  }
+
+  dimension: is_csm_ramping_up {
+    group_label: "Booleans"
+    label: "Is CSM Ramping Up"
+    type: yesno
+    sql: ${TABLE}.is_csm_ramping_up ;;
+    description: "Flag indicating whether or not the CSM has started their employment within the previous 45 days."
   }
 
   dimension: has_ten_peo_orgs {
     group_label: "Booleans"
+    label: "Has 10+ PEO Orgs"
     type: yesno
     sql: ${TABLE}.has_ten_peo_orgs ;;
     description: "Flag indicating whether or not the CSM has 10 or more organizations with PEO."
+  }
+
+  dimension: is_last_available_reporting_date {
+    group_label: "Booleans"
+    label: "Is Last Available Reporting Date"
+    type: yesno
+    sql: ${TABLE}.is_last_available_reporting_date ;;
+    description: "Flag indicating whether or not the Reporting Date is the last available (to be used as a filter in dashboards)."
+  }
+
+  dimension: is_csm_segment_overridden {
+    group_label: "Booleans"
+    label: "Is CSM Segment Overridden"
+    type: yesno
+    sql: ${TABLE}.is_csm_segment_overridden ;;
+    description: "Flag indicating whether or not the CSM's segment has been manually overriden."
   }
 
   dimension_group: reporting {
     group_label: "Reporting Timeframes"
     type: time
     timeframes: [
+      date,
+      week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.reporting_month;;
+    sql: ${TABLE}.reporting_date;;
     description: "Time period for which the information is extracted. "
   }
 

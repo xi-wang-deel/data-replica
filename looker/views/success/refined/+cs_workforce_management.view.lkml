@@ -275,7 +275,7 @@ view: +cs_workforce_management {
       {% endif %}
     ;;
     type: number
-    value_format_name: usd_0
+    value_format: "[>=1000000000]$#,##0.0,,,'B';[>=1000000]$#,##0.0,,\"M\";[>=1000]$#,##0.0,\"K\";$#"
   }
 
 #}
@@ -409,7 +409,7 @@ view: +cs_workforce_management {
     description: "Total ideal book size (ARR in USD) for a well-balanced workload based on the CSMs' region and CSM segment."
     sql: ${ideal_book_size_usd} ;;
     type: sum
-    value_format_name: usd_0
+    value_format: "[>=1000000000]$#,##0.0,,,'B';[>=1000000]$#,##0.0,,\"M\";[>=1000]$#,##0.0,\"K\";$#"
     drill_fields: [workload_detail*]
   }
 
@@ -419,7 +419,7 @@ view: +cs_workforce_management {
     description: "Sum of ARR."
     sql: ${csm_book_size_usd};;
     type: sum
-    value_format_name: usd_0
+    value_format: "[>=1000000000]$#,##0.0,,,'B';[>=1000000]$#,##0.0,,\"M\";[>=1000]$#,##0.0,\"K\";$#"
     drill_fields: [workload_detail*]
   }
 
@@ -429,7 +429,7 @@ view: +cs_workforce_management {
     description: "Difference between the total ideal book size (ARR in USD) and the sum of ARR."
     sql: ${ideal_book_size_usd_total} - ${sum_arr} ;;
     type: number
-    value_format_name: usd_0
+    value_format: "[>=1000000000]$#,##0.0,,,'B';[>=1000000]$#,##0.0,,\"M\";[>=1000]$#,##0.0,\"K\";$#"
     drill_fields: [workload_detail*]
   }
 
@@ -439,7 +439,7 @@ view: +cs_workforce_management {
     description: "Average ARR."
     sql: ${csm_book_size_usd};;
     type: average
-    value_format_name: usd_0
+    value_format: "[>=1000000000]$#,##0.0,,,'B';[>=1000000]$#,##0.0,,\"M\";[>=1000]$#,##0.0,\"K\";$#"
     drill_fields: [workload_detail*]
   }
   #---------------------#
@@ -451,7 +451,7 @@ view: +cs_workforce_management {
     description: "CSM workload based on their region, segment and number of organizations managed."
     sql: ${organization_count} * ${segment_weight};;
     type: average
-    value_format_name: decimal_2
+    value_format_name: percent_0
     drill_fields: [workload_detail*]
   }
 
@@ -461,7 +461,7 @@ view: +cs_workforce_management {
     description: "CSM workload based on the region, segment, number of organizations managed and the type of products contracted."
     sql: ${organization_count_product_weight} * ${segment_weight};;
     type: average
-    value_format_name: decimal_2
+    value_format_name: percent_0
     drill_fields: [workload_detail*]
   }
 
@@ -481,7 +481,7 @@ view: +cs_workforce_management {
       + ${organization_count_smbl3} * ${smbl3_weight}
     ;;
     type: average
-    value_format_name: decimal_2
+    value_format_name: percent_0
     drill_fields: [workload_detail*]
   }
 
@@ -491,7 +491,7 @@ view: +cs_workforce_management {
     description: "CSM workload based on the region, segment and book size (ARR in USD) - comparing against the Ideal Book Size."
     sql: ${csm_book_size_usd} / nullif(${ideal_book_size_usd},0);;
     type: average
-    value_format_name: decimal_2
+    value_format_name: percent_0
     drill_fields: [workload_detail*]
   }
 
@@ -501,7 +501,7 @@ view: +cs_workforce_management {
     description: "Highest workload out of Workload (Org Count), Workload (Org Count & Product Weight) and Workload (ARR - Ideal Book Size)"
     sql: greatest(${workload_org_count}, ${workload_org_count_product_weight}, ${workload_arr});;
     type: number
-    value_format_name: decimal_2
+    value_format_name: percent_0
     drill_fields: [workload_detail*]
   }
 
@@ -523,7 +523,7 @@ view: +cs_workforce_management {
       {% endif %}
     ;;
     type: number
-    value_format_name: decimal_2
+    value_format_name: percent_0
     drill_fields: [workload_detail*]
   }
   #----------------------#
