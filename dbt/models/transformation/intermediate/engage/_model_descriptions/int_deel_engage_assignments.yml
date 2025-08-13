@@ -19,7 +19,7 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__assignments__assignable_id") }}
 
-      - name: supplmentary_assignment_id
+      - name: supplementary_assignment_id
         description: |
           {{ doc("int_deel_engage_assignments__supplementary_assignment_id") }}
 
@@ -51,7 +51,7 @@ models:
         description: |
           {{ doc("deel_public_organization__id") }}
 
-      - name: assigned_by_hris_organization_id
+      - name: assigned_by_hris_organization_user_id
         description: |
           {{ doc("stg_deel_hr_suite__assignments__assigned_by_hris_organization_user_id") }}
 

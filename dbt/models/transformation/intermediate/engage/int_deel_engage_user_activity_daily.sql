@@ -552,6 +552,8 @@ final as (
     from actions_union as f
         left join {{ ref('stg_deel_engage__key_actions') }} as map
             on f.action = map.action
+    where f.organization_id not in (select distinct test_org_id from {{ ref('stg_test_organizations') }})
+
 )
 
 select

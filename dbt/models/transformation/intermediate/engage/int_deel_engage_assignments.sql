@@ -181,6 +181,7 @@ final as (
         organization_id,
         assignment_type
     from names
+    where organization_id not in (select distinct test_org_id from {{ ref('stg_test_organizations') }})
 )
 
 select * from final
