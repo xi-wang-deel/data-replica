@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: rpt_client_payment_prefunding_limit_forecast_pivoted
+    config:
+      group: payments
+    description:  |
+
+      Model that pivots the rpt_client_payment_prefunding_limit_forecast model to have one row per org, product, and forecasted month.
+      This allows for easier analysis of the forecasted amounts and contract counts by product, specifically on looker.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: forecasted_month
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__forecasted_month") }}
+
+      - name: org_id
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__org_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__company_name") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__admin_dash_link") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast_pivoted__amount_usd") }}
+
+      - name: company_name
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__company_name") }}
+
+      - name: contract_count
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast_pivoted__contract_count") }}
+
+      - name: product
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast_pivoted__product") }}

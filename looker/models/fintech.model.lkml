@@ -665,6 +665,27 @@ explore: dim_payments_method {
   }
 }
 
+explore: organization_prefunding_limits {
+  label: "Organization Prefunding Limits"
+  view_label: "» Organization Prefunding Limits"
+
+  join: dim_organization {
+    view_label: "Organizations"
+    from: dim_organization
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${organization_prefunding_limits.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: client_payment_prefunding_limit_forecast {
+    view_label: "Limit Prefunding Forecast"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${organization_prefunding_limits.organization_id} = ${client_payment_prefunding_limit_forecast.organization_id}
+            and ${organization_prefunding_limits.month} = ${client_payment_prefunding_limit_forecast.forecasted_month};;
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
