@@ -15,10 +15,22 @@ with eor_contracts as (
         contract_oid,
         employment_country,
         has_termination_details,
-        is_internal
+        is_internal,
+        work_hours_per_week
     from {{ ref('int_eor_contracts') }}
     qualify row_number() over (partition by worker_profile_id order by is_active_now desc, created_at desc) = 1
 
+),
+
+time_off_requests as (
+    select 
+        time_off.*,
+        sum(tod.amount) as sum_time_off_amount
+
+    from {{ ref('time_off_requests') }} as time_off
+        left join {{ ref('stg_deel_time_off__time_off_dailies') }} as tod
+            on tod.time_off_id = time_off.time_off_id
+    group by all
 ),
 
 final as (
@@ -36,7 +48,16 @@ final as (
             when tor.time_off_type = 'Sick leave - NL' then 'Sick'
             else tor.time_off_description
         end as "Verzuimoorzaak_code",
-        '' as "Verzuimpercentage",
+        -- Fields to assist in debugging and understanding the calculations for verzuimpercentage
+        -- Calculated as the percentage of leave taken relative to the total possible work hours during the leave period:
+            -- 1. Calculate the total leave hours taken: tor.sum_time_off_amount * avg_hours_per_workday (work_hours_per_week / 5).
+            -- 2. Calculate the total possible work hours during the leave period: werkdagen_verzuim * avg_hours_per_workday.
+            -- 3. Divide the leave hours by the possible work hours and multiply by 100 to get the percentage.
+            -- 4. Use NULLIF to avoid division by zero.
+        ROUND((tor.sum_time_off_amount * (work_hours_per_week / 5)) /
+            NULLIF(
+            ( ({{ datediff_hours_excluding_weekends('tor.start_date::timestamp_ntz', 'tor.end_date::timestamp_ntz') }} / 24 + 1) * (work_hours_per_week / 5) ), 0
+            ) * 100) AS "Verzuimpercentage",
         '' as "Vangnet_indicatie",
         '' as "Vermoedelijke_bevallingsdatum",
         '' as "Feitelijke_bevallingsdatum",
@@ -48,7 +69,7 @@ final as (
         '' as "Verblijfadres_plaats",
         '' as "Verblijfadres_telefoon"
 
-    from {{ ref('time_off_requests') }} as tor
+    from time_off_requests as tor
         left join eor_contracts as eor
             on
                 tor.contract_oid = eor.contract_oid
