@@ -276,14 +276,27 @@ explore: fintech_child_invoices {
 
 explore: dim_floqast_checklists {
   description: "This model captures all Floqast checklists and signatures"
-  label: "Floqast Checklists"
+  label: "Finance | Floqast Checklists"
   view_label: "» Floqast Checklists"
   join: dim_floqast_signatures {
     from: dim_floqast_signatures
     type: left_outer
     relationship: one_to_many
-    view_label: "Floqast Signatures"
+    view_label: "1. Floqast Signatures"
     sql_on: ${dim_floqast_signatures.floqast_checklist_id} = ${dim_floqast_checklists.floqast_checklist_id} ;;
+  }
+}
+
+explore: dim_floqast_reconciliations {
+  description: "This model captures all Floqast reconciliations and signatures"
+  label: "Finance | Floqast Reconciliations"
+  view_label: "» Floqast Reconciliations"
+  join: dim_floqast_signatures {
+    from: dim_floqast_signatures
+    type: left_outer
+    relationship: one_to_many
+    view_label: "1. Floqast Signatures"
+    sql_on: ${dim_floqast_signatures.floqast_reconciliation_id} = ${dim_floqast_reconciliations.floqast_reconciliation_id} ;;
   }
 }
 
