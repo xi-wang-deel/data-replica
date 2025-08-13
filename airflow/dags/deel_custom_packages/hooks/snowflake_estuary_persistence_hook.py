@@ -770,7 +770,7 @@ class SnowflakeEstuaryPersistenceHook():
                     missing_columns = eval(table["MISSING_COLUMNS"])
 
                     alter_table_commands = map(
-                        lambda column: f"alter table {self.snowflake_raw_database}.{table_schema}.{table_name} add column if not exists {column};",  # noqa: E501
+                        lambda column: f'alter table {self.snowflake_raw_database}.{table_schema}.{table_name} add column if not exists "{column}";',  # noqa: E501
                         missing_columns
                     )
 
