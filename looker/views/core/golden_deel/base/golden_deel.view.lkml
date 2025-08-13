@@ -1911,6 +1911,69 @@ If this value is null, it indicates that the organization has not yet started ge
     description: "Flag (T/F) indicating if the organization has adopted GP expenses."
   }
 
+  dimension: deel_it_threshold_definition {
+    group_label: "Product: Deel IT"
+    type: string
+    sql: ${TABLE}.deel_it_threshold_definition ;;
+    description: "Definition of Deel IT threshold. Useful for tracking historical trends."
+  }
+
+  dimension: deel_it_usage_level {
+    group_label: "Product: Deel IT"
+    label: "Deel IT Usage Level"
+    type: string
+    sql: ${TABLE}.deel_it_usage_level ;;
+    description: "Usage level of Deel IT (enabled / not enabled)."
+  }
+
+  # dimension: has_deel_it_adopted {
+  #   group_label: "Product: Deel IT"
+  #   label: "Has Deel IT Adopted"
+  #   type: yesno
+  #   sql: ${TABLE}.has_deel_it_adopted ;;
+  #   description: "Flag (T/F) indicating if the organization has enabled Deel IT."
+  # }
+
+  dimension: is_deel_it_enabled {
+    group_label: "Product: Deel IT"
+    label: "Is Deel IT Enabled"
+    type: number
+    sql: ${TABLE}.is_deel_it_enabled ;;
+    description: "Flag (1/0) indicating if the organization has enabled Deel IT."
+  }
+
+  dimension: deel_advocate_threshold_definition {
+    group_label: "Feature: Deel Advocate"
+    label: "Deel Advocate Threshold Definition"
+    type: string
+    sql: ${TABLE}.deel_advocate_threshold_definition ;;
+    description: "Definition of Deel Advocate threshold. Useful for tracking historical trends."
+  }
+
+  dimension: deel_advocate_usage_level {
+    group_label: "Feature: Deel Advocate"
+    label: "Deel Advocate Usage Level"
+    type: string
+    sql: ${TABLE}.deel_advocate_usage_level ;;
+    description: "Usage level of Deel Advocate (adopted / not adopted)."
+  }
+
+  dimension: has_deel_advocate_adopted {
+    group_label: "Feature: Deel Advocate"
+    label: "Has Deel Advocate Adopted"
+    type: yesno
+    sql: ${TABLE}.has_deel_advocate_adopted ;;
+    description: "Flag (T/F) indicating if the organization is a Deel Advocate."
+  }
+
+  dimension: is_org_deel_advocate {
+    group_label: "Feature: Deel Advocate"
+    label: "Is Organization a Deel Advocate"
+    type: number
+    sql: ${TABLE}.is_org_deel_advocate ;;
+    description: "Flag (1/0) indicating if the organization is a Deel Advocate."
+  }
+
   dimension: points_feature_workflows {
     label: "Points Feature Workflows"
     group_label: "Points - features"
@@ -2096,6 +2159,13 @@ If this value is null, it indicates that the organization has not yet started ge
     description: "Points granted for CSMs due to feature adoption."
   }
 
+  dimension: points_deel_advocate {
+    type: number
+    group_label: "Points - features"
+    sql: ${TABLE}.points_deel_advocate ;;
+    description: "Points granted for CSMs due to feature adoption."
+  }
+
   dimension: points_engagement_stakeholder_seniority_finance {
     label: "Points Engagement Stakeholder Seniority Finance"
     group_label: "Points - features"
@@ -2149,7 +2219,7 @@ If this value is null, it indicates that the organization has not yet started ge
     group_label: "Points - products"
     type: number
     sql: ${TABLE}.points_product_ic_shielded ;;
-    description: "Points granted for CSMs due to product adoption."
+    description: "Points granted for CSMs due to product adoption"
   }
 
   dimension: points_product_eor_with_mobility {
@@ -2173,6 +2243,14 @@ If this value is null, it indicates that the organization has not yet started ge
     group_label: "Points - products"
     type: number
     sql: ${TABLE}.points_product_org_entities ;;
+    description: "Points granted for CSMs due to product adoption."
+  }
+
+  dimension: points_product_deel_it {
+    label: "Points Product Deel IT"
+    group_label: "Points - products"
+    type: number
+    sql: ${TABLE}.points_product_deel_it ;;
     description: "Points granted for CSMs due to product adoption."
   }
 

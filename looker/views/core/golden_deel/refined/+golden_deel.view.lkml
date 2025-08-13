@@ -98,7 +98,11 @@ view: +golden_deel {
       deel_hr_custom_reports_usage_level,
       count_custom_reports_30d,
       gp_expenses_usage_level,
-      pct_active_gp_contracts_w_expenses
+      pct_active_gp_contracts_w_expenses,
+      deel_advocate_usage_level,
+      is_org_deel_advocate,
+      deel_it_usage_level,
+      is_deel_it_enabled
     ]
   }
 
