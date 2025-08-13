@@ -9,15 +9,15 @@ The ID of the reconciliation item
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__currency %}
-Currency code
+Currency code in json format
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__period %}
-Month of period
+Period of the review in json format
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__tags %}
-Name of tag
+List of tags
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__accounts %}
@@ -25,21 +25,19 @@ Accounts is only used if the type is GROUPED. Otherwise, it is an empty array
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__type %}
-Enum
-"SINGLE"
-"GROUPED"
+Enum 'SINGLE' 'GROUPED'
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__folder %}
-Id/name of folder
+Folder in json format
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__gl %}
-Internal id of general ledger
+GL information in json format
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__name %}
-Name of reconciliation
+Name of the reconciliation in json format
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__glbalance %}
@@ -51,24 +49,22 @@ Date when reconciliation was last updated
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__signatures %}
-signature: e.g. "John"
+Set of signatures in json format
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__entity %}
-Id of entity
+Entity in json format
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations__journalsource %}
 Indicates whether the reconciliation uses general ledger or subledger balance to reconcile
-Enum
-"GENERAL_LEDGER"
-"SUB_LEDGER"
+Enum 'GENERAL_LEDGER', 'SUB_LEDGER'
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations___audit_created_by %}
-created by assignee
+User that created the audit
 {% enddocs %}
 
 {% docs stg_api__floqast_reconciliations___audit_created_date %}
-created_date of audit
+Creation date of the audit
 {% enddocs %}

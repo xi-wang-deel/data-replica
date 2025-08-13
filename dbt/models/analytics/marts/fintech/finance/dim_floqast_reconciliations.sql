@@ -5,6 +5,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'finance',
+    unique_key = 'floqast_reconciliation_id',
     tags = ['daily']
   )
 }}
@@ -12,40 +13,48 @@
 with final as (
     select
         -- IDs
-        template_id,
         floqast_reconciliation_id,
+        template_id,
+        folder_id,
 
         -- Strings
-        currency,
-        period,
+        name,
+        currency_code,
         tags,
         accounts,
         type,
-        folder,
-        gl,
-        name,
-        glbalance,
-
-        signatures,
-        entity,
-        journalsource,
+        folder_name,
+        entity_name,
+        workflow_name,
+         journal_source,
         _audit_created_by,
 
         -- Numerics
+        gl_balance,
 
         -- Booleans
+        has_reviewer_signature,
+        has_preparer_signature,
+        has_both_signature,
 
         -- Dates
+        period_date,
 
         -- Timestamps
         updated_at,
-        _audit_created_date
+        _audit_created_date,
 
         -- Semi-structured data
+        currency_json,
+        period_json,
+        folder_json,
+        gl_json,
+        signatures_json,
+        entity_json
 
         -- Other
 
-    from {{ ref('stg_api__floqast_reconciliations') }}
+    from {{ ref('int_floqast_reconciliations') }}
 )
 
 select *

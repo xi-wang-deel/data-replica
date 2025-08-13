@@ -1,7 +1,7 @@
 # stg_api__floqast_checklists
 
 {% docs stg_api__floqast_checklists__entity_id %}
-alphanumeric entity id
+Entity id
 {% enddocs %}
 
 {% docs stg_api__floqast_checklists__template_id %}
@@ -9,7 +9,7 @@ Template Id of checklist
 {% enddocs %}
 
 {% docs stg_api__floqast_checklists__floqast_checklist_id %}
-Id of checklist
+Checklist ID - Unique identifier of the table
 {% enddocs %}
 
 {% docs stg_api__floqast_checklists__description %}
@@ -17,7 +17,7 @@ Description of item
 {% enddocs %}
 
 {% docs stg_api__floqast_checklists__period %}
-any valid month as a string.
+Period of the review, stored as json
 {% enddocs %}
 
 {% docs stg_api__floqast_checklists___audit_created_by %}
@@ -29,7 +29,7 @@ Array of objects : group , due date frequency, offset value , due date timstamp,
 {% enddocs %}
 
 {% docs stg_api__floqast_checklists__tags %}
-Name of tag
+List of tags
 {% enddocs %}
 
 {% docs stg_api__floqast_checklists__folder %}

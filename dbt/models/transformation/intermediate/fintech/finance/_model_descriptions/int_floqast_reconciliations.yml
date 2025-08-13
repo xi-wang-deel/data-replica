@@ -1,0 +1,117 @@
+version: 2
+
+models:
+  - name: int_floqast_reconciliations
+    config:
+      group: finance
+    description:  |
+
+      The Month-End Close involves a series of tasks that the Finance team executes within FloQast. We pull reconciliation data from this software in this model
+
+    columns:
+      - name: floqast_reconciliation_id
+        description: |
+          {{ doc("stg_api__floqast_reconciliations___floqast_reconciliation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: folder_id
+        description: |
+          {{ doc("int_floqast_reconciliations__folder_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__template_id") }}
+
+      - name: accounts
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__accounts") }}
+
+      - name: currency_code
+        description: |
+          {{ doc("int_floqast_reconciliations__currency_code") }}
+
+      - name: currency_json
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__currency") }}
+
+      - name: entity_json
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__entity") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("int_floqast_reconciliations__entity_name") }}
+
+      - name: folder_json
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__folder") }}
+
+      - name: folder_name
+        description: |
+          {{ doc("int_floqast_reconciliations__folder_name") }}
+
+      - name: gl_balance
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__glbalance") }}
+
+      - name: gl_json
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__gl") }}
+
+      - name: has_both_signature
+        description: |
+          {{ doc("int_floqast_reconciliations__has_both_signature") }}
+
+      - name: has_preparer_signature
+        description: |
+          {{ doc("int_floqast_reconciliations__has_preparer_signature") }}
+
+      - name: has_reviewer_signature
+        description: |
+          {{ doc("int_floqast_reconciliations__has_reviewer_signature") }}
+
+      - name: journal_source
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__journalsource") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__name") }}
+
+      - name: period_json
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__period") }}
+
+      - name: signatures_json
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__signatures") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__tags") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__type") }}
+
+      - name: workflow_name
+        description: |
+          {{ doc("int_floqast_reconciliations__workflow_name") }}
+
+      - name: _audit_created_date
+        description: |
+          {{ doc("stg_api__floqast_reconciliations___audit_created_date") }}
+
+      - name: period_date
+        description: |
+          {{ doc("int_floqast_reconciliations__period_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_api__floqast_reconciliations__updated_at") }}
+
+      - name: _audit_created_by
+        description: |
+          {{ doc("stg_api__floqast_reconciliations___audit_created_by") }}

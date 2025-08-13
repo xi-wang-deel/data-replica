@@ -10,14 +10,14 @@ models:
     columns:
       - name: floqast_checklist_id
         description: |
-          {{ doc("int_floqast_checklists__floqast_checklist_id") }}
+          {{ doc("stg_api__floqast_checklists__floqast_checklist_id") }}
         data_tests:
           - not_null
           - unique
 
       - name: entity_id
         description: |
-          {{ doc("int_floqast_checklists__entity_id") }}
+          {{ doc("stg_api__floqast_checklists__entity_id") }}
 
       - name: folder_id
         description: |
@@ -29,11 +29,11 @@ models:
 
       - name: description
         description: |
-          {{ doc("int_floqast_checklists__description") }}
+          {{ doc("stg_api__floqast_checklists__description") }}
 
       - name: folder_json
         description: |
-          {{ doc("int_floqast_checklists__folder_json") }}
+          {{ doc("stg_api__floqast_checklists__folder") }}
 
       - name: folder_name
         description: |
@@ -41,19 +41,19 @@ models:
 
       - name: period_json
         description: |
-          {{ doc("int_floqast_checklists__period_json") }}
+          {{ doc("stg_api__floqast_checklists__period") }}
 
       - name: signatures_json
         description: |
-          {{ doc("int_floqast_checklists__signatures_json") }}
+          {{ doc("stg_api__floqast_checklists__signatures") }}
 
       - name: tags
         description: |
-          {{ doc("int_floqast_checklists__tags") }}
+          {{ doc("stg_api__floqast_checklists__tags") }}
 
       - name: _audit_created_date
         description: |
-          {{ doc("int_floqast_checklists___audit_created_date") }}
+          {{ doc("stg_api__floqast_checklists___audit_created_date") }}
 
       - name: period_date
         description: |
@@ -61,7 +61,7 @@ models:
 
       - name: _audit_created_by
         description: |
-          {{ doc("int_floqast_checklists___audit_created_by") }}
+          {{ doc("stg_api__floqast_checklists___audit_created_by") }}
 
       - name: has_both_signature
         description: |
