@@ -23,9 +23,11 @@ with final as (
         linkedin_url,
         logo_url,
         public_email,
-        notification_email,
+
+        -- Removed from source
+        null::varchar as notification_email,
+
         description as vendor_description,
-        
 
         -- Timestamps
         created_at,
@@ -33,9 +35,9 @@ with final as (
         acknowledged_at
 
     from
-        {{ source('deel_vms', 'vendors') }}
+        {{ source('deel_vms_stream', 'vendors') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

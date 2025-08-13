@@ -26,9 +26,9 @@ with final as (
         updated_at
 
     from
-        {{ source('deel_vms', 'organization_vendors') }}
+        {{ source('deel_vms_stream', 'organization_vendors') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

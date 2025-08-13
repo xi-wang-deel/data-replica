@@ -23,9 +23,9 @@ with final as (
         criteria_weights
 
     from
-        {{ source('deel_vms', 'vendor_requisition_matching_requests') }}
+        {{ source('deel_vms_stream', 'vendor_requisition_matching_requests') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

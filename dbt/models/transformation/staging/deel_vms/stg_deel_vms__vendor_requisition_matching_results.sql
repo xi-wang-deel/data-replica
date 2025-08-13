@@ -25,9 +25,9 @@ with final as (
         summary
 
     from
-        {{ source('deel_vms', 'vendor_requisition_matching_results') }}
+        {{ source('deel_vms_stream', 'vendor_requisition_matching_results') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

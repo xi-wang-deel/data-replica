@@ -24,8 +24,11 @@ with final as (
 
         -- Strings
         status,
-        fee_title,
-        fee_description,
+
+        -- Removed from source
+        null::varchar as fee_title,
+        null::varchar as fee_description,
+
         work_order_status,
         work_order_hirer_signer_ip,
         work_order_vendor_signer_ip,
@@ -43,9 +46,9 @@ with final as (
         updated_at
 
     from
-        {{ source('deel_vms', 'vendor_requisitions') }}
+        {{ source('deel_vms_stream', 'vendor_requisitions') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

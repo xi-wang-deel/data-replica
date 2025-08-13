@@ -27,10 +27,15 @@ with final as (
         rate_scale,
         work_mode,
         description as job_description,
-        contract_type,
+
+        -- Added logic to accomodate with the wrong format coming from Fivetran previously
+        split(replace(replace(contract_type, '{', ''), '}', ''), ',') as contract_type,
+
         close_reason,
         close_note,
-        locations,
+        -- Added logic to accomodate with the wrong format coming from Fivetran previously
+        parse_json(locations) as locations,
+
         job_family,
         industry,
 
@@ -51,9 +56,9 @@ with final as (
         updated_at
 
     from
-        {{ source('deel_vms', 'requisitions') }}
+        {{ source('deel_vms_stream', 'requisitions') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and organization_id != '34305'
 )
 
