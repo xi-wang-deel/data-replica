@@ -22,7 +22,8 @@
     '75','137','42','131', '180', '181'
     '138', '132', '140', '141', '178',
     '179', '176', '177', '145', '81',
-    '79', '65', '64', '46', '36', '147', '148', '182')
+    '79', '65', '64', '46', '36', '147', '148', '182',
+    '183')
 %}
 
 with revenue_union as (
@@ -2530,8 +2531,7 @@ with revenue_union as (
         'Regular revenue' as modification_category
     from {{ ref('rev_miscellaneous_fees') }}
     where
-        issued_at >= '2024-02-01'
-        and miscellaneous_fee_usd > 0
+        miscellaneous_fee_usd > 0
         and
         ((
             revenue_stream_id in {{ ready_to_switch }} and revenue_date < '2025-01-01'

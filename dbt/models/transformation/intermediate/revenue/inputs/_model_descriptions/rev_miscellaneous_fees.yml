@@ -32,7 +32,7 @@ models:
         description: |
           {{ doc("rev_background_checks__revenue_date") }}  
 
-      - name: root_invoice_id
+      - name: parent_invoice_id
         description: |
           {{ doc("stg_deel_public__invoice__root_invoice_id") }}
 

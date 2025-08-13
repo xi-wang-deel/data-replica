@@ -50,12 +50,28 @@ service_reports as (
         and miscellaneous_fee > 0
 ),
 
+hourly_reports as (
+    select
+        hourly_report_id as report_id,
+        invoice_id,
+        type,
+        service_period as period_date,
+        total as miscellaneous_fee
+    from {{ ref('stg_deel_public__hourly_report') }}
+    where
+        type in ('health_and_safety_training_cost', 'non_statutory_employer_cost')
+        and status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+        and miscellaneous_fee > 0
+        and description ilike '%Safety Training%'
+),
+
 invoices as (
     select
         invoice_id,
         invoice_oid,
-        root_invoice_id,
+        parent_invoice_id,
         description as invoice_description,
+        contract_id,
         transaction_id,
         profile_id,
         organization_id,
@@ -66,11 +82,11 @@ invoices as (
         date_trunc('month', issued_at) as start_month,
         date_trunc('month', issued_at) + interval '11 month' as end_month,
         status,
-        currency
-    from {{ ref('stg_deel_public__invoice') }}
+        currency,
+        conversion_rate as fx_rate
+    from {{ ref('int_child_invoices') }}
     where
-        contract_id in (-246, -233, -245, -261, -258, -260, -229)
-        and type in (
+        type in (
             'NETX_FEE',
             'ENTITY_SETUP_SERVICE',
             'OFFICE_SOLUTION_SERVICE',
@@ -95,7 +111,7 @@ miscellaneous_monthly_fees as (
         invoices.transaction_id as transaction_id,
         invoices.invoice_id,
         invoices.invoice_oid,
-        invoices.root_invoice_id,
+        invoices.parent_invoice_id,
         invoices.invoice_description,
         null as contract_id,
         null as contract_oid,
@@ -108,7 +124,7 @@ miscellaneous_monthly_fees as (
         invoices.issued_at,
         invoices.status,
         invoices.currency,
-        c.fx_rate,
+        invoices.fx_rate,
         service_reports.type,
         service_reports.miscellaneous_fee
     from
@@ -117,12 +133,39 @@ miscellaneous_monthly_fees as (
             on invoices.invoice_id = service_reports.invoice_id
         left join {{ ref('stg_deel_public__teams') }} as teams
             on invoices.team_id = teams.team_id
-        left join conversion as c
-            on
-                invoices.currency = c.to_currency
-                and coalesce(invoices.paid_at, invoices.updated_at)::date = c.conversion_date
 
     where service_reports.type in {{ miscellaneous_monthly_fees }}
+
+    union all
+
+    select
+        hourly_reports.report_id,
+        hourly_reports.period_date,
+        invoices.transaction_id as transaction_id,
+        invoices.invoice_id,
+        invoices.invoice_oid,
+        invoices.parent_invoice_id,
+        invoices.invoice_description,
+        invoices.contract_id,
+        null as contract_oid,
+        null as contract_type,
+        null as date_month,
+        invoices.profile_id,
+        invoices.team_id,
+        invoices.organization_id,
+        invoices.paid_at,
+        invoices.issued_at,
+        invoices.status,
+        invoices.currency,
+        invoices.fx_rate,
+        hourly_reports.type,
+        hourly_reports.miscellaneous_fee
+    from
+        invoices
+        inner join hourly_reports
+            on invoices.invoice_id = hourly_reports.invoice_id
+        left join {{ ref('stg_deel_public__teams') }} as teams
+            on invoices.team_id = teams.team_id
 ),
 
 miscellaneous_annual_fees as (
@@ -132,7 +175,7 @@ miscellaneous_annual_fees as (
         invoices.transaction_id as transaction_id,
         invoices.invoice_id,
         invoices.invoice_oid,
-        invoices.root_invoice_id,
+        invoices.parent_invoice_id,
         invoices.invoice_description,
         null as contract_id,
         null as contract_oid,
@@ -172,7 +215,7 @@ final as (
         mf.invoice_id,
         mf.invoice_oid,
         mf.period_date,
-        mf.root_invoice_id,
+        mf.parent_invoice_id,
         case
             when mf.type = 'deel_entity_setup_fee' then 111
             when mf.type = 'netx_fee' then 112
@@ -188,6 +231,7 @@ final as (
             when mf.type = 'eor_single_termination_fee' then 172
             when mf.type = 'deel_ats_subscriptions' then 173
             when mf.type = 'deel_workforce_planning_subscriptions' then 174
+            when mf.type in ('health_and_safety_training_cost', 'non_statutory_employer_cost') then 183
         end as revenue_stream_id,
         case
             when mf.type in ('cor_start_delay', 'ic_start_delay', 'eor_start_delay', 'gp_start_delay') then mf.period_date
@@ -219,7 +263,7 @@ final as (
         mf.invoice_id,
         mf.invoice_oid,
         mf.period_date,
-        mf.root_invoice_id,
+        mf.parent_invoice_id,
         case
             when mf.type = 'global_hr_dpo_as_a_service_annual_subscription_fee' then 55
         end as revenue_stream_id,

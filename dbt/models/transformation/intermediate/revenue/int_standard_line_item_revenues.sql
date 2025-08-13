@@ -116,6 +116,14 @@ final as (
             ci.type != 'PREPAID_BILLING_EXPIRED_CREDITS'
             or (ci.type = 'PREPAID_BILLING_EXPIRED_CREDITS' and li.total > 0)
         )
+        --EOR_NON_STATUTORY_EMPLOYER_COST should be recognized just when mentions the safety training
+        and (
+            (
+                li.type in ('EOR_NON_STATUTORY_EMPLOYER_COST', 'EOR_HEALTH_AND_SAFETY_TRAINING_COST')
+                and li.description ilike '%Safety Training%'
+            )
+            or li.type not in ('EOR_NON_STATUTORY_EMPLOYER_COST', 'EOR_HEALTH_AND_SAFETY_TRAINING_COST')
+        )
     group by all
 )
 
@@ -123,3 +131,4 @@ select
     {{ dbt_utils.generate_surrogate_key(['line_item_id', 'invoice_id', 'revenue_stream_id']) }} as unique_key,
     *
 from final
+
