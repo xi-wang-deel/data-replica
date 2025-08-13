@@ -1,9 +1,19 @@
+- name: mastertax_company_tax
+  schedule_interval: 7 22 * * *
+  s3_bucket: deel-data-import
+  file_path: company_tax/
+  file_pattern: ".*.csv"
+  stage_name: mastertax
+  files_organized_by: date
+  files_folder_date_format: "%Y-%m-%d"
+  file_format_name: mastertax_company_tax_format
+
 - name: jiffy_trc
   schedule_interval: 5 4 * * 1
   s3_bucket: deel-data-import
-  file_path: jiffi/
+  file_path: /
   file_pattern: ".*_ts_report_WE.*.csv"
-  stage_name: jiffy
+  stage_name: jiffi
   files_organized_by: date
   files_folder_date_format: "%Y-%m-%d"
-  files_expected_day: "4"
+  file_format_name: null

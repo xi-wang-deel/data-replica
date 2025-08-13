@@ -10,7 +10,8 @@ from applications.read_dynamic_s3.utils import (
     load_from_stage,
     merge_data,
     get_folders_to_ingest,
-    set_last_ingested_folder
+    set_last_ingested_folder,
+    create_file_format,
     )
 from deel_custom_packages.utils.airflow_utils import log, is_prod
 import os
@@ -53,51 +54,107 @@ for s3_config in s3_configs:
             log.info("starting task")
 
         @task
-        def create_stage_task(s3_url: str, stage_name: str):
-            create_stage(s3_url=s3_url, stage_name=stage_name)
+        def create_stage_task(**kwargs):
+            bucket = kwargs["s3_bucket"]
+            stage_name = kwargs["stage_name"]
+            s3_url = f"s3://{bucket}/{stage_name}"
+            file_format_name = kwargs["file_format_name"]
+            create_stage(s3_url=s3_url, stage_name=stage_name, file_format_name=file_format_name)
 
         @task
-        def folders_to_ingest(dag_name: str, stage_name: str):
-            return get_folders_to_ingest(dag_name=dag_name, stage_name=stage_name)
+        def create_file_format_task(**kwargs):
+            file_format_name = kwargs["file_format_name"]
+            create_file_format(file_format_name=file_format_name)
 
-        @task(map_index_template="{{ folder_path }}")
-        def create_main_table(table_name: str, stage_name: str, folder_path: str = None):
-            context = get_current_context()
-            context["folder_path"] = folder_path
-            create_table_from_file(
-                table_name=table_name, stage_name=stage_name, folder_path=folder_path, is_delta=False
+        @task
+        def folders_to_ingest(**kwargs):
+            dag_id = f"{dag_prefix}_{kwargs['name']}_{dag_suffix}"
+            stage_name = kwargs["stage_name"]
+            file_path = kwargs["file_path"]
+            file_format_name = kwargs["file_format_name"]
+            return get_folders_to_ingest(
+                dag_id=dag_id,
+                stage_name=stage_name,
+                file_path=file_path,
+                file_format_name=file_format_name,
             )
 
-        @task(map_index_template="{{ folder_path }}")
-        def create_delta_table(table_name: str, stage_name: str, folder_path: str = None):
+        @task(map_index_template="{{ file_path }}")
+        def create_main_table(**kwargs):
+            table_name = kwargs["table_name"]
+            stage_name = kwargs["stage_name"]
+            file_path = kwargs["file_path"]
+            file_format_name = kwargs["file_format_name"]
             context = get_current_context()
-            context["folder_path"] = folder_path
+            context["file_path"] = file_path
             create_table_from_file(
-                table_name=table_name, stage_name=stage_name, folder_path=folder_path, is_delta=True
+                table_name=table_name,
+                stage_name=stage_name,
+                file_path=file_path,
+                is_delta=False,
+                file_format_name=file_format_name,
             )
 
-        @task(map_index_template="{{ folder_path }}")
-        def load_delta(table_name: str, stage_name: str, folder_path: str = None, file_pattern: str = None):
+        @task(map_index_template="{{ file_path }}")
+        def create_delta_table(**kwargs):
+            table_name = kwargs["table_name"]
+            stage_name = kwargs["stage_name"]
+            file_path = kwargs["file_path"]
+            file_format_name = kwargs["file_format_name"]
             context = get_current_context()
-            context["folder_path"] = folder_path
+            context["file_path"] = file_path
+            create_table_from_file(
+                table_name=table_name,
+                stage_name=stage_name,
+                file_path=file_path,
+                is_delta=True,
+                file_format_name=file_format_name,
+            )
+
+        @task(map_index_template="{{ file_path }}")
+        def load_delta(**kwargs):
+            table_name = kwargs["table_name"]
+            stage_name = kwargs["stage_name"]
+            file_path = kwargs["file_path"]
+            file_pattern = kwargs["file_pattern"]
+            file_format_name = kwargs["file_format_name"]
+            context = get_current_context()
+            context["file_path"] = file_path
             load_from_stage(
-                table_name=table_name, stage_name=stage_name, folder_path=folder_path, file_pattern=file_pattern
+                table_name=table_name,
+                stage_name=stage_name,
+                file_path=file_path,
+                file_pattern=file_pattern,
+                file_format_name=file_format_name,
             )
 
         @task
-        def merge_delta_data(table_name: str):
+        def merge_delta_data(**kwargs):
+            table_name = kwargs["name"]
             merge_data(table_name=table_name)
 
         @task
-        def drop_delta_table(table_name: str, is_delta: bool = True):
+        def drop_delta_table(**kwargs):
+            table_name = kwargs["name"]
+            is_delta = True
             drop_table(table_name=table_name, is_delta=is_delta)
 
         @task
-        def set_last_folders_to_ingest(dag_name: str, stage_name: str):
-            ingested_folders = get_folders_to_ingest(dag_name=dag_name, stage_name=stage_name)
+        def set_last_folders_to_ingest(**kwargs):
+            dag_id = f"{dag_prefix}_{kwargs['name']}_{dag_suffix}"
+            stage_name = kwargs["stage_name"]
+            file_path = kwargs["file_path"]
+            file_format_name = kwargs["file_format_name"]
+            ingested_folders = get_folders_to_ingest(
+                dag_id=dag_id,
+                stage_name=stage_name,
+                file_path=file_path,
+                file_format_name=file_format_name,
+                append_file_path=False,
+            )
             latest_folder = max(ingested_folders)
 
-            return set_last_ingested_folder(dag_name=dag_name, folder_path=latest_folder)
+            return set_last_ingested_folder(dag_id=dag_id, date_folder_name=latest_folder)
 
         @task
         def end_task():
@@ -107,39 +164,41 @@ for s3_config in s3_configs:
             log.info("ending task successfully")
 
         t_start_task = start_task()
-        t_folders_to_ingest = folders_to_ingest(dag_name=dag_id, stage_name=s3_config["stage_name"])
-        t_create_stage = create_stage_task(
-            s3_url=f"s3://{s3_config['s3_bucket']}/{s3_config['file_path']}",
-            stage_name=s3_config["stage_name"],
-        )
+        t_folders_to_ingest = folders_to_ingest(**s3_config)
+        t_create_stage = create_stage_task(**s3_config)
+        t_create_file_format = create_file_format_task(**s3_config)
         t_create_table = create_main_table.partial(
             table_name=s3_config["name"],
-            stage_name=s3_config["stage_name"]
+            stage_name=s3_config["stage_name"],
+            file_format_name=s3_config["file_format_name"]
         ).expand(
-            folder_path=t_folders_to_ingest,
+            file_path=t_folders_to_ingest,
         )
         t_create_delta_table = create_delta_table.partial(
             table_name=s3_config["name"],
             stage_name=s3_config["stage_name"],
+            file_format_name=s3_config["file_format_name"]
         ).expand(
-            folder_path=t_folders_to_ingest,
+            file_path=t_folders_to_ingest,
         )
         t_load_delta = load_delta.partial(
             table_name=s3_config["name"],
             stage_name=s3_config["stage_name"],
             file_pattern=s3_config["file_pattern"],
+            file_format_name=s3_config["file_format_name"],
         ).expand(
-            folder_path=t_folders_to_ingest,
+            file_path=t_folders_to_ingest,
         )
-        t_merge_delta_data = merge_delta_data(table_name=s3_config["name"])
-        t_drop_delta_table = drop_delta_table(table_name=s3_config["name"])
-        t_set_last_folders_to_ingest = set_last_folders_to_ingest(dag_name=dag_id, stage_name=s3_config["stage_name"])
+        t_merge_delta_data = merge_delta_data(**s3_config)
+        t_drop_delta_table = drop_delta_table(**s3_config)
+        t_set_last_folders_to_ingest = set_last_folders_to_ingest(**s3_config)
         t_end_task = end_task()
 
         (
             t_start_task
-            >> t_folders_to_ingest
+            >> t_create_file_format
             >> t_create_stage
+            >> t_folders_to_ingest
             >> [t_create_table, t_create_delta_table]
             >> t_load_delta
             >> t_merge_delta_data
@@ -148,4 +207,4 @@ for s3_config in s3_configs:
             >> t_end_task
         )
 
-main()
+    main()
