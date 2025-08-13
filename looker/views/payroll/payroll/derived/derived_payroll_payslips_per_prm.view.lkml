@@ -228,6 +228,22 @@ view: derived_payroll_payslips_per_prm {
     value_format_name: decimal_0
   }
 
+  measure: count_completed_payroll_cycles {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+    description: "count distinct completed payroll cycles"
+    group_label: "Cycles"
+    drill_fields: [payroll_event_id, dim_legal_entity.legal_entity_name, payroll_legal_entity_id, payroll_legal_entity_country_code, cycle_start_date, cycle_start_date, cycle_action_state, cycle_state]
+  }
+
+  measure: count_payroll_cycles_by_prm {
+    type: sum
+    sql: ${count_cycles_per_prm} ;;
+    description: "total completed payroll cycles by PRM"
+    group_label: "Cycles"
+    drill_fields: [payroll_event_id, dim_legal_entity.legal_entity_name, payroll_legal_entity_id, payroll_legal_entity_country_code, cycle_start_date, cycle_start_date, cycle_action_state, cycle_state, count_cycles_per_prm ]
+  }
+
   # Note: count_payslips_by_prm is the additive measure to use for published payslips.
 
   measure: sum_prm_assigned {
