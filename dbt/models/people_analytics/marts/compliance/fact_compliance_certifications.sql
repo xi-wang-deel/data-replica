@@ -19,7 +19,7 @@ with workers as (
     from {{ ref('dim_deel_employees_hris_cleaned') }} as e
         left join {{ ref('dim_hris_organization_users') }} as o
             on e.hris_profile_id = o.hris_profile_id
-    where worker_status in ('active', 'onboarding', 'terminated')
+    where e.worker_status in ('active', 'onboarding', 'terminated')
 ),
 
 course_standardization_map as (
@@ -54,18 +54,18 @@ course_categorization_map as (
 workers_courses as (
     select
         w.*,
-        cleaned_course_name as course_name,
-        course_category,
+        c.cleaned_course_name as course_name,
+        c.course_category,
         'Not Started' as status
     from workers as w
-        cross join course_categorization_map
+        cross join course_categorization_map as c
 ),
 
 filtered_journeys as (
     select
         j.* exclude step_title,
         case
-            when j.journey_title ilike any ('Compliance at Deel%', 'Deel Policies%') and step_title ilike any (
+            when j.journey_title ilike any ('Compliance at Deel%', 'Deel Policies%') and j.step_title ilike any (
                 '%Deel\'s Acceptable Use Policy%',
                 '%Deel Code of Conduct Policy%',
                 '%Global Anti-Money Laundering (AML)/Counter-Terrorist Financing (CTF) and Sanctions%',
@@ -80,7 +80,7 @@ filtered_journeys as (
                 'Compliance: Privacy and Data Protection%',
                 'Deel\'s Acceptable Use Policy%',
                 'Deel Code of Conduct Policy%'
-            ) and step_title ilike any (
+            ) and j.step_title ilike any (
                 '%Deel\'s Acceptable Use Policy%',
                 '%Deel Code of Conduct Policy%',
                 '%Global Anti-Money Laundering (AML)/Counter-Terrorist Financing (CTF) and Sanctions%',
@@ -89,17 +89,17 @@ filtered_journeys as (
                 '%Risk Reporting%'
             ) then 'Deel Learning - Single Courses'
             when
-                j.journey_title ilike 'Welcome to Deel: Get to Know Us%' and step_title ilike any ('%Compliance at Deel%', '%Deel Policies%')
+                j.journey_title ilike 'Welcome to Deel: Get to Know Us%' and j.step_title ilike any ('%Compliance at Deel%', '%Deel Policies%')
                 then 'Safeguard'
             when
                 j.journey_title ilike 'Welcome to Deel - Your Onboarding Journey!%'
-                and step_title ilike any ('%Compliance at Deel%', '%Deel Policies%')
+                and j.step_title ilike any ('%Compliance at Deel%', '%Deel Policies%')
                 then 'Atlantic Money'
             when
-                j.journey_title ilike 'Deel: Compliance and Policies%' and step_title ilike any ('%Compliance at Deel%', '%Deel Policies%')
+                j.journey_title ilike 'Deel: Compliance and Policies%' and j.step_title ilike any ('%Compliance at Deel%', '%Deel Policies%')
                 then 'EAG'
         end as source,
-        trim(regexp_replace(replace(step_title, 'Welcome to ', ''), '[^[:ascii:]]', '')) as step_title
+        trim(regexp_replace(replace(j.step_title, 'Welcome to ', ''), '[^[:ascii:]]', '')) as step_title
     from {{ ref('dim_deel_engage_journey_structure') }} as j
     where
         j.organization_id = 3536
@@ -107,7 +107,14 @@ filtered_journeys as (
 ),
 
 assignments as (
-    select *
+    select
+        a.assignable_id,
+        a.assignable_type,
+        a.assignee_hris_organization_user_id,
+        a.created_at,
+        j.source,
+        j.step_id,
+        j.step_title
     from {{ ref('stg_deel_hr_suite__assignments') }} as a
         inner join filtered_journeys as j
             on a.assignable_id = j.journey_id
@@ -140,38 +147,24 @@ engage_courses as (
         inner join workers as w on a.assignee_hris_organization_user_id = w.user_id
 ),
 
-bigdot_courses as (
-    select
-        worker_id,
-        bigdot_email as work_email,
-        course_name,
-        'Big DOT' as source,
-        enrollment_date,
-        completion_date,
-        percentage
-    from {{ ref('int_bigdot_compliance_courses') }}
-),
-
 all_courses as (
     select * from engage_courses
-    union all
-    select * from bigdot_courses
 ),
 
 standard_courses as (
     select
-        worker_id,
-        work_email,
-        cleaned_course_name as course_name,
-        source,
-        enrollment_date,
-        completion_date,
-        percentage,
-        dateadd(day, 365, completion_date) as renewal_date,
+        a.worker_id,
+        a.work_email,
+        m.cleaned_course_name as course_name,
+        a.source,
+        a.enrollment_date,
+        a.completion_date,
+        a.percentage,
+        dateadd(day, 365, a.completion_date) as renewal_date,
         case
             when current_date() > renewal_date then 'Overdue'
-            when percentage = 100 then 'Completed'
-            when percentage > 0 then 'In Progress'
+            when a.percentage = 100 then 'Completed'
+            when a.percentage > 0 then 'In Progress'
             else 'Not Started'
         end as status,
         case
@@ -182,7 +175,7 @@ standard_courses as (
         end as status_order
     from all_courses as a
         left join course_standardization_map as m on a.course_name = m.course_name
-    qualify row_number() over (partition by worker_id, cleaned_course_name order by status_order asc nulls last) = 1
+    qualify row_number() over (partition by a.worker_id, m.cleaned_course_name order by status_order asc nulls last) = 1
 ),
 
 final as (
