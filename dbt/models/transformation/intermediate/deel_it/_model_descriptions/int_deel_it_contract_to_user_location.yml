@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: int_deel_it_contract_to_user_location
+    config:
+      group: deel_it
+
+    description: |
+      Maps contracts to their user locations using delivery and user data.
+      This model provides geographic context for contracts by combining user location and delivery destination information.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_contract_to_user_location__contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_location_country_code
+        description: |
+          {{ doc("int_deel_it_contract_to_user_location__contract_location_country_code") }}
+
+      - name: contract_location_country_name
+        description: |
+          {{ doc("int_deel_it_contract_to_user_location__contract_location_country_name") }}
+
+      - name: contract_location_state_name
+        description: |
+          {{ doc("int_deel_it_contract_to_user_location__contract_location_state_name") }}
+
+      - name: contract_location_region
+        description: |
+          {{ doc("int_deel_it_contract_to_user_location__contract_location_region") }}
+
+      - name: contract_location_is_core
+        description: |
+          {{ doc("int_deel_it_contract_to_user_location__contract_location_is_core") }}

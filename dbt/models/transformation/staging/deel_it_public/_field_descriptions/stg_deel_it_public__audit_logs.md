@@ -39,3 +39,15 @@ TBD
 {% docs stg_deel_it_public__audit_logs__is_active %}
 TBD
 {% enddocs %}
+
+{% docs stg_deel_it_public__audit_logs__modelv2_id %}
+TBD
+{% enddocs %}
+
+{% docs stg_deel_it_public__audit_logs__auditable_model_id %}
+TBD
+{% enddocs %}
+
+{% docs stg_deel_it_public__audit_logs__status %}
+TBD
+{% enddocs %}

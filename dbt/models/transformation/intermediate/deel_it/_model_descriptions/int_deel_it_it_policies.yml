@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_deel_it_it_policies
+    config:
+      group: deel_it
+
+    description: |
+      Counts of users on free vs paid IT policies by organization.
+      This model tracks IT policy adoption and usage patterns across organizations.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_it_policies__organization_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: num_users_on_free_policy
+        description: |
+          {{ doc("int_deel_it_it_policies__num_users_on_free_policy") }}
+        data_tests:
+          - not_null
+
+      - name: num_users_on_paid_policy
+        description: |
+          {{ doc("int_deel_it_it_policies__num_users_on_paid_policy") }}
+        data_tests:
+          - not_null

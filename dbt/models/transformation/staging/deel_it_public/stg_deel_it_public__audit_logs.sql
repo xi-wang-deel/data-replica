@@ -19,7 +19,11 @@ with final as (
         stored_data['ProductID']::varchar as product_id,
         stored_data['InternalInOrganizationID']::varchar as internal_in_organization_id,
         stored_data['Availability']::variant as availability,
-        stored_data['IsActive']::boolean as is_active
+        stored_data['IsActive']::boolean as is_active,
+        stored_data['ModelV2']['ID']::varchar as modelv2_id,
+        stored_data['AuditableModel']['ID']::varchar as auditable_model_id,
+        stored_data['Status']::varchar as status
+
 
     from {{ source('deelit_public_stream', 'audit_logs') }}
 

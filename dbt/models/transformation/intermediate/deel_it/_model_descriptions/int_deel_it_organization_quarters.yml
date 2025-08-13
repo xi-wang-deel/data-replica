@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_quarters
+    config:
+      group: deel_it
+
+    description: |
+      Maps organization lifecycle events to Hofy quarters for temporal analysis.
+      This model provides quarter-based categorization for key organization milestones.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_organization_quarters__organization_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: created_quarter
+        description: |
+          {{ doc("int_deel_it_organization_quarters__created_quarter") }}
+
+      - name: pursuit_started_quarter
+        description: |
+          {{ doc("int_deel_it_organization_quarters__pursuit_started_quarter") }}
+
+      - name: contract_signed_quarter
+        description: |
+          {{ doc("int_deel_it_organization_quarters__contract_signed_quarter") }}
+
+      - name: first_order_quarter
+        description: |
+          {{ doc("int_deel_it_organization_quarters__first_order_quarter") }}

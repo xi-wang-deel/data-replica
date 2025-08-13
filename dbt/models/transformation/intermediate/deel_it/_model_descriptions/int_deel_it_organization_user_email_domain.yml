@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_user_email_domain
+    config:
+      group: deel_it
+
+    description: |
+      Identifies the most common email domain used by managers within each organization.
+      This model helps understand the primary corporate email domain for each customer organization.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_organization_user_email_domain__organization_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: email_domain
+        description: |
+          {{ doc("int_deel_it_organization_user_email_domain__email_domain") }}

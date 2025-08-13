@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_country_counts
+    config:
+      group: deel_it
+
+    description: |
+      Counts of countries and regions where organizations have active contracts.
+      This model provides geographic reach metrics for each organization based on their contract locations.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_organization_country_counts__organization_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: count_contract_regions
+        description: |
+          {{ doc("int_deel_it_organization_country_counts__count_contract_regions") }}
+        data_tests:
+          - not_null
+
+      - name: count_contract_countries
+        description: |
+          {{ doc("int_deel_it_organization_country_counts__count_contract_countries") }}
+        data_tests:
+          - not_null

@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_to_country
+    config:
+      group: deel_it
+
+    description: |
+      Maps organizations to their primary country code using a fallback strategy.
+      This model determines the country for organizations that may not have a default billing entity country code.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_organization_to_country__organization_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: country_code
+        description: |
+          {{ doc("int_deel_it_organization_to_country__country_code") }}
+        data_tests:
+          - not_null

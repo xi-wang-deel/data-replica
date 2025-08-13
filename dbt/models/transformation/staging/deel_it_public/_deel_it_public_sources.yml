@@ -67,3 +67,4 @@ sources:
       - name: dse_assessment_results
       - name: hardware_policies
       - name: audit_logs
+      - name: hris_employees

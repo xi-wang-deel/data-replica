@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: int_deel_it_hris_employees
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive HRIS employee data with country mapping and organization details.
+      This model enriches HRIS employee records with country information, organization details, and user onboarding data.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_hris_employees__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_hris_employees__created_at") }}
+        data_tests:
+          - not_null
+
+      - name: updated_at
+        description: |
+          {{ doc("int_deel_it_hris_employees__updated_at") }}
+
+      - name: hris_platform
+        description: |
+          {{ doc("int_deel_it_hris_employees__hris_platform") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_hris_employees__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_hris_employees__organization_name") }}
+
+      - name: hofy_user_id
+        description: |
+          {{ doc("int_deel_it_hris_employees__hofy_user_id") }}
+
+      - name: was_ever_hofy_user
+        description: |
+          {{ doc("int_deel_it_hris_employees__was_ever_hofy_user") }}
+
+      - name: team
+        description: |
+          {{ doc("int_deel_it_hris_employees__team") }}
+
+      - name: is_active
+        description: |
+          {{ doc("int_deel_it_hris_employees__is_active") }}
+
+      - name: employee_country_code
+        description: |
+          {{ doc("int_deel_it_hris_employees__employee_country_code") }}
+
+      - name: employee_country_name
+        description: |
+          {{ doc("int_deel_it_hris_employees__employee_country_name") }}
+
+      - name: employee_country_region
+        description: |
+          {{ doc("int_deel_it_hris_employees__employee_country_region") }}
+
+      - name: employee_country_is_core
+        description: |
+          {{ doc("int_deel_it_hris_employees__employee_country_is_core") }}
+
+      - name: organization_country_code
+        description: |
+          {{ doc("int_deel_it_hris_employees__organization_country_code") }}
+
+      - name: organization_country_name
+        description: |
+          {{ doc("int_deel_it_hris_employees__organization_country_name") }}
+
+      - name: organization_country_region
+        description: |
+          {{ doc("int_deel_it_hris_employees__organization_country_region") }}
+
+      - name: organization_country_is_core
+        description: |
+          {{ doc("int_deel_it_hris_employees__organization_country_is_core") }}
+
+      - name: employee_start_date
+        description: |
+          {{ doc("int_deel_it_hris_employees__employee_start_date") }}
+
+      - name: employee_latest_start_date
+        description: |
+          {{ doc("int_deel_it_hris_employees__employee_latest_start_date") }}
+
+      - name: employee_onboarded_to_hofy_at
+        description: |
+          {{ doc("int_deel_it_hris_employees__employee_onboarded_to_hofy_at") }}
+
+      - name: employee_end_date
+        description: |
+          {{ doc("int_deel_it_hris_employees__employee_end_date") }}
