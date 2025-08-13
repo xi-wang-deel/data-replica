@@ -432,7 +432,8 @@ class SnowflakeEstuaryPersistenceHook():
 
             landing_column_types_items = landing_column_types.items()
 
-            primary_keys_statement: str = ",".join(table_primary_keys)
+            primary_keys_statement = map(lambda column: f"{column}", table_primary_keys)
+            primary_keys_statement: str = ",".join(primary_keys_statement)
 
             landing_source_columns_statement = map(
                 lambda column: f"""
@@ -464,7 +465,7 @@ class SnowflakeEstuaryPersistenceHook():
 
             toastless_state_columns_statement = map(
                 lambda column: f"""
-                    last_value({column[0]} ignore nulls) over (partition by {primary_keys_statement} order by _source_ts_ms asc, _wal_position asc rows unbounded preceding) as "{column[0]}"
+                    last_value("{column[0]}" ignore nulls) over (partition by {primary_keys_statement} order by _source_ts_ms asc, _wal_position asc rows unbounded preceding) as "{column[0]}"
                 """.strip(),  # noqa: E501
                 landing_column_types_items
             )
