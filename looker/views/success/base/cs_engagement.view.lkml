@@ -163,6 +163,12 @@ view: cs_engagement {
     description: "Number of days between the last high engagement qualifying activity recorded in Gainsight and the reporting date. Low engagement qualifying activity type names: 'Email', 'Slack/WhatsApp'."
   }
 
+  dimension: days_since_last_exec_activity {
+    type: number
+    sql: ${TABLE}.days_since_last_exec_activity ;;
+    description: "Number of days since the last executive activity was held."
+  }
+
   dimension: csm_engagement_framework_score {
     type: number
     hidden: yes
@@ -355,6 +361,12 @@ view: cs_engagement {
     type: yesno
     sql: ${TABLE}.has_order_form ;;
     description: "Defines if organization had an active Order Form in admin in the reporting date."
+  }
+
+  dimension: has_exec_engagement {
+    type: yesno
+    sql: ${TABLE}.has_exec_engagement ;;
+    description: "Boolean to flag if a meeting or client visit occurred from an executive. This is based on segment, if L1 -> Director+, L2 -> CSM Manager, L3 -> CSM."
   }
 
   dimension: is_active_in_month {
