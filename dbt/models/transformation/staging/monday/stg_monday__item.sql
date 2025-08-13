@@ -7,22 +7,43 @@
   )
 }}
 
-with final as (
+with base_board_data as (
     select
-        {{ dbt_utils.generate_surrogate_key(['board_id', 'id']) }} as unique_key,
-        board_id,
         id as item_id,
+        name as item_name,
+        email,
+        state,
+        updated_at,
+        created_at,
+        creator_id,
+        "group/id" as group_id,
+        "board/id" as board_id,
+        "parent_item/id" as parent_item_id,
+        "_meta/op" = 'd' as _record_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        flow_published_at as _record_synced_at,
+        flow_published_at as _fivetran_synced_at
+    from {{ source('monday_stream', 'items') }}
+    where
+        ("_meta/op" != 'd' or "_meta/op" is null)
+        or ("_meta/op" = 'd' and "board/id" = 1726473154)
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['board_id', 'item_id']) }} as unique_key,
+        board_id,
+        item_id,
         parent_item_id,
         group_id,
         email,
-        name as item_name,
+        item_name,
         updated_at,
         state,
         created_at,
         creator_id,
         _fivetran_deleted
-    from {{ source('monday', 'item') }}
-    where _fivetran_deleted = false or (_fivetran_deleted = true and board_id = '1726473154')
+    from base_board_data
 )
 
 select *

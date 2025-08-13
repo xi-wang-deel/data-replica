@@ -1,8 +1,7 @@
 version: 2
 
 sources:
-  - name: monday
+  - name: monday_stream
     database: RAW
     tables:
-      - name: item
-      - name: column_value
+      - name: items

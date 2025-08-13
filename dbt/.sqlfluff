@@ -385,7 +385,7 @@ quoted_identifiers_policy = all
 allow_space_in_identifier = False
 additional_allowed_characters = ['$']
 ignore_words = None
-ignore_words_regex = "*_meta\/op*"
+ignore_words_regex = ^"[a-zA-Z0-9_]+/[a-zA-Z0-9_]+"$
 
 [sqlfluff:rules:references.quoting]
 # Policy on quoted and unquoted identifiers

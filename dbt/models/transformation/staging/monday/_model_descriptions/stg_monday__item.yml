@@ -5,7 +5,7 @@ models:
     config:
       group: customer_success
     description: |
-      Staging model for items in Monday.com. Items are core objects in the monday.com platform that hold the actual data within the board.
+      Staging model for items in Monday.com. Items are core objects in the monday.com  platform that hold the actual data within the board.
 
     columns:
       - name: unique_key
