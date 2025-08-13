@@ -43,7 +43,7 @@ mqls as (
     select
         *,
         -- formatting as in Salesforce picklist options e.g. New_logo, Cross_sell
-        coalesce(initcap(replace(lifecycle_status, 'existing_business_', ''), ' '), 'General') as mql_type,
+        coalesce(initcap(lifecycle_status, ' '), 'Existing_business_general') as mql_type,
         -- Forms a statement like replace(replace(products_of_interest, 'shd', 'cor'), ..., ...) for all products in product_mapping above
         upper(coalesce({% for i in range(product_mapping|length) %}replace({% endfor %} products_of_interest -- noqa
         {% for key, value in product_mapping.items() %}, '{{ key }}', '{{ value }}'){% endfor %}, 'general')) as mql_product_category -- noqa
