@@ -61,7 +61,7 @@ monthly_revenue as (
         left join {{ ref('int_sales_crediting_arr_contracts') }} as c
             on frb.contract_id = c.contract_id
     where
-        frb.revenue_stream_id in (5, 115, 63, 36, 137, 138, 145, 179)
+        frb.revenue_stream_id in (5, 63, 36, 137, 138, 145, 179)
         and (c.contract_type_group is null or c.contract_type_group != 'fixed')
         and frb.crediting_sales_revenue_date is not null
 
@@ -79,7 +79,7 @@ multi_payments as (
         crediting_sales_revenue_date::date as payment_date,
         sum(revenue_in_usd) as fee_mrr
     from frb
-    where revenue_stream_id in (46, 73)
+    where revenue_stream_id in (46, 73, 115)
     group by all
 ),
 
