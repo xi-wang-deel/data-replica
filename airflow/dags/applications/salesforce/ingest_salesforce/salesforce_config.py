@@ -177,7 +177,7 @@ MODELS_CONFIG = {
     "contact_marketing_qualification": {
         "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_contact_marketing_qualification",  # noqa: E501
         "pk": "ID",
-        "schedule_interval": "0 */2 * * *",
+        "schedule_interval": "0 * * * *",
         "salesforce_object": "Contact",
         "ingestion_type": "upsert",
         "skip_old_failed": True,
@@ -211,7 +211,7 @@ MODELS_CONFIG = {
     "lead_marketing_qualification": {
         "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_lead_marketing_qualification",  # noqa: E501
         "pk": "ID",
-        "schedule_interval": "0 */2 * * *",
+        "schedule_interval": "0 * * * *",
         "salesforce_object": "Lead",
         "ingestion_type": "upsert",
         "skip_old_failed": True,
