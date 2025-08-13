@@ -40,6 +40,7 @@ csm_scoring as (
         iff(product_hub.client_payment_automated_billing_usage_level = 'adopted', 1, 0) as points_client_payment_automated_billing,
         iff(product_hub.client_payment_prefunding_usage_level = 'adopted', 1, 0) as points_client_payment_prefunding,
         iff(product_hub.gp_expenses_usage_level = 'adopted', 1, 0) as points_gp_expenses,
+        iff(product_hub.deel_advocate_usage_level = 'adopted', 1, 0) as points_deel_advocate,
 
         --ENGAGEMENT POINTS
         iff(product_hub.stakeholder_seniority_level_finance_usage_level = 'adopted', 1, 0) as points_engagement_stakeholder_seniority_finance,
@@ -54,10 +55,11 @@ csm_scoring as (
         iff(product_hub.eor_mobility_contracts_usage_level = 'adopted', 1, 0) as points_product_eor_with_mobility,
         iff(product_hub.hourly_eor_contracts_usage_level = 'adopted', 1, 0) as points_product_hourly_eor,
         iff(product_hub.count_entities >= 2, 1, 0) as points_product_org_entities,
+        iff(product_hub.deel_it_usage_level = 'enabled', 1, 0) as points_product_deel_it,
 
         --INTEGRATION POINTS
         iff(product_hub.integrations_ats_usage_level = 'adopted', 1, 0) as points_integration_ats,
-        iff(product_hub.integrations_accounting_usage_level = 'adopted', 1, 0) as points_integration_bookkeeping,
+        iff(product_hub.integrations_accounting_usage_level = 'adopted', 2, 0) as points_integration_bookkeeping,
         iff(product_hub.integrations_calendar_usage_level = 'adopted', 1, 0) as points_integration_calendar,
         iff(product_hub.company_communications_integrations_usage_level = 'adopted', 1, 0) as points_integration_company_communications,
         iff(product_hub.integrations_expense_management_usage_level = 'adopted', 1, 0) as points_integration_expense_management,
@@ -112,7 +114,8 @@ csm_scoring as (
         + points_deel_hr_custom_reports
         + points_client_payment_automated_billing
         + points_client_payment_prefunding
-        + points_gp_expenses as feature_points,
+        + points_gp_expenses
+        + points_deel_advocate as feature_points,
 
         points_engagement_stakeholder_seniority_finance
         + points_engagement_stakeholder_seniority_hr as engagement_points,
@@ -124,7 +127,8 @@ csm_scoring as (
         + points_product_ic_shielded
         + points_product_eor_with_mobility
         + points_product_hourly_eor
-        + points_product_org_entities as product_points,
+        + points_product_org_entities
+        + points_product_deel_it as product_points,
 
         points_integration_ats
         + points_integration_bookkeeping

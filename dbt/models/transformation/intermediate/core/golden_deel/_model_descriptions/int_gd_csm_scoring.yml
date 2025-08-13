@@ -219,6 +219,14 @@ models:
         description: |
           {{ doc("int_golden_deel__points_gp_expenses") }}
 
+      - name: points_product_deel_it
+        description: |
+          {{ doc("int_golden_deel__points_product_deel_it") }}
+
+      - name: points_deel_advocate
+        description: |
+          {{ doc("int_golden_deel__points_deel_advocate") }}
+
       - name: points_eor_bundle
         description: |
           {{ doc("int_golden_deel__points_eor_bundle") }}
@@ -230,3 +238,4 @@ models:
       - name: bundle_points
         description: |
           {{ doc("int_golden_deel__bundle_points") }}
+

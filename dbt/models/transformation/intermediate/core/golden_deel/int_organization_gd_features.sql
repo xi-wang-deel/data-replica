@@ -11,7 +11,6 @@
 with max_reporting_month as (
     select max(reporting_month) as max_month
     from {{ ref('int_organization_product_features_usage_monthly') }}
-    where metric_category = 'adoption'
 ),
 
 organizations_with_api_integration as (
@@ -877,6 +876,44 @@ organizations_gp_expenses as (
                 and opud.feature_name = 'gp_expenses'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
+),
+
+-- deel_it
+organizations_deel_it as (
+    select
+        ob.organization_id,
+        coalesce(opud.output_metric, 0) as is_deel_it_enabled,
+        pf.adoption_threshold_definition as deel_it_threshold_definition,
+        coalesce(opud.adoption_status, 'no_enablement') as deel_it_usage_level,
+        coalesce(opud.is_adopted, false) as has_deel_it_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'enablement'
+                and opud.feature_name = 'deel_it'
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
+),
+
+-- deel_advocate
+organizations_deel_advocate as (
+    select
+        ob.organization_id,
+        coalesce(opud.output_metric, 0) as is_org_deel_advocate,
+        pf.adoption_threshold_definition as deel_advocate_threshold_definition,
+        coalesce(opud.adoption_status, 'no_adoption') as deel_advocate_usage_level,
+        coalesce(opud.is_adopted, false) as has_deel_advocate_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
+                and opud.feature_name = 'deel_advocate'
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 )
 
 select
@@ -922,7 +959,9 @@ select
     deel_hr_custom_reports.* exclude (organization_id),
     client_payment_automated_billing.* exclude (organization_id),
     client_payment_prefunding.* exclude (organization_id),
-    gp_expenses.* exclude (organization_id)
+    gp_expenses.* exclude (organization_id),
+    deel_it.* exclude (organization_id),
+    deel_advocate.* exclude (organization_id)
 
 from organizations_base as ob
     left join organizations_engagement_stakeholder_seniority_finance as sen_finance
@@ -1009,3 +1048,7 @@ from organizations_base as ob
         on ob.organization_id = client_payment_prefunding.organization_id
     left join organizations_gp_expenses as gp_expenses
         on ob.organization_id = gp_expenses.organization_id
+    left join organizations_deel_it as deel_it
+        on ob.organization_id = deel_it.organization_id
+    left join organizations_deel_advocate as deel_advocate
+        on ob.organization_id = deel_advocate.organization_id

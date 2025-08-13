@@ -236,6 +236,10 @@ Number of active IC premium contracts
 Number of active EOR contracts with hourly reporting
 {% enddocs %}
 
+{% docs int_golden_deel__pct_active_hourly_eor_contracts %}
+Prcentage of active EOR contracts with hourly reporting
+{% enddocs %}
+
 {% docs int_golden_deel__count_entities %}
 Number of organization's entities
 {% enddocs %}
@@ -724,6 +728,46 @@ Flag (T/F) indicating if the organization has adopted GP expenses.
 Points granted for CSMs due to feature adoption.
 {% enddocs %}
 
+{% docs int_golden_deel__deel_it_threshold_definition %}
+Definition of Deel IT threshold. Useful for tracking historical trends.
+{% enddocs %}
+
+{% docs int_golden_deel__deel_it_usage_level %}
+Usage level of Deel IT (enabled / not enabled).
+{% enddocs %}
+
+{% docs int_golden_deel__has_deel_it_adopted %}
+Flag (T/F) indicating if the organization has enabled Deel IT.
+{% enddocs %}
+
+{% docs int_golden_deel__points_product_deel_it %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__is_deel_it_enabled %}
+Flag (1/0) indicating if the organization has enabled Deel IT.
+{% enddocs %}
+
+{% docs int_golden_deel__deel_advocate_threshold_definition %}
+Definition of Deel IT threshold. Useful for tracking historical trends.
+{% enddocs %}
+
+{% docs int_golden_deel__deel_advocate_usage_level %}
+Usage level of Deel Advocate (adopted / not adopted)
+{% enddocs %}
+
+{% docs int_golden_deel__has_deel_advocate_adopted %}
+Flag (1/0) indicating if the organization is deel advocate.
+{% enddocs %}
+
+{% docs int_golden_deel__points_deel_advocate %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__is_org_deel_advocate %}
+Flag (T/F) indicating if the organization is deel advocate.
+{% enddocs %}
+
 {% docs int_golden_deel__points_eor_bundle %}
 Points granted for CSMs for adopting a following EOR product bundle: EOR contracts + EOR Expenses + EOR Benefits + Deel AI + Deel HR Org Chart + Deel HR Time Off
 {% enddocs %}
@@ -1059,4 +1103,3 @@ Flag (T/F) indicating if the organization has adopted company communications int
 {% docs int_golden_deel__has_feature_equipment_adopted %}
 Flag (T/F) indicating if the organization has adopted equipment feature.
 {% enddocs %}
-

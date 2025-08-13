@@ -784,6 +784,38 @@ models:
         description: |
           {{ doc("int_golden_deel__has_gp_expenses_adopted") }}
 
+      - name: deel_it_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__deel_it_threshold_definition") }}
+
+      - name: deel_it_usage_level
+        description: |
+          {{ doc("int_golden_deel__deel_it_usage_level") }}
+
+      - name: has_deel_it_adopted
+        description: |
+          {{ doc("int_golden_deel__has_deel_it_adopted") }}
+
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("int_golden_deel__is_deel_it_enabled") }}
+
+      - name: deel_advocate_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__deel_advocate_threshold_definition") }}
+
+      - name: deel_advocate_usage_level
+        description: |
+          {{ doc("int_golden_deel__deel_advocate_usage_level") }}
+
+      - name: has_deel_advocate_adopted
+        description: |
+          {{ doc("int_golden_deel__has_deel_advocate_adopted") }}
+
+      - name: is_org_deel_advocate
+        description: |
+          {{ doc("int_golden_deel__is_org_deel_advocate") }}
+
       - name: points_eor_bundle
         description: |
           {{ doc("int_golden_deel__points_eor_bundle") }}

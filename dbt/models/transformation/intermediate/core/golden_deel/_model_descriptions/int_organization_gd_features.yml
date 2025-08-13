@@ -491,6 +491,38 @@ models:
         description: |
           {{ doc("int_golden_deel__has_gp_expenses_adopted") }}
 
+      - name: deel_it_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__deel_it_threshold_definition") }}
+
+      - name: deel_it_usage_level
+        description: |
+          {{ doc("int_golden_deel__deel_it_usage_level") }}
+
+      - name: has_deel_it_adopted
+        description: |
+          {{ doc("int_golden_deel__has_deel_it_adopted") }}
+
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("int_golden_deel__is_deel_it_enabled") }}
+
+      - name: deel_advocate_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__deel_advocate_threshold_definition") }}
+
+      - name: deel_advocate_usage_level
+        description: |
+          {{ doc("int_golden_deel__deel_advocate_usage_level") }}
+
+      - name: has_deel_advocate_adopted
+        description: |
+          {{ doc("int_golden_deel__has_deel_advocate_adopted") }}
+
+      - name: is_org_deel_advocate
+        description: |
+          {{ doc("int_golden_deel__is_org_deel_advocate") }}
+
       - name: sso_integrations_threshold_definition
         description: |
           {{ doc("int_golden_deel__sso_integrations_threshold_definition") }}
@@ -626,4 +658,193 @@ models:
       - name: has_feature_autopay_adopted
         description: |
           {{ doc("int_golden_deel__has_feature_autopay_adopted") }}
+
+      - name: has_integration_equity_adopted
+        description: |
+          {{ doc("int_golden_deel__has_integration_equity_adopted") }}
+
+      - name: has_feature_time_off_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_time_off_adopted") }}
+
+      - name: pct_active_bookkeeping_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_bookkeeping_integrations") }}
+
+      - name: has_feature_benefits_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_benefits_adopted") }}
+
+      - name: has_active_contracts
+        description: |
+          {{ doc("int_golden_deel__has_active_contracts") }}
+
+      - name: count_clients_payment_autopay
+        description: |
+          {{ doc("int_golden_deel__count_clients_payment_autopay") }}
+
+      - name: pct_active_equity_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_equity_integrations") }}
+
+      - name: hris_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__hris_contracts_threshold_definition") }}
+
+      - name: pct_profiles_w_non_admin_roles_assigned
+        description: |
+          {{ doc("int_golden_deel__pct_profiles_w_non_admin_roles_assigned") }}
+
+      - name: has_background_check_adopted
+        description: |
+          {{ doc("int_golden_deel__has_background_check_adopted") }}
+
+      - name: has_feature_peo_autopayroll_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_peo_autopayroll_adopted") }}
+
+      - name: has_integration_expense_management_adopted
+        description: |
+          {{ doc("int_golden_deel__has_integration_expense_management_adopted") }}
+
+      - name: ic_shielded_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__ic_shielded_contracts_usage_level") }}
+
+      - name: hourly_eor_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__hourly_eor_contracts_threshold_definition") }}
+
+      - name: has_peo_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_peo_contracts_adopted") }}
+
+      - name: eor_mobility_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__eor_mobility_contracts_threshold_definition") }}
+
+      - name: pct_active_sso_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_sso_integrations") }}
+
+      - name: has_feature_expenses_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_expenses_adopted") }}
+
+      - name: has_integration_company_communications_adopted
+        description: |
+          {{ doc("int_golden_deel__has_integration_company_communications_adopted") }}
+
+      - name: has_engagement_seniority_level_hr_adopted
+        description: |
+          {{ doc("int_golden_deel__has_engagement_seniority_level_hr_adopted") }}
+
+      - name: peo_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__peo_contracts_threshold_definition") }}
+
+      - name: has_feature_equipment_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_equipment_adopted") }}
+
+      - name: sso_integrations_usage_level
+        description: |
+          {{ doc("int_golden_deel__sso_integrations_usage_level") }}
+
+      - name: has_gp_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_gp_contracts_adopted") }}
+
+      - name: has_feature_custom_field_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_custom_field_adopted") }}
+
+      - name: has_hris_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_hris_contracts_adopted") }}
+
+      - name: pct_active_hourly_eor_contracts
+        description: |
+          {{ doc("int_golden_deel__pct_active_hourly_eor_contracts") }}
+
+      - name: integrations_calendar_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__integrations_calendar_threshold_definition") }}
+
+      - name: has_ic_shielded_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_ic_shielded_contracts_adopted") }}
+
+      - name: gp_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__gp_contracts_usage_level") }}
+
+      - name: has_sso_integrationso_adopted
+        description: |
+          {{ doc("int_golden_deel__has_sso_integrationso_adopted") }}
+
+      - name: integrations_expense_management_usage_level
+        description: |
+          {{ doc("int_golden_deel__integrations_expense_management_usage_level") }}
+
+      - name: pct_active_hris_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_hris_integrations") }}
+
+      - name: company_communications_integrations_usage_level
+        description: |
+          {{ doc("int_golden_deel__company_communications_integrations_usage_level") }}
+
+      - name: integrations_accounting_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__integrations_accounting_threshold_definition") }}
+
+      - name: has_hourly_eor_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_hourly_eor_contracts_adopted") }}
+
+      - name: integrations_calendar_usage_level
+        description: |
+          {{ doc("int_golden_deel__integrations_calendar_usage_level") }}
+
+      - name: has_feature_workflows_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_workflows_adopted") }}
+
+      - name: has_feature_deel_ai_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_deel_ai_adopted") }}
+
+      - name: gp_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__gp_contracts_threshold_definition") }}
+
+      - name: stakeholder_seniority_level_finance
+        description: |
+          {{ doc("int_golden_deel__stakeholder_seniority_level_finance") }}
+
+      - name: hourly_eor_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__hourly_eor_contracts_usage_level") }}
+
+      - name: ic_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__ic_contracts_usage_level") }}
+
+      - name: has_feature_travel_insurance_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_travel_insurance_adopted") }}
+
+      - name: pct_active_company_communications_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_company_communications_integrations") }}
+
+      - name: pct_active_calendar_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_calendar_integrations") }}
+
+      - name: eor_mobility_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__eor_mobility_contracts_usage_level") }}
+
 
