@@ -19,8 +19,8 @@ with base_board_data as (
         "group/id" as group_id,
         "board/id" as board_id,
         "parent_item/id" as parent_item_id,
-        "_meta/op" = 'd' as _record_deleted,
-        "_meta/op" = 'd' as _fivetran_deleted,
+        coalesce("_meta/op" = 'd', false) as _record_deleted,
+        coalesce("_meta/op" = 'd', false) as _fivetran_deleted,
         flow_published_at as _record_synced_at,
         flow_published_at as _fivetran_synced_at
     from {{ source('monday_stream', 'items') }}
