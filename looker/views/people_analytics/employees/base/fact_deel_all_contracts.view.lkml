@@ -221,7 +221,7 @@ inactive - Worker is no longer active"
     description: "An estimated conversion of the workers bonus in their local currency to USD. The conversion is done getting the latest available conversion rate"
   }
 
-  dimension_group: worker_start_date {
+  dimension_group: worker_start {
     type: time
     timeframes: [
       date,

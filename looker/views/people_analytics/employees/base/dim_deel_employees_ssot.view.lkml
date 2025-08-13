@@ -305,7 +305,7 @@ view: dim_deel_employees_ssot {
     description: ""
   }
 
-  dimension_group: bonus_effective_date {
+  dimension_group: bonus_effective {
     type: time
     timeframes: [
       date,
@@ -366,7 +366,7 @@ view: dim_deel_employees_ssot {
     description: "The percentage that the bonus corresponds to the total compensation (base pay + bonus amount)"
   }
 
-  dimension_group: commission_effective_date {
+  dimension_group: commission_effective {
     type: time
     timeframes: [
       date,
@@ -430,7 +430,7 @@ view: dim_deel_employees_ssot {
     description: "Start date of the person linked to the hris profile"
   }
 
-  dimension_group: contract_start_date {
+  dimension_group: contract_start {
     type: time
     timeframes: [
       date,

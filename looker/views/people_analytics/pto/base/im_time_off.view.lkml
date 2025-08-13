@@ -119,7 +119,7 @@ offboarding - Worker is offboarding
 inactive - Worker is no longer active"
   }
 
-    dimension_group: worker_start_date {
+    dimension_group: worker_start {
     type: time
     timeframes: [
       date,

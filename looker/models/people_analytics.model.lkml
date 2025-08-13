@@ -21,7 +21,7 @@ access_grant: internal_comp {
 #
 explore: dim_deel_employees_ssot {
   view_label: "Deel Worker Data"
-  label: "Deel Worker Data"
+  label: "[DEPRECATED] Deel Worker Data"
   description: "This contains Deel Worker information for the People team. This pulls directly from Deel HR."
 
   join: deel_pto_requests {
@@ -149,7 +149,7 @@ explore: attribute_test {
 
 explore: dim_deel_employees_hris_cleaned {
   view_label: "Deel Worker Data"
-  label: "[WIP] Refactor Deel Worker Data"
+  label: "Deel Worker Data"
   description: "This contains Deel Worker information for the People team. This pulls directly from Deel HR."
 
   sql_always_where: {% if dim_deel_employees_hris_cleaned.enable_manager_filter_str._parameter_value == "'Yes'" %}
@@ -250,7 +250,7 @@ explore: dim_deel_employees_hris_cleaned {
   }
 
   ### SHARED SCHEMA EXPLORES ###
-  
+
 explore: fact_internal_department_costs {
   required_access_grants: [internal_comp]
   label: "Internal Department Costs"

@@ -243,7 +243,7 @@ view: dim_deel_employees_hris_cleaned {
     description: "The country code where the worker's contract is based."
   }
 
-    dimension_group: worker_start_date {
+    dimension_group: worker_start {
     type: time
     timeframes: [
       date,
@@ -256,7 +256,7 @@ view: dim_deel_employees_hris_cleaned {
     description: "Start date of the worker. May differ from the Contract Start date if the worker has changed contracts in the past."
   }
 
-  dimension_group: contract_start_date {
+  dimension_group: contract_start {
     type: time
     timeframes: [
       raw,
@@ -271,7 +271,7 @@ view: dim_deel_employees_hris_cleaned {
     description: "Contract Start Date corresponding to what is set in the Employment Terms"
   }
 
-  dimension_group: contract_created_at {
+  dimension_group: contract_created {
     type: time
     timeframes: [
       raw,
@@ -458,7 +458,7 @@ view: dim_deel_employees_hris_cleaned {
     value_format: "0.00"   
   }
 
-  dimension_group: bonus_effective_date {
+  dimension_group: bonus_effective {
     type: time
     timeframes: [
       raw,
@@ -504,7 +504,7 @@ view: dim_deel_employees_hris_cleaned {
     description: "The normalized annual amount for a variable compensation"
   }
 
-  dimension_group: commission_effective_date {
+  dimension_group: commission_effective {
     type: time
     timeframes: [
       raw,

@@ -167,7 +167,7 @@ view: +dim_deel_employees_ssot {
     group_label: "Compensation"
   }
 
-  dimension_group: bonus_effective_date {
+  dimension_group: bonus_effective {
     label: "Bonus Effective"
     group_label: "Compensation"
   }
@@ -200,7 +200,7 @@ view: +dim_deel_employees_ssot {
     group_label: "Compensation"
   }
 
-  dimension_group: commission_effective_date {
+  dimension_group: commission_effective {
     label: "Commission Effective"
   }
 
@@ -228,7 +228,7 @@ view: +dim_deel_employees_ssot {
     label: "Start"
   }
 
-  dimension_group: contract_start_date {
+  dimension_group: contract_start {
     label: "Contract Start"
   }
 
@@ -728,7 +728,7 @@ view: +dim_deel_employees_ssot {
 
   dimension: was_active_in_timerange {
     type: yesno
-    sql: coalesce(${contract_start_date_date} <= {% date_start timerange %} and
+    sql: coalesce(${contract_start_date} <= {% date_start timerange %} and
       (${completion_date_date} is null or ${completion_date_date} > {% date_start timerange %}),false) ;;
     description: "Boolean to indicate if a given contract/worker was active in the selected date"
   }

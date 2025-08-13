@@ -1,5 +1,5 @@
 view: dim_hris_quality_model {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_people_analytics.dbt_employees.dim_hris_quality_model
    -- if prod -- people_analytics.dbt_employees.dim_hris_quality_model
    ;;
@@ -7,7 +7,7 @@ view: dim_hris_quality_model {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'LUCAS_MANZATTO' ;;
@@ -20,7 +20,7 @@ view: dim_hris_quality_model {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
@@ -54,7 +54,7 @@ view: dim_hris_quality_model {
     description: ""
   }
 
-    dimension_group: worker_start_date {
+    dimension_group: worker_start {
     type: time
     timeframes: [
       date,
@@ -70,7 +70,7 @@ view: dim_hris_quality_model {
   dimension: worker_status {
     type: string
     sql: ${TABLE}.worker_status ;;
-    description: "Employment hiring status of the worker. Possible statuses include: 
+    description: "Employment hiring status of the worker. Possible statuses include:
 
 draft - Quote is still a draft
 quote_requires_changes - Quote requires changes regarding worker details, contract details, etc.
