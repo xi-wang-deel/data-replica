@@ -544,6 +544,13 @@ explore: payroll_qa_flags {
     sql_on: ${payroll_qa_flags.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id}  ;;
   }
 
+  join: fact_payroll_qa_runs {
+    view_label: "Payroll QA Runs"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${payroll_qa_flags.runs_id} = ${fact_payroll_qa_runs.payroll_qa_run_id}  ;;
+  }
+
   # # default to having internal deel eors excluded.
   # always_filter: {
   #   filters: [all_contracts_activity.is_internal: "NULL", all_contracts_activity.is_internal: "false"]

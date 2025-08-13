@@ -690,6 +690,27 @@ For payroll cycles paid by SELF (client), it is the timestamp when the client ma
     sql: ${TABLE}.pam_entity_ownership;;
   }
 
+  dimension: days_since_last_submission {
+    group_label: "Entity Information"
+    description: "Indicates time since entity's last payroll cycle submission till current date in days"
+    type: number
+    sql: ${TABLE}.days_since_last_submission ;;
+  }
+
+  dimension_group: last_payroll_submitted {
+    group_label: "Date Fields"
+    description: "The last time the client/entity submitted their payroll cycle"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      month,
+      quarter
+    ]
+    sql: ${TABLE}.last_payroll_submitted_at ;;
+  }
+
+
 
 #########################
 #---CUSTOM DIMENSIONS---#

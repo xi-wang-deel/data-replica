@@ -1645,6 +1645,13 @@ For SELF payment cycles the right order is: cycle start date > publishing/proces
     description: "State of the cycle from PMS"
   }
 
+  dimension: is_offcycle_automated {
+    type: yesno
+    sql: ${TABLE}.is_offcycle_automated ;;
+    description: "Whether the offcycle was created using instant EOR offcycle feature"
+  }
+
+
 #}
 
 ##################

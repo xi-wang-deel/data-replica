@@ -657,4 +657,34 @@ view: +fact_payroll_cycles {
     sql: min(${TABLE}.cycle_start_date) ;;
   }
 
+
+  measure: count_entity_with_instant_offcycles {
+    label: "# entities with instant offcycles"
+    type: count_distinct
+    value_format_name: decimal_0
+    description: "Number of entities with at least one offcycle created through the instant offcycle feature"
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [is_offcycle_automated: "Yes"]
+  }
+
+  measure: count_entity_with_instant_offcycles {
+    label: "# entities with instant offcycles"
+    type: count_distinct
+    value_format_name: decimal_0
+    description: "Number of entities with at least one offcycle created through the instant offcycle feature"
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [is_offcycle_automated: "Yes"]
+    drill_fields: [payroll_legal_entity_id, dim_legal_entity.legal_entity_name]
+  }
+
+  measure: count_instant_eor_offcycles {
+    label: "# instant eor offcycles"
+    type: count_distinct
+    value_format_name: decimal_0
+    description: "Number of offcycles created through the instant offcycle feature"
+    sql: ${payroll_event_id} ;;
+    filters: [is_offcycle_automated: "Yes"]
+  }
+
+
 }
