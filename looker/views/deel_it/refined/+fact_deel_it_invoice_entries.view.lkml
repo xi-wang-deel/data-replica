@@ -76,5 +76,13 @@ view: +fact_deel_it_invoice_entries{
     value_format: "#"
   }
 
+  measure: count_organizations { 
+    label: "Count of distinct organizations" 
+    type: count_distinct
+    sql_distinct_key: ${organization_id};;
+    sql: ${organization_id};;
+    value_format: "#"
+  }
+
   #}
 }
