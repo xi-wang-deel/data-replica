@@ -16,6 +16,19 @@ with load_netsuite as ( /* ns transactions */
         and reversal_date is null
 ),
 
+int_credit_notes as (
+    select distinct
+        coalesce(cn1.parent_invoice_id, cn2.parent_invoice_id) as parent_invoice_id,
+        cn1.invoice_id
+    from {{ ref('int_credit_notes') }} as cn1
+        left join {{ ref('int_credit_notes') }} as cn2
+            on
+                abs(cn1.invoice_id - cn2.invoice_id) <= 2
+                and cn1.recipient_legal_entity_id = cn2.sender_legal_entity_id
+                and cn2.parent_invoice_id is not null
+    qualify row_number() over (partition by cn1.invoice_id order by coalesce(cn1.parent_invoice_id, cn2.parent_invoice_id)) = 1
+),
+
 netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
     select
         profile_id as ns_profile_id,
@@ -117,7 +130,7 @@ load_contractor_balances as (  /* contractor balances joined with withdrawals an
             on b.transaction_id = m.transaction_id
         left join {{ ref('int_transactions') }} as ft
             on b.transaction_id = ft.transaction_id
-        left join {{ ref('int_credit_notes') }} as cn
+        left join int_credit_notes as cn
             on iff(b.contract_id = -218, try_cast(ft.item_id as int), ft.invoice_id) = cn.invoice_id
     where b.transaction_type = 'pay_out'
 ),
