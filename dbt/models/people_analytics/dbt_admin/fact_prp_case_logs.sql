@@ -23,7 +23,7 @@ with final as (
         department,
         department_head,
         job_title,
-        try_to_date(trim(start_date), 'MM/DD/YYYY') as start_date,
+        start_date,
         tenure_months,
         case_type,
         case_status,
@@ -32,13 +32,13 @@ with final as (
         prp_case_owner,
         assigned_hrbp,
         disciplinary_action,
-        try_to_date(trim(pip_start), 'MM/DD/YYYY') as pip_start_date,
-        pip_close as pip_close_date,
-        try_to_date(trim(prp_closed_date), 'MM/DD/YYYY') as prp_closed_date,
+        pip_start_date,
+        pip_close_date,
+        prp_closed_date,
         outcome,
         notice_period_paid,
         severance,
-        try_to_date(trim(planned_term_date), 'MM/DD/YYYY') as planned_term_date,
+        planned_term_date,
         exit_interview_status
     from {{ ref('stg_deel__prp_case_logs') }}
 )
