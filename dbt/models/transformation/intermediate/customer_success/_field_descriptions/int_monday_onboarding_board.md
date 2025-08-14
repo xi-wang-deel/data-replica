@@ -120,7 +120,7 @@ Status of the onboarding kick-off call or meeting.
 Progress status of payroll activation for the client.
 {% enddocs %}
 
-{% docs int_monday_onboarding_board__discovery_call_status %}
+{% docs int_monday_onboarding_board__discovery_cmilestone_status %}
 Status of the discovery call during onboarding.
 {% enddocs %}
 

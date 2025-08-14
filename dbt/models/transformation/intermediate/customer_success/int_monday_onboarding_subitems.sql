@@ -60,9 +60,8 @@ with items as (
 ),
 
 column_values as (
-    select
-        *,
-        -- {{ dbt_utils.generate_surrogate_key(['board_id', 'item_id']) }} as unique_id
+    select *
+    -- {{ dbt_utils.generate_surrogate_key(['board_id', 'item_id']) }} as unique_id
     from {{ ref('stg_monday__column_value') }}
 ),
 
@@ -73,19 +72,19 @@ onboarding_column_values as (
         items_2.item_name as plan_name,
         -- Loop through each key-value pair in the `column_name_map` dictionary defined on top.
         -- `column_title` is the key (e.g., specific title of a custom column in a Monday board), `column_name` is the alias of the final column.
-    {% for column_title, column_name in column_name_map.items() %}
+        {% for column_title, column_name in column_name_map.items() %}
         -- Selects the maximum value of `cv.column_text` where the `cv.column_title` matches the current `column_title`
-        max(
-            case
-                when cv.column_title = {{ column_title | tojson | replace('"', "'") }} then cv.column_text
-            end
-        ) as {{ column_name }}{% if not loop.last %},{% endif %}
-    {% endfor %}
+            max(
+                case
+                    when cv.column_title = {{ column_title | tojson | replace('"', "'") }} then cv.column_text
+                end
+            ) as {{ column_name }}{% if not loop.last %},{% endif %}
+        {% endfor %}
     from items
         left join column_values as cv
             on items.parent_item_id = cv.item_id
         left join items as items_2
-            on items_2.item_id = cv.item_id
+            on cv.item_id = items_2.item_id
     where items.parent_item_id is not null
     group by 1, 2, 3
 ),
@@ -153,14 +152,14 @@ final as (
         ocv.plan_name,
         -- Loop through each key-value pair in the `milestone_name_map` dictionary defined on top.
         -- `milestone` is the key (e.g., the name of a milestone), `column_name` is the value (e.g., the alias for the column)
-    {% for milestone, column_name in milestone_name_map.items() %}
+        {% for milestone, column_name in milestone_name_map.items() %}
         -- Selects the maximum `status` value for each milestone where the milestone_tracking matches the current milestone.
-        max(
-            case
-                when milestone_gs_mapping.milestone_tracking = '{{ milestone }}' then milestone_gs_mapping.status
-            end
-        ) as {{ column_name }}{% if not loop.last %},{% endif %}
-    {% endfor %}
+            max(
+                case
+                    when milestone_gs_mapping.milestone_tracking = '{{ milestone }}' then milestone_gs_mapping.status
+                end
+            ) as {{ column_name }}{% if not loop.last %},{% endif %}
+        {% endfor %}
     from onboarding_column_values as ocv
         left join milestone_gs_mapping
             on ocv.item_id = milestone_gs_mapping.item_id
@@ -169,7 +168,7 @@ final as (
 
 select
     -- ids
-    parent_item_id as unique_key,
+    parent_item_id::string as unique_key,
     board_plan_id,
     workspace_id,
     gsid,

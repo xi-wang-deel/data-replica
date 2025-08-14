@@ -114,9 +114,9 @@ models:
         description: |
           {{ doc("int_monday_onboarding_board__payroll_activation_status") }}
       
-      - name: discovery_call_status
+      - name: discovery_cmilestone_status
         description: |
-          {{ doc("int_monday_onboarding_board__discovery_call_status") }}
+          {{ doc("int_monday_onboarding_board__discovery_cmilestone_status") }}
       
       - name: ee_onboarding_status
         description: |
