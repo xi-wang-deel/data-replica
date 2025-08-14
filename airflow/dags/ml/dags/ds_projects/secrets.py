@@ -11,6 +11,7 @@ def secrets_and_env_vars():
         # "EMPLOYER_COST_URL": "EMPLOYER_COST_URL",
         "GOOGLE_VISION_KEY": "GOOGLE_VISION_KEY",
         "KENDRA_INDEX": "KENDRA_INDEX",
+        "ML_S3_MODELS_PATH": "ML_S3_MODELS_PATH",
         "OCR_BUCKET": "OCR_BUCKET",
         "OPENAI_API_KEY": "OPENAI_API_KEY",
         "OPENAI_KEY": "OPENAI_API_KEY",
