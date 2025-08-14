@@ -4,7 +4,6 @@
     schema = 'revenue',
     tags = ['hourly', 'revenue']
 ) }}
-
 with final as (
     --unifying hourly and service reports together
     select

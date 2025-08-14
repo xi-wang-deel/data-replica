@@ -14,7 +14,8 @@ with final as (
         -- IDs
         id as servicereports_id,
         profileid as profile_id,
-        periodid as period_id,
+        --expected format is YYYY-MM, but we had a pipeline issue receiving in YYYY-MM-DD. THis solves that while dev fixes the problem
+        coalesce(to_char(try_to_date(periodid, 'YYYY-MM-DD'), 'YYYY-MM'), periodid) as period_id,
         equipmentid as equipment_id,
         contractid as contract_id,
         organizationid as organization_id,
@@ -48,7 +49,6 @@ with final as (
     where
         _fivetran_deleted = false
         and deleted_at is null
-        and id != '30595700'
 )
 
 select *

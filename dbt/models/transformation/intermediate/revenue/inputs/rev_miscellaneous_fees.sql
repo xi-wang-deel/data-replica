@@ -12,7 +12,6 @@
     'deel_ats_subscriptions', 'deel_workforce_planning_subscriptions')
     %}
 
-
 {% set miscellaneous_annual_fees = ('global_hr_dpo_as_a_service_annual_subscription_fee')
     %}
 
