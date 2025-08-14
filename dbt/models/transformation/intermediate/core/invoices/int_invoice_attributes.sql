@@ -360,14 +360,16 @@ eor_gp_payout_status as (
         left join {{ ref('int_invoice_payroll_mapping') }} as im
             on i.invoice_id = im.invoice_id
         left join {{ ref('int_payment_requests') }} as pr
-            on im.payroll_event_id = pr.payroll_event_id
+            on
+                im.payroll_event_id = pr.payroll_event_id
+                and pr.status in ('SUCCEEDED', 'PENDING')
         left join {{ ref('stg_deel_public__payroll_funding') }} as pf
             on i.invoice_id = pf.funding_invoice_id
         left join {{ ref('int_payment_requests') }} as gp_pr
-            on pf.payroll_event_external_id = gp_pr.payroll_event_id
-    where
-        i.status in ('pending', 'processing')
-        and i.amount > 0
+            on
+                pf.payroll_event_external_id = gp_pr.payroll_event_id
+                and pr.status in ('SUCCEEDED', 'PENDING')
+    where i.amount > 0
     group by all
 ),
 
@@ -383,8 +385,9 @@ peo_payment_request_status as (
         left join invoices as i
             on pf.funding_invoice_id = i.invoice_id
     where
-        i.status in ('pending', 'processing')
-        and i.amount > 0
+        i.amount > 0
+        and i.type ilike '%peo%'
+        and pp.status in ('PENDING', 'SUCCEEDED')
 ),
 
 -- this way allows us to calculate DBC for invoices post april 2025
@@ -628,10 +631,10 @@ invoice_contract_type_attributes as (
             when invoice_categories = 'Deposit' then 'Deposit'
         end as pay_in_type,
         case
-            when product_category_custom = 'EOR' and ps1.eor_payout_status != 'NEW' and ps1.eor_payout_status is not null then 'Paid Out to Worker'
+            when product_category_custom = 'EOR' and ps1.eor_payout_status is not null then 'Paid Out to Worker'
             when i.is_paid_to_contractor and pay_in_type = 'Payroll' then 'Paid Out to Worker'
-            when product_category_custom = 'PEO' and ps2.peo_payout_status != 'NEW' and ps2.peo_payout_status is not null then 'Paid Out to Worker'
-            when product_category_custom = 'Global Payroll' and ps1.gp_payout_status != 'NEW' and ps1.gp_payout_status is not null
+            when product_category_custom = 'PEO' and ps2.peo_payout_status is not null then 'Paid Out to Worker'
+            when product_category_custom = 'Global Payroll' and ps1.gp_payout_status is not null
                 then 'Paid Out to Worker'
             when pay_in_type = 'Payroll' then 'Not Paid Out to Worker'
         end as payout_status,
