@@ -759,6 +759,12 @@ view: dim_legal_entity {
     sql: ${TABLE}.has_embedded_managed_experience_enabled ;;
   }
 
+  dimension: prism_client_id {
+    type: string
+    description: "PrismHR generated client id, can be null if the PrismHR sync is not executed or failed"
+    sql: ${TABLE}.prism_client_id ;;
+  }
+
 #}
 
 

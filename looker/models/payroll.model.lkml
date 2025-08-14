@@ -3175,9 +3175,16 @@ explore: rpt_payroll_complexity_by_entity {
 }
 
 explore: fact_admin_tags {
-  view_label: "» PYG Migration Reporting"
+  view_label: "» PYG Organization Tags"
   label: "PYG Migration Reporting"
-  sql_always_where: ${fact_admin_tags.tag_id} in ('1732', '2999', '2565', '2966', '3032', '2564', '3033', '2566') and  ${fact_admin_tags.organization_id} is not null;;
+  sql_always_where: ${fact_admin_tags.tag_id} in ('1732', '2565', '2564', '2566') and  ${fact_admin_tags.organization_id} is not null;;
+
+  join: derived_pyg_migration_tags {
+    view_label: "PYG Statuses Tags"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_admin_tags.organization_id} =  ${derived_pyg_migration_tags.organization_id};;
+  }
 
   join: dim_legal_entity {
     view_label: "Legal Entities"
