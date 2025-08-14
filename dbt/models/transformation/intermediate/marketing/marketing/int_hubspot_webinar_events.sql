@@ -17,7 +17,10 @@ These two sources will be unified into objects_marketing_event_list_uploads.
 
 Until completed, a manual whitelist identifies specific deel webinar events ensure comprehensive data coverage and to prevent duplicates from both sources.
 */
-{% set deel_webinars_manual_upload_whitelist = ('the roi of payroll transformation: lessons from global companies', 'placeholder') %}
+{% set deel_webinars_manual_upload_whitelist =
+    ('the roi of payroll transformation: lessons from global companies', 'scaling your business globally: challenges, strategies and opportunities',
+    'real-time payroll: discover game-changing payroll speeds', 'master global payroll: strategies for payroll leaders', 'can global payroll truly exist?')
+%}
 
 -- records coming from integrations like Swoogo
 with integration_events as (
