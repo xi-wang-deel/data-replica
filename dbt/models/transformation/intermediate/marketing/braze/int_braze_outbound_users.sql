@@ -31,7 +31,9 @@ profiles as (
         {{ ref('int_profile') }} as i
         left join unsubscribe_info as ui
             on i.email = ui.email
-    where not is_unsubscribed
+    where
+        not is_unsubscribed
+        and i.email not like ('%service.account%')
 ),
 
 roles as (
@@ -46,6 +48,7 @@ roles as (
 enriched_fields as (
     select
         deel_client_profile_id,
+        account_user_email,
         department_enriched,
         hire_date_enriched,
         job_title_enriched,
@@ -87,7 +90,7 @@ final as (
             on p.profile_id = r.profile_id
 
         left join enriched_fields as e
-            on p.profile_id = e.deel_client_profile_id
+            on p.email = e.account_user_email
 )
 
 select * from final
