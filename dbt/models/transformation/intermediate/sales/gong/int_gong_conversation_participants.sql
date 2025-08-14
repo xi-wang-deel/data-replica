@@ -27,8 +27,8 @@ salesforce_users as (
     from {{ ref('stg_salesforce_deel__users') }}
     -- filters to avoid duplicities
     where
-        sales_role is not null
-        and email not in ('evan@letsdeel.com')
+        (sales_role is not null or cs_role is not null)
+        and email not in ('evan@letsdeel.com', 'success@deel.com', 'grace@deel.com')
 ),
 
 final as (

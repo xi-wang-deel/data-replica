@@ -12,6 +12,7 @@ models:
         data_tests:
           - unique
           - not_null
+
       - name: sf_creator_id
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__sf_creator_id") }}
@@ -223,3 +224,7 @@ models:
       - name: is_csm_lead
         description: |
           {{ doc("int_gainsight_activity_timeline__is_csm_lead") }}
+      
+      - name: duration_in_mins
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__duration_in_mins") }}

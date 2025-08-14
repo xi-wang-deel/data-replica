@@ -226,3 +226,11 @@ Flag indicating whether or not the CSM's segment has been manually overriden.
 {% docs cs_workforce_management__reporting_date %}
 Date for which the information is extracted.
 {% enddocs %}
+
+{% docs cs_workforce_management__total_minutes_called %}
+Sum of minutes spent in a gong call or meeting per day and csm.
+{% enddocs %}
+
+{% docs cs_workforce_management__total_calls %}
+Total number of gong call or meeting per day and csm.
+{% enddocs %}

@@ -215,6 +215,17 @@ revenue as (
     group by all
 ),
 
+activities as (
+    select
+        sf_owner_id,
+        created_date,
+        sum(duration_in_mins) as total_minutes_called,
+        count(activity_id) as total_calls
+    from {{ ref('int_gainsight_activity_timeline') }}
+    where type_name in ('Call', 'Meeting')
+    group by 1, 2
+),
+
 csm_daily_enriched as (
     select
         oe.reporting_date,
@@ -233,8 +244,9 @@ csm_daily_enriched as (
             oe.csm_job_title_client_revenue_segment
         ) as csm_segment_final_,
         is_csm_ramping_up,
+        act.total_minutes_called,
+        act.total_calls,
         ifnull(acbpoc.org_count, 0) >= 10 as is_peo_csm_,
-        --
         count(oe.organization_id) as organization_count,
         count(case when not oe.is_scale then oe.organization_id end) as organization_count_excluding_scale,
 
@@ -300,6 +312,10 @@ csm_daily_enriched as (
             on
                 oe.last_complete_month = r.reporting_month
                 and oe.organization_id = r.organization_id
+        left join activities as act
+            on
+                oe.reporting_date = act.created_date
+                and oe.csm_id = act.sf_owner_id
 
     group by all
 ),
@@ -458,6 +474,8 @@ final as (
         c.smbl1_weight,
         c.smbl2_weight,
         c.smbl3_weight,
+        c.total_minutes_called,
+        c.total_calls,
 
         -- Booleans --
         c.is_csm_ramping_up,

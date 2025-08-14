@@ -89,7 +89,6 @@ with final as (
                     when lower(title) like '{{ pattern }}' then '{{ role }}'
                 {% endfor %}
             {% endfor %}
-            else 'other'
         end as cs_role,
         case
             when role_c in {{ sdr_related_roles }} then 'SDR'

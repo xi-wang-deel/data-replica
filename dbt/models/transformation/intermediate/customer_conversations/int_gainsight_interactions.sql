@@ -9,7 +9,7 @@
 with tasks as (
 
     select
-        a.activity_id::string as interaction_key,
+        a.activity_timeline_id::string as interaction_key,
         'WIP' as conversation_key,
         'gainsight' as channel,
         a.subject,

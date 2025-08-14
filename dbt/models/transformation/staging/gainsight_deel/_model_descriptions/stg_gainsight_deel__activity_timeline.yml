@@ -18,3 +18,7 @@ models:
       - name: escalation_link
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__escalation_link") }}
+      
+      - name: duration_in_mins
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__duration_in_mins") }}

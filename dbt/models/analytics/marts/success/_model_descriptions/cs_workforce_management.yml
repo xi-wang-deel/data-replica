@@ -221,3 +221,11 @@ models:
       - name: reporting_date
         description: |
           {{ doc("cs_workforce_management__reporting_date") }}
+      
+      - name: total_minutes_called
+        description: |
+          {{ doc("cs_workforce_management__total_minutes_called") }}
+      
+      - name: total_calls
+        description: |
+          {{ doc("cs_workforce_management__total_calls") }}

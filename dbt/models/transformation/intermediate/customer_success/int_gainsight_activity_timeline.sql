@@ -8,14 +8,157 @@
   )
 }}
 
-with activity_timeline as (
+with gs_activity_timeline as (
+    select
+        act.activity_timeline_id,
+        act.sf_creator_id,
+        act.sf_last_modifier_id,
+        act.gs_creator_id,
+        act.activity_id,
+        act.gs_owner_id,
+        gs_user.sf_user_id as sf_owner_id,
+        gs_user.email as owner_email,
+        act.gs_company_id,
+        act.sf_account_id,
+        act.user_email,
+        act.user_name,
+        act.notes_plain_text,
+        act.type_name,
+        act.reporting_category,
+        act.source,
+        act.notes,
+        act.subject,
+        act.notes_context,
+        act.notes_one_line_description,
+        act.context_id as success_plan_id,
+        act.onboarding_delay_reason,
+        act.onboarding_timeline_update_type,
+        act.escalation_link,
+        act.is_client_visit_request_approval,
+        act.is_escalation,
+        act.is_future_expansion_opp,
+        act.is_gp_pitch,
+        act.is_sent_to_slack,
+        act.has_the_issue_been_escalated,
+        act.is_issue_raised_in_fast_lane,
+        act.is_addressable,
+        act.is_prod_ops_feedback_logged,
+        act.is_approved,
+        act.is_integration_live,
+        act.is_declined_qbr_meeting,
+        act.is_submitted_referral,
+        act.is_decision_maker_attended,
+        act.duration_in_mins,
+        act.activity_date,
+        act.created_date,
+        act.activity_at,
+        act.created_at,
+        act.updated_at,
+        act._fivetran_synced,
+        gs_company.organization_id,
+    from {{ ref('stg_gainsight_deel__activity_timeline') }} as act
+    left join {{ ref('stg_gainsight_deel__company') }} as gs_company
+        on act.gs_company_id = gs_company.gs_company_id
+    left join {{ ref('stg_gainsight_deel__user') }} as gs_user
+            on act.gs_owner_id = gs_user.gs_user_id
+    -- Removing the gong activities that are here to avoid dups (not all gong activities are in GS)
+    where act.source != 'Gong IO'
+    and act.subject not like '%Gong%'
+),
+
+gong_activities as (
+    select
+        gc.*,
+        cc.object_id as sf_account_id,
+        org.organization_id
+    from {{ ref('gong_conversations') }} as gc
+        left join {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cc
+            on cc.conversation_key = gc.conversation_key
+        left join {{ ref('stg_gong_data_cloud__calls') }} as call
+            on call.conversation_key = gc.conversation_key
+        left join {{ ref('stg_salesforce_deel__accounts') }} as org
+            on org.account_id = cc.object_id
+        where
+            cc.object_type = 'account'
+            and lower(call.status) = 'completed'
+            and gc.only_deel_attendees = false
+    -- Some calls are linked to two accounts, we only take one
+    qualify row_number() over (partition by gc.salesforce_user_id_list, gc.conversation_id order by call.call_start_date desc) = 1
+),
+
+gong_activities_exploded_sf_user as (
+    -- This explodes the activities at participant id level
+    select
+        trim(f.value) as sf_owner_id,
+        gong_activities.*
+    from gong_activities,
+        lateral flatten(input => split(salesforce_user_id_list, '|')) f
+),
+
+gong_activity_timeline as (
+        select
+            {{ dbt_utils.generate_surrogate_key(['conversation_id', 'sf_owner_id']) }} as activity_timeline_id,
+            null as sf_creator_id,
+            null as sf_last_modifier_id,
+            null as gs_creator_id,
+            conversation_id as activity_id,
+            null as gs_owner_id,
+            sf_owner_id,
+            null as owner_email,
+            null as gs_company_id,
+            sf_account_id,
+            null as user_email,
+            null as user_name,
+            null as notes_plain_text,
+            'Call' as type_name,
+            null as reporting_category,
+            'Gong' as source,
+            null as notes,
+            conversation_title as subject,
+            null as notes_context,
+            null as notes_one_line_description,
+            null as success_plan_id,
+            null as onboarding_delay_reason,
+            null as onboarding_timeline_update_type,
+            null as escalation_link,
+            null as is_client_visit_request_approval,
+            null as is_escalation,
+            null as is_future_expansion_opp,
+            null as is_gp_pitch,
+            null as is_sent_to_slack,
+            null as has_the_issue_been_escalated,
+            null as is_issue_raised_in_fast_lane,
+            null as is_addressable,
+            null as is_prod_ops_feedback_logged,
+            null as is_approved,
+            null as is_integration_live,
+            null as is_declined_qbr_meeting,
+            null as is_submitted_referral,
+            null as is_decision_maker_attended,
+            call_duration_minutes as duration_in_mins,
+            conversation_start_date as activity_date,
+            conversation_start_date as created_date,
+            conversation_start_date::timestamp as activity_at,
+            conversation_start_date::timestamp as created_at,
+            conversation_start_date::timestamp as updated_at,
+            null as _fivetran_synced,
+            organization_id,
+        from gong_activities_exploded_sf_user
+),
+
+activities as (
     select *
-    from {{ ref('stg_gainsight_deel__activity_timeline') }}
+    from gs_activity_timeline
+
+    union all
+
+    select *
+    from gong_activity_timeline
 ),
 
 current_onboarding_timeline as (
     select
-        context_id,
+        context_id as success_plan_id,
         activity_date as gainsight_latest_activity_date,
         notes_plain_text as current_notes_plain_text,
         onboarding_delay_reason as current_onboarding_delay_reason,
@@ -25,28 +168,14 @@ current_onboarding_timeline as (
     qualify row_number() over (partition by context_id order by activity_date desc) = 1
 ),
 
-gs_user as (
-    select
-        gs_user_id,
-        sf_user_id,
-        email as user_email
-    from {{ ref('stg_gainsight_deel__user') }}
-),
 
 salesforce_users as (
     select
         user_id,
         title,
-        cs_role
+        cs_role,
+        email
     from {{ ref('int_salesforce_users') }}
-),
-
-gs_company as (
-    select
-        gs_company_id,
-        sf_account_id,
-        organization_id
-    from {{ ref('stg_gainsight_deel__company') }}
 ),
 
 final as (
@@ -58,11 +187,11 @@ final as (
         act.gs_creator_id,
         act.activity_id,
         act.gs_owner_id,
-        gs_user.sf_user_id as sf_owner_id,
-        gs_user.user_email as owner_email,
+        act.sf_owner_id,
+        coalesce(act.owner_email, su.email) as owner_email,
         act.gs_company_id,
         act.sf_account_id,
-        gs_company.organization_id,
+        act.organization_id,
 
         -- Strings
         act.user_email,
@@ -80,7 +209,7 @@ final as (
         act.subject,
         act.notes_context,
         act.notes_one_line_description,
-        act.context_id as success_plan_id,
+        act.success_plan_id,
         act.onboarding_delay_reason,
         act.onboarding_timeline_update_type,
         act.escalation_link,
@@ -104,6 +233,9 @@ final as (
         act.is_submitted_referral,
         act.is_decision_maker_attended,
 
+        -- Numerics
+        duration_in_mins,
+
         -- Dates
         act.activity_date,
         act.created_date,
@@ -115,15 +247,12 @@ final as (
         act.updated_at,
         act._fivetran_synced
 
-    from activity_timeline as act
-        left join gs_user as gs_user
-            on act.gs_owner_id = gs_user.gs_user_id
-        left join gs_company as gs_company
-            on act.gs_company_id = gs_company.gs_company_id
+    from activities as act
         left join current_onboarding_timeline as onboarding
-            on act.context_id = onboarding.context_id
+            on act.success_plan_id = onboarding.success_plan_id
         left join salesforce_users as su
-            on gs_user.sf_user_id = su.user_id
+            on act.sf_owner_id = su.user_id
+    where su.cs_role is not null
 )
 
 select *

@@ -184,3 +184,7 @@ Notes context of the activity timeline.
 {% docs stg_gainsight_deel__activity_timeline__notes_one_line_description %}
 Brief description of activity timeline.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__duration_in_mins %}
+Minutes the activity lasted.
+{% enddocs %}

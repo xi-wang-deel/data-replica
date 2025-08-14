@@ -55,6 +55,9 @@ with final as (
         ant_submitted_referral_c as is_submitted_referral,
         ant_decision_maker_attended_c as is_decision_maker_attended,
 
+        -- Numerics
+        duration_in_mins,
+
         -- Dates
         activity_date::date as activity_date,
         created_date::date as created_date,
