@@ -2522,4 +2522,11 @@ for the last three months from the last paid invoice. The field is pulled from i
     description: "Flag (T/F) indicating if mental_health benefit is mandatory for the employee, empty for IC and PEO contracts"
   }
 
+  dimension: is_ben_admin {
+    group_label: "Benefits"
+    type: yesno
+    sql: ${TABLE}.is_ben_admin ;;
+    description: "Flag (T/F) indicating if benefit is managed through internal benAdmin"
+  }
+
   }
