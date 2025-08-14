@@ -45,10 +45,10 @@ with final as (
         nullif(people_manager_yesno, '')::boolean as is_manager,
         -- Dates
         try_to_date(trim(prp_closed_date), 'MM/DD/YYYY') as prp_closed_date,
-        try_to_date(trim(intake_date), 'MM/DD/YYYY') as intake_date,
+        intake_date::date as intake_date,
         try_to_date(trim(start_date), 'MM/DD/YYYY') as start_date,
         try_to_date(trim(planned_or_actual_term_date_mmddyyyy), 'MM/DD/YYYY') as planned_term_date,
-        try_to_date(trim(pipdpc_close), 'MM/DD/YYYY') as pip_close_date,
+        pipdpc_close::date as pip_close_date,
         try_to_date(trim(pipdpc_start), 'MM/DD/YYYY') as pip_start_date,
 
         -- Timestamps
