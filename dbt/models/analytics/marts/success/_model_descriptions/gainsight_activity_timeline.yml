@@ -150,3 +150,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__updated_at") }}
+      
+      - name: duration_in_mins
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__duration_in_mins") }}

@@ -53,6 +53,9 @@ final as (
         is_submitted_referral,
         is_decision_maker_attended,
 
+        -- Numerics
+        duration_in_mins,
+
         -- Dates
         activity_date,
         created_date,
