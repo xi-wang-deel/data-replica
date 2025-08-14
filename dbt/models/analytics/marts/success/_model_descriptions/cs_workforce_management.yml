@@ -206,9 +206,9 @@ models:
         description: |
           {{ doc("cs_workforce_management__is_csm_ramping_up") }}
 
-      - name: has_ten_peo_orgs
+      - name: is_peo_csm
         description: |
-          {{ doc("cs_workforce_management__has_ten_peo_orgs") }}
+          {{ doc("cs_workforce_management__is_peo_csm") }}
 
       - name: is_last_available_reporting_date
         description: |

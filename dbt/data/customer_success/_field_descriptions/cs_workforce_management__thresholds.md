@@ -8,8 +8,8 @@ Organization Region.
 Organization CSM segment.
 {% enddocs %}
 
-{% docs cs_workforce_management__thresholds__has_ten_peo_orgs %}
-Flag indicating whether or not the CSM has 10 or more organizations with PEO.
+{% docs cs_workforce_management__thresholds__is_peo_csm %}
+Flag indicating whether or not the CSM is a PEO CSM.
 {% enddocs %}
 
 {% docs cs_workforce_management__thresholds__max_logos %}

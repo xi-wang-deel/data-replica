@@ -211,8 +211,8 @@ BoB weight of an organization in the 'SMB L3' segment - to be used for pivoting 
 Flag indicating whether or not the CSM has started their employment within the previous 45 days.
 {% enddocs %}
 
-{% docs cs_workforce_management__has_ten_peo_orgs %}
-Flag indicating whether or not the CSM has 10 or more organizations with PEO.
+{% docs cs_workforce_management__is_peo_csm %}
+Flag indicating whether or not the CSM is a PEO CSM (has 10 or more PEO organizations, or was appointed as such by CS Leadership).
 {% enddocs %}
 
 {% docs cs_workforce_management__is_last_available_reporting_date %}

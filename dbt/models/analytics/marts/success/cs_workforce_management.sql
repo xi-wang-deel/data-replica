@@ -231,9 +231,9 @@ csm_daily_enriched as (
             acbcts.csm_bob_client_ts_segment,
             ' ',
             oe.csm_job_title_client_revenue_segment
-        ) as csm_segment_final,
+        ) as csm_segment_final_,
         is_csm_ramping_up,
-        ifnull(acbpoc.org_count, 0) >= 10 as has_ten_peo_orgs,
+        ifnull(acbpoc.org_count, 0) >= 10 as is_peo_csm_,
         --
         count(oe.organization_id) as organization_count,
         count(case when not oe.is_scale then oe.organization_id end) as organization_count_excluding_scale,
@@ -304,75 +304,101 @@ csm_daily_enriched as (
     group by all
 ),
 
+cde_segment_override as (
+    select
+        cde.* exclude (csm_segment_final_, is_peo_csm_),
+        -- Segment overrides prevail over both csm_segment_final and csm_segment_final_with_peo
+        coalesce(
+            cso.csm_segment_override,
+            cde.csm_segment_final_
+        ) as csm_segment_final,
+        coalesce(
+            cso.is_peo_csm_override,
+            cde.is_peo_csm_
+        ) as is_peo_csm,
+        iff(
+            is_peo_csm,
+            '(peo)',
+            csm_segment_final
+        ) as csm_segment_final_with_peo,
+        cso.csm_id is not null as is_csm_segment_overridden
+
+    from
+        csm_daily_enriched as cde
+        left join csm_segment_override as cso
+            on 
+                cde.csm_id = cso.csm_id
+),
+
 calculation as (
     select
-        cde.*,
+        cdeso.*,
         max(case when 
-            cde.csm_segment_final = t.segment
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
+            cdeso.csm_segment_final = t.segment
+            and cdeso.is_peo_csm = t.is_peo_csm
             then t.max_logos
         end) as max_logos,
         max(case when 
-            cde.csm_segment_final = t.segment
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
+            cdeso.csm_segment_final = t.segment
+            and cdeso.is_peo_csm = t.is_peo_csm
             then t.segment_weight
         end) as segment_weight,
         max(case when 
-            cde.csm_segment_final = t.segment
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
+            cdeso.csm_segment_final = t.segment
+            and cdeso.is_peo_csm = t.is_peo_csm
             then t.ideal_book_size
         end) as ideal_book_size_usd,
         max(case when 
             t.segment = 'ent l1' 
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
-            then t.segment_weight 
+            and cdeso.is_peo_csm = t.is_peo_csm
+            then t.segment_weight
         end) as entl1_weight,
         max(case when 
             t.segment = 'ent l2' 
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
-            then t.segment_weight 
+            and cdeso.is_peo_csm = t.is_peo_csm
+            then t.segment_weight
         end) as entl2_weight,
         max(case when 
             t.segment = 'ent l3' 
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
-            then t.segment_weight 
+            and cdeso.is_peo_csm = t.is_peo_csm
+            then t.segment_weight
         end) as entl3_weight,
         max(case when 
             t.segment = 'mm l1' 
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
-            then t.segment_weight 
+            and cdeso.is_peo_csm = t.is_peo_csm
+            then t.segment_weight
         end) as mml1_weight,
         max(case when 
             t.segment = 'mm l2' 
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
-            then t.segment_weight 
+            and cdeso.is_peo_csm = t.is_peo_csm
+            then t.segment_weight
         end) as mml2_weight,
         max(case when 
             t.segment = 'mm l3' 
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
-            then t.segment_weight 
+            and cdeso.is_peo_csm = t.is_peo_csm
+            then t.segment_weight
         end) as mml3_weight,
         max(case when 
             t.segment = 'smb l1' 
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
-            then t.segment_weight 
+            and cdeso.is_peo_csm = t.is_peo_csm
+            then t.segment_weight
         end) as smbl1_weight,
         max(case when 
             t.segment = 'smb l2' 
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
-            then t.segment_weight 
+            and cdeso.is_peo_csm = t.is_peo_csm
+            then t.segment_weight
         end) as smbl2_weight,
         max(case when 
             t.segment = 'smb l3' 
-            and cde.has_ten_peo_orgs = t.has_ten_peo_orgs
-            then t.segment_weight 
+            and cdeso.is_peo_csm = t.is_peo_csm
+            then t.segment_weight
         end) as smbl3_weight
 
     from
-        csm_daily_enriched as cde
+        cde_segment_override as cdeso
         left join thresholds as t
             on
-                cde.csm_region_final = t.region
+                cdeso.csm_region_final = t.region
 
     group by all
 ),
@@ -392,19 +418,8 @@ final as (
         c.csm_job_title_adjusted,
         c.csm_job_title_client_revenue_segment,
         c.csm_bob_client_ts_segment,
-        -- Segment overrides prevail over both csm_segment_final and csm_segment_final_with_peo
-        coalesce(
-            cso.csm_segment_override,
-            c.csm_segment_final
-        ) as csm_segment_final,
-        coalesce(
-            cso.csm_segment_override,
-            iff(
-                c.has_ten_peo_orgs,
-                '(peo)',
-                c.csm_segment_final
-            )
-        ) as csm_segment_final_with_peo,
+        c.csm_segment_final,
+        c.csm_segment_final_with_peo,
 
         -- Numeric --
         c.organization_count,
@@ -446,17 +461,15 @@ final as (
 
         -- Booleans --
         c.is_csm_ramping_up,
-        c.has_ten_peo_orgs,
+        c.is_peo_csm,
         c.is_last_available_reporting_date,
-        cso.csm_id is not null as is_csm_segment_overridden,
+        c.is_csm_segment_overridden,
 
         -- Dates / Timestamps --
         c.reporting_date
 
     from 
         calculation as c
-        left join csm_segment_override as cso
-            on c.csm_id = cso.csm_id
 )
 
 select *

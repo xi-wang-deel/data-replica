@@ -15,3 +15,7 @@ seeds:
       - name: csm_segment_override
         description: |
           {{ doc("cs_workforce_management__csm_segment_override__csm_segment_override") }}
+
+      - name: is_peo_csm_override
+        description: |
+          {{ doc("cs_workforce_management__csm_segment_override__is_peo_csm_override") }}

@@ -15,9 +15,9 @@ seeds:
         description: |
           {{ doc("cs_workforce_management__thresholds__segment") }}
 
-      - name: has_ten_peo_orgs
+      - name: is_peo_csm
         description: |
-          {{ doc("cs_workforce_management__thresholds__has_ten_peo_orgs") }}
+          {{ doc("cs_workforce_management__thresholds__is_peo_csm") }}
 
       - name: max_logos
         description: |

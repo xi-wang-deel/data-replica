@@ -1,4 +1,4 @@
-region,segment,has_ten_peo_orgs,max_logos,segment_weight,ideal_book_size
+region,segment,is_peo_csm,max_logos,segment_weight,ideal_book_size
 apac,ent l1,FALSE,15,0.067,"$8,000,000"
 apac,ent l2,FALSE,70,0.014,"$7,000,000"
 apac,ent l3,FALSE,140,0.007,"$6,000,000"
