@@ -676,6 +676,6 @@ models:
         description: |
           {{ doc("gainsight_organizations__hofy_admin_link") }}
       
-      - name: auto_renewal_or_end_date
+      - name: contract_end_date
         description: |
-          {{ doc("gainsight_organizations__auto_renewal_or_end_date") }}
+          {{ doc("gainsight_organizations__contract_end_date") }}
