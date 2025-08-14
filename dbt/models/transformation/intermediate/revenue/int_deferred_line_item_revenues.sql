@@ -4,8 +4,7 @@
     schema = 'revenue',
     tags = ['hourly']
 ) }}
-
-{% set annual = ('travel_insurance_annual', 'global_hr_consulting_annual_fee', 'equity_annual_fee', 'travel_insurance_annual')
+{% set annual = ('travel_insurance_annual', 'global_hr_consulting_annual_fee', 'equity_annual_fee', 'travel_insurance_annual', 'dpo_as_a_service_annual_subscription')
     %}
 
 with reports as (

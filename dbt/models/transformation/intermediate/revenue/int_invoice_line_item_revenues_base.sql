@@ -5,7 +5,7 @@
     tags = ['hourly'],
 ) }}
 
-{% set manual_stream_ids = ('115', '144', '78')
+{% set manual_stream_ids = ('115', '144', '78', '55')
     %}
 --Manual streams have inputs from Payroll Add-ons, Mobility Services and Deel Engage that can impact in line item reporting
 {% set ready_to_switch =
@@ -21,7 +21,9 @@
     '138', '132', '140', '141', '178',
     '179', '176', '177', '145', '81',
     '79', '65', '64', '46', '36', '147', '148', '182',
-    '183')
+    '183', '71', '54', '144', '56',
+    '170', '174', '173', '78', '73'
+    '54', '65', '55', '67', '172', '150')
     %}
 
 with base_line_items as (
