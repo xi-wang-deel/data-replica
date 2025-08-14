@@ -467,12 +467,12 @@ view: cs_workforce_management {
     description: "Flag indicating whether or not the CSM has started their employment within the previous 45 days."
   }
 
-  dimension: has_ten_peo_orgs {
+  dimension: is_peo_csm {
     group_label: "Booleans"
-    label: "Has 10+ PEO Orgs"
+    label: "Is PEO CSM"
     type: yesno
-    sql: ${TABLE}.has_ten_peo_orgs ;;
-    description: "Flag indicating whether or not the CSM has 10 or more organizations with PEO."
+    sql: ${TABLE}.is_peo_csm ;;
+    description: "Flag indicating whether or not the CSM is a PEO CSM (has 10 or more PEO organizations, or was appointed as such by CS Leadership)."
   }
 
   dimension: is_last_available_reporting_date {
