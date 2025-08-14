@@ -36,7 +36,8 @@ with final as (
         estimated_receive_on,
         purchase_order_supplier_reference
     from {{ source('deelit_public_stream', 'purchase_orders') }}
-
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 )
 
 select *

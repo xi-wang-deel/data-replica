@@ -24,7 +24,8 @@ with final as (
         warranty,
         receipt_status
     from {{ source('deelit_public_stream', 'purchase_order_items') }}
-
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 )
 
 select *

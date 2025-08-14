@@ -37,6 +37,8 @@ with final as (
         coalesce(recommended_retail_price_amount, tmp_unbundled_price_purchase_amount) as recommended_retail_price_amount,
         coalesce(recommended_retail_price_currency, tmp_unbundled_price_purchase_currency) as recommended_retail_price_currency
     from {{ source('deelit_public_stream', 'variant_prices') }}
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 )
 
 select *

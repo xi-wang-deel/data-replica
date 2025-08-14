@@ -16,7 +16,8 @@ with final as (
         hofy_warehouse_id,
         name
     from {{ source('deelit_public_stream', 'warehouses') }}
-
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 )
 
 select *

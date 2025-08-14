@@ -14,6 +14,8 @@ with final as (
         parent_product_category,
         coalesce(parent_product_category = 'devices', false) as is_device
     from {{ source('deelit_public_stream', 'product_category_hierarchy') }}
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 )
 
 select *

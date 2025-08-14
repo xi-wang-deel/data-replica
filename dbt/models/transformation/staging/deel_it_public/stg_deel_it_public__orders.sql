@@ -32,7 +32,8 @@ with final as (
         is_manager_order,
         temp_generated_field
     from {{ source('deelit_public_stream', 'orders') }}
-
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 )
 
 select *

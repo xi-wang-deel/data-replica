@@ -26,6 +26,8 @@ with final as (
         billing_address_id,
         shipping_address_id
     from {{ source('deelit_public_stream', 'suppliers') }}
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 
 )
 

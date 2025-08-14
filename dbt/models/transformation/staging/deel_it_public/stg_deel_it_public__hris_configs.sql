@@ -22,6 +22,8 @@ with final as (
         ) as idx_latest_sync
 
     from {{ source('deelit_public_stream', 'hris_configs') }}
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 
 )
 

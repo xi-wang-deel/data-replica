@@ -41,7 +41,8 @@ with final as (
         cast(updated_at as date) as updated_date,
         tracking_link
     from {{ source('deelit_public_stream', 'shipments') }}
-
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 )
 
 select *

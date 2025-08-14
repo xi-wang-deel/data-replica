@@ -18,6 +18,10 @@ models:
         description: |
           {{ doc("stg_deel_it_public__hofy_warehouses__type") }}
 
+      - name: countries_array
+        description: |
+          {{ doc("stg_deel_it_public__hofy_warehouses__countries_array") }}
+
       - name: is_main_hofy_warehouse
         description: |
           {{ doc("stg_deel_it_public__hofy_warehouses__is_main_hofy_warehouse") }}

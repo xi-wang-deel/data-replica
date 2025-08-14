@@ -33,7 +33,8 @@ with final as (
         warranty_payment_schema,
         express_delivery_requested
     from {{ source('deelit_public_stream', 'order_items') }}
-
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 )
 
 select *

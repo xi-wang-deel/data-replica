@@ -21,6 +21,8 @@ with final as (
         location,
         is_late
     from {{ source('deelit_public_stream', 'shipment_tracking_updates') }}
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 
 )
 

@@ -27,6 +27,8 @@ with final as (
         end as bundle_type
 
     from {{ source('deelit_public_stream', 'term_and_conditions') }}
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 
 )
 

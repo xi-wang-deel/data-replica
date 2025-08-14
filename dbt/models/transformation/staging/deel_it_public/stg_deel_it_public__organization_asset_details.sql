@@ -36,6 +36,8 @@ with final as (
     where
         "_meta/op" != 'd'
         and id != '00000000-0000-0000-0000-000000000000'
+    -- Estuary ingestion column to remove soft deletes
+    and "_meta/op" != 'd'
 
 )
 

@@ -19,6 +19,8 @@ with final as (
         device_tracked_limit
 
     from {{ source('deelit_public_stream', 'platform_tier_configs') }}
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 
 )
 

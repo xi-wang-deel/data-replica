@@ -51,3 +51,7 @@ TBD
 {% docs stg_deel_it_public__hofy_warehouses__countries %}
 TBD
 {% enddocs %}
+
+{% docs stg_deel_it_public__hofy_warehouses__countries_array %}
+TBD
+{% enddocs %}

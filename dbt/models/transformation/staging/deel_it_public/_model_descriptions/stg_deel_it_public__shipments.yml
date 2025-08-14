@@ -14,170 +14,114 @@ models:
           - unique
           - not_null
 
-      - name: to_warehouse_id
-        description: |
-          {{ doc("stg_deel_it_public__shipments__to_warehouse_id") }}
-      
-      - name: from_address_id
-        description: |
-          {{ doc("stg_deel_it_public__shipments__from_address_id") }}
-      
-      - name: from_user_id
-        description: |
-          {{ doc("stg_deel_it_public__shipments__from_user_id") }}
-      
       - name: public_id
         description: |
           {{ doc("stg_deel_it_public__shipments__public_id") }}
-      
-      - name: to_user_id
-        description: |
-          {{ doc("stg_deel_it_public__shipments__to_user_id") }}
-      
-      - name: assigned_user_id
-        description: |
-          {{ doc("stg_deel_it_public__shipments__assigned_user_id") }}
-      
-      - name: id_deprecated
-        description: |
-          {{ doc("stg_deel_it_public__shipments__id_deprecated") }}
-      
-      - name: to_address_id
-        description: |
-          {{ doc("stg_deel_it_public__shipments__to_address_id") }}
-      
-      - name: from_warehouse_id
-        description: |
-          {{ doc("stg_deel_it_public__shipments__from_warehouse_id") }}
-      
-      - name: purchase_order_id
-        description: |
-          {{ doc("stg_deel_it_public__shipments__purchase_order_id") }}
-      
-      - name: from_type
-        description: |
-          {{ doc("stg_deel_it_public__shipments__from_location") }}
-      
-      - name: tracking_exception_status
-        description: |
-          {{ doc("stg_deel_it_public__shipments__tracking_exception_status") }}
-      
-      - name: updated_by
-        description: |
-          {{ doc("stg_deel_it_public__shipments__updated_by") }}
-      
-      - name: to_type
-        description: |
-          {{ doc("stg_deel_it_public__shipments__to_location") }}
-      
-      - name: status
-        description: |
-          {{ doc("stg_deel_it_public__shipments__status") }}
-      
-      - name: notes
-        description: |
-          {{ doc("stg_deel_it_public__shipments__notes") }}
-      
-      - name: courier
-        description: |
-          {{ doc("stg_deel_it_public__shipments__courier") }}
-      
-      - name: created_by
-        description: |
-          {{ doc("stg_deel_it_public__shipments__created_by") }}
-      
-      - name: shipment_class
-        description: |
-          {{ doc("stg_deel_it_public__shipments__shipment_class") }}
-      
-      - name: courier_reference
-        description: |
-          {{ doc("stg_deel_it_public__shipments__courier_reference") }}
-      
-      - name: delivery_notes
-        description: |
-          {{ doc("stg_deel_it_public__shipments__delivery_notes") }}
-      
-      - name: expected_shipment_status
-        description: |
-          {{ doc("stg_deel_it_public__shipments__expected_shipment_status") }}
-      
-      - name: tracking_link
-        description: |
-          {{ doc("stg_deel_it_public__shipments__tracking_link") }}
-      
-      - name: number_of_boxes
-        description: |
-          {{ doc("stg_deel_it_public__shipments__number_of_boxes") }}
-      
-      - name: is_billable
-        description: |
-          {{ doc("stg_deel_it_public__shipments__is_billable") }}
-      
-      - name: is_late
-        description: |
-          {{ doc("stg_deel_it_public__shipments__is_late") }}
-      
-      - name: notify_on_status_update
-        description: |
-          {{ doc("stg_deel_it_public__shipments__notify_on_status_update") }}
-      
-      - name: generate_transfer_invoice
-        description: |
-          {{ doc("stg_deel_it_public__shipments__generate_transfer_invoice") }}
-      
-      - name: estimate_end_on
-        description: |
-          {{ doc("stg_deel_it_public__shipments__estimate_end_on") }}
-      
-      - name: with_courier_on
-        description: |
-          {{ doc("stg_deel_it_public__shipments__with_courier_on") }}
-      
-      - name: completed_on
-        description: |
-          {{ doc("stg_deel_it_public__shipments__completed_on") }}
-      
-      - name: canceled_on
-        description: |
-          {{ doc("stg_deel_it_public__shipments__canceled_on") }}
-      
-      - name: estimated_availability_end_on
-        description: |
-          {{ doc("stg_deel_it_public__shipments__estimated_availability_end_on") }}
-      
-      - name: estimate_start_on
-        description: |
-          {{ doc("stg_deel_it_public__shipments__estimate_start_on") }}
-      
-      - name: latest_with_courier_on
-        description: |
-          {{ doc("stg_deel_it_public__shipments__latest_with_courier_on") }}
-      
-      - name: scheduled_on
-        description: |
-          {{ doc("stg_deel_it_public__shipments__scheduled_on") }}
-      
-      - name: booked_on
-        description: |
-          {{ doc("stg_deel_it_public__shipments__booked_on") }}
-      
-      - name: estimated_availability_start_on
-        description: |
-          {{ doc("stg_deel_it_public__shipments__estimated_availability_start_on") }}
-      
-      - name: backorder_on
-        description: |
-          {{ doc("stg_deel_it_public__shipments__backorder_on") }}
-      
-      - name: updated_at
-        description: |
-          {{ doc("stg_deel_it_public__shipments__updated_at") }}
-      
-      - name: ready_for_courier_at
-        description: |
-          {{ doc("stg_deel_it_public__shipments__ready_for_courier_at") }}
-      
+
       - name: created_at
         description: |
           {{ doc("stg_deel_it_public__shipments__created_at") }}
+
+      - name: booked_on
+        description: |
+          {{ doc("stg_deel_it_public__shipments__booked_on") }}
+
+      - name: scheduled_on
+        description: |
+          {{ doc("stg_deel_it_public__shipments__scheduled_on") }}
+
+      - name: with_courier_on
+        description: |
+          {{ doc("stg_deel_it_public__shipments__with_courier_on") }}
+
+      - name: latest_with_courier_on
+        description: |
+          {{ doc("stg_deel_it_public__shipments__latest_with_courier_on") }}
+
+      - name: completed_on
+        description: |
+          {{ doc("stg_deel_it_public__shipments__completed_on") }}
+
+      - name: estimate_start_on
+        description: |
+          {{ doc("stg_deel_it_public__shipments__estimate_start_on") }}
+
+      - name: estimate_end_on
+        description: |
+          {{ doc("stg_deel_it_public__shipments__estimate_end_on") }}
+
+      - name: backorder_on
+        description: |
+          {{ doc("stg_deel_it_public__shipments__backorder_on") }}
+
+      - name: purchase_order_id
+        description: |
+          {{ doc("stg_deel_it_public__shipments__purchase_order_id") }}
+
+      - name: estimated_availability_start_on
+        description: |
+          {{ doc("stg_deel_it_public__shipments__estimated_availability_start_on") }}
+
+      - name: estimated_availability_end_on
+        description: |
+          {{ doc("stg_deel_it_public__shipments__estimated_availability_end_on") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__shipments__status") }}
+
+      - name: from_user_id
+        description: |
+          {{ doc("stg_deel_it_public__shipments__from_user_id") }}
+
+      - name: from_address_id
+        description: |
+          {{ doc("stg_deel_it_public__shipments__from_address_id") }}
+
+      - name: to_user_id
+        description: |
+          {{ doc("stg_deel_it_public__shipments__to_user_id") }}
+
+      - name: to_address_id
+        description: |
+          {{ doc("stg_deel_it_public__shipments__to_address_id") }}
+
+      - name: shipment_class
+        description: |
+          {{ doc("stg_deel_it_public__shipments__shipment_class") }}
+
+      - name: courier
+        description: |
+          {{ doc("stg_deel_it_public__shipments__courier") }}
+
+      - name: courier_reference
+        description: |
+          {{ doc("stg_deel_it_public__shipments__courier_reference") }}
+
+      - name: from_type
+        description: |
+          {{ doc("stg_deel_it_public__shipments__from_location") }}
+
+      - name: to_type
+        description: |
+          {{ doc("stg_deel_it_public__shipments__to_location") }}
+
+      - name: from_warehouse_id
+        description: |
+          {{ doc("stg_deel_it_public__shipments__from_warehouse_id") }}
+
+      - name: to_warehouse_id
+        description: |
+          {{ doc("stg_deel_it_public__shipments__to_warehouse_id") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__shipments__updated_at") }}
+
+      - name: updated_date
+        description: |
+          {{ doc("stg_deel_it_public__shipments__updated_date") }}
+
+      - name: tracking_link
+        description: |
+          {{ doc("stg_deel_it_public__shipments__tracking_link") }}

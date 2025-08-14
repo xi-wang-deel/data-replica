@@ -25,6 +25,8 @@ with final as (
         internal_in_organization_id,
         coalesce(is_refurbished, false) as is_refurbished
     from {{ source('deelit_public_stream', 'products') }}
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 )
 
 select *

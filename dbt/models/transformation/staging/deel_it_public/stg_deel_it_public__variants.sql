@@ -32,7 +32,8 @@ with final as (
         allowed_acquisition_types,
         allowed_rental_terms
     from {{ source('deelit_public_stream', 'variants') }}
-
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -19,7 +19,8 @@ with final as (
         provider,
         last_shipment_tracking_update_id
     from {{ source('deelit_public_stream', 'shipment_trackings') }}
-
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 )
 
 select *

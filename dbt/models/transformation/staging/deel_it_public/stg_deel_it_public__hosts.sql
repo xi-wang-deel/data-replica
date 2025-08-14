@@ -18,6 +18,8 @@ with final as (
         agent_installed
 
     from {{ source('deelit_public_stream', 'hosts') }}
+    -- Estuary ingestion column to remove soft deletes
+    where "_meta/op" != 'd'
 
 )
 

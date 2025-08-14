@@ -22,6 +22,8 @@ with final as (
 
     from {{ source('deelit_public_stream', 'notes') }}
     where deleted_at is null
+    -- Estuary ingestion column to remove soft deletes
+    and "_meta/op" != 'd'
 
 )
 
