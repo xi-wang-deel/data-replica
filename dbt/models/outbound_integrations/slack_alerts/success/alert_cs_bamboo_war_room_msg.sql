@@ -29,7 +29,7 @@ gs_inbound_orgs as (
         c.status,
         c.contractor_eor_provider
     from {{ ref('stg_gainsight_deel__company') }} as c
-    left join {{ ref('int_account_enriched') }} as iae
+        left join {{ ref('int_account_enriched') }} as iae
             on c.organization_id = iae.organization_id
     where
         c.hris in ('bamboohr', 'Bamboo')
@@ -142,6 +142,6 @@ select
         coalesce(cast(per_closed_won_opportunities_formatted as text), '0'), '\n',
         coalesce(cast(gap_to_target as text), '0'),
         '\n\n',
-        'cc: <@U0877AC6718>, <@U093JV79VPG>, <!subteam^S06GDRF5W83|csm-leads>'
+        'cc: <@U0877AC6718>, <@U093JV79VPG>, <@U04SFJDSDUG>'
     ) as slack_message
 from opportunities_enriched

@@ -143,6 +143,6 @@ select
         coalesce(cast(per_closed_won_opportunities_formatted as text), '0'), '\n',
         coalesce(cast(gap_to_target as text), '0'),
         '\n\n',
-        'cc: <@U0877AC6718>, <@U093JV79VPG>, <!subteam^S06GDRF5W83|csm-leads>'
+        'cc: <@U0877AC6718>, <@U093JV79VPG>, <@U04SFJDSDUG>'
     ) as slack_message
 from opportunities_enriched
