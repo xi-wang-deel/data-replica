@@ -45,6 +45,6 @@ models:
 
       - name: user_organization_id
         description: |
-          {{ doc("dim_deel_engage_completions__user_organization_id") }}
+          {{ doc("int_deel_engage_completions__user_organization_id") }}
 
 
