@@ -452,6 +452,7 @@ final as (
         ddl.dept_head as department_head,
         ddl.finance_department_mapping as sot_finance_department,
         equal_null(lower(ddl.finance_department_mapping), lower(org.finance_department)) as is_correct_finance_department,
+        wi.custom_fields['Team']::text as team,
 
         -- ## compensation and benefits ##
         ci.compensation_currency as base_pay_currency,

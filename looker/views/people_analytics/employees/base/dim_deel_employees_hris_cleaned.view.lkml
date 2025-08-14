@@ -1056,6 +1056,43 @@ view: dim_deel_employees_hris_cleaned {
     This will be used to map workers who fall outside of direct orgs/reporting lines but support GM-led initiatives"
   }
 
+  dimension: is_eligible_for_rehire {
+    type: string
+    sql: ${TABLE}.is_eligible_for_rehire ;;
+    description: "Flag indicating if the contract is eligible to be re-hired."
+  }
+
+
+  dimension: job_level {
+    type: string
+    sql: ${TABLE}.job_level ;;
+    description: "Job level of the worker."
+  }
+
+  dimension: job_level_number {
+    type: number
+    sql: ${TABLE}.job_level_number ;;
+    description: "Job level number of the worker."
+  }
+
+  dimension: job_level_description {
+    type: string
+    sql: ${TABLE}.job_level_description ;;
+    description: "Job level description of the worker."
+  }
+
+  dimension: external_id {
+    type: string
+    sql: ${TABLE}.external_id ;;
+    description: "External ID provided by customer to point to 3rd party system of record"
+  }
+
+  dimension: team {
+    type: string
+    sql: ${TABLE}.team ;;
+    description: "Description of the Team coming from the custom fields."
+  }
+
 #}
 
 }

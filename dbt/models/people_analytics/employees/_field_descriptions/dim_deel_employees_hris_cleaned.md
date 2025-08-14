@@ -47,3 +47,7 @@ The conditions are:
 2 - Job title contains a comma (,), the Job Level does not include P, S, or T and the job title does not include their acquired org name
 3 - The worker has direct reports
 {% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__team %}
+Description of the Team coming from the custom fields.
+{% enddocs %}
