@@ -321,22 +321,6 @@ view: dim_deel_it_users {
     description: "Last date they completed a DSE assessment"
   }
 
-  dimension_group: offboarded_date {
-    type: time
-    label: "User Offboarded"
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.offboarded_date ;;
-    description: "Date when the user was offboarded"
-  }
-
   dimension_group: user_first_contract_date {
     type: time
     label: "User First Contract"

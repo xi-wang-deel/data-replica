@@ -129,7 +129,7 @@ explore: fact_deel_it_collection_requests {
       fact_deel_it_assignments.public_item_id,
       fact_deel_it_assignments.user_id,
       fact_deel_it_assignments.organization_id,
-      fact_deel_it_assignments.organization_name, 
+      fact_deel_it_assignments.organization_name,
       fact_deel_it_assignments.collection_reason
     ]
   }
@@ -239,6 +239,94 @@ explore: fact_deel_it_invoices {
 
 explore: fact_deel_it_items {
   view_label: "» Deel IT Items"
+  description: "Explore for Deel IT items"
+
+  join: fact_deel_it_purchase_order_items {
+    from: fact_deel_it_purchase_order_items
+    view_label: "Deel IT Puchase Order Items"
+    type: left_outer
+    # One purchase order item since we can't double purchase a single item id — i.e. an item has only one origin.
+    relationship: one_to_one
+    sql_on: ${fact_deel_it_items.purchase_order_item_id} = ${fact_deel_it_purchase_order_items.id};;
+    fields: [
+      fact_deel_it_purchase_order_items.purchase_order_reference,
+      fact_deel_it_purchase_order_items.status,
+      fact_deel_it_purchase_order_items.supplier_name,
+      fact_deel_it_purchase_order_items.hofy_subsidiary_name,
+      fact_deel_it_purchase_order_items.warehouse_id,
+      fact_deel_it_purchase_order_items.warehouse_name,
+      fact_deel_it_purchase_order_items.warehouse_country_name,
+      fact_deel_it_purchase_order_items.warehouse_country_region,
+      fact_deel_it_purchase_order_items.is_main_hofy_warehouse,
+      fact_deel_it_purchase_order_items.is_warehouse_in_core_country,
+      fact_deel_it_purchase_order_items.receipt_status,
+      fact_deel_it_purchase_order_items.price_amount_usd,
+      fact_deel_it_purchase_order_items.quantity,
+      fact_deel_it_purchase_order_items.received_quantity,
+      fact_deel_it_purchase_order_items.unit_price_amount_usd,
+      fact_deel_it_purchase_order_items.is_dropship,
+      fact_deel_it_purchase_order_items.estimated_receive_on_date,
+      fact_deel_it_purchase_order_items.ordered_on_date
+    ]
+  }
+
+  join: dim_deel_it_users {
+    from: dim_deel_it_users
+    view_label: "Deel IT users"
+    type: left_outer
+    relationship: one_to_one
+    # one assigned user per assigned item
+    sql_on: ${fact_deel_it_items.assigned_user_id} = ${dim_deel_it_users.user_id};;
+    fields: [
+      dim_deel_it_users.deel_hris_profile_uuid,
+      dim_deel_it_users.deel_profile_uuid,
+      dim_deel_it_users.country_code,
+      dim_deel_it_users.country_name,
+      dim_deel_it_users.work_email_address,
+      dim_deel_it_users.personal_email_address,
+      dim_deel_it_users.email_target,
+      dim_deel_it_users.hardware_allowance_amount,
+      dim_deel_it_users.hardware_allowance_currency,
+      dim_deel_it_users.hardware_policy_name,
+      dim_deel_it_users.organization_name,
+      dim_deel_it_users.has_been_equipped,
+      dim_deel_it_users.seat_policy_type,
+      dim_deel_it_users.employee_start_date_date,
+      dim_deel_it_users.offboarded_at_date
+    ]
+  }
+
+  join: fact_deel_it_assignments {
+    from: fact_deel_it_assignments
+    view_label: "Deel IT Assignments"
+    type: left_outer
+    # if they wanna see reassignments, they'd have to use the assignments table as the first table. It's the better representation
+    relationship: one_to_one
+    sql_on: ${dim_deel_it_users.user_id} = ${fact_deel_it_assignments.user_id};;
+    fields: [
+      fact_deel_it_assignments.assignment_exception,
+      fact_deel_it_assignments.assignment_notes,
+      fact_deel_it_assignments.configuration_status,
+      fact_deel_it_assignments.status,
+      fact_deel_it_assignments.update_otd_reason,
+      fact_deel_it_assignments.item_assignment_sequence,
+      fact_deel_it_assignments.is_loaner,
+      fact_deel_it_assignments.is_redistribution,
+      fact_deel_it_assignments.is_refurbished,
+      fact_deel_it_assignments.is_store_and_reuse,
+      fact_deel_it_assignments.is_on_hold,
+      fact_deel_it_assignments.user_name,
+      fact_deel_it_assignments.created_at_date,
+      fact_deel_it_assignments.delivery_pending_at_date,
+      fact_deel_it_assignments.delivered_on_date,
+      fact_deel_it_assignments.delivery_shipment_booked_on_date,
+      fact_deel_it_assignments.delivery_shipment_completed_on_date,
+      fact_deel_it_assignments.delivery_shipment_created_at_date,
+      fact_deel_it_assignments.delivery_shipment_scheduled_on_date,
+      fact_deel_it_assignments.delivery_shipment_with_courier_on_date,
+      fact_deel_it_assignments.latest_delivery_on_date
+    ]
+  }
 }
 
 explore: fact_deel_it_new_user_equip_rate {
@@ -257,7 +345,7 @@ explore: fact_deel_it_order_items {
     # Many order items can belong to one tier period. Each order item's created_date falls within exactly one validity period.
     # The date range logic ensures each order item matches only the tier period that was active when the order item was placed.
     # For currently active periods (valid_to IS NULL), we use next month's date for flexibility in handling future orders.
-    sql_on: ${fact_deel_it_order_items.organization_id} = ${dim_deel_it_organizations_tiers.organization_id} 
+    sql_on: ${fact_deel_it_order_items.organization_id} = ${dim_deel_it_organizations_tiers.organization_id}
       AND ${fact_deel_it_order_items.created_at_date} >= ${dim_deel_it_organizations_tiers.valid_from_date}
       AND ${fact_deel_it_order_items.created_at_date} <= COALESCE(${dim_deel_it_organizations_tiers.valid_to_date}, DATEADD(month, 1, CURRENT_DATE())) ;;
     fields: [
@@ -342,7 +430,7 @@ explore: fact_deel_it_organizations {
     # Join only to the current tier status (valid_to IS NULL) to create a 1:1 relationship.
     # This ensures each organization has at most one current tier record, making it easier
     # to analyze current organization status without historical tier changes.
-    sql_on: ${fact_deel_it_organizations.hofy_organization_id} = ${dim_deel_it_organizations_tiers.organization_id} 
+    sql_on: ${fact_deel_it_organizations.hofy_organization_id} = ${dim_deel_it_organizations_tiers.organization_id}
       AND ${dim_deel_it_organizations_tiers.valid_to_date} IS NULL ;;
     fields: [
       dim_deel_it_organizations_tiers.organization_tier,
