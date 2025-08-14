@@ -142,6 +142,24 @@ view: fact_hourly_report {
     sql: ${TABLE}."REPORTER_PROFILE_ID" ;;
   }
 
+  dimension: reporter_type {
+    type: string
+    description: "Type of the reporter profile id. (worker, client or other)"
+    sql: ${TABLE}."REPORTER_TYPE" ;;
+  }
+
+  dimension: ic_hourly_report_source_type {
+    type: string
+    description: "Source type of how ic hourly report was created"
+    sql: ${TABLE}."IC_HOURLY_REPORT_SOURCE_TYPE" ;;
+  }
+  
+  dimension: is_ic_auto_approved {
+    type: yesno
+    description: "True if ic hourly report was auto approved"
+    sql: ${TABLE}."IS_IC_AUTO_APPROVED" ;;
+  }
+
   dimension: review_reason {
     type: string
     sql: ${TABLE}."REVIEW_REASON" ;;

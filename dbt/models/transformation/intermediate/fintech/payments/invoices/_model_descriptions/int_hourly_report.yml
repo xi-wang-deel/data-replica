@@ -167,4 +167,16 @@ models:
 
       - name: ic_mass_csv_upload_id
         description: |
-          {{ doc("int_hourly_report__ic_mass_csv_upload_id") }}
+          {{ doc("int_hourly_report__ic_mass_csv_upload_id") }}      
+      
+      - name: ic_hourly_report_source_type
+        description: |
+          {{ doc("stg_deel_public__ic_hourly_report_details__source_type") }}
+
+      - name: is_ic_auto_approved
+        description: |
+          {{ doc("stg_deel_public__ic_hourly_report_details__is_auto_approved") }}
+
+      - name: reporter_type
+        description: |
+          {{ doc("int_hourly_report__reporter_type") }}

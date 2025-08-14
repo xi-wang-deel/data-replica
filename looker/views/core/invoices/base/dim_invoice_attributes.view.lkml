@@ -292,6 +292,12 @@ view: dim_invoice_attributes {
     description: "True if invoice is issued via billing service."
   }
 
+  dimension: is_ic_auto_approved {
+    type: yesno
+    sql: ${TABLE}.is_ic_auto_approved ;;
+    description: "True if the one of the ic hourly reports that are assoicated with this invoice is auto approved."
+  }
+
   ##################
   #---MEASURES---#
   ##################

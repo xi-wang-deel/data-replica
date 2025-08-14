@@ -51,7 +51,7 @@ conversion as (
 ic_mass_uploads as (
     select
         hi.hourly_report_id,
-        coalesce(h.async_task_id::string, h.etl_job_id::string) as ic_mass_csv_upload_id, -- both new and old csv uploads
+        coalesce(h.async_task_id::string, h.etl_job_id::string) as ic_mass_csv_upload_id -- both new and old csv uploads
     from {{ ref('stg_deel_public__mass_upload_history_items') }} as hi
         left join {{ ref('stg_deel_public__mass_upload_histories') }} as h
             on hi.mass_upload_history_id = h.mass_upload_history_id
@@ -86,6 +86,12 @@ select
     hr.review_reason,
     hr.type,
     hr.delete_reason,
+    ichr.source_type as ic_hourly_report_source_type,
+    case
+        when hr.reporter_profile_id = contract.contractor_profile_id then 'worker'
+        when hr.reporter_profile_id = contract.client_profile_id then 'client'
+        else 'other'
+    end as reporter_type,
 
     -- Numerics
     hr.bonus_amount,
@@ -104,11 +110,11 @@ select
     shield_au_taxes.prt_amount as shield_au_prt_amount,
     shield_au_taxes.super_amount as shield_au_super_amount,
 
-
     -- Booleans
     hr.is_confirmed,
     hr.was_amount_edited,
     hr.invoice_report_category_id is not null as is_custom_category,
+    ichr.is_auto_approved as is_ic_auto_approved,
 
     -- Dates
     hr.service_period,
@@ -143,3 +149,5 @@ from
         on hr.hourly_report_id = shield_au_taxes.hourly_report_id
     left join ic_mass_uploads
         on hr.hourly_report_id = ic_mass_uploads.hourly_report_id
+    left join {{ ref('stg_deel_public__ic_hourly_report_details') }} as ichr
+        on hr.hourly_report_id = ichr.hourly_report_id

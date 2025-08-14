@@ -33,6 +33,8 @@ select
     review_reason,
     type,
     delete_reason,
+    ic_hourly_report_source_type,
+    reporter_type,
 
     -- Numerics
     bonus_amount,
@@ -47,6 +49,7 @@ select
     is_confirmed,
     was_amount_edited,
     is_custom_category,
+    is_ic_auto_approved,
 
     -- Dates
     -- Timestamps
