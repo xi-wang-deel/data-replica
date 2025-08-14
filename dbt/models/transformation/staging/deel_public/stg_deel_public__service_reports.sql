@@ -48,6 +48,7 @@ with final as (
     where
         _fivetran_deleted = false
         and deleted_at is null
+        and id != '30595700'
 )
 
 select *
