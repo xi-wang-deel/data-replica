@@ -7,7 +7,7 @@
 ) }}
 
 with final as (
-    select * from {{ ref('stg_deel_public__my_sales_bookings_modifiers') }}
+    select * from {{ ref('int_sales_crediting_bookings_modifiers') }}
 )
 
 select * from final

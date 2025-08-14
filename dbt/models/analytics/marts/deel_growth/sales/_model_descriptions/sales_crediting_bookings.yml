@@ -126,3 +126,6 @@ models:
       - name: updated_at
         description: |
          { { doc("stg_deel_public__my_sales_bookings_modifiers__updated_at") } }
+      - name: credited_owner_job_title
+        description: |
+         { { doc("stg_deel_public__my_sales_bookings__crediting_owner_job_title") } }

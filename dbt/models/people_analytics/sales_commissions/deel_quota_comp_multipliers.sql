@@ -109,7 +109,7 @@ bookings_attainment as (
             else bm.product_credit_type
         end as credit_status,
         sum(bm.modified_credit) as attainment
-    from {{ ref('stg_deel_public__my_sales_bookings_modifiers') }} as bm
+    from {{ ref('int_sales_crediting_bookings_modifiers') }} as bm
         left join users_current as uc --adding this join as the credit_owner_id is not populated in the bookings table
             on bm.credited_owner_email = uc.email
     where bm.is_credited
