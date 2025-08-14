@@ -2,8 +2,9 @@ version: 2
 
 sources:
   - name: deel_admin
-    database: RAW
+    database: raw
     tables:
       - name: payments_transaction_info
       - name: profilenotes
       - name: assignments
+      - name: notes

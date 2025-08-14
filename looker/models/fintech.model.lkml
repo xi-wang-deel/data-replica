@@ -266,6 +266,12 @@ explore: payment_transactions {
     relationship: one_to_many
     sql_on: ${payment_transactions.payment_transaction_id} = ${fact_payments_transaction_allocations.payments_transaction_id};;
   }
+  join: payment_notes {
+    view_label: "Payment Notes"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${payment_notes.entity_id} where ${dim_legal_entity.entity_type} = ‘PaymentsTransaction’;;
+  }
 }
 
 explore: unreconciled_transactions_breakdown_changes {
