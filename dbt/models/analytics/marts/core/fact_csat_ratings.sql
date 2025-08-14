@@ -21,8 +21,8 @@ final as (
     select
         p.review_id,
         p.product,
-        p.additional_info['contractId']::string as contract_oid,
-        p.additional_info['clientId']::string as client_id,
+        p.contract_oid,
+        p.client_id,
         p.profile_id,
         p.rating,
         p.action,
@@ -31,6 +31,7 @@ final as (
         p.message_category,
         p.team_name,
         p.product_vertical,
+        p.platform,
         t.topics,
         p.open_replay_session_id,
         p.created_at,

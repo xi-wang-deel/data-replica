@@ -6,59 +6,75 @@ models:
       group: data_platform
     description: |
       This table contains CSAT ratings of Deel products.
+
     columns:
       - name: review_id
-        description: "The unique id of the product review."
+        description: |
+          {{ doc("stg_deel_public__product_reviews__review_id") }}
         data_tests:
           - unique
           - not_null
 
-      - name: product
-        description: "What product is the Rating for."
-
-      - name: contract_oid
-        description: "The contract id of the person assigned to the product."
-
-      - name: client_id
-        description: "The contract id of the person assigned to the product."
+      - name: open_replay_session_id
+        description: |
+          {{ doc("stg_deel_public__product_reviews__open_replay_session_id") }}
 
       - name: profile_id
-        description: "The profile id of the person assigned to the product."
-
-      - name: rating
-        description: "The score given to the product."
+        description: |
+          {{ doc("stg_deel_public__product_reviews__profile_id") }}
 
       - name: action
-        description: "what action was the user doing before giving the rating"
-
-      - name: client_id
-        description: "The contract id of the person assigned to the product."
+        description: |
+          {{ doc("stg_deel_public__product_reviews__action") }}
 
       - name: category
-        description: "The category of the product"
+        description: |
+          {{ doc("stg_deel_public__product_reviews__category") }}
 
       - name: message
-        description: "Any message the client might have given to the feedback"
+        description: |
+          {{ doc("stg_deel_public__product_reviews__message") }}
 
       - name: message_category
-        description: "The message category"
+        description: |
+          {{ doc("stg_deel_public__product_reviews__message_category") }}
 
-      - name: team_name
-        description: "The assigned team name based on the product."
+      - name: product
+        description: |
+          {{ doc("stg_deel_public__product_reviews__product") }}
 
       - name: product_vertical
         description: |
-          {{ doc("fact_admin_csat_ratings__product_vertical") }}
+          {{ doc("stg_deel_public__product_reviews__product_vertical") }}
+
+      - name: rating
+        description: |
+          {{ doc("stg_deel_public__product_reviews__rating") }}
+
+      - name: platform
+        description: |
+          {{ doc("stg_deel_public__product_reviews__platform") }}
+
+      - name: team_name
+        description: |
+          {{ doc("stg_deel_public__product_reviews__team_name") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__product_reviews__contract_oid") }}
+
+      - name: client_id
+        description: |
+          {{ doc("stg_deel_public__product_reviews__client_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__product_reviews__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__product_reviews__updated_at") }}
 
       - name: topics
         description: |
           {{ doc("fact_csat_ratings__topics") }}
-
-      - name: open_replay_session_id
-        description: "The session id for Open Replay"
-
-      - name: created_at
-        description: "Timestamp for when the rating was created"
-
-      - name: updated_at
-        description: "Timestamp for when the rating was updated"

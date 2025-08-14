@@ -29,6 +29,12 @@ view: fact_csat_ratings {
     sql:  ${TABLE}."CLIENT_ID";;
   }
 
+  dimension: platform {
+    type: string
+    sql:  ${TABLE}."PLATFORM";;
+    description: "what type of platform was the user making the review from, web, ios, android"
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
