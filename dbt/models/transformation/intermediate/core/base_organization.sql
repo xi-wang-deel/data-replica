@@ -689,11 +689,14 @@ mandatory_overdue_fees_setting as (
 
 ats_enabled_organizations as (
     select
-        organization_id,
-        organization_feature_created_at
-    from {{ ref('int_deel_engage_ats_organizations') }}
-    where slug = 'ats_base' --- this is the core feature and is used to identify all orgs that have enabled ATS
-    qualify row_number() over (partition by organization_id order by organization_feature_created_at desc) = 1
+        f.organization_id,
+        f.created_at as ats_enabled_at
+    from {{ ref('stg_deel_ats__organization_features') }} as f
+        inner join {{ ref('stg_deel_ats__features') }} as d
+            on f.feature_id = d.features_id
+    where
+        d.slug = 'ats_base'
+    qualify row_number() over (partition by f.organization_id order by f.created_at desc) = 1 and f.deleted_at is null
 ),
 
 product_admin_tags as (
@@ -1020,7 +1023,7 @@ final as (
         ow.crediting_window_end_original,
         aopt.netx_terms_created_at,
         cs.first_credit_score_created_at,
-        aeo.organization_feature_created_at as ats_enabled_at,
+        aeo.ats_enabled_at,
         fco.first_contract_activated_at,
         fco.first_contract_created_at,
 

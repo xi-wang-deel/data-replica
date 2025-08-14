@@ -153,16 +153,16 @@ at_least_one_client as (
 ats_enabled as (
     select
         org.organization_id,
-        min(f.created_at) as enabled_timestamp
+        f.created_at as enabled_timestamp
     from {{ ref('stg_deel_ats__organization_features') }} as f
         left join {{ ref('base_organization') }} as org
             on f.organization_id = org.organization_uuid
-        left join {{ ref('stg_deel_ats__features') }} as d
+        inner join {{ ref('stg_deel_ats__features') }} as d
             on f.feature_id = d.features_id
     where
         d.slug = 'ats_base'
-        and f.deleted_at is null
-    group by all
+    qualify
+        row_number() over (partition by f.organization_id order by f.created_at desc) = 1 and f.deleted_at is null
 ),
 
 pre_final as (
