@@ -29,7 +29,7 @@ with raw as (
 
         -- Timestamps
         submitted_at::timestamp_ntz as submitted_at, -- metadata
-        nullif(last_updated_at, '')::timestamp_ntz as last_updated_at -- metadata
+        last_updated_at::timestamp_ntz as last_updated_at -- metadata
 
     from {{ source('google_sheets_inhouse_ingestion', 'lead_scoring_event_scores') }}
     where is_deleted::boolean = false
