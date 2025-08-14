@@ -430,7 +430,15 @@ models:
 
       - name: eor_offboarding_fee_usd
         description: |
-          {{ doc("int_fintech_child_invoices__eor_offboarding_fee_usd") }}          
+          {{ doc("int_fintech_child_invoices__eor_offboarding_fee_usd") }}
+
+      - name: eor_health_safety_training_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_health_safety_training_fee_usd") }}  
+
+      - name: eor_health_safety_training_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_health_safety_training_fee_lc") }}  
 
       - name: eor_partner_fee_lc
         description: |

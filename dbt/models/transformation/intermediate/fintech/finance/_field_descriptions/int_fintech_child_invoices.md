@@ -88,6 +88,14 @@ Revenue stream id ('57') realized by deel, in LC
 Revenue stream id ('57') realized by deel, in USD
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__eor_health_safety_training_fee_lc %}
+Revenue stream id ('183') realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_health_safety_training_fee_usd %}
+Revenue stream id ('183') realized by deel, in USD
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__refunded_revenue_lc %}
 The invoice amount when status = 'refunded' and
 (1) i.contract_id < 0 and i.contract_id != -229 (usually negative contracts are for revenue, the -229 is an exception)

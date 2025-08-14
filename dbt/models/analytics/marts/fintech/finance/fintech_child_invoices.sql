@@ -109,6 +109,8 @@ with final as (
         eor_benefit_premium_usd,
         eor_offboarding_fee_lc,
         eor_offboarding_fee_usd,
+        eor_health_safety_training_fee_lc,
+        eor_health_safety_training_fee_usd,
         eor_partner_fee_lc,
         eor_partner_fee_usd,
         eor_exclusivity_fee_lc,

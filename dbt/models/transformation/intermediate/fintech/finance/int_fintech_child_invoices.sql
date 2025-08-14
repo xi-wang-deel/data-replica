@@ -153,10 +153,12 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_stream_id in (147, 148), revenue_in_usd, 0)) as eor_benefit_premium_usd,
         sum(iff(revenue_stream_id = 57, revenue_in_local_currency, 0)) as eor_offboarding_fee_lc,
         sum(iff(revenue_stream_id = 57, revenue_in_usd, 0)) as eor_offboarding_fee_usd,
+        sum(iff(revenue_stream_id = 183, revenue_in_local_currency, 0)) as eor_health_safety_training_fee_lc,
+        sum(iff(revenue_stream_id = 183, revenue_in_usd, 0)) as eor_health_safety_training_fee_usd,
         sum(iff(revenue_category = 'EOR', revenue_in_local_currency, 0))
-        - sum(iff(revenue_stream_id in (9, 41, 57), revenue_in_local_currency, 0)) as other_eor_revenue_lc,
+        - sum(iff(revenue_stream_id in (9, 41, 57, 183), revenue_in_local_currency, 0)) as other_eor_revenue_lc,
         sum(iff(revenue_category = 'EOR', revenue_in_usd, 0))
-        - sum(iff(revenue_stream_id in (9, 41, 57), revenue_in_usd, 0)) as other_eor_revenue_usd,
+        - sum(iff(revenue_stream_id in (9, 41, 57, 183), revenue_in_usd, 0)) as other_eor_revenue_usd,
 
         sum(iff(revenue_stream_id = 38, revenue_in_local_currency, 0)) as eor_immigration_services_lc, /* revenue_category = 'EOR immigration fees'*/
         sum(iff(revenue_stream_id = 38, revenue_in_usd, 0)) as eor_immigration_services_usd,
@@ -243,7 +245,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
                 'gp_offcycle_modifications_or_rerun_fee', 'gp_payroll_offboarding_fee', 'gp_add_on_fee',
                 'gp_payroll_entity_setup_fee', 'gp_parallel_run_fee', 'gp_yearly_closing_fee',
                 /* eor */
-                'tax_ruling',
+                'tax_ruling', 'non_statutory_employer_cost',
                 /* hofy */
                 'hofy_equipment_termination_fee', 'hofy_equipment_semiannual_subscription_fee', 'hofy_equipment_monthly_subscription_fee',
                 /* mobility */
@@ -857,6 +859,8 @@ final as (
         ) as eor_partner_fee_usd,
         coalesce(i.eor_exclusivity_fee_lc, 0) as eor_exclusivity_fee_lc,
         coalesce(i.eor_exclusivity_fee_usd, 0) as eor_exclusivity_fee_usd,
+        coalesce(r.eor_health_safety_training_fee_lc, 0) as eor_health_safety_training_fee_lc,
+        coalesce(r.eor_health_safety_training_fee_usd, 0) as eor_health_safety_training_fee_usd,
         coalesce(r.other_eor_revenue_lc, 0) as other_eor_revenue_lc,
         coalesce(r.other_eor_revenue_usd, 0) as other_eor_revenue_usd,
         coalesce(r.eor_immigration_services_lc, 0) as eor_immigration_services_lc,
@@ -938,6 +942,7 @@ final as (
             + coalesce(r.eor_benefit_premium_lc, 0)
             + coalesce(r.eor_offboarding_fee_lc, 0)
 
+            + coalesce(r.eor_health_safety_training_fee_lc, 0)
             + coalesce(r.other_eor_revenue_lc, 0)
             + coalesce(r.eor_immigration_services_lc, 0)
             + coalesce(r.total_gp_revenue_lc, 0)
@@ -1000,6 +1005,7 @@ final as (
             + coalesce(r.eor_benefits_share_usd, 0)
             + coalesce(r.eor_benefit_premium_usd, 0)
             + coalesce(r.eor_offboarding_fee_usd, 0)
+            + coalesce(r.eor_health_safety_training_fee_usd, 0)
             + coalesce(r.other_eor_revenue_usd, 0)
             + coalesce(r.eor_immigration_services_usd, 0)
             + coalesce(r.total_gp_revenue_usd, 0)
