@@ -149,6 +149,8 @@ base_contractors_balance as (
         cb.contract_contractor_type,
         fi.payment_method,
         ft.currency,
+        w.purpose as withdrawal_purpose,
+        w.status as withdrawal_status,
 
         -- Numerics
         fi.amount as invoice_amount,
@@ -166,6 +168,7 @@ base_contractors_balance as (
         end as negative_local_currency_balance_occurrence_counter,
         cb.consecutively_negative_balance_in_days,
         cb.blocked_for_days,
+        w.settlement_amount as withdrawal_settlement_amount,
 
         -- Booleans
         (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.paid_at desc) = 1) as is_current_balance,
@@ -260,7 +263,8 @@ base_deel_advance as (
 ),
 
 alviere_migration_pairing as (
-    select profile_id as profile_id_check,
+    select
+        profile_id as profile_id_check,
         sum(amount_usd) as amt_check,
         count(case when transaction_type = 'pay_in' then 1 end) as cnt_payins,
         count(case when transaction_type = 'pay_out' then 1 end) as cnt_payouts
@@ -276,6 +280,7 @@ final as (
         cb.profile_id,
         ba.advance_id,
         cb.contract_id,
+        cb.withdrawal_id,
         -- Strings
         cb.email,
         cb.admin_link_to_profile,
@@ -289,6 +294,8 @@ final as (
             when cb.transaction_type = 'pay_out' and cb.contract_id = -201 and cb.withdrawal_id is null then 'pay_out unretrievable withdrawal'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -205 then 'pay_out alviere migration'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -216 then 'pay_out manual deduction from contractor'
+            when cb.transaction_type = 'pay_out' and cb.withdrawal_purpose = 'card_fee_recovery' and cb.withdrawal_status = 'paid'
+                                                                           then 'pay_out nium card fee recovery'
             when cb.transaction_type = 'pay_in' and cb.invoice_id is not null then 'pay_in invoice'
             when cb.transaction_type = 'pay_in' and (r.deel_platform_id is not null or cb.contract_id = -231) then 'pay_in funding transaction'
             when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
@@ -318,6 +325,7 @@ final as (
             when cb.payment_method = 'internal' then cb.amount_local_currency - cb.invoice_amount --shield invoices
             when cb.is_cross_border_refund then cb.amount_local_currency - cwb.provider_cross_border_revenue -- cross border refund
             when transaction_subtype ilike '%alviere%' then amp.amt_check -- alviere migration; total unmatched amount per profile
+            when transaction_subtype = 'pay_out nium card fee recovery' then cb.amount_usd + cb.withdrawal_settlement_amount
         end as amount_diff,
         -- Booleans
         cb.is_current_balance,
@@ -337,6 +345,7 @@ final as (
         coalesce(cb.is_cross_border_refund and cwb.transaction_id is not null, false) as is_payin_contractor_refund,
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, false) as is_paired_margin_model,
         iff(transaction_subtype ilike '%alviere%', true, false) as is_alviere,
+        iff(transaction_subtype = 'pay_out nium card fee recovery', true, false) as is_nium_card_fee,
         coalesce(
             (is_alviere and amp.cnt_payins > 0 and amp.cnt_payouts > 0)
             or is_payout_client_refund
@@ -346,7 +355,8 @@ final as (
             or cb.is_deel_advance
             or is_paired_margin_model
             or is_early_payout_revenue
-            or is_payin_contractor_refund, false
+            or is_payin_contractor_refund
+            or is_nium_card_fee, false
         ) as is_paired_transaction,
 
         case
@@ -393,7 +403,8 @@ final as (
                 cb.transaction_id = re.transaction_id
                 and cb.transaction_type = 'pay_out'
         left join alviere_migration_pairing as amp
-            on cb.profile_id = amp.profile_id_check
+            on
+                cb.profile_id = amp.profile_id_check
                 and cb.contract_id = -205 -- alviere migration
 )
 

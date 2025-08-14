@@ -29,6 +29,10 @@ models:
         description: |
           {{ doc("stg_deel_public__transactions__advance_id") }}          
 
+      - name: withdrawal_id
+        description: |
+          {{ doc("stg_deel_public__withdrawal__withdrawal_id") }}          
+
       - name: email
         description: |
           {{ doc("int_contractor_balances_cumulative__email") }}          
@@ -167,6 +171,10 @@ models:
       - name: is_alviere
         description: |
           {{ doc("int_contractor_balances__is_alviere") }}
+
+      - name: is_nium_card_fee
+        description: |
+          {{ doc("int_contractor_balances__is_nium_card_fee") }}
 
       - name: currently_active_contract_oids
         description: |
