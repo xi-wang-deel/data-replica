@@ -1236,3 +1236,14 @@
     
     cc: <@U044KT6KV9R> <@U055JM3494J>
   model: alert_revenue_new_deel_it_line_item_types
+
+- name: alert_unmapped_revenue_line_item_types
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@weekly'
+  channel: C08UM8K15E1
+  message: |
+    New line item type(s) which are not present in line item revenue base: 
+    
+    cc: <@U044KT6KV9R> <@U055JM3494J>
+  model: alert_unmapped_revenue_line_item_types
