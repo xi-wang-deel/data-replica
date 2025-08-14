@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: fact_deel_engagement_responses
+    config:
+      group: people
+    description: |
+      This table contains responses to Deel's engagement surveys. Each row represents a response
+      to a specific question in the survey, including details about the worker and the survey itself.
+    
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - worker_id
+            - survey_title
+            - question_text
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+        data_tests:
+          - not_null
+        config:
+          severity: warn
+          meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: work_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: survey_title
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__survey_title") }}
+
+      - name: question_text
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__text") }}
+
+      - name: selected_option_label
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__label") }}
+
+      - name: selected_option_value
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__value") }}
+
+      - name: rich_text_answer
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__rich_text_answer") }}
+
+      - name: answer_type
+        description: |
+          {{ doc("im_survey_responses__answer_type") }}
+
+      - name: submitted_date
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_submissions__submitted_date") }}
+
+      - name: worker_status
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_status') }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc('stg_deel_public__contract__contract_type_main') }}
+
+      - name: contract_country
+        description: |
+          {{ doc('ddd_int_workers__contract_country_code') }}
+
+      - name: region
+        description: |
+          {{ doc('dim_deel_employees_hris__region') }}
+
+      - name: department
+        description: |
+          {{ doc('dim_deel_org_structure__department') }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc('dim_deel_employees_hris__legal_entity_name') }}
+
+      - name: job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: tenure_months
+        description: |
+          {{ doc('ddd_int_workers__tenure_months') }}
+
+      - name: is_manager
+        description: |
+          {{ doc('dim_workers_source__is_manager') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc('ddd_int_workers__manager_work_email') }}
