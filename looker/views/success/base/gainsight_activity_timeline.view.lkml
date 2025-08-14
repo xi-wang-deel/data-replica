@@ -168,6 +168,13 @@ view: gainsight_activity_timeline {
     }
   }
 
+  dimension: duration_in_mins {
+    group_label: "Activity Timeline Dimensions"
+    type: number
+    sql: ${TABLE}.duration_in_mins ;;
+    description: "Minutes the activity lasted."
+  }
+
   dimension: is_client_visit_request_approval {
     group_label: "Activity Timeline Booleans"
     type: yesno

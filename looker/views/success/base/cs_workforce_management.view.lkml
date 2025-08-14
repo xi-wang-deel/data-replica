@@ -505,6 +505,27 @@ view: cs_workforce_management {
     description: "Time period for which the information is extracted. "
   }
 
+  dimension: total_minutes_called {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.total_minutes_called ;;
+    description: "Sum of minutes spent in a gong call or meeting per day and csm."
+    html:
+    <a target="new" href="/looks/12959?f[gainsight_activity_timeline.activity_date]={{ reporting_date._value }}&f[dim_salesforce_user.email]={{ csm_email._value }}" title="View Activities">{{ total_minutes_called._value }}</a>
+    ;;
+  }
+
+  dimension: total_calls {
+    group_label: "Metrics"
+    type: number
+    sql: ${TABLE}.total_calls ;;
+    description: "Total number of gong call or GS calls/meetings per day and csm."
+    html:
+    <a target="new" href="/looks/12959?f[gainsight_activity_timeline.activity_date]={{ reporting_date._value }}&f[dim_salesforce_user.email]={{ csm_email._value }}" title="View Activities">{{ total_calls._value }}</a>
+    ;;
+  }
+
+
 #}
 
 }
