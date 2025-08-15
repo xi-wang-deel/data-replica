@@ -178,6 +178,40 @@ salesforce_users as (
     from {{ ref('int_salesforce_users') }}
 ),
 
+activities_enriched as (
+    select
+        act.*,
+        su.title as account_csm_job_title,
+        su.cs_role,
+        su.email,
+        cs.csm_segment,
+        case when su.cs_role like '%director%' or su.cs_role = 'head_of_cs' then 1 end as is_director_lead,
+        case when su.cs_role like '%manager%' then 1 end as is_manager_lead,
+        case when su.cs_role like '%csm%' then 1 end as is_csm_lead,
+        case when type_name in ('Email', 'Slack/WhatsApp') then 1 else 0 end as is_low_engagement,
+        case when type_name not in ('Email', 'Slack/WhatsApp') then 1 else 0 end as is_high_engagement,
+        case when type_name in ('Meeting', 'Client Visit', 'Client Business Review', 'Call') then 1 else 0 end as is_high_touch_activity,
+        case
+            when is_high_touch_activity = 1 and is_director_lead and cs.csm_segment like '%L1%' then 1 
+            when is_high_touch_activity = 1 and is_manager_lead and cs.csm_segment like '%L2%' then 1
+            when is_high_touch_activity = 1 and is_csm_lead and cs.csm_segment like '%L3%' then 1
+        end as is_high_exec_activity,
+        case when is_high_exec_activity = 1
+                and row_number() over (
+                    partition by account_id
+                    order by created_at desc
+                ) = 1
+            then 1
+        end as is_last_high_exec_activity
+    from activities as act
+        left join current_onboarding_timeline as onboarding
+            on act.success_plan_id = onboarding.success_plan_id
+        left join salesforce_users as su
+            on act.sf_owner_id = su.user_id
+        left join {{ ref('int_csm_segment') }} as cs
+            on act.sf_account_id = cs.account_id
+),
+
 final as (
     select
         -- IDs
@@ -188,7 +222,7 @@ final as (
         act.activity_id,
         act.gs_owner_id,
         act.sf_owner_id,
-        coalesce(act.owner_email, su.email) as owner_email,
+        coalesce(act.owner_email, act.email) as owner_email,
         act.gs_company_id,
         act.sf_account_id,
         act.organization_id,
@@ -196,11 +230,8 @@ final as (
         -- Strings
         act.user_email,
         act.user_name,
-        su.title as account_csm_job_title,
-        su.cs_role as cs_role,
-        case when su.cs_role like '%director%' or su.cs_role = 'head_of_cs' then 1 end as is_director_lead,
-        case when su.cs_role like '%manager%' then 1 end as is_manager_lead,
-        case when su.cs_role like '%csm%' then 1 end as is_csm_lead,
+        act.account_csm_job_title,
+        act.cs_role,
         act.notes_plain_text,
         act.type_name,
         act.reporting_category,
@@ -232,6 +263,13 @@ final as (
         act.is_declined_qbr_meeting,
         act.is_submitted_referral,
         act.is_decision_maker_attended,
+        act.is_director_lead,
+        act.is_manager_lead,
+        act.is_csm_lead,
+        act.is_low_engagement,
+        act.is_high_engagement,
+        act.is_high_exec_activity,
+        act.is_last_high_exec_activity,
 
         -- Numerics
         duration_in_mins,
@@ -247,12 +285,9 @@ final as (
         act.updated_at,
         act._fivetran_synced
 
-    from activities as act
+    from activities_enriched as act
         left join current_onboarding_timeline as onboarding
             on act.success_plan_id = onboarding.success_plan_id
-        left join salesforce_users as su
-            on act.sf_owner_id = su.user_id
-    where su.cs_role is not null
 )
 
 select *

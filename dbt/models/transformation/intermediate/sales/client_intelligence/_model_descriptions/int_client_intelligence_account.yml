@@ -250,17 +250,7 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__last_low_engagement_cs_activity_date") }}
 
-      - name: last_cs_director_activity_date
+      - name: last_cs_high_exec_activity_date
         data_type: date
         description: |
-          {{ doc("int_client_intelligence_account__last_cs_director_activity_date") }}
-
-      - name: last_cs_manager_activity_date
-        data_type: date
-        description: |
-          {{ doc("int_client_intelligence_account__last_cs_manager_activity_date") }}
-
-      - name: last_cs_csm_activity_date
-        data_type: date
-        description: |
-          {{ doc("int_client_intelligence_account__last_cs_csm_activity_date") }}
+          {{ doc("int_client_intelligence_account__last_cs_high_exec_activity_date") }}

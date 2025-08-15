@@ -52,6 +52,13 @@ final as (
         is_declined_qbr_meeting,
         is_submitted_referral,
         is_decision_maker_attended,
+        is_director_lead,
+        is_manager_lead,
+        is_csm_lead,
+        is_low_engagement,
+        is_high_engagement,
+        is_high_exec_activity,
+        is_last_high_exec_activity,
 
         -- Numerics
         duration_in_mins,

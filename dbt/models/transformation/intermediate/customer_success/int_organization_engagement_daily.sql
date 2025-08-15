@@ -76,9 +76,7 @@ activities as (
         max(last_non_email_cs_activity_date) as last_non_email_activity_date,
         max(last_low_engagement_cs_activity_date) as last_low_engagement_activity_date,
         max(last_high_engagement_cs_activity_date) as last_high_engagement_activity_date,
-        max(last_cs_director_activity_date) as last_director_activity_date,
-        max(last_cs_manager_activity_date) as last_manager_activity_date,
-        max(last_cs_csm_activity_date) as last_csm_activity_date
+        max(last_cs_high_exec_activity_date) as last_executive_engagement_activity_date
     from {{ ref('int_client_intelligence_account') }}
     group by 1, 2
 ),
@@ -174,12 +172,7 @@ daily_clients_segment_lagged as ( -- Takes the last available segment if a GS sn
 daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS activities
     select
         dc.*,
-        -- executive engagement
-        case
-            when dc.csm_client_segment like '%l1%' then ac.last_director_activity_date
-            when dc.csm_client_segment like '%l2%' then ac.last_manager_activity_date
-            when dc.csm_client_segment like '%l3%' then ac.last_csm_activity_date
-        end as last_executive_engagement_activity_date,
+        ac.last_executive_engagement_activity_date,
         last_executive_engagement_activity_date is not null as has_exec_engagement,
         -- csm owner
         coalesce(co.account_csm_id, co_fallback.account_csm_id) as account_csm_id,

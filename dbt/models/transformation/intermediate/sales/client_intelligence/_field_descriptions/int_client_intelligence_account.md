@@ -155,14 +155,6 @@ Date of the last high engagement qualifying activity recorded in Gainsight, befo
 Date of the last low engagement qualifying activity recorded in Gainsight, before the reporting date. Low engagement qualifying activity type names: 'Email', 'Slack/WhatsApp'.
 {% enddocs %}
 
-{% docs int_client_intelligence_account__last_cs_director_activity_date %}
-Date of last activity registered in cs lead by a CS director.
-{% enddocs %}
-
-{% docs int_client_intelligence_account__last_cs_manager_activity_date %}
-Date of last activity registered in cs lead by a CS manager.
-{% enddocs %}
-
-{% docs int_client_intelligence_account__last_cs_csm_activity_date %}
-Date of last activity registered in cs lead by a CSM.
+{% docs int_client_intelligence_account__last_cs_high_exec_activity_date %}
+Date of last activity registered in cs lead by a CS director on a L1 account or lead by a CS manager on a L2 account or lead by a CSM on a L3 account.
 {% enddocs %}

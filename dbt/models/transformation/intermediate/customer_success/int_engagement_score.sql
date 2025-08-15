@@ -49,9 +49,7 @@ activities as (
         max(last_non_email_cs_activity_date) as last_non_email_activity_date,
         max(last_low_engagement_cs_activity_date) as last_low_engagement_activity_date,
         max(last_high_engagement_cs_activity_date) as last_high_engagement_activity_date,
-        max(last_cs_director_activity_date) as last_director_activity_date,
-        max(last_cs_manager_activity_date) as last_manager_activity_date,
-        max(last_cs_csm_activity_date) as last_csm_activity_date,
+        max(last_cs_high_exec_activity_date) as last_executive_engagement_activity_date
     from {{ ref('int_client_intelligence_account') }}
     group by 1, 2
 ),
@@ -65,13 +63,8 @@ daily_clients_with_activities as (
         ac.last_non_email_activity_date,
         ac.last_low_engagement_activity_date,
         ac.last_high_engagement_activity_date,
-        -- executive engagement
-        case 
-            when cb.csm_segment like '%l1%' then last_director_activity_date
-            when cb.csm_segment like '%l2%' then last_manager_activity_date
-            when cb.csm_segment like '%l3%' then last_csm_activity_date
-        end as last_executive_engagement_activity_date,
-        last_executive_engagement_activity_date is not null has_exec_engagement,
+        ac.last_executive_engagement_activity_date,
+        last_executive_engagement_activity_date is not null as has_exec_engagement,
         -- date diff
         datediff('day', ac.last_activity_date, cb.reporting_date) as days_since_last_activity,
         datediff('day', ac.last_meeting_activity_date, cb.reporting_date) as days_since_last_meeting_activity,
