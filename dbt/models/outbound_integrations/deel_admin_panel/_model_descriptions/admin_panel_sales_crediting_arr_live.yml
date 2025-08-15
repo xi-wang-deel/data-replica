@@ -36,9 +36,9 @@ models:
 
       - name: core_credit_id
         description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__core_credit_id") }}
+          {{ doc("int_sales_crediting_arr_live__core_credit_id") }}
         data_type: varchar
-
+        
       - name: contract_id
         description: |
           {{ doc("int_sales_crediting_arr_contract_based__contract_id") }}

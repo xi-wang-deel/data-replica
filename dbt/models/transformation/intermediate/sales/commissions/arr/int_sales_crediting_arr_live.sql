@@ -65,7 +65,10 @@ credits_core_sc as (
         uid,
         * exclude (uid),
         null as core_credit_id
-    from credits_validation
+    from credits_validation    
+    -- Core AEs are skipped in HRIS SPIFF
+    where
+        crediting_value_rule != 'hris'
 
     union all
 
@@ -94,6 +97,20 @@ credits_core_sc as (
         crediting_value_rule = 'engage'
         and t_crediting_date >= '2025-04-01' -- Policy only started on April 2025
         and is_valid_deal = true
+
+    union all
+
+    select
+        'SPECIALIST' as crediting_owner_type,
+        'HRIS' as crediting_owner_subtype,
+        {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
+        * exclude (uid),
+        uid as core_credit_id
+    from credits_validation
+    where
+        crediting_value_rule = 'hris'
+        and t_crediting_date >= '2025-08-01' -- Policy only started on August 2025
+
 ),
 
 -- ======================================
@@ -112,7 +129,7 @@ final as (
         case
             when c.crediting_owner_type = 'CORE' then a.account_owner_id
             when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'GP' then a.global_payroll_solutions_consultant_id
-            when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'ENGAGE' then a.hris_solutions_consultant_id
+            when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype in ('ENGAGE', 'HRIS') then a.hris_solutions_consultant_id
         end as crediting_owner_user_id,
 
         -- credit info

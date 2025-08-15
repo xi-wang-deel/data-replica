@@ -24,6 +24,14 @@ Date trunc month of the crediting date
 The type for the crediting owner, either `CORE` or `SPECIALIST`
 {% enddocs %}
 
-{% docs int_sales_crediting_arr_pre_audit__core_credit_id %}
+{% docs int_sales_crediting_arr_live__core_credit_id %}
 Represents the Core representative’s ID associated with the corresponding Specialist (null when the record refers to a Core rep)
+{% enddocs %}
+
+{% docs int_sales_crediting_arr_live__crediting_arr %}
+Annualized Recurring Revenue (ARR) calculated by multiplying crediting_mrr by 12.
+{% enddocs %}
+
+{% docs int_sales_crediting_arr_live__crediting_owner_user_id %}
+User ID of the credited sales rep, determined based on the crediting_owner_type and crediting_owner_subtype: core account owner for CORE, global payroll solutions consultant for SPECIALIST–GP, or HRIS solutions consultant for SPECIALIST–ENGAGE.
 {% enddocs %}

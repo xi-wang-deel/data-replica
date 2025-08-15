@@ -86,5 +86,12 @@ models:
 
       - name: core_credit_id
         description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__core_credit_id") }}
-        data_type: varchar
+          {{ doc("int_sales_crediting_arr_live__core_credit_id") }}
+
+      - name: crediting_arr
+        description: |
+          {{ doc("int_sales_crediting_arr_live__crediting_arr") }}
+
+      - name: crediting_owner_user_id
+        description: |
+          {{ doc("int_sales_crediting_arr_live__crediting_owner_user_id") }}
