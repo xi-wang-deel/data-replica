@@ -36,7 +36,6 @@ final as (
         onboarding_timeline_update_type,
         current_onboarding_timeline_update_type,
         escalation_link,
-        cs_role,
 
         -- Booleans
         is_client_visit_request_approval,
@@ -53,9 +52,9 @@ final as (
         is_declined_qbr_meeting,
         is_submitted_referral,
         is_decision_maker_attended,
-        is_director_lead,
-        is_manager_lead,
-        is_csm_lead,
+        is_director_led,
+        is_manager_led,
+        is_csm_led,
         is_low_engagement,
         is_high_engagement,
         is_high_exec_activity,

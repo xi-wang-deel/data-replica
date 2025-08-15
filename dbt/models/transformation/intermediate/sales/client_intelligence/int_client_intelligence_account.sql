@@ -249,9 +249,9 @@ gainsight_activities_by_organization as (
         max(activity_date) as last_cs_activity_date,
         max(case when type_name != 'Email' then activity_date end) as last_non_email_cs_activity_date,
         max(case when type_name = 'Meeting' then activity_date end) as last_meeting_cs_activity_date,
-        max(case when is_low_engagement = 1 then activity_date end) as last_low_engagement_cs_activity_date,
-        max(case when is_high_engagement = 1 then activity_date end) as last_high_engagement_cs_activity_date,
-        max(case when is_last_high_exec_activity = 1 then activity_date end) as last_cs_high_exec_activity_date
+        max(case when is_low_engagement then activity_date end) as last_low_engagement_cs_activity_date,
+        max(case when is_high_engagement then activity_date end) as last_high_engagement_cs_activity_date,
+        max(case when is_last_high_exec_activity then activity_date end) as last_cs_high_exec_activity_date
     from gainsight_activities
     where type_name in (
         'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/WhatsApp'

@@ -16,15 +16,15 @@ Current value for onboarding timeline update type.
 This date represents the last gainsight activity registered for a success plan.
 {% enddocs %}
 
-{% docs int_gainsight_activity_timeline__is_director_lead %}
+{% docs int_gainsight_activity_timeline__is_director_led %}
 Boolean that flags if the activity was lead by a CS director.
 {% enddocs %}
 
-{% docs int_gainsight_activity_timeline__is_manager_lead %}
+{% docs int_gainsight_activity_timeline__is_manager_led %}
 Boolean that flags if the activity was lead by a CS manager.
 {% enddocs %}
 
-{% docs int_gainsight_activity_timeline__is_csm_lead %}
+{% docs int_gainsight_activity_timeline__is_csm_led %}
 Boolean that flags if the activity was lead by a CSM.
 {% enddocs %}
 

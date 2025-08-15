@@ -155,17 +155,17 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__duration_in_mins") }}
       
-      - name: is_director_lead
+      - name: is_director_led
         description: |
-          {{ doc("int_gainsight_activity_timeline__is_director_lead") }}
+          {{ doc("int_gainsight_activity_timeline__is_director_led") }}
 
-      - name: is_manager_lead
+      - name: is_manager_led
         description: |
-          {{ doc("int_gainsight_activity_timeline__is_manager_lead") }}
+          {{ doc("int_gainsight_activity_timeline__is_manager_led") }}
 
-      - name: is_csm_lead
+      - name: is_csm_led
         description: |
-          {{ doc("int_gainsight_activity_timeline__is_csm_lead") }}
+          {{ doc("int_gainsight_activity_timeline__is_csm_led") }}
       
       - name: duration_in_mins
         description: |
@@ -186,7 +186,3 @@ models:
       - name: is_last_high_exec_activity
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_last_high_exec_activity") }}
-
-      - name: cs_role
-        description: |
-          {{ doc("stg_salesforce_deel_users__cs_role") }}

@@ -185,23 +185,23 @@ activities_enriched as (
         su.cs_role,
         su.email,
         cs.csm_segment,
-        case when su.cs_role like '%director%' or su.cs_role = 'head_of_cs' then 1 end as is_director_lead,
-        case when su.cs_role like '%manager%' then 1 end as is_manager_lead,
-        case when su.cs_role like '%csm%' then 1 end as is_csm_lead,
-        case when type_name in ('Email', 'Slack/WhatsApp') then 1 else 0 end as is_low_engagement,
-        case when type_name not in ('Email', 'Slack/WhatsApp') then 1 else 0 end as is_high_engagement,
-        case when type_name in ('Meeting', 'Client Visit', 'Client Business Review', 'Call') then 1 else 0 end as is_high_touch_activity,
+        case when su.cs_role like '%director%' or su.cs_role = 'head_of_cs' then true end as is_director_led,
+        case when su.cs_role like '%manager%' then true end as is_manager_led,
+        case when su.cs_role like '%csm%' then true end as is_csm_led,
+        case when type_name in ('Email', 'Slack/WhatsApp') then true else 0 end as is_low_engagement,
+        case when type_name not in ('Email', 'Slack/WhatsApp') then true else 0 end as is_high_engagement,
+        case when type_name in ('Meeting', 'Client Visit', 'Client Business Review', 'Call') then true else 0 end as is_high_touch_activity,
         case
-            when is_high_touch_activity = 1 and is_director_lead and cs.csm_segment like '%L1%' then 1 
-            when is_high_touch_activity = 1 and is_manager_lead and cs.csm_segment like '%L2%' then 1
-            when is_high_touch_activity = 1 and is_csm_lead and cs.csm_segment like '%L3%' then 1
+            when is_high_touch_activity and is_director_led and cs.csm_segment like '%L1%' then true
+            when is_high_touch_activity and is_manager_led and cs.csm_segment like '%L2%' then true
+            when is_high_touch_activity and is_csm_led and cs.csm_segment like '%L3%' then true
         end as is_high_exec_activity,
-        case when is_high_exec_activity = 1
+        case when is_high_exec_activity
                 and row_number() over (
                     partition by account_id
                     order by created_at desc
                 ) = 1
-            then 1
+            then true
         end as is_last_high_exec_activity
     from activities as act
         left join current_onboarding_timeline as onboarding
@@ -231,7 +231,6 @@ final as (
         act.user_email,
         act.user_name,
         act.account_csm_job_title,
-        act.cs_role,
         act.notes_plain_text,
         act.type_name,
         act.reporting_category,
@@ -263,9 +262,9 @@ final as (
         act.is_declined_qbr_meeting,
         act.is_submitted_referral,
         act.is_decision_maker_attended,
-        act.is_director_lead,
-        act.is_manager_lead,
-        act.is_csm_lead,
+        act.is_director_led,
+        act.is_manager_led,
+        act.is_csm_led,
         act.is_low_engagement,
         act.is_high_engagement,
         act.is_high_exec_activity,

@@ -9,7 +9,7 @@
 with tasks as (
 
     select
-        a.activity_timeline_id::string as interaction_key,
+        a.activity_id::string as interaction_key,
         'WIP' as conversation_key,
         'gainsight' as channel,
         a.subject,
@@ -24,7 +24,7 @@ with tasks as (
     from {{ ref('int_gainsight_activity_timeline') }} as a
     where a.type_name in ('Email', 'Call', 'Meeting', 'Slack/WhatsApp')
     -- TO-DO: Decide whether to include the following type_name's: 'Client Business Review', 'Success Plan & Meeting', 'Client Visit'
-
+    qualify row_number() over (partition by a.activity_id order by start_at) = 1
 ),
 
 unique_emails as (
