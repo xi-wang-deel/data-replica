@@ -15,6 +15,7 @@ include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
+include: "/looker/views/ops/zendesk/*/*groups.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/salesforce_accounts.view.lkml"
 
@@ -43,6 +44,15 @@ explore: simplesat_hrx_nps_surveys {
     sql_on: ${tickets.requester_id} = ${simplesat_hrx_nps_surveys.zd_user_id} ;;
     relationship: many_to_one
     fields: [tickets.ticket_link, tickets.created_date, tickets.via_channel, tickets.zd_rc_0, tickets.zd_rc_0_domain, tickets.zd_rc_0_product_team, tickets.count, tickets.HRX_daily_tasks, tickets.side_escalated_tickets, tickets.recipient, tickets.subject]
+  }
+
+  join: groups {
+    view_label: "Zendesk Groups"
+    from: groups
+    type: left_outer
+    sql_on: ${tickets.group_id} = ${groups.id} ;;
+    relationship: many_to_one
+    fields: [groups.name]
   }
 
   join: organization {
