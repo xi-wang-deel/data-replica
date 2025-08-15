@@ -62,6 +62,7 @@ ic_contracts as (
         contract_type_main = 'ic'
         and contract_type_group in ('fixed', 'payg')
 ),
+
 -- Signals
 high_risk_misclassification_assessment as (
     select
@@ -126,7 +127,7 @@ eor_quote_requested as (
         ec.organization_id,
         null as client_profile_id,
         'eor_quote_not_accepted_5_days' as event_category,
-        listagg(ec.hris_profile_id::varchar, ', ') as event_label,
+        null as event_label,
         'eor' as primary_product_code,
         ec.quote_requested_at + interval '5 days' as event_at
     from
@@ -199,7 +200,7 @@ account_product_signal_contact as (
         null as event_override_attribute,
         u.primary_product_code as event_products_of_interest,
         u.event_at::timestamp_tz as event_at,
-        u.event_at::date as event_date,
+        u.event_at::date as event_date
     from
         unioned as u
         left join accounts as a

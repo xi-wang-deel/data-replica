@@ -41,6 +41,7 @@ manual_uploads_events as (
     -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
     where
         event_at::date <= current_date
+        and event_at::date >= '2025-07-01'
         and event_status in ('registered', 'attended')
         and event_type = 'deel_hosted_webinar'
         and event_name in {{ deel_webinars_manual_upload_whitelist }}
