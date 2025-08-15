@@ -168,7 +168,7 @@ view: cs_engagement {
     sql: ${TABLE}.days_since_last_exec_activity ;;
     description: "Number of days since the last executive activity was held."
     html:
-    <a target="new" href="/looks/12977?f[gainsight_activity_timeline.organization_id]={{ organization_id._value }}&f[gainsight_activity_timeline.activity_date]=before+{{ reporting_date._value }}" title="View Details of Activity">{{ last_executive_engagement_activity_date._value }}</a>
+    <a target="new" href="/looks/12977?f[gainsight_activity_timeline.organization_id]={{ organization_id._value }}&f[gainsight_activity_timeline.activity_date]={{ last_executive_engagement_activity_date._value }}" title="View Details of Activity">{{ days_since_last_exec_activity._value }}</a>
     ;;
   }
 
@@ -184,7 +184,7 @@ view: cs_engagement {
     sql: ${TABLE}.last_executive_engagement_activity_date ;;
     description: "Date of the last executive activity recorded in Gainsight."
     html:
-    <a target="new" href="/looks/12977?f[gainsight_activity_timeline.organization_id]={{ organization_id._value }}&f[gainsight_activity_timeline.activity_date]=before+{{ reporting_date._value }}" title="View Details of Activity">{{ last_executive_engagement_activity_date._value }}</a>
+    <a target="new" href="/looks/12977?f[gainsight_activity_timeline.organization_id]={{ organization_id._value }}&f[gainsight_activity_timeline.last_executive_engagement_activity_date]={{ reporting_date._value }}" title="View Details of Activity">{{ last_executive_engagement_activity_date._value }}</a>
     ;;
   }
 
