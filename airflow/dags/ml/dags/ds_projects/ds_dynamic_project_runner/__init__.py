@@ -69,6 +69,7 @@ for config in configs:
             get_logs=True,
             node_selector={"karpenter.sh/nodepool": "airflow-mwaa-fleet"},
             image_pull_policy="Always",
+            cmds=config.get('cmds', None),
             tolerations=[
                 k8s.V1Toleration(key="airflow-mwaa-fleet", operator="Equal", value="true", effect="NoSchedule")
             ],

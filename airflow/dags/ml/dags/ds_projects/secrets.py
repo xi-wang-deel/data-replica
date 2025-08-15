@@ -11,7 +11,6 @@ def secrets_and_env_vars():
         # "EMPLOYER_COST_URL": "EMPLOYER_COST_URL",
         "GOOGLE_VISION_KEY": "GOOGLE_VISION_KEY",
         "KENDRA_INDEX": "KENDRA_INDEX",
-        "ML_S3_MODELS_PATH": "ML_S3_MODELS_PATH",
         "OCR_BUCKET": "OCR_BUCKET",
         "OPENAI_API_KEY": "OPENAI_API_KEY",
         "OPENAI_KEY": "OPENAI_API_KEY",
@@ -43,6 +42,7 @@ def secrets_and_env_vars():
         "SLACK_WEBHOOK_FINCRIME": "https://hooks.slack.com/services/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",
         "SLACK_WEBHOOK_TM": "https://hooks.slack.com/services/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",
         "SUB_ENVIRONMENT": "prod",
+        "ML_S3_MODELS_PATH": "s3://deel-data/deel-data-science/models/contractors_withdrawal_forecast",
     }
     output = []
     for new_key, secret_key in ai_server_secrets.items():

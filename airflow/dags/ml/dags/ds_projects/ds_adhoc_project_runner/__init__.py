@@ -19,6 +19,7 @@ default_args = {
         "project": "test_runner",
         "pr_number": "00",
         "run_dev_image": True,
+        "cmds": [],
     },
 }
 
@@ -49,6 +50,10 @@ def main():
         else:
             return f"{repo}/airflow-runners:{kwargs['params']['project']}-{kwargs['params']['pr_number']}"
 
+    @task
+    def get_cmds(**kwargs) -> list:
+        return kwargs["params"]["cmds"] or None
+
     t_pod_runner = EksPodOperator(
         task_id="ds-adhoc-project-runner",
         pod_name="ds-adhoc-pod",
@@ -64,6 +69,7 @@ def main():
         node_selector={"karpenter.sh/nodepool": "airflow-mwaa-fleet"},
         image_pull_policy="Always",
         tolerations=[k8s.V1Toleration(key="airflow-mwaa-fleet", operator="Equal", value="true", effect="NoSchedule")],
+        cmds=get_cmds(),
     )
 
     @task
