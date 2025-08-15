@@ -19,6 +19,7 @@ view: +fact_support_case_events {
   set: event_details {
     fields: [
       root_ticket_id,
+      active_ticket_id,
       start_at_raw,
       end_at_raw,
       agent_name,

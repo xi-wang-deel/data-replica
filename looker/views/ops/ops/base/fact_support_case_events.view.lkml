@@ -1,35 +1,35 @@
 view: fact_support_case_events {
   sql_table_name:
-   -- if dev -- dev_analytics.ops.fact_support_case_events
-   -- if prod -- analytics.ops.fact_support_case_events
-   ;;
+     -- if dev -- dev_analytics.ops.fact_support_case_events
+     -- if prod -- analytics.ops.fact_support_case_events
+     ;;
 
-##################
-#---VIEW ADMIN---#
-##################
+  ##################
+  #---VIEW ADMIN---#
+  ##################
 
-#{
+  #{
 
-## Owner:'HANNAH_WEBB' ;;
-## Created date:07/24/25;;
-## Updated date:07/24/25;;
-## Description:'';;
+  ## Owner:'HANNAH_WEBB' ;;
+  ## Created date:07/24/25;;
+  ## Updated date:07/24/25;;
+  ## Description:'';;
 
-#}
+  #}
 
-##################
-#---DIMENSIONS---#
-##################
+  ##################
+  #---DIMENSIONS---#
+  ##################
 
-#{
+  #{
 
   dimension: root_ticket_id {
     group_label: "IDs"
     type: number
     sql: ${TABLE}.root_ticket_id ;;
     description: "Unique identifier of the ticket that started the movement chain"
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
   }
-
   dimension: agent_user_id {
     group_label: "IDs"
     type: string
@@ -125,6 +125,7 @@ view: fact_support_case_events {
 
   dimension: escalation_group {
     group_label: "Escalation"
+    group_item_label: "Group"
     type: string
     sql: ${TABLE}.escalation_group ;;
     description: "Group of escalation that the support case is in in this time slice"
@@ -132,9 +133,26 @@ view: fact_support_case_events {
 
   dimension: escalation_level {
     group_label: "Escalation"
+    group_item_label: "Level"
     type: string
     sql: ${TABLE}.escalation_level ;;
     description: "Level of escalation that the support case is in in this time slice"
+  }
+
+  dimension: active_ticket_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.active_ticket_id ;;
+    description: "Ticket ID that was active at this time"
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
+  }
+
+  dimension: escalation_chain_depth {
+    group_label: "Escalation"
+    group_item_label: "Chain Depth"
+    type: string
+    sql: ${TABLE}.escalation_chain_depth ;;
+    description: "Distance from the root ticket that the support case is with"
   }
 
   dimension_group: start_at {

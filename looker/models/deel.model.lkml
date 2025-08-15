@@ -3013,6 +3013,7 @@ explore: fact_github_pull_requests {
     type: left_outer
     sql_on: ${fact_github_pull_requests.jira_issue_key} = ${fact_jira_issues.issue_key} ;;
     relationship: many_to_one
+    fields: []
   }
 
 
