@@ -100,7 +100,7 @@ URY-M-C-Process and payslips for Mandatory,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 UK Payroll,gp,payroll,TRUE,FALSE,GP,TRUE,TRUE
 PTF,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
 IC-P,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE
-Managed HR,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
+Managed HR,,expert_services,TRUE,FALSE,GP,FALSE,TRUE
 PAY-OB,gp,payroll,FALSE,FALSE,GP,TRUE,TRUE
 NLD-O-C-Taxation split payroll,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 BGR-M-C-Sibmit Declaration Form 1,gp,payroll,FALSE,FALSE,,FALSE,FALSE
