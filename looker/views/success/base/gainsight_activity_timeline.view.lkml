@@ -273,6 +273,55 @@ view: gainsight_activity_timeline {
     description: "Custom boolean field coming from - ant_decision_maker_attended_c"
   }
 
+ dimension: is_director_lead {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_director_lead ;;
+    description: "Is the activity lead by a CS director"
+  }
+
+  dimension: is_manager_lead {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_manager_lead ;;
+    description: "Is the activity lead by a CS manager"
+  }
+
+  dimension: is_csm_lead {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_csm_lead ;;
+    description: "Is the activity lead by a CSM"
+  }
+
+  dimension: is_low_engagement {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_low_engagement ;;
+    description: "Is the activity Email or Slack/WhatsApp"
+  }
+
+  dimension: is_high_engagement {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_high_engagement ;;
+    description: "Is the activity not Email nor Slack/WhatsApp"
+  }
+
+  dimension: is_high_exec_activity {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_high_exec_activity ;;
+    description: "Flag if the activity was lead by a leader based on segment and role mapping."
+  }
+
+  dimension: is_last_high_exec_activity {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_last_high_exec_activity ;;
+    description: "Flag for the last high exec activity."
+  }
+
   dimension_group: activity {
     group_label: "Activity Timeline Dates"
     type: time

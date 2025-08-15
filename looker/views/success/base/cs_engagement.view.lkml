@@ -167,6 +167,9 @@ view: cs_engagement {
     type: number
     sql: ${TABLE}.days_since_last_exec_activity ;;
     description: "Number of days since the last executive activity was held."
+    html:
+    <a target="new" href="/looks/12977?f[gainsight_activity_timeline.organization_id]={{ organization_id._value }}&f[gainsight_activity_timeline.activity_date]=before+{{ reporting_date._value }}" title="View Details of Activity">{{ last_executive_engagement_activity_date._value }}</a>
+    ;;
   }
 
   dimension: csm_engagement_framework_score {
@@ -174,6 +177,15 @@ view: cs_engagement {
     hidden: yes
     sql: ${TABLE}.csm_engagement_framework_score ;;
     description: "Classifies the Client's engagement level into a the CSM Engagement Framework scores to be used as an evaluation of CSM's portifolio concentration."
+  }
+
+  dimension: last_executive_engagement_activity_date {
+    type: date
+    sql: ${TABLE}.last_executive_engagement_activity_date ;;
+    description: "Date of the last executive activity recorded in Gainsight."
+    html:
+    <a target="new" href="/looks/12977?f[gainsight_activity_timeline.organization_id]={{ organization_id._value }}&f[gainsight_activity_timeline.activity_date]=before+{{ reporting_date._value }}" title="View Details of Activity">{{ last_executive_engagement_activity_date._value }}</a>
+    ;;
   }
 
   dimension: target_baseline_csm_engagement_framework_score {
