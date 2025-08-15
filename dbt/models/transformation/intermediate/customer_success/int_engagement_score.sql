@@ -336,6 +336,7 @@ final as (
         de.last_meeting_activity_date,
         de.last_low_engagement_activity_date,
         de.last_high_engagement_activity_date,
+        de.last_executive_engagement_activity_date,
         de.latest_order_form_end_date
     from
         daily_engagement as de

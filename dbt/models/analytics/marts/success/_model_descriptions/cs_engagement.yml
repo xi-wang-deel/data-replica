@@ -284,3 +284,7 @@ models:
       - name: has_exec_engagement
         description: |
           {{ doc("int_engagement_score__has_exec_engagement") }}
+      
+      - name: last_executive_engagement_activity_date
+        description: |
+          {{ doc("int_engagement_score__last_executive_engagement_activity_date") }}

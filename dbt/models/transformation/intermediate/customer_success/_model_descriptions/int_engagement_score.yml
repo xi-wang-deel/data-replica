@@ -252,3 +252,7 @@ models:
       - name: cs_role
         description: |
           {{ doc("stg_salesforce_deel_users__cs_role") }}
+      
+      - name: last_executive_engagement_activity_date
+        description: |
+          {{ doc("int_engagement_score__last_executive_engagement_activity_date") }}

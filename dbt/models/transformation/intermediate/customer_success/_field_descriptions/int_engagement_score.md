@@ -192,3 +192,7 @@ Number of days between the last high engagement qualifying activity recorded in 
 {% docs int_engagement_score__days_since_last_low_engagement_activity %}
 Number of days between the last high engagement qualifying activity recorded in Gainsight and the reporting date. Low engagement qualifying activity type names: 'Email', 'Slack/WhatsApp'.
 {% enddocs %}
+
+{% docs int_engagement_score__last_executive_engagement_activity_date %}
+Date of the last executive activity recorded in Gainsight.
+{% enddocs %}

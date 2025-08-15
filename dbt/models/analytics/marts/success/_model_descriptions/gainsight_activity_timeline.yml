@@ -186,3 +186,7 @@ models:
       - name: is_last_high_exec_activity
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_last_high_exec_activity") }}
+
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}

@@ -447,6 +447,7 @@ final as ( -- Classify the engagement status on daily level
         last_non_email_activity_date,
         last_high_engagement_activity_date,
         last_low_engagement_activity_date,
+        last_executive_engagement_activity_date,
         latest_order_form_end_date
 
     from daily_client_engagement_base_enriched

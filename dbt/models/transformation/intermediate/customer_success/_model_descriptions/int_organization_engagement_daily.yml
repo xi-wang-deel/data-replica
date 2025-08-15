@@ -193,6 +193,10 @@ models:
       - name: last_low_engagement_activity_date
         description: |
           {{ doc("int_organization_engagement_daily__last_low_engagement_activity_date") }}
+      
+      - name: last_executive_engagement_activity_date
+        description: |
+          {{ doc("int_engagement_score__last_executive_engagement_activity_date") }}
 
       - name: latest_order_form_end_date
         description: |
