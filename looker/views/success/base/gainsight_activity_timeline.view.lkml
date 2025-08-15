@@ -273,24 +273,24 @@ view: gainsight_activity_timeline {
     description: "Custom boolean field coming from - ant_decision_maker_attended_c"
   }
 
- dimension: is_director_lead {
+ dimension: is_director_led {
     group_label: "Activity Timeline Booleans"
     type: yesno
-    sql: ${TABLE}.is_director_lead ;;
+    sql: ${TABLE}.is_director_led ;;
     description: "Is the activity lead by a CS director"
   }
 
-  dimension: is_manager_lead {
+  dimension: is_manager_led {
     group_label: "Activity Timeline Booleans"
     type: yesno
-    sql: ${TABLE}.is_manager_lead ;;
+    sql: ${TABLE}.is_manager_led ;;
     description: "Is the activity lead by a CS manager"
   }
 
-  dimension: is_csm_lead {
+  dimension: is_csm_led {
     group_label: "Activity Timeline Booleans"
     type: yesno
-    sql: ${TABLE}.is_csm_lead ;;
+    sql: ${TABLE}.is_csm_led ;;
     description: "Is the activity lead by a CSM"
   }
 
