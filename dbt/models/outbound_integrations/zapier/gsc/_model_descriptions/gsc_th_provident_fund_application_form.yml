@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: gsc_th_provident_fund_application_form
+    config:
+      group: ops
+    description: |
+      Thailand: Provident Fund Membership Application records derived from EOR contract and compliance data.
+    columns:
+      - name: gsc_th_provident_fund_application_form_id
+        description: |
+          {{ doc("gsc_th_provident_fund_application_form__gsc_th_provident_fund_application_form_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("stg_deel_public__contract__admin_dash_link") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
+      - name: employee_legal_name
+        description: |
+          {{ doc("gsc_th_provident_fund_application_form__employee_legal_name") }}
+
+      - name: employment_start_date
+        description: |
+          {{ doc("stg_sensitive_internal__contract_personal_information__employment_start_date") }}
+
+      - name: title
+        description: |
+          {{ doc("gsc_th_provident_fund_application_form__title") }}
+
+      - name: is_delivered
+        description: |
+          {{ doc("gsc_th_provident_fund_application_form__is_delivered") }}
+
+      - name: country
+        description: |
+          {{ doc("int_country__name") }}
+
+      - name: file_updated_at
+        description: |
+          {{ doc("gsc_th_provident_fund_application_form__file_updated_at") }}
+
+      - name: file_approved_at
+        description: |
+          {{ doc("gsc_th_provident_fund_application_form__file_approved_at") }}
+
+      - name: contractor_email
+        description: |
+          {{ doc("gsc_th_provident_fund_application_form__contractor_email") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
+      - name: eor_type
+        description: |
+          {{ doc("int_eor_contracts__eor_type") }}
+
+      - name: payslips_count
+        description: |
+          {{ doc("gsc_th_provident_fund_application_form__payslips_count") }}
