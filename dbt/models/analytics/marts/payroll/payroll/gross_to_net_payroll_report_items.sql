@@ -84,6 +84,10 @@ with final as (
         vacation_pay_current_month,
         odp_offset,
         other_adjustments,
+        vacation_payout,
+        allowance_non_taxable,
+        g2n_subcategory_pay_rate,
+        g2n_gross_deductions,
 
         -- Booleans
         -- Dates

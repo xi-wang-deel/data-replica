@@ -54,7 +54,11 @@
         'Car Allowance (Allowance)', 'Phone Allowance (Allowance)', 'Internet Allowance (Allowance)',
         '4900 13th Salary', 'Net Pay (Without Expenses)', 'Vacation Pay (Current month)',
         'ODP Offset', 'Monthly gross salary- regular work', '7200 EE Social Security',
-        'Other Adjustments'
+        'Other Adjustments', 'Vacation Payout', 'Allowance % - non-taxable', 'Vacation pay',
+        'Severance payout', '13th Salary', 'Maternity Leave Pay', 'Position of Trust',
+        'Gross Deduction - Other', 'Leave Deductions', 'Salary net deductions',
+        'Sick Leave - Deduction', '13th Salary Advance on Vacations',
+        'On-call Pay', 'Overtime Pay'
     ]
 -%}
 
@@ -75,7 +79,15 @@
     The set will be used in CTEs to clean and transform numerical data fields  */
 {% set numerical_column_names = [] %}
 {% for field in data_numerical_fields %}
-    {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '').replace('&', '') %}
+    {% set new_field = field.lower()
+        .replace(' ', '_')
+        .replace('-', '_')
+        .replace('/', '_')
+        .replace('(', '')
+        .replace(')', '')
+        .replace('&', '')
+        .replace('%', '')
+    %}
     {% if field[0].isdigit() %}
         {% set new_field = '_' + new_field %}
     {% endif %}
@@ -115,7 +127,15 @@ numerical_fields_transformed as (
     select
         g2n_report_item_id,
     {% for field in data_numerical_fields %}
-        {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '').replace('&', '') %}
+        {% set new_field = field.lower()
+            .replace(' ', '_')
+            .replace('-', '_')
+            .replace('/', '_')
+            .replace('(', '')
+            .replace(')', '')
+            .replace('&', '')
+            .replace('%', '')
+        %}
         {% if field[0].isdigit() %}
             {% set new_field = '_' + new_field %}
         {% endif %}
@@ -279,7 +299,21 @@ coalescing_transformed_fields as (
         net_pay_without_expenses,
         vacation_pay_current_month,
         odp_offset,
-        other_adjustments
+        other_adjustments,
+        vacation_payout,
+        vacation_pay,
+        allowance____non_taxable,
+        severance_payout,
+        _13th_salary,
+        maternity_leave_pay,
+        position_of_trust,
+        gross_deduction___other,
+        leave_deductions,
+        salary_net_deductions,
+        sick_leave___deduction,
+        _13th_salary_advance_on_vacations,
+        on_call_pay,
+        overtime_pay
 
     from all_transformed_fields
 ),
@@ -310,6 +344,8 @@ thirteenth as (
         + coalesce(_13th_salary_advance, 0)
         + coalesce(severance___13th_14th_month_prorated, 0)
         + coalesce(_4900_13th_salary, 0)
+        + coalesce(_13th_salary, 0)
+        + coalesce(_13th_salary_advance_on_vacations, 0)
             as _13th_14th_month
     from all_transformed_fields
 ),
@@ -325,6 +361,47 @@ bonuses as (
             as bonus
     from all_transformed_fields
 ),
+
+vacation_payouts as (
+    select
+        g2n_report_item_id,
+        coalesce(vacation_payout, 0)
+        + coalesce(vacation_pay, 0)
+            as vacation_payout
+    from all_transformed_fields
+),
+
+g2n_subcategory_pay_rate as (
+    select
+        g2n_report_item_id,
+        coalesce(maternity_leave_pay, 0)
+            as g2n_subcategory_pay_rate
+    from all_transformed_fields
+),
+
+other_wage_additions as (
+    select
+        g2n_report_item_id,
+        coalesce(position_of_trust, 0)
+        + coalesce(other_wage_additions, 0)
+        + coalesce(on_call_pay, 0)
+        + coalesce(overtime_pay, 0)
+            as other_wage_additions
+    from all_transformed_fields
+),
+
+g2n_gross_deductions as (
+    select
+        g2n_report_item_id,
+        (
+            coalesce(gross_deduction___other, 0)
+            + coalesce(leave_deductions, 0)
+            + coalesce(sick_leave___deduction, 0)
+        ) * -1
+            as g2n_gross_deductions
+    from all_transformed_fields
+),
+
 
 final as (
     select
@@ -345,7 +422,7 @@ final as (
         coalesce(ctf.employer_cost, 0) as employer_cost,
         coalesce(ctf.employer_contribution, 0) as employer_contribution,
         coalesce(ctf.funding_amount, 0) as funding_amount,
-        coalesce(ctf.eor_ops_severance_payout, 0) as eor_ops_severance_payout,
+        coalesce(ctf.eor_ops_severance_payout, ctf.severance_payout, 0) as eor_ops_severance_payout,
         coalesce(ctf.total_severance_pay, 0) as total_severance_pay,
         coalesce(ctf.eor_ops_vacation_accrual_payout, 0) as eor_ops_vacation_accrual_payout,
         coalesce(ctf.not_paid_through_deel, 0) as not_paid_through_deel,
@@ -392,7 +469,7 @@ final as (
         coalesce(wtc.worker_and_contribution, 0) as worker_and_contribution,
         coalesce(bonuses.bonus, 0) as bonus,
         coalesce(ctf.health__wellness_allowance_allowance, 0) as health__wellness_allowance_allowance,
-        coalesce(ctf.other_wage_additions, 0) as other_wage_additions,
+        coalesce(other_wage_additions.other_wage_additions, 0) as other_wage_additions,
         coalesce(ctf.statutory_bonus, 0) as statutory_bonus,
         coalesce(ctf.gross_deduction, 0) as gross_deduction,
         coalesce(ctf.phone_allowance_allowance, 0) as phone_allowance_allowance,
@@ -401,6 +478,10 @@ final as (
         coalesce(ctf.vacation_pay_current_month, 0) as vacation_pay_current_month,
         coalesce(ctf.odp_offset, 0) as odp_offset,
         coalesce(ctf.other_adjustments, 0) as other_adjustments,
+        coalesce(vacation_payouts.vacation_payout, 0) as vacation_payout,
+        coalesce(ctf.allowance____non_taxable, 0) as allowance_non_taxable,
+        coalesce(g2n_subcategory_pay_rate.g2n_subcategory_pay_rate, 0) as g2n_subcategory_pay_rate,
+        coalesce(g2n_gross_deductions.g2n_gross_deductions, 0) as g2n_gross_deductions,
 
         -- Booleans
 
@@ -424,6 +505,14 @@ final as (
             on g2ni.g2n_report_item_id = thirteenth.g2n_report_item_id
         left join bonuses
             on g2ni.g2n_report_item_id = bonuses.g2n_report_item_id
+        left join vacation_payouts
+            on g2ni.g2n_report_item_id = vacation_payouts.g2n_report_item_id
+        left join g2n_subcategory_pay_rate
+            on g2ni.g2n_report_item_id = g2n_subcategory_pay_rate.g2n_report_item_id
+        left join other_wage_additions
+            on g2ni.g2n_report_item_id = other_wage_additions.g2n_report_item_id
+        left join g2n_gross_deductions
+            on g2ni.g2n_report_item_id = g2n_gross_deductions.g2n_report_item_id
     where g2n_report.g2n_deleted_at is null
 )
 

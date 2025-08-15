@@ -267,3 +267,39 @@ models:
       - name: other_adjustments
         description: |
           {{ doc("int_g2n_report_items_flattened___other_adjustments") }}
+
+      - name: g2n_subcategory_pay_rate
+        description: |
+          {{ doc("int_g2n_report_items_flattened___g2n_subcategory_pay_rate") }}
+
+      - name: g2n_gross_deductions
+        description: |
+          {{ doc("int_g2n_report_items_flattened___g2n_gross_deductions") }}
+
+      - name: allowance_non_taxable
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allowance_non_taxable") }}
+
+      - name: vacation_payout
+        description: |
+          {{ doc("int_g2n_report_items_flattened___vacation_payout") }}
+
+      - name: other_wage_additions
+        description: |
+          {{ doc("int_g2n_report_items_flattened___other_wage_additions") }}
+
+      - name: northern_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___northern_allowance") }}
+
+      - name: statutory_bonus
+        description: |
+          {{ doc("int_g2n_report_items_flattened___statutory_bonus") }}
+
+      - name: bonus
+        description: |
+          {{ doc("int_g2n_report_items_flattened___bonus") }}
+
+      - name: health__wellness_allowance_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___health__wellness_allowance_allowance") }}

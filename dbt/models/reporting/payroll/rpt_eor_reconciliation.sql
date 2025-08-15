@@ -501,13 +501,24 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
         case
             when ig2n.invoice_component_type = 'total'
                 then
-                    ig2n.base_salary --WORK component type
+                    coalesce(ig2n.base_salary, ig2n.g2n_subcategory_pay_rate) --WORK component type
+                    + ig2n.g2n_subcategory_pay_rate --WORK component type
                     + ig2n.total_adjustment_amount --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
+                    + ig2n.allowance_non_taxable --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
+                    + ig2n.allowance___other --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
+                    + ig2n.bonus_payment --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
+                    + ig2n.expense_reimbursement_not_taxable --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
+                    + ig2n.other_wage_additions --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
                     + ig2n.eor_ops_employer_contributions --EMPLOYER CONTRIBUTION component type
                     + ig2n.eor_ops_vacation_accrual_payout --ACCRUED HOLIDAY component type
                     + ig2n.eor_ops_severance_payout --SEVERANCE component type
+                    - ig2n.g2n_gross_deductions
 
-            when ig2n.invoice_component_type = 'allowance' then ig2n.adjustment_amount
+            when ig2n.invoice_component_type = 'allowance'
+                then
+                    ig2n.allowance_non_taxable
+                    + ig2n.other_wage_additions
+                    + ig2n.allowance___other
             when ig2n.invoice_component_type = 'salary_advance' then ig2n.adjustment_amount
             when
                 ig2n.invoice_component_type = 'employer_cost'
@@ -532,9 +543,12 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
                                 + ig2n.health_and_safety_training
                             )
                     end
-            when ig2n.invoice_component_type = 'expense' then ig2n.adjustment_amount
-            when (ig2n.invoice_component_type = 'work' or ig2n.invoice_component_type = 'g2n_subcategory_pay_rate') then ig2n.base_salary
-            when ig2n.invoice_component_type = 'bonus' then ig2n.adjustment_amount
+            when ig2n.invoice_component_type = 'expense' then ig2n.adjustment_amount + ig2n.expense_reimbursement_not_taxable
+            when (ig2n.invoice_component_type = 'work' or ig2n.invoice_component_type = 'g2n_subcategory_pay_rate')
+                then
+                    coalesce(ig2n.base_salary, ig2n.g2n_subcategory_pay_rate)
+                    + ig2n.g2n_subcategory_pay_rate
+            when ig2n.invoice_component_type = 'bonus' then ig2n.adjustment_amount + ig2n.bonus_payment
             when ig2n.invoice_component_type = 'health_allowance'
                 then
                     case
@@ -579,6 +593,12 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
             when ig2n.invoice_component_type = 'g2n_subcategory_vacation_payout'
                 then iff(ig2n.vacation_pay_current_month = 0, ig2n.eor_ops_vacation_accrual_payout, ig2n.vacation_pay_current_month)
             when ig2n.invoice_component_type = 'g2n_odp_offset' then ig2n.odp_offset
+            when ig2n.invoice_component_type = 'g2n_subcategory_wage_additions'
+                then
+                    ig2n.vacation_payout
+                    + ig2n._13th_14th_month
+                    + ig2n.other_wage_additions
+            when ig2n.invoice_component_type = 'g2n_gross_deductions' then ig2n.g2n_gross_deductions
             else 0
 
         end as g2n_amount,
@@ -590,13 +610,24 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
         case
             when ig2n.invoice_component_type = 'total'
                 then
-                    ig2n.base_salary_contract_currency --WORK component type
+                    coalesce(ig2n.base_salary_contract_currency, ig2n.g2n_subcategory_pay_rate_contract_currency) --WORK component type
+                    + ig2n.g2n_subcategory_pay_rate_contract_currency --WORK component type
                     + ig2n.total_adjustment_amount --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
+                    + ig2n.allowance_non_taxable_contract_currency --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
+                    + ig2n.allowance___other_contract_currency --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
+                    + ig2n.bonus_payment_contract_currency --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
+                    + ig2n.expense_reimbursement_not_taxable_contract_currency --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
+                    + ig2n.other_wage_additions_contract_currency --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
                     + ig2n.eor_ops_employer_contributions_contract_currency --EMPLOYER CONTRIBUTION component type
                     + ig2n.eor_ops_vacation_accrual_payout_contract_currency --ACCRUED HOLIDAY component type
                     + ig2n.eor_ops_severance_payout_contract_currency --SEVERANCE component type
+                    - ig2n.g2n_gross_deductions_contract_currency
 
-            when ig2n.invoice_component_type = 'allowance' then ig2n.adjustment_amount
+            when ig2n.invoice_component_type = 'allowance'
+                then
+                    ig2n.allowance_non_taxable_contract_currency
+                    + ig2n.other_wage_additions_contract_currency
+                    + ig2n.allowance___other_contract_currency
             when ig2n.invoice_component_type = 'salary_advance' then ig2n.adjustment_amount
             when
                 ig2n.invoice_component_type = 'employer_cost'
@@ -621,10 +652,12 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
                                 + ig2n.health_and_safety_training_contract_currency
                             )
                     end
-            when ig2n.invoice_component_type = 'expense' then ig2n.adjustment_amount
+            when ig2n.invoice_component_type = 'expense' then ig2n.adjustment_amount + ig2n.expense_reimbursement_not_taxable_contract_currency
             when (ig2n.invoice_component_type = 'work' or ig2n.invoice_component_type = 'g2n_subcategory_pay_rate')
-                then ig2n.base_salary_contract_currency
-            when ig2n.invoice_component_type = 'bonus' then ig2n.adjustment_amount
+                then
+                    coalesce(ig2n.base_salary_contract_currency, ig2n.g2n_subcategory_pay_rate_contract_currency)
+                    + ig2n.g2n_subcategory_pay_rate_contract_currency
+            when ig2n.invoice_component_type = 'bonus' then ig2n.adjustment_amount + ig2n.bonus_payment_contract_currency
             when ig2n.invoice_component_type = 'health_allowance'
                 then
                     case
@@ -677,6 +710,12 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
                     ig2n.vacation_pay_current_month_contract_currency
                 )
             when ig2n.invoice_component_type = 'g2n_odp_offset' then ig2n.odp_offset_contract_currency
+            when ig2n.invoice_component_type = 'g2n_subcategory_wage_additions'
+                then
+                    ig2n.vacation_payout_contract_currency
+                    + ig2n._13th_14th_month_contract_currency
+                    + ig2n.other_wage_additions_contract_currency
+            when ig2n.invoice_component_type = 'g2n_gross_deductions' then ig2n.g2n_gross_deductions
             else 0
 
         end as g2n_amount_contract_currency,

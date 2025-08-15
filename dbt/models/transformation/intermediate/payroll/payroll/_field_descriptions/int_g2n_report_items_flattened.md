@@ -270,3 +270,39 @@ G2N component for on demand payroll
 {% docs int_g2n_report_items_flattened___other_adjustments %}
 Adjustment G2N component
 {% enddocs %}
+
+{% docs int_g2n_report_items_flattened___g2n_subcategory_pay_rate %}
+G2N items related that is part of the "g2n_subcategory_pay_rate" invoice category
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___g2n_gross_deductions %}
+G2N items related that is part of the "g2n_gross_deductions" invoice category
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___allowance_non_taxable %}
+Allowance non taxable G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___vacation_payout %}
+VAcation payout G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___other_wage_additions %}
+other wage addition G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___northern_allowance %}
+Northern allowance G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___statutory_bonus %}
+Statutory bonus G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___bonus %}
+Bonus G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___health__wellness_allowance_allowance %}
+Health and Wellness Allowance component
+{% enddocs %}
