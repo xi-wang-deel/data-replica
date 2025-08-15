@@ -10,15 +10,13 @@ use role {{ role }};
 use warehouse {{ warehouse_ }};
 
 create table if not exists {{ database }}.{{ schema }}.ic_forecast_model_output_daily_payout as
-select
-    *
+select *
 from {{ database }}.{{ schema }}.ic_forecast_model_output_daily_payout_snapshot
 qualify row_number() over (partition by ic_payout_forecast_id order by saved_at desc) = 1;
 
 merge into {{ database }}.{{ schema }}.ic_forecast_model_output_daily_payout as dp
 using (
-    select
-        *
+    select *
 
     from {{ database }}.{{ schema }}.ic_forecast_model_output_daily_payout_snapshot
     where saved_at >= (select max(saved_at) from {{ database }}.{{ schema }}.ic_forecast_model_output_daily_payout_snapshot)
