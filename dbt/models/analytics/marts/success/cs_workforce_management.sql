@@ -67,7 +67,7 @@ int_cs_base_enhanced as (
         datediff(
             day,
             -- If the CSM's start date is not available, we assume they aren't ramping up
-            ifnull(icb.csm_start_date, '1900-01-01'),
+            coalesce(icb.csm_start_date, '1900-01-01'),
             icb.reporting_date
         ) <= 45 as is_csm_ramping_up,
         iff(
@@ -84,21 +84,22 @@ int_cs_base_enhanced as (
             lower(icb.account_owner_sub_region)
         ) as account_owner_sub_region
 
-    from 
+    from
         {{ ref('int_cs_base') }} as icb
 
-    where 
+    where
         icb.organization_id is not null
         and icb.csm_segment is not null
         and coalesce(lower(icb.account_csm_name), 'null') not in (
-            'scaled pooled', 
-            'csm team', 
-            'null', 
-            'support team', 
+            'scaled pooled',
+            'csm team',
+            'null',
+            'support team',
             'csm urgent assist'
         )
         and icb.cs_role in ('senior_csm', 'csm', 'associate_csm')
         and icb.is_csm_currently_active
+        and icb.reporting_date <= icb.csm_actual_end_date
 ),
 
 organization_contracts_monthly as (
@@ -243,10 +244,10 @@ csm_daily_enriched as (
             ' ',
             oe.csm_job_title_client_revenue_segment
         ) as csm_segment_final_,
-        is_csm_ramping_up,
+        oe.is_csm_ramping_up,
         act.total_minutes_called,
         act.total_calls,
-        ifnull(acbpoc.org_count, 0) >= 10 as is_peo_csm_,
+        coalesce(acbpoc.org_count, 0) >= 10 as is_peo_csm_,
         count(oe.organization_id) as organization_count,
         count(case when not oe.is_scale then oe.organization_id end) as organization_count_excluding_scale,
 
@@ -263,24 +264,24 @@ csm_daily_enriched as (
         count(case when oe.client_csm_segment = 'smb l1' then oe.organization_id end) as organization_count_smbl1,
         count(case when oe.client_csm_segment = 'smb l2' then oe.organization_id end) as organization_count_smbl2,
         count(case when oe.client_csm_segment = 'smb l3' then oe.organization_id end) as organization_count_smbl3,
-        count(case when not oe.is_scale and oe.client_csm_segment = 'ent l1' then oe.organization_id end) 
-        as organization_count_entl1_excluding_scale,
-        count(case when not oe.is_scale and oe.client_csm_segment = 'ent l2' then oe.organization_id end) 
-        as organization_count_entl2_excluding_scale,
-        count(case when not oe.is_scale and oe.client_csm_segment = 'ent l3' then oe.organization_id end) 
-        as organization_count_entl3_excluding_scale,
-        count(case when not oe.is_scale and oe.client_csm_segment = 'mm l1' then oe.organization_id end) 
-        as organization_count_mml1_excluding_scale,
-        count(case when not oe.is_scale and oe.client_csm_segment = 'mm l2' then oe.organization_id end) 
-        as organization_count_mml2_excluding_scale,
-        count(case when not oe.is_scale and oe.client_csm_segment = 'mm l3' then oe.organization_id end) 
-        as organization_count_mml3_excluding_scale,
-        count(case when not oe.is_scale and oe.client_csm_segment = 'smb l1' then oe.organization_id end) 
-        as organization_count_smbl1_excluding_scale,
-        count(case when not oe.is_scale and oe.client_csm_segment = 'smb l2' then oe.organization_id end) 
-        as organization_count_smbl2_excluding_scale,
-        count(case when not oe.is_scale and oe.client_csm_segment = 'smb l3' then oe.organization_id end) 
-        as organization_count_smbl3_excluding_scale,
+        count(case when not oe.is_scale and oe.client_csm_segment = 'ent l1' then oe.organization_id end)
+            as organization_count_entl1_excluding_scale,
+        count(case when not oe.is_scale and oe.client_csm_segment = 'ent l2' then oe.organization_id end)
+            as organization_count_entl2_excluding_scale,
+        count(case when not oe.is_scale and oe.client_csm_segment = 'ent l3' then oe.organization_id end)
+            as organization_count_entl3_excluding_scale,
+        count(case when not oe.is_scale and oe.client_csm_segment = 'mm l1' then oe.organization_id end)
+            as organization_count_mml1_excluding_scale,
+        count(case when not oe.is_scale and oe.client_csm_segment = 'mm l2' then oe.organization_id end)
+            as organization_count_mml2_excluding_scale,
+        count(case when not oe.is_scale and oe.client_csm_segment = 'mm l3' then oe.organization_id end)
+            as organization_count_mml3_excluding_scale,
+        count(case when not oe.is_scale and oe.client_csm_segment = 'smb l1' then oe.organization_id end)
+            as organization_count_smbl1_excluding_scale,
+        count(case when not oe.is_scale and oe.client_csm_segment = 'smb l2' then oe.organization_id end)
+            as organization_count_smbl2_excluding_scale,
+        count(case when not oe.is_scale and oe.client_csm_segment = 'smb l3' then oe.organization_id end)
+            as organization_count_smbl3_excluding_scale,
 
         sum(r.arr_usd) as csm_book_size_usd,
         sum(case when not oe.is_scale then r.arr_usd end) as csm_book_size_usd_excluding_scale,
@@ -302,10 +303,10 @@ csm_daily_enriched as (
                 oe.reporting_date = acbpoc.reporting_date
                 and oe.csm_id = acbpoc.csm_id
         left join aux_last_available_reporting_date as alard
-            on 
+            on
                 oe.reporting_date = alard.max_reporting_date
         left join product_weight as pw
-            on 
+            on
                 oe.account_owner_region = pw.region
                 and oe.most_demanding_product = pw.product
         left join revenue as r
@@ -342,72 +343,84 @@ cde_segment_override as (
     from
         csm_daily_enriched as cde
         left join csm_segment_override as cso
-            on 
+            on
                 cde.csm_id = cso.csm_id
 ),
 
 calculation as (
     select
         cdeso.*,
-        max(case when 
-            cdeso.csm_segment_final = t.segment
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.max_logos
+        max(case
+            when
+                cdeso.csm_segment_final = t.segment
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.max_logos
         end) as max_logos,
-        max(case when 
-            cdeso.csm_segment_final = t.segment
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.segment_weight
+        max(case
+            when
+                cdeso.csm_segment_final = t.segment
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.segment_weight
         end) as segment_weight,
-        max(case when 
-            cdeso.csm_segment_final = t.segment
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.ideal_book_size
+        max(case
+            when
+                cdeso.csm_segment_final = t.segment
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.ideal_book_size
         end) as ideal_book_size_usd,
-        max(case when 
-            t.segment = 'ent l1' 
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.segment_weight
+        max(case
+            when
+                t.segment = 'ent l1'
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.segment_weight
         end) as entl1_weight,
-        max(case when 
-            t.segment = 'ent l2' 
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.segment_weight
+        max(case
+            when
+                t.segment = 'ent l2'
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.segment_weight
         end) as entl2_weight,
-        max(case when 
-            t.segment = 'ent l3' 
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.segment_weight
+        max(case
+            when
+                t.segment = 'ent l3'
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.segment_weight
         end) as entl3_weight,
-        max(case when 
-            t.segment = 'mm l1' 
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.segment_weight
+        max(case
+            when
+                t.segment = 'mm l1'
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.segment_weight
         end) as mml1_weight,
-        max(case when 
-            t.segment = 'mm l2' 
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.segment_weight
+        max(case
+            when
+                t.segment = 'mm l2'
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.segment_weight
         end) as mml2_weight,
-        max(case when 
-            t.segment = 'mm l3' 
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.segment_weight
+        max(case
+            when
+                t.segment = 'mm l3'
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.segment_weight
         end) as mml3_weight,
-        max(case when 
-            t.segment = 'smb l1' 
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.segment_weight
+        max(case
+            when
+                t.segment = 'smb l1'
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.segment_weight
         end) as smbl1_weight,
-        max(case when 
-            t.segment = 'smb l2' 
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.segment_weight
+        max(case
+            when
+                t.segment = 'smb l2'
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.segment_weight
         end) as smbl2_weight,
-        max(case when 
-            t.segment = 'smb l3' 
-            and cdeso.is_peo_csm = t.is_peo_csm
-            then t.segment_weight
+        max(case
+            when
+                t.segment = 'smb l3'
+                and cdeso.is_peo_csm = t.is_peo_csm
+                then t.segment_weight
         end) as smbl3_weight
 
     from
@@ -486,7 +499,7 @@ final as (
         -- Dates / Timestamps --
         c.reporting_date
 
-    from 
+    from
         calculation as c
 )
 

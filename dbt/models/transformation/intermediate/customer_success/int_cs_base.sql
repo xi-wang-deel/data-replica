@@ -16,20 +16,21 @@ with salesforce_users as (
         email,
         title,
         cs_role,
-        is_currently_active,
+        is_currently_active
     from {{ ref('int_salesforce_users') }}
 ),
 
 employment_terms as (
     select
         hp.work_email,
-        min(iet.start_date) as start_date
+        min(iet.start_date) as start_date,
+        max(iet.actual_end_date) as actual_end_date
 
     from
         {{ ref('int_employment_terms') }} as iet
         inner join {{ ref('stg_deel_public__hris_profiles') }} as hp
             on iet.hris_profile_id = hp.hris_profile_id
-    
+
     group by 1
 ),
 
@@ -111,6 +112,7 @@ final as (
         -- date
         ad.partition_date as reporting_date,
         csm_et.start_date as csm_start_date,
+        csm_et.actual_end_date as csm_actual_end_date,
         -- string
         gsd.csm_journey,
         gsd.csm_segment,
@@ -150,7 +152,7 @@ final as (
         gsd.has_slack_channel,
         rm.is_active_end_of_month as is_active_in_month,
         account_csm_name = 'csm urgent assist' as is_csm_scaled_pooled,
-        csm.is_currently_active as is_csm_currently_active,
+        csm.is_currently_active as is_csm_currently_active
     from account_daily as ad
         left join gs_daily as gsd
             on

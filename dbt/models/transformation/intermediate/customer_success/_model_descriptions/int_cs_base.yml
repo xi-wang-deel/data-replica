@@ -41,6 +41,10 @@ models:
       - name: csm_start_date
         description: |
           {{ doc("int_cs_base__csm_start_date") }}
+
+      - name: csm_actual_end_date
+        description: |
+          {{ doc("int_cs_base__csm_actual_end_date") }}
       
       - name: account_csm_name
         description: |
