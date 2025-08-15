@@ -16,7 +16,7 @@ default_args = {
 
 dag = DAG(
     dag_id=get_current_folder_name(),  # dbt_sorted_databases
-    schedule_interval="0 2 * * *",
+    schedule_interval="0 */3 * * *",
     tags=["daily"],
     default_args=default_args,
     description="Daily fivetran sync and dbt build for sorted db",
