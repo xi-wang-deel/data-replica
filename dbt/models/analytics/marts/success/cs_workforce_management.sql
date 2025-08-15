@@ -99,7 +99,7 @@ int_cs_base_enhanced as (
         )
         and icb.cs_role in ('senior_csm', 'csm', 'associate_csm')
         and icb.is_csm_currently_active
-        and icb.reporting_date <= icb.csm_actual_end_date
+        and icb.reporting_date <= coalesce(icb.csm_actual_end_date, '9999-12-31')
 ),
 
 organization_contracts_monthly as (
