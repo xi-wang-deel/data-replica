@@ -269,7 +269,7 @@ view: sales_crediting_bookings {
   dimension: credited_owner_job_title {
     group_label: "Sales Rep"
     type: string
-    sql: ${TABLE}.crediting_owner_job_title ;;
+    sql: ${TABLE}.credited_owner_job_title ;;
     description: "Job title of the assigned crediting owner in DeelHR"
   }
 
