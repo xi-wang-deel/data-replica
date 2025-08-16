@@ -1517,6 +1517,13 @@ explore: fact_payroll_cycles {
     fields: [derived_payroll_quality_by_cycle_v2.payroll_cycle_quality]
   }
 
+  join: fact_pms_cycle_state_summary {
+    view_label: "PMS Cycle State Summary"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_pms_cycle_state_summary.cycle_id} ;;
+  }
+
 }
 
 explore: dim_gp_countries {
