@@ -380,10 +380,6 @@ Whether the organizatoin is currently set to inactive on the platform
 Whether the organization is deel itself
 {% enddocs %}
 
-{% docs fact_deel_it_organizations__is_revenue_generating %}
-Whether this organization has generated any revenue that should be reported in Deel revenue reporting
-{% enddocs %}
-
 {% docs fact_deel_it_organizations__is_self_service %}
 Whether the organization permits users to be self service
 {% enddocs %}
@@ -522,14 +518,6 @@ If the customer was brought to us by a referral, what was that referrers name
 
 {% docs fact_deel_it_organizations__rental_cancellation_discount %}
 Pre agreed discount for this customer when they want to cancel a rental
-{% enddocs %}
-
-{% docs fact_deel_it_organizations__saas_fee_amount %}
-Monthly SaaS fee per user
-{% enddocs %}
-
-{% docs fact_deel_it_organizations__saas_fee_currency %}
-Currency for saas_fee_amount
 {% enddocs %}
 
 {% docs fact_deel_it_organizations__salesforce_account_classification %}

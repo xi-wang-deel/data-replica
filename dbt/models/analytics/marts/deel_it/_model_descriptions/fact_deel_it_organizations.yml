@@ -393,10 +393,6 @@ models:
         description: |
           {{ doc("fact_deel_it_organizations__is_deel") }}
 
-      - name: is_revenue_generating
-        description: |
-          {{ doc("fact_deel_it_organizations__is_revenue_generating") }}
-
       - name: is_self_service
         description: |
           {{ doc("fact_deel_it_organizations__is_self_service") }}
@@ -536,14 +532,6 @@ models:
       - name: rental_cancellation_discount
         description: |
           {{ doc("fact_deel_it_organizations__rental_cancellation_discount") }}
-
-      - name: saas_fee_amount
-        description: |
-          {{ doc("fact_deel_it_organizations__saas_fee_amount") }}
-
-      - name: saas_fee_currency
-        description: |
-          {{ doc("fact_deel_it_organizations__saas_fee_currency") }}
 
       - name: salesforce_account_classification
         description: |
