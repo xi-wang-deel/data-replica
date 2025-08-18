@@ -25,6 +25,7 @@ with final as (
         _audit_created_by,
         tags,
         folder_name,
+        signature_status,
 
         -- Numerics
 

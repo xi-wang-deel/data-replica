@@ -35,3 +35,7 @@ Name of the workflow, parsex from the entity json
 {% docs int_floqast_reconciliations__period_date %}
 Period date
 {% enddocs %}
+
+{% docs int_floqast_reconciliations__signature_status %}
+String indicating the status of the signature. Based on the signature booleans.
+{% enddocs %}

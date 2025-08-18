@@ -74,3 +74,7 @@ models:
       - name: has_reviewer_signature
         description: |
           {{ doc("int_floqast_checklists__has_reviewer_signature") }}
+
+      - name: signature_status
+        description: |
+          {{ doc("int_floqast_checklists__signature_status") }}

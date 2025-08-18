@@ -114,3 +114,7 @@ models:
       - name: _audit_created_by
         description: |
           {{ doc("stg_api__floqast_reconciliations___audit_created_by") }}
+
+      - name: signature_status
+        description: |
+          {{ doc("int_floqast_reconciliations__signature_status") }}

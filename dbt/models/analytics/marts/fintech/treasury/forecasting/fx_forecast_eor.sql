@@ -158,30 +158,30 @@ eor_salary_payin_with_invoices as (
 
 eor_payout_to_payin_salary_density_function as (
     select distinct
-        coalesce(datediff('day', salary_expected_pay_date, parent_financial_transaction_created_at), -4) as date_diff_payout_to_payin, -- Average days between both dates when due date is filled
+        coalesce(datediff('day', salary_expected_pay_date, parent_financial_transaction_created_at), null) as date_diff_payout_to_payin, -- Average days between both dates when due date is filled
         payin_currency,
-        count(*) over (partition by payin_currency, date_diff_payout_to_payin) as count_bucket,
-        count(*) over (partition by payin_currency) as count_total,
-        count_bucket / count_total as percentage_bucket
+        sum(net_pay_predict_usd) over (partition by payin_currency, date_diff_payout_to_payin) as sum_bucket,
+        sum(net_pay_predict_usd) over (partition by payin_currency) as sum_total,
+        sum_bucket / sum_total as percentage_bucket
 
     from eor_salary_payin_with_invoices
     where
-        date_diff_payout_to_payin between -15 and 15
-        and salary_expected_pay_date between dateadd('month', -6, current_date) and date_trunc('month', current_date)
+        date_diff_payout_to_payin between -15 and 10
+        and salary_expected_pay_date between dateadd('month', -3, current_date) and date_trunc('month', current_date)
 ),
 
 eor_payout_to_payin_liability_density_function as (
     select distinct
-        coalesce(datediff('day', liability_expected_pay_date, parent_financial_transaction_created_at), -4) as date_diff_payout_to_payin, -- Average days between both dates when due date is filled
+        coalesce(datediff('day', liability_expected_pay_date, parent_financial_transaction_created_at), null) as date_diff_payout_to_payin, -- Average days between both dates when due date is filled
         payin_currency,
-        count(*) over (partition by payin_currency, date_diff_payout_to_payin) as count_bucket,
-        count(*) over (partition by payin_currency) as count_total,
-        count_bucket / count_total as percentage_bucket
+        sum(gross_pay_predict_usd - net_pay_predict_usd) over (partition by payin_currency, date_diff_payout_to_payin) as sum_bucket,
+        sum(gross_pay_predict_usd - net_pay_predict_usd) over (partition by payin_currency) as sum_total,
+        sum_bucket / sum_total as percentage_bucket
 
     from eor_salary_payin_with_invoices
     where
-        date_diff_payout_to_payin between -15 and 15
-        and liability_expected_pay_date between dateadd('month', -6, current_date) and date_trunc('month', current_date)
+        date_diff_payout_to_payin between -15 and 10
+        and liability_expected_pay_date between dateadd('month', -3, current_date) and date_trunc('month', current_date)
 ),
 
 eor_salary_payin_forecast as (
@@ -279,6 +279,20 @@ eor_liability_payin_actual as (
     group by all
 ),
 
+eor_liability_payout_actual as (
+    select
+        date_trunc('day', payroll_cycle_end::date) as actual_date,
+        currency as currency,
+        sum(amount) as total_actual_lc,
+        sum(amount_usd) as total_actual_usd
+
+    from {{ ref('fact_payment_requests') }}
+    where
+        payout_type = 'EOR_LIABILITIES'
+        and status = 'SUCCEEDED'
+    group by all
+),
+
 -- Join spine with forecast and actual
 eor_salary_payin as (
     select
@@ -322,11 +336,12 @@ eor_liability_payout as (
         s.date as forecast_date,
         sum(coalesce(f.forecast_amount_lc, 0)) as forecast_amount_lc,
         sum(coalesce(f.forecast_amount_usd, 0)) as forecast_amount_usd,
-        sum(coalesce(0, 0)) as fact_amount_lc,
-        sum(coalesce(0, 0)) as fact_amount_usd
+        sum(coalesce(a.total_actual_lc, 0)) as fact_amount_lc,
+        sum(coalesce(a.total_actual_usd, 0)) as fact_amount_usd
 
     from spine as s
         left join eor_liability_payout_forecast as f on s.date = f.forecast_date and s.currency_code = f.currency
+        left join eor_liability_payout_actual as a on s.date = a.actual_date and s.currency_code = a.currency
     group by all
 ),
 

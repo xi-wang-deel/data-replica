@@ -104,7 +104,7 @@ child_invoice as (
         payment_currency as invoice_payment_currency
 
     from {{ ref('int_child_invoices') }}
-    where type in ('PAYMENT', 'GP_FUNDING_STATEMENT')
+    where type in ('PAYMENT', 'GP_FUNDING_STATEMENT', 'US_PAYROLL_FUNDING_STATEMENT')
 ),
 
 payment_statements as (
@@ -154,7 +154,7 @@ gp_salary_payin_with_closest_child_invoice as (
     from gp_base_forecast_with_usd as f
         left join payment_request as pr on f.contract_oid = pr.beneficiary_id
         left join {{ ref('stg_deel_public__payroll_funding') }} as pf on pr.payroll_event_id = pf.payroll_event_external_id
-        left join child_invoice as i on pf.funding_invoice_id = i.invoice_id and i.type in ('GP_FUNDING_STATEMENT')
+        left join child_invoice as i on pf.funding_invoice_id = i.invoice_id and i.type in ('GP_FUNDING_STATEMENT', 'US_PAYROLL_FUNDING_STATEMENT')
     -- Getting the closest child invoice for a given contract (comparing expected payment and invoice due date). Help to get the parent invoice currency afterwards.
     qualify rn_closest_invoice = 1
 ),
@@ -172,30 +172,30 @@ gp_salary_payin_with_invoices as (
 
 gp_payout_to_payin_salary_density_function as (
     select distinct
-        coalesce(datediff('day', salary_expected_pay_date, parent_financial_transaction_created_at::date), -4) as date_diff_payout_to_payin, -- Average days between both dates when due date is filled
+        coalesce(datediff('day', salary_expected_pay_date, parent_financial_transaction_created_at::date), null) as date_diff_payout_to_payin, -- Average days between both dates when due date is filled
         payin_currency,
-        count(*) over (partition by payin_currency, date_diff_payout_to_payin) as count_bucket,
-        count(*) over (partition by payin_currency) as count_total,
-        count_bucket / count_total as percentage_bucket
+        sum(net_pay_predict_usd) over (partition by payin_currency, date_diff_payout_to_payin) as sum_bucket,
+        sum(net_pay_predict_usd) over (partition by payin_currency) as sum_total,
+        sum_bucket / sum_total as percentage_bucket
 
     from gp_salary_payin_with_invoices
     where
-        date_diff_payout_to_payin between -15 and 15
-        and salary_expected_pay_date between dateadd('month', -6, current_date) and date_trunc('month', current_date)
+        date_diff_payout_to_payin between -15 and 10
+        and salary_expected_pay_date between dateadd('month', -3, current_date) and date_trunc('month', current_date)
 ),
 
 gp_payout_to_payin_liability_density_function as (
     select distinct
-        coalesce(datediff('day', liability_expected_pay_date, parent_financial_transaction_created_at::date), -4) as date_diff_payout_to_payin, -- Average days between both dates when due date is filled
+        coalesce(datediff('day', liability_expected_pay_date, parent_financial_transaction_created_at::date), null) as date_diff_payout_to_payin, -- Average days between both dates when due date is filled
         payin_currency,
-        count(*) over (partition by payin_currency, date_diff_payout_to_payin) as count_bucket,
-        count(*) over (partition by payin_currency) as count_total,
-        count_bucket / count_total as percentage_bucket
+        sum(gross_pay_predict_usd - net_pay_predict_usd) over (partition by payin_currency, date_diff_payout_to_payin) as sum_bucket,
+        sum(gross_pay_predict_usd - net_pay_predict_usd) over (partition by payin_currency) as sum_total,
+        sum_bucket / sum_total as percentage_bucket
 
     from gp_salary_payin_with_invoices
     where
-        date_diff_payout_to_payin between -15 and 15
-        and liability_expected_pay_date between dateadd('month', -6, current_date) and date_trunc('month', current_date)
+        date_diff_payout_to_payin between -15 and 10
+        and liability_expected_pay_date between dateadd('month', -3, current_date) and date_trunc('month', current_date)
 ),
 
 gp_salary_payin_forecast as (
@@ -272,7 +272,7 @@ gp_salary_payin_actual as (
 
     from {{ ref('int_fintech_child_invoices') }} as c
         left join payment_statements as p on c.parent_invoice_id = p.invoice_id
-    where c.type in ('GP_FUNDING_STATEMENT')
+    where c.type in ('GP_FUNDING_STATEMENT', 'US_PAYROLL_FUNDING_STATEMENT')
     group by all
 ),
 
@@ -285,7 +285,7 @@ gp_liability_payin_actual as (
 
     from {{ ref('int_fintech_child_invoices') }} as c
         left join payment_statements as p on c.parent_invoice_id = p.invoice_id
-    where c.type in ('GP_FUNDING_STATEMENT')
+    where c.type in ('GP_FUNDING_STATEMENT', 'US_PAYROLL_FUNDING_STATEMENT')
     group by all
 ),
 

@@ -31,3 +31,7 @@ Indicates if the checklist has the preparer signature
 {% docs int_floqast_checklists__has_reviewer_signature %}
 Indicates if the checklist has the reviewer signature
 {% enddocs %}
+
+{% docs int_floqast_checklists__signature_status %}
+String indicating the status of the signature. Based on the signature booleans.
+{% enddocs %}

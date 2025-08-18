@@ -28,6 +28,7 @@ with final as (
         workflow_name,
          journal_source,
         _audit_created_by,
+        signature_status,
 
         -- Numerics
         gl_balance,

@@ -69,6 +69,12 @@ final as (
         _audit_created_by,
         tags,
         folder_name,
+        case
+            when has_preparer_signature = false and has_reviewer_signature = false then '01. Preparer Not Signed | Reviewer Not Signed'
+            when has_preparer_signature = true and has_reviewer_signature = false then '02. Preparer Signed | Reviewer Not Signed'
+            when has_preparer_signature = true and has_reviewer_signature = true then '03. Preparer Signed | Reviewer Signed'
+            when has_preparer_signature = false and has_reviewer_signature = true then '04. Preparer Not Signed | Reviewer Signed'
+        end as signature_status,
 
         -- Numerics
 
