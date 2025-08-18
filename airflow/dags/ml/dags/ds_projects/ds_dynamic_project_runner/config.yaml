@@ -81,8 +81,3 @@
 - name: credit_control_analytics
   schedule_interval: "0 1 2 * *"
   description: "Runs the credit control analytics project"
-
-- name: contractors_withdrawal_forecast
-  schedule_interval: "0 10 * * *"
-  description: "Run Contractors Withdrawal Forecast Mode Inference"
-  cmds: ["python", "main.py", "--infer", "INFER"]
