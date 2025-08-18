@@ -1,7 +1,0 @@
-version: 2
-
-sources:
-  - name: deel_verifications_stream
-    database: RAW
-    tables:
-      - name: background_checks

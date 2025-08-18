@@ -4,10 +4,6 @@
 Unique ID for the record
 {% enddocs %}
 
-{% docs stg_deel_verifications__background_check_automation_settings__background_check_automation_setting_public_id %}
-Public Unique ID for the record
-{% enddocs %}
-
 {% docs stg_deel_verifications__background_check_automation_settings__check_individual_item_id %}
 Unique ID for the type of individual BGC that is automated
 {% enddocs %}

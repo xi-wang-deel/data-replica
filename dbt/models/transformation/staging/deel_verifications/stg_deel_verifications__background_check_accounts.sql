@@ -26,11 +26,11 @@ with final as (
         should_store_results,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamptz as created_at,
+        updated_at::timestamptz as updated_at
 
-    from {{ source('deel_verifications', 'background_check_accounts') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_verifications_stream', 'background_check_accounts') }}
+    where "_meta/op" != 'd'
 )
 
 select *

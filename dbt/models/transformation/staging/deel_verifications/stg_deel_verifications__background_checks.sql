@@ -33,24 +33,24 @@ with final as (
         bgc.candidate_email,
         bgc.candidate_full_name,
         bgc.invitation_url,
-        bgc.response['status']::string as third_party_status,
-        bgc.response['result']::string as result,
+        parse_json(bgc.response)['status']::string as third_party_status,
+        parse_json(bgc.response)['result']::string as result,
 
         -- Numerics
-        bgc.price_paid,
+        bgc.price_paid::number as price_paid,
         -- Booleans
 
         -- Timestamps
-        bgc.completed_at,
-        bgc.requested_at,
-        bgc.response['approvedAt']::timestamp_ntz as approved_at,
-        bgc.created_at,
-        bgc.updated_at
+        bgc.completed_at::timestamptz as completed_at,
+        bgc.requested_at::timestamptz as requested_at,
+        parse_json(bgc.response)['approvedAt']::timestamp_ntz as approved_at,
+        bgc.created_at::timestamptz as created_at,
+        bgc.updated_at::timestamptz as updated_at
 
         -- Semi Structured Data
 
-    from {{ source('deel_verifications', 'background_checks') }} as bgc
-    where bgc._fivetran_deleted = false
+    from {{ source('deel_verifications_stream', 'background_checks') }} as bgc
+    where bgc."_meta/op" != 'd'
 )
 
 select *

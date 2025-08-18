@@ -24,11 +24,11 @@ with final as (
         is_contractor_blocked,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamptz as created_at,
+        updated_at::timestamptz as updated_at
 
-    from {{ source('deel_verifications', 'background_check_signature_dependencies_settings') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_verifications_stream', 'background_check_signature_dependencies_settings') }}
+    where "_meta/op" != 'd'
 )
 
 select *

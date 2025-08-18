@@ -12,6 +12,10 @@ Id for each record
 Related contract id for each background check
 {% enddocs %}
 
+{% docs stg_deel_verifications__background_checks__approved_at %}
+Approval date
+{% enddocs %}
+
 {% docs stg_deel_verifications__background_checks__invoicing_legal_entity_id %}
 id for the requesting legal entity
 {% enddocs %}

@@ -2,6 +2,8 @@ version: 2
 
 models:
     - name: stg_deel_verifications__background_check_individual_item_prices
+      config:
+        group: deelhr_engage_onboarding
       description: |
           Data Owner: Javier Diez, Platform Team
           Slack Channel ID: C05B5SLE8CX

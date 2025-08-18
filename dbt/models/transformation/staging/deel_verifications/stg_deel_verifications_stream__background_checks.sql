@@ -41,16 +41,16 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        bgc.completed_at,
-        bgc.requested_at,
+        bgc.completed_at::timestamptz as completed_at,
+        bgc.requested_at::timestamptz as requested_at,
         bgc.response['approvedAt']::timestamp_ntz as approved_at,
-        bgc.created_at,
-        bgc.updated_at
+        bgc.created_at::timestamptz as created_at,
+        bgc.updated_at::timestamptz as updated_at
 
         -- Semi Structured Data
 
     from {{ source('deel_verifications_stream', 'background_checks') }} as bgc
-    where "_meta/op" != 'd'
+    where bgc."_meta/op" != 'd'
 )
 
 select *

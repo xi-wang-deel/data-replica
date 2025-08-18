@@ -16,10 +16,6 @@ models:
           - unique
           - not_null
 
-      - name: background_check_automation_setting_public_id
-        description: |
-          {{ doc("stg_deel_verifications__background_check_automation_settings__background_check_automation_setting_public_id") }}
-
       - name: background_check_setting_id
         description: |
           {{ doc("stg_deel_verifications__background_check_settings__background_check_setting_id") }}
