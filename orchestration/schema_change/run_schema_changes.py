@@ -16,9 +16,8 @@ def run_schemachange():
     """
     try:
         default_warehouse = "ci_testing"
-        default_role = "cloner"
         schema_change_dbs = {
-            "raw": {"role": default_role, "wh": default_warehouse},
+            "raw": {"role": "loader", "wh": default_warehouse},
             "transformation": {"role": "transformer", "wh": "transforming"},
             "analytics": {"role": "transformer", "wh": "transforming"},
         }
