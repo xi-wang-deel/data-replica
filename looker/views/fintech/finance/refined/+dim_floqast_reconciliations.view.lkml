@@ -25,7 +25,32 @@ view: +dim_floqast_reconciliations {
 
   set: detail {
     fields: [
-        floqast_reconciliation_id
+        floqast_reconciliation_id,
+        template_id,
+        folder_id,
+        name,
+        currency_code,
+        tags,
+        accounts,
+        type,
+        folder_name,
+        entity_name,
+        workflow_name,
+        journal_source,
+        _audit_created_by,
+        gl_balance,
+        has_reviewer_signature,
+        has_preparer_signature,
+        has_both_signature,
+        signature_status,
+        period_date,
+        _audit_created_date,
+        currency_json,
+        folder_json,
+        gl_json,
+        signatures_json,
+        period_json,
+        entity_json
     ]
   }
 

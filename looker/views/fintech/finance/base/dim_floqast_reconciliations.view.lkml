@@ -126,6 +126,12 @@ view: dim_floqast_reconciliations {
     description: "Indicates if the reconciliation has both signature - preparer and reviewer"
   }
 
+  dimension: signature_status {
+    type: string
+    sql: ${TABLE}.signature_status ;;
+    description: "Status of the signature"
+  }
+
   dimension_group: period {
     type: time
     sql: ${TABLE}.period_date ;;

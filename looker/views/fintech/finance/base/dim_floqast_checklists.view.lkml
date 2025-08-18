@@ -72,16 +72,22 @@ view: dim_floqast_checklists {
     description: "Boolean indicating if the checklist has a reviewer signature"
   }
 
-  dimension: has_owner_signature {
-    type: string
-    sql: ${TABLE}.has_owner_signature ;;
+  dimension: has_preparer_signature {
+    type: yesno
+    sql: ${TABLE}.has_preparer_signature ;;
     description: "Boolean indicating if the checklist has an owner signature"
   }
 
   dimension: has_both_signature {
-    type: string
+    type: yesno
     sql: ${TABLE}.has_both_signature ;;
     description: "Boolean indicating if the checklist has both owner and reviewer signatures"
+  }
+
+  dimension: signature_status {
+    type: string
+    sql: ${TABLE}.signature_status ;;
+    description: "Status of the signature"
   }
 
   dimension: folder_name {
