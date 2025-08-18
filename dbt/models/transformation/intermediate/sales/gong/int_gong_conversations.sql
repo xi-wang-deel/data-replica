@@ -101,7 +101,7 @@ gong_conversations as (
     from gong_meetings_only
 ),
 
--- 3. Enhance with details (call recording and attendees)
+-- 3. Enhance with details (call recording, attendees, and Salesforce account_id)
 call_recordings as (
     select
         conversation_key,
@@ -134,12 +134,23 @@ conversation_participants_agg as (
     group by 1
 ),
 
+conversation_contexts as (
+    select
+        conversation_key,
+        listagg(object_id, ' | ') within group (order by object_id) as salesforce_account_id_list,
+    from {{ ref('stg_gong_data_cloud__conversation_contexts') }}
+    where
+        object_type = 'account'
+    group by 1
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['gc.conversation_key', 'gc.meeting_key']) }} as unique_key,
         gc.* exclude (owner_id),
         gc.owner_id,
         cp.salesforce_user_id as owner_salesforce_user_id,
+        cc.salesforce_account_id_list,
         cr.call_language,
         cr.call_duration_minutes,
         cpa.participant_email_list,
@@ -156,6 +167,8 @@ final as (
             on coalesce(gc.conversation_key, gc.meeting_key) = cp.conversation_key
                 and gc.owner_id = cp.user_id
                 and cp.salesforce_user_id is not null
+        left join conversation_contexts as cc
+            on cc.conversation_key = gc.conversation_key
 )
 
 select * from final

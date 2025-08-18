@@ -1,3 +1,4 @@
+
 version: 2
 
 models:
@@ -25,9 +26,6 @@ models:
       - name: meeting_key
         description: |
           {{ doc("int_gong_conversations__meeting_key") }}
-      - name: owner_id
-        description: |
-          {{ doc("stg_gong_data_cloud__calls__owner_id") }}
       - name: conversation_title
         description: |
           {{ doc("stg_gong_data_cloud__calls__title") }}
@@ -43,6 +41,15 @@ models:
       - name: is_call
         description: |
           {{ doc("int_gong_conversations__is_call") }}
+      - name: owner_id
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__owner_id") }}
+      - name: owner_salesforce_user_id
+        description: |
+          {{ doc("int_gong_conversations__owner_salesforce_user_id") }}
+      - name: salesforce_account_id_list
+        description: |
+          {{ doc("int_gong_conversations__salesforce_account_id_list") }}
       - name: call_language
         description: |
           {{ doc("stg_gong_data_cloud__call_recordings__call_language") }}

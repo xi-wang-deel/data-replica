@@ -24,6 +24,10 @@ Indicates whether the conversation is a call (A call may or may not have been sc
 Salesforce user ID of the conversation owner
 {% enddocs %}
 
+{% docs int_gong_conversations__salesforce_account_id_list %}
+List of the Salesforce account IDs associated with the conversation (based on contexts data)
+{% enddocs %}
+
 {% docs int_gong_conversations__call_duration_minutes %}
 The difference, in minutes, between start_datetime and end_datetime
 {% enddocs %}
