@@ -14,10 +14,23 @@ view: derived_payroll_quality_by_cycle_v2 {
               ),
 
             quality_cycle as (
-              select payroll_event_id,
-                     contract_payroll_quality_v2 as payroll_cycle_quality
+              select
+                payroll_event_id,
+                contract_payroll_quality_v2 as payroll_cycle_quality
               from quality_pct
-              qualify row_number() over (partition by payroll_event_id order by quality_pct desc) = 1
+              qualify row_number() over (
+                partition by payroll_event_id
+                order by
+                  quality_pct desc,
+                  case contract_payroll_quality_v2
+                    when 'missing_calendar' then 1
+                    when 'missing_payment'  then 2
+                    when 'bad'              then 3
+                    when 'satisfactory'     then 4
+                    when 'perfect'          then 5
+                    else 6
+                  end asc
+              ) = 1
             ),
 
             cycle_order_join as (

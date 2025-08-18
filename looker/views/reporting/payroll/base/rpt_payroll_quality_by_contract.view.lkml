@@ -907,6 +907,13 @@ view: rpt_payroll_quality_by_contract {
     description: "TRUE to identify metrics related to organization with Pay Group tags in admin"
   }
 
+  dimension: has_payslip_published_ontime_justified {
+    type: yesno
+    sql: ${TABLE}.has_payslip_published_ontime_justified ;;
+    description: "If the cycle was approved late then the payslips is justified to be ontime even if it was late"
+  }
+
+
   dimension_group: first_payroll_component_enabled {
     type: time
     timeframes: [
@@ -1118,11 +1125,20 @@ view: rpt_payroll_quality_by_contract {
     drill_fields: [payroll_event_id,cycle_start_date,cycle_end_date, payroll_legal_entity_id, payroll_legal_entity_name,contract_oid,count_variances_post_approval, rerun_driver]
   }
 
+  measure: count_payroll_cycles_with_payslip_published_ontime_justified {
+    type: count_distinct
+    group_label: "Perfect Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with payslip published ontime justified"
+    filters: [ has_payslip_published_ontime_justified: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
   measure: count_payroll_cycles_with_payslip_published_ontime {
     type: count_distinct
     group_label: "Perfect Cycles"
     sql: ${TABLE}.payroll_event_id ;;
-    description: "Count distinct payroll cycles with payslip published ontime"
+    description: "Count distinct payroll cycles with payslip published ontime without payroll approval justify"
     filters: [ has_payslip_published_ontime: "yes"]
     drill_fields: [cycle_details*]
   }
