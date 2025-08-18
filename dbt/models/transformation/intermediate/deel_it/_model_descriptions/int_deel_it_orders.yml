@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: int_deel_it_orders
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive orders model for deel_it domain with delivery performance metrics, country information, and order approval status
+
+    columns:
+      - name: order_id
+        description: |
+          {{ doc("int_deel_it_orders__order_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: |
+          {{ doc("int_deel_it_orders__user_id") }}
+
+      - name: ordered_at
+        description: |
+          {{ doc("int_deel_it_orders__ordered_at") }}
+
+      - name: is_manager_order
+        description: |
+          {{ doc("int_deel_it_orders__is_manager_order") }}
+
+      - name: was_request_partially_approved
+        description: |
+          {{ doc("int_deel_it_orders__was_request_partially_approved") }}
+
+      - name: was_request_fully_approved
+        description: |
+          {{ doc("int_deel_it_orders__was_request_fully_approved") }}
+
+      - name: delivery_address_id
+        description: |
+          {{ doc("int_deel_it_orders__delivery_address_id") }}
+
+      - name: residence_address_id
+        description: |
+          {{ doc("int_deel_it_orders__residence_address_id") }}
+
+      - name: delivery_fee_amount
+        description: |
+          {{ doc("int_deel_it_orders__delivery_fee_amount") }}
+
+      - name: delivery_fee_currency
+        description: |
+          {{ doc("int_deel_it_orders__delivery_fee_currency") }}
+
+      - name: express_delivery_fee_amount
+        description: |
+          {{ doc("int_deel_it_orders__express_delivery_fee_amount") }}
+
+      - name: express_delivery_fee_currency
+        description: |
+          {{ doc("int_deel_it_orders__express_delivery_fee_currency") }}
+
+      - name: to_country_region
+        description: |
+          {{ doc("int_deel_it_orders__to_country_region") }}
+
+      - name: to_country_is_core
+        description: |
+          {{ doc("int_deel_it_orders__to_country_is_core") }}
+
+      - name: was_otif
+        description: |
+          {{ doc("int_deel_it_orders__was_otif") }}

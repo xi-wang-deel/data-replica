@@ -28,45 +28,33 @@ models:
         description: |
           {{ doc("fact_deel_it_orders__user_id") }}
 
-      - name: delivery_fee_amount
-        description: |
-          {{ doc("fact_deel_it_orders__delivery_fee_amount") }}
-
       - name: delivery_fee_currency
         description: |
           {{ doc("fact_deel_it_orders__delivery_fee_currency") }}
-
-      - name: express_delivery_fee_amount
-        description: |
-          {{ doc("fact_deel_it_orders__express_delivery_fee_amount") }}
 
       - name: express_delivery_fee_currency
         description: |
           {{ doc("fact_deel_it_orders__express_delivery_fee_currency") }}
 
-      - name: is_manager_order
-        description: |
-          {{ doc("fact_deel_it_orders__is_manager_order") }}
-
-      - name: issue_count
-        description: |
-          {{ doc("fact_deel_it_orders__issue_count") }}
-
-      - name: to_country_is_core
-        description: |
-          {{ doc("fact_deel_it_orders__to_country_is_core") }}
-
       - name: to_country_region
         description: |
           {{ doc("fact_deel_it_orders__to_country_region") }}
 
-      - name: was_happy_order
+      - name: delivery_fee_amount
         description: |
-          {{ doc("fact_deel_it_orders__was_happy_order") }}
+          {{ doc("fact_deel_it_orders__delivery_fee_amount") }}
 
-      - name: was_nenc
+      - name: express_delivery_fee_amount
         description: |
-          {{ doc("fact_deel_it_orders__was_nenc") }}
+          {{ doc("fact_deel_it_orders__express_delivery_fee_amount") }}
+
+      - name: is_manager_order
+        description: |
+          {{ doc("fact_deel_it_orders__is_manager_order") }}
+
+      - name: to_country_is_core
+        description: |
+          {{ doc("fact_deel_it_orders__to_country_is_core") }}
 
       - name: was_otif
         description: |
