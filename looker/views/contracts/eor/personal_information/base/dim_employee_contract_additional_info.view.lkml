@@ -523,6 +523,26 @@ view: dim_employee_contract_additional_info {
     description: "Flag indicating if tax info auto-approval is enabled for payroll"
   }
 
+  dimension: first_name_katakana {
+    type: string
+    sql: ${TABLE}.first_name_katakana ;;
+  }
+
+  dimension: middle_name_katakana {
+    type: string
+    sql: ${TABLE}.middle_name_katakana ;;
+  }
+
+  dimension: last_name_katakana {
+    type: string
+    sql: ${TABLE}.last_name_katakana ;;
+  }
+
+  dimension: full_name_katakana {
+    type: string
+    sql: ${TABLE}.first_name_katakana || ${TABLE}.middle_name_katakana ||${TABLE}.last_name_katakana ;;
+  }
+
   ####### MEASURES ##########
 
   measure: count {
