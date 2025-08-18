@@ -1170,13 +1170,13 @@
   owner: payroll
   type: send_query_results
   schedule_interval: 0 13 * * 5
-  channel: C0653CG23HN
+  channel: C09AZRY01GR
   message: |
-    Hey <@U05H5BBV8H2>, the following actions were added in the current or last week. You need to input them in the logic of the model
-    `int_payroll_event_steps_mapped.sql`.
+    This alert has been configured to track the addition of new payroll event steps.
+    <@U05H5BBV8H2> The following actions were added in the current week or last week. You need to add them in the logic of the model
+    `int_payroll_event_steps_mapped.sql`. 
     
-    The line `record added just to send the csv :)` was added just to trigger the sending the csv and remembering that the alert is running. 
-    All good here :pepe-ok:
+    The line `record added just to send the csv :)` was added just to send the CSV file and remind you that the alert is running. There is no action when there is only this line :pepe-ok:
   model: alert_new_payroll_event_actions
 
 - name: salesforce_sync_errors_opportunity_qsc
