@@ -12,7 +12,15 @@ models:
         description: |
           {{ doc("stg_deel__prp_case_logs__unique_key") }}
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - unique:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
       
       - name: worker_id
         description: |
