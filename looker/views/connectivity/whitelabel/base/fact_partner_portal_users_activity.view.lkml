@@ -162,5 +162,18 @@ view: fact_partner_portal_users_activity {
     value_format_name: percent_1
     description: "Percentage of organizations with active user profiles on the partner portal."
   }
+
+  measure: first_pageview_at {
+    type: min
+    sql: ${event_at_raw} ;;
+    description: "Earliest pageview event timestamp for the user."
+  }
+
+  measure: last_pageview_at {
+    type: max
+    sql: ${event_at_raw} ;;
+    description: "Latest pageview event timestamp for the user."
+  }
+  
 #}
 }
