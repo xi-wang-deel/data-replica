@@ -249,6 +249,18 @@ explore: dim_deel_employees_hris_cleaned {
     }
   }
 
+  explore: fact_deel_engagement_responses {
+    label: "Engagement"
+    view_label: "Engagement Data"
+    description: "Explore containing data about workers engagement."
+
+    join: dim_deel_employees_hris_cleaned {
+      view_label: "Worker Data"
+      relationship: many_to_one
+      sql_on: ${fact_deel_engagement_responses.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
+    }
+  }
+
   ### SHARED SCHEMA EXPLORES ###
 
 explore: fact_internal_department_costs {
