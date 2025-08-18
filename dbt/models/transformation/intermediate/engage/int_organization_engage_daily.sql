@@ -358,13 +358,13 @@ deel_engage_assignments as (
     select
         a.organization_id,
         a.created_at::date as created_date,
-        count(distinct a.assignment_id) as count_total_assignments,
-        count(distinct case when a.assignment_type = 'career' then a.assignment_id end) as count_career_assignments,
-        count(distinct case when a.assignment_type = 'goal' then a.assignment_id end) as count_goal_assignments,
-        count(distinct case when a.assignment_type = 'journey' then a.assignment_id end) as count_journey_assignments,
-        count(distinct case when a.assignment_type = 'survey' then a.assignment_id end) as count_survey_assignments,
-        count(distinct case when a.assignment_type = 'review' then a.assignment_id end) as count_review_assignments,
-        count(distinct case when a.assignment_type = 'learning_program' then a.assignment_id end) as count_learning_program_assignments
+        count(distinct a.assignment_id) as count_created_total_assignments,
+        count(distinct case when a.assignment_type = 'career' then a.assignment_id end) as count_created_career_assignments,
+        count(distinct case when a.assignment_type = 'goal' then a.assignment_id end) as count_created_goal_assignments,
+        count(distinct case when a.assignment_type = 'journey' then a.assignment_id end) as count_created_journey_assignments,
+        count(distinct case when a.assignment_type = 'survey' then a.assignment_id end) as count_created_survey_assignments,
+        count(distinct case when a.assignment_type = 'review' then a.assignment_id end) as count_created_review_assignments,
+        count(distinct case when a.assignment_type = 'learning_program' then a.assignment_id end) as count_created_learning_program_assignments
     from {{ ref('int_deel_engage_assignments') }} as a
     group by 1, 2
 ),
@@ -374,7 +374,7 @@ user_activity_daily as (
         organization_id,
         reporting_date,
 
-        -- aggregate counts per org + date
+        -- user counts
         count(distinct case when action = 'career_path_created' then hris_organization_user_id end) as count_users_created_career_paths,
         count(distinct case when action = 'career_framework_created' then hris_organization_user_id end) as count_users_created_career_frameworks,
         count(distinct case when action = 'career_competency_created' then hris_organization_user_id end) as count_users_created_career_competencies,
@@ -411,7 +411,6 @@ user_activity_daily as (
             as count_users_created_surveys_with_descriptions,
         count(distinct case when action = 'survey_created_with_attachment' then hris_organization_user_id end)
             as count_users_created_surveys_with_attachment,
-        count(distinct case when action = 'survey_submitted' then hris_organization_user_id end) as count_users_survey_submissions,
 
         count(distinct case when action = 'assignment_created_career' then hris_organization_user_id end) as count_users_created_career_assignments,
         count(distinct case when action = 'assignment_created_goal' then hris_organization_user_id end) as count_users_created_goal_assignments,
@@ -431,6 +430,18 @@ user_activity_daily as (
             as count_assignees_learning_program_assignments,
         count(distinct case when action like 'assignment_assignee_%' then hris_organization_user_id end) as count_assignees_assignments,
 
+        count(distinct case when action = 'assignment_completed_journey' then hris_organization_user_id end)
+            as count_users_completed_journey_assignments,
+        count(distinct case when action = 'assignment_completed_learning_program' then hris_organization_user_id end)
+            as count_users_completed_learning_program_assignments,
+        count(distinct case when action = 'assignment_completed_goal' then hris_organization_user_id end) as count_users_completed_goal_assignments,
+        count(distinct case when action = 'assignment_completed_review' then hris_organization_user_id end)
+            as count_users_completed_review_assignments,
+        count(distinct case when action = 'assignment_completed_survey' then hris_organization_user_id end)
+            as count_users_completed_survey_assignments,
+        count(distinct case when action like 'assignment_completed_%' then hris_organization_user_id end) as count_users_completed_assignments,
+
+        -- action counts
         sum(case when action = 'career_path_created' then count_number_actions else 0 end) as count_career_paths,
         sum(case when action = 'career_framework_created' then count_number_actions else 0 end) as count_career_frameworks,
         sum(case when action = 'career_competency_created' then count_number_actions else 0 end) as count_career_competencies,
@@ -460,7 +471,13 @@ user_activity_daily as (
         sum(case when action = 'survey_created' then count_number_actions else 0 end) as count_surveys,
         sum(case when action = 'survey_created_with_description' then count_number_actions else 0 end) as count_surveys_with_descriptions,
         sum(case when action = 'survey_created_with_attachment' then count_number_actions else 0 end) as count_surveys_with_attachments,
-        sum(case when action = 'survey_submitted' then count_number_actions else 0 end) as count_survey_submissions,
+
+        sum(case when action = 'assignment_completed_journey' then count_number_actions else 0 end) as count_journey_completions,
+        sum(case when action = 'assignment_completed_learning_program' then count_number_actions else 0 end) as count_learning_program_completions,
+        sum(case when action = 'assignment_completed_goal' then count_number_actions else 0 end) as count_goal_completions,
+        sum(case when action = 'assignment_completed_review' then count_number_actions else 0 end) as count_review_completions,
+        sum(case when action = 'assignment_completed_survey' then count_number_actions else 0 end) as count_survey_completions,
+        sum(case when action like 'assignment_completed_%' then count_number_actions else 0 end) as count_assignments_completed,
 
         -- product-level active user counts
         count(distinct case when action in (
@@ -473,6 +490,7 @@ user_activity_daily as (
             'ai_created_competency',
             'career_development_plan_assigned',
             'assignment_created_career'
+
         ) then hris_organization_user_id end) as count_active_users_career,
 
         count(distinct case when action in (
@@ -480,7 +498,9 @@ user_activity_daily as (
             'ai_created_learning_journey',
             'assignment_created_journey',
             'assignment_assignee_journey',
-            'assignment_created_learning_program'
+            'assignment_completed_journey',
+            'assignment_created_learning_program',
+            'assignment_completed_learning_program'
         ) then hris_organization_user_id end) as count_active_users_learning,
 
         count(distinct case when action in (
@@ -497,15 +517,17 @@ user_activity_daily as (
             'feedback_peer_nominated',
             'feedback_submitted',
             'assignment_created_goal',
-            'assignment_created_review'
+            'assignment_completed_goal',
+            'assignment_created_review',
+            'assignment_completed_review'
         ) then hris_organization_user_id end) as count_active_users_performance,
 
         count(distinct case when action in (
             'survey_created',
             'survey_created_with_description',
             'survey_created_with_attachment',
-            'survey_submitted',
-            'assignment_created_survey'
+            'assignment_created_survey',
+            'assignment_completed_survey'
         ) then hris_organization_user_id end) as count_active_users_surveys,
 
         -- total engage active users
@@ -588,9 +610,7 @@ final as (
         coalesce(uad.count_surveys, 0) as count_surveys,
         coalesce(uad.count_surveys_with_descriptions, 0) as count_surveys_with_descriptions,
         coalesce(uad.count_surveys_with_attachments, 0) as count_surveys_with_attachments,
-        coalesce(uad.count_survey_submissions, 0) as count_survey_submissions,
         coalesce(uad.count_users_created_surveys, 0) as count_users_created_surveys,
-        coalesce(uad.count_users_survey_submissions, 0) as count_users_survey_submissions,
 
         -- reviews
         coalesce(uad.count_users_approved_feedback, 0) as count_users_approved_feedback,
@@ -602,14 +622,24 @@ final as (
 
 
         -- assignments
-        coalesce(deel_engage_assignments.count_total_assignments, 0) as count_total_assignments,
-        coalesce(deel_engage_assignments.count_career_assignments, 0) as count_career_assignments,
-        coalesce(deel_engage_assignments.count_goal_assignments, 0) as count_goal_assignments,
-        coalesce(deel_engage_assignments.count_journey_assignments, 0) as count_journey_assignments,
-        coalesce(deel_engage_assignments.count_survey_assignments, 0) as count_survey_assignments,
-        coalesce(deel_engage_assignments.count_review_assignments, 0) as count_review_assignments,
-        coalesce(deel_engage_assignments.count_learning_program_assignments, 0) as count_learning_program_assignments,
+        -- created
+        coalesce(deel_engage_assignments.count_created_total_assignments, 0) as count_created_total_assignments,
+        coalesce(deel_engage_assignments.count_created_career_assignments, 0) as count_created_career_assignments,
+        coalesce(deel_engage_assignments.count_created_goal_assignments, 0) as count_created_goal_assignments,
+        coalesce(deel_engage_assignments.count_created_journey_assignments, 0) as count_created_journey_assignments,
+        coalesce(deel_engage_assignments.count_created_survey_assignments, 0) as count_created_survey_assignments,
+        coalesce(deel_engage_assignments.count_created_review_assignments, 0) as count_created_review_assignments,
+        coalesce(deel_engage_assignments.count_created_learning_program_assignments, 0) as count_created_learning_program_assignments,
 
+        -- completed
+        coalesce(uad.count_journey_completions, 0) as count_journey_completions,
+        coalesce(uad.count_learning_program_completions, 0) as count_learning_program_completions,
+        coalesce(uad.count_goal_completions, 0) as count_goal_completions,
+        coalesce(uad.count_review_completions, 0) as count_review_completions,
+        coalesce(uad.count_survey_completions, 0) as count_survey_completions,
+        coalesce(uad.count_assignments_completed, 0) as count_assignments_completed,
+
+        -- user counts
         coalesce(uad.count_users_created_career_assignments, 0) as count_users_created_career_assignments,
         coalesce(uad.count_users_created_goal_assignments, 0) as count_users_created_goal_assignments,
         coalesce(uad.count_users_created_journey_assignments, 0) as count_users_created_journey_assignments,
@@ -625,6 +655,13 @@ final as (
         coalesce(uad.count_assignees_review_assignments, 0) as count_assignees_review_assignments,
         coalesce(uad.count_assignees_learning_program_assignments, 0) as count_assignees_learning_program_assignments,
         coalesce(uad.count_assignees_assignments, 0) as count_assignees_assignments,
+
+        coalesce(uad.count_users_completed_journey_assignments, 0) as count_users_completed_journey_assignments,
+        coalesce(uad.count_users_completed_learning_program_assignments, 0) as count_users_completed_learning_program_assignments,
+        coalesce(uad.count_users_completed_goal_assignments, 0) as count_users_completed_goal_assignments,
+        coalesce(uad.count_users_completed_review_assignments, 0) as count_users_completed_review_assignments,
+        coalesce(uad.count_users_completed_survey_assignments, 0) as count_users_completed_survey_assignments,
+        coalesce(uad.count_users_completed_assignments, 0) as count_users_completed_assignments,
 
         -- engage active user counts
         coalesce(uad.count_active_users_engage, 0) as count_active_users_engage,

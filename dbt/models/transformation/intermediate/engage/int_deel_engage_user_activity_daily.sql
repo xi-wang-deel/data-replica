@@ -450,27 +450,12 @@ surveys_with_attachments_action as (
     group by all
 ),
 
-survey_submissions as (
-    select
-        b.organization_id,
-        b.created_date as reporting_date,
-        a.submitted_by_hris_organization_user_id::varchar as hris_organization_user_id,
-        'survey_submitted' as action,
-        count(distinct a.submission_id) as count_number_actions
-    from {{ ref('stg_deel_hr_suite__survey_submissions') }} as a
-        inner join {{ ref('stg_deel_hr_suite__surveys') }} as b
-            on a.survey_id = b.survey_id
-    group by all
-),
-
 survey_actions_union as (
     select * from surveys
     union all
     select * from surveys_with_description
     union all
     select * from surveys_with_attachments_action
-    union all
-    select * from survey_submissions
 ),
 
 -- ASSIGNMENTS METRICS
@@ -533,6 +518,64 @@ assignment_actions_union as (
     select * from assignees
 ),
 
+-- COMPLETION METRICS
+
+assignment_completions_union as (
+
+    with completion_assignments as (
+        select
+            user_organization_id as organization_id,
+            updated_at::date as reporting_date,
+            coalesce(completion_by_hris_organization_user_id, forced_completion_by_hris_organization_user_id) as hris_organization_user_id,
+            case
+                when lower(completable_type) = 'journey' then 'assignment_completed_journey'
+                when lower(completable_type) = 'learningprogram' then 'assignment_completed_learning_program'
+                when lower(completable_type) = 'reviewcycletask' then 'assignment_completed_review'
+            end as action,
+            count(distinct completion_id) as count_number_actions
+        from {{ ref('int_deel_engage_completions') }}
+        where
+            percentage >= 100
+            and lower(completable_type) in ('journey', 'learningprogram', 'reviewcycletask')
+        group by all
+    ),
+
+    completion_goals as (
+        select
+            al.organization_id,
+            al.created_at::date as reporting_date,
+            al.created_by_hris_organization_user_id::varchar as hris_organization_user_id,
+            'assignment_completed_goal' as action,
+            count(distinct al.activity_logs_id) as count_number_actions
+        from {{ ref('stg_deel_hr_suite__activity_logs') }} as al
+        where
+            al.subject_type_slug = 'goal'
+            and try_cast(al.new_state:value::string as number) >= 100
+        group by all
+    ),
+
+    completion_surveys as (
+        select
+            b.organization_id,
+            a.submitted_date as reporting_date,
+            a.submitted_by_hris_organization_user_id::varchar as hris_organization_user_id,
+            'assignment_completed_survey' as action,
+            count(distinct a.submission_id) as count_number_actions
+        from {{ ref('stg_deel_hr_suite__survey_submissions') }} as a
+            inner join {{ ref('stg_deel_hr_suite__surveys') }} as b
+                on a.survey_id = b.survey_id
+        group by all
+    )
+
+    select * from completion_assignments
+    union all
+    select * from completion_goals
+    union all
+    select * from completion_surveys
+
+
+),
+
 actions_union as (
     select * from career_actions_union
     union all
@@ -543,6 +586,8 @@ actions_union as (
     select * from survey_actions_union
     union all
     select * from assignment_actions_union
+    union all
+    select * from assignment_completions_union
 ),
 
 final as (

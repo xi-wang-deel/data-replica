@@ -136,10 +136,6 @@ The number of surveys with a file or url attachment created by the organization
 The number of users who created surveys for the organization
 {% enddocs %}
 
-{% docs int_organization_engage_daily__count_users_survey_submissions %}
-The number of users who created surveys submissions for the organization
-{% enddocs %}
-
 {% docs int_organization_engage_daily__count_users_approved_feedback %}
 The distinct count of users who approved any feedback on the given day for the organization.
 {% enddocs %}
@@ -164,27 +160,27 @@ The distinct count of users who nominated a peer by creating feedback on the giv
 The distinct count of users who submitted feedback they were assigned to complete on the given day for the organization.
 {% enddocs %}
 
-{% docs int_organization_engage_daily__count_total_assignments %}
+{% docs int_organization_engage_daily__count_created_total_assignments %}
 The total number of assignments associated with the organization
 {% enddocs %}
 
-{% docs int_organization_engage_daily__count_career_assignments %}
+{% docs int_organization_engage_daily__count_created_career_assignments %}
 The number of career assignments associated with the organization
 {% enddocs %}
 
-{% docs int_organization_engage_daily__count_goal_assignments %}
+{% docs int_organization_engage_daily__count_created_goal_assignments %}
 The number of goal assignments associated with the organization
 {% enddocs %}
 
-{% docs int_organization_engage_daily__count_journey_assignments %}
+{% docs int_organization_engage_daily__count_created_journey_assignments %}
 The number of journey assignments associated with the organization
 {% enddocs %}
 
-{% docs int_organization_engage_daily__count_survey_assignments %}
+{% docs int_organization_engage_daily__count_created_survey_assignments %}
 The number of survey assignments associated with the organization
 {% enddocs %}
 
-{% docs int_organization_engage_daily__count_review_assignments %}
+{% docs int_organization_engage_daily__count_created_review_assignments %}
 The number of review assignments associated with the organization
 {% enddocs %}
 
@@ -296,12 +292,8 @@ The count of resources associated with career levels.
 The total number of seats available for the organization in Deel Engage.
 {% enddocs %}
 
-{% docs int_organization_engage_daily__count_learning_program_assignments %}
+{% docs int_organization_engage_daily__count_created_learning_program_assignments %}
 The count of assignments related to learning programs.
-{% enddocs %}
-
-{% docs int_organization_engage_daily__count_survey_submissions %}
-The total number of survey submissions received.
 {% enddocs %}
 
 {% docs int_organization_engage_daily__engage_survey_status %}
@@ -314,4 +306,52 @@ The count of performance feedback cycles initiated.
 
 {% docs int_organization_engage_daily__count_performance_goals %}
 The total count of performance goals created within the organization.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_assignments_completed %}
+The total number of assignments of any type marked as complete on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_goal_completions %}
+The total number of goals marked as complete on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_journey_completions %}
+The total number of learning journeys marked as complete on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_learning_program_completions %}
+The total number of learning programs marked as complete on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_review_completions %}
+The total number of performance reviews completed on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_survey_completions %}
+The total number of surveys marked as complete on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_completed_assignments %}
+The total number of unique users who completed any type of assignment on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_completed_goal_assignments %}
+The number of unique users who completed their assigned goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_completed_journey_assignments %}
+The number of unique users who completed their assigned learning journeys on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_completed_learning_program_assignments %}
+The number of unique users who completed their assigned learning programs on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_completed_review_assignments %}
+The number of unique users who completed their assigned performance reviews on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_completed_survey_assignments %}
+The number of unique users who completed their assigned surveys on the reporting date.
 {% enddocs %}

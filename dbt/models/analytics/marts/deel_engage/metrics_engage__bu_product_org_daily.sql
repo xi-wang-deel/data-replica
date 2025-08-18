@@ -58,9 +58,7 @@ with final as (
         count_surveys,
         count_surveys_with_descriptions,
         count_surveys_with_attachments,
-        count_survey_submissions,
         count_users_created_surveys,
-        count_users_survey_submissions,
 
         -- reviews
         count_users_approved_feedback,
@@ -71,12 +69,13 @@ with final as (
         count_users_submitted_feedback,
 
         -- assignments
-        count_total_assignments,
-        count_career_assignments,
-        count_goal_assignments,
-        count_journey_assignments,
-        count_survey_assignments,
-        count_review_assignments,
+        count_created_total_assignments,
+        count_created_career_assignments,
+        count_created_goal_assignments,
+        count_created_journey_assignments,
+        count_created_survey_assignments,
+        count_created_review_assignments,
+        count_created_learning_program_assignments,
         count_users_created_career_assignments,
         count_users_created_goal_assignments,
         count_users_created_journey_assignments,

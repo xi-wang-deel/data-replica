@@ -134,7 +134,7 @@ view: metrics_engage__bu_product_org_daily {
   dimension: count_career_assignments {
     group_label: "Careers"
     type: number
-    sql: ${TABLE}.count_career_assignments ;;
+    sql: ${TABLE}.count_created_career_assignments ;;
     description: "The number of career assignments associated with the organization"
   }
 
@@ -246,35 +246,35 @@ view: metrics_engage__bu_product_org_daily {
   dimension: count_total_assignments {
     group_label: "Core Metrics"
     type: number
-    sql: ${TABLE}.count_total_assignments ;;
+    sql: ${TABLE}.count_created_total_assignments ;;
     description: "The total number of assignments associated with the organization"
   }
 
   dimension: count_goal_assignments {
     group_label: "Performance"
     type: number
-    sql: ${TABLE}.count_goal_assignments ;;
+    sql: ${TABLE}.count_created_goal_assignments ;;
     description: "The number of goal assignments associated with the organization"
   }
 
   dimension: count_journey_assignments {
     group_label: "Learning"
     type: number
-    sql: ${TABLE}.count_journey_assignments ;;
+    sql: ${TABLE}.count_created_journey_assignments ;;
     description: "The number of journey assignments associated with the organization"
   }
 
   dimension: count_survey_assignments {
     group_label: "Surveys"
     type: number
-    sql: ${TABLE}.count_survey_assignments ;;
+    sql: ${TABLE}.count_created_survey_assignments ;;
     description: "The number of survey assignments associated with the organization"
   }
 
   dimension: count_review_assignments {
     group_label: "Performance"
     type: number
-    sql: ${TABLE}.count_review_assignments ;;
+    sql: ${TABLE}.count_created_review_assignments ;;
     description: "The number of review assignments associated with the organization"
   }
 
@@ -481,6 +481,90 @@ view: metrics_engage__bu_product_org_daily {
     type: number
     sql: ${TABLE}.count_users_created_assignments ;;
     description: "The total number of unique users who created any type of assignment for the organization"
+  }
+
+  dimension: count_users_completed_journey_assignments {
+    group_label: "Learning"
+    type: number
+    sql: ${TABLE}.count_users_completed_journey_assignments ;;
+    description: "The number of unique users who completed their assigned learning journeys on the reporting date."
+  }
+
+  dimension: count_users_completed_learning_program_assignments {
+    group_label: "Learning"
+    type: number
+    sql: ${TABLE}.count_users_completed_learning_program_assignments ;;
+    description: "The number of unique users who completed their assigned learning programs on the reporting date."
+  }
+
+  dimension: count_users_completed_goal_assignments {
+    group_label: "Performance"
+    type: number
+    sql: ${TABLE}.count_users_completed_goal_assignments ;;
+    description: "The number of unique users who completed their assigned goals on the reporting date."
+  }
+
+  dimension: count_users_completed_review_assignments {
+    group_label: "Performance"
+    type: number
+    sql: ${TABLE}.count_users_completed_review_assignments ;;
+    description: "The number of unique users who completed their assigned performance reviews on the reporting date."
+  }
+
+  dimension: count_users_completed_survey_assignments {
+    group_label: "Surveys"
+    type: number
+    sql: ${TABLE}.count_users_completed_survey_assignments ;;
+    description: "The number of unique users who completed their assigned surveys on the reporting date."
+  }
+
+  dimension: count_users_completed_assignments {
+    group_label: "Core Metrics"
+    type: number
+    sql: ${TABLE}.count_users_completed_assignments ;;
+    description: "The total number of unique users who completed any type of assignment on the reporting date."
+  }
+
+dimension: count_journey_completions {
+    group_label: "Learning"
+    type: number
+    sql: ${TABLE}.count_journey_completions ;;
+    description: "The total number of learning journeys marked as complete on the reporting date."
+  }
+
+  dimension: count_learning_program_completions {
+    group_label: "Learning"
+    type: number
+    sql: ${TABLE}.count_learning_program_completions ;;
+    description: "The total number of learning programs marked as complete on the reporting date."
+  }
+
+  dimension: count_goal_completions {
+    group_label: "Performance"
+    type: number
+    sql: ${TABLE}.count_goal_completions ;;
+    description: "The total number of goals marked as complete on the reporting date."
+  }
+
+  dimension: count_review_completions {
+    group_label: "Performance"
+    type: number
+    sql: ${TABLE}.count_review_completions ;;
+    description: "The total number of performance reviews completed on the reporting date."
+  }
+
+  dimension: count_survey_completions {
+    group_label: "Surveys"
+    type: number
+    sql: ${TABLE}.count_survey_completions ;;
+    description: "The total number of surveys marked as complete on the reporting date."
+  }
+
+  dimension: count_assignments_completed {
+    group_label: "Core Metrics"
+    type: number
+    sql: ${TABLE}.count_assignments_completed ;;
+    description: "The total number of assignments of any type marked as complete on the reporting date."
   }
 
   dimension: count_assignees_career_assignments {

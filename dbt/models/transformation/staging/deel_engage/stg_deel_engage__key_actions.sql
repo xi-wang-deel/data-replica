@@ -14,7 +14,6 @@ with final as (
         -- Strings
         action,
         module
-
     from {{ ref('deel_engage_key_actions') }}
 )
 

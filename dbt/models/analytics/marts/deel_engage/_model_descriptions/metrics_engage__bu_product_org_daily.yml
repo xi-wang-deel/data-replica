@@ -87,29 +87,33 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_surveys_with_attachments") }}
 
-      - name: count_total_assignments
+      - name: count_created_total_assignments
         description: |
-          {{ doc("int_organization_engage_daily__count_total_assignments") }}
+          {{ doc("int_organization_engage_daily__count_created_total_assignments") }}
 
-      - name: count_career_assignments
+      - name: count_created_career_assignments
         description: |
-          {{ doc("int_organization_engage_daily__count_career_assignments") }}
+          {{ doc("int_organization_engage_daily__count_created_career_assignments") }}
 
-      - name: count_goal_assignments
+      - name: count_created_goal_assignments
         description: |
-          {{ doc("int_organization_engage_daily__count_goal_assignments") }}
+          {{ doc("int_organization_engage_daily__count_created_goal_assignments") }}
 
-      - name: count_journey_assignments
+      - name: count_created_journey_assignments
         description: |
-          {{ doc("int_organization_engage_daily__count_journey_assignments") }}
+          {{ doc("int_organization_engage_daily__count_created_journey_assignments") }}
 
-      - name: count_survey_assignments
+      - name: count_created_survey_assignments
         description: |
-          {{ doc("int_organization_engage_daily__count_survey_assignments") }}
+          {{ doc("int_organization_engage_daily__count_created_survey_assignments") }}
 
-      - name: count_review_assignments
+      - name: count_created_review_assignments
         description: |
-          {{ doc("int_organization_engage_daily__count_review_assignments") }}
+          {{ doc("int_organization_engage_daily__count_created_review_assignments") }}
+
+      - name: count_created_learning_program_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_created_learning_program_assignments") }}
 
       - name: invoice_month
         description: |
@@ -170,10 +174,6 @@ models:
       - name: count_users_created_surveys
         description: |
           {{ doc("int_organization_engage_daily__count_users_created_surveys") }}
-
-      - name: count_users_survey_submissions
-        description: |
-          {{ doc("int_organization_engage_daily__count_users_survey_submissions") }}
 
       - name: count_users_approved_feedback
         description: |
@@ -294,10 +294,6 @@ models:
       - name: count_active_users_engage
         description: |
           {{ doc("int_organization_engage_daily__count_active_users_engage") }}
-
-      - name: count_survey_submissions
-        description: |
-          {{ doc("int_organization_engage_daily__count_survey_submissions") }}
 
       - name: engage_survey_status
         description: |
