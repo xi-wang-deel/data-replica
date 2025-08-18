@@ -681,6 +681,77 @@ pay_out_alviere_migration as (
         b.transaction_subtype = 'pay_out alviere migration'
 ),
 
+pay_out_nium_card_fee as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.contract_id,
+        b.tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        ns.ns_journal_entry_id,
+        ns.ns_profile_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        ns.ns_list_transaction_id,
+        null as ns_repayment_id,
+        null as ns_payout_fee_id,
+        null as ns_advance_repayment_id,
+        ns.ns_account_number,
+
+        -- Strings
+        'pay_out_nium_card_fee_recovery' as source,
+        b.transaction_currency,
+        b.contract_contractor_type,
+        ns.ns_currency,
+        ns.ns_created_by_email,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        ns.ns_amount_lc,
+        ns.ns_amount_usd,
+        b.amount_local_currency - coalesce(ns.ns_amount_lc, 0) as diff_lc,
+        b.amount_usd - coalesce(ns.ns_amount_usd, 0) as diff_usd,
+
+        -- Booleans
+        b.is_contractor_blocked,
+        ns.ns_is_ns_automated_creation,
+        coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
+        coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
+        case
+            when ns.ns_amount_usd is null then false
+            else coalesce(abs(diff_usd) <= 15, false)
+        end as is_amount_consistent,
+        iff(count(distinct b.tms_reconciliation_id) over (partition by b.transaction_id) > 1, true, false) as is_withdrawal_with_many_reconciliations,
+        null as is_netsuite_only_with_existing_reconciliation,
+        null as is_netsuite_only_with_failed_withdrawal,
+        b.is_subledger_transaction,
+
+        -- Dates
+        ns.ns_transaction_date,
+        ns.ns_posting_date,
+        null as ns_reversal_date,
+        b.tms_transaction_date,
+        b.accounting_transaction_at::date as platform_date,
+
+        -- Timestamps
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+        left join {{ ref('int_treasury_reconciliations') }} as r
+            on
+                b.withdrawal_id = r.deel_platform_id
+                and r.deel_platform_type = 'Withdrawal'
+        left join netsuite_by_reconciliation as ns
+            on r.reconciliation_id = ns.ns_reconciliation_id
+    where
+        b.transaction_subtype = 'pay_out nium card fee recovery'
+),
+
 unioned_platform as ( /* union of all logic */
     select *
     from payout_null_subtype
@@ -705,6 +776,9 @@ unioned_platform as ( /* union of all logic */
     union all
     select *
     from pay_out_alviere_migration
+    union all
+    select *
+    from pay_out_nium_card_fee
 ),
 
 payout_transaction_not_implemented as (
