@@ -135,7 +135,12 @@ eor_activation_deactivation as (
         )::date as actual_start_date,
         c.expected_end_date,
         c.actual_end_date,
-        c.end_date,
+        -- For fixed-term EOR Contracts (with no corresponding termination details), if the actual end date is 1 day greater than the
+        -- expected end date, this is probably because of a delay on the back-end. So use the expected end date value instead.
+        case
+            when ct.contract_id is null and datediff(day, c.expected_end_date::date, c.actual_end_date::date) = 1 then c.expected_end_date
+            else c.end_date
+        end as end_date,
         c.last_work_date,
         c.activated_at,
         c.deactivated_at,
@@ -162,6 +167,8 @@ eor_activation_deactivation as (
             on
                 bec.contract_id = et.contract_id
                 and et.is_active_employment_term
+        left join {{ ref('int_contract_terminations') }} as ct
+            on c.contract_id = ct.contract_id
     where
         c.contract_type_main = 'eor'
 ),
