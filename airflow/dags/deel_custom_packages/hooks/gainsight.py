@@ -18,7 +18,7 @@ class GainsightHook(BaseApiHook):
         headers = {
             "accept": "application/json",
             "content-type": "application/json",
-            "accesskey": Secrets.get_secret("GAINSIGHT_API_KEY"),
+            "accesskey": Secrets.get_secret(secret_id="API_GAINSIGHT_KEY", secret_name="deel-data-platform-api"),
             "x-gs-host": "GAINSIGHT",
         }
         super().__init__(

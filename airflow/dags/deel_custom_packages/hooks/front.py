@@ -15,7 +15,7 @@ class FrontHook(BaseApiHook):
 
     def __init__(self, *args, **kwargs):
         host = "https://api2.frontapp.com/"
-        token = Secrets.get_secret("FRONT_API_TOKEN_AIRFLOW")
+        token = Secrets.get_secret(secret_id="API_FRONT_TOKEN", secret_name="deel-data-platform-api")
         headers = {
             "accept": "application/json",
             "content-type": "application/json",

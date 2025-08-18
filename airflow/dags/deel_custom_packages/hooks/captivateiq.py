@@ -15,7 +15,7 @@ class CaptivateIQHook(BaseApiHook):
 
     def __init__(self, *args, **kwargs):
         host = "https://api.captivateiq.com/"
-        token = Secrets.get_secret("CAPTIVATEIQ_AUTH_TOKEN")
+        token = Secrets.get_secret(secret_id="API_CAPTIVATEIQ_AUTH_TOKEN", secret_name="deel-data-platform-api")
         headers = {"Authorization": f"Token {token}"}
 
         super().__init__(host=host, headers=headers, *args, **kwargs)

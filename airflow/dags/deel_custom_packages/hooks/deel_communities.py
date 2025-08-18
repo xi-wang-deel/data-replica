@@ -1,5 +1,6 @@
 from deel_custom_packages.hooks.api_hook import BaseApiHook
 from deel_custom_packages.utils.aws_utils import Secrets
+import json
 
 
 class DeelCommunitiesHook(BaseApiHook):
@@ -15,8 +16,11 @@ class DeelCommunitiesHook(BaseApiHook):
 
     def __init__(self, *args, **kwargs):
         host = "https://api.lithium.com/"
-        token = Secrets.get_secret("DEEL_COMMUNITIES_TOKEN")
-        client_id = Secrets.get_secret("DEEL_COMMUNITIES_CLIENT_ID")
+        credentials = json.loads(
+            Secrets.get_secret(secret_id="API_DEEL_COMMUNITIES", secret_name="deel-data-platform-api")
+        )
+        token = credentials["token"]
+        client_id = credentials["client_id"]
         headers = {"client-id": client_id, "Accept": "text/csv"}
         auth = (token, "")
 

@@ -16,7 +16,7 @@ class CalcomHook(BaseApiHook):
     def __init__(self, *args, **kwargs):
         wait_time = 60
         host = "https://api.cal.com/"
-        api_key = Secrets.get_secret("CAL_COM_API_KEY")
+        api_key = Secrets.get_secret(secret_id="API_CAL_COM_KEY", secret_name="deel-data-platform-api")
         headers = {
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/x-www-form-urlencoded",
