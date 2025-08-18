@@ -127,25 +127,39 @@ view: fact_payroll_qa_runs {
     description: "QA runs updated at"
   }
 
+  dimension: flag_type {
+    type: string
+    group_label: "Flag Information"
+    sql: ${payroll_qa_flags.flag_type} ;;
+    description: "Type of the flag"
+  }
+
+  dimension: flag_status {
+    type: string
+    group_label: "Flag Information"
+    sql: ${payroll_qa_flags.flag_status} ;;
+    description: "Status of the flag"
+  }
+
 #####################
 #       MEASURES    #
 #####################
 
 
-  measure: count_case_qa_pickedup_0_amount_total {
+  measure: count_case_qa_pickedup_0ornegative_amount {
     type: count_distinct
     sql: ${payroll_qa_run_id} ;;
-    filters: [has_qa_pickedup_0_amount_total: "yes", qa_type: "deel_liabilities_report"]
-    description: "Count cases when qa picked 0 amount total"
-    drill_fields: [payroll_event_id, created_date]
+    filters: [flag_type: "zero_or_negative_amount_row_in_dlr", qa_type: "deel_liabilities_report"]
+    description: "Count cases when qa picked 0 or negative amount total"
+    drill_fields: [payroll_event_id, created_date, flag_status, flag_type]
   }
 
-  measure: count_case_qa_pickedup_0_amount_overruled {
+  measure: count_case_qa_pickedup_0ornegative_amount_overruled {
     type: count_distinct
     sql: ${payroll_qa_run_id} ;;
-    filters: [has_qa_pickedup_0_amount_overruled: "yes", qa_type: "deel_liabilities_report"]
-    description: "Count cases when qa picked 0 amount overruled"
-    drill_fields: [payroll_event_id, created_date]
+    filters: [flag_type: "zero_or_negative_amount_row_in_dlr", qa_type: "deel_liabilities_report", flag_status: "overruled"]
+    description: "Count cases when qa picked 0 or negative amount overruled"
+    drill_fields: [payroll_event_id, created_date, flag_status, flag_type]
   }
 #}
 
