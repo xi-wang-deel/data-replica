@@ -151,7 +151,7 @@ final as (
         left join {{ ref('stg_deel_eor_experience__eor_contract_copyright_tax_reliefs') }} as tax
             on empc.eor_contract_id = tax.eor_contract_id
     where
-        c.contract_type in ('employee', 'global_payroll')
+        c.contract_type in ('employee', 'global_payroll', 'hris_direct_employee')
 )
 
 select *
