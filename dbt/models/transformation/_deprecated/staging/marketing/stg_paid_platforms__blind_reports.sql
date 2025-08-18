@@ -2,7 +2,8 @@
 
 {{ config(
     materialized = 'view',
-    schema = 'paid_platforms_deel'
+    schema = 'paid_platforms_deel',
+    enabled = False
   )
 }}
 

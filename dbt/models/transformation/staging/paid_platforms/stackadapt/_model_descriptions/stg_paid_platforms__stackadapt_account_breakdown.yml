@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_paid_platforms__stackadapt_account_breakdown
+    config:
+      group: marketing
+    description: |
+      Platform data from StackAdapt ABM export, used for ABM reporting, on a company/account breakdown.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_account_breakdown__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: traffic_date
+        description: |
+          {{ doc("stg_paid_platforms__traffic_date") }}
+
+      - name: platform_source
+        description: |
+          {{ doc("stg_paid_platforms__platform_source") }}
+
+      - name: campaign_name
+        description: |
+          {{ doc("stg_paid_platforms__campaign_name") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_account_breakdown__account_name") }}
+        data_tests:
+          - not_null
+
+      - name: ad_id
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_account_breakdown__ad_id") }}
+
+      - name: ad_name
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_account_breakdown__ad_name") }}
+
+      - name: num_impressions
+        description: |
+          {{ doc("stg_paid_platforms__num_impressions") }}
+
+      - name: num_video_started
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_account_breakdown__num_video_started") }}
+
+      - name: num_video_completed
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_account_breakdown__num_video_completed") }}
+
+      - name: cost
+        description: |
+          {{ doc("stg_paid_platforms__cost") }}

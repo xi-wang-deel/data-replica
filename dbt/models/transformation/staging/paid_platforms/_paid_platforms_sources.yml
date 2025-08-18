@@ -7,6 +7,8 @@ sources:
       - name: peoplemanagingpeople
       - name: bench_reports
       - name: mvfglobal
+      - name: blind_reports
+      - name: stackadapt_abm
 
     freshness:
       warn_after: { count: 24, period: hour }
@@ -99,15 +101,6 @@ sources:
 
     freshness:
       warn_after: { count: 24, period: hour }
-
-  - name: email
-    database: RAW
-    tables:
-      - name: blind_reports
-
-    freshness:
-      warn_after: { count: 24, period: hour }
-
 
   - name: stackadapt
     database: RAW

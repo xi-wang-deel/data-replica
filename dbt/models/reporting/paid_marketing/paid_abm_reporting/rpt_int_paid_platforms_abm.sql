@@ -15,6 +15,10 @@ demandbase_campaign_stats as (
     select * from {{ ref('stg_paid_platforms__paid_platforms_manual_inputs_demandbase_account_breakdown') }}
 ),
 
+stackadapt_campaign_stats as (
+    select * from {{ ref('stg_paid_platforms__stackadapt_account_breakdown') }}
+),
+
 linkedin_account_data as (
     select
         traffic_date,
@@ -22,7 +26,7 @@ linkedin_account_data as (
         campaign_name,
         account_id,
         account_name,
-        'linkedin' as platform_source,
+        platform_source,
         sum(num_engagements) as num_engagements,
         sum(num_clicks) as num_clicks,
         sum(num_lp_clicks) as num_lp_clicks,
@@ -50,12 +54,33 @@ demandbase_account_data as (
     group by all
 ),
 
+stackadapt_account_data as (
+    select
+        traffic_date,
+        null as campaign_id,
+        campaign_name,
+        null as account_id,
+        account_name,
+        platform_source,
+        null as num_engagements,
+        null as num_clicks,
+        null as num_lp_clicks,
+        sum(num_impressions) as num_impressions,
+        sum(cost) as cost
+    from stackadapt_campaign_stats
+    group by all
+),
+
 platform_data_unioned as (
     select * from linkedin_account_data
 
     union all
 
     select * from demandbase_account_data
+
+    union all
+
+    select * from stackadapt_account_data
 ),
 
 platform_data_agg as (

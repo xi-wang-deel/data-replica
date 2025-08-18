@@ -5,8 +5,6 @@ models:
     config:
       group: marketing
     description: |
-      Data Owner: Max Schlafli, Revenue & Growth
-
       Platform data from LinkedIn Ads, used for paid performance reporting (ABM), on a company breakdown. Source: Funnel.io
 
     columns:
@@ -16,15 +14,47 @@ models:
         data_tests:
           - unique
           - not_null
+
       - name: campaign_id
         description: |
           {{ doc("stg_paid_platforms_funnel_data_linkedin_account_breakdown__campaign_id") }}
+
       - name: campaign_name
         description: |
           {{ doc("stg_paid_platforms_funnel_data_linkedin_account_breakdown__campaign_name") }}
+
       - name: account_id
         description: |
           {{ doc("stg_paid_platforms_funnel_data_linkedin_account_breakdown__account_id") }}
+
       - name: account_name
         description: |
           {{ doc("stg_paid_platforms_funnel_data_linkedin_account_breakdown__account_name") }}
+
+      - name: traffic_date
+        description: |
+          {{ doc("stg_paid_platforms__traffic_date") }}
+
+      - name: platform_source
+        description: |
+          {{ doc("stg_paid_platforms__platform_source") }}
+
+      - name: num_engagements
+        description: |
+          {{ doc("stg_paid_platforms__num_platform_engagements") }}
+
+      - name: num_clicks
+        description: |
+          {{ doc("stg_paid_platforms__num_clicks") }}
+
+      - name: num_lp_clicks
+        description: |
+          {{ doc("stg_paid_platforms__num_clicks") }}
+
+      - name: num_impressions
+        description: |
+          {{ doc("stg_paid_platforms__num_impressions") }}
+
+      - name: cost
+        description: |
+          {{ doc("stg_paid_platforms__cost") }}
