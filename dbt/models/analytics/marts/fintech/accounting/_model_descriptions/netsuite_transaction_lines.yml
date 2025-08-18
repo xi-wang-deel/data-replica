@@ -32,6 +32,14 @@ models:
         description: |
           {{ doc("int_child_invoices__invoice_id") }}
         data_type: number
+      
+      - name: profile_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__organization_id") }}
 
       - name: journal_entry_id
         description: |
@@ -75,10 +83,6 @@ models:
           {{ doc("stg_netsuite_deel__transaction_lines__invoice_id") }}
         data_type: varchar
 
-      - name: parent_account_number
-        description: |
-          {{ doc("int_netsuite_transaction_lines__parent_account_number") }}
-
       - name: account_subsidiary_name
         description: |
           {{ doc("int_netsuite_transaction_lines__account_subsidiary_name") }}
@@ -113,8 +117,18 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__accounts__account_type") }}
         data_type: varchar
+      
+      - name: account_category
+        description: |
+          {{ doc("int_netsuite_accounts__account_category") }}
+        data_type: varchar
 
       - name: currency
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}
+        data_type: varchar
+      
+      - name: subsidiary_currency
         description: |
           {{ doc("stg_netsuite_deel__currencies__symbol") }}
         data_type: varchar
@@ -138,6 +152,11 @@ models:
         description: |
           {{ doc("int_netsuite_transaction_lines__usd_amount") }}
         data_type: float
+      
+      - name: subsidiary_currency_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__subsidiary_currency_amount") }}
+        data_type: float
 
       - name: fx_rate
         description: |
@@ -147,6 +166,11 @@ models:
       - name: lc_fx_rate
         description: |
           {{ doc("int_netsuite_transaction_lines__lc_fx_rate") }}
+        data_type: float
+      
+      - name: subsidiary_currency_fx_rate
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__exchange_rate") }}
         data_type: float
 
       - name: external_id
@@ -163,15 +187,16 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transactions__transaction_date") }}
         data_type: date
+      
+      - name: posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+        data_type: date
 
       - name: reversal_date
         description: |
           {{ doc("stg_netsuite_deel__transactions__reversal_date") }}
         data_type: date
-
-      - name: posting_period
-        description: |
-          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
 
       - name: is_ns_automated_creation
         description: |

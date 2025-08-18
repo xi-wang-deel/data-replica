@@ -27,7 +27,9 @@ with final as (
         account_description,
         account_name,
         account_type,
+        account_category,
         currency,
+        subsidiary_currency,
         memo,
         created_by_email,
         account_subsidiary_name,
@@ -40,8 +42,10 @@ with final as (
         -- Numerics
         lc_amount,
         usd_amount,
+        subsidiary_currency_amount,
         fx_rate,
         lc_fx_rate,
+        subsidiary_currency_fx_rate,
 
         external_id,
         external_id_prefix,

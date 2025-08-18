@@ -64,6 +64,7 @@ final as (
         nsacc.subsidiary_full_name as account_subsidiary_full_name,
         nsacc.account_category,
         c.symbol as currency,
+        c2.symbol as subsidiary_currency,
         tl.memo,
         e.email as created_by_email,
         sub.subsidiary_name as transaction_subsidiary_name,
@@ -75,8 +76,10 @@ final as (
         -- Numerics
         tl.net_amount * -1 as lc_amount,
         round((tl.net_amount * t.exchange_rate), 2) * -1 as usd_amount,
+        round((usd_amount * crt.exchange_rate), 2) as subsidiary_currency_amount,
         1 / nullif(t.exchange_rate, 0) as fx_rate,
         t.exchange_rate as lc_fx_rate,
+        crt.exchange_rate as subsidiary_currency_fx_rate,
         t.external_id,
         iff(t.external_id like '%:%', split_part(t.external_id, ':', 1), t.external_id) as external_id_prefix,
         iff(t.external_id like '%:%', split_part(t.external_id, ':', 2), null) as external_id_suffix,
@@ -121,6 +124,19 @@ final as (
             on tl.entity_id = ve.vendor_id
         left join {{ ref('stg_netsuite_deel__vendor') }} as ve_tr
             on t.entity_id = ve_tr.vendor_id
+
+        left join {{ ref('stg_netsuite_deel__accounting_book_subsidiaries') }} as abs
+            on sub.subsidiary_id = abs.subsidiary_id and abs.accounting_book = 2
+        left join {{ ref ('stg_netsuite_deel__currencies') }} as c2
+            on abs.currency_id = c2.currency_id
+        left join {{ ref('stg_netsuite_deel__currency_rate') }} as crt
+            on
+                abs.currency_id = crt.base_currency_id
+                and abs.primary_currency_id = crt.transaction_currency_id
+                and ap.posting_date = crt.effective_date
+
+    qualify row_number() over (partition by tl.unique_key order by crt.last_modified_date desc) = 1
+
 )
 
 select *

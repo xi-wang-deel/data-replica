@@ -52,4 +52,5 @@ sources:
       - name: subsidiary
       - name: previoustransactionaccountinglinelink
       - name: vendor
-
+      - name: accountingbook
+      - name: accountingbooksubsidiaries

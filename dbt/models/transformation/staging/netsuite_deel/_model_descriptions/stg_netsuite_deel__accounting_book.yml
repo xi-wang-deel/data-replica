@@ -1,0 +1,21 @@
+version: 2
+
+models:
+- name: stg_netsuite_deel__accounting_book
+  config:
+    group: finance
+  description: |
+    Staging model for NetSuite accounting book
+
+  columns:
+    - name: accounting_book_id
+      description: |
+        {{ doc("stg_netsuite_deel__accounting_book__accounting_book_id") }}
+      data_tests:
+        - unique
+        - not_null
+
+    - name: accounting_book_name
+      description: |
+        {{ doc("stg_netsuite_deel__accounting_book__accounting_book_name") }}
+

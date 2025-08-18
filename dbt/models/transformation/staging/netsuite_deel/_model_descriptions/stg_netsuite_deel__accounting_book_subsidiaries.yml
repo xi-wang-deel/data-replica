@@ -1,0 +1,32 @@
+version: 2
+
+models:
+- name: stg_netsuite_deel__accounting_book_subsidiaries
+  config:
+    group: finance
+  description: |
+    Staging model for NetSuite accounting book subsidiaries.
+    
+  columns:
+    - name: unique_key
+      description: |
+        {{ doc("stg_netsuite_deel__accounting_book_subsidiaries__unique_key") }}
+      data_tests:
+        - unique
+        - not_null
+
+    - name: accounting_book
+      description: |
+        {{ doc("stg_netsuite_deel__accounting_book_subsidiaries__accounting_book") }}
+
+    - name: currency_id
+      description: |
+        {{ doc("stg_netsuite_deel__accounting_book_subsidiaries__currency_id") }}
+    
+    - name: primary_currency_id
+      description: |
+        {{ doc("stg_netsuite_deel__accounting_book_subsidiaries__primay_currency_id") }}
+
+    - name: subsidiary_id
+      description: |
+        {{ doc("stg_netsuite_deel__accounting_book_subsidiaries__subsidiary_id") }}

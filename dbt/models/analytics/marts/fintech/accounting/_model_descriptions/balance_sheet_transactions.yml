@@ -26,7 +26,7 @@ models:
 
       - name: parent_account_number
         description: |
-          {{ doc("int_netsuite_transaction_lines__parent_account_number") }}
+          {{ doc("int_netsuite_accounts__parent_account_number") }}
 
       - name: reversal_transaction_id
         description: |

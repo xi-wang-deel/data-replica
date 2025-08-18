@@ -53,10 +53,6 @@ models:
           {{ doc("stg_netsuite_deel__transaction_lines__invoice_id") }}
         data_type: varchar
 
-      - name: parent_account_number
-        description: |
-          {{ doc("int_netsuite_transaction_lines__parent_account_number") }}
-
       - name: account_subsidiary_name
         description: |
           {{ doc("int_netsuite_transaction_lines__account_subsidiary_name") }}
@@ -89,6 +85,11 @@ models:
         data_type: varchar
 
       - name: currency
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}
+        data_type: varchar
+      
+      - name: subsidiary_currency
         description: |
           {{ doc("stg_netsuite_deel__currencies__symbol") }}
         data_type: varchar
@@ -128,6 +129,11 @@ models:
           {{ doc("int_netsuite_transaction_lines__usd_amount") }}
         data_type: float
 
+      - name: subsidiary_currency_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__subsidiary_currency_amount") }}
+        data_type: float
+
       - name: fx_rate
         description: |
           {{ doc("int_netsuite_transaction_lines__fx_rate") }}
@@ -137,6 +143,10 @@ models:
         description: |
           {{ doc("int_netsuite_transaction_lines__lc_fx_rate") }}
         data_type: float
+
+      - name: subsidiary_currency_fx_rate
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__exchange_rate") }}
 
       - name: external_id
         description: |
@@ -237,3 +247,12 @@ models:
       - name: account_category
         description: |
           {{ doc("int_netsuite_accounts__account_category") }}
+      
+      - name: reversal_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__reversal_transaction_id") }}
+        data_type: number
+      
+      - name: parent_account_number
+        description: |
+          {{ doc("int_netsuite_accounts__parent_account_number") }}
