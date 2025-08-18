@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_billing
+  - name: deel_billing_stream
     database: RAW
     tables:
       - name: fee_billing_inputs

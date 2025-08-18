@@ -28,17 +28,17 @@ with final as (
         invoice_issue_date::date as invoice_issue_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        billed_at,
+        created_at::timestamp_ltz as created_at, -- should be LTZ
+        updated_at::timestamp_ltz as updated_at, -- should be LTZ
+        billed_at::timestamp_ltz as billed_at,   -- should be LTZ
 
         -- Semi-structured data
-        exchange_rates
+        parse_json(exchange_rates::varchar) as exchange_rates
 
     from
-        {{ source('deel_billing', 'fee_billing_invoices') }}
+        {{ source('deel_billing_stream', 'fee_billing_invoices') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 
 )

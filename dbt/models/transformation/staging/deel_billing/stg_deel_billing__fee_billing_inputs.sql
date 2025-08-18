@@ -25,15 +25,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_ltz as created_at, -- should be LTZ
+        updated_at::timestamp_ltz as updated_at, -- should be LTZ
 
         -- Semi-structured data
 
     from
-        {{ source('deel_billing', 'fee_billing_inputs') }}
+        {{ source('deel_billing_stream', 'fee_billing_inputs') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 
 )
