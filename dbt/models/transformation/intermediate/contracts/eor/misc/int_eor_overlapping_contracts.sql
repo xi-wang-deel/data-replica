@@ -1,29 +1,32 @@
 -- int_eor_overlapping_contracts.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}
 
-with snap_sample as (
-
-    select
-        contract_id,
-        contract_oid,
-        status,
-        country,
-        effective_date,
-        dbt_updated_at
-    from {{ ref('contract_snapshot') }}
-    where contract_type = 'eor'
-
-),
-
-eor_contracts as (
+with eor_contracts as (
 
     select *
     from {{ ref('int_eor_contracts') }}
+    where organization_id != 220727 -- Remove Revolut Testing org, as specifically requested by stakeholders
+
+),
+
+snap_sample as (
+
+    select
+        snap.contract_id,
+        snap.contract_oid,
+        snap.status,
+        snap.country,
+        snap.effective_date,
+        snap.dbt_updated_at
+    from {{ ref('contract_snapshot') }} as snap
+        inner join eor_contracts as ec
+            on snap.contract_id = ec.contract_id
+    where snap.contract_type = 'eor'
 
 ),
 
@@ -39,7 +42,7 @@ key_timestamps as (
             when ol.previous_status like '%Onboarding%' then ol.previous_status_timestamp
             when ol.next_status like '%Onboarding%' then ol.next_status_timestamp
         end), ec.eor_signed_sow_at), ec.eor_signed_sow_at) as onboarding_start_at
-    from {{ ref('int_eor_contracts') }} as ec
+    from eor_contracts as ec
         left join {{ ref('stg_deel_public__eor_employee_onboarding_flows') }} as o
             on ec.eor_contract_id = o.eor_contract_id
         left join {{ ref('base_eor_employee_onboarding_logs') }} as ol
@@ -213,9 +216,9 @@ final as (
         w.dbt_updated_at as first_dbt_updated_at,
         w.second_dbt_updated_at
     from windows as w
-        left join {{ ref('int_eor_contracts') }} as c
+        left join eor_contracts as c
             on w.contract_oid = c.contract_oid
-        left join {{ ref('int_eor_contracts') }} as second_c
+        left join eor_contracts as second_c
             on w.second_contract_oid = second_c.contract_oid
         left join first_out_of_progress as fop
             on w.contract_oid = fop.contract_oid
