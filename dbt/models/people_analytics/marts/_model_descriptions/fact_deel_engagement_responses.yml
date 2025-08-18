@@ -107,3 +107,15 @@ models:
       - name: manager_work_email
         description: |
           {{ doc('ddd_int_workers__manager_work_email') }}
+
+      - name: rating_group
+        description: |
+          {{ doc('fact_deel_engagement_responses__rating_group') }}
+
+      - name: factor
+        description: |
+          {{ doc('fact_deel_engagement_responses__factor') }}
+
+      - name: question_number
+        description: |
+          {{ doc('fact_deel_engagement_responses__question_number') }}
