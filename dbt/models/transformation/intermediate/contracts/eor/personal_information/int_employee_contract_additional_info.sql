@@ -140,8 +140,10 @@ final as (
         c.data['additionalInfo']['ESIRPFRate']::varchar as irpf_spain,
         tax.eor_contract_id is not null as has_tax_relief_questionnaire,
         tax.status as tax_relief_status,
-        tax.tax_percentage as tax_relief_tax_percentage
-
+        tax.tax_percentage as tax_relief_tax_percentage,
+        c.data['additionalInfo']['f_FirstNameKatakana']::varchar as first_name_katakana,
+        c.data['additionalInfo']['f_LastNameKatakana']::varchar as last_name_katakana,
+        c.data['additionalInfo']['f_MiddleNameKatakana']::varchar as middle_name_katakana
     from
         {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('stg_deel_public__eor_contracts') }} as empc

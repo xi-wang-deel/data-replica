@@ -67,3 +67,15 @@ Whether or not employee answer "Yes" to "Do you wish to transfer your current BA
 {% docs dim_employee_contract_additional_info__is_tax_info_auto_approved %}
 Flag indicating if tax info auto-approval is enabled for payroll
 {% enddocs %}
+
+{% docs dim_employee_contract_additional_info__first_name_katakana %}
+Employee First Name in Katakana
+{% enddocs %}
+
+{% docs dim_employee_contract_additional_info__last_name_katakana %}
+Employee Lasat Name in Katakana
+{% enddocs %}
+
+{% docs dim_employee_contract_additional_info__middle_name_katakana %}
+Employee Middle Name in Katakana
+{% enddocs %}

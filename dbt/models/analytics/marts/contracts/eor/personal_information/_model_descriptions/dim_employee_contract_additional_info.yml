@@ -281,3 +281,15 @@ models:
       - name: tax_relief_tax_percentage
         description: |
           {{ doc("stg_deel_eor_experience__eor_contract_copyright_tax_reliefs__tax_percentage") }}
+
+      - name: first_name_katakana
+        description: |
+          {{ doc("dim_employee_contract_additional_info__first_name_katakana") }}
+
+      - name: last_name_katakana
+        description: |
+          {{ doc("dim_employee_contract_additional_info__last_name_katakana") }}
+
+      - name: middle_name_katakana
+        description: |
+          {{ doc("dim_employee_contract_additional_info__middle_name_katakana") }}
