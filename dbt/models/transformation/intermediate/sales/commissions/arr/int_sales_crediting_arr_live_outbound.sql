@@ -1,11 +1,13 @@
 -- int_sales_crediting_arr_live_outbound.sql
 {{ config(
-    materialized = 'table',
-    schema = 'sales',
-    tags = ['hourly']
+  materialized='incremental',
+  schema='sales',
+  tags=['hourly'],
+  unique_key='uid',
+  incremental_strategy='merge',
+  on_schema_change='sync_all_columns',
+  transient=false
 ) }}
-
-{% set relation_exists = load_relation(this) is not none %}
 
 /*
 * In this model creates a flag to assign the records that should go to the outbound table
@@ -16,6 +18,7 @@
 */
 
 with
+
 third_business_day as ( -- This CTE retrieves the 3rd business day of the current month
     select date as third_business_day
     from {{ ref('int_date') }}
@@ -58,15 +61,29 @@ outbound_arr as ( -- This CTE selects the required columns and only the latest r
     qualify (row_number() over (partition by uid order by dbt_valid_from desc) = 1) -- this is used to pull in the updated and deleted uids
 ),
 
+-- Only available during incremental runs
+-- This is needed to filter out past records that have changed to the current month
+old as (
+    {% if is_incremental() %}
+        select
+            uid,
+            crediting_month as old_crediting_month
+        from {{ this }}
+    {% else %}
+        select
+            null::varchar as uid,
+            null::date as old_crediting_month
+        where false
+    {% endif %}
+),
+
 final as ( -- CTE that defines which records should be sent out to the outbound table
     select
         arr.*,
         cr.is_mass_change, -- Detects if the change rate is below the threshold
         case
-            {% if relation_exists %}
-                when old.crediting_month < arr.crediting_month and current_date > tbd.third_business_day
-                    then false
-            {% endif %}
+            when old.old_crediting_month < arr.crediting_month and current_date > tbd.third_business_day
+                then false
             when arr.crediting_month = date_trunc('month', current_date) - interval '1 month' and current_date <= tbd.third_business_day
                 then true
             when arr.crediting_month = date_trunc('month', current_date)
@@ -74,12 +91,10 @@ final as ( -- CTE that defines which records should be sent out to the outbound 
             else false
         end as is_included_in_outbound
     from outbound_arr as arr
-        {% if relation_exists %} -- Only perform this join if table already exists in DB
-            left join {{ this }} as old -- used to check the existing crediting month before update
-                on arr.uid = old.uid
-        {% endif %}
+        left join old -- used to check the existing crediting month before update
+            on arr.uid = old.uid
         cross join {{ ref('mnt_sales_crediting_arr_change_rate') }} as cr
-        cross join third_business_day as tbd 
+        cross join third_business_day as tbd
 )
 
 select * from final
