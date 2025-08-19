@@ -1,0 +1,116 @@
+version: 2
+
+models:
+  - name: int_cs_workforce_management
+    config:
+      group: customer_success
+    description: |
+      This table, granular to Reporting Date & Organization ID, represents a daily view on all organizations
+      including some CSM workload-related fields.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_cs_workforce_management__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__organization_id") }}
+
+      - name: csm_id
+        description: |
+          {{ doc("int_cs_base__account_csm_id") }}
+
+      - name: client_csm_segment
+        description: |
+          {{ doc("int_cs_workforce_management__client_csm_segment") }}
+
+      - name: account_owner_region
+        description: |
+          {{ doc("int_cs_base__account_owner_region") }}
+
+      - name: account_owner_sub_region
+        description: |
+          {{ doc("int_cs_base__account_owner_sub_region") }}
+
+      - name: most_demanding_product
+        description: |
+          {{ doc("int_cs_workforce_management__most_demanding_product") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("int_cs_base__account_csm_name") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("int_cs_base__account_csm_email") }}
+      
+      - name: csm_manager_name
+        description: |
+          {{ doc("int_cs_base__account_csm_manager_name") }}
+
+      - name: csm_job_title_adjusted
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}
+
+      - name: csm_job_title_client_revenue_segment
+        description: |
+          {{ doc("int_cs_workforce_management__csm_job_title_client_revenue_segment") }}
+
+      - name: csm_bob_client_ts_segment
+        description: |
+          {{ doc("int_cs_workforce_management__csm_bob_client_ts_segment") }}
+
+      - name: csm_region_final
+        description: |
+          {{ doc("int_cs_workforce_management__csm_region_final") }}
+
+      - name: csm_sub_region_final
+        description: |
+          {{ doc("int_cs_workforce_management__csm_sub_region_final") }}
+
+      - name: csm_segment_final
+        description: |
+          {{ doc("int_cs_workforce_management__csm_segment_final") }}
+
+      - name: csm_segment_final_with_peo
+        description: |
+          {{ doc("int_cs_workforce_management__csm_segment_final_with_peo") }}
+
+      - name: workload_weight
+        description: |
+          {{ doc("int_cs_workforce_management__workload_weight") }}
+
+      - name: is_scale
+        description: |
+          {{ doc("int_cs_workforce_management__is_scale") }}
+
+      - name: is_csm_ramping_up
+        description: |
+          {{ doc("int_cs_workforce_management__is_csm_ramping_up") }}
+
+      - name: is_peo_csm
+        description: |
+          {{ doc("int_cs_workforce_management__is_peo_csm") }}
+
+      - name: is_csm_segment_overridden
+        description: |
+          {{ doc("int_cs_workforce_management__is_csm_segment_overridden") }}
+
+      - name: is_last_available_reporting_date
+        description: |
+          {{ doc("int_cs_workforce_management__is_last_available_reporting_date") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_cs_workforce_management__reporting_date") }}
+
+      - name: last_complete_month
+        description: |
+          {{ doc("int_cs_workforce_management__last_complete_month") }}

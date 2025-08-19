@@ -31,6 +31,9 @@ employment_terms as (
         inner join {{ ref('stg_deel_public__hris_profiles') }} as hp
             on iet.hris_profile_id = hp.hris_profile_id
 
+    where
+        lower(iet.job_title) like '%customer%success%'
+
     group by 1
 ),
 

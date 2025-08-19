@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: rpt_cs_headcount_planning
+    description: |
+      Data Owner: Gonçalo Rebelo, GTM Analytics
+
+      This report is ingested into looker as an explore. 
+      It is used to provide data on CSM headcounts, and support headcount planning decisions.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_cs_headcount_planning__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: csm_segment_final_with_peo
+        description: |
+          {{ doc("int_cs_workforce_management__csm_segment_final_with_peo") }}
+
+      - name: csm_region_final
+        description: |
+          {{ doc("int_cs_workforce_management__csm_region_final") }}
+
+      - name: count_csms
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms") }}
+
+      - name: count_csms_excluding_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_excluding_ramping_up") }}
+
+      - name: max_logos_per_csm
+        description: |
+          {{ doc("cs_workforce_management__max_logos") }}
+
+      - name: max_logos_total
+        description: |
+          {{ doc("rpt_cs_headcount_planning__max_logos_total") }}
+
+      - name: max_logos_total_excluding_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__max_logos_total_excluding_ramping_up") }}
+
+      - name: count_csms_over_capacity_org_count
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count") }}
+
+      - name: count_csms_over_capacity_org_count_product_weight
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_product_weight") }}
+
+      - name: count_csms_over_capacity_org_count_segment_weight
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_segment_weight") }}
+
+      - name: count_csms_over_capacity_arr
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_arr") }}
+
+      - name: count_csms_over_capacity_worst_perspective
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_worst_perspective") }}
+
+      - name: count_csms_over_capacity_org_count_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_scale") }}
+
+      - name: count_csms_over_capacity_org_count_product_weight_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_product_weight_excluding_scale") }}
+
+      - name: count_csms_over_capacity_org_count_segment_weight_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_segment_weight_excluding_scale") }}
+
+      - name: count_csms_over_capacity_arr_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_arr_excluding_scale") }}
+
+      - name: count_csms_over_capacity_worst_perspective_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_worst_perspective_excluding_scale") }}
+
+      - name: count_organizations
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_organizations") }}
+
+      - name: count_organizations_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_organizations_excluding_scale") }}
+
+      - name: count_organizations_product_weight
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_organizations_product_weight") }}
+
+      - name: count_organizations_product_weight_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_organizations_product_weight_excluding_scale") }}
+
+      - name: is_last_available_reporting_date
+        description: |
+          {{ doc("int_cs_workforce_management__is_last_available_reporting_date") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_cs_workforce_management__reporting_date") }}
