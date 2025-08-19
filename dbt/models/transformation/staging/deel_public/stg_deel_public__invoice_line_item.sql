@@ -8,8 +8,7 @@
     incremental_strategy = 'merge',
     schema = 'deel_public',
     on_schema_change = 'append_new_columns',
-    tags = ['hourly', 'invoice_full_refresh'],
-    post_hook = ['delete from {{this}} where _fivetran_deleted = true'],
+    tags = ['hourly', 'invoice_full_refresh']
   )
 }}
 
@@ -67,7 +66,8 @@ with final as (
         metadata
     from {{ source('deel_public', 'invoice_line_item') }}
     where
-        true
+        deleted_at is null
+        and _fivetran_deleted = false
     {% if is_incremental() %} -- noqa
         and _fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}
