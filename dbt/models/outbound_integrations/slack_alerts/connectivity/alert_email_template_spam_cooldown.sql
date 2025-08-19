@@ -109,9 +109,9 @@ eligible as (  -- strict cooldown: suppress if any prior exists in window
         base.audience,
         base.affected_users
     from base
-        left join recent
+        left join recent  -- noqa
             on base.email_template_name = recent.email_template_name
-    where recent.email_template_name is null
+--    where recent.email_template_name is null -- first run return yesterday without cooldown
 
 )
 
