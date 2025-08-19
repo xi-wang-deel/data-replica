@@ -37,9 +37,9 @@ final as (
     select pr.payment_request_id
     from payment_requests as pr
         left join beneficiaries as b
-            on pr.beneficiary_id = b.beneficiary_id
+            on pr.beneficiary_id::varchar = b.beneficiary_id::varchar
         left join methods as m
-            on b.profile_id = m.profile_id
+            on b.profile_id::varchar = m.profile_id::varchar
     where m.is_payment_in_checks = true
 )
 
