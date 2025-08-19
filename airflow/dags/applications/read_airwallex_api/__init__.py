@@ -74,7 +74,7 @@ def main():
             return get_data.execute(kwargs)
 
         @task
-        def create_main_table():
+        def create_main_table(ti):
             sf_prod_conn.create_table(
                 db=raw_db,
                 schema=schema,
@@ -82,6 +82,16 @@ def main():
                 cols_dict=main_table_cols,
                 role=role,
                 warehouse=warehouse,
+            )
+
+            sf_prod_conn.add_new_api_cols(
+                ti=ti,
+                database=raw_db,
+                schema=schema,
+                table_name=table_name,
+                csv_headers_task=f"load_{table_name}.get_data",
+                csv_headers_xcom_key="csv_headers",
+                role=role,
             )
 
         @task
@@ -94,6 +104,16 @@ def main():
                 drop_first=True,
                 role=role,
                 warehouse=warehouse,
+            )
+
+            sf_prod_conn.add_new_api_cols(
+                ti=ti,
+                database=raw_db,
+                schema=schema,
+                table_name=f"{table_name}_delta",
+                csv_headers_task=f"load_{table_name}.get_data",
+                csv_headers_xcom_key="csv_headers",
+                role=role,
             )
 
         @task

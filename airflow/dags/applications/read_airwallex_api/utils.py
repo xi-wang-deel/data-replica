@@ -1,5 +1,6 @@
 def config():
     balances_history_delta_cols = {
+        "id": "varchar",
         "source": "varchar",
         "amount": "varchar",
         "currency": "varchar",
@@ -19,7 +20,7 @@ def config():
     table_configs = [
         {
             "table_name": "airwallex_balances_history",
-            "unique_keys": ["source"],
+            "unique_keys": ["id"],
             "delta_table_cols": balances_history_delta_cols,
             "main_table_cols": {**balances_history_delta_cols, **airflow_audit_cols},
             "delta_merge_strategy": "merge",
