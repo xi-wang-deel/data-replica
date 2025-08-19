@@ -287,6 +287,7 @@ final as (
         ci.contract_type_main,
         wi.detailed_status,
         case
+            when ci.contract_type_main = 'cmod' then 'terminated'
             when wi.worker_start_date > current_date then 'future start'
             when
                 wi.worker_start_date <= current_date and coalesce(coalesce(ci.actual_end_date, t.end_date) > current_date, true)
