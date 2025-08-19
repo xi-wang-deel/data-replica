@@ -8,18 +8,18 @@
   )
 }}
 
-with conversion as (
-    select
-        conversion_date,
-        from_currency,
-        to_currency,
-        fx_rate
-    from {{ ref('int_forex') }}
-),
-
-line_items as (
+with line_items as (
     select *
     from {{ ref('stg_deel_public__invoice_line_item') }}
+),
+
+invoice_base as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes'),
+        ref('int_payment_statements'),
+        ref('int_refund_statements')
+    ]) }}
 ),
 
 final as (
@@ -36,15 +36,15 @@ final as (
         li.description,
         li.unit_type,
         li.tax_type,
-        li.original_currency,
+        coalesce(li.original_currency, ib.currency) as original_currency,
         -- numerics
         li.tax_rate,
         li.total,
         li.quantity,
         li.price_per_unit,
-        li.original_currency_total,
-        iff(li.original_currency in ('USD', 'USDC'), 1, fx.fx_rate) as conversion_rate,
-        round(li.original_currency_total / conversion_rate, 2) as amount_usd,
+        coalesce(li.original_currency_total, li.total) as original_currency_total,
+        ib.conversion_rate,
+        round(li.total / ib.conversion_rate, 2) as amount_usd,
         li.amount_refunded,
         li.markup_percentage,
         -- booleans
@@ -55,10 +55,8 @@ final as (
         -- Semi-structured data
 
     from line_items as li
-        left join conversion as fx
-            on
-                li.original_currency = fx.to_currency
-                and coalesce(li.created_at, li.updated_at)::date = fx.conversion_date
+        left join invoice_base as ib
+            on li.invoice_id = ib.invoice_id
 )
 
 select *
