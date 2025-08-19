@@ -3227,4 +3227,11 @@ explore: fact_admin_tags {
     relationship: one_to_many
     sql_on: ${dim_organization.organization_id} = ${gainsight_success_plan.organization_id} ;;
   }
+
+  join: dim_entity_assignments {
+    view_label: "Entitiy Assigments"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
+  }
 }
