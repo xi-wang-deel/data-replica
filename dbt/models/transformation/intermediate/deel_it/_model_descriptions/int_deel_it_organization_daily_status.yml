@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_daily_status
+    config:
+      group: deel_it
+    description: |
+      This model provides a unified daily view of organization statuses by creating a daily spine for each organization and joining migration status and tier status data. It serves as the foundation for building SCD2 dimension tables that track all status changes over time.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_organization_daily_status__organization_id") }}'
+
+      - name: organization_uuid
+        description: '{{ doc("int_deel_it_organization_daily_status__organization_uuid") }}'
+
+      - name: daily_date
+        description: '{{ doc("int_deel_it_organization_daily_status__daily_date") }}'
+
+      - name: organization_created_date
+        description: '{{ doc("int_deel_it_organization_daily_status__organization_created_date") }}'
+
+      - name: deel_organization_id
+        description: '{{ doc("int_deel_it_organization_daily_status__deel_organization_id") }}'
+
+      - name: deel_it_activated_at
+        description: '{{ doc("int_deel_it_organization_daily_status__deel_it_activated_at") }}'
+
+      - name: is_deel_it_enabled
+        description: '{{ doc("int_deel_it_organization_daily_status__is_deel_it_enabled") }}'
+
+      - name: first_terms_and_conditions_name
+        description: '{{ doc("int_deel_it_organization_daily_status__first_terms_and_conditions_name") }}'
+
+      - name: latest_terms_and_conditions_name
+        description: '{{ doc("int_deel_it_organization_daily_status__latest_terms_and_conditions_name") }}'
+
+      - name: daily_migration_status
+        description: '{{ doc("int_deel_it_organization_daily_status__daily_migration_status") }}'
+
+      - name: contract_id
+        description: '{{ doc("int_deel_it_organization_daily_status__contract_id") }}'
+
+      - name: contract_created_date
+        description: '{{ doc("int_deel_it_organization_daily_status__contract_created_date") }}'
+
+      - name: contract_start_date
+        description: '{{ doc("int_deel_it_organization_daily_status__contract_start_date") }}'
+
+      - name: contract_end_date
+        description: '{{ doc("int_deel_it_organization_daily_status__contract_end_date") }}'
+
+      - name: organization_status
+        description: '{{ doc("int_deel_it_organization_daily_status__organization_status") }}'
+
+      - name: monthly_seat_price_amount
+        description: '{{ doc("int_deel_it_organization_daily_status__monthly_seat_price_amount") }}'
+
+      - name: paid_seats
+        description: '{{ doc("int_deel_it_organization_daily_status__paid_seats") }}'
+
+      - name: contract_term
+        description: '{{ doc("int_deel_it_organization_daily_status__contract_term") }}'
+
+      - name: organization_tier
+        description: '{{ doc("int_deel_it_organization_daily_status__organization_tier") }}'

@@ -97,11 +97,10 @@ daily_spine as (
         org.paid_seats,
         org.contract_term
     from organizations_with_contracts as org
-        cross join date_spine as ds
-    where
-        ds.daily_date >= org.organization_created_date
-        and ds.daily_date <= coalesce(org.contract_end_date, current_date())
-
+        inner join date_spine as ds
+            on
+                ds.daily_date between org.organization_created_date
+                and coalesce(org.contract_end_date, current_date())
 ),
 
 tier_logic as (
