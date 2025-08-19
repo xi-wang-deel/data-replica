@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: dim_deelers_absences
+    config:
+      group: people
+    description: |
+      This model is used to share internal Deel workers' absence information.
+
+    columns:
+      - name: unique_key
+        description: |
+          A unique identifier for each absence record, generated from worker ID and PTO start date.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+                
+
+      - name: worker_name
+        description: |
+          {{ doc('ddd_int_workers__preferred_name') }}
+
+      - name: job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: manager
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: department_top_level
+        description: |
+          {{ doc('dim_deel_org_structure__department_top_level') }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_3') }}
+
+      - name: department_route
+        description: |
+          {{ doc('dim_deel_org_structure__department_route') }}
+
+      - name: residence_country
+        description: |
+          {{ doc('ddd_int_workers__residence_country_code') }}
+
+      - name: work_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
+
+      - name: pto_status
+        description: |
+          {{ doc('dim_time_off_requests_source__status') }}
+
+      - name: pto_start_date
+        description: |
+          {{ doc('dim_time_off_requests_source__end_date') }}
+
+      - name: pto_end_date
+        description: |
+          {{ doc('ddd_int_worker_contracts__status') }}
+
+      - name: days_out
+        description: |
+          {{ doc('dim_deelers_absences__days_out') }}
+
+      - name: business_days_out
+        description: |
+          {{ doc('dim_deelers_absences__business_days_out') }}
+
+      - name: weeks_out
+        description: |
+          {{ doc('dim_deelers_absences__weeks_out') }}
+
+      - name: months_out
+        description: |
+          {{ doc('dim_deelers_absences__months_out') }}
