@@ -138,7 +138,35 @@ models:
       - name: n_commits
         description: |
           {{ doc("fact_github_pull_requests__n_commits") }}
+      
+      - name: pr_author_id
+        description: |
+          {{ doc("fact_github_pull_requests__pr_author_id") }}
 
+      - name: pr_author_name
+        description: |
+          {{ doc("fact_github_pull_requests__pr_author_name") }}
+
+      - name: pr_author_email
+        description: |
+          {{ doc("fact_github_pull_requests__pr_author_email") }}
+
+      - name: pr_author_team
+        description: |
+          {{ doc("fact_github_pull_requests__pr_author_team") }}
+
+      - name: pr_author_department
+        description: |
+          {{ doc("fact_github_pull_requests__pr_author_department") }}
+
+      - name: pr_author_job_title
+        description: |
+          {{ doc("fact_github_pull_requests__pr_author_job_title") }}
+
+      - name: pr_author_is_active
+        description: |
+          {{ doc("fact_github_pull_requests__pr_author_is_active") }}
+          
       - name: py_files_changed
         description: |
           {{ doc("fact_github_pull_requests__py_files_changed") }}

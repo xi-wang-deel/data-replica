@@ -75,7 +75,7 @@ commits_by_pr_author as (
         u.user_department as author_department,
         u.user_job_title as author_job_title,
         u.is_worker_active as author_is_active,
-        min(c.author_date) as first_commit_at,
+        min(c.committer_date) as first_commit_at,
         count(distinct c.commit_sha) as author_n_commits,
         sum(c.lines_added) as author_lines_added,
         sum(c.lines_changed) as author_lines_changed,
@@ -123,6 +123,12 @@ final as (
         pr.head_repo_id as repository_id,
         -- Strings
         repo.repository_name,
+        pr.user_id as pr_author_id,
+        u.user_name as pr_author_name,
+        u.user_email as pr_author_email,
+        u.user_team as pr_author_team,
+        u.user_department as pr_author_department,
+        u.user_job_title as pr_author_job_title,
         pr.title as title,
         pr.body as body,
         pr.state as state,
@@ -133,6 +139,8 @@ final as (
         pr.is_dev as is_dev,
         pr.labels as labels,
         changes_by_pr.root_folder_list as root_folder_list,
+        -- Boolean
+        u.is_worker_active as pr_author_is_active,
         -- Numerics
         commit_pr.n_authors as n_authors,
         commit_pr.n_commits as n_commits,
@@ -164,6 +172,8 @@ final as (
             on pr.pull_request_id = commit_pr.pull_request_id
         left join repository as repo
             on pr.head_repo_id = repo.repository_id
+        left join users as u
+            on pr.user_id = u.user_id
 )
 
 

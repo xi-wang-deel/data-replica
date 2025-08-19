@@ -438,6 +438,55 @@ view: fact_github_pull_requests {
     description: "Timestamp of the first commit on the pull request."
   }
 
+  dimension: pr_author_id {
+    type: string
+    group_label: "PR Author"
+    sql: ${TABLE}.pr_author_id ;;
+    description: "Github user ID corresponding to the author of the pull request."
+  }
+  
+  dimension: pr_author_name {
+    type: string
+    group_label: "PR Author"
+    sql: ${TABLE}.pr_author_name ;;
+    description: "Name of the author of the pull request."
+  }
+
+  dimension: pr_author_email {
+    type: string
+    group_label: "PR Author"
+    sql: ${TABLE}.pr_author_email ;;
+    description: "Email of the author of the pull request."
+  }
+
+  dimension: pr_author_team {
+    type: string
+    group_label: "PR Author"
+    sql: ${TABLE}.pr_author_team ;;
+    description: "The team the pull request author belongs to within the organization."
+  }
+
+  dimension: pr_author_deparment {
+    type: string
+    group_label: "PR Author"
+    sql: ${TABLE}.pr_author_department ;;
+    description: "The department the pull request author belongs to within the organization."
+  }
+
+  dimension: pr_author_job_title {
+    type: string
+    group_label: "PR Author"
+    sql: ${TABLE}.pr_author_job_title ;;
+    description: "The job title of the pull request author."
+  }
+
+  dimension: pr_author_is_active {
+    type: yesno
+    group_label: "PR Author"
+    sql: ${TABLE}.pr_author_is_active ;;
+    description: "Boolean indicating if the author is currently active in the organization."
+  }
+
   dimension: authors_contributions {
     type: string
     sql: ${TABLE}.authors_contributions ;;
@@ -449,7 +498,7 @@ view: fact_github_pull_requests {
 }
 
 view: authors_contributions {
-  view_label: "Author Contributions"
+  view_label: "Commit Author Contributions"
 
   dimension: author_user_id {
     type: string

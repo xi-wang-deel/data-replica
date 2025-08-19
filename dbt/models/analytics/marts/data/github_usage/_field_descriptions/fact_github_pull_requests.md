@@ -128,6 +128,34 @@ Number of authors on the pull request (excluding merge commits).
 Number of commits on the pull request (excluding merge commits).
 {% enddocs %}
 
+{% docs fact_github_pull_requests__pr_author_id %}
+Github user ID corresponding to the author of the pull request.
+{% enddocs %}
+
+{% docs fact_github_pull_requests__pr_author_name %}
+Name of the author of the pull request.
+{% enddocs %}
+
+{% docs fact_github_pull_requests__pr_author_email %}
+Email of the author of the pull request.
+{% enddocs %}
+
+{% docs fact_github_pull_requests__pr_author_team %}
+The team the pull request author belongs to within the organization.
+{% enddocs %}
+
+{% docs fact_github_pull_requests__pr_author_department %}
+The department the pull request author belongs to within the organization.
+{% enddocs %}
+
+{% docs fact_github_pull_requests__pr_author_job_title %}
+The job title of the pull request author.
+{% enddocs %}
+
+{% docs fact_github_pull_requests__pr_author_is_active %}
+Boolean indicating if the author is currently active in the organization.
+{% enddocs %}
+
 {% docs fact_github_pull_requests__py_files_changed %}
 number of python files changed in the pull request
 {% enddocs %}
