@@ -443,3 +443,9 @@
   named_range: Ingestion
   schedule: HOURS_03
   owner: people
+
+- table_name: ops_p4p_manager_ratings
+  sheet_url: https://docs.google.com/spreadsheets/d/1dYnG6-UWk1Iw0pVy7I4l5VdDlmmQY2XFT_DMMYXoMcw/edit?gid=95061726#gid=95061726
+  named_range: p4p_manager_ratings
+  schedule: DAYS_01
+  owner: ops  
