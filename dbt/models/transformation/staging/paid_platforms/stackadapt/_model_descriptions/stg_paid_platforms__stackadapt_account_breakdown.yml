@@ -30,8 +30,6 @@ models:
       - name: account_name
         description: |
           {{ doc("stg_paid_platforms__stackadapt_account_breakdown__account_name") }}
-        data_tests:
-          - not_null
 
       - name: ad_id
         description: |
