@@ -21,19 +21,20 @@ with final as (
         invited_email,
 
         -- Numerics
-        "ORDER" as signature_order,
+        "order" as signature_order,
 
         -- Booleans
-        is_pending,
+        -- Removed from Source
+        null::boolean as is_pending,
 
         -- Timestamps
-        signed_at,
-        created_at,
-        updated_at
+        signed_at::timestamp_tz as signed_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_amendments', 'signatures') }}
+    from {{ source('deel_amendments_stream', 'signatures') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

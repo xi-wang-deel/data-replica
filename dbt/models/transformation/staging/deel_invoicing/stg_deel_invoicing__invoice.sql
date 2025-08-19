@@ -34,30 +34,30 @@ with final as (
         recipient_name,
 
         -- Numerics
-        amount_remaining,
-        total,
-        amount_due,
-        sub_total,
-        sequencing_index,
+        amount_remaining::number as amount_remaining,
+        total::number as total,
+        amount_due::number as amount_due,
+        sub_total::number as sub_total,
+        sequencing_index::number as sequencing_index,
 
         -- Booleans
         paid,
 
         -- Dates
-        due_date,
+        due_date::timestamp_tz as due_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        voided_on as voided_at,
-        issued_on as issued_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        voided_on::timestamp_tz as voided_at,
+        issued_on::timestamp_tz as issued_at,
 
         -- Semi-structured data
-        issuer_billing_address,
-        recipient_billing_address
+        parse_json(issuer_billing_address) as issuer_billing_address,
+        parse_json(recipient_billing_address) as recipient_billing_address
 
-    from {{ source('deel_invoicing', 'invoice') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_invoicing_stream', 'invoice') }}
+    where "_meta/op" != 'd'
 )
 
 select *

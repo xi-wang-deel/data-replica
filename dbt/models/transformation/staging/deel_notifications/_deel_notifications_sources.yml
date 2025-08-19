@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_notifications
+  - name: deel_notifications_stream
     database: raw
     tables:
       - name: templates

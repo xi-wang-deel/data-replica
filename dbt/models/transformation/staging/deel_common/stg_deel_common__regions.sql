@@ -20,8 +20,8 @@ with final as (
         region_name
 
     from
-        {{ source('deel_common', 'regions') }}
-    where _fivetran_deleted = false
+        {{ source('deel_common_stream', 'regions') }}
+    where "_meta/op" != 'd'
 
 )
 

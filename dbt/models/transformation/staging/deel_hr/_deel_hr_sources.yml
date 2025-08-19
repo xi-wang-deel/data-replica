@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_hr
+  - name: deel_hr_stream
     database: RAW
     tables:
       - name: integrations

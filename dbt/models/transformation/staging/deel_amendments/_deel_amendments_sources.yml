@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_amendments
+  - name: deel_amendments_stream
     database: RAW
     tables:
       - name: amendments

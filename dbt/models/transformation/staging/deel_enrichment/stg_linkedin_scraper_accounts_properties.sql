@@ -32,9 +32,9 @@ with final as (
         case when linkedin_page_name = 'isHiring' then regexp_substr(full_text, '\\b(\\d+)\\s+job opening', 1, 1, 'i', 1) end as job_openings_count,
         case when linkedin_page_name = 'totalHeadcount' then try_cast(replace(regexp_substr(full_text, '\\d[,\\d]*'), ',', '') as int) end
             as total_headcount,
-        created_at,
-        updated_at
-    from {{ source('deel_enrichment','enrichment_profile_properties') }}
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
+    from {{ source('deel_enrichment_stream','enrichment_profile_properties') }}
     qualify 1 = row_number() over (partition by profile_id, linkedin_page_name order by created_at desc) --only get the latest information
 )
 

@@ -22,8 +22,8 @@ with final as (
         is_active
 
     from
-        {{ source('deel_common', 'language_locales') }}
-    where _fivetran_deleted = false
+        {{ source('deel_common_stream', 'language_locales') }}
+    where "_meta/op" != 'd'
 
 )
 

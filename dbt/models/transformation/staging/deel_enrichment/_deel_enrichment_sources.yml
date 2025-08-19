@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_enrichment
+  - name: deel_enrichment_stream
     database: RAW
     tables:
       - name: enrichment_profiles

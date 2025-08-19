@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_finwatch
+  - name: deel_finwatch_stream
     database: raw
     tables:
       - name: sardine_transaction_logs

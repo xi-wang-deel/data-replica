@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_engage
+  - name: deel_engage_stream
     database: RAW
     tables:
       - name: plugins

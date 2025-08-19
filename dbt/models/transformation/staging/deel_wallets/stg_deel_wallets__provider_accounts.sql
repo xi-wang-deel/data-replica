@@ -16,7 +16,7 @@ with final as (
         id as wallet_provider_account_id,
         provider,
         provider_reference,
-        provider_beneficiary,
+        parse_json(provider_beneficiary) as provider_beneficiary,
 
 
         -- Strings
@@ -31,9 +31,9 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        _record_merged_at as _fivetran_synced,
-        created_at
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 

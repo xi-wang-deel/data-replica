@@ -18,7 +18,7 @@ with renamed as (
         -- Strings
         lower(type) as type,
         lower(status) as status,
-        lower(settings['syncStatus']::string) as sync_status,
+        lower(parse_json(settings)['syncStatus']::string) as sync_status,
         case
             when lower(type) in ('bamboohr', 'bamboohrgp', 'hibob', 'workday', 'roots', 'personio')
                 then 'hris'
@@ -34,42 +34,44 @@ with renamed as (
 
         -- Booleans
         case
-            when lower(type) = 'bamboohr' and settings:timeOffPlugin:isEnabled::boolean = true
+            when lower(type) = 'bamboohr' and parse_json(settings):timeOffPlugin:isEnabled::boolean = true
                 then true
-            when lower(type) = 'bamboohr' and settings:timeOffPlugin:isEnabled::boolean != true
+            when lower(type) = 'bamboohr' and parse_json(settings):timeOffPlugin:isEnabled::boolean != true
                 then false
             when lower(type) in ('roots', 'personio')
                 then true
         end as is_time_off_plugin_enabled,
-        settings:notificationPlugin:events is not null and settings:notificationPlugin:events != '{}' as is_enabled_notification_plugin,
-        coalesce(settings['notificationPlugin']['events']['adjustmentPendingForApproval'] is not null, false)
+        parse_json(settings):notificationPlugin:events is not null
+        and parse_json(settings):notificationPlugin:events != '{}' as is_enabled_notification_plugin,
+        coalesce(parse_json(settings)['notificationPlugin']['events']['adjustmentPendingForApproval'] is not null, false)
             as is_adjustment_pending_for_approval_enabled,
-        coalesce(settings['notificationPlugin']['events']['contractAmendmentReadyToSign'] is not null, false)
+        coalesce(parse_json(settings)['notificationPlugin']['events']['contractAmendmentReadyToSign'] is not null, false)
             as is_contract_amendment_ready_to_sign_enabled,
-        coalesce(settings['notificationPlugin']['events']['contractReadyToSign'] is not null, false)
+        coalesce(parse_json(settings)['notificationPlugin']['events']['contractReadyToSign'] is not null, false)
             as is_adjustment_contract_ready_to_sign_enabled,
         iff(
-            settings:timeOffGPPlugin:isEnabled = true
-            or settings:onboardingGPPlugin:isEnabled = true
-            or settings:autoSyncPayslipGPPlugin:isEnabled = true
-            or settings:otpGPPlugin:isEnabled = true,
+            parse_json(settings):timeOffGPPlugin:isEnabled = true
+            or parse_json(settings):onboardingGPPlugin:isEnabled = true
+            or parse_json(settings):autoSyncPayslipGPPlugin:isEnabled = true
+            or parse_json(settings):otpGPPlugin:isEnabled = true,
             true, false
         ) as is_gp_plugin_enabled,
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        -- Deleted at removed from source
         iff(
-            _fivetran_deleted = true,
-            coalesce(deletedat, _fivetran_synced),
+            "_meta/op" = 'd',
+            _record_merged_at::timestamp_tz,
             null
         ) as deleted_at,
-        activated_at,
+        activated_at::timestamp_tz as activated_at,
 
         -- Semi-structured data
-        settings
+        parse_json(settings) as settings
 
-    from {{ source('deel_hr', 'integrations') }}
+    from {{ source('deel_hr_stream', 'integrations') }}
     where deleted_at is null
 
 ),

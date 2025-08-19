@@ -31,17 +31,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        requires_update_after as app_requires_update_after,
-        updated_at as app_updated_at,
-        _fivetran_synced as app_fivetran_synced,
-        created_at as app_created_at
+        requires_update_after::timestamp_tz as app_requires_update_after,
+        updated_at::timestamp_tz as app_updated_at,
+        _record_merged_at::timestamp_tz as app_fivetran_synced,
+        created_at::timestamp_tz as app_created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_plugins_platform', 'apps') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_plugins_platform_stream', 'apps') }}
+    where "_meta/op" != 'd'
 )
 
 select *

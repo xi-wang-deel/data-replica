@@ -15,11 +15,11 @@ with final as (
         external_id as salesforce_object_id,
         status,
         linkedin_url,
-        created_at,
-        updated_at
-    from {{ source('deel_enrichment','enrichment_profiles') }}
-    where not _fivetran_deleted
-    qualify 1 = row_number() over( partition by salesforce_object_id order by created_at desc)
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
+    from {{ source('deel_enrichment_stream','enrichment_profiles') }}
+    where "_meta/op" != 'd'
+    qualify 1 = row_number() over (partition by salesforce_object_id order by created_at desc)
 )
 
 select *

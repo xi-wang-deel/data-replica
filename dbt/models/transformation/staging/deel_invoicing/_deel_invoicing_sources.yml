@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_invoicing
+  - name: deel_invoicing_stream
     database: RAW
     tables:
       - name: invoice

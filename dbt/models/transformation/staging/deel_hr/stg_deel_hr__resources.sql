@@ -19,10 +19,10 @@ with renamed as (
         reference::string as reference,
         case lower(type)
             when 'gp_employee' then reference::string
-            when 'gp_expense' then data:employeeReference::string
+            when 'gp_expense' then parse_json(data):employeeReference::string
             -- there can be multiple emloyees inside timeOffs
             -- here taking the first element for the simplicity
-            when 'gp_time_off' then data:timeOffs[0]:employeeProviderId::string
+            when 'gp_time_off' then parse_json(data):timeOffs[0]:employeeProviderId::string
         end as raw_gp_external_employee_id,
 
         -- gp_external_employee_id is the external employee_id of the client,
@@ -30,17 +30,17 @@ with renamed as (
         -- creating a surrogate key below based on integration_id
         iff(raw_gp_external_employee_id is not null, {{ dbt_utils.generate_surrogate_key(['raw_gp_external_employee_id', 'integration_id']) }}, null)
             as gp_external_employee_id,
-        data:hourlyReportId::string as hourly_report_id,
-        data:employeeId::string as employee_resource_id,
-        iff(lower(type) = 'time_off', data:createdTimeOffs, null)::array as time_off_ids,
+        parse_json(data):hourlyReportId::string as hourly_report_id,
+        parse_json(data):employeeId::string as employee_resource_id,
+        iff(lower(type) = 'time_off', parse_json(data):createdTimeOffs, null)::array as time_off_ids,
 
         lower(type) as type,
         coalesce(
-            data:error:sync:message,
-            data:message,
-            data:msg
+            parse_json(data):error:sync:message,
+            parse_json(data):message,
+            parse_json(data):msg
         )::string as message,
-        lower(data:provisioning:status::string) as provisioning_status,
+        lower(parse_json(data):provisioning:status::string) as provisioning_status,
 
         iff(provisioning_status = 'account_created', true, false) as is_provisioning_enabled,
         is_synced,
@@ -48,22 +48,22 @@ with renamed as (
         iff(
             is_synced = false
             and (
-                (data:error is not null and data:error::varchar not in ('{}', ''))
-                or (data:message is not null and data:message::varchar not in ('{}', ''))
+                (parse_json(data):error is not null and parse_json(data):error::varchar not in ('{}', ''))
+                or (parse_json(data):message is not null and parse_json(data):message::varchar not in ('{}', ''))
             ),
             true, false
         ) as is_error,
         iff(is_synced = true and lower(type) in ('scheduled_slack_notification', 'slack_notification'), true, false) as is_slack_notification_synced,
-        _fivetran_deleted,
+        "_meta/op" != 'd' as _fivetran_deleted,
 
-        created_at,
-        updated_at,
-        iff(_fivetran_deleted = true, _fivetran_synced, null) as deleted_at,
-        _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        iff("_meta/op" = 'd', _record_merged_at, null) as deleted_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
-        data
+        parse_json(data) as data
 
-    from {{ source('deel_hr', 'resources') }}
+    from {{ source('deel_hr_stream', 'resources') }}
 ),
 
 final as (

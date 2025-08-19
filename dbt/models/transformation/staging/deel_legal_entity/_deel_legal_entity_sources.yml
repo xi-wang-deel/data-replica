@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_legal_entity
+  - name: deel_legal_entity_stream
     database: raw
     tables:
       - name: entity_registrations

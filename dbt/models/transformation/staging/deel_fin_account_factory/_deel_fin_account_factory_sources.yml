@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_fin_account_factory
+  - name: deel_fin_account_factory_stream
     database: RAW
     tables:
       - name: accounts

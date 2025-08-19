@@ -1,8 +1,8 @@
 version: 2
 
 sources:
-  - name: deel_payroll_qa
-    schema: deel_payroll_qa
+  - name: deel_payroll_qa_stream
+    schema: deel_payroll_qa_stream
     database: RAW
     tables:
       - name: flags

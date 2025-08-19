@@ -25,19 +25,19 @@ with final as (
         currency,
 
         -- Numerics
-        amount,
+        amount::number as amount,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        _record_merged_at as _fivetran_synced,
-        created_at,
-        updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        metadata
+        parse_json(metadata) as metadata
 
         -- Other
 

@@ -16,18 +16,18 @@ with final as (
         destination_currency,
         provider,
         -- Numerics
-        rate,
+        rate::number as rate,
         -- Booleans
         -- Timestamps
         -- Dates
         date,
         -- Semi-structured data
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_fx_rate_mesh', 'exchange_rates') }}
+    from {{ source('deel_fx_rate_mesh_stream', 'exchange_rates') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

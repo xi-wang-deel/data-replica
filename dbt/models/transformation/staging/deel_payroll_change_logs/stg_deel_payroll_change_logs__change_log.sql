@@ -34,17 +34,17 @@ with final as (
 
         -- Dates
         -- Timestamps
-        created_at,
-        audit_timestamp_clk as audit_clk_at,
-        updated_at,
-        sync_updated_at,
-        effective_date as effective_at
+        created_at::timestamp_tz as created_at,
+        audit_timestamp_clk::timestamp_tz as audit_clk_at,
+        updated_at::timestamp_tz as updated_at,
+        sync_updated_at::timestamp_tz as sync_updated_at,
+        effective_date::timestamp_tz as effective_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_change_logs', 'change_log') }}
+    from {{ source('deel_payroll_change_logs_stream', 'change_log') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_entity_id('legal_entity_id') }}
 
 )

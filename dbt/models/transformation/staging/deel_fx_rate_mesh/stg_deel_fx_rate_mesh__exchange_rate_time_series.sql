@@ -18,25 +18,25 @@ with final as (
         provider,
 
         -- Numerics
-        bid,
-        ask,
-        mid,
+        bid::number as bid,
+        ask::number as ask,
+        mid::number as mid,
 
         -- Booleans
 
         -- Timestamps
-        exchange_rate_timestamp as exchange_rate_at,
-        created_at,
-        updated_at
+        exchange_rate_timestamp::timestamp_tz as exchange_rate_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Dates
 
         -- Semi-structured data
 
 
-    from {{ source('deel_fx_rate_mesh', 'exchange_rate_time_series') }}
+    from {{ source('deel_fx_rate_mesh_stream', 'exchange_rate_time_series') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

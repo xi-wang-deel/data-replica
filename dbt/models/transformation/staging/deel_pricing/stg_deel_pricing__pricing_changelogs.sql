@@ -23,16 +23,16 @@ with final as (
 
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        old_pricing,
-        new_pricing
+        parse_json(old_pricing) as old_pricing,
+        parse_json(new_pricing) as new_pricing
 
-    from {{ source('deel_pricing', 'pricing_changelogs') }}
+    from {{ source('deel_pricing_stream', 'pricing_changelogs') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

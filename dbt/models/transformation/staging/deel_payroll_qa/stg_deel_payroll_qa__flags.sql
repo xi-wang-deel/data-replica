@@ -40,15 +40,15 @@ with final as (
         lock_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        deleted_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_qa', 'flags') }}
+    from {{ source('deel_payroll_qa_stream', 'flags') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_entity_id('legal_entity_id') }}
 )
 

@@ -10,9 +10,11 @@
 
 with templates as (
 
-    select *
-    from {{ source('deel_notifications', 'templates') }}
-    where _fivetran_deleted = false
+    select
+        {{ fivetran_estuary_variant_mapping('audience') }} as audience,
+        * exclude (audience)
+    from {{ source('deel_notifications_stream', 'templates') }}
+    where "_meta/op" != 'd'
 
 ),
 
@@ -50,8 +52,8 @@ final as (
         templates.is_mandatory,
         templates.has_sensitive_information,
 
-        templates.created_at,
-        templates.updated_at
+        templates.created_at::timestamp_tz as created_at,
+        templates.updated_at::timestamp_tz as updated_at
     from templates
         left join audience_extracted as audience on templates.id = audience.template_id
 

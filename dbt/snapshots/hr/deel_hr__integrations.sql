@@ -17,15 +17,16 @@
         lower(type) as type,
         lower(status) as status,
         creatorreference as creator_reference,
-        organizationreference,
+        organizationreference_old as organizationreference,
         auth,
         settings,
         createdat as created_at,
         updatedat as updated_at,
-        deletedat as deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
-    from {{ source('deel_hr', 'integrations') }}
+        -- removed from source
+        null::timestamp_tz as deleted_at,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at as _fivetran_synced
+    from {{ source('deel_hr_stream', 'integrations') }}
     where try_to_number(hr_integration_id) is not null
 
 

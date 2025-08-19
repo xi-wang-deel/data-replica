@@ -15,14 +15,14 @@ with final as (
         currency as bts_currency,
         status as bts_status,
         purpose as bts_purpose,
-        amount as bts_amount,
-        created_at as bts_request_created_at,
-        updated_at as bts_request_updated_at,
-        data
+        amount::number as bts_amount,
+        created_at::timestamp_tz as bts_request_created_at,
+        updated_at::timestamp_tz as bts_request_updated_at,
+        parse_json(data) as data
     from
-        {{ source('deel_bts', 'paymentrequests') }}
+        {{ source('deel_bts_stream', 'paymentrequests') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

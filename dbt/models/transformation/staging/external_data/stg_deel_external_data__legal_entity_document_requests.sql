@@ -32,8 +32,8 @@ with final as (
         created_at,
         updated_at
 
-    from {{ source('deel_external_data', 'legal_entity_document_requests') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_external_data_stream', 'legal_entity_document_requests') }}
+    where "_meta/op" != 'd'
 )
 
 select *

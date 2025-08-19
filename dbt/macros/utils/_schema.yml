@@ -21,3 +21,9 @@ macros:
       - name: column_name
         type: string
         description: The name of the email column to apply filter to.
+  - name: fivetran_estuary_variant_mapping
+    description: This macro maps Estuary's variant data to Fivetran's format.
+    arguments:
+      - name: column_name
+        type: string
+        description: The name of the column to apply the mapping to.

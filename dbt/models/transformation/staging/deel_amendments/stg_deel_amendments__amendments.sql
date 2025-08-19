@@ -8,6 +8,10 @@
   )
 }}
 
+with cte_source as (
+    select * from {{ source('deel_amendments_stream', 'amendments') }}
+)
+
 select
 
     -- IDs
@@ -66,17 +70,17 @@ select
 
 
     -- Timestamps
-    a.worker_signed_at,
-    a.client_signed_at,
-    a.effective_date,
-    a.created_at,
-    a.updated_at,
-    a.deleted_at,
+    a.worker_signed_at::timestamp_tz as worker_signed_at,
+    a.client_signed_at::timestamp_tz as client_signed_at,
+    a.effective_date::timestamp_tz as effective_date,
+    a.created_at::timestamp_tz as created_at,
+    a.updated_at::timestamp_tz as updated_at,
+    a.deleted_at::timestamp_tz as deleted_at,
 
     -- Variants
-    a.exhibit_data::string
+    parse_json(a.exhibit_data)::string as exhibit_data
 
-from {{ source('deel_amendments', 'amendments') }} as a
-    cross join lateral flatten(input => a.exhibit_data) as f
-where not a._fivetran_deleted and a.deleted_at is null
+from cte_source as a
+    cross join lateral flatten(input => parse_json(a.exhibit_data)) as f
+where a."_meta/op" != 'd' and a.deleted_at is null
 group by all

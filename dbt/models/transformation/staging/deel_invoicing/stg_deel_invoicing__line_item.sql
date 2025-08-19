@@ -23,25 +23,25 @@ with final as (
 
 
         -- Numerics
-        tax_amount,
-        quantity,
-        tax_rate,
-        total,
-        sub_total,
-        price_per_unit,
+        tax_amount::number as tax_amount,
+        quantity::number as quantity,
+        tax_rate::number as tax_rate,
+        total::number as total,
+        sub_total::number as sub_total,
+        price_per_unit::number as price_per_unit,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_invoicing', 'line_item') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_invoicing_stream', 'line_item') }}
+    where "_meta/op" != 'd'
 )
 
 select *

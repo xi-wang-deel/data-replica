@@ -1,8 +1,8 @@
 version: 2
 
 sources:
-  - name: deel_pricing
-    schema: deel_pricing
+  - name: deel_pricing_stream
+    schema: deel_pricing_stream
     database: RAW
     tables:
       - name: pricing_changelogs

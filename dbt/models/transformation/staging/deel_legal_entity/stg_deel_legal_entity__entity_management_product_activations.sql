@@ -27,16 +27,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        first_activation_at,
-        updated_at,
-        created_at
+        first_activation_at::timestamp_tz as first_activation_at,
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_legal_entity', 'entity_management_product_activations') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_legal_entity_stream', 'entity_management_product_activations') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -21,8 +21,9 @@ with final as (
         status,
         provider,
         status_reason,
-        coalesce(status_reason_data['error_description'], status_reason_data['description'])::varchar as status_error_description,
-        status_reason_data['error_description_details']::varchar as status_error_description_details,
+        coalesce(parse_json(status_reason_data)['error_description'], parse_json(status_reason_data)['description'])::varchar
+            as status_error_description,
+        parse_json(status_reason_data)['error_description_details']::varchar as status_error_description_details,
         currency,
         account_type,
 
@@ -30,14 +31,14 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
         -- Semi-structured data
-        status_reason_data
+        parse_json(status_reason_data) as status_reason_data
 
 
-    from {{ source('deel_fin_account_factory', 'accounts') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_fin_account_factory_stream', 'accounts') }}
+    where "_meta/op" != 'd'
 )
 
 select *

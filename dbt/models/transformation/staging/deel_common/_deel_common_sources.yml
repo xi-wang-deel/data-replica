@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_common
+  - name: deel_common_stream
     database: RAW
     tables:
       - name: language_locales

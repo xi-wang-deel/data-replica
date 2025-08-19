@@ -22,10 +22,10 @@ select
     createdat as created_at,
     updatedat as updated_at,
     deletedat as deleted_at,
-    _fivetran_deleted,
-    _fivetran_synced
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at as _fivetran_synced
 from
-    {{ source('deel_hr', 'employeemappings') }} e
+    {{ source('deel_hr_stream', 'employeemappings') }} e
 where
     exists (select 1 as v from {{ ref('deel_hr__integrations_snapshot') }} i where i.hr_integration_id = e.integrationid)
 

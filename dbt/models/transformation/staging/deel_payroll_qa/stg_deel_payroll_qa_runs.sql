@@ -31,15 +31,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        metadata
+        parse_json(metadata) as metadata
 
-    from {{ source('deel_payroll_qa', 'runs') }}
+    from {{ source('deel_payroll_qa_stream', 'runs') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

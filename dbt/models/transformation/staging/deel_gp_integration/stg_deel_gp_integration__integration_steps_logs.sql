@@ -29,14 +29,14 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        timestamp as integration_at,
-        checked_at
+        timestamp::timestamp_tz as integration_at,
+        checked_at::timestamp_tz as checked_at
 
         -- Semi-structured data
 
-    from {{ source('deel_gp_integration', 'integration_steps_logs') }}
+    from {{ source('deel_gp_integration_stream', 'integration_steps_logs') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

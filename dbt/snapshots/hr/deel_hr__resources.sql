@@ -14,7 +14,7 @@
     select
         {{ dbt_utils.star(source('deel_hr', 'resources')) }}
     from
-        {{ source('deel_hr', 'resources') }}
+        {{ source('deel_hr_stream', 'resources') }}
     where try_to_number(integration_id) is not null
 
 {% endsnapshot %}

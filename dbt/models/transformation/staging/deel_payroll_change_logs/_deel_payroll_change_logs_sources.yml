@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_payroll_change_logs
+  - name: deel_payroll_change_logs_stream
     database: RAW
     tables:
       - name: change_log

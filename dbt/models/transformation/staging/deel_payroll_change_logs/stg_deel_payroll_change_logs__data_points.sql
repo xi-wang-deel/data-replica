@@ -24,8 +24,8 @@ with final as (
         -- Dates
         -- Timestamps
         -- Semi-structured data
-    from {{ source('deel_payroll_change_logs', 'data_points') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_change_logs_stream', 'data_points') }}
+    where "_meta/op" != 'd'
 )
 
 select *

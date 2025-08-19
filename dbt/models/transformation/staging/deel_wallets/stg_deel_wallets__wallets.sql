@@ -28,9 +28,9 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        created_at,
-        _record_merged_at as _fivetran_synced
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
