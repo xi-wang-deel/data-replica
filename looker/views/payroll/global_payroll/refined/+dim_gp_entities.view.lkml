@@ -207,5 +207,29 @@ view: +dim_gp_entities {
     filters: [payroll_implementation_tracker_board_id: "-NULL"]
   }
 
+  measure: count_gp_entities_with_gl_configured {
+    group_label: "Count metrics"
+    label: "GP Entities with Global Ledger Configured"
+    description: "Number of gp entities with global ledger configured, count chart accounts > 0"
+    type: count_distinct
+    value_format_name: decimal_0
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [is_gl_configured: "yes"]
+    drill_fields: [payroll_legal_entity_id, legal_entity_name, last_gl_report_created_date]
+  }
+
+  measure: count_gp_entities_gl_configured_with_cost_centers {
+    group_label: "Count metrics"
+    label: "GP Entities with Global Ledger Configured w Cost Centers"
+    description: "Number of gp entities with global ledger configured, count chart accounts > 0 and count cost centers > 0"
+    type: count_distinct
+    value_format_name: decimal_0
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [is_gl_configured_with_cost_centers: "yes"]
+    drill_fields: [payroll_legal_entity_id, legal_entity_name, last_gl_report_created_date]
+  }
+
+
+
 
 }

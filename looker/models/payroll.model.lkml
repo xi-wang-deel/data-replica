@@ -1524,6 +1524,13 @@ explore: fact_payroll_cycles {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_pms_cycle_state_summary.cycle_id} ;;
   }
 
+  join: fact_global_ledger_logs {
+    view_label: "Global Ledger Logs"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_global_ledger_logs.payroll_event_id} ;;
+  }
+
 }
 
 explore: dim_gp_countries {

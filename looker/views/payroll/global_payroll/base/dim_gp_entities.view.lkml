@@ -710,7 +710,31 @@ For payroll cycles paid by SELF (client), it is the timestamp when the client ma
     sql: ${TABLE}.last_payroll_submitted_at ;;
   }
 
+  dimension: is_gl_configured_with_cost_centers {
+    type: yesno
+    sql: ${TABLE}.is_gl_configured_with_cost_centers ;;
+    description: "TRUE if the entity has global ledger configured, count chart accounts > 0 and count cost centers > 0."
+  }
 
+  dimension: is_gl_configured {
+    type: yesno
+    sql: ${TABLE}.is_gl_configured ;;
+    description: "TRUE if the entity has global ledger configured and count chart accounts > 0."
+  }
+
+  dimension_group: last_gl_report_created {
+    group_label: "Date Fields"
+    description: "The most recent global ledger report created timestamp of the entity"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_gl_report_created_at ;;
+  }
 
 #########################
 #---CUSTOM DIMENSIONS---#
