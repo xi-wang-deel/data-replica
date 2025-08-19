@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: int_deel_it_hofy_deel_org_mappings
+    config:
+      group: deel_it
+    description: |
+      A table of hofy organizations mapped to deel organizations. Where no matching deel organization is found we keep the hofy org and set it's `organization_id` to `-1 * hofy_organization_id`. These are them merged with the Deel organizations in `int_organization_union`.
+
+    columns:
+      - name: hofy_organization_id
+        description: |
+          {{ doc('stg_hofy_s3__hofy_organization_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc('base_organization__organization_id') }}
+        data_tests:
+          - not_null
+
+      - name: match_type
+        description: |
+          {{ doc("int_deel_it_hofy_deel_org_mappings__match_type") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_hofy_s3__organization_name") }}
+
+      - name: extracted_domain
+        description: |
+          {{ doc("stg_hofy_s3__domain") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_hofy_s3__contract_signed_date") }}
+
+      - name: region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}
+
+      - name: account_company_size_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_company_size_segment") }}
+      
+      - name: organization_uuid
+        description: |
+          {{ doc("deel_public_organization__organization_uuid") }}
+
+      - name: account_company_segment
+        description: |
+          {{ doc("int_deel_it_hofy_deel_org_mappings__account_company_segment") }}
+
+      - name: status
+        description: |
+          {{ doc("int_deel_it_organizations__status") }}

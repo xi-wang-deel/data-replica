@@ -600,3 +600,11 @@ models:
       - name: num_users_on_paid_policy
         description: |
           {{ doc("fact_deel_it_organizations__num_users_on_paid_policy") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_deel_it_organizations__organization_id") }}
+
+      - name: match_type
+        description: |
+          {{ doc("fact_deel_it_organizations__match_type") }}

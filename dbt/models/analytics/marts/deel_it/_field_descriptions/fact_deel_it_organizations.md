@@ -583,3 +583,11 @@ number of users on the free seat policy
 {% docs fact_deel_it_organizations__num_users_on_paid_policy %}
 number of users on the paid seat policy
 {% enddocs %}
+
+{% docs fact_deel_it_organizations__organization_id %}
+Deel organization ID from the base Hofy organizations model, representing the linked Deel organization identifier
+{% enddocs %}
+
+{% docs fact_deel_it_organizations__match_type %}
+Type of match used to link the Hofy organization with the Deel organization (exact, partial, unmatched, or manual)
+{% enddocs %}
