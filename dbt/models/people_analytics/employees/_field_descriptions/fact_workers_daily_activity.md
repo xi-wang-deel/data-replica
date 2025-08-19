@@ -199,3 +199,7 @@ Indicates if the worker's manager changed within the current month.
 {% docs fact_workers_daily_activity__was_manager_changed_this_quarter %}
 Indicates if the worker's manager changed within the current quarter.
 {% enddocs %}
+
+{% docs fact_workers_daily_activity__is_active_today %}
+Indicates if the worker is active on the current date
+{% enddocs %}

@@ -522,6 +522,18 @@ view: fact_workers_daily_activity {
     This will be used to map workers who fall outside of direct orgs/reporting lines but support GM-led initiatives"
   }
 
+  dimension: residence_country {
+    type: string
+    sql: ${TABLE}.residence_country ;;
+    description: "The country where the worker resides"
+  }
+
+  dimension: is_active_today {
+    type: yesno
+    sql: ${TABLE}.is_active_today ;;
+    description: "Indicates if the worker is active on the current date"
+  }
+
 #}
 
 }

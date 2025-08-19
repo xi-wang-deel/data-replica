@@ -414,3 +414,11 @@ models:
       - name: was_manager_changed_this_quarter
         description: |
           {{ doc("fact_workers_daily_activity__was_manager_changed_this_quarter") }}
+
+      - name: is_active_today
+        description: |
+          {{ doc("fact_workers_daily_activity__is_active_today") }}
+
+      - name: residence_country
+        description: |
+          {{ doc('dim_deel_employees_hris__residence_country') }}

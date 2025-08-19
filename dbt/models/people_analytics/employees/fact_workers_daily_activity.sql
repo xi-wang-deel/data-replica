@@ -154,6 +154,7 @@ final as (
             else nullif(org.department_tier_2, '')
         end as ops_department,
         ddl.control_mapping as business_control,
+        hc.residence_country,
         mi.manager_preferred_name,
         mi.manager_work_email,
         mi.manager_route,
@@ -218,7 +219,8 @@ final as (
         end as monthly_benefits_plan_cost_usd,
         row_number() over (partition by dd.worker_id order by d.base_date desc) = 1
         and (dd.termination_end_date is not null or dd.completion_date is not null) as is_last_row,
-        coalesce(dd.et_effective_from > d.base_date, false) as is_amendment_extrapolated
+        coalesce(dd.et_effective_from > d.base_date, false) as is_amendment_extrapolated,
+        iff( d.base_date = current_date and was_terminated_this_day = false and dd.is_future_contract = false, true, false) as is_active_today
 
     from date_base as d
         inner join deelers_data as dd
