@@ -138,45 +138,71 @@ logs_with_mapped_statuses as ( -- Enrich logs with mapped default statuses
 
 time_in_status_raw as (  -- Compute time spent in each key status per log span
     select
-        task_id,
-        status_pack_name,
-        combined_previous_status,
-        combined_current_status,
-        latest_status,
+        logs.task_id,
+        logs.status_pack_name,
+        logs.combined_previous_status,
+        logs.combined_current_status,
+        logs.latest_status,
 
         -- Escalation duration: status changes from ESCALATED or if still ESCALATED on the last row
         case
-            when combined_previous_status = 'ESCALATED' and combined_current_status != 'ESCALATED'
-                then datediff('second', previous_created_at, created_at)
-            when combined_current_status = 'ESCALATED' and latest_status = 'ESCALATED' and row_rank = 1
-                then datediff('second', created_at, current_timestamp)
+            when logs.combined_previous_status = 'ESCALATED' and logs.combined_current_status != 'ESCALATED'
+                    then datediff('second', logs.previous_created_at, logs.created_at)
+            when logs.combined_current_status = 'ESCALATED' and logs.latest_status = 'ESCALATED' and logs.row_rank = 1
+                then datediff('second', logs.created_at, current_timestamp)
         end as time_in_escalated_seconds,
 
         -- On-hold duration: status changes from ON_HOLD or if still ON_HOLD on the last row
         case
-            when combined_previous_status = 'ON_HOLD' and combined_current_status != 'ON_HOLD'
-                then datediff('second', previous_created_at, created_at)
-            when combined_current_status = 'ON_HOLD' and latest_status = 'ON_HOLD' and row_rank = 1
-                then datediff('second', created_at, current_timestamp)
+            when logs.combined_previous_status = 'ON_HOLD' and logs.combined_current_status != 'ON_HOLD'
+                then datediff('second', logs.previous_created_at, logs.created_at)
+            when logs.combined_current_status = 'ON_HOLD' and logs.latest_status = 'ON_HOLD' and logs.row_rank = 1
+                then datediff('second', logs.created_at, current_timestamp)
         end as time_on_hold_seconds,
 
         -- Escalation duration: in business seconds (excluding weekends)
         case
-            when combined_previous_status = 'ESCALATED' and combined_current_status != 'ESCALATED'
-                then {{ datediff_seconds_excluding_weekends('previous_created_at', 'created_at') }}
-            when combined_current_status = 'ESCALATED' and latest_status = 'ESCALATED' and row_rank = 1
+            when logs.combined_previous_status = 'ESCALATED' and logs.combined_current_status != 'ESCALATED'
+                then {{ datediff_seconds_excluding_weekends('logs.previous_created_at', 'logs.created_at') }}
+            when logs.combined_current_status = 'ESCALATED' and logs.latest_status = 'ESCALATED' and logs.row_rank = 1
                 then {{ datediff_seconds_excluding_weekends('created_at', 'current_timestamp') }}
         end as time_in_escalated_business_seconds,
 
         -- On-hold duration: same logic for ON_HOLD (excluding weekends)
         case
-            when combined_previous_status = 'ON_HOLD' and combined_current_status != 'ON_HOLD'
-                then {{ datediff_seconds_excluding_weekends('previous_created_at', 'created_at') }}
-            when combined_current_status = 'ON_HOLD' and latest_status = 'ON_HOLD' and row_rank = 1
+            when logs.combined_previous_status = 'ON_HOLD' and logs.combined_current_status != 'ON_HOLD'
+                then {{ datediff_seconds_excluding_weekends('logs.previous_created_at', 'logs.created_at') }}
+            when logs.combined_current_status = 'ON_HOLD' and logs.latest_status = 'ON_HOLD' and logs.row_rank = 1
                 then {{ datediff_seconds_excluding_weekends('created_at', 'current_timestamp') }}
-        end as time_on_hold_business_seconds
-    from logs_with_mapped_statuses
+        end as time_on_hold_business_seconds,
 
+        -- On-hold duration (only after moved_in_progress_at)
+        case
+            when logs.combined_previous_status = 'ON_HOLD' and logs.combined_current_status != 'ON_HOLD'
+                and logs.previous_created_at >= milestones.moved_in_progress_at
+                    then datediff('second',
+                           greatest(logs.previous_created_at, milestones.moved_in_progress_at),
+                           logs.created_at)
+            when combined_current_status = 'ON_HOLD' and latest_status = 'ON_HOLD' and row_rank = 1
+                 and logs.created_at >= milestones.moved_in_progress_at
+              then datediff('second', greatest(logs.created_at, milestones.moved_in_progress_at), current_timestamp)
+        end as time_on_hold_after_in_progress_seconds,
+
+        -- Escalated duration (only after moved_in_progress_at)
+        case
+            when logs.combined_previous_status = 'ESCALATED' and logs.combined_current_status != 'ESCALATED'
+                and logs.previous_created_at >= milestones.moved_in_progress_at
+                then datediff('second', greatest(logs.previous_created_at, milestones.moved_in_progress_at), logs.created_at)
+                when logs.combined_current_status = 'ESCALATED'
+                    and logs.latest_status = 'ESCALATED'
+                    and logs.row_rank = 1
+                    and logs.created_at >= milestones.moved_in_progress_at
+                then datediff('second', greatest(logs.created_at, milestones.moved_in_progress_at), current_timestamp)
+            end as time_in_escalated_after_in_progress_seconds
+
+    from logs_with_mapped_statuses as logs
+        left join task_milestones as milestones
+            on logs.task_id = milestones.task_id
 ),
 
 time_in_status as (
@@ -185,7 +211,9 @@ time_in_status as (
         sum(time_in_escalated_seconds) as time_in_escalated_seconds,
         sum(time_on_hold_seconds) as time_on_hold_seconds,
         sum(time_in_escalated_business_seconds) as time_in_escalated_business_seconds,
-        sum(time_on_hold_business_seconds) as time_on_hold_business_seconds
+        sum(time_on_hold_business_seconds) as time_on_hold_business_seconds,
+        sum(time_on_hold_after_in_progress_seconds) as time_on_hold_after_in_progress_seconds,
+        sum(time_in_escalated_after_in_progress_seconds) as time_in_escalated_after_in_progress_seconds
     from time_in_status_raw
     group by 1
 ),
@@ -278,6 +306,10 @@ final as (
         coalesce(status_time.time_in_escalated_business_seconds, 0) + coalesce(status_time.time_on_hold_business_seconds, 0) as time_paused_business_seconds,
         floor(status_time.time_in_escalated_seconds/60) as time_in_escalated_minutes,
         floor(status_time.time_on_hold_seconds/60) as time_on_hold_minutes,
+        floor(coalesce(status_time.time_on_hold_after_in_progress_seconds, 0)/60) as time_on_hold_after_in_progress_minutes,
+        floor(coalesce(status_time.time_in_escalated_after_in_progress_seconds, 0)/60) as time_in_escalated_after_in_progress_minutes,
+        floor(coalesce(status_time.time_on_hold_after_in_progress_seconds, 0) + coalesce(status_time.time_in_escalated_after_in_progress_seconds, 0))/60 as time_paused_after_in_progress_minutes,
+        
         task_configs.sla_time_seconds,
         tasks.sla_time_seconds_historic,
         tasks.high_priority,

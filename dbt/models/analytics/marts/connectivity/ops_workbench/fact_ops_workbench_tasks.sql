@@ -42,6 +42,9 @@ with final as (
         -- Numerics
         time_in_escalated_minutes,
         time_on_hold_minutes,
+        time_on_hold_after_in_progress_minutes,
+        time_in_escalated_after_in_progress_minutes,
+        time_paused_after_in_progress_minutes,
         sla_time_seconds,
         sla_time_seconds_historic,
         high_priority,

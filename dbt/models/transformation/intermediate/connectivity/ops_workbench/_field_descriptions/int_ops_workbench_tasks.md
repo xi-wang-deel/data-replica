@@ -20,6 +20,18 @@ Total time the task remained in "ESCALATED" status in minutes.
 Total time the task remained in "ON_HOLD" status in minutes.
 {% enddocs %}
 
+{% docs int_ops_workbench_tasks__time_on_hold_after_in_progress_minutes %}
+Total time the task remained in "ON_HOLD" status in minutes, only counting time after the task was moved to "IN_PROGRESS".
+{% enddocs %}
+
+{% docs int_ops_workbench_tasks__time_in_escalated_after_in_progress_minutes %}
+Total time the task remained in "ESCALATED" status in minutes, only counting time after the task was moved to "IN_PROGRESS".
+{% enddocs %}
+
+{% docs int_ops_workbench_tasks__time_paused_after_in_progress_minutes %}
+Total time the task SLA was paused in minutes (escalated + on hold), only counting time after the task was moved to "IN_PROGRESS".
+{% enddocs %}
+
 {% docs int_ops_workbench_tasks__time_paused_seconds %}
 Time that the task SLA was paused in seconds (usually on hold and escalated), including weekends
 {% enddocs %}
