@@ -547,7 +547,6 @@ final as (
         -- Booleans - Product Activation
         base_organization.has_api_enabled,
         base_organization.has_insights_enabled,
-        base_organization.is_deel_hr_enabled,
         base_organization.is_global_payroll_enabled,
         base_organization.is_deel_plugins_enabled,
         base_organization.is_deel_peo_enabled,
@@ -662,7 +661,6 @@ final as (
         base_organization.first_contract_created_at,
 
         -- Timestamps - Product Activation
-        base_organization.deel_hr_last_enabled_at,
         base_organization.global_payroll_last_enabled_at,
         base_organization.deel_plugins_last_enabled_at,
         base_organization.deel_peo_last_enabled_at,

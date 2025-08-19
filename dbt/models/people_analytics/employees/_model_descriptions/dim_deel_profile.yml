@@ -212,10 +212,6 @@ models:
         description: |
           {{ doc("int_profile__is_active_deel_card_user") }}
 
-      - name: is_deel_hr_enabled
-        description: |
-          {{ doc("base_organization__is_deel_hr_enabled") }}
-
       - name: is_global_payroll_enabled
         description: |
           {{ doc("base_organization__is_global_payroll_enabled") }}

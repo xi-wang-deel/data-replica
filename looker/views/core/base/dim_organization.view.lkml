@@ -1488,13 +1488,6 @@ view: dim_organization {
     description: "True if organization has Deel Insights feature enabled on Platform"
   }
 
-  dimension: is_deel_hr_enabled {
-    group_label: "2) Organization Booleans"
-    type: yesno
-    sql: ${TABLE}."IS_DEEL_HR_ENABLED" ;;
-    description: "True if organization has Deel HR enabled on Platform, as displayed in Product Activation tab in Admin"
-  }
-
   dimension: is_global_payroll_enabled {
     group_label: "2) Organization Booleans"
     type: yesno
@@ -2272,20 +2265,6 @@ view: dim_organization {
     sql: CAST(${TABLE}.max_discount_ic_end AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: deel_hr_last_enabled {
-    description: "Timestamp for when Deel HR was enabled for the Organization, as shown in Product Activation tab in Admin"
-    type: time
-    timeframes: [
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}.deel_hr_last_enabled_at AS TIMESTAMP_NTZ) ;;
-  }
-
   dimension_group: global_payroll_last_enabled {
     description: "Timestamp for when Global Payroll was enabled for the Organization, as shown in Product Activation tab in Admin"
     type: time
@@ -2900,14 +2879,6 @@ view: dim_organization {
     type: count_distinct
     sql: ${id} ;;
     filters: [is_premium_enabled: "yes"]
-    drill_fields: [standard_organization_drill*]
-  }
-
-  measure: count_orgs_with_deel_hr_enabled {
-    group_label: "Product Activation Measures"
-    type: count_distinct
-    sql: ${id} ;;
-    filters: [is_deel_hr_enabled: "yes"]
     drill_fields: [standard_organization_drill*]
   }
 

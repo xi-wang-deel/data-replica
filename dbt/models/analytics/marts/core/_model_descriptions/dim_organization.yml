@@ -561,10 +561,6 @@ models:
         description: |
           {{ doc("dim_organization__total_arr_saas") }}
 
-      - name: is_deel_hr_enabled
-        description: |
-          {{ doc("base_organization__is_deel_hr_enabled") }}
-
       - name: is_global_payroll_enabled
         description: |
           {{ doc("base_organization__is_global_payroll_enabled") }}
@@ -617,10 +613,6 @@ models:
 
       - name: is_deel_engage_enabled
         description: "True if organization has Deel Engage enabled on Platform, as displayed in Product Activation tab in Admin"
-
-      - name: is_deel_hr_enabled
-        description: |
-          {{ doc("int_product_activations__is_deel_hr_enabled") }}
 
       - name: is_global_payroll_enabled
         description: |
@@ -755,9 +747,6 @@ models:
 
       - name: created_date
         description: "Timestamp of the creation of the organization in Deel"
-
-      - name: deel_hr_last_enabled_at
-        description: "Timestamp for when Deel HR was enabled for the Organization, as shown in Product Activation tab in Admin"
 
       - name: global_payroll_last_enabled_at
         description: "Timestamp for when Global Payroll was enabled for the Organization, as shown in Product Activation tab in Admin"

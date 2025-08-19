@@ -260,9 +260,6 @@ models:
       - name: is_deel_community_user
         description: "True/False - is the profile a Deel community user"
 
-      - name: is_deel_hr_enabled
-        description: "True/False - is HR enabled for Deel"
-
       - name: is_global_payroll_enabled
         description: "True/False - is global payroll enabled"
 

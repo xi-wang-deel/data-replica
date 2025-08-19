@@ -292,10 +292,6 @@ models:
         description: |
           {{ doc("deel_public_organization__has_insights_enabled") }}
 
-      - name: is_deel_hr_enabled
-        description: |
-          {{ doc("int_product_activations__is_deel_hr_enabled") }}
-
       - name: is_global_payroll_enabled
         description: |
           {{ doc("int_product_activations__is_global_payroll_enabled") }}

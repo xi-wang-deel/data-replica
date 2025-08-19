@@ -20,7 +20,6 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
     team_status: team_status,
     org_status: org_status,
     country: country,
-    deel_hr_enabled: is_deel_hr_enabled,
     org_role_latest: org_role_latest,
     team_role_latest: team_role_latest,
     job_title: job_title,

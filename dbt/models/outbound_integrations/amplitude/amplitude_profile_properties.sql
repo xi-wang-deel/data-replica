@@ -123,7 +123,6 @@ final as (
             'team_status', profiles.team_status,
             'org_status', profiles.org_status,
             'country', profiles.country,
-            'deel_hr_enabled', profiles.is_deel_hr_enabled,
             'org_role_latest', profiles.org_role_latest,
             'team_role_latest', profiles.team_role_latest,
             'job_title', profiles.job_title,
