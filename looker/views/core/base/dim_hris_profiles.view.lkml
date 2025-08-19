@@ -324,6 +324,13 @@ Profiles are not eligible if any of the below is met:
     group_label: "HRIS Profile info"
   }
 
+  dimension: is_department_filled {
+    type: yesno
+    sql: ${TABLE}.is_department_filled ;;
+    description: "True if the worker has any department field filled."
+    group_label: "HRIS Profile info"
+  }
+
   measure: count {
     hidden: no
     type: count_distinct

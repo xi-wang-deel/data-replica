@@ -51,6 +51,7 @@ with final as (
         has_ic_health_insurance,
         has_active_direct_reports,
         has_active_manager,
+        is_department_filled,
 
         -- Dates
         date_of_birth,

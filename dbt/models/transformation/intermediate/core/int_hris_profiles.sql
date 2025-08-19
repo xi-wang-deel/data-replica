@@ -90,6 +90,21 @@ active_managers as (
     group by all
 ),
 
+department as (
+    select
+        hpro.hris_profile_id,
+        boolor_agg(ht.hris_team_name is not null) as is_department_filled
+    from hris_profiles as hpro
+        left join {{ ref('stg_deel_public__hris_positions') }} as hp
+            on hpro.hris_profile_oid = hp.hris_profile_id
+        left join {{ ref('stg_deel_public__hris_teams') }} as ht
+            on hp.hris_team_id = ht.hris_team_id
+        left join {{ ref('stg_deel_public__hris_org_structures') }} as hos
+            on
+                ht.hris_org_structure_id = hos.hris_org_structure_id
+                and hos.org_structure_type = 'DEPARTMENT'
+    group by all
+),
 
 final as (
     select
@@ -140,6 +155,7 @@ final as (
         hie.has_ic_health_insurance,
         iff(coalesce(adr.active_direct_reports, 0) > 0, true, false) as has_active_direct_reports,
         iff(coalesce(am.active_managers, 0) > 0, true, false) as has_active_manager,
+        d.is_department_filled,
 
         -- Dates
         hp.date_of_birth,
@@ -167,6 +183,8 @@ final as (
             on hp.hris_profile_id = adr.hris_profile_id
         left join active_managers as am
             on hp.hris_profile_id = am.hris_profile_id
+        left join department as d
+            on hp.hris_profile_id = d.hris_profile_id
 )
 
 select *

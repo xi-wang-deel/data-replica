@@ -162,4 +162,8 @@ models:
 
       - name: app_experience
         description: |
-          {{ doc('deel_public_hris_profiles__app_experience') }}   
+          {{ doc('deel_public_hris_profiles__app_experience') }} 
+
+      - name: is_department_filled
+        description: |
+          {{ doc('int_hris_profiles__is_department_filled') }}
