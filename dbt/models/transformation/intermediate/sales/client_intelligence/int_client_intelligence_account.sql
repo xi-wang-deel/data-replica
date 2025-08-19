@@ -101,6 +101,7 @@ balance_transactions_by_organization as (
 pb_invoices as (
     select
         cc.organization_id,
+        count(distinct case when fi.status = 'pending' and fi.due_date < current_date then cc.invoice_id end) as overdue_invoices,
         sum(iff(fi.status = 'pending' and fi.due_date < current_date, fi.amount_usd, 0)) as overdue_amount_usd,
         sum(iff(fi.status = 'pending' and fi.due_date >= current_date, fi.amount_usd, 0)) as pending_not_overdue_usd
     from prepaid_billing_contracts as cc
@@ -111,18 +112,27 @@ pb_invoices as (
     group by 1
 ),
 
-renewal_status as ( -- TODO: Figure out how to define this to filter on Won / Undecided opps instead of Closed Won / Open
+opps_renewals as ( -- TODO: Figure out how to define this to filter on Won / Undecided opps instead of Closed Won / Open
     select
         account_id,
-        sum(case when stage_name = 'Closed Won' then 1 else 0 end) as won_renewals,
-        sum(case when stage_name not in ('Closed Won', 'Closed Lost', 'Unqualified', 'Pre-Qualification') then 1 else 0 end) as open_renewals,
+        count(case when opportunity_decided_date is null and stage_name != 'Pre-Qualification' then opportunity_id end) as open_opportunities,
+        count(case when opportunity_won_date between dateadd(day,-90, current_date) and current_date then opportunity_id end) as won_opportunities_last_90_days, -- noqa
+        sum(case
+            when opportunity_type in ('Sales Led Renewal', 'Auto-Renewal') and stage_name = 'Closed Won'
+                then 1
+            else 0
+        end) as won_renewals,
+        sum(case
+            when opportunity_type in ('Sales Led Renewal', 'Auto-Renewal') and stage_name not in ('Closed Won', 'Closed Lost', 'Unqualified', 'Pre-Qualification')
+                then 1
+            else 0
+        end) as open_renewals,
         case
             when open_renewals > 0 then 'Open Renewal'
             when won_renewals > 0 then 'Won Renewal'
             else 'No Renewal'
         end as renewal_status
     from opportunities
-    where opportunity_type in ('Sales Led Renewal', 'Auto-Renewal')
     group by 1
 ),
 
@@ -157,10 +167,13 @@ last_call_info as (
 last_activities as (
     select
         a.account_id,
+        max(a.activity_id) as last_activity_at,
         max_by(case when u.sales_role = 'GWC SDR' then a.activity_id end, a.activity_date) as last_activity_id_gwc_sdr,
         max_by(case when u.sales_role = 'AE' then a.activity_id end, a.activity_date) as last_activity_id_ae,
         max_by(case when u.sales_role = 'GWC' then a.activity_id end, a.activity_date) as last_activity_id_gwc,
-        max_by(case when u.sales_role = 'SDR' then a.activity_id end, a.activity_date) as last_activity_id_sdr
+        max_by(case when u.sales_role = 'SDR' then a.activity_id end, a.activity_date) as last_activity_id_sdr,
+        count(a.activity_id) as activities_last_90_days
+
     from activities as a
         left join users as u
             on a.activity_owner_id = u.user_id
@@ -181,10 +194,31 @@ access_chains as (
 ),
 
 -- Extract dates where each account had revenue
-account_last_revenue_date as (
+account_revenue as (
     select
         r.account_id,
-        max(r.revenue_date) as last_saas_revenue_date
+        min(r.revenue_date) as first_saas_revenue_date,
+        max(r.revenue_date) as last_saas_revenue_date,
+        sum(case
+            when r.revenue_date between current_date - interval '1 months' and current_date
+                then r.revenue_in_usd
+        end) as saas_revenue_last_month,
+        sum(case
+            when r.revenue_date between current_date - interval '6 months' and current_date
+                then r.revenue_in_usd
+        end) as saas_revenue_last_6_months,
+        sum(case
+            when r.revenue_date between current_date - interval '6 months' and current_date - interval '5 months'
+                then r.revenue_in_usd
+        end) as saas_revenue_6_months_ago,
+        array_agg(distinct case
+            when r.revenue_date between current_date - interval '1 months' and current_date
+                then r.primary_product_code
+        end) as active_product_list,
+        array_agg(distinct case
+            when r.revenue_date between current_date - interval '6 months' and current_date - interval '5 months'
+                then r.primary_product_code
+        end) as active_product_list_6_months_ago
     from revenue as r
         inner join revenue_streams as rs
             on r.revenue_stream_id = rs.revenue_stream_id
@@ -232,14 +266,17 @@ zendesk_tickets_by_organization as (
         zdk.ticket_linked_organization_id as organization_id,
         count(zdk.ticket_id) as total_zendesk_tickets_opened,
         max(zdk.created_at::date) as last_zendesk_ticket_created_at,
-        max(case when u.name = 'csm urgent assist' then zdk.created_at::date end) as last_scaled_pool_zendesk_ticket_created_at
+        max(case
+            when u.name = 'csm urgent assist'
+                then zdk.created_at::date
+        end) as last_scaled_pool_zendesk_ticket_created_at
     from zendesk_tickets as zdk
-    left join {{ ref('int_salesforce_accounts_daily') }} as sad
-        on 
-            zdk.organization_id = sad.organization_id
-            and zdk.created_at::date = sad.partition_date
-    left join users as u
-        on sad.account_csm_id = u.user_id
+        left join {{ ref('int_salesforce_accounts_daily') }} as sad
+            on
+                zdk.organization_id = sad.organization_id
+                and zdk.created_at::date = sad.partition_date
+        left join users as u
+            on sad.account_csm_id = u.user_id
     group by 1
 ),
 
@@ -253,9 +290,21 @@ gainsight_activities_by_organization as (
         max(case when is_high_engagement then activity_date end) as last_high_engagement_cs_activity_date,
         max(case when is_last_high_exec_activity then activity_date end) as last_cs_high_exec_activity_date
     from gainsight_activities
-    where type_name in (
-        'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/WhatsApp'
-    )
+    where
+        type_name in (
+            'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/WhatsApp'
+        )
+    group by 1
+),
+
+cs_churn_reason as (
+    select
+        account_id,
+        max_by(churned_sub_reason, last_month_saas_revenue) as churned_sub_reason
+    from {{ ref('int_gs_company_history') }}
+    where
+        partition_date = current_date - 1
+        and status = 'active'
     group by 1
 ),
 
@@ -337,19 +386,22 @@ final as (
         ac.account_access_email_chain,
         cs.csm_segment,
         case
-            when alrd.account_id is null then 'prospect'
-            when alrd.last_saas_revenue_date >= current_date - interval '180 days' then 'customer'
+            when ar.account_id is null then 'prospect'
+            when ar.last_saas_revenue_date >= current_date - interval '180 days' then 'customer'
             else 'churned'
         end as account_type,
         ae.account_owner_name,
         ae.csm_name,
-        rs.renewal_status,
+        ors.renewal_status,
         lci.last_gong_call_link,
         lci.last_gong_call_participants,
         lci.last_gong_call_spotlight_brief,
         lci.last_gong_call_spotlight_next_steps,
         ae.latest_funding_round_enriched,
         ae.ownership_type_enriched,
+        ar.active_product_list,
+        ar.active_product_list_6_months_ago,
+        ccr.churned_sub_reason,
 
         -- Numerics
         ae.num_employees_enriched,
@@ -369,12 +421,18 @@ final as (
         ae.employee_growth_1_year_enriched,
         ae.employee_growth_2_year_enriched,
         om.total_zendesk_tickets_opened,
+        ors.open_opportunities,
+        ors.won_opportunities_last_90_days,
+        ar.saas_revenue_last_month,
+        ar.saas_revenue_last_6_months,
+        ar.saas_revenue_6_months_ago,
 
         -- Booleans
         coalesce(om.is_golden_organization, false) as is_golden_organization,
 
         -- Dates
-        alrd.last_saas_revenue_date,
+        ar.first_saas_revenue_date,
+        ar.last_saas_revenue_date,
         lci.last_gong_call_start_date,
         ae.latest_funding_date_enriched,
         om.last_zendesk_ticket_created_at,
@@ -396,16 +454,18 @@ final as (
             on ae.account_id = ac.account_id
         left join csm_segment as cs
             on ae.account_id = cs.account_id
-        left join account_last_revenue_date as alrd
-            on ae.account_id = alrd.account_id
+        left join account_revenue as ar
+            on ae.account_id = ar.account_id
         left join weekly_activities as wa
             on ae.account_id = wa.account_id
-        left join renewal_status as rs
-            on ae.account_id = rs.account_id
+        left join opps_renewals as ors
+            on ae.account_id = ors.account_id
         left join last_call_info as lci
             on ae.account_id = lci.account_id
         left join organization_metrics as om
             on ae.account_id = om.account_id
+        left join cs_churn_reason as ccr
+            on ae.account_id = ccr.account_id
 )
 
 select * from final

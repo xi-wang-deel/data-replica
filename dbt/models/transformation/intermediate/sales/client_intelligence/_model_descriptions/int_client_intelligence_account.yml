@@ -254,3 +254,39 @@ models:
         data_type: date
         description: |
           {{ doc("int_client_intelligence_account__last_cs_high_exec_activity_date") }}
+
+      - name: _active_product_list
+        description: |
+          {{ doc("int_client_intelligence_account__active_product_list") }}
+
+      - name: active_product_list_6_months_ago
+        description: |
+          {{ doc("int_client_intelligence_account__active_product_list_6_months_ago") }}
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("int_client_intelligence_account__churned_sub_reason") }}
+
+      - name: open_opportunities
+        description: |
+          {{ doc("int_client_intelligence_account__open_opportunities") }}
+
+      - name: won_opportunities_last_90_days
+        description: |
+          {{ doc("int_client_intelligence_account__won_opportunities_last_90_days") }}
+
+      - name: saas_revenue_last_month
+        description: |
+          {{ doc("int_client_intelligence_account__saas_revenue_last_month") }}
+
+      - name: saas_revenue_6_months_go
+        description: |
+          {{ doc("int_client_intelligence_account__saas_revenue_6_months_go") }}
+
+      - name: first_saas_revenue_date
+        description: |
+          {{ doc("int_client_intelligence_account__first_saas_revenue_date") }}
+
+      - name: last_saas_revenue_date
+        description: |
+          {{ doc("int_client_intelligence_account__last_saas_revenue_date") }}

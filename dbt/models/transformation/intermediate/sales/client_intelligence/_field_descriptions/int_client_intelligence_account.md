@@ -158,3 +158,43 @@ Date of the last low engagement qualifying activity recorded in Gainsight, befor
 {% docs int_client_intelligence_account__last_cs_high_exec_activity_date %}
 Date of last activity registered in cs lead by a CS director on a L1 account or lead by a CS manager on a L2 account or lead by a CSM on a L3 account.
 {% enddocs %}
+
+{% docs int_client_intelligence_account__active_product_list %}
+Number of products the account had revenue on in the last month
+{% enddocs %}
+
+{% docs int_client_intelligence_account__active_product_list_6_months_ago %}
+Number of products the account had revenue on between 5 and 6 months ago, for growth comparisons
+{% enddocs %}
+
+{% docs int_client_intelligence_account__churned_sub_reason %}
+Churned sub reason from Gainsight
+{% enddocs %}
+
+{% docs int_client_intelligence_account__open_opportunities %}
+Number of currently open opportunities
+{% enddocs %}
+
+{% docs int_client_intelligence_account__won_opportunities_last_90_days %}
+Number of opportunities that have been won in the last 90 days
+{% enddocs %}
+
+{% docs int_client_intelligence_account__saas_revenue_last_month %}
+Sum of SaaS revenue in the last month
+{% enddocs %}
+
+{% docs int_client_intelligence_account__saas_revenue_last_6_months %}
+Sum of SaaS revenue in the last 6 months
+{% enddocs %}
+
+{% docs int_client_intelligence_account__saas_revenue_6_months_go %}
+Sum of SaaS revenue between 6 months ago and 5 months ago
+{% enddocs %}
+
+{% docs int_client_intelligence_account__first_saas_revenue_date %}
+Date when the account first had SaaS revenue
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_saas_revenue_date %}
+Date when the account last had SaaS revenue
+{% enddocs %}
