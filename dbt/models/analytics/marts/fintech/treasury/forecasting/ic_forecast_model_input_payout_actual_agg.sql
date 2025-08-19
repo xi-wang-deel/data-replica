@@ -13,7 +13,6 @@
 {% set agg_description_list = [
     {'agg_column': 'financial_account_id', 'agg_type': 'financial_account'},
     {'agg_column': 'custom_payment_method_and_currency', 'agg_type': 'payment_method_and_currency'},
-    {'agg_column': 'payin_currency', 'agg_type': 'payin_currency'},
     {'agg_column': 'payout_currency', 'agg_type': 'payout_currency'}
 ] %}
 
@@ -22,6 +21,19 @@ with load_payout as (
         transaction_id,
         transaction_currency as payin_currency,
         created_at
+
+    from {{ ref('contractor_balances') }}
+    where
+        created_at >= dateadd(month, -18, current_date())
+        and transaction_type = 'pay_out'
+),
+
+load_payin as (
+    select
+        transaction_id,
+        transaction_currency,
+        created_at,
+        amount_usd
 
     from {{ ref('contractor_balances') }}
     where
@@ -64,7 +76,7 @@ load_withdrawals as (
             else 'OTHER'
         end as custom_payment_method,
         concat(custom_payment_method, '_', final_withdrawal_currency) as custom_payment_method_and_currency,
-        final_withdrawal_currency as payout_currency,
+        cashout_currency as payout_currency,
         case
             when payment_method = 'alviere' and payment_provider_name = 'alviere' then -1 -- We set to financial_account_id -1 to the alviere accounts.
             when payment_method = 'coinbase' and payment_provider_name = 'coinbase' then 9 -- We set to the exchange account (financial account id 9) all the payouts from coinbase
@@ -82,6 +94,18 @@ load_payout_enriched as (
 
     from load_payout as po
         left join load_withdrawals as wi on po.transaction_id = wi.transaction_id
+),
+
+payin_currency_payin_per_day as (
+    select
+        'payin_currency' as agg_column,
+        'payin_currency' as agg_type,
+        date_trunc('day', created_at)::date as payout_date,
+        sum(amount_usd)::number(15, 2) as sum_one_day_actual_usd
+
+    from load_payin
+    where agg_column is not null
+    group by all
 ),
 
 {% for agg_description in agg_description_list %}
@@ -106,6 +130,9 @@ unioned as (
             union all
         {% endif %}
     {% endfor %}
+    union all
+    select *
+    from payin_currency_payin_per_day
 ),
 
 final as (

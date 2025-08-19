@@ -289,6 +289,20 @@ gp_liability_payin_actual as (
     group by all
 ),
 
+gp_liability_payout_actual as (
+    select
+        date_trunc('day', payroll_cycle_end::date) as actual_date,
+        currency as currency,
+        sum(amount) as total_actual_lc,
+        sum(amount_usd) as total_actual_usd
+
+    from {{ ref('fact_payment_requests') }}
+    where
+        payout_type = 'GP_LIABILITIES'
+        and status = 'SUCCEEDED'
+    group by all
+),
+
 -- Join spine with forecast and actual
 gp_salary_payin as (
     select
@@ -332,11 +346,12 @@ gp_liability_payout as (
         s.date as forecast_date,
         sum(coalesce(f.forecast_amount_lc, 0)) as forecast_amount_lc,
         sum(coalesce(f.forecast_amount_usd, 0)) as forecast_amount_usd,
-        sum(coalesce(0, 0)) as fact_amount_lc,
-        sum(coalesce(0, 0)) as fact_amount_usd
+        sum(coalesce(a.total_actual_lc, 0)) as fact_amount_lc,
+        sum(coalesce(a.total_actual_usd, 0)) as fact_amount_usd
 
     from spine as s
         left join gp_liability_payout_forecast as f on s.date = f.forecast_date and s.currency_code = f.currency
+        left join gp_liability_payout_actual as a on s.date = a.actual_date and s.currency_code = a.currency
     group by all
 ),
 

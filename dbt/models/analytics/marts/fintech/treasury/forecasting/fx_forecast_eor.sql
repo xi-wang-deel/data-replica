@@ -28,6 +28,7 @@ spine as (
 
     from date_spine as d
         left join currency_spine as c
+            on true
 ),
 
 eor_base_forecast as (
@@ -106,14 +107,6 @@ payment_statements as (
         transaction_created_at
 
     from {{ ref('int_fintech_parent_invoices') }}
-),
-
-payment_request as (
-    select distinct
-        beneficiary_id,
-        payroll_event_id
-    from {{ ref('int_payment_requests') }}
-    where status not in ('PARTIALLY_FAILED', 'REQUEST_FAILED', 'FAILED', 'CANCELLED')
 ),
 
 eor_salary_payin_with_closest_child_invoice as (
@@ -254,7 +247,8 @@ eor_salary_payin_actual as (
         date_trunc('day', p.transaction_created_at::date) as actual_date,
         c.payment_currency as currency,
         sum(c.salary_lc + c.eor_accrued_holiday_lc + c.eor_bonus_lc + c.eor_allowance_lc + c.eor_extra_month_lc + c.others_lc) as total_actual_lc,
-        sum(c.salary_usd + c.eor_accrued_holiday_usd + c.eor_bonus_usd + c.eor_allowance_usd + c.eor_extra_month_usd + c.others_usd) as total_actual_usd
+        sum(c.salary_usd + c.eor_accrued_holiday_usd + c.eor_bonus_usd + c.eor_allowance_usd + c.eor_extra_month_usd + c.others_usd)
+            as total_actual_usd
 
     from {{ ref('int_fintech_child_invoices') }} as c
         left join payment_statements as p on c.parent_invoice_id = p.invoice_id

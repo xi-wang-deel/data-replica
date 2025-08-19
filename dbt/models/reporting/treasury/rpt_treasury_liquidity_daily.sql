@@ -197,16 +197,27 @@ ic_balance as (
 ),
 
 -- deposits
+daily_deposits as (
+    select
+        accounting_transaction_at::date as date,
+        sum(case when transaction_type = 'deposit' then amount_usd else 0 end) as deposit_in,
+        sum(case when transaction_type = 'refund' then abs(amount_usd) else 0 end) as deposit_out,
+        coalesce(sum(amount_usd), 0) as daily_change
+
+    from {{ ref('deposits') }}
+    group by all
+),
+
 deposits_outstanding as (
     select
-        transacted_date as date,
-        sum(case when transaction_type = 'deposit' then invoice_amount_usd_todays_fx_rate else 0 end) as deposit_in,
-        sum(case when transaction_type = 'refund' then abs(invoice_amount_usd_todays_fx_rate) else 0 end) as deposit_out,
-        coalesce(sum(invoice_amount_usd_todays_fx_rate), 0) as daily_deposits,
-        sum(daily_deposits) over (order by date) as deposit_usd_running_bal
+        d.date,
+        dep.deposit_in,
+        dep.deposit_out,
+        dep.daily_change,
+        sum(coalesce(dep.daily_change, 0)) over (order by d.date) as deposit_usd_running_bal
 
-    from {{ ref('deposit_liabilities') }}
-    group by all
+    from load_dim_date as d
+    left join daily_deposits as dep on d.date=dep.date
 ),
 
 payment_requests as (
@@ -228,10 +239,9 @@ payout_packages as (
         pps.dbt_valid_to,
         round((pps.amount / fx.fx_rate), 2) as amount_expected_payouts_usd,
         pps.payout_type
-        --*
 
     from load_dim_date as d
-        left join {{ ref('deel_employment__payout_packages_snapshot') }} as pps -- TODO - stage the model
+        left join {{ ref('deel_employment__payout_packages_snapshot') }} as pps
             on
                 d.datetime > pps.dbt_valid_from
                 and d.datetime < pps.dbt_valid_to
@@ -376,11 +386,12 @@ liability_payouts_monthly as (
 
 pending_payments as (
     select
-        date as date,
-        is_month_last_day_or_now,
-        sum(case when overdue_days_cnt <= 30 then round(amount_usd, 2) end) as pending_invoice_payments_usd -- 30 days or less overdue
+        reporting_date as date,
+        sum(case when days_overdue <= 30 then round(amount_usd, 2) end) as pending_invoice_payments_usd -- 30 days or less overdue
 
-    from {{ ref('fact_credit_control') }}
+    from {{ ref('int_cached_overdue_invoices') }}
+    where days_overdue <= 30
+        and is_written_off = false
     group by all
 ),
 

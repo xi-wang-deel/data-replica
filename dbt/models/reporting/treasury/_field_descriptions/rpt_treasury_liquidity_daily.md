@@ -234,3 +234,19 @@ DEPOSIT_USD_RUNNING_BAL
 {% docs rpt_treasury_liquidity_daily__is_liquidity_equation %}
 true if assets or liabilities in order to evaluate remaining cash
 {% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__liabilities_monthly_expected_payouts_usd %}
+Expected liabilities for the current month
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__bal_diff_corporate_accounts %}
+Difference between balance and transaction for corporate accounts
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__exotic_currency_accounts_eod_fx %}
+Amount of exotic currencies holded using eod fx
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__liabilities_expected_payouts_usd %}
+Expected payous from liabilities
+{% enddocs %}

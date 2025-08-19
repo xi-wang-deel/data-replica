@@ -205,14 +205,18 @@ models:
         description: |
           {{ doc("rpt_treasury_liquidity_daily__corporate_accounts_eod_fx") }}
 
-      - name: is_assets
+      - name: liabilities_monthly_expected_payouts_usd
         description: |
-          {{ doc("rpt_treasury_liquidity_daily__is_assets") }}
+          {{ doc("rpt_treasury_liquidity_daily__liabilities_monthly_expected_payouts_usd") }}
 
-      - name: is_liabilities
+      - name: bal_diff_corporate_accounts
         description: |
-          {{ doc("rpt_treasury_liquidity_daily__is_liabilities") }}
+          {{ doc("rpt_treasury_liquidity_daily__bal_diff_corporate_accounts") }}
 
-      - name: is_liquidity_equation
+      - name: exotic_currency_accounts_eod_fx
         description: |
-          {{ doc("rpt_treasury_liquidity_daily__is_liquidity_equation") }}
+          {{ doc("rpt_treasury_liquidity_daily__exotic_currency_accounts_eod_fx") }}
+
+      - name: liabilities_expected_payouts_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__liabilities_expected_payouts_usd") }}
