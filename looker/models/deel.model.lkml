@@ -189,6 +189,7 @@ include: "/looker/views/onboarding/verifications/*/*fact_poa_verifications.view.
 include: "/looker/views/onboarding/verifications/*/*fact_screenings.view.lkml"
 
 include: "/looker/views/ops/jira/refined/+fact_jira_issues.view.lkml"
+include: "/looker/views/ops/jira/refined/+fact_jira_slas.view.lkml"
 
 include: "/looker/views/reporting/product/onboarding/*/*rpt_product_adoption_date.view.lkml"
 include: "/looker/views/reporting/product/onboarding/*/**/*rpt_product_recommendation_ab_test.view.lkml"
@@ -3013,7 +3014,13 @@ explore: fact_github_pull_requests {
     type: left_outer
     sql_on: ${fact_github_pull_requests.jira_issue_key} = ${fact_jira_issues.issue_key} ;;
     relationship: many_to_one
-    fields: []
+  }
+
+  join: jira_slas {
+    from: fact_jira_slas
+    type: left_outer
+    sql_on: ${fact_jira_issues.issue_id} = ${jira_slas.issue_id} ;;
+    relationship: one_to_many
   }
 
 
