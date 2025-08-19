@@ -1,0 +1,236 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__email_message
+    config:
+      group: eor
+    description: |
+      This staging file is for preparing the raw.salesforce.email_message source for downstream data modeling.
+    columns:
+      - name: email_message_id
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__email_message_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: email_template_id
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__email_template_id") }}
+      
+      - name: thread_identifier
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__thread_identifier") }}
+      
+      - name: attachment_ids
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__attachment_ids") }}
+      
+      - name: action_cadence_step_tracker_id
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__action_cadence_step_tracker_id") }}
+      
+      - name: client_thread_identifier
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__client_thread_identifier") }}
+      
+      - name: last_modified_by_id
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__last_modified_by_id") }}
+      
+      - name: message_identifier
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__message_identifier") }}
+      
+      - name: parent_id
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__parent_id") }}
+      
+      - name: from_id
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__from_id") }}
+      
+      - name: validated_from_address
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__validated_from_address") }}
+      
+      - name: related_to_id
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__related_to_id") }}
+      
+      - name: lf_ext_message_id_c
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__lf_ext_message_id_c") }}
+      
+      - name: created_by_id
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__created_by_id") }}
+      
+      - name: activity_id
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__activity_id") }}
+      
+      - name: reply_to_email_message_id
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__reply_to_email_message_id") }}
+      
+      - name: text_body
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__text_body") }}
+      
+      - name: bcc_address
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__bcc_address") }}
+      
+      - name: sentiment
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__sentiment") }}
+      
+      - name: automation_type
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__automation_type") }}
+      
+      - name: email_participants
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__email_participants") }}
+      
+      - name: related_to_object_c
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__related_to_object_c") }}
+      
+      - name: from_name
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__from_name") }}
+      
+      - name: from_address
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__from_address") }}
+      
+      - name: cc_address
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__cc_address") }}
+      
+      - name: to_address
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__to_address") }}
+      
+      - name: urgency_c
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__urgency_c") }}
+      
+      - name: source_system
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__source_system") }}
+      
+      - name: html_body
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__html_body") }}
+      
+      - name: subject
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__subject") }}
+      
+      - name: intent_c
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__intent_c") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__name") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__status") }}
+      
+      - name: headers
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__headers") }}
+      
+      - name: source
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__source") }}
+      
+      - name: is_externally_visible
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__is_externally_visible") }}
+      
+      - name: is_tracked
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__is_tracked") }}
+      
+      - name: is_opened
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__is_opened") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_salesforce_deel__email_message___fivetran_deleted") }}
+      
+      - name: is_bounced
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__is_bounced") }}
+      
+      - name: email_answered_c
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__email_answered_c") }}
+      
+      - name: is_client_managed
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__is_client_managed") }}
+      
+      - name: is_deleted
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__is_deleted") }}
+      
+      - name: has_attachment
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__has_attachment") }}
+      
+      - name: warrants_a_reply_c
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__warrants_a_reply_c") }}
+      
+      - name: incoming
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__incoming") }}
+      
+      - name: delayed_response_c
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__delayed_response_c") }}
+      
+      - name: response_date_c
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__response_date_c") }}
+      
+      - name: system_modstamp
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__system_modstamp") }}
+      
+      - name: created_date
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__created_date") }}
+      
+      - name: message_date
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__message_date") }}
+      
+      - name: last_modified_date
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__last_modified_date") }}
+      
+      - name: last_opened_date
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__last_opened_date") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_salesforce_deel__email_message___fivetran_synced") }}
+      
+      - name: expected_response_date_c
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__expected_response_date_c") }}
+      
+      - name: first_opened_date
+        description: |
+          {{ doc("stg_salesforce_deel__email_message__first_opened_date") }}
+      

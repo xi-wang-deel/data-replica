@@ -10,24 +10,36 @@ with tasks as (
 
     select
         a.activity_id::string as interaction_key,
-        'WIP' as conversation_key,
+        coalesce(em.thread_identifier, em.client_thread_identifier) as conversation_key,
         'salesforce' as channel,
         b.subject,
-        d.organization_id::string as organization_id,
+        coalesce(d.organization_id::integer, g.organization_id::integer)::string as organization_id,
         d.account_user_email,
+        em.from_address,
+        em.to_address,
+        em.cc_address,
+        em.bcc_address,
         to_timestamp_ntz(b.created_at) as start_at,
         to_timestamp_ntz(b.created_at) as end_at,
         a.description::string as interaction,
+        interaction || ' ' || coalesce(em.from_address, '') || ' ' || coalesce(em.to_address, '') || ' '
+        || coalesce(em.cc_address, '') || ' ' || coalesce(em.bcc_address, '') as string_for_email_extraction,
         'https://deel.lightning.force.com/lightning/r/Task/' || a.activity_id::string || '/view' as url,
         b.activity_owner_role,
-        d.deel_client_profile_id
+        d.deel_client_profile_id,
+        regexp_replace(em.message_identifier, '^<|>$', '') as message_identifier,
+        em.source_system = 'EverReady' or em.text_body ilike '%Created By EverReady%' as is_everready
     from {{ ref('stg_salesforce_deel__tasks') }} as a
         inner join {{ ref('int_salesforce_activities') }} as b
             on a.activity_id = b.activity_id
         inner join {{ ref('int_account_users') }} as d
             on b.account_user_id = d.account_user_id
+        left join {{ ref('stg_salesforce_deel__email_message') }} as em
+            on a.activity_id = em.activity_id
+        left join {{ ref('int_gainsight_activity_timeline') }} as g
+            on em.message_identifier = g.external_id
     where
-        a.activity_type = 'Email'
+        (a.activity_type = 'Email' or a.activity_sub_category = 'Email')
         and d.organization_id is not null
 
 ),
@@ -39,7 +51,7 @@ unique_emails as (
         regexp_substr(f.value::string, '[a-za-z0-9._%+-]+@[a-za-z0-9.-]+\.[a-za-z]{2,}') as email_address_extract
     from tasks as t,
         lateral flatten(
-            input => array_distinct(regexp_substr_all(t.interaction, '<[^<>]*[a-za-z0-9._%+-]+@[a-za-z0-9.-]+\.[a-za-z]{2,}[^<>]*>'))
+            input => array_distinct(regexp_substr_all(t.string_for_email_extraction, '<[^<>]*[a-za-z0-9._%+-]+@[a-za-z0-9.-]+\.[a-za-z]{2,}[^<>]*>'))
         ) as f
     where
         f.value is not null
@@ -63,35 +75,44 @@ participants_query as (
 pre_final as (
 
     select
-        md5(
-            cast(
-                coalesce(cast(t.interaction_key as text), '_dbt_utils_surrogate_key_null_')
-                || '-'
-                || coalesce(cast('salesforce' as text), '_dbt_utils_surrogate_key_null_') as text
-            )
-        ) as interaction_key,
-        t.conversation_key,
+        {{ dbt_utils.generate_surrogate_key(['t.interaction_key', "'salesforce'"]) }} as interaction_key,
+        case
+            when t.conversation_key is null then 'TBD'
+            else {{ dbt_utils.generate_surrogate_key(['t.conversation_key', 't.organization_id', "'salesforce'"]) }}
+        end as conversation_key,
         t.channel,
         t.subject,
         t.organization_id,
-        concat('Contact/Lead: ', t.account_user_email, '\n', 'All Participants: ', pq.participants)
-            as participants,
+        t.message_identifier,
         array_distinct(array_flatten([[t.account_user_email], pq.participants_array])) as participants_array,
-        case
-            when
-                split(regexp_substr(replace(replace(lower(t.interaction), '\n', ' '), '\r', ' '), 'from:(.*?)(to:)', 1, 1, 'e', 1), 'to:')[
-                    0
-                ]::string ilike '%deel.co%'
-                then coalesce(
-                    regexp_substr(lower(t.interaction), 'from:.*<([^>]+)>', 1, 1, 'e', 1),
-                    trim(
-                        split(regexp_substr(replace(replace(lower(t.interaction), '\n', ' '), '\r', ' '), 'from:(.*?)(to:)', 1, 1, 'e', 1), 'to:')[
-                            0
-                        ]::string
+        coalesce(
+            t.from_address,
+            case
+                when
+                    split(regexp_substr(replace(replace(lower(t.interaction), '\n', ' '), '\r', ' '), 'from:(.*?)(to:)', 1, 1, 'e', 1), 'to:')[
+                        0
+                    ]::string ilike '%deel.co%'
+                    then coalesce(
+                        regexp_substr(lower(t.interaction), 'from:.*<([^>]+)>', 1, 1, 'e', 1),
+                        trim(
+                            split(
+                                regexp_substr(replace(replace(lower(t.interaction), '\n', ' '), '\r', ' '), 'from:(.*?)(to:)', 1, 1, 'e', 1), 'to:'
+                            )[
+                                0
+                            ]::string
+                        )
                     )
-                )
-            else t.account_user_email
-        end as sender_email, -- TO-DO: Improve accuracy
+                else t.account_user_email
+            end
+        ) as sender_email, -- TO-DO: Improve accuracy
+        concat(
+            'From: ', coalesce(sender_email, ''), '\n',
+            'To: ', coalesce(t.to_address, 'TBD; See Email Transcript'), '\n',
+            'Cc: ', coalesce(t.cc_address, 'TBD; See Email Transcript'), '\n',
+            'Bcc: ', coalesce(t.bcc_address, 'TBD; See Email Transcript'), '\n',
+            'Contact/Lead: ', t.account_user_email, '\n',
+            'All Participants: ', pq.participants
+        ) as participants,
         t.start_at,
         t.end_at,
         t.interaction,
@@ -111,6 +132,7 @@ final as (
         pf.channel,
         pf.subject,
         pf.organization_id,
+        pf.message_identifier,
         pf.participants,
         pf.participants_array,
         pf.sender_email,

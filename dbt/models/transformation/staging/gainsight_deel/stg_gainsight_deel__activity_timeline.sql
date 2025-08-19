@@ -21,6 +21,7 @@ with final as (
         gs_company_id,
         account_id as sf_account_id,
         user_id as sf_user_id,
+        external_id,
 
         -- Strings
         user_email,

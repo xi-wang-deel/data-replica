@@ -20,6 +20,7 @@ with gs_activity_timeline as (
         gs_user.email as owner_email,
         act.gs_company_id,
         act.sf_account_id,
+        act.external_id,
         act.user_email,
         act.user_name,
         act.notes_plain_text,
@@ -55,15 +56,16 @@ with gs_activity_timeline as (
         act.created_at,
         act.updated_at,
         act._fivetran_synced,
-        gs_company.organization_id,
+        gs_company.organization_id
     from {{ ref('stg_gainsight_deel__activity_timeline') }} as act
-    left join {{ ref('stg_gainsight_deel__company') }} as gs_company
-        on act.gs_company_id = gs_company.gs_company_id
-    left join {{ ref('stg_gainsight_deel__user') }} as gs_user
+        left join {{ ref('stg_gainsight_deel__company') }} as gs_company
+            on act.gs_company_id = gs_company.gs_company_id
+        left join {{ ref('stg_gainsight_deel__user') }} as gs_user
             on act.gs_owner_id = gs_user.gs_user_id
     -- Removing the gong activities that are here to avoid dups (not all gong activities are in GS)
-    where act.source != 'Gong IO'
-    and act.subject not like '%Gong%'
+    where
+        act.source != 'Gong IO'
+        and act.subject not like '%Gong%'
 ),
 
 gong_activities as (
@@ -71,17 +73,17 @@ gong_activities as (
         gc.*,
         cc.object_id as sf_account_id,
         org.organization_id
-    from {{ ref('gong_conversations') }} as gc
+    from {{ ref('int_gong_conversations') }} as gc
         left join {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cc
-            on cc.conversation_key = gc.conversation_key
+            on gc.conversation_key = cc.conversation_key
         left join {{ ref('stg_gong_data_cloud__calls') }} as call
-            on call.conversation_key = gc.conversation_key
+            on gc.conversation_key = call.conversation_key
         left join {{ ref('stg_salesforce_deel__accounts') }} as org
-            on org.account_id = cc.object_id
-        where
-            cc.object_type = 'account'
-            and lower(call.status) = 'completed'
-            and gc.only_deel_attendees = false
+            on cc.object_id = org.account_id
+    where
+        cc.object_type = 'account'
+        and lower(call.status) = 'completed'
+        and gc.only_deel_attendees = false
     -- Some calls are linked to two accounts, we only take one
     qualify row_number() over (partition by gc.salesforce_user_id_list, gc.conversation_id order by call.call_start_date desc) = 1
 ),
@@ -92,58 +94,59 @@ gong_activities_exploded_sf_user as (
         trim(f.value) as sf_owner_id,
         gong_activities.*
     from gong_activities,
-        lateral flatten(input => split(salesforce_user_id_list, '|')) f
+        lateral flatten(input => split(gong_activities.salesforce_user_id_list, '|')) as f
 ),
 
 gong_activity_timeline as (
-        select
-            {{ dbt_utils.generate_surrogate_key(['conversation_id', 'sf_owner_id']) }} as activity_timeline_id,
-            null as sf_creator_id,
-            null as sf_last_modifier_id,
-            null as gs_creator_id,
-            conversation_id as activity_id,
-            null as gs_owner_id,
-            sf_owner_id,
-            null as owner_email,
-            null as gs_company_id,
-            sf_account_id,
-            null as user_email,
-            null as user_name,
-            null as notes_plain_text,
-            'Call' as type_name,
-            null as reporting_category,
-            'Gong' as source,
-            null as notes,
-            conversation_title as subject,
-            null as notes_context,
-            null as notes_one_line_description,
-            null as success_plan_id,
-            null as onboarding_delay_reason,
-            null as onboarding_timeline_update_type,
-            null as escalation_link,
-            null as is_client_visit_request_approval,
-            null as is_escalation,
-            null as is_future_expansion_opp,
-            null as is_gp_pitch,
-            null as is_sent_to_slack,
-            null as has_the_issue_been_escalated,
-            null as is_issue_raised_in_fast_lane,
-            null as is_addressable,
-            null as is_prod_ops_feedback_logged,
-            null as is_approved,
-            null as is_integration_live,
-            null as is_declined_qbr_meeting,
-            null as is_submitted_referral,
-            null as is_decision_maker_attended,
-            call_duration_minutes as duration_in_mins,
-            conversation_start_date as activity_date,
-            conversation_start_date as created_date,
-            conversation_start_date::timestamp as activity_at,
-            conversation_start_date::timestamp as created_at,
-            conversation_start_date::timestamp as updated_at,
-            null as _fivetran_synced,
-            organization_id,
-        from gong_activities_exploded_sf_user
+    select
+        {{ dbt_utils.generate_surrogate_key(['conversation_id', 'sf_owner_id']) }} as activity_timeline_id,
+        null as sf_creator_id,
+        null as sf_last_modifier_id,
+        null as gs_creator_id,
+        conversation_id as activity_id,
+        null as gs_owner_id,
+        sf_owner_id,
+        null as owner_email,
+        null as gs_company_id,
+        sf_account_id,
+        null as external_id,
+        null as user_email,
+        null as user_name,
+        null as notes_plain_text,
+        'Call' as type_name,
+        null as reporting_category,
+        'Gong' as source,
+        null as notes,
+        conversation_title as subject,
+        null as notes_context,
+        null as notes_one_line_description,
+        null as success_plan_id,
+        null as onboarding_delay_reason,
+        null as onboarding_timeline_update_type,
+        null as escalation_link,
+        null as is_client_visit_request_approval,
+        null as is_escalation,
+        null as is_future_expansion_opp,
+        null as is_gp_pitch,
+        null as is_sent_to_slack,
+        null as has_the_issue_been_escalated,
+        null as is_issue_raised_in_fast_lane,
+        null as is_addressable,
+        null as is_prod_ops_feedback_logged,
+        null as is_approved,
+        null as is_integration_live,
+        null as is_declined_qbr_meeting,
+        null as is_submitted_referral,
+        null as is_decision_maker_attended,
+        call_duration_minutes as duration_in_mins,
+        conversation_start_date as activity_date,
+        conversation_start_date as created_date,
+        conversation_start_date::timestamp as activity_at,
+        conversation_start_date::timestamp as created_at,
+        conversation_start_date::timestamp as updated_at,
+        null as _fivetran_synced,
+        organization_id
+    from gong_activities_exploded_sf_user
 ),
 
 activities as (
@@ -188,20 +191,22 @@ activities_enriched as (
         case when su.cs_role like '%director%' or su.cs_role = 'head_of_cs' then true end as is_director_led,
         case when su.cs_role like '%manager%' then true end as is_manager_led,
         case when su.cs_role like '%csm%' then true end as is_csm_led,
-        case when type_name in ('Email', 'Slack/WhatsApp') then true else 0 end as is_low_engagement,
-        case when type_name not in ('Email', 'Slack/WhatsApp') then true else 0 end as is_high_engagement,
-        case when type_name in ('Meeting', 'Client Visit', 'Client Business Review', 'Call') then true else 0 end as is_high_touch_activity,
+        case when act.type_name in ('Email', 'Slack/WhatsApp') then true else 0 end as is_low_engagement,
+        case when act.type_name not in ('Email', 'Slack/WhatsApp') then true else 0 end as is_high_engagement,
+        case when act.type_name in ('Meeting', 'Client Visit', 'Client Business Review', 'Call') then true else 0 end as is_high_touch_activity,
         case
             when is_high_touch_activity and is_director_led and cs.csm_segment like '%L1%' then true
             when is_high_touch_activity and is_manager_led and cs.csm_segment like '%L2%' then true
             when is_high_touch_activity and is_csm_led and cs.csm_segment like '%L3%' then true
         end as is_high_exec_activity,
-        case when is_high_exec_activity
+        case
+            when
+                is_high_exec_activity
                 and row_number() over (
-                    partition by account_id
-                    order by created_at desc
+                    partition by cs.account_id
+                    order by act.created_at desc
                 ) = 1
-            then true
+                then true
         end as is_last_high_exec_activity
     from activities as act
         left join current_onboarding_timeline as onboarding
@@ -225,6 +230,7 @@ final as (
         coalesce(act.owner_email, act.email) as owner_email,
         act.gs_company_id,
         act.sf_account_id,
+        act.external_id,
         act.organization_id,
 
         -- Strings
@@ -271,7 +277,7 @@ final as (
         act.is_last_high_exec_activity,
 
         -- Numerics
-        duration_in_mins,
+        act.duration_in_mins,
 
         -- Dates
         act.activity_date,

@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: salesforce
-    database: RAW
+    database: raw
     tables:
       - name: lead
       - name: lead_20250619
@@ -12,6 +12,7 @@ sources:
       - name: contact_20250619
       - name: user
       - name: account_history
+      - name: email_message
       - name: event
       - name: task
       - name: opportunity_team_member
@@ -33,6 +34,3 @@ sources:
       - name: account_country_insights_c
       - name: contact_history
       - name: lead_history
-
-    freshness:
-      warn_after: { count: 24, period: hour }

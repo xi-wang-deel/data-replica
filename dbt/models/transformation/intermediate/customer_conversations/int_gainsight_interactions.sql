@@ -22,7 +22,11 @@ with tasks as (
         a.type_name,
         a.source
     from {{ ref('int_gainsight_activity_timeline') }} as a
-    where a.type_name in ('Email', 'Call', 'Meeting', 'Slack/WhatsApp')
+        left join {{ ref('int_salesforce_email_interactions') }} as sf -- To remove emails that are already included in Salesforce model
+            on a.external_id = sf.message_identifier
+    where
+        a.type_name in ('Email', 'Call', 'Meeting', 'Slack/WhatsApp')
+        and sf.message_identifier is null
     -- TO-DO: Decide whether to include the following type_name's: 'Client Business Review', 'Success Plan & Meeting', 'Client Visit'
     qualify row_number() over (partition by a.activity_id order by start_at) = 1
 ),
