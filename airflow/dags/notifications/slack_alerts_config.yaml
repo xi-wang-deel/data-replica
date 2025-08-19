@@ -595,7 +595,7 @@
   owner: connectivity
   type: query_output_to_message
   schedule_interval: '0 6 * * *'
-  channel: U05RNF03MN3
+  channel: C0999S652DR
   message: ''
   model: alert_email_template_spam_cooldown
 
