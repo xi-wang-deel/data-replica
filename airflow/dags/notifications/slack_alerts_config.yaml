@@ -591,6 +591,14 @@
   model: alert_accounting_integration_not_activated_no_csm
   message: 'Here are accounting integrations connected but not activated after 6 weeks for clients without a CSM. Please review and follow up. cc: <@U05M68KB188> <@U08C70ZFSL8>'
 
+- name: alert_email_template_spam_cooldown
+  owner: connectivity
+  type: query_output_to_message
+  schedule_interval: '0 6 * * *'
+  channel: C0999S652DR
+  message: ''
+  model: alert_email_template_spam_cooldown
+
 - name: zendesk_abusive_worker_alert
   owner: ops
   type: query_output_to_message

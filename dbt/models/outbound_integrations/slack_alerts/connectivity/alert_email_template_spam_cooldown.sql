@@ -1,0 +1,125 @@
+-- alert_email_template_spam_cooldown
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts'],
+) }}
+
+with bounds as ( -- Date bounds for rolling 7 days
+
+    select
+        dateadd(day, -7, current_date) as start_day,
+        dateadd(day, -1, current_date) as end_day
+
+),
+
+fact_emails as ( -- Base email data filtered for non-test, enabled templates
+
+    select
+        email_sent_at::date as sent_date,
+        email_template_name,
+        email_template_owner_team,
+        lower(trim(email_address)) as recipient_key
+    from {{ ref('fact_emails') }}
+    where
+        is_test_email = false
+        and is_template_disabled = false
+        and has_sent = true
+        and email_source = 'aws'
+        and {{ exclude_internal_emails('email_address') }}
+
+),
+
+dim_templates as ( -- Template metadata with owner team information
+
+    select distinct
+        template_name as email_template_name,
+        owner_team,
+        audiences as audience
+    from {{ ref('dim_notification_templates') }}
+    where is_mandatory = false -- exclude mandatory templates
+
+),
+
+daily_counts as ( -- Daily per-user sends per template
+
+    select
+        fact_emails.sent_date as alert_date,
+        fact_emails.email_template_name,
+        coalesce(nullif(fact_emails.email_template_owner_team, ''), dim_templates.owner_team) as owner_team,
+        dim_templates.audience,
+        fact_emails.recipient_key,
+        count(*) as sends_per_user
+    from fact_emails
+        inner join bounds
+            on
+                fact_emails.sent_date >= bounds.start_day
+                and fact_emails.sent_date <= bounds.end_day
+        left join dim_templates on fact_emails.email_template_name = dim_templates.email_template_name
+    group by 1, 2, 3, 4, 5
+
+),
+
+templates_over_threshold as ( -- Templates exceeding default per-user/day threshold
+
+    select
+        daily_counts.alert_date,
+        daily_counts.email_template_name,
+        daily_counts.owner_team,
+        daily_counts.audience,
+        count(distinct daily_counts.recipient_key) as affected_users
+    from daily_counts
+    where daily_counts.sends_per_user > 5 -- default per-user/day threshold
+    group by 1, 2, 3, 4
+
+),
+
+-- ===== 2) Cooldown (strict 6-day) =====
+base as (  -- yesterday’s candidates
+
+    select
+        alert_date,
+        email_template_name,
+        owner_team,
+        audience,
+        affected_users
+    from templates_over_threshold
+    where alert_date = dateadd(day, -1, current_date)
+
+),
+
+recent as (  -- any alert for same template in prior 6 days
+
+    select
+        email_template_name,
+        max(alert_date) as last_alert_date
+    from templates_over_threshold
+    where alert_date between dateadd(day, -7, current_date) and dateadd(day, -2, current_date)
+    group by 1
+
+),
+
+eligible as (  -- strict cooldown: suppress if any prior exists in window
+    select
+        base.alert_date,
+        base.email_template_name,
+        base.owner_team,
+        base.audience,
+        base.affected_users
+    from base
+        left join recent
+            on base.email_template_name = recent.email_template_name
+    where recent.email_template_name is null
+
+)
+
+select
+    '🚨 High send volume alert' || char(10)
+    || 'Template: ' || email_template_name || char(10)
+    || 'Owner team: ' || coalesce(owner_team, 'unknown') || char(10)
+    || 'Audience: ' || coalesce(to_varchar(audience), 'unknown') || char(10)
+    || 'Affected users: ' || affected_users as message
+from eligible
+order by affected_users desc, email_template_name  -- noqa

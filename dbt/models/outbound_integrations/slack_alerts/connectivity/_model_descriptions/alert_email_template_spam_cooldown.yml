@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_email_template_spam_cooldown
+    config:
+      group: connectivity
+    description: |
+      Detects templates sending >5 emails/user/day and applies a 6-day cooldown to avoid repeat alerts.
+    columns:
+      - name: message
+        description: |
+          {{ doc('alert_email_template_spam_cooldown__message') }}
