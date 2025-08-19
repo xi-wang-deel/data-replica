@@ -329,7 +329,8 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         coalesce(ihr.type in (
             'life_insurance', 'health_benefit', 'mental_health', 'health_allowance', 'life_insurance_plan_cost',
             'health_allowance_plan_cost', 'mental_health_plan_cost'
-        ), false) as is_eor_health_allowance
+        ), false) as is_eor_health_allowance,
+        coalesce(ihr.type = 'health_and_safety_training_cost', false) as is_eor_health_safety_training
 
     from int_hourly_report as ihr
         left join int_finance_contracts as fc
@@ -397,7 +398,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_eor_bonus = false
                 and is_eor_allowance = false
                 and is_eor_extra_month = false
-                and is_eor_health_allowance = false,
+                and is_eor_health_allowance = false
+                and is_eor_health_safety_training = false,
                 total,
                 0
             )
@@ -422,7 +424,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_eor_bonus = false
                 and is_eor_allowance = false
                 and is_eor_extra_month = false
-                and is_eor_health_allowance = false,
+                and is_eor_health_allowance = false
+                and is_eor_health_safety_training = false,
                 total_usd,
                 0
             )
