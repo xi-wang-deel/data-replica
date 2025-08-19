@@ -26,17 +26,17 @@ with final as (
         is_self_assignment,
 
         -- Timestamps
-        due_at,
-        expires_at,
-        deactivated_at,
-        assigned_at,
-        created_at,
-        updated_at,
-        _fivetran_synced,
+        due_at::timestamp_tz as due_at,
+        expires_at::timestamp_tz as expires_at,
+        deactivated_at::timestamp_tz as deactivated_at,
+        assigned_at::timestamp_tz as assigned_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
-    from {{ source('deel_hr_suite', 'assignments') }}
+    from {{ source('deel_hr_suite_stream', 'assignments') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

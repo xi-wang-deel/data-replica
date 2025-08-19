@@ -23,7 +23,7 @@ with final as (
 
         -- Strings
         title,
-        path,
+        path::varchar as path,
         visibility_slug,
         goal_type_slug,
         richtext_description,
@@ -37,22 +37,22 @@ with final as (
         -- Dates
 
         -- Timestamps
-        marked_as_pending_at,
-        _fivetran_synced,
-        rejected_at,
-        created_at,
-        due_at,
-        updated_at,
-        deleted_at,
-        approved_at,
-        starts_at
+        marked_as_pending_at::timestamp_tz as marked_as_pending_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        rejected_at::timestamp_tz as rejected_at,
+        created_at::timestamp_tz as created_at,
+        due_at::timestamp_tz as due_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        approved_at::timestamp_tz as approved_at,
+        starts_at::timestamp_tz as starts_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'goals') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'goals') }}
+    where "_meta/op" != 'd'
 )
 
 select *

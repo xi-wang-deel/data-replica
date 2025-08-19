@@ -24,9 +24,9 @@ with final as (
         created_at::date as created_date,
         updated_at::date as updated_date
 
-    from {{ source('deel_hr_suite', 'survey_submissions') }}
+    from {{ source('deel_hr_suite_stream', 'survey_submissions') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

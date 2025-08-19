@@ -26,17 +26,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        ends_at,
-        updated_at,
-        created_at,
-        starts_at
+        ends_at::timestamp_tz as ends_at,
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
+        starts_at::timestamp_tz as starts_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'goal_cycle_milestones') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'goal_cycle_milestones') }}
+    where "_meta/op" != 'd'
 )
 
 select *

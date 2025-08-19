@@ -28,18 +28,18 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        draft_starts_at,
-        active_starts_at,
-        created_at,
-        ends_at
+        updated_at::timestamp_tz as updated_at,
+        draft_starts_at::timestamp_tz as draft_starts_at,
+        active_starts_at::timestamp_tz as active_starts_at,
+        created_at::timestamp_tz as created_at,
+        ends_at::timestamp_tz as ends_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'goal_cycles') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'goal_cycles') }}
+    where "_meta/op" != 'd'
 )
 
 select *

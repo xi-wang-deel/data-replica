@@ -29,16 +29,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at as _fivetran_synced,
 
         -- Semi-structured data
-        creation_settings as creation_settings_json
+        parse_json(creation_settings) as creation_settings_json
 
-    from {{ source('deel_hr_suite', 'ai_creation_requests') }}
+    from {{ source('deel_hr_suite_stream', 'ai_creation_requests') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

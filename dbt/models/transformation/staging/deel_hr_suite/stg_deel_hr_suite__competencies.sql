@@ -33,18 +33,18 @@ with final as (
         -- Dates
 
         -- Timestamps
-        archived_at,
-        last_activity_at,
-        _fivetran_synced,
-        created_at,
-        updated_at
+        archived_at::timestamp_tz as archived_at,
+        last_activity_at::timestamp_tz as last_activity_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'competencies') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'competencies') }}
+    where "_meta/op" != 'd'
 )
 
 select *

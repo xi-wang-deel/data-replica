@@ -20,8 +20,9 @@ with final as (
         title as survey_title,
         description as survey_description,
         repetition_rrule_string,
-        answering_starts_rrule_string,
-        submitting_deadline_rrule_string,
+        -- removed from source
+        null::varchar as answering_starts_rrule_string,
+        null::varchar as submitting_deadline_rrule_string,
         type_slug,
         created_by_hris_organization_user_id,
 
@@ -30,15 +31,15 @@ with final as (
         published_at::date as published_date,
 
         -- Timestamps
-        published_at,
-        last_edit_at,
-        created_at,
-        updated_at,
-        closed_at,
-        due_at
-    from {{ source('deel_hr_suite', 'surveys') }}
+        published_at::timestamp_tz as published_at,
+        last_edit_at::timestamp_tz as last_edit_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        closed_at::timestamp_tz as closed_at,
+        null::timestamp_tz as due_at
+    from {{ source('deel_hr_suite_stream', 'surveys') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

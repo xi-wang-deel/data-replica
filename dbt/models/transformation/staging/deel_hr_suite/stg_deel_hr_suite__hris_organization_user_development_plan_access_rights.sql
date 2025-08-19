@@ -27,15 +27,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'hris_organization_user_development_plan_access_rights') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'hris_organization_user_development_plan_access_rights') }}
+    where "_meta/op" != 'd'
 )
 
 select *

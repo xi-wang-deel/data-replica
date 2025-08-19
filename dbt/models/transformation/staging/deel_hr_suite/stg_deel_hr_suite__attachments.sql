@@ -24,13 +24,13 @@ with final as (
         lower(attachable_type) as attachable_type,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
-    from {{ source('deel_hr_suite', 'attachments') }}
+    from {{ source('deel_hr_suite_stream', 'attachments') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

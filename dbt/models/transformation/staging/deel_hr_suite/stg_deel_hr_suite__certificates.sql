@@ -35,18 +35,18 @@ with final as (
         -- Dates
 
         -- Timestamps
-        archived_at,
-        created_at,
-        updated_at,
-        published_at,
-        marked_as_deleted_at
+        archived_at::timestamp_tz as archived_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        published_at::timestamp_tz as published_at,
+        marked_as_deleted_at::timestamp_tz as marked_as_deleted_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'certificates') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'certificates') }}
+    where "_meta/op" != 'd'
 )
 
 select *

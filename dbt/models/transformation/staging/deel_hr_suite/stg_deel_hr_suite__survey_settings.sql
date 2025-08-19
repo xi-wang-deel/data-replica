@@ -20,13 +20,13 @@ with final as (
         value as survey_setting_value,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
-    from {{ source('deel_hr_suite', 'survey_settings') }}
+    from {{ source('deel_hr_suite_stream', 'survey_settings') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

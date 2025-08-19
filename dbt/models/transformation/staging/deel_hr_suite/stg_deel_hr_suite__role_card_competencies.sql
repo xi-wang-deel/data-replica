@@ -27,17 +27,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        deleted_at,
-        updated_at,
-        _fivetran_synced,
-        created_at
+        deleted_at::timestamp_tz as deleted_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'role_card_competencies') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'role_card_competencies') }}
+    where "_meta/op" != 'd'
 )
 
 select *

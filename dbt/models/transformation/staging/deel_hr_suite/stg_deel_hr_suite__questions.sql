@@ -33,17 +33,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        published_at,
-        updated_at,
-        _fivetran_synced,
-        created_at
+        published_at::timestamp_tz as published_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'questions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'questions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -34,18 +34,18 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        _fivetran_synced,
-        published_at,
-        starts_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        published_at::timestamp_tz as published_at,
+        starts_at::timestamp_tz as starts_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'review_cycles') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'review_cycles') }}
+    where "_meta/op" != 'd'
 )
 
 select *

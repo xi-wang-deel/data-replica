@@ -20,10 +20,12 @@ with final as (
         assigned_to_hris_organization_user_id,
 
         -- Strings
-        status,
+        -- removed from source
+        null::varchar as status,
         access_rights,
         title,
-        richtext_description,
+        -- removed from source
+        null::varchar as richtext_description,
         status_slug,
 
         -- Numerics
@@ -34,17 +36,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        end_date,
-        updated_at,
-        start_date,
-        created_at
+        end_date::timestamp_tz as end_date,
+        updated_at::timestamp_tz as updated_at,
+        start_date::timestamp_tz as start_date,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'hris_organization_user_development_plans') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'hris_organization_user_development_plans') }}
+    where "_meta/op" != 'd'
 )
 
 select *

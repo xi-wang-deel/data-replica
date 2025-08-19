@@ -23,9 +23,9 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__ai_creation_requests__status_slug") }}
 
-      - name: creation_settings
+      - name: creation_settings_json
         description: |
-          {{ doc("stg_deel_hr_suite__ai_creation_requests__creation_settings") }}
+          {{ doc("stg_deel_hr_suite__ai_creation_requests__creation_settings_json") }}
 
       - name: created_at
         description: |

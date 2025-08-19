@@ -18,7 +18,8 @@ with final as (
 
         -- Strings
         richtext_description,
-        status,
+        -- removed from source
+        null::varchar as status,
 
         -- Numerics
         position,
@@ -28,15 +29,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        created_at
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'hris_organization_user_development_plan_action_items') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'hris_organization_user_development_plan_action_items') }}
+    where "_meta/op" != 'd'
 )
 
 select *

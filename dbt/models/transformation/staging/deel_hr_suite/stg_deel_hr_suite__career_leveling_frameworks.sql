@@ -29,16 +29,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        _fivetran_synced,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'career_leveling_frameworks') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'career_leveling_frameworks') }}
+    where "_meta/op" != 'd'
 )
 
 select *

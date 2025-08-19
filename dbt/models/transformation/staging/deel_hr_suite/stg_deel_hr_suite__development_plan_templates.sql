@@ -21,10 +21,11 @@ with final as (
         duplicated_from_id,
 
         -- Strings
-        status,
+        -- Removed from Source
+        null::varchar as status,
         status_slug,
         title,
-        richtext_description,
+        null::varchar as richtext_description,
 
         -- Numerics
 
@@ -34,17 +35,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        created_at,
-        published_at,
-        archived_at
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
+        published_at::timestamp_tz as published_at,
+        archived_at::timestamp_tz as archived_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'development_plan_templates') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'development_plan_templates') }}
+    where "_meta/op" != 'd'
 )
 
 select *

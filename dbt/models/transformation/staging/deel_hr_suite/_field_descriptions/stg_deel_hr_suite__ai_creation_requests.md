@@ -1,3 +1,5 @@
+# stg_deel_hr_suite__ai_creation_requests
+
 {% docs stg_deel_hr_suite__ai_creation_requests__ai_creation_request_id %}
 A unique identifier for the AI creation request
 {% enddocs %}
@@ -10,7 +12,7 @@ The type of AI creatable entity requested
 The status of the AI creation request represented as a slug
 {% enddocs %}
 
-{% docs stg_deel_hr_suite__ai_creation_requests__creation_settings %}
+{% docs stg_deel_hr_suite__ai_creation_requests__creation_settings_json %}
 The settings and configuration for the AI creation request, stored as a variant
 {% enddocs %}
 

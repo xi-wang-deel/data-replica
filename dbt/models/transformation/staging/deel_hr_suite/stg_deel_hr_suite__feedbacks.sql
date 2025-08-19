@@ -33,22 +33,22 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
-        submitted_at,
-        rejected_by_reviewer_hris_organization_user_at,
-        created_at,
-        updated_at,
-        shared_at,
-        approved_at,
-        approved_by_reviewer_hris_organization_user_at,
-        rejected_at
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        submitted_at::timestamp_tz as submitted_at,
+        rejected_by_reviewer_hris_organization_user_at::timestamp_tz as rejected_by_reviewer_hris_organization_user_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        shared_at::timestamp_tz as shared_at,
+        approved_at::timestamp_tz as approved_at,
+        approved_by_reviewer_hris_organization_user_at::timestamp_tz as approved_by_reviewer_hris_organization_user_at,
+        rejected_at::timestamp_tz as rejected_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'feedbacks') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'feedbacks') }}
+    where "_meta/op" != 'd'
 )
 
 select *

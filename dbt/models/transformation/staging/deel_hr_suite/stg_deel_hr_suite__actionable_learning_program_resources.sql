@@ -26,16 +26,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        due_at,
-        created_at,
-        updated_at
+        due_at::timestamp_tz as due_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'actionable_learning_program_resources') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'actionable_learning_program_resources') }}
+    where "_meta/op" != 'd'
 )
 
 select *

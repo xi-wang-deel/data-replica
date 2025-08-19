@@ -22,23 +22,23 @@ with final as (
         value,
 
         -- Numerics
-        normalized_value_percentage,
+        try_cast(normalized_value_percentage::varchar as number(5, 2)) as normalized_value_percentage,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
-        created_at,
-        updated_at
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'goal_progresses') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'goal_progresses') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -28,18 +28,18 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        created_at,
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
-        new_state,
-        changed_fields,
-        old_state
+        parse_json(new_state) as new_state,
+        parse_json(changed_fields) as changed_fields,
+        parse_json(old_state) as old_state
 
         -- Other
 
-    from {{ source('deel_hr_suite', 'activity_logs') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_hr_suite_stream', 'activity_logs') }}
+    where "_meta/op" != 'd'
 )
 
 select *
