@@ -438,15 +438,17 @@ epics_fields as (--retrieve all Epics info by epic_key/child&parent
         issues0.issue_id as epic_issue_id,
         source_epic.epic_name,
         source_epic.epic_key,
+        source_epic.epic_issue_id as epic_issue_id_direct,
         try_cast(aifhf.epic_value as integer) as epic_value,
         source_epic1.epic_issue_id as epic_value_issue_id,
         source_epic1.epic_key as epic_value_key,
         source_epic1.epic_name as epic_value_name,
-        issues4.issue_id as epic_issue_id2,
-        issues4.issue_key as epic_key2,
         coalesce(issues.issue_id, issues2.issue_id, issues3.issue_id, issues4.issue_id) as top_epic_issue_id,
         coalesce(issues.issue_key, issues2.issue_key, issues3.issue_key, issues4.issue_key) as top_epic_key,
-        issues4.issue_summary as epic_parent_id_summary,
+        coalesce(issues.issue_summary, issues2.issue_summary, issues3.issue_summary, issues4.issue_summary) as top_epic_name,
+        issues4.issue_id as epic_parent_id_issue_id,
+        issues4.issue_key as epic_parent_id_issue_key,
+        issues4.issue_summary as epic_parent_id_issue_summary,
         source_epic2.name as epic_parent1_epic_name,
         ijc_fields.high_value
 
@@ -478,7 +480,7 @@ epics_fields as (--retrieve all Epics info by epic_key/child&parent
             on source_epic2.epic_key = coalesce(issues.issue_key, issues2.issue_key, issues3.issue_key, issues4.issue_key)
         left join int_jira_changelogs_fields as ijc_fields
             on ijc_fields.issue_id = coalesce(try_cast(aifhf.epic_value as integer), issues4.issue_id, source_epic.epic_issue_id)
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
 ),
 
 last_comment as (--retrieve Comments aggregated info
@@ -638,13 +640,13 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_release_type,
         aifhf.gtm_rollout_plan,
         aifhf.gtm_product_feature,
-        product_feature_details.product_team as product_feature_product_team,
-        product_feature_details.product_vertical as product_feature_product_vertical,
-        product_feature_details.product_manager as product_feature_product_manager,
-        product_feature_details.product_head as product_feature_product_head,
-        product_feature_details.product_director as product_feature_product_director,
-        product_feature_details.engineering_manager as product_feature_engineering_manager,
-        product_feature_details.engineering_director as product_feature_engineering_director,
+        prod_feat_details.product_team as product_feature_product_team,
+        prod_feat_details.product_vertical as product_feature_product_vertical,
+        prod_feat_details.product_manager as product_feature_product_manager,
+        prod_feat_details.product_head as product_feature_product_head,
+        prod_feat_details.product_director as product_feature_product_director,
+        prod_feat_details.engineering_manager as product_feature_engineering_manager,
+        prod_feat_details.engineering_director as product_feature_engineering_director,
         aifhf.gtm_this_ticket_is_related_to,
         aifhf.gtm_pmm,
         aifhf.gtm_product_director,
@@ -1465,23 +1467,38 @@ final as ( -- final to combine all CTEs
         frtime.first_response_time,
         coalesce(frtime.number_of_comments, 0) as number_of_comments,
         last_comment.last_comment_date,
-        case
-            when ilspr.issue_type = 'Epic' and epic_fs.epic_name is null then ilspr.issue_summary
-            when epic_fs.epic_name is null and epic_fs.epic_value_name is null then epic_fs.epic_parent_id_summary
-            when epic_fs.epic_name is null then epic_fs.epic_value_name
-            else epic_fs.epic_name
-        end as epic_name,
-        coalesce(epic_fs.epic_value, epic_fs.epic_issue_id2, epic_fs.epic_value_issue_id) as epic_issue_id,
-        iff(ilspr.issue_type = 'Epic', null, coalesce(epic_fs.epic_key, epic_fs.epic_value_key, epic_fs.epic_key2)) as epic_key,
-        case
-            when ilspr.issue_type = 'Epic' and epic_fs.epic_name is null then ilspr.issue_summary
-            when epic_fs.epic_name is null and epic_fs.epic_value_name is null then epic_fs.epic_parent1_epic_name
-            when epic_fs.epic_name is null then epic_fs.epic_value_name
-            else epic_fs.epic_name
-        end as top_epic_name,
-        coalesce(epic_fs.top_epic_issue_id, epic_fs.epic_issue_id) as top_epic_issue_id,
-        ---reviewed_line reference
-        iff(ilspr.issue_type = 'Epic', null, coalesce(epic_fs.top_epic_key, epic_fs.epic_key, epic_fs.epic_value_key)) as top_epic_key,
+        coalesce(
+            epic_fs.epic_value_name,
+            epic_fs.epic_parent_id_issue_summary,
+            epic_fs.epic_name
+        ) as epic_name,
+        coalesce(
+            epic_fs.epic_value_issue_id,
+            epic_fs.epic_parent_id_issue_id,
+            epic_fs.epic_issue_id_direct
+        ) as epic_issue_id,
+        coalesce(
+            epic_fs.epic_value_key,
+            epic_fs.epic_parent_id_issue_key,
+            epic_fs.epic_key
+        ) as epic_key,
+        coalesce(
+            epic_fs.top_epic_name,
+            epic_fs.epic_name,
+            epic_fs.epic_value_name,
+            ilspr.issue_summary
+        ) as top_epic_name,
+        coalesce(
+            epic_fs.top_epic_issue_id,
+            epic_fs.epic_issue_id,
+            epic_fs.epic_value_issue_id
+        ) as top_epic_issue_id,
+        coalesce(
+            epic_fs.top_epic_key,
+            epic_fs.epic_key,
+            epic_fs.epic_value_key,
+            ilspr.issue_key
+        ) as top_epic_key,
         case
             when ilspr.project_name in ('Contracts') and ilspr.issue_type = 'Bug'
                 then 'Contracts'
@@ -1648,10 +1665,10 @@ final as ( -- final to combine all CTEs
                 and jgm3.field_name = 'transformed_issue_type'
         left join deel_org_chart as assignee_org
             on ilspr.assignee_email = assignee_org.deel_work_email
-        left join gtm_product_feature_details as product_feature_details
+        left join gtm_product_feature_details as prod_feat_details
             on
-                aifhf.gtm_product_feature = product_feature_details.product_feature_list
-                and product_feature_details.row_rank = 1
+                aifhf.gtm_product_feature = prod_feat_details.product_feature_list
+                and prod_feat_details.row_rank = 1
 
 
 )

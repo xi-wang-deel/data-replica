@@ -4360,37 +4360,37 @@ Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__epic_name %}
-Service Desk:  Combination of Epic Issue Name + Customization to retrieve gaps in JIRA proper usage -
+Service Desk:  Combination of Epic Issue Name OR Parent Issue Name (if available)
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__epic_issue_id %}
-Service Desk:  Combination of Epic Issue ID + Customization to retrieve gaps in JIRA proper usage -
+Service Desk:  Combination of Epic Issue ID OR Parent Issue ID (if available) -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__epic_key %}
-Service Desk:  Combination of Epic Issue Key + Customization to retrieve gaps in JIRA proper usage -
+Service Desk:  Combination of Epic Issue Key OR Parent Issue Key (if available) -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__top_epic_name %}
-Service Desk:  Combination of Epic Names + Customization to retrieve gaps in JIRA proper usage -
+Service Desk:  Retribes the Name of the Top-Level Issue in the project hierarchy. For ex: Objetives. -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__top_epic_issue_id %}
-Service Desk:  Combination of Epic IDs + Customization to retrieve gaps in JIRA proper usage -
+Service Desk:  Retribes the ID of the Top-Level Issue in the project hierarchy. For ex: Objetives. -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__top_epic_key %}
-Service Desk:  Combination of Epic Key + Customization to retrieve gaps in JIRA proper usage -
+Service Desk:  Retribes the Key of the Top-Level Issue in the project hierarchy. For ex: Objetives. -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
