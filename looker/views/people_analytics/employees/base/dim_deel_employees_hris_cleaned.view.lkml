@@ -730,6 +730,12 @@ view: dim_deel_employees_hris_cleaned {
     description: "The hierarchy structure of the managers. It brings the name of every manager beginning from the direct manager all the way up to the CEO."
   }
 
+  dimension: manager_route_inclusive {
+    type: string
+    sql: ${TABLE}.manager_route_inclusive ;;
+    description: "The hierarchy structure of the managers, including the own worker as the first entry"
+  }
+
   dimension: sales_region {
     type: string
     sql: ${TABLE}.sales_region ;;

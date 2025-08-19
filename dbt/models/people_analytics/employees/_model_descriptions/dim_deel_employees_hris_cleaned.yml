@@ -687,3 +687,7 @@ models:
       - name: team
         description: |
           {{ doc("dim_deel_employees_hris_cleaned__team") }}
+
+      - name: manager_route_inclusive
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__manager_route_inclusive") }}

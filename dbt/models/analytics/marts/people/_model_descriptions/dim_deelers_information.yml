@@ -24,9 +24,9 @@ models:
         description: |
           {{ doc('ddd_int_employment_terms__client_legal_entity_id') }}
 
-      - name: contract_id
+      - name: contract_oid
         description: |
-          {{ doc('ddd_int_workers__contract_id') }}
+          {{ doc('stg_deel_public__contract__contract_oid') }}
 
       - name: preferred_first_name
         description: |

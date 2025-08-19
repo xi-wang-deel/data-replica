@@ -15,7 +15,7 @@ with final as (
         -- IDs
         hris_employment_id,
         legal_entity_id,
-        contract_id,
+        contract_id as contract_oid,
         external_id,
         deel_people_id,
         slack_user_id,

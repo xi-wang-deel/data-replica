@@ -51,3 +51,7 @@ The conditions are:
 {% docs dim_deel_employees_hris_cleaned__team %}
 Description of the Team coming from the custom fields.
 {% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__manager_route_inclusive %}
+The hierarchy structure of the managers, including the own worker as the first entry
+{% enddocs %}

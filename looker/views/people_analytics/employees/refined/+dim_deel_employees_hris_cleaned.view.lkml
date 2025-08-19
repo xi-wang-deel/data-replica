@@ -35,7 +35,7 @@ view: +dim_deel_employees_hris_cleaned {
   measure: number_of_onboarding_workers {
     type: count_distinct
     sql: ${worker_id} ;;
-    filters: [worker_status: "onboarding"]
+    filters: [detailed_status: "onboarding"]
     drill_fields: [detail*]
     description: "Number of Workers that are currently onboarding"
   }

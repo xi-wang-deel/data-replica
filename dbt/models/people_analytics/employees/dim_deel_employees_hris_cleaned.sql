@@ -9,7 +9,6 @@
     )
 }}
 
-
 with workers_info as (
     select
         *
@@ -434,6 +433,7 @@ final as (
         {%- for i in range(2,11) %}
             mm.manager_level_{{ i }},
         {% endfor %}
+        concat(wi.preferred_name, ' / ', coalesce(mm.manager_route, '')) as manager_route_inclusive,
         mm.manager_route,
         mm.manager_email_route,
 
