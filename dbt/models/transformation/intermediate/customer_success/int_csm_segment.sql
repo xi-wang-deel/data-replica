@@ -135,8 +135,7 @@ csm_segment_base as (
             as is_org_it_only,
         case when ac.count_eor_contracts_active = 1 and ac.count_total_contracts_active = ac.count_eor_contracts_active then true end
             as is_one_eor_only,
-        case when ac.count_eor_contracts_active > 1 and ac.count_total_contracts_active = ac.count_eor_contracts_active then true end
-            as is_multiple_eor,
+        case when ac.count_eor_contracts_active > 1 then true end as is_multiple_eor,
         case
             when deel_engage.total_deel_engage_arr = arr_saas.total_arr_saas_without_hris and arr_saas.total_arr_saas_without_hris != 0 then true
         end as is_deel_engage_only
