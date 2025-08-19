@@ -38,6 +38,7 @@ include: "/looker/views/ops/jira/*/*fact_jira_slas.view.lkml"
 include: "/looker/views/payroll/global_payroll/*/*dim_gp_entities.view.lkml"
 
 include: "/looker/views/reporting/success/*/*rpt_big_dot_gtm_pipeline.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_cs_headcount_planning.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_cs_onboarding_readiness.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_cs_reporting_tool_usage.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_eor_termination_fact_jira.view.lkml"
@@ -499,6 +500,12 @@ explore: payspace_professional_services {
 explore: rpt_big_dot_gtm_pipeline {
   label: "BigDOT GTM"
   view_label: "BigDOT GTM"
+}
+
+explore: rpt_cs_headcount_planning {
+  label: "CS Headcount Planning"
+  description: "This report is used to provide data on CSM headcounts, and support headcount planning decisions."
+  view_label: ">> 1.0. CS Headcount Planning"
 }
 
 explore: rpt_cs_onboarding_readiness {

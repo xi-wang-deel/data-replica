@@ -122,29 +122,29 @@ view: cs_workforce_management {
     description: "Same as CSM Segment Final, but breaking out 'PEO' as a separate segment for clients with 10 or more PEO orgs in their BoB."
   }
 
-  dimension: organization_count_ {
+  dimension: count_organizations_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count ;;
+    sql: ${TABLE}.count_organizations ;;
     description: "Number of organizations managed by the CSM at the reporting date."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_excluding_scale_ {
+  dimension: count_organizations_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_excluding_scale ;;
-    description: "Number of organizations managed by the CSM at the reporting date, excluding clients in the Scale segment.."
+    sql: ${TABLE}.count_organizations_excluding_scale ;;
+    description: "Number of organizations managed by the CSM at the reporting date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_product_weight_ {
+  dimension: count_organizations_product_weight_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_product_weight ;;
-    description: "Organization count adjusted considering the type of products contracted (considering the product with the highest weight per organization):
+    sql: ${TABLE}.count_organizations_product_weight ;;
+    description: "Weighted sum of organizations adjusted considering the type of products contracted (considering the product with the highest weight per organization):
     * PEO: 1.50
     * GP: 1.50
     * USP: 1.25
@@ -155,11 +155,11 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: organization_count_product_weight_excluding_scale_ {
+  dimension: count_organizations_product_weight_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_product_weight_excluding_scale ;;
-    description: "Organization count adjusted considering the type of products contracted (considering the product with the highest weight per organization), excluding clients in the Scale segment:
+    sql: ${TABLE}.count_organizations_product_weight_excluding_scale ;;
+    description: "Weighted sum of organizations adjusted considering the type of products contracted (considering the product with the highest weight per organization), excluding clients in the Scale segment:
     * PEO: 1.50
     * GP: 1.50
     * USP: 1.25
@@ -170,163 +170,163 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: organization_count_entl1_ {
+  dimension: count_organizations_entl1_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_entl1 ;;
+    sql: ${TABLE}.count_organizations_entl1 ;;
     description: "Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_entl2_ {
+  dimension: count_organizations_entl2_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_entl2 ;;
+    sql: ${TABLE}.count_organizations_entl2 ;;
     description: "Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_entl3_ {
+  dimension: count_organizations_entl3_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_entl3 ;;
+    sql: ${TABLE}.count_organizations_entl3 ;;
     description: "Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_mml1_ {
+  dimension: count_organizations_mml1_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_mml1 ;;
+    sql: ${TABLE}.count_organizations_mml1 ;;
     description: "Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_mml2_ {
+  dimension: count_organizations_mml2_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_mml2 ;;
+    sql: ${TABLE}.count_organizations_mml2 ;;
     description: "Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_mml3_ {
+  dimension: count_organizations_mml3_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_mml3 ;;
+    sql: ${TABLE}.count_organizations_mml3 ;;
     description: "Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_smbl1_ {
+  dimension: count_organizations_smbl1_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_smbl1 ;;
+    sql: ${TABLE}.count_organizations_smbl1 ;;
     description: "Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_smbl2_ {
+  dimension: count_organizations_smbl2_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_smbl2 ;;
+    sql: ${TABLE}.count_organizations_smbl2 ;;
     description: "Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_smbl3_ {
+  dimension: count_organizations_smbl3_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_smbl3 ;;
+    sql: ${TABLE}.count_organizations_smbl3 ;;
     description: "Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Date."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_entl1_excluding_scale_ {
+  dimension: count_organizations_entl1_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_entl1_excluding_scale ;;
+    sql: ${TABLE}.count_organizations_entl1_excluding_scale ;;
     description: "Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_entl2_excluding_scale_ {
+  dimension: count_organizations_entl2_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_entl2_excluding_scale ;;
+    sql: ${TABLE}.count_organizations_entl2_excluding_scale ;;
     description: "Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_entl3_excluding_scale_ {
+  dimension: count_organizations_entl3_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_entl3_excluding_scale ;;
+    sql: ${TABLE}.count_organizations_entl3_excluding_scale ;;
     description: "Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_mml1_excluding_scale_ {
+  dimension: count_organizations_mml1_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_mml1_excluding_scale ;;
+    sql: ${TABLE}.count_organizations_mml1_excluding_scale ;;
     description: "Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_mml2_excluding_scale_ {
+  dimension: count_organizations_mml2_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_mml2_excluding_scale ;;
+    sql: ${TABLE}.count_organizations_mml2_excluding_scale ;;
     description: "Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_mml3_excluding_scale_ {
+  dimension: count_organizations_mml3_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_mml3_excluding_scale ;;
+    sql: ${TABLE}.count_organizations_mml3_excluding_scale ;;
     description: "Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_smbl1_excluding_scale_ {
+  dimension: count_organizations_smbl1_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_smbl1_excluding_scale ;;
+    sql: ${TABLE}.count_organizations_smbl1_excluding_scale ;;
     description: "Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_smbl2_excluding_scale_ {
+  dimension: count_organizations_smbl2_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_smbl2_excluding_scale ;;
+    sql: ${TABLE}.count_organizations_smbl2_excluding_scale ;;
     description: "Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes
   }
 
-  dimension: organization_count_smbl3_excluding_scale_ {
+  dimension: count_organizations_smbl3_excluding_scale_ {
     group_label: "Metrics"
     type: number
-    sql: ${TABLE}.organization_count_smbl3_excluding_scale ;;
+    sql: ${TABLE}.count_organizations_smbl3_excluding_scale ;;
     description: "Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Date, excluding clients in the Scale segment."
     value_format_name: decimal_0
     hidden: yes

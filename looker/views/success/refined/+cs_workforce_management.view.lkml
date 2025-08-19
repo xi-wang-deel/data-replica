@@ -33,18 +33,18 @@ view: +cs_workforce_management {
     description: "Select an option for what the workload calculation should be based on."
   }
 
-  parameter: organization_count_total_calculation_parameter {
+  parameter: count_organizations_total_calculation_parameter {
     type: unquoted
     allowed_value: {
-      label: "Organization Count"
-      value: "organization_count"
+      label: "Count Organizations"
+      value: "count_organizations"
     }
     allowed_value: {
-      label: "Organization Count w/ Product Weight"
-      value: "organization_count_product_weight"
+      label: "Count Organizations w/ Product Weight"
+      value: "count_organizations_product_weight"
     }
-    default_value: "organization_count"
-    description: "Select an option for what the organization count total calculation should be based on."
+    default_value: "count_organizations"
+    description: "Select an option for what the Count Organizations total calculation should be based on."
   }
 
   parameter: scale_exclusion_parameter {
@@ -74,8 +74,8 @@ view: +cs_workforce_management {
       cs_workforce_management.csm_region_final,
       cs_workforce_management.csm_sub_region_final,
       cs_workforce_management.csm_client_csm_segment_final,
-      cs_workforce_management.organization_count,
-      cs_workforce_management.organization_count_product_weight,
+      cs_workforce_management.count_organizations,
+      cs_workforce_management.count_organizations_product_weight,
       cs_workforce_management.max_logos,
       cs_workforce_management.csm_book_size_usd,
       cs_workforce_management.workload_org_count,
@@ -92,25 +92,25 @@ view: +cs_workforce_management {
 
 #{
 
-  dimension: organization_count {
+  dimension: count_organizations {
     group_label: "Numeric Dimensions"
-    label: "Organization Count"
+    label: "Count Organizations"
     description: "Number of organizations managed by the CSM at the Reporting Month."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${organization_count_excluding_scale_}
+        ${count_organizations_excluding_scale_}
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${organization_count_}
+        ${count_organizations_}
       {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
   }
 
-  dimension: organization_count_product_weight {
+  dimension: count_organizations_product_weight {
     group_label: "Numeric Dimensions"
-    label: "Organization Count w/ Product Weight"
-    description: "Organization count adjusted considering the type of products contracted (considering the product with the highest weight per organization):
+    label: "Count Organizations w/ Product Weight"
+    description: "Count of organizations adjusted considering the type of products contracted (considering the product with the highest weight per organization):
     * PEO: 1.50
     * GP: 1.50
     * USP: 1.25
@@ -119,144 +119,144 @@ view: +cs_workforce_management {
     * (Other): 0.25."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${organization_count_product_weight_excluding_scale_}
+        ${count_organizations_product_weight_excluding_scale_}
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${organization_count_product_weight_}
+        ${count_organizations_product_weight_}
       {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
   }
 
-  dimension: organization_count_entl1 {
+  dimension: count_organizations_entl1 {
     group_label: "Numeric Dimensions"
-    label: "Organization Count (ENT L1)"
+    label: "Count Organizations (ENT L1)"
     description: "Number of organizations in the 'ENT L1' CSM segment managed by the CSM at the Reporting Month."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${organization_count_entl1_excluding_scale_}
+        ${count_organizations_entl1_excluding_scale_}
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${organization_count_entl1_}
+        ${count_organizations_entl1_}
       {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
   }
 
-  dimension: organization_count_entl2 {
+  dimension: count_organizations_entl2 {
     group_label: "Numeric Dimensions"
-    label: "Organization Count (ENT L2)"
+    label: "Count Organizations (ENT L2)"
     description: "Number of organizations in the 'ENT L2' CSM segment managed by the CSM at the Reporting Month."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${organization_count_entl2_excluding_scale_}
+        ${count_organizations_entl2_excluding_scale_}
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${organization_count_entl2_}
+        ${count_organizations_entl2_}
       {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
   }
 
-  dimension: organization_count_entl3 {
+  dimension: count_organizations_entl3 {
     group_label: "Numeric Dimensions"
-    label: "Organization Count (ENT L3)"
+    label: "Count Organizations (ENT L3)"
     description: "Number of organizations in the 'ENT L3' CSM segment managed by the CSM at the Reporting Month."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${organization_count_entl3_excluding_scale_}
+        ${count_organizations_entl3_excluding_scale_}
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${organization_count_entl3_}
+        ${count_organizations_entl3_}
       {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
   }
 
-  dimension: organization_count_mml1 {
+  dimension: count_organizations_mml1 {
     group_label: "Numeric Dimensions"
-    label: "Organization Count (MM L1)"
+    label: "Count Organizations (MM L1)"
     description: "Number of organizations in the 'MM L1' CSM segment managed by the CSM at the Reporting Month."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${organization_count_mml1_excluding_scale_}
+        ${count_organizations_mml1_excluding_scale_}
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${organization_count_mml1_}
+        ${count_organizations_mml1_}
       {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
   }
 
-  dimension: organization_count_mml2 {
+  dimension: count_organizations_mml2 {
     group_label: "Numeric Dimensions"
-    label: "Organization Count (MM L2)"
+    label: "Count Organizations (MM L2)"
     description: "Number of organizations in the 'MM L2' CSM segment managed by the CSM at the Reporting Month."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${organization_count_mml2_excluding_scale_}
+        ${count_organizations_mml2_excluding_scale_}
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${organization_count_mml2_}
+        ${count_organizations_mml2_}
       {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
   }
 
-  dimension: organization_count_mml3 {
+  dimension: count_organizations_mml3 {
     group_label: "Numeric Dimensions"
-    label: "Organization Count (MM L3)"
+    label: "Count Organizations (MM L3)"
     description: "Number of organizations in the 'MM L3' CSM segment managed by the CSM at the Reporting Month."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${organization_count_mml3_excluding_scale_}
+        ${count_organizations_mml3_excluding_scale_}
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${organization_count_mml3_}
+        ${count_organizations_mml3_}
       {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
   }
 
-  dimension: organization_count_smbl1 {
+  dimension: count_organizations_smbl1 {
     group_label: "Numeric Dimensions"
-    label: "Organization Count (SMB L1)"
+    label: "Count Organizations (SMB L1)"
     description: "Number of organizations in the 'SMB L1' CSM segment managed by the CSM at the Reporting Month."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${organization_count_smbl1_excluding_scale_}
+        ${count_organizations_smbl1_excluding_scale_}
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${organization_count_smbl1_}
+        ${count_organizations_smbl1_}
       {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
   }
 
-  dimension: organization_count_smbl2 {
+  dimension: count_organizations_smbl2 {
     group_label: "Numeric Dimensions"
-    label: "Organization Count (SMB L2)"
+    label: "Count Organizations (SMB L2)"
     description: "Number of organizations in the 'SMB L2' CSM segment managed by the CSM at the Reporting Month."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${organization_count_smbl2_excluding_scale_}
+        ${count_organizations_smbl2_excluding_scale_}
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${organization_count_smbl2_}
+        ${count_organizations_smbl2_}
       {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
   }
 
-  dimension: organization_count_smbl3 {
+  dimension: count_organizations_smbl3 {
     group_label: "Numeric Dimensions"
-    label: "Organization Count (SMB L3)"
+    label: "Count Organizations (SMB L3)"
     description: "Number of organizations in the 'SMB L3' CSM segment managed by the CSM at the Reporting Month."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${organization_count_smbl3_excluding_scale_}
+        ${count_organizations_smbl3_excluding_scale_}
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${organization_count_smbl3_}
+        ${count_organizations_smbl3_}
       {% endif %}
     ;;
     type: number
@@ -296,108 +296,58 @@ view: +cs_workforce_management {
     value_format_name: decimal_0
     drill_fields: [workload_detail*]
   }
-  #---------------------#
 
-  #---HEADCOUNT METRICS---#
-  measure: dynamic_headcount_delta {
-    group_label: "Headcount Metrics"
-    label: "Dynamic Headcount Delta"
-    description: "Difference between available headcount and required headcount, taking into account the maximum number of logos and the organization count total based on the selected parameter."
-    sql: ${dynamic_organization_count_delta} / nullif(${avg_max_logos}, 0) ;;
-    type: number
-    value_format_name: decimal_1
-    drill_fields: [workload_detail*]
-  }
-  #-----------------------#
-
-  #---ORG-COUNT METRICS---#
-  measure: avg_max_logos {
-    group_label: "Org-Count Metrics"
-    label: "AVG Max Logos"
-    description: "Maximum number of organizations, taking into account the CSMs' region and CSM segment - to be used in Headcount Metrics only."
-    sql: ${max_logos} ;;
-    type: average
-    value_format_name: decimal_0
-    drill_fields: [workload_detail*]
-    hidden: yes
-  }
-
-  measure: max_logos_total {
-    group_label: "Org-Count Metrics"
-    label: "Max Logos Total"
-    description: "Maximum number of organizations, taking into account the CSMs' region and CSM segment."
-    sql: ${max_logos} ;;
-    type: sum
-    value_format_name: decimal_0
-    drill_fields: [workload_detail*]
-  }
-
-  measure: organization_count_total {
-    group_label: "Org-Count Metrics"
-    label: "Organization Count Total"
+  measure: count_organizations_total {
+    group_label: "General Metrics"
+    label: "Count Organizations Total"
     description: "Number of total organizations managed at the Reporting Month."
-    sql: ${organization_count} ;;
+    sql: ${count_organizations} ;;
     type: sum
     value_format_name: decimal_0
     drill_fields: [workload_detail*]
   }
 
-  measure: organization_count_product_weight_total {
-    group_label: "Org-Count Metrics"
-    label: "Organization Count w/ Product Weight Total"
-    description: "Organization count adjusted considering the type of products contracted (considering the product with the highest weight per organization):
+  measure: count_organizations_product_weight_total {
+    group_label: "General Metrics"
+    label: "Count Organizations w/ Product Weight Total"
+    description: "Weighted sum of total organizations adjusted considering the type of products contracted (considering the product with the highest weight per organization):
     * PEO: 1.50
     * GP: 1.50
     * USP: 1.25
     * EOR: 1.00
     * IC: 0.50
     * (Other): 0.25"
-    sql: ${organization_count_product_weight} ;;
+    sql: ${count_organizations_product_weight} ;;
     type: sum
     value_format_name: decimal_0
     drill_fields: [workload_detail*]
   }
 
-  measure: dynamic_organization_count_total {
-    group_label: "Org-Count Metrics"
-    label: "Dynamic Organization Count Total"
-    description: "Organization count total based on the selected parameter."
+  measure: dynamic_count_organizations_total {
+    group_label: "General Metrics"
+    label: "Dynamic Count Organizations Total"
+    description: "Count of total organizations total based on the selected parameter."
     sql:
-      {% if organization_count_total_calculation_parameter._parameter_value == 'organization_count' %}
-        ${organization_count_total}
-      {% elsif organization_count_total_calculation_parameter._parameter_value == 'organization_count_product_weight' %}
-        ${organization_count_product_weight_total}
+      {% if count_organizations_total_calculation_parameter._parameter_value == 'count_organizations' %}
+        ${count_organizations_total}
+      {% elsif count_organizations_total_calculation_parameter._parameter_value == 'count_organizations_product_weight' %}
+        ${count_organizations_product_weight_total}
       {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
     drill_fields: [workload_detail*]
   }
+  #---------------------#
 
-  measure: dynamic_organization_count_delta {
-    group_label: "Org-Count Metrics"
-    label: "Dynamic Organization Count Delta"
-    description: "Difference between the maximum number of logos and the organization count total based on the selected parameter."
-    sql: ${max_logos_total} - ${dynamic_organization_count_total} ;;
+  #---HEADCOUNT METRICS---#
+  measure: dynamic_headcount_delta {
+    group_label: "Headcount Metrics"
+    label: "Dynamic Headcount Delta"
+    description: "Difference between available headcount and required headcount, taking into account the maximum number of logos and the Count Organizations total based on the selected parameter."
+    sql: ${dynamic_count_organizations_delta} / nullif(${avg_max_logos}, 0) ;;
     type: number
-    value_format_name: decimal_0
-    drill_fields: [workload_detail*]
-  }
-
-  measure: dynamic_used_team_capacity {
-    group_label: "Org-Count Metrics"
-    label: "Dynamic Used Team Capacity"
-    description: "Percentage of Max Logos that is already being 'used', taking into account the organization count total based on the selected parameter."
-    sql:
-      {% if organization_count_total_calculation_parameter._parameter_value == 'organization_count' %}
-        ${organization_count_total}
-      {% elsif organization_count_total_calculation_parameter._parameter_value == 'organization_count_product_weight' %}
-        ${organization_count_product_weight_total}
-      {% endif %}
-      /
-      nullif(${max_logos_total}, 0) ;;
-    type: number
-    value_format_name: percent_0
+    value_format_name: decimal_1
     drill_fields: [workload_detail*]
   }
   #-----------------------#
@@ -445,12 +395,33 @@ view: +cs_workforce_management {
   #---------------------#
 
   #---WORKLOAD METRICS---#
+  measure: avg_max_logos {
+    group_label: "Workload Metrics"
+    label: "AVG Max Logos"
+    description: "Maximum number of organizations, taking into account the CSMs' region and CSM segment - to be used in Headcount Metrics only."
+    sql: ${max_logos} ;;
+    type: average
+    value_format_name: decimal_0
+    drill_fields: [workload_detail*]
+    hidden: yes
+  }
+
+  measure: max_logos_total {
+    group_label: "Workload Metrics"
+    label: "Max Logos Total"
+    description: "Maximum number of organizations, taking into account the CSMs' region and CSM segment."
+    sql: ${max_logos} ;;
+    type: sum
+    value_format_name: decimal_0
+    drill_fields: [workload_detail*]
+  }
+
   measure: workload_org_count {
     group_label: "Workload Metrics"
     label: "Workload (Org Count)"
     description: "CSM workload based on their region, segment and number of organizations managed."
-    sql: ${organization_count} * ${segment_weight};;
-    type: average
+    sql: ${count_organizations_total} / nullif(${max_logos_total}, 0);;
+    type: number
     value_format_name: percent_0
     drill_fields: [workload_detail*]
   }
@@ -459,8 +430,8 @@ view: +cs_workforce_management {
     group_label: "Workload Metrics"
     label: "Workload (Org Count w/ Product Weight)"
     description: "CSM workload based on the region, segment, number of organizations managed and the type of products contracted."
-    sql: ${organization_count_product_weight} * ${segment_weight};;
-    type: average
+    sql: ${count_organizations_product_weight_total} / nullif(${max_logos_total}, 0);;
+    type: number
     value_format_name: percent_0
     drill_fields: [workload_detail*]
   }
@@ -470,15 +441,15 @@ view: +cs_workforce_management {
     label: "Workload (Org Count w/ Segment Weight)"
     description: "CSM workload based on the region, segment, number of organizations managed and their segment."
     sql:
-      ${organization_count_entl1} * ${entl1_weight}
-      + ${organization_count_entl2} * ${entl2_weight}
-      + ${organization_count_entl3} * ${entl3_weight}
-      + ${organization_count_mml1} * ${mml1_weight}
-      + ${organization_count_mml2} * ${mml2_weight}
-      + ${organization_count_mml3} * ${mml3_weight}
-      + ${organization_count_smbl1} * ${smbl1_weight}
-      + ${organization_count_smbl2} * ${smbl2_weight}
-      + ${organization_count_smbl3} * ${smbl3_weight}
+      ${count_organizations_entl1} * ${entl1_weight}
+      + ${count_organizations_entl2} * ${entl2_weight}
+      + ${count_organizations_entl3} * ${entl3_weight}
+      + ${count_organizations_mml1} * ${mml1_weight}
+      + ${count_organizations_mml2} * ${mml2_weight}
+      + ${count_organizations_mml3} * ${mml3_weight}
+      + ${count_organizations_smbl1} * ${smbl1_weight}
+      + ${count_organizations_smbl2} * ${smbl2_weight}
+      + ${count_organizations_smbl3} * ${smbl3_weight}
     ;;
     type: average
     value_format_name: percent_0
@@ -495,11 +466,11 @@ view: +cs_workforce_management {
     drill_fields: [workload_detail*]
   }
 
-  measure: max_workload {
+  measure: workload_worst_perspective {
     group_label: "Workload Metrics"
-    label: "Max Workload"
-    description: "Highest workload out of Workload (Org Count), Workload (Org Count & Product Weight) and Workload (ARR - Ideal Book Size)"
-    sql: greatest(${workload_org_count}, ${workload_org_count_product_weight}, ${workload_arr});;
+    label: "Workload (Worst Perspective)"
+    description: "Highest workload out of Workload (Org Count), Workload (Org Count w/ Product Weight), Workload (Org Count w/ Segment Weight) and Workload (ARR - Ideal Book Size)"
+    sql: greatest(${workload_org_count}, ${workload_org_count_product_weight}, ${workload_org_count_segment_weight}, ${workload_arr});;
     type: number
     value_format_name: percent_0
     drill_fields: [workload_detail*]
@@ -519,9 +490,29 @@ view: +cs_workforce_management {
       {% elsif workload_calculation_parameter._parameter_value == 'arr' %}
         ${workload_arr}
       {% elsif workload_calculation_parameter._parameter_value == 'worst_perspective' %}
-        ${max_workload}
+        ${workload_worst_perspective}
       {% endif %}
     ;;
+    type: number
+    value_format_name: percent_0
+    drill_fields: [workload_detail*]
+  }
+
+  measure: dynamic_count_organizations_delta {
+    group_label: "Workload Metrics"
+    label: "Dynamic Count Organizations Delta"
+    description: "Difference between the maximum number of logos and the count of total organizations based on the selected parameter."
+    sql: ${max_logos_total} - ${dynamic_count_organizations_total} ;;
+    type: number
+    value_format_name: decimal_0
+    drill_fields: [workload_detail*]
+  }
+
+  measure: dynamic_used_team_capacity {
+    group_label: "Workload Metrics"
+    label: "Dynamic Used Team Capacity"
+    description: "Percentage of Max Logos that is already being 'used', taking into account the count of total organizations based on the selected parameter."
+    sql: ${dynamic_count_organizations_total} / nullif(${max_logos_total}, 0) ;;
     type: number
     value_format_name: percent_0
     drill_fields: [workload_detail*]
