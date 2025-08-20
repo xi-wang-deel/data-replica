@@ -157,6 +157,13 @@ explore: dim_ic_contracts {
       profiles_via_invited_client_email.created_date
     ]
   }
+  join: dim_hris_profiles {
+    from:  dim_hris_profiles
+    type: left_outer
+    fields: [has_active_manager, has_active_direct_reports, is_department_filled]
+    relationship: one_to_many
+    sql_on: ${dim_ic_contracts.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
+  }
 }
 
 explore: ic_contract_terminations {
@@ -301,6 +308,13 @@ explore: dim_contracts {
     type: left_outer
     sql_on: ${dim_contracts.client_profile_id} = ${dim_optimizely_experiments_clients.profile_id} and ${dim_optimizely_experiments_clients.profile_category} = 'client' ;;
     relationship: one_to_one
+  }
+  join: dim_hris_profiles {
+    from:  dim_hris_profiles
+    type: left_outer
+    fields: [has_active_manager, has_active_direct_reports, is_department_filled]
+    relationship: one_to_many
+    sql_on: ${dim_contracts.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
   }
 }
 
