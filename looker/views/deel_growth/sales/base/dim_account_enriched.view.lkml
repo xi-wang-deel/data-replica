@@ -7,13 +7,13 @@ view: dim_account_enriched {
   dimension: account_id {
     type: string
     primary_key: yes
-    hidden: yes
+    group_label: "IDs"
     sql: ${TABLE}.account_id ;;
   }
 
   dimension: organization_id {
     type: string
-    hidden: yes
+    group_label: "IDs"
     sql: ${TABLE}.organization_id ;;
   }
 
@@ -21,6 +21,12 @@ view: dim_account_enriched {
     type: string
     group_label: "Company Information"
     sql: ${TABLE}.website ;;
+  }
+
+  dimension: account_name {
+    type: string
+    group_label: "Company Information"
+    sql: ${TABLE}.account_name ;;
   }
 
   dimension: num_employees_enriched {

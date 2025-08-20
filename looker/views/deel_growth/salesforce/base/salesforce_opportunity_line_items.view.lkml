@@ -12,7 +12,6 @@ view: salesforce_opportunity_line_items {
   dimension_group: line_item_created {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."LINE_ITEM_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: line_item_id {
@@ -433,6 +432,7 @@ view: salesforce_opportunity_line_items {
 
   measure: discount {
     type: sum
+    hidden: yes
     label: "$ Discount"
     sql: ${TABLE}."DISCOUNT" ;;
     description: "1 - net_price / (unit_price / duration)"

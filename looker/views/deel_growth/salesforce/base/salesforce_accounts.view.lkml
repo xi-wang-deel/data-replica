@@ -329,7 +329,7 @@ view: salesforce_accounts {
 
   dimension: organization_id {
     group_label: "IDs"
-    type: number
+    type: string
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
