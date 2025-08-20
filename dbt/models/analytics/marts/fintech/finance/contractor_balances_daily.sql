@@ -38,7 +38,7 @@ with final as (
         balance_date,
 
         -- Timestamps
-        _fivetran_synced
+        last_synced as _fivetran_synced
 
     from {{ ref('int_contractor_balances_daily') }}
 )

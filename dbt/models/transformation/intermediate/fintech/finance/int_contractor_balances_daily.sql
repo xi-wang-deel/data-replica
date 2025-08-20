@@ -2,11 +2,16 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'incremental',
     schema = 'fintech',
-    tags = ['hourly']
+    unique_key = 'contractor_balances_daily_id',
+    incremental_strategy = 'delete+insert',
+    on_schema_change = 'sync_all_columns',
+    transient = false,
+    tags = ['hourly', 'daily_full_refresh']
   )
 }}
+
 
 with base_balances as ( -- table of transactions & profile balances from 2019-01-01
     select
@@ -35,15 +40,33 @@ profile__has_currently_active_contract as (
     group by all
 ),
 
-base_profiles_min_max as ( -- contractor profile balance date range. it will be used to filter the dates the contractor had a balance <> 0
+-- we want to incrementalize based on the last synced for each profile / currency
+-- so we only get balances for those
+updated_profiles as ( -- contractor profile balance date range. it will be used to filter the dates the contractor had a balance <> 0
     select
         profile_id,
         transaction_currency,
         min(paid_at) as min_date,
-        max(paid_at) as max_date
+        max(paid_at) as max_date,
+        max(_fivetran_synced) as last_synced
 
     from base_balances
     group by all
+    {% if is_incremental() %}
+        having last_synced >= (select dateadd('day', -1, max(last_synced)) from {{ this }})
+    {% endif %}
+),
+
+-- we will only get all data for the affected profile / currency keys, and recompute all of the balances for each pair
+-- the insert_overwrite strategy will take care of deleting the balances for the affected pairs,
+-- and then will add all of the recomputed data
+base_balances_filtered as (
+    select bb.*
+    from base_balances as bb
+        inner join updated_profiles as up
+            on
+                bb.profile_id = up.profile_id
+                and bb.transaction_currency = up.transaction_currency
 ),
 
 base_profiles as ( -- filter only eod balances for each contractor
@@ -52,10 +75,10 @@ base_profiles as ( -- filter only eod balances for each contractor
         base_profiles.transaction_currency,
         base_balances.contract_contractor_type,
         base_profiles.min_date as min_date,
-        iff(base_balances.cumulative_sum_amount_usd = 0, base_profiles.max_date, current_date()) as max_date
-
-    from base_profiles_min_max as base_profiles
-        left join base_balances as base_balances
+        iff(base_balances.cumulative_sum_amount_usd = 0, base_profiles.max_date, current_date()) as max_date,
+        base_profiles.last_synced
+    from updated_profiles as base_profiles
+        left join base_balances_filtered as base_balances
             on
                 base_profiles.profile_id = base_balances.profile_id
                 and base_profiles.transaction_currency = base_balances.transaction_currency
@@ -69,7 +92,8 @@ base_dates_profiles as ( -- join all dates from dim_dates with contractor balanc
         base_profiles.profile_id,
         base_profiles.transaction_currency,
         base_profiles.contract_contractor_type,
-        base_profiles.min_date
+        base_profiles.min_date,
+        base_profiles.last_synced
 
     from {{ ref('int_date') }} as dim_date
         left join base_profiles
@@ -88,7 +112,7 @@ balances_eod_fix as ( -- filling contractor balances with previous balance for d
         dd.contract_contractor_type,
         base.cumulative_sum_amount_usd,
         dd.min_date,
-        base._fivetran_synced,
+        dd.last_synced,
 
         /*Balance EOD */
         lag(base.cumulative_sum_amount_usd) ignore nulls
@@ -113,7 +137,7 @@ balances_eod_fix as ( -- filling contractor balances with previous balance for d
         coalesce(base.deel_cumulative_sum_amount_local_currency, lag_deel_balance_eod_lc) as deel_balance_eod_lc
 
     from base_dates_profiles as dd
-        left join base_balances as base
+        left join base_balances_filtered as base
             on
                 dd.date = base.paid_date
                 and dd.profile_id = base.profile_id
@@ -133,7 +157,7 @@ balances_eod_count_positive_days as ( --calculate the count of days contractor h
         deel_balance_eod_usd,
         date as balance_date,
         min_date,
-        _fivetran_synced,
+        last_synced,
 
         lead(balance_eod_lc) over (partition by profile_id, transaction_currency order by balance_date asc) as lead_balance_lc,
         lag(balance_eod_lc) over (partition by profile_id, transaction_currency order by balance_date asc) as lag_balance_lc,
@@ -165,7 +189,7 @@ base_final as (
         bc.deel_balance_eod_usd,
         bc.transaction_currency,
         bc.contract_contractor_type,
-        bc._fivetran_synced,
+        bc.last_synced,
         bw.last_initial_withdrawal_currency,
         {{ generate_admin_link('user', 'bc.profile_id') }} as admin_link_to_profile,
         last_day(bc.balance_date) = bc.balance_date as is_last_day_month,
@@ -239,7 +263,7 @@ final as (
         balance_date,
 
         -- Timestamps
-        _fivetran_synced,
+        last_synced,
         sysdate() as loaded_at
 
     from base_final
