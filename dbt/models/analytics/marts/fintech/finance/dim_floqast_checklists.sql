@@ -26,10 +26,14 @@ with final as (
         tags,
         folder_name,
         signature_status,
+        entity_name,
+        workflow_name,
 
         -- Numerics
 
         -- Booleans
+        has_reviewer_assigned,
+        has_preparer_assigned,
         has_reviewer_signature,
         has_preparer_signature,
         has_both_signature,

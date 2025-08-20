@@ -39,3 +39,11 @@ Period date
 {% docs int_floqast_reconciliations__signature_status %}
 String indicating the status of the signature. Based on the signature booleans.
 {% enddocs %}
+
+{% docs int_floqast_reconciliations__has_preparer_assigned %}
+Indicates if the checklist has been assigned to a preparer
+{% enddocs %}
+
+{% docs int_floqast_reconciliations__has_reviewer_assigned %}
+Indicates if the checklist has been assigned to a reviewer
+{% enddocs %}

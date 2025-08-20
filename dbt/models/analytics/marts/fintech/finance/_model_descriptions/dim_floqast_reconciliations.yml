@@ -71,6 +71,14 @@ models:
         description: |
           {{ doc("int_floqast_reconciliations__has_reviewer_signature") }}
 
+      - name: has_reviewer_assigned
+        description: |
+          {{ doc("int_floqast_reconciliations__has_reviewer_assigned") }}
+
+      - name: has_preparer_assigned
+        description: |
+          {{ doc("int_floqast_reconciliations__has_preparer_assigned") }}
+
       - name: journal_source
         description: |
           {{ doc("stg_api__floqast_reconciliations__journalsource") }}

@@ -34,6 +34,8 @@ with final as (
         gl_balance,
 
         -- Booleans
+        has_reviewer_assigned,
+        has_preparer_assigned,
         has_reviewer_signature,
         has_preparer_signature,
         has_both_signature,

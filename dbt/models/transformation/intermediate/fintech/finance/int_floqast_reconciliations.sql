@@ -39,8 +39,10 @@ parse_json as (
 reconciliations_with_signatures as (
     select
         r.floqast_reconciliation_id,
-        boolor_agg(iff(s.assigned_group = 'reviewer', true, false)) as has_reviewer_signature,
-        boolor_agg(iff(s.assigned_group = 'preparer', true, false)) as has_preparer_signature
+        boolor_agg(iff(s.assigned_group = 'reviewer', true, false)) as has_reviewer_assigned,
+        boolor_agg(iff(s.assigned_group = 'preparer', true, false)) as has_preparer_assigned,
+        boolor_agg(iff(s.assigned_group = 'reviewer' and s.signed_date is not null, true, false)) as has_reviewer_signature,
+        boolor_agg(iff(s.assigned_group = 'preparer' and s.signed_date is not null, true, false)) as has_preparer_signature
 
     from reconciliations as r
         left join {{ ref('int_floqast_signatures') }} as s
@@ -51,6 +53,8 @@ reconciliations_with_signatures as (
 joined as (
     select
         r.*,
+        s.has_reviewer_assigned,
+        s.has_preparer_assigned,
         s.has_reviewer_signature,
         s.has_preparer_signature
 
@@ -88,6 +92,8 @@ final as (
         glbalance as gl_balance,
 
         -- Booleans
+        has_reviewer_assigned,
+        has_preparer_assigned,
         has_reviewer_signature,
         has_preparer_signature,
         iff(has_reviewer_signature = true and has_preparer_signature = true, true, false) as has_both_signature,
