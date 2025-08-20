@@ -70,7 +70,7 @@ view: +tickets {
       is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_dsat_remediation, first_escalated_raw, is_jira_active, custom_issue_type, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
       first_assignee_age, count_incorrectly_escalated_tickets, has_tags_escalated_from_support, has_tags_deescalated_to_support, was_first_reply_time_sla_breached, incorrect_level_raise_reason, is_incorrectly_escalated_ticket,
       count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_l1_to_l2, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker, tags, all_comments_list, agent_comments_list, custom_destination_country,number_of_public_comments, number_of_agent_public_comments, number_of_requester_public_comments, number_of_internal_comments, number_of_agent_internal_comments, number_of_requester_internal_comments, number_of_hrx_public_comments, last_agent_public_comment_created_at_time, first_agent_public_comment_created_at_time, last_requester_public_comment_created_at_time, last_public_comment_created_at_time, last_cx_public_comment_created_at_time, last_hrx_public_comment_created_at_time, last_payroll_public_comment_created_at_time, last_hrx_or_payroll_public_comment_created_at_time, agent_comments_list, requester_comments_list, all_comments_list, last_agent_comment_created_at_time, last_requester_comment_created_at_time, last_comment_created_at_time, solved_date,
-        distinct_assignees
+        distinct_assignees, zd_rc_from_new_app_0, zd_rc_from_new_app_0_domain, zd_rc_from_new_app_0_product_team, zd_rc_from_new_app_0_product_vertical
 
 
     ] #, weeks_csat_cohort_week_number, agent_csat_score, agent_csat_score_categories, agent_owning_csat, avg_agent_csat_score_positive, csat_agent_pod, csat_agent_team_lead, cx_csat_inserted_at_month
@@ -3260,7 +3260,7 @@ view: +tickets {
     group_label: "Count"
     type: count
     drill_fields: [ticket_detail*]
-    filters: [inbound_or_outbound: "inbound"]
+    filters: [outbound_inbound: "inbound"]
     description: "Count tickets where inbound_or_outbound = 'inbound'"
   }
 
@@ -3268,7 +3268,7 @@ view: +tickets {
     group_label: "Count"
     type: count
     drill_fields: [ticket_detail*]
-    filters: [inbound_or_outbound: "outbound"]
+    filters: [outbound_inbound: "outbound"]
     description: "Count tickets where inbound_or_outbound = 'outbound'"
   }
 

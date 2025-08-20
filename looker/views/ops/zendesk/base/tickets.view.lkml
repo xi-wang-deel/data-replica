@@ -349,35 +349,35 @@ view: tickets{
     description: "Field to indicate whether the tickets are being checked by the AI to detect the urgency"
   }
 
-  dimension: ai_sentiment {
+  dimension: zd_app_ai_sentiment {
     group_label: "Zendesk AI"
-    label: "AI Sentiment"
+    label: "Agent triggered AI Sentiment"
     type: string
-    sql: ${TABLE}.ai_sentiment ;;
+    sql: ${TABLE}.zd_app_ai_sentiment ;;
     description: "AI assigns a sentiment to the customer messages in the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
   }
 
-  dimension: ai_sentiment_reasoning {
+  dimension: zd_app_ai_sentiment_reasoning {
     group_label: "Zendesk AI"
-    label: "AI Sentiment Reasoning"
+    label: "Agent triggered AI Sentiment Reasoning"
     type: string
-    sql: ${TABLE}.ai_sentiment_reasoning ;;
+    sql: ${TABLE}.zd_app_ai_sentiment_reasoning ;;
     description: "AI assigns a reason for the sentiment it assigned to the customer messages in the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
   }
 
-  dimension: ai_summary {
+  dimension: zd_app_ai_summary {
     group_label: "Zendesk AI"
     label: "Agent triggered AI Summary"
     type: string
-    sql: ${TABLE}.ai_summary ;;
+    sql: ${TABLE}.zd_app_ai_summary ;;
     description: "AI summary of the ticket. This is generated upon agents request and provides a summary of the ticket for the agent. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
   }
 
-  dimension: ai_sentiment_comment_count {
+  dimension: zd_app_ai_sentiment_comment_count {
     group_label: "Zendesk AI"
-    label: "AI Sentiment Comment Count"
+    label: "Agent triggered AI Sentiment Comment Count"
     type: number
-    sql: ${TABLE}.ai_sentiment_comment_count ;;
+    sql: ${TABLE}.zd_app_ai_sentiment_comment_count ;;
     description: "Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
   }
 
@@ -707,6 +707,14 @@ view: tickets{
       description: "Classifies escalations related to fintech issues in Zendesk tickets.
       This field helps differentiate specific types of fintech-related escalations."
     }
+
+  dimension: success_scale_pooled_request_type {
+    group_item_label: "Scale Pooled Request Type"
+    group_label: "Success"
+    type: string
+    sql: ${TABLE}.success_scale_pooled_request_type ;;
+    description: "Classifies Request Types only related to Success Scale Pooled tickets."
+  }
 
     dimension: is_l1_customer_support_ticket {
       group_item_label: "Is L1 Support Ticket?"
@@ -1799,29 +1807,24 @@ view: tickets{
       description: "Ticket field indicating what is the request about"
     }
 
-    dimension: inbound_or_outbound {
-      group_label: "» Tickets"
-      type: string
-      sql: ${TABLE}.inbound_or_outbound;;
-      description: "Indicates whether the ticket is inbound or outbound based on the role of the ticket submitter and the recipient email.
+   #dimension: inbound_or_outbound {
+   #  group_label: "» Tickets"
+   #  type: string
+   #  sql: ${TABLE}.inbound_or_outbound;;
+   #  description: "Indicates whether the ticket is inbound or outbound based on the role of the ticket submitter and the recipient email.
 
-      - If the submitter's role is either 'agent' or 'admin', the ticket is considered outbound if the recipient email is not null; otherwise, it is considered inbound.
-      - The logic evaluates as follows:
-      - `is_submitter_agent`: True if the submitter's role is 'agent'.
-      - `is_submitter_admin`: True if the submitter's role is 'admin'.
-      - `inbound_or_outbound`: 'outbound' if the submitter is either an agent or admin and the recipient email is not null; otherwise, 'inbound'."
-    }
+   #  - If the submitter's role is either 'agent' or 'admin', the ticket is considered outbound if the recipient email is not null; otherwise, it is considered inbound.
+   #  - The logic evaluates as follows:
+   #  - `is_submitter_agent`: True if the submitter's role is 'agent'.
+   #  - `is_submitter_admin`: True if the submitter's role is 'admin'.
+   #  - `inbound_or_outbound`: 'outbound' if the submitter is either an agent or admin and the recipient email is not null; otherwise, 'inbound'."
+   #}
 
     dimension: outbound_inbound {
       group_label: "» Tickets"
       type: string
-      sql: ${TABLE}.inbound_or_outbound;;
-      description: "NEW LOGIC. Replicates logic for Outbound/Inbound field in ZD. - Organization name is not Deel
-        - submitter is an agent (or is it requester?)
-        - first comment is public
-        OR
-        - tags contain eor_welcome_email (this is to catch the bulk email linked above)
-        Everything else is inbound"
+      sql: ${TABLE}.outbound_inbound;;
+      description: "Field sourced directly from the ZD ticket and maintained by Apps & Automation Team"
     }
 
     dimension: support_internal_help_request_type {
