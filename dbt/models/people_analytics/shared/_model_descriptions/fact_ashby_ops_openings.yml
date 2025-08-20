@@ -154,3 +154,15 @@ models:
       - name: was_found_in_hris
         description: |
           {{ doc('int_ashby_openings__was_found_in_hris') }}
+
+      - name: jira_key
+        description: |
+          {{ doc('im_combined_requests__key') }}
+
+      - name: req_id
+        description: |
+          {{ doc('stg_deel__ipo_requests__req_id') }}
+
+      - name: request_type
+        description: |
+          {{ doc('im_combined_requests__request_type') }}
