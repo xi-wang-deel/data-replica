@@ -61,3 +61,4 @@ sources:
       - name: hris_organization_user_development_plan_access_rights
       - name: hris_organization_user_development_plan_action_items
       - name: hris_organization_user_development_plans
+      - name: completion_scopes

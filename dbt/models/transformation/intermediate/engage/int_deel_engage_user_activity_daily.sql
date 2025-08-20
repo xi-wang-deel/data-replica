@@ -550,7 +550,9 @@ assignment_completions_union as (
         from {{ ref('stg_deel_hr_suite__activity_logs') }} as al
         where
             al.subject_type_slug = 'goal'
+            and lower(al.new_state:type::string) = 'percentage'
             and try_cast(al.new_state:value::string as number) >= 100
+            and coalesce(try_cast(al.old_state:value::string as number), 0) != 100
         group by all
     ),
 

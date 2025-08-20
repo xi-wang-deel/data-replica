@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: fact_deel_engage_user_activity_daily
+    description: |
+      This table aggregates user-level Engage activity on a daily basis. Each row represents an organization + user + date + action combination.
+    config:
+      group: deelhr_engage_onboarding
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_engage_user_activity_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_engage_user_activity_daily__organization_id") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_deel_engage_user_activity_daily__reporting_date") }}
+
+      - name: hris_organization_user_id
+        description: |
+          {{ doc("int_deel_engage_user_activity_daily__hris_organization_user_id") }}
+
+      - name: action
+        description: |
+          {{ doc("int_deel_engage_user_activity_daily__action") }}
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_deel_engage__key_actions')
+              field: action
+
+      - name: count_number_actions
+        description: |
+          {{ doc("int_deel_engage_user_activity_daily__count_number_actions") }}
+
+      - name: module  
+        description: |
+          {{ doc("stg_deel_engage__key_actions__module") }}

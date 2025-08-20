@@ -17,9 +17,11 @@ with organization_users as (
 
 goals as (
     select
-        a.assignable_id::varchar as assignment_id, -- goal_id
+        a.assignment_id::varchar as assignment_id,
         null as supplementary_assignment_id,
+        a.assignable_id::varchar as assignable_id,
         a.created_at,
+        a.assigned_at,
         a.updated_at,
         o.hris_organization_user_id,
         a.assigned_by_hris_organization_user_id,
@@ -29,7 +31,6 @@ goals as (
         inner join organization_users as o
             on a.assignee_hris_organization_user_id = o.hris_organization_user_id
     where a.assignable_type = 'goal'
-    -- filtering out duplicates
     qualify
         row_number()
             over (partition by a.assignable_id, o.hris_organization_user_id, a.created_at order by a.created_at desc)
@@ -38,9 +39,11 @@ goals as (
 
 journeys as (
     select
-        a.assignable_id::varchar as assignment_id, -- journey_id
+        a.assignment_id::varchar as assignment_id,
         null as supplementary_assignment_id,
+        a.assignable_id::varchar as assignable_id,
         a.created_at,
+        a.assigned_at,
         a.updated_at,
         o.hris_organization_user_id,
         a.assigned_by_hris_organization_user_id,
@@ -50,7 +53,6 @@ journeys as (
         inner join organization_users as o
             on a.assignee_hris_organization_user_id = o.hris_organization_user_id
     where a.assignable_type = 'journey'
-    -- filtering out duplicates
     qualify
         row_number()
             over (partition by a.assignable_id, o.hris_organization_user_id, a.created_at order by a.created_at desc)
@@ -61,7 +63,9 @@ careers as (
     select
         role_card_levels.role_card_id::varchar as assignment_id,
         role_card_levels.role_card_level_id as supplementary_assignment_id,
+        role_card_levels.role_card_id::varchar as assignable_id,
         role_card_levels.created_at,
+        role_card_levels.created_at as assigned_at,
         role_card_levels.updated_at,
         organization_users.hris_organization_user_id,
         role_card_levels.assigned_by_hris_organization_user_id,
@@ -74,9 +78,11 @@ careers as (
 
 reviews as (
     select
-        a.assignable_id as assignment_id, -- reviews
+        a.assignment_id as assignment_id,
         null as supplementary_assignment_id,
+        a.assignable_id::varchar as assignable_id,
         a.created_at,
+        a.assigned_at,
         a.updated_at,
         o.hris_organization_user_id,
         a.assigned_by_hris_organization_user_id,
@@ -94,9 +100,11 @@ reviews as (
 
 surveys as (
     select
-        a.assignable_id as assignment_id, -- reviews
+        a.assignment_id as assignment_id,
         null as supplementary_assignment_id,
+        a.assignable_id::varchar as assignable_id,
         a.created_at,
+        a.assigned_at,
         a.updated_at,
         o.hris_organization_user_id,
         a.assigned_by_hris_organization_user_id,
@@ -114,9 +122,11 @@ surveys as (
 
 learning_programs as (
     select
-        a.assignable_id as assignment_id,
+        a.assignment_id as assignment_id,
         null as supplementary_assignment_id,
+        a.assignable_id::varchar as assignable_id,
         a.created_at,
+        a.assigned_at,
         a.updated_at,
         o.hris_organization_user_id,
         a.assigned_by_hris_organization_user_id,
@@ -144,44 +154,97 @@ union_cte as (
     select * from surveys
     union all
     select * from learning_programs
+),
 
+completions as (
+    select
+        u.*,
+        min(c.created_at) as started_at,
+        max(iff(c.percentage >= 100, c.updated_at, null)) as completed_at
+    from union_cte as u
+        left join {{ ref('stg_deel_hr_suite__completion_scopes') }} as s
+            on u.assignment_id = s.scopeable_id
+        left join {{ ref('int_deel_engage_completions') }} as c
+            on
+                s.completion_id = c.completion_id
+                and lower(c.completable_type) in ('journey', 'learningprogram')
+    group by all
 ),
 
 names as (
     select
-        union_cte.assignment_id,
-        union_cte.supplementary_assignment_id,
-        union_cte.created_at,
-        union_cte.updated_at,
-        union_cte.hris_organization_user_id,
+        c.*,
         concat(hp.first_name, ' ', hp.last_name) as assignee_name,
-        hp.email as assignee_email,
-        union_cte.assigned_by_hris_organization_user_id,
-        union_cte.organization_id,
-        union_cte.assignment_type
-    from union_cte
+        hp.email as assignee_email
+    from completions as c
         left join {{ ref('stg_deel_public__hris_organization_users') }} as u
-            on union_cte.hris_organization_user_id = u.hris_organization_user_id
+            on c.hris_organization_user_id = u.hris_organization_user_id
         left join {{ ref('int_hris_profiles') }} as hp
             on u.hris_profile_id = hp.hris_profile_id
+),
 
+survey_submissions as (
+    select
+        assignment_id,
+        submitted_date,
+        created_date
+    from {{ ref('stg_deel_hr_suite__survey_submissions') }}
+    where submitted_by_hris_organization_user_id is not null
+    qualify row_number() over (
+        partition by assignment_id
+        order by submitted_date asc
+    ) = 1
+),
+
+review_task_completions as (
+    select
+        rct.assignment_id,
+        min(c.created_at) as assignment_started_at,
+        max(iff(c.percentage >= 100, c.updated_at, null)) as assignment_completed_at
+    from {{ ref('stg_deel_hr_suite__review_cycle_tasks') }} as rct
+        left join {{ ref('int_deel_engage_completions') }} as c
+            on rct.review_cycle_task_id = c.completable_id and c.completable_type = 'ReviewCycleTask'
+    group by 1
+),
+
+supplementary_completions as (
+    select
+        assignment_id,
+        assignment_started_at as started_at,
+        assignment_completed_at as completed_at
+    from review_task_completions
+
+    union all
+
+    select
+        assignment_id,
+        created_date as started_at,
+        submitted_date as completed_at
+    from survey_submissions
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['assignment_id', 'hris_organization_user_id', 'created_at']) }} as unique_key,
-        assignment_id,
-        supplementary_assignment_id,
-        created_at,
-        updated_at,
-        hris_organization_user_id,
-        assignee_name,
-        assignee_email,
-        assigned_by_hris_organization_user_id,
-        organization_id,
-        assignment_type
+        {{ dbt_utils.generate_surrogate_key(['names.assignment_id', 'names.hris_organization_user_id', 'names.created_at']) }} as unique_key,
+        names.assignment_id,
+        names.supplementary_assignment_id,
+        names.assignable_id,
+        names.created_at,
+        names.assigned_at,
+        names.updated_at,
+        names.hris_organization_user_id,
+        names.assignee_name,
+        names.assignee_email,
+        names.organization_id,
+        names.assignment_type,
+        names.assigned_by_hris_organization_user_id,
+        coalesce(names.started_at, supplementary.started_at) as started_at,
+        coalesce(names.completed_at, supplementary.completed_at) as completed_at
+
     from names
-    where organization_id not in (select distinct test_org_id from {{ ref('stg_test_organizations') }})
+        left join supplementary_completions as supplementary
+            on names.assignment_id = supplementary.assignment_id
+    where {{ filter_out_test_org_id('names.organization_id ') }}
 )
 
 select * from final

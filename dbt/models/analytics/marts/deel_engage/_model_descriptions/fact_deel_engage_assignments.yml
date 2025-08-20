@@ -20,9 +20,13 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__assignments__assignment_id") }}
 
-      - name: supplmentary_assignment_id
+      - name: supplementary_assignment_id
         description: |
           {{ doc("int_deel_engage_assignments__supplementary_assignment_id") }}
+
+      - name: assignable_id
+        description: |
+          {{ doc("int_deel_engage_assignments__assignable_id") }}
 
       - name: hris_organization_user_id
         description: |
@@ -48,7 +52,19 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__assignments__created_at") }}
 
+      - name: assigned_at
+        description: |
+          {{ doc("stg_deel_hr_suite__assignments__assigned_at") }}
+          
       - name: updated_at
         description: |
           {{ doc("stg_deel_hr_suite__assignments__updated_at") }}
+
+      - name: started_at
+        description: |
+          {{ doc("int_deel_engage_assignments__started_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("int_deel_engage_assignments__completed_at") }}
 

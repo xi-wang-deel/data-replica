@@ -14,13 +14,17 @@ with final as (
         unique_key,
         assignment_id,
         supplementary_assignment_id,
+        assignable_id,
         hris_organization_user_id,
         assignee_name,
         assignee_email,
         organization_id,
         assignment_type,
         created_at,
-        updated_at
+        updated_at,
+        assigned_at,
+        started_at,
+        completed_at
     from {{ ref('int_deel_engage_assignments') }}
 )
 

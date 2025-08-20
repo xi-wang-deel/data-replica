@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__completion_scopes
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.completion_scopes source for downstream data modeling.
+    columns:
+      - name: completion_scopes_id
+        description: |
+          {{ doc("stg_deel_hr_suite__completion_scopes__completion_scopes_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: completion_id
+        description: |
+          {{ doc("stg_deel_hr_suite__completion_scopes__completion_id") }}
+      
+      - name: scopeable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__completion_scopes__scopeable_id") }}
+      
+      - name: scopeable_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__completion_scopes__scopeable_type_slug") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__completion_scopes__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__completion_scopes__updated_at") }}
+      
