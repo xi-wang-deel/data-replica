@@ -608,3 +608,53 @@ models:
       - name: match_type
         description: |
           {{ doc("fact_deel_it_organizations__match_type") }}
+
+      - name: is_mdm_enabled
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__is_mdm_enabled") }}
+
+      - name: is_mdm_managed
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__is_mdm_managed") }}
+
+      - name: is_platform_enabled
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__is_platform_enabled") }}
+
+      - name: is_platform_managed
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__is_platform_managed") }}
+
+      - name: is_identity_enabled
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__is_identity_enabled") }}
+
+      - name: is_identity_managed
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__is_identity_managed") }}
+
+      - name: first_mdm_enabled_at
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__first_mdm_enabled_at") }}
+
+      - name: first_platform_enabled_at
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__first_platform_enabled_at") }}
+
+      - name: first_identity_enabled_at
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__first_identity_enabled_at") }}
+
+      - name: last_mdm_disabled_at
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__last_mdm_disabled_at") }}
+
+      - name: last_platform_disabled_at
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__last_platform_disabled_at") }}
+
+      - name: last_identity_disabled_at
+        description: |
+          {{ doc("int_deel_it_organizations_integrations__last_identity_disabled_at") }}
+
+   

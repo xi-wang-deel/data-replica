@@ -16,3 +16,10 @@ sources:
       - name: raw_events
       - name: event_types
       - name: webhooks
+      - name: mdm_configurations
+
+#Stream sources --> coming from Esturary 
+  - name: deel_integrations_stream
+    database: RAW
+    tables:
+      - name: mdm_configurations

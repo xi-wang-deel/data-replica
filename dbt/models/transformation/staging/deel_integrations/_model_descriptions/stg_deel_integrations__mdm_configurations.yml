@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_integrations__mdm_configurations
+    config:
+      group: connectivity
+    description: |
+      Staging model for the deel_integrations.mdm_configurations source.
+      This model tracks MDM (Mobile Device Management) feature configurations for organizations,
+      including feature enablement status, management settings, and temporal tracking of when
+      features were enabled/disabled. The grain of this table is one row per MDM configuration
+      per organization.
+
+    columns:
+      - name: mdm_configuration_id
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__mdm_configuration_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__organization_id") }}
+
+      - name: integration_schema_id
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__integration_schema_id") }}
+
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__integration_id") }}
+
+      - name: tenant_id
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__tenant_id") }}
+
+      - name: feature_name
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__feature_name") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__is_enabled") }}
+
+      - name: is_managed
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__is_managed") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__created_at") }}
+
+      - name: enabled_at
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__enabled_at") }}
+
+      - name: disabled_at
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__disabled_at") }}
+
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__flow_published_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_integrations__mdm_configurations__updated_at") }}

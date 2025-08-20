@@ -9,148 +9,8 @@
 
 with orgs_core as (
 
-    select
-        -- ids
-        hofy_organization_id,
-        hofy_organization_int_id,
-        deel_organization_uuid,
-        id,
-        is_deel_it_ready,
-        id_deprecated,
-        created_at,
-        created_date,
-        partner_organization_id,
-        organization_name,
-        organization_type,
-        status,
-        customer_since,
-        cohort_start_date,
-        customer_starting_terms_type,
-        hofy_opportunity_owner,
-        deel_customer_type,
-        is_deel,
-        referral_partner_account_id,
-        referral_partner_organization_name,
-        is_currently_inactive,
-        pursuit_started_date,
-        contract_signed_date,
-        opportunity_close_date,
-        number_of_assets,
-        number_of_devices,
-        number_of_devices_added_last_6m,
-        number_of_assets_uploaded,
-        number_of_devices_uploaded,
-        device_acquisition_type,
-        device_rental_term,
-        device_rental_payment_schema,
-        device_service_bundle_name,
-        device_service_length,
-        device_service_has_loaner,
-        device_service_payment_schema,
-        device_has_extended_warranty,
-        device_warranty_payment_schema,
-        first_terms_and_conditions_name,
-        latest_terms_and_conditions_name,
-        count_laptop_equipped_users,
-        is_self_sign_up,
-        id_to_md5_to_hex,
-        host_agent_enabled,
-        devices_with_hofy_agent_installed,
-        rental_cancellation_discount,
-        count_dse_completed_users,
-        domain,
-        byod_activation_fee_amount,
-        byod_activation_fee_currency,
-        byod_storage_fee_amount,
-        byod_storage_fee_currency,
-        deel_last_updated_at,
-
-        -- salesforce account fields
-        has_salesforce_account,
-        hofy_salesforce_account_id,
-        hofy_account_owner,
-        onboarding_specialist_owner,
-        customer_success_owner,
-        account_executive_owner,
-        hofy_sales_territory,
-        account_website_domain,
-        cognism_id,
-        days_since_onboarded,
-        salesforce_account_classification,
-        industry_l1,
-        industry_l1_source,
-        company_headcount_salesforce,
-
-        -- billing entity fields
-        default_subsidiary_id,
-        default_subsidiary_name,
-        default_subsidiary_registered_company_number,
-        default_subsidiary_country,
-        default_subsidiary_country_code,
-
-        -- duplicate account flag
-        org_has_duplicate_salesforce_accounts,
-
-        -- calculated fields
-        days_pursuit_to_signed,
-        days_pursuit_to_first_order,
-        days_signed_to_first_order,
-
-        -- device config fields
-        has_device_config_requirements,
-        devices_requiring_config,
-
-        -- rental usage flag
-        has_used_rentals,
-        device_has_extended_service,
-
-        -- core metrics
-        currency,
-        mdm_enabled,
-        mdm_count,
-        mdm_fee_amount,
-        mdm_fee_currency,
-        laptop_config_fee_amount,
-        laptop_config_fee_currency,
-        credit_limit_amount,
-        credit_limit_currency,
-        count_all_contracts,
-        count_managers,
-        count_managers_logged_in,
-        count_managers_logged_in_more_then_once,
-        count_all_users,
-        count_users_first_three_months,
-        count_equipped_users,
-        tcv_gbp_per_user_equipped,
-        org_tcv_all_time_usd,
-        org_tcv_all_time_gbp,
-        org_tcv_first_56days_usd,
-        org_tcv_first_7days_gbp,
-        org_tcv_first_30days_gbp,
-        org_tcv_first_56days_gbp,
-        org_tcv_first_90days_gbp,
-        org__mdm__tcv_first_90days_gbp,
-        org__laptop_config__tcv_first_90days_gbp,
-        org__store_and_reuse__tcv_first_90days_gbp,
-        final_deal_target_amount_gbp,
-        first_90_days_pct_of_target,
-        welcome_packs_enabled,
-        service_desk_enabled,
-        first_order_date,
-        handover_date,
-        default_payment_type
-    from {{ ref('int_deel_it_organizations_enriched') }}
-
-),
-
-base_hofy_orgs as (
-
-    select
-        hofy_organization_id,
-        organization_id,
-        match_type,
-        organization_id as deel_organization_id
-    from {{ ref('int_deel_it_hofy_deel_org_mappings') }}
+    select *
+    from {{ ref('int_deel_it_organizations_integrations') }}
 
 ),
 
@@ -314,7 +174,7 @@ final as (
         -- ids
         orgs_core.hofy_organization_id,
         orgs_core.hofy_organization_int_id,
-        orgs_core.deel_organization_uuid,
+        orgs_core.organization_uuid as deel_organization_uuid,
         orgs_core.is_deel_it_ready,
         orgs_core.deel_last_updated_at,
         orgs_core.id_deprecated,
@@ -467,11 +327,27 @@ final as (
         orgs_core.byod_storage_fee_currency,
         orgs_per_seat_pricing.num_users_on_free_policy,
         orgs_per_seat_pricing.num_users_on_paid_policy,
-        oid.organization_id,
-        oid.match_type
+        orgs_core.organization_id, --this is the deel organization id
+        orgs_core.match_type,
+
+        -- MDM Feature Statuses
+        orgs_core.is_mdm_enabled,
+        orgs_core.is_mdm_managed,
+        orgs_core.is_platform_enabled,
+        orgs_core.is_platform_managed,
+        orgs_core.is_identity_enabled,
+        orgs_core.is_identity_managed,
+
+        -- MDM Feature Timestamps
+        orgs_core.first_mdm_enabled_at,
+        orgs_core.first_platform_enabled_at,
+        orgs_core.first_identity_enabled_at,
+        orgs_core.last_mdm_disabled_at,
+        orgs_core.last_platform_disabled_at,
+        orgs_core.last_identity_disabled_at
     from orgs_core
         left join orgs_core as partner_org
-            on orgs_core.partner_organization_id = partner_org.id
+            on orgs_core.partner_organization_id = partner_org.hofy_organization_id
         left join hris_configs
             on orgs_core.hofy_organization_id = hris_configs.organization_id
         left join platform_tier_configs
@@ -502,8 +378,6 @@ final as (
             on orgs_core.hofy_organization_id = contract_settings.organization_id
         left join orgs_per_seat_pricing
             on orgs_core.hofy_organization_id = orgs_per_seat_pricing.organization_id
-        left join base_hofy_orgs as oid
-            on orgs_core.hofy_organization_id = oid.hofy_organization_id
 )
 
 select * from final
