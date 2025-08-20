@@ -304,6 +304,24 @@ view: fact_ops_workbench_tasks {
     description: "Time task was in ON_HOLD status in minutes"
   }
 
+  dimension: time_on_hold_after_in_progress_minutes {
+    type: number
+    sql: ${TABLE}.time_on_hold_after_in_progress_minutes ;;
+    description: "Total time the task remained in ON_HOLD status in minutes, only counting time after the task was moved to IN_PROGRESS."
+  }
+
+  dimension: time_in_escalated_after_in_progress_minutes {
+    type: number
+    sql: ${TABLE}.time_in_escalated_after_in_progress_minutes ;;
+    description: "Total time the task remained in ESCALATED status in minutes, only counting time after the task was moved to IN_PROGRESS."
+  }
+
+  dimension: time_paused_after_in_progress_minutes {
+    type: number
+    sql: ${TABLE}.time_paused_after_in_progress_minutes ;;
+    description: "Total time the task SLA was paused in minutes (escalated + on hold), only counting time after the task was moved to IN_PROGRESS."
+  }
+
   dimension: time_to_last_reopened_seconds {
     group_label: "Time to Last Reopened"
     type: number
