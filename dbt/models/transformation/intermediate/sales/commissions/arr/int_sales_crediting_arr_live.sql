@@ -143,12 +143,12 @@ final as (
 
         -- account info
         case
-            when c.crediting_owner_type = 'CORE' then bo.crediting_window_start
+            when c.crediting_owner_type = 'CORE' then cw.crediting_window_start
             when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'GP' then cw.gp_crediting_window_start_date
             when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'ENGAGE' then cw.eng_crediting_window_start_date
         end as crediting_window_start,
         case
-            when c.crediting_owner_type = 'CORE' then bo.crediting_window_end
+            when c.crediting_owner_type = 'CORE' then cw.crediting_window_end
             when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'GP' then cw.gp_crediting_window_end_date
             when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'ENGAGE' then cw.eng_crediting_window_end_date
         end as crediting_window_end,

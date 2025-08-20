@@ -76,6 +76,14 @@ The start of the Engage-specific crediting window that is used for SCs ARR credi
 The end of the Engage-specific crediting window, its length is determined by RevOps (currently 365 days)
 {% enddocs %}
 
+{% docs int_organization_sales_crediting_windows__deelhr_crediting_window_start_date %}
+The start of the DeelHR-specific crediting window that is used for SCs ARR crediting. Starts at the first DeelHR invoice types payment
+{% enddocs %}
+
+{% docs int_organization_sales_crediting_windows__deelhr_crediting_window_end_date %}
+The end of the DeelHR-specific crediting window, its length is determined by RevOps
+{% enddocs %}
+
 
 {% docs int_organization_sales_crediting_windows__non_ic_bc_crediting_window_start_date %}
 The end of the crediting window when IC is NOT the first product purhcased by an organization, after 1st August 2024.

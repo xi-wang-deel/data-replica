@@ -280,6 +280,22 @@ End of the account's crediting window, used for sales compensation
 Adjusted end of the account's crediting window, used for sales compensation
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__crediting_window_start_date_gp %}
+Start of the account's crediting window considering only GP, used for sales compensation
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crediting_window_end_date_gp %}
+End of the account's crediting window considering only GP, used for sales compensation
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crediting_window_start_date_deel_hr %}
+Start of the account's crediting window considering only Deel HR, used for sales compensation
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crediting_window_end_date_deel_hr %}
+End of the account's crediting window considering only Deel HR, used for sales compensation
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__account_mobility_solutions_consultant_id %}
 User ID of the account's Mobility Solutions Consultant on Salesforce
 {% enddocs %}

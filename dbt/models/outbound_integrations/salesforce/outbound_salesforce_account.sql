@@ -28,7 +28,8 @@ current_field_values_salesforce as ( -- current values for fields to be pushed, 
     select
         account_id,
         {{ dbt_utils.generate_surrogate_key(['account_id', 'crediting_window_start_date', 'crediting_window_end_date',
-            'adjusted_crediting_window_end_date']) }} as crediting_dates_id,
+            'adjusted_crediting_window_end_date', 'crediting_window_start_date_gp', 'crediting_window_end_date_gp',
+            'crediting_window_start_date_deel_hr', 'crediting_window_end_date_deel_hr']) }} as crediting_dates_id,
         {{ dbt_utils.generate_surrogate_key(['account_id', 'total_overdue_eor_work_invoices_usd',
             'overdue_eor_invoice_expected_payment_date']) }} as overdue_invoices_id,
         {{ dbt_utils.generate_surrogate_key(['account_id', 'vendor_country', 'vendor_employees', 'vendor_industry',
@@ -44,11 +45,16 @@ crediting_windows as ( -- crediting windows per account in admin
         account_id,
         organization_id,
         {{ dbt_utils.generate_surrogate_key(['account_id', 'crediting_window_start', 'crediting_window_end_original',
-            'crediting_window_end']) }} as crediting_dates_id,
+            'crediting_window_end', 'gp_crediting_window_start_date', 'gp_crediting_window_end_date',
+            'deelhr_crediting_window_start_date', 'deelhr_crediting_window_end_date']) }} as crediting_dates_id,
         crediting_window_start as deel_crediting_window_start_date,
         crediting_window_end_original as deel_crediting_window_end_date,
-        crediting_window_end as deel_adjusted_crediting_window_end_date
-    from {{ ref('base_organization') }}
+        crediting_window_end as deel_adjusted_crediting_window_end_date,
+        gp_crediting_window_start_date as deel_gp_crediting_window_start_date,
+        gp_crediting_window_end_date as deel_gp_crediting_window_end_date,
+        deelhr_crediting_window_start_date as deel_deelhr_crediting_window_start_date,
+        deelhr_crediting_window_end_date as deel_deelhr_crediting_window_end_date
+    from {{ ref('int_organization_sales_crediting_windows') }}
 ),
 
 crediting_windows_delta as ( -- crediting windows that differ in admin vs Salesforce
@@ -57,7 +63,11 @@ crediting_windows_delta as ( -- crediting windows that differ in admin vs Salesf
         cwa.organization_id,
         cwa.deel_crediting_window_start_date,
         cwa.deel_crediting_window_end_date,
-        cwa.deel_adjusted_crediting_window_end_date
+        cwa.deel_adjusted_crediting_window_end_date,
+        cwa.deel_gp_crediting_window_start_date,
+        cwa.deel_gp_crediting_window_end_date,
+        cwa.deel_deelhr_crediting_window_start_date,
+        cwa.deel_deelhr_crediting_window_end_date
     from
         crediting_windows as cwa
         left join current_field_values_salesforce as cws
@@ -205,6 +215,10 @@ final as (
         cwd.deel_crediting_window_start_date,
         cwd.deel_crediting_window_end_date,
         cwd.deel_adjusted_crediting_window_end_date,
+        cwd.deel_gp_crediting_window_start_date,
+        cwd.deel_gp_crediting_window_end_date,
+        cwd.deel_deelhr_crediting_window_start_date,
+        cwd.deel_deelhr_crediting_window_end_date,
         oid.overdue_eor_invoice_expected_payment_date,
         ed.latest_funding_date_enriched,
 

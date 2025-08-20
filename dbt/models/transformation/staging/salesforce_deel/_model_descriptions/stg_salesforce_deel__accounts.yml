@@ -270,6 +270,22 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__adjusted_crediting_window_end_date") }}
 
+      - name: crediting_window_start_date_gp
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date_gp") }}
+
+      - name: crediting_window_end_date_gp
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_end_date_gp") }}
+
+      - name: crediting_window_start_date_deel_hr
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date_deel_hr") }}
+
+      - name: crediting_window_end_date_deel_hr
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_end_date_deel_hr") }}
+
       - name: account_mobility_solutions_consultant_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_mobility_solutions_consultant_id") }}

@@ -64,6 +64,22 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__adjusted_crediting_window_end_date") }}
 
+      - name: deel_gp_crediting_window_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date_gp") }}
+
+      - name: deel_gp_crediting_window_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_end_date_gp") }}
+
+      - name: deel_deelhr_crediting_window_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date_deel_hr") }}
+
+      - name: deel_deelhr_crediting_window_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_end_date_deel_hr") }}
+
       - name: overdue_eor_invoice_expected_payment_date
         description: |
           {{ doc("outbound_salesforce_account__overdue_eor_invoice_expected_payment_date") }}
@@ -79,10 +95,6 @@ models:
       - name: segment_enriched
         description: |
           {{ doc("int_account_enriched_num_employees__segment_enriched") }}
-
-      - name: hq_country_iso_2_enriched
-        description: |
-          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched") }}
 
       - name: sub_region_enriched
         description: |
@@ -115,10 +127,6 @@ models:
       - name: account_type
         description: |
           {{ doc("int_client_intelligence_account__account_type") }}
-
-      - name: last_revenue_date
-        description: |
-          {{ doc("int_client_intelligence_account__last_revenue_date") }}
 
       - name: annual_revenue_enriched
         description: |

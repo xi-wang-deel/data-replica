@@ -23,8 +23,9 @@ with payments as (
         iff(i.contract_id in (-208, -207) or i.contract_type_main = 'ic', true, false) as ic_flag,
         iff(i.contract_id in (-230, -243), true, false) as bc_flag, -- picking out ic & background check invoices to be used in the window logic
         iff(i.status = 'processing', datediff(day, i.paid_at, current_date), null) as time_in_processing,
-        (i.type = 'GLOBAL_PAYROLL_FEES') as gp_flag,
-        (i.type = 'ENGAGE_PLUGINS') as eng_flag
+        i.type = 'GLOBAL_PAYROLL_FEES' as gp_flag,
+        i.type = 'ENGAGE_PLUGINS' as eng_flag,
+        i.type in ('ENGAGE_PLUGINS', 'DEEL_ATS', 'DEEL_WORKFORCE_PLANNING', 'ENTITY_MANAGEMENT_PLATFORM') as deelhr_flag
     from
         {{ ref('int_child_invoices') }} as i
 
@@ -81,7 +82,8 @@ first_prod_payments as ( -- used to identify the first invoice payments for IC a
         min(iff(not p.ic_flag and not p.bc_flag, p.paid_at, null)) as non_ic_bc_first_payment_or_deposit, -- background checks are skewing the crediting window start as they are often bought at the same time as IC
         min(iff(not p.ic_flag, p.paid_at, null)) as non_ic_first_payment_or_deposit,
         min(iff(p.gp_flag, p.paid_at, null)) as gp_first_payment,
-        min(iff(p.eng_flag, p.paid_at, null)) as eng_first_payment
+        min(iff(p.eng_flag, p.paid_at, null)) as eng_first_payment,
+        min(iff(p.deelhr_flag, p.paid_at, null)) as deelhr_first_payment
     from org_new_biz_window as nbw
 
         inner join payments as p
@@ -170,6 +172,9 @@ window_working as (
         first_value(fpp.eng_first_payment)
             over (partition by fpp.organization_id order by fpp.eng_first_payment asc)
             as first_eng_payment_date,
+        first_value(fpp.deelhr_first_payment)
+            over (partition by fpp.organization_id order by fpp.deelhr_first_payment asc)
+            as first_deelhr_payment_date,
 
         -- if the account is not assigned to a gwc then we restart the crediting window when an org hasnt paid for >6 months
         iff(is_gwc, first_payment_date, fpp.first_payment_or_deposit)::date as all_crediting_window_start_date,
@@ -177,6 +182,7 @@ window_working as (
         iff(is_gwc, first_non_ic_or_bc_payment_date, non_ic_or_bc_first_payment_or_deposit)::date as non_ic_bc_crediting_window_start_date,
         first_gp_payment_date::date as gp_crediting_window_start_date,
         first_eng_payment_date::date as eng_crediting_window_start_date,
+        first_deelhr_payment_date::date as deelhr_crediting_window_start_date,
 
         (se.standard_crediting_window_length_days + se.sf_crediting_window_exception_days) as st_window_length_days,
         (se.ic_crediting_window_length_days + se.sf_crediting_window_exception_days) as ic_window_length_days,
@@ -209,7 +215,14 @@ window_working as (
             day,
             se.gp_eng_crediting_window_length_days,
             eng_crediting_window_start_date
-        ) as eng_crediting_window_end_date
+        ) as eng_crediting_window_end_date,
+
+        dateadd(
+            day,
+            se.gp_eng_crediting_window_length_days,
+            deelhr_crediting_window_start_date
+        ) as deelhr_crediting_window_end_date
+
     from first_prod_payments as fpp
 
         left join salesforce_enrichment as se
@@ -260,7 +273,9 @@ final as (
         gp_crediting_window_start_date,
         gp_crediting_window_end_date,
         eng_crediting_window_start_date,
-        eng_crediting_window_end_date
+        eng_crediting_window_end_date,
+        deelhr_crediting_window_start_date,
+        deelhr_crediting_window_end_date
 
     from window_working
 )
