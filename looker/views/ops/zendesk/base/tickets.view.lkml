@@ -1567,6 +1567,14 @@ view: tickets{
       description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
     }
 
+    dimension: submitter_email {
+      group_label: "Submitter"
+      label: "Submitter Email"
+      type: string
+      sql: ${TABLE}.submitter_email ;;
+      description: "The email of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
+    }
+
     dimension: submitter_name {
       group_label: "Submitter"
       label: "Submitter Name"
