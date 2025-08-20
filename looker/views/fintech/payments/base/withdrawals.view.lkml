@@ -109,6 +109,7 @@ view: withdrawals {
   dimension: payment_provider {
     type: string
     sql: ${TABLE}."PAYMENT_PROVIDER" ;;
+    drill_fields: [transaction_currency]
   }
 
   dimension: purpose {
@@ -297,6 +298,36 @@ view: withdrawals {
     default_value: "1990-01-01"
     description: "Timeframe end date."
   }
+
+  parameter: date_granularity_param {
+    type: unquoted
+    allowed_value: {value: "Daily"}
+    allowed_value: {value: "Weekly"}
+    allowed_value: {value: "Monthly"}
+    allowed_value: {value: "Quarterly"}
+  }
+
+    ##############################
+    #-- Dynamic Behavior --#
+    ##############################
+
+  dimension: date_granularity_dynamic {
+    group_label: "Dynamic Dimensions"
+    type: date
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
+    sql:
+    {% if date_granularity_param._parameter_value == 'Daily' %}
+      ${created_date}
+    {% elsif date_granularity_param._parameter_value == 'Weekly' %}
+      ${created_week}
+    {% elsif date_granularity_param._parameter_value == 'Monthly' %}
+      ${created_month}
+    {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
+      ${created_quarter}
+    {% else %}
+      ${created_date}
+    {% endif %} ;;
+    }
 
   #########################
   #---CUSTOM DIMENSIONS---#
