@@ -20,6 +20,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__contract_oid") }}
 
+      - name: allianz_only_contract_oid
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_only_contract_oid") }}
+
       - name: employee_name
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__employee_name") }}
@@ -60,9 +64,17 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_total_cost_usd") }}
 
+      - name: allianz_only_total
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_only_total") }}
+
       - name: reported_month
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__reported_month") }}
+
+      - name: allianz_only_reported_month
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_only_reported_month") }}
 
       - name: fivetran_synced_at
         description: |

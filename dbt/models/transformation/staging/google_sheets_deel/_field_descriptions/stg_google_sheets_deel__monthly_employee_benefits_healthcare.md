@@ -4,6 +4,10 @@
 Record number from the source google spreadsheet
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_only_contract_oid %}
+Contract oid that belongs to allianz records unmatched with thanksben
+{% enddocs %}
+
 {% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__employee_name %}
 Employee full name (data from ThanksBen)
 {% enddocs %}
@@ -44,6 +48,14 @@ Plan coverage cost per 1 dependent child, USD
 Allianz reported healthcare coverage cost (including dependants), USD
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_only_total %}
+Allianz reported healthcare coverage cost for records unmatched with ThanksBen
+{% enddocs %}
+
 {% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__reported_month %}
+""
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_only_reported_month %}
 ""
 {% enddocs %}

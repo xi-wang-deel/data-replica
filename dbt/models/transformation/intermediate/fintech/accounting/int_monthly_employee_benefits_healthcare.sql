@@ -17,23 +17,49 @@ with stg_monthly_employee_benefits_healthcare as ( /*date spine, all accounts fo
         health_insurance_plan_name,
         country_prefix,
         country,
-        coalesce(number_of_dependents_on_plan, 0) as number_of_dependents_on_plan,
+        'thanksben' as source,
+        number_of_dependents_on_plan,
         case
             when number_of_dependents_on_plan > 0 then 1
-            else 0
+            when number_of_dependents_on_plan = 0 then 0
         end as number_of_adult_dependents_on_plan,
         case
             when number_of_dependents_on_plan > 1 then number_of_dependents_on_plan - number_of_adult_dependents_on_plan
-            else 0
+            when number_of_dependents_on_plan <= 1 then 0
         end as number_of_child_dependents_on_plan,
-        employee_coverage_cost_usd,
-        adult_dependent_coverage_cost_usd,
-        child_dependent_coverage_cost_usd,
-        allianz_total_cost_usd,
+        sum(employee_coverage_cost_usd) as employee_coverage_cost_usd,
+        sum(adult_dependent_coverage_cost_usd) as adult_dependent_coverage_cost_usd,
+        sum(child_dependent_coverage_cost_usd) as child_dependent_coverage_cost_usd,
+        sum(allianz_total_cost_usd) as allianz_total_cost_usd,
         count(*) - 1 as number_of_duplicate_records,
         reported_month,
         fivetran_synced_at
     from {{ ref('stg_google_sheets_deel__monthly_employee_benefits_healthcare') }}
+    where reported_month is not null
+    group by all
+
+    union all
+
+    select
+        allianz_only_contract_oid as contract_oid,
+        null as employee_name,
+        null as health_insurance_provider_name,
+        null as health_insurance_plan_name,
+        null as country_prefix,
+        null as country,
+        'allianz' as source,
+        null as number_of_dependents_on_plan,
+        null as number_of_adult_dependents_on_plan,
+        null as number_of_child_dependents_on_plan,
+        null as employee_coverage_cost_usd,
+        null as adult_dependent_coverage_cost_usd,
+        null as child_dependent_coverage_cost_usd,
+        sum(allianz_only_total) as allianz_total_cost_usd,
+        count(*) - 1 as number_of_duplicate_records,
+        allianz_only_reported_month as reported_month,
+        fivetran_synced_at
+    from {{ ref('stg_google_sheets_deel__monthly_employee_benefits_healthcare') }}
+    where allianz_only_reported_month is not null
     group by all
 ),
 
@@ -60,7 +86,7 @@ netsuite_currency as (
             on c1.symbol = dc.currency_code
     where
         c2.symbol in ('USD')
-        and cr.effective_date = last_day(cr.effective_date)
+        and extract(day from cr.effective_date) = 4
 ),
 
 deel_invoice as (
@@ -105,6 +131,17 @@ final as (
         b.country_prefix,
         b.country,
         e.eor_legal_name,
+        b.source,
+        case
+            when b.source = 'allianz'
+                then case when di.invoice_health_allowance_plan_cost is null then 'allianz_only' else 'allianz_with_invoice_only' end
+            when b.source = 'thanksben'
+                then case
+                        when b.allianz_total_cost_usd is null
+                            then case when di.invoice_health_allowance_plan_cost is null then 'thanksben_only' else 'thanksben_with_invoice_only' end
+                        else case when di.invoice_health_allowance_plan_cost is null then 'thanksben_with_allianz_only' else 'all_three_present' end
+                    end
+        end as match_case_description,
 
         -- Numerics
         b.number_of_dependents_on_plan,
@@ -130,7 +167,10 @@ final as (
         di.invoice_health_allowance_markup,
 
         -- Booleans
-        regexp_like(b.contract_oid, '^[0-9]+$') as is_numeric_contract_oid,
+        case when regexp_like(b.contract_oid, '^[0-9]+$') or b.contract_oid = ''
+            then false
+            else true
+        end as is_valid_contract_oid,
 
         -- Dates
         b.reported_month,

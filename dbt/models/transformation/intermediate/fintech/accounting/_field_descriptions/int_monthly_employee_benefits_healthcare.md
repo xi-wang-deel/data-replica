@@ -8,6 +8,14 @@ Table unique key generated based on contract_oid, reported_month, provider & pla
 EOR legal entity name
 {% enddocs %}
 
+{% docs int_monthly_employee_benefits_healthcare__source %}
+Data source type - depending on what columns in the GSheet we are using
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__match_case_description %}
+Description of the match between ThanksBen, Allianz and invoice records
+{% enddocs %}
+
 {% docs int_monthly_employee_benefits_healthcare__number_of_duplicate_records %}
 Number of extra records in the source table that were an exact match with the record
 {% enddocs %}
@@ -40,8 +48,8 @@ Full cost of health insurance plan including dependants, USD
 5 USD fixed fee (unless total cost reported by allianz is <= 0)
 {% enddocs %}
 
-{% docs int_monthly_employee_benefits_healthcare__is_numeric_contract_oid %}
-Boolean, True if contract oid is number-like instead of a typical symbol combination
+{% docs int_monthly_employee_benefits_healthcare__is_valid_contract_oid %}
+Boolean, True if contract oid is filled and normal-format, not number-like
 {% enddocs %}
 
 {% docs int_monthly_employee_benefits_healthcare__effective_date %}

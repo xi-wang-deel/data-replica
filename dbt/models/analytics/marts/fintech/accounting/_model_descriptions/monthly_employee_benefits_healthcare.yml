@@ -50,6 +50,10 @@ models:
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__eor_legal_name") }}
 
+      - name: match_case_description
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__match_case_description") }}
+
       - name: number_of_dependents_on_plan
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__number_of_dependents_on_plan") }}
@@ -102,9 +106,9 @@ models:
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__invoice_health_allowance_markup") }}
 
-      - name: is_numeric_contract_oid
+      - name: is_valid_contract_oid
         description: |
-          {{ doc("int_monthly_employee_benefits_healthcare__is_numeric_contract_oid") }}
+          {{ doc("int_monthly_employee_benefits_healthcare__is_valid_contract_oid") }}
 
       - name: reported_month
         description: |

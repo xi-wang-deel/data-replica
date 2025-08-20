@@ -11,6 +11,7 @@ with final as (
         -- IDs
         _row as record_id,
         nullif(oid, '')::string as contract_oid,
+        nullif(allianz_only_contract_oid, '')::string as allianz_only_contract_oid,
 
         -- Strings
         employee_name,
@@ -25,11 +26,13 @@ with final as (
         nullif(adult_dependent_coverage_cost, '#N/A')::float as adult_dependent_coverage_cost_usd,
         nullif(child_dependent_coverage_cost, '#N/A')::float as child_dependent_coverage_cost_usd,
         nullif(allianz_total_cost_usd, '#N/A')::float as allianz_total_cost_usd,
+        nullif(allianz_only_total, '')::number as allianz_only_total,
 
         -- Booleans
 
         -- Dates
         try_to_date(year || '-' || month || '-01') as reported_month,
+        try_to_date(allianz_only_year || '-' || allianz_only_month || '-01') as allianz_only_reported_month,
 
         -- Timestamps
         inserted_at::timestamp_tz as fivetran_synced_at

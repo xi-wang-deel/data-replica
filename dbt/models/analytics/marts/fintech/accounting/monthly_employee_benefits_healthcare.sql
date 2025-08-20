@@ -21,6 +21,7 @@ with final as (
         country_prefix,
         country,
         eor_legal_name,
+        match_case_description,
 
         -- Numerics
         number_of_dependents_on_plan,
@@ -38,7 +39,7 @@ with final as (
         invoice_health_allowance_markup,
 
         -- Booleans
-        is_numeric_contract_oid,
+        is_valid_contract_oid,
 
         -- Dates
         reported_month,
