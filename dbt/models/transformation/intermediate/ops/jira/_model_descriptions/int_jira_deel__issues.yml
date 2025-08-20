@@ -817,6 +817,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_20673_risk_term") }}
 
+      - name: customfield_18299_risk_category
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18299_risk_category") }}
+
       - name: cxaa_request_type
         description: |
           {{ doc("int_jira_deel_issues__cxaa_request_type") }}
@@ -1776,6 +1780,10 @@ models:
       - name: customfield_19023_gsc_rfp_escalation_team
         description: |
           {{ doc("int_jira_deel_issues__customfield_19023_gsc_rfp_escalation_team") }}
+
+      - name: customfield_14678_gsc_frequency
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14678_gsc_frequency") }}
 
       - name: goisd_additional_score_1
         description: |

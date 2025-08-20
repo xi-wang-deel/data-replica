@@ -128,7 +128,7 @@ final as (
     from
         nps_surveys as s
         left join jira_nps_promoters_to_filter_out as n
-            on s.id = n.simplesat_survey_id
+            on s.id::string = n.simplesat_survey_id::string
         left join base_organization as bo
             on s.organization_id = bo.organization_id
         left join zd_users as zdu

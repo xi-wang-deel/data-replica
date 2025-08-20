@@ -1009,6 +1009,13 @@ Source: JIRA  -customfield_20673 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_18299_risk_category %}
+RR Project: Risk Category -
+label: Risk Category -
+Source: JIRA  -customfield_18299-
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__cxaa_request_type %}
 CXAA Project: Request Type -
 label: Automations Request Type - 
@@ -2597,6 +2604,13 @@ Business Owner: sebastian.johnson@deel.com
 GSC Service Desk: GSC RFP Escalation Team  - 
 label: GSC RFP Escalation Team - 
 Source: JIRA  - customfield_19023 - 
+Business Owner: susan.mbogo@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_14678_gsc_frequency %}
+GSC Service Desk: GSC Frequency  - 
+label: GSC Frequency - 
+Source: JIRA  - customfield_14678 - 
 Business Owner: susan.mbogo@deel.com
 {% enddocs %}
 

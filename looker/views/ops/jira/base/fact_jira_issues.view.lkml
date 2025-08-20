@@ -2818,6 +2818,17 @@ dimension_group: sla_starting_timer{
     Business Owner: susan.mbogo@deel.com"
   }
 
+  dimension: customfield_14678_gsc_frequency {
+    type: string
+    label: "GSC Frequency"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_14678_gsc_frequency ;;
+    description: "GSC Service Desk: GSC Frequency  -
+    label: GSC Frequency -
+    Source: JIRA  - customfield_14678 -
+    Business Owner: susan.mbogo@deel.com"
+  }
+
   dimension: customfield_15061_deal_desk_order_form_creation {
     type: string
     label: "Deal Desk Order Form Creation"
@@ -4907,6 +4918,17 @@ dimension_group: sla_starting_timer{
     description: "RR Project: Risk Term-
     label: Risk Term-
     Source: JIRA  -customfield_20673 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: customfield_18299_risk_category {
+    type: string
+    label: "Risk Category"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_18299_risk_category ;;
+    description: "RR Project: Risk Category-
+    label: Risk Category-
+    Source: JIRA  -customfield_18299 -
     Business Owner: Jaafar Al Tell."
   }
 

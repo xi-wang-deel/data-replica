@@ -771,6 +771,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_16614_trend_analysis_category_checkboxes,
         aifhf.customfield_16615_trend_analysis_category_dropdown,
         aifhf.customfield_20673_risk_term,
+        aifhf.customfield_18299_risk_category,
 
         --automation_project
         aifhf.cxaa_request_type,
@@ -885,8 +886,8 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_escalation_outcome,
         aifhf.opsf_employee_full_name,
         aifhf.opsf_driver,
-        aifhf.opsf_simplesat_id,
-        aifhf.opsf_simplesat_survey_id,
+        try_to_number(aifhf.opsf_simplesat_id) as opsf_simplesat_id,
+        try_to_number(aifhf.opsf_simplesat_survey_id) as opsf_simplesat_survey_id,
         aifhf.opsf_has_deel_credits_applied,
         aifhf.opsf_deel_credits_amount,
         aifhf.is_case_remediated,
@@ -1028,6 +1029,7 @@ final as ( -- final to combine all CTEs
         try_to_date(aifhf.gsc_peo_preferred_go_live_date) as gsc_peo_preferred_go_live_date,
         try_to_date(aifhf.gsc_peo_prospect_confirmation_date) as gsc_peo_prospect_confirmation_date,
         aifhf.customfield_19023_gsc_rfp_escalation_team,
+        aifhf.customfield_14678_gsc_frequency,
         try_to_date(aifhf.customfield_15120_original_due_date) as customfield_15120_original_due_date,
         --GOISD_project
         trim(aifhf.goisd_additional_score_1, '%') as goisd_additional_score_1,
