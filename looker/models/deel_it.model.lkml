@@ -23,6 +23,11 @@ explore: dim_deel_it_organizations_tiers {
   description: "Explore organization tier changes over time using SCD2 methodology. Each record represents a period when an organization had a specific tier status (Free/Paid). Organizations start as Free tier and transition to Paid tier when they have active contracts."
 }
 
+explore: dim_deel_it_organization_status_periods {
+  view_label: "» Deel IT Organization Status Periods"
+  description: "Explore organization status changes over time. Tracks changes in daily_migration_status and organization_tier to create historical periods. Each row represents a distinct period when an organization had specific status values."
+}
+
 explore: dim_deel_it_users {
   view_label: "» Deel IT Users"
 }
@@ -203,6 +208,7 @@ explore: fact_deel_it_invoice_entries {
     relationship: many_to_one
     sql_on: ${fact_deel_it_invoice_entries.organization_id} = ${fact_deel_it_organizations.hofy_organization_id};;
     fields: [
+      fact_deel_it_organizations.status,
       fact_deel_it_organizations.deel_organization_uuid,
       fact_deel_it_organizations.is_deel_it_ready,
       fact_deel_it_organizations.is_deel,
@@ -229,6 +235,29 @@ explore: fact_deel_it_invoice_entries {
       dim_organization.deel_it_activated_at_date,
       dim_organization.deel_it_activated_at_week,
       dim_organization.deel_it_activated_at_month
+    ]
+  }
+
+  join: dim_deel_it_organization_status_periods {
+    view_label: "Deel IT Organization Status Periods"
+    type: left_outer
+    relationship: many_to_one
+    # Join on organization_id and revenue_date falls within the validity period
+    # For currently active periods (valid_to IS NULL), use current_date as the upper bound
+    sql_on: ${fact_deel_it_invoice_entries.organization_id} = ${dim_deel_it_organization_status_periods.organization_id}
+      AND ${fact_deel_it_invoice_entries.revenue_date_date} >= ${dim_deel_it_organization_status_periods.valid_from_month}
+      AND ${fact_deel_it_invoice_entries.revenue_date_date} <= LAST_DAY(COALESCE(${dim_deel_it_organization_status_periods.valid_to_date}, CURRENT_DATE()), 'month') ;;
+    fields: [
+      dim_deel_it_organization_status_periods.daily_migration_status,
+      dim_deel_it_organization_status_periods.organization_tier,
+      dim_deel_it_organization_status_periods.organization_status,
+      dim_deel_it_organization_status_periods.is_deel_it_enabled,
+      dim_deel_it_organization_status_periods.is_current,
+      dim_deel_it_organization_status_periods.valid_from_date,
+      dim_deel_it_organization_status_periods.valid_to_date,
+      dim_deel_it_organization_status_periods.monthly_seat_price_amount,
+      dim_deel_it_organization_status_periods.paid_seats,
+      dim_deel_it_organization_status_periods.contract_term
     ]
   }
 }
