@@ -62,7 +62,7 @@ active_hris_profiles_monthly_w_activity_information as (
     select
         base.month,
         base.hris_profile_id,
-
+        lower(iff(egp.hris_profile_id is not null, coalesce(egp.onboarding_source, 'admin_onboarding'), null)) as equity_onboarding_source,
         case
             -- clauses rely on execution order in terms of priority
             -- profiles with only shield contracts are never equity eligible
@@ -139,6 +139,7 @@ final as (
         hp.user_id,
         hp.address_id,
         hp.slack_user_id,
+        ahpm.equity_onboarding_source,
         hp.eor_equity_enabled_as_type,
         eq.total_number_of_equity_grants,
         eq.number_of_equity_grants_added_on_platform,

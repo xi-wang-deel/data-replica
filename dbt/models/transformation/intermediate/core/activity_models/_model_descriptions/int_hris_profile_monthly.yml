@@ -101,3 +101,7 @@ models:
       - name: has_approved_master_equity_grant_on_date
         description: |
           {{ doc("int_hris_profile_monthly__has_approved_master_equity_grant_on_date") }}
+
+      - name: equity_onboarding_source
+        description: |
+          {{ doc("int_hris_profile_monthly__equity_onboarding_source") }}

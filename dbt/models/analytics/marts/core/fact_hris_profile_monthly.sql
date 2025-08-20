@@ -23,6 +23,7 @@ with final as (
 
         -- Strings
         eor_equity_enabled_as_type,
+        equity_onboarding_source,
 
         -- Numbers
         total_number_of_equity_grants,

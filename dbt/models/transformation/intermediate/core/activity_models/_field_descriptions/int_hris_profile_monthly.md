@@ -80,3 +80,7 @@ Latest deactivation date contract that the hris profile has. Null if there is st
 True if the worker has master equity grants manually approved by deel team on a given date. This is different than having a standard added equity grant as those
 do not need Deel approval to be added.
 {% enddocs %}
+
+{% docs int_hris_profile_monthly__equity_onboarding_source %}
+Onboarding source of the equity grant profile
+{% enddocs %}

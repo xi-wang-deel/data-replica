@@ -94,6 +94,13 @@ view: fact_hris_profile_monthly {
     group_label: "Equity info"
   }
 
+  dimension: equity_onboarding_source {
+    type: string
+    sql: ${TABLE}.equity_onboarding_source ;;
+    description: "Onboarding source of the equity grant profile."
+    group_label: "Equity info"
+  }
+
   dimension: total_number_of_equity_grants {
     type: number
     sql: ${TABLE}.total_number_of_equity_grants ;;
