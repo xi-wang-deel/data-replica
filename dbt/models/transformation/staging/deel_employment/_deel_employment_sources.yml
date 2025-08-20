@@ -48,3 +48,5 @@ sources:
       - name: payroll_report_preferences
       - name: payroll_tax_report_job_items
       - name: global_ledger_log_details
+      - name: global_ledger_log_cycles
+      - name: employment_cost_centers

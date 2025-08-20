@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__employment_cost_centers
+    config:
+      group: payroll
+    description:  |
+
+      Staging table for employment cost centers
+
+    columns:
+      - name: employment_cost_center_id
+        description: |
+          {{ doc("stg_deel_employment__employment_cost_centers__employment_cost_center_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: cost_center_id
+        description: |
+          {{ doc("stg_deel_employment__employment_cost_centers__cost_center_id") }}
+
+      - name: employment_term_id
+        description: |
+          {{ doc("stg_deel_employment__employment_cost_centers__employment_term_id") }}
+
+      - name: allocation_percentage
+        description: |
+          {{ doc("stg_deel_employment__employment_cost_centers__allocation_percentage") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__employment_cost_centers__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__employment_cost_centers__updated_at") }}

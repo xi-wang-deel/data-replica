@@ -47,3 +47,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_employment__global_ledger_logs__updated_at") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_logs__status") }}

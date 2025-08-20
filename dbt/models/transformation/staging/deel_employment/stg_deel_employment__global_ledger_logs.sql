@@ -20,7 +20,7 @@ with final as (
         type,
         run_mode,
         source,
-        status
+        status,
 
         -- numerics
         -- booleans

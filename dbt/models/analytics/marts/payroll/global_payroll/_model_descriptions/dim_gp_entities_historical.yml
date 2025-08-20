@@ -320,3 +320,15 @@ models:
       - name: last_payroll_submitted_at
         description: |
           {{ doc("dim_gp_entities_historical__last_payroll_submitted_at") }}
+
+      - name: last_gl_report_created_at
+        description: |
+          {{ doc("dim_gp_entities_historical__last_gl_report_created_at") }}
+      
+      - name: is_gl_configured_with_cost_centers
+        description: |
+          {{ doc("dim_gp_entities_historical__is_gl_configured_with_cost_centers") }}
+
+      - name: is_gl_configured
+        description: |
+          {{ doc("dim_gp_entities_historical__is_gl_configured") }}

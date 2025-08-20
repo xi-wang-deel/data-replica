@@ -304,3 +304,15 @@ Datediff in days from the entity's most recent submission timestamp to current d
 {% docs dim_gp_entities_historical__last_payroll_submitted_at %}
 The most recent submission timestamp of the entity
 {% enddocs %}
+
+{% docs dim_gp_entities_historical__last_gl_report_created_at %}
+The most recent global ledger report created timestamp of the entity
+{% enddocs %}
+
+{% docs dim_gp_entities_historical__is_gl_configured_with_cost_centers %}
+TRUE if the entity has global ledger configured, count chart accounts > 0 and count cost centers > 0
+{% enddocs %}
+
+{% docs dim_gp_entities_historical__is_gl_configured %}
+TRUE if the entity has global ledger configured and count chart accounts > 0.
+{% enddocs %}

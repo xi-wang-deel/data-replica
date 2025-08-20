@@ -318,6 +318,14 @@ most_recent_submitted_by_entity as (
     group by 1
 ),
 
+last_gl_report as (
+    select 
+        payroll_legal_entity_id,
+        max(created_at) as last_gl_report_created_at
+    from {{ ref('stg_deel_employment__global_ledger_reports') }}
+    group by payroll_legal_entity_id
+),
+
 final as (
     select
         -- IDs
@@ -443,6 +451,7 @@ final as (
         fpce.first_parallel_payroll_submitted_at,
         fpce.first_parallel_payroll_approved_at,
         alivere.alivere_screening_submitted_at,
+        gl.last_gl_report_created_at, 
         case
             when mrc.most_recent_approved_cycle_start_date is null then null
             when
@@ -485,7 +494,21 @@ final as (
         end as gp_hard_churn_date,
         mrc.most_recent_approved_cycle_start_date,
 
-        fr.funding_request_g2n_feature_enabled_at
+        fr.funding_request_g2n_feature_enabled_at,
+        case
+        when gl.last_gl_report_created_at is not null
+        and chart_accounts.number_chart_account > 0
+        and cc.count_cost_centers > 0
+        then true
+        else false
+        end as is_gl_configured_with_cost_centers,
+
+        case
+        when gl.last_gl_report_created_at is not null
+        and chart_accounts.number_chart_account > 0
+        then true
+        else false
+        end as is_gl_configured
 
     from gp_entity_settings as settings
         inner join entities
@@ -557,6 +580,8 @@ final as (
             on settings.payroll_legal_entity_id = regular_approved.payroll_legal_entity_id
         left join regular_complete_cycle_entities as rcce
             on settings.payroll_legal_entity_id = rcce.payroll_legal_entity_id
+        left join last_gl_report as gl
+            on settings.payroll_legal_entity_id = gl.payroll_legal_entity_id
 )
 
 select *

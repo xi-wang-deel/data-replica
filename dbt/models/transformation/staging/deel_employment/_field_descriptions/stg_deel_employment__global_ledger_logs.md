@@ -35,3 +35,7 @@ Gl logs updated at
 {% docs stg_deel_employment__global_ledger_logs__global_ledger_report_template_id %}
 GL report template id
 {% enddocs %}
+
+{% docs stg_deel_employment__global_ledger_logs__status %}
+Status of the log. E.g, 'FAILED'
+{% enddocs %}
