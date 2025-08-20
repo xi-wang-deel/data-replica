@@ -336,6 +336,12 @@
   schedule: MINUTES_30
   owner: marketing
 
+- table_name: braze_campaign_projections
+  sheet_url: https://docs.google.com/spreadsheets/d/1yG04ZDYUHczNNkbJy8QJ7wfU-wSPXRGyMjFCHQ4es0g/edit?gid=662236285#gid=662236285
+  named_range: snowflake_ingestion_range
+  schedule: HOURS_12
+  owner: marketing
+
 - table_name: termination_tracker
   sheet_url: https://docs.google.com/spreadsheets/d/1h0T97H_NCmBYkURzP8TI-RQgMRNcaVLWMecGkXy1nVw/edit?gid=0#gid=0
   named_range: Ingestion
