@@ -25,7 +25,7 @@ with final as (
         first_payment_date,
         first_contract_created_date,
         opportunity_id,
-        organization_id,
+        organization_id::string as organization_id,
         product_name_sfdc,
         product_category_comp,
         product_credit_type,

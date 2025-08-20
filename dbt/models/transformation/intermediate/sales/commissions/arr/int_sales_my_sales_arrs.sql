@@ -54,7 +54,7 @@ final as (
         left join rev_streams_ids as rs
             on arrs.crediting_value_rule = rs.crediting_value_rule
         left join {{ ref('stg_deel_public__salesforce_accounts') }} as sc
-            on arrs.organization_id = sc.organization_id
+            on arrs.organization_id = sc.organization_id::string
         left join {{ ref('int_sales_crediting_owner_meta') }} as com
             on
                 arrs.credited_owner_email = com.crediting_owner_email

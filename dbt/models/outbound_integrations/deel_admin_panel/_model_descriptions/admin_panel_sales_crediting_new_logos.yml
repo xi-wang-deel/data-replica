@@ -36,7 +36,7 @@ models:
           {{ doc("rpt_sales_crediting_bookings__crediting_month") }}    
 
       - name: organization_id
-        data_type: number
+        data_type: text
         description: |
           {{ doc("rpt_sales_crediting_bookings__organization_id") }}
 

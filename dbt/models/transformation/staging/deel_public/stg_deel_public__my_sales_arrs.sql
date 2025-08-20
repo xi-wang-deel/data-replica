@@ -15,7 +15,7 @@ with final as (
         credit_at,
         crediting_month,
         company_name,
-        organization_id,
+        organization_id::string as organization_id,
         contract_id,
         contract_category,
         crediting_value_rule,
