@@ -42,6 +42,10 @@ If needed, we have the [read_google_sheets_adhoc](https://airflow-webserver.prod
 This DAG allows us to refresh existing google sheets integrations or to create new adhoc integrations. See the DAG docs
 for more details.
 
+### Pausing and deleting ingestions
+Once created, an ingestion can be paused by adding `enabled: false` in the config. When this is done, the config is slipped when parsing configs to be ingested.
+Once we no longer need an ingestion, we can delete the config and the destination table will be dropped in the next run.
+
 
 ## Notes
 We have CI Tests will check that

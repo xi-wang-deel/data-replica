@@ -25,6 +25,7 @@ def define_schema() -> Dict[str, Any]:
                 "named_range": {"type": "string"},
                 "schedule": {"type": "string"},
                 "owner": {"type": "string"},
+                "enabled": {"type": "boolean"},
             },
             "required": [
                 "table_name",
@@ -169,14 +170,16 @@ def main():
     schema = define_schema()
 
     # Validate schema and unique names
-    is_valid_schema = validate_configs(added_configs, schema)
-    has_unique_names = check_unique_names(added_configs)
-    has_valid_connections = test_connections(added_configs)
-    has_valid_schedules = test_schedules(added_configs)
-
-    # Exit with error code if validation fails
-    if not is_valid_schema or not has_unique_names or not has_valid_connections or not has_valid_schedules:
+    combined_check = [
+        validate_configs(added_configs, schema),
+        check_unique_names(added_configs),
+        test_connections(added_configs),
+        test_schedules(added_configs),
+    ]
+    if not all(combined_check):
         sys.exit(1)
+
+    logging.info("All checks passed successfully.")
 
 
 if __name__ == "__main__":

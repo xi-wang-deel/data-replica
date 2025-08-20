@@ -1,7 +1,13 @@
 from datetime import datetime
 from airflow.decorators import dag, task
 from airflow.operators.python import get_current_context
-from applications.read_google_sheets.utils import dag_default_args, Schedules, ingest_google_sheet, ingestion_configs
+from applications.read_google_sheets.utils import (
+    dag_default_args,
+    Schedules,
+    ingest_google_sheet,
+    ingestion_configs,
+    cleanup_tables,
+)
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.slack_utils import slack
 import logging
@@ -29,7 +35,9 @@ for schedule in Schedules:
 
         @task
         def get_configs(dag_schedule: str):
-            schedule_configs = [config for config in ingestion_configs if config["schedule"] == dag_schedule]
+            schedule_configs = [
+                config for config in ingestion_configs if config["schedule"] == dag_schedule and config["enabled"]
+            ]
             return schedule_configs
 
         @task(
@@ -48,14 +56,19 @@ for schedule in Schedules:
             ingest_google_sheet(**config)
 
         @task
+        def cleanup_stale_tables(configs: list):
+            cleanup_tables(configs=configs)
+
+        @task
         def end_task():
             logging.info("Finishing google sheet ingestion workflow.")
 
         start = start_task()
         config = get_configs(dag_schedule=schedule.value)
         ops = load_gsheet_to_snowflake.expand(config=config)
+        cleanup = cleanup_stale_tables(configs=ingestion_configs)
         end = end_task()
 
-        start >> config >> ops >> end
+        start >> config >> ops >> cleanup >> end
 
     main()
