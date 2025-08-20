@@ -656,7 +656,7 @@
                 ) || coalesce(fpc.payroll_current_version, 0) || replace(cycle_end_date, '-')
             )::int as tech_id,
             count(distinct fpsc.support_case_id) as count_support_cases,
-            array_agg(fpsc.support_case_id) as support_cases_ids
+            array_agg(fpsc.support_case_id) within group (order by fpsc.support_case_id) as support_cases_ids -- order to avoid dummy updates
         from {{ ref('fact_payroll_cycles') }} as fpc
             left join {{ ref('dim_organization') }} as org
                 on fpc.organization_id = org.organization_id
@@ -670,6 +670,7 @@
         where
             pcq.payroll_cycle_quality = 'bad'
             and cycle_end_date <= current_date
+            and cycle_end_date >= current_date - interval '1 month' -- only show last month's bad payroll cycles
         group by 1, 2, 3, 4, 5, 6, 7
     ),
 
