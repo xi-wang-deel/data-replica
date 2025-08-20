@@ -339,6 +339,7 @@ final as (
         tickets.outbound_inbound,
         tickets.escalation_macro_type,
         tickets.fintech_escalation_type,
+        tickets.success_scale_pooled_request_type,
 
         --airc.ai_root_cause,
         --cm2.domain_label as ai_domain,

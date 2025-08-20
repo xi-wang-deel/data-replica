@@ -307,6 +307,7 @@ select
     t.custom_fincrime_ops_case_category,
     t.escalation_macro_type,
     t.fintech_escalation_type,
+    t.success_scale_pooled_request_type,
 
     feedback_agent.name as agent_filling_ticket_name,
     feedback_agent.support_team_lead as agent_filling_ticket_team,
@@ -397,7 +398,11 @@ select
         when t.form_name = 'Support Internal requests' and submitter.role = 'agent'
             then submitter.pod_affiliation
     end as internal_help_requester_pod,
-    t.outbound_inbound,
+    case
+        when t.outbound_inbound = 'outbound_ticket' then 'outbound'
+        when t.outbound_inbound = 'inbound_ticket' then 'inbound'
+        else t.outbound_inbound -- leaving it for possible nulls or errors
+    end as outbound_inbound,
 
     -- New escalation metrics
     coalesce(movements_from_orig.direct_escalations_from_ticket, 0) as direct_escalations,

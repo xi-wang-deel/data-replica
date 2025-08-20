@@ -1276,6 +1276,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__fintech_escalation_type") }}
 
+      - name: success_scale_pooled_request_type
+        description: |
+          {{ doc("zendesk_support_deel_tickets__success_scale_pooled_request_type") }}
+
       - name: requester_role
         description: |
           {{ doc("int_zendesk_support_deel_tickets__requester_role") }}
