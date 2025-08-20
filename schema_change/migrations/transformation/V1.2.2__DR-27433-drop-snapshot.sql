@@ -1,0 +1,1 @@
+drop table transformation.fintech.int_unreconciled_transactions_breakdown_snapshot;
