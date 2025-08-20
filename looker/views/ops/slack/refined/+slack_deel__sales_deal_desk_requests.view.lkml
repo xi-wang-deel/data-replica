@@ -21,7 +21,7 @@ view: +slack_deel__sales_deal_desk_requests {
 #{
 
   set: detail {
-    fields: [channel_message_id, created_at_time, requester_email, manager_email, request_type, request_region, request_segment, salesforce_opportunity_link, dealhub_quote_link, organization_admin_link, was_sop_reviewed, request_description
+    fields: [channel_message_id, created_at_time, requester_email, manager_email, request_type, request_region, request_segment, salesforce_opportunity_link, dealhub_quote_link, organization_admin_link, was_sop_reviewed, request_description, expected_outcome, problem_statement
     ]
   }
 
