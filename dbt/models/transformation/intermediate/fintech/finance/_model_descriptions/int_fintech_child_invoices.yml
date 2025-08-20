@@ -576,13 +576,13 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__backgroup_checks_revenue_usd") }}
 
-      - name: eor_mass_termination_fee_lc
+      - name: eor_termination_fee_lc
         description: |
-          { doc("int_fintech_child_invoices__eor_mass_termination_fee_lc") }
+          { doc("int_fintech_child_invoices__eor_termination_fee_lc") }
 
-      - name: eor_mass_termination_fee_usd
+      - name: eor_termination_fee_usd
         description: |
-          { doc("int_fintech_child_invoices__eor_mass_termination_fee_usd") }
+          { doc("int_fintech_child_invoices__eor_termination_fee_usd") }
 
       - name: global_hr_consulting_fee_lc
         description: |

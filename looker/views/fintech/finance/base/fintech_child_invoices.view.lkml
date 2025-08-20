@@ -922,19 +922,19 @@ The eor_exclusivity_fee_lc is the management_fee in USD from the invoice hourly 
     description: "Total (USD) from invoice hourly report, types in ('Background Checks Fee')"
   }
 
-  dimension: eor_mass_termination_fee_lc {
+  dimension: eor_termination_fee_lc {
     type: number
     value_format_name: decimal_2
     group_label: " Local Currency"
-    sql: ${TABLE}.eor_mass_termination_fee_lc ;;
+    sql: ${TABLE}.eor_termination_fee_lc ;;
     description: ""
   }
 
-  dimension: eor_mass_termination_fee_usd {
+  dimension: eor_termination_fee_usd {
     type: number
     value_format_name: decimal_2
     group_label: " USD"
-    sql: ${TABLE}.eor_mass_termination_fee_usd ;;
+    sql: ${TABLE}.eor_termination_fee_usd ;;
     description: ""
   }
 

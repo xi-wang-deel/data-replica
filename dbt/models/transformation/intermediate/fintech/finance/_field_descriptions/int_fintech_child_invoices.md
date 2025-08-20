@@ -319,11 +319,11 @@ Total (USD) from invoice hourly report, types in ('Premium') contractor SaaS sub
 Total (LC) from revenue, types in ('Background Checks Fee')
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__eor_mass_termination_fee_lc %}
+{% docs int_fintech_child_invoices__eor_termination_fee_lc %}
 Total (LC) from revenue, types in ('Not SaaS EOR')
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__eor_mass_termination_fee_usd %}
+{% docs int_fintech_child_invoices__eor_termination_fee_usd %}
 Total (USD) from revenue, types in ('Not SaaS EOR')
 {% enddocs %}
 

@@ -180,8 +180,8 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_category = 'Premium', revenue_in_usd, 0)) as premium_revenue_usd,
         sum(iff(revenue_category = 'Background Checks Fee', revenue_in_local_currency, 0)) as backgroup_checks_revenue_lc,
         sum(iff(revenue_category = 'Background Checks Fee', revenue_in_usd, 0)) as backgroup_checks_revenue_usd,
-        sum(iff(revenue_category = 'Not SaaS EOR', revenue_in_local_currency, 0)) as eor_mass_termination_fee_lc,
-        sum(iff(revenue_category = 'Not SaaS EOR', revenue_in_usd, 0)) as eor_mass_termination_fee_usd,
+        sum(iff(revenue_stream_id in (75, 172), revenue_in_local_currency, 0)) as eor_termination_fee_lc,
+        sum(iff(revenue_stream_id in (75, 172), revenue_in_usd, 0)) as eor_termination_fee_usd,
         sum(iff(revenue_category = 'Global HR Consulting', revenue_in_local_currency, 0)) as global_hr_consulting_fee_lc,
         sum(iff(revenue_category = 'Global HR Consulting', revenue_in_usd, 0)) as global_hr_consulting_fee_usd,
         sum(iff(revenue_category = 'Equity', revenue_in_local_currency, 0)) as equity_fee_lc,
@@ -195,8 +195,10 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_category in ('Equipment', 'CustomDomain', 'DPA Agreement'), revenue_in_local_currency, 0))
             as custom_domain_dpa_equipment_fee_lc,
         sum(iff(revenue_category in ('Equipment', 'CustomDomain', 'DPA Agreement'), revenue_in_usd, 0)) as custom_domain_dpa_equipment_fee_usd,
-        sum(iff(revenue_category = 'Other', revenue_in_local_currency, 0)) as other_revenue_lc,
-        sum(iff(revenue_category = 'Other', revenue_in_usd, 0)) as other_revenue_usd,
+        sum(iff(revenue_category = 'Other', revenue_in_local_currency, 0))
+        - sum(iff(revenue_stream_id = 172, revenue_in_local_currency, 0)) as other_revenue_lc,
+        sum(iff(revenue_category = 'Other', revenue_in_usd, 0))
+        - sum(iff(revenue_stream_id = 172, revenue_in_usd, 0)) as other_revenue_usd,
         sum(revenue_in_local_currency) as total_revenue_lc,
         sum(revenue_in_usd) as total_revenue_usd
 
@@ -886,8 +888,8 @@ final as (
         coalesce(r.premium_revenue_usd, 0) as premium_revenue_usd,
         coalesce(r.backgroup_checks_revenue_lc, 0) as backgroup_checks_revenue_lc,
         coalesce(r.backgroup_checks_revenue_usd, 0) as backgroup_checks_revenue_usd,
-        coalesce(r.eor_mass_termination_fee_lc, 0) as eor_mass_termination_fee_lc,
-        coalesce(r.eor_mass_termination_fee_usd, 0) as eor_mass_termination_fee_usd,
+        coalesce(r.eor_termination_fee_lc, 0) as eor_termination_fee_lc,
+        coalesce(r.eor_termination_fee_usd, 0) as eor_termination_fee_usd,
         coalesce(r.global_hr_consulting_fee_lc, 0) as global_hr_consulting_fee_lc,
         coalesce(r.global_hr_consulting_fee_usd, 0) as global_hr_consulting_fee_usd,
         coalesce(r.equity_fee_lc, 0) as equity_fee_lc,
@@ -957,7 +959,7 @@ final as (
             + coalesce(r.hofy_equipment_revenue_lc, 0)
             + coalesce(r.premium_revenue_lc, 0)
             + coalesce(r.backgroup_checks_revenue_lc, 0)
-            + coalesce(r.eor_mass_termination_fee_lc, 0)
+            + coalesce(r.eor_termination_fee_lc, 0)
             + coalesce(r.global_hr_consulting_fee_lc, 0)
             + coalesce(r.equity_fee_lc, 0)
             + coalesce(r.deel_engage_fee_lc, 0)
@@ -1020,7 +1022,7 @@ final as (
             + coalesce(r.hofy_equipment_revenue_usd, 0)
             + coalesce(r.premium_revenue_usd, 0)
             + coalesce(r.backgroup_checks_revenue_usd, 0)
-            + coalesce(r.eor_mass_termination_fee_usd, 0)
+            + coalesce(r.eor_termination_fee_usd, 0)
             + coalesce(r.global_hr_consulting_fee_usd, 0)
             + coalesce(r.equity_fee_usd, 0)
             + coalesce(r.deel_engage_fee_usd, 0)
