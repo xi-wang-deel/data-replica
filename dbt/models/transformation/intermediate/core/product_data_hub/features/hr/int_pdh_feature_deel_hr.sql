@@ -19,7 +19,15 @@ with spine as (
     {% endif %} --noqa
 ),
 
-setup_date as (
+setup_conditions_per_day as (
+    select
+        s.organization_id,
+        s.reporting_date,
+        s.is_matching_setup_conditions
+    from {{ ref('int_deel_hr_activation_setup') }} as s
+),
+
+setup_date_immutable as (
     select
         s.organization_id,
         min(s.reporting_date) as start_date
@@ -36,15 +44,36 @@ joined as (
         spine.organization_id,
         count(distinct case
             when
-                setup_date.start_date is not null
-                and setup_date.start_date <= spine.reporting_date
-                then setup_date.organization_id
-        end) as count_orgs_w_deel_hr_setup_date
+                setup_date_immutable.start_date is not null
+                and setup_date_immutable.start_date <= spine.reporting_date
+                then setup_date_immutable.organization_id
+        end) as count_orgs_w_deel_hr_setup_date,
+        sum(iff(setup_by_date.is_matching_setup_conditions, 1, 0)) as count_orgs_matching_setup_conditions
     from spine
-        left join setup_date
+        left join setup_date_immutable
             on
-                spine.organization_id = setup_date.organization_id
+                spine.organization_id = setup_date_immutable.organization_id
+        left join setup_conditions_per_day as setup_by_date
+            on
+                spine.organization_id = setup_by_date.organization_id
+                and spine.reporting_date = setup_by_date.reporting_date
     group by spine.reporting_date, spine.organization_id
+),
+
+engagement_metric as (
+    select
+        joined.reporting_date,
+        joined.organization_id,
+        pf.category as feature_category,
+        pf.feature_name,
+        'engagement' as metric_category,
+        'count_orgs_matching_setup_conditions' as metric_name,
+        coalesce(joined.count_orgs_matching_setup_conditions, 0) as metric_value,
+        iff(metric_value = 1, 'engaged', 'no_engagement') as feature_metric_status,
+        coalesce(feature_metric_status = 'engaged', false) as is_observed
+    from joined
+        inner join {{ ref('int_product_features') }} as pf
+            on pf.feature_name = 'deel_hr'
 ),
 
 enablement_metric as (
@@ -346,6 +375,10 @@ activation_metric as (
 
 unioned_metrics as (
 
+    select * from engagement_metric
+
+    union all
+    
     select * from enablement_metric
 
     union all

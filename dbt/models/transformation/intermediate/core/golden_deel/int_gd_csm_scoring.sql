@@ -1,4 +1,4 @@
---int_gd_csm_scoring
+-- int_gd_csm_scoring
 
 {{ config(
     materialized = 'view',
@@ -17,8 +17,7 @@ csm_scoring as (
         product_hub.organization_id,
         --FEATURE POINTS
         iff(product_hub.workflows_usage_level = 'adopted', 1, 0) as points_feature_workflows,
-        iff(product_hub.org_chart_usage_level = 'adopted', 2, 0) as points_feature_org_chart,
-        iff(product_hub.deel_hr_usage_level = 'enabled', 2, 0) as points_feature_deel_hr,
+        iff(product_hub.deel_hr_usage_level = 'engaged', 2, 0) as points_feature_deel_hr,
         iff(product_hub.roles_usage_level = 'adopted', 1, 0) as points_feature_roles,
         iff(product_hub.equipment_usage_level = 'adopted', 1, 0) as points_feature_equipment,
         iff(product_hub.autopay_usage_level = 'adopted', 2, 0) as points_feature_autopay,
@@ -37,6 +36,7 @@ csm_scoring as (
         iff(product_hub.eor_cost_calculator_usage_level = 'adopted', 1, 0) as points_eor_cost_calculator,
         iff(product_hub.deel_advance_usage_level = 'adopted', 1, 0) as points_deel_advance,
         iff(product_hub.deel_hr_custom_reports_usage_level = 'adopted', 1, 0) as points_deel_hr_custom_reports,
+        iff(product_hub.org_structure_usage_level = 'adopted', 1, 0) as points_deel_hr_org_structure,
         iff(product_hub.client_payment_automated_billing_usage_level = 'adopted', 1, 0) as points_client_payment_automated_billing,
         iff(product_hub.client_payment_prefunding_usage_level = 'adopted', 1, 0) as points_client_payment_prefunding,
         iff(product_hub.gp_expenses_usage_level = 'adopted', 1, 0) as points_gp_expenses,
@@ -75,8 +75,7 @@ csm_scoring as (
             and product_hub.deel_ai_usage_level = 'adopted'
             and product_hub.benefits_usage_level = 'adopted'
             and product_hub.expenses_usage_level = 'adopted'
-            and product_hub.time_off_usage_level = 'adopted'
-            and product_hub.org_chart_usage_level = 'adopted',
+            and product_hub.time_off_usage_level = 'adopted',
             1,
             0
         ) as points_eor_bundle,
@@ -84,15 +83,13 @@ csm_scoring as (
             product_hub.ic_contracts_usage_level = 'adopted'
             and product_hub.deel_ai_usage_level = 'adopted'
             and product_hub.time_off_usage_level = 'adopted'
-            and product_hub.org_chart_usage_level = 'adopted'
-            and product_hub.deel_hr_usage_level = 'enabled',
+            and product_hub.deel_hr_usage_level = 'engaged',
             1,
             0
         ) as points_ic_bundle,
 
         --TOTAL POINTS
         points_feature_workflows
-        + points_feature_org_chart
         + points_feature_deel_hr
         + points_feature_roles
         + points_feature_equipment
@@ -112,6 +109,7 @@ csm_scoring as (
         + points_eor_cost_calculator
         + points_deel_advance
         + points_deel_hr_custom_reports
+        + points_deel_hr_org_structure
         + points_client_payment_automated_billing
         + points_client_payment_prefunding
         + points_gp_expenses

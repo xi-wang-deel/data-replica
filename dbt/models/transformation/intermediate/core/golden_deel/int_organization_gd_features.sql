@@ -335,38 +335,39 @@ organizations_deel_hr_workflows as (
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
--- deel_hr_org_chart_relationships
-organizations_deel_hr_org_chart_relationships as (
-    select
-        ob.organization_id,
-        pf.adoption_threshold_definition as org_chart_threshold_definition,
-        coalesce(opud.adoption_status, 'no_adoption') as org_chart_usage_level,
-        coalesce(opud.is_adopted, false) as is_org_chart_adopted
-    from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
-            on
-                ob.organization_id = opud.organization_id
-                and opud.reporting_month = (select max_month from max_reporting_month)
-                and opud.metric_category = 'adoption'
-                and opud.feature_name = 'deel_hr_org_chart_relationships'
-        left join {{ ref('int_product_features') }} as pf
-            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
-),
-
 -- deel_hr_setup
 organizations_deel_hr_setup as (
     select
         ob.organization_id,
         pf.adoption_threshold_definition as deel_hr_threshold_definition,
-        coalesce(opud.adoption_status, 'no_enablement') as deel_hr_usage_level,
+        coalesce(opud.adoption_status, 'no_engagement') as deel_hr_usage_level,
         coalesce(opud.is_adopted, false) as is_deel_hr_adopted
     from organizations_base as ob
         left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
-                and opud.metric_category = 'enablement'
+                and opud.metric_category = 'engagement'
                 and opud.feature_name = 'deel_hr'
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
+),
+
+-- deel_hr_org_structure_adoption
+organizations_deel_hr_org_structure_adoption as (
+    select
+        ob.organization_id,
+        coalesce(opud.output_metric, 0) as pct_workers_w_org_structure_or_relation_assigned,
+        pf.adoption_threshold_definition as org_structure_threshold_definition,
+        coalesce(opud.adoption_status, 'no_adoption') as org_structure_usage_level,
+        coalesce(opud.is_adopted, false) as has_feature_org_structure_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
+                and opud.feature_name = 'deel_hr_org_structure_adoption'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
@@ -932,8 +933,8 @@ select
     deel_ai.* exclude (organization_id),
     autopayroll.* exclude (organization_id),
     workflows.* exclude (organization_id),
-    org_chart_rel.* exclude (organization_id),
     deel_hr_setup.* exclude (organization_id),
+    deel_hr_org_structure_adoption.* exclude (organization_id),
     autopay.* exclude (organization_id),
     ic_contracts.* exclude (organization_id),
     gp_contracts.* exclude (organization_id),
@@ -992,8 +993,6 @@ from organizations_base as ob
         on ob.organization_id = autopayroll.organization_id
     left join organizations_deel_hr_workflows as workflows
         on ob.organization_id = workflows.organization_id
-    left join organizations_deel_hr_org_chart_relationships as org_chart_rel
-        on ob.organization_id = org_chart_rel.organization_id
     left join organizations_client_payment_autopay as autopay
         on ob.organization_id = autopay.organization_id
     left join organizations_ic_contracts as ic_contracts
@@ -1030,6 +1029,8 @@ from organizations_base as ob
         on ob.organization_id = integrations_equity.organization_id
     left join organizations_deel_hr_setup as deel_hr_setup
         on ob.organization_id = deel_hr_setup.organization_id
+    left join organizations_deel_hr_org_structure_adoption as deel_hr_org_structure_adoption
+        on ob.organization_id = deel_hr_org_structure_adoption.organization_id
     left join organizations_contracts_provided_equipment as cpe
         on ob.organization_id = cpe.organization_id
     left join organizations_roles as org_roles

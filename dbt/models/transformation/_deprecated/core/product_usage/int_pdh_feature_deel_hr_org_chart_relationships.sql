@@ -9,6 +9,7 @@
     on_schema_change = 'fail',
     transient = false,
     cluster_by=['reporting_date'],
+    enabled = false
 ) }}
 
 with spine as (

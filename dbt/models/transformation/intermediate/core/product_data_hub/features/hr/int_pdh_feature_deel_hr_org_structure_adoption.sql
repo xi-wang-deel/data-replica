@@ -32,6 +32,7 @@ daily_hris_profile_spine as ( -- import date / hris_profile_id values for date s
         iac.hris_profile_id is not null
         and iac.organization_id is not null
         and iac.is_active_on_date
+        and iac.contract_type_group in ('hris', 'gp')
     group by all
     having count_active_contracts_on_date > 0
 ),
@@ -83,7 +84,8 @@ joined as (
         spine.reporting_date,
         spine.organization_id,
         count(distinct org_events.hris_profile_id) as count_workers_w_org_structure_or_relation_assigned,
-        spine.hris_profiles_with_contract_active
+        spine.hris_profiles_with_contract_active,
+        (spine.gp_contracts_active + spine.hris_contracts_active) as total_de_contracts_active
     from spine
         left join org_events
             on
@@ -102,11 +104,10 @@ adoption_metric as (
         pf.feature_name,
         'adoption' as metric_category,
         'pct_workers_w_org_structure_or_relation_assigned' as metric_name,
-        round(coalesce(joined.count_workers_w_org_structure_or_relation_assigned, 0) / nullif(joined.hris_profiles_with_contract_active, 0), 2)
+        round(coalesce(joined.count_workers_w_org_structure_or_relation_assigned, 0) / nullif(iff(joined.total_de_contracts_active > 0, joined.hris_profiles_with_contract_active, 0), 0), 2)
             as metric_value,
         case
-            when metric_value >= .10 and metric_value < .50 then 'early_adoption'
-            when metric_value >= .50 then 'adopted'
+            when metric_value >= .80 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed

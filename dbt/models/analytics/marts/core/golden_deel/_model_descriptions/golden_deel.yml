@@ -96,9 +96,9 @@ models:
         description: |
           {{ doc("int_golden_deel__workflows_usage_level") }}
 
-      - name: org_chart_usage_level
+      - name: org_structure_usage_level
         description: |
-          {{ doc("int_golden_deel__org_chart_usage_level") }}
+          {{ doc("int_golden_deel__org_structure_usage_level") }}
 
       - name: deel_hr_usage_level
         description: |
@@ -160,9 +160,9 @@ models:
         description: |
           {{ doc("int_golden_deel__workflows_threshold_definition") }}
 
-      - name: org_chart_threshold_definition
+      - name: org_structure_threshold_definition
         description: |
-          {{ doc("int_golden_deel__org_chart_threshold_definition") }}
+          {{ doc("int_golden_deel__org_structure_threshold_definition") }}
 
       - name: deel_hr_threshold_definition
         description: |
@@ -420,9 +420,9 @@ models:
         description: |
           {{ doc("int_golden_deel__points_feature_workflows") }}
 
-      - name: points_feature_org_chart
+      - name: points_deel_hr_org_structure
         description: |
-          {{ doc("int_golden_deel__points_feature_org_chart") }}
+          {{ doc("int_golden_deel__points_deel_hr_org_structure") }}
 
       - name: points_feature_deel_hr
         description: |
@@ -572,9 +572,9 @@ models:
         description: |
           {{ doc("int_golden_deel__golden_threshold") }}
 
-      - name: is_org_chart_adopted
+      - name: has_feature_org_structure_adopted
         description: |
-          {{ doc("int_golden_deel__is_org_chart_adopted") }}
+          {{ doc("int_golden_deel__has_feature_org_structure_adopted") }}
 
       - name: is_deel_hr_adopted
         description: |

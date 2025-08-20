@@ -55,9 +55,9 @@ models:
         description: |
           {{ doc("int_golden_deel__workflows_usage_level") }}
 
-      - name: org_chart_usage_level
+      - name: org_structure_usage_level
         description: |
-          {{ doc("int_golden_deel__org_chart_usage_level") }}
+          {{ doc("int_golden_deel__org_structure_usage_level") }}
 
       - name: deel_hr_usage_level
         description: |
@@ -119,9 +119,9 @@ models:
         description: |
           {{ doc("int_golden_deel__workflows_threshold_definition") }}
 
-      - name: org_chart_threshold_definition
+      - name: org_structure_threshold_definition
         description: |
-          {{ doc("int_golden_deel__org_chart_threshold_definition") }}
+          {{ doc("int_golden_deel__org_structure_threshold_definition") }}
 
       - name: deel_hr_threshold_definition
         description: |
@@ -331,9 +331,9 @@ models:
         description: |
           {{ doc("int_golden_deel__pct_active_contracts_with_misclassification_assessment") }}
 
-      - name: is_org_chart_adopted
+      - name: has_feature_org_structure_adopted
         description: |
-          {{ doc("int_golden_deel__is_org_chart_adopted") }}
+          {{ doc("int_golden_deel__has_feature_org_structure_adopted") }}
 
       - name: is_deel_hr_adopted
         description: |

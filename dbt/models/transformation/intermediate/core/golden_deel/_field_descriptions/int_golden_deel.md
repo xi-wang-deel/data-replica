@@ -36,6 +36,10 @@ CSM name
 Usage level of workflows feature - number of active workflows per org; no_adoption =0; early_adoption <2; adopted  >=2
 {% enddocs %}
 
+{% docs int_golden_deel__org_structure_usage_level %}
+Usage level of org structure feature.
+{% enddocs %}
+
 {% docs int_golden_deel__org_chart_usage_level %}
 Usage level of org chart feature - % active workers with direct manager assigned; definition comes from deel_hr_activation; no_adoption <85%; adopted >=85%
 {% enddocs %}
@@ -110,6 +114,10 @@ Feature enabled on organization level; no_adoption: not anabled; adopted: enable
 
 {% docs int_golden_deel__workflows_threshold_definition %}
 Definition of workflows threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__org_structure_threshold_definition %}
+Definition of org_structure threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
 
 {% docs int_golden_deel__org_chart_threshold_definition %}
@@ -392,6 +400,10 @@ Part of CSM scoring system - 1 feature adopted = 1 point; sum of points from all
 Points granted for CSMs due to feature adoption.
 {% enddocs %}
 
+{% docs int_golden_deel__points_deel_hr_org_structure %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
 {% docs int_golden_deel__points_feature_org_chart %}
 Points granted for CSMs due to feature adoption.
 {% enddocs %}
@@ -554,6 +566,10 @@ Part of CSM scoring system - sum of feature, product and integration points
 
 {% docs int_golden_deel__golden_threshold %}
 Number of points required to reach golden status.
+{% enddocs %}
+
+{% docs int_golden_deel__has_feature_org_structure_adopted %}
+Flag (T/F) indicating if org structure is adopted by organization.
 {% enddocs %}
 
 {% docs int_golden_deel__is_org_chart_adopted %}

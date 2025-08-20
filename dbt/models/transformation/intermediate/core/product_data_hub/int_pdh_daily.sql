@@ -53,7 +53,6 @@
 'deel_hr_features_discovery',
 'deel_hr_mass_editing',
 'deel_hr_org_chart_adoption',
-'deel_hr_org_chart_relationships',
 'deel_hr_org_chart_usage',
 'deel_hr_org_structure_adoption',
 'deel_hr_org_structure_usage',

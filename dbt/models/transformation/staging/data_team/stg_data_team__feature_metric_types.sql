@@ -12,7 +12,7 @@ with final as (
         feature_type,
         metric_category
     from {{ ref('feature_metric_types') }}
-)
+) 
 
 select *
 from final

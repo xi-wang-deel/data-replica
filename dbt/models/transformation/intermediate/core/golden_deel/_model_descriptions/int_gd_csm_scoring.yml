@@ -19,9 +19,9 @@ models:
         description: |
           {{ doc("int_golden_deel__points_feature_workflows") }}
 
-      - name: points_feature_org_chart
+      - name: points_deel_hr_org_structure
         description: |
-          {{ doc("int_golden_deel__points_feature_org_chart") }}
+          {{ doc("int_golden_deel__points_deel_hr_org_structure") }}
 
       - name: points_feature_deel_hr
         description: |
