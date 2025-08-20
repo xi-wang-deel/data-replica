@@ -37,6 +37,8 @@ dim_templates as ( -- Template metadata with owner team information
     select distinct
         template_name as email_template_name,
         owner_team,
+        owner_slack_group_id,
+        owner_slack_team,
         audiences as audience
     from {{ ref('dim_notification_templates') }}
     where is_mandatory = false -- exclude mandatory templates
@@ -49,6 +51,8 @@ daily_counts as ( -- Daily per-user sends per template
         fact_emails.sent_date as alert_date,
         fact_emails.email_template_name,
         coalesce(nullif(fact_emails.email_template_owner_team, ''), dim_templates.owner_team) as owner_team,
+        dim_templates.owner_slack_group_id,
+        dim_templates.owner_slack_team,
         dim_templates.audience,
         fact_emails.recipient_key,
         count(*) as sends_per_user
@@ -58,21 +62,23 @@ daily_counts as ( -- Daily per-user sends per template
                 fact_emails.sent_date >= bounds.start_day
                 and fact_emails.sent_date <= bounds.end_day
         left join dim_templates on fact_emails.email_template_name = dim_templates.email_template_name
-    group by 1, 2, 3, 4, 5
+    group by all
 
 ),
 
 templates_over_threshold as ( -- Templates exceeding default per-user/day threshold
 
     select
-        daily_counts.alert_date,
-        daily_counts.email_template_name,
-        daily_counts.owner_team,
-        daily_counts.audience,
-        count(distinct daily_counts.recipient_key) as affected_users
+        alert_date,
+        email_template_name,
+        owner_team,
+        owner_slack_group_id,
+        owner_slack_team,
+        audience,
+        count(distinct recipient_key) as affected_users
     from daily_counts
-    where daily_counts.sends_per_user > 5 -- default per-user/day threshold
-    group by 1, 2, 3, 4
+    where sends_per_user > 5 -- default per-user/day threshold
+    group by all
 
 ),
 
@@ -83,6 +89,8 @@ base as (  -- yesterday’s candidates
         alert_date,
         email_template_name,
         owner_team,
+        owner_slack_group_id,
+        owner_slack_team,
         audience,
         affected_users
     from templates_over_threshold
@@ -106,20 +114,29 @@ eligible as (  -- strict cooldown: suppress if any prior exists in window
         base.alert_date,
         base.email_template_name,
         base.owner_team,
+        base.owner_slack_group_id,
+        base.owner_slack_team,
+        case
+            when base.owner_slack_group_id is not null
+                then '<!subteam^' || base.owner_slack_group_id || '|@' || regexp_replace(base.owner_slack_team, '^@', '') || '>'
+            when base.owner_slack_team is not null
+                then '@' || regexp_replace(base.owner_slack_team, '^@', '')
+            else coalesce(base.owner_team, 'unknown')
+        end as owner,
         base.audience,
         base.affected_users
     from base
         left join recent  -- noqa
             on base.email_template_name = recent.email_template_name
---    where recent.email_template_name is null -- first run return yesterday without cooldown
+    where recent.email_template_name is null
 
 )
-
+-- noqa: disable=all
 select
-    '🚨 High send volume alert' || char(10)
-    || 'Template: ' || email_template_name || char(10)
-    || 'Owner team: ' || coalesce(owner_team, 'unknown') || char(10)
-    || 'Audience: ' || coalesce(to_varchar(audience), 'unknown') || char(10)
-    || 'Affected users: ' || affected_users as message
+    '🚨 High send volume alert (>5 emails to the same email recipient in one day)' || char(10) ||
+    'Template: ' || email_template_name || char(10) ||
+    'Owner: ' || owner || char(10) ||
+    'Audience: ' || coalesce(to_varchar(audience), 'unknown') || char(10) ||
+    'Affected email recipients: ' || affected_users as message
 from eligible
-order by affected_users desc, email_template_name  -- noqa
+order by affected_users desc, email_template_name

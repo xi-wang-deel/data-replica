@@ -8,6 +8,10 @@ ID of the notification template version.
 Title of the notification template.
 {% enddocs %}
 
+{% docs stg_deel_notifications__template_versions__email_subject %}
+Email subject line for the notification template.
+{% enddocs %}
+
 {% docs stg_deel_notifications__template_versions__channels %}
 Channels used to send the notification.
 {% enddocs %}
@@ -18,4 +22,8 @@ In-app message of the template.
 
 {% docs stg_deel_notifications__template_versions__in_app_cta_link %}
 In-app CTA link of the template.
+{% enddocs %}
+
+{% docs stg_deel_notifications__template_versions__is_enabled %}
+Indicates if the template version is enabled.
 {% enddocs %}

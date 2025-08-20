@@ -57,12 +57,15 @@ final as (
         versions.template_id,
 
         versions.title as template_title,
+        versions.email_subject,
         lower(versions.status) as template_status,
         -- removed from source
         null::varchar as delivery_type,
         channel.channels,
         versions.in_app_message,
         versions.in_app_cta_link,
+
+        versions.is_enabled,
 
         versions.created_at::timestamp_tz as created_at,
         versions.updated_at::timestamp_tz as updated_at

@@ -31,6 +31,18 @@ models:
         description: |
           {{ doc("stg_deel_notifications__templates__template_description") }}
 
+      - name: template_title
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__template_title") }}
+
+      - name: email_subject
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__email_subject") }}
+
+      - name: template_status
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_status") }}
+
       - name: category
         description: |
           {{ doc("stg_deel_public__notification_groups__notification_group_title") }}
@@ -47,6 +59,14 @@ models:
         description: |
           {{ doc("int_notification_templates__owner_team") }}
 
+      - name: owner_slack_group_id
+        description: |
+          {{ doc("stg_deel_notifications__owners__owner_slack_group_id") }}
+
+      - name: owner_slack_team
+        description: |
+          {{ doc("stg_deel_notifications__owners__owner_slack_team") }}
+
       - name: criticality
         description: |
           {{ doc("stg_deel_notifications__templates__criticality") }}
@@ -62,6 +82,14 @@ models:
       - name: event_name
         description: |
           {{ doc("stg_deel_notifications__templates__event_name") }}
+
+      - name: in_app_cta_link
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__in_app_cta_link") }}
+
+      - name: in_app_message
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__in_app_message") }}
 
       - name: is_actionable
         description: |

@@ -15,8 +15,15 @@ with templates as (  -- push and in-app templates
 
 template_versions as (
 
-    select *
+    select
+        template_id,
+        channels,
+        template_title,
+        email_subject,
+        in_app_cta_link,
+        in_app_message
     from {{ ref('stg_deel_notifications__template_versions') }}
+    where is_enabled = true
 
 ),
 
@@ -24,7 +31,11 @@ templates_base as (
 
     select
         templates.*,
-        versions.channels
+        versions.channels,
+        versions.template_title,
+        versions.email_subject,
+        versions.in_app_cta_link,
+        versions.in_app_message
     from templates
         left join template_versions as versions
             on templates.template_id = versions.template_id
@@ -57,7 +68,9 @@ owners as (
 
     select
         owner_id,
-        owner_team
+        owner_team,
+        owner_slack_group_id,
+        owner_slack_team
     from {{ ref('stg_deel_notifications__owners') }}
 
 ),
@@ -70,14 +83,21 @@ final as (
         templates.owner_id,
         templates.template_name,
         templates.template_description,
+        templates.template_title,
+        templates.email_subject,
+        templates.template_status,
         notification_groups.category,
         merged_channels.channels,
         templates.audiences,
         owners.owner_team,
+        owners.owner_slack_group_id,
+        owners.owner_slack_team,
         templates.criticality,
         templates.delivery_type,
         templates.trigger_type,
         templates.event_name,
+        templates.in_app_cta_link,
+        templates.in_app_message,
         templates.is_actionable,
         merged_channels.is_multi_channel,
         coalesce(notification_groups.is_in_daily_digest, false) as is_in_daily_digest,

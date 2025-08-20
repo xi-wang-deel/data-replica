@@ -15,9 +15,17 @@ models:
           - unique
           - not_null
 
+      - name: owner_slack_group_id
+        description: |
+          {{ doc("stg_deel_notifications__owners__owner_slack_group_id") }}
+
       - name: owner_team
         description: |
           {{ doc("stg_deel_notifications__owners__owner_team") }}
+
+      - name: owner_slack_team
+        description: |
+          {{ doc("stg_deel_notifications__owners__owner_slack_team") }}
 
       - name: created_at
         description: |

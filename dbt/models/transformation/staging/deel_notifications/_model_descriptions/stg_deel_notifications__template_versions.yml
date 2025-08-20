@@ -26,6 +26,10 @@ models:
         description: |
           {{ doc("stg_deel_notifications__template_versions__template_title") }}
 
+      - name: email_subject
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__email_subject") }}
+
       - name: template_status
         description: |
           {{ doc("stg_deel_notifications__templates__template_status") }}
@@ -45,6 +49,10 @@ models:
       - name: in_app_cta_link
         description: |
           {{ doc("stg_deel_notifications__template_versions__in_app_cta_link") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__is_enabled") }}
 
       - name: created_at
         description: |
