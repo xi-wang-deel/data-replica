@@ -126,6 +126,18 @@ view: dim_floqast_reconciliations {
     description: "Indicates if the reconciliation has both signature - preparer and reviewer"
   }
 
+  dimension: has_reviewer_assigned {
+    type: yesno
+    sql: ${TABLE}.has_reviewer_assigned ;;
+    description: "Boolean indicating if a reviewer has been assigned to the checklist"
+  }
+
+  dimension: has_preparer_assigned {
+    type: yesno
+    sql: ${TABLE}.has_preparer_assigned ;;
+    description: "Boolean indicating if a preparer has been assigned to the checklist"
+  }
+
   dimension: signature_status {
     type: string
     sql: ${TABLE}.signature_status ;;

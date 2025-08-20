@@ -39,6 +39,8 @@ view: +dim_floqast_reconciliations {
         journal_source,
         _audit_created_by,
         gl_balance,
+        has_reviewer_assigned,
+        has_preparer_assigned,
         has_reviewer_signature,
         has_preparer_signature,
         has_both_signature,

@@ -84,6 +84,18 @@ view: dim_floqast_checklists {
     description: "Boolean indicating if the checklist has both owner and reviewer signatures"
   }
 
+  dimension: has_reviewer_assigned {
+    type: yesno
+    sql: ${TABLE}.has_reviewer_assigned ;;
+    description: "Boolean indicating if a reviewer has been assigned to the checklist"
+  }
+
+  dimension: has_preparer_assigned {
+    type: yesno
+    sql: ${TABLE}.has_preparer_assigned ;;
+    description: "Boolean indicating if a preparer has been assigned to the checklist"
+  }
+
   dimension: signature_status {
     type: string
     sql: ${TABLE}.signature_status ;;
@@ -94,6 +106,18 @@ view: dim_floqast_checklists {
     type: string
     sql: ${TABLE}.folder_name ;;
     description: "Folter name"
+  }
+
+  dimension: entity_name {
+    type: string
+    sql: ${TABLE}.entity_name ;;
+    description: "Name of the entity, parsed from the entity json"
+  }
+
+  dimension: workflow_name {
+    type: string
+    sql: ${TABLE}.workflow_name ;;
+    description: "Name of the workflow, parsex from the entity json"
   }
 
   dimension_group: period {
