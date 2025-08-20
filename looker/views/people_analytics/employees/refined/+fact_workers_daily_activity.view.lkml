@@ -359,6 +359,14 @@ view: +fact_workers_daily_activity {
     group_label: "General Information"
   }
 
+
+  dimension: is_active_today {
+    group_label: "General Flags"
+  }
+
+  dimension: residence_country {
+    group_label: "General Information"
+  }
   dimension: unique_key {
     hidden: yes
   }
@@ -369,10 +377,10 @@ view: +fact_workers_daily_activity {
 ##################
 
   measure: count_total_workers {
-    label: "Total Workers"
-    group_label: "Headcount - Active"
+    label: "Total Workers IDs"
     type: count_distinct
     sql: ${worker_id} ;;
+    description: "The total number of different worker IDs we had in Deel"
   }
 
   measure: ote_usd_bom {
@@ -387,104 +395,124 @@ view: +fact_workers_daily_activity {
     value_format: "#,##0.00"
     type: sum
     sql: case when ${was_active_first_day_of_month} and date_trunc(month, to_date(${base_date})) = to_date(${base_date}) then ${worker_cost_usd_estimated} else 0 end ;;
+    description: "The total estimated worker's cost in USD. Calculated for workers who were active on the first day of a given month."
   }
 
   measure: count_all_terminations {
     label: "Terminated Workers (Total)"
     group_label: "Headcount - Terminations"
     type: count_distinct
-    sql: ${worker_id} ;;
-    filters: [termination_end_date: "-NULL"]
-    description: "Count of total workers terminated"
+    sql: case when termination_end_date is not null then ${worker_id} end ;;
+    description: "Count of total workers terminated historically"
   }
 
   measure: count_mtd_terminations {
     label: "Terminated Workers (MTD)"
     group_label: "Headcount - Terminations"
-    type: count_distinct
-    sql: ${worker_id} ;;
-    filters: [was_terminated_this_month: "Yes"]
+    sql: ${derived_workers_daily_activity.terminated_mtd} ;;
     description: "Count of workers terminated in the month"
   }
 
   measure: count_qtd_terminations {
     label: "Terminated Workers (QTD)"
     group_label: "Headcount - Terminations"
-    type: count_distinct
-    sql: ${worker_id} ;;
-    filters: [was_terminated_this_quarter: "Yes"]
+    sql: ${derived_workers_daily_activity.terminated_qtd} ;;
     description: "Count of terminations quarter-to-date"
   }
 
   measure: count_ytd_terminations {
     label: "Terminated Workers (YTD)"
     group_label: "Headcount - Terminations"
-    type: count_distinct
-    sql: ${worker_id} ;;
-    filters: [was_terminated_this_year: "Yes"]
+    sql: ${derived_workers_daily_activity.terminated_ytd} ;;
     description: "Count of terminations year-to-date"
   }
 
   measure: count_current_active_workers {
-    label: "Active Workers (Current)"
+    label: "Active Workers"
     group_label: "Headcount - Active"
     type: count_distinct
-    sql: ${worker_id} ;;
-    filters: [termination_end_date: "NULL"]
-    description: "Count of currently active workers (no termination date)"
+    sql:
+    {% if base_date._is_selected %}
+      case when ${was_terminated_this_day} = false then ${worker_id} end
+     {% elsif base_month._is_selected %}
+       case when ${was_terminated_this_month} = false then ${worker_id} end
+     {% elsif base_quarter._is_selected %}
+       case when ${was_terminated_this_quarter} = false then ${worker_id} end
+     {% elsif base_year._is_selected %}
+       case when ${was_terminated_this_year} = false then ${worker_id} end
+    {% else %}
+
+    case when ${is_active_today} then ${worker_id} end
+    {%% endif %};;
+    description: "Count of active workers on the selected date. If no date was selected, it shows the current active workers"
   }
+
+  measure: terminated_workers {
+    label: "Terminated Workers"
+    group_label: "Headcount - Terminations"
+    type: count_distinct
+    sql:
+    {% if base_date._is_selected %}
+      case when ${was_terminated_this_day} = true then ${worker_id} end
+     {% elsif base_month._is_selected %}
+       case when ${was_terminated_this_month} = true then ${worker_id} end
+     {% elsif base_quarter._is_selected %}
+       case when ${was_terminated_this_quarter} = true then ${worker_id} end
+     {% elsif base_year._is_selected %}
+       case when ${was_terminated_this_year} = true then ${worker_id} end
+    {% else %}
+
+    case when ${was_terminated_this_day} is not null then ${worker_id} end
+    {%% endif %};;
+    description: "Count of terminated workers (worker ID) on the selected date. If no date was selected, it shows the total terminated workers (worker ID)"
+  }
+
 
   measure: count_active_workers_beginning_of_month {
     label: "Active Workers (BOM)"
     group_label: "Headcount - Active"
-    type: count_distinct
-    sql: ${worker_id} ;;
-    filters: [was_active_first_day_of_month: "Yes"]
+    sql: ${derived_workers_daily_activity.active_beginning_of_month} ;;
+    value_format_name: "decimal_0"
     description: "Count of workers active at the beginning of the month"
   }
 
   measure: count_active_workers_beginning_of_quarter {
     label: "Active Workers (BOQ)"
     group_label: "Headcount - Active"
-    type: count_distinct
-    sql: ${worker_id} ;;
-    filters: [was_active_first_day_of_quarter: "Yes"]
+    sql: ${derived_workers_daily_activity.active_beginning_of_quarter} ;;
+    value_format_name: "decimal_0"
     description: "Count of workers active at the beginning of the quarter"
   }
 
   measure: count_active_workers_beginning_of_year {
     label: "Active Workers (BOY)"
     group_label: "Headcount - Active"
-    type: count_distinct
-    sql: ${worker_id} ;;
-    filters: [was_active_first_day_of_year: "Yes"]
+    sql: ${derived_workers_daily_activity.active_beginning_of_year} ;;
+    value_format_name: "decimal_0"
     description: "Count of workers active at the beginning of the year"
   }
 
   measure: count_active_workers_end_of_month {
     label: "Active Workers (EOM)"
     group_label: "Headcount - Active"
-    type: count_distinct
-    sql: ${worker_id} ;;
-    filters: [was_active_last_day_of_month: "Yes"]
+    sql: ${derived_workers_daily_activity.active_end_of_month} ;;
+    value_format_name: "decimal_0"
     description: "Count of workers active at the end of the month"
   }
 
   measure: count_active_workers_end_of_quarter {
     label: "Active Workers (EOQ)"
     group_label: "Headcount - Active"
-    type: count_distinct
-    sql: ${worker_id} ;;
-    filters: [was_active_last_day_of_quarter: "Yes"]
+    sql: ${derived_workers_daily_activity.active_end_of_quarter} ;;
+    value_format_name: "decimal_0"
     description: "Count of workers active at the end of the quarter"
   }
 
   measure: count_active_workers_end_of_year {
     label: "Active Workers (EOY)"
     group_label: "Headcount - Active"
-    type: count_distinct
-    sql: ${worker_id} ;;
-    filters: [was_active_last_day_of_year: "Yes"]
+    sql: ${derived_workers_daily_activity.active_end_of_year} ;;
+    value_format_name: "decimal_0"
     description: "Count of workers active at the end of the year"
   }
 
@@ -493,6 +521,7 @@ view: +fact_workers_daily_activity {
     group_label: "Headcount - Terminations"
     type: count_distinct
     sql: ${worker_id} ;;
+    value_format_name: "decimal_0"
     filters: [termination_type: "Voluntary"]
     description: "Count of voluntary terminations"
   }
@@ -502,6 +531,7 @@ view: +fact_workers_daily_activity {
     group_label: "Headcount - Terminations"
     type: count_distinct
     sql: ${worker_id} ;;
+    value_format_name: "decimal_0"
     filters: [termination_type: "Involuntary"]
     description: "Count of involuntary terminations"
   }
@@ -511,6 +541,7 @@ view: +fact_workers_daily_activity {
     group_label: "Headcount - Terminations"
     type: count_distinct
     sql: ${worker_id} ;;
+    value_format_name: "decimal_0"
     filters: [termination_impact: "Regrettable"]
     description: "Count of regrettable terminations"
   }
@@ -520,7 +551,8 @@ view: +fact_workers_daily_activity {
     group_label: "Headcount - Terminations"
     type: count_distinct
     sql: ${worker_id} ;;
-    filters: [termination_impact: "Non-Regrettable"]
+    value_format_name: "decimal_0"
+    filters: [termination_impact: "Non-regrettable"]
     description: "Count of non-regrettable terminations"
   }
 
@@ -529,8 +561,40 @@ view: +fact_workers_daily_activity {
     group_label: "Headcount - Terminations"
     type: count_distinct
     sql: ${worker_id} ;;
+    value_format_name: "decimal_0"
     filters: [termination_type: "Voluntary", termination_impact: "Regrettable"]
     description: "Count of voluntary and regrettable terminations"
   }
+
+  measure: active_end_of_year {
+    sql: ${derived_workers_daily_activity.active_end_of_year} ;;
+    value_format_name: "decimal_0"
+  }
+
+  measure: active_beginning_of_month {
+    sql: ${derived_workers_daily_activity.active_beginning_of_month} ;;
+    value_format_name: "decimal_0"
+  }
+
+  measure: active_beginning_of_quarter {
+    sql: ${derived_workers_daily_activity.active_beginning_of_quarter} ;;
+    value_format_name: "decimal_0"
+  }
+
+  measure: active_beginning_of_year {
+    sql: ${derived_workers_daily_activity.active_beginning_of_year} ;;
+    value_format_name: "decimal_0"
+  }
+
+  measure: active_end_of_month {
+    sql: ${derived_workers_daily_activity.active_end_of_month} ;;
+    value_format_name: "decimal_0"
+  }
+
+  measure: active_end_of_quarter {
+    sql: ${derived_workers_daily_activity.active_end_of_quarter} ;;
+    value_format_name: "decimal_0"
+  }
+
 
 }

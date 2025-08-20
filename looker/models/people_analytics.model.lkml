@@ -99,6 +99,9 @@ explore: fact_slack_users_analytics_weekly {
   description: "This explore contains data about Deelers regarding their weekly activities on Slack"
 }
 
+explore: derived_workers_daily_activity {
+  hidden: yes
+}
 explore: fact_workers_daily_activity {
   label: "Deelers Daily Activity"
   join: dim_deel_employees_ssot {
@@ -107,8 +110,17 @@ explore: fact_workers_daily_activity {
     type: left_outer
     sql_on:
     ${fact_workers_daily_activity.deel_workers_hris_id} = ${dim_deel_employees_ssot.deel_workers_hris_id} ;;
-
   }
+  join: derived_workers_daily_activity {
+    # view_label: "Derived Daily Table"
+    relationship: one_to_one
+    type: left_outer
+    sql_on:
+    ${fact_workers_daily_activity.base_date} = ${derived_workers_daily_activity.base_date};;
+    view_label: ""     # removes the section name in the picker
+    fields: []         # brings in no fields visibly
+  }
+
   sql_always_where: {% if fact_workers_daily_activity.enable_manager_filter_str._parameter_value == "'Yes'" %}
 
   (contains(${manager_route}, '{{ _user_attributes["name"] }}') or ${preferred_name} = '{{ _user_attributes["name"] }}')
