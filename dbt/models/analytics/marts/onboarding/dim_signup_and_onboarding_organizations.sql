@@ -100,6 +100,7 @@ final as (
         onb.hris_activation_create_custom_widget_step_at,
         onb.deel_ats_explore_ats_step_at,
         onb.deel_ats_set_up_admin_step_at,
+        onb.deel_ats_grant_worker_access_step_at,
 
         -- Step completion flags
         onb.is_basic_create_client_account_step_completed,
@@ -123,6 +124,7 @@ final as (
         onb.is_hris_activation_create_custom_widget_step_completed,
         onb.is_deel_ats_explore_ats_step_completed,
         onb.is_deel_ats_set_up_admin_step_completed,
+        onb.is_deel_ats_grant_worker_access_step_completed,
 
         -- Calculated metrics from pivoted model
         onb.minutes_in_onboarding,

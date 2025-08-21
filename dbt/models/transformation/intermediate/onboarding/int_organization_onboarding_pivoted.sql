@@ -240,6 +240,7 @@ final as (
         pre_final.hris_activation_create_custom_widget_step_at,
         pre_final.deel_ats_explore_ats_step_at,
         pre_final.deel_ats_set_up_admin_step_at,
+        pre_final.deel_ats_grant_worker_access_step_at,
 
         -- Step completion flags
         pre_final.is_basic_create_client_account_step_completed,
@@ -263,7 +264,7 @@ final as (
         pre_final.is_hris_activation_create_custom_widget_step_completed,
         pre_final.is_deel_ats_explore_ats_step_completed,
         pre_final.is_deel_ats_set_up_admin_step_completed,
-
+        pre_final.is_deel_ats_grant_worker_access_step_completed,
         -- Calculated metrics
         datediff(minute, pre_final.signup_completed_at, pre_final.setup_basic_completed_at) as minutes_in_onboarding,
         datediff(day, pre_final.first_paid_invoice_at, pre_final.setup_basic_completed_at) <= 30 as is_activated_30days_after_onboarding,

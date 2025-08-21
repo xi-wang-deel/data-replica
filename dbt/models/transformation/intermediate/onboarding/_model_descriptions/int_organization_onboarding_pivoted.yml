@@ -202,6 +202,10 @@ models:
         description: |
           {{ doc("int_organization_onboarding_pivoted__deel_ats_set_up_admin_step_at") }}
 
+      - name: deel_ats_grant_worker_access_step_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__deel_ats_grant_worker_access_step_at") }}
+
       - name: is_basic_setup_time_off_step_completed
         description: |
           {{ doc("int_organization_onboarding_pivoted__is_basic_setup_time_off_step_completed") }}
@@ -237,6 +241,10 @@ models:
       - name: is_deel_ats_set_up_admin_step_completed
         description: |
           {{ doc("int_organization_onboarding_pivoted__is_deel_ats_set_up_admin_step_completed") }}
+
+      - name: is_deel_ats_grant_worker_access_step_completed
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__is_deel_ats_grant_worker_access_step_completed") }}
 
       - name: minutes_in_deel_ats
         description: |

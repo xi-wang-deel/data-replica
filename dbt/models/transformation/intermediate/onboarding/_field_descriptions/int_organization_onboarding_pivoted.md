@@ -232,6 +232,10 @@ Step completion timestamp.
 Step completion timestamp.
 {% enddocs %}
 
+{% docs int_organization_onboarding_pivoted__deel_ats_grant_worker_access_step_at %}
+Step completion timestamp.
+{% enddocs %}
+
 {% docs int_organization_onboarding_pivoted__is_deel_ats_completed %}
 Checklist completion boolean.
 {% enddocs %}
@@ -265,6 +269,10 @@ Step completion boolean.
 {% enddocs %}
 
 {% docs int_organization_onboarding_pivoted__is_deel_ats_set_up_admin_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_deel_ats_grant_worker_access_step_completed %}
 Step completion boolean.
 {% enddocs %}
 
