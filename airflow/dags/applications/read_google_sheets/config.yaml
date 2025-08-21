@@ -455,3 +455,15 @@
   named_range: p4p_manager_ratings
   schedule: DAYS_01
   owner: ops  
+
+- table_name: true_up_exceptions
+  sheet_url: https://docs.google.com/spreadsheets/d/1Ldbv9Orq4a6rxNTMWhryKgrXcDZ1E_l15Er-cY24SkY/edit?gid=0#gid=0
+  named_range: true_up_exceptions
+  schedule: HOURS_01
+  owner: sales
+
+- table_name: expiry_exceptions
+  sheet_url: https://docs.google.com/spreadsheets/d/1Ldbv9Orq4a6rxNTMWhryKgrXcDZ1E_l15Er-cY24SkY/edit?gid=1465197084#gid=1465197084
+  named_range: true_up_exceptions
+  schedule: HOURS_01
+  owner: sales
