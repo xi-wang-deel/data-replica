@@ -95,6 +95,3 @@ final as (
 
 select *
 from final
-
--- pipeline_error
-qualify row_number() over (partition by unique_key order by activated_at) = 1
