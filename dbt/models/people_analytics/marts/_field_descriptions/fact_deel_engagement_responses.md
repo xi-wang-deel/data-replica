@@ -11,3 +11,7 @@ Category of the question based on the question number (Engagement,Leadership,Fee
 {% docs fact_deel_engagement_responses__question_number %}
 Number of the engagement question.
 {% enddocs %}
+
+{% docs fact_deel_engagement_responses__is_survey_completed %}
+Flag indicating if all questions of the survey are completed
+{% enddocs %}

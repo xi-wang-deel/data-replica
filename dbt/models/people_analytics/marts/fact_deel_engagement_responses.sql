@@ -9,27 +9,7 @@
 }}
 
 
-with user_table as (
-    select
-        worker_id,
-        work_email,
-        preferred_name,
-        worker_status,
-        contract_type_main,
-        contract_country,
-        region,
-        department,
-        legal_entity_name,
-        job_title,
-        tenure_months,
-        is_manager,
-        manager_preferred_name,
-        manager_work_email
-    from
-        {{ ref('dim_deel_employees_hris_cleaned') }}
-),
-
-im_survey_responses as (
+with im_survey_responses as (
     select
         worker_id,
         survey_title,
@@ -65,7 +45,38 @@ im_survey_responses as (
         end as factor
     from
         {{ ref('im_survey_responses') }}
-    where survey_title ilike '%engagement survey 20%' and survey_title != 'Test Engagement Survey 2025 #1'
+    where survey_title ilike '%engagement survey 20%' and survey_title != 'Test Engagement Survey 2025 #1' -- (will be changed when engagement is released)
+),
+
+surveys as (
+    select distinct survey_title
+    from im_survey_responses
+),
+
+user_table as (
+    select
+        f.base_date,
+        f.worker_id,
+        f.work_email,
+        f.preferred_name,
+        e.worker_status,
+        f.contract_type_main,
+        f.contract_country,
+        f.region,
+        f.department,
+        f.legal_entity_name,
+        f.job_title,
+        e.tenure_months,
+        f.is_manager,
+        f.manager_preferred_name,
+        f.manager_work_email,
+        s.survey_title
+    from {{ ref('fact_workers_daily_activity') }} as f
+        inner join {{ ref('dim_deel_employees_hris_cleaned') }} as e
+            on f.worker_id = e.worker_id
+        cross join surveys as s
+    where f.base_date = '2025-08-20' and e.worker_status = 'active' -- Fixed date based on Engagement start date - N days (will be changed when engagement is released)
+    qualify row_number() over (partition by f.worker_id, s.survey_title order by e.contract_start_date desc) = 1
 ),
 
 final as (
@@ -73,7 +84,8 @@ final as (
         u.worker_id,
         u.work_email,
         u.preferred_name,
-        i.survey_title,
+        u.survey_title,
+        max(not coalesce(i.question_text is null, false)) over (partition by u.worker_id, u.survey_title) as is_survey_completed,
         i.question_text,
         i.question_number,
         i.selected_option_label,
@@ -94,9 +106,9 @@ final as (
         u.is_manager,
         u.manager_preferred_name,
         u.manager_work_email
-    from im_survey_responses as i
-        inner join user_table as u on i.worker_id = u.worker_id
-
+    from user_table as u
+        left join im_survey_responses as i
+            on u.worker_id = i.worker_id and u.survey_title = i.survey_title
 )
 
 select * from final

@@ -119,3 +119,7 @@ models:
       - name: question_number
         description: |
           {{ doc('fact_deel_engagement_responses__question_number') }}
+
+      - name: is_survey_completed
+        description: |
+          {{ doc('fact_deel_engagement_responses__is_survey_completed') }}
