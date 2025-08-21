@@ -67,12 +67,14 @@ old as (
     {% if is_incremental() %}
         select
             uid,
-            crediting_month as old_crediting_month
+            crediting_month as old_crediting_month,
+            is_included_in_outbound as old_is_included_in_outbound
         from {{ this }}
     {% else %}
         select
             null::varchar as uid,
-            null::date as old_crediting_month
+            null::date as old_crediting_month,
+            true as old_is_included_in_outbound
         where false
     {% endif %}
 ),
@@ -82,7 +84,10 @@ final as ( -- CTE that defines which records should be sent out to the outbound 
         arr.*,
         cr.is_mass_change, -- Detects if the change rate is below the threshold
         case
-            when old.old_crediting_month < arr.crediting_month and current_date > tbd.third_business_day
+            -- Past months update block
+            when
+                (old.old_crediting_month < arr.crediting_month and current_date > tbd.third_business_day)
+                or old.old_is_included_in_outbound = false
                 then false
             when arr.crediting_month = date_trunc('month', current_date) - interval '1 month' and current_date <= tbd.third_business_day
                 then true
