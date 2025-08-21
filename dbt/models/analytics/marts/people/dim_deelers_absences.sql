@@ -27,8 +27,8 @@ with base_absences as (
         toff.pto_end_date,
         toff.time_off_id,
         datediff('day', toff.pto_start_date, toff.pto_end_date) + 1 as days_out,
-        round(days_out / 7.0, 2) as weeks_out,
-        round(days_out / 30.0, 2) as months_out
+        round(days_out / 7, 1) as weeks_out,
+        round(days_out / 30, 1) as months_out
     from {{ ref('im_time_off') }} as toff
         left join {{ ref('dim_deel_employees_hris_cleaned') }} as hc
             on toff.recipient_worker_id = hc.worker_id
@@ -70,7 +70,13 @@ business_days as (
                     ba.residence_country not in ('Israel', 'Egypt')
                     and sd.day_of_week_num between 2 and 6 then 1
             end
-        ) as business_days_out
+        ) as business_days_out,
+        case
+            when business_days_out <= 5 then 'short'
+            when business_days_out <= 20 then 'medium'
+            when business_days_out <= 60 then 'long'
+            when business_days_out > 60 then 'extended'
+        end as leave_duration_category
     from base_absences as ba
         left join {{ ref('sat_date') }} as sd
             on sd.calendar_date between ba.pto_start_date and ba.pto_end_date
@@ -93,10 +99,11 @@ final as (
         pto_status,
         pto_start_date,
         pto_end_date,
-        days_out,
         business_days_out,
-        round(weeks_out, 0) as weeks_out,
-        round(months_out, 0) as months_out
+        leave_duration_category,
+        days_out,
+        weeks_out,
+        months_out
     from business_days
     where
         days_out > 0

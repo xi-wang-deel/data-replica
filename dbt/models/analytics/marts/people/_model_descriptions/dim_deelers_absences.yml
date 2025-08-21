@@ -94,3 +94,7 @@ models:
       - name: months_out
         description: |
           {{ doc('dim_deelers_absences__months_out') }}
+
+      - name: leave_duration_category
+        description: |
+          {{ doc('dim_deelers_absences__leave_duration_category') }}

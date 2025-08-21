@@ -15,3 +15,7 @@ Total weeks out based on PTO start and end dates.
 {% docs dim_deelers_absences__months_out %}
 Total months out based on PTO start and end dates.
 {% enddocs %}
+
+{% docs dim_deelers_absences__leave_duration_category %}
+Category of the leave based on business days out.
+{% enddocs %}
