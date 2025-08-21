@@ -113,33 +113,25 @@ entities as (
             on ec.eor_id = eors.eor_id
 ),
 
-final as (
+pre_final as (
     select
-        -- IDs
-        {{ dbt_utils.generate_surrogate_key([
-            'b.contract_oid',
-            'b.reported_month',
-            'b.health_insurance_provider_name',
-            'b.health_insurance_plan_name']) }} as unique_key,
         b.contract_oid,
         fc.contract_id,
 
-        -- Strings
         b.employee_name,
         b.health_insurance_provider_name,
         b.health_insurance_plan_name,
         b.country_prefix,
         b.country,
         e.eor_legal_name,
-        b.source,
         case
             when b.source = 'allianz'
-                then case when di.invoice_health_allowance_plan_cost is null then 'allianz_only' else 'allianz_with_invoice_only' end
+                then case when di.invoice_health_allowance_plan_cost is null then 'allianz_only' else 'thanksben_missing' end
             when b.source = 'thanksben'
                 then case
                         when b.allianz_total_cost_usd is null
-                            then case when di.invoice_health_allowance_plan_cost is null then 'thanksben_only' else 'thanksben_with_invoice_only' end
-                        else case when di.invoice_health_allowance_plan_cost is null then 'thanksben_with_allianz_only' else 'all_three_present' end
+                            then case when di.invoice_health_allowance_plan_cost is null then 'thanksben_only' else 'allianz_missing' end
+                        else case when di.invoice_health_allowance_plan_cost is null then 'invoice_missing' else 'all_three_present' end
                     end
         end as match_case_description,
 
@@ -165,20 +157,47 @@ final as (
         c.exchange_rate,
         di.invoice_health_allowance_plan_cost,
         di.invoice_health_allowance_markup,
-
         -- Booleans
         case when regexp_like(b.contract_oid, '^[0-9]+$') or b.contract_oid = ''
             then false
             else true
         end as is_valid_contract_oid,
 
-        -- Dates
-        b.reported_month,
-        c.effective_date,
+        case when abs(full_contract_coverage_cost_usd - allianz_total_cost_usd - allianz_fee_usd) < 6
+            then true
+            else false
+        end as is_allianz_contract_reconciled,
 
-        -- Timestamps
+        case when abs(full_contract_coverage_cost_usd - (di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup) * c.exchange_rate) < 6
+            then true
+            else false
+        end as is_invoice_contract_reconciled,
+
+        case when abs(allianz_total_cost_usd + allianz_fee_usd - (di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup) * c.exchange_rate) < 6
+            then true
+            else false
+        end as is_invoice_allianz_reconciled,
+
+        case when is_allianz_contract_reconciled and is_invoice_contract_reconciled and is_invoice_allianz_reconciled then 'Case 00: Full reconciliation | All amounts match'
+            when is_allianz_contract_reconciled and is_invoice_contract_reconciled
+                then 'Case 01.01: Single mismatch | Contract amount matches both | Allianz and invoice don`t match'
+            when is_allianz_contract_reconciled and is_invoice_allianz_reconciled
+                then 'Case 01.02: Single mismatch | Allianz amount matches both | Contract and invoice don`t match'
+            when is_invoice_contract_reconciled and is_invoice_allianz_reconciled
+                then 'Case 01.03: Single mismatch | Invoice amount matches both | Contract and Allianz don`t match'
+            when is_allianz_contract_reconciled
+                then 'Case 02.01: Double mismatch | Allianz amount matches contract | Contract and Allianz don`t match'
+            when is_invoice_contract_reconciled
+                then 'Case 02.02: Double mismatch | Invoice amount matches contract | Contract and Allianz don`t match'
+            when is_invoice_allianz_reconciled
+                then 'Case 02.03: Double mismatch | Allianz amount matches invoice | Contract and Allianz don`t match'
+            when not(is_allianz_contract_reconciled or is_invoice_contract_reconciled or is_invoice_allianz_reconciled)
+                then 'Case 03: Full mismatch'
+            else 'Case 09: Other'
+        end as reconciliation_case_description,
+
+        b.reported_month,
         b.fivetran_synced_at
-        -- Semi-structured data
     from stg_monthly_employee_benefits_healthcare as b
         left join netsuite_currency as c
             on
@@ -192,6 +211,56 @@ final as (
                 and b.reported_month = di.month
         left join entities as e
             on b.contract_oid = e.contract_oid
+),
+
+final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key([
+            'contract_oid',
+            'reported_month',
+            'health_insurance_provider_name',
+            'health_insurance_plan_name']) }} as unique_key,
+        contract_oid,
+        contract_id,
+
+        -- Strings
+        employee_name,
+        health_insurance_provider_name,
+        health_insurance_plan_name,
+        country_prefix,
+        country,
+        eor_legal_name,
+        match_case_description,
+        reconciliation_case_description,
+
+        -- Numerics
+        number_of_dependents_on_plan,
+        number_of_adult_dependents_on_plan,
+        number_of_child_dependents_on_plan,
+        employee_coverage_cost_usd,
+        adult_dependent_coverage_cost_usd,
+        child_dependent_coverage_cost_usd,
+        full_contract_coverage_cost_usd,
+        allianz_total_cost_usd,
+        allianz_fee_usd,
+        number_of_duplicate_records,
+        exchange_rate,
+        invoice_health_allowance_plan_cost,
+        invoice_health_allowance_markup,
+
+        -- Booleans
+        is_valid_contract_oid,
+        is_allianz_contract_reconciled,
+        is_invoice_contract_reconciled,
+        is_invoice_allianz_reconciled,
+
+        -- Dates
+        reported_month,
+        -- Timestamps
+        fivetran_synced_at
+        -- Semi-structured data
+    from pre_final
 )
 
 select *

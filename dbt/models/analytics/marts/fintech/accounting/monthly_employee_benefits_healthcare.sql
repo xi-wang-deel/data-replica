@@ -22,6 +22,7 @@ with final as (
         country,
         eor_legal_name,
         match_case_description,
+        reconciliation_case_description,
 
         -- Numerics
         number_of_dependents_on_plan,
@@ -40,10 +41,12 @@ with final as (
 
         -- Booleans
         is_valid_contract_oid,
+        is_allianz_contract_reconciled,
+        is_invoice_contract_reconciled,
+        is_invoice_allianz_reconciled,
 
         -- Dates
         reported_month,
-        effective_date,
 
         -- Timestamps
         fivetran_synced_at

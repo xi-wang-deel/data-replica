@@ -13,7 +13,11 @@ Data source type - depending on what columns in the GSheet we are using
 {% enddocs %}
 
 {% docs int_monthly_employee_benefits_healthcare__match_case_description %}
-Description of the match between ThanksBen, Allianz and invoice records
+Description of the match between ThanksBen, Allianz and invoice records based on contract OID and month
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__reconciliation_case_description %}
+Description of the reconciliation case between ThanksBen, Allianz and invoice
 {% enddocs %}
 
 {% docs int_monthly_employee_benefits_healthcare__number_of_duplicate_records %}
@@ -52,6 +56,14 @@ Full cost of health insurance plan including dependants, USD
 Boolean, True if contract oid is filled and normal-format, not number-like
 {% enddocs %}
 
-{% docs int_monthly_employee_benefits_healthcare__effective_date %}
-Date on which the currency rate becomes effective
+{% docs int_monthly_employee_benefits_healthcare__is_allianz_contract_reconciled %}
+Boolean, True if allianz and contract amounts are within 6USD range between each other
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__is_invoice_contract_reconciled %}
+Boolean, True if invoice and contract amounts are within 6USD range between each other
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__is_invoice_allianz_reconciled %}
+Boolean, True if allianz and invoice amounts are within 6USD range between each other
 {% enddocs %}

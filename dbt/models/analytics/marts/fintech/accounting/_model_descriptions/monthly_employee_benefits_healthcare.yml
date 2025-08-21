@@ -54,6 +54,10 @@ models:
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__match_case_description") }}
 
+      - name: reconciliation_case_description
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__reconciliation_case_description") }}
+
       - name: number_of_dependents_on_plan
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__number_of_dependents_on_plan") }}
@@ -110,13 +114,21 @@ models:
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__is_valid_contract_oid") }}
 
+      - name: is_allianz_contract_reconciled
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__is_allianz_contract_reconciled") }}
+
+      - name: is_invoice_contract_reconciled
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__is_invoice_contract_reconciled") }}
+
+      - name: is_invoice_allianz_reconciled
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__is_invoice_allianz_reconciled") }}
+
       - name: reported_month
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__reported_month") }}
-
-      - name: effective_date
-        description: |
-          {{ doc("int_monthly_employee_benefits_healthcare__effective_date") }}
 
       - name: fivetran_synced_at
         description: |
