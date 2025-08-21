@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: webhooks_stream
+    database: raw
+    tables:
+      - name: timesheet-report
+        quoting:
+          identifier: true
