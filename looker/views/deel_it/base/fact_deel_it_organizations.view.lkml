@@ -961,6 +961,138 @@ view: fact_deel_it_organizations {
     description: "Number of users on the free paid policy"
   }
 
+  dimension: is_mdm_enabled {
+    type: yesno
+    group_label: "MDM"
+    sql: ${TABLE}.is_mdm_enabled ;;
+    description: "Whether MDM is enabled for this organization"
+  }
+
+  dimension: is_mdm_managed {
+    type: yesno
+    group_label: "MDM"
+    sql: ${TABLE}.is_mdm_managed ;;
+    description: "Whether MDM is managed for this organization"
+  }
+
+  dimension: is_platform_enabled {
+    type: yesno
+    group_label: "MDM"
+    sql: ${TABLE}.is_platform_enabled ;;
+    description: "Whether platform is enabled for this organization"
+  }
+
+  dimension: is_platform_managed {
+    type: yesno
+    group_label: "MDM"
+    sql: ${TABLE}.is_platform_managed ;;
+    description: "Whether platform is managed for this organization"
+  }
+
+  dimension: is_identity_enabled {
+    type: yesno
+    group_label: "MDM"
+    sql: ${TABLE}.is_identity_enabled ;;
+    description: "Whether identity is enabled for this organization"
+  }
+
+  dimension: is_identity_managed {
+    type: yesno
+    group_label: "MDM"
+    sql: ${TABLE}.is_identity_managed ;;
+    description: "Whether identity is managed for this organization"
+  }
+
+  dimension_group: first_mdm_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_mdm_enabled_at ;;
+    description: "Timestamp when MDM was first enabled for this organization"
+  }
+
+  dimension_group: first_platform_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_platform_enabled_at ;;
+    description: "Timestamp when platform was first enabled for this organization"
+  }
+
+  dimension_group: first_identity_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_identity_enabled_at ;;
+    description: "Timestamp when identity was first enabled for this organization"
+  }
+
+  dimension_group: last_mdm_disabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_mdm_disabled_at ;;
+    description: "Timestamp when MDM was last disabled for this organization"
+  }
+
+  dimension_group: last_platform_disabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_platform_disabled_at ;;
+    description: "Timestamp when platform was last disabled for this organization"
+  }
+
+  dimension_group: last_identity_disabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_identity_disabled_at ;;
+    description: "Timestamp when identity was last disabled for this organization"
+  }
+
   dimension_group: cohort_start_date {
     type: time
     timeframes: [
