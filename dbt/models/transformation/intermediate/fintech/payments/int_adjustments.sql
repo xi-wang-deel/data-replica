@@ -219,6 +219,13 @@ final as (
                 then datediff(minute, reviews.created_at, lv.last_verified_at) / 60
         end as hours_from_client_review_to_last_bop_verification,
         case
+            when
+                reviews.created_at is not null
+                and lv.last_verified_at is not null
+                then {{ datediff_seconds_excluding_weekends('reviews.created_at', 'lv.last_verified_at') }} / 3600
+        end as business_hours_from_client_review_to_first_bop_verification,
+
+        case
             -- when verification happened
             when
                 reviews.status = 'APPROVED'
@@ -251,6 +258,25 @@ final as (
                 and coalesce(hv.count_requires_clarification, 0) > 0
                 then datediff(minute, lar.last_awaiting_review_verified_at, current_timestamp()) / 60
         end as hours_from_ready_to_followup_review_to_approval_or_now,
+
+        case
+            -- when followup review happened
+            when
+                reviews.status = 'APPROVED' -- approved by client
+                and a.payroll_verification_status = 'APPROVED' --approved by BOP
+                and a.on_demand_payroll_id is null -- is not ODP
+                and reviews.created_at is not null
+                and coalesce(hv.count_requires_clarification, 0) > 0
+                then {{ datediff_seconds_excluding_weekends('lar.last_awaiting_review_verified_at', 'lv.last_verified_at') }} / 3600
+            -- when followup review hasn't happened yet but adjustment is in progress
+            when
+                reviews.status = 'APPROVED' -- approved by client
+                and a.payroll_verification_status = 'AWAITING_REVIEW' --awaiting review by BOP
+                and a.on_demand_payroll_id is null -- is not ODP
+                and reviews.created_at is not null
+                and coalesce(hv.count_requires_clarification, 0) > 0
+                then {{ datediff_seconds_excluding_weekends('lar.last_awaiting_review_verified_at', 'current_timestamp()') }} / 3600
+        end as business_hours_from_ready_to_followup_review_to_approval_or_now,
         -- Booleans
         lv.is_last_verification_done_by_ai,
         ai.ai_server_response['document_validation']['is_validated']::boolean as is_document_validated_by_ai,
@@ -278,6 +304,7 @@ final as (
         a.updated_at,
         a.adjustment_at,
         lv.last_verified_at,
+        fba.bop_first_verified_at,
         reviews.created_at as reviewed_at,
         ai.reviewed_at as ai_reviewed_at,
 

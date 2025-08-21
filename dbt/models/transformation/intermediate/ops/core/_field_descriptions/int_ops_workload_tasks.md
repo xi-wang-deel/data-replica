@@ -132,3 +132,11 @@ Work email address of the latest assignee of the task
 {% docs int_ops_workload_tasks__sla_target_at %}
 Timestamp when the task is expected to be completed
 {% enddocs %}
+
+{% docs int_ops_workload_tasks__was_ai_involved %}
+Boolean to indicate if AI inputted into this task completion but did not fully solve it. This may be that it carried out a first approval, but a manual approval was also needed.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__was_fully_ai_handled %}
+Boolean to indicate if AI fully handled this task and no human was needed.
+{% enddocs %}

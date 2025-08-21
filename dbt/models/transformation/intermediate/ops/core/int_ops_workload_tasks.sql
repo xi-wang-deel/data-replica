@@ -123,7 +123,9 @@ final as (
         is_processing_time_sla_target_in_business_hours::boolean as is_processing_time_sla_target_in_business_hours,
         is_resolution_time_sla_breached::boolean as is_resolution_time_sla_breached,
         is_processing_time_sla_breached::boolean as is_processing_time_sla_breached,
-        is_on_time_completion_sla_breached::boolean as is_on_time_completion_sla_breached
+        is_on_time_completion_sla_breached::boolean as is_on_time_completion_sla_breached,
+        was_ai_involved,
+        was_fully_ai_handled
 
     from unioned_tasks
 )

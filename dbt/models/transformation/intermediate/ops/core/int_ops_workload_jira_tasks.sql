@@ -343,6 +343,8 @@ final as (
         t.is_resolution_time_sla_breached,
         t.is_processing_time_sla_breached,
         null as is_on_time_completion_sla_breached,
+        false as was_ai_involved,
+        false as was_fully_ai_handled,
 
         -- Primary key
         {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 't.task_type', 't.team']) }} as unique_key

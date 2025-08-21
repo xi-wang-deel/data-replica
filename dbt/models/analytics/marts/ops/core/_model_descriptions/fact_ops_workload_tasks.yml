@@ -112,3 +112,27 @@ models:
       - name: tool_status
         description: |
           {{ doc("int_ops_workload_tasks__tool_status") }}
+
+      - name: country_code
+        description: |
+          {{ doc("int_ops_workload_tasks__country_code") }}
+
+      - name: is_on_time_completion_sla_breached
+        description: |
+          {{ doc("int_ops_workload_tasks__is_on_time_completion_sla_breached") }}
+
+      - name: sla_target_at
+        description: |
+          {{ doc("int_ops_workload_tasks__sla_target_at") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("int_ops_workload_tasks__assignee_email") }}
+
+      - name: was_ai_involved
+        description: |
+          {{ doc("int_ops_workload_tasks__was_ai_involved") }}
+
+      - name: was_fully_ai_handled
+        description: |
+          {{ doc("int_ops_workload_tasks__was_fully_ai_handled") }}

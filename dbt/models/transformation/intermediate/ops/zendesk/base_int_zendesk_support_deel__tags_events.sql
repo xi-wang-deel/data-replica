@@ -158,7 +158,7 @@ min_max as (--6:CTE to determine the moment the tag was inserted in the ticket
             max(case when user_id not in (387334646758, 9673283190289) and {{ row[2] }} then updated end) as {{ row[0] }}_max_at,
         {% endfor %}--noqa
         {% for row in user_id_tags_list %}
-            min_by(user_id, updated) as {{ row[0] }}_user_id,
+            min_by(user_id, case when {{ row[2] }} then updated end) as {{ row[0] }}_user_id,
         {% endfor %}--noqa
         min(iff(tag like 'organization_id_%', right(tag, charindex('_', reverse(tag)) - 1), null)) as ticket_linked_organization_id, --noqa
         min(

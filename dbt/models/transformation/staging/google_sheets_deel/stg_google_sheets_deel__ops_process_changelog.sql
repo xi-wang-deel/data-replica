@@ -76,7 +76,7 @@ with final as (
         end as sla_target_seconds,
 
         -- Booleans
-        assignee_required::boolean as is_workbench_assignee_required,
+        iff(tool = 'workbench', coalesce(assignee_required::boolean, false), assignee_required::boolean) as is_workbench_assignee_required,
 
         -- Dates
         coalesce(nullif(activated_at, ''), '1970-01-01')::timestamp as effective_from, -- if no activated timestamp given, default to earliest possible date

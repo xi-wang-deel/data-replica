@@ -86,12 +86,28 @@ monthly_workload_tasks as (
     select
         date_trunc(month, completed_at) as completed_month,
         team,
+        count(task_id) as all_tasks,
         {% for tool in task_sources %} --noqa
             count(case when tool = '{{ tool }}' then task_id end) as {{ tool }}_tasks, --noqa
         {% endfor %} --noqa
     from
         int_workload_tasks
-    where completed_at is not null
+    where completed_at is not null and not was_fully_ai_handled
+    group by all
+),
+
+monthly_ai_workload_tasks as (
+    select
+        date_trunc(month, completed_at) as completed_month,
+        team,
+        'AI Automation' as role_type,
+        count(task_id) as all_ai_tasks,
+        {% for tool in task_sources %} --noqa
+            count(case when tool = '{{ tool }}' then task_id end) as {{ tool }}_ai_tasks, --noqa
+        {% endfor %} --noqa
+    from
+        int_workload_tasks
+    where completed_at is not null and was_fully_ai_handled
     group by all
 ),
 
@@ -150,6 +166,8 @@ joined as (
         coalesce(tasks.jira_tasks, 0) as jira_tasks,
         coalesce(tasks.workbench_tasks, 0) as workbench_tasks,
         coalesce(tasks.slack_tasks, 0) as slack_tasks,
+        coalesce(tasks.prm_portal_tasks, 0) as prm_portal_tasks,
+        coalesce(tasks.all_tasks, 0) as tasks,
 
         -- Dates
         hc.base_month as month,
@@ -206,6 +224,8 @@ joined as (
         0 as jira_tasks,
         0 as workbench_tasks,
         0 as slack_tasks,
+        0 as prm_portal_tasks,
+        0 as tasks,
 
         -- Dates
         ai.closed_month as month,
@@ -214,6 +234,46 @@ joined as (
         true as is_active_role_type
 
     from monthly_ai_cases as ai
+
+    union all
+
+    select
+        -- Strings
+        ai_tasks.team as department,
+        ai_tasks.role_type,
+
+        -- Numerics
+        1 as headcount,
+        0 as new_starters,
+        0 as terminated_workers,
+        0 as worker_cost_usd,
+        1 as worker_cost_headcount,
+        0 as total_ai_cost_usd,
+        1 as monthly_active_roles_per_department,
+        0 as support_cases,
+        0 as email_support_cases,
+        0 as native_messaging_support_cases,
+        0 as voice_support_cases,
+        0 as slack_support_cases,
+        0 as social_media_support_cases,
+        0 as mobile_support_cases,
+        0 as wechat_support_cases,
+        0 as google_rcs_support_cases,
+        ai_tasks.admin_ai_tasks as admin_tasks,
+        ai_tasks.zendesk_ai_tasks as zendesk_tasks,
+        ai_tasks.jira_ai_tasks as jira_tasks,
+        ai_tasks.workbench_ai_tasks as workbench_tasks,
+        ai_tasks.slack_ai_tasks as slack_tasks,
+        ai_tasks.prm_portal_ai_tasks as prm_portal_tasks,
+        ai_tasks.all_ai_tasks as tasks,
+
+        -- Dates
+        ai_tasks.completed_month as month,
+
+        -- Booleans
+        true as is_active_role_type
+
+    from monthly_ai_workload_tasks as ai_tasks
 ),
 
 final as (
@@ -247,9 +307,11 @@ final as (
         round(div0(jira_tasks, monthly_active_roles_per_department), 2) as jira_tasks,
         round(div0(workbench_tasks, monthly_active_roles_per_department), 2) as workbench_tasks,
         round(div0(slack_tasks, monthly_active_roles_per_department), 2) as slack_tasks,
+        round(div0(prm_portal_tasks, monthly_active_roles_per_department), 2) as prm_portal_tasks,
+        round(div0(tasks, monthly_active_roles_per_department), 2) as tasks,
 
         -- Booleans
-        (role_type = 'AI Chat') as is_ai_role,
+        (role_type in ('AI Chat', 'AI Automation')) as is_ai_role,
         is_active_role_type,
 
         -- Dates

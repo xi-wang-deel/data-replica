@@ -74,28 +74,18 @@ int_process_steps as (
     group by all
 ),
 
+stg_ops_process_changelog as (
+    select *
+     from {{ ref('stg_google_sheets_deel__ops_process_changelog') }}
+     where tool = 'workbench'
+),
+
 tasks_from_google_sheet as (
     select
-        task_id::string as task_id,
+        t.task_id::string as task_id,
         'workbench_task_id' as task_id_type,
         'Global Service Center' as team,
-        case
-            {% for row in task_mapping %}
-                {% if row[3] == 'equals' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name = '{{ row[1] }}'
-                        then '{{ row[4] }}'
-                {% elif row[3] == 'contains' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
-                        then '{{ row[4] }}'
-                {% elif row[3] == 'list' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name in {{ row[1] }}
-                        then '{{ row[4] }}'
-                {% elif row[3] == 'any' %}
-                    when team_name_cleaned = '{{ row[2] }}'
-                        then '{{ row[4] }}'
-                {% endif %}
-            {% endfor %}
-        end as operational_unit,
+        process.operational_unit as operational_unit,
         case
             {% for row in task_mapping %}
                 {% if row[3] == 'equals' %}
@@ -105,7 +95,7 @@ tasks_from_google_sheet as (
                 {% elif row[3] == 'contains' %}
                     when
                         team_name_cleaned = '{{ row[2] }}'
-                        and task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
+                        and task_type_name ilike '%{{ row[1] }}%'
                 {% elif row[3] == 'list' %}
                     when
                         team_name_cleaned = '{{ row[2] }}'
@@ -115,32 +105,37 @@ tasks_from_google_sheet as (
                         team_name_cleaned = '{{ row[2] }}'
                 {% endif %}
                     -- these are common filters required for all task types
-                    and (has_assignee_id or not {{ row[5] }}) -- if assignee id is required then has_assignee_id needs to be true, otherwise it can be true or false
+--                     and (has_assignee_id or not {{ row[5] }}) -- if assignee id is required then has_assignee_id needs to be true, otherwise it can be true or false
                     and created_at between '{{ row[6] }}' and '{{ row[7] }}' -- was the task created after the process was activated and before it was deactivated
                     then '{{ row[0] }}'
             {% endfor %}
         end as task_type,
-        task_type_name as task_subtype,
-        status,
-        created_at as started_at,
-        completed_at,
-        assignee_id,
-        assignee_user_id,
-        assignee_email,
-        time_to_complete_calendar_seconds,
-        resolution_time_calendar_seconds,
-        processing_time_calendar_seconds,
-        resolution_time_business_seconds,
-        processing_time_business_seconds,
+        t.task_type_name as task_subtype,
+        t.status,
+        t.created_at as started_at,
+        t.completed_at,
+        t.assignee_id,
+        t.assignee_user_id,
+        t.assignee_email,
+        t.time_to_complete_calendar_seconds,
+        t.resolution_time_calendar_seconds,
+        t.processing_time_calendar_seconds,
+        t.resolution_time_business_seconds,
+        t.processing_time_business_seconds,
         null as resolution_time_sla_target_seconds, -- all GSC task SLAs are processing time, not resolution time
-        sla_time_seconds_historic as processing_time_sla_target_seconds,
+        t.sla_time_seconds_historic as processing_time_sla_target_seconds,
         null as is_resolution_time_sla_target_in_business_hours,
-        is_sla_in_business_hours as is_processing_time_sla_target_in_business_hours,
-        sla_target_at,
-        is_breached_sla,
-        country as country_code
+        t.is_sla_in_business_hours as is_processing_time_sla_target_in_business_hours,
+        t.sla_target_at,
+        t.is_breached_sla,
+        t.country as country_code,
+        (process.is_workbench_assignee_required and not t.has_assignee_id) as was_ai_involved,
+        (process.is_workbench_assignee_required and not t.has_assignee_id) as was_fully_ai_handled
 
-    from int_workbench_tasks
+    from int_workbench_tasks as t
+    left join stg_ops_process_changelog as process
+        on task_type = process.process_join_key
+        and t.created_at between process.effective_from and process.effective_to
     where task_type is not null
 ),
 
@@ -169,7 +164,9 @@ fincrime_tasks as (
         is_processing_time_sla_target_in_business_hours,
         sla_target_at,
         is_breached_sla,
-        country as country_code
+        country as country_code,
+        false as was_ai_involved,
+        false as was_fully_ai_handled
     from int_workbench_tasks
     where
         task_type_name in ('Entity CDD', 'Contractor Entity CDD', 'US PAYROLL RFI', 'AML Screening')
@@ -203,7 +200,9 @@ fincrime_transaction_monitoring as (
         is_processing_time_sla_target_in_business_hours,
         sla_target_at,
         is_breached_sla,
-        country as country_code
+        country as country_code,
+        false as was_ai_involved,
+        false as was_fully_ai_handled
     from int_workbench_tasks
     where
         source_type in ('TRANSACTION_MONITORING')
@@ -235,7 +234,9 @@ fintech_operations as (
         is_processing_time_sla_target_in_business_hours,
         sla_target_at,
         is_breached_sla,
-        country as country_code
+        country as country_code,
+        false as was_ai_involved,
+        false as was_fully_ai_handled
     from int_workbench_tasks
     where
         team_name in ('FinTech Support ', 'PaymentOps')
@@ -267,7 +268,9 @@ hrx_tasks as ( -- HRX uses processes instead of tasks to measure workload as req
         null as is_processing_time_sla_target_in_business_hours,
         process_estimated_due_at as sla_target_at,
         is_process_sla_breached as is_breached_sla,
-        country_code
+        country_code,
+        false as was_ai_involved,
+        false as was_fully_ai_handled
     from int_process_steps
     where
         team_name in ('HRX')
@@ -298,7 +301,9 @@ credit_control_tasks as (
         is_processing_time_sla_target_in_business_hours,
         sla_target_at,
         is_breached_sla,
-        country as country_code
+        country as country_code,
+        false as was_ai_involved,
+        false as was_fully_ai_handled
     from int_workbench_tasks
     where
         team_name in ('Credit Control')
@@ -374,6 +379,8 @@ final as (
         null as is_resolution_time_sla_breached, -- WB has TPT SLAs, not TRT
         is_breached_sla as is_processing_time_sla_breached,
         is_breached_sla as is_on_time_completion_sla_breached,
+        was_ai_involved,
+        was_fully_ai_handled,
 
         -- Primary key
         {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 'task_type']) }} as unique_key

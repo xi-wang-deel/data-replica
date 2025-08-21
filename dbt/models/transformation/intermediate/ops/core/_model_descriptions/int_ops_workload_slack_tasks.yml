@@ -132,3 +132,11 @@ models:
       - name: assignee_email
         description: |
           {{ doc("int_ops_workload_tasks__assignee_email") }}
+
+      - name: was_ai_involved
+        description: |
+          {{ doc("int_ops_workload_tasks__was_ai_involved") }}
+
+      - name: was_fully_ai_handled
+        description: |
+          {{ doc("int_ops_workload_tasks__was_fully_ai_handled") }}
