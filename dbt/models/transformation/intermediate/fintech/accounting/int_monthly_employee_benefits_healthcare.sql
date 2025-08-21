@@ -27,9 +27,9 @@ with stg_monthly_employee_benefits_healthcare as ( /*date spine, all accounts fo
             when number_of_dependents_on_plan > 1 then number_of_dependents_on_plan - number_of_adult_dependents_on_plan
             when number_of_dependents_on_plan <= 1 then 0
         end as number_of_child_dependents_on_plan,
-        sum(employee_coverage_cost_usd) as employee_coverage_cost_usd,
-        sum(adult_dependent_coverage_cost_usd) as adult_dependent_coverage_cost_usd,
-        sum(child_dependent_coverage_cost_usd) as child_dependent_coverage_cost_usd,
+        employee_coverage_cost_usd,
+        adult_dependent_coverage_cost_usd,
+        child_dependent_coverage_cost_usd,
         sum(allianz_total_cost_usd) as allianz_total_cost_usd,
         count(*) - 1 as number_of_duplicate_records,
         reported_month,
@@ -54,13 +54,14 @@ with stg_monthly_employee_benefits_healthcare as ( /*date spine, all accounts fo
         null as employee_coverage_cost_usd,
         null as adult_dependent_coverage_cost_usd,
         null as child_dependent_coverage_cost_usd,
-        sum(allianz_only_total) as allianz_total_cost_usd,
+        sum(coalesce(allianz_only_total, 0)) as allianz_total_cost_usd,
         count(*) - 1 as number_of_duplicate_records,
         allianz_only_reported_month as reported_month,
         fivetran_synced_at
     from {{ ref('stg_google_sheets_deel__monthly_employee_benefits_healthcare') }}
     where allianz_only_reported_month is not null
     group by all
+    having sum(coalesce(allianz_only_total, 0)) <> 0
 ),
 
 int_finance_contracts as (
@@ -129,13 +130,13 @@ pre_final as (
                 then case when di.invoice_health_allowance_plan_cost is null then 'allianz_only' else 'thanksben_missing' end
             when b.source = 'thanksben'
                 then case
-                        when b.allianz_total_cost_usd is null
-                            then case when di.invoice_health_allowance_plan_cost is null then 'thanksben_only' else 'allianz_missing' end
-                        else case when di.invoice_health_allowance_plan_cost is null then 'invoice_missing' else 'all_three_present' end
-                    end
+                    when b.allianz_total_cost_usd is null
+                        then case when di.invoice_health_allowance_plan_cost is null then 'thanksben_only' else 'allianz_missing' end
+                    when di.invoice_health_allowance_plan_cost is null then 'invoice_missing'
+                    else 'all_three_present'
+                end
         end as match_case_description,
 
-        -- Numerics
         b.number_of_dependents_on_plan,
         b.number_of_adult_dependents_on_plan,
         b.number_of_child_dependents_on_plan,
@@ -157,28 +158,31 @@ pre_final as (
         c.exchange_rate,
         di.invoice_health_allowance_plan_cost,
         di.invoice_health_allowance_markup,
-        -- Booleans
-        case when regexp_like(b.contract_oid, '^[0-9]+$') or b.contract_oid = ''
-            then false
-            else true
-        end as is_valid_contract_oid,
 
-        case when abs(full_contract_coverage_cost_usd - allianz_total_cost_usd - allianz_fee_usd) < 6
-            then true
-            else false
-        end as is_allianz_contract_reconciled,
+        not coalesce(regexp_like(b.contract_oid, '^[0-9]+$') or b.contract_oid = '', false) as is_valid_contract_oid,
 
-        case when abs(full_contract_coverage_cost_usd - (di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup) * c.exchange_rate) < 6
-            then true
-            else false
-        end as is_invoice_contract_reconciled,
+        coalesce(abs(full_contract_coverage_cost_usd - b.allianz_total_cost_usd - allianz_fee_usd) < 6, false) as is_allianz_contract_reconciled,
 
-        case when abs(allianz_total_cost_usd + allianz_fee_usd - (di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup) * c.exchange_rate) < 6
-            then true
-            else false
-        end as is_invoice_allianz_reconciled,
+        coalesce(
+            abs(
+                full_contract_coverage_cost_usd
+                - (di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup) * c.exchange_rate
+            ) < 6,
+            false
+        ) as is_invoice_contract_reconciled,
 
-        case when is_allianz_contract_reconciled and is_invoice_contract_reconciled and is_invoice_allianz_reconciled then 'Case 00: Full reconciliation | All amounts match'
+        coalesce(
+            abs(
+                b.allianz_total_cost_usd + allianz_fee_usd
+                - (di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup) * c.exchange_rate
+            ) < 6,
+            false
+        ) as is_invoice_allianz_reconciled,
+
+        case
+            when
+                is_allianz_contract_reconciled and is_invoice_contract_reconciled and is_invoice_allianz_reconciled
+                then 'Case 00: Full reconciliation | All amounts match'
             when is_allianz_contract_reconciled and is_invoice_contract_reconciled
                 then 'Case 01.01: Single mismatch | Contract amount matches both | Allianz and invoice don`t match'
             when is_allianz_contract_reconciled and is_invoice_allianz_reconciled
@@ -191,7 +195,7 @@ pre_final as (
                 then 'Case 02.02: Double mismatch | Invoice amount matches contract | Contract and Allianz don`t match'
             when is_invoice_allianz_reconciled
                 then 'Case 02.03: Double mismatch | Allianz amount matches invoice | Contract and Allianz don`t match'
-            when not(is_allianz_contract_reconciled or is_invoice_contract_reconciled or is_invoice_allianz_reconciled)
+            when not (is_allianz_contract_reconciled or is_invoice_contract_reconciled or is_invoice_allianz_reconciled)
                 then 'Case 03: Full mismatch'
             else 'Case 09: Other'
         end as reconciliation_case_description,
