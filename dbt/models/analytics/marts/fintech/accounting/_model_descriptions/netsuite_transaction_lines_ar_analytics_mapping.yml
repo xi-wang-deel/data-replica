@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: netsuite_transaction_lines_ar_analytics_mapping
+    config:
+      group: finance
+    description: |
+      This model maps NetSuite transaction lines to various analytics categories for accounts receivable (AR) transactions.
+      It categorizes transactions based on their characteristics, such as whether they are reversed, missing information, or related to specific invoices or reconciliations.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_transaction_lines_ar_analytics_mapping__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: invoice_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: lc_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__lc_amount") }}
+
+      - name: usd_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__usd_amount") }}
+
+      - name: posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date")  }}
+
+      - name: analytics_ns_mapping
+        description: |
+          {{ doc("int_netsuite_transaction_lines_ar_analytics_mapping__analytics_ns_mapping") }}

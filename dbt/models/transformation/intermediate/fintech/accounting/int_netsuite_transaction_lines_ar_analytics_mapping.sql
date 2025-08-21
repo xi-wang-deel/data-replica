@@ -1,0 +1,127 @@
+-- int_netsuite_transaction_lines_ar_analytics_mapping
+
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'unique_key',
+    schema = 'fintech',
+    tags = ['hourly']
+  )
+}}
+
+with payin_failed_and_returned_payin as (
+    select distinct reconciliation_id_payin
+    from {{ ref('int_fintech_payin_failed_and_returned') }}
+),
+
+payin_failed_and_returned_return as (
+    select distinct reconciliation_id_return
+    from {{ ref('int_fintech_payin_failed_and_returned') }}
+),
+
+treasury_reconciliations as (
+    select *
+    from {{ ref('int_treasury_reconciliations') }}
+),
+
+parent_invoices as (
+    select distinct invoice_id
+    from {{ ref('int_fintech_parent_invoices') }}
+),
+
+payment_statements_failed_cancelled as (
+    select invoice_id
+    from {{ ref('int_payment_statements') }}
+    where status in ('failed', 'cancelled')
+),
+
+payment_statements as (
+    select invoice_id
+    from {{ ref('int_payment_statements') }}
+),
+
+fintech_child_invoices as (
+    select invoice_id
+    from {{ ref('int_fintech_child_invoices') }}
+),
+
+fintech_child_invoices_shield as (
+    select distinct shield_child_invoice_id as invoice_id
+    from {{ ref('int_fintech_child_invoices') }}
+),
+
+child_invoices as (
+    select invoice_id
+    from {{ ref('int_child_invoices') }}
+),
+
+final as (
+    select
+        ns.unique_key,
+        ns.invoice_id,
+        ns.lc_amount,
+        ns.usd_amount,
+        ns.posting_date,
+        case
+            when ns.reversal_date is not null then 'a. reversed_line'
+            when (ns.invoice_id is null and ns.reconciliation_id is null) then 'b. line_missing_info'
+            when
+                (ns.usd_amount > 0 and pfr.reconciliation_id_payin is not null) or (ns.usd_amount < 0 and pfrbis.reconciliation_id_return is not null)
+                then 'c. analytics_mapped_return'
+            when r.return_id is not null then 'd. unmapped_return'
+            when p.invoice_id is not null then 'e. analytics_client_payment'
+            when pfc.invoice_id is not null then 'f0. payment_failed_cancelled_invoice'
+            when pbis.invoice_id is not null then 'f1. not_analytics_client_payment'
+            when (ns.usd_amount > 0 and cbis.invoice_id is not null) then 'f2. payment_with_child_id'
+            when (ns.usd_amount > 0 and ns.invoice_id is null) then 'f3. payment_with_no_invoice_id'
+            when (ns.usd_amount < 0 and c.invoice_id is not null) then 'g. analytics_invoice_issuance'
+            when (ns.usd_amount < 0 and csh.invoice_id is not null) then 'h. shield_analytics_invoice_issuance'
+            when (ns.usd_amount < 0 and cbis.invoice_id is not null) then 'i. other_invoice_issuance'
+            when (ns.usd_amount < 0 and ns.invoice_id is null and ns.reconciliation_id is not null) then 'j. negative_ar_no_invoice_with_rec'
+            when (ns.usd_amount < 0 and ns.invoice_id is not null) then 'k. negative_ar_unrec_invoice'
+            else 'l. other'
+        end as analytics_ns_mapping
+    from {{ ref('int_netsuite_transaction_lines') }} as ns
+        left join payin_failed_and_returned_payin as pfr
+            on ns.reconciliation_id = pfr.reconciliation_id_payin
+        left join payin_failed_and_returned_return as pfrbis
+            on ns.reconciliation_id = pfrbis.reconciliation_id_return
+        left join treasury_reconciliations as r
+            on ns.reconciliation_id = r.reconciliation_id
+        left join parent_invoices as p
+            on ns.invoice_id = p.invoice_id
+        left join payment_statements_failed_cancelled as pfc
+            on ns.invoice_id = pfc.invoice_id
+        left join payment_statements as pbis
+            on ns.invoice_id = pbis.invoice_id
+        left join fintech_child_invoices as c
+            on ns.invoice_id = c.invoice_id
+        left join fintech_child_invoices_shield as csh
+            on ns.invoice_id = csh.invoice_id
+        left join child_invoices as cbis
+            on ns.invoice_id = cbis.invoice_id
+    where ns.account_number = '131001' -- Account receivable to track
+)
+
+select
+    -- Primary Key
+    unique_key,
+    -- IDs
+    invoice_id,
+
+    -- Strings
+    analytics_ns_mapping,
+
+    -- Numerics
+    lc_amount,
+    usd_amount,
+
+    -- Booleans
+
+    -- Dates
+
+    -- Timestamps
+    posting_date
+
+-- Semi-structured data
+from final
