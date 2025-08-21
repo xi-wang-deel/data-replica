@@ -876,6 +876,22 @@ view: +fact_jira_issues {
     description: "True if resolution date is before due date"
   }
 
+   dimension: is_resolved_after_due_date  {
+    label: "Is Resolved After Due Date?"
+    group_label: "Due Date"
+    type: yesno
+    sql: ${resolved_at_date} > ${due_date_date};;
+    description: "True if resolution date is after due date"
+  }
+
+   dimension: is_resolved_on_due_date  {
+    label: "Is Resolved On Due Date?"
+    group_label: "Due Date"
+    type: yesno
+    sql: ${resolved_at_date} = ${due_date_date};;
+    description: "True if resolution date is the same as the due date"
+  }
+
 
   dimension: is_resolved_before_or_on_due_date  {
     label: "Is Resolved Before or On Due Date?"
