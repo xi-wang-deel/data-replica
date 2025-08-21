@@ -18,7 +18,7 @@ final as (
 
     select
         "avg_service_uptake" as avg_service_uptake,
-        "date_month" as date_month
+        "date_month"::date as date_month
 
     from source
 
