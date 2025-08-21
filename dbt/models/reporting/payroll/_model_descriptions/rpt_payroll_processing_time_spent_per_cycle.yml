@@ -87,11 +87,7 @@ models:
       - name: country_active_contracts
         description: |
           {{ doc("rpt_payroll_processing_time_spent_per_cycle__country_active_contracts") }}
-      
-      - name: country_active_contracts
-        description: |
-          {{ doc("rpt_payroll_processing_time_spent_per_cycle__country_maturity") }}
-      
+            
       - name: time_to_complete_weekdays
         description: |
           {{ doc("rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekdays") }}
@@ -99,3 +95,19 @@ models:
       - name: time_to_complete_weekday_hours
         description: |
           {{ doc("rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekday_hours") }}
+      
+      - name: task_due_at
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__task_due_at") }}
+
+      - name: due_is_weekend
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__due_is_weekend") }}
+      
+      - name: country_maturity
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__country_maturity") }}
+      
+      - name: expected_payroll_submission_date
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__expected_payroll_submission_date") }}

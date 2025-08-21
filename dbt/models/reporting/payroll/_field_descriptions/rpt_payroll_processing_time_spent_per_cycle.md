@@ -87,3 +87,15 @@ Time to complete the tasks in days minus the weekend (if applicable)
 {% docs rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekday_hours %}
 Time to complete the tasks in hours minus the weekend (if applicable)
 {% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__task_due_at %}
+The due date of the task with source coming from PCC
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__due_is_weekend %}
+TRUE if due date falls into a weekend
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__expected_payroll_submission_date %}
+The expected submission date of the payroll cycle
+{% enddocs %}
