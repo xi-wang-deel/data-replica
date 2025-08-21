@@ -98,7 +98,7 @@ opp_years as (
                 and s.order_form_year = li.order_form_year
 ),
 
-final as (
+calculation as (
     select
         *,
 
@@ -145,7 +145,13 @@ final as (
         end as order_form_year_end_date
 
     from opp_years
+),
+
+final as (
+    select * from calculation
+    where
+        order_form_year_start_date is not null
+        and order_form_year_end_date is not null
 )
 
 select * from final
-where opportunity_id != '006Vw000007fwnBIAQ'
