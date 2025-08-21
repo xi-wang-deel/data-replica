@@ -2358,6 +2358,13 @@ explore: fact_payroll_processing {
     sql_on: ${fact_payroll_processing.payroll_legal_entity_country_code} = ${dim_country_extended.alpha_2} ;;
   }
 
+  join: derived_custom_statuses_unified_definitions {
+    view_label: "Categories Payroll Custom Statuses"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_payroll_processing.payroll_event_id} = ${derived_custom_statuses_unified_definitions.payroll_event_id} and  ${fact_payroll_processing.contract_oid} = ${derived_custom_statuses_unified_definitions.contract_oid} ;;
+  }
+
 }
 
 explore: fact_payspace_entity_metrics {
