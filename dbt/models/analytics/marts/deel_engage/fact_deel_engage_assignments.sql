@@ -18,6 +18,7 @@ with final as (
         hris_organization_user_id,
         assignee_name,
         assignee_email,
+        assigned_by_hris_organization_user_id,
         organization_id,
         assignment_type,
         created_at,

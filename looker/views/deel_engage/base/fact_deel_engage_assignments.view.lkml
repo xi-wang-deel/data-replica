@@ -81,6 +81,12 @@ view: fact_deel_engage_assignments {
     description: "Assignee email address."
   }
 
+  dimension: assigned_by_hris_organization_user_id {
+    type: string
+    sql: ${TABLE}.assigned_by_hris_organization_user_id ;;
+    description: "ID of the HRIS organization user who assigned the task."
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}.organization_id ;;

@@ -40,6 +40,10 @@ models:
         description: |
           {{ doc("int_deel_engage_assignments__assignee_email") }}
 
+      - name: assigned_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__assignments__assigned_by_hris_organization_user_id") }}
+
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
