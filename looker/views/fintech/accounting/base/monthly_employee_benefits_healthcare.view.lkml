@@ -89,6 +89,18 @@ view: monthly_employee_benefits_healthcare {
     description: "EOR legal entity name"
   }
 
+  dimension: match_case_description {
+    type: string
+    sql: ${TABLE}.match_case_description ;;
+    description: "Type of the record match based on contract OID and month"
+  }
+
+  dimension: reconciliation_case_description {
+    type: string
+    sql: ${TABLE}.reconciliation_case_description ;;
+    description: "Type of the amount match between Allianz, Contract and Invoice"
+  }
+
   dimension: number_of_dependents_on_plan {
     type: number
     sql: ${TABLE}.number_of_dependents_on_plan ;;
@@ -193,12 +205,36 @@ view: monthly_employee_benefits_healthcare {
     description: "Number of records in the source GSheets table that were an exact match of this record and removed"
   }
 
-  dimension: is_numeric_contract_oid {
+  dimension: is_valid_contract_oid {
     type: yesno
-    sql: ${TABLE}.is_numeric_contract_oid ;;
-    label: "Is OID invalid"
+    sql: ${TABLE}.is_valid_contract_oid ;;
+    label: "Is contract OID valid"
     group_label: "Booleans"
-    description: "Boolean, True when contract oid is just a number and doesn't fit normal oid format"
+    description: "Boolean, True when contract oid is filled and fits normal oid format"
+  }
+
+  dimension: is_allianz_contract_reconciled {
+    type: yesno
+    sql: ${TABLE}.is_allianz_contract_reconciled ;;
+    label: "Is allianz & contract reconciled"
+    group_label: "Booleans"
+    description: "Boolean, True when allianz amount is within 6 USD range of contract amount"
+  }
+
+  dimension: is_invoice_contract_reconciled {
+    type: yesno
+    sql: ${TABLE}.is_invoice_contract_reconciled ;;
+    label: "Is invoice & contract reconciled"
+    group_label: "Booleans"
+    description: "Boolean, True when invoice amount is within 6 USD range of contract amount"
+  }
+
+  dimension: is_invoice_allianz_reconciled {
+    type: yesno
+    sql: ${TABLE}.is_invoice_allianz_reconciled ;;
+    label: "Is allianz & invoice reconciled"
+    group_label: "Booleans"
+    description: "Boolean, True when allianz amount is within 6 USD range of invoice amount"
   }
 
   dimension_group: reported {
