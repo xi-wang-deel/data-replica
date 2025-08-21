@@ -49,6 +49,7 @@ int_contracts as (
         client_legal_entity_id,
         organization_id
     from {{ ref('int_contracts') }}
+    group by all
 ),
 
 dim_gp_entities as (

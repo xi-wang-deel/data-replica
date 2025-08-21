@@ -138,6 +138,7 @@ payroll_affected_employee as (--CTE to get employee affected from ticket message
         tickets_base as tb
         left join int_contracts as ic
             on tb.payroll_affected_employee_contract_oid = ic.contract_oid
+    group by all
 ),
 
 final as (
