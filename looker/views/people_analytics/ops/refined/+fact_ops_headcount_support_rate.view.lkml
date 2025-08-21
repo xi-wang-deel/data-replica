@@ -42,13 +42,6 @@ view: +fact_ops_headcount_support_rate {
 ##################
 #{
 
-  dimension: tasks {
-    label: " 0 - All Tasks Total"
-    group_label: "3 -  Workload"
-    type: number
-    sql: ${admin_tasks} + ${zendesk_tasks} + ${jira_tasks} + ${workbench_tasks} + ${slack_tasks} ;;
-    description: "Number of all workload tasks that are completed by this department in this month"
-  }
 
 #}
 
@@ -131,6 +124,15 @@ view: +fact_ops_headcount_support_rate {
     type: sum
     sql: ${admin_tasks} ;;
     description: "Total number of admin tasks solved by this department in this month. This is not reliable for any granularity higher than department x month."
+    value_format_name: decimal_0
+  }
+
+  measure: total_prm_portal_tasks {
+    label: "0 - PRM Portal Tasks Total"
+    group_label: "3 - Workload"
+    type: sum
+    sql: ${prm_portal_tasks} ;;
+    description: "Total number of PRM portal tasks solved by this department in this month. This is not reliable for any granularity higher than department x month."
     value_format_name: decimal_0
   }
 
@@ -235,6 +237,16 @@ view: +fact_ops_headcount_support_rate {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
+  measure: cost_per_prm_portal_task {
+    label: "Cost Per PRM Portal Task"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_worker_cost} / NULLIF(${total_prm_portal_tasks}, 0) ;;
+    description: "Average cost per PRM Portal task."
+    drill_fields: [details*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
   measure: cost_per_zendesk_task {
     label: "Cost Per Zendesk Task"
     group_label: "4 - Efficiency"
@@ -311,6 +323,16 @@ view: +fact_ops_headcount_support_rate {
     type: number
     sql: ${total_admin_tasks} / NULLIF(${total_headcount}, 0) ;;
     description: "Number of admin tasks resolved per headcount."
+    drill_fields: [details*]
+    value_format: "#,##0.00"
+  }
+
+  measure: prm_portal_tasks_per_head {
+    label: " 0 - PRM Portal Tasks Per HC"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_prm_portal_tasks} / NULLIF(${total_headcount}, 0) ;;
+    description: "Number of PRM Portal tasks resolved per headcount."
     drill_fields: [details*]
     value_format: "#,##0.00"
   }

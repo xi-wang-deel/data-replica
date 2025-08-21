@@ -60,7 +60,9 @@ set: task_details {
     task_type,
     task_subtype,
     started_at_time,
-    completed_at_time
+    completed_at_time,
+    was_fully_ai_handled,
+    was_ai_involved
   ]
 }
 #}
@@ -306,6 +308,85 @@ measure: count_tasks {
   sql: ${unique_key} ;;
   type: count_distinct
   description: "Count number of distinct tasks across all tools"
+  drill_fields: [task_details*]
+}
+
+measure: count_unique_processes {
+  group_label: "Process"
+  group_item_label: "Count Processes"
+  sql: ${task_type} ;;
+  type: count_distinct
+  description: "Count number of distinct task types across all tools"
+  drill_fields: [task_details*]
+}
+
+measure: count_unique_ai_processes {
+  group_label: "Process"
+  group_item_label: "Count Processes using AI"
+  sql: ${task_type} ;;
+  filters: [was_ai_involved: "yes"]
+  type: count_distinct
+  description: "Count number of distinct task types across all tools that use AI"
+  drill_fields: [task_details*]
+}
+
+measure: pct_task_types_using_ai {
+  group_label: "AI"
+  group_item_label: "% Processes using AI"
+  sql: ${count_unique_ai_processes} / ${count_unique_processes};;
+  type: number
+  value_format_name: percent_1
+  description: "Percentage of tasks types that are using AI"
+  drill_fields: [task_details*]
+}
+
+measure: count_ai_tasks {
+  group_label: "Count"
+  group_item_label: "AI Tasks"
+  sql: ${unique_key} ;;
+  filters: [was_fully_ai_handled: "yes"]
+  type: count_distinct
+  description: "Count number of distinct tasks that were fully handled by AI across all tools"
+  drill_fields: [task_details*]
+}
+
+measure: count_ai_involved_tasks {
+  group_label: "Count"
+  group_item_label: "AI Involved Tasks"
+  sql: ${unique_key} ;;
+  filters: [was_ai_involved: "yes"]
+  type: count_distinct
+  description: "Count number of distinct tasks where an AI is involved"
+  drill_fields: [task_details*]
+}
+
+measure: count_human_tasks {
+  group_label: "Count"
+  group_item_label: "Human Tasks"
+  sql: ${unique_key} ;;
+  filters: [was_fully_ai_handled: "no"]
+  type: count_distinct
+  description: "Count number of distinct tasks that were NOT fully handled by AI across all tools"
+  drill_fields: [task_details*]
+}
+
+measure: pct_fully_ai_tasks {
+  group_label: "AI"
+  group_item_label: "% Fully AI Tasks"
+  sql: ${count_ai_tasks} / ${count_tasks};;
+  type: number
+  value_format_name: percent_1
+  description: "Percentage of tasks that are fully automated by AI"
+  drill_fields: [task_details*]
+}
+
+measure: pct_ai_involved_tasks {
+  group_label: "AI"
+  group_item_label: "% AI Involved Tasks"
+  sql: ${count_ai_involved_tasks} / ${count_tasks};;
+  type: number
+  value_format_name: percent_1
+  description: "Percentage of tasks that used AI"
   drill_fields: [task_details*]
 }
 

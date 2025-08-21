@@ -93,6 +93,13 @@ view: fact_ops_headcount_support_rate {
       sql: ${TABLE}.total_cost_usd ;;
       description: "Total cost of AI and workers for support cases in this department in this month, in USD"
     }
+    dimension: prm_portal_tasks {
+      label: " 0 - PRM Portal Tasks Total"
+      group_label: "3 -  Workload"
+      type: number
+      sql: ${TABLE}.prm_portal_tasks ;;
+      description: "Number of PRM portal workload tasks that are completed by this department in this month"
+    }
     dimension: admin_tasks {
       label: " 0 - Admin Tasks Total"
       group_label: "3 -  Workload"
@@ -127,6 +134,13 @@ view: fact_ops_headcount_support_rate {
       type: number
       sql: ${TABLE}.slack_tasks ;;
       description: "Number of Slack workload tasks that are completed by this department in this month"
+    }
+    dimension: tasks {
+      label: " 0 - All Tasks Total"
+      group_label: "3 -  Workload"
+      type: number
+      sql: ${TABLE}.tasks ;;
+      description: "Number of all workload tasks that are completed by this department in this month"
     }
     dimension: support_cases {
       hidden: yes

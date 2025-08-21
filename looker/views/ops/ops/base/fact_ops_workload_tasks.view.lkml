@@ -303,6 +303,22 @@ view: fact_ops_workload_tasks {
     description: "Boolean to indicate if the task completion time is after the 'SLA Target time'. ie. was the task completed late"
   }
 
+  dimension: was_ai_involved {
+    group_label: "AI"
+    group_item_label: "Was AI Involved?"
+    type: yesno
+    sql: ${TABLE}.was_ai_involved ;;
+    description: "Boolean to indicate if the AI inputted into the task completion"
+  }
+
+  dimension: was_fully_ai_handled {
+    group_label: "AI"
+    group_item_label: "Was fully AI Handled?"
+    type: yesno
+    sql: ${TABLE}.was_fully_ai_handled ;;
+    description: "Boolean to indicate if the task was completed entirely by AI"
+  }
+
 #}
 
 }
