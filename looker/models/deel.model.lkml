@@ -3000,6 +3000,15 @@ explore: fact_github_pull_requests {
   }
 
   join: dim_github_user {
+    view_label: "PR Author - Users"
+    sql_on: ${fact_github_pull_requests.pr_author_id} = ${dim_github_user.user_id} ;;
+    relationship: one_to_one
+  }
+  
+  join: commit_users {
+    from: dim_github_user
+    view_label: "Commit Author - Users"
+    type: left_outer
     sql_on: ${authors_contributions.author_user_id} = ${dim_github_user.user_id} ;;
     relationship: many_to_one
   }

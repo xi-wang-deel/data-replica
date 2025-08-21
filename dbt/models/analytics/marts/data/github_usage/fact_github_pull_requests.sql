@@ -31,9 +31,16 @@ with pull_requests as (
     from {{ ref('int_github_pull_request') }}
 ),
 
-commits as (
+all_commits as (
     select * from {{ ref('int_github_commit') }}
     where not (merge_commit = true and merge_onto_main_commit = false) -- Exclude imported merge commits
+),
+
+commits as (
+    select all_commits.* from all_commits
+        left join pull_requests
+            on all_commits.pull_request_id = pull_requests.pull_request_id
+    qualify row_number() over (partition by all_commits.commit_sha order by all_commits.author_commit desc, pull_requests.merged_at asc) = 1 -- For commits in multiple PRs, keep the only the first one prioritizing by author and merged date
 ),
 
 repository as (
@@ -48,7 +55,6 @@ users as (
 changes_by_pr as (
     select
         c.pull_request_id as pull_request_id,
-        c.root_folder_list as root_folder_list,
         c.lines_added as lines_added,
         c.lines_changed as lines_changed,
         c.lines_deleted as lines_deleted,
@@ -58,6 +64,7 @@ changes_by_pr as (
         {% for extension in file_extension %}
             c.{{ extension }}_lines_added as {{ extension }}_lines_added,
         {% endfor %}
+        c.root_folder_list as root_folder_list
     from
         commits as c
     where
