@@ -110,3 +110,4 @@ sources:
       - name: ops_payroll_entities_employees_factor
       - name: ops_process_changelog
       - name: rnd_github_team_mapping
+      - name: braze_campaign_projections
