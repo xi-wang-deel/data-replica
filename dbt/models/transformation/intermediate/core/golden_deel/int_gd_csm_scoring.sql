@@ -36,7 +36,7 @@ csm_scoring as (
         iff(product_hub.eor_cost_calculator_usage_level = 'adopted', 1, 0) as points_eor_cost_calculator,
         iff(product_hub.deel_advance_usage_level = 'adopted', 1, 0) as points_deel_advance,
         iff(product_hub.deel_hr_custom_reports_usage_level = 'adopted', 1, 0) as points_deel_hr_custom_reports,
-        iff(product_hub.org_structure_usage_level = 'adopted', 1, 0) as points_deel_hr_org_structure,
+        iff(product_hub.org_structure_usage_level = 'adopted', 2, 0) as points_deel_hr_org_structure,
         iff(product_hub.client_payment_automated_billing_usage_level = 'adopted', 1, 0) as points_client_payment_automated_billing,
         iff(product_hub.client_payment_prefunding_usage_level = 'adopted', 1, 0) as points_client_payment_prefunding,
         iff(product_hub.gp_expenses_usage_level = 'adopted', 1, 0) as points_gp_expenses,
@@ -75,7 +75,8 @@ csm_scoring as (
             and product_hub.deel_ai_usage_level = 'adopted'
             and product_hub.benefits_usage_level = 'adopted'
             and product_hub.expenses_usage_level = 'adopted'
-            and product_hub.time_off_usage_level = 'adopted',
+            and product_hub.time_off_usage_level = 'adopted'
+            and product_hub.org_structure_usage_level = 'adopted',
             1,
             0
         ) as points_eor_bundle,
@@ -83,6 +84,7 @@ csm_scoring as (
             product_hub.ic_contracts_usage_level = 'adopted'
             and product_hub.deel_ai_usage_level = 'adopted'
             and product_hub.time_off_usage_level = 'adopted'
+            and product_hub.org_structure_usage_level = 'adopted'
             and product_hub.deel_hr_usage_level = 'engaged',
             1,
             0
