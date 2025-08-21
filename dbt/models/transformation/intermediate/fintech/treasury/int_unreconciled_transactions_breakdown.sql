@@ -79,18 +79,22 @@ final as (
         ptb.not_fully_allocated_transactions,
         ptb.amount_to_be_allocated_usd::numeric(38, 2) as amount_to_be_allocated_usd,
         ptb.payment_transaction_delta::numeric(38, 2) as payment_transaction_delta,
-        (ptb.payment_transaction_delta / ptb.transactions_amount_usd)::numeric(38, 2) as payment_transaction_delta_perc_over_total_transactions_amount,
+        (ptb.payment_transaction_delta / ptb.transactions_amount_usd)::numeric(38, 2)
+            as payment_transaction_delta_perc_over_total_transactions_amount,
         cptb.not_fully_reconciled_payment_statements,
         cptb.unallocated_amount_usd::numeric(38, 2) as unallocated_amount_usd,
         cptb.payment_adjustment_amount_usd::numeric(38, 2) as payment_adjustment_amount_usd,
         cptb.payment_amount_due_usd::numeric(38, 2) as payment_amount_due_usd,
         cptb.payment_amount_usd::numeric(38, 2) as payment_amount_usd,
-        (ptb.transactions_amount_usd
+        (
+            ptb.transactions_amount_usd
             - cptb.payment_amount_due_usd
             - cptb.payment_adjustment_amount_usd
             - ptb.amount_allocated_to_balance_usd
-            - ptb.amount_refunded_usd)::numeric(38, 2) as delta,
-        (div0(delta, cptb.payment_amount_due_usd)) * 100 as delta_perc_over_payment_due_amount
+            - ptb.amount_refunded_usd
+        )::numeric(38, 2
+        ) as delta,
+        ((div0(delta, cptb.payment_amount_due_usd)) * 100)::numeric(38, 2) as delta_perc_over_payment_due_amount
 
     from payment_transactions_breakdown as ptb
         left join client_payment_statements_breakdown as cptb

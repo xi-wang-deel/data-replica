@@ -9,6 +9,15 @@ models:
       This model creates a snapshot of the breakdwon model that feeds it, so we can monitor how allocations are moved around.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                where: "dbt_valid_to is null"
+
       - name: organization_id
         description: |
           {{ doc("base_organization__organization_id") }}
@@ -80,7 +89,3 @@ models:
       - name: sum_unallocated_amount_usd
         description: |
           {{ doc("int_unreconciled_transactions_breakdown__sum_unallocated_amount_usd") }}
-
-      - name: unique_key
-        description: |
-          {{ doc("common_fields__unique_key") }}
