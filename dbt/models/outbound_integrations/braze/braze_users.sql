@@ -29,7 +29,7 @@
     'recommended_product_list_2', 'recommended_product_list_1', 'has_active_integration', 'account_owner_region', 'healthcare_benefit_available_country_list',
     'life_insurance_benefit_available_country_list', 'pension_benefit_available_country_list', 'meal_voucher_benefit_available_country_list', 'fertility_benefit_available_country_list',
     'mental_health_benefit_available_country_list', 'healthcare_benefit_mandatory_country_list', 'life_insurance_benefit_mandatory_country_list', 'pension_benefit_mandatory_country_list',
-    'meal_voucher_benefit_mandatory_country_list', 'fertility_benefit_mandatory_country_list', 'mental_health_benefit_mandatory_country_list'] %}
+    'meal_voucher_benefit_mandatory_country_list', 'fertility_benefit_mandatory_country_list', 'mental_health_benefit_mandatory_country_list', 'has_active_contract'] %}
 
 {% set organization_time_properties = ['first_contract_start_date', 'first_shield_contractor_start_date'] %}
 

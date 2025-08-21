@@ -30,7 +30,7 @@
     'life_insurance_benefit_available_country_list', 'pension_benefit_available_country_list', 'meal_voucher_benefit_available_country_list', 'fertility_benefit_available_country_list',
     'mental_health_benefit_available_country_list', 'healthcare_benefit_mandatory_country_list', 'life_insurance_benefit_mandatory_country_list', 'pension_benefit_mandatory_country_list',
     'meal_voucher_benefit_mandatory_country_list', 'fertility_benefit_mandatory_country_list', 'mental_health_benefit_mandatory_country_list', 'department', 'hire_date',
-     'city', 'management_level'] %}
+     'city', 'management_level', 'has_active_contract'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -120,6 +120,7 @@ organization_properties as (
         organizations.deel_hr_enabled,
         organizations.is_deel_engage_enabled,
         organizations.is_usp_enabled,
+        case when organization_contracts.organization_id is not null then true else false end as has_active_contract,
         organization_contracts.has_active_eor,
         organization_contracts.has_active_ic,
         (organization_contracts.has_active_gp or salesforce_gainsight.is_gp_cw_l90d) as has_active_gp,
@@ -234,6 +235,7 @@ users_all_orgs as (
         coalesce(organization_properties.deel_hr_enabled, false) as deel_hr_enabled,
         coalesce(organization_properties.is_deel_engage_enabled, false) as is_deel_engage_enabled,
         coalesce(organization_properties.is_usp_enabled, false) as has_usp_enabled,
+        coalesce(organization_properties.has_active_contract, false) as has_active_contract,
         coalesce(organization_properties.has_active_eor, false) as has_active_eor,
         coalesce(organization_properties.has_active_ic, false) as has_active_ic,
         coalesce(organization_properties.has_active_gp, false) as has_active_gp,
