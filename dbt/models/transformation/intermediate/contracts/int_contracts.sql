@@ -1310,3 +1310,6 @@ final as (
 
 select *
 from final
+
+-- pipeline_error
+qualify row_number() over (partition by contract_id order by created_at) = 1
