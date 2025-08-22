@@ -1,5 +1,5 @@
 view: fact_partner_portal_users_activity {
-  sql_table_name:
+  sql_table_name: 
    -- if dev -- dev_analytics.connectivity.fact_partner_portal_users_activity
    -- if prod -- analytics.connectivity.fact_partner_portal_users_activity
    ;;
@@ -12,7 +12,7 @@ view: fact_partner_portal_users_activity {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:08/06/25;;
-## Updated date:08/06/25;;
+## Updated date:08/21/25;;
 ## Description:'Tracks user activity and pageviews on the partner portal.';;
 
 #}
@@ -164,14 +164,14 @@ view: fact_partner_portal_users_activity {
   }
 
   measure: first_pageview_at {
-    type: min
-    sql: ${event_at_raw} ;;
+    type: date
+    sql: min(${event_at_raw}) ;;
     description: "Earliest pageview event timestamp for the user."
   }
 
   measure: last_pageview_at {
-    type: max
-    sql: ${event_at_raw} ;;
+    type: date
+    sql: max(${event_at_raw}) ;;
     description: "Latest pageview event timestamp for the user."
   }
   

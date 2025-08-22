@@ -369,6 +369,14 @@ explore: fact_partner_portal_users_activity {
     type: left_outer
     sql_on: ${fact_partner_portal_users_activity.profile_id} = ${profile.profile_id} ;;
   }
+
+  join: fact_partner_portal_agreements {
+    from: fact_partner_portal_agreements
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${fact_partner_portal_users_activity.organization_id} = ${fact_partner_portal_agreements.organization_id} ;;
+
+  }
 }
 
 explore: fact_api_requests {
