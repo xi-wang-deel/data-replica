@@ -173,6 +173,24 @@ active_ic_contract_created_24m as (
     group by all
 ),
 
+new_org_admin as (
+    select
+        last_organization_id as organization_id,
+        profile_id as client_profile_id,
+        'new_org_admin' as event_category,
+        null as event_label,
+        null as primary_product_code,
+        created_at as event_at
+    from
+        {{ ref('int_profile') }}
+    where
+        email not like ('%service.account%')
+        and
+        created_at + interval '24 hours' < current_timestamp
+        and
+        org_role_latest = 'ORGANIZATION_ADMIN'
+),
+
 unioned as (
     select * from high_risk_misclassification_assessment
     union distinct
@@ -185,6 +203,8 @@ unioned as (
     select * from active_ic_contract_created_18m
     union distinct
     select * from active_ic_contract_created_24m
+    union distinct
+    select * from new_org_admin
 ),
 
 -- Assign a contact to MQL. If one of the events has client profile information, qualify that/those contact(s). If not,
