@@ -10,8 +10,8 @@
 select
     unique_key,
     invoice_id,
-    lc_amount,
-    usd_amount,
+    amount_lc,
+    amount_usd,
     posting_date,
     analytics_ns_mapping
 from {{ ref('int_netsuite_transaction_lines_ar_analytics_mapping') }}

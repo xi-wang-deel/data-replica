@@ -20,11 +20,11 @@ models:
         description: |
           {{ doc("int_child_invoices__invoice_id") }}
 
-      - name: lc_amount
+      - name: amount_lc
         description: |
           {{ doc("int_netsuite_transaction_lines__lc_amount") }}
 
-      - name: usd_amount
+      - name: amount_usd
         description: |
           {{ doc("int_netsuite_transaction_lines__usd_amount") }}
 

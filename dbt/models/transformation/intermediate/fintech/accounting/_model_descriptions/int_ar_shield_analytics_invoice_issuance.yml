@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: int_ar_shield_analytics_invoice_issuance
+    config:
+      group: finance
+    description: |
+      This model analyzes invoice issuance with shield, reconciling them with NetSuite transaction lines, when the mapping is 'h. shield_analytics_invoice_issuance'.
+    
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+  
+      - name: invoice_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+        data_type: number
+
+      - name: amount_lc
+        description: |
+          {{ doc("int_netsuite_transaction_lines__lc_amount") }}
+        data_type: float
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_netsuite_transaction_lines__usd_amount") }}
+        data_type: float
+      
+      - name: posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
+      - name: analytics_ns_mapping
+        description: |
+          {{ doc("int_netsuite_transaction_lines_ar_analytics_mapping__analytics_ns_mapping") }}
+      
+      - name: match_case_description
+        description: |
+          {{ doc("int_ar_shield_analytics_invoice_issuance__match_case_description") }}
+
+      - name: diff_lc
+        description: |
+          {{ doc("int_ar_shield_analytics_invoice_issuance__diff_lc") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_ar_shield_analytics_invoice_issuance__diff_usd") }}
+

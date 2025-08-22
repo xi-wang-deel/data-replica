@@ -57,11 +57,13 @@ child_invoices as (
 
 final as (
     select
+        -- Primary Key
         ns.unique_key,
+
+        -- IDs
         ns.invoice_id,
-        ns.lc_amount,
-        ns.usd_amount,
-        ns.posting_date,
+
+        -- Strings
         case
             when ns.reversal_date is not null then 'a. reversed_line'
             when (ns.invoice_id is null and ns.reconciliation_id is null) then 'b. line_missing_info'
@@ -80,7 +82,15 @@ final as (
             when (ns.usd_amount < 0 and ns.invoice_id is null and ns.reconciliation_id is not null) then 'j. negative_ar_no_invoice_with_rec'
             when (ns.usd_amount < 0 and ns.invoice_id is not null) then 'k. negative_ar_unrec_invoice'
             else 'l. other'
-        end as analytics_ns_mapping
+        end as analytics_ns_mapping,
+
+        -- Numerics
+        ns.lc_amount as amount_lc,
+        ns.usd_amount as amount_usd,
+
+        -- Dates
+        ns.posting_date
+
     from {{ ref('int_netsuite_transaction_lines') }} as ns
         left join payin_failed_and_returned_payin as pfr
             on ns.reconciliation_id = pfr.reconciliation_id_payin
@@ -103,25 +113,4 @@ final as (
     where ns.account_number = '131001' -- Account receivable to track
 )
 
-select
-    -- Primary Key
-    unique_key,
-    -- IDs
-    invoice_id,
-
-    -- Strings
-    analytics_ns_mapping,
-
-    -- Numerics
-    lc_amount,
-    usd_amount,
-
-    -- Booleans
-
-    -- Dates
-
-    -- Timestamps
-    posting_date
-
--- Semi-structured data
-from final
+select * from final

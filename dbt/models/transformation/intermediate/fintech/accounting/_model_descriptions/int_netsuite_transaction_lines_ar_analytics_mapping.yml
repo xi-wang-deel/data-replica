@@ -21,12 +21,12 @@ models:
           {{ doc("int_child_invoices__invoice_id") }}
         data_type: number
 
-      - name: lc_amount
+      - name: amount_lc
         description: |
           {{ doc("int_netsuite_transaction_lines__lc_amount") }}
         data_type: float
 
-      - name: usd_amount
+      - name: amount_usd
         description: |
           {{ doc("int_netsuite_transaction_lines__usd_amount") }}
         data_type: float
