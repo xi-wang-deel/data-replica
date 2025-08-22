@@ -23,13 +23,20 @@ with eor_contracts as (
 ),
 
 time_off_requests as (
-    select 
-        time_off.*,
+    select
+        time_off.contract_oid,
+        time_off.recipient_profile_id,
+        time_off.organization_id,
+        time_off.start_date,
+        time_off.end_date,
+        time_off.time_off_type,
         sum(tod.amount) as sum_time_off_amount
-
     from {{ ref('time_off_requests') }} as time_off
         left join {{ ref('stg_deel_time_off__time_off_dailies') }} as tod
-            on tod.time_off_id = time_off.time_off_id
+            on time_off.time_off_id = tod.time_off_id
+    where
+        time_off.status in ('USED', 'APPROVED')
+        and lower(time_off.time_off_type) in ('maternity leave - nl', 'sick leave - nl')
     group by all
 ),
 
@@ -38,26 +45,31 @@ final as (
         eor.eor_legal_entity_id as "Werkgever_code",
         coalesce(tor.contract_oid, eor.contract_oid) as "Werknemer_code",
         case
-            when tor.time_off_type = 'Sick leave - NL' then 'Z'
-            when tor.time_off_type = 'Maternity leave - NL' then 'ZWA'
+            when lower(tor.time_off_type) = 'sick leave - nl' then 'Z'
+            when lower(tor.time_off_type) = 'maternity leave - nl' then 'ZWA'
         end as "Verzuimsoort",
         tor.start_date as "Eerste_verzuimdag",
         tor.end_date as "Laatste_verzuimdag",
         ' ' as "Startdatum_trajectverloop",
         case
-            when tor.time_off_type = 'Sick leave - NL' then 'Sick'
-            else tor.time_off_description
+            when lower(tor.time_off_type) = 'sick leave - nl' then 'Sick'
         end as "Verzuimoorzaak_code",
         -- Fields to assist in debugging and understanding the calculations for verzuimpercentage
         -- Calculated as the percentage of leave taken relative to the total possible work hours during the leave period:
-            -- 1. Calculate the total leave hours taken: tor.sum_time_off_amount * avg_hours_per_workday (work_hours_per_week / 5).
-            -- 2. Calculate the total possible work hours during the leave period: werkdagen_verzuim * avg_hours_per_workday.
-            -- 3. Divide the leave hours by the possible work hours and multiply by 100 to get the percentage.
-            -- 4. Use NULLIF to avoid division by zero.
-        ROUND((tor.sum_time_off_amount * (work_hours_per_week / 5)) /
-            NULLIF(
-            ( ({{ datediff_hours_excluding_weekends('tor.start_date::timestamp_ntz', 'tor.end_date::timestamp_ntz') }} / 24 + 1) * (work_hours_per_week / 5) ), 0
-            ) * 100) AS "Verzuimpercentage",
+        -- 1. Calculate the total leave hours taken: tor.sum_time_off_amount * avg_hours_per_workday (work_hours_per_week / 5).
+        -- 2. Calculate the total possible work hours during the leave period: werkdagen_verzuim * avg_hours_per_workday.
+        -- 3. Divide the leave hours by the possible work hours and multiply by 100 to get the percentage.
+        -- 4. Use NULLIF to avoid division by zero.
+        round(
+            (tor.sum_time_off_amount * (eor.work_hours_per_week / 5))
+            / nullif(
+                (
+                    ({{ datediff_hours_excluding_weekends('tor.start_date::timestamp_ntz', 'tor.end_date::timestamp_ntz') }} / 24 + 1)
+                    * (eor.work_hours_per_week / 5)
+                ),
+                0
+            ) * 100)
+            as "Verzuimpercentage",
         '' as "Vangnet_indicatie",
         '' as "Vermoedelijke_bevallingsdatum",
         '' as "Feitelijke_bevallingsdatum",
@@ -77,11 +89,9 @@ final as (
         left join {{ ref('base_organization') }} as do
             on tor.organization_id = do.organization_id
     where
-        tor.time_off_type in ('Maternity leave - NL', 'Sick Leave - NL', 'Sick leave - NL')
-        and tor.start_date >= current_date() - interval '30 days'
+        tor.start_date >= current_date() - interval '30 days'
         and eor.employment_country = 'NL'
         and eor.has_termination_details = false
-        and tor.status in ('USED', 'REQUESTED', 'APPROVED')
         and eor.is_internal = false
 
 )
