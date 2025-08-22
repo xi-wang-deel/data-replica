@@ -119,3 +119,15 @@ Average downward feedback score for "This person successfully delivered the work
 {% docs fact_deel_pmc_evaluations__downward_above_and_beyond %}
 Average downward feedback score for "This person successfully delivered work over and above their role and scope of work." and "The team member successfully delivered work over and above their role and scope of work."
 {% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__avg_self %}
+Average feedback score for all self questions.
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__avg_upward %}
+Average feedback score for all upward questions.
+{% enddocs %}
+
+{% docs fact_deel_pmc_evaluations__avg_downward %}
+Average feedback score for all downward questions.
+{% enddocs %}

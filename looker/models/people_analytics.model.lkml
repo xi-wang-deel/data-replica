@@ -261,6 +261,18 @@ explore: dim_deel_employees_hris_cleaned {
     }
   }
 
+  explore: fact_deel_pmc_evaluations {
+    label: "PMC"
+    view_label: "PMC Evaluations"
+    description: "Explore PMC Evaluations"
+
+    join: dim_deel_employees_hris_cleaned {
+      view_label: "Worker Data"
+      relationship: many_to_one
+      sql_on: ${fact_deel_pmc_evaluations.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
+    }
+  }
+
   explore: fact_deel_engagement_responses {
     label: "Engagement"
     view_label: "Engagement Data"
@@ -270,6 +282,12 @@ explore: dim_deel_employees_hris_cleaned {
       view_label: "Worker Data"
       relationship: many_to_one
       sql_on: ${fact_deel_engagement_responses.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
+    }
+
+    join: fact_deel_pmc_evaluations {
+      view_label: "PMC Data"
+      relationship: many_to_one
+      sql_on: ${fact_deel_engagement_responses.worker_id} = ${fact_deel_pmc_evaluations.worker_id} ;;
     }
   }
 

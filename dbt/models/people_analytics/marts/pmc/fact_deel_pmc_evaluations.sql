@@ -211,7 +211,51 @@ final as (
         b.reviewee_id,
         {% for label in questions_map.keys() %}
             max({{ label }}) as {{ label }}{% if not loop.last %}, {% endif %}
-        {% endfor %}
+        {% endfor %},
+        -- Self average
+        round(
+            (
+                {% set self_cols = [] %}
+                {% for col in questions_map.keys() %}
+                    {% if col.startswith('self_') %}
+                        {% do self_cols.append(col) %}
+                    {% endif %}
+                {% endfor %}
+                {% for col in self_cols %}
+                    coalesce({{ col }}, 0){% if not loop.last %} + {% endif %}
+                {% endfor %}
+            ) / {{ self_cols | length }}, 1
+        ) as avg_self,
+
+        -- Upward average
+        round(
+            (
+                {% set upward_cols = [] %}
+                {% for col in questions_map.keys() %}
+                    {% if col.startswith('upward_') %}
+                        {% do upward_cols.append(col) %}
+                    {% endif %}
+                {% endfor %}
+                {% for col in upward_cols %}
+                    coalesce({{ col }}, 0){% if not loop.last %} + {% endif %}
+                {% endfor %}
+            ) / {{ upward_cols | length }}, 1
+        ) as avg_upward,
+
+        -- Downward average
+        round(
+            (
+                {% set downward_cols = [] %}
+                {% for col in questions_map.keys() %}
+                    {% if col.startswith('downward_') %}
+                        {% do downward_cols.append(col) %}
+                    {% endif %}
+                {% endfor %}
+                {% for col in downward_cols %}
+                    coalesce({{ col }}, 0){% if not loop.last %} + {% endif %}
+                {% endfor %}
+            ) / {{ downward_cols | length }}, 1
+        ) as avg_downward
     from base as b
         left join user_table as ut
             on b.reviewee_id = ut.hris_organization_user_id

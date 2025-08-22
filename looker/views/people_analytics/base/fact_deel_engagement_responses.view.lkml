@@ -194,6 +194,12 @@ inactive - Worker is no longer active"
     description: "The work email of the worker's manager."
   }
 
+  dimension: is_survey_completed {
+    type: yesno
+    sql: ${TABLE}.is_survey_completed ;;
+    description: "Flag to check if survey is completed."
+  }
+
 #}
 
 ##################
@@ -244,6 +250,24 @@ inactive - Worker is no longer active"
   measure: average_score {
     type: average
     sql: ${TABLE}.selected_option_value ;;
+  }
+
+  measure: percent_completed {
+    type: number
+    sql: 100.0 * SUM(CASE WHEN ${is_survey_completed} THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) ;;
+    value_format_name: "percent_0"
+    description: "Percentage of surveys completed"
+  }
+
+  measure: completed_surveys {
+    type: count
+    filters: [is_survey_completed: "yes"]
+    description: "Count of completed surveys"
+  }
+
+  measure: total_surveys {
+    type: count
+    description: "Total number of surveys"
   }
 
 #}

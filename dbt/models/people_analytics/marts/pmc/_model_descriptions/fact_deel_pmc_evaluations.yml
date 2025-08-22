@@ -73,10 +73,6 @@ models:
         description: |
           {{ doc('fact_deel_pmc_evaluations__self_integrity') }}
 
-      - name: self_key_learnings
-        description: |
-          {{ doc('fact_deel_pmc_evaluations__self_key_learnings') }}
-
       - name: self_managed_workload
         description: |
           {{ doc('fact_deel_pmc_evaluations__self_managed_workload') }}
@@ -172,3 +168,15 @@ models:
       - name: downward_above_and_beyond
         description: |
           {{ doc('fact_deel_pmc_evaluations__downward_above_and_beyond') }}
+
+      - name: avg_self
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__avg_self') }}
+
+      - name: avg_upward
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__avg_upward') }}
+
+      - name: avg_downward
+        description: |
+          {{ doc('fact_deel_pmc_evaluations__avg_downward') }}
