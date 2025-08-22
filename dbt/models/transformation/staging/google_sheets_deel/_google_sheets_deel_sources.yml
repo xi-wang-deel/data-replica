@@ -111,3 +111,5 @@ sources:
       - name: ops_process_changelog
       - name: rnd_github_team_mapping
       - name: braze_campaign_projections
+      - name: true_up_exceptions
+      - name: expiry_exceptions

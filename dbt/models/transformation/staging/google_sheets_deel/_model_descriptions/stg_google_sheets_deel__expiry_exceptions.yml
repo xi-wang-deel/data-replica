@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__expiry_exceptions
+    config:
+      group: sales
+    description: |
+      Staging model of the google sheet list of expiry exceptions.
+      This is related to DBC expiry motion.
+      See the Slack Channel: #expired-credits-comms
+      Google Sheet: https://docs.google.com/spreadsheets/d/1Ldbv9Orq4a6rxNTMWhryKgrXcDZ1E_l15Er-cY24SkY/edit?gid=0#gid=0
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_google_sheets_deel__expiry_exceptions___unique_key") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_google_sheets_deel__expiry_exceptions__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_google_sheets_deel__expiry_exceptions__organization_name") }}
+
+      - name: comments
+        description: |
+          {{ doc("stg_google_sheets_deel__expiry_exceptions__comments") }}
+
+      - name: start_date_raw
+        description: |
+          {{ doc("stg_google_sheets_deel__expiry_exceptions__start_date_raw") }}
+
+      - name: end_date_raw
+        description: |
+          {{ doc("stg_google_sheets_deel__expiry_exceptions__end_date_raw") }}
+
+      - name: start_date
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+        description: |
+          {{ doc("stg_google_sheets_deel__expiry_exceptions__start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_google_sheets_deel__expiry_exceptions__end_date") }}
+
+      - name: inserted_at
+        description: |
+          {{ doc("stg_google_sheets_deel__expiry_exceptions__inserted_at") }}
+      
