@@ -20,7 +20,7 @@ with payments as (
 
     select
         i.*,
-        iff(i.contract_id in (-208, -207) or i.contract_type_main = 'ic', true, false) as ic_flag,
+        iff(i.contract_id in (-208, -207, -221) or i.contract_type_main = 'ic', true, false) as ic_flag,
         iff(i.contract_id in (-230, -243), true, false) as bc_flag, -- picking out ic & background check invoices to be used in the window logic
         iff(i.status = 'processing', datediff(day, i.paid_at, current_date), null) as time_in_processing,
         i.type = 'GLOBAL_PAYROLL_FEES' as gp_flag,
