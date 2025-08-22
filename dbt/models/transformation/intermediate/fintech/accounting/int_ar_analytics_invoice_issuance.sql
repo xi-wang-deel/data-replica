@@ -13,6 +13,11 @@ with create_cases as (
     select
         ns.unique_key,
         ns.invoice_id,
+        ns.transaction_line_invoice_id,
+        ns.transaction_id,
+        ns.journal_entry_id,
+        ns.reconciliation_id,
+        ns.external_id,
         ns.amount_lc,
         ns.amount_usd,
         ns.amount_lc + ci.amount as diff_lc,
@@ -37,9 +42,12 @@ with create_cases as (
             when
                 ci.invoice_id is not null
                 and (abs(diff_lc) >= 1 or abs(diff_usd) >= 1)
-                then 'Case 02:01 Amount Mismatch'
+                then 'Case 02.01 Amount Mismatch'
         end as match_case_description,
-        ns.posting_date
+        ns.memo,
+        ns.posting_date,
+        ns.transaction_created_at,
+        ns.reversal_date
 
     from {{ ref('int_netsuite_transaction_lines_ar_analytics_mapping') }} as ns
         left join {{ ref('int_fintech_child_invoices') }} as ci
@@ -55,10 +63,16 @@ final as (
 
         --IDs
         invoice_id,
+        transaction_line_invoice_id,
+        journal_entry_id,
+        transaction_id,
+        reconciliation_id,
+        external_id,
 
         --Strings
         analytics_ns_mapping,
         match_case_description,
+        memo,
 
         --Numerics
         amount_lc,
@@ -67,7 +81,9 @@ final as (
         diff_usd,
 
         --Dates
-        posting_date
+        posting_date,
+        transaction_created_at,
+        reversal_date
 
     from create_cases
 )

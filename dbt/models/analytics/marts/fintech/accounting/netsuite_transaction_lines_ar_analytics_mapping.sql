@@ -10,8 +10,17 @@
 select
     unique_key,
     invoice_id,
+    transaction_line_invoice_id,
+    journal_entry_id,
+    transaction_id,
+    reconciliation_id,
+    external_id,
+    analytics_ns_mapping,
+    memo,
     amount_lc,
     amount_usd,
     posting_date,
-    analytics_ns_mapping
+    transaction_created_at,
+    reversal_date
+
 from {{ ref('int_netsuite_transaction_lines_ar_analytics_mapping') }}

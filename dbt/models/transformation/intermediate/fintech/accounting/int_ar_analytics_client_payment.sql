@@ -21,9 +21,13 @@ client_payment_match as (
     select
         ns.unique_key,
         ns.invoice_id,
+        ns.transaction_line_invoice_id,
+        ns.journal_entry_id,
+        ns.transaction_id,
+        ns.reconciliation_id,
+        ns.external_id,
         ns.amount_lc,
         ns.amount_usd,
-        ns.posting_date,
         ns.analytics_ns_mapping,
         ns.amount_lc + pi.payment_amount as diff_lc,
         ns.amount_usd + pi.payment_amount_usd as diff_usd,
@@ -49,8 +53,12 @@ client_payment_match as (
                     abs(diff_lc) >= 1
                     or abs(diff_usd) >= 1
                 )
-                then 'Case 02:01 Amount Mismatch'
-        end as match_case_description
+                then 'Case 02.01 Amount Mismatch'
+        end as match_case_description,
+        ns.memo,
+        ns.posting_date,
+        ns.transaction_created_at,
+        ns.reversal_date
     from {{ ref('int_netsuite_transaction_lines_ar_analytics_mapping') }} as ns
         left join parent_invoices as pi
             on ns.invoice_id = pi.invoice_id
@@ -64,6 +72,11 @@ final as (
 
         --IDs
         invoice_id,
+        transaction_line_invoice_id,
+        journal_entry_id,
+        transaction_id,
+        reconciliation_id,
+        external_id,
 
         --Numerics
         amount_lc,
@@ -74,9 +87,12 @@ final as (
         --Strings
         analytics_ns_mapping,
         match_case_description,
+        memo,
 
         --Dates
-        posting_date
+        posting_date,
+        transaction_created_at,
+        reversal_date
 
     from client_payment_match
 )

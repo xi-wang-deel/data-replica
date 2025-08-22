@@ -62,6 +62,11 @@ final as (
 
         -- IDs
         ns.invoice_id,
+        ns.transaction_line_invoice_id,
+        ns.journal_entry_id,
+        ns.transaction_id,
+        ns.reconciliation_id,
+        ns.external_id,
 
         -- Strings
         case
@@ -83,13 +88,16 @@ final as (
             when (ns.usd_amount < 0 and ns.invoice_id is not null) then 'k. negative_ar_unrec_invoice'
             else 'l. other'
         end as analytics_ns_mapping,
+        ns.memo,
 
         -- Numerics
         ns.lc_amount as amount_lc,
         ns.usd_amount as amount_usd,
 
         -- Dates
-        ns.posting_date
+        ns.posting_date,
+        ns.transaction_created_at,
+        ns.reversal_date
 
     from {{ ref('int_netsuite_transaction_lines') }} as ns
         left join payin_failed_and_returned_payin as pfr

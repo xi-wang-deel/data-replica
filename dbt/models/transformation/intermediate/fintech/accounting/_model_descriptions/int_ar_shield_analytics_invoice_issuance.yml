@@ -19,6 +19,31 @@ models:
         description: |
           {{ doc("int_child_invoices__invoice_id") }}
         data_type: number
+      
+      - name: transaction_line_invoice_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__invoice_id") }}
+        data_type: number
+      
+      - name: journal_entry_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__journal_entry_id") }}
+        data_type: number
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
+        data_type: number
+      
+      - name: reconciliation_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__reconciliation_id") }}
+        data_type: number
+      
+      - name: external_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__external_id") }}
+        data_type: string
 
       - name: amount_lc
         description: |
@@ -49,4 +74,16 @@ models:
       - name: diff_usd
         description: |
           {{ doc("int_ar_shield_analytics_invoice_issuance__diff_usd") }}
+      
+      - name: memo
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
+        data_type: string
+      
+      - name: transaction_created_at
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__created_at") }} 
 
+      - name: reversal_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__reversal_date") }} 

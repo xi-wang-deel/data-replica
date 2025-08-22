@@ -13,10 +13,16 @@ select
 
     --IDs
     invoice_id,
+    transaction_line_invoice_id,
+    journal_entry_id,
+    transaction_id,
+    reconciliation_id,
+    external_id,
 
     --Strings
     analytics_ns_mapping,
     match_case_description,
+    memo,
 
     --Numerics
     amount_lc,
@@ -27,7 +33,9 @@ select
     --Booleans
 
     --Dates
-    posting_date
+    posting_date,
+    transaction_created_at,
+    reversal_date
 
     --Timestamps
 
