@@ -7,7 +7,6 @@ view: +golden_deel {
 
 ## Owner:'MACIEJ_SZTURO' ;;
 ## Created date:10/20/23;;
-## Updated date:12/13/23;;
 ## Description: This refined view for model that aims to track usage / adoption of all Deel features per organization.
 
 
@@ -58,8 +57,8 @@ view: +golden_deel {
       pct_active_contracts_with_equipment,
       documents_usage_level,
       pct_active_profiles_with_documents,
-      org_chart_usage_level,
-      is_org_chart_adopted,
+      org_structure_usage_level,
+      has_feature_org_structure_adopted,
       background_check_usage_level,
       has_background_check_adopted,
       expenses_usage_level,

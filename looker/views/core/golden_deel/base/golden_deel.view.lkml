@@ -750,20 +750,20 @@ If this value is null, it indicates that the organization has not yet started ge
     description: ""
   }
 
-  dimension: org_chart_threshold_definition {
-    label: "Org Chart Threshold Definition"
-    group_label: "Feature: Org Chart"
+  dimension: org_structure_threshold_definition {
+    label: "Org Structure Threshold Definition"
+    group_label: "Feature: Org Structure"
     type: string
-    sql: ${TABLE}.org_chart_threshold_definition ;;
-    description: "Definition of org_chart threshold. Useful for reading historical data and checking if it changed over time."
+    sql: ${TABLE}.org_structure_threshold_definition ;;
+    description: "Definition of org_structure threshold. Useful for reading historical data and checking if it changed over time."
   }
 
-  dimension: org_chart_usage_level {
-    label: "Org Chart Usage Level"
-    group_label: "Feature: Org Chart"
+  dimension: org_structure_usage_level {
+    label: "Org Structure Usage Level"
+    group_label: "Feature: Org Structure"
     type: string
-    sql: ${TABLE}.org_chart_usage_level ;;
-    description: "Usage level of org chart feature - % active workers with direct manager assigned; definition comes from deel_hr_activation; no_adoption <85%; adopted >=85%"
+    sql: ${TABLE}.org_structure_usage_level ;;
+    description: "Usage level of org structure feature - % workers with org structure or relation assigned; definition comes from deel_hr_org_structure_adoption; no_adoption <80%; adopted >=80%"
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
@@ -774,12 +774,12 @@ If this value is null, it indicates that the organization has not yet started ge
     ;;
   }
 
-  dimension: is_org_chart_adopted {
-    label: "Is Org Chart adopted"
-    group_label: "Feature: Org Chart"
+  dimension: has_feature_org_structure_adopted {
+    label: "Is Org Structure adopted"
+    group_label: "Feature: Org Structure"
     type: yesno
-    sql: ${TABLE}.is_org_chart_adopted ;;
-    description: "Flag (T/F) indicating if org chart is adopted by organization. Adopted in this case mean >85% of workers with a direct manager assigned."
+    sql: ${TABLE}.has_feature_org_structure_adopted ;;
+    description: "Flag (T/F) indicating if org structure is adopted by organization."
   }
 
   dimension: deel_hr_threshold_definition {
@@ -1982,11 +1982,11 @@ If this value is null, it indicates that the organization has not yet started ge
     description: "Points granted for CSMs due to feature adoption."
   }
 
-  dimension: points_feature_org_chart {
-    label: "Points Feature Org Chart"
+  dimension: points_deel_hr_org_structure {
+    label: "Points Feature Org Structure"
     group_label: "Points - features"
     type: number
-    sql: ${TABLE}.points_feature_org_chart ;;
+    sql: ${TABLE}.points_deel_hr_org_structure ;;
     description: "Points granted for CSMs due to feature adoption."
   }
 
