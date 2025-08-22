@@ -178,27 +178,33 @@ final as (
         max(coalesce(
             dd.contract_start_date <= d.base_date
             and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_date, true)
-            and d.base_date = d.last_day_of_month,
+            and d.base_date = d.last_day_of_month
+            and d.base_date <= current_date,
             false
         )) over (partition by dd.worker_id, d.base_month) as was_active_last_day_of_month,
         max(coalesce(
             dd.contract_start_date <= d.base_date
             and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_date, true)
-            and d.base_date = d.last_day_of_quarter,
+            and d.base_date = d.last_day_of_quarter
+            and d.base_date <= current_date,
             false
         )) over (partition by dd.worker_id, d.base_quarter) as was_active_last_day_of_quarter,
         max(coalesce(
             dd.contract_start_date <= d.base_date
             and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_date, true)
-            and d.base_date = d.last_day_of_year,
+            and d.base_date = d.last_day_of_year
+            and d.base_date <= current_date,
             false
         )) over (partition by dd.worker_id, d.base_year) as was_active_last_day_of_year,
         dd.contract_start_date <= d.base_month
-        and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_month, true) as was_active_first_day_of_month,
+        and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_month, true)
+        and d.base_date <= current_date as was_active_first_day_of_month,
         dd.contract_start_date <= d.base_quarter
-        and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_quarter, true) as was_active_first_day_of_quarter,
+        and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_quarter, true)
+        and d.base_date <= current_date as was_active_first_day_of_quarter,
         dd.contract_start_date <= d.base_year
-        and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_year, true) as was_active_first_day_of_year,
+        and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_year, true)
+        and d.base_date <= current_date as was_active_first_day_of_year,
         (was_active_last_day_of_month and was_active_first_day_of_month) as was_active_whole_month,
         (was_active_last_day_of_quarter and was_active_first_day_of_quarter) as was_active_whole_quarter,
         (was_active_last_day_of_year and was_active_first_day_of_year) as was_active_whole_year,
@@ -220,7 +226,7 @@ final as (
         row_number() over (partition by dd.worker_id order by d.base_date desc) = 1
         and (dd.termination_end_date is not null or dd.completion_date is not null) as is_last_row,
         coalesce(dd.et_effective_from > d.base_date, false) as is_amendment_extrapolated,
-        iff( d.base_date = current_date and was_terminated_this_day = false and dd.is_future_contract = false, true, false) as is_active_today
+        iff(d.base_date = current_date and was_terminated_this_day = false and dd.is_future_contract = false, true, false) as is_active_today
 
     from date_base as d
         inner join deelers_data as dd
