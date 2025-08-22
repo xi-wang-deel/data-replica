@@ -26,9 +26,9 @@ next_jira_sla as (
 organizations as (
     select
         issue_key,
-        cast(round(contract_organization_id, 0) as string) as contract_org,
-        cast(round(ea_redlining_organization_id, 0) as string) as ea_redlining_org,
-        cast(round(opsf_org_id, 0) as string) as opsf_org
+        regexp_substr(contract_organization_id::string, '-?\\d+') as contract_org,
+        regexp_substr(ea_redlining_organization_id::string, '-?\\d+') as ea_redlining_org,
+        regexp_substr(opsf_org_id::string, '-?\\d+') as opsf_org
     from jiras
     where
         ea_redlining_organization_id is not null
