@@ -58,7 +58,14 @@
         'Severance payout', '13th Salary', 'Maternity Leave Pay', 'Position of Trust',
         'Gross Deduction - Other', 'Leave Deductions', 'Salary net deductions',
         'Sick Leave - Deduction', '13th Salary Advance on Vacations',
-        'On-call Pay', 'Overtime Pay'
+        'On-call Pay', 'Overtime Pay', 'Final pay for paid vacation days not used',
+        'Final pay for saved vacation days not used', 'Final pay vacation earned this qualifying year',
+        'Final pay vacation variable parts current year', 'Vacation Pay Variable Parts',
+        'Vacation pay 12% directly on salary', 'Salary Sacrifice Pension', 'Salary part of month',
+        'Advance Vacation Deduction', 'Backdated Salary', 'Net Deduction',
+        'Sales Commission', 'Vacation Leave Payout', 'Unpaid Leave - Deduction',
+        'Ex-gratia', 'Sick allowance', 'Performance Bonus', 'PTO Payout',
+        'Hourly pay'
     ]
 -%}
 
@@ -313,7 +320,26 @@ coalescing_transformed_fields as (
         sick_leave___deduction,
         _13th_salary_advance_on_vacations,
         on_call_pay,
-        overtime_pay
+        overtime_pay,
+        final_pay_for_paid_vacation_days_not_used,
+        final_pay_for_saved_vacation_days_not_used,
+        final_pay_vacation_earned_this_qualifying_year,
+        final_pay_vacation_variable_parts_current_year,
+        vacation_pay_variable_parts,
+        vacation_pay_12_directly_on_salary,
+        salary_sacrifice_pension,
+        salary_part_of_month,
+        advance_vacation_deduction,
+        backdated_salary,
+        net_deduction,
+        sales_commission,
+        vacation_leave_payout,
+        unpaid_leave___deduction,
+        ex_gratia,
+        sick_allowance,
+        performance_bonus,
+        pto_payout,
+        hourly_pay
 
     from all_transformed_fields
 ),
@@ -358,6 +384,9 @@ bonuses as (
         + coalesce(bonus_monthly, 0)
         + coalesce(bonus_quarterly, 0)
         + coalesce(incentive_payment_plan, 0)
+        + coalesce(sales_commission, 0)
+        + coalesce(sales_commission_transaction_bonus, 0)
+        + coalesce(performance_bonus, 0)
             as bonus
     from all_transformed_fields
 ),
@@ -367,6 +396,13 @@ vacation_payouts as (
         g2n_report_item_id,
         coalesce(vacation_payout, 0)
         + coalesce(vacation_pay, 0)
+        + coalesce(final_pay_for_paid_vacation_days_not_used, 0)
+        + coalesce(final_pay_for_saved_vacation_days_not_used, 0)
+        + coalesce(final_pay_vacation_earned_this_qualifying_year, 0)
+        + coalesce(final_pay_vacation_variable_parts_current_year, 0)
+        + coalesce(vacation_pay_variable_parts, 0)
+        + coalesce(vacation_pay_12_directly_on_salary, 0)
+        + coalesce(vacation_leave_payout, 0)
             as vacation_payout
     from all_transformed_fields
 ),
@@ -375,6 +411,7 @@ g2n_subcategory_pay_rate as (
     select
         g2n_report_item_id,
         coalesce(maternity_leave_pay, 0)
+        + coalesce(salary_part_of_month, 0)
             as g2n_subcategory_pay_rate
     from all_transformed_fields
 ),
@@ -386,6 +423,12 @@ other_wage_additions as (
         + coalesce(other_wage_additions, 0)
         + coalesce(on_call_pay, 0)
         + coalesce(overtime_pay, 0)
+        + coalesce(remote_work_allowance, 0)
+        + coalesce(sick_allowance, 0)
+        + coalesce(car_allowances, 0)
+        + coalesce(car_allowance_allowance, 0)
+        + coalesce(taxable_allowance___other, 0)
+        + coalesce(pto_payout, 0)
             as other_wage_additions
     from all_transformed_fields
 ),
@@ -397,11 +440,32 @@ g2n_gross_deductions as (
             coalesce(gross_deduction___other, 0)
             + coalesce(leave_deductions, 0)
             + coalesce(sick_leave___deduction, 0)
+            + coalesce(salary_sacrifice_pension, 0)
+            + coalesce(advance_vacation_deduction, 0)
+            + coalesce(net_deduction, 0)
+            + coalesce(unpaid_leave___deduction, 0)
         ) * -1
             as g2n_gross_deductions
     from all_transformed_fields
 ),
 
+g2n_severance as (
+    select
+        g2n_report_item_id,
+        coalesce(ex_gratia, 0)
+        + coalesce(notice_pay, 0)
+        + coalesce(severance_payout, 0)
+            as severance
+    from all_transformed_fields
+),
+
+other_pay_rate_components as (
+    select
+        g2n_report_item_id,
+        coalesce(hourly_pay, 0)
+            as other_pay_rates
+    from all_transformed_fields
+),
 
 final as (
     select
@@ -439,7 +503,6 @@ final as (
         coalesce(ctf.bonus___other, 0) as bonus___other,
         coalesce(ctf.sign_on_bonus, 0) as sign_on_bonus,
         coalesce(ctf.bonus_payment, 0) as bonus_payment,
-        coalesce(ctf.taxable_allowance___other, 0) as taxable_allowance___other,
         coalesce(ctf.allowance___other, 0) as allowance___other,
         coalesce(ctf.other_taxes_er, 0) as other_taxes_er,
         coalesce(ctf.er___social_security, 0) as er___social_security,
@@ -451,12 +514,10 @@ final as (
         coalesce(ctf.life_insurance, 0) as life_insurance,
         coalesce(ctf.expenses_net, 0) as expenses_net,
         coalesce(ctf.notice_pay, 0) as notice_pay,
-        coalesce(ctf.sales_commission_transaction_bonus, 0) as sales_commission_transaction_bonus,
         coalesce(ctf.allianz_health_ins, 0) as allianz_health_ins,
         coalesce(ctf.allianz_life_ins, 0) as allianz_life_ins,
         coalesce(ctf.allowance_txb, 0) as allowance_txb,
         coalesce(ctf.er_rrsp, 0) as er_rrsp,
-        coalesce(ctf.car_allowances, 0) + coalesce(ctf.car_allowance_allowance, 0) as car_allowances,
         coalesce(ctf.fixed_allowance, 0) as fixed_allowance,
         coalesce(ctf.childcare_allowance, 0) as childcare_allowance,
         coalesce(ctf.meal_allowances, 0) as meal_allowances,
@@ -482,6 +543,9 @@ final as (
         coalesce(ctf.allowance____non_taxable, 0) as allowance_non_taxable,
         coalesce(g2n_subcategory_pay_rate.g2n_subcategory_pay_rate, 0) as g2n_subcategory_pay_rate,
         coalesce(g2n_gross_deductions.g2n_gross_deductions, 0) as g2n_gross_deductions,
+        coalesce(ctf.backdated_salary, 0) as backdated_salary,
+        coalesce(g2n_severance.severance, 0) as severance,
+        coalesce(other_pay_rate_components.other_pay_rates, 0) as other_pay_rates,
 
         -- Booleans
 
@@ -513,6 +577,10 @@ final as (
             on g2ni.g2n_report_item_id = other_wage_additions.g2n_report_item_id
         left join g2n_gross_deductions
             on g2ni.g2n_report_item_id = g2n_gross_deductions.g2n_report_item_id
+        left join g2n_severance
+            on g2ni.g2n_report_item_id = g2n_severance.g2n_report_item_id
+        left join other_pay_rate_components
+            on g2ni.g2n_report_item_id = other_pay_rate_components.g2n_report_item_id
     where g2n_report.g2n_deleted_at is null
 )
 

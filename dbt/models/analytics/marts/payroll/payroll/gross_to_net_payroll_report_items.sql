@@ -45,7 +45,6 @@ with final as (
         bonus___other,
         sign_on_bonus,
         bonus_payment,
-        taxable_allowance___other,
         allowance___other,
         other_taxes_er,
         er___social_security,
@@ -57,12 +56,10 @@ with final as (
         life_insurance,
         expenses_net,
         notice_pay,
-        sales_commission_transaction_bonus,
         allianz_health_ins,
         allianz_life_ins,
         allowance_txb,
         er_rrsp,
-        car_allowances,
         fixed_allowance,
         childcare_allowance,
         meal_allowances,
@@ -88,6 +85,9 @@ with final as (
         allowance_non_taxable,
         g2n_subcategory_pay_rate,
         g2n_gross_deductions,
+        backdated_salary,
+        severance,
+        other_pay_rates,
 
         -- Booleans
         -- Dates

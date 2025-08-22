@@ -132,10 +132,6 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened___bonus_payment") }}
 
-      - name: taxable_allowance___other
-        description: |
-          {{ doc("int_g2n_report_items_flattened___taxable_allowance___other") }}
-
       - name: allowance___other
         description: |
           {{ doc("int_g2n_report_items_flattened___allowance___other") }}
@@ -180,10 +176,6 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened___notice_pay") }}  
 
-      - name: sales_commission_transaction_bonus
-        description: |
-          {{ doc("int_g2n_report_items_flattened___sales_commission_transaction_bonus") }}  
-
       - name: allianz_health_ins
         description: |
           {{ doc("int_g2n_report_items_flattened___allianz_health_ins") }}  
@@ -199,10 +191,6 @@ models:
       - name: er_rrsp
         description: |
           {{ doc("int_g2n_report_items_flattened___er_rrsp") }}
-
-      - name: car_allowances
-        description: |
-          {{ doc("int_g2n_report_items_flattened___car_allowances") }}     
 
       - name: fixed_allowance
         description: |
@@ -303,3 +291,15 @@ models:
       - name: health__wellness_allowance_allowance
         description: |
           {{ doc("int_g2n_report_items_flattened___health__wellness_allowance_allowance") }}
+
+      - name: backdated_salary
+        description: |
+          {{ doc("int_g2n_report_items_flattened___backdated_salary") }}
+
+      - name: severance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___severance") }}
+
+      - name: other_pay_rates
+        description: |
+          {{ doc("int_g2n_report_items_flattened___other_pay_rates") }}          

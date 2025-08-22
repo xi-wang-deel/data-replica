@@ -131,10 +131,6 @@ Sign on bonus specific for some countries. It is one of the bonus components
 One of the bonus components existent in G2N
 {% enddocs %}
 
-{% docs int_g2n_report_items_flattened___taxable_allowance___other %}
-One of the allowance components existent in G2N
-{% enddocs %}
-
 {% docs int_g2n_report_items_flattened___allowance___other %}
 One of the allowance components existent in G2N
 {% enddocs %}
@@ -183,10 +179,6 @@ Expense G2N component
 Notice pay G2N component
 {% enddocs %}
 
-{% docs int_g2n_report_items_flattened___sales_commission_transaction_bonus %}
-Sales commission bonus G2N component
-{% enddocs %}
-
 {% docs int_g2n_report_items_flattened___allianz_health_ins %}
 Health insurance G2N component 
 {% enddocs %}
@@ -201,10 +193,6 @@ Allowance G2N component
 
 {% docs int_g2n_report_items_flattened___er_rrsp %}
 Pension G2N component 
-{% enddocs %}
-
-{% docs int_g2n_report_items_flattened___car_allowances %}
-One type of allowance for multiples entities
 {% enddocs %}
 
 {% docs int_g2n_report_items_flattened___fixed_allowance %}
@@ -305,4 +293,16 @@ Bonus G2N component
 
 {% docs int_g2n_report_items_flattened___health__wellness_allowance_allowance %}
 Health and Wellness Allowance component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___backdated_salary %}
+Wage component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___severance %}
+Other severances grouped in a single dimension
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___other_pay_rates %}
+Other pay rates grouped in a single dimension
 {% enddocs %}
