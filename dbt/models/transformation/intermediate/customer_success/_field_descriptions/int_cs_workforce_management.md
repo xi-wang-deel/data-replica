@@ -65,6 +65,10 @@ Flag indicating whether or not the CSM is a PEO CSM (has 10 or more PEO organiza
 Flag indicating whether or not the CSM's segment has been manually overriden.
 {% enddocs %}
 
+{% docs int_cs_workforce_management__is_csm_team_lead %}
+Flag indicating whether or not the CSM is acting as a team lead (and should therefore not be taken into account when estimating capacity).
+{% enddocs %}
+
 {% docs int_cs_workforce_management__is_last_available_reporting_date %}
 Flag indicating whether or not the Reporting Date is the last available (to be used as a filter in dashboards).
 {% enddocs %}

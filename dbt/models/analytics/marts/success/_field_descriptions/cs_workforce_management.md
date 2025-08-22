@@ -167,3 +167,7 @@ Sum of minutes spent in a gong call or meeting per day and csm.
 {% docs cs_workforce_management__total_calls %}
 Total number of gong call or meeting per day and csm.
 {% enddocs %}
+
+{% docs cs_workforce_management__is_long_term_pto %}
+Flag indicating whether or not the CSM is in long-term PTO (30 days or longer) as of the reporting date.
+{% enddocs %}

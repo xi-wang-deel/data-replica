@@ -12,12 +12,28 @@ Count of CSMs on the Reporting Date.
 Count of CSMs on the Reporting Date, excluding those that are "ramping-up" (started within the previous 45 days).
 {% enddocs %}
 
+{% docs rpt_cs_headcount_planning__count_csms_excluding_long_term_pto %}
+Count of CSMs on the Reporting Date, excluding those that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_excluding_ramping_up_and_long_term_pto %}
+Count of CSMs on the Reporting Date, excluding those that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
 {% docs rpt_cs_headcount_planning__max_logos_total %}
 Maximum number of organizations for all CSMs, taking into account their region and CSM segment.
 {% enddocs %}
 
 {% docs rpt_cs_headcount_planning__max_logos_total_excluding_ramping_up %}
 Maximum number of organizations for all CSMs, taking into account their region and CSM segment, excluding those that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__max_logos_total_excluding_long_term_pto %}
+Maximum number of organizations for all CSMs, taking into account their region and CSM segment, excluding those that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__max_logos_total_excluding_ramping_up_and_long_term_pto %}
+Maximum number of organizations for all CSMs, taking into account their region and CSM segment, excluding those that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
 {% enddocs %}
 
 {% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count %}

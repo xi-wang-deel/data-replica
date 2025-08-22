@@ -32,6 +32,14 @@ models:
         description: |
           {{ doc("rpt_cs_headcount_planning__count_csms_excluding_ramping_up") }}
 
+      - name: count_csms_excluding_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_excluding_long_term_pto") }}
+
+      - name: count_csms_excluding_ramping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_excluding_ramping_up_and_long_term_pto") }}
+
       - name: max_logos_per_csm
         description: |
           {{ doc("cs_workforce_management__max_logos") }}
@@ -43,6 +51,14 @@ models:
       - name: max_logos_total_excluding_ramping_up
         description: |
           {{ doc("rpt_cs_headcount_planning__max_logos_total_excluding_ramping_up") }}
+
+      - name: max_logos_total_excluding_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__max_logos_total_excluding_long_term_pto") }}
+
+      - name: max_logos_total_excluding_ramping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__max_logos_total_excluding_ramping_up_and_long_term_pto") }}
 
       - name: count_csms_over_capacity_org_count
         description: |

@@ -88,11 +88,23 @@ spine as (
 
         count(csm_id) as count_csms,
         count(case when not is_csm_ramping_up then csm_id end) as count_csms_excluding_ramping_up,
+        count(case when not is_long_term_pto then csm_id end) as count_csms_excluding_long_term_pto,
+        count(case when 
+            not is_csm_ramping_up
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_excluding_ramping_up_and_long_term_pto,
 
         avg(max_logos) as max_logos_per_csm,
 
         sum(max_logos) as max_logos_total,
         sum(case when not is_csm_ramping_up then max_logos end) as max_logos_total_excluding_ramping_up,
+        sum(case when not is_long_term_pto then max_logos end) as max_logos_total_excluding_long_term_pto,
+        sum(case when
+            not is_csm_ramping_up
+            and not is_long_term_pto
+            then max_logos 
+        end) as max_logos_total_excluding_ramping_up_and_long_term_pto,
 
         count(case when workload_org_count > 1 then csm_id end)
             as count_csms_over_capacity_org_count,
@@ -160,9 +172,16 @@ csms_and_organizations as (
 
         s.count_csms,
         s.count_csms_excluding_ramping_up,
+        s.count_csms_excluding_long_term_pto,
+        s.count_csms_excluding_ramping_up_and_long_term_pto,
+
         coalesce(s.max_logos_per_csm, co.max_logos_per_csm_fallback) as max_logos_per_csm,
+        
         s.max_logos_total,
         s.max_logos_total_excluding_ramping_up,
+        s.max_logos_total_excluding_long_term_pto,
+        s.max_logos_total_excluding_ramping_up_and_long_term_pto,
+        
         s.count_csms_over_capacity_org_count,
         s.count_csms_over_capacity_org_count_product_weight,
         s.count_csms_over_capacity_org_count_segment_weight,
@@ -203,9 +222,13 @@ final as (
         -- Numeric --
         count_csms,
         count_csms_excluding_ramping_up,
+        count_csms_excluding_long_term_pto,
+        count_csms_excluding_ramping_up_and_long_term_pto,
         max_logos_per_csm,
         max_logos_total,
         max_logos_total_excluding_ramping_up,
+        max_logos_total_excluding_long_term_pto,
+        max_logos_total_excluding_ramping_up_and_long_term_pto,
         count_csms_over_capacity_org_count,
         count_csms_over_capacity_org_count_product_weight,
         count_csms_over_capacity_org_count_segment_weight,

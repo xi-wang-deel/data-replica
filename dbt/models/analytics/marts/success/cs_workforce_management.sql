@@ -34,10 +34,29 @@ thresholds as (
 ] %}
 /*----------*/
 
-int_cs_workforce_management as (
+long_term_pto as (
     select *
 
-    from {{ ref('int_cs_workforce_management') }}
+    from {{ ref('dim_deelers_absences') }}
+
+    where days_out >= 30
+),
+
+int_cs_workforce_management_with_pto as (
+    select 
+        icwm.*,
+        ltp.work_email is not null as is_long_term_pto
+
+    from 
+        {{ ref('int_cs_workforce_management') }} as icwm
+        left join long_term_pto as ltp
+            on 
+                icwm.csm_email = ltp.work_email
+                and icwm.reporting_date >= ltp.pto_start_date
+                and icwm.reporting_date <= ltp.pto_end_date
+
+    -- CSMs flagged as acting as team leads should not be taken into account when estimating capacity
+    where not is_csm_team_lead
 ),
 
 revenue as (
@@ -64,38 +83,39 @@ activities as (
 
 csm_daily_enriched as (
     select
-        icwm.reporting_date,
-        icwm.csm_id,
-        icwm.csm_name,
-        icwm.csm_email,
-        icwm.csm_region_final,
-        icwm.csm_sub_region_final,
-        icwm.csm_job_title_adjusted,
-        icwm.csm_job_title_client_revenue_segment,
-        icwm.csm_bob_client_ts_segment,
-        icwm.csm_segment_final,
-        icwm.csm_segment_final_with_peo,
-        icwm.csm_manager_name,
-        icwm.is_csm_ramping_up,
-        icwm.is_peo_csm,
-        icwm.is_last_available_reporting_date,
-        icwm.is_csm_segment_overridden,
+        icwmwp.reporting_date,
+        icwmwp.csm_id,
+        icwmwp.csm_name,
+        icwmwp.csm_email,
+        icwmwp.csm_region_final,
+        icwmwp.csm_sub_region_final,
+        icwmwp.csm_job_title_adjusted,
+        icwmwp.csm_job_title_client_revenue_segment,
+        icwmwp.csm_bob_client_ts_segment,
+        icwmwp.csm_segment_final,
+        icwmwp.csm_segment_final_with_peo,
+        icwmwp.csm_manager_name,
+        icwmwp.is_csm_ramping_up,
+        icwmwp.is_peo_csm,
+        icwmwp.is_csm_segment_overridden,
+        icwmwp.is_last_available_reporting_date,
+        icwmwp.is_long_term_pto,
 
         act.total_minutes_called,
         act.total_calls,
 
-        count(icwm.organization_id) as count_organizations,
-        count(case when not icwm.is_scale then icwm.organization_id end) as count_organizations_excluding_scale,
+        count(icwmwp.organization_id) as count_organizations,
+        count(case when not icwmwp.is_scale then icwmwp.organization_id end) as count_organizations_excluding_scale,
 
-        sum(icwm.workload_weight) as count_organizations_product_weight,
-        sum(case when not icwm.is_scale then icwm.workload_weight end) as count_organizations_product_weight_excluding_scale,
+        sum(icwmwp.workload_weight) as count_organizations_product_weight,
+        sum(case when not icwmwp.is_scale then icwmwp.workload_weight end) as count_organizations_product_weight_excluding_scale,
 
         -- Organization count per CSM Segment
         {% for seg in segments %}
             count(case 
                 when 
-                    icwm.client_csm_segment = '{{ seg }}'
-                    then icwm.organization_id
+                    icwmwp.client_csm_segment = '{{ seg }}'
+                    then icwmwp.organization_id
             end) as count_organizations_{{ seg | replace(" ", "") }},
             --{% if not loop.last %},{% endif %}
         {% endfor %}
@@ -104,26 +124,26 @@ csm_daily_enriched as (
         {% for seg in segments %}
             count(case 
                 when 
-                    icwm.client_csm_segment = '{{ seg }}'
-                    and not icwm.is_scale
-                    then icwm.organization_id
+                    icwmwp.client_csm_segment = '{{ seg }}'
+                    and not icwmwp.is_scale
+                    then icwmwp.organization_id
             end) as count_organizations_{{ seg | replace(" ", "") }}_excluding_scale,
             --{% if not loop.last %},{% endif %}
         {% endfor %}
 
         sum(r.arr_usd) as csm_book_size_usd,
-        sum(case when not icwm.is_scale then r.arr_usd end) as csm_book_size_usd_excluding_scale,
+        sum(case when not icwmwp.is_scale then r.arr_usd end) as csm_book_size_usd_excluding_scale,
 
     from
-        int_cs_workforce_management as icwm
+        int_cs_workforce_management_with_pto as icwmwp
         left join revenue as r
             on
-                icwm.last_complete_month = r.reporting_month
-                and icwm.organization_id = r.organization_id
+                icwmwp.last_complete_month = r.reporting_month
+                and icwmwp.organization_id = r.organization_id
         left join activities as act
             on
-                icwm.reporting_date = act.created_date
-                and icwm.csm_id = act.sf_owner_id
+                icwmwp.reporting_date = act.created_date
+                and icwmwp.csm_id = act.sf_owner_id
 
     group by all
 ),
@@ -274,8 +294,9 @@ final as (
         -- Booleans --
         c.is_csm_ramping_up,
         c.is_peo_csm,
-        c.is_last_available_reporting_date,
         c.is_csm_segment_overridden,
+        c.is_last_available_reporting_date,
+        c.is_long_term_pto,
 
         -- Dates / Timestamps --
         c.reporting_date

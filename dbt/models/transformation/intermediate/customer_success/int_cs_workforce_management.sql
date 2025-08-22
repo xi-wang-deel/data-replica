@@ -232,7 +232,15 @@ oe_segment_override as (
             '(peo)',
             csm_segment_final
         ) as csm_segment_final_with_peo,
-        cso.csm_id is not null as is_csm_segment_overridden
+        (
+            cso.csm_id is not null
+            and cso.csm_segment_override is not null
+            and cso.is_peo_csm_override is not null
+        ) as is_csm_segment_overridden,
+        (
+            cso.csm_id is not null
+            and cso.is_team_lead
+        ) as is_csm_team_lead
 
     from
         organization_enhanced as oe
@@ -279,6 +287,7 @@ final as (
         oeso.is_csm_ramping_up,
         oeso.is_peo_csm,
         oeso.is_csm_segment_overridden,
+        oeso.is_csm_team_lead,
         oeso.is_last_available_reporting_date,
 
         -- Dates / Timestamps --

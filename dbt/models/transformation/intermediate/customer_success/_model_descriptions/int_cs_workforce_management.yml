@@ -103,6 +103,10 @@ models:
         description: |
           {{ doc("int_cs_workforce_management__is_csm_segment_overridden") }}
 
+      - name: is_csm_team_lead
+        description: |
+          {{ doc("int_cs_workforce_management__is_csm_team_lead") }}
+
       - name: is_last_available_reporting_date
         description: |
           {{ doc("int_cs_workforce_management__is_last_available_reporting_date") }}
