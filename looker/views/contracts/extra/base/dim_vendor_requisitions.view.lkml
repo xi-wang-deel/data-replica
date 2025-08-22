@@ -171,6 +171,13 @@ view: dim_vendor_requisitions {
     group_label: "Vendor Requisition data"
   }
 
+  dimension: days_to_first_candidate_submission {
+    type: number
+    sql: ${TABLE}.days_to_first_candidate_submission ;;
+    description: "Days to submit the first candidate from time of requsition approval"
+    group_label: "Vendor Requisition data"
+  }
+
   dimension_group: work_order_status_updated_at {
     type: time
     timeframes: [
