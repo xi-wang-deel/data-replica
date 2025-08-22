@@ -41,6 +41,8 @@ service_reports as (
         invoice_id,
         type,
         to_date(period_id || '-01', 'YYYY-MM-DD') as period_date,
+        date_trunc('month', period_date)::date as start_service_month,
+        date_trunc('month', period_date)::date + interval '11 month' as annual_service_end_month,
         amount as miscellaneous_fee
     from {{ ref('stg_deel_public__service_reports') }}
     where
@@ -169,42 +171,42 @@ miscellaneous_monthly_fees as (
 
 miscellaneous_annual_fees as (
     select
-        service_reports.report_id,
-        service_reports.period_date,
-        invoices.transaction_id as transaction_id,
-        invoices.invoice_id,
-        invoices.invoice_oid,
-        invoices.parent_invoice_id,
-        invoices.invoice_description,
+        sr.report_id,
+        sr.period_date,
+        i.transaction_id as transaction_id,
+        i.invoice_id,
+        i.invoice_oid,
+        i.parent_invoice_id,
+        i.invoice_description,
         null as contract_id,
         null as contract_oid,
         null as contract_type,
         dd.date_month,
-        invoices.profile_id,
-        invoices.team_id,
-        invoices.organization_id,
-        invoices.paid_at,
-        invoices.issued_at,
-        invoices.status,
-        invoices.currency,
+        i.profile_id,
+        i.team_id,
+        i.organization_id,
+        i.paid_at,
+        i.issued_at,
+        i.status,
+        i.currency,
         c.fx_rate,
-        service_reports.type,
+        sr.type,
         --monthly amount to be recognized deferred
-        div0null(service_reports.miscellaneous_fee, 12) as miscellaneous_fee
+        div0null(sr.miscellaneous_fee, 12) as miscellaneous_fee
     from
-        invoices
-        inner join service_reports
-            on invoices.invoice_id = service_reports.invoice_id
+        invoices as i
+        inner join service_reports as sr
+            on i.invoice_id = sr.invoice_id
         left join {{ ref('stg_deel_public__teams') }} as teams
-            on invoices.team_id = teams.team_id
+            on i.team_id = teams.team_id
         left join conversion as c
             on
-                invoices.currency = c.to_currency
-                and coalesce(invoices.paid_at, invoices.updated_at)::date = c.conversion_date
+                i.currency = c.to_currency
+                and coalesce(i.paid_at, i.updated_at)::date = c.conversion_date
         inner join dates as dd
-            on dd.date_month between invoices.start_month and invoices.end_month
+            on dd.date_month between coalesce(sr.start_service_month, i.start_month) and coalesce(sr.annual_service_end_month, i.end_month)
 
-    where service_reports.type = 'global_hr_dpo_as_a_service_annual_subscription_fee'
+    where sr.type = 'global_hr_dpo_as_a_service_annual_subscription_fee'
 ),
 
 final as (

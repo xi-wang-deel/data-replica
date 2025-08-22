@@ -1,7 +1,7 @@
 -- rev_equity.sql
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'revenue',
     tags = ['hourly', 'revenue']
 ) }}
@@ -11,23 +11,14 @@ with dates as (
     from {{ ref('int_date') }}
 ),
 
-transactions as (
-    select
-        transaction_id,
-        currency,
-        transaction_type,
-        item_id
-    from {{ ref('stg_deel_public__transactions') }}
-    where
-        transaction_type = 'pay_out'
-        or transaction_type is null
-),
-
 service_reports as (
     select
         servicereports_id as report_id,
         invoice_id,
         type,
+        to_date(period_id || '-01', 'YYYY-MM-DD') as period_date,
+        date_trunc('month', period_date)::date as start_service_month,
+        date_trunc('month', period_date)::date + interval '11 month' as annual_service_end_month,
         case
             when type = 'equity_annual_subscription_fee'
                 then amount / 12
@@ -44,7 +35,7 @@ invoices as (
     --invoice info block
         invoice_id,
         invoice_oid,
-        root_invoice_id,
+        parent_invoice_id,
         description as invoice_description,
         transaction_id,
         profile_id,
@@ -53,11 +44,12 @@ invoices as (
         team_id,
         issued_at,
         status,
-        currency_rates,
+        currency,
+        conversion_rate,
         --subscriptions semi annual periods
         date_trunc('month', issued_at) as start_month,
         date_trunc('month', issued_at) + interval '11 month' as end_month --11 months considering the first month is counted in start month
-    from {{ ref('stg_deel_public__invoice') }}
+    from {{ ref('int_child_invoices') }}
     where
         status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and contract_id in (-233)
@@ -71,7 +63,7 @@ invoice_modelation as (
         inv.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
-        inv.root_invoice_id,
+        inv.parent_invoice_id,
         inv.invoice_description,
         inv.profile_id,
         inv.team_id,
@@ -79,8 +71,8 @@ invoice_modelation as (
         inv.paid_at,
         inv.issued_at,
         inv.status,
-        'USD' as currency, --service reports just works in USD
-        inv.currency_rates,
+        inv.currency, --service reports just works in USD
+        inv.conversion_rate,
         sr.type,
         sr.equity_monthly_fee_usd
     from
@@ -88,7 +80,7 @@ invoice_modelation as (
         inner join service_reports as sr
             on inv.invoice_id = sr.invoice_id
         inner join dates as dd
-            on dd.date_month between inv.start_month and inv.end_month
+            on dd.date_month between coalesce(sr.start_service_month, inv.start_month) and coalesce(sr.annual_service_end_month, inv.end_month)
 
     where sr.type = 'equity_annual_subscription_fee'
 
@@ -100,7 +92,7 @@ invoice_modelation as (
         inv.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
-        inv.root_invoice_id,
+        inv.parent_invoice_id,
         inv.invoice_description,
         inv.profile_id,
         inv.team_id,
@@ -108,8 +100,8 @@ invoice_modelation as (
         inv.paid_at,
         inv.issued_at,
         inv.status,
-        'USD' as currency, --service reports just works in USD
-        inv.currency_rates,
+        inv.currency, --service reports just works in USD
+        inv.conversion_rate,
         sr.type,
         sr.equity_monthly_fee_usd
     from
@@ -122,12 +114,13 @@ invoice_modelation as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['inv.recognition_date', 'inv.report_id', 'inv.invoice_id']) }} as unique_key,
         inv.recognition_date,
         inv.report_id,
-        coalesce(tr.transaction_id, inv.transaction_id) as transaction_id,
+        inv.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
-        inv.root_invoice_id,
+        inv.parent_invoice_id,
         inv.invoice_description,
         null as contract_id,
         null as contract_oid,
@@ -139,16 +132,11 @@ final as (
         inv.issued_at,
         inv.type,
         inv.status,
-        'USD' as currency, --service reports just works in USD
-        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as rate,
-        inv.currency_rates['risks'][tr.currency]::numeric(38, 8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
+        inv.currency, --service reports just works in USD
+        inv.conversion_rate,
         inv.equity_monthly_fee_usd
     from
         invoice_modelation as inv
-        left join transactions as tr
-            on try_to_number(tr.item_id) = inv.invoice_id
         left join {{ ref('stg_deel_public__teams') }} as te
             on
                 inv.team_id = te.team_id

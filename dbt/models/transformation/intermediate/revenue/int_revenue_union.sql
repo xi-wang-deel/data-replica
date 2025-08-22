@@ -2462,7 +2462,7 @@ with revenue_union as (
         currency,
         equity_monthly_fee_usd as amount_usd,
         equity_monthly_fee_usd as amount_in_local_currency,
-        _fx_rate as fx_rate,
+        conversion_rate as fx_rate,
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_equity') }}
