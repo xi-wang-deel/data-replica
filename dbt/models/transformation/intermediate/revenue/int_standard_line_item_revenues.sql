@@ -64,7 +64,6 @@ final as (
         -- Dates
         --Determining the different recognition dates
         case
-            when mp.revenue_stream_code in ('background_checks') then ci.paid_at::date
             when
                 mp.revenue_stream_code in (
                     'deel_shield_monthly_fee',
