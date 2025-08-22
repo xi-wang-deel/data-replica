@@ -277,6 +277,14 @@ view: +fact_jira_issues {
     description: "JIRA Epic Hyperlink"
   }
 
+    dimension: jira_top_epic_link {
+    type: string
+    sql: ${TABLE}.top_epic_key  ;;
+    html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
+    label: "View TOP EPIC in Jira"
+    description: "JIRA Top Epic Hyperlink"
+  }
+
   dimension: label_tag {
     type: string
     sql: array_to_string(${TABLE}.labels_array, ', ') ;;
