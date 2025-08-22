@@ -31,9 +31,9 @@ models:
         description: |
           {{ doc("alert_pdh_feature_adoption_monitoring__is_golden_deel_affected") }}
       
-      - name: dod_change_avg_output_metric
+      - name: dod_change_count_adopted
         description: |
-          {{ doc("alert_pdh_feature_adoption_monitoring__dod_change_avg_output_metric") }}
+          {{ doc("alert_pdh_feature_adoption_monitoring__dod_change_count_adopted") }}
 
       - name: slack_user_id
         description: |

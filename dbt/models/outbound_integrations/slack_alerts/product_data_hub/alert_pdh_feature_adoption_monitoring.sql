@@ -13,8 +13,11 @@ with adoption_metrics as (
         reporting_date,
         metric_category,
         output_metric_name,
-        output_metric
+        output_metric,
+        is_adopted
     from {{ ref('fact_organization_product_features_usage_daily') }}
+    where reporting_date = current_date
+       or reporting_date = current_date - interval '1 day'
 ),
 
 adoption_today as (
@@ -23,7 +26,8 @@ adoption_today as (
         feature_name,
         metric_category,
         output_metric_name,
-        avg(output_metric) as avg_output_metric_today
+        avg(output_metric) as avg_output_metric_today,
+        count_if(is_adopted = true) as count_adopted_today
     from adoption_metrics
     where reporting_date = current_date
     group by all
@@ -34,7 +38,8 @@ adoption_yesterday as (
         feature_name,
         metric_category,
         output_metric_name,
-        avg(output_metric) as avg_output_metric_yesterday
+        avg(output_metric) as avg_output_metric_yesterday,
+        count_if(is_adopted = true) as count_adopted_yesterday
     from adoption_metrics
     where reporting_date = current_date - interval '1 day'
     group by all
@@ -46,17 +51,17 @@ adoption_comparison as (
         t.feature_name,
         t.metric_category,
         t.output_metric_name,
-        t.avg_output_metric_today,
-        y.avg_output_metric_yesterday,
+        t.count_adopted_today,
+        y.count_adopted_yesterday,
         case
-            when y.avg_output_metric_yesterday = 0 or y.avg_output_metric_yesterday is null then null
-            else (t.avg_output_metric_today - y.avg_output_metric_yesterday) / y.avg_output_metric_yesterday
+            when y.count_adopted_yesterday = 0 or y.count_adopted_yesterday is null then null
+            else (t.count_adopted_today - y.count_adopted_yesterday) / y.count_adopted_yesterday
         end as pct_change
     from adoption_today as t
         left join adoption_yesterday as y
             on
                 t.feature_name = y.feature_name
-                and t.output_metric_name = y.output_metric_name
+                and t.metric_category = y.metric_category
 )
 
 select
@@ -73,11 +78,11 @@ select
             else ''
         end,
         to_varchar(round(adoption_comparison.pct_change * 100, 1)), '% (',
-        coalesce(to_varchar(round(adoption_comparison.avg_output_metric_yesterday, 3)), 'null'),
+        coalesce(to_varchar(round(adoption_comparison.count_adopted_yesterday, 3)), 'null'),
         ' -> ',
-        coalesce(to_varchar(round(adoption_comparison.avg_output_metric_today, 3)), 'null'),
+        coalesce(to_varchar(round(adoption_comparison.count_adopted_today, 3)), 'null'),
         ')'
-    ) as dod_change_avg_output_metric,
+    ) as dod_change_count_adopted,
     case
         when df.data_team_ownership = 'Connectivity Data Team' then 'S0585H9K1QB'
         when df.data_team_ownership = 'Data Payments Analytics' then 'S0585H3FYSF'
@@ -91,4 +96,4 @@ select
 from adoption_comparison
     left join {{ ref('dim_product_features') }} as df
         on adoption_comparison.feature_name = df.feature_name
-where abs(adoption_comparison.pct_change) > 0.2
+where abs(adoption_comparison.pct_change) >= 0.2

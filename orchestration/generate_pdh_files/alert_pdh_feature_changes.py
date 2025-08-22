@@ -43,6 +43,6 @@ if __name__ == "__main__":
     workflow = os.getenv("GITHUB_WORKFLOW")
     slack_user_id = get_pr_owner_slack_id()
     message = generate_slack_message(workflow=workflow, slack_user_id=slack_user_id)
-    channel = "C097MNBL519" if workflow == "data-push" else slack_user_id
+    channel = "C097ADWC5FH" if workflow == "data-push" else slack_user_id
     if message:
         send_slack_message(channel=channel, message=message)

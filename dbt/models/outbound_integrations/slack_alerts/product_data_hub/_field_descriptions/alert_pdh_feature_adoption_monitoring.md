@@ -16,7 +16,7 @@ The data team that the feature belongs to.
 True if the feature exists in Golden deel as well.
 {% enddocs %}
 
-{% docs alert_pdh_feature_adoption_monitoring__dod_change_avg_output_metric %}
+{% docs alert_pdh_feature_adoption_monitoring__dod_change_count_adopted %}
 The % change in Today's the avg output metric value compared to yesterday
 {% enddocs %}
 
