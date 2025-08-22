@@ -158,18 +158,18 @@ view: fact_global_ledger_logs {
 
  measure: count_reports_failed_first_generation_attempt {
   type: count_distinct
-  sql: ${global_ledger_report_key} ;;
+  sql: ${global_ledger_log_id} ;;
   filters: [is_failed_generated_on_1st_attempt: "yes"]
   description: "Count distinct reports where first generation attempt of the report failed"
-  drill_fields: [payroll_event_id, global_ledger_report_template_id,log_created_date, detail_reason, detail_reasoning]
+  drill_fields: [global_ledger_log_id, payroll_event_id, global_ledger_report_template_id,log_created_date, detail_reason, detail_reasoning]
   }
 
   measure: count_reports_successful_first_generation_attempt {
     type: count_distinct
-    sql: ${global_ledger_report_key} ;;
+    sql: ${global_ledger_log_id} ;;
     filters: [is_successfully_generated_on_1st_attempt: "yes"]
     description: "Count distinct reports where first generation attempt of the report was successful"
-    drill_fields: [payroll_event_id, global_ledger_report_template_id, log_created_date]
+    drill_fields: [global_ledger_log_id, payroll_event_id, global_ledger_report_template_id, log_created_date]
   }
 
   measure: count_distinct_reports {
@@ -177,6 +177,38 @@ view: fact_global_ledger_logs {
     sql: ${global_ledger_report_key} ;;
     description: "Count distinct reports by cycle and template id"
   }
+
+  measure: count_gl_unbalance_attempts {
+    type: count_distinct
+    sql: ${global_ledger_log_id} ;;
+    description: "Count distinct attempts that failed due to unbalancing issues"
+    filters: [detail_reason: "TOTAL_DEBIT_AND_CREDIT_DO_NOT_MATCH"]
+    drill_fields: [global_ledger_log_id, payroll_event_id, global_ledger_report_template_id, log_attempt, detail_reasoning]
+  }
+
+  measure: count_gl_attempts {
+    type: count_distinct
+    sql: ${global_ledger_log_id} ;;
+    description: "Count distinct attempts in total"
+    drill_fields: [global_ledger_log_id, payroll_event_id, global_ledger_report_template_id, log_attempt, detail_reason, detail_reasoning]
+  }
+
+  measure: count_gl_attempts_failed_generation {
+    type: count_distinct
+    sql: ${global_ledger_log_id} ;;
+    description: "Count distinct attempts that failed in generation"
+    filters: [log_status: "FAILED", run_mode: "GENERATED"]
+    drill_fields: [global_ledger_log_id, payroll_event_id, global_ledger_report_template_id, log_attempt, detail_reason, detail_reasoning]
+  }
+
+  measure: count_gl_attempts_generation {
+    type: count_distinct
+    sql: ${global_ledger_log_id} ;;
+    description: "Count distinct attempts in generated runmode total"
+    filters: [run_mode: "GENERATED"]
+    drill_fields: [global_ledger_log_id, payroll_event_id, global_ledger_report_template_id, log_attempt, detail_reason, detail_reasoning]
+  }
+
 
 #}
 
