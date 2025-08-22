@@ -92,10 +92,10 @@ form_submissions as (
         case
             when bs.form_name = 'leadgate growth-tools' then bs.growth_tool_name
             when bs.form_name = 'whatsapp treble form' then 'whatsapp_direct'
-            when bs.partner_lead_source is not null or bs.form_name = 'partners form' then 'partner'
+            when bs.partner_lead_source is not null or bs.form_name = 'partners form' or bs.utm_medium = 'partner-inapp' then 'partner'
             when bs.form_name like ('%deel immigration%') then 'immigration_direct'
             when bs.utm_medium = 'sdr' then 'sdr_outbound'
-            when bs.utm_source = 'linkedin' and page_host = 'www.linkedin.com' then 'linkedin_direct'
+            when bs.utm_source = 'linkedin' and bs.page_host = 'www.linkedin.com' then 'linkedin_direct'
             else 'website_direct'
         end as event_category,
         'form_submitted' as event_action,
@@ -105,7 +105,7 @@ form_submissions as (
 
         -- Dates
         bs.form_submitted_at::date as event_date,
-        
+
         -- Timestamps
         bs.form_submitted_at as event_at
     from base_submissions as bs
@@ -135,7 +135,10 @@ content_downloads as (
         bs.lead_source_detail,
         bs.lead_source_detail_v2,
         bs.lead_source_detail_enriched,
-        coalesce(ftmf.funnel_type, bs.funnel_type) as event_category,
+        case
+            when bs.utm_medium = 'partner-inapp' then 'partner_contributed'
+            else coalesce(ftmf.funnel_type, bs.funnel_type)
+        end as event_category,
         'content_downloaded' as event_action,
         bs.content_name as event_label,
         null as event_override_attribute,
@@ -143,7 +146,7 @@ content_downloads as (
 
         -- Dates
         bs.form_submitted_at::date as event_date,
-        
+
         -- Timestamps
         bs.form_submitted_at as event_at
     from base_submissions as bs
@@ -151,8 +154,9 @@ content_downloads as (
             on bs.content_name = cfpm.content_name
         left join funnel_type_mapping_fallback as ftmf
             on bs.content_name = ftmf.content_name
-    where bs.form_name like '%download%'
-        and event_category in ('bofu', 'mofu', 'tofu')
+    where
+        bs.form_name like '%download%'
+        and event_category is not null
 ),
 
 unioned as (

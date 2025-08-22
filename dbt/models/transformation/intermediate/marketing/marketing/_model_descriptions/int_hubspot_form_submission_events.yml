@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}
 
+      - name: event_date
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}
+
       - name: event_category
         description: |
           {{ doc("int_hubspot_form_submission_events_event_category") }}
@@ -51,10 +55,6 @@ models:
       - name: page_path
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_page_path") }}
-
-      - name: content_funnel_type
-        description: |
-          {{ doc("stg_hubspot_deel__form_submissions_funnel_type") }}
 
       - name: lead_source_detail
         description: |
@@ -100,10 +100,6 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_campaign_name") }}
 
-      - name: form_name
-        description: |
-          {{ doc("stg_hubspot_deel__forms_form_name") }}
-
       - name: products_of_interest
         description: |
           {{ doc("int_hubspot_marketing_events_products_of_interest") }}
@@ -111,10 +107,6 @@ models:
       - name: email
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_email") }}
-
-      - name: partner_lead_source
-        description: |
-          {{ doc("stg_hubspot_deel__form_submissions_partner_lead_source") }}
 
       - name: event_override_attribute
         description: |
