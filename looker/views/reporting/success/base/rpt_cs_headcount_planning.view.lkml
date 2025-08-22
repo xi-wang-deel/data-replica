@@ -63,6 +63,24 @@ view: rpt_cs_headcount_planning {
     hidden: yes
   }
 
+  dimension: count_csms_excluding_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs (excl. Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_excluding_long_term_pto ;;
+    description: "Count of CSMs on the Reporting Date, excluding those that are in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: count_csms_excluding_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs (excl. Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_excluding_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs on the Reporting Date, excluding those that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
   dimension: max_logos_per_csm_ {
     group_label: "Numeric Dimensions"
     label: "Max Logos per CSM"
@@ -87,6 +105,24 @@ view: rpt_cs_headcount_planning {
     type: number
     sql: ${TABLE}.max_logos_total_excluding_ramping_up ;;
     description: "Maximum number of organizations for all CSMs, taking into account their region and CSM segment, excluding those that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: max_logos_total_excluding_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Max Logos Total (excl. Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.max_logos_total_excluding_long_term_pto ;;
+    description: "Maximum number of organizations for all CSMs, taking into account their region and CSM segment, excluding those that are in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: max_logos_total_excluding_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Max Logos Total (excl. Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.max_logos_total_excluding_ramping_up_and_long_term_pto ;;
+    description: "Maximum number of organizations for all CSMs, taking into account their region and CSM segment, excluding those that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
     hidden: yes
   }
 

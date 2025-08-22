@@ -46,8 +46,22 @@ view: +rpt_cs_headcount_planning {
       label: "Ramping-Up Included"
       value: "ramping_up_included"
     }
-    default_value: "ramping_up_included"
+    default_value: "ramping_up_excluded"
     description: "Select an option for the headcount calculations (excluding or including 'ramping-up' CSMs)."
+  }
+
+  parameter: long_term_pto_exclusion_parameter {
+    type: unquoted
+    allowed_value: {
+      label: "Long-Term PTO Excluded"
+      value: "long_term_pto_excluded"
+    }
+    allowed_value: {
+      label: "Long-Term PTO Included"
+      value: "long_term_pto_included"
+    }
+    default_value: "long_term_pto_excluded"
+    description: "Select an option for the headcount calculations (excluding or including CSMs in long-term PTO - 30 days or longer)."
   }
 
 #}
@@ -86,10 +100,26 @@ view: +rpt_cs_headcount_planning {
     label: "Count CSMs"
     description: "Count of CSMs on the Reporting Date."
     sql:
-      {% if ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded' %}
-        ${count_csms_excluding_ramping_up_}
-      {% elsif ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included' %}
-        ${count_csms_}
+      {% if
+        ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+          ${count_csms_excluding_ramping_up_and_long_term_pto_}
+      {% elsif
+        ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+          ${count_csms_excluding_ramping_up_}
+      {% elsif
+        ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+          ${count_csms_excluding_long_term_pto_}
+      {% elsif
+        ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+          ${count_csms_}
       {% endif %}
     ;;
     type: number
@@ -101,10 +131,26 @@ view: +rpt_cs_headcount_planning {
     label: "Max Logos Total"
     description: "Maximum number of logos across all CSMs."
     sql:
-      {% if ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded' %}
-        ${max_logos_total_excluding_ramping_up_}
-      {% elsif ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included' %}
-        ${max_logos_total__}
+      {% if
+        ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+          ${max_logos_total_excluding_ramping_up_and_long_term_pto_}
+      {% elsif
+        ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+          ${max_logos_total_excluding_ramping_up_}
+      {% elsif
+        ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+          ${max_logos_total_excluding_long_term_pto_}
+      {% elsif
+        ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+          ${max_logos_total__}
       {% endif %}
     ;;
     type: number

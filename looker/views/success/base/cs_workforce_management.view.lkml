@@ -459,52 +459,6 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: is_csm_ramping_up {
-    group_label: "Booleans"
-    label: "Is CSM Ramping Up"
-    type: yesno
-    sql: ${TABLE}.is_csm_ramping_up ;;
-    description: "Flag indicating whether or not the CSM has started their employment within the previous 45 days."
-  }
-
-  dimension: is_peo_csm {
-    group_label: "Booleans"
-    label: "Is PEO CSM"
-    type: yesno
-    sql: ${TABLE}.is_peo_csm ;;
-    description: "Flag indicating whether or not the CSM is a PEO CSM (has 10 or more PEO organizations, or was appointed as such by CS Leadership)."
-  }
-
-  dimension: is_last_available_reporting_date {
-    group_label: "Booleans"
-    label: "Is Last Available Reporting Date"
-    type: yesno
-    sql: ${TABLE}.is_last_available_reporting_date ;;
-    description: "Flag indicating whether or not the Reporting Date is the last available (to be used as a filter in dashboards)."
-  }
-
-  dimension: is_csm_segment_overridden {
-    group_label: "Booleans"
-    label: "Is CSM Segment Overridden"
-    type: yesno
-    sql: ${TABLE}.is_csm_segment_overridden ;;
-    description: "Flag indicating whether or not the CSM's segment has been manually overriden."
-  }
-
-  dimension_group: reporting {
-    group_label: "Reporting Timeframes"
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.reporting_date;;
-    description: "Time period for which the information is extracted. "
-  }
-
   dimension: total_minutes_called {
     group_label: "Metrics"
     type: number
@@ -525,6 +479,59 @@ view: cs_workforce_management {
     ;;
   }
 
+  dimension: is_csm_ramping_up {
+    group_label: "Booleans"
+    label: "Is CSM Ramping Up"
+    type: yesno
+    sql: ${TABLE}.is_csm_ramping_up ;;
+    description: "Flag indicating whether or not the CSM has started their employment within the previous 45 days."
+  }
+
+  dimension: is_peo_csm {
+    group_label: "Booleans"
+    label: "Is PEO CSM"
+    type: yesno
+    sql: ${TABLE}.is_peo_csm ;;
+    description: "Flag indicating whether or not the CSM is a PEO CSM (has 10 or more PEO organizations, or was appointed as such by CS Leadership)."
+  }
+
+  dimension: is_csm_segment_overridden {
+    group_label: "Booleans"
+    label: "Is CSM Segment Overridden"
+    type: yesno
+    sql: ${TABLE}.is_csm_segment_overridden ;;
+    description: "Flag indicating whether or not the CSM's segment has been manually overriden."
+  }
+
+  dimension: is_last_available_reporting_date {
+    group_label: "Booleans"
+    label: "Is Last Available Reporting Date"
+    type: yesno
+    sql: ${TABLE}.is_last_available_reporting_date ;;
+    description: "Flag indicating whether or not the Reporting Date is the last available (to be used as a filter in dashboards)."
+  }
+
+  dimension: is_long_term_pto {
+    group_label: "Booleans"
+    label: "Is Long-Term PTO"
+    type: yesno
+    sql: ${TABLE}.is_long_term_pto ;;
+    description: "Flag indicating whether or not the CSM is in long-term PTO (30 days or longer) as of the reporting date."
+  }
+
+  dimension_group: reporting {
+    group_label: "Reporting Timeframes"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.reporting_date;;
+    description: "Time period for which the information is extracted. "
+  }
 
 #}
 
