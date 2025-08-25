@@ -22,21 +22,21 @@ with final as (
         -- Numerics
 
         -- Booleans
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_ats', 'employment_types') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ats_stream', 'employment_types') }}
+    where "_meta/op" != 'd'
 )
 
 select *

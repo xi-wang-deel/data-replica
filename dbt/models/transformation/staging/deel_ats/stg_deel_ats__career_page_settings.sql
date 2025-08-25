@@ -35,16 +35,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        deactivated_at,
-        created_at
+        updated_at::timestamp_tz as updated_at,
+        null::timestamp_tz as deactivated_at,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_ats', 'career_page_settings') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ats_stream', 'career_page_settings') }}
+    where "_meta/op" != 'd'
 )
 
 select *

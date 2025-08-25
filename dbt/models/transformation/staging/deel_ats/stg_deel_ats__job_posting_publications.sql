@@ -37,17 +37,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        expires_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        expires_at::timestamp_tz as expires_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        category_slugs
+        parse_json(category_slugs) as category_slugs
 
         -- Other
 
-    from {{ source('deel_ats', 'job_posting_publications') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ats_stream', 'job_posting_publications') }}
+    where "_meta/op" != 'd'
 )
 
 select *

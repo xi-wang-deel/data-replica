@@ -29,14 +29,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_ats', 'job_posting_publication_states') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ats_stream', 'job_posting_publication_states') }}
+    where "_meta/op" != 'd'
 )
 
 select *
