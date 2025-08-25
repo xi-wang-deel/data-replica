@@ -10,159 +10,163 @@ models:
     columns:
       - name: user_id
         description: |
-          {{ doc("stg_hofy_s3__users__user_id") }}
+          {{ doc("dim_deel_it_users__user_id") }}
         data_tests:
           - not_null
           - unique
 
       - name: deel_hris_profile_uuid
         description: |
-          {{ doc("stg_hofy_s3__users__deel_hris_profile_uuid") }}
+          {{ doc("dim_deel_it_users__deel_hris_profile_uuid") }}
+
+      - name: worker_id
+        description: |
+          {{ doc("dim_deel_it_users__worker_id") }}
 
       - name: deel_profile_uuid
         description: |
-          {{ doc("stg_hofy_s3__users__deel_profile_uuid") }}
+          {{ doc("dim_deel_it_users__deel_profile_uuid") }}
 
       - name: organization_id
         description: |
-          {{ doc("stg_hofy_s3__users__organization_id") }}
+          {{ doc("dim_deel_it_users__organization_id") }}
 
       - name: zendesk_id
         description: |
-          {{ doc("stg_hofy_s3__users__zendesk_id") }}
+          {{ doc("dim_deel_it_users__zendesk_id") }}
 
       - name: budget_used
         description: |
-          {{ doc("stg_hofy_s3__users__budget_used") }}
+          {{ doc("dim_deel_it_users__budget_used") }}
 
       - name: country_code
         description: |
-          {{ doc("stg_hofy_s3__users__country_code") }}
+          {{ doc("dim_deel_it_users__country_code") }}
 
       - name: country_name
         description: |
-          {{ doc("stg_hofy_s3__users__country_name") }}
+          {{ doc("dim_deel_it_users__country_name") }}
 
       - name: dse_completed
         description: |
-          {{ doc("stg_hofy_s3__users__dse_completed") }}
+          {{ doc("dim_deel_it_users__dse_completed") }}
 
       - name: work_email_address
         description: |
-          {{ doc("stg_hofy_s3__users__work_email_address") }}
+          {{ doc("dim_deel_it_users__work_email_address") }}
 
       - name: personal_email_address
         description: |
-          {{ doc("stg_hofy_s3__users__personal_email_address") }}
+          {{ doc("dim_deel_it_users__personal_email_address") }}
 
       - name: email_target
         description: |
-          {{ doc("stg_hofy_s3__users__email_target") }}
+          {{ doc("dim_deel_it_users__email_target") }}
 
       - name: hardware_allowance_amount
         description: |
-          {{ doc("stg_hofy_s3__users__hardware_allowance_amount") }}
+          {{ doc("dim_deel_it_users__hardware_allowance_amount") }}
 
       - name: hardware_allowance_currency
         description: |
-          {{ doc("stg_hofy_s3__users__hardware_allowance_currency") }}
+          {{ doc("dim_deel_it_users__hardware_allowance_currency") }}
 
       - name: hardware_policy_name
         description: |
-          {{ doc("stg_hofy_s3__users__hardware_policy_name") }}
+          {{ doc("dim_deel_it_users__hardware_policy_name") }}
 
       - name: has_been_equipped
         description: |
-          {{ doc("stg_hofy_s3__users__has_been_equipped") }}
+          {{ doc("dim_deel_it_users__has_been_equipped") }}
 
       - name: has_been_equipped_with_laptop
         description: |
-          {{ doc("stg_hofy_s3__users__has_been_equipped_with_laptop") }}
+          {{ doc("dim_deel_it_users__has_been_equipped_with_laptop") }}
 
       - name: has_logged_on
         description: |
-          {{ doc("stg_hofy_s3__users__has_logged_on") }}
+          {{ doc("dim_deel_it_users__has_logged_on") }}
 
       - name: has_logged_on_more_then_once
         description: |
-          {{ doc("stg_hofy_s3__users__has_logged_on_more_then_once") }}
+          {{ doc("dim_deel_it_users__has_logged_on_more_then_once") }}
 
       - name: is_core
         description: |
-          {{ doc("stg_hofy_s3__users__is_core") }}
+          {{ doc("dim_deel_it_users__is_core") }}
 
       - name: is_manager
         description: |
-          {{ doc("stg_hofy_s3__users__is_manager") }}
+          {{ doc("dim_deel_it_users__is_manager") }}
 
       - name: is_offboarded
         description: |
-          {{ doc("stg_hofy_s3__users__is_offboarded") }}
+          {{ doc("dim_deel_it_users__is_offboarded") }}
 
       - name: organization_name
         description: |
-          {{ doc("stg_hofy_s3__users__organization_name") }}
+          {{ doc("dim_deel_it_users__organization_name") }}
 
       - name: region
         description: |
-          {{ doc("stg_hofy_s3__users__region") }}
+          {{ doc("dim_deel_it_users__region") }}
 
       - name: state
         description: |
-          {{ doc("stg_hofy_s3__users__state") }}
+          {{ doc("dim_deel_it_users__state") }}
 
       - name: user_name
         description: |
-          {{ doc("stg_hofy_s3__users__user_name") }}
+          {{ doc("dim_deel_it_users__user_name") }}
 
       - name: work_email_domain
         description: |
-          {{ doc("stg_hofy_s3__users__work_email_domain") }}
+          {{ doc("dim_deel_it_users__work_email_domain") }}
 
       - name: created_date
         description: |
-          {{ doc("stg_hofy_s3__users__created_date") }}
+          {{ doc("dim_deel_it_users__created_date") }}
 
       - name: employee_start_date
         description: |
-          {{ doc("stg_hofy_s3__users__employee_start_date") }}
+          {{ doc("dim_deel_it_users__employee_start_date") }}
 
       - name: first_dse_submission_date
         description: |
-          {{ doc("stg_hofy_s3__users__first_dse_submission_date") }}
+          {{ doc("dim_deel_it_users__first_dse_submission_date") }}
 
       - name: first_login_at
         description: |
-          {{ doc("stg_hofy_s3__users__first_login_at") }}
+          {{ doc("dim_deel_it_users__first_login_at") }}
 
       - name: last_login_at
         description: |
-          {{ doc("stg_hofy_s3__users__last_login_at") }}
+          {{ doc("dim_deel_it_users__last_login_at") }}
 
       - name: lastest_dse_submission_date
         description: |
-          {{ doc("stg_hofy_s3__users__lastest_dse_submission_date") }}
+          {{ doc("dim_deel_it_users__lastest_dse_submission_date") }}
 
       - name: offboarded_at
         description: |
-          {{ doc("stg_hofy_s3__users__offboarded_at") }}
+          {{ doc("dim_deel_it_users__offboarded_at") }}
 
       - name: offboarded_date
         description: |
-          {{ doc("stg_hofy_s3__users__offboarded_date") }}
+          {{ doc("dim_deel_it_users__offboarded_date") }}
 
       - name: user_first_contract_date
         description: |
-          {{ doc("stg_hofy_s3__users__user_first_contract_date") }}
+          {{ doc("dim_deel_it_users__user_first_contract_date") }}
 
       - name: user_first_laptop_contract_date
         description: |
-          {{ doc("stg_hofy_s3__users__user_first_laptop_contract_date") }}
+          {{ doc("dim_deel_it_users__user_first_laptop_contract_date") }}
 
       - name: user_last_laptop_contract_end_date
         description: |
-          {{ doc("stg_hofy_s3__users__user_last_laptop_contract_end_date") }}
+          {{ doc("dim_deel_it_users__user_last_laptop_contract_end_date") }}
 
       - name: seat_policy_type
         description: |
-          {{ doc("stg_hofy_s3__users__seat_policy_type") }}
+          {{ doc("dim_deel_it_users__seat_policy_type") }}

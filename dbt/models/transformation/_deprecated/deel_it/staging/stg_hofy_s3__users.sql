@@ -3,7 +3,8 @@
   config(
     materialized = 'view',
     schema = 'hofy_s3',
-    tags = ['hofy']
+    tags = ['hofy'],
+    enabled = false
   )
 }}
 

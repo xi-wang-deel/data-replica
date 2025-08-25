@@ -9,7 +9,7 @@
 with users as (
 
     select *
-    from {{ ref('stg_hofy_s3__users') }}
+    from {{ ref('int_deel_it_users') }}
 
 ),
 
@@ -36,8 +36,8 @@ final as (
         -- strings
         users.country_code,
         users.country_name,
-        users.work_email_address,
-        users.personal_email_address,
+        users.work_email as work_email_address,
+        users.personal_email as personal_email_address,
         users.email_target,
         users.hardware_allowance_currency,
         users.hardware_policy_name,
@@ -66,7 +66,7 @@ final as (
         users.created_date,
         users.employee_start_date,
         users.first_dse_submission_date,
-        users.lastest_dse_submission_date,
+        users.latest_dse_submission_date as lastest_dse_submission_date,
         users.offboarded_date,
         users.user_first_contract_date,
         users.user_first_laptop_contract_date,
