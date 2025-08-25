@@ -173,6 +173,10 @@ models:
         description: |
           {{ doc('fact_deel_pmc_evaluations__downward_above_and_beyond') }}
 
+      - name: calibrated_score
+        description: |
+          {{ doc('stg_employees__pmc_calibration_scores__calibrated_score') }}
+
       - name: avg_self
         description: |
           {{ doc('fact_deel_pmc_evaluations__avg_self') }}

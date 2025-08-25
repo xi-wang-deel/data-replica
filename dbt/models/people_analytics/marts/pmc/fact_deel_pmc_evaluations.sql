@@ -92,13 +92,13 @@
     'downward_speed': [
         'This person does not wait for tomorrow to do what could be done today and works at speed to deliver results for our customers and teammates.'
     ],
+    'downward_award': [
+        'I would significantly award this person for their performance contributions compared to their peers.'
+    ],
     'downward_overall_performance': [
         "How would you rate the team member''s overall performance?",
         'How would you rate the team members overall performance?'
     ],
-    'downward_award': [
-        'I would significantly award this person for their performance contributions compared to their peers.'
-    ]
 } %}
 
 with review_cycle_info as (
@@ -125,6 +125,17 @@ user_table as (
     where
         ou.organization_id = 3536
         and ou.hris_profile_id is not null
+),
+
+calibrated_scores as (
+    select
+        worker_id,
+        case
+            when cycle = 'Q1-2025' then 'Q1 2025 PMC Cycle'
+            when cycle = 'Q2-2025' then 'Q2 2025 PMC Cycle'
+        end as review_cycle_title,
+        calibrated_score
+    from {{ ref('stg_employees__pmc_calibration_scores') }}
 ),
 
 answer_option_answers as (
@@ -160,6 +171,7 @@ user_answers_with_options as (
         left join answer_option_answers as ao on a.answer_id = ao.answer_id
     where
         q.organization_id = 3536
+    qualify row_number() over (partition by ass.scopeable_id, a.answer_id order by ao.answer_created_at desc) = 1
 ),
 
 submitted_feedbacks as (
@@ -205,62 +217,86 @@ base as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['review_cycle_id', 'worker_id', 'reviewee_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['b.review_cycle_id', 'ut.worker_id', 'b.reviewee_id']) }} as unique_key,
         b.review_cycle_id,
         b.review_cycle_title,
         ut.worker_id,
         b.reviewee_id,
-        {% for label in questions_map.keys() %}
-            max({{ label }}) as {{ label }}{% if not loop.last %}, {% endif %}
-        {% endfor %},
-        -- Self average
+        b.self_above_and_beyond::integer as self_above_and_beyond,
+        b.self_accountable::integer as self_accountable,
+        b.self_choose_deel::integer as self_choose_deel,
+        b.self_competency::integer as self_competency,
+        b.self_integrity::integer as self_integrity,
+        b.self_managed_workload::integer as self_managed_workload,
+        b.self_positive_impact::integer as self_positive_impact,
+        b.self_positivity::integer as self_positivity,
+        b.self_speed::integer as self_speed,
+        b.upward_action_oriented,
+        b.upward_actionable_feedback,
+        b.upward_choose_this_person,
+        b.upward_communicator,
+        b.upward_integrity,
+        b.upward_listens_to_feedback,
+        b.upward_positive_impact,
+        b.upward_positivity,
+        b.upward_speed,
+        b.downward_above_and_beyond::integer as downward_above_and_beyond,
+        b.downward_accountable::integer as downward_accountable,
+        b.downward_choose_deel::integer as downward_choose_deel,
+        b.downward_competency::integer as downward_competency,
+        b.downward_integrity::integer as downward_integrity,
+        b.downward_managed_workload::integer as downward_managed_workload,
+        b.downward_positive_impact::integer as downward_positive_impact,
+        b.downward_positivity::integer as downward_positivity,
+        b.downward_speed::integer as downward_speed,
+        b.downward_award::integer as downward_award,
+        b.downward_overall_performance::integer as downward_overall_performance,
+        cs.calibrated_score,
         round(
             (
-                {% set self_cols = [] %}
-                {% for col in questions_map.keys() %}
-                    {% if col.startswith('self_') %}
-                        {% do self_cols.append(col) %}
-                    {% endif %}
-                {% endfor %}
-                {% for col in self_cols %}
-                    coalesce({{ col }}, 0){% if not loop.last %} + {% endif %}
-                {% endfor %}
-            ) / {{ self_cols | length }}, 1
+                coalesce(b.self_above_and_beyond, 0)
+                + coalesce(b.self_accountable, 0)
+                + coalesce(b.self_choose_deel, 0)
+                + coalesce(b.self_competency, 0)
+                + coalesce(b.self_integrity, 0)
+                + coalesce(b.self_managed_workload, 0)
+                + coalesce(b.self_positive_impact, 0)
+                + coalesce(b.self_positivity, 0)
+                + coalesce(b.self_speed, 0)
+            ) / 9, 1
         ) as avg_self,
-
-        -- Upward average
         round(
             (
-                {% set upward_cols = [] %}
-                {% for col in questions_map.keys() %}
-                    {% if col.startswith('upward_') %}
-                        {% do upward_cols.append(col) %}
-                    {% endif %}
-                {% endfor %}
-                {% for col in upward_cols %}
-                    coalesce({{ col }}, 0){% if not loop.last %} + {% endif %}
-                {% endfor %}
-            ) / {{ upward_cols | length }}, 1
+                coalesce(b.upward_action_oriented, 0)
+                + coalesce(b.upward_actionable_feedback, 0)
+                + coalesce(b.upward_choose_this_person, 0)
+                + coalesce(b.upward_communicator, 0)
+                + coalesce(b.upward_integrity, 0)
+                + coalesce(b.upward_listens_to_feedback, 0)
+                + coalesce(b.upward_positive_impact, 0)
+                + coalesce(b.upward_positivity, 0)
+                + coalesce(b.upward_speed, 0)
+            ) / 9, 1
         ) as avg_upward,
-
-        -- Downward average
         round(
             (
-                {% set downward_cols = [] %}
-                {% for col in questions_map.keys() %}
-                    {% if col.startswith('downward_') %}
-                        {% do downward_cols.append(col) %}
-                    {% endif %}
-                {% endfor %}
-                {% for col in downward_cols %}
-                    coalesce({{ col }}, 0){% if not loop.last %} + {% endif %}
-                {% endfor %}
-            ) / {{ downward_cols | length }}, 1
+                coalesce(b.downward_above_and_beyond, 0)
+                + coalesce(b.downward_accountable, 0)
+                + coalesce(b.downward_choose_deel, 0)
+                + coalesce(b.downward_competency, 0)
+                + coalesce(b.downward_integrity, 0)
+                + coalesce(b.downward_managed_workload, 0)
+                + coalesce(b.downward_positive_impact, 0)
+                + coalesce(b.downward_positivity, 0)
+                + coalesce(b.downward_speed, 0)
+                + coalesce(b.downward_award, 0)
+            ) / 10, 1
         ) as avg_downward
     from base as b
         left join user_table as ut
             on b.reviewee_id = ut.hris_organization_user_id
-    group by all
+        left join calibrated_scores as cs
+            on ut.worker_id = cs.worker_id and b.review_cycle_title = cs.review_cycle_title
 )
 
 select * from final
