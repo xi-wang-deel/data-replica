@@ -5,7 +5,7 @@
     materialized = 'view',
     schema = 'deel_form_builder',
     unique_key = 'form_submission_id',
-    tags = ['hourly']
+    tags = ['hourly','test-tag']
   )
 }}
 
@@ -29,14 +29,14 @@ with final as (
 
         -- Timestamps
 
-        created_at,
-        updated_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
 
-    from {{ source('deel_form_builder', 'form_submissions') }}
+    from {{ source('deel_form_builder_stream', 'form_submissions') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

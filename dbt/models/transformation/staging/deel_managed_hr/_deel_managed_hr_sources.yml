@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_managed_hr
+  - name: deel_managed_hr_stream
     database: raw
     tables:
       - name: country_activations

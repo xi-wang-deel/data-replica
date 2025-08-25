@@ -29,15 +29,15 @@ with final as (
         is_peo,
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        items,
-        agencies
+        parse_json(items) as items , 
+        parse_json(agencies) as agencies
 
-    from {{ source('deel_managed_hr', 'middesk_registrations') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_managed_hr_stream', 'middesk_registrations') }}
+    where "_meta/op" != 'd'
 )
 
 select *

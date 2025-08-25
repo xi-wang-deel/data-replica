@@ -33,17 +33,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        deleted_at,
-        created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
-        additional_details
+        parse_json(additional_details) as additional_details
 
         -- Other
 
-    from {{ source('deel_managed_hr', 'managed_hr_support_tickets') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_managed_hr_stream', 'managed_hr_support_tickets') }}
+    where "_meta/op" != 'd'
 )
 
 select *

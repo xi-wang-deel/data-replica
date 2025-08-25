@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_form_builder__pdf_templates
+    config:
+      group: deelhr_engage_onboarding
     description:  |
         Data Owner: Javier Diez, Deel HR, Engage & Onboarding
         Slack Channel ID: C05B5SLE8CX

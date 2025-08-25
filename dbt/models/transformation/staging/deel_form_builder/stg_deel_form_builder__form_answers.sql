@@ -5,7 +5,7 @@
     materialized = 'view',
     schema = 'deel_form_builder',
     unique_key = 'form_answer_id',
-    tags = ['hourly']
+    tags = ['hourly','test-tag']
   )
 }}
 
@@ -20,8 +20,8 @@ with final as (
         -- Strings
         type as answer_type,
         answer,
-        selected_option_ids,
-        selected_option_strings,
+        parse_json(selected_option_ids) as selected_option_ids,
+        parse_json(selected_option_strings) as selected_option_strings,
         paragraph,
         value,
         address_country,
@@ -38,19 +38,19 @@ with final as (
         -- Booleans
 
         -- Dates
-        start_date,
-        end_date,
+        start_date::timestamp_tz as start_date,
+        end_date::timestamp_tz as end_date,
 
         -- Timestamps
 
-        created_at,
-        updated_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
 
-    from {{ source('deel_form_builder', 'form_answers') }}
+    from {{ source('deel_form_builder_stream', 'form_answers') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

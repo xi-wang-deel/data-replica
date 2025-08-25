@@ -20,16 +20,16 @@ with final as (
         --Booleans
 
         -- Timestamps
-        status_updated_at,
-        start_date,
-        end_date,
-        created_at,
-        updated_at
+        status_updated_at::timestamp_tz as status_updated_at,
+        start_date::timestamp_tz as start_date,
+        end_date::timestamp_tz as end_date,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_managed_hr', 'country_activations') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_managed_hr_stream', 'country_activations') }}
+    where "_meta/op" != 'd'
 )
 
 select *
