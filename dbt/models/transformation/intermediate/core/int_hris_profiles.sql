@@ -79,14 +79,16 @@ active_direct_reports as (
 
 active_managers as (
     select
-        profile.hris_profile_id,
-        count(rel.parent_hris_profile_id) as active_managers
-    from enriched_hris_profiles as profile
-        left join {{ ref('int_deel_hr__hris_relationships') }} as rel
-            on profile.hris_profile_id = rel.parent_hris_profile_id
+        child_profile.hris_profile_id,
+        count(distinct parent_profile.hris_profile_id) as active_managers
+    from enriched_hris_profiles as parent_profile
+        inner join {{ ref('int_deel_hr__hris_relationships') }} as rel
+            on parent_profile.hris_profile_id = rel.parent_hris_profile_id
+        inner join enriched_hris_profiles as child_profile
+            on rel.child_hris_profile_id = child_profile.hris_profile_id
     where
         rel.is_default
-        and profile.total_active_contracts > 0
+        and parent_profile.total_active_contracts > 0
     group by all
 ),
 
