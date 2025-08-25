@@ -279,6 +279,34 @@ explore: employee_tax_documents {
 
 }
 
+explore: fact_mastertax_company_tax {
+  label: "Mastertax Report Data"
+  view_label: "» Mastertax Report Data"
+  description: "Explore with Mastertax tax report data"
+
+  join: dim_legal_entity {
+    view_label: "Dim Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_mastertax_company_tax.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Dim Organizaton"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: dim_taxes {
+    view_label: "Dim Taxes"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_mastertax_company_tax.tax_id} = ${dim_taxes.tax_id} ;;
+  }
+
+}
+
 explore: gross_to_net_payroll_reports {
   label: "G2N Reports"
   view_label: "» G2N Reports"
