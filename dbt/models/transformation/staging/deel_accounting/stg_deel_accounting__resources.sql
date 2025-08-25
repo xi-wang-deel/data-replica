@@ -26,7 +26,7 @@ with renamed as (
         end as invoice_id,
 
         lower(type) as sync_resource_type,
-        lower(data:status)::varchar as sync_attempt_status,
+        lower(parse_json(data::varchar):status)::varchar as sync_attempt_status,
         case
             {% for key, value in resource_types_mapping.items() -%}
                 when sync_resource_type in ({{ value }}) then '{{ key }}'
@@ -42,18 +42,21 @@ with renamed as (
         iff(
             is_synced = false
             -- error should not be empty string in JSON
-            and not coalesce(data:result:message::varchar = '""', data:result::varchar in ('[]', '""'), data:error::varchar = '[]'),
-            true, false
+            and not coalesce(
+                parse_json(data::varchar):result:message::varchar = '""',
+                parse_json(data::varchar):result::varchar in ('[]', '""'),
+                parse_json(data::varchar):error::varchar = '[]'
+            ), true, false
         ) as is_error,
 
-        created_at::timestamp as sync_attempt_created_at,
-        updated_at::timestamp as sync_attempt_updated_at,
-        _fivetran_synced::timestamp as fivetran_synced_at,
+        created_at::timestamp_tz as sync_attempt_created_at,
+        updated_at::timestamp_tz as sync_attempt_updated_at,
+        _record_merged_at::timestamp_tz as fivetran_synced_at,
 
-        data as v
+        parse_json(data::varchar) as v
 
-    from {{ source('deel_accounting', 'resources') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_accounting_stream', 'resources') }}
+    where "_meta/op" != 'd'
 
 ),
 

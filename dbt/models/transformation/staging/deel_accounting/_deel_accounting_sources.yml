@@ -1,11 +1,14 @@
 version: 2
 
 sources:
-  - name: deel_accounting
+  - name: deel_accounting_stream
     database: RAW
     tables:
-      - name: bills
       - name: integrations
       - name: resources
       - name: vendors
       - name: journalentries
+  - name: deel_accounting
+    database: RAW
+    tables:
+      - name: bills

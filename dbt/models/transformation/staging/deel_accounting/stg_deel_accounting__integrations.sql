@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'deel_accounting',
-    tags = ['hourly']
+    tags = ['hourly','test-tag']
 ) }}
 
 with final as (
@@ -24,27 +24,31 @@ with final as (
         -- Booleans
         iff(
             autosync_invoices = true
-            or data:icBillSyncPlugin:isAutoSyncEnabled = true
-            or data:eorBillSyncPlugin:isAutoSyncEnabled = true
-            or data:shieldBillSyncPlugin:isAutoSyncEnabled = true,
+            or parse_json(data::varchar):icBillSyncPlugin:isAutoSyncEnabled = true
+            or parse_json(data::varchar):eorBillSyncPlugin:isAutoSyncEnabled = true
+            or parse_json(data::varchar):shieldBillSyncPlugin:isAutoSyncEnabled = true,
             true, false
         ) as is_auto_sync_enabled,
-        _fivetran_deleted as is_fivetran_deleted,
+        "_meta/op" = 'd' as is_fivetran_deleted,
+        --_fivetran_deleted as is_fivetran_deleted,
 
         -- Timestamps
-        createdat::timestamp as integration_created_at,
-        updatedat::timestamp as integration_updated_at,
-        iff(status = 'READY' and activated_at is null, updatedat, activated_at)::timestamp as integration_connected_at,
-        iff(is_fivetran_deleted = true, coalesce(deletedat, _fivetran_synced), null)::timestamp as integration_deleted_at,
-        _fivetran_synced as fivetran_synced_at,
+        createdat::timestamp_tz as integration_created_at,
+        updatedat::timestamp_tz as integration_updated_at,
+        iff(status = 'READY' and activated_at is null, updatedat, activated_at)::timestamp_tz as integration_connected_at,
+        iff("_meta/op" = 'd', _record_merged_at, null)::timestamp_tz as integration_deleted_at,
+        _record_merged_at::timestamp_tz as fivetran_synced_at,
 
         -- Semi-structured data
-        data as data_json
+        parse_json(data::varchar) as data_json
 
-    from {{ source('deel_accounting', 'integrations') }}
+    from {{ source('deel_accounting_stream', 'integrations') }}
     where
         creator_profile_id not in ('PENDING_OAUTH2_CREATION_FLOW', 'INTERNAL') -- excluding wrong prod data
         and organization_id is not null
+    
+    -- NOTES
+    -- Column 'AVOIDADJUSTMENTITEMS' (VARIANT) differs: Source='[]', Target='"[]"'
 
 )
 
