@@ -3838,34 +3838,6 @@ measure: count_cs_dev_tickets {
   }
 #}
 
-
-################################
-#  SENTRY.         MEASURES    #
-################################
-
-#{
-  measure: sentry_issue_user_count_total {
-    label: "Sentry User Total #"
-    group_label: "Sentry"
-    type: sum
-    sql: ${project_issue_user_count};;
-    drill_fields: [jira_issue_link, customfield_14925_sentry_issue_link, project_issue_title, project_issue_count, project_issue_user_count]
-    description: "Measure for Sentry Issue User Total Count
-    Source: SENTRY
-    Business Owner: nick@deel.com."
-  }
-
-  measure: sentry_issue_events_total {
-    label: "Sentry Issue Events Total #"
-    group_label: "Sentry"
-    type: sum
-    sql: ${project_issue_count};;
-    drill_fields: [jira_issue_link, customfield_14925_sentry_issue_link, project_issue_title, project_issue_count, project_issue_user_count]
-    description: "Measure for Sentry Issue Events Total Count
-    Source: SENTRY
-    Business Owner: nick@deel.com."
-  }
-
 ############
 #  CSAT.
 ############
