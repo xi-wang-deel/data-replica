@@ -109,7 +109,7 @@ view: withdrawals {
   dimension: payment_provider {
     type: string
     sql: ${TABLE}."PAYMENT_PROVIDER" ;;
-    drill_fields: [transaction_currency]
+    drill_fields: [currency]
   }
 
   dimension: purpose {
