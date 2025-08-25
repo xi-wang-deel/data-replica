@@ -28,14 +28,14 @@ with final as (
         -- dates
 
         -- timestamps
-        created_at,
-        updated_at,
-        deleted_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at
 
 
         -- semi-structured data
-    from {{ source('deel_client_payments', 'client_withdrawal_details') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_client_payments_stream', 'client_withdrawal_details') }}
+    where "_meta/op" != 'd'
 )
 
 select *

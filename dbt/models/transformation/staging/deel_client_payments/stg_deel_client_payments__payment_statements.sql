@@ -14,7 +14,23 @@
 -- we're creating the model to use it for that, please don't use it for anything else
 -- fintech team has identified issues with the table and it's considered unfinished
 
-with final as (
+with source as (
+    select
+        * exclude (payment_method_fees, exchange_fees, payment_fees, user_rates, beneficiary_details, rates, fx_fees_params),
+        parse_json(payment_method_fees) as payment_method_fees,
+        parse_json(exchange_fees) as exchange_fees,
+        parse_json(payment_fees) as payment_fees,
+        parse_json(user_rates) as user_rates,
+        parse_json(beneficiary_details) as beneficiary_details,
+        parse_json(rates) as rates,
+        parse_json(fx_fees_params) as fx_fees_params
+    from {{ source('deel_client_payments_stream', 'payment_statements') }}
+    where
+        "_meta/op" != 'd'
+        and deleted_at is null
+),
+
+final as (
     select
         -- Primary Key
         id as payment_statement_id,
@@ -33,7 +49,7 @@ with final as (
         -- Numerics
         actual_amount_paid,
         payment_processing_fee,
-        allocated_amount,
+        null::number as allocated_amount,
         payment_amount_due,
         payment_amount,
         fee_credit_applied,
@@ -55,13 +71,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
         due_date,
-        updated_at,
+        updated_at::timestamp_tz as updated_at,
         cancelled_at,
         money_received_at,
         mark_processing_at as processing_at,
-        created_at,
+        created_at::timestamp_tz as created_at,
         payment_approved_at,
         mark_paid_at as paid_at
 
@@ -69,10 +85,7 @@ with final as (
 
         -- Other
 
-    from {{ source('deel_client_payments', 'payment_statements') }}
-    where
-        _fivetran_deleted = false
-        and deleted_at is null
+    from source
 )
 
 select *

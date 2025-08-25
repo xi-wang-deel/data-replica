@@ -25,13 +25,13 @@ with final as (
 
         -- Timestamps
         terms_and_condition_accepted_at,
-        created_at,
+        created_at::timestamp_tz as created_at,
         updated_at
 
 
         -- Semi-structured data
-    from {{ source('deel_client_payments', 'client_wallet_terms_and_conditions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_client_payments_stream', 'client_wallet_terms_and_conditions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

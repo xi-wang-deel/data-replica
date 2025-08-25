@@ -20,21 +20,21 @@ with final as (
         payment_method_type as payment_method,
         payment_method_vendor_type as payment_method_vendor,
         -- Numerics
-        payment_amount,
-        exchanged_amount,
-        payment_processing_fee,
+        try_to_number(payment_amount::varchar) as payment_amount,
+        try_to_number(exchanged_amount::varchar) as exchanged_amount,
+        try_to_number(payment_processing_fee::varchar) as payment_processing_fee,
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-            as metadata
-    from {{ source('deel_client_payments', 'payment_statement_transactions') }}
-    where _fivetran_deleted = false
+        parse_json(metadata) as metadata
+    from {{ source('deel_client_payments_stream', 'payment_statement_transactions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -28,16 +28,16 @@ with final as (
         date_trunc('month', dateadd('day', 1, last_day(current_date()))) as month,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_client_payments', 'organization_prefunding_limits') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_client_payments_stream', 'organization_prefunding_limits') }}
+    where "_meta/op" != 'd'
 )
 
 select *
