@@ -119,3 +119,7 @@ Array listing all related Netsuite posting_date
 {% docs int_netsuite_reconciliation_client_balance_transactions__ns_created_by_email_array %}
 Array listing NS created_by_email
 {% enddocs %}
+
+{% docs int_netsuite_reconciliation_client_balance_transactions__ns_journal_entry_id_paired_array %}
+Array listing of NS journal entries that are linked to the same client_balance_transaction_id and matched
+{% enddocs %}

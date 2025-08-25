@@ -323,7 +323,7 @@ union_all_joined_netsuite_platform as ( /* union all cases with NS platform join
 ),
 
 list_union_all_joined_netsuite_platform_with_pair as ( /* list all client_balance_transaction_id with a NS join */
-    select f.value::string as client_balance_transaction_id
+    select f.value::string as client_balance_transaction_id, u.ns_journal_entry_id_array
     from union_all_joined_netsuite_platform as u,
         lateral flatten(input => u.client_balance_transaction_id_array) as f
 ),
@@ -452,7 +452,8 @@ union_all_platform_netsuite_enriched as ( /* with the final union all, enrich th
         ps.status in ('cancelled') as is_ps_cancelled,
         fps.invoice_id and fps.is_paired_tms_transaction as is_paid_and_paired_invoice,
         pfr.reconciliation_id is not null as is_tms_failed_or_returned,
-        cb.financial_transaction_id is not null as is_cb_tms_reconciled
+        cb.financial_transaction_id is not null as is_cb_tms_reconciled,
+        npp.ns_journal_entry_id_array as ns_journal_entry_id_paired_array
     from union_all_platform_netsuite as pn
         left join load_client_balance_transactions_reconciliation as cb
             on pn.client_balance_transaction_id = cb.client_balance_transaction_id
@@ -560,7 +561,8 @@ final as (
         ns_reconciliation_id_array,
         ns_transaction_id_array,
         ns_posting_date_array,
-        ns_created_by_email_array
+        ns_created_by_email_array,
+        ns_journal_entry_id_paired_array
 
     from union_all_platform_netsuite_enriched
 )
