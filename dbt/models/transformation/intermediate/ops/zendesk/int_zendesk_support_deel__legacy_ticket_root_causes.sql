@@ -8,7 +8,7 @@
 
 /*
     No tags added to this because THIS IS A LEGACY MODEL, and we therefore don't need to refresh the data.
-    This should only be used to create the mapping for tickets before stg_zendesk_support_deel__root_causes_custom_object_mapping was introduced on 2024-10-30.
+    This should only be used to create the mapping for tickets before stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy was introduced on 2024-10-30.
     Therefore it is filtered for tickets from before this date.
  */
 with labels_mapping as (

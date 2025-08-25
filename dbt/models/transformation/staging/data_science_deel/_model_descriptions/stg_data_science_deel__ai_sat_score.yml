@@ -5,8 +5,35 @@ models:
     config:
       group: data_science
     description: |
-      This model stores AI satisfaction scores, reasoning, and suggestions for support ticket (agent) interactions. 
-      Origin could be a Deel AI conversation or another source.
+      This model stores AI satisfaction (AISAT) scores, reasoning, and suggestions for ZD ticket interactions. 
+      
+      **Source:** Data Science ML models  
+      **Owners:** omer.gozuacik@deel.com / ramon.rotaeche@deel.com  
+      
+      ## KPIs
+      We maintain two main KPIs:
+      
+      **Deel AISAT (a.k.a. "original AISAT")**  
+      - Company-wide, end-to-end metric.  
+      - Uses the original methodology (pre-August 2025) to ensure consistency and avoid breaking dashboards.  
+      - **Resolution score:** strictly measures if the issue was resolved from the client’s perspective  
+        (even if out of agent’s control, escalated, etc. → still “not resolved”).  
+      - **Operational score:** strict SLA adherence (no breaches = 5, otherwise lower).  
+      - **Owner:** Product  
+      - **Purpose:** measures how Deel as a whole is performing on support resolution/operations, 
+        not tied directly to an individual agent’s effort.  
+      
+      **Agent AISAT (a.k.a. "agent-attributable AISAT")**  
+      - Agent-focused version.  
+      - Applies Ops-driven “fairer” evaluation logic:  
+        * If issue was out of agent’s control → score reflects whether the agent still did their best/helped correctly.  
+        * If escalated → score based on whether the agent provided the correct path.  
+        * If customer dropped → score checks if the agent could’ve done more to engage.  
+      - **Operational score:** rewards agents when SLA breaches weren’t their fault.  
+      - **Owner:** Ops  
+      - **Purpose:** measures individual agent performance at the ticket level, 
+        used for reporting and potentially compensation. 
+
     columns:
       - name: ticket_id
         description: |
@@ -59,6 +86,22 @@ models:
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__is_escalated_by_agent_reasoning") }}
 
+      - name: agent_aisat_resolution_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_reasoning") }}
+
+      - name: agent_aisat_resolution_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_suggestions") }}
+
+      - name: agent_aisat_operational_metrics_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_reasoning") }}
+
+      - name: agent_aisat_operational_metrics_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_suggestions") }}
+
       - name: customer_sentiment_score
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_score") }}
@@ -82,6 +125,18 @@ models:
       - name: total_cost
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__total_cost") }}
+
+      - name: agent_aisat_operational_metrics_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_score") }}
+
+      - name: agent_aisat_final_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_final_score") }}
+
+      - name: agent_aisat_resolution_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_score") }}
 
       - name: is_enduser_disconnected
         description: |

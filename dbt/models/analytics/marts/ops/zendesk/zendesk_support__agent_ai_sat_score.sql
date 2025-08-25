@@ -18,8 +18,9 @@ zd_tickets as (
     select
         ticket_id,
         csat_owner_agent_id,
-        csat_agent_email,
-        agent_csat_score
+        agent_csat_score,
+        top_agent_by_assigned_time_id,
+        top_agent_by_open_time_id
     from {{ ref('int_zendesk_support_deel__tickets') }}
 ),
 
@@ -38,9 +39,15 @@ final as (
         ai_sat_scores.ticket_id,
         ai_sat_scores.deel_ai_conversation_id,
         zd_tickets.csat_owner_agent_id,
+        zd_tickets.top_agent_by_open_time_id,
+        zd_tickets.top_agent_by_assigned_time_id,
 
         -- Strings
         zd_users.email as csat_agent_email,
+        zd_users2.email as top_agent_by_assigned_time_email,
+        zd_users3.email as top_agent_by_open_time_email,
+
+        --Deel AISAT = E2E customer experience (strict, client-perspective, product-owned). to track Deel’s global support experience quality.
         ai_sat_scores.customer_sentiment_reasoning,
         ai_sat_scores.agent_communication_reasoning,
         ai_sat_scores.resolution_reasoning,
@@ -52,6 +59,12 @@ final as (
         is_enduser_disconnected_reasoning,
         is_escalated_by_agent_reasoning,
 
+        --Agent AISAT = agent performance fairness (agent-perspective, ops-owned). to evaluate/compare agents fairly.
+        ai_sat_scores.agent_aisat_resolution_reasoning,
+        ai_sat_scores.agent_aisat_resolution_suggestions,
+        ai_sat_scores.agent_aisat_operational_metrics_reasoning,
+        ai_sat_scores.agent_aisat_operational_metrics_suggestions,
+
         -- Numerics
         ai_sat_scores.customer_sentiment_score,
         ai_sat_scores.agent_communication_score,
@@ -59,6 +72,10 @@ final as (
         ai_sat_scores.operational_metrics_score,
         ai_sat_scores.final_sat_score,
         zd_tickets.agent_csat_score,
+
+        ai_sat_scores.agent_aisat_operational_metrics_score,
+        ai_sat_scores.agent_aisat_final_score,
+        ai_sat_scores.agent_aisat_resolution_score,
 
         -- Booleans
         is_enduser_disconnected,
@@ -73,6 +90,10 @@ final as (
             on ai_sat_scores.ticket_id = zd_tickets.ticket_id
         left join zd_users
             on zd_tickets.csat_owner_agent_id = zd_users.user_id
+        left join zd_users as zd_users2
+            on zd_tickets.top_agent_by_open_time_id = zd_users2.user_id
+        left join zd_users as zd_users3
+            on zd_tickets.top_agent_by_assigned_time_id = zd_users3.user_id
 )
 
 select *

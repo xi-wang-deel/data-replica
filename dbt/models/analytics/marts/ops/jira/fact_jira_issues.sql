@@ -470,6 +470,7 @@ final as (
         issues.customfield_15925_pg_causing_revenue_at_risk,
         issues.customfield_15954_cal_revenue_at_risk,
         issues.customfield_15955_status_revenue_at_risk,
+        issues.customfield_23249_do_you_know_pf_owner,
         issues.customfield_15990_is_revenue_at_risk_feedback_or_escalation,
         issues.pci_interview_type,
         issues.pci_product_vertical,

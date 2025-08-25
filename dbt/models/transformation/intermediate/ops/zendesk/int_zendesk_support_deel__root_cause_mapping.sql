@@ -8,7 +8,7 @@
 
 with root_causes_custom_mappings as ( -- Owner: @steven.underwood | Source: Zendesk object that stores the RC–Domain–Vertical mapping spreadsheet maintained by the Apps & Automations team.
     select *
-    from {{ ref('stg_zendesk_support_deel__root_causes_custom_object_mapping') }}
+    from {{ ref('stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy') }}
 ),
 
 field_option_labels as ( --CTE to be able to join product_team & domain to  root_causes_custom_mappings object

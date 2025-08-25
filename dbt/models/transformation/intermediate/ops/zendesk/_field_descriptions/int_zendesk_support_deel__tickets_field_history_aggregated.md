@@ -4,6 +4,16 @@
 Unique Identifier of the user assigned to the ticket at the time the incident was raised (when field_name = 'Incident Type')
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_assigned_time_id %}
+The ID of the support agent who was **assigned to the ticket for the longest cumulative duration**.  
+This field helps identify which agent spent the most time assigned to a ticket throughout its lifecycle.  
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_open_time_id %}
+The ID of the support agent who had the ticket **open under their name for the longest duration**.  
+This field helps track which agent was primarily responsible for the ticket open time, regardless of assignment changes.  
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__tickets_field_history_aggregated__feedback_agent_id %}
 Unique identifier of the agent giving feedback (from agent filling custom fields)
 {% enddocs %}

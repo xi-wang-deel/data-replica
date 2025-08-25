@@ -148,6 +148,17 @@ ticket moved from open/new to on solved
 ticket moved from on hold to on hold
 {% enddocs %}
 
-{% docs int_zendesk_support_deel_events_history__cx_productivity_type %} 
-Type of CX productivity - which field moved from and to
+{% docs int_zendesk_support_deel_events_history__event_duration_sequence_order_asc %}
+This field represents the order of events in the support ticket history when sorted by event duration in **ascending order**.  
+It allows you to identify which events happened first in terms of duration, helping analyze the sequence and timing of support interactions.  
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__event_duration_sequence_order_desc %}
+This field represents the order of events in the support ticket history when sorted by event duration in **descending order**.  
+It allows you to identify which events took the longest, helping analyze critical or time-consuming support interactions.  
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__cx_productivity_type %}
+The category of the event based on **customer experience (CX) productivity metrics**.  
+It indicates the type of activity or action taken by the support agent that contributes to ticket resolution and overall customer satisfaction.  
 {% enddocs %}

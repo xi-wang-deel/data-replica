@@ -701,5 +701,7 @@ final as (
     group by all
 )
 
-select * exclude is_ai_thank_you
+select * exclude is_ai_thank_you,
+        rank() over (partition by ticket_id, event_category order by event_duration_in_seconds asc) as event_duration_sequence_order_asc,
+        rank() over (partition by ticket_id, event_category order by event_duration_in_seconds desc) as event_duration_sequence_order_desc
 from final

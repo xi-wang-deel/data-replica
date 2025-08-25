@@ -18,6 +18,14 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__csat_owner_agent_id") }}
 
+      - name: top_agent_by_assigned_time_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_assigned_time_id") }}
+
+      - name: top_agent_by_open_time_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_open_time_id") }}
+
       - name: deel_ai_conversation_id
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__deel_ai_conversation_id") }}
@@ -66,6 +74,22 @@ models:
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__is_escalated_by_agent_reasoning") }}
 
+      - name: agent_aisat_resolution_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_reasoning") }}
+
+      - name: agent_aisat_resolution_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_suggestions") }}
+
+      - name: agent_aisat_operational_metrics_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_reasoning") }}
+
+      - name: agent_aisat_operational_metrics_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_suggestions") }}
+
       - name: customer_sentiment_score
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_score") }}
@@ -85,6 +109,18 @@ models:
       - name: final_sat_score
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+
+      - name: agent_aisat_operational_metrics_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_score") }}
+
+      - name: agent_aisat_final_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_final_score") }}
+
+      - name: agent_aisat_resolution_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_score") }}
 
       - name: agent_csat_score
         description: |

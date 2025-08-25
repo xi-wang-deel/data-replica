@@ -1009,6 +1009,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15955_status_revenue_at_risk") }}
 
+      - name: customfield_23249_do_you_know_pf_owner
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_23249_do_you_know_pf_owner") }}
+
       - name: customfield_15990_is_revenue_at_risk_feedback_or_escalation
         description: |
           {{ doc("int_jira_deel_issues__customfield_15990_is_revenue_at_risk_feedback_or_escalation") }}

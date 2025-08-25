@@ -166,3 +166,11 @@ models:
       - name: is_escalation_declined
         description: |
           {{ doc("int_zendesk_support_deel_events_history__is_escalation_declined") }}
+
+      - name: event_duration_sequence_order_asc
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_duration_sequence_order_asc") }}
+
+      - name: event_duration_sequence_order_desc
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_duration_sequence_order_desc") }}

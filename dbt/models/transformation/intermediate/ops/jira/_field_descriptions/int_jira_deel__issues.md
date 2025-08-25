@@ -1359,6 +1359,13 @@ Source: JIRA - customfield_15955 -
 Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_23249_do_you_know_pf_owner %}
+Product Feedback: Do you know which Product Feature or Product team your feedback belongs? -
+label: Do you know which Product Feature or Product team your feedback belongs? -
+Source: JIRA - customfield_23249 -
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_15990_is_revenue_at_risk_feedback_or_escalation %}
 Product Feedback: Is this a Revenue at Risk Feedback or Escalation to Re-assess the Feedback? -
 label: Revenue at Risk Feedback or Escalation? -

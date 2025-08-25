@@ -15,7 +15,7 @@ with chat_support_conversations_statuses as (
 
 root_cause_mapping as (
     select *
-    from {{ ref('stg_zendesk_support_deel__root_causes_custom_object_mapping') }}
+    from {{ ref('stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy') }}
 ),
 
 stg_deel_ai_aisats as (

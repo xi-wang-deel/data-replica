@@ -31,40 +31,6 @@ with tickets as (
     select *
     from {{ ref('stg_zendesk_support_deel__tickets') }}
 ),
-{#
-legacy_root_cause_mapping as (
-    /*
-    This CTE brings in a the old mapping model for tickets created before 30th october 2024.
-    The model is filtered to only keep tickets BEFORE this date.
-    This is to avoid making historical changes to more recent tickets.
-    This legacy model should not be referenced anywhere else
-    */
-    select *
-    from {{ ref('int_zendesk_support_deel__legacy_ticket_root_causes') }}
-),
-
-root_causes_custom_mappings as (
-    select *
-    from {{ ref('stg_zendesk_support_deel__root_causes_custom_object_mapping') }}
-),
-
-ai_root_causes as (
-    select *
-    from {{ ref('stg_data_science_deel__ai_root_cause') }}
-),
-
-field_option as (
-    select fo.*
-    from {{ ref('stg_zendesk_support_deel__tickets_field_option') }} as fo
-    where
-        fo.value like '%_product_team'
-        or fo.value like '%_domain'
-),
-
-business_unit_zendesk_mapping as (
-    select *
-    from {{ ref('business_unit_zendesk_mapping') }}
-),#}
 
 tickets_tags as ( --CTE to filter out the tags used to identify the custom channels
     select

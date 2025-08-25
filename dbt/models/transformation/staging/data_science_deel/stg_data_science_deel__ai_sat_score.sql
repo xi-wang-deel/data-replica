@@ -15,6 +15,7 @@ with final as (
         deel_ai_conversation_id,
 
         -- Strings
+        --Deel AISAT = E2E customer experience (strict, client-perspective, product-owned). to track Deel’s global support experience quality.
         customer_sentiment_reasoning,
         agent_communication_reasoning,
         resolution_reasoning,
@@ -26,6 +27,12 @@ with final as (
         is_user_disconnect_reasoning as is_enduser_disconnected_reasoning,
         is_escalated_by_agent_reasoning,
 
+        --Agent AISAT = agent performance fairness (agent-perspective, ops-owned). to evaluate/compare agents fairly.
+        agent_resolution_reasoning as agent_aisat_resolution_reasoning,
+        agent_resolution_suggestions as agent_aisat_resolution_suggestions,
+        agent_operational_metrics_reasoning as agent_aisat_operational_metrics_reasoning,
+        agent_operational_metrics_suggestions as agent_aisat_operational_metrics_suggestions,
+
         -- Numerics
         customer_sentiment_score,
         agent_communication_score,
@@ -33,6 +40,10 @@ with final as (
         operational_metrics_score,
         final_score as final_sat_score,
         total_cost,
+
+        agent_operational_metrics_score as agent_aisat_operational_metrics_score,
+        agent_final_score as agent_aisat_final_score,
+        agent_resolution_score as agent_aisat_resolution_score,
 
         -- Booleans
         is_user_disconnect as is_enduser_disconnected,

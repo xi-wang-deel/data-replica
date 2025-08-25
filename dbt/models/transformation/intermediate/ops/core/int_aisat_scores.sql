@@ -26,6 +26,7 @@ final as (
         ai.deel_ai_conversation_id,
 
         -- Strings
+        --Deel AISAT = E2E customer experience (strict, client-perspective, product-owned). to track Deel’s global support experience quality.
         zd.customer_sentiment_reasoning as zd_customer_sentiment_reasoning,
         zd.agent_communication_reasoning as zd_agent_communication_reasoning,
         zd.resolution_reasoning as zd_resolution_reasoning,
@@ -36,6 +37,15 @@ final as (
         zd.operational_metrics_suggestions as zd_operational_metrics_suggestions,
         zd.is_enduser_disconnected_reasoning as zd_is_enduser_disconnected_reasoning,
         zd.is_escalated_by_agent_reasoning as zd_is_escalated_by_agent_reasoning,
+
+
+        --Agent AISAT = agent performance fairness (agent-perspective, ops-owned). to evaluate/compare agents fairly.
+        zd.agent_aisat_resolution_reasoning as zd_agent_aisat_resolution_reasoning,
+        zd.agent_aisat_resolution_suggestions as zd_agent_aisat_resolution_suggestions,
+        zd.agent_aisat_operational_metrics_reasoning as zd_agent_aisat_operational_metrics_reasoning,
+        zd.agent_aisat_operational_metrics_suggestions as zd_agent_aisat_operational_metrics_suggestions,
+
+        --DEEL AISAT FOR AI = E2E customer experience (strict, client-perspective, product-owned). to track Deel’s global support experience quality.
 
         ai.customer_sentiment_reasoning as ai_customer_sentiment_reasoning,
         ai.agent_communication_reasoning as ai_agent_communication_reasoning,
@@ -51,6 +61,10 @@ final as (
         zd.operational_metrics_score as zd_operational_metrics_score,
         zd.final_sat_score as zd_final_sat_score,
         zd.total_cost as zd_total_cost_usd,
+
+        zd.agent_aisat_operational_metrics_score as zd_agent_aisat_operational_metrics_score,
+        zd.agent_aisat_final_score as zd_agent_aisat_final_score,
+        zd.agent_aisat_resolution_score as zd_agent_aisat_resolution_score,
 
         ai.customer_sentiment_score as ai_customer_sentiment_score,
         ai.agent_communication_score as ai_agent_communication_score,

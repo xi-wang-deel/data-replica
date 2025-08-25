@@ -11,6 +11,28 @@ with tickets_field_history as (
     from {{ ref('int_zendesk_support_deel__tickets_field_history_rf') }}
 ),
 
+ticket_closed_timestamp as (
+    select
+        ticket_id,
+        max(field_updated_at) as closed_at
+    from
+        tickets_field_history
+    where
+        field_name = 'status'
+        and field_value_raw = 'closed'
+    group by all
+),
+
+tickets_with_events_duration as (
+    select
+        tfh.*,
+        timestampdiff('seconds', tfh.field_updated_at, coalesce(tfh.field_value_valid_to, c.closed_at, current_timestamp()))
+            as event_duration_in_seconds
+    from tickets_field_history as tfh
+        left join ticket_closed_timestamp as c
+            on tfh.ticket_id = c.ticket_id
+),
+
 ticket_features_still_active as (
     select
         ticket_id,
@@ -90,109 +112,128 @@ group_positions as (
     group by 1
 ),
 
+agent_total_time as (
+    select
+        ticket_id,
+        assigned_user_id,
+        sum(case when field_name = 'assignee_id' and field_value_raw is not null then event_duration_in_seconds else 0 end)
+            as total_agent_assign_time_seconds,
+        sum(case
+            when field_name = 'status' and field_value_raw = 'open'
+                then event_duration_in_seconds
+            else 0
+        end) as total_agent_open_time_seconds
+    from tickets_with_events_duration
+    group by 1, 2
+),
+
 status_and_assignee_history as (
 
     select
 
         -- IDs
-        ticket_id,
+        tfh.ticket_id,
+        max_by(a.assigned_user_id, a.total_agent_assign_time_seconds) as top_agent_by_assigned_time_id,
+        max_by(a.assigned_user_id, a.total_agent_open_time_seconds) as top_agent_by_open_time_id,
         -- Strings
-        min_by(updated_by_user_name, case when field_value_raw = 'solved' then field_updated_at end) as first_solver_name,
-        min_by(field_value, case when field_name_raw = 'ticket_form_id' then field_updated_at end) as first_ever_form_name,
+        min_by(tfh.updated_by_user_name, case when tfh.field_value_raw = 'solved' then tfh.field_updated_at end) as first_solver_name,
+        min_by(tfh.field_value, case when tfh.field_name_raw = 'ticket_form_id' then tfh.field_updated_at end) as first_ever_form_name,
 
         -- Numerics
-        sum(case when field_name = 'assignee_id' and field_value_raw is not null then 1 else 0 end) as number_of_assignee_changes,
-        count(distinct case when field_name = 'assignee_id' then field_value_raw end) as number_of_distinct_assignees,
+        sum(case when tfh.field_name = 'assignee_id' and tfh.field_value_raw is not null then 1 else 0 end) as number_of_assignee_changes,
+        count(distinct case when tfh.field_name = 'assignee_id' then tfh.field_value_raw end) as number_of_distinct_assignees,
         count(distinct case
             when
-                field_name = 'assignee_id'
-                and assigned_group_category in (
+                tfh.field_name = 'assignee_id'
+                and tfh.assigned_group_category in (
                     'L1 Support', 'L2 Support'
                 )
-                then field_value_raw
+                then tfh.field_value_raw
         end) as number_of_cx_distinct_assignees,
-        count(distinct case when field_name = 'group_id' then field_value_raw end) as number_of_distinct_groups,
+        count(distinct case when tfh.field_name = 'group_id' then tfh.field_value_raw end) as number_of_distinct_groups,
         count(distinct case
             when
-                field_name = 'group_id'
-                and assigned_group_category in (
+                tfh.field_name = 'group_id'
+                and tfh.assigned_group_category in (
                     'L1 Support', 'L2 Support'
                 )
-                then field_value_raw
+                then tfh.field_value_raw
         end) as number_of_cx_distinct_groups,
 
         min(
             case
                 when
-                    field_name = 'status'
-                    and field_value_raw in ('hold', 'closed', 'solved')
-                    and (updated_by_user_role = 'agent')
-                    then field_updated_at
+                    tfh.field_name = 'status'
+                    and tfh.field_value_raw in ('hold', 'closed', 'solved')
+                    and (tfh.updated_by_user_role = 'agent')
+                    then tfh.field_updated_at
             end
         ) as first_updated_status_at,
-        max(case when field_name = 'status' then field_updated_at end) as last_updated_status_at,
-        max(case when field_name = 'assignee_id' then field_updated_at end) as last_updated_by_assignee_at,
-        max(case when field_name = 'requester_id' then field_updated_at end) as last_updated_by_requester_at,
+        max(case when tfh.field_name = 'status' then tfh.field_updated_at end) as last_updated_status_at,
+        max(case when tfh.field_name = 'assignee_id' then tfh.field_updated_at end) as last_updated_by_assignee_at,
+        max(case when tfh.field_name = 'requester_id' then tfh.field_updated_at end) as last_updated_by_requester_at,
         greatest_ignore_nulls(
-            max(case when field_name = 'status' and field_value_raw = 'solved' then field_updated_at end),
+            max(case when tfh.field_name = 'status' and tfh.field_value_raw = 'solved' then tfh.field_updated_at end),
             max(case
                 when
-                    field_name = 'status'
-                    and field_value_raw = 'closed'
-                    and previous_field_value != 'solved'
-                    then field_updated_at
+                    tfh.field_name = 'status'
+                    and tfh.field_value_raw = 'closed'
+                    and tfh.previous_field_value != 'solved'
+                    then tfh.field_updated_at
             end)
         ) as solved_at,
-        min(case when field_name = 'status' and field_value_raw = 'solved' then field_updated_at end) as first_solved,
-        min(case when field_name = 'status' and field_value_raw in ('solved', 'closed') then field_updated_at end)
+        min(case when tfh.field_name = 'status' and tfh.field_value_raw = 'solved' then tfh.field_updated_at end) as first_solved,
+        min(case when tfh.field_name = 'status' and tfh.field_value_raw in ('solved', 'closed') then tfh.field_updated_at end)
             as first_solved_or_closed_at,
         max(
             case
-                when field_name = 'status' and field_value_raw = 'closed'
-                    then field_updated_at
+                when tfh.field_name = 'status' and tfh.field_value_raw = 'closed'
+                    then tfh.field_updated_at
             end
         ) as closed_at,
         min(
             case
-                when field_name = 'status' and field_value_raw = 'closed' --and field_updated_at > tc.created
+                when tfh.field_name = 'status' and tfh.field_value_raw = 'closed' --and field_updated_at > tc.created
                     then field_updated_at
             end
         ) as first_closed_at,
         min(
             case
-                when field_name = 'status' and field_value_raw = 'open' --and field_updated_at > tc.created
+                when tfh.field_name = 'status' and tfh.field_value_raw = 'open' --and field_updated_at > tc.created
                     then field_updated_at
             end
         ) as first_open_at,
-        min(case when field_name = 'assignee_id' then field_updated_at end) as first_assigned_at,
+        min(case when tfh.field_name = 'assignee_id' then tfh.field_updated_at end) as first_assigned_at,
 
         --Fintech custom Status duration
         sum(
             case
-                when field_name_raw = '36827039686161' and field_value_raw = 1
-                    then datediff('second', field_updated_at, field_value_valid_to)
+                when tfh.field_name_raw = '36827039686161' and tfh.field_value_raw = 1
+                    then tfh.event_duration_in_seconds
                 else 0
             end
         ) as duration_ft_pending_fintech_support,
 
         sum(
             case
-                when field_name_raw = '36827001842449' and field_value_raw = 1
-                    then datediff('second', field_updated_at, field_value_valid_to)
+                when tfh.field_name_raw = '36827001842449' and tfh.field_value_raw = 1
+                    then tfh.event_duration_in_seconds
                 else 0
             end
         ) as duration_ft_pending_internal_escalations,
 
         sum(
             case
-                when field_name_raw = '36827000208145' and field_value_raw = 1
-                    then datediff('second', field_updated_at, field_value_valid_to)
+                when tfh.field_name_raw = '36827000208145' and tfh.field_value_raw = 1
+                    then tfh.event_duration_in_seconds
                 else 0
             end
         ) as duration_ft_pending_psp
 
     from
-        tickets_field_history
+        tickets_with_events_duration as tfh
+        left join agent_total_time as a
+            on tfh.ticket_id = a.ticket_id
     group by 1
 ),
 
@@ -215,6 +256,8 @@ final as (
         ) as feedback_agent_id,
         still_active.agent_assigned_atm_incident_raised_user_id,
         still_active.csat_owner_agent_id,
+        status_assignee.top_agent_by_assigned_time_id,
+        status_assignee.top_agent_by_open_time_id,
 
         -- Strings
         status_assignee.first_solver_name,

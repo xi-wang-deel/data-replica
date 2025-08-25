@@ -113,6 +113,23 @@ models:
       - name: zd_is_escalated_by_agent_reasoning
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__is_escalated_by_agent_reasoning") }}
+          
+
+      - name: agent_aisat_resolution_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_reasoning") }}
+
+      - name: agent_aisat_resolution_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_suggestions") }}
+
+      - name: agent_aisat_operational_metrics_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_reasoning") }}
+
+      - name: agent_aisat_operational_metrics_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_suggestions") }}
 
       - name: zd_resolution_reasoning
         description: |
@@ -129,6 +146,18 @@ models:
       - name: zd_total_cost_usd
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__total_cost") }}
+
+      - name: agent_aisat_operational_metrics_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_score") }}
+
+      - name: agent_aisat_final_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_final_score") }}
+
+      - name: agent_aisat_resolution_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_score") }}
 
       - name: ai_aisat_created_at
         description: |

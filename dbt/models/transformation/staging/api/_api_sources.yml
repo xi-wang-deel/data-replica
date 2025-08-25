@@ -81,6 +81,7 @@ sources:
       - name: captivateiq_assumptions
       - name: captivateiq_employees
       - name: zd_support_root_cause_records
+      - name: zd_support_root_cause_profile_visibility
       - name: typeform_questions
       - name: jira_audit_logs
       - name: zd_ticket_audit_logs

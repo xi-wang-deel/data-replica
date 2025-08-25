@@ -118,6 +118,7 @@ int_contracts as (
         contract_oid,
         worker_email
     from {{ ref('int_contracts') }}
+    group by all
 ),
 
 payroll_communication_center as ( --CTE to add datapoints coming from  PCC
@@ -582,6 +583,8 @@ final as (
 
         iff(tg.is_tagged_cx_escalated_to_external_teams = true, tg.is_tagged_cx_escalated_to_external_teams_min_at, null) as first_escalated_at,
         iff(tg.is_tagged_no_activity_for_3_days = true, tg.is_tagged_no_activity_for_3_days_min_at, null) as tagged_no_activity_for_3_days_at,
+        field_history.top_agent_by_assigned_time_id,
+        field_history.top_agent_by_open_time_id,
         field_history.first_solver_name,
         field_history.first_assigned_at,
         field_history.first_closed_at,

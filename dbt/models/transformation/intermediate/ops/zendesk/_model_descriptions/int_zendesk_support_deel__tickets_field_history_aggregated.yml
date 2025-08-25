@@ -16,6 +16,14 @@ models:
           - not_null
           - unique
 
+      - name: top_agent_by_assigned_time_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_assigned_time_id") }}
+
+      - name: top_agent_by_open_time_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_open_time_id") }}
+
       - name: agent_assigned_atm_incident_raised_user_id
         description: |
           {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__agent_assigned_atm_incident_raised_user_id") }}
