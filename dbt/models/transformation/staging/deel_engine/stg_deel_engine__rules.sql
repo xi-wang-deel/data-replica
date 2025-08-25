@@ -24,17 +24,17 @@ with final as (
         is_latest_version,
         is_migrated_to_engine,
         -- Timestamps
-        created_at,
-        updated_at,
-        activated_at,
-        archived_at,
-        effective_date as effective_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        activated_at::timestamp_tz as activated_at,
+        archived_at::timestamp_tz as archived_at,
+        effective_date::timestamp_tz as effective_at,
         -- Semi-structured data
-        user_types,
-        region_codes,
-        notes
-    from {{ source('deel_deel_engine', 'rules') }}
-    where _fivetran_deleted = false
+        {{ fivetran_estuary_variant_mapping('user_types') }} as user_types,
+        parse_json(region_codes) as region_codes,
+        parse_json(notes) as notes
+    from {{ source('deel_deel_engine_stream', 'rules') }}
+    where "_meta/op" != 'd'
 )
 
 select *

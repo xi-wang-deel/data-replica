@@ -4,7 +4,7 @@
     materialized = 'view',
     unique_key = 'rule_output_id',
     schema = 'deel_engine',
-    tags = ['hourly']
+    tags = ['hourly','test-tag']
 ) }}
 
 with final as (
@@ -21,11 +21,11 @@ with final as (
         replace(value, '"', '') as rule_output_value,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_deel_engine', 'rule_outputs') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_deel_engine_stream', 'rule_outputs') }}
+    where "_meta/op" != 'd'
 )
 
 select *

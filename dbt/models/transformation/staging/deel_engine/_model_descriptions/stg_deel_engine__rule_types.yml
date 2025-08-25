@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_engine__rule_types
+    config:
+      group: payroll
     description: |
       Data Owner: Charlie Verrell, EOR Data team
 

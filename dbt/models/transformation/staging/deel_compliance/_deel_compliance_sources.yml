@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_compliance
+  - name: deel_compliance_stream
     database: raw
     tables:
       - name: aml_screenings

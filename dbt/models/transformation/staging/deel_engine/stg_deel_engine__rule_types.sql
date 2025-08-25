@@ -15,11 +15,11 @@ with final as (
         name as rule_type,
         code,
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_deel_engine', 'rule_types') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_deel_engine_stream', 'rule_types') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -35,19 +35,19 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
-        created_at,
-        updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        request_payload,
-        response_payload
+        parse_json(request_payload) as request_payload,
+        parse_json(response_payload) as response_payload
 
         -- Other
 
-    from {{ source('deel_compliance', 'aml_screenings') }}
+    from {{ source('deel_compliance_stream', 'aml_screenings') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and
         deleted_at is null
 )

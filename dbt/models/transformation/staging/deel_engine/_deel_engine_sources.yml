@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_deel_engine
+  - name: deel_deel_engine_stream
     database: RAW
     tables:
       - name: rules

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_engine__rule_output_definitions
+    config:
+      group: payroll
     description: |
       Data Owner: Joao Ducatti, Payroll
       Slack Channel ID: C05BGTUMZ9Q
