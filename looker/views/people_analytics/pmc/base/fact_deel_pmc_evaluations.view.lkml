@@ -256,6 +256,13 @@ view: fact_deel_pmc_evaluations {
     group_label: "Downward"
   }
 
+  dimension: calibrated_score {
+    type: number
+    sql: ${TABLE}.calibrated_score ;;
+    description: "Calibrated score for the worker."
+    group_label: "Calibration"
+  }
+
   dimension: avg_self {
     type: number
     sql: ${TABLE}.avg_self ;;
