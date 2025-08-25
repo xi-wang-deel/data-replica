@@ -99,3 +99,11 @@ TRUE if due date falls into a weekend
 {% docs rpt_payroll_processing_time_spent_per_cycle__expected_payroll_submission_date %}
 The expected submission date of the payroll cycle
 {% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekday_hours_justified %}
+Hours to complete the task. Includes weekend time if the due date falls on a weekend or if the start or end occurs on Saturday/Sunday; otherwise weekend hours are excluded.
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekdays_justified %}
+Task completion time (days). Includes weekend time if the due date is on a weekend or if the start or end occurs on Saturday/Sunday; otherwise weekends are excluded.
+{% enddocs %}

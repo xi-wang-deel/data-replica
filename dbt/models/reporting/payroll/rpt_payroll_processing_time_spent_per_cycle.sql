@@ -132,7 +132,35 @@ gp_enriched as (
             when task_name_ed = '1. Generate Deel G2N' then cast(coalesce(previous_completed_task_at, last_payroll_submitted_at) as timestamp_ntz)
             else cast(previous_completed_task_at as timestamp_ntz)
         end as start_ntz,
-        coalesce (due_ntz is not null and date_part('dow', due_ntz) in (0, 6), false) as due_is_weekend
+        -- In gp_enriched (and mirror in eor_enriched):
+        /* BUSINESS MINUTES at start */
+        (
+            datediff('week', to_date('1970-01-05'), date_trunc('week', start_ntz)) * 5 * 1440
+            + case
+                when iff(date_part('dow', start_ntz) = 0, 7, date_part('dow', start_ntz)) between 1 and 5
+                    then (
+                        (iff(date_part('dow', start_ntz) = 0, 7, date_part('dow', start_ntz)) - 1) * 1440
+                        + datediff('minute', date_trunc('day', start_ntz), start_ntz)
+                    )
+                else 5 * 1440
+            end
+        ) as bm_start_minutes,
+
+        /* BUSINESS MINUTES at end */
+        (
+            datediff('week', to_date('1970-01-05'), date_trunc('week', completed_ntz)) * 5 * 1440
+            + case
+                when iff(date_part('dow', completed_ntz) = 0, 7, date_part('dow', completed_ntz)) between 1 and 5
+                    then (
+                        (iff(date_part('dow', completed_ntz) = 0, 7, date_part('dow', completed_ntz)) - 1) * 1440
+                        + datediff('minute', date_trunc('day', completed_ntz), completed_ntz)
+                    )
+                else 5 * 1440
+            end
+        ) as bm_end_minutes,
+        coalesce (date_part('dow', start_ntz) in (0, 6)
+        or date_part('dow', completed_ntz) in (0, 6), false) as boundary_is_weekend,
+        coalesce(due_ntz is not null and date_part('dow', due_ntz) in (0, 6), false) as due_is_weekend
     from prev_task
 ),
 
@@ -163,30 +191,26 @@ gp_final as (
         -- raw elapsed
         datediff('hour', start_ntz, completed_ntz) as time_to_complete_hours,
         datediff('day', start_ntz, completed_ntz) as time_to_complete_days,
-
-        -- conditional weekend treatment (hours)
         case
             when due_is_weekend then datediff('minute', start_ntz, completed_ntz) / 60.0
-            else
-                (
-                    datediff('minute', start_ntz, completed_ntz) / 60.0
-                    - 2 * floor(datediff('day', start_ntz, completed_ntz) / 7) * 24
-                    - case when date_part('dow', completed_ntz) = 0 and date_part('dow', start_ntz) != 0 then 24 else 0 end
-                    + case when date_part('dow', start_ntz) = 6 and date_part('dow', completed_ntz) != 6 then 24 else 0 end
-                )
+            else greatest(0.0, (bm_end_minutes - bm_start_minutes) / 60.0)
         end as time_to_complete_weekday_hours,
 
-        -- conditional weekend treatment (days)
+        -- days (exclude weekends unless due_is_weekend)
         case
             when due_is_weekend then datediff('minute', start_ntz, completed_ntz) / 1440.0
-            else
-                (
-                    datediff('minute', start_ntz, completed_ntz) / 1440.0
-                    - 2 * floor(datediff('day', start_ntz, completed_ntz) / 7)
-                    - case when date_part('dow', completed_ntz) = 0 and date_part('dow', start_ntz) != 0 then 1 else 0 end
-                    + case when date_part('dow', start_ntz) = 6 and date_part('dow', completed_ntz) != 6 then 1 else 0 end
-                )
-        end as time_to_complete_weekdays
+            else greatest(0.0, (bm_end_minutes - bm_start_minutes) / 1440.0)
+        end as time_to_complete_weekdays,
+        -- "Justified" weekday metrics: if start or end occurs on a weekend,
+        -- use RAW elapsed; otherwise use business-minutes (weekends excluded).
+        case
+            when (boundary_is_weekend or due_is_weekend) then datediff('minute', start_ntz, completed_ntz) / 60.0
+            else greatest(0.0, (bm_end_minutes - bm_start_minutes) / 60.0)
+        end as time_to_complete_weekday_hours_justified,
+        case
+            when (boundary_is_weekend or due_is_weekend) then datediff('minute', start_ntz, completed_ntz) / 1440.0
+            else greatest(0.0, (bm_end_minutes - bm_start_minutes) / 1440.0)
+        end as time_to_complete_weekdays_justified
     from gp_enriched
 ),
 
@@ -256,7 +280,35 @@ eor_enriched as (
             when task_name_ed = '0. Download Client Report' then cast(expected_payroll_submission_date as timestamp_ntz)
             else cast(previous_completed_task_at as timestamp_ntz)
         end as start_ntz,
-        coalesce (due_ntz is not null and date_part('dow', due_ntz) in (0, 6), false) as due_is_weekend
+        -- In gp_enriched (and mirror in eor_enriched):
+        /* BUSINESS MINUTES at start */
+        (
+            datediff('week', to_date('1970-01-05'), date_trunc('week', start_ntz)) * 5 * 1440
+            + case
+                when iff(date_part('dow', start_ntz) = 0, 7, date_part('dow', start_ntz)) between 1 and 5
+                    then (
+                        (iff(date_part('dow', start_ntz) = 0, 7, date_part('dow', start_ntz)) - 1) * 1440
+                        + datediff('minute', date_trunc('day', start_ntz), start_ntz)
+                    )
+                else 5 * 1440
+            end
+        ) as bm_start_minutes,
+
+        /* BUSINESS MINUTES at end */
+        (
+            datediff('week', to_date('1970-01-05'), date_trunc('week', completed_ntz)) * 5 * 1440
+            + case
+                when iff(date_part('dow', completed_ntz) = 0, 7, date_part('dow', completed_ntz)) between 1 and 5
+                    then (
+                        (iff(date_part('dow', completed_ntz) = 0, 7, date_part('dow', completed_ntz)) - 1) * 1440
+                        + datediff('minute', date_trunc('day', completed_ntz), completed_ntz)
+                    )
+                else 5 * 1440
+            end
+        ) as bm_end_minutes,
+        coalesce (date_part('dow', start_ntz) in (0, 6)
+        or date_part('dow', completed_ntz) in (0, 6), false) as boundary_is_weekend,
+        coalesce(due_ntz is not null and date_part('dow', due_ntz) in (0, 6), false) as due_is_weekend
     from eor_prev_task
 ),
 
@@ -286,28 +338,27 @@ eor_final as (
 
         datediff('hour', start_ntz, completed_ntz) as time_to_complete_hours,
         datediff('day', start_ntz, completed_ntz) as time_to_complete_days,
-
         case
             when due_is_weekend then datediff('minute', start_ntz, completed_ntz) / 60.0
-            else
-                (
-                    datediff('minute', start_ntz, completed_ntz) / 60.0
-                    - 2 * floor(datediff('day', start_ntz, completed_ntz) / 7) * 24
-                    - case when date_part('dow', completed_ntz) = 0 and date_part('dow', start_ntz) != 0 then 24 else 0 end
-                    + case when date_part('dow', start_ntz) = 6 and date_part('dow', completed_ntz) != 6 then 24 else 0 end
-                )
+            else greatest(0.0, (bm_end_minutes - bm_start_minutes) / 60.0)
         end as time_to_complete_weekday_hours,
 
+        -- days (exclude weekends unless due_is_weekend)
         case
             when due_is_weekend then datediff('minute', start_ntz, completed_ntz) / 1440.0
-            else
-                (
-                    datediff('minute', start_ntz, completed_ntz) / 1440.0
-                    - 2 * floor(datediff('day', start_ntz, completed_ntz) / 7)
-                    - case when date_part('dow', completed_ntz) = 0 and date_part('dow', start_ntz) != 0 then 1 else 0 end
-                    + case when date_part('dow', start_ntz) = 6 and date_part('dow', completed_ntz) != 6 then 1 else 0 end
-                )
-        end as time_to_complete_weekdays
+            else greatest(0.0, (bm_end_minutes - bm_start_minutes) / 1440.0)
+        end as time_to_complete_weekdays,
+        -- "Justified" weekday metrics: if start or end occurs on a weekend,
+        -- use RAW elapsed; otherwise use business-minutes (weekends excluded).
+        case
+            when (boundary_is_weekend or due_is_weekend) then datediff('minute', start_ntz, completed_ntz) / 60.0
+            else greatest(0.0, (bm_end_minutes - bm_start_minutes) / 60.0)
+        end as time_to_complete_weekday_hours_justified,
+
+        case
+            when (boundary_is_weekend or due_is_weekend) then datediff('minute', start_ntz, completed_ntz) / 1440.0
+            else greatest(0.0, (bm_end_minutes - bm_start_minutes) / 1440.0)
+        end as time_to_complete_weekdays_justified
     from eor_enriched
 ),
 

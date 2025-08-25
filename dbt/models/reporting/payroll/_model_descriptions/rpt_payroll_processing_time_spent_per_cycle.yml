@@ -111,3 +111,11 @@ models:
       - name: expected_payroll_submission_date
         description: |
           {{ doc("rpt_payroll_processing_time_spent_per_cycle__expected_payroll_submission_date") }}
+      
+      - name: time_to_complete_weekday_hours_justified
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekday_hours_justified") }}
+      
+      - name: time_to_complete_weekdays_justified
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekdays_justified") }}
