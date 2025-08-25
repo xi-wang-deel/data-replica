@@ -252,6 +252,13 @@ view: fact_deel_it_shipments {
     description: "Name of the warehouse. Null if no warehouse involved (transfer user to user)."
   }
 
+  dimension: assigned_user_name {
+    type: string
+    group_label: "Admin"
+    sql: ${TABLE}.assigned_user_name ;;
+    description: "Full name of the admin user assigned to the shipment."
+  }
+
   dimension: from_country_is_core {
     type: yesno
     group_label: "Origin"
