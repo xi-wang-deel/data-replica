@@ -230,6 +230,7 @@ final as (
         first_expected_payroll_funding_date,
         next_expected_payroll_funding_date,
         contract_end_date,
+        first_due_date,
 
         -- Timestamps
         min_invoice_eor_outstanding_at,

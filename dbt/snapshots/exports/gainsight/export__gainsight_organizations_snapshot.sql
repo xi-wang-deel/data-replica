@@ -103,7 +103,8 @@
             enabled_integrations,
             key_client_tier_exception,
             deel_it_csm_email,
-            deel_it_csm_owner
+            deel_it_csm_owner,
+            first_due_date
         from {{ ref('dim_organization') }}
     ),
 
@@ -931,6 +932,7 @@
             pfrd.first_expected_payroll_funding_date,
             pfrd.next_expected_payroll_funding_date,
             rwd.contract_end_date,
+            o.first_due_date,
 
             -- Timestamps
             eor_overdue.min_invoice_eor_outstanding_at,
