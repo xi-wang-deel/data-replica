@@ -17,13 +17,9 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
 
-      - name: qualifying_source_category_gtm
+      - name: account_id
         description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_gtm") }}
-
-      - name: horseman_gtm
-        description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman_gtm") }}
+          {{ doc("stg_salesforce_deel_opportunities__account_id") }}
 
       - name: qualifying_source_category
         description: |
@@ -32,14 +28,6 @@ models:
       - name: horseman
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}
-
-      - name: qualifying_source_category_src
-        description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_src") }}
-
-      - name: horseman_src
-        description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman_src") }}
 
       - name: opportunity_main_poc_contact_id_at_sqo
         description: |
@@ -73,17 +61,9 @@ models:
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__has_mql_to_sqo_within_90d") }}
 
-      - name: has_other_mql_reason
-        description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_other_mql_reason") }}
-
       - name: opportunity_created_by_role_group
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_role_group") }}
-
-      - name: last_sdr_meaningful_activity_date
-        description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__last_sdr_meaningful_activity_date") }}
 
       - name: last_reattribution_case_created_at
         description: |
@@ -97,11 +77,18 @@ models:
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_name") }}
 
-      - name: opportunity_created_date
+      - name: opportunity_created_at
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_created_date") }}
 
-      - name: opportunity_created_by_id
+      - name: is_opportunity_created_before_mql
         description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_id") }}
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__is_opportunity_created_before_mql") }}
 
+      - name: has_account_had_open_or_closed_won_opportunity
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_account_had_open_or_closed_won_opportunity") }}
+
+      - name: solution_consultant_referral_source_category
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__solution_consultant_referral_source_category") }}

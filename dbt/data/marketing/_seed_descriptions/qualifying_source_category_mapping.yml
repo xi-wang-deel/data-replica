@@ -13,7 +13,11 @@ seeds:
     columns:
       - name: qualifying_source_category_gtm
         description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_gtm") }}
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category") }}
+
+      - name: horseman_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}
 
       - name: priority
         description: |
@@ -43,6 +47,6 @@ seeds:
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__has_mql_to_sqo_within_90d") }}
 
-      - name: has_other_mql_reason
+      - name: is_opportunity_created_before_mql
         description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_other_mql_reason") }}
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__is_opportunity_created_before_mql") }}

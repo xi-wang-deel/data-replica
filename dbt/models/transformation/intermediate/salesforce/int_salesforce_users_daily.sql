@@ -54,6 +54,19 @@
     )
 %}
 
+{% set solution_consultant_roles = (
+    'Account Executive (New Business)',
+    'Account Executive (Hybrid)',
+    'Account Executive (Strategic Accounts)',
+    'GP Solutions Consultant',
+    'PEO Solutions Consultant',
+    'Account Executive',
+    'Manager, Sales',
+    'Director, Sales',
+    'Head of Sales',
+    'Country Leader'
+) %}
+
 {% set cs_role_patterns = {
     'head_of_cs': ['%head%'],
     'associate_cs_director': ['%associate%director%'],
@@ -124,7 +137,11 @@ final as (
             when u.role_c in {{ cs_related_roles }} or u.name = 'Gainsight Integration' then 'CS'
             when u.role_c in {{ partner_related_roles }} then 'Partner'
             when u.role_c = 'Sales Ops' then 'Sales Ops'
-        end as role_group,
+        end as role_group, -- used for QSC
+        case
+            when u.role_c in {{ solution_consultant_roles }} then 'AE'
+            when u.role_c = 'Global Workforce Consultant' then 'GWC'
+        end as solution_consultant_role, -- used for SC Referral Source
         case
             when u.role_c = 'Global Workforce Consultant' then 'Expansion'
             when u.role_c = 'Account Executive' and segment = 'ENT' then 'Both'

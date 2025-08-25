@@ -383,6 +383,10 @@ models:
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}
 
+      - name: solution_consultant_referral_source_category
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__solution_consultant_referral_source_category") }}
+
       - name: is_winn_ai_opp
         description: |
           {{ doc("int_salesforce_opportunities__is_winn_ai_opp") }}

@@ -146,3 +146,11 @@ models:
       - name: cs_role
         description: |
           {{ doc("stg_salesforce_deel_users__cs_role") }}
+
+      - name: role_group
+        description: |
+          {{ doc("int_salesforce_users_daily__role_group") }}
+
+      - name: solution_consultant_role
+        description: |
+          {{ doc("int_salesforce_users_daily__solution_consultant_role") }}

@@ -307,8 +307,9 @@ final as (
         oqsc.opportunity_created_by_role_group,
         oqsc.marketing_qualified_reason_at_sqo,
         -- historicals prior to 2025-07-01 stamped by salesforce, the ones after 2025-07-01 are stamped by Snowflake
-        oqsc.qualifying_source_category,
-        oqsc.horseman as qualifying_horseman,
+        coalesce(oqsc.qualifying_source_category, 'no_qualifying_source_category_attributed') as qualifying_source_category,
+        coalesce(oqsc.horseman, 'no_qualifying_horseman_attributed') as qualifying_horseman,
+        oqsc.solution_consultant_referral_source_category,
         oq.deal_room_status,
         oq.loss_stage,
         oq.missing_product_features,

@@ -31,6 +31,24 @@ final as (
             nullif(qualifying_source_category_c, 'Other'),
             'no_qualifying_source_category_attributed'
         ) as qualifying_source_category,
+        -- horseman from Opp is not used directly but rather derived from qualifying_source_category
+        case
+            when qualifying_source_category in ('Inbound Marketing Direct', 'Inbound Product', 'Direct Website Demo', 'In-App Demo', 'Self Sign Up')
+                then 'Marketing'
+            when qualifying_source_category in ('Outbound AE', 'AE Outbound')
+                then 'AE'
+            when
+                qualifying_source_category in (
+                    'Outbound SDR', 'Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo',
+                    'Inbound Partner Influenced', 'SDR Outbound', 'Marketing Influenced', 'Partner Influenced', 'CS Influenced'
+                )
+                then 'SDR'
+            when qualifying_source_category in ('Inbound Partner', 'Partner Demo', 'Partner Referral')
+                then 'Partner'
+            when qualifying_source_category = 'CS Direct'
+                then 'CS'
+            else 'no_qualifying_horseman_attributed'
+        end as horseman,
         main_poc_c as main_poc_contact_id,
         account_csm_manager_c as account_csm_manager_id,
         sdr_owner_user_c as sdr_owner_id,

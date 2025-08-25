@@ -24,6 +24,14 @@ Calcualtion to find the difference in horus from utc and the user's timezone
 When the role is GWC then 'Expansion' and when role is AE then 'New Business'. If the role is head of/hybrid/leader etc then 'Both'
 {% enddocs %}
 
+{% docs int_salesforce_users_daily__solution_consultant_role %}
+Grouping of roles that are solution consultants under AE and GWC. Used for SC Referral Source field.
+{% enddocs %}
+
+{% docs int_salesforce_users_daily__role_group %}
+Grouping of roles under SDR, AE, CS and Partner. Used for QSC field.
+{% enddocs %}
+
 {% docs int_salesforce_users_daily__partition_date %}
 Date that the snapshot is for, taken at midnight before the next day
 {% enddocs %}
