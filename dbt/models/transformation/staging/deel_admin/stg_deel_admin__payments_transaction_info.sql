@@ -31,9 +31,9 @@ with final as (
 
         -- Semi-structured data
     from
-        {{ source('deel_admin', 'payments_transaction_info') }}
+        {{ source('deel_admin_stream', 'payments_transaction_info') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

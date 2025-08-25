@@ -18,16 +18,16 @@ with final as (
         active,
         g2n_label,
         payroll_report_column_system_name,
-        is_taxable,
+        is_taxable_old as is_taxable,
         -- Numerics
         -- Booleans
         -- Dates
         -- Timestamps
-        _fivetran_synced
+        _record_merged_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
     from
-        {{ source('deel_adjustments', 'country_adjustment_categories') }}
-    where _fivetran_deleted = false
+        {{ source('deel_adjustments_stream', 'country_adjustment_categories') }}
+    where "_meta/op" != 'd'
 )
 
 select *

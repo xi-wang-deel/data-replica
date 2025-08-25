@@ -16,20 +16,20 @@ with final as (
         organization_id,
         -- Strings
         result,
-        ai_server_response,
-        category_regulation,
+        coalesce(parse_json(ai_server_response), ai_server_response::variant) as ai_server_response,
+        coalesce(parse_json(category_regulation), category_regulation::variant) as category_regulation,
         review_method,
         review_failure_reason,
         -- Numerics
         -- Booleans
         -- Dates
         -- Timestamps
-        reviewed_at
+        reviewed_at::timestamp_tz as reviewed_at
         -- Semi-structured data
 
     from
-        {{ source('deel_adjustments', 'ai_verify_adjustment_histories') }}
-    where _fivetran_deleted = false
+        {{ source('deel_adjustments_stream', 'ai_verify_adjustment_histories') }}
+    where "_meta/op" != 'd'
 )
 
 select *

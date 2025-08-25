@@ -20,11 +20,11 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        created_at
+        created_at::timestamp_tz as created_at
 
     from
-        {{ source('deel_adjustments', 'payroll_event_on_demand_payrolls') }}
-    where _fivetran_deleted = false
+        {{ source('deel_adjustments_stream', 'payroll_event_on_demand_payrolls') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -16,29 +16,29 @@ with final as (
         --ids
         profileid as profile_id,
         eorcontractid as eor_contract_id,
-        "VALUES"[0]['reporterId'] as reporter_id,
+        "values"[0]['reporterId'] as reporter_id,
         reporter_id as backend_reporter_id,
 
         --strings
-        "VALUES"[0]['reporterEmail']::string as reporter_email,
-        "VALUES"[0]['text']::string as note_text,
+        "values"[0]['reporterEmail']::string as reporter_email,
+        "values"[0]['text']::string as note_text,
 
         --booleans
         can_delete,
         can_update,
 
         --timestamps
-        createdat as created_at,
-        updatedat as updated_at,
-        _fivetran_synced as fivetran_sync_timestamp,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as fivetran_sync_timestamp,
 
         --semi structured data
-        "VALUES" as profile_note_values
+        "values" as profile_note_values
 
     from
-        {{ source('deel_admin', 'profilenotes') }}
+        {{ source('deel_admin_stream', 'profilenotes') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

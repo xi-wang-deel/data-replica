@@ -45,15 +45,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        date_of_adjustment as adjustment_at,
-        deleted_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        date_of_adjustment::timestamp_tz as adjustment_at,
+        deleted_at::timestamp_tz as deleted_at
         -- Semi-structured data
     from
-        {{ source('deel_adjustments', 'adjustments') }}
+        {{ source('deel_adjustments_stream', 'adjustments') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

@@ -12,18 +12,18 @@ with final as (
         id as adjustment_compliance_issue_id,
         adjustment_id,
         -- Strings
-        issue,
+        "issue" as issue,
         permitted_document_types,
         -- Numerics
         -- Booleans
         -- Dates
         -- Timestamps
-        created_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
     from
-        {{ source('deel_adjustments', 'adjustment_compliance_issues') }}
-    where _fivetran_deleted = false
+        {{ source('deel_adjustments_stream', 'adjustment_compliance_issues') }}
+    where "_meta/op" != 'd'
 )
 
 select *

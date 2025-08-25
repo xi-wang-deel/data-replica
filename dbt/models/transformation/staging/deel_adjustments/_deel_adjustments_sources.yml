@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_adjustments
+  - name: deel_adjustments_stream
     database: RAW
     tables:
       - name: adjustment_categories

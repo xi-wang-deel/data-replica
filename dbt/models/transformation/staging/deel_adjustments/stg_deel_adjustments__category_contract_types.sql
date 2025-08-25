@@ -15,7 +15,7 @@ with final as (
         adjustment_category_id,
         -- Strings
         contract_type,
-        payroll_report_column_system_name,
+        payroll_report_column_system_name_old as payroll_report_column_system_name,
         -- Numerics
         -- Booleans
         attachment_required as is_attachment_required
@@ -23,8 +23,8 @@ with final as (
     -- Timestamps
     -- Semi-structured data
     from
-        {{ source('deel_adjustments', 'adjustment_category_contract_types') }}
-    where _fivetran_deleted = false
+        {{ source('deel_adjustments_stream', 'adjustment_category_contract_types') }}
+    where "_meta/op" != 'd'
 )
 
 select *

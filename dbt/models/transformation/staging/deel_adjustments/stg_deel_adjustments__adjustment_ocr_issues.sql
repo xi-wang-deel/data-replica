@@ -16,25 +16,25 @@ with final as (
         adjustment_id,
 
         -- Strings
-        issue,
+        "issue" as issue,
 
         -- Numerics
 
         -- Booleans
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
-        created_at
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_adjustments', 'adjustment_ocr_issues') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_adjustments_stream', 'adjustment_ocr_issues') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -21,13 +21,13 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        created_at,
-        deleted_at
+        created_at::timestamp_tz as created_at,
+        deleted_at::timestamp_tz as deleted_at
     -- Semi-structured data
     from
-        {{ source('deel_adjustments', 'adjustment_reviews') }}
+        {{ source('deel_adjustments_stream', 'adjustment_reviews') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

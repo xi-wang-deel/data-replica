@@ -29,17 +29,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        _fivetran_synced,
-        created_at
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_admin', 'notes') }}
+    from {{ source('deel_admin_stream', 'notes') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

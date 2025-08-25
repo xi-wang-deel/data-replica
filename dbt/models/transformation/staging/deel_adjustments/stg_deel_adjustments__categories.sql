@@ -25,8 +25,8 @@ with final as (
     -- Timestamps
     -- Semi-structured data
     from
-        {{ source('deel_adjustments', 'adjustment_categories') }}
-    where _fivetran_deleted = false
+        {{ source('deel_adjustments_stream', 'adjustment_categories') }}
+    where "_meta/op" != 'd'
 )
 
 select *

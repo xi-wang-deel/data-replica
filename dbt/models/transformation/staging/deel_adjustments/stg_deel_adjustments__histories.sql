@@ -28,12 +28,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        date_of_adjustment
+        created_at::timestamp_tz as created_at,
+        date_of_adjustment::timestamp_tz as date_of_adjustment
     -- Semi-structured data
     from
-        {{ source('deel_adjustments', 'adjustment_histories') }}
-    where _fivetran_deleted = false
+        {{ source('deel_adjustments_stream', 'adjustment_histories') }}
+    where "_meta/op" != 'd'
 )
 
 select *
