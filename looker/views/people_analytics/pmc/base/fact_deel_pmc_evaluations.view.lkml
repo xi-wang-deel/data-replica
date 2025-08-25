@@ -520,4 +520,11 @@ view: fact_deel_pmc_evaluations {
     group_label: "Downward"
   }
 
+  measure: avg_calibrated_score {
+    type: average
+    sql: ${calibrated_score} ;;
+    description: "Average score for calibrated_score"
+    group_label: "Calibration"
+  }
+
 }
