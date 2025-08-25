@@ -36,6 +36,7 @@ for dbt_run in dbt_configs:
     custom_dbt_command = dbt_run.get("custom_dbt_command")
     start_date = dbt_run.get("start_date", "2024-01-01")
     fivetran_timeout = dbt_run.get("fivetran_timeout", 60)
+    fivetran_deferrable = dbt_run.get("fivetran_deferrable", False)
     datasets = dbt_run.get("dataset")
 
     sla_time_minutes = timedelta(minutes=sla_time_minutes) if sla_time_minutes else None
@@ -100,7 +101,7 @@ for dbt_run in dbt_configs:
             fivetran_conn_id="fivetran_conn",
             connector_id=connector_id,
             on_failure_callback=slack.send_task_failure_alert,
-            deferrable=False,
+            deferrable=fivetran_deferrable,
             execution_timeout=timedelta(minutes=fivetran_timeout),
         )
 

@@ -30,7 +30,8 @@
   dbt_models_tags: github
   description: "Extract, load & Transform for github databases"
   connector_id: civilisation_insignificant
-  fivetran_timeout: 360
+  fivetran_timeout: 54000 # 15 hours as the connector takes a long time to sync
+  fivetran_deferrable: true # deferrable to avoid blocking a worker for 15 hours
 
 - name: jira
   owner: Ops Analytics

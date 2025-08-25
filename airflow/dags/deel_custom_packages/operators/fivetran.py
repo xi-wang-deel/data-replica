@@ -23,7 +23,9 @@ class CustomFivetranOperator(FivetranOperator):
         self.session = ""
 
     def execute(self, context, retries=1, max_retries=3):
+
         airflow_env = str(Variable.get("airflow_env", "local")).lower()
+
         if airflow_env != "prod":
             log.info(f"Running on '{airflow_env}' environment. Skipping Fivetran sync.")
             return None
