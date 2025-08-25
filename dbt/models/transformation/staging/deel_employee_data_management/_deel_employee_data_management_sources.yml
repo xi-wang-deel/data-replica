@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_employee_data_management
+  - name: deel_employee_data_management_stream
     database: RAW
     tables:
       - name: data_points

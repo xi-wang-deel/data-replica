@@ -31,11 +31,11 @@ with final as (
         persist_value,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_employee_data_management', 'template_data_points') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employee_data_management_stream', 'template_data_points') }}
+    where "_meta/op" != 'd'
 
 )
 

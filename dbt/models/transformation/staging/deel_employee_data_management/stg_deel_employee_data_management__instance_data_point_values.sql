@@ -20,11 +20,11 @@ with final as (
         value,
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at
 
-    from {{ source('deel_employee_data_management', 'instance_data_point_values') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employee_data_management_stream', 'instance_data_point_values') }}
+    where "_meta/op" != 'd'
 
 )
 

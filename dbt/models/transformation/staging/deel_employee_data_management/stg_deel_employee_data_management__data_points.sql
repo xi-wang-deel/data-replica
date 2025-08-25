@@ -34,14 +34,14 @@ with final as (
         sensitive as is_sensitive,
 
         -- Timestamps
-        created_at,
+        created_at::timestamp_tz as created_at,
 
         -- Semi-structured Data
-        option_list_values
+        parse_json(option_list_values) as option_list_values
         -- meta
 
-    from {{ source('deel_employee_data_management', 'data_points') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employee_data_management_stream', 'data_points') }}
+    where "_meta/op" != 'd'
 
 )
 

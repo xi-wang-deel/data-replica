@@ -22,13 +22,13 @@ with final as (
         can_always_update_data_point_config,
 
         -- Timestamps
-        created_at,
+        created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
-        meta
+        parse_json(meta) as meta
 
-    from {{ source('deel_employee_data_management', 'templates') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employee_data_management_stream', 'templates') }}
+    where "_meta/op" != 'd'
 
 )
 
