@@ -211,6 +211,7 @@ final as (
         has_byod,
         is_dlm_enrolled,
         has_deel_it_policies_outside_default,
+        has_key_logo_admin_tag,
         -- Dates
         min_payment_date,
         max_payment_date,

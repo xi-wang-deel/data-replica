@@ -709,6 +709,14 @@
         group by 1
     ),
 
+    admin_tags as (
+        select
+            organization_id,
+            1 as has_key_logo_admin_tag,
+        from {{ ref('fact_admin_tags') }}
+        where tag_name = 'key logo'
+    ),
+
     -----------------------
     -----------------------
 
@@ -742,6 +750,7 @@
             gsc.gsc_churn_sub_reason,
             business_unit_metrics.expected_csm_client_segment,
             deel_it.hofy_admin_link,
+            tag.has_key_logo_admin_tag,
             -- Numbers
             -- Misc
             o.org_age_in_months,
@@ -1002,6 +1011,8 @@
                 on o.organization_id = deel_it.organization_id
             left join renewal_date as rwd
                 on o.organization_id = rwd.organization_id
+            left join admin_tags as tag
+                on o.organization_id = tag.organization_id
     )
 
     select *

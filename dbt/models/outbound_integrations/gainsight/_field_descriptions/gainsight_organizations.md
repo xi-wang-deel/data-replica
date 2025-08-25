@@ -367,3 +367,7 @@ Link to admin in hofy, formed by url + hofy_uuid
 {% docs gainsight_organizations__contract_end_date %}
 End date of the contract. Since an organization can have multiple contracts, this shows the earliest one.
 {% enddocs %}
+
+{% docs gainsight_organizations__has_key_logo_admin_tag %}
+Boolean to flag if an organization has the tag name = 'key logo'.
+{% enddocs %}

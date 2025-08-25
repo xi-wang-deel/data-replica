@@ -675,3 +675,7 @@ models:
       - name: contract_end_date
         description: |
           {{ doc("gainsight_organizations__contract_end_date") }}
+      
+      - name: has_key_logo_admin_tag
+        description: |
+          {{ doc("gainsight_organizations__has_key_logo_admin_tag") }}
