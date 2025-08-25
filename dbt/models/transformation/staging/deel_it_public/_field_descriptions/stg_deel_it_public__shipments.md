@@ -115,3 +115,7 @@ TBD
 {% docs stg_deel_it_public__shipments__tracking_link %}
 TBD
 {% enddocs %}
+
+{% docs stg_deel_it_public__shipments__assigned_user_id %}
+Identifier of the admin user assigned to the shipment.
+{% enddocs %}

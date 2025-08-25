@@ -148,6 +148,10 @@ tbd
 tbd
 {% enddocs %}
 
+{% docs int_deel_it_shipments__assigned_user_name %}
+Full name of the admin user assigned to the shipment.
+{% enddocs %}
+
 {% docs int_deel_it_shipments__created_at %}
 tbd
 {% enddocs %}

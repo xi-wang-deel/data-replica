@@ -48,7 +48,8 @@ with raw_shipments as (
             else 'not_supported'
         end as shipment_type,
         updated_date,
-        tracking_link
+        tracking_link,
+        assigned_user_id
     from {{ ref('stg_deel_it_public__shipments') }}
 
 ),
@@ -128,6 +129,13 @@ shipment_tracking_updates as (
 
 ),
 
+admin_assigned as (
+    select
+        admin_id,
+        full_name
+    from {{ ref('stg_deel_it_public__admins') }}
+),
+
 shipments as (
 
     select
@@ -201,7 +209,8 @@ shipments as (
         shipment_tracking_updates.status as last_shipment_tracking_update_status,
         shipment_tracking_updates.message as last_shipment_tracking_update_message,
         shipment_tracking_updates.location as last_shipment_tracking_update_location,
-        shipment_tracking_updates.is_late as last_shipment_tracking_update_is_late
+        shipment_tracking_updates.is_late as last_shipment_tracking_update_is_late,
+        admin_assigned.full_name as assigned_user_name
     from raw_shipments
         left join warehouses
             on raw_shipments.warehouse_id = warehouses.warehouse_id
@@ -225,6 +234,8 @@ shipments as (
                 raw_shipments.to_address_id,
                 to_warehouses.address_id
             )
+        left join admin_assigned
+            on raw_shipments.assigned_user_id = admin_assigned.admin_id
     where
         raw_shipments.status != 'cancelled'
 

@@ -46,6 +46,7 @@ with final as (
         warehouse_country_name,
         warehouse_country_region,
         warehouse_name,
+        assigned_user_name,
 
         -- numerics
 

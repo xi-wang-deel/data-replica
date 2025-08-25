@@ -121,6 +121,9 @@ models:
       - name: tracking_link
         description: |
           {{ doc("int_deel_it_shipments__tracking_link") }}
+      - name: assigned_user_name
+        description: |
+          {{ doc("int_deel_it_shipments__assigned_user_name") }}
       - name: created_at
         description: |
           {{ doc("int_deel_it_shipments__created_at") }}

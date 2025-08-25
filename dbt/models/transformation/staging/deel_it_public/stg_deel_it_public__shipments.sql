@@ -39,7 +39,8 @@ with final as (
         to_warehouse_id,
         updated_at,
         cast(updated_at as date) as updated_date,
-        tracking_link
+        tracking_link,
+        assigned_user_id
     from {{ source('deelit_public_stream', 'shipments') }}
     -- Estuary ingestion column to remove soft deletes
     where "_meta/op" != 'd'

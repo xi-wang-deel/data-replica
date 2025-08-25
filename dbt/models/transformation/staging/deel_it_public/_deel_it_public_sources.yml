@@ -68,3 +68,4 @@ sources:
       - name: hardware_policies
       - name: audit_logs
       - name: hris_employees
+      - name: admins
