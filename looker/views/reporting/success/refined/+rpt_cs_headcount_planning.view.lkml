@@ -95,6 +95,15 @@ view: +rpt_cs_headcount_planning {
     value_format_name: decimal_0
   }
 
+  dimension: count_scale_organizations {
+    group_label: "Numeric Dimensions"
+    label: "Count Scale Organizations"
+    description: "Count of Scale organizations on the Reporting Date."
+    sql: ${count_organizations_} - ${count_organizations_excluding_scale_};;
+    type: number
+    value_format_name: decimal_0
+  }
+
   dimension: count_csms {
     group_label: "Numeric Dimensions"
     label: "Count CSMs"
@@ -307,6 +316,15 @@ view: +rpt_cs_headcount_planning {
       {% endif %}
     ;;
     type: number
+    value_format_name: decimal_0
+  }
+
+  measure: count_scale_organizations_total {
+    group_label: "General Metrics"
+    label: "Count Total Scale Organizations"
+    description: "Count of total Scale organizations on the Reporting Date."
+    sql: ${count_scale_organizations} ;;
+    type: sum
     value_format_name: decimal_0
   }
 

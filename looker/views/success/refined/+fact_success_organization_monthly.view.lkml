@@ -462,40 +462,40 @@ view: +fact_success_organization_monthly {
   }
 
   ### CHURN ###
-  measure: count_organizations_churned {
+  measure: count_organizations_churning {
     group_label: "Churn Metrics"
-    label: "Count Organizations Churned"
-    description: "Number of churned organizations (active at the start of the month)."
+    label: "Count Organizations Churning"
+    description: "Number of churning organizations (active at the start of the month)."
     sql: ${organization_id};;
     filters: [is_active_start_of_month: "Yes", is_churning_end_of_month: "Yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
 
-  measure: perc_organizations_churned {
+  measure: perc_organizations_churning {
     group_label: "Churn Metrics"
-    label: "% Organizations Churned"
-    description: "Percentage of churned organizations (active at the start of the month)."
-    sql: ${count_organizations_churned} / nullif(${count_organizations_active_start_of_month},0) ;;
+    label: "% Organizations Churning"
+    description: "Percentage of churning organizations (active at the start of the month)."
+    sql: ${count_organizations_churning} / nullif(${count_organizations_active_start_of_month},0) ;;
     type: number
     value_format_name: percent_2
   }
 
-  measure: count_organizations_500_churned {
+  measure: count_organizations_500_churning {
     group_label: "Churn Metrics"
-    label: "Count Organizations >$500 Churned"
-    description: "Number of churned organizations (active at the start of the month, with revenue higher than $500)."
+    label: "Count Organizations >$500 Churning"
+    description: "Number of churning organizations (active at the start of the month, with revenue higher than $500)."
     sql: ${organization_id};;
     filters: [is_active_start_of_month: "Yes", is_under_500_usd: "No", is_churning_end_of_month: "Yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
 
-  measure: perc_organizations_500_churned {
+  measure: perc_organizations_500_churning {
     group_label: "Churn Metrics"
-    label: "% Organizations >$500 Churned"
-    description: "Percentage of churned organizations (active at the start of the month, with revenue higher than $500)."
-    sql: ${count_organizations_500_churned} / nullif(${count_organizations_500_active_start_of_month},0) ;;
+    label: "% Organizations >$500 Churning"
+    description: "Percentage of churning organizations (active at the start of the month, with revenue higher than $500)."
+    sql: ${count_organizations_500_churning} / nullif(${count_organizations_500_active_start_of_month},0) ;;
     type: number
     value_format_name: percent_2
   }
@@ -514,7 +514,7 @@ view: +fact_success_organization_monthly {
     group_label: "Churn Metrics"
     label: "% Organizations Missing Churn Main Reason"
     description: "Percentage of churned organizations (active at the start of the month) for which we haven't captured the Churn Main Reason."
-    sql: ${count_organizations_missing_churn_main_reason} / nullif(${count_organizations_churned},0) ;;
+    sql: ${count_organizations_missing_churn_main_reason} / nullif(${count_organizations_churning},0) ;;
     type: number
     value_format_name: percent_2
   }
@@ -533,7 +533,7 @@ view: +fact_success_organization_monthly {
     group_label: "Churn Metrics"
     label: "% Organizations Missing Churn Sub-Reason"
     description: "Percentage of churned organizations (active at the start of the month) for which we haven't captured the Churn Sub-Reason."
-    sql: ${count_organizations_missing_churn_sub_reason} / nullif(${count_organizations_churned},0) ;;
+    sql: ${count_organizations_missing_churn_sub_reason} / nullif(${count_organizations_churning},0) ;;
     type: number
     value_format_name: percent_2
   }
@@ -567,20 +567,20 @@ view: +fact_success_organization_monthly {
     value_format_name: percent_2
   }
 
-  measure: count_workers_churned {
+  measure: count_workers_churning {
     group_label: "Churn Metrics"
-    label: "Count Workers Churned"
-    description: "Number of churned workers on the Reporting Month."
+    label: "Count Workers Churning"
+    description: "Number of churning workers on the Reporting Month."
     sql: ${workers_churn_mom};;
     type: sum
     value_format_name: decimal_0
   }
 
-  measure: perc_workers_churned {
+  measure: perc_workers_churning {
     group_label: "Churn Metrics"
-    label: "% Workers Churned"
-    description: "Percentage of churned workers."
-    sql: ${count_workers_churned} / nullif(${count_workers_active_start_of_month},0) ;;
+    label: "% Workers Churning"
+    description: "Percentage of churning workers."
+    sql: ${count_workers_churning} / nullif(${count_workers_active_start_of_month},0) ;;
     type: number
     value_format_name: percent_2
   }
