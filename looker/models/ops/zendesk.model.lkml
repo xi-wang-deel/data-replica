@@ -108,7 +108,7 @@ explore: zendesk_support_deel__events_history_event {
     type: left_outer
     sql_on:${zendesk_support_deel__events_history_event.event_assigned_agent_id} = ${agent.id};;
     relationship: many_to_one
-    fields: [agent.name,agent.support_team, agent.pod_affiliation, agent.user_age, agent.agent_cohort_starting_flag_date, agent.agent_cohort_starting_flag_week]
+    fields: [agent.name, agent.email, agent.support_team, agent.pod_affiliation, agent.user_age, agent.agent_cohort_starting_flag_date, agent.agent_cohort_starting_flag_week]
   }
 }
 
