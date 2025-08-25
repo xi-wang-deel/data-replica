@@ -205,6 +205,7 @@ base as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['review_cycle_id', 'worker_id', 'reviewee_id']) }} as unique_key,
         b.review_cycle_id,
         b.review_cycle_title,
         ut.worker_id,

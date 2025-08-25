@@ -22,11 +22,17 @@ view: fact_deel_pmc_evaluations {
 ##################
 
 #{
+  dimension: unique_key {
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "Primary Key"
+    primary_key: yes
+    }
 
   dimension: review_cycle_id {
     type: string
     sql: ${TABLE}.review_cycle_id ;;
-    description: "Review Cycle, primary Key"
+    description: "Review Cycle ID"
   }
 
   dimension: review_cycle_title {

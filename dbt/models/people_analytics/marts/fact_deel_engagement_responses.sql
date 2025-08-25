@@ -81,6 +81,7 @@ user_table as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['u.worker_id', 'u.survey_title', 'i.question_number']) }} as unique_key,
         u.worker_id,
         u.work_email,
         u.preferred_name,

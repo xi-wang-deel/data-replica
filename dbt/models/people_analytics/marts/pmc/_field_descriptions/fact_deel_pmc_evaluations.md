@@ -1,5 +1,9 @@
 # fact_deel_pmc_evaluations
 
+{% docs fact_deel_pmc_evaluations__unique_key %}
+Surrogate key uniquely identifying each record in the fact_deel_pmc_evaluations table, generated using a combination of review_cycle_id, worker_id, and reviewee_id.
+{% enddocs %}
+
 {% docs fact_deel_pmc_evaluations__self_above_and_beyond %}
 Average self-evaluation score for "I successfully delivered work outcomes over and above my scope of work."
 {% enddocs %}

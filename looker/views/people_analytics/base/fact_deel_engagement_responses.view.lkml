@@ -22,6 +22,12 @@ view: fact_deel_engagement_responses {
 ##################
 
 #{
+  dimension: unique_key {
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "Primary Key"
+    primary_key: yes
+    }
 
   dimension: worker_id {
     type: number

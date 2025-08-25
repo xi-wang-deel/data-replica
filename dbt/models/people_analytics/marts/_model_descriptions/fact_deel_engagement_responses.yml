@@ -7,18 +7,21 @@ models:
     description: |
       This table contains responses to Deel's engagement surveys. Each row represents a response
       to a specific question in the survey, including details about the worker and the survey itself.
-    
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - worker_id
-            - survey_title
-            - question_text
-          config:
-            severity: warn
-            meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc('fact_deel_engagement_responses__unique_key') }}
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - unique:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
       - name: worker_id
         description: |
           {{ doc('ddd_int_employment_terms__worker_id') }}
