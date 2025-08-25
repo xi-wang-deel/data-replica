@@ -1,23 +1,26 @@
--- stg_sentry__project_platform
+-- stg_sentry__project_error_event_tag
 
 {{
   config(
     materialized = 'view',
     schema = 'sentry',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 
 with final as (
     select
         -- Primary Key
+        {{ dbt_utils.generate_surrogate_key(['project_error_event_id', 'value', 'key']) }} as pk,
 
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['project_id', 'platform']) }} as unique_key,
-        project_id,
+        project_error_event_id,
 
         -- Strings
-        platform,
+        value as project_error_event_value,
+        key as project_error_event_key,
+        query as project_error_event_query,
 
         -- Numerics
 
@@ -33,7 +36,7 @@ with final as (
 
         -- Other
 
-    from {{ source('sentry', 'project_platform') }}
+    from {{ source('sentry', 'project_error_event_tag') }}
     where _fivetran_deleted = false
 )
 

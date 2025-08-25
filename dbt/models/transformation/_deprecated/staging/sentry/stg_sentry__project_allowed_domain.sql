@@ -1,25 +1,25 @@
--- stg_sentry__project_issue_stat_daily
+-- stg_sentry__project_allowed_domain
 
 {{
   config(
     materialized = 'view',
     schema = 'sentry',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 
 with final as (
     select
         -- Primary Key
-        {{ dbt_utils.generate_surrogate_key(['project_issue_id', 'index']) }} as pk,
 
         -- IDs
-        project_issue_id,
+        project_id,
 
         -- Strings
+        allowed_domain,
 
         -- Numerics
-        index as project_issue_stat_daily_index,
 
         -- Booleans
         _fivetran_deleted,
@@ -27,14 +27,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
+        _fivetran_synced
 
         -- Semi-structured data
-        twenty_four_hour as project_issue_stat_daily_24h
 
         -- Other
 
-    from {{ source('sentry', 'project_issue_stat_daily') }}
+    from {{ source('sentry', 'project_allowed_domain') }}
     where _fivetran_deleted = false
 )
 

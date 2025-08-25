@@ -64,11 +64,6 @@ issue_link as (
     from {{ ref('stg_jira_deel__issue_link') }}
 ),
 
-sentry_issues as (
-    select *
-    from {{ ref('stg_sentry__project_issue') }}
-),
-
 deel_org_chart as (
     select *
     from {{ ref('int_deel_hr_deel_org_chart') }}
@@ -1287,9 +1282,6 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_14925_sentry_issue_link,
         aifhf.customfield_14970_sentry_datadog_link,
         aifhf.customfield_17014_sentry_issue_type,
-        si.project_issue_title,
-        si.project_issue_user_count,
-        si.project_issue_count,
 
         --AUTOMATION PROJECT
         aifhf.customfield_10018_parent_link,
@@ -1651,8 +1643,6 @@ final as ( -- final to combine all CTEs
             on aifhf.opsf_account_owner_manager = aom.id
         left join resolved_date as resolved
             on ilspr.issue_id = resolved.issue_id
-        left join sentry_issues as si
-            on aifhf.customfield_14925_sentry_issue_link = si.project_issue_sentry_link
         left join csat_agent as csat
             on ilspr.issue_id = csat.issue_id
         left join jira_groups_mapping as jgm

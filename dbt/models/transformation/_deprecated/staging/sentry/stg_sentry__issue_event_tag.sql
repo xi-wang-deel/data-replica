@@ -1,23 +1,26 @@
--- stg_sentry__project_team
+-- stg_sentry__issue_event_tag
 
 {{
   config(
     materialized = 'view',
     schema = 'sentry',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 
 with final as (
     select
         -- Primary Key
-        {{ dbt_utils.generate_surrogate_key(['project_id', 'team_id']) }} as pk,
+        {{ dbt_utils.generate_surrogate_key(['issue_event_id', 'key']) }} as pk,
 
         -- IDs
-        project_id,
-        team_id,
+        issue_event_id,
 
         -- Strings
+        key as issue_event_key,
+        value as issue_event_value,
+        query as issue_event_query,
 
         -- Numerics
 
@@ -33,7 +36,7 @@ with final as (
 
         -- Other
 
-    from {{ source('sentry', 'project_team') }}
+    from {{ source('sentry', 'issue_event_tag') }}
     where _fivetran_deleted = false
 )
 

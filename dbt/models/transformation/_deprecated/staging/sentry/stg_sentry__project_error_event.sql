@@ -4,7 +4,8 @@
   config(
     materialized = 'view',
     schema = 'sentry',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 

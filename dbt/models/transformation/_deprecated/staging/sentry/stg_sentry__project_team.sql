@@ -1,23 +1,24 @@
--- stg_sentry__project_feature
+-- stg_sentry__project_team
 
 {{
   config(
     materialized = 'view',
     schema = 'sentry',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 
 with final as (
     select
         -- Primary Key
-        {{ dbt_utils.generate_surrogate_key(['project_id', 'feature']) }} as pk,
+        {{ dbt_utils.generate_surrogate_key(['project_id', 'team_id']) }} as pk,
 
         -- IDs
         project_id,
+        team_id,
 
         -- Strings
-        feature,
 
         -- Numerics
 
@@ -33,7 +34,7 @@ with final as (
 
         -- Other
 
-    from {{ source('sentry', 'project_feature') }}
+    from {{ source('sentry', 'project_team') }}
     where _fivetran_deleted = false
 )
 

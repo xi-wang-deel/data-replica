@@ -2790,18 +2790,6 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_17014_sentry_issue_type") }}
 
-      - name: project_issue_title
-        description: |
-          {{ doc("stg_sentry__project_issue__project_issue_title") }}
-
-      - name: project_issue_user_count
-        description: |
-          {{ doc("stg_sentry__project_issue__project_issue_user_count") }}
-
-      - name: project_issue_count
-        description: |
-          {{ doc("stg_sentry__project_issue__project_issue_count") }}
-
       - name: all_countries_multiselect
         description: |
           {{ doc("int_jira_deel_issues__all_countries_multiselect") }}

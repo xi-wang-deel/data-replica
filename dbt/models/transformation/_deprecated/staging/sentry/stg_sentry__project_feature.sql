@@ -1,22 +1,24 @@
--- stg_sentry__project_allowed_domain
+-- stg_sentry__project_feature
 
 {{
   config(
     materialized = 'view',
     schema = 'sentry',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 
 with final as (
     select
         -- Primary Key
+        {{ dbt_utils.generate_surrogate_key(['project_id', 'feature']) }} as pk,
 
         -- IDs
         project_id,
 
         -- Strings
-        allowed_domain,
+        feature,
 
         -- Numerics
 
@@ -32,7 +34,7 @@ with final as (
 
         -- Other
 
-    from {{ source('sentry', 'project_allowed_domain') }}
+    from {{ source('sentry', 'project_feature') }}
     where _fivetran_deleted = false
 )
 

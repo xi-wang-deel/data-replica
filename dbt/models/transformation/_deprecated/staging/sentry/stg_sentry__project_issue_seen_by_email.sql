@@ -1,31 +1,32 @@
--- stg_sentry__project_issue_tag
+-- stg_sentry__project_issue_seen_by_email
 
 {{
   config(
     materialized = 'view',
     schema = 'sentry',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 
 with final as (
     select
         -- Primary Key
-        {{ dbt_utils.generate_surrogate_key(['project_issue_id', 'organization_slug', 'name']) }} as pk,
+        {{ dbt_utils.generate_surrogate_key(['project_issue_id', 'id', 'project_issue_seen_by_id']) }} as pk,
 
         -- IDs
+        id as project_issue_seen_by_email_id,
         project_issue_id,
+        project_issue_seen_by_id,
 
         -- Strings
-        organization_slug as project_issue_organization_slug,
-        name as project_issue_tag_name,
-        key as project_issue_tag_key,
+        email as project_issue_seen_by_email,
 
         -- Numerics
-        total_value as project_issue_tag_total_value,
 
         -- Booleans
         _fivetran_deleted,
+        is_verified,
 
         -- Dates
 
@@ -36,7 +37,7 @@ with final as (
 
         -- Other
 
-    from {{ source('sentry', 'project_issue_tag') }}
+    from {{ source('sentry', 'project_issue_seen_by_email') }}
     where _fivetran_deleted = false
 )
 

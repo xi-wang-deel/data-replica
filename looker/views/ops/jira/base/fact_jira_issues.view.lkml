@@ -1695,40 +1695,6 @@ dimension_group: sla_starting_timer{
     Business Owner: nick@deel.com."
   }
 
-  dimension: project_issue_title {
-    label: "Sentry Issue Title"
-    group_label: "Sentry"
-    type: string
-    sql: ${TABLE}.project_issue_title;;
-    description: "Sentry  -
-    label: Sentry Issue Title
-    Source: SENTRY
-    Business Owner: nick@deel.com."
-  }
-
-  dimension: project_issue_user_count {
-    label: "Sentry Issue User Total Count"
-    group_label: "Sentry"
-    type: number
-    sql: ${TABLE}.project_issue_user_count;;
-    description: "Sentry  -
-    label: Sentry Issue User Total Count
-    Source: SENTRY
-    Business Owner: nick@deel.com."
-  }
-
-  dimension: project_issue_count {
-    label: "Sentry Issue Events Total Count"
-    group_label: "Sentry"
-    type: number
-    sql: ${TABLE}.project_issue_count;;
-    description: "Sentry  -
-    label: Sentry Issue Events Total Count
-    Source: SENTRY
-    Business Owner: nick@deel.com."
-  }
-
-
   dimension: amount_to_be_refunded {
     type: string
     sql: ${TABLE}.amount_to_be_refunded ;;

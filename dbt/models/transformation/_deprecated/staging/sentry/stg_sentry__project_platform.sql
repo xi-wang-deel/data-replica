@@ -1,10 +1,11 @@
--- stg_sentry__project_dynamic_sampling_bias
+-- stg_sentry__project_platform
 
 {{
   config(
     materialized = 'view',
     schema = 'sentry',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 
@@ -13,15 +14,15 @@ with final as (
         -- Primary Key
 
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['project_id', 'platform']) }} as unique_key,
         project_id,
-        id as project_dynamic_sampling_bias_id,
 
         -- Strings
+        platform,
 
         -- Numerics
 
         -- Booleans
-        active as is_active,
         _fivetran_deleted,
 
         -- Dates
@@ -33,7 +34,7 @@ with final as (
 
         -- Other
 
-    from {{ source('sentry', 'project_dynamic_sampling_bias') }}
+    from {{ source('sentry', 'project_platform') }}
     where _fivetran_deleted = false
 )
 
