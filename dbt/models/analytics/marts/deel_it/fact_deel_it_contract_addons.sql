@@ -4,7 +4,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_it',
-    tags = ['hofy'],
+    tags = ['bi_daily'],
 ) }}
 
 with final as (
@@ -44,7 +44,7 @@ with final as (
         list_price,
         monthly_price_amount,
         payment_schema_discount,
-        tcv,
+        total_contract_initial_value_amount as tcv,
         total_contract_current_value_amount,
         total_contract_current_value_gbp,
         total_contract_current_value_usd,
@@ -55,7 +55,7 @@ with final as (
 
         -- booleans
         is_core,
-        is_loaner_addon,
+        lower(addon_name) like '%loaner%' as is_loaner_addon,
         is_premium,
 
         -- dates
@@ -64,7 +64,7 @@ with final as (
         billing_start_date,
         created_date
 
-    from {{ ref('stg_hofy_s3__contract_addons') }}
+    from {{ ref('int_deel_it_contract_addons') }}
 
 )
 
