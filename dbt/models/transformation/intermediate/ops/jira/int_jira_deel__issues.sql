@@ -180,6 +180,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
             acf.oshd_subcategory__msa_addendums,
             acf.oshd_subcategory__embedded_payroll_bugs,
             acf.customfield_13771_sub_category_deel_peo_entity,
+            acf.customfield_14625_oshd_subcategory_managed_hr_and_client_consulting,
             acf.customfield_15091_oshd_subcategory_deel_engage_performance,
             acf.customfield_15092_oshd_subcategory_deel_engage_learning,
             acf.customfield_15093_oshd_subcategory_deel_engage_career,
