@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_cdd
+  - name: deel_cdd_stream
     database: raw
     tables:
       - name: cdd_core
@@ -9,8 +9,12 @@ sources:
       - name: cdd_rejection_reasons
       - name: cdd_supplementals
       - name: cdd_users
-      - name: legal_entity_onboarding_info
       - name: organization_to_cdd_flows
       - name: product_requirements
       - name: rejection_reasons
+  
+  - name: deel_cdd
+    database: raw
+    tables:
+      - name: legal_entity_onboarding_info
       - name: transitioning_legal_entities

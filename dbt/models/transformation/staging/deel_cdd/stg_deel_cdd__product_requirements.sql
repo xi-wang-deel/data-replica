@@ -24,17 +24,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
-        updated_at,
-        created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
-        products_config
+        parse_json(products_config) as products_config
 
         -- Other
 
-    from {{ source('deel_cdd', 'product_requirements') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_cdd_stream', 'product_requirements') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -25,22 +25,22 @@ with final as (
         -- Numerics
 
         -- Booleans
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        updated_at,
-        _fivetran_synced,
-        created_at
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_cdd', 'cdd_core') }}
+    from {{ source('deel_cdd_stream', 'cdd_core') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and
         deleted_at is null
 )

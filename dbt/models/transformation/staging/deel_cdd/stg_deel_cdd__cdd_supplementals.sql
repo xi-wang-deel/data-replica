@@ -18,7 +18,7 @@ with final as (
         organization_id,
 
         -- Strings
-        transaction_monthly_volume,
+        null::varchar as transaction_monthly_volume,
         status,
 
         -- Numerics
@@ -30,18 +30,18 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        created_at,
-        _fivetran_synced,
-        formation_date
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        formation_date::timestamp_tz as formation_date
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_cdd', 'cdd_supplementals') }}
+    from {{ source('deel_cdd_stream', 'cdd_supplementals') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and
         deleted_at is null
 )

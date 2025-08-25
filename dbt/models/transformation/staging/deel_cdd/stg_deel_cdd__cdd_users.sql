@@ -32,19 +32,19 @@ with final as (
         -- Dates
 
         -- Timestamps
-        dob,
-        created_at,
-        _fivetran_synced,
-        updated_at,
+        dob::timestamp_tz as dob,
+        created_at::timestamp_tz as created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        responsibilities
+        parse_json(responsibilities) as responsibilities
 
         -- Other
 
-    from {{ source('deel_cdd', 'cdd_users') }}
+    from {{ source('deel_cdd_stream', 'cdd_users') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and
         deleted_at is null
 )
