@@ -471,6 +471,22 @@ explore: fact_payslips {
     sql_on: ${fact_payroll_cycles.organization_id} = ${dim_organization.organization_id} ;;
   }
 
+  join: rpt_payroll_quality_by_contract {
+    view_label: "Payroll Quality by Contract"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_payroll_processing.employment_payroll_event_id} = ${rpt_payroll_quality_by_contract.employment_payroll_event_id} ;;
+  }
+
+  join: payroll_qa_flags {
+    view_label: "Payslip QA Flags"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:
+    ${fact_payslips.payroll_event_external_id} = ${payroll_qa_flags.payroll_event_id}
+    AND ${fact_payslips.contract_oid} = ${payroll_qa_flags.contract_oid}
+    AND ${payroll_qa_flags.qa_type} IN ('gp_payslips','eor_payslips') ;;
+  }
 
 }
 
