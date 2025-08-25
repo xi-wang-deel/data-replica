@@ -149,4 +149,8 @@ models:
       - name: sent_for_processing_at
         description: |
           {{ doc("stg_deel_public__equity_tax_events__sent_for_processing_at") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__created_by") }}
       

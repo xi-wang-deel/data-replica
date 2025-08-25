@@ -139,3 +139,7 @@ Timestamp when the record is updated
 {% docs stg_deel_public__equity_tax_events__sent_for_processing_at %}
 The date when the event was sent for processing
 {% enddocs %}
+
+{% docs stg_deel_public__equity_tax_events__created_by %}
+Creator of the Equity tax event (Admin or Client)
+{% enddocs %}

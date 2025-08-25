@@ -523,28 +523,12 @@ product_admin_tags as (
     group by 1
 ),
 
-client_submitted_equity_tax_events as (
+submitted_equity_tax_events as (
     select
         contract_id,
-        count(distinct equity_tax_event_id) as count_equity_tax_events_by_client
+        count(distinct case when created_by = 'CLIENT' then equity_tax_event_id end) as count_equity_tax_events_by_client,
+        count(distinct case when created_by = 'ADMIN' then equity_tax_event_id end) as count_equity_tax_events_by_deel_admin
     from {{ ref('stg_deel_public__equity_tax_events') }}
-    where verification_status = 'SENT_FOR_PROCESSING'
-    group by all
-),
-
-admin_submitted_equity_tax_events as (
-    select
-        ege.contract_id,
-        count(distinct ege.equity_grant_event_id) as count_equity_tax_events_by_deel_admin
-    from {{ ref('stg_deel_public__equity_grant_events') }} as ege
-        inner join {{ ref('stg_deel_public__equity_payroll_cycles') }} as epc
-            on ege.equity_payroll_cycle_id = epc.equity_payroll_cycle_id
-    where
-        ege.equity_grant_event_id not in (
-            select ete.equity_grant_event_id
-            from {{ ref('stg_deel_public__equity_tax_events') }} as ete
-            where ete.verification_status = 'SENT_FOR_PROCESSING'
-        )
     group by all
 ),
 
@@ -1082,8 +1066,8 @@ final as (
         movements.activated_at_next,
 
         -- Equity
-        client_equity_tax.count_equity_tax_events_by_client,
-        admin_equity_tax.count_equity_tax_events_by_deel_admin,
+        equity_tax_events.count_equity_tax_events_by_client,
+        equity_tax_events.count_equity_tax_events_by_deel_admin,
 
         -- Benefits offer and enrollment fields ONLY GP & EOR on 8 JULY 2025
         bf.is_healthcare_benefit_offered,
@@ -1288,10 +1272,8 @@ final as (
 
         left join abandoned_ic_contract
             on contracts.contract_id = abandoned_ic_contract.contract_id
-        left join client_submitted_equity_tax_events as client_equity_tax
-            on contracts.contract_id = client_equity_tax.contract_id
-        left join admin_submitted_equity_tax_events as admin_equity_tax
-            on contracts.contract_id = admin_equity_tax.contract_id
+        left join submitted_equity_tax_events as equity_tax_events
+            on contracts.contract_id = equity_tax_events.contract_id
         left join benefits_flags as bf
             on contracts.contract_id = bf.contract_id
 

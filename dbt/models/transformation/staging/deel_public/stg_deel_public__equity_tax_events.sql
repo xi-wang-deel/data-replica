@@ -43,6 +43,7 @@ with final as (
         exercise_price,
         withheld_tax_local_currency,
         total_taxes_withheld,
+        created_by,
 
         -- Booleans
         archived as is_archived,
