@@ -5619,6 +5619,17 @@ dimension_group: sla_starting_timer{
     Business Owner: mihir.vibhu@deel.com."
   }
 
+  dimension: customfield_23249_do_you_know_pf_owner {
+    type: string
+    label: "Which Product Feature or Product team your feedback belongs?"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_23249_do_you_know_pf_owner ;;
+    description: "Product Feedback: Do you know which Product Feature or Product team your feedback belongs? -
+    label: Do you know which Product Feature or Product team your feedback belongs? -
+    Source: JIRA - customfield_23249 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
   dimension: customfield_15990_is_revenue_at_risk_feedback_or_escalation {
     type: string
     label: "Revenue at Risk Feedback or Escalation?"

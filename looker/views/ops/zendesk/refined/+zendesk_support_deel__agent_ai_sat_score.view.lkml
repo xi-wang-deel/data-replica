@@ -22,11 +22,19 @@ view: +zendesk_support_deel__agent_ai_sat_score {
 #{
 
   parameter: ai_sat_score_threshold {
-    label: "AI SAT Score Threshold"
+    label: "Deel AI SAT Score Threshold"
     group_label: "Parameters"
     type: number
     default_value: "3"
-    description: "Filter to show only tickets with a SAT score above this threshold."
+    description: "Filter to show only tickets with a Deel SAT score above this threshold."
+  }
+
+  parameter: agent_ai_sat_score_threshold {
+    label: "Agent AI SAT Score Threshold"
+    group_label: "Parameters"
+    type: number
+    default_value: "3"
+    description: "Filter to show only tickets with a Agent SAT score above this threshold."
   }
 
 #}
@@ -50,16 +58,16 @@ view: +zendesk_support_deel__agent_ai_sat_score {
 #{
 
   dimension: has_agent_csat {
-    label: "Has also Agent CSAT?"
-    group_label: "2 - AI Analysis"
+    label: "Deel AI SAT Has also Agent CSAT?"
+    group_label: "3 - Deel AISAT"
     type: yesno
     sql: ${agent_csat_score} IS NOT NULL ;;
     description: "Indicates whether the ticket also has an Agent CSAT score."
   }
 
   dimension: sat_csat_difference_bucket {
-    label: "SAT vs CSAT Difference Bucket"
-    group_label: "2 - AI Analysis"
+    label: "Deeel AI SAT vs CSAT Difference Bucket"
+    group_label: "3 - Deel AISAT"
     type: string
     sql:
     CASE
@@ -93,9 +101,11 @@ view: +zendesk_support_deel__agent_ai_sat_score {
     drill_fields: [ai_analysis_fields*]
   }
 
+  ##Deel AISAT = E2E customer experience (strict, client-perspective, product-owned). to track Deel’s global support experience quality.
+
   measure: avg_final_sat_score {
-    label: "AI SAT Score AVG"
-    group_label: "2 - AI Analysis"
+    label: "Deel AISAT Score AVG"
+    group_label: "3 - Deel AISAT"
     type: average
     sql: ${final_sat_score} ;;
     value_format: "0.00"
@@ -105,7 +115,7 @@ view: +zendesk_support_deel__agent_ai_sat_score {
 
   measure: avg_agent_csat_score {
     label: "End-User CSAT Score AVG"
-    group_label: "3 - ZD End-User CSAT"
+    group_label: "5 - ZD End-User CSAT"
     type: average
     sql: ${agent_csat_score} ;;
     description: "Average End-user CSAT score for agents."
@@ -113,8 +123,8 @@ view: +zendesk_support_deel__agent_ai_sat_score {
   }
 
   measure: low_sat_tickets {
-    label: "AI SAT Score below threshold Count"
-    group_label: "2 - AI Analysis"
+    label: "Deel AI SAT Score below threshold Count"
+    group_label: "3 - Deel AISAT"
     type: number
     sql: COUNT(CASE WHEN ${final_sat_score} < {% parameter ai_sat_score_threshold %} THEN 1 END);;
     description: "Count of tickets where the AI SAT score is below the defined threshold in the parameter."
@@ -122,8 +132,8 @@ view: +zendesk_support_deel__agent_ai_sat_score {
   }
 
   measure: low_sat_tickets_percentage {
-    label: "AI SAT Score below threshold % "
-    group_label: "2 - AI Analysis"
+    label: "Deel AI SAT Score below threshold % "
+    group_label: "3 - Deel AISAT"
     type: number
     sql: (COUNT(CASE WHEN ${final_sat_score} < {% parameter ai_sat_score_threshold %} THEN 1 END) / NULLIF(${count_tickets}, 0));;
     value_format: "0.0%"
@@ -132,8 +142,8 @@ view: +zendesk_support_deel__agent_ai_sat_score {
   }
 
   measure: avg_customer_sentiment_score {
-    label: "AI SAT Sentiment Score AVG"
-    group_label: "2 - AI Analysis"
+    label: "Deel AI SAT Sentiment Score AVG"
+    group_label: "3 - Deel AISAT"
     type: average
     sql: ${customer_sentiment_score} ;;
     description: "Average Customer Sentiment Score."
@@ -141,8 +151,8 @@ view: +zendesk_support_deel__agent_ai_sat_score {
   }
 
   measure: avg_agent_communication_score {
-    label: "AI SAT Communication Score AVG"
-    group_label: "2 - AI Analysis"
+    label: "Deel AI SAT Communication Score AVG"
+    group_label: "3 - Deel AISAT"
     type: average
     sql: ${agent_communication_score} ;;
     description: "Average Agent Communication Score."
@@ -150,8 +160,8 @@ view: +zendesk_support_deel__agent_ai_sat_score {
   }
 
   measure: avg_resolution_score {
-    label: "AI SAT Resolution Score AVG"
-    group_label: "2 - AI Analysis"
+    label: "Deel AI SAT Resolution Score AVG"
+    group_label: "3 - Deel AISAT"
     type: average
     sql: ${resolution_score} ;;
     description: "Average Resolution Score."
@@ -159,8 +169,8 @@ view: +zendesk_support_deel__agent_ai_sat_score {
   }
 
   measure: avg_operational_metrics_score {
-    label: "AI SAT Operational Metrics Score AVG"
-    group_label: "2 - AI Analysis"
+    label: "Deel AI SAT Operational Metrics Score AVG"
+    group_label: "3 - Deel AISAT"
     type: average
     sql: ${operational_metrics_score} ;;
     description: "Average Operational Metrics Score."
@@ -168,12 +178,58 @@ view: +zendesk_support_deel__agent_ai_sat_score {
   }
 
   measure: sat_score_vs_csat_difference {
-    label: "AI SAT vs End-User SAT delta"
-    group_label: "4 - AI Vs End-User SAT Comparison"
+    label: "Deel AI SAT vs End-User SAT delta"
+    group_label: "6 - AI Vs End-User SAT Comparison"
     type: average
     value_format: "0.0"
     sql: ${final_sat_score} - ${agent_csat_score} ;;
     description: "Difference between AI SAT score and agent CSAT score."
+    drill_fields: [ai_analysis_fields*]
+  }
+
+
+  ##Agent AISAT = agent performance fairness (agent-perspective, ops-owned). to evaluate/compare agents fairly.
+
+  measure: avg_agent_aisat_operational_metrics_score {
+    label: "Agent AISAT Operational Metrics Score AVG"
+    group_label: "4 - Agent AISAT"
+    type: average
+    sql: ${agent_aisat_operational_metrics_score} ;;
+    description: "Average score assigned by the agent AISAT for operational metrics."
+  }
+
+  measure: avg_agent_aisat_final_score {
+    label: "Agent AISAT Final Score AVG"
+    group_label: "4 - Agent AISAT"
+    type: average
+    sql: ${agent_aisat_final_score} ;;
+    description: "Average final overall score assigned by the agent AISAT."
+  }
+
+  measure: avg_agent_aisat_resolution_score {
+    label: "Agent AISAT Resolution Score AVG"
+    group_label: "4 - Agent AISAT"
+    type: average
+    sql: ${agent_aisat_resolution_score} ;;
+    description: "Average resolution score assigned by the agent AISAT."
+  }
+
+  measure: low_agent_aisat_tickets {
+    label: "Agent AISAT Score below threshold Count"
+    group_label: "4 - Agent AISAT"
+    type: number
+    sql: COUNT(CASE WHEN ${agent_aisat_final_score} < {% parameter agent_aisat_score_threshold %} THEN 1 END);;
+    description: "Count of tickets where the Agent AISAT score is below the defined threshold in the parameter."
+    drill_fields: [ai_analysis_fields*]
+  }
+
+  measure: low_agent_aisat_tickets_percentage {
+    label: "Agent AISAT Score below threshold %"
+    group_label: "4 - Agent AISAT"
+    type: number
+    sql: (COUNT(CASE WHEN ${agent_aisat_final_score} < {% parameter agent_aisat_score_threshold %} THEN 1 END) / NULLIF(${count_tickets}, 0));;
+    value_format: "0.0%"
+    description: "Percentage of tickets where the Agent AISAT score is below the threshold."
     drill_fields: [ai_analysis_fields*]
   }
 
