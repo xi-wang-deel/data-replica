@@ -122,6 +122,23 @@ commits_by_pr as (
         all
 ),
 
+/*
+Many PRs are attributed to "Deel Devops", which happens every time there is a cherry pick or a PR created from the Github UI.
+To have a more accurate representation of PR authorship, we replace the "Deel Devops" user ID with the actual author of the work.
+*/
+pull_request_author as (
+    select
+        p.pull_request_id,
+        -- Replace Deel Devops user ID with the user ID of the author of the first commit within the PR, else keep original user_id
+        -- In order to group by pull_request_id, we use any_value to get the user_id, there is a 1-1 relationship.
+        case when any_value(p.user_id) = 107030628 then min_by(a.author_user_id, a.first_commit_at) else any_value(p.user_id) end as user_id
+    from pull_requests as p
+        left join commits_by_pr_author as a
+            on p.pull_request_id = a.pull_request_id
+    group by
+        p.pull_request_id
+),
+
 final as (
     select
         -- IDs
@@ -130,7 +147,7 @@ final as (
         pr.head_repo_id as repository_id,
         -- Strings
         repo.repository_name,
-        pr.user_id as pr_author_id,
+        pra.user_id as pr_author_id,
         u.user_name as pr_author_name,
         u.user_email as pr_author_email,
         u.user_team as pr_author_team,
@@ -173,6 +190,8 @@ final as (
         commit_pr.authors as authors_contributions
     from
         pull_requests as pr
+        left join pull_request_author as pra
+            on pr.pull_request_id = pra.pull_request_id
         left join changes_by_pr as changes_by_pr
             on pr.pull_request_id = changes_by_pr.pull_request_id
         left join commits_by_pr as commit_pr
@@ -180,7 +199,7 @@ final as (
         left join repository as repo
             on pr.head_repo_id = repo.repository_id
         left join users as u
-            on pr.user_id = u.user_id
+            on pra.user_id = u.user_id
 )
 
 
