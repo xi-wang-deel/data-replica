@@ -48,3 +48,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("fact_mobility_subscriptions__updated_at") }}
+
+      - name: first_vmf_date
+        description: |
+          {{ doc("fact_mobility_subscriptions__first_vmf_date") }}
+
+      - name: quote_creation_agent
+        description: |
+          {{ doc("fact_mobility_subscriptions__quote_creation_agent") }}

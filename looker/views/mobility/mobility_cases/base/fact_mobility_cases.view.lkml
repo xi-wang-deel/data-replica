@@ -75,12 +75,6 @@ view: fact_mobility_cases {
     description: "Visa applicant profile id"
   }
 
-  dimension: paralegal_agent_id {
-    type: string
-    sql: ${TABLE}.paralegal_agent_id ;;
-    description: "Paralegal agent id"
-  }
-
   dimension: applicant_hris_profile_id {
     type: string
     sql: ${TABLE}.applicant_hris_profile_id ;;
@@ -584,53 +578,54 @@ view: fact_mobility_cases {
     description: "how many days have passed since the client was last informed of a case change"
   }
 
-  dimension: median_hours_to_sla {
-    type: number
-    sql: ${TABLE}.median_hours_to_sla;;
-    description: "how many days it takes on median to complete cases of this type/visa/country"
-  }
-
-  dimension: average_hours_to_sla {
-    type: number
-    sql: ${TABLE}.average_hours_to_sla;;
-    description: "how many days it takes on average to complete cases of this type/visa/country"
-  }
-
   dimension: days_difference_to_expected_completion_date {
     type: number
     sql: ${TABLE}.days_difference_to_expected_completion_date ;;
     description: "Amount of days between processed date and expected completion date"
   }
 
-  dimension: ae_agent_name {
-    type: string
-    sql: ${TABLE}.ae_agent_name ;;
-    description: "The name of the AE agent that was assigned to the case"
+  dimension: has_ae_agent {
+    type: yesno
+    sql: ${TABLE}.has_ae_agent ;;
+    description: "Case has an AE agent attached"
+    group_label: "Agent Attachment Data"
   }
 
-  dimension: gsc_agent_name {
-    type: string
-    sql: ${TABLE}.gsc_agent_name ;;
-    description: "The name of the GSC agent that was assigned to the case"
+  dimension: has_attorney_agent {
+    type: yesno
+    sql: ${TABLE}.has_attorney_agent ;;
+    description: "Case has an Attorney agent attached"
+    group_label: "Agent Attachment Data"
   }
 
-  dimension: paralegal_agent_name {
-    type: string
-    sql: ${TABLE}.paralegal_agent_name ;;
-    description: "The name of the Paralegal agent that was assigned to the case"
+  dimension: has_gsc_agent {
+    type: yesno
+    sql: ${TABLE}.has_gsc_agent ;;
+    description: "Case has an GSC agent attached"
+    group_label: "Agent Attachment Data"
   }
 
-  dimension: attorney_agent_name {
-    type: string
-    sql: ${TABLE}.attorney_agent_name ;;
-    description: "The name of the Attorney agent that was assigned to the case"
+  dimension: has_print_and_ship_agent {
+    type: yesno
+    sql: ${TABLE}.has_print_and_ship_agent ;;
+    description: "Case has a Print & Ship agent attached"
+    group_label: "Agent Attachment Data"
   }
 
-  dimension: print_ship_agent_name {
-    type: string
-    sql: ${TABLE}.print_ship_agent_name ;;
-    description: "The name of the Print and Ship agent that was assigned to the case"
+  dimension: has_csm_agent {
+    type: yesno
+    sql: ${TABLE}.has_csm_agent ;;
+    description: "Case has an CSM agent attached"
+    group_label: "Agent Attachment Data"
   }
+
+  dimension: has_paralegal_agent {
+    type: yesno
+    sql: ${TABLE}.has_paralegal_agent ;;
+    description: "Case has an Paralega agent attached"
+    group_label: "Agent Attachment Data"
+  }
+
 
   dimension: current_process_status {
     type: string

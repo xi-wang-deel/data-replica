@@ -9,6 +9,13 @@
   )
 }}
 
+{% set agents = dbt_utils.get_column_values(
+        table=ref('stg_deel_mobility__agents'),
+        column='type',
+        where="type is not null",
+        default=['None']
+) %}
+
 with last_document as (
 -- we get the last document type id for every case
     select
@@ -29,27 +36,6 @@ cases as (
             on c.case_type_id = t.case_type_id
         left join last_document as ld
             on c.case_id = ld.case_id
-),
-
-case_agents as ( --getting all the names of the Case team in the UI
-    select
-        cases.case_id,
-        ae.name as ae_agent_name,
-        gsc.name as gsc_agent_name,
-        paralegal.name as paralegal_agent_name,
-        attorney.name as attorney_agent_name,
-        print_ship.name as print_ship_agent_name
-    from cases
-        left join {{ ref('int_profile') }} as ae
-            on cases.ae_agent_id = ae.profile_uuid
-        left join {{ ref('int_profile') }} as gsc
-            on cases.gsc_agent_id = gsc.profile_uuid
-        left join {{ ref('int_profile') }} as paralegal
-            on cases.paralegal_agent_id = paralegal.profile_uuid
-        left join {{ ref('int_profile') }} as attorney
-            on cases.attorney_agent_id = attorney.profile_uuid
-        left join {{ ref('int_profile') }} as print_ship
-            on cases.print_ship_agent_id = print_ship.profile_uuid
 ),
 
 shipped_processes as (--getting every case that passed the application_shipped status. This is done so we can create a leader board for shipped cases per deel employee
@@ -155,20 +141,6 @@ vendor_tags as (
     group by 1
 ),
 
-sla_times as (
--- we want to get the median sla expected time since creation for cases divided by country, type and visa
-    select
-        c.country,
-        c.case_type_name,
-        coalesce(c.document_type_id, 'none') as document_type_id,
-        median(datediff('hours', c.created_at, c.expected_completion_date)) as median_hours_to_sla,
-        avg(datediff('hours', c.created_at, c.expected_completion_date)) as avg_hours_to_sla
-    from
-        cases as c
-    group by
-        1, 2, 3
-),
-
 last_public_note as (
 -- we get the last note added for the client to see, this will tell us the last time they were updated
     select
@@ -207,6 +179,20 @@ petitions_ai as (
     from {{ ref('int_mobility_petitions_ai') }}
 ),
 
+agents_data as (
+    select
+        ca.case_id,
+        {% for agent in agents %}
+            boolor_agg(a.type = '{{ agent }}') as has_{{ agent }}_agent
+        {% if not loop.last %}, {% endif %}
+        {% endfor %}
+    from
+        {{ ref('int_mobility_case_agents') }} as ca
+        left join {{ ref('stg_deel_mobility__agents') }} as a
+            on ca.agent_id = a.agent_id
+    group by 1
+),
+
 final as (
     select
         -- ids
@@ -218,7 +204,6 @@ final as (
         cases.organization_id,
         cases.updated_by_id,
         cases.created_by_id,
-        cases.paralegal_agent_id,
         cases.group_id,
         pr.profile_id as applicant_profile_id,
         hris.hris_profile_id as applicant_hris_profile_id,
@@ -284,15 +269,11 @@ final as (
         completed.closed_at::date < cases.expected_completion_date as is_completed_before_eta,
         datediff('days', cases.expected_completion_date, coalesce(cases.closed_at::date, current_date))
             as days_difference_to_expected_completion_date,
-        slas.median_hours_to_sla,
-        slas.avg_hours_to_sla,
 
         -- agents data
-        agents.ae_agent_name,
-        agents.gsc_agent_name,
-        agents.paralegal_agent_name,
-        agents.attorney_agent_name,
-        agents.print_ship_agent_name,
+        {% for agent in agents %}
+            ad.has_{{ agent }}_agent,
+        {% endfor %}
         shipped.shipping_agent_name,
         f_shipped.shipping_agent_name as first_shipping_agent_name,
 
@@ -345,8 +326,6 @@ final as (
             on cases.applicant_id = pr.profile_uuid
         left join {{ ref('stg_deel_public__hris_profiles') }} as hris
             on cases.applicant_id = hris.hris_profile_oid
-        left join case_agents as agents
-            on cases.case_id = agents.case_id
         left join shipped_processes as shipped
             on cases.case_id = shipped.case_id
         left join first_shipped_processes as f_shipped
@@ -363,13 +342,6 @@ final as (
             on cases.case_id = ctag.case_id
         left join vendor_tags as vtag
             on cases.case_id = vtag.case_id
-        left join sla_times as slas
-            on
-                cases.case_type_name = slas.case_type_name
-                and
-                cases.country = slas.country
-                and
-                coalesce(cases.document_type_id, 'none') = slas.document_type_id
         left join last_public_note as lpn
             on cases.case_id = lpn.case_id
         left join processes_purpose as purpose
@@ -378,6 +350,8 @@ final as (
             on cases.current_process_id = psad.process_id
         left join petitions_ai as pai
             on cases.case_id = pai.case_id
+        left join agents_data as ad
+            on cases.case_id = ad.case_id
 )
 
 select *

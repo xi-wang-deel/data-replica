@@ -19,25 +19,53 @@ with fee_discount as (
     group by entity_tags.organization_id
 ),
 
+first_vmf_revenue as (
+    select
+        contract_id,
+        min(revenue_date) as first_vmf_date
+    from {{ ref('rev_mobility') }}
+    where report_type in ('eor_visa_management_fee')
+    group by 1
+),
+
+quote_creation_agent as (
+-- we need to get the last agent that created a quote for the contract, as this is the most likely to have created the VMF quote
+    select
+        c.contract_id,
+        pq.quote_creation_agent
+    from
+        {{ ref('int_mobility_cases') }} as c
+        join {{ ref('int_mobility_processes') }} as p
+            on c.case_id = p.case_id
+        join {{ ref('int_mobility_process_quotes') }} as pq
+            on p.process_id = pq.process_id
+    where pq.quote_creation_agent is not null
+    qualify row_number() over (partition by c.contract_id order by pq.created_at desc) = 1
+),
+
 final as (
     select
         sub.subscription_id,
         sub.profile_id,
         sub.contract_oid,
-        fc.contract_id,
+        con.contract_id,
         fd.organization_id is null as has_visa_management_fee_discount,
         sub.management_fee_amount,
         sub.management_fee_amount_usd,
         sub.management_fee_local_currency,
+        vmf.first_vmf_date,
+        qca.quote_creation_agent,
         sub.created_at,
         sub.updated_at
     from {{ ref('stg_deel_mobility__subscriptions') }} as sub
-        left join {{ ref('stg_deel_public__contract') }} as fc
-            on sub.contract_oid = fc.contract_oid
-        left join {{ ref('base_team') }} as bt
-            on fc.team_id = bt.team_id
+        left join {{ ref('int_contracts') }} as con
+            on sub.contract_oid = con.contract_oid
         left join fee_discount as fd
-            on bt.organization_id = fd.organization_id
+            on con.organization_id = fd.organization_id
+        left join first_vmf_revenue as vmf
+            on con.contract_id = vmf.contract_id
+        left join quote_creation_agent as qca
+            on con.contract_id = qca.contract_id
 )
 
 select * from final

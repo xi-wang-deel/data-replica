@@ -4,9 +4,9 @@ models:
   - name: int_mobility_cases
     config:
       group: deelhr_engage_onboarding
-    description: |
+    description:  |
 
-      Table that contains all data related to deel mobility cases
+      Int table for mobility case transformations, this is the core model for the immigration team
 
     columns:
       - name: case_id
@@ -16,33 +16,89 @@ models:
           - unique
           - not_null
 
-      - name: contract_oid
+      - name: applicant_hris_profile_id
         description: |
-          {{ doc("int_mobility_cases__contract_oid") }}
-
-      - name: paralegal_agent_id
-        description: |
-          {{ doc("int_mobility_cases__paralegal_agent_id") }}
+          {{ doc("int_mobility_cases__applicant_hris_profile_id") }}
 
       - name: applicant_id
         description: |
           {{ doc("int_mobility_cases__applicant_id") }}
 
+      - name: applicant_profile_id
+        description: |
+          {{ doc("int_mobility_cases__applicant_profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_mobility_cases__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_mobility_cases__contract_oid") }}
+
+      - name: created_by_id
+        description: |
+          {{ doc("int_mobility_cases__created_by_id") }}
+
+      - name: current_process_assignee_id
+        description: |
+          {{ doc("int_mobility_cases__current_process_assignee_id") }}
+
+      - name: current_process_id
+        description: |
+          {{ doc("int_mobility_cases__current_process_id") }}
+
+      - name: document_type_id
+        description: |
+          {{ doc("int_mobility_cases__document_type_id") }}
+
+      - name: draft_contract_oid
+        description: |
+          {{ doc("int_mobility_cases__draft_contract_oid") }}
+
+      - name: group_id
+        description: |
+          {{ doc("int_mobility_cases__group_id") }}
+
       - name: new_case_id
         description: |
           {{ doc("int_mobility_cases__new_case_id") }}
+
+      - name: old_process_id
+        description: |
+          {{ doc("int_mobility_cases__old_process_id") }}
 
       - name: organization_id
         description: |
           {{ doc("int_mobility_cases__organization_id") }}
 
-      - name: paralegal_agent
+      - name: previous_completed_case_id
         description: |
-          {{ doc("int_mobility_cases__paralegal_agent") }}
+          {{ doc("int_mobility_cases__previous_completed_case_id") }}
 
       - name: updated_by_id
         description: |
           {{ doc("int_mobility_cases__updated_by_id") }}
+
+      - name: applicant_email
+        description: |
+          {{ doc("int_mobility_cases__applicant_email") }}
+
+      - name: applicant_name
+        description: |
+          {{ doc("int_mobility_cases__applicant_name") }}
+
+      - name: applicant_type
+        description: |
+          {{ doc("int_mobility_cases__applicant_type") }}
+
+      - name: case_migration_status
+        description: |
+          {{ doc("int_mobility_cases__case_migration_status") }}
+
+      - name: case_purposes
+        description: |
+          {{ doc("int_mobility_cases__case_purposes") }}
 
       - name: case_type_name
         description: |
@@ -60,25 +116,161 @@ models:
         description: |
           {{ doc("int_mobility_cases__country") }}
 
+      - name: current_process_assignee
+        description: |
+          {{ doc("int_mobility_cases__current_process_assignee") }}
+
+      - name: current_process_description
+        description: |
+          {{ doc("int_mobility_cases__current_process_description") }}
+
+      - name: current_process_status
+        description: |
+          {{ doc("int_mobility_cases__current_process_status") }}
+
+      - name: current_process_type_name
+        description: |
+          {{ doc("int_mobility_cases__current_process_type_name") }}
+
+      - name: days_since_last_client_update
+        description: |
+          {{ doc("int_mobility_cases__days_since_last_client_update") }}
+
       - name: days_to_close
         description: |
           {{ doc("int_mobility_cases__days_to_close") }}
 
-      - name: int_region
+      - name: deel_region
         description: |
-          {{ doc("int_mobility_cases__int_region") }}
+          {{ doc("int_mobility_cases__deel_region") }}
+
+      - name: first_shipping_agent_name
+        description: |
+          {{ doc("int_mobility_cases__first_shipping_agent_name") }}
+
+      - name: has_ae_agent
+        description: |
+          {{ doc("int_mobility_cases__has_ae_agent") }}
+
+      - name: has_attorney_agent
+        description: |
+          {{ doc("int_mobility_cases__has_attorney_agent") }}
+
+      - name: has_csm_agent
+        description: |
+          {{ doc("int_mobility_cases__has_csm_agent") }}
+
+      - name: has_external_note
+        description: |
+          {{ doc("int_mobility_cases__has_external_note") }}
+
+      - name: has_gsc_agent
+        description: |
+          {{ doc("int_mobility_cases__has_gsc_agent") }}
+
+      - name: has_linked_cases
+        description: |
+          {{ doc("int_mobility_cases__has_linked_cases") }}
 
       - name: has_new_case
         description: |
           {{ doc("int_mobility_cases__has_new_case") }}
 
+      - name: has_paralegal_agent
+        description: |
+          {{ doc("int_mobility_cases__has_paralegal_agent") }}
+
+      - name: has_previous_case
+        description: |
+          {{ doc("int_mobility_cases__has_previous_case") }}
+
+      - name: has_print_and_ship_agent
+        description: |
+          {{ doc("int_mobility_cases__has_print_and_ship_agent") }}
+
+      - name: has_worker_signup
+        description: |
+          {{ doc("int_mobility_cases__has_worker_signup") }}
+
+      - name: is_application_case
+        description: |
+          {{ doc("int_mobility_cases__is_application_case") }}
+
+      - name: is_completed
+        description: |
+          {{ doc("int_mobility_cases__is_completed") }}
+
+      - name: is_completed_before_eta
+        description: |
+          {{ doc("int_mobility_cases__is_completed_before_eta") }}
+
+      - name: is_converted
+        description: |
+          {{ doc("int_mobility_cases__is_converted") }}
+
+      - name: is_eta_breached
+        description: |
+          {{ doc("int_mobility_cases__is_eta_breached") }}
+
+      - name: is_fast_track
+        description: |
+          {{ doc("int_mobility_cases__is_fast_track") }}
+
+      - name: is_for_client
+        description: |
+          {{ doc("int_mobility_cases__is_for_client") }}
+
       - name: is_onboarding
         description: |
           {{ doc("int_mobility_cases__is_onboarding") }}
 
+      - name: is_previous_completed_case_application
+        description: |
+          {{ doc("int_mobility_cases__is_previous_completed_case_application") }}
+
+      - name: is_quote_approved
+        description: |
+          {{ doc("int_mobility_cases__is_quote_approved") }}
+
+      - name: is_vendor
+        description: |
+          {{ doc("int_mobility_cases__is_vendor") }}
+
+      - name: is_worker_signup_expected
+        description: |
+          {{ doc("int_mobility_cases__is_worker_signup_expected") }}
+
+      - name: last_external_note
+        description: |
+          {{ doc("int_mobility_cases__last_external_note") }}
+
       - name: new_case_type_name
         description: |
           {{ doc("int_mobility_cases__new_case_type_name") }}
+
+      - name: number_of_awaiting_documents_statuses
+        description: |
+          {{ doc("int_mobility_cases__number_of_awaiting_documents_statuses") }}
+
+      - name: origin
+        description: |
+          {{ doc("int_mobility_cases__origin") }}
+
+      - name: previous_completed_case_type_name
+        description: |
+          {{ doc("int_mobility_cases__previous_completed_case_type_name") }}
+
+      - name: salesforce_url
+        description: |
+          {{ doc("int_mobility_cases__salesforce_url") }}
+
+      - name: shipping_agent_name
+        description: |
+          {{ doc("int_mobility_cases__shipping_agent_name") }}
+
+      - name: shown_to_applicant_after_closure
+        description: |
+          {{ doc("int_mobility_cases__shown_to_applicant_after_closure") }}
 
       - name: status
         description: |
@@ -92,62 +284,71 @@ models:
         description: |
           {{ doc("int_mobility_cases__used_petition_ai") }}
 
+      - name: vendor_name
+        description: |
+          {{ doc("int_mobility_cases__vendor_name") }}
+
       - name: closed_at
         description: |
           {{ doc("int_mobility_cases__closed_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("int_mobility_cases__completed_at") }}
+
+      - name: converted_at
+        description: |
+          {{ doc("int_mobility_cases__converted_at") }}
 
       - name: created_at
         description: |
           {{ doc("int_mobility_cases__created_at") }}
 
+      - name: current_process_last_status_change_at
+        description: |
+          {{ doc("int_mobility_cases__current_process_last_status_change_at") }}
+
       - name: days_difference_to_expected_completion_date
         description: |
           {{ doc("int_mobility_cases__days_difference_to_expected_completion_date") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("int_mobility_cases__deleted_at") }}
 
       - name: expected_completion_date
         description: |
           {{ doc("int_mobility_cases__expected_completion_date") }}
 
-      - name: updated_at
+      - name: first_shipped_at
         description: |
-          {{ doc("int_mobility_cases__updated_at") }}
+          {{ doc("int_mobility_cases__first_shipped_at") }}
 
-      - name: action_user_types
+      - name: hidden_at
         description: |
-          {{ doc("int_mobility_cases__action_user_types") }}
+          {{ doc("int_mobility_cases__hidden_at") }}
 
-      - name: action_form_names
+      - name: last_client_updated_at
         description: |
-          {{ doc("int_mobility_cases__action_form_names") }}
+          {{ doc("int_mobility_cases__last_client_updated_at") }}
 
-      - name: action_types
+      - name: last_external_note_created_at
         description: |
-          {{ doc("int_mobility_cases__action_types") }}
+          {{ doc("int_mobility_cases__last_external_note_created_at") }}
 
-      - name: ae_agent_name
+      - name: previous_case_completed_at
         description: |
-          {{ doc("int_mobility_cases__ae_agent_name") }}
+          {{ doc("int_mobility_cases__previous_case_completed_at") }}
 
-      - name: gsc_agent_name
+      - name: quote_approved_at
         description: |
-          {{ doc("int_mobility_cases__gsc_agent_name") }}
-
-      - name: paralegal_agent_name
-        description: |
-          {{ doc("int_mobility_cases__paralegal_agent_name") }}
-
-      - name: attorney_agent_name
-        description: |
-          {{ doc("int_mobility_cases__attorney_agent_name") }}
-
-      - name: print_ship_agent_name
-        description: |
-          {{ doc("int_mobility_cases__print_ship_agent_name") }}
+          {{ doc("int_mobility_cases__quote_approved_at") }}
 
       - name: shipped_at
         description: |
           {{ doc("int_mobility_cases__shipped_at") }}
 
-      - name: applicant_name
+      - name: updated_at
         description: |
-          {{ doc("int_mobility_cases__applicant_name") }}
+          {{ doc("int_mobility_cases__updated_at") }}
+

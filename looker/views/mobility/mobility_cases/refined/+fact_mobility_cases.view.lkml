@@ -137,6 +137,22 @@ view: +fact_mobility_cases {
     description: "Measure for the number of cases that were closed"
   }
 
+  measure: number_cases_with_petition_ai {
+    type: count_distinct
+    sql: ${case_id} ;;
+    filters: [used_petition_ai: "yes"]
+    drill_fields: [detail*]
+    description: "Measure for the number of cases that used petition ai"
+  }
+
+  measure: number_cases_without_petition_ai {
+    type: count_distinct
+    sql: ${case_id} ;;
+    filters: [used_petition_ai: "no"]
+    drill_fields: [detail*]
+    description: "Measure for the number of cases that did not use petition ai"
+  }
+
   measure: number_new_case_cases {
     type: count_distinct
     sql: case when ${has_new_case} then ${case_id} end ;;

@@ -1,5 +1,5 @@
 view: fact_custom_widgets {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.onboarding.fact_custom_widgets
    -- if prod -- analytics.onboarding.fact_custom_widgets
    ;;
@@ -7,12 +7,12 @@ view: fact_custom_widgets {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
-## Owner:'PABLO_MARTINEZ' ;;
-## Created date:07/30/25;;
-## Updated date:07/30/25;;
+## Owner:'JAVIER_DIEZ' ;;
+## Created date:08/22/25;;
+## Updated date:08/22/25;;
 ## Description:'';;
 
 #}
@@ -20,7 +20,7 @@ view: fact_custom_widgets {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
@@ -51,7 +51,7 @@ view: fact_custom_widgets {
   dimension: organization_id {
     type: number
     sql: ${TABLE}.organization_id ;;
-    description: ""
+    description: "Custom widget organization"
   }
 
   dimension: position {

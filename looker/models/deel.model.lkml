@@ -187,6 +187,8 @@ include: "/looker/views/onboarding/verifications/*/*fact_cdd1_checks.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_cdd2_checks.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_poa_verifications.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_screenings.view.lkml"
+include: "/looker/views/onboarding/home/*/*dim_custom_widgets.view.lkml"
+include: "/looker/views/onboarding/home/*/*fact_custom_widgets.view.lkml"
 
 include: "/looker/views/ops/jira/refined/+fact_jira_issues.view.lkml"
 include: "/looker/views/ops/jira/refined/+fact_jira_slas.view.lkml"
@@ -2404,6 +2406,18 @@ explore: organization {
     relationship: one_to_many
   }
 
+  join: dim_custom_widgets {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${dim_custom_widgets.organization_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_custom_widgets {
+    type: left_outer
+    sql_on: ${dim_custom_widgets.custom_widget_id} = ${fact_custom_widgets.custom_widget_id} ;;
+    relationship: one_to_many
+  }
+
   join: fact_secure_vault_files_tags {
     view_label: "DOC File Tags"
     type:  left_outer
@@ -3004,7 +3018,7 @@ explore: fact_github_pull_requests {
     sql_on: ${fact_github_pull_requests.pr_author_id} = ${dim_github_user.user_id} ;;
     relationship: one_to_one
   }
-  
+
   join: commit_users {
     from: dim_github_user
     view_label: "Commit Author - Users"

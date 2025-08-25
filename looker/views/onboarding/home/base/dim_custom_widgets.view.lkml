@@ -1,5 +1,5 @@
 view: dim_custom_widgets {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.onboarding.dim_custom_widgets
    -- if prod -- analytics.onboarding.dim_custom_widgets
    ;;
@@ -7,12 +7,12 @@ view: dim_custom_widgets {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
-## Owner:'PABLO_MARTINEZ' ;;
-## Created date:07/30/25;;
-## Updated date:07/30/25;;
+## Owner:'JAVIER_DIEZ' ;;
+## Created date:08/22/25;;
+## Updated date:08/22/25;;
 ## Description:'';;
 
 #}
@@ -20,7 +20,7 @@ view: dim_custom_widgets {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: custom_widget_id {

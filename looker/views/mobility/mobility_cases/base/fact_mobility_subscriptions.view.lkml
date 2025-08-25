@@ -58,6 +58,18 @@ view: fact_mobility_subscriptions {
     sql: ${TABLE}."MANAGEMENT_FEE_AMOUNT_USD" ;;
   }
 
+  dimension: quote_creation_agent {
+    type: string
+    sql: ${TABLE}."QUOTE_CREATION_AGENT" ;;
+    description: "Agent that created the last quote attached to the subscription contract"
+  }
+
+  dimension_group: first_vmf {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."FIRST_VMF_DATE" ;;
+  }
+
 #### MEASURES ####
 
   measure: count {

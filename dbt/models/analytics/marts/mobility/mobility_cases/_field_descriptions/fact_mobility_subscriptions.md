@@ -1,3 +1,5 @@
+# fact_mobility_subscriptions
+
 {% docs fact_mobility_subscriptions__profile_id %}
 Profile ID of the client who has a mobility subscription
 {% enddocs %}
@@ -32,4 +34,12 @@ Date when the subscription was created
 
 {% docs fact_mobility_subscriptions__updated_at %}
 Date when the subscription was last updated
+{% enddocs %}
+
+{% docs fact_mobility_subscriptions__first_vmf_date %}
+Date when the first VMF invoice attached to the contract was paid
+{% enddocs %}
+
+{% docs fact_mobility_subscriptions__quote_creation_agent %}
+Agent that created the last quote attached to the contract
 {% enddocs %}
