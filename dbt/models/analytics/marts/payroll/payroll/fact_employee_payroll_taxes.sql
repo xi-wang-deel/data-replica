@@ -15,7 +15,7 @@ with payroll_taxes as (
         e.contract_oid,
         e.employee_id,
         e.employee_name,
-        t.name as tax_name,
+        t.tax_name,
         t.tax_code,
         t.tax_type,
         pt.tax_amount,
@@ -41,7 +41,7 @@ adjustments as (
         e.contract_oid,
         e.employee_id,
         e.employee_name,
-        t.name as tax_name,
+        t.tax_name,
         t.tax_code,
         t.tax_type,
         pai.tax_amount,
@@ -62,7 +62,7 @@ adjustments as (
 
 taxes_adj as (
     select * from payroll_taxes
-    union
+    union distinct --noqa
     select * from adjustments
 ),
 

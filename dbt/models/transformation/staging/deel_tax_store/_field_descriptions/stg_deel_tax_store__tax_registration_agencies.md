@@ -32,8 +32,8 @@ Agency's display name
 Boolean indicates whether the agency is a collection agency
 {% enddocs %}
 
-{% docs stg_deel_tax_store__tax_registration_agencies__name %}
-Agency name
+{% docs stg_deel_tax_store__tax_registration_agencies__agency_name %}
+Tax registration agency name for internal system use
 {% enddocs %}
 
 {% docs stg_deel_tax_store__tax_registration_agencies__phone_number %}

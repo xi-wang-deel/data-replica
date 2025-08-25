@@ -16,7 +16,7 @@ with final as (
         address_id,
 
         -- Strings
-        name,
+        name as agency_name,
         display_name,
         registration_name,
         description,

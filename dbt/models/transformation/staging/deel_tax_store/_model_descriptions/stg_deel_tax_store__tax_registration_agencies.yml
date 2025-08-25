@@ -43,9 +43,9 @@ models:
         description: |
           {{ doc("stg_deel_tax_store__tax_registration_agencies__is_collection_agency") }}
 
-      - name: name
+      - name: agency_name
         description: |
-          {{ doc("stg_deel_tax_store__tax_registration_agencies__name") }}
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__agency_name") }}
 
       - name: phone_number
         description: |

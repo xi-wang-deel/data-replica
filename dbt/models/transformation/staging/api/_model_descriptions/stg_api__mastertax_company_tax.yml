@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: stg_api__mastertax_company_tax
+    config:
+      group: payroll
+    description:  |
+
+      Staging model for the reporting data ingested in S3 to fetch tax information from MasterTax's system.
+      Slack with more details: https://letsdeel.slack.com/archives/C096QE7TNL8/p1753780229569859
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__legal_entity_id") }}
+
+      - name: ein
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__ein") }}
+
+      - name: ein_type
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__ein_type") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__legal_entity_name") }}
+
+      - name: file_name
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__file_name") }}
+
+      - name: tax_code
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__tax_code") }}
+
+      - name: tax_rate
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__tax_rate") }}
+
+      - name: tax_status
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__tax_status") }}
+
+      - name: data_ingested_at
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__data_ingested_at") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__reporting_date") }}
+
+      - name: tax_name
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__tax_name") }}          

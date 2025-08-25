@@ -15,7 +15,7 @@ with join_all as (
         e.created_at as registration_created_at,
         e.agency_id,
         e.status as registration_status,
-        a.name as agency_name,
+        a.agency_name,
         f.name as field_name,
         f.registration_output_field_id as field_id,
         f.data_type,

@@ -79,3 +79,7 @@ models:
         description: |
           {{ doc("fact_us_tax_registrations__count_total_contracts_alltime") }}
 
+      - name: first_cycle_of_state
+        description: |
+          {{ doc("fact_us_tax_registrations__first_cycle_of_state") }}          
+

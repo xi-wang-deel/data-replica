@@ -90,6 +90,7 @@ sources:
       - name: salesforce_failures
       - name: floqast_checklists
       - name: floqast_reconciliations
+      - name: mastertax_company_tax
 
   - name: slack_api
     database: RAW

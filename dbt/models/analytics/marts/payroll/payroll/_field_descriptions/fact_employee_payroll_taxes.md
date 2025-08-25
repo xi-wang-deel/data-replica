@@ -1,4 +1,3 @@
-
 # fact_employee_payroll_taxes
 
 {% docs fact_employee_payroll_taxes__adjusted_payroll_id %}
@@ -63,5 +62,17 @@ Unique key/primary key of the table
 
 {% docs fact_employee_payroll_taxes__employee_id %}
 Employee ID
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__organization_id %}
+Organization ID
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__legal_entity_name %}
+Name of the entity
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__organization_name %}
+Organization name
 {% enddocs %}
 

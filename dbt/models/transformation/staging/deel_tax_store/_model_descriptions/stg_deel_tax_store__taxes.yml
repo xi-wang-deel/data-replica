@@ -5,10 +5,7 @@ models:
     config:
       group: payroll
     description: |
-      Data Owner: Lam Dinh, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None
-
+      
       This table contains comprehensive information about various tax types and their associated details.
 
     columns:
@@ -35,9 +32,9 @@ models:
         description: |
           {{ doc("stg_deel_tax_store__taxes__tax_agency_id_field_id") }}
 
-      - name: name
+      - name: tax_name
         description: |
-          {{ doc("stg_deel_tax_store__taxes__name") }}
+          {{ doc("stg_deel_tax_store__taxes__tax_name") }}
 
       - name: tax_code
         description: |

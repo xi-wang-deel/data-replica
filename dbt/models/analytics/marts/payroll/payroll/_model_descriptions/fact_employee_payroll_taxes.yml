@@ -74,3 +74,15 @@ models:
       - name: employee_id
         description: |
           {{ doc("fact_employee_payroll_taxes__employee_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_employee_payroll_taxes__organization_id") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("fact_employee_payroll_taxes__legal_entity_name") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_employee_payroll_taxes__organization_name") }}          

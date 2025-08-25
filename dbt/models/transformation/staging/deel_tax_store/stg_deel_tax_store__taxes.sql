@@ -20,7 +20,7 @@ with final as (
         -- Strings
         tax_code,
         tax_type,
-        name,
+        name as tax_name,
 
         -- Numerics
 

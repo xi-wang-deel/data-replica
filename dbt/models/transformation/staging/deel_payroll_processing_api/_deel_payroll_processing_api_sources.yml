@@ -9,3 +9,4 @@ sources:
       - name: output_payroll_report_columns
       - name: vendor_mapping_history
       - name: sub_ledger_account
+      - name: tax_vendor_code_mapping
