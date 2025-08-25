@@ -9,7 +9,9 @@
 }}
 
 -- only the forms that are tracked in lead scoring
-{% set forms_whitelist = ('partners form', '%demo%', '%deel immigration%', '%download%', 'leadgate growth-tools', 'whatsapp treble form') %}
+{% set forms_whitelist =
+    ('partners form', '%demo%', '%deel immigration%', '%download%', 'leadgate growth-tools', 'whatsapp treble form', 'join the waitlist (ai agent)')
+%}
 
 with source_submissions as (
     select * from {{ ref('stg_hubspot_deel__form_submissions') }}
@@ -92,6 +94,7 @@ form_submissions as (
         case
             when bs.form_name = 'leadgate growth-tools' then bs.growth_tool_name
             when bs.form_name = 'whatsapp treble form' then 'whatsapp_direct'
+            when bs.form_name = 'join the waitlist (ai agent)' then 'ai_workforce_waitlist'
             when bs.partner_lead_source is not null or bs.form_name = 'partners form' or bs.utm_medium = 'partner-inapp' then 'partner'
             when bs.form_name like ('%deel immigration%') then 'immigration_direct'
             when bs.utm_medium = 'sdr' then 'sdr_outbound'
@@ -111,7 +114,9 @@ form_submissions as (
     from base_submissions as bs
         left join growth_tools_product_mapping as gtpm
             on bs.growth_tool_name = gtpm.growth_tool_name
-    where bs.form_name like any ('partners form', '%demo%', '%deel immigration%', 'leadgate growth-tools', 'whatsapp treble form')
+    where
+        bs.form_name like any
+        ('partners form', '%demo%', '%deel immigration%', 'leadgate growth-tools', 'whatsapp treble form', 'join the waitlist (ai agent)')
 ),
 
 content_downloads as (
