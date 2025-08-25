@@ -671,3 +671,7 @@ Flag (T/F) indicating if contract is eligible for misclassification assessment
 {% docs int_contracts__client_last_login_at %}
 Last login time of client
 {% enddocs %}
+
+{% docs int_contracts__is_dfs_contract %}
+Flag indicating whether or not the contract is a DFS contract
+{% enddocs %}

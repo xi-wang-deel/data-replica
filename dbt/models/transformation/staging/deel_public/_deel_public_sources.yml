@@ -446,4 +446,6 @@ sources:
       - name: products
       - name: product_subscriptions
       - name: ic_hourly_report_details
+      - name: dfsworkplace_arrangements
+      - name: dfsworkplace_arrangements_settings
       - name: plugin_seat_usages

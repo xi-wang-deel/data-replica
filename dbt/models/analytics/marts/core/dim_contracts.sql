@@ -396,7 +396,10 @@ with final as (
         contracts.is_meal_voucher_benefit_mandatory,
         contracts.is_fertility_benefit_mandatory,
         contracts.is_mental_health_benefit_mandatory,
-        contracts.is_ben_admin
+        contracts.is_ben_admin,
+
+        -- DFS Contract Flag
+        contracts.is_dfs_contract
 
     from
         {{ ref('int_contracts') }} as contracts

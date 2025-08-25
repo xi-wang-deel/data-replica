@@ -1088,7 +1088,10 @@ final as (
         bf.is_meal_voucher_benefit_mandatory,
         bf.is_fertility_benefit_mandatory,
         bf.is_mental_health_benefit_mandatory,
-        bf.is_ben_admin
+        bf.is_ben_admin,
+
+        -- DFS Contract Flag
+        dfs.contract_id is not null as is_dfs_contract
 
     from
         -- Main Table
@@ -1176,6 +1179,8 @@ final as (
             on contracts.contract_id = hie.contract_id
         left join {{ ref('stg_deel_public__cor_mutual_termination_agreements') }} as cormta
             on contracts.contract_id = cormta.contract_id
+        left join {{ ref('stg_deel_public__dfsworkplace_arrangements') }} as dfs
+            on contracts.contract_id = dfs.contract_id
 
         -- Joins on Intermediate Models
         left join {{ ref('int_contract_milestone_dates') }} as milestones
