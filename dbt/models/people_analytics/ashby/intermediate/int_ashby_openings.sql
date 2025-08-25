@@ -32,15 +32,16 @@ team_mapped as ( -- Maps the teams in Ashby to our HC Planning Group
     from {{ ref('int_ashby_teams') }}
 ),
 
-
 deelers_info as (
     select
         personal_email,
         worker_id,
         work_email,
         preferred_name,
+        worker_status,
         manager_preferred_name,
-        manager_worker_id
+        manager_worker_id,
+        ats_request_number
     from {{ ref('dim_deel_employees_hris_cleaned') }}
 ),
 
@@ -52,15 +53,19 @@ hired_candidates as ( -- The openings are 1:1 to headcount, so each opening can 
         di.work_email as hired_worker_email,
         di.manager_preferred_name,
         di.manager_worker_id
+
     from
         {{ ref('stg_ashby_deel__opening_applications') }} as oa
         inner join {{ ref('stg_ashby_deel__applications') }} as a
             on oa.application_id = a.application_id
         inner join {{ ref('int_ashby_candidates') }} as c
             on a.candidate_id = c.candidate_id
+        inner join {{ ref('stg_ashby_deel__openings_version') }} as ov
+            on oa.opening_id = ov.opening_id
         left join deelers_info as di
             on
                 c.candidate_email_address = di.personal_email
+                -- or ov.identifier = di.ats_request_number -- there are some duplicated ats request numbers. This was flagged to TA and will uncomment this snippet when it's solved
                 -- or trim(lower(c.candidate_name)) = trim(lower(di.preferred_name)) -- we have homonymous, the data was being duplicated 
     where a.application_status = 'hired'
 ),
@@ -93,9 +98,9 @@ openings as ( -- Brings information about the openings, the jobs a worker can ap
     from {{ ref('stg_ashby_deel__openings') }} as o
         left join {{ ref('stg_ashby_deel__close_job_reasons') }} as cjr
             on o.close_reason_id = cjr.close_job_reason_id
-        inner join {{ ref('stg_ashby_deel__openings_version') }} as ov
+        left join {{ ref('stg_ashby_deel__openings_version') }} as ov
             on o.opening_id = ov.opening_id
-        inner join last_openings_version as ovj
+        left join last_openings_version as ovj
             on ov.opening_version_id = ovj.opening_version_id
         left join team_mapped as t
             on ov.team_id = t.team_id
