@@ -77,6 +77,7 @@ view: +reconciliation_client_balance_transactions {
         available_date,
         client_balance_transaction_id_array,
         ns_journal_entry_id_array,
+        ns_journal_entry_id_paired_array,
         ns_posting_date_array
     ]
   }

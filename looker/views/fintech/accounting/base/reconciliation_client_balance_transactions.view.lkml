@@ -250,6 +250,13 @@ view: reconciliation_client_balance_transactions {
     description: "Array listing all related Netsuite transaction IDs"
   }
 
+  dimension: ns_journal_entry_id_paired_array {
+    type: string
+    group_label: " IDs"
+    sql: array_to_string(${TABLE}.ns_journal_entry_id_paired_array, ', ') ;;
+    description: "Array listing all Netsuite journal entries from the paired balance transaction"
+  }
+
   dimension: ns_posting_date_array {
     type: string
     group_label: " IDs"
