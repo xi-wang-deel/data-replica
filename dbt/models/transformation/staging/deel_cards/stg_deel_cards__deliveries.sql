@@ -36,7 +36,7 @@ with final as (
         deletedat::timestamp_tz as deleted_at
 
         -- Semi-structured data
-    from {{ source('deel_cards', 'deliveries') }}
+    from {{ source('deel_cards_stream', 'deliveries') }}
 )
 
 select *

@@ -34,23 +34,23 @@ with final as (
         -- Booleans
         active as is_active,
         blocked as is_blocked,
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        expiration as expiration_date,
-        terminationdate as termination_date,
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at,
-        _fivetran_synced
+        expiration::timestamp_tz as expiration_date,
+        terminationdate::timestamp_tz as termination_date,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        null::timestamp_tz as deleted_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_cards', 'cards') }}
+    from {{ source('deel_cards_stream', 'cards') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

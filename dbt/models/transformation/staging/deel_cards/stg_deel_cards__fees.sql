@@ -22,7 +22,7 @@ with final as (
         currency,
 
         -- Numerics
-        amount,
+        try_to_number(amount::varchar) as amount,
 
         -- Booleans
         paid as is_paid,
@@ -30,17 +30,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        paymentdate as payment_date,
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at,
-        _fivetran_synced
+        paymentdate::timestamp_tz as payment_date,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        deletedat::timestamp_tz as deleted_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_cards', 'fees') }}
+    from {{ source('deel_cards_stream', 'fees') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
         and description != 'TEST'
 )

@@ -1,6 +1,20 @@
 version: 2
 
 sources:
+  - name: deel_cards_stream
+    database: RAW
+    tables:
+      - name: addresses
+      - name: balances
+      - name: cards
+      - name: deliveries
+      - name: fees
+      - name: replacement_cards
+      - name: requestforinformations
+      - name: transactions
+      - name: users
+      - name: card_issuers
+
   - name: deel_cards
     database: RAW
     tables:

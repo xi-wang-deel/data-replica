@@ -45,25 +45,25 @@ with final as (
         mcc,
 
         -- Numerics
-        transactionamount as transaction_amount,
-        accountamount as account_amount,
+        try_to_number(transactionamount::varchar) as transaction_amount,
+        try_to_number(accountamount::varchar) as account_amount,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        timestamp as transaction_at,
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at,
+        timestamp::timestamp_tz as transaction_at,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        deletedat::timestamp_tz as deleted_at,
 
         -- Semi-structured data
-        apitransaction as api_transaction
+        parse_json(apitransaction) as api_transaction
     from
-        {{ source('deel_cards', 'transactions') }}
+        {{ source('deel_cards_stream', 'transactions') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 
