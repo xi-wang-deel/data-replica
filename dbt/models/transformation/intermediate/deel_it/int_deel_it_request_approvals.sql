@@ -29,7 +29,7 @@ request_items as (
         id,
         order_id,
         is_approved
-    from {{ ref('stg_hofy_s3__request_items') }}
+    from {{ ref('stg_deel_it_public__order_items') }}
     where status != 'cancelled'
 
 ),
@@ -38,49 +38,52 @@ final as (
 
     select
         requests.id as order_id,
-        coalesce(
-            requests.status = 'approved'
-            and requests.id in (
-                select request_items.order_id
-                from request_items
-                where request_items.is_approved
-            )
-            and requests.id not in (
-                select request_items.order_id
-                from request_items
-                where not request_items.is_approved
-            ),
-            false
+        requests.status = 'approved'
+        and exists (
+            select 1
+            from request_items
+            where
+                request_items.order_id = requests.id
+                and request_items.is_approved
+        )
+        and not exists (
+            select 1
+            from request_items
+            where
+                request_items.order_id = requests.id
+                and not request_items.is_approved
         ) as was_request_fully_approved,
-        coalesce(
-            requests.status = 'approved'
-            and requests.id in (
-                select request_items.order_id
-                from request_items
-                where request_items.is_approved
-            )
-            and requests.id in (
-                select request_items.order_id
-                from request_items
-                where not request_items.is_approved
-            ),
-            false
+        requests.status = 'approved'
+        and exists (
+            select 1
+            from request_items
+            where
+                request_items.order_id = requests.id
+                and request_items.is_approved
+        )
+        and exists (
+            select 1
+            from request_items
+            where
+                request_items.order_id = requests.id
+                and not request_items.is_approved
         ) as was_request_partially_approved,
-        coalesce(
-            requests.status = 'declined'
-            or (
-                requests.id not in (
-                    select request_items.order_id
-                    from request_items
-                    where request_items.is_approved
-                )
-                and requests.id in (
-                    select request_items.order_id
-                    from request_items
-                    where not request_items.is_approved
-                )
-            ),
-            false
+        requests.status = 'declined'
+        or (
+            not exists (
+                select 1
+                from request_items
+                where
+                    request_items.order_id = requests.id
+                    and request_items.is_approved
+            )
+            and exists (
+                select 1
+                from request_items
+                where
+                    request_items.order_id = requests.id
+                    and not request_items.is_approved
+            )
         ) as was_request_fully_disapproved
     from requests
 
