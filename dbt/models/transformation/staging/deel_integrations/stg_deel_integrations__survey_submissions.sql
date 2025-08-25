@@ -19,12 +19,12 @@ with final as (
 
         subscribe_mailing_list as is_subscribed_to_email_list,
 
-        created_at,
-        _fivetran_synced as fivetran_synced_at,
+        created_at::timestamp as created_at,
+        _record_merged_at::timestamp_tz as fivetran_synced_at,
 
-        apps as apps_survey_data
-    from {{ source('deel_integrations', 'survey_submissions') }}
-    where _fivetran_deleted = false
+        parse_json(apps) as apps_survey_data
+    from {{ source('deel_integrations_stream', 'survey_submissions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

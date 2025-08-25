@@ -19,8 +19,8 @@
 with integrations as (
 
     select *
-    from {{ source('deel_integrations', 'integrations_base') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_integrations_stream', 'integrations_base') }}
+    where "_meta/op" != 'd'
 
     -- excluding irrelevant apps
     and (
@@ -81,7 +81,7 @@ final as (
         integrations.connected_at::timestamp as integration_connected_at,
         integrations.activated_at::timestamp as integration_activated_at,
         integrations.deleted_at::timestamp as integration_deleted_at,
-        integrations._fivetran_synced::timestamp as fivetran_synced_at
+        integrations._record_merged_at::timestamp as fivetran_synced_at
 
     from integrations
         left join {{ ref('integration_categories') }} as categories on lower(integrations.name) = categories.integration_name

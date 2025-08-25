@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_dos
+  - name: deel_dos_stream
     database: RAW
     tables: 
       - name: change_requests

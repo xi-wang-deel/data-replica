@@ -11,6 +11,9 @@
   )
 }}
 
-select * from {{ source('deel_integrations', 'webhooks') }}
+select *,
+       _record_merged_at::timestamp_tz as _fivetran_synced,
+       "_meta/op" = 'd' as _fivetran_deleted
+ from {{ source('deel_integrations_stream', 'webhooks') }}
 
 {% endsnapshot %}
