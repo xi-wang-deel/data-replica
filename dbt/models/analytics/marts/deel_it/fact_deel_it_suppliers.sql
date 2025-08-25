@@ -34,7 +34,7 @@ with final as (
         -- dates
         created_at
 
-    from {{ ref('stg_hofy_s3__suppliers') }}
+    from {{ ref('int_deel_it_suppliers') }}
 
 )
 
