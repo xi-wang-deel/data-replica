@@ -30,7 +30,7 @@
     'life_insurance_benefit_available_country_list', 'pension_benefit_available_country_list', 'meal_voucher_benefit_available_country_list', 'fertility_benefit_available_country_list',
     'mental_health_benefit_available_country_list', 'healthcare_benefit_mandatory_country_list', 'life_insurance_benefit_mandatory_country_list', 'pension_benefit_mandatory_country_list',
     'meal_voucher_benefit_mandatory_country_list', 'fertility_benefit_mandatory_country_list', 'mental_health_benefit_mandatory_country_list', 'department', 'hire_date',
-     'city', 'management_level', 'has_active_contract'] %}
+     'city', 'management_level', 'has_active_contract', 'mql_date', 'has_open_opportunity'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -156,9 +156,6 @@ organization_properties as (
             on organizations.organization_id = salesforce_gainsight.organization_id
         left join misc
             on organizations.organization_id = misc.organization_id
-    where
-        organization_contracts.organization_id is not null
-        or salesforce_gainsight.has_onboarding_opportunity
 ),
 
 -- One row per user+profile+organization. Note that users can have multiple profiles in an org, and the same profile ID
@@ -188,6 +185,8 @@ users_all_orgs as (
         coalesce(ep.management_level_enriched, '') as management_level,
         coalesce(organization_properties.has_multiple_entities, false) as has_multiple_entities,
         coalesce(ep.is_eligible_for_advance, false) as is_eligible_for_advance,
+        ep.marketing_qualified_at as mql_date,
+        ep.has_open_opportunity as has_open_opportunity,
         coalesce(organization_properties.salesforce_account_name, '') as salesforce_account_name,
         coalesce(organization_properties.account_company_hq_country_name, '') as account_company_hq_country_name,
         coalesce(organization_properties.company_size, '') as company_size,
@@ -278,7 +277,7 @@ users_all_orgs as (
         left join organization_properties
             on
                 ep.organization_id = organization_properties.organization_id
-                and ep.role = 'ORGANIZATION_ADMIN'
+                and ep.profile_type = 'client'
         left join user_contracts
             on ep.profile_id = user_contracts.contractor_profile_id
     where

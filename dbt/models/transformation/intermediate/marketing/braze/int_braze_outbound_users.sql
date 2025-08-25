@@ -64,6 +64,44 @@ enriched_fields as (
     ) = 1
 ),
 
+account_users as (
+    select
+        account_user_id,
+        contact_id,
+        account_user_email
+    from {{ ref('int_account_users') }}
+),
+
+marketing_qualified as (
+    select
+        account_user_id,
+        marketing_qualified_at::date as marketing_qualified_at
+    from {{ ref('int_account_user_marketing_qualification') }}
+),
+
+open_opp as (
+    select distinct opportunity_main_contact_id
+    from
+        {{ ref('int_salesforce_opportunities') }}
+    where
+        lower(stage_name) not in ('unqualified', 'closed lost', 'closed won', 'onboarding', 'pre-qualification')
+),
+
+stages as (
+    select
+        au.account_user_email,
+        max(mq.marketing_qualified_at) as marketing_qualified_at,
+        max(coalesce(oo.opportunity_main_contact_id, false)) as has_open_opportunity
+    from
+        account_users as au
+        left join marketing_qualified as mq
+            on au.account_user_id = mq.account_user_id
+
+        left join open_opp as oo
+            on au.contact_id = oo.opportunity_main_contact_id
+    group by all
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key([
@@ -82,7 +120,9 @@ final as (
         e.country_enriched,
         e.city_enriched,
         e.direct_phone_number_enriched,
-        e.management_level_enriched
+        e.management_level_enriched,
+        stg.marketing_qualified_at,
+        stg.has_open_opportunity
 
     from profiles as p
 
@@ -91,6 +131,10 @@ final as (
 
         left join enriched_fields as e
             on p.email = e.account_user_email
+
+        left join stages as stg
+            on p.email = stg.account_user_email
+
 )
 
 select * from final

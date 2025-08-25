@@ -11,7 +11,7 @@
 {% set profile_properties = [
     'first_name', 'last_name', 'role', 'profile_type', 'is_eligible_for_advance',
     'num_active_contracts', 'profile_country', 'job_title', 'is_employee', 'department', 'hire_date',
-     'city', 'management_level'] %}
+     'city', 'management_level', 'mql_date', 'has_open_opportunity'] %}
 
 {% set organization_properties = [
     'salesforce_account_name', 'company_size',  'company_segment', 'account_csm_segment', 'csm_name',
