@@ -32,7 +32,7 @@
 {% set base_metrics_query = """
     select
         '{table_name}' as table_name,
-        coalesce(max(_record_merged_at), current_timestamp) as last_recrod_merged_at,
+        to_timestamp_tz(coalesce(max(_record_merged_at), current_timestamp)) as last_record_merged_at,
         coalesce(datediff('minute', max(_record_merged_at), current_timestamp()), 0) as last_record_merged_minutes_ago,
         oldest_event_timestamp,
         coalesce(datediff('minute', oldest_event_timestamp, current_timestamp()), 0) as oldest_event_timestamp_minutes_age,

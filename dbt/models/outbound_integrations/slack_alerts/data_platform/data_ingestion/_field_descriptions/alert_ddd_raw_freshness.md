@@ -4,7 +4,7 @@
 The target raw table to which the presented metrics refers to.
 {% enddocs %}
 
-{% docs alert_ddd_raw_freshness__last_recrod_merged_at %}
+{% docs alert_ddd_raw_freshness__last_record_merged_at %}
 The timestamp from when the last record was merged to the raw layer.
 {% enddocs %}
 

@@ -16,9 +16,9 @@ models:
         data_tests:
           - not_null
       
-      - name: last_recrod_merged_at
+      - name: last_record_merged_at
         description: |
-          {{ doc("alert_ddd_raw_freshness__last_recrod_merged_at") }}
+          {{ doc("alert_ddd_raw_freshness__last_record_merged_at") }}
         data_type: timestamp
 
       - name: last_record_merged_minutes_ago
