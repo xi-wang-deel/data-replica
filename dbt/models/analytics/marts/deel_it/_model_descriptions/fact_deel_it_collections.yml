@@ -56,6 +56,10 @@ models:
         description: |
           {{ doc("fact_deel_it_collections__warehouse_id") }}
 
+      - name: warehouse_name
+        description: |
+          {{ doc("fact_deel_it_collections__warehouse_name") }}
+
       - name: assignment_exception
         description: |
           {{ doc("fact_deel_it_collections__assignment_exception") }}

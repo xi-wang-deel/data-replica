@@ -1,0 +1,239 @@
+version: 2
+
+models:
+  - name: int_deel_it_collections
+    config:
+      group: deel_it
+    description: |
+      tbd
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_collections__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: assignment_public_id
+        description: |
+          {{ doc("int_deel_it_collections__assignment_public_id") }}
+
+      - name: assignment_status
+        description: |
+          {{ doc("int_deel_it_collections__assignment_status") }}
+
+      - name: shipment_id
+        description: |
+          {{ doc("int_deel_it_collections__shipment_id") }}
+
+      - name: shipment_public_id
+        description: |
+          {{ doc("int_deel_it_collections__shipment_public_id") }}
+
+      - name: shipment_status
+        description: |
+          {{ doc("int_deel_it_collections__shipment_status") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_collections__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_collections__organization_name") }}
+
+      - name: partner_organization_id
+        description: |
+          {{ doc("int_deel_it_collections__partner_organization_id") }}
+
+      - name: partner_organization_name
+        description: |
+          {{ doc("int_deel_it_collections__partner_organization_name") }}
+
+      - name: shipment_type
+        description: |
+          {{ doc("int_deel_it_collections__shipment_type") }}
+
+      - name: shipment_class
+        description: |
+          {{ doc("int_deel_it_collections__shipment_class") }}
+
+      - name: courier
+        description: |
+          {{ doc("int_deel_it_collections__courier") }}
+
+      - name: courier_reference
+        description: |
+          {{ doc("int_deel_it_collections__courier_reference") }}
+
+      - name: collection_reason
+        description: |
+          {{ doc("int_deel_it_collections__collection_reason") }}
+
+      - name: assignment_exception
+        description: |
+          {{ doc("int_deel_it_collections__assignment_exception") }}
+
+      - name: is_loaner
+        description: |
+          {{ doc("int_deel_it_collections__is_loaner") }}
+
+      - name: is_replacement
+        description: |
+          {{ doc("int_deel_it_collections__is_replacement") }}
+
+      - name: is_redistribution
+        description: |
+          {{ doc("int_deel_it_collections__is_redistribution") }}
+
+      - name: is_store_and_reuse_collection
+        description: |
+          {{ doc("int_deel_it_collections__is_store_and_reuse_collection") }}
+
+      - name: shipment_created_on
+        description: |
+          {{ doc("int_deel_it_collections__shipment_created_on") }}
+
+      - name: shipment_booked_on
+        description: |
+          {{ doc("int_deel_it_collections__shipment_booked_on") }}
+
+      - name: shipment_with_courier_on
+        description: |
+          {{ doc("int_deel_it_collections__shipment_with_courier_on") }}
+
+      - name: shipment_completed_on
+        description: |
+          {{ doc("int_deel_it_collections__shipment_completed_on") }}
+
+      - name: from_country
+        description: |
+          {{ doc("int_deel_it_collections__from_country") }}
+
+      - name: from_country_name
+        description: |
+          {{ doc("int_deel_it_collections__from_country_name") }}
+
+      - name: from_country_region
+        description: |
+          {{ doc("int_deel_it_collections__from_country_region") }}
+
+      - name: from_country_is_core
+        description: |
+          {{ doc("int_deel_it_collections__from_country_is_core") }}
+
+      - name: warehouse_id
+        description: |
+          {{ doc("int_deel_it_collections__warehouse_id") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("int_deel_it_collections__warehouse_name") }}
+
+      - name: hofy_warehouse_id
+        description: |
+          {{ doc("int_deel_it_collections__hofy_warehouse_id") }}
+
+      - name: hofy_warehouse_type
+        description: |
+          {{ doc("int_deel_it_collections__hofy_warehouse_type") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("int_deel_it_collections__is_main_hofy_warehouse") }}
+
+      - name: current_warehouse_bin_identifier
+        description: |
+          {{ doc("int_deel_it_collections__current_warehouse_bin_identifier") }}
+
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_collections__item_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_collections__contract_id") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_collections__rental_contract_id") }}
+
+      - name: rental_contract_type
+        description: |
+          {{ doc("int_deel_it_collections__rental_contract_type") }}
+
+      - name: rental_contract_status
+        description: |
+          {{ doc("int_deel_it_collections__rental_contract_status") }}
+
+      - name: sku
+        description: |
+          {{ doc("int_deel_it_collections__sku") }}
+
+      - name: manufacturer_part_code
+        description: |
+          {{ doc("int_deel_it_collections__manufacturer_part_code") }}
+
+      - name: product_name
+        description: |
+          {{ doc("int_deel_it_collections__product_name") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_deel_it_collections__product_category") }}
+
+      - name: item_serial_number
+        description: |
+          {{ doc("int_deel_it_collections__item_serial_number") }}
+
+      - name: item_status
+        description: |
+          {{ doc("int_deel_it_collections__item_status") }}
+
+      - name: item_location
+        description: |
+          {{ doc("int_deel_it_collections__item_location") }}
+
+      - name: item_ownership
+        description: |
+          {{ doc("int_deel_it_collections__item_ownership") }}
+
+      - name: inspection_status
+        description: |
+          {{ doc("int_deel_it_collections__inspection_status") }}
+
+      - name: inspection_grade
+        description: |
+          {{ doc("int_deel_it_collections__inspection_grade") }}
+
+      - name: inspection_pending_at
+        description: |
+          {{ doc("int_deel_it_collections__inspection_pending_at") }}
+
+      - name: inspection_in_progress_at
+        description: |
+          {{ doc("int_deel_it_collections__inspection_in_progress_at") }}
+
+      - name: inspection_completed_at
+        description: |
+          {{ doc("int_deel_it_collections__inspection_completed_at") }}
+
+      - name: latest_item_grade_on_inspection
+        description: |
+          {{ doc("int_deel_it_collections__latest_item_grade_on_inspection") }}
+
+      - name: user_name
+        description: |
+          {{ doc("int_deel_it_collections__user_name") }}
+
+      - name: is_user_offboarded
+        description: |
+          {{ doc("int_deel_it_collections__is_user_offboarded") }}
+
+      - name: user_offboarded_at
+        description: |
+          {{ doc("int_deel_it_collections__user_offboarded_at") }}
+
+      - name: shipment_updated_date
+        description: |
+          {{ doc("int_deel_it_collections__shipment_updated_date") }}

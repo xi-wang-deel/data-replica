@@ -1,3 +1,5 @@
+# fact_deel_it_collections
+
 {% docs fact_deel_it_collections__assignment_id %}
 UUID for the assignment for this item collection
 {% enddocs %}
@@ -40,6 +42,10 @@ Public ID for the shipment that collected this item
 
 {% docs fact_deel_it_collections__warehouse_id %}
 Warehouse UUID for the warehouse the collection is going to
+{% enddocs %}
+
+{% docs fact_deel_it_collections__warehouse_name %}
+Name of the warehouse the collection is going to
 {% enddocs %}
 
 {% docs fact_deel_it_collections__assignment_exception %}
