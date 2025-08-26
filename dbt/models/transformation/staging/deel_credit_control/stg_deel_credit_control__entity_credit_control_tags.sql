@@ -20,12 +20,12 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
         -- Semi-structured data
     from
-        {{ source('deel_credit_control', 'entity_credit_control_tags') }}
-    where _fivetran_deleted = false
+        {{ source('deel_credit_control_stream', 'entity_credit_control_tags') }}
+    where "_meta/op" != 'd'
 )
 
 select *

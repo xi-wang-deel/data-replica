@@ -21,13 +21,13 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        generation_requested_at,
-        created_at,
-        updated_at,
+        generation_requested_at::timestamp_tz as generation_requested_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
         -- Semi-structured data
-        details
-    from {{ source('deel_credit_control', 'credit_control_organization_documents') }}
-    where _fivetran_deleted = false
+        parse_json(details) as details
+    from {{ source('deel_credit_control_stream', 'credit_control_organization_documents') }}
+    where "_meta/op" != 'd'
 )
 
 select * from final

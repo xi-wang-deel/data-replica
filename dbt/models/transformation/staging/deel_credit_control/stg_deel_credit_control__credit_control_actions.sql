@@ -26,13 +26,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
         -- Semi-structured data
     from
-        {{ source('deel_credit_control', 'credit_control_actions') }}
+        {{ source('deel_credit_control_stream', 'credit_control_actions') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

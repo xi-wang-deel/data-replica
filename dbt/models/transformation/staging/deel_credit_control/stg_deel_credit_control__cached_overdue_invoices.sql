@@ -25,8 +25,8 @@ with final as (
         invoice_category,
 
         -- Numerics
-        amount as amount_lc,
-        amount_exchanged as amount_usd,
+        try_to_number(amount::varchar, 17, 2) as amount_lc,
+        try_to_number(amount_exchanged::varchar, 17, 2) as amount_usd,
         days_overdue,
         net_x_days,
 
@@ -34,14 +34,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        issued_at,
-        due_date,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        issued_at::timestamp_tz as issued_at,
+        due_date::timestamp_tz as due_date,
+        _record_merged_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
     from
-        {{ source('deel_credit_control', 'cached_overdue_invoices') }}
+        {{ source('deel_credit_control_stream', 'cached_overdue_invoices') }}
 )
 
 select *

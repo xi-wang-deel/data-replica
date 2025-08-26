@@ -33,10 +33,10 @@ with final as (
         registration_number,
 
         -- Numerics
-        credit_limit,
-        insurance_amount,
-        days_beyond_term,
-        derogatory_legal_findings_count,
+        try_to_number(credit_limit::varchar) as credit_limit,
+        try_to_number(insurance_amount::varchar) as insurance_amount,
+        days_beyond_term as days_beyond_term,
+        derogatory_legal_findings_count as derogatory_legal_findings_count,
 
         -- Booleans
         case
@@ -48,14 +48,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
         -- Semi-structured data
 
     from
-        {{ source('deel_credit_control', 'entity_credit_profiles') }}
+        {{ source('deel_credit_control_stream', 'entity_credit_profiles') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *
