@@ -143,3 +143,15 @@ models:
       - name: is_active_end_of_month_or_now
         description: |
           {{ doc("fact_ops_deelers_daily__is_active_end_of_month_or_now") }}
+
+      - name: is_ooo_on_this_date
+        description: |
+          {{ doc("fact_ops_deelers_daily__is_ooo_on_this_date") }}
+
+      - name: ooo_duration_type
+        description: |
+          {{ doc("dim_deelers_absences__leave_duration_category") }}
+
+      - name: ooo_weeks_out
+        description: |
+          {{ doc("dim_deelers_absences__weeks_out") }}

@@ -41,6 +41,11 @@ with fact_ops_deeler_headcount as (
 
 ),
 
+deelers_absences as (
+    select *
+    from {{ ref('dim_deelers_absences') }}
+),
+
 headcount_terminated_this_month as (
     select
         *,
@@ -96,57 +101,69 @@ headcount_with_role_type as (
 final as (
     select
         -- Primary key
-        unique_key,
+        headcount.unique_key,
 
         -- IDs
-        worker_id,
+        headcount.worker_id,
 
         -- Strings
-        preferred_name,
-        work_email,
-        department_top_level,
-        ops_department,
-        division,
-        department_tier_2,
-        department_tier_3,
-        department_tier_4,
-        contract_country,
-        simplified_job_title,
-        job_title,
-        manager_preferred_name,
-        manager_work_email,
-        manager_job_title,
-        manager_simplified_job_title,
-        role_type_obscured as role_type,
+        headcount.preferred_name,
+        headcount.work_email,
+        headcount.department_top_level,
+        headcount.ops_department,
+        headcount.division,
+        headcount.department_tier_2,
+        headcount.department_tier_3,
+        headcount.department_tier_4,
+        headcount.contract_country,
+        headcount.simplified_job_title,
+        headcount.job_title,
+        headcount.manager_preferred_name,
+        headcount.manager_work_email,
+        headcount.manager_job_title,
+        headcount.manager_simplified_job_title,
+        headcount.role_type_obscured as role_type,
+        ooo.leave_duration_category as ooo_duration_type,
+
+        -- Numerics
+        ooo.weeks_out as ooo_weeks_out,
 
         -- Dates
-        base_month,
-        base_date,
+        headcount.base_month,
+        headcount.base_date,
 
         -- Booleans
         case
-            when base_date = date_trunc(month, base_date)
-                then was_active_first_day_of_month
+            when headcount.base_date = date_trunc(month, headcount.base_date)
+                then headcount.was_active_first_day_of_month
         end as was_active_first_day_of_month,
         case
-            when base_date = last_day(base_date)
-                then was_active_last_day_of_month
+            when headcount.base_date = last_day(headcount.base_date)
+                then headcount.was_active_last_day_of_month
         end as was_active_last_day_of_month,
-        was_active_whole_month,
-        was_hired_this_month,
-        was_hired_this_day,
-        was_terminated_this_month_remove_contract_change as was_terminated_this_month,
-        was_terminated_this_day_remove_contract_change as was_terminated_this_day,
-        is_active_end_of_month_or_now,
-        moved_out_of_cogs_this_day,
-        moved_into_cogs_this_day,
-        boolor_agg(moved_out_of_cogs_this_day) over (partition by worker_id, base_month) as moved_out_of_cogs_this_month,
-        boolor_agg(moved_into_cogs_this_day) over (partition by worker_id, base_month) as moved_into_cogs_this_month,
-        is_active_role_type_obscured as is_active_role_type
+        headcount.was_active_whole_month,
+        headcount.was_hired_this_month,
+        headcount.was_hired_this_day,
+        headcount.was_terminated_this_month_remove_contract_change as was_terminated_this_month,
+        headcount.was_terminated_this_day_remove_contract_change as was_terminated_this_day,
+        headcount.is_active_end_of_month_or_now,
+        headcount.moved_out_of_cogs_this_day,
+        headcount.moved_into_cogs_this_day,
+        boolor_agg(headcount.moved_out_of_cogs_this_day)
+            over (partition by headcount.worker_id, headcount.base_month)
+            as moved_out_of_cogs_this_month,
+        boolor_agg(headcount.moved_into_cogs_this_day) over (partition by headcount.worker_id, headcount.base_month) as moved_into_cogs_this_month,
+        headcount.is_active_role_type_obscured as is_active_role_type,
+        (ooo.worker_id is not null) as is_ooo_on_this_date
 
+    from headcount_with_role_type as headcount
+        left join deelers_absences as ooo
+            on
+                headcount.worker_id = ooo.worker_id
+                and headcount.base_date between ooo.pto_start_date and ooo.pto_end_date
+    where headcount.department_top_level = 'COGS'
 
-    from headcount_with_role_type
-    where department_top_level = 'COGS'
+    qualify row_number() over (partition by headcount.unique_key order by ooo.days_out desc) = 1
 )
 
 select *

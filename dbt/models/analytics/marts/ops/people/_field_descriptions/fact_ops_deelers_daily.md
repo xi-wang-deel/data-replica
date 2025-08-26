@@ -27,3 +27,7 @@ Boolean to indicate if the employee moved out of COGS department on this month. 
 {% docs fact_ops_deelers_daily__is_active_end_of_month_or_now %}
 Boolean to indicate if the employee is active at the end of the month. For the current month, it indicates if they are currently active.
 {% enddocs %}
+
+{% docs fact_ops_deelers_daily__is_ooo_on_this_date %}
+Boolean to indicate if the employee is Out of Office on this date
+{% enddocs %}

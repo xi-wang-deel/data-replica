@@ -211,6 +211,27 @@ view: fact_ops_deelers_daily {
     description: "Boolean indicating if the worker was active at the end of the base month or, for the current month if they are currently active."
   }
 
+  dimension: is_ooo_on_this_date {
+    group_label: "Out of Office"
+    type: yesno
+    sql: ${TABLE}.is_ooo_on_this_date ;;
+    description: "Boolean indicating if the worker was on PTO on this date"
+  }
+
+  dimension: ooo_duration_type {
+    group_label: "Out of Office"
+    type: string
+    sql: ${TABLE}.ooo_duration_type ;;
+    description: "Duration of out of office type. Short; less than 6 business days, Medium; less than 21 business days, Long; less than 61 business days, Extended; more than 61 business days"
+  }
+
+  dimension: ooo_weeks_out {
+    group_label: "Out of Office"
+    type: number
+    sql: ${TABLE}.ooo_weeks_out ;;
+    description: "Number of weeks out for the PTO that was live on this date"
+  }
+
 #}
 
 }
