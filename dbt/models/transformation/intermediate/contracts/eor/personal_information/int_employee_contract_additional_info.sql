@@ -119,6 +119,7 @@ final as (
         c.data['additionalInfo']['householdConstitution']::varchar as household_constitution,
         c.data['additionalInfo']['numberOFChildren']::varchar as number_of_children,
         c.data['additionalInfo']['fullEmployeeName']::varchar as full_employee_name,
+        c.data['additionalInfo']['f_EmployeeFullLegalName']::varchar as employee_full_legal_name,
         c.data['additionalInfo']['EEAddress']::varchar as employee_address,
         c.data['additionalInfo']['ahvNumber']::varchar as ahv_number,
         c.data['additionalInfo']['yearsInSamePosition']::varchar as years_in_same_position,
