@@ -473,3 +473,9 @@
   named_range: fx_forecast_manual_input
   schedule: HOURS_01
   owner: finance
+
+- table_name: historical_engagement_scores
+  sheet_url: https://docs.google.com/spreadsheets/d/1BSdUUCMD62HgQ_S8cru16wsH-xElNMcggnGv6vsSIx0/edit?gid=0#gid=0
+  named_range: historical_engagement_scores
+  schedule: HOURS_03
+  owner: people
