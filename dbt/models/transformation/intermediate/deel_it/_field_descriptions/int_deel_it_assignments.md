@@ -218,4 +218,8 @@ TBD
 
 {% docs int_deel_it_assignments__public_item_id %}
 TBD
+{% enddocs %}
+
+{% docs int_deel_it_assignments__is_on_hold %}
+TBD
 {% enddocs %} 

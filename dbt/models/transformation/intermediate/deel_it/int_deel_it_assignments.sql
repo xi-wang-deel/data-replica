@@ -36,6 +36,7 @@ with raw_assignments as (
         delivery_shipment_id,
         delivery_address_id,
         collection_shipment_id,
+        is_on_hold,
         row_number() over (
             partition by contract_id, rental_contract_id
             order by created_at
@@ -249,6 +250,7 @@ final as (
         users.employee_start_date,
         organizations.organization_id,
         organizations.organization_name,
+        raw_assignments.is_on_hold,
         raw_assignments.status,
         raw_assignments.status_updated_at,
         raw_assignments.is_loaner,

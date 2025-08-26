@@ -32,7 +32,8 @@ with final as (
         delivery_address_id,
         contract_id,
         update_otd_reason,
-        latest_delivery_on
+        latest_delivery_on,
+        is_on_hold
     from {{ source('deelit_public_stream', 'assignments') }}
     -- Estuary ingestion column to remove soft deletes
     where "_meta/op" != 'd'

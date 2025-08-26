@@ -95,4 +95,8 @@ models:
       
       - name: latest_delivery_on
         description: |
-          {{ doc("stg_deel_it_public__assignments__latest_delivery_on") }} 
+          {{ doc("stg_deel_it_public__assignments__latest_delivery_on") }}
+
+      - name: is_on_hold
+        description: |
+          {{ doc("stg_deel_it_public__assignments__is_on_hold") }} 

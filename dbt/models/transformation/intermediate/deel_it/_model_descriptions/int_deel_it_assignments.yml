@@ -176,3 +176,6 @@ models:
 
       - name: public_item_id
         description: '{{ doc("int_deel_it_assignments__public_item_id") }}' 
+
+      - name: is_on_hold
+        description: '{{ doc("int_deel_it_assignments__is_on_hold") }}'

@@ -1,3 +1,5 @@
+# fact_deel_it_assignments
+
 {% docs fact_deel_it_assignments__collection_shipment_public_id %}
 Public id for the collection shipment as shown on the admin panel.
 {% enddocs %}
@@ -288,5 +290,21 @@ Employee start date if we know it. Used to make sure new joiners get their items
 
 {% docs fact_deel_it_assignments__status_updated_at %}
 When the assignment status was last updated
+{% enddocs %}
+
+{% docs fact_deel_it_assignments__collection_reason %}
+Reason why this item is being collected
+{% enddocs %}
+
+{% docs fact_deel_it_assignments__is_on_hold %}
+Whether this assignment is currently on hold
+{% enddocs %}
+
+{% docs fact_deel_it_assignments__was_new_starter_delivery %}
+Whether this was a new starter delivery assignment
+{% enddocs %}
+
+{% docs fact_deel_it_assignments__user_name %}
+Name of the user to which the item is assigned
 {% enddocs %}
 

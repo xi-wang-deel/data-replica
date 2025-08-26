@@ -86,4 +86,8 @@ TBD
 
 {% docs stg_deel_it_public__assignments__latest_delivery_on %}
 TBD
+{% enddocs %}
+
+{% docs stg_deel_it_public__assignments__is_on_hold %}
+TBD
 {% enddocs %} 
