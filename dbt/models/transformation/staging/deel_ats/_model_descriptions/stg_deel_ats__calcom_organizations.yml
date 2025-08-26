@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__calcom_organizations
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats.calcom_organizations source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: calcom_client_id
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__calcom_client_id") }}
+      
+      - name: calcom_team_id
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__calcom_team_id") }}
+      
+      - name: calcom_organization_id
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__calcom_organization_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__organization_id") }}
+      
+      - name: calcom_google_delegation_credentials_id
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__calcom_google_delegation_credentials_id") }}
+      
+      - name: encryption_version
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__encryption_version") }}
+      
+      - name: calcom_secret
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__calcom_secret") }}
+      
+      - name: dwd_type_slug
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__dwd_type_slug") }}
+      
+      - name: is_dwd_enabled
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__is_dwd_enabled") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__created_at") }}
+
+      

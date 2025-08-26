@@ -15,7 +15,7 @@ models:
           - unique
           - not_null
 
-      - name: ats_organization_id
+      - name: organization_id
         description: |
           {{ doc("stg_deel_ats__organizations__ats_organization_id") }}
 
@@ -82,6 +82,14 @@ models:
       - name: feature_created_at
         description: |
           {{ doc("stg_deel_ats__features__created_at") }}
+      
+      - name: is_dwd_enabled
+        description: |
+          {{ doc("stg_deel_ats__calcom_organizations__is_dwd_enabled") }} 
+
+      - name: dwd_type
+        description: |      
+          {{ doc("stg_deel_ats__calcom_organizations__dwd_type_slug") }}
 
 
       

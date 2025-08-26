@@ -204,6 +204,17 @@ view: dim_deel_engage_ats_organizations {
     description: "ATS Features Created at Timestamp"
   }
 
+  dimension: dwd_type {
+    type: string
+    sql: ${TABLE}.dwd_type ;;
+    description: "Slug to specify the type of DWD (e.g., google, msteams)"
+  }
+
+  dimension: is_dwd_enabled {
+    type: yesno
+    sql: ${TABLE}.is_dwd_enabled ;;
+    description: "Flag to enable/disable dwd"
+  }
 
 ##################
 #---MEASURES---#

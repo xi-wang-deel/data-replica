@@ -29,6 +29,7 @@ with final as (
 
         -- Booleans
         is_candidate_consent_required,
+        is_dwd_enabled,
 
         -- Numerics
         candidate_id_sequence_current_value,
@@ -37,7 +38,8 @@ with final as (
         -- Strings
         slug,
         label,
-        name
+        name,
+        dwd_type
     from {{ ref('int_deel_engage_ats_organizations') }}
 
 )

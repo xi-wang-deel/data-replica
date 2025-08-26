@@ -29,6 +29,7 @@ with final as (
 
         -- Booleans
         a.is_candidate_consent_required,
+        co.is_dwd_enabled,
 
         -- Numerics
         a.candidate_id_sequence_current_value,
@@ -37,12 +38,15 @@ with final as (
         -- Strings
         f.slug,
         f.label,
-        a.name
+        a.name,
+        co.dwd_type_slug as dwd_type
     from {{ ref('stg_deel_ats__organization_features') }} as fo
         left join {{ ref('stg_deel_ats__organizations') }} as a
             on fo.organization_id = a.ats_organization_id
         left join {{ ref('stg_deel_ats__features') }} as f
             on fo.feature_id = f.features_id
+        left join {{ ref('stg_deel_ats__calcom_organizations') }} as co
+            on co.organization_id = a.ats_organization_id
 
 )
 
