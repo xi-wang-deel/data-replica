@@ -906,6 +906,15 @@ This represents the latest date the client that the client can give Deel notice 
     value_format_name: decimal_0
   }
 
+ dimension: num_products {
+    group_label: "Opportunity Products"
+    label: "# Products"
+    description: "Count number of products"
+    type: number
+    sql: ${TABLE}."NUM_PRODUCTS" ;;
+  }
+
+
   dimension: eor_quantity {
     group_label: "Opportunity Products"
     label: "# EOR Contracts"
@@ -1972,6 +1981,7 @@ This represents the latest date the client that the client can give Deel notice 
       competitor_detail,
       product_code_list,
       is_multiple_product,
+      num_products,
       eor_quantity,
       ic_quantity,
       it_quantity,
@@ -2071,6 +2081,7 @@ This represents the latest date the client that the client can give Deel notice 
       competitor_detail,
       product_code_list,
       is_multiple_product,
+      num_products,
       eor_quantity,
       ic_quantity,
       it_quantity,

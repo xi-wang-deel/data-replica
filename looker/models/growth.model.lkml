@@ -656,8 +656,7 @@ explore: salesforce_account_products {
 
 explore: salesforce_quotes {
   join: salesforce_opportunities {
-    fields: [salesforce_opportunities.opportunity_owner_id, salesforce_opportunities.opportunity_type, salesforce_opportunities.lifecycle_opportunity_type,
-      salesforce_opportunities.product_code_list]
+    fields: [salesforce_opportunities.opportunities_dimensions*]
     relationship: many_to_one
     sql_on: ${salesforce_quotes.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
   }
