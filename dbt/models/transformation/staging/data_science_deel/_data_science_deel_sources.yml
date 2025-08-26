@@ -36,4 +36,5 @@ sources:
       - name: sales_product_recs
       - name: zendesk_ticket_summary
       - name: immigration_ticket_categorisation
+      - name: customer_conversation_interaction_sentiments
 

@@ -393,10 +393,17 @@ final as (
 
     select
         mu.*,
-        bo.name as organization_name
+        bo.name as organization_name,
+        sent.frustration as sentiment_score_frustration,
+        sent.gratitude as sentiment_score_gratitude,
+        sent.urgency as sentiment_score_urgency,
+        sent.confusion as sentiment_score_confusion,
+        sent.satisfaction as sentiment_score_satisfaction
     from main_union as mu
         left join {{ ref('base_organization') }} as bo
             on mu.organization_id::string = bo.organization_id::string
+        left join {{ ref('stg_data_science_deel__customer_conversation_interaction_sentiments') }} as sent
+            on mu.interaction_key::string = sent.interaction_key::string
 
 
 )

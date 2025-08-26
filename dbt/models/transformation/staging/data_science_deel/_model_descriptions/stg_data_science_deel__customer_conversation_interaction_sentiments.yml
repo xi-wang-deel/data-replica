@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__customer_conversation_interaction_sentiments
+    config:
+      group: eor
+    description:  |
+
+      Table description
+
+    columns:
+
+      - name: interaction_key
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__interaction_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: channel
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__channel") }}
+
+      - name: confusion
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__confusion") }}
+
+      - name: frustration
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__frustration") }}
+
+      - name: gratitude
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__gratitude") }}
+
+      - name: satisfaction
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__satisfaction") }}
+
+      - name: urgency
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__urgency") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__saved_at") }}
