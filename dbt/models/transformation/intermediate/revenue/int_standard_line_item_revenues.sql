@@ -95,8 +95,10 @@ final as (
 
         --Numbers
         ci.conversion_rate,
-        li.total as amount_in_local_currency,
-        div0null(li.total, ci.conversion_rate) as revenue_in_usd
+        --to-do: this was a isolated fix regarding invoice 34461230 issued wrong for PEO to unblock the sales comp process
+        --the long term fix will be made in early september once the introduction of partial refunds impacts other streams
+        iff(mp.revenue_stream_id = 73, li.total-li.amount_refunded, li.total) as amount_in_local_currency,
+        div0null(amount_in_local_currency, ci.conversion_rate) as revenue_in_usd
 
     from line_item as li
         left join child_invoices as ci
