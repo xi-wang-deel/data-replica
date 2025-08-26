@@ -83,8 +83,9 @@ view: +fact_deel_engage_assignments {
 #{
 
   measure: total_count_of_assignments {
-    type: count
+    type: count_distinct
     label: "Count - Assignments"
+    sql: ${unique_key} ;;
     drill_fields: [detail*]
     description: "Count of Assignments"
   }

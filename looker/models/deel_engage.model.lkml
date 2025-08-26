@@ -51,6 +51,16 @@ explore: dim_deel_engage_companies {
     sql_on: ${dim_deel_engage_companies.organization_id} = ${company_users.organization_id};;
   }
 
+  join: user_activity_daily {
+    view_label: "Engage User Daily Activity"
+    from: fact_deel_engage_user_activity_daily
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${company_users.hris_organization_user_id} = ${user_activity_daily.hris_organization_user_id} AND
+      ${company_users.organization_id} = ${user_activity_daily.organization_id} AND ${user_activity_daily.organization_id} IS NOT NULL  ;;
+  }
+
+
   join: assignments {
     view_label: "Assignments"
     from: fact_deel_engage_assignments

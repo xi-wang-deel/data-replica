@@ -129,6 +129,52 @@ view: fact_deel_engage_assignments {
     description: "Timestamp when the assignment record was last updated"
   }
 
+  dimension_group: assigned {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.assigned_at ;;
+    description: "Timestamp when the assignment was assigned"
+  }
+
+  dimension_group: started {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.started_at ;;
+    description: "Timestamp when the assignment record was created"
+  }
+
+  dimension_group: completed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.completed_at ;;
+    description: "Timestamp for assignment completion"
+  }
+
+
 #}
 
 

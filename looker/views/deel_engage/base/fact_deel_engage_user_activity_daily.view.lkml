@@ -1,5 +1,5 @@
 view: fact_deel_engage_user_activity_daily {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.engage.fact_deel_engage_user_activity_daily
    -- if prod -- analytics.engage.fact_deel_engage_user_activity_daily
    ;;
@@ -7,7 +7,7 @@ view: fact_deel_engage_user_activity_daily {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'PABLO_MARTINEZ' ;;
@@ -20,10 +20,12 @@ view: fact_deel_engage_user_activity_daily {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
+    primary_key: yes
+    hidden: yes
     type: string
     sql: ${TABLE}.unique_key ;;
     description: "Unique key for each row, generated from organization_id, reporting_date, user_id, and action"
@@ -73,6 +75,16 @@ view: fact_deel_engage_user_activity_daily {
     sql: ${TABLE}.module ;;
     description: "Module the action belongs to"
   }
+
+##################
+#---MEASURES---#
+##################
+
+  measure: count {
+    hidden: yes
+    type: count
+  }
+
 
 #}
 
