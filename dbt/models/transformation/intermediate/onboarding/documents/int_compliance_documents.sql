@@ -8,62 +8,11 @@
   )
 }}
 
-with contract_files as (
-    select
-        cf.contract_file_id as file_id,
-        cf.contract_id,
-        contracts.contract_type,
-        contracts.contract_type_main,
-        contracts.contract_type_group,
-        null as owner_profile_id,
-        cr.contract_requirement_id as requirement_id,
-        cr.deel_fillable_template_id,
-        null as contractor_profile_id,
-
-        --  booleans
-        'contract' as file_type,
-
-        -- file info fields
-        cf.file_name,
-        null as file_names,
-        null as document_type,
-        null as rejection_reason,
-        null as status,
-        null as update_notes,
-
-        -- requirement fields
-        cr.title,
-        cr.country,
-        cr.legal_status,
-        cr.description,
-        cr.type,
-        cr.is_optional,
-        cr.deel_fillable,
-        cr.deel_fillable_test_mode_enabled,
-        cr.template,
-        cr.state,
-        cr.is_required_for_payroll,
-        cr.is_required_in_30_days,
-        cr.is_obsolete,
-        cr.exclude_for_global_payroll,
-        cr.pages,
-
-        -- date fields
-        cf.created_at,
-        cf.updated_at,
-        null as approved_at
-    from {{ ref('stg_deel_public__contract_requirements') }} as cr
-        left join {{ ref('stg_deel_public__contract_files') }} as cf
-            on cr.contract_requirement_id = cf.contract_requirement_id
-        left join {{ ref('int_contracts') }} as contracts
-            on cf.contract_id = contracts.contract_id
-    where contracts.contract_type_main != 'gp'
-),
-
-latest_created_contract_per_contractor as (
+with latest_created_contract_per_contractor as (
     select
         worker_profile_id as profile_id,
         contract_id,
+        worker_profile_type,
         contract_type,
         contract_type_group,
         contract_type_main,
@@ -111,7 +60,7 @@ contractor_files as (
         cr.legal_status,
         cr.description,
         cr.type,
-        cr.is_optional,
+        iff(crpt.required_type = 'OPTIONAL', true, false) as is_optional,
         cr.deel_fillable,
         cr.deel_fillable_test_mode_enabled,
         cr.template,
@@ -131,6 +80,10 @@ contractor_files as (
             on cr.contract_requirement_id = ctf.requirement_id
         left join latest_created_contract_per_contractor as c
             on ctf.profile_id = c.profile_id
+        left join {{ ref('stg_deel_public__contract_requirement_product_types') }} as crpt
+            on
+                cr.contract_requirement_id = crpt.contract_requirement_id
+                and crpt.product_type in ('individual')
     where
         c.latest_created = 1
         and c.contract_type_main != 'gp'
@@ -166,7 +119,7 @@ gp_files as (
         cr.legal_status,
         cr.description,
         cr.type,
-        cr.is_optional,
+        iff(crpt.required_type = 'OPTIONAL', true, false) as is_optional,
         cr.deel_fillable,
         cr.deel_fillable_test_mode_enabled,
         cr.template,
@@ -188,19 +141,16 @@ gp_files as (
             on ef.employee_external_id = empl.employee_id
         left join latest_created_contract_per_contractor as c
             on empl.profile_id = c.profile_id
+        left join {{ ref('stg_deel_public__contract_requirement_product_types') }} as crpt
+            on
+                cr.contract_requirement_id = crpt.contract_requirement_id
+                and crpt.product_type in ('direct_employee')
     where
         c.latest_created = 1
         and c.contract_type_main = 'gp'
 ),
 
 union_data as (
-
-    select *
-    from contract_files
-    where file_id is not null
-
-    union all
-
     select *
     from contractor_files
     where file_id is not null
