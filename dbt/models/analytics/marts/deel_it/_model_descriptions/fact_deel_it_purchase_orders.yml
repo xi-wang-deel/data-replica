@@ -172,7 +172,3 @@ models:
         description: |
           {{ doc("fact_deel_it_purchase_orders__created_at") }}
 
-      - name: declined_at
-        description: |
-          {{ doc("fact_deel_it_purchase_orders__declined_at") }}
-
