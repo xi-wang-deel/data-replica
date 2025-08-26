@@ -21,17 +21,17 @@ with final as (
         type as change_request_type,
         main_object_type,
         status as change_request_status,
-        null::varchar as change_request_reason,
+        reason as change_request_reason,
 
         -- Timestamps
-        effective_time::timestamp_tz as effective_time,
-        created_at::timestamp_tz as created_at,
-        updated_at::timestamp_tz as updated_at,
-        _record_merged_at::timestamp_tz as _fivetran_synced
+        effective_time,
+        created_at,
+        updated_at,
+        _fivetran_synced
 
-    from {{ source('deel_dos_stream', 'change_requests') }}
+    from {{ source('deel_dos', 'change_requests') }}
     where
-        "_meta/op" != 'd'
+        _fivetran_deleted = false
 )
 
 select *

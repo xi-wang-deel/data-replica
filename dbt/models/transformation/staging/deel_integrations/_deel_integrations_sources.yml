@@ -1,11 +1,12 @@
 version: 2
 
 sources:
-  - name: deel_integrations_stream
+  - name: deel_integrations
     database: RAW
     tables:
       - name: survey_applications
       - name: survey_submissions
+      - name: calendar_usage
       - name: integrations
       - name: integration_schemas
       - name: resources
@@ -17,8 +18,8 @@ sources:
       - name: webhooks
       - name: mdm_configurations
 
-#Old sources --> coming from Fivetran
-  - name: deel_integrations
+#Stream sources --> coming from Esturary 
+  - name: deel_integrations_stream
     database: RAW
     tables:
-      - name: calendar_usage
+      - name: mdm_configurations

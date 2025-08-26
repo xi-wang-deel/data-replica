@@ -17,10 +17,10 @@ with final as (
 
         tier as application_tier,
 
-        _record_merged_at::timestamp_tz as fivetran_synced_at
+        _fivetran_synced as fivetran_synced_at
 
-    from {{ source('deel_integrations_stream', 'survey_applications') }}
-    where "_meta/op" != 'd'
+    from {{ source('deel_integrations', 'survey_applications') }}
+    where _fivetran_deleted = false
 )
 
 select *

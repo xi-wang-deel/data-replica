@@ -49,7 +49,7 @@ with sync_events as (  -- last sync event per resource_id per day
     select
         *,
         'sync' as event_category
-    from {{ source('deel_integrations_stream', 'integration_transactions') }}
+    from {{ source('deel_integrations', 'integration_transactions') }}
     where
         changed_at::date >= '2023-08-01'  -- having data from Aug 2023
         and lower(type) != 'integration_status_change'
@@ -64,7 +64,7 @@ status_events as (  -- integration status change events
     select
         *,
         'integration_status_change' as event_category
-    from {{ source('deel_integrations_stream', 'integration_transactions') }}
+    from {{ source('deel_integrations', 'integration_transactions') }}
     where
         changed_at::date >= '2024-07-17'  -- the min date of data exist
         and lower(type) = 'integration_status_change'
@@ -141,11 +141,11 @@ final as (
         iff(event_type in ('gp_employee', 'gp_expense', 'gp_time_off'), true, false) as is_gp_resource,
         iff(event_type = 'journal_entry', true, false) as is_gl,
         has_solution,
-        "_meta/op" = 'd' as is_deleted,
+        _fivetran_deleted as is_deleted,
 
         -- Timestamps
         changed_at::timestamp as event_created_at,
-        _record_merged_at::timestamp as fivetran_synced_at
+        _fivetran_synced::timestamp as fivetran_synced_at
 
     from unioned
     where
