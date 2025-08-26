@@ -91,7 +91,7 @@ spine as (
         count(case when not is_long_term_pto then csm_id end) as count_csms_excluding_long_term_pto,
         count(case when 
             not is_csm_ramping_up
-            and not is_csm_ramping_up
+            and not is_long_term_pto
             then csm_id
         end) as count_csms_excluding_ramping_up_and_long_term_pto,
 

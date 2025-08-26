@@ -22,7 +22,7 @@ final as (
         lower(onboarding_journey_c) as onboarding_journey,
         lower(onboarding_status_c) as onboarding_status,
         lower(skill_record_c) as skill_record,
-        onboarding_manager_c as onboarding_manager,
+        lower(onboarding_manager_c) as onboarding_manager,
 
         -- Numbers --
 
