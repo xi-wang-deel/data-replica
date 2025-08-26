@@ -60,6 +60,10 @@ True if the email is considered transactional.
 True if the profile receiving the email is an employee.
 {% enddocs %}
 
+{% docs int_emails__is_recipient_deel %}
+True if the email recipient has a Deel domain (deel.com or letsdeel.co).
+{% enddocs %}
+
 {% docs int_emails__has_sent %}
 True if the email has been marked as sent.
 {% enddocs %}

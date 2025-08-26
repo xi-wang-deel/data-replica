@@ -122,6 +122,10 @@ models:
         description: |
           {{ doc("int_emails__is_employee") }}
 
+      - name: is_recipient_deel
+        description: |
+          {{ doc("int_emails__is_recipient_deel") }}
+
       - name: has_sent
         description: |
           {{ doc("int_emails__has_sent") }}

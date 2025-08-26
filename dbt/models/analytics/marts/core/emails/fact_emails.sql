@@ -57,6 +57,7 @@ final as (
         emails.is_mandatory,
         emails.has_sensitive_information,
         emails.is_employee,
+        emails.is_recipient_deel,
         emails.has_sent,
         emails.has_delivered,
         emails.has_opened,

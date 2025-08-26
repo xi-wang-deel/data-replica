@@ -17,7 +17,8 @@ with emails as (
         email_template_name,
         email_subject,
         is_transactional,
-        lower(email_address) like '%@deel.wtf%' as is_test_email,
+        lower(email_address) like '%@deel.wtf%' or email_address = 'notif.deel@outlook.com' as is_test_email,
+        lower(email_address) like any ('%deel.com%', '%letsdeel.co%') as is_recipient_deel,
         email_created_at
     from {{ ref('int_email_general_info') }}
 ),
@@ -113,6 +114,7 @@ final as (
         -- Booleans
         emails.is_test_email,
         emails.is_transactional,
+        emails.is_recipient_deel,
         email_templates.is_actionable,
         email_templates.is_template_disabled,
         email_templates.is_mandatory,
