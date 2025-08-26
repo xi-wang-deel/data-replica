@@ -69,7 +69,6 @@ high_risk_misclassification_assessment as (
         ma.organization_id,
         null as client_profile_id,
         'high_risk_misclassification_assessment_result' as event_category,
-        listagg(ma.hris_profile_id::varchar, ', ') as event_label,
         'eor' as primary_product_code,
         ma.created_at + interval '3 days' as event_at
     from
@@ -91,7 +90,6 @@ moderate_risk_misclassification_assessment as (
         ma.organization_id,
         null as client_profile_id,
         'moderate_risk_misclassification_assessment_result' as event_category,
-        listagg(ma.hris_profile_id::varchar, ', ') as event_label,
         'cor' as primary_product_code,
         ma.created_at + interval '3 days' as event_at
     from
@@ -114,7 +112,6 @@ temp_eor_quote_requested as (
         organization_id,
         null as client_profile_id,
         'temp_eor_quote_opening_entity' as event_category,
-        listagg(hris_profile_id::varchar, ', ') as event_label,
         'gp' as primary_product_code, -- specifically asked to be gp
         quote_requested_at as event_at
     from eor_contracts
@@ -127,7 +124,6 @@ eor_quote_requested as (
         ec.organization_id,
         null as client_profile_id,
         'eor_quote_not_accepted_5_days' as event_category,
-        null as event_label,
         'eor' as primary_product_code,
         ec.quote_requested_at + interval '5 days' as event_at
     from
@@ -147,7 +143,6 @@ active_ic_contract_created_18m as (
         organization_id,
         null as client_profile_id,
         'ic_contract_18m' as event_category,
-        null as event_label,
         'eor' as primary_product_code,
         created_at::date + interval '18 months' as event_at
     from ic_contracts
@@ -162,7 +157,6 @@ active_ic_contract_created_24m as (
         organization_id,
         null as client_profile_id,
         'ic_contract_24m' as event_category,
-        null as event_label,
         'eor' as primary_product_code,
         -- +1 hour as tie breaker for events coincide with ic_contract_18m event
         (created_at::date + interval '24 months') + interval '1 hour' as event_at
@@ -178,7 +172,6 @@ new_org_admin as (
         last_organization_id as organization_id,
         profile_id as client_profile_id,
         'new_org_admin' as event_category,
-        null as event_label,
         null as primary_product_code,
         created_at as event_at
     from
@@ -215,7 +208,7 @@ account_product_signal_contact as (
         a.sf_account_id as account_id,
         u.event_category,
         'product_lead_qualified' as event_action,
-        u.event_label,
+        null as event_label,
         null as event_engagement_level,
         null as event_override_attribute,
         u.primary_product_code as event_products_of_interest,
