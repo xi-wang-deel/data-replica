@@ -23,6 +23,7 @@ setup(
             "generate_erd=orchestration.erd_generator.erd_generator:main",
             "generate_pdh_files=orchestration.generate_pdh_files.generate_pdh_files:main",
             "looker_test_suite=orchestration.looker_suite.looker_suite:main",
+            "dev_vs_prod_comparison = orchestration.dev_vs_prod_comparison.dev_vs_prod_comparison:main"
         ],
     },
 )
