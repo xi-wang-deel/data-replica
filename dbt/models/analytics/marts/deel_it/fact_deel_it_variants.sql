@@ -4,7 +4,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_it',
-    tags = ['hofy'],
+    tags = ['bi_daily']
 ) }}
 
 with final as (
@@ -31,16 +31,16 @@ with final as (
         price_36_months_currency,
         price_6_months_currency,
         price_purchase_currency,
-        unbundled_price_6_months_amount,
-        unbundled_price_6_months_currency,
-        unbundled_price_12_months_amount,
-        unbundled_price_12_months_currency,
-        unbundled_price_24_months_amount,
-        unbundled_price_24_months_currency,
-        unbundled_price_36_months_amount,
-        unbundled_price_36_months_currency,
-        unbundled_price_purchase_amount,
-        unbundled_price_purchase_currency,
+        tmp_unbundled_price_6_months_amount as unbundled_price_6_months_amount,
+        tmp_unbundled_price_6_months_currency as unbundled_price_6_months_currency,
+        tmp_unbundled_price_12_months_amount as unbundled_price_12_months_amount,
+        tmp_unbundled_price_12_months_currency as unbundled_price_12_months_currency,
+        tmp_unbundled_price_24_months_amount as unbundled_price_24_months_amount,
+        tmp_unbundled_price_24_months_currency as unbundled_price_24_months_currency,
+        tmp_unbundled_price_36_months_amount as unbundled_price_36_months_amount,
+        tmp_unbundled_price_36_months_currency as unbundled_price_36_months_currency,
+        tmp_unbundled_price_purchase_amount as unbundled_price_purchase_amount,
+        tmp_unbundled_price_purchase_currency as unbundled_price_purchase_currency,
         recommended_retail_price_currency,
         sku,
         variant_style,
@@ -69,7 +69,7 @@ with final as (
         allowed_acquisition_types,
         allowed_rental_terms
 
-    from {{ ref('stg_hofy_s3__variants') }}
+    from {{ ref('int_deel_it_variants') }}
 
 )
 
