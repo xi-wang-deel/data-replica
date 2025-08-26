@@ -1,0 +1,154 @@
+version: 2
+
+models:
+  - name: outbound_customer_conversation_interactions
+    config:
+      group: eor
+    description:  |
+
+      Table containing all customer interactions via zendesk
+
+    columns:
+
+      - name: interaction_key
+        description: |
+          {{ doc("fact_customer_conversation_interactions__interaction_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: conversation_key
+        description: |
+          {{ doc("fact_customer_conversation_interactions__conversation_key") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_customer_conversation_interactions__organization_id") }}
+
+      - name: channel
+        description: |
+          {{ doc("fact_customer_conversation_interactions__channel") }}
+
+      - name: interaction
+        description: |
+          {{ doc("fact_customer_conversation_interactions__interaction") }}
+
+      - name: participants
+        description: |
+          {{ doc("fact_customer_conversation_interactions__participants") }}
+
+      - name: subject
+        description: |
+          {{ doc("fact_customer_conversation_interactions__subject") }}
+
+      - name: end_at
+        description: |
+          {{ doc("fact_customer_conversation_interactions__end_at") }}
+
+      - name: start_at
+        description: |
+          {{ doc("fact_customer_conversation_interactions__start_at") }}
+
+      - name: url
+        description: |
+          {{ doc("fact_customer_conversation_interactions__url") }}  
+
+      - name: participants_array
+        description: |
+          {{ doc("fact_customer_conversation_interactions__participants_array") }}  
+
+      - name: sender_email
+        description: |
+          {{ doc("fact_customer_conversation_interactions__sender_email") }}  
+
+      - name: sender_profile_id
+        description: |
+          {{ doc("fact_customer_conversation_interactions__sender_profile_id") }}  
+
+      - name: deel_ai_customer_sentiment_reasoning
+        description: |
+          {{ doc("int_deel_ai_interactions__customer_sentiment_reasoning") }}
+
+      - name: deel_ai_agent_communication_reasoning
+        description: |
+          {{ doc("int_deel_ai_interactions__agent_communication_reasoning") }}
+
+      - name: deel_ai_resolution_reasoning
+        description: |
+          {{ doc("int_deel_ai_interactions__resolution_reasoning") }}
+
+      - name: gong_call_spotlight_brief
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__call_spotlight_brief") }}
+
+      - name: gong_call_spotlight_key_points
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__call_spotlight_key_points") }}
+
+      - name: gong_call_spotlight_next_steps
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__call_spotlight_next_steps") }}
+
+      - name: salesforce_activity_owner_role
+        description: |
+          {{ doc("int_salesforce_email_interactions__activity_owner_role") }}
+
+      - name: zendesk_role
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__role") }}
+
+      - name: zendesk_type
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__type") }}
+
+      - name: zendesk_brand_name
+        description: |
+          {{ doc("base_zendesk_support_deel__tickets__brand_name") }}
+
+      - name: zendesk_via_channel
+        description: |
+          {{ doc("zendesk_support_deel_tickets__via_channel") }}
+
+      - name: zendesk_csat_answer1
+        description: |
+          {{ doc("int_zendesk_interactions__csat_answer1") }}
+
+      - name: zendesk_csat_answer2
+        description: |
+          {{ doc("int_zendesk_interactions__csat_answer2") }}
+
+      - name: zendesk_csat_additional_feedback
+        description: |
+          {{ doc("int_zendesk_interactions__csat_additional_feedback") }}
+
+      - name: name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: ai_root_cause_category
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_category") }}
+
+      - name: ai_root_cause_subcategory
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory") }}
+
+      - name: ai_root_cause_summary
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_summary") }}
+
+      - name: ai_root_cause_top_issues
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_top_issues") }}
+
+      - name: ai_root_cause_category_probability
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_category_probability") }}
+
+      - name: ai_root_cause_subcategory_probability
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory_probability") }}
+
+      - name: ai_issues_summary
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_agent__ai_issues_summary") }}
