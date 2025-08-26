@@ -4,6 +4,10 @@
 ID indicating a record for a specific organization at a specific timestamp.
 {% enddocs %}
 
+{% docs int_golden_deel__observed_at %}
+Timestamp indicating when the GD records have been saved to the history table.
+{% enddocs %}
+
 {% docs int_golden_deel__account_csm_segment %}
 CSM segment from salesforce
 {% enddocs %}
@@ -1118,4 +1122,75 @@ Flag (T/F) indicating if the organization has adopted company communications int
 
 {% docs int_golden_deel__has_feature_equipment_adopted %}
 Flag (T/F) indicating if the organization has adopted equipment feature.
+{% enddocs %}
+
+{% docs int_golden_deel__pct_workers_w_org_structure_or_relation_assigned %}
+% Workers with org structure or relation assigned.
+{% enddocs %}
+
+
+# deprecated dimensions
+
+{% docs int_golden_deel__active_contracts_with_background_check %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__count_closed_referrals %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__count_made_referrals %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_eor_contracts %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_gp_contracts %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_hris_contracts %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_ic_contracts %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_ic_shielded_contracts %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_peo_contracts %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__points_engagement_referral_closed %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__points_engagement_referral_made %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__points_integration_time_tracking %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__referral_closed_definition %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__referral_closed_usage_level %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__referral_made_definition %}
+Deprecated column
+{% enddocs %}
+
+{% docs int_golden_deel__referral_made_usage_level %}
+Deprecated column
 {% enddocs %}

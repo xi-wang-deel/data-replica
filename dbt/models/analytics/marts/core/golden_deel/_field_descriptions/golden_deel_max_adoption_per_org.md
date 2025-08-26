@@ -64,7 +64,7 @@ Maximum number of expenses feature points an organization collected throughout g
 Maximum number of misclassification assessment feature points an organization collected throughout golden deel model existence.
 {% enddocs %}
 
-{% docs golden_deel_max_adoption_per_org__max_points_feature_org_chart %}
+{% docs golden_deel_max_adoption_per_org__max_points_deel_hr_org_structure %}
 Maximum number of org chart feature points an organization collected throughout golden deel model existence.
 {% enddocs %}
 

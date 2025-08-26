@@ -160,3 +160,4 @@ csm_scoring as (
 
 select *
 from csm_scoring
+

@@ -847,4 +847,6 @@ models:
         description: |
           {{ doc("int_golden_deel__eor_mobility_contracts_usage_level") }}
 
-
+      - name: pct_workers_w_org_structure_or_relation_assigned
+        description: |
+          {{ doc("int_golden_deel__pct_workers_w_org_structure_or_relation_assigned") }}

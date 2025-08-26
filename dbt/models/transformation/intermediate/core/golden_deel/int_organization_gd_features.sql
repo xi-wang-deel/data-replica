@@ -1053,3 +1053,4 @@ from organizations_base as ob
         on ob.organization_id = deel_it.organization_id
     left join organizations_deel_advocate as deel_advocate
         on ob.organization_id = deel_advocate.organization_id
+

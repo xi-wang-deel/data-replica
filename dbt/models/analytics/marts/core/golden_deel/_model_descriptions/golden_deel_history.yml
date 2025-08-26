@@ -16,6 +16,10 @@ models:
           - not_null
           - unique
 
+      - name: observed_date
+        description: |
+          {{ doc("int_golden_deel__observed_at") }}
+
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
@@ -62,9 +66,9 @@ models:
         description: |
           {{ doc("int_golden_deel__workflows_usage_level") }}
 
-      - name: org_chart_usage_level
+      - name: org_structure_usage_level
         description: |
-          {{ doc("int_golden_deel__org_chart_usage_level") }}
+          {{ doc("int_golden_deel__org_structure_usage_level") }}
 
       - name: deel_hr_usage_level
         description: |
@@ -126,9 +130,9 @@ models:
         description: |
           {{ doc("int_golden_deel__workflows_threshold_definition") }}
 
-      - name: org_chart_threshold_definition
+      - name: org_structure_threshold_definition
         description: |
-          {{ doc("int_golden_deel__org_chart_threshold_definition") }}
+          {{ doc("int_golden_deel__org_structure_threshold_definition") }}
 
       - name: deel_hr_threshold_definition
         description: |
@@ -206,18 +210,6 @@ models:
         description: |
           {{ doc("int_golden_deel__active_peo_contracts") }}
 
-      - name: active_ic_milestone_contracts
-        description: |
-          {{ doc("int_golden_deel__active_ic_milestone_contracts") }}
-
-      - name: active_ic_fixed_contracts
-        description: |
-          {{ doc("int_golden_deel__active_ic_fixed_contracts") }}
-
-      - name: active_ic_payg_contracts
-        description: |
-          {{ doc("int_golden_deel__active_ic_payg_contracts") }}
-
       - name: active_ic_shielded_contracts
         description: |
           {{ doc("int_golden_deel__active_ic_shielded_contracts") }}
@@ -229,10 +221,6 @@ models:
       - name: active_eor_contracts_with_mobility
         description: |
           {{ doc("int_golden_deel__active_eor_contracts_with_mobility") }}
-
-      - name: active_contracts_with_premium
-        description: |
-          {{ doc("int_golden_deel__active_contracts_with_premium") }}
 
       - name: active_hourly_eor_contracts
         description: |
@@ -274,10 +262,6 @@ models:
         description: |
           {{ doc("int_golden_deel__count_active_equity_integrations") }}
 
-      - name: count_active_time_tracking_integrations
-        description: |
-          {{ doc("int_golden_deel__count_active_time_tracking_integrations") }}
-
       - name: total_active_workflows_per_org
         description: |
           {{ doc("int_golden_deel__total_active_workflows_per_org") }}
@@ -286,11 +270,7 @@ models:
         description: |
           {{ doc("int_golden_deel__active_contracts_with_equipment") }}
 
-      - name: active_contracts_with_autopay
-        description: |
-          {{ doc("int_golden_deel__active_contracts_with_autopay") }}
-
-      - name: active_contracts_with_documents
+      - name: active_profiles_with_documents
         description: |
           {{ doc("int_golden_deel__active_contracts_with_documents") }}
 
@@ -314,29 +294,13 @@ models:
         description: |
           {{ doc("int_golden_deel__active_contracts_with_benefits") }}
 
-      - name: active_contracts_with_misclassification_assessment
+      - name: active_profiles_with_misclassification_assessment
         description: |
           {{ doc("int_golden_deel__active_contracts_with_misclassification_assessment") }}
 
       - name: deel_ai_conversations_last_30_days
         description: |
           {{ doc("int_golden_deel__deel_ai_conversations_last_30_days") }}
-
-      - name: deel_ai_conversations_last_90_days
-        description: |
-          {{ doc("int_golden_deel__deel_ai_conversations_last_90_days") }}
-
-      - name: profiles_with_org_admin_role
-        description: |
-          {{ doc("int_golden_deel__profiles_with_org_admin_role") }}
-
-      - name: profiles_with_team_admin_role
-        description: |
-          {{ doc("int_golden_deel__profiles_with_team_admin_role") }}
-
-      - name: profiles_with_non_admin_role
-        description: |
-          {{ doc("int_golden_deel__profiles_with_non_admin_role") }}
 
       - name: active_workers_using_custom_fields_with_value
         description: |
@@ -346,11 +310,7 @@ models:
         description: |
           {{ doc("int_golden_deel__pct_active_contracts_with_equipment") }}
 
-      - name: pct_active_contracts_with_autopay
-        description: |
-          {{ doc("int_golden_deel__pct_active_contracts_with_autopay") }}
-
-      - name: pct_active_contracts_with_documents
+      - name: pct_active_profiles_with_documents
         description: |
           {{ doc("int_golden_deel__pct_active_contracts_with_documents") }}
 
@@ -378,181 +338,17 @@ models:
         description: |
           {{ doc("int_golden_deel__pct_active_contracts_with_benefits") }}
 
-      - name: pct_active_contracts_with_misclassification_assessment
+      - name: pct_active_profiles_with_misclassification_assessment
         description: |
           {{ doc("int_golden_deel__pct_active_contracts_with_misclassification_assessment") }}
 
-      - name: points_feature_workflows
+      - name: has_feature_org_structure_adopted
         description: |
-          {{ doc("int_golden_deel__points_feature_workflows") }}
-
-      - name: points_feature_org_chart
-        description: |
-          {{ doc("int_golden_deel__points_feature_org_chart") }}
-
-      - name: points_feature_deel_hr
-        description: |
-          {{ doc("int_golden_deel__points_feature_deel_hr") }}
-
-      - name: points_feature_roles
-        description: |
-          {{ doc("int_golden_deel__points_feature_roles") }}
-
-      - name: points_feature_equipment
-        description: |
-          {{ doc("int_golden_deel__points_feature_equipment") }}
-
-      - name: points_feature_autopay
-        description: |
-          {{ doc("int_golden_deel__points_feature_autopay") }}
-
-      - name: points_feature_documents
-        description: |
-          {{ doc("int_golden_deel__points_feature_documents") }}
-
-      - name: points_feature_travel_insurance
-        description: |
-          {{ doc("int_golden_deel__points_feature_travel_insurance") }}
-
-      - name: points_feature_background_check
-        description: |
-          {{ doc("int_golden_deel__points_feature_background_check") }}
-
-      - name: points_feature_expenses
-        description: |
-          {{ doc("int_golden_deel__points_feature_expenses") }}
-
-      - name: points_feature_equity
-        description: |
-          {{ doc("int_golden_deel__points_feature_equity") }}
-
-      - name: points_feature_time_off
-        description: |
-          {{ doc("int_golden_deel__points_feature_time_off") }}
-
-      - name: points_feature_custom_field
-        description: |
-          {{ doc("int_golden_deel__points_feature_custom_field") }}
-
-      - name: points_feature_benefits
-        description: |
-          {{ doc("int_golden_deel__points_feature_benefits") }}
-
-      - name: points_feature_misclassification_assessment
-        description: |
-          {{ doc("int_golden_deel__points_feature_misclassification_assessment") }}
-
-      - name: points_feature_deel_ai
-        description: |
-          {{ doc("int_golden_deel__points_feature_deel_ai") }}
-
-      - name: points_product_gp
-        description: |
-          {{ doc("int_golden_deel__points_product_gp") }}
-
-      - name: points_product_eor
-        description: |
-          {{ doc("int_golden_deel__points_product_eor") }}
-
-      - name: points_product_peo
-        description: |
-          {{ doc("int_golden_deel__points_product_peo") }}
-
-      - name: points_product_ic
-        description: |
-          {{ doc("int_golden_deel__points_product_ic") }}
-
-      - name: points_product_ic_shielded
-        description: |
-          {{ doc("int_golden_deel__points_product_ic_shielded") }}
-
-      - name: points_product_eor_with_mobility
-        description: |
-          {{ doc("int_golden_deel__points_product_eor_with_mobility") }}
-
-      - name: points_product_hourly_eor
-        description: |
-          {{ doc("int_golden_deel__points_product_hourly_eor") }}
-
-      - name: points_product_org_entities
-        description: |
-          {{ doc("int_golden_deel__points_product_org_entities") }}
-
-      - name: points_integration_ats
-        description: |
-          {{ doc("int_golden_deel__points_integration_ats") }}
-
-      - name: points_integration_bookkeepin
-        description: |
-          {{ doc("int_golden_deel__points_integration_bookkeeping") }}
-
-      - name: points_integration_calendar
-        description: |
-          {{ doc("int_golden_deel__points_integration_calendar") }}
-
-      - name: points_integration_company_communications
-        description: |
-          {{ doc("int_golden_deel__points_integration_company_communications") }}
-
-      - name: points_integration_expense_management
-        description: |
-          {{ doc("int_golden_deel__points_integration_expense_management") }}
-
-      - name: points_integration_hris
-        description: |
-          {{ doc("int_golden_deel__points_integration_hris") }}
-
-      - name: points_integration_deel_engage
-        description: |
-          {{ doc("int_golden_deel__points_integration_deel_engage") }}
-
-      - name: points_integration_sso
-        description: |
-          {{ doc("int_golden_deel__points_integration_sso") }}
-
-      - name: points_integration_equity
-        description: |
-          {{ doc("int_golden_deel__points_integration_equity") }}
-
-      - name: feature_points
-        description: |
-          {{ doc("int_golden_deel__feature_points") }}
-
-      - name: product_points
-        description: |
-          {{ doc("int_golden_deel__product_points") }}
-
-      - name: integration_points
-        description: |
-          {{ doc("int_golden_deel__integration_points") }}
-
-      - name: engagement_points
-        description: |
-          {{ doc("int_golden_deel__engagement_points") }}
-
-      - name: total_points
-        description: |
-          {{ doc("int_golden_deel__total_points") }}
-
-      - name: golden_threshold
-        description: |
-          {{ doc("int_golden_deel__golden_threshold") }}
-
-      - name: is_org_chart_adopted
-        description: |
-          {{ doc("int_golden_deel__is_org_chart_adopted") }}
+          {{ doc("int_golden_deel__has_feature_org_structure_adopted") }}
 
       - name: is_deel_hr_adopted
         description: |
           {{ doc("int_golden_deel__is_deel_hr_adopted") }}
-
-      - name: has_deel_iq_enabled
-        description: |
-          {{ doc("int_golden_deel__has_deel_iq_enabled") }}
-
-      - name: is_golden_organization
-        description: |
-          {{ doc("int_golden_deel__is_golden_organization") }}
 
       - name: is_deel_engage_enabled
         description: |
@@ -574,21 +370,21 @@ models:
         description: |
           {{ doc("int_golden_deel__stakeholder_seniority_level_hr_definition") }}
 
-      - name: points_engagement_stakeholder_seniority_finance
-        description: |
-          {{ doc("int_golden_deel__points_engagement_stakeholder_seniority_finance") }}
-
-      - name: points_engagement_stakeholder_seniority_hr
-        description: |
-          {{ doc("int_golden_deel__points_engagement_stakeholder_seniority_hr") }}
-
-      - name: points_integration_api
-        description: |
-          {{ doc("int_golden_deel__points_integration_api") }}
-
       - name: is_api_integration_adopted
         description: |
           {{ doc("int_golden_deel__is_api_integration_adopted") }}
+
+      - name: is_peo_autopayroll_adopted
+        description: |
+          {{ doc("int_golden_deel__is_peo_autopayroll_adopted") }}
+
+      - name: peo_autopayroll_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__peo_autopayroll_threshold_definition") }}
+
+      - name: peo_autopayroll_usage_level
+        description: |
+          {{ doc("int_golden_deel__peo_autopayroll_usage_level") }}
 
       - name: count_hris_profiles_eor_equity_enabled
         description: |
@@ -609,34 +405,6 @@ models:
       - name: has_eor_equity_service_adopted
         description: |
           {{ doc("int_golden_deel__has_eor_equity_service_adopted") }}
-
-      - name: points_eor_equity_service
-        description: |
-          {{ doc("int_golden_deel__points_eor_equity_service") }}
-
-      - name: points_eor_cost_calculator
-        description: |
-          {{ doc("int_golden_deel__points_eor_cost_calculator") }}
-
-      - name: points_deel_advance
-        description: |
-          {{ doc("int_golden_deel__points_deel_advance") }}
-
-      - name: points_deel_hr_custom_reports
-        description: |
-          {{ doc("int_golden_deel__points_deel_hr_custom_reports") }}
-
-      - name: points_client_payment_automated_billing
-        description: |
-          {{ doc("int_golden_deel__points_client_payment_automated_billing") }}
-
-      - name: points_client_payment_prefunding
-        description: |
-          {{ doc("int_golden_deel__points_client_payment_prefunding") }}
-
-      - name: points_gp_expenses
-        description: |
-          {{ doc("int_golden_deel__points_gp_expenses") }}
 
       - name: is_org_an_eor_cost_calculator_user
         description: |
@@ -734,6 +502,578 @@ models:
         description: |
           {{ doc("int_golden_deel__has_gp_expenses_adopted") }}
 
+      - name: deel_it_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__deel_it_threshold_definition") }}
+
+      - name: deel_it_usage_level
+        description: |
+          {{ doc("int_golden_deel__deel_it_usage_level") }}
+
+      - name: has_deel_it_adopted
+        description: |
+          {{ doc("int_golden_deel__has_deel_it_adopted") }}
+
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("int_golden_deel__is_deel_it_enabled") }}
+
+      - name: deel_advocate_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__deel_advocate_threshold_definition") }}
+
+      - name: deel_advocate_usage_level
+        description: |
+          {{ doc("int_golden_deel__deel_advocate_usage_level") }}
+
+      - name: has_deel_advocate_adopted
+        description: |
+          {{ doc("int_golden_deel__has_deel_advocate_adopted") }}
+
+      - name: is_org_deel_advocate
+        description: |
+          {{ doc("int_golden_deel__is_org_deel_advocate") }}
+
+      - name: sso_integrations_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__sso_integrations_threshold_definition") }}
+
+      - name: integrations_hris_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__integrations_hris_threshold_definition") }}
+
+      - name: integrations_expense_management_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__integrations_expense_management_threshold_definition") }}
+
+      - name: company_communications_integrations_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__company_communications_integrations_threshold_definition") }}
+
+      - name: has_integration_calendar_adopted
+        description: |
+          {{ doc("int_golden_deel__has_integration_calendar_adopted") }}
+
+      - name: eor_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__eor_contracts_threshold_definition") }}
+
+      - name: integrations_accounting_usage_level
+        description: |
+          {{ doc("int_golden_deel__integrations_accounting_usage_level") }}
+
+      - name: hris_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__hris_contracts_usage_level") }}
+
+      - name: has_eor_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_eor_contracts_adopted") }}
+
+      - name: has_feature_misclassification_assessment_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_misclassification_assessment_adopted") }}
+
+      - name: count_profiles_w_non_admin_roles_assigned
+        description: |
+          {{ doc("int_golden_deel__count_profiles_w_non_admin_roles_assigned") }}
+
+      - name: has_ic_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_ic_contracts_adopted") }}
+
+      - name: has_integration_accounting_adopted
+        description: |
+          {{ doc("int_golden_deel__has_integration_accounting_adopted") }}
+
+      - name: has_feature_equity_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_equity_adopted") }}
+
+      - name: has_eor_mobility_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_eor_mobility_contracts_adopted") }}
+
+      - name: eor_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__eor_contracts_usage_level") }}
+
+      - name: integrations_hris_usage_level
+        description: |
+          {{ doc("int_golden_deel__integrations_hris_usage_level") }}
+
+      - name: integrations_ats_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__integrations_ats_threshold_definition") }}
+
+      - name: has_engagement_seniority_level_finance_adopted
+        description: |
+          {{ doc("int_golden_deel__has_engagement_seniority_level_finance_adopted") }}
+
+      - name: stakeholder_seniority_level_hr
+        description: |
+          {{ doc("int_golden_deel__stakeholder_seniority_level_hr") }}
+
+      - name: pct_active_expense_management_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_expense_management_integrations") }}
+
+      - name: pct_active_ats_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_ats_integrations") }}
+
+      - name: integrations_equity_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__integrations_equity_threshold_definition") }}
+
+      - name: ic_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__ic_contracts_threshold_definition") }}
+
+      - name: integrations_equity_usage_level
+        description: |
+          {{ doc("int_golden_deel__integrations_equity_usage_level") }}
+
+      - name: ic_shielded_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__ic_shielded_contracts_threshold_definition") }}
+
+      - name: integrations_ats_usage_level
+        description: |
+          {{ doc("int_golden_deel__integrations_ats_usage_level") }}
+
+      - name: has_feature_roles_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_roles_adopted") }}
+
+      - name: has_integration_hris_adopted
+        description: |
+          {{ doc("int_golden_deel__has_integration_hris_adopted") }}
+
+      - name: has_feature_documents_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_documents_adopted") }}
+
+      - name: peo_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__peo_contracts_usage_level") }}
+
+      - name: count_contracts_w_bgc_last_3_contracts
+        description: |
+          {{ doc("int_golden_deel__count_contracts_w_bgc_last_3_contracts") }}
+
+      - name: has_integration_ats_adopted
+        description: |
+          {{ doc("int_golden_deel__has_integration_ats_adopted") }}
+
+      - name: has_feature_autopay_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_autopay_adopted") }}
+
+      - name: has_integration_equity_adopted
+        description: |
+          {{ doc("int_golden_deel__has_integration_equity_adopted") }}
+
+      - name: has_feature_time_off_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_time_off_adopted") }}
+
+      - name: pct_active_bookkeeping_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_bookkeeping_integrations") }}
+
+      - name: has_feature_benefits_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_benefits_adopted") }}
+
+      - name: has_active_contracts
+        description: |
+          {{ doc("int_golden_deel__has_active_contracts") }}
+
+      - name: count_clients_payment_autopay
+        description: |
+          {{ doc("int_golden_deel__count_clients_payment_autopay") }}
+
+      - name: pct_active_equity_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_equity_integrations") }}
+
+      - name: hris_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__hris_contracts_threshold_definition") }}
+
+      - name: pct_profiles_w_non_admin_roles_assigned
+        description: |
+          {{ doc("int_golden_deel__pct_profiles_w_non_admin_roles_assigned") }}
+
+      - name: has_background_check_adopted
+        description: |
+          {{ doc("int_golden_deel__has_background_check_adopted") }}
+
+      - name: has_feature_peo_autopayroll_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_peo_autopayroll_adopted") }}
+
+      - name: has_integration_expense_management_adopted
+        description: |
+          {{ doc("int_golden_deel__has_integration_expense_management_adopted") }}
+
+      - name: ic_shielded_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__ic_shielded_contracts_usage_level") }}
+
+      - name: hourly_eor_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__hourly_eor_contracts_threshold_definition") }}
+
+      - name: has_peo_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_peo_contracts_adopted") }}
+
+      - name: eor_mobility_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__eor_mobility_contracts_threshold_definition") }}
+
+      - name: pct_active_sso_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_sso_integrations") }}
+
+      - name: has_feature_expenses_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_expenses_adopted") }}
+
+      - name: has_integration_company_communications_adopted
+        description: |
+          {{ doc("int_golden_deel__has_integration_company_communications_adopted") }}
+
+      - name: has_engagement_seniority_level_hr_adopted
+        description: |
+          {{ doc("int_golden_deel__has_engagement_seniority_level_hr_adopted") }}
+
+      - name: peo_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__peo_contracts_threshold_definition") }}
+
+      - name: has_feature_equipment_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_equipment_adopted") }}
+
+      - name: sso_integrations_usage_level
+        description: |
+          {{ doc("int_golden_deel__sso_integrations_usage_level") }}
+
+      - name: has_gp_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_gp_contracts_adopted") }}
+
+      - name: has_feature_custom_field_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_custom_field_adopted") }}
+
+      - name: has_hris_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_hris_contracts_adopted") }}
+
+      - name: pct_active_hourly_eor_contracts
+        description: |
+          {{ doc("int_golden_deel__pct_active_hourly_eor_contracts") }}
+
+      - name: integrations_calendar_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__integrations_calendar_threshold_definition") }}
+
+      - name: has_ic_shielded_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_ic_shielded_contracts_adopted") }}
+
+      - name: gp_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__gp_contracts_usage_level") }}
+
+      - name: has_sso_integrationso_adopted
+        description: |
+          {{ doc("int_golden_deel__has_sso_integrationso_adopted") }}
+
+      - name: integrations_expense_management_usage_level
+        description: |
+          {{ doc("int_golden_deel__integrations_expense_management_usage_level") }}
+
+      - name: pct_active_hris_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_hris_integrations") }}
+
+      - name: company_communications_integrations_usage_level
+        description: |
+          {{ doc("int_golden_deel__company_communications_integrations_usage_level") }}
+
+      - name: integrations_accounting_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__integrations_accounting_threshold_definition") }}
+
+      - name: has_hourly_eor_contracts_adopted
+        description: |
+          {{ doc("int_golden_deel__has_hourly_eor_contracts_adopted") }}
+
+      - name: integrations_calendar_usage_level
+        description: |
+          {{ doc("int_golden_deel__integrations_calendar_usage_level") }}
+
+      - name: has_feature_workflows_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_workflows_adopted") }}
+
+      - name: has_feature_deel_ai_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_deel_ai_adopted") }}
+
+      - name: gp_contracts_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__gp_contracts_threshold_definition") }}
+
+      - name: stakeholder_seniority_level_finance
+        description: |
+          {{ doc("int_golden_deel__stakeholder_seniority_level_finance") }}
+
+      - name: hourly_eor_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__hourly_eor_contracts_usage_level") }}
+
+      - name: ic_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__ic_contracts_usage_level") }}
+
+      - name: has_feature_travel_insurance_adopted
+        description: |
+          {{ doc("int_golden_deel__has_feature_travel_insurance_adopted") }}
+
+      - name: pct_active_company_communications_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_company_communications_integrations") }}
+
+      - name: pct_active_calendar_integrations
+        description: |
+          {{ doc("int_golden_deel__pct_active_calendar_integrations") }}
+
+      - name: eor_mobility_contracts_usage_level
+        description: |
+          {{ doc("int_golden_deel__eor_mobility_contracts_usage_level") }}
+
+      - name: pct_workers_w_org_structure_or_relation_assigned
+        description: |
+          {{ doc("int_golden_deel__pct_workers_w_org_structure_or_relation_assigned") }}
+
+      - name: points_feature_workflows
+        description: |
+          {{ doc("int_golden_deel__points_feature_workflows") }}
+
+      - name: points_deel_hr_org_structure
+        description: |
+          {{ doc("int_golden_deel__points_deel_hr_org_structure") }}
+
+      - name: points_feature_deel_hr
+        description: |
+          {{ doc("int_golden_deel__points_feature_deel_hr") }}
+
+      - name: points_feature_roles
+        description: |
+          {{ doc("int_golden_deel__points_feature_roles") }}
+
+      - name: points_feature_equipment
+        description: |
+          {{ doc("int_golden_deel__points_feature_equipment") }}
+
+      - name: points_feature_autopay
+        description: |
+          {{ doc("int_golden_deel__points_feature_autopay") }}
+
+      - name: points_feature_documents
+        description: |
+          {{ doc("int_golden_deel__points_feature_documents") }}
+
+      - name: points_feature_travel_insurance
+        description: |
+          {{ doc("int_golden_deel__points_feature_travel_insurance") }}
+
+      - name: points_feature_background_check
+        description: |
+          {{ doc("int_golden_deel__points_feature_background_check") }}
+
+      - name: points_feature_expenses
+        description: |
+          {{ doc("int_golden_deel__points_feature_expenses") }}
+
+      - name: points_feature_equity
+        description: |
+          {{ doc("int_golden_deel__points_feature_equity") }}
+
+      - name: points_feature_time_off
+        description: |
+          {{ doc("int_golden_deel__points_feature_time_off") }}
+
+      - name: points_feature_custom_field
+        description: |
+          {{ doc("int_golden_deel__points_feature_custom_field") }}
+
+      - name: points_feature_benefits
+        description: |
+          {{ doc("int_golden_deel__points_feature_benefits") }}
+
+      - name: points_feature_misclassification_assessment
+        description: |
+          {{ doc("int_golden_deel__points_feature_misclassification_assessment") }}
+
+      - name: points_feature_deel_ai
+        description: |
+          {{ doc("int_golden_deel__points_feature_deel_ai") }}
+
+      - name: points_product_gp
+        description: |
+          {{ doc("int_golden_deel__points_product_gp") }}
+
+      - name: points_product_eor
+        description: |
+          {{ doc("int_golden_deel__points_product_eor") }}
+
+      - name: points_product_peo
+        description: |
+          {{ doc("int_golden_deel__points_product_peo") }}
+
+      - name: points_product_ic
+        description: |
+          {{ doc("int_golden_deel__points_product_ic") }}
+
+      - name: points_product_ic_shielded
+        description: |
+          {{ doc("int_golden_deel__points_product_ic_shielded") }}
+
+      - name: points_product_eor_with_mobility
+        description: |
+          {{ doc("int_golden_deel__points_product_eor_with_mobility") }}
+
+      - name: points_product_hourly_eor
+        description: |
+          {{ doc("int_golden_deel__points_product_hourly_eor") }}
+
+      - name: points_product_org_entities
+        description: |
+          {{ doc("int_golden_deel__points_product_org_entities") }}
+
+      - name: points_integration_ats
+        description: |
+          {{ doc("int_golden_deel__points_integration_ats") }}
+
+      - name: points_integration_bookkeeping
+        description: |
+          {{ doc("int_golden_deel__points_integration_bookkeeping") }}
+
+      - name: points_integration_calendar
+        description: |
+          {{ doc("int_golden_deel__points_integration_calendar") }}
+
+      - name: points_integration_company_communications
+        description: |
+          {{ doc("int_golden_deel__points_integration_company_communications") }}
+
+      - name: points_integration_expense_management
+        description: |
+          {{ doc("int_golden_deel__points_integration_expense_management") }}
+
+      - name: points_integration_hris
+        description: |
+          {{ doc("int_golden_deel__points_integration_hris") }}
+
+      - name: points_integration_deel_engage
+        description: |
+          {{ doc("int_golden_deel__points_integration_deel_engage") }}
+
+      - name: points_integration_sso
+        description: |
+          {{ doc("int_golden_deel__points_integration_sso") }}
+
+      - name: points_integration_equity
+        description: |
+          {{ doc("int_golden_deel__points_integration_equity") }}
+
+      - name: feature_points
+        description: |
+          {{ doc("int_golden_deel__feature_points") }}
+
+      - name: product_points
+        description: |
+          {{ doc("int_golden_deel__product_points") }}
+
+      - name: integration_points
+        description: |
+          {{ doc("int_golden_deel__integration_points") }}
+
+      - name: engagement_points
+        description: |
+          {{ doc("int_golden_deel__engagement_points") }}
+
+      - name: total_points
+        description: |
+          {{ doc("int_golden_deel__total_points") }}
+
+      - name: golden_threshold
+        description: |
+          {{ doc("int_golden_deel__golden_threshold") }}
+
+      - name: is_golden_organization
+        description: |
+          {{ doc("int_golden_deel__is_golden_organization") }}
+
+      - name: points_engagement_stakeholder_seniority_finance
+        description: |
+          {{ doc("int_golden_deel__points_engagement_stakeholder_seniority_finance") }}
+
+      - name: points_engagement_stakeholder_seniority_hr
+        description: |
+          {{ doc("int_golden_deel__points_engagement_stakeholder_seniority_hr") }}
+
+      - name: points_integration_api
+        description: |
+          {{ doc("int_golden_deel__points_integration_api") }}
+
+      - name: points_feature_peo_autopayroll
+        description: |
+          {{ doc("int_golden_deel__points_feature_peo_autopayroll") }}
+
+      - name: points_eor_equity_service
+        description: |
+          {{ doc("int_golden_deel__points_eor_equity_service") }}
+
+      - name: points_eor_cost_calculator
+        description: |
+          {{ doc("int_golden_deel__points_eor_cost_calculator") }}
+
+      - name: points_deel_advance
+        description: |
+          {{ doc("int_golden_deel__points_deel_advance") }}
+
+      - name: points_deel_hr_custom_reports
+        description: |
+          {{ doc("int_golden_deel__points_deel_hr_custom_reports") }}
+
+      - name: points_client_payment_automated_billing
+        description: |
+          {{ doc("int_golden_deel__points_client_payment_automated_billing") }}
+
+      - name: points_client_payment_prefunding
+        description: |
+          {{ doc("int_golden_deel__points_client_payment_prefunding") }}
+
+      - name: points_gp_expenses
+        description: |
+          {{ doc("int_golden_deel__points_gp_expenses") }}
+
+      - name: points_product_deel_it
+        description: |
+          {{ doc("int_golden_deel__points_product_deel_it") }}
+
+      - name: points_deel_advocate
+        description: |
+          {{ doc("int_golden_deel__points_deel_advocate") }}
+
       - name: points_eor_bundle
         description: |
           {{ doc("int_golden_deel__points_eor_bundle") }}
@@ -746,990 +1086,823 @@ models:
         description: |
           {{ doc("int_golden_deel__bundle_points") }}
 
+
+      # deprecated fields still present in the in the incremental table
+
+      - name: active_contracts_with_background_check
+        description: |
+          {{ doc("int_golden_deel__active_contracts_with_background_check") }}
+
+      - name: count_closed_referrals
+        description: |
+          {{ doc("int_golden_deel__count_closed_referrals") }}
+
+      - name: count_made_referrals
+        description: |
+          {{ doc("int_golden_deel__count_made_referrals") }}
+
+      - name: is_org_chart_adopted
+        description: |
+          {{ doc("int_golden_deel__is_org_chart_adopted") }}
+
+      - name: org_chart_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__org_chart_threshold_definition") }}
+
+      - name: org_chart_usage_level
+        description: |
+          {{ doc("int_golden_deel__org_chart_usage_level") }}
+
+      - name: pct_active_eor_contracts
+        description: |
+          {{ doc("int_golden_deel__pct_active_eor_contracts") }}
+
+      - name: pct_active_gp_contracts
+        description: |
+          {{ doc("int_golden_deel__pct_active_gp_contracts") }}
+
+      - name: pct_active_hris_contracts
+        description: |
+          {{ doc("int_golden_deel__pct_active_hris_contracts") }}
+
+      - name: pct_active_ic_contracts
+        description: |
+          {{ doc("int_golden_deel__pct_active_ic_contracts") }}
+
+      - name: pct_active_ic_shielded_contracts
+        description: |
+          {{ doc("int_golden_deel__pct_active_ic_shielded_contracts") }}
+
+      - name: pct_active_peo_contracts
+        description: |
+          {{ doc("int_golden_deel__pct_active_peo_contracts") }}
+
+      - name: points_engagement_referral_closed
+        description: |
+          {{ doc("int_golden_deel__points_engagement_referral_closed") }}
+
+      - name: points_engagement_referral_made
+        description: |
+          {{ doc("int_golden_deel__points_engagement_referral_made") }}
+
+      - name: points_feature_org_chart
+        description: |
+          {{ doc("int_golden_deel__points_feature_org_chart") }}
+
+      - name: points_integration_time_tracking
+        description: |
+          {{ doc("int_golden_deel__points_integration_time_tracking") }}
+
+      - name: referral_closed_definition
+        description: |
+          {{ doc("int_golden_deel__referral_closed_definition") }}
+
+      - name: referral_closed_usage_level
+        description: |
+          {{ doc("int_golden_deel__referral_closed_usage_level") }}
+
+      - name: referral_made_definition
+        description: |
+          {{ doc("int_golden_deel__referral_made_definition") }}
+
+      - name: referral_made_usage_level
+        description: |
+          {{ doc("int_golden_deel__referral_made_usage_level") }}
+
+#macro generated fields
       - name: is_org_ongoing_adopter_of_golden_status_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_golden_status_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_golden_status_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_golden_status_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_golden_status_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_golden_status_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_golden_status_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_golden_status_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_golden_status_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_golden_status_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_golden_status_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_golden_status_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_golden_status_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_golden_status_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_golden_status_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_golden_status_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_golden_status_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_golden_status_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_workflows_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_workflows_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_workflows_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_workflows_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_workflows_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_workflows_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_workflows_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_workflows_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_workflows_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_workflows_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_workflows_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_workflows_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_workflows_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_workflows_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_workflows_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_workflows_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_workflows_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_workflows_month") }}
-      - name: is_org_ongoing_adopter_of_feature_org_chart_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_org_chart_day") }}
-      - name: is_org_new_adopter_of_feature_org_chart_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_org_chart_day") }}
-      - name: is_org_churned_adopter_of_feature_org_chart_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_org_chart_day") }}
-      - name: is_org_ongoing_adopter_of_feature_org_chart_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_org_chart_week") }}
-      - name: is_org_new_adopter_of_feature_org_chart_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_org_chart_week") }}
-      - name: is_org_churned_adopter_of_feature_org_chart_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_org_chart_week") }}
-      - name: is_org_ongoing_adopter_of_feature_org_chart_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_org_chart_month") }}
-      - name: is_org_new_adopter_of_feature_org_chart_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_org_chart_month") }}
-      - name: is_org_churned_adopter_of_feature_org_chart_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_org_chart_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_deel_hr_org_structure_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_deel_hr_org_structure_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_deel_hr_org_structure_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_deel_hr_org_structure_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_deel_hr_org_structure_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_deel_hr_org_structure_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_deel_hr_org_structure_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_deel_hr_org_structure_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_deel_hr_org_structure_month
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_deel_hr_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_deel_hr_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_deel_hr_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_deel_hr_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_deel_hr_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_deel_hr_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_deel_hr_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_deel_hr_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_deel_hr_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_deel_hr_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_deel_hr_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_deel_hr_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_deel_hr_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_deel_hr_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_deel_hr_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_deel_hr_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_deel_hr_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_deel_hr_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_roles_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_roles_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_roles_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_roles_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_roles_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_roles_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_roles_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_roles_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_roles_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_roles_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_roles_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_roles_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_roles_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_roles_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_roles_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_roles_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_roles_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_roles_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_equipment_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_equipment_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_equipment_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_equipment_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_equipment_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_equipment_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_equipment_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_equipment_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_equipment_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_equipment_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_equipment_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_equipment_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_equipment_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_equipment_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_equipment_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_equipment_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_equipment_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_equipment_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_autopay_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_autopay_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_autopay_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_autopay_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_autopay_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_autopay_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_autopay_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_autopay_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_autopay_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_autopay_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_autopay_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_autopay_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_autopay_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_autopay_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_autopay_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_autopay_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_autopay_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_autopay_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_documents_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_documents_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_documents_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_documents_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_documents_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_documents_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_documents_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_documents_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_documents_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_documents_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_documents_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_documents_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_documents_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_documents_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_documents_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_documents_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_documents_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_documents_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_travel_insurance_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_travel_insurance_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_travel_insurance_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_travel_insurance_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_travel_insurance_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_travel_insurance_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_travel_insurance_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_travel_insurance_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_travel_insurance_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_travel_insurance_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_travel_insurance_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_travel_insurance_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_travel_insurance_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_travel_insurance_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_travel_insurance_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_travel_insurance_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_travel_insurance_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_travel_insurance_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_background_check_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_background_check_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_background_check_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_background_check_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_background_check_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_background_check_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_background_check_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_background_check_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_background_check_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_background_check_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_background_check_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_background_check_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_background_check_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_background_check_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_background_check_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_background_check_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_background_check_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_background_check_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_expenses_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_expenses_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_expenses_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_expenses_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_expenses_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_expenses_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_expenses_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_expenses_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_expenses_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_expenses_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_expenses_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_expenses_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_expenses_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_expenses_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_expenses_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_expenses_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_expenses_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_expenses_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_equity_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_equity_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_equity_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_equity_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_equity_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_equity_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_equity_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_equity_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_equity_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_equity_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_equity_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_equity_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_equity_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_equity_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_equity_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_equity_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_equity_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_equity_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_time_off_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_time_off_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_time_off_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_time_off_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_time_off_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_time_off_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_time_off_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_time_off_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_time_off_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_time_off_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_time_off_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_time_off_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_time_off_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_time_off_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_time_off_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_time_off_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_time_off_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_time_off_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_custom_field_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_custom_field_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_custom_field_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_custom_field_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_custom_field_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_custom_field_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_custom_field_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_custom_field_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_custom_field_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_custom_field_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_custom_field_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_custom_field_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_custom_field_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_custom_field_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_custom_field_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_custom_field_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_custom_field_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_custom_field_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_benefits_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_benefits_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_benefits_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_benefits_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_benefits_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_benefits_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_benefits_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_benefits_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_benefits_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_benefits_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_benefits_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_benefits_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_benefits_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_benefits_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_benefits_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_benefits_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_benefits_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_benefits_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_misclassification_assessment_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_misclassification_assessment_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_misclassification_assessment_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_misclassification_assessment_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_misclassification_assessment_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_misclassification_assessment_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_misclassification_assessment_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_misclassification_assessment_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_misclassification_assessment_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_misclassification_assessment_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_misclassification_assessment_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_misclassification_assessment_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_misclassification_assessment_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_misclassification_assessment_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_misclassification_assessment_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_misclassification_assessment_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_misclassification_assessment_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_misclassification_assessment_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_peo_autopayroll_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_peo_autopayroll_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_peo_autopayroll_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_peo_autopayroll_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_peo_autopayroll_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_peo_autopayroll_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_peo_autopayroll_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_peo_autopayroll_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_peo_autopayroll_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_peo_autopayroll_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_peo_autopayroll_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_peo_autopayroll_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_peo_autopayroll_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_peo_autopayroll_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_peo_autopayroll_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_peo_autopayroll_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_peo_autopayroll_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_peo_autopayroll_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_gp_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_gp_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_gp_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_gp_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_gp_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_gp_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_gp_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_gp_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_gp_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_gp_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_gp_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_gp_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_gp_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_gp_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_gp_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_gp_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_gp_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_gp_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_eor_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_eor_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_eor_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_eor_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_eor_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_eor_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_eor_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_eor_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_eor_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_eor_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_eor_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_eor_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_eor_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_eor_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_eor_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_eor_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_eor_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_eor_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_peo_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_peo_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_peo_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_peo_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_peo_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_peo_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_peo_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_peo_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_peo_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_peo_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_peo_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_peo_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_peo_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_peo_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_peo_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_peo_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_peo_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_peo_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_ic_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_ic_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_ic_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_ic_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_ic_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_ic_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_ic_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_ic_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_ic_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_ic_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_ic_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_ic_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_ic_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_ic_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_ic_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_ic_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_ic_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_ic_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_ic_shielded_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_ic_shielded_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_ic_shielded_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_ic_shielded_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_ic_shielded_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_ic_shielded_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_ic_shielded_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_ic_shielded_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_ic_shielded_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_ic_shielded_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_ic_shielded_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_ic_shielded_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_ic_shielded_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_ic_shielded_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_ic_shielded_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_ic_shielded_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_ic_shielded_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_ic_shielded_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_eor_with_mobility_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_eor_with_mobility_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_eor_with_mobility_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_eor_with_mobility_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_eor_with_mobility_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_eor_with_mobility_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_eor_with_mobility_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_eor_with_mobility_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_eor_with_mobility_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_eor_with_mobility_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_eor_with_mobility_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_eor_with_mobility_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_eor_with_mobility_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_eor_with_mobility_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_eor_with_mobility_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_eor_with_mobility_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_eor_with_mobility_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_eor_with_mobility_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_hourly_eor_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_hourly_eor_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_hourly_eor_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_hourly_eor_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_hourly_eor_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_hourly_eor_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_hourly_eor_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_hourly_eor_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_hourly_eor_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_hourly_eor_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_hourly_eor_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_hourly_eor_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_hourly_eor_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_hourly_eor_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_hourly_eor_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_hourly_eor_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_hourly_eor_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_hourly_eor_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_org_entities_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_org_entities_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_org_entities_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_org_entities_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_org_entities_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_org_entities_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_org_entities_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_org_entities_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_org_entities_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_org_entities_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_org_entities_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_org_entities_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_product_org_entities_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_org_entities_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_product_org_entities_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_product_org_entities_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_product_org_entities_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_product_org_entities_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_ats_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_ats_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_ats_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_ats_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_ats_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_ats_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_ats_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_ats_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_ats_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_ats_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_ats_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_ats_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_ats_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_ats_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_ats_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_ats_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_ats_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_ats_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_bookkeeping_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_bookkeeping_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_bookkeeping_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_bookkeeping_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_bookkeeping_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_bookkeeping_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_bookkeeping_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_bookkeeping_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_bookkeeping_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_bookkeeping_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_bookkeeping_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_bookkeeping_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_bookkeeping_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_bookkeeping_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_bookkeeping_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_bookkeeping_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_bookkeeping_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_bookkeeping_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_calendar_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_calendar_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_calendar_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_calendar_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_calendar_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_calendar_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_calendar_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_calendar_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_calendar_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_calendar_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_calendar_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_calendar_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_calendar_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_calendar_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_calendar_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_calendar_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_calendar_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_calendar_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_company_communications_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_company_communications_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_company_communications_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_company_communications_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_company_communications_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_company_communications_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_company_communications_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_company_communications_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_company_communications_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_company_communications_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_company_communications_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_company_communications_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_company_communications_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_company_communications_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_company_communications_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_company_communications_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_company_communications_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_company_communications_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_expense_management_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_expense_management_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_expense_management_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_expense_management_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_expense_management_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_expense_management_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_expense_management_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_expense_management_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_expense_management_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_expense_management_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_expense_management_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_expense_management_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_expense_management_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_expense_management_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_expense_management_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_expense_management_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_expense_management_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_expense_management_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_hris_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_hris_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_hris_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_hris_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_hris_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_hris_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_hris_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_hris_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_hris_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_hris_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_hris_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_hris_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_hris_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_hris_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_hris_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_hris_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_hris_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_hris_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_deel_engage_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_deel_engage_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_deel_engage_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_deel_engage_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_deel_engage_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_deel_engage_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_deel_engage_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_deel_engage_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_deel_engage_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_deel_engage_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_deel_engage_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_deel_engage_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_deel_engage_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_deel_engage_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_deel_engage_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_deel_engage_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_deel_engage_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_deel_engage_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_sso_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_sso_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_sso_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_sso_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_sso_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_sso_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_sso_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_sso_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_sso_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_sso_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_sso_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_sso_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_sso_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_sso_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_sso_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_sso_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_sso_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_sso_month") }}
-
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_equity_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_equity_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_equity_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_equity_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_equity_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_equity_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_equity_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_equity_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_equity_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_equity_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_equity_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_equity_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_equity_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_equity_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_equity_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_equity_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_equity_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_equity_month") }}
-
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_time_tracking_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_time_tracking_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_time_tracking_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_time_tracking_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_time_tracking_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_time_tracking_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_time_tracking_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_time_tracking_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_time_tracking_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_time_tracking_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_time_tracking_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_time_tracking_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_integration_time_tracking_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_integration_time_tracking_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_integration_time_tracking_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_integration_time_tracking_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_integration_time_tracking_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_integration_time_tracking_month") }}
-
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_deel_ai_day
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_deel_ai_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_deel_ai_day
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_deel_ai_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_deel_ai_day
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_deel_ai_day") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_deel_ai_week
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_deel_ai_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_deel_ai_week
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_deel_ai_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_deel_ai_week
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_deel_ai_week") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_ongoing_adopter_of_feature_deel_ai_month
-        description: |
-          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_deel_ai_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_new_adopter_of_feature_deel_ai_month
-        description: |
-          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_deel_ai_month") }}
+        description: "Macro generated dimension - only for Looker purposes"
       - name: is_org_churned_adopter_of_feature_deel_ai_month
-        description: |
-          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_deel_ai_month") }}
-      - name: points_feature_peo_autopayroll
-        description: |
-          {{ doc("int_golden_deel__points_feature_peo_autopayroll") }}
-      - name: is_peo_autopayroll_adopted
-        description: |
-          {{ doc("int_golden_deel__is_peo_autopayroll_adopted") }}
-      - name: peo_autopayroll_threshold_definition
-        description: |
-          {{ doc("int_golden_deel__peo_autopayroll_threshold_definition") }}
-      - name: peo_autopayroll_usage_level
-        description: |
-          {{ doc("int_golden_deel__peo_autopayroll_usage_level") }}
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_eor_equity_service_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_eor_equity_service_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_eor_equity_service_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_feature_org_chart_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_feature_org_chart_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_feature_org_chart_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_integration_api_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_integration_api_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_churned_adopter_of_integration_api_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_engagement_stakeholder_seniority_finance_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_engagement_stakeholder_seniority_finance_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_engagement_stakeholder_seniority_finance_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_engagement_stakeholder_seniority_hr_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_engagement_stakeholder_seniority_hr_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_engagement_stakeholder_seniority_hr_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_eor_equity_service_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_eor_equity_service_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_eor_equity_service_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_feature_org_chart_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_feature_org_chart_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_feature_org_chart_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_integration_api_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_integration_api_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_new_adopter_of_integration_api_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_eor_equity_service_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_eor_equity_service_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_feature_org_chart_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_feature_org_chart_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_feature_org_chart_week
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_integration_api_day
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_integration_api_month
+        description: "Macro generated dimension - only for Looker purposes"
+      - name: is_org_ongoing_adopter_of_integration_api_week
+        description: "Macro generated dimension - only for Looker purposes"

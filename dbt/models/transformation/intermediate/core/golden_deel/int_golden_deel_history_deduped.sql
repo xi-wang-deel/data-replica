@@ -10,6 +10,7 @@
     transient = false
 ) }}
 
+
 with base as (
     select *
     from {{ ref('int_golden_deel_history') }}
@@ -29,3 +30,4 @@ final as (
 
 select *
 from final
+

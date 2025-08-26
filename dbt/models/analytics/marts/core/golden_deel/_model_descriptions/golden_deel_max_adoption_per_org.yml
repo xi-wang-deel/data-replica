@@ -78,9 +78,9 @@ models:
         description: |
           {{ doc("golden_deel_max_adoption_per_org__max_points_feature_misclassification_assessment") }}
 
-      - name: max_points_feature_org_chart
+      - name: max_points_deel_hr_org_structure
         description: |
-          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_org_chart") }}
+          {{ doc("golden_deel_max_adoption_per_org__max_points_deel_hr_org_structure") }}
 
       - name: max_points_feature_roles
         description: |
@@ -189,10 +189,6 @@ models:
       - name: max_points_client_payment_automated_billing
         description: |
           {{ doc("golden_deel_max_adoption_per_org__max_points_client_payment_automated_billing") }}
-
-      - name: max_points_client_payment_prefunding
-        description: |
-          {{ doc("golden_deel_max_adoption_per_org__max_points_client_payment_prefunding") }}
 
       - name: max_points_gp_expenses
         description: |
