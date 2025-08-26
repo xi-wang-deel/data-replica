@@ -219,3 +219,24 @@ Indicates if extra management fee is applied for local payments in eor or shield
 {% docs stg_deel_public__legal_entities__has_embedded_managed_experience_enabled %}
 Indicates if the legal entity is a managed embedded payroll entity (not self served).
 {% enddocs %}
+
+{% docs stg_deel_public__legal_entities__is_fx_config_enabled %}
+TRUE indicates the entity could have FX operations in their payroll. 
+The FX dimensions should be queried at cycle level in payroll cycle models
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__product_codes %}
+List of product codes associated with the legal entity.
+The product code's original values were renamed as the following:
+- IMM = mob
+- HCG or HCUS = ic
+- DENG = eng
+- DIT = it
+- DHR = dhr
+- DSP or OTHR = other
+- other names = original name in lower case
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__is_use_address_as_business_address %}
+Use registered address as business address
+{% enddocs %}

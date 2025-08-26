@@ -225,7 +225,7 @@ peo_entities as (
     select distinct
         peoe.deel_entity_id,
         peoe.prism_client_id
-        from {{ ref('stg_deel_peo__peo_clients')}} as peoe
+    from {{ ref('stg_deel_peo__peo_clients') }} as peoe
 ),
 
 final as (
@@ -328,6 +328,7 @@ final as (
         cpr.has_usp,
         cpr.has_dhr,
         coalesce(em.first_activation_at is not null, false) as is_entity_management_enabled,
+        le.is_fx_config_enabled,
 
         -- Timestamps
         gi.gp_plugin_enabled_at,
@@ -401,7 +402,7 @@ final as (
         left join entity_management as em
             on le.legal_entity_id = em.legal_entity_id
         left join peo_entities as pe
-            on pe.deel_entity_id = le.legal_entity_id
+            on le.legal_entity_id = pe.deel_entity_id
 )
 
 select *

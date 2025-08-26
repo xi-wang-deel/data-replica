@@ -80,6 +80,7 @@ with final as (
         le.registration_status = 'DRAFT' as is_registration_action_required,
         le.is_eor_local_payments_enabled,
         le.embedded_managed_experience_enabled as has_embedded_managed_experience_enabled,
+        coalesce(le.fx_config_enabled, false) as is_fx_config_enabled, --null should be FALSE; validated with Payroll Management eng team
 
         -- Dates
         -- Timestamps
@@ -96,15 +97,15 @@ with final as (
         le.address,
         le.postaladdress as postal_address,
         transform(
-            le.product_codes, x ->
+            product_codes, x -> --noqa
             case
-                when x = 'IMM' then 'mob'
-                when x = 'HCG' or x = 'HCUS' then 'ic'
-                when x = 'DENG' then 'eng'
-                when x = 'DIT' then 'it'
-                when x = 'DHR' then 'dhr'
-                when x = 'DSP' or x = 'OTHR' then 'other'
-                else lower(x)
+                when x = 'IMM' then 'mob' --noqa
+                when x = 'HCG' or x = 'HCUS' then 'ic' --noqa
+                when x = 'DENG' then 'eng' --noqa
+                when x = 'DIT' then 'it' --noqa
+                when x = 'DHR' then 'dhr' --noqa
+                when x = 'DSP' or x = 'OTHR' then 'other' --noqa
+                else lower(x) --noqa
             end
         ) as product_codes
 

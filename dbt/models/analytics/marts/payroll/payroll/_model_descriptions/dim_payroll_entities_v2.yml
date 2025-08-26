@@ -120,4 +120,9 @@ models:
 
       - name: has_g2n_cycle_last_complete_day
         description: |
-          {{ doc("dim_payroll_entities_v2__has_g2n_cycle_last_complete_day") }}          
+          {{ doc("dim_payroll_entities_v2__has_g2n_cycle_last_complete_day") }}
+
+      - name: is_fx_config_enabled
+        description: |
+          {{ doc("stg_deel_public__legal_entities__is_fx_config_enabled") }}
+          

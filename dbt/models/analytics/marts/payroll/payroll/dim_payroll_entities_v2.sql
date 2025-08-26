@@ -186,6 +186,9 @@ final as (
         ce.payroll_legal_entity_id is not null as has_cycle_last_complete_day,
         g2n.client_legal_entity_id is not null as has_g2n_cycle_last_complete_day,
 
+        /* Specific entity types */
+        le.is_fx_config_enabled,
+
         /* GP experience type specific fields - it includes the payroll types 'GP', 'PAYROLL_CONNECT', 'US_PAYROLL' */
         /* PEO experience type specific fields */
 
@@ -208,7 +211,7 @@ final as (
         /* PEO experience type specific fields */
 
     from payroll_entities as pe
-        inner join {{ ref('dim_legal_entity') }} as le --considering only entities in dim legal entities pool
+        inner join {{ ref('int_legal_entity') }} as le --considering only entities in int legal entities pool
             on pe.payroll_legal_entity_id = le.legal_entity_id
         left join has_active_payroll_settings as aps
             on pe.payroll_legal_entity_id = aps.payroll_legal_entity_id

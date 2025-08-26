@@ -425,4 +425,8 @@ models:
       - name: has_eng
         description: |
           {{ doc("int_legal_entity__has_eng") }}
+
+      - name: is_fx_config_enabled
+        description: |
+          {{ doc("stg_deel_public__legal_entities__is_fx_config_enabled") }}
           

@@ -227,3 +227,15 @@ models:
       - name: has_embedded_managed_experience_enabled
         description: |
           {{ doc("stg_deel_public__legal_entities__has_embedded_managed_experience_enabled") }}
+
+      - name: is_fx_config_enabled
+        description: |
+          {{ doc("stg_deel_public__legal_entities__is_fx_config_enabled") }}
+
+      - name: product_codes
+        description: |
+          {{ doc("stg_deel_public__legal_entities__product_codes") }}
+
+      - name: is_use_address_as_business_address
+        description: |
+          {{ doc("stg_deel_public__legal_entities__is_use_address_as_business_address") }}          
