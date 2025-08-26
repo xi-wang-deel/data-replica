@@ -50,6 +50,7 @@ view: fact_ops_support_cases {
     group_label: "IDs"
     type: string
     sql: ${TABLE}.organization_id ;;
+    html: <a href="https://admin.deel.network/organizations/{{ value }}/overview" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
     description: "The id of the organization in the Deel platform"
   }
 
@@ -87,17 +88,44 @@ view: fact_ops_support_cases {
     group_label: "IDs"
     type: string
     sql: ${TABLE}.final_linked_id ;;
-    description: "Unique ID of the last ticket/issue in the chain.
-    This can be a ZD ID or a jira issue key"
-    link: {
-      url: "{% if final_linked_id._value contains '-' %}
-      https://letsdeel.atlassian.net/browse/{{ final_linked_id._value }}
-      {% else %}
-      https://letsdeel.zendesk.com/agent/tickets/{{ final_linked_id._value }}
-      {% endif %}"
-      label: "View Ticket"
-    }
+
+    html:
+    {% if final_tool._value == 'jira' %}
+    <a href="https://letsdeel.atlassian.net/browse/{{ rendered_value }}" target="_blank" rel="noopener noreferrer">
+    <img src="https://www.google.com/s2/favicons?domain=atlassian.com" height="16" width="16" alt="Jira"> {{ rendered_value }}
+    </a>
+    {% elsif final_tool._value == 'zendesk' %}
+    <a href="https://letsdeel.zendesk.com/agent/tickets/{{ rendered_value }}" target="_blank" rel="noopener noreferrer">
+    <img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height="16" width="16" alt="Zendesk"> {{ rendered_value }}
+    </a>
+    {% elsif final_tool._value == 'gainsight' %}
+    <a href="https://deel.eu.gainsightcloud.com/v1/ui/cockpit#/list/cta/{{ rendered_value }}" target="_blank" rel="noopener noreferrer">
+    <img src="https://www.google.com/s2/favicons?domain=gainsight.com" height="16" width="16" alt="Gainsight"> {{ rendered_value }}
+    </a>
+    {% elsif final_tool._value == 'workbench' %}
+    <a href="https://admin.deel.network/ops-workbench/{{ rendered_value }}" target="_blank" rel="noopener noreferrer">
+    <span style="display:inline-block;
+    background-color:#7C3AED;
+    color:white;
+    font-weight:bold;
+    font-size:11px;
+    line-height:18px;
+    text-align:center;
+    width:24px;
+    height:18px;
+    border-radius:4px;
+    margin-right:4px;">WB</span>
+    {{ rendered_value }}
+    </a>
+    {% else %}
+    {{ rendered_value }}
+    {% endif %};;
+
+    description: "Unique ID of the last ticket/issue in the chain (Zendesk ID, Jira Issue key, Gainsight Action, or Workbench Task)."
   }
+
+
+
 
   dimension: final_tool {
     group_label: "Final Movement"

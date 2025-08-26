@@ -223,7 +223,7 @@ final as (
         -- IDs
         joined.root_ticket_id,
         cast(joined.deel_ai_conversation_id as integer) as deel_ai_conversation_id,
-        joined.organization_id,
+        cast(joined.organization_id as integer) as organization_id,
         joined.employee_contract_id,
         joined.payroll_event_id,
 
