@@ -43,6 +43,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel__onboarding_project__skill_record") }}
 
+      - name: onboarding_manager
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_manager") }}
+
       - name: created_date
         description: |
           {{ doc("stg_salesforce_deel__onboarding_project__created_date") }}

@@ -33,7 +33,7 @@ Number of days between Created Date and Current Date.
 {% enddocs %}
 
 {% docs rpt_onboarding_project__is_unassigned %}
-Flag determining whether or not the onboarding project is still unassigned based on having no Onboarding Assignment Date (or having the dummy Skill Record - 'a2t6q000004xuooua0').
+Flag determining whether or not the onboarding project is still unassigned based on having no Onboarding Assignment Date AND the dummy Skill Record - 'a2t6q000004xuooua0'.
 {% enddocs %}
 
 {% docs rpt_onboarding_project__has_assignment_delay_reason%}

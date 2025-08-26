@@ -32,6 +32,10 @@ Onboarding status of the onboarding project.
 Skill record associated with the onboarding project.
 {% enddocs %}
 
+{% docs stg_salesforce_deel__onboarding_project__onboarding_manager %}
+Name of the onboarding manager assigned to the onboarding project.
+{% enddocs %}
+
 {% docs stg_salesforce_deel__onboarding_project__created_date %}
 Date when the onboarding project was created.
 {% enddocs %}

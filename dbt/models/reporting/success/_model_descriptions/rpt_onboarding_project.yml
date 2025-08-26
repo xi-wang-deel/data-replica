@@ -44,6 +44,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel__onboarding_project__skill_record") }}
 
+      - name: onboarding_manager
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_manager") }}
+
       - name: opportunity_owner_region
         description: |
           {{ doc("rpt_onboarding_project__opportunity_owner_region") }}

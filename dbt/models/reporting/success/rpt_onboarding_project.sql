@@ -28,6 +28,7 @@ final as (
         op.onboarding_journey,
         op.onboarding_status,
         op.skill_record,
+        op.onboarding_manager,
         lower(iso.opportunity_owner_region) as opportunity_owner_region,
         lower(iso.opportunity_owner_sub_region) as opportunity_owner_sub_region,
         lower(iso.opportunity_owner_segment) as opportunity_owner_segment,
@@ -57,7 +58,10 @@ final as (
         -- Booleans --
         coalesce(
             -- Default dummy record used by the team, and its usage indicates that the onboarding project is unassigned
-            op.skill_record = 'a2t6q000004xuooua0',
+            (
+                op.skill_record = 'a2t6q000004xuooua0'
+                and op.onboarding_assignment_date is null
+            ),
             false
         ) as is_unassigned,
         coalesce(
