@@ -122,10 +122,47 @@ view: fact_third_party_entity_mappings {
     description: "The entity mapping updated at timestamp"
   }
 
+  dimension: link_key {
+    type: string
+    sql: CONCAT(${third_party_id}, '::', ${payroll_legal_entity_id}) ;;
+    hidden: yes
+    description: "The link between Third Party and Entity"
+  }
+
+  dimension: has_g2n_mapping {
+    type: yesno
+    sql: EXISTS (
+          SELECT 1
+          FROM ${fact_third_party_g2n_mapping_groups.SQL_TABLE_NAME} g
+          WHERE g.third_party_id = ${third_party_id}
+            AND CAST(g.legal_entity_id AS VARCHAR) = CAST(${payroll_legal_entity_id} AS VARCHAR)
+            AND g.g2n_column_id IS NOT NULL
+        ) ;;
+    description: "TRUE if this link has been also mapped to G2N"
+    }
+
 ##################
 #---MEASURES---  #
 ##################
 
+# Total unique links (distinct TP–Entity pairs)
+  measure: links {
+    type: count_distinct
+    sql: ${link_key} ;;
+    drill_fields: [detail*]
+    label: "Third Party <> Entity Links"
+    description: "Count distinct links between Third Party and Entity"
+  }
+
+# final metric: distinct links that have a G2N mapping (de-duplicated)
+  measure: links_with_g2n_mapping {
+    label: "Total Third Party <> Entity Links w G2N Mapping"
+    type: count_distinct
+    sql: CASE WHEN ${has_g2n_mapping} THEN ${link_key} END ;;
+    drill_fields: [detail*]
+    description: "Count distinct links between Third Party and Entity with G2N mapping"
+
+  }
 
   measure: count_third_parties_mapped {
     type: count_distinct
@@ -134,7 +171,7 @@ view: fact_third_party_entity_mappings {
     drill_fields: [detail*]
   }
 
-  measure: count_third_party_entities_links {
+  measure: count_payroll_entities_mapped_to_thirdparty {
     type: count_distinct
     sql: ${payroll_legal_entity_id} ;;
     description: "Count distinct legal entities mapped"
