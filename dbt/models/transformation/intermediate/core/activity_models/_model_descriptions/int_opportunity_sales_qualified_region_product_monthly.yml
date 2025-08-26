@@ -46,9 +46,9 @@ models:
         description: |
           {{ doc("int_opportunity_sales_qualified_region_monthly__opportunities_new_logo_sales_qualified") }}   
 
-      - name: opportunities_upsell_sales_qualified
+      - name: opportunities_expansion_sales_qualified
         description: |
-          {{ doc("int_opportunity_sales_qualified_region_monthly__opportunities_upsell_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_region_monthly__opportunities_expansion_sales_qualified") }}   
 
       - name: opportunities_marketing_sales_qualified
         description: |
@@ -70,18 +70,18 @@ models:
         description: |
           {{ doc("int_opportunity_sales_qualified_region_monthly__opportunities_cross_sell_sales_qualified") }}   
 
-      - name: mrr_sales_qualified
+      - name: expected_mrr_sales_qualified
         description: |
-          {{ doc("int_opportunity_sales_qualified_region_monthly__mrr_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_region_monthly__expected_mrr_sales_qualified") }}   
 
-      - name: mrr_new_logo_sales_qualified
+      - name: expected_mrr_new_logo_sales_qualified
         description: |
-          {{ doc("int_opportunity_sales_qualified_region_monthly__mrr_new_logo_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_region_monthly__expected_mrr_new_logo_sales_qualified") }}   
 
-      - name: mrr_upsell_sales_qualified
+      - name: expected_mrr_expansion_sales_qualified
         description: |
-          {{ doc("int_opportunity_sales_qualified_region_monthly__mrr_upsell_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_region_monthly__expected_mrr_expansion_sales_qualified") }}   
 
-      - name: mrr_cross_sell_sales_qualified
+      - name: expected_mrr_cross_sell_sales_qualified
         description: |
-          {{ doc("int_opportunity_sales_qualified_region_monthly__mrr_cross_sell_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_region_monthly__expected_mrr_cross_sell_sales_qualified") }}   

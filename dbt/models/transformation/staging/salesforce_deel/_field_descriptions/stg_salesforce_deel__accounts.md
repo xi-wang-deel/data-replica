@@ -457,6 +457,10 @@ Date when the account is not anymore part of the deel advocate program
 List of tags manually added in salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__accelerator %}
+Accelerator_c in Salesforce.Account
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__hris_solutions_consultant_id %}
 Salesforce Id of the HRIS Solutions consultant
 {% enddocs %}

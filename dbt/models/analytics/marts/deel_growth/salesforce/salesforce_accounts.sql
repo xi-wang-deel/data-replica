@@ -118,6 +118,7 @@ final as (
         accounts.current_contractor_eor_provider,
         accounts.potential_ics_discovery_notes,
         accounts.account_tags,
+        accounts.accelerator,
         demandbase_abm_account.quarter,
 
         -- Numerics

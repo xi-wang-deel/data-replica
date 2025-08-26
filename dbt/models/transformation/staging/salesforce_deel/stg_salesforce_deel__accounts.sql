@@ -90,6 +90,7 @@ with final as (
         partner_tier_c as partner_tier,
         expected_csm_client_segment_c as expected_csm_client_segment,
         account_tags_c as account_tags,
+        accelerator_c as accelerator,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,

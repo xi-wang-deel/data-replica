@@ -451,6 +451,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_tags") }}
 
+      - name: accelerator
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__accelerator") }}
+
       - name: hris_solutions_consultant_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__hris_solutions_consultant_id") }}

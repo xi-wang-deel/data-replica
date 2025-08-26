@@ -49,7 +49,7 @@ models:
         description: |
           {{ doc("fact_organization_product_monthly__cross_sell_revenue_usd") }}
 
-      - name: opportunities_new_business_sales_qualified
+      - name: opportunities_new_logo_sales_qualified
         description: |
           {{ doc("int_opportunity_sales_qualified_region_monthly__opportunities_new_logo_sales_qualified") }}  
 
@@ -57,10 +57,10 @@ models:
         description: |
           {{ doc("int_opportunity_sales_qualified_region_monthly__opportunities_cross_sell_sales_qualified") }}   
 
-      - name: expected_mrr_new_business_sales_qualified
+      - name: expected_mrr_new_logo_sales_qualified
         description: |
-          {{ doc("int_opportunity_sales_qualified_region_monthly__mrr_new_logo_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_region_monthly__expected_mrr_new_logo_sales_qualified") }}   
 
       - name: expected_mrr_cross_sell_sales_qualified
         description: |
-          {{ doc("int_opportunity_sales_qualified_region_monthly__mrr_cross_sell_sales_qualified") }}
+          {{ doc("int_opportunity_sales_qualified_region_monthly__expected_mrr_cross_sell_sales_qualified") }}
