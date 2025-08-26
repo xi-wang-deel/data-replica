@@ -213,15 +213,38 @@
         qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
     ),
 
-    organization_churn_and_return as (
-        select distinct
+    last_month_churned as (
+        select
             organization_id,
-            (replace(analysed_month, '-') || organization_id)::int as tech_id, -- due to snapshot having tech id as int, we utilize this field as a unique identifier
-            analysed_month,
-            organization_activity_type,
-            prev_org_churn_month
-        from {{ ref('churn_and_retention') }}
-        where organization_activity_type = 'return after churn'
+            reporting_month
+        from
+            {{ ref('int_retention_organization_monthly') }}
+        where
+            reporting_month = dateadd(month, -1, date_trunc('month', current_date))
+            and is_churned_end_of_month
+    ),
+
+    returned_this_month as (
+        select
+            organization_id,
+            reporting_month
+        from
+            {{ ref('int_retention_organization_monthly') }}
+        where
+            reporting_month = date_trunc('month', current_date)
+            and saas_revenue_activity_type in ('return', 'win_back')
+    ),
+
+    organization_churn_and_return as (
+        select
+            rt.organization_id,
+            (replace(rt.reporting_month, '-') || rt.organization_id)::int as tech_id,
+            rt.reporting_month as analysed_month,
+            lm.reporting_month as prev_org_churn_month,
+            true as churned_and_returned
+        from last_month_churned as lm
+            inner join returned_this_month as rt
+                on lm.organization_id = rt.organization_id
     ),
 
     accounting_integration_pending as (
