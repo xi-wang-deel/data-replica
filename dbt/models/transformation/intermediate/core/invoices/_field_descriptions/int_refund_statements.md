@@ -414,3 +414,7 @@ FX exchange fee associated with the invoice in USD
 {% docs int_refund_statements__invoice_pdf_document_label %}
 The document label id that is displayed on the invoice PDF, in the format "INV-XXXX-XXXXXX"
 {% enddocs %}
+
+{% docs int_refund_statements__fee_credit_applied_usd %}
+Amount of credits applied to the invoice
+{% enddocs %}

@@ -298,6 +298,42 @@ view: dim_invoice_attributes {
     description: "True if the one of the ic hourly reports that are assoicated with this invoice is auto approved."
   }
 
+  dimension: credit_balance_type {
+    type: yesno
+    sql: ${TABLE}.credit_balance_type ;;
+    description: "Type of credit: DBC or PBC."
+  }
+
+  dimension: credit_source {
+    type: yesno
+    sql: ${TABLE}.credit_source ;;
+    description: "Source of the match to invoices, shows what kind of invoice model it matches to. For PBCs (fee balance transactions), this is the type itself, because the table already maps the balance to an invoice.."
+  }
+
+  dimension: credits_amount_usd {
+    type: yesno
+    sql: ${TABLE}.credits_amount_usd ;;
+    description: "Total amount of credits used in the invoice."
+  }
+
+  dimension: invoice_credit_amount_dif {
+    type: yesno
+    sql: ${TABLE}.invoice_credit_amount_dif ;;
+    description: "Difference in amount between the credits used in the invoice and the invoice amount."
+  }
+
+  dimension: is_fully_paid_with_credits {
+    type: yesno
+    sql: ${TABLE}.is_fully_paid_with_credits ;;
+    description: "Flags if an invoice is fully paid with credits."
+  }
+
+  dimension: is_partially_paid_with_credits {
+    type: yesno
+    sql: ${TABLE}.is_partially_paid_with_credits ;;
+    description: "Flags if an invoice is partially paid with credits."
+  }
+
   ##################
   #---MEASURES---#
   ##################

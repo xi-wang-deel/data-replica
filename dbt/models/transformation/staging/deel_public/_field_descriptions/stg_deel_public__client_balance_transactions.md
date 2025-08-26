@@ -49,3 +49,7 @@ The timestamp of when the transaction was created
 {% docs stg_deel_public__client_balance_transactions__cancelled_at %}
 The timestamp of when a transaction is cancelled
 {% enddocs %}
+
+{% docs stg_deel_public__client_balance_transactions__available_at %}
+The timestamp of when a transaction is made available on client's balance
+{% enddocs %}

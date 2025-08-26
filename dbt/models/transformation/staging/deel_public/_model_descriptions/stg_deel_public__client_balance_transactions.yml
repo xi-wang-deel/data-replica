@@ -53,4 +53,8 @@ models:
 
       - name: cancelled_at
         description: |
-          {{ doc("stg_deel_public__client_balance_transactions__cancelled_at") }}      
+          {{ doc("stg_deel_public__client_balance_transactions__cancelled_at") }}
+
+      - name: available_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__available_at") }}

@@ -40,6 +40,8 @@ with final as (
         product_categories,
         payout_status,
         invoice_categories,
+        credit_balance_type,
+        credit_source,
 
         -- Numerics
         pro_rata,
@@ -48,6 +50,8 @@ with final as (
         client_balance_transactions_amount,
         management_fee_amount,
         prepaid_billing_credits_amount_usd,
+        credits_amount_usd,
+        invoice_credit_amount_dif,
 
         -- Booleans
         is_eor_invoice,
@@ -63,6 +67,8 @@ with final as (
         has_payment_adjustment,
         is_paid_on_time,
         is_ic_auto_approved,
+        is_fully_paid_with_credits,
+        is_partially_paid_with_credits,
 
         -- Dates
         days_since_due_date,

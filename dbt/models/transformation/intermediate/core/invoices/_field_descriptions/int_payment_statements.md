@@ -398,3 +398,7 @@ The document label id that is displayed on the invoice PDF, in the format "INV-X
 {% docs int_payment_statements__is_paid_with_auto_billing %}
 Whether or not the payment statement was paid with auto billing
 {% enddocs %}
+
+{% docs int_payment_statements__beneficiary_provider %}
+Payment provider of the beneficiary of the invoice
+{% enddocs %}

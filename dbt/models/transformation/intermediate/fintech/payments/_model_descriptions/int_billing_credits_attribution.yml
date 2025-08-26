@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: int_billing_credits_attribution
+    config:
+      group: payments
+    description:  |
+
+      This model is used to attribute credits to invoices. It processes balance transactions and links them to the corresponding invoices.
+      It splits the credits in DBC (Deel Billing Credits) and PBC (Prepaid Billing Credits).
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: balance_transaction_id
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__client_balance_transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__organization_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__amount") }}
+
+      - name: amount_dif
+        description: |
+          {{ doc("int_billing_credits_attribution__amount_dif") }}
+
+      - name: credit_type
+        description: |
+          {{ doc("int_billing_credits_attribution__credit_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__currency") }}
+
+      - name: invoice_amount_usd
+        description: |
+          {{ doc("int_refund_statements__amount_usd") }}
+
+      - name: source
+        description: |
+          {{ doc("int_billing_credits_attribution__source") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__type") }}
+
+      - name: available_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__available_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__created_at") }}
+
+      - name: fee_credit_applied_usd
+        description: |
+          {{ doc("int_billing_credits_attribution__fee_credit_applied_usd") }}
+
+      - name: fee_credit_applied_usd
+        description: |
+          {{ doc("int_billing_credits_attribution__amount_usd") }}

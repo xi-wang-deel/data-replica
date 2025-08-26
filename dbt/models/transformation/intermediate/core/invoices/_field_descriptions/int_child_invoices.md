@@ -435,3 +435,7 @@ The document label id that is displayed on the invoice PDF, in the format "INV-X
 {% docs int_invoice_attributes__is_paid_with_autopay %}
 Flags if an invoice is paid with autopay -> true if the invoice is paid with autobilling and the payment method type is pull
 {% enddocs %}
+
+{% docs int_child_invoices__admin_invoice_cycle_type %}
+Type of Invoice Cycle as shows up on Contract Details - Payment Cycles modal in admin: one_off, internal_data, cycle
+{% enddocs %}

@@ -207,3 +207,27 @@ models:
       - name: is_ic_auto_approved
         description: |
           {{ doc("int_invoice_attributes__is_ic_auto_approved") }}
+
+      - name: credit_balance_type
+        description: |
+          {{ doc("int_billing_credits_attribution__credit_type") }}
+
+      - name: credit_source
+        description: |
+          {{ doc("int_billing_credits_attribution__source") }}
+
+      - name: credits_amount_usd
+        description: |
+          {{ doc("int_invoice_attributes__credits_amount_usd") }}
+
+      - name: invoice_credit_amount_dif
+        description: |
+          {{ doc("int_invoice_attributes__invoice_credit_amount_dif") }}
+
+      - name: is_fully_paid_with_credits
+        description: |
+          {{ doc("int_invoice_attributes__is_fully_paid_with_credits") }}
+
+      - name: is_partially_paid_with_credits
+        description: |
+          {{ doc("int_invoice_attributes__is_partially_paid_with_credits") }}

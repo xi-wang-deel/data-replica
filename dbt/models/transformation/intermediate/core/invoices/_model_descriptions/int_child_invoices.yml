@@ -483,3 +483,19 @@ models:
       - name: is_paid_with_autopay
         description: |
           {{ doc("int_invoice_attributes__is_paid_with_autopay") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("dim_child_invoices__admin_dash_link") }}
+
+      - name: fee_credit_applied_usd
+        description: |
+          {{ doc("int_refund_statements__fee_credit_applied_usd") }}
+
+      - name: beneficiary_provider
+        description: |
+          {{ doc("int_payment_statements__beneficiary_provider") }}
+
+      - name: admin_invoice_cycle_type
+        description: |
+          {{ doc("int_child_invoices__admin_invoice_cycle_type") }}

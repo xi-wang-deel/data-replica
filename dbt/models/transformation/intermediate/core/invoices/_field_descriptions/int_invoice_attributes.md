@@ -176,3 +176,19 @@ Flags if an invoice is paid on time. True if paid on time (on or before due date
 {% docs int_invoice_attributes__is_ic_auto_approved %}
 True if the one of the ic hourly reports that are assoicated with this invoice is auto approved.
 {% enddocs %}
+
+{% docs int_invoice_attributes__credits_amount_usd %}
+Total amount of credits used in the invoice
+{% enddocs %}
+
+{% docs int_invoice_attributes__invoice_credit_amount_dif %}
+Difference in amount between the credits used in the invoice and the invoice amount
+{% enddocs %}
+
+{% docs int_invoice_attributes__is_fully_paid_with_credits %}
+Flags if an invoice is fully paid with credits
+{% enddocs %}
+
+{% docs int_invoice_attributes__is_partially_paid_with_credits %}
+Flags if an invoice is partially paid with credits
+{% enddocs %}

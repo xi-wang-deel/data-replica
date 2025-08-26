@@ -112,6 +112,7 @@ final as (
         i.deel_fee,
         i.adjustment,
         i.fee_credit_applied,
+        round(i.fee_credit_applied / conversion_rate, 2) as fee_credit_applied_usd,
         i.provider_variable,
         i.invoice_fx_risks,
         i.invoice_fx_risk,

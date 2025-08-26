@@ -439,3 +439,11 @@ models:
       - name: invoice_pdf_document_label
         description: |
           {{ doc("int_refund_statements__invoice_pdf_document_label") }}
+
+      - name: fee_credit_applied_usd
+        description: |
+          {{ doc("int_refund_statements__fee_credit_applied_usd") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("int_refund_statements__admin_dash_link") }}

@@ -33,6 +33,7 @@ invoices as (
         contractor_profile_id,
         profile_id,
         amount,
+        amount_usd,
         beneficiary_provider,
         payment_method,
         payment_method_type,
@@ -423,6 +424,31 @@ ic_hourly_report_details as (
     group by all
 ),
 
+credit_attribution as (
+    select
+        invoice_id,
+        listagg(credit_type) as credit_type,
+        listagg(source) as source,
+        sum(amount_usd) as credits_amount_usd,
+        sum(coalesce(invoice_amount_usd, 0)) as invoice_amount_usd
+    from {{ ref('int_billing_credits_attribution') }}
+    group by all
+),
+
+credit_attribution_flags as (
+    select
+        invoice_id,
+        credit_type,
+        source,
+        credits_amount_usd,
+        invoice_amount_usd,
+        abs(invoice_amount_usd) - abs(credits_amount_usd) as invoice_credit_amount_dif,
+        iff((invoice_credit_amount_dif != 0 AND invoice_amount_usd != 0), true, false) as is_partially_paid_with_credits,
+        -- in child invoices, amount can be 0 when an invoice is fully paid with credits
+        iff((credits_amount_usd != 0 and invoice_amount_usd = 0) or invoice_credit_amount_dif = 0, true, false) AS is_fully_paid_with_credits
+    from credit_attribution
+),
+
 invoice_contract_type_attributes as (
     select
         i.invoice_id,
@@ -656,7 +682,13 @@ invoice_contract_type_attributes as (
         psfr.payload,
         coalesce(dbchr.prepaid_billing_credits_amount_usd, 0)
         + coalesce(dbcsr.prepaid_billing_credits_amount_usd, 0) as prepaid_billing_credits_amount_usd,
-        ic_hr.is_ic_auto_approved
+        ic_hr.is_ic_auto_approved,
+        ca.credit_type as credit_balance_type,
+        ca.source as credit_source,
+        ca.credits_amount_usd,
+        ca.invoice_credit_amount_dif,
+        ca.is_fully_paid_with_credits,
+        ca.is_partially_paid_with_credits
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -723,6 +755,8 @@ invoice_contract_type_attributes as (
             on i.invoice_id = dbcsr.invoice_id
         left join ic_hourly_report_details as ic_hr
             on i.invoice_id = ic_hr.invoice_id
+        left join credit_attribution_flags as ca
+            on i.invoice_id = ca.invoice_id
 ),
 
 final as (
@@ -764,6 +798,8 @@ final as (
         product_categories,
         payout_status,
         invoice_categories,
+        credit_balance_type,
+        credit_source,
 
         -- Numerics
         pro_rata,
@@ -773,6 +809,8 @@ final as (
         contract_length_years,
         management_fee_amount,
         prepaid_billing_credits_amount_usd,
+        credits_amount_usd,
+        invoice_credit_amount_dif,
 
         -- Booleans
         is_eor_invoice,
@@ -787,6 +825,8 @@ final as (
         has_payment_adjustment,
         is_paid_on_time,
         is_ic_auto_approved,
+        is_fully_paid_with_credits,
+        is_partially_paid_with_credits,
 
         -- Dates
         days_since_due_date,
