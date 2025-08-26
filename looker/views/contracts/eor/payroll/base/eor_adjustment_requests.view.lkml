@@ -378,6 +378,11 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."COUNT_REQUIRES_CLARIFICATION_NEW_SUPPORTING_DOCS" ;;
   }
 
+  dimension: count_requires_clarification {
+    type: number
+    sql: ${TABLE}."COUNT_REQUIRES_CLARIFICATION" ;;
+  }
+
   dimension: count_new_supporting_docs_uploaded {
     type: number
     sql: ${TABLE}."COUNT_NEW_SUPPORTING_DOCS_UPLOADED" ;;
