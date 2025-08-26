@@ -27,6 +27,7 @@ with final as (
         rate_scale,
         work_mode,
         description as job_description,
+        service_status,
 
         -- Added logic to accomodate with the wrong format coming from Fivetran previously
         split(replace(replace(contract_type, '{', ''), '}', ''), ',') as contract_type,

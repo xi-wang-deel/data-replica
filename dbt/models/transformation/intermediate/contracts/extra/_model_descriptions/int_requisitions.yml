@@ -173,3 +173,7 @@ models:
       - name: industry
         description: |
           {{ doc("stg_deel_vms__requisitions__industry") }}
+
+      - name: service_status
+        description: |
+          {{ doc("stg_deel_vms__requisitions__service_status") }}

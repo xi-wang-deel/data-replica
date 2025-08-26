@@ -173,3 +173,7 @@ models:
       - name: count_of_candidates_pending_approval
         description: |
           {{ doc("int_requisitions__count_of_candidates_pending_approval") }}
+
+      - name: service_status
+        description: |
+          {{ doc("stg_deel_vms__requisitions__service_status") }}

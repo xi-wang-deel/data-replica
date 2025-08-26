@@ -33,6 +33,7 @@ with final as (
         active_assigned_partners,
         industry,
         job_family,
+        service_status,
 
         -- Booleans
         has_any_candidate,

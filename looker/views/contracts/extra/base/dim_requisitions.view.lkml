@@ -150,6 +150,13 @@ view: dim_requisitions {
     description: "List of locations position open at"
   }
 
+  dimension: service_status {
+    group_label: "Requisition data"
+    type: string
+    sql: ${TABLE}.service_status ;;
+    description: "Service status of requisition"
+  }
+
   dimension: count_of_candidates {
     group_label: "Candidate data"
     type: number

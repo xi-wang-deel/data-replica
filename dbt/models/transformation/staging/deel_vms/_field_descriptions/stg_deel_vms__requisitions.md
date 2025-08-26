@@ -127,3 +127,7 @@ Job family of the requisition
 Industry of the requisition
 {% enddocs %}
 
+{% docs stg_deel_vms__requisitions__service_status %}
+Service status of requisition
+{% enddocs %}
+
