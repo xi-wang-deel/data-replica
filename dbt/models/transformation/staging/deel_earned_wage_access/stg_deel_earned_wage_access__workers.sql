@@ -23,12 +23,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        accepted_tos_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        accepted_tos_at::timestamp_tz as accepted_tos_at
         -- Semi-structured data
-    from {{ source('deel_earned_wage_access', 'workers') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_earned_wage_access_stream', 'workers') }}
+    where "_meta/op" != 'd'
 )
 
 select *

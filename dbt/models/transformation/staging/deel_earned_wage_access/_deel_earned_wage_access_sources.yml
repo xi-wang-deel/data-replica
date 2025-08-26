@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_earned_wage_access
+  - name: deel_earned_wage_access_stream
     database: RAW
     tables:
       - name: organizations
