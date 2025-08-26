@@ -15,7 +15,7 @@ with base_line_items as (
     union all
     select * from {{ ref('int_deferred_line_item_revenues') }}
     union all
-    select * from {{ ref('int_rev_eor_monthly_fee') }}
+    select * from {{ ref('int_rev_eor_mob_monthly_fee') }}
     union all
     select * from {{ ref('int_rev_benefits') }}
     union all

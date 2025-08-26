@@ -18,7 +18,6 @@ EOR_SETUP_FEE,59,eor_setup_fee,standard
 EOR_WET_INK_FEE,60,eor_printed_agreement,standard
 EQUITY_EOR_PER_HEAD_FEE,82,equity_eor_by_employee_fee,standard
 EQUITY_IMPLEMENTATION_FEE,81,equity_implementation_fee,standard
-GLOBAL_HR_CONSULTING_MANAGED_HR_MONTHLY_SUBSCRIPTION_FEE,48,global_hr_consulting_monthly_fee,standard
 GLOBAL_HR_CONSULTING_PROJECT_FEE,84,global_hr_consulting_project_fee,standard
 GP_PAYROLL_CONNECT_FEE,182,payroll_add-ons,standard
 GP_ADD_ON_FEE,78,payroll_add-ons,standard

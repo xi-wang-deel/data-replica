@@ -54,6 +54,8 @@ base as (
     select
         r.revenue_date::date as revenue_date,
         r.sales_revenue_date,
+        r.line_item_id,
+        r.line_item_type,
         r.revenue_stream_id,
         r.transaction_id,
         r.invoice_id,
@@ -169,6 +171,8 @@ final as (
     select
         b.revenue_date,
         b.sales_revenue_date,
+        b.line_item_id,
+        b.line_item_type,
         iff(b.is_card_transaction = false, b.transaction_id, null) as transaction_id,
         iff(b.is_card_transaction = true, b.transaction_id, null) as card_transaction_id,
         b.invoice_id,

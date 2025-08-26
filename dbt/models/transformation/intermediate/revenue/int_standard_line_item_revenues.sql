@@ -5,7 +5,6 @@
     tags = ['hourly']
 ) }}
 
-
 {% set standard_recognition_without_open_invoices = ('payroll_year_end_closing', 'payroll_parallel_run_fee', 'payroll_onboarding_offboarding',
     'payroll_new_report_and_modifications', 'payroll_funding', 'payroll_entity_setup_fee', 'payroll_add-ons', 'gp_software_fee', 'gp_employee_service_fee',
     'global_payroll_monthly_fee', 'benefits_premium_markup', 'benefits_premium_employer_contribution', 'gp_software_fee'

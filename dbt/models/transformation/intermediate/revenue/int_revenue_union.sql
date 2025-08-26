@@ -27,12 +27,15 @@
     '79', '65', '64', '46', '36', '147', '148', '182',
     '183', '71', '144', '56',
     '170', '174', '173', '78', '73',
-    '54', '55', '172', '150')
+    '54', '55', '172', '150', '83',
+    '38', '115', '76', '135', '5')
     %}
 
 with revenue_union as (
     select
         unique_key,
+        line_item_id,
+        line_item_type,
         null as report_id,
         null as transaction_id,
         invoice_id,
@@ -63,6 +66,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -97,6 +102,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         null as invoice_id,
@@ -126,6 +133,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         null as invoice_id,
@@ -152,6 +161,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         null as transaction_id,
         null as invoice_id,
@@ -178,6 +189,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -206,6 +219,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         null as transaction_id,
         null as invoice_id,
@@ -232,6 +247,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -258,6 +275,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -284,6 +303,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -310,6 +331,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -347,6 +370,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -386,6 +411,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -422,6 +449,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -458,6 +487,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -494,6 +525,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -530,6 +563,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -566,6 +601,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -602,6 +639,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -638,6 +677,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -674,6 +715,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -710,6 +753,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -746,6 +791,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -782,6 +829,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -819,6 +868,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -855,6 +906,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -891,6 +944,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -927,6 +982,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -964,6 +1021,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1000,6 +1059,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1036,6 +1097,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1072,6 +1135,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1108,6 +1173,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1144,6 +1211,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1180,6 +1249,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1216,6 +1287,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1252,6 +1325,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1288,6 +1363,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1324,6 +1401,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1351,6 +1430,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1377,6 +1458,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1413,6 +1496,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         null as invoice_id,
@@ -1439,6 +1524,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1465,6 +1552,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1491,6 +1580,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1517,6 +1608,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1543,6 +1636,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1573,6 +1668,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1607,6 +1704,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1633,6 +1732,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1667,6 +1768,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1693,6 +1796,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1719,6 +1824,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1755,6 +1862,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1791,6 +1900,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1827,6 +1938,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1863,6 +1976,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1899,6 +2014,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1935,6 +2052,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -1969,6 +2088,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2003,6 +2124,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         null as transaction_id,
         invoice_id,
@@ -2045,6 +2168,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2081,6 +2206,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2117,6 +2244,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2153,6 +2282,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2189,6 +2320,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2225,6 +2358,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2261,6 +2396,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2297,6 +2434,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2333,6 +2472,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2369,6 +2510,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -2403,6 +2546,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2440,6 +2585,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2483,6 +2630,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -2521,6 +2670,8 @@ with revenue_union as (
 
     select
         null as unique_key,
+        null as line_item_id,
+        null as line_item_type,
         report_id,
         transaction_id,
         invoice_id,
@@ -2557,6 +2708,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         null as transaction_id,
         null as invoice_id,
@@ -2583,6 +2736,8 @@ with revenue_union as (
 
     select
         unique_key,
+        null as line_item_id,
+        null as line_item_type,
         null as report_id,
         null as transaction_id,
         invoice_id,
@@ -2629,6 +2784,8 @@ final as (
     select distinct
         coalesce(manual_shift.shifted_revenue_date, revenue_union.revenue_date)::date as revenue_date,
         revenue_union.sales_revenue_date,
+        revenue_union.line_item_id,
+        revenue_union.line_item_type,
         revenue_union.revenue_stream_id::int as revenue_stream_id,
         revenue_union.transaction_id::int as transaction_id,
         revenue_union.invoice_id::int as invoice_id,

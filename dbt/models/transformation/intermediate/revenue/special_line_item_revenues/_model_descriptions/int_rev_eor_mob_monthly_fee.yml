@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: int_rev_eor_monthly_fee
+  - name: int_rev_eor_mob_monthly_fee
     config:
       group: finance
     description: |

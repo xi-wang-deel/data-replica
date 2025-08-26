@@ -5,7 +5,7 @@
     tags = ['hourly'],
 ) }}
 
-{% set manual_stream_ids = ('115', '144', '78', '55')
+{% set manual_stream_ids = ('115', '144', '78', '55', '84')
     %}
 --Manual streams have inputs from Payroll Add-ons, Mobility Services and Deel Engage that can impact in line item reporting
 {% set ready_to_switch =
@@ -23,16 +23,16 @@
     '79', '65', '64', '46', '36', '147', '148', '182',
     '183', '71', '144', '56',
     '170', '174', '173', '78', '73',
-    '54', '55', '172', '150')
+    '54', '55', '172', '150', '83',
+    '38', '115', '76', '135', '5')
     %}
-
 
 with base_line_items as (
     select * from {{ ref('int_standard_line_item_revenues') }}
     union all
     select * from {{ ref('int_deferred_line_item_revenues') }}
     union all
-    select * from {{ ref('int_rev_eor_monthly_fee') }}
+    select * from {{ ref('int_rev_eor_mob_monthly_fee') }}
     union all
     select * from {{ ref('int_rev_benefits') }}
     union all
