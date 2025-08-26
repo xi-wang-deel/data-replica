@@ -550,7 +550,7 @@ final as ( -- final to combine all CTEs
         ilspr.issue_description,
         ilspr.resolution,
         ilspr.resolved_at as jira_display_resolved_at,
-        coalesce(resolved.resolved_at, ilspr.resolved_at) as resolved_at_coalesce,
+        iff(ilspr.status_category = 'Done', coalesce(resolved.resolved_at, ilspr.resolved_at), null) as resolved_at_coalesce,
         ilspr.due_date,
         ilspr.project_key,
         ilspr.project_name,

@@ -1,251 +1,158 @@
 -- int_support_case_events.sql
 
-{{
-  config(
+{{ config(
     materialized = 'table',
     schema = 'ops',
     tags = ['hourly']
-  )
-}}
+) }}
 
-with int_time_slices as (
-    select *
-    from {{ ref('int_support_case_time_slices') }}
-),
-
-int_events_history as (
+with int_events_history as (
     select *
     from {{ ref('int_zendesk_support_deel__events_history') }}
+    where event_category != 'handling' -- we don't need handling events for support case events
 ),
 
-assign_events as (
+int_tickets as (
     select
-        root_ticket_id,
         ticket_id,
-        event_started_at,
-        event_duration_ended_at,
-        event_starting_value_raw as agent_user_id
-    from int_events_history
-    where event_category in ('assign', 'unassign')
+        created_at,
+        solved_at
+    from {{ ref('int_zendesk_support_deel__tickets') }}
 ),
 
-status_events as (
-    select
-        root_ticket_id,
-        ticket_id,
-        event_started_at,
-        event_duration_ended_at,
-        event_starting_value_raw as event
-    from int_events_history
-    where event_category = 'status' and event_starting_value_raw not in ('new', 'deleted')
-),
-
-group_events as (
-    select
-        root_ticket_id,
-        ticket_id,
-        event_started_at,
-        event_duration_ended_at,
-        event_starting_value_raw as group_id
-    from int_events_history
-    where event_category = 'group'
-),
-
-ai_chat_events as (
-    select
-        root_ticket_id,
-        ticket_id,
-        event_started_at,
-        event_duration_ended_at,
-        'ai_chat' as event
-    from int_events_history
-    where event_category = 'ai_chat'
-),
-
-time_to_assign_events as (
-    select
-        root_ticket_id,
-        ticket_id,
-        event_started_at,
-        event_duration_ended_at,
-        'time_to_assign' as event
-    from int_events_history
+int_support_cases as (
+    select *
+    from {{ ref('int_zendesk_support_deel__support_cases') }}
     where
-        (event_category = 'initial_state' and event_ending_name = 'assign')
+        distinct_issues_involved = 0 -- for now, we are filtering only for simple cases and will expand to more difficult cases soon
+        and distinct_wb_tasks_involved = 0
+        and distinct_tickets_involved <= 2 -- filter for cases only with 1 escalation
+        and distinct_gainsight_ctas_involved = 0
+        and created_at > '2023-12-31' -- filter for support cases created more recently as older ones have different logic
 ),
 
-agent_active_events as (
-    select
-        root_ticket_id,
-        ticket_id,
-        event_started_at,
-        event_duration_ended_at,
-        'agent_active' as event
-    from int_events_history
-    where event_category = 'time_on_ticket'
-),
-
-chat_session_events as (
-    select
-        root_ticket_id,
-        ticket_id,
-        event_started_at,
-        event_duration_ended_at,
-        'agent_chat' as event
-    from int_events_history
-    where event_category = 'agent_chat'
-),
-
-movement_events as (
-    select
-        root_ticket_id,
-        ticket_id,
-        event_started_at,
-        event_duration_ended_at,
-        event_ending_value_name as escalation_group,
-        event_ending_name as escalation_level
-    from int_events_history
-    where is_movement_event_category
-),
-
-events_with_change_flag as (
+movements as (
+/*
+    CTE to get the movement events
+    this is needed in the next CTE to flag events that occur between the start and end of each movement
+    */
     select distinct
-        ti.root_ticket_id,
-        ti.start_at,
-        ti.end_at,
-
-        -- join agent
-        ae.agent_user_id as agent_user_id_base,
-
-        -- join group
-        ge.group_id as group_id_base,
-
-        -- derive event
-        coalesce(
-            ai.event,
-            tta.event,
-            ce.event,
-            aoe.event,
-            se.event
-        ) as event_base,
-
-        -- escalation
-        m.escalation_group,
-        m.escalation_level,
-
-        {{ dbt_utils.generate_surrogate_key([
-            'agent_user_id_base',
-            'group_id_base',
-            'event_base',
-            'escalation_group',
-            'escalation_level'
-        ]) }} as component_combination_key --noqa -- a key to identify when this combination of components changes
-
-    from int_time_slices as ti
-        left join assign_events as ae
-            on
-                ti.root_ticket_id = ae.root_ticket_id
-                and ti.start_at >= ae.event_started_at
-                and ti.start_at < ae.event_duration_ended_at
-
-        left join group_events as ge
-            on
-                ti.root_ticket_id = ge.root_ticket_id
-                and ti.start_at >= ge.event_started_at
-                and ti.start_at < ge.event_duration_ended_at
-
-        left join status_events as se
-            on
-                ti.root_ticket_id = se.root_ticket_id
-                and ti.start_at >= se.event_started_at
-                and ti.start_at < se.event_duration_ended_at
-
-        left join chat_session_events as ce
-            on
-                ti.root_ticket_id = ce.root_ticket_id
-                and ti.start_at >= ce.event_started_at
-                and ti.start_at < ce.event_duration_ended_at
-
-        left join agent_active_events as aoe
-            on
-                ti.root_ticket_id = aoe.root_ticket_id
-                and ti.start_at >= aoe.event_started_at
-                and ti.start_at < aoe.event_duration_ended_at
-
-        left join time_to_assign_events as tta
-            on
-                ti.root_ticket_id = tta.root_ticket_id
-                and ti.start_at >= tta.event_started_at
-                and ti.start_at < tta.event_duration_ended_at
-
-        left join ai_chat_events as ai
-            on
-                ti.root_ticket_id = ai.root_ticket_id
-                and ti.start_at >= ai.event_started_at
-                and ti.start_at < ai.event_duration_ended_at
-
-        left join movement_events as m
-            on
-                ti.root_ticket_id = m.root_ticket_id
-                and ti.start_at >= m.event_started_at
-                and ti.start_at < m.event_duration_ended_at
-
+        e.event_starting_value_raw as original_ticket_id,
+        e.event_ending_value_raw as linked_ticket_id,
+        e.event_started_at as moved_at,
+        e.event_duration_ended_at as movement_ended_at,
+        e.is_duplicate_movement,
+        case
+            -- for all non duplicated events, set this to 1
+            when not e.is_duplicate_movement
+                then 1
+            -- for all duplicated events, we rank by the event that lasted the longest
+            else row_number() over (partition by e.root_ticket_id, e.movement_duplication_group order by e.event_duration_in_seconds desc)
+        end as duplication_rank,
+        linked.solved_at as linked_solved_at
+    from int_events_history as e
+        left join int_tickets as linked
+            on e.event_ending_value_raw::string = linked.ticket_id::string
     where
-        ti.start_at < ti.support_case_closed_at
+        e.is_movement_event_category
 ),
 
-events_with_session_split as (
+flag_events_after_escalation as (
     select
-        *,
-        conditional_change_event(component_combination_key) over (partition by root_ticket_id order by start_at) as change_event
-    from events_with_change_flag
-),
+        e.*,
+        coalesce(linked_events.duplication_rank, m.duplication_rank) as duplication_rank_coalesce,
+        coalesce(e.is_duplicate_movement, linked_events.is_duplicate_movement) as is_duplication,
+        iff(is_duplication is null, 1, duplication_rank_coalesce) as duplication_rank_no_nulls,
+        m.linked_solved_at,
+        root.solved_at as root_solved_at,
+        max(case when e.event_category != 'original' then m.linked_solved_at end) over (partition by e.root_ticket_id) as max_linked_solved_at,
+        (
+            linked_events.linked_ticket_id is not null -- event is between 'movement timeframe' of linked ticket
+            or coalesce(e.event_started_at >= max_linked_solved_at and e.event_started_at < coalesce(root.solved_at, '9099-12-31'), false) -- events are between the time the last linked ticket was solved, and the root ticket was solved
+            or e.event_started_at < root.created_at -- events are before the root ticket was created (AI and agent chat)
+            or e.is_movement_event_category = true -- all movement events
+        ) and duplication_rank_no_nulls = 1 as is_support_case_event
+    from int_events_history as e
 
-collapsed_events as (
-    select
-        e.root_ticket_id,
-        e.change_event,
-        e.component_combination_key,
-        min(e.start_at) as start_at_agg,
-        max(e.end_at) as end_at_agg,
-        datediff('second', start_at_agg, end_at_agg) as duration_seconds,
-        e.agent_user_id_base as agent_user_id,
-        e.group_id_base as group_id,
-        e.event_base as event,
-        e.escalation_group,
-        e.escalation_level
+        -- this joins the movement event that is active during each event
+        left join movements as linked_events
+            on
+                e.ticket_id::string = linked_events.linked_ticket_id::string
+                and e.event_started_at >= linked_events.moved_at
+                and e.event_started_at < linked_events.movement_ended_at
 
-    from
-        events_with_session_split as e
+        left join int_tickets as root
+            on e.root_ticket_id = root.ticket_id
 
-    group by all
+        -- this joins the movement details calculated in the previous CTE
+        left join movements as m
+            on
+                e.event_ending_value_raw::string = m.linked_ticket_id::string
+                and e.event_started_at = m.moved_at
 ),
 
 final as (
     select
+
+        -- Primary key
+        events.event_history_unique_id,
+
         -- IDs
-        root_ticket_id,
-        component_combination_key,
-        {{ dbt_utils.generate_surrogate_key(['root_ticket_id', 'start_at_agg']) }} as unique_key,
-        agent_user_id,
-        group_id,
+        events.root_ticket_id,
+        events.ticket_id,
 
         -- Strings
-        event,
-        escalation_group,
-        escalation_level,
+        events.event_starting_value_raw,
+        events.event_ending_value_raw,
+        events.event_starting_value_name,
+        events.event_ending_value_name,
+        events.event_starting_name,
+        events.event_ending_name,
+        events.event_category,
+        events.event_category_type,
 
         -- Timestamps
-        start_at_agg as start_at,
-        end_at_agg as end_at,
+        events.event_started_at,
+        coalesce(
+            case
+                -- for agent, group and assignee changes, we take the first timestamp for either when this ticket was solved, or when the assignee changed on the next ticket
+                -- this is because we want to capture the time when there is no one assigned to the case (ie. the previous ticket is solved before an agent is assigned to the next ticket)
+                -- and when the assignee changes on the next ticket, before the previous ticket is solved
+                when events.event_category_type in ('assign', 'group', 'status')
+                    then least_ignore_nulls(
+                        events.event_duration_ended_at,
+                        lead(events.event_started_at)
+                            over (
+                                partition by events.root_ticket_id, events.event_category_type, events.is_support_case_event
+                                order by events.event_started_at
+                            )
+                    )
+                -- for other events we just keep the standard timestamp
+                else events.event_duration_ended_at
+            end,
+            cases.solved_at, -- if the event didn't end, we set it to the solved timestamp of the support case (although it should always end
+            current_timestamp
+        ) as event_ended_at,
+        cases.solved_at as support_case_closed_at,
+        events.linked_solved_at,
+        events.max_linked_solved_at,
+        events.root_solved_at,
 
         -- Numerics
-        duration_seconds
 
-    from collapsed_events
-    where
-        component_combination_key != 'eb66153e09d138b38fc979bff5b437d5' -- remove events with all null
-        and duration_seconds > 0 -- remove events with 0 duration
+        events.duplication_rank_no_nulls as duplication_rank,
+        events.movement_chain_depth,
+
+        -- Booleans
+        events.is_movement_event_category,
+        events.is_support_case_event,
+        events.is_duplication
+
+
+    from flag_events_after_escalation as events
+
+        inner join int_support_cases as cases
+            on events.root_ticket_id = cases.root_ticket_id
 )
 
 select *

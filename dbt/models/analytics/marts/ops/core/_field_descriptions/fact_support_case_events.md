@@ -27,3 +27,11 @@ The process that the support case is in; customer (idle or no action required), 
 {% docs fact_support_case_events__side %}
 The side that the support case is on; customer, internal or chat
 {% enddocs %}
+
+{% docs fact_support_case_events__team %}
+Name of the team that is assigned to the support case in this time slice
+{% enddocs %}
+
+{% docs fact_support_case_events__team_level %}
+Level of the team that is assigned to the support case in this time slice
+{% enddocs %}

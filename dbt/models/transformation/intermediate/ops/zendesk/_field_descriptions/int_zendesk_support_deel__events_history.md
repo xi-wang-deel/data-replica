@@ -162,3 +162,11 @@ It allows you to identify which events took the longest, helping analyze critica
 The category of the event based on **customer experience (CX) productivity metrics**.  
 It indicates the type of activity or action taken by the support agent that contributes to ticket resolution and overall customer satisfaction.  
 {% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__event_category_type %} 
+Groups together event categories eg. movement, assign (includes unassign and assign), group
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__is_movement_event_category %} 
+Boolean to indicate if the event category is a movement one
+{% enddocs %}

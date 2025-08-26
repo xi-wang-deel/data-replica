@@ -40,7 +40,7 @@ with final as (
         event_assigned_group_category,
         event_status,
         coalesce(
-            event_movement_subcategory, -- this only applies to movement events eg escalations
+            movement_event_subcategory, -- this only applies to movement events eg escalations
             case
                 when is_event_category_first_activity = true then concat('initial ', event_starting_name)
                 when
@@ -80,16 +80,7 @@ with final as (
     from
         {{ ref('int_zendesk_support_deel__events_history') }}
 
-    where event_category in (
-        'assign',
-        'group',
-        'status',
-        'handling',
-        'escalation',
-        'deescalation',
-        'transfer',
-        'follow_up'
-    ) -- selecting only the event categories that we want to surface to marts
+    where is_surfaced_to_marts -- selecting only the event categories that we want to surface to marts
 )
 
 select *

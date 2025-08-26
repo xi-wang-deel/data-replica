@@ -8,37 +8,31 @@
   )
 }}
 
-with int_events_history as (
+with int_support_case_events as (
     select *
-    from {{ ref('int_zendesk_support_deel__events_history') }}
-),
-
-int_support_cases as (
-    select *
-    from {{ ref('int_zendesk_support_deel__support_cases') }}
+    from {{ ref('int_support_case_events') }}
     where
-        distinct_components_involved = 1 -- for now, we are filtering only for simple cases and will expand to more difficult cases soon
+        event_started_at < coalesce(support_case_closed_at, '9099-12-31') -- remove events that start after the support case was closed
+        and is_support_case_event
 ),
 
-events_history_filtered as ( -- filtering for events on support cases with only one ticket, and removing events that happened after the ticket was solved
-    select e.*
-    from int_events_history as e
-        inner join int_support_cases as s
-            on
-                e.root_ticket_id = s.root_ticket_id
-                and e.event_started_at < coalesce(s.solved_at, '9099-12-31')
+support_case_closed as (
+    select distinct
+        root_ticket_id,
+        support_case_closed_at
+    from int_support_case_events
 ),
 
 time_points as (
     select distinct
         root_ticket_id,
         event_started_at as timestamp
-    from events_history_filtered
+    from int_support_case_events
     union distinct
     select distinct
         root_ticket_id,
-        event_duration_ended_at as timestamp
-    from events_history_filtered
+        event_ended_at as timestamp
+    from int_support_case_events
 ),
 
 time_intervals as (
@@ -55,9 +49,9 @@ final as (
         t.root_ticket_id,
         t.start_at,
         t.end_at,
-        s.solved_at as support_case_closed_at
+        s.support_case_closed_at
     from time_intervals as t
-        left join int_support_cases as s
+        left join support_case_closed as s
             on t.root_ticket_id = s.root_ticket_id
 )
 

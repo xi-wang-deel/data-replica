@@ -588,7 +588,7 @@ final as (
         field_history.first_solver_name,
         field_history.first_assigned_at,
         field_history.first_closed_at,
-        field_history.solved_at,
+        iff(t.status in ('closed', 'solved'), field_history.solved_at, null) as solved_at,
         field_history.first_open_at,
 
         pcc.legal_entity_id,

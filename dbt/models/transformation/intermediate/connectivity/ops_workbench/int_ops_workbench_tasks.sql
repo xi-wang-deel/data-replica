@@ -322,7 +322,7 @@ final as (
         tasks.created_at,
         tasks.due_at,
         tasks.updated_at,
-        tasks.completed_at,
+        iff(tasks.is_task_completed, tasks.completed_at, null) as completed_at,
         tasks.sla_started_at,
         tasks.sla_paused_at,
         milestones.moved_in_progress_at,

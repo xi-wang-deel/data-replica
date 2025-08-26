@@ -13,7 +13,7 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("int_support_case_events__unique_key") }}
+          {{ doc("int_support_case_components__unique_key") }}
         data_tests:
           - not_null
           - unique
@@ -24,7 +24,7 @@ models:
 
       - name: agent_user_id
         description: |
-          {{ doc("int_support_case_events__agent_user_id") }}
+          {{ doc("int_support_case_components__agent_user_id") }}
 
       - name: root_ticket_id
         description: |
@@ -44,19 +44,19 @@ models:
 
       - name: duration_seconds
         description: |
-          {{ doc("int_support_case_events__duration_seconds") }}
+          {{ doc("int_support_case_components__duration_seconds") }}
 
       - name: escalation_group
         description: |
-          {{ doc("int_support_case_events__escalation_group") }}
+          {{ doc("int_support_case_components__escalation_group") }}
 
       - name: escalation_level
         description: |
-          {{ doc("int_support_case_events__escalation_level") }}
+          {{ doc("int_support_case_components__escalation_level") }}
 
       - name: event
         description: |
-          {{ doc("int_support_case_events__event") }}
+          {{ doc("int_support_case_components__event") }}
 
       - name: metric
         description: |
@@ -72,11 +72,11 @@ models:
 
       - name: team
         description: |
-          {{ doc("int_support_case_events__team") }}
+          {{ doc("fact_support_case_events__team") }}
 
       - name: team_level
         description: |
-          {{ doc("int_support_case_events__team_level") }}
+          {{ doc("fact_support_case_events__team_level") }}
 
       - name: end_at
         description: |

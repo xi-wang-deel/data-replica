@@ -91,13 +91,15 @@ root_ticket_mapping as (
 
 ticket_closed_timestamp as (
     select
-        ticket_id,
-        max(field_updated_at) as closed_at
+        history.ticket_id,
+        max(case when t.status in ('solved', 'closed') then history.field_updated_at end) as closed_at
     from
-        ticket_field_history_key_fields
+        ticket_field_history_key_fields as history
+        left join base_tickets as t -- get current status
+            on history.ticket_id = t.ticket_id
     where
-        field_name = 'status'
-        and field_value_raw = 'closed'
+        history.field_name = 'status'
+        and history.field_value_raw = 'closed'
     group by all
 ),
 
@@ -154,13 +156,14 @@ ticket_field_events as (
         assigned_user_name as event_assigned_agent_name,
         ticket_status as event_status,
         previous_field_value,
-        null as event_movement_subcategory,
+        null as movement_event_subcategory,
         null as movement_event_moved_from_tool,
         null as movement_event_moved_to_tool,
 
         -- Numerics
         field_sequence_order_asc as event_category_activity_rank_asc_base,
         field_sequence_order_desc as event_category_activity_rank_desc_base,
+        null as movement_chain_depth,
 
         -- Timestamps
         field_updated_at as event_started_at,
@@ -169,7 +172,9 @@ ticket_field_events as (
 
         -- Booleans
         is_updated_by_automation_user as is_automation_author,
-        null as is_escalation_declined
+        null as is_escalation_declined,
+        null as is_duplicate_movement,
+        null as movement_duplication_group
 
     from tickets_field_history_window_functions
 
@@ -201,13 +206,14 @@ initial_field_events as ( -- this CTE creates events to track how long it took f
         null as event_assigned_agent_name,
         null as event_status,
         null,
-        null as event_movement_subcategory,
+        null as movement_event_subcategory,
         null as movement_event_moved_from_tool,
         null as movement_event_moved_to_tool,
 
         -- Numerics
         0 as event_category_activity_rank_asc_base,
         0 as event_category_activity_rank_desc_base,
+        null as movement_chain_depth,
 
         -- Timestamps
         tickets.created_at as event_started_at,
@@ -216,7 +222,9 @@ initial_field_events as ( -- this CTE creates events to track how long it took f
 
         -- Booleans
         null as is_automation_author,
-        null as is_escalation_declined
+        null as is_escalation_declined,
+        null as is_duplicate_movement,
+        null as movement_duplication_group
 
     from ticket_field_events as history
     left join base_tickets as tickets
@@ -249,13 +257,14 @@ time_on_ticket_events as (
         assigned_user_name as event_assigned_agent_name,
         ticket_status as event_status,
         null as previous_field_value,
-        null as event_movement_subcategory,
+        null as movement_event_subcategory,
         null as movement_event_moved_from_tool,
         null as movement_event_moved_to_tool,
 
         -- Numerics
         field_sequence_order_asc as event_category_activity_rank_asc_base,
         field_sequence_order_desc as event_category_activity_rank_desc_base,
+        null as movement_chain_depth,
 
         -- Timestamps
         dateadd(second, -(field_value)::numeric, field_updated_at) as event_started_at,
@@ -264,7 +273,9 @@ time_on_ticket_events as (
 
         -- Booleans
         is_updated_by_automation_user as is_automation_author,
-        null as is_escalation_declined
+        null as is_escalation_declined,
+        null as is_duplicate_movement,
+        null as movement_duplication_group
 
     from ticket_field_history_base
 
@@ -303,13 +314,14 @@ custom_events as (
         event_assigned_agent_name,
         event_status,
         previous_field_value,
-        event_movement_subcategory,
+        movement_event_subcategory,
         movement_event_moved_from_tool,
         movement_event_moved_to_tool,
 
         -- Numerics
         null as event_category_activity_rank_asc_base, -- setting these to null to be calculated later. Don't want to recalculate all category types order as its performance expensive
         null as event_category_activity_rank_desc_base,
+        null as movement_chain_depth,
 
         -- Timestamps
         event_started_at,
@@ -318,7 +330,9 @@ custom_events as (
 
         -- Booleans
         is_automation_author,
-        null as is_escalation_declined
+        null as is_escalation_declined,
+        null as is_duplicate_movement,
+        null as movement_duplication_group
 
     from ticket_field_events
     where
@@ -358,13 +372,14 @@ movement_events as (
         field_history.assigned_user_name as event_assigned_agent_name,
         field_history.ticket_status as event_status,
         null as previous_field_value,
-        movement.movement_reason as event_movement_subcategory,
+        movement.movement_reason as movement_event_subcategory,
         movement.moved_from_tool as movement_event_moved_from_tool,
         movement.moved_to_tool as movement_event_moved_to_tool,
 
         -- Numerics
         movement.movement_order_asc as event_category_activity_rank_asc_base,
         movement.movement_order_desc as event_category_activity_rank_desc_base,
+        movement.chain_depth as movement_chain_depth,
 
         -- Timestamps
         movement.moved_at as event_started_at,
@@ -373,7 +388,9 @@ movement_events as (
 
         -- Booleans
         null as is_automation_author,
-        movement.is_escalation_declined
+        movement.is_escalation_declined,
+        movement.is_duplicate as is_duplicate_movement,
+        movement.duplication_group as movement_duplication_group
 
     from
         ticket_movements as movement
@@ -410,13 +427,14 @@ agent_chat_events as (
         field_history.assigned_user_name as event_assigned_agent_name,
         field_history.ticket_status as event_status,
         null as previous_field_value,
-        null as event_movement_subcategory,
+        null as movement_event_subcategory,
         null as movement_event_moved_from_tool,
         null as movement_event_moved_to_tool,
 
         -- Numerics
         null as event_category_activity_rank_asc_base,
         null as event_category_activity_rank_desc_base,
+        null as movement_chain_depth,
 
         -- Timestamps
         chat.chat_started_at as event_started_at,
@@ -425,7 +443,9 @@ agent_chat_events as (
 
         -- Booleans
         null as is_automation_author,
-        null as is_escalation_declined
+        null as is_escalation_declined,
+        null as is_duplicate_movement,
+        null as movement_duplication_group
 
     from
         chat_sessions as chat
@@ -464,13 +484,14 @@ deel_ai_chat_events as (
         null as event_assigned_agent_name,
         null as event_status,
         null as previous_field_value,
-        null as event_movement_subcategory,
+        null as movement_event_subcategory,
         'deel_ai' as movement_event_moved_from_tool,
         'zendesk' as movement_event_moved_to_tool,
 
         -- Numerics
         1 as event_category_activity_rank_asc_base,
         1 as event_category_activity_rank_desc_base,
+        null as movement_chain_depth,
 
         -- Timestamps
         conversation_initiated_at as event_started_at,
@@ -479,7 +500,9 @@ deel_ai_chat_events as (
 
         -- Booleans
         null as is_automation_author,
-        null as is_escalation_declined
+        null as is_escalation_declined,
+        null as is_duplicate_movement,
+        null as movement_duplication_group
 
     from
         deel_ai_chats
@@ -566,7 +589,7 @@ final as (
         ranked_activity.event_assigned_agent_name,
         ranked_activity.event_status,
         ranked_activity.previous_field_value,
-        ranked_activity.event_movement_subcategory,
+        ranked_activity.movement_event_subcategory,
         ranked_activity.movement_event_moved_from_tool,
         ranked_activity.movement_event_moved_to_tool,
 
@@ -574,6 +597,7 @@ final as (
         ranked_activity.event_category_activity_rank_desc,
         ranked_activity.event_starting_value_activity_rank_asc,
         ranked_activity.event_starting_value_activity_rank_desc,
+        ranked_activity.movement_chain_depth,
 
         iff(ranked_activity.event_category_activity_rank_asc = 1, true, false) as is_event_category_first_activity,
         iff(ranked_activity.event_category_activity_rank_desc = 1, true, false) as is_event_category_last_activity,
@@ -581,6 +605,8 @@ final as (
         ai_thank_you.tag is not null as is_ai_thank_you,
         ranked_activity.is_automation_author,
         ranked_activity.is_escalation_declined,
+        ranked_activity.is_duplicate_movement,
+        ranked_activity.movement_duplication_group,
         array_contains(ranked_activity.event_category::variant, {{ movement_event_categories }}) as is_movement_event_category,
 
         ranked_activity.event_started_at,
@@ -664,8 +690,17 @@ final as (
         iff(
             not is_cx_productivity, null,
             ranked_activity.previous_field_value || '_to_' || ranked_activity.event_starting_value_raw
-        ) as cx_productivity_type
+        ) as cx_productivity_type,
 
+        case
+            when is_movement_event_category = true
+                then 'movement'
+            when ranked_activity.event_category in ('assign', 'unassign')
+                then 'assign'
+            when ranked_activity.event_category in ('group', 'no_group')
+                then 'group'
+            else ranked_activity.event_category
+        end as event_category_type
     from
         ranked_activity
 

@@ -11,7 +11,7 @@
 
 with int_support_case_events as (
     select *
-    from {{ ref('int_support_case_events') }}
+    from {{ ref('int_support_case_components') }}
 ),
 
 int_zendesk_users as (
@@ -43,6 +43,7 @@ final as (
                 then null
             else events.group_id
         end as active_group_id,
+        events.active_ticket_id,
 
         -- Strings
         users.name as agent_name,
@@ -69,8 +70,8 @@ final as (
             else 'internal'
         end as side,
         case
-            when events.event = 'open'
-                then 'open_agent_idle'
+            when events.event = 'closed'
+                then 'closed_until_followup'
             else events.event
         end as event_reformat,
         case
@@ -78,12 +79,13 @@ final as (
                 then 'agent_productive_time'
             when events.event = 'pending'
                 then 'customer_idle_time'
-            when events.event = 'solved'
+            when events.event in ('solved', 'closed')
                 then 'no_deel_action_required'
             else events.event
         end as metric,
         events.escalation_group,
         events.escalation_level,
+        events.escalation_chain_depth,
 
         -- Timestamps
         events.start_at,

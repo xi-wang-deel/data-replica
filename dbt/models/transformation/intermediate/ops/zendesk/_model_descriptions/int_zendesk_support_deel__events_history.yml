@@ -167,6 +167,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel_events_history__is_escalation_declined") }}
 
+      - name: event_category_type
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_category_type") }}
+
+      - name: movement_chain_depth
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__chain_depth") }}
+
       - name: event_duration_sequence_order_asc
         description: |
           {{ doc("int_zendesk_support_deel_events_history__event_duration_sequence_order_asc") }}

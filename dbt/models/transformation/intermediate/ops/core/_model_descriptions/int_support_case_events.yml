@@ -6,58 +6,99 @@ models:
       group: ops
     description:  |
 
-      This model aims to allow us to split a support case into the time spent with certain groups, processes, agents and teams.
-      This intermediate model outputs time slices within a support case and the corresponding value for each of these measures.
-      As soon as one of these measures changes, a new time slice starts.
+      This model creates a cleaned version of events_history so that it works across each support case, rather than each ticket.
+      Certain event types are removed and end timestamps are adjusted to create a comprehensive series of events across the support case.
+      We also create a new flag 'is_support_case_event' which is used downstream to filter out unnecessary events.
 
     columns:
-      - name: unique_key
+      - name: event_history_unique_id
         description: |
-          {{ doc("int_support_case_events__unique_key") }}
+          {{ doc("int_zendesk_support_deel_events_history__event_history_unique_id") }}
         data_tests:
           - not_null
           - unique
-
-      - name: agent_user_id
-        description: |
-          {{ doc("int_support_case_events__agent_user_id") }}
 
       - name: root_ticket_id
         description: |
           {{ doc("int_zendesk_support_deel__ticket_movements__root_ticket_id") }}
 
-      - name: component_combination_key
+      - name: ticket_id
         description: |
-          {{ doc("int_support_case_events__component_combination_key") }}
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
 
-      - name: duration_seconds
+      - name: duplication_rank
         description: |
-          {{ doc("int_support_case_events__duration_seconds") }}
+          {{ doc("int_support_case_events__duplication_rank") }}
 
-      - name: escalation_group
+      - name: event_category
         description: |
-          {{ doc("int_support_case_events__escalation_group") }}
+          {{ doc("int_zendesk_support_deel_events_history__event_category") }}
 
-      - name: escalation_level
+      - name: event_category_type
         description: |
-          {{ doc("int_support_case_events__escalation_level") }}
+          {{ doc("int_zendesk_support_deel_events_history__event_category_type") }}
 
-      - name: event
+      - name: event_ending_name
         description: |
-          {{ doc("int_support_case_events__event") }}
+          {{ doc("int_zendesk_support_deel_events_history__event_ending_name") }}
 
-      - name: team
+      - name: event_ending_value_name
         description: |
-          {{ doc("int_support_case_events__team") }}
+          {{ doc("int_zendesk_support_deel_events_history__event_ending_value_name") }}
 
-      - name: team_level
+      - name: event_ending_value_raw
         description: |
-          {{ doc("int_support_case_events__team_level") }}
+          {{ doc("int_zendesk_support_deel_events_history__event_ending_value_raw") }}
 
-      - name: end_at
+      - name: event_starting_name
         description: |
-          {{ doc("int_support_case_time_slices__end_at") }}
+          {{ doc("int_zendesk_support_deel_events_history__event_starting_name") }}
 
-      - name: start_at
+      - name: event_starting_value_name
         description: |
-          {{ doc("int_support_case_time_slices__start_at") }}
+          {{ doc("int_zendesk_support_deel_events_history__event_starting_value_name") }}
+
+      - name: event_starting_value_raw
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_starting_value_raw") }}
+
+      - name: is_duplication
+        description: |
+          {{ doc("int_support_case_events__is_duplication") }}
+
+      - name: is_movement_event_category
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__is_movement_event_category") }}
+
+      - name: is_support_case_event
+        description: |
+          {{ doc("int_support_case_events__is_support_case_event") }}
+
+      - name: movement_chain_depth
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__chain_depth") }}
+
+      - name: event_ended_at
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_ended_at") }}
+
+      - name: event_started_at
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_started_at") }}
+
+      - name: linked_solved_at
+        description: |
+          {{ doc("int_support_case_events__linked_solved_at") }}
+
+      - name: max_linked_solved_at
+        description: |
+          {{ doc("int_support_case_events__max_linked_solved_at") }}
+
+      - name: root_solved_at
+        description: |
+          {{ doc("int_support_case_events__root_solved_at") }}
+
+      - name: support_case_closed_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__solved_at") }}
+

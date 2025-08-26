@@ -44,9 +44,9 @@ tickets as (
         t.escalator_user_id,
         t.created_at,
         t.status,
-        lower(replace(t.first_group_category_ever, ' ', '_')) as first_group_category,
+        coalesce(lower(replace(t.first_group_category_ever, ' ', '_')), 'unknown_group') as first_group_category,
         g.group_subcategory_lower as first_group_subcategory,
-        g.group_level as first_group_level,
+        coalesce(g.group_level, 'Unknown') as first_group_level,
         t.tags_deescalate_to_support as is_incorrect_escalation,
         t.is_declined_escalation_ticket as is_escalation_declined,
         coalesce(t.tags_escalated_from_support, false) as is_escalated_from_support,
@@ -55,13 +55,14 @@ tickets as (
         t.solved_at,
         t.escalation_declined_user_id,
         t.escalation_decline_reason,
-        t.is_tagged_customer_escalation as is_operational_escalation,
-        t.is_tagged_operational_escalation as is_customer_escalation,
-        t.has_tag_dsat_remediation as is_reviews_dsat_ticket,
+        t.is_tagged_customer_escalation as is_customer_escalation,
+        t.is_tagged_operational_escalation as is_operational_escalation,
+        contains(t.all_tags_aggregated, 'support_dsat_ticket') or t.has_tag_dsat_remediation as is_reviews_dsat_ticket,
         contains(t.all_tags_aggregated, 'transferred_to_') as is_handoff_to_another_team,
         contains(t.all_tags_aggregated, 'involvement_from_') as is_rfi_from_another_team,
         contains(t.all_tags_aggregated, 'escalation_accepted_and_transfered_to_') as is_escalation_accepted_and_transferred,
-        contains(t.all_tags_aggregated, 'transferred_to_correct_country') as is_transferred_to_correct_country
+        contains(t.all_tags_aggregated, 'transferred_to_correct_country') as is_transferred_to_correct_country,
+        contains(t.all_tags_aggregated, 'multi_country_l2_ticket') as is_tagged_multi_country
     from int_tickets as t
         left join {{ ref('stg_zendesk_support_deel__groups') }} as g
             on t.first_group_id_ever = g.group_id
@@ -119,6 +120,7 @@ original_tickets as (
         escalated_from_ticket_id is null
         and transferred_from_ticket_id is null
         and follow_up_from_ticket_id_filtered is null
+        and ticket_id != '2540275' -- weird case where the escalation seemed to happen before the original ticket?
 ),
 /*
     This CTE combines escalated ZD tickets, transferred ZD tickets and escalated Jira issues.
@@ -211,7 +213,9 @@ chain as (
         null as escalated_gainsight_cta_id,
         'original' as chain_type,
         0 as chain_depth,  -- Initial depth is 0 for the original ticket,
-        'zendesk' as tool
+        'zendesk' as tool,
+        o.original_ticket_id::string as linked_movement_id,
+        array_construct(o.original_ticket_id::string) as path_nodes
     from original_tickets as o -- Only original tickets, no escalation
 
     union all
@@ -226,7 +230,9 @@ chain as (
         t.escalated_gainsight_cta_id,
         t.movement_type as chain_type,
         ec.chain_depth + 1 as chain_depth, -- Increase the depth for each escalation
-        t.tool
+        t.tool,
+        coalesce(t.linked_ticket_id::string, t.escalated_issue_key::string, t.escalated_wb_task_id::string, t.escalated_gainsight_cta_id::string) as linked_movement_id,
+        array_cat(ec.path_nodes, array_construct(linked_movement_id)) as path_nodes
     from moved_tickets as t
         inner join chain as ec
             on t.original_ticket_id = ec.linked_ticket_id  -- Follow the escalation chain
@@ -257,6 +263,7 @@ movements as (
         'zendesk' as moved_from_tool,
         c.tool as moved_to_tool,
         c.chain_depth,
+        c.path_nodes,
         coalesce(
             l.is_escalation_declined, -- new de-escalation macro tags
             l.is_incorrect_escalation, -- old de-escalation macro tags
@@ -287,6 +294,8 @@ movements as (
             gs.escalation_decline_reason
         ) as escalation_decline_reason,
         case
+            when l.is_tagged_multi_country = true
+                then 'multi_country'
             when l.is_transferred_to_correct_country = true
                 then 'change_country'
             when l.is_operational_escalation = true or l.is_rfi_from_another_team
@@ -297,6 +306,8 @@ movements as (
                 then lower(w.source_type)
             when c.escalated_gainsight_cta_id is not null
                 then 'csm_escalation'
+            when moved_to_group in ('reviews', 'cx_sm') and l.is_reviews_dsat_ticket
+                then 'dsat_remediation'
             else 'unknown'
         end as movement_reason
     from chain as c
@@ -316,11 +327,6 @@ movements as (
             on
                 c.escalated_gainsight_cta_id::string = gs.cta_id::string
                 and c.original_ticket_id = gs.ticket_id
-    where
-        c.chain_depth = 0
-        or (
-            not (moved_to_group = 'reviews' and l.is_reviews_dsat_ticket) -- remove tickets created for the review team due to DSATs
-        )
 ),
 
 deescalations as ( -- This CTE creates records for each of the declined escalations. This means when the `escalation_declined` tag is added, the ticket returns to the escalating group/level
@@ -346,7 +352,8 @@ deescalations as ( -- This CTE creates records for each of the declined escalati
         false as is_escalation_declined,
         m.escalation_declined_at as moved_at,
         l.solved_at as linked_movement_solved_at,
-        m.escalation_decline_reason as movement_reason
+        m.escalation_decline_reason as movement_reason,
+        m.path_nodes
 
     from
         movements as m
@@ -380,7 +387,8 @@ joined_movements as (
         is_escalation_declined,
         moved_at,
         linked_movement_solved_at,
-        movement_reason
+        movement_reason,
+        path_nodes
 
     from movements
 
@@ -388,6 +396,27 @@ joined_movements as (
 
     select *
     from deescalations
+),
+
+movements_with_flagged_duplicates as (
+/*
+ This CTE flags movements that happen at the same time (within 3 minutes of eachother)
+ This mainly happens when multi country escalations happen and a ticket is created for each country.
+ */
+    select
+        *,
+        case
+            when
+                abs(datediff(minute, lag(moved_at) over (partition by root_ticket_id order by moved_at), moved_at)) <= 3
+                and movement_type = lag(movement_type) over (partition by root_ticket_id order by moved_at)
+                then true
+            when
+                abs(datediff(minute, moved_at, lead(moved_at) over (partition by root_ticket_id order by moved_at))) <= 3
+                and movement_type = lead(movement_type) over (partition by root_ticket_id order by moved_at)
+                then true
+            else false
+        end as is_duplicate
+    from joined_movements
 ),
 
 movement_end as (
@@ -461,17 +490,23 @@ final as (
         joined.chain_depth,
         row_number() over (partition by joined.root_ticket_id order by joined.moved_at asc) as movement_order_asc,
         row_number() over (partition by joined.root_ticket_id order by joined.moved_at desc) as movement_order_desc,
+        -- this duplication group indicates when a new set of duplicated movements starts
+        conditional_change_event(joined.is_duplicate) over (partition by joined.root_ticket_id order by joined.moved_at) as duplication_group,
 
         -- Booleans
         joined.is_escalation_declined,
+        joined.is_duplicate,
 
         -- Timestamps
         joined.moved_at,
         ending.movement_ended_at,
-        joined.linked_movement_solved_at
+        joined.linked_movement_solved_at,
+
+        -- Semi structured data
+        joined.path_nodes
 
     from
-        joined_movements as joined
+        movements_with_flagged_duplicates as joined
 
         left join movement_end as ending
             on unique_key = ending.temp_unique_key
