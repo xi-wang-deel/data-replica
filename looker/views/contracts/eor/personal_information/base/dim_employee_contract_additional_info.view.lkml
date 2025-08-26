@@ -17,6 +17,11 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."ADDITIONAL_NAME" ;;
   }
 
+  dimension: employee_full_legal_name {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_FULL_LEGAL_NAME" ;;
+  }
+
   dimension: age {
     type: string
     sql: ${TABLE}."AGE" ;;
