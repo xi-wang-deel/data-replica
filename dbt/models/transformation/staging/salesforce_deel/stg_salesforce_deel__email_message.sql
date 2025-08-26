@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'salesforce_deel',
-    tags = ['None']
+    tags = ['hourly']
   )
 }}
 

@@ -26,12 +26,15 @@ with tasks as (
         || coalesce(em.cc_address, '') || ' ' || coalesce(em.bcc_address, '') as string_for_email_extraction,
         'https://deel.lightning.force.com/lightning/r/Task/' || a.activity_id::string || '/view' as url,
         b.activity_owner_role,
+        c.email as activity_owner_email,
         d.deel_client_profile_id,
         regexp_replace(em.message_identifier, '^<|>$', '') as message_identifier,
         em.source_system = 'EverReady' or em.text_body ilike '%Created By EverReady%' as is_everready
     from {{ ref('stg_salesforce_deel__tasks') }} as a
         inner join {{ ref('int_salesforce_activities') }} as b
             on a.activity_id = b.activity_id
+        left join {{ ref('stg_salesforce_deel__users') }} as c
+            on b.activity_owner_id = c.user_id
         inner join {{ ref('int_account_users') }} as d
             on b.account_user_id = d.account_user_id
         left join {{ ref('stg_salesforce_deel__email_message') }} as em
@@ -88,6 +91,10 @@ pre_final as (
         coalesce(
             t.from_address,
             case
+                when t.subject ilike '[Outreach] [Email] [Out]%' or t.subject ilike 'Email: >>%' then t.activity_owner_email
+                when t.subject ilike '[Outreach] [Email] [In]%' or t.subject ilike 'Email: <<%' then t.account_user_email
+            end,
+            case
                 when
                     split(regexp_substr(replace(replace(lower(t.interaction), '\n', ' '), '\r', ' '), 'from:(.*?)(to:)', 1, 1, 'e', 1), 'to:')[
                         0
@@ -110,8 +117,8 @@ pre_final as (
             'To: ', coalesce(t.to_address, 'TBD; See Email Transcript'), '\n',
             'Cc: ', coalesce(t.cc_address, 'TBD; See Email Transcript'), '\n',
             'Bcc: ', coalesce(t.bcc_address, 'TBD; See Email Transcript'), '\n',
-            'Contact/Lead: ', t.account_user_email, '\n',
-            'All Participants: ', pq.participants
+            'Contact/Lead: ', coalesce(t.account_user_email, ''), '\n',
+            'All Participants: ', coalesce(pq.participants, '')
         ) as participants,
         t.start_at,
         t.end_at,
@@ -141,10 +148,18 @@ final as (
         pf.end_at,
         pf.interaction,
         pf.url,
-        pf.activity_owner_role
+        pf.activity_owner_role,
+        conv_tags.ai_issues_summary,
+        conv_tags.ai_root_cause_category,
+        conv_tags.ai_root_cause_subcategory,
+        conv_tags.ai_root_cause_summary,
+        conv_tags.ai_root_cause_top_issues,
+        conv_tags.ai_root_cause_subcategory_probability
     from pre_final as pf
         left join {{ ref('int_account_users') }} as a
             on pf.sender_email = a.account_user_email
+        left join {{ ref('stg_data_science_deel__deel_ai_tagging_contextual_root_cause_salesforce') }} as conv_tags
+            on pf.interaction_key::string = conv_tags.interaction_key::string
     group by all
 
 )
