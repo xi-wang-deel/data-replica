@@ -81,6 +81,10 @@ models:
         description: |
           {{ doc("stg_deel_notifications__templates__is_mandatory") }}
 
+      - name: is_digestible
+        description: |
+          {{ doc("stg_deel_notifications__templates__is_digestible") }}
+
       - name: has_sensitive_information
         description: |
           {{ doc("stg_deel_notifications__templates__has_sensitive_information") }}

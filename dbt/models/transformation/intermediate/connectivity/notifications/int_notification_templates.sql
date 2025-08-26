@@ -58,8 +58,7 @@ notification_groups as (
 
     select
         notification_group_id,
-        notification_group_title as category,
-        is_in_daily_digest
+        notification_group_title as category
     from {{ ref('stg_deel_public__notification_groups') }}
 
 ),
@@ -99,8 +98,8 @@ final as (
         templates.in_app_cta_link,
         templates.in_app_message,
         templates.is_actionable,
+        templates.is_digestible,
         merged_channels.is_multi_channel,
-        coalesce(notification_groups.is_in_daily_digest, false) as is_in_daily_digest,
         templates.is_mandatory,
         templates.has_sensitive_information,
         templates.created_at,

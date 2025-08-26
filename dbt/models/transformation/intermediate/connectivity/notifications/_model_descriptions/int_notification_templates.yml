@@ -99,9 +99,9 @@ models:
         description: |
           {{ doc("int_notification_templates__is_multi_channel") }}
 
-      - name: is_in_daily_digest
+      - name: is_digestible
         description: |
-          {{ doc("stg_deel_public__notification_groups__is_in_daily_digest") }}
+          {{ doc("stg_deel_notifications__templates__is_digestible") }}
 
       - name: is_mandatory
         description: |

@@ -32,8 +32,8 @@ with final as (
         in_app_message,
         is_actionable,
         is_multi_channel,
-        is_in_daily_digest,
         is_mandatory,
+        is_digestible,
         has_sensitive_information,
         created_at,
         updated_at

@@ -39,9 +39,11 @@ dim_templates as ( -- Template metadata with owner team information
         owner_team,
         owner_slack_group_id,
         owner_slack_team,
+        template_description,
         audiences as audience
     from {{ ref('dim_notification_templates') }}
     where is_mandatory = false -- exclude mandatory templates
+    and template_name != 'WITHDRAWAL_TRACKER_NOTIFICATION_ETA_UPDATE_FAILURE_OTHERS'
 
 ),
 
@@ -54,6 +56,7 @@ daily_counts as ( -- Daily per-user sends per template
         dim_templates.owner_slack_group_id,
         dim_templates.owner_slack_team,
         dim_templates.audience,
+        dim_templates.template_description,
         fact_emails.recipient_key,
         count(*) as sends_per_user
     from fact_emails
@@ -75,6 +78,7 @@ templates_over_threshold as ( -- Templates exceeding default per-user/day thresh
         owner_slack_group_id,
         owner_slack_team,
         audience,
+        template_description,
         count(distinct recipient_key) as affected_users
     from daily_counts
     where sends_per_user > 5 -- default per-user/day threshold
@@ -92,6 +96,7 @@ base as (  -- yesterday’s candidates
         owner_slack_group_id,
         owner_slack_team,
         audience,
+        template_description,
         affected_users
     from templates_over_threshold
     where alert_date = dateadd(day, -1, current_date)
@@ -124,7 +129,13 @@ eligible as (  -- strict cooldown: suppress if any prior exists in window
             else coalesce(base.owner_team, 'unknown')
         end as owner,
         base.audience,
-        base.affected_users
+        base.template_description,
+        base.affected_users,
+        case
+            when base.affected_users >= 50 then '🔴'
+            when base.affected_users >= 10 then '🟠'
+            else '🟡'
+        end as severity_emoji
     from base
         left join recent  -- noqa
             on base.email_template_name = recent.email_template_name
@@ -133,8 +144,13 @@ eligible as (  -- strict cooldown: suppress if any prior exists in window
 )
 -- noqa: disable=all
 select
-    '🚨 High send volume alert (>5 emails to the same email recipient in one day)' || char(10) ||
+    severity_emoji || ' High send volume alert' || char(10) ||
+    '>5 emails to the same email recipient in one day' || char(10) ||
     'Template: ' || email_template_name || char(10) ||
+    iff(eligible.template_description is not null
+        and eligible.template_description != 'todo',
+    'Description: ' || template_description || char(10),
+    '') ||
     'Owner: ' || owner || char(10) ||
     'Audience: ' || coalesce(to_varchar(audience), 'unknown') || char(10) ||
     'Affected email recipients: ' || affected_users as message

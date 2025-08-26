@@ -38,7 +38,7 @@ final as (
         templates.owner_id,
 
         templates.slug as template_name,
-        trim(templates.description) as template_description,
+        lower(trim(templates.description)) as template_description,
         lower(templates.status) as template_status,
         lower(templates.criticality) as criticality,
         lower(templates.notification_type) as delivery_type,
@@ -50,6 +50,7 @@ final as (
         templates.is_enabled,
         nullif(trim(templates.event_name), '') is not null as is_actionable,
         templates.is_mandatory,
+        templates.is_digestible,
         templates.has_sensitive_information,
 
         templates.created_at::timestamp_tz as created_at,

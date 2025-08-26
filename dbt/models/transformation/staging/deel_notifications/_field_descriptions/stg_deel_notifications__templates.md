@@ -39,6 +39,10 @@ Flags if the template includes a clear call to action, such as "Sign Contract" o
 Flags if the template is mandatory. These are system notifications that users cannot opt out of e.g. "Reset Password," "2FA"
 {% enddocs %}
 
+{% docs stg_deel_notifications__templates__is_digestible %}
+Flags if the notification can be included in digest emails that combine multiple notifications.
+{% enddocs %}
+
 {% docs stg_deel_notifications__templates__has_sensitive_information %}
 Flags if the email tamplate has sensitive information e.g. PII, financial, legal or health information.
 {% enddocs %}
