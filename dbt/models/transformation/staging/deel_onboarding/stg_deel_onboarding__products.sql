@@ -15,7 +15,7 @@ with final as (
         id as product_id,
         go_to_faq_action_id,
         help_action_id,
-        schedule_activation_action_id,
+        null as schedule_activation_action_id,
 
         -- Strings
         type as product_type,
@@ -23,10 +23,10 @@ with final as (
         name as product_name,
         icon as product_icon,
         need_help_text as product_need_help_text,
-        schedule_activation_call_title,
-        schedule_activation_description,
-        activation_call_scheduled_title,
-        activation_call_scheduled_description,
+        null as schedule_activation_call_title,
+        null as schedule_activation_description,
+        null as activation_call_scheduled_title,
+        null as activation_call_scheduled_description,
         short_description,
         completion_feedback_title,
         completion_feedback_text,
@@ -35,23 +35,23 @@ with final as (
 
         -- Numerics
         -- ORDER is a reserved keyword in Snowflake, so we need to use double quotes to escape it
-        "ORDER" as order_num,
+        "order" as order_num,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        deleted_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_onboarding', 'products') }}
+    from {{ source('deel_onboarding_stream', 'products') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

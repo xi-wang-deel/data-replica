@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'deel_accounting',
-    tags = ['hourly','test-tag']
+    tags = ['hourly']
 ) }}
 
 with final as (
@@ -46,9 +46,9 @@ with final as (
     where
         creator_profile_id not in ('PENDING_OAUTH2_CREATION_FLOW', 'INTERNAL') -- excluding wrong prod data
         and organization_id is not null
-    
-    -- NOTES
-    -- Column 'AVOIDADJUSTMENTITEMS' (VARIANT) differs: Source='[]', Target='"[]"'
+
+-- NOTES
+-- Column 'AVOIDADJUSTMENTITEMS' (VARIANT) differs: Source='[]', Target='"[]"'
 
 )
 

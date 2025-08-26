@@ -11,7 +11,7 @@ with final as (
         -- IDs
         id as metadata_id,
         entity_id,
-        organization_id
+        organization_id,
 
         -- Strings
         entity_type,
@@ -25,15 +25,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        value
+        parse_json(value) as value
 
-    from {{ source('deel_payroll_management', 'metadata') }}
+    from {{ source('deel_payroll_management_stream', 'metadata') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

@@ -28,7 +28,7 @@ with final as (
 
         -- Numerics
         -- ORDER is a reserved keyword in Snowflake, so we need to use double quotes to escape it
-        "ORDER" as order_num,
+        "order" as order_num,
 
         -- Booleans
         is_dismissible,
@@ -36,16 +36,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        deleted_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_onboarding', 'default_steps') }}
+    from {{ source('deel_onboarding_stream', 'default_steps') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and
         deleted_at is null
 )

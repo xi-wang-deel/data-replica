@@ -5,7 +5,7 @@
     materialized = 'view',
     schema = 'deel_form_builder',
     unique_key = 'pdf_template_id',
-    tags = ['hourly','test-tag']
+    tags = ['hourly']
   )
 }}
 

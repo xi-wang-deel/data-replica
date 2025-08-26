@@ -26,16 +26,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        deleted_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_onboarding', 'active_products') }}
+    from {{ source('deel_onboarding_stream', 'active_products') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and
         deleted_at is null
 )

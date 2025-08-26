@@ -5,7 +5,7 @@
     materialized = 'view',
     schema = 'deel_form_builder',
     unique_key = 'form_revision_id',
-    tags = ['hourly','test-tag']
+    tags = ['hourly']
   )
 }}
 

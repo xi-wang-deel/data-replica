@@ -30,21 +30,21 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        deleted_at,
-        completed_at,
-        due_date,
-        processing_at,
-        dismissed_at,
-        start_date,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        completed_at::timestamp_tz as completed_at,
+        due_date::timestamp_tz as due_date,
+        processing_at::timestamp_tz as processing_at,
+        dismissed_at::timestamp_tz as dismissed_at,
+        start_date::timestamp_tz as start_date,
+        flow_published_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_onboarding', 'steps') }}
+    from {{ source('deel_onboarding_stream', 'steps') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and
         deleted_at is null
 )

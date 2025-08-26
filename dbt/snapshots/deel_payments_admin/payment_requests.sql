@@ -21,12 +21,12 @@ with final as (
         max_arrival_time,
         payroll_cycle_start,
         payroll_cycle_end,
-        created_at,
-        updated_at,
-        deleted_at,
-        _fivetran_deleted
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        "_meta/op" = 'd' as _fivetran_deleted
     from
-        {{ source('deel_payments_admin', 'paymentrequests') }}
+        {{ source('deel_payments_admin_stream', 'paymentrequests') }}
 )
 
 select *

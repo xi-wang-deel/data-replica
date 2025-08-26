@@ -4,7 +4,7 @@
     materialized = 'view',
     unique_key = 'rule_output_id',
     schema = 'deel_engine',
-    tags = ['hourly','test-tag']
+    tags = ['hourly']
 ) }}
 
 with final as (

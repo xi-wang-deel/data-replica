@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_payroll_management
+  - name: deel_payroll_management_stream
     database: RAW
     tables:
       - name: metadata

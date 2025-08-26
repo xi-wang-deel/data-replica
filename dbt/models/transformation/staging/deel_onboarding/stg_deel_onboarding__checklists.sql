@@ -21,25 +21,25 @@ with final as (
 
         -- Numerics
         -- ORDER is a reserved keyword in Snowflake, so we need to use double quotes to escape it
-        "ORDER" as order_num,
+        "order" as order_num,
 
         -- Booleans
         is_migrated,
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        deleted_at,
-        completed_at,
-        dismiss_date,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        completed_at::timestamp_tz as completed_at,
+        dismiss_date::timestamp_tz as dismiss_date,
+        flow_published_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_onboarding', 'checklists') }}
+    from {{ source('deel_onboarding_stream', 'checklists') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

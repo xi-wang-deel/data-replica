@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_payments_admin
+  - name: deel_payments_admin_stream
     database: raw
     tables:
       - name: paymentrequests
