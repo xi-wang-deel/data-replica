@@ -259,6 +259,58 @@ view: dim_payroll_entities {
     description: "YES for entities with at least one REGULAR payroll cycle with CLOSED status"
   }
 
+  dimension: expenses_categories_last_updated_by_id {
+    type: string
+    group_label: "Expenses Categories Mapping"
+    sql: ${TABLE}.expenses_categories_last_updated_by_id;;
+    description: "Profile ID of the user who updated the categories mapping"
+  }
+
+  dimension: expenses_categories_last_updated_by_email {
+    type: string
+    group_label: "Expenses Categories Mapping"
+    sql: ${TABLE}.expenses_categories_last_updated_by_email;;
+    description: "Email of the user who updated the categories mapping"
+  }
+
+  dimension: expenses_categories_last_updated_by_name {
+    type: string
+    group_label: "Expenses Categories Mapping"
+    sql: ${TABLE}.expenses_categories_last_updated_by_name;;
+    description: "Name of the user who updated the categories mapping"
+  }
+
+  dimension: expenses_component_mapping_status {
+    type: string
+    group_label: "Expenses Categories Mapping"
+    sql: ${TABLE}.expenses_component_mapping_status;;
+    description: "Status of the categories mapping"
+  }
+
+  dimension: count_expenses_categories_mapped {
+    type: number
+    group_label: "Expenses Categories Mapping"
+    sql: ${TABLE}.count_expenses_categories_mapped;;
+    description: "Number of categories mapped"
+  }
+
+  dimension_group: expenses_categories_last_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "Expenses Categories Mapping"
+    sql: ${TABLE}.expenses_categories_last_updated_at ;;
+    description: "The timestamp of when categories mapping was updated for the last time"
+  }
+
+
 
 #}
 
