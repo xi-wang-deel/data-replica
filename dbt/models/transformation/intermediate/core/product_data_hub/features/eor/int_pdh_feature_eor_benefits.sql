@@ -11,6 +11,7 @@
     cluster_by=['reporting_date'],
 ) }}
 
+
 with spine as (
     select *
     from {{ ref('int_pdh_daily_organization_spine') }}
