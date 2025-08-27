@@ -50,10 +50,25 @@ models:
       - name: selected_option_label
         description: |
           {{ doc("stg_deel_hr_suite__answer_options__label") }}
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: ['Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree']
+              where: "answer_type = 'Multiple Choice'"
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: selected_option_value
         description: |
           {{ doc("stg_deel_hr_suite__answer_options__value") }}
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: [1,2,3,4,5]
+              where: "answer_type = 'Multiple Choice'"
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          
 
       - name: rich_text_answer
         description: |
@@ -114,15 +129,38 @@ models:
       - name: rating_group
         description: |
           {{ doc('fact_deel_engagement_responses__rating_group') }}
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: ['Unfavorable', 'Neutral', 'Favorable']
+              where: "answer_type = 'Multiple Choice'"
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: factor
         description: |
           {{ doc('fact_deel_engagement_responses__factor') }}
+        data_tests:
+          - not_null:
+              where: is_survey_completed = true
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: question_number
         description: |
           {{ doc('fact_deel_engagement_responses__question_number') }}
+        data_tests:
+          - not_null:
+              where: is_survey_completed = true
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: is_survey_completed
         description: |
           {{ doc('fact_deel_engagement_responses__is_survey_completed') }}
+
+      - name: snapshot_date
+        description: |
+          {{ doc('fact_workers_daily_activity__base_date') }}

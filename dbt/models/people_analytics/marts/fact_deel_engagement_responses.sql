@@ -9,10 +9,11 @@
 }}
 
 
-with im_survey_responses as (
+with survey_responses_combined as (
+    -- 2025 Data
     select
         worker_id,
-        survey_title,
+        'Engagement Survey 2025' as survey_title,
         trim(replace(replace(replace(question_text, '<span>', ''), '</span>', ''), '.', '')) as cleaned_question_text,
         split_part(cleaned_question_text, ' ', 1)::number as question_number,
         substr(cleaned_question_text, position(' ' in cleaned_question_text) + 1) as question_text,
@@ -43,14 +44,49 @@ with im_survey_responses as (
             when question_number = 25 then 'Action'
             when question_number in (26, 27) then 'Comments'
         end as factor
-    from
-        {{ ref('im_survey_responses') }}
-    where survey_title ilike '%engagement survey 20%' and survey_title != 'Test Engagement Survey 2025 #1' -- (will be changed when engagement is released)
-),
+    from {{ ref('im_survey_responses') }}
+    where survey_title = 'Test Engagement Survey 2025 #2'
 
-surveys as (
-    select distinct survey_title
-    from im_survey_responses
+    union all
+
+    -- 2023 Data
+    select
+        worker_id,
+        'Engagement Survey 2023' as survey,
+        '' as cleaned_question_text,
+        question_number,
+        question as question_text,
+        case
+            when answer = '1' then 'Strongly Disagree'
+            when answer = '2' then 'Disagree'
+            when answer = '3' then 'Neutral'
+            when answer = '4' then 'Agree'
+            when answer = '5' then 'Strongly Agree'
+        end as selected_option_label,
+        try_to_number(answer) as selected_option_value,
+        case when answer not in ('1', '2', '3', '4', '5') then answer end as rich_text_answer,
+        question_type as answer_type,
+        submitted_at::date as submitted_date,
+        case
+            when answer in ('1', '2') then 'Unfavorable'
+            when answer = '3' then 'Neutral'
+            when answer in ('4', '5') then 'Favorable'
+        end as rating_group,
+        question_factor as factor
+    from {{ ref('stg_deel__engagement_historical_responses') }}
+    where
+        answer_type = 'Multiple Choice'
+        and question_text not in (
+            'The products and services Deel provides are as good as, 
+or better than, our main competitors',
+            'My job performance or performance for services rendered is evaluated fairly',
+            'When it is clear that someone is not delivering, we do something about it',
+            'When I share my opinion, it is valued',
+            'I have seen changes implemented based on past survey results.',
+            'Day-to-day decisions demonstrate that quality, improvement and efficiency are top priorities in supporting our customers (internal and external)',
+            'The leaders at Deel keep people informed about what is happening',
+            'I feel like I belong at Deel.'
+        )
 ),
 
 user_table as (
@@ -74,8 +110,17 @@ user_table as (
     from {{ ref('fact_workers_daily_activity') }} as f
         inner join {{ ref('dim_deel_employees_hris_cleaned') }} as e
             on f.worker_id = e.worker_id
-        cross join surveys as s
-    where f.base_date = '2025-08-20' and e.worker_status = 'active' -- Fixed date based on Engagement start date - N days (will be changed when engagement is released)
+        cross join (
+            select 'Engagement Survey 2025' as survey_title
+            union all
+            select 'Engagement Survey 2023' as survey_title
+        ) as s
+    where
+        (
+            (f.base_date = '2025-08-20' and s.survey_title = 'Engagement Survey 2025')
+            or (f.base_date = '2023-06-24' and s.survey_title = 'Engagement Survey 2023')
+        )
+        and e.worker_status = 'active'
     qualify row_number() over (partition by f.worker_id, s.survey_title order by e.contract_start_date desc) = 1
 ),
 
@@ -106,9 +151,10 @@ final as (
         u.tenure_months,
         u.is_manager,
         u.manager_preferred_name,
-        u.manager_work_email
+        u.manager_work_email,
+        u.base_date as snapshot_date
     from user_table as u
-        left join im_survey_responses as i
+        left join survey_responses_combined as i
             on u.worker_id = i.worker_id and u.survey_title = i.survey_title
 )
 

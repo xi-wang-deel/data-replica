@@ -89,7 +89,7 @@ view: fact_deel_engagement_responses {
     description: "The classification of the answer type submitted by a respondent."
   }
 
-  dimension_group: submitted_date {
+  dimension_group: submitted {
     type: time
     timeframes: [
       raw,
@@ -206,6 +206,21 @@ inactive - Worker is no longer active"
     description: "Flag to check if survey is completed."
   }
 
+  dimension_group: snapshot {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.snapshot_date ;;
+    description: "Workers snapshot date"
+  }
+
 #}
 
 ##################
@@ -214,66 +229,113 @@ inactive - Worker is no longer active"
 
 #{
 
-  # --- Counts per question ---
   measure: count_question_favorable {
     type: count
     filters: [rating_group: "Favorable"]
+    group_label: "Responses - Counts"
   }
 
   measure: count_question_unfavorable {
     type: count
     filters: [rating_group: "Unfavorable"]
+    group_label: "Responses - Counts"
   }
 
   measure: count_question_neutral {
     type: count
     filters: [rating_group: "Neutral"]
+    group_label: "Responses - Counts"
   }
 
   measure: total_responses {
-    type: count
+    type: number
+    sql: ${count_question_favorable} + ${count_question_unfavorable} + ${count_question_neutral} ;;
+    group_label: "Responses - Counts"
+    description: "Total responses = favorable + unfavorable + neutral"
   }
 
-  # --- Percentages per question ---
   measure: favorable_percentage {
     type: number
     sql: ${count_question_favorable} / NULLIF(${total_responses},0) ;;
     value_format: "0.00%"
+    group_label: "Responses - Percentages"
   }
 
   measure: unfavorable_percentage {
     type: number
     sql: ${count_question_unfavorable} / NULLIF(${total_responses},0) ;;
     value_format: "0.00%"
+    group_label: "Responses - Percentages"
   }
 
   measure: neutral_percentage {
     type: number
     sql: ${count_question_neutral} / NULLIF(${total_responses},0) ;;
     value_format: "0.00%"
+    group_label: "Responses - Percentages"
   }
 
   measure: average_score {
     type: average
     sql: ${TABLE}.selected_option_value ;;
+    group_label: "Scores"
+  }
+
+  measure: net_favorable_score {
+    type: number
+    sql: (${count_question_favorable} - ${count_question_unfavorable}) / NULLIF(${total_responses},0) ;;
+    value_format: "0.00%"
+    description: "Net favorable percentage (favorable minus unfavorable)"
+    group_label: "Scores"
+  }
+
+  measure: positive_response_ratio {
+    type: number
+    sql: ${count_question_favorable} / NULLIF(${count_question_favorable} + ${count_question_unfavorable},0) ;;
+    value_format: "0.00%"
+    description: "Ratio of favorable to (favorable + unfavorable)"
+    group_label: "Scores"
+  }
+
+  measure: nps_score {
+    type: number
+    sql: (
+      100.0 * ${count_question_favorable} / NULLIF(${total_responses},0)
+      -
+      100.0 * ${count_question_unfavorable} / NULLIF(${total_responses},0)
+    ) ;;
+    value_format_name: "decimal_0"
+    description: "Net Promoter Score approximation (Favorable % - Unfavorable %)"
+    group_label: "Scores"
+  }
+
+  measure: completed_surveys {
+    type: count_distinct
+    sql: CASE WHEN ${is_survey_completed} THEN ${worker_id} END ;;
+    description: "Number of workers who completed the survey"
+    group_label: "Survey Completion"
+  }
+
+  measure: total_workers {
+    type: count_distinct
+    sql: ${worker_id} ;;
+    description: "Total number of workers in the survey dataset"
+    group_label: "Survey Completion"
   }
 
   measure: percent_completed {
     type: number
-    sql: 100.0 * SUM(CASE WHEN ${is_survey_completed} THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) ;;
-    value_format_name: "percent_0"
-    description: "Percentage of surveys completed"
+    sql: ${completed_surveys} / NULLIF(${total_workers}, 0) ;;
+    value_format: "0.00%"
+    description: "Percentage of workers that completed the survey"
+    group_label: "Survey Completion"
   }
 
-  measure: completed_surveys {
-    type: count
-    filters: [is_survey_completed: "yes"]
-    description: "Count of completed surveys"
-  }
-
-  measure: total_surveys {
-    type: count
-    description: "Total number of surveys"
+  measure: incomplete_surveys {
+    type: number
+    sql: ${total_workers} - ${completed_surveys} ;;
+    description: "Number of workers who did not complete the survey"
+    group_label: "Survey Completion"
   }
 
 #}
