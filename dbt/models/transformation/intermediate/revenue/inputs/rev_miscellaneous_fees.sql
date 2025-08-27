@@ -47,7 +47,6 @@ service_reports as (
     from {{ ref('stg_deel_public__service_reports') }}
     where
         type in {{ all_miscellaneous_fees }}
-        and status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and miscellaneous_fee > 0
 ),
 
@@ -61,7 +60,6 @@ hourly_reports as (
     from {{ ref('stg_deel_public__hourly_report') }}
     where
         type in ('health_and_safety_training_cost', 'non_statutory_employer_cost')
-        and status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and miscellaneous_fee > 0
         and description ilike '%Safety Training%'
 ),
