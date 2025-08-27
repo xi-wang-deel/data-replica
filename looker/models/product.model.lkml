@@ -36,6 +36,7 @@ include: "/looker/views/core/*/*tax_form_1099.view.lkml"
 include: "/looker/views/core/*/*dim_csat_sub_flows.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
+include: "/looker/views/core/*/*dim_hris_profiles.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_organization_profiles.view.lkml"
 include: "/looker/views/core/*/*dim_shareholders.view.lkml"
@@ -673,6 +674,13 @@ explore: signup_and_onboarding {
     from: dim_profile
     relationship: many_to_one
     sql_on: ${signup_and_onboarding.profile_id} = ${profiles.profile_id} ;;
+  }
+
+  join: hris_profiles {
+    from: dim_hris_profiles
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${profiles.users_id} = ${hris_profiles.user_id} ;;
   }
 
   join: fact_admin_tags {
