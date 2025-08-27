@@ -11,11 +11,9 @@
 ) }}
 
 {% set product_mapping = {
-    'shd': 'cor',
-    'pyg': 'lp',
     'mob': 'imm',
     'eng': 'hr',
-    'dhr': 'hr'
+    'comp': 'hr'
     }
 %}
 
