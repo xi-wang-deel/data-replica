@@ -53,6 +53,19 @@ int_cs_base_enhanced as (
         ) <= 45 as is_csm_ramping_up,
         iff(
             (
+                lower(icb.account_csm_region) in ('ams')
+                or icb.account_csm_region is null
+            ),
+            '(unknown)',
+            lower(icb.account_csm_region)
+        ) as csm_region,
+        iff(
+            lower(icb.account_csm_sub_region) is null,
+            '(unknown)',
+            lower(icb.account_csm_sub_region)
+        ) as csm_sub_region,
+        iff(
+            (
                 lower(icb.account_owner_region) in ('ams')
                 or icb.account_owner_region is null
             ),
@@ -185,8 +198,12 @@ organization_enhanced as (
         icbemdp.csm_job_title_adjusted,
         icbemdp.csm_job_title_client_revenue_segment,
         icbemdp.is_csm_ramping_up,
-        acmr.csm_bob_region as csm_region_final,
-        acmr.csm_bob_sub_region as csm_sub_region_final,
+        icbemdp.csm_region,
+        icbemdp.csm_sub_region,
+        acmr.csm_bob_region,
+        acmr.csm_bob_sub_region,
+        icbemdp.csm_region as csm_region_final,
+        icbemdp.csm_sub_region as csm_sub_region_final,
         acbcts.csm_bob_client_ts_segment,
         concat(
             acbcts.csm_bob_client_ts_segment,
@@ -274,6 +291,10 @@ final as (
         oeso.csm_job_title_adjusted,
         oeso.csm_job_title_client_revenue_segment,
         oeso.csm_bob_client_ts_segment,
+        oeso.csm_region,
+        oeso.csm_sub_region,
+        oeso.csm_bob_region,
+        oeso.csm_bob_sub_region,
         oeso.csm_region_final,
         oeso.csm_sub_region_final,
         oeso.csm_segment_final,

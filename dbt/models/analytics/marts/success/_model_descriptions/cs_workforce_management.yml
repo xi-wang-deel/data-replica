@@ -42,6 +42,22 @@ models:
         description: |
           {{ doc("int_cs_workforce_management__csm_bob_client_ts_segment") }}
 
+      - name: csm_region
+        description: |
+          {{ doc("int_cs_base__account_csm_region") }}
+
+      - name: csm_sub_region
+        description: |
+          {{ doc("int_cs_base__account_csm_sub_region") }}
+
+      - name: csm_bob_region
+        description: |
+          {{ doc("int_cs_workforce_management__csm_bob_region") }}
+
+      - name: csm_bob_sub_region
+        description: |
+          {{ doc("int_cs_workforce_management__csm_bob_sub_region") }}
+
       - name: csm_region_final
         description: |
           {{ doc("int_cs_workforce_management__csm_region_final") }}

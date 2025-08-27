@@ -45,23 +45,7 @@ models:
       - name: csm_actual_end_date
         description: |
           {{ doc("int_cs_base__csm_actual_end_date") }}
-      
-      - name: account_csm_name
-        description: |
-          {{ doc("int_cs_base__account_csm_name") }}
-      
-      - name: normalized_csm_name
-        description: |
-          {{ doc("int_cs_base__normalized_csm_name") }}
 
-      - name: csm_target_group
-        description: |
-          {{ doc("int_cs_base__csm_target_group") }}
-      
-      - name: account_csm_email
-        description: |
-          {{ doc("int_cs_base__account_csm_email") }}
-      
       - name: csm_journey
         description: |
           {{ doc("stg_gainsight_deel__company__csm_journey") }}
@@ -102,9 +86,41 @@ models:
         description: |
           {{ doc("int_gs_company_history__applicant_tracking_provider") }}
 
+      - name: account_csm_email
+        description: |
+          {{ doc("int_cs_base__account_csm_email") }}
+      
+      - name: account_csm_name
+        description: |
+          {{ doc("int_cs_base__account_csm_name") }}
+
+      - name: account_csm_job_title
+        description: |
+          {{ doc("int_cs_base__account_csm_job_title") }}
+      
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}
+      
+      - name: normalized_csm_name
+        description: |
+          {{ doc("int_cs_base__normalized_csm_name") }}
+
+      - name: csm_target_group
+        description: |
+          {{ doc("int_cs_base__csm_target_group") }}
+
       - name: account_csm_manager_name
         description: |
           {{ doc("int_cs_base__account_csm_manager_name") }}
+
+      - name: account_csm_region
+        description: |
+          {{ doc("int_cs_base__account_csm_region") }}
+
+      - name: account_csm_sub_region
+        description: |
+          {{ doc("int_cs_base__account_csm_sub_region") }}
 
       - name: account_owner_region
         description: |
@@ -153,11 +169,3 @@ models:
       - name: is_csm_currently_active
         description: |
           {{ doc("int_cs_base__is_csm_currently_active") }}
-
-      - name: account_csm_job_title
-        description: |
-          {{ doc("int_cs_base__account_csm_job_title") }}
-      
-      - name: cs_role
-        description: |
-          {{ doc("stg_salesforce_deel_users__cs_role") }}

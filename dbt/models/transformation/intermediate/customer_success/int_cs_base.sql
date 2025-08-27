@@ -24,7 +24,7 @@ employment_terms as (
     select
         hp.work_email,
         min(iet.start_date) as start_date,
-        max(iet.actual_end_date) as actual_end_date
+        max(ifnull(iet.actual_end_date, '9999-12-31')) as actual_end_date
 
     from
         {{ ref('int_employment_terms') }} as iet
@@ -115,7 +115,11 @@ final as (
         -- date
         ad.partition_date as reporting_date,
         csm_et.start_date as csm_start_date,
-        csm_et.actual_end_date as csm_actual_end_date,
+        iff(
+            csm_et.actual_end_date = '9999-12-31',
+            null,
+            csm_et.actual_end_date
+        ) as csm_actual_end_date,
         -- string
         gsd.csm_journey,
         gsd.csm_segment,
@@ -142,6 +146,8 @@ final as (
             else 'assigned'
         end as csm_target_group,
         csm.manager_name as account_csm_manager_name,
+        csm.region as account_csm_region,
+        csm.sub_region as account_csm_sub_region,
         account_owner.region as account_owner_region,
         account_owner.sub_region as account_owner_sub_region,
         -- numeric

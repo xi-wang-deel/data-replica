@@ -23,12 +23,20 @@ Revenue Segment of the CSM, based on their job title:
 CSM's client team-size segment, based on the most popular team-size among their book-of-business (ENT / MM / SMB).
 {% enddocs %}
 
+{% docs int_cs_workforce_management__csm_bob_region %}
+CSM "book-of-business" Region, based on the most popular Account Owner Region among their organizations.
+{% enddocs %}
+
+{% docs int_cs_workforce_management__csm_bob_sub_region %}
+CSM "book-of-business" Sub-Region, based on the most popular Account Owner Sub-Region among their organizations.
+{% enddocs %}
+
 {% docs int_cs_workforce_management__csm_region_final %}
-CSM Region, based on the most popular Account Owner Region among their organizations.
+Final CSM Region, equal to the CSM's region in Salesforce (CSM Region).
 {% enddocs %}
 
 {% docs int_cs_workforce_management__csm_sub_region_final %}
-CSM Sub-Region, based on the most popular Account Owner Sub-Region among their organizations.
+Final CSM Sub-Region, equal to the CSM's sub-region in Salesforce (CSM Sub-Region).
 {% enddocs %}
 
 {% docs int_cs_workforce_management__csm_segment_final %}

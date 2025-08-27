@@ -16,44 +16,16 @@ Date when the CSM's employment started.
 Date when the CSM's employment ended.
 {% enddocs %}
 
-{% docs int_cs_base__account_csm_name %}
-Name of the organization's CSM at the reporting date.
-{% enddocs %}
-
 {% docs int_cs_base__account_csm_email %}
 Email of the organization's CSM at the reporting date.
 {% enddocs %}
 
-{% docs int_cs_base__account_csm_manager_name %}
-Name of the manager of the organization's CSM at the reporting date.
+{% docs int_cs_base__account_csm_name %}
+Name of the organization's CSM at the reporting date.
 {% enddocs %}
 
-{% docs int_cs_base__account_owner_region %}
-Region of the organization's Account Owner.
-{% enddocs %}
-
-{% docs int_cs_base__account_owner_sub_region %}
-Sub-Region of the organization's Account Owner.
-{% enddocs %}
-
-{% docs int_cs_base__onboarding_completion_date %}
-Date when the organization completed the onboarding process.
-{% enddocs %}
-
-{% docs int_cs_base__is_onboarding_complete %}
-Defines if organization has completed the onboarding process by the reporting date.
-{% enddocs %}
-
-{% docs int_cs_base__is_escalations_only %}
-Defines if organization's CSM Journey is 'Escalations Only'.
-{% enddocs %}
-
-{% docs int_cs_base__is_csm_scaled_pooled %}
-Boolean flag that defines if a CSM assigned to the organization at reporting date is 'Scaled Pooled' or 'CSM team'.
-{% enddocs %}
-
-{% docs int_cs_base__is_csm_currently_active %}
-Boolean flag that defines if a CSM assigned to the organization at reporting date is currently employed at Deel.
+{% docs int_cs_base__account_csm_job_title %}
+Job title of the account csm.
 {% enddocs %}
 
 {% docs int_cs_base__normalized_csm_name %}
@@ -66,6 +38,26 @@ The possible values are:
 - `scaled_pooled`: The account is handled by a pooled or scaled CSM team (e.g., "CSM Urgent Assist", "Pooled Scale")
 - `no_target`: The account is handled by a general support or shared services team (e.g., "CSM Team", "Support Team", "Other") — no engagement targets apply
 - `assigned`: CSM is assigned to the account (not part of a pooled group)
+{% enddocs %}
+
+{% docs int_cs_base__account_csm_manager_name %}
+Name of the manager of the organization's CSM at the reporting date.
+{% enddocs %}
+
+{% docs int_cs_base__account_csm_region %}
+Region of the organization's CSM.
+{% enddocs %}
+
+{% docs int_cs_base__account_csm_sub_region %}
+Sub-Region of the organization's CSM.
+{% enddocs %}
+
+{% docs int_cs_base__account_owner_region %}
+Region of the organization's Account Owner.
+{% enddocs %}
+
+{% docs int_cs_base__account_owner_sub_region %}
+Sub-Region of the organization's Account Owner.
 {% enddocs %}
 
 {% docs int_cs_base__open_opportunities %}
@@ -88,6 +80,14 @@ Number of total GP opportunities for the organization as of the Reporting Date.
 Number of total DP opportunities for the organization as of the Reporting Date.
 {% enddocs %}
 
-{% docs int_cs_base__account_csm_job_title %}
-Job title of the account csm.
+{% docs int_cs_base__is_escalations_only %}
+Defines if organization's CSM Journey is 'Escalations Only'.
+{% enddocs %}
+
+{% docs int_cs_base__is_csm_scaled_pooled %}
+Boolean flag that defines if a CSM assigned to the organization at reporting date is 'Scaled Pooled' or 'CSM team'.
+{% enddocs %}
+
+{% docs int_cs_base__is_csm_currently_active %}
+Boolean flag that defines if a CSM assigned to the organization at reporting date is currently employed at Deel.
 {% enddocs %}
