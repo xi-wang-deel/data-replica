@@ -1213,7 +1213,7 @@
 - name: new_contracts_through_deel_talent
   owner: contractors 
   type: send_query_results
-  schedule_interval: '@daily'
+  schedule_interval: '0 8 * * *'
   channel: C08JB14A8HX
   message: |
     Following contracts were activated via Deel talent yesterday.
