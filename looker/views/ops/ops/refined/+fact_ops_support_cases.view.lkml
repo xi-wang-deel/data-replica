@@ -603,7 +603,7 @@ view: +fact_ops_support_cases {
     group_item_label: "Payroll Client Inbound"
     description: "Unique count of INBOUND Payroll support cases coming from a Client, and finally solved by Payroll"
     filters: [is_outbound: "no", final_group_category: "Payroll", worker_type: "client"]
-    drill_fields: [support_case_overview*]
+    drill_fields: [support_case_overview*, ai_ticket_issue_summary, ai_ticket_issue_itemised]
   }
 
   measure: count_outbound_support_cases {
