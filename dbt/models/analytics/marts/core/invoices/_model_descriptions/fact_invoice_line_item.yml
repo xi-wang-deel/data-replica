@@ -82,10 +82,6 @@ models:
         description: |
           {{ doc("fact_invoice_line_item__updated_at") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("fact_invoice_line_item___fivetran_synced") }}
-
       - name: conversion_rate
         description: |
           {{ doc("int_invoice_line_item__conversion_rate") }}
@@ -97,3 +93,19 @@ models:
       - name: refunded_line_item_id
         description: |
           {{ doc("stg_deel_public__invoice_line_item__refunded_line_item_id") }}
+
+      - name: billable_unit_value
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__billable_unit_value") }}
+
+      - name: date_service_end
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__date_service_end") }}
+
+      - name: billable_unit_key
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__billable_unit_key") }}
+
+      - name: date_service_start
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__date_service_start") }}

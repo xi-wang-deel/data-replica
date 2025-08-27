@@ -91,3 +91,20 @@ _fivetran sync timestamp
 {% docs stg_deel_public__invoice_line_item__refunded_line_item_id %}
 The refunded line item that this line item is associated with
 {% enddocs %}
+
+{% docs stg_deel_public__invoice_line_item__billable_unit_value %}
+The value of the billable unit for this line item where we have the most granular level a line item can be. 
+Mostly of the cases are represented by the worked contract id but can be different according to the product.
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_line_item__date_service_end %}
+The end date of the service period for this line item, indicating when the service coverage or billing period concludes.
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_line_item__billable_unit_key %}
+A identifier that represents the specific billable unit this line item.
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_line_item__date_service_start %}
+The start date of the service period for this line item, indicating when the service coverage or billing period begins.
+{% enddocs %}

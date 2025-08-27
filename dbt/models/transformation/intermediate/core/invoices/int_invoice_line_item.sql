@@ -37,6 +37,8 @@ final as (
         li.unit_type,
         li.tax_type,
         coalesce(li.original_currency, ib.currency) as original_currency,
+        li.billable_unit_key,
+        li.billable_unit_value,
         -- numerics
         li.tax_rate,
         li.total,
@@ -49,6 +51,8 @@ final as (
         li.markup_percentage,
         -- booleans
         -- dates
+        li.date_service_start,
+        li.date_service_end,
         -- timestamps
         li.created_at,
         li.updated_at
