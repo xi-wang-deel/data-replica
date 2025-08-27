@@ -23,6 +23,7 @@ with final as (
         eor_legal_name,
         match_case_description,
         reconciliation_case_description,
+        group_description,
 
         -- Numerics
         number_of_dependents_on_plan,
@@ -34,10 +35,12 @@ with final as (
         full_contract_coverage_cost_usd,
         allianz_total_cost_usd,
         allianz_fee_usd,
+        allianz_net_amount,
         number_of_duplicate_records,
         exchange_rate,
         invoice_health_allowance_plan_cost,
         invoice_health_allowance_markup,
+        invoice_net_amount,
 
         -- Booleans
         is_valid_contract_oid,

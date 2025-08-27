@@ -58,6 +58,10 @@ models:
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__reconciliation_case_description") }}
 
+      - name: group_description
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__group_description") }}
+
       - name: number_of_dependents_on_plan
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__number_of_dependents_on_plan") }}
@@ -94,6 +98,10 @@ models:
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__allianz_fee_usd") }}
 
+      - name: allianz_net_amount
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__allianz_net_amount") }}
+
       - name: number_of_duplicate_records
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__number_of_duplicate_records") }}
@@ -109,6 +117,10 @@ models:
       - name: invoice_health_allowance_markup
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__invoice_health_allowance_markup") }}
+
+      - name: invoice_net_amount
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_net_amount") }}
 
       - name: is_valid_contract_oid
         description: |

@@ -20,6 +20,10 @@ Description of the match between ThanksBen, Allianz and invoice records based on
 Description of the reconciliation case between ThanksBen, Allianz and invoice
 {% enddocs %}
 
+{% docs int_monthly_employee_benefits_healthcare__group_description %}
+Reconciliation grouping for identifying problem areas
+{% enddocs %}
+
 {% docs int_monthly_employee_benefits_healthcare__number_of_duplicate_records %}
 Number of extra records in the source table that were an exact match with the record
 {% enddocs %}
@@ -44,12 +48,20 @@ Invoiced cost for the health allowance plan, 100% of the original total
 5% of the original total invoiced cost for the health allowance plan
 {% enddocs %}
 
+{% docs int_monthly_employee_benefits_healthcare__invoice_net_amount %}
+Invoice amount without the markup (5%)
+{% enddocs %}
+
 {% docs int_monthly_employee_benefits_healthcare__full_contract_coverage_cost_usd %}
 Full cost of health insurance plan including dependants, USD
 {% enddocs %}
 
 {% docs int_monthly_employee_benefits_healthcare__allianz_fee_usd %}
 5 USD fixed fee (unless total cost reported by allianz is <= 0)
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__allianz_net_amount %}
+Allianz amount with fee (5 USD)
 {% enddocs %}
 
 {% docs int_monthly_employee_benefits_healthcare__is_valid_contract_oid %}

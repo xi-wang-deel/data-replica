@@ -154,51 +154,57 @@ pre_final as (
             when b.allianz_total_cost_usd > 0 then 5
             when b.allianz_total_cost_usd is not null then 0
         end as allianz_fee_usd,
+        b.allianz_total_cost_usd + allianz_fee_usd as allianz_net_amount,
         b.number_of_duplicate_records,
         c.exchange_rate,
         di.invoice_health_allowance_plan_cost,
         di.invoice_health_allowance_markup,
+        di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup as invoice_net_amount,
 
         not coalesce(regexp_like(b.contract_oid, '^[0-9]+$') or b.contract_oid = '', false) as is_valid_contract_oid,
 
-        coalesce(abs(full_contract_coverage_cost_usd - b.allianz_total_cost_usd - allianz_fee_usd) < 6, false) as is_allianz_contract_reconciled,
-
-        coalesce(
-            abs(
-                full_contract_coverage_cost_usd
-                - (di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup) * c.exchange_rate
-            ) < 6,
-            false
-        ) as is_invoice_contract_reconciled,
-
-        coalesce(
-            abs(
-                b.allianz_total_cost_usd + allianz_fee_usd
-                - (di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup) * c.exchange_rate
-            ) < 6,
-            false
-        ) as is_invoice_allianz_reconciled,
-
+        coalesce(abs(full_contract_coverage_cost_usd - allianz_net_amount) < 6, false) as is_allianz_contract_reconciled,
+        coalesce(abs(full_contract_coverage_cost_usd - (invoice_net_amount * c.exchange_rate)) < 6, false) as is_invoice_contract_reconciled,
+        coalesce(abs(allianz_net_amount - (invoice_net_amount * c.exchange_rate)) < 6, false) as is_invoice_allianz_reconciled,
         case
             when
                 is_allianz_contract_reconciled and is_invoice_contract_reconciled and is_invoice_allianz_reconciled
                 then 'Case 00: Full reconciliation | All amounts match'
             when is_allianz_contract_reconciled and is_invoice_contract_reconciled
-                then 'Case 01.01: Single mismatch | Contract amount matches both | Allianz and invoice don`t match'
+                then 'Case 01.01: Single mismatch | Allianz and invoice don`t match'
             when is_allianz_contract_reconciled and is_invoice_allianz_reconciled
-                then 'Case 01.02: Single mismatch | Allianz amount matches both | Contract and invoice don`t match'
+                then 'Case 01.02: Single mismatch | Invoice and Contract don`t match'
             when is_invoice_contract_reconciled and is_invoice_allianz_reconciled
-                then 'Case 01.03: Single mismatch | Invoice amount matches both | Contract and Allianz don`t match'
+                then 'Case 01.03: Single mismatch | Allianz and Contract don`t match'
             when is_allianz_contract_reconciled
-                then 'Case 02.01: Double mismatch | Allianz amount matches contract | Contract and Allianz don`t match'
+                then 'Case 02.01: Double mismatch | Invoice amount doesn`t match Allianz and Contract'
             when is_invoice_contract_reconciled
-                then 'Case 02.02: Double mismatch | Invoice amount matches contract | Contract and Allianz don`t match'
+                then 'Case 02.02: Double mismatch | Allianz amount doesn`t match Invoice and Contract'
             when is_invoice_allianz_reconciled
-                then 'Case 02.03: Double mismatch | Allianz amount matches invoice | Contract and Allianz don`t match'
+                then 'Case 02.03: Double mismatch | Contract amount doesn`t match Allianz and Invoice'
             when not (is_allianz_contract_reconciled or is_invoice_contract_reconciled or is_invoice_allianz_reconciled)
                 then 'Case 03: Full mismatch'
             else 'Case 09: Other'
         end as reconciliation_case_description,
+        case
+            when allianz_net_amount is null and invoice_net_amount is not null
+                then 'NO ALLIANZ'
+            when invoice_net_amount is null and allianz_net_amount is not null
+                then 'NO INVOICE'
+            when not (is_allianz_contract_reconciled) and not (is_invoice_contract_reconciled)
+                then
+                    case
+                        when is_invoice_allianz_reconciled then 'THANKSBEN ISSUE'
+                        else 'BOTH ISSUE'
+                    end
+            when is_allianz_contract_reconciled and is_invoice_contract_reconciled and is_invoice_allianz_reconciled
+                then 'OK'
+            when not (is_allianz_contract_reconciled) and is_invoice_contract_reconciled
+                then 'ALLIANZ ISSUE'
+            when is_allianz_contract_reconciled and not (is_invoice_contract_reconciled)
+                then 'INVOICE ISSUE'
+            else 'UNCLASSIFIED'
+        end as group_description,
 
         b.reported_month,
         b.fivetran_synced_at
@@ -237,6 +243,7 @@ final as (
         eor_legal_name,
         match_case_description,
         reconciliation_case_description,
+        group_description,
 
         -- Numerics
         number_of_dependents_on_plan,
@@ -248,10 +255,12 @@ final as (
         full_contract_coverage_cost_usd,
         allianz_total_cost_usd,
         allianz_fee_usd,
+        allianz_net_amount,
         number_of_duplicate_records,
         exchange_rate,
         invoice_health_allowance_plan_cost,
         invoice_health_allowance_markup,
+        invoice_net_amount,
 
         -- Booleans
         is_valid_contract_oid,
