@@ -267,6 +267,13 @@ hris_profiles as (
     where organization_id = 3536
 ),
 
+probation_periods as (
+    select
+        contract_oid, 
+        eor_probation_period
+    from {{ ref('dim_eor_contracts') }}
+),
+
 final as (
     select
         -- ## employment and identification ##
@@ -372,6 +379,7 @@ final as (
         wi.worker_start_date,
         wi.contract_start_date,
         wi.contract_created_at,
+        pp.eor_probation_period,
         wi.tenure_days,
         wi.tenure_months,
         wi.tenure_years,
@@ -576,6 +584,8 @@ final as (
             on wi.worker_id = hp.worker_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on wi.legal_entity_id = le.public_id
+        left join probation_periods as pp
+            on wi.contract_id = pp.contract_oid
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(termination_end_date > wi.contract_start_date, true)

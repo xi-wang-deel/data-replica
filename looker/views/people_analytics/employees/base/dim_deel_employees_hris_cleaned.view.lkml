@@ -1099,6 +1099,12 @@ view: dim_deel_employees_hris_cleaned {
     description: "Description of the Team coming from the custom fields."
   }
 
+  dimension: eor_probation_period {
+    type: string
+    sql: ${TABLE}.eor_probation_period ;;
+    description: "Probation period in days for EOR contracts."
+  }
+
 #}
 
 }
