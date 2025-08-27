@@ -385,3 +385,11 @@ models:
       - name: number_days_since_engagement_decrease
         description: |
           {{ doc('int_organization_deelhr_daily__number_days_since_engagement_decrease') }}
+
+      - name: has_created_first_workflow
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_created_first_workflow') }}   
+
+      - name: has_executed_first_global_workflow
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_executed_first_global_workflow') }}

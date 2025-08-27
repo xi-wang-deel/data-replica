@@ -15,6 +15,7 @@ with final as (
         oid,
         execution_id,
         hris_workflow_id,
+        organization_id,
 
         -- Strings
         name,

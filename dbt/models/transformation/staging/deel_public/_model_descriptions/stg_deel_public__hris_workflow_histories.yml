@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__hris_workflow_histories
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2

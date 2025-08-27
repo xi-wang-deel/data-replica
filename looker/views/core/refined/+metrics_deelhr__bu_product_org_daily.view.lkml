@@ -146,6 +146,13 @@ dimension: is_time_off_adopted_peo {
   description: "True when peo time off recipients in last 6 months are at least 20% of active workers to date"
 }
 
+dimension: has_created_first_workflow_or_executed_global_workflow {
+  type: yesno
+  sql: iff(${has_created_first_workflow} = TRUE OR ${has_executed_first_global_workflow} = TRUE , true, false) ;;
+  group_label: "Deel HR Dimensions"
+  description: "Whether any local workflow has been created or any global workflow has ever been executed for the organization."
+}
+
 ##### METRICS #####
 
 
@@ -660,6 +667,5 @@ measure: total_time_off_recipients_last_6_months_peo {
   sql: ${organization_id} ;;
   filters: [has_workforce_planning_enabled_on_date: "Yes"]
   }
-
 
 }

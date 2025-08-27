@@ -82,6 +82,8 @@ with final as (
         has_created_first_job_request,
         has_created_first_job_position,
         has_created_first_job_profile,
+        has_created_first_workflow,
+        has_executed_first_global_workflow,
         count_demographic_fields_enabled_to_date,
         count_demographic_fields_disabled_to_date,
         count_demographic_fields_filled_on_date,

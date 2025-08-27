@@ -837,6 +837,20 @@ view: metrics_deelhr__bu_product_org_daily {
     description: "Percentage of active worker that have a worker relation assigned"
   }
 
+
+  dimension: has_created_first_workflow {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.has_created_first_workflow ;;
+    description: "Whether the organization has created its first workflow."
+  }
+
+  dimension: has_executed_first_global_workflow {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.has_executed_first_global_workflow ;;
+    description: "Whether any global workflow has ever been executed for the organization."
+  }
 #}
 
 ##################

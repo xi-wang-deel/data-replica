@@ -684,6 +684,26 @@ habit_orgs_disengagement_intervals as (
     from {{ ref('int_deel_hr_adopters_disengagement_intervals') }}
 ),
 
+local_workflows as (
+    select
+        organization_id,
+        min(created_at)::date as first_workflow_created_date
+    from {{ ref('stg_deel_public__hris_workflows') }}
+    group by all
+),
+
+global_workflows as (
+    select
+        h.organization_id,
+        min(h.execution_date)::date as first_global_workflow_executed_date
+    from {{ ref('stg_deel_public__hris_workflows') }} as hw
+        inner join {{ ref('stg_deel_public__hris_workflow_histories') }} as h
+            on
+                hw.hris_workflow_id = h.hris_workflow_id
+    where hw.organization_id is null and hw.type = 'USER_DEFINED'
+    group by all
+),
+
 activation_metrics_with_habit_engagement as (
     select
         act.*,
@@ -778,6 +798,10 @@ aggregated_results as (
         -- workflows created
         legacy_activation_metrics.count_workflows_used,
         legacy_activation_metrics.is_workflow_used_on_date,
+        iff(local_workflows.organization_id is not null and cross_join.date >= local_workflows.first_workflow_created_date, true, false)
+            as has_created_first_workflow,
+        iff(global_workflows.organization_id is not null and cross_join.date >= global_workflows.first_global_workflow_executed_date, true, false)
+            as has_executed_first_global_workflow,
 
         -- time offs
         legacy_activation_metrics.count_time_offs,
@@ -1057,6 +1081,12 @@ aggregated_results as (
             on
                 cross_join.organization_id = time_tracking_api.organization_id
                 and cross_join.date = time_tracking_api.reporting_date
+        left join local_workflows
+            on
+                cross_join.organization_id = local_workflows.organization_id
+        left join global_workflows
+            on
+                cross_join.organization_id = global_workflows.organization_id
 ),
 
 final as (
@@ -1143,7 +1173,8 @@ final as (
         has_created_first_job_request,
         has_created_first_job_position,
         has_created_first_job_profile,
-
+        has_created_first_workflow,
+        has_executed_first_global_workflow,
         count_demographic_fields_enabled_to_date,
         count_demographic_fields_disabled_to_date,
         count_demographic_fields_filled_on_date,

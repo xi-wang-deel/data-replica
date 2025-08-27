@@ -20,6 +20,7 @@ with final as (
         -- Strings
         name,
         description,
+        type,
 
         -- Numerics
 

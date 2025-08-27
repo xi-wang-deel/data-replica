@@ -350,3 +350,11 @@ Percentage of active worker that have an org structure assigned
 {% docs int_organization_deelhr_daily__perc_workers_assigned_relationships %}
 Percentage of active worker that have a worker relation assigned
 {% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_created_first_workflow %}
+Whether the organization has created its first workflow.
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_executed_first_global_workflow %}
+Whether any global workflow has ever been executed for the organization.
+{% enddocs %}

@@ -12,58 +12,59 @@ models:
     columns:
       - name: hris_workflow_id
         description: |
-          {{ doc("deel_public_hris_workflows__id") }}
+          {{ doc("stg_deel_public_hris_workflows__hris_workflow_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: oid
         description: |
-          {{ doc("deel_public_hris_workflows__oid") }}
+          {{ doc("stg_deel_public_hris_workflows__oid") }}
 
       - name: organization_id
         description: |
-          {{ doc("deel_public_hris_workflows__organization_id") }}
+          {{ doc("stg_deel_public_hris_workflows__organization_id") }}
 
       - name: name
         description: |
-          {{ doc("deel_public_hris_workflows__name") }}
+          {{ doc("stg_deel_public_hris_workflows__name") }}
 
       - name: description
         description: |
-          {{ doc("deel_public_hris_workflows__description") }}
+          {{ doc("stg_deel_public_hris_workflows__description") }}
 
       - name: is_active
         description: |
-          {{ doc("deel_public_hris_workflows__is_active") }}
+          {{ doc("stg_deel_public_hris_workflows__is_active") }}
 
       - name: created_by
         description: |
-          {{ doc("deel_public_hris_workflows__created_by") }}
+          {{ doc("stg_deel_public_hris_workflows__created_by") }}
 
       - name: modified_by
         description: |
-          {{ doc("deel_public_hris_workflows__modified_by") }}
+          {{ doc("stg_deel_public_hris_workflows__modified_by") }}
 
       - name: last_triggered_at
         description: |
-          {{ doc("deel_public_hris_workflows__last_triggered_at") }}
+          {{ doc("stg_deel_public_hris_workflows__last_triggered_at") }}
 
       - name: next_trigger_at
         description: |
-          {{ doc("deel_public_hris_workflows__next_trigger_at") }}
+          {{ doc("stg_deel_public_hris_workflows__next_trigger_at") }}
 
       - name: modified_at
         description: |
-          {{ doc("deel_public_hris_workflows__modified_at") }}
+          {{ doc("stg_deel_public_hris_workflows__modified_at") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_public_hris_workflows__created_at") }}
+          {{ doc("stg_deel_public_hris_workflows__created_at") }}
 
       - name: archived_at
         description: |
-          {{ doc("deel_public_hris_workflows__archived_at") }}
+          {{ doc("stg_deel_public_hris_workflows__archived_at") }}
 
-
-
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_hris_workflows__type") }}

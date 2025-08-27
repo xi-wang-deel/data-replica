@@ -52,6 +52,6 @@ The timestamp when the workflow was created
 The timestamp when the workflow was archived
 {% enddocs %}
 
-
-
-
+{% docs stg_deel_public_hris_workflows__type %}
+Workflow type
+{% enddocs %}

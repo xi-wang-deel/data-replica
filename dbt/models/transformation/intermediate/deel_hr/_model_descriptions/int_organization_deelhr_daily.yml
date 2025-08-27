@@ -345,4 +345,12 @@ models:
 
       - name: perc_workers_assigned_relationships
         description: |
-          {{ doc('int_organization_deelhr_daily__perc_workers_assigned_relationships') }}
+          {{ doc('int_organization_deelhr_daily__perc_workers_assigned_relationships') }}   
+
+      - name: has_created_first_workflow
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_created_first_workflow') }}   
+
+      - name: has_executed_first_global_workflow
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_executed_first_global_workflow') }}
