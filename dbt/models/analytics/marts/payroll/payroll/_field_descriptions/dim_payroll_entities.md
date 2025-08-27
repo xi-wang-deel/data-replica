@@ -79,3 +79,27 @@ The timestamp of when the entity has the their first payroll component mapped
 {% docs dim_payroll_entities__has_regular_cycle_closed %}
 TRUE for entities with at least one REGULAR payroll cycle with CLOSED status
 {% enddocs %}
+
+{% docs dim_payroll_entities__expenses_categories_last_updated_by_id %}
+Profile id of the user who updated the last time expenses component mapping
+{% enddocs %}
+
+{% docs dim_payroll_entities__expenses_categories_last_updated_by_email %}
+Email of the user who updated the last time expenses component mapping
+{% enddocs %}
+
+{% docs dim_payroll_entities__expenses_categories_last_updated_by_name %}
+Name of the user who updated the last time expenses component mapping
+{% enddocs %}
+
+{% docs dim_payroll_entities__expenses_component_mapping_status %}
+Current status for the categories mapping in expenses components. Can be MAPPED, UNMAPPED or PARTIAL
+{% enddocs %}
+
+{% docs dim_payroll_entities__count_expenses_categories_mapped %}
+Number of categories mapped for the payroll components
+{% enddocs %}
+
+{% docs dim_payroll_entities__expenses_categories_last_updated_at %}
+Timestamp when expenses component mapping has been updated for the last time
+{% enddocs %}

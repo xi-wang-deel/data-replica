@@ -130,6 +130,35 @@ peo_entity_details as (
     from {{ ref('stg_deel_peo__peo_clients') }}
 ),
 
+expenses_component_mapping as (
+    select
+        lec.legal_entity_id,
+        max_by(lec.last_updated_by_id, updated_at) as expenses_categories_last_updated_by_id,
+        max(lec.updated_at) as expenses_categories_last_updated_at,
+        count(*) as count_expenses_categories_mapped,
+        case
+            when count_expenses_categories_mapped = 66 then 'MAPPED'
+            when count_expenses_categories_mapped = 0 then 'UNMAPPED'
+            else 'PARTIAL'
+        end as expenses_component_mapping_status
+    from {{ ref('stg_deel_adjustments__legal_entity_categories') }} as lec
+    group by all
+),
+
+expenses_component_mapping_adj as (
+    select
+        ecm.legal_entity_id,
+        ecm.expenses_categories_last_updated_by_id,
+        p.email as expenses_categories_last_updated_by_email,
+        p.name as expenses_categories_last_updated_by_name,
+        ecm.expenses_categories_last_updated_at,
+        ecm.count_expenses_categories_mapped,
+        ecm.expenses_component_mapping_status
+    from expenses_component_mapping as ecm
+        left join {{ ref('dim_profile') }} as p
+            on ecm.expenses_categories_last_updated_by_id = p.profile_id
+),
+
 final as (
     select
         -- IDs
@@ -141,6 +170,7 @@ final as (
         flrpc.first_regular_payroll_event_id,
         flpc.last_payroll_event_id,
         flrpc.last_regular_payroll_event_id,
+        ecm.expenses_categories_last_updated_by_id,
 
         /* GP experience type specific fields - it includes the payroll types 'GP', 'PAYROLL_CONNECT', 'US_PAYROLL' */
 
@@ -157,6 +187,9 @@ final as (
         pec.payroll_region as payroll_legal_entity_region,
         pec.payroll_subregion as payroll_legal_entity_subregion,
         pec.payroll_region_tier as payroll_legal_entity_region_tier,
+        ecm.expenses_categories_last_updated_by_email,
+        ecm.expenses_categories_last_updated_by_name,
+        ecm.expenses_component_mapping_status,
 
         /* GP experience type specific fields - it includes the payroll types 'GP', 'PAYROLL_CONNECT', 'US_PAYROLL' */
         case
@@ -176,6 +209,7 @@ final as (
             when apt.active_payroll_type = 'PEO' then le.count_peo_contracts_active
             when apt.active_payroll_type = 'EOR' then le.count_eor_contracts_active
         end as count_payroll_contracts_active,
+        ecm.count_expenses_categories_mapped,
 
         /* GP experience type specific fields - it includes the payroll types 'GP', 'PAYROLL_CONNECT', 'US_PAYROLL' */
         /* PEO experience type specific fields */
@@ -205,7 +239,8 @@ final as (
 
         -- Timestamps
         /* All entity types */
-        le.created_at as payroll_entity_created_at
+        le.created_at as payroll_entity_created_at,
+        ecm.expenses_categories_last_updated_at
 
         /* GP experience type specific fields - it includes the payroll types 'GP', 'PAYROLL_CONNECT', 'US_PAYROLL' */
         /* PEO experience type specific fields */
@@ -235,6 +270,8 @@ final as (
             on pe.payroll_legal_entity_id = peo__ed.deel_entity_id
         left join g2n_cycle_entities as g2n
             on pe.payroll_legal_entity_id = g2n.client_legal_entity_id
+        left join expenses_component_mapping_adj as ecm
+            on pe.payroll_legal_entity_id = ecm.legal_entity_id
 
 )
 

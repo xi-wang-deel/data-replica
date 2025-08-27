@@ -107,3 +107,27 @@ Date when the entity was created in Deel database
 TRUE if the payroll entity has a cycle with G2N created in the last complete day (yesterday). 
 It is a good dimension to identify if the entity has a cycle running in the actual date
 {% enddocs %}
+
+{% docs dim_payroll_entities_v2__expenses_categories_last_updated_by_id %}
+Profile id of the user who updated the last time expenses component mapping
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__expenses_categories_last_updated_by_email %}
+Email of the user who updated the last time expenses component mapping
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__expenses_categories_last_updated_by_name %}
+Name of the user who updated the last time expenses component mapping
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__expenses_component_mapping_status %}
+Current status for the categories mapping in expenses components. Can be MAPPED, UNMAPPED or PARTIAL
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__count_expenses_categories_mapped %}
+Number of categories mapped for the payroll components
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__expenses_categories_last_updated_at %}
+Timestamp when expenses component mapping has been updated for the last time
+{% enddocs %}

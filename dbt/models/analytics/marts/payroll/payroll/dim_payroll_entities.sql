@@ -55,6 +55,35 @@ flag_regular_cycle_closed as (
         and payroll_event_type = 'REGULAR'
 ),
 
+expenses_component_mapping as (
+    select
+        lec.legal_entity_id,
+        max_by(lec.last_updated_by_id, updated_at) as expenses_categories_last_updated_by_id,
+        max(lec.updated_at) as expenses_categories_last_updated_at,
+        count(*) as count_expenses_categories_mapped,
+        case
+            when count_expenses_categories_mapped = 66 then 'MAPPED'
+            when count_expenses_categories_mapped = 0 then 'UNMAPPED'
+            else 'PARTIAL'
+        end as expenses_component_mapping_status
+    from {{ ref('stg_deel_adjustments__legal_entity_categories') }} as lec
+    group by all
+),
+
+expenses_component_mapping_adj as (
+    select
+        ecm.legal_entity_id,
+        ecm.expenses_categories_last_updated_by_id,
+        p.email as expenses_categories_last_updated_by_email,
+        p.name as expenses_categories_last_updated_by_name,
+        ecm.expenses_categories_last_updated_at,
+        ecm.count_expenses_categories_mapped,
+        ecm.expenses_component_mapping_status
+    from expenses_component_mapping as ecm
+        left join {{ ref('dim_profile') }} as p
+            on ecm.expenses_categories_last_updated_by_id = p.profile_id
+),
+
 final as (
     select
         -- IDs
@@ -63,6 +92,7 @@ final as (
         entity_settings.icp_id,
         entities.organization_id,
         entity_settings.payroll_package_policy_id,
+        ecm.expenses_categories_last_updated_by_id,
 
         -- Strings
         entity_settings.experience_type,
@@ -74,6 +104,9 @@ final as (
         countries.payroll_region,
         countries.payroll_subregion,
         countries.payroll_region_tier,
+        ecm.expenses_categories_last_updated_by_email,
+        ecm.expenses_categories_last_updated_by_name,
+        ecm.expenses_component_mapping_status,
 
 
         -- Booleans
@@ -100,11 +133,15 @@ final as (
         -- Dates
         payment_method_update.switched_to_deel_payment_date,
 
+        --Numerics
+        ecm.count_expenses_categories_mapped,
+
         -- Timestamps
         entities.created_at,
         entities.updated_at,
         vm.vendor_entity_created_at,
-        payroll_comp.first_entity_mapped_at as first_mapped_to_payroll_component_at
+        payroll_comp.first_entity_mapped_at as first_mapped_to_payroll_component_at,
+        ecm.expenses_categories_last_updated_at
 
     from entity_settings
         left join entities
@@ -127,6 +164,8 @@ final as (
             on entity_settings.payroll_legal_entity_id = payroll_comp.payroll_legal_entity_id
         left join flag_regular_cycle_closed as rcc
             on entity_settings.payroll_legal_entity_id = rcc.payroll_legal_entity_id
+        left join expenses_component_mapping_adj as ecm
+            on entity_settings.payroll_legal_entity_id = ecm.legal_entity_id
 )
 
 select *

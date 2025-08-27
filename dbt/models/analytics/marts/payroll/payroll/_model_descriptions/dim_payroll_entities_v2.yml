@@ -126,3 +126,28 @@ models:
         description: |
           {{ doc("stg_deel_public__legal_entities__is_fx_config_enabled") }}
           
+        
+      - name: expenses_categories_last_updated_by_id
+        description: |
+          {{ doc("dim_payroll_entities_v2__expenses_categories_last_updated_by_id") }}   
+
+      - name: expenses_categories_last_updated_by_email
+        description: |
+          {{ doc("dim_payroll_entities_v2__expenses_categories_last_updated_by_email") }}   
+
+      - name: expenses_categories_last_updated_by_name
+        description: |
+          {{ doc("dim_payroll_entities_v2__expenses_categories_last_updated_by_name") }}   
+
+      - name: expenses_component_mapping_status
+        description: |
+          {{ doc("dim_payroll_entities_v2__expenses_component_mapping_status") }}   
+
+      - name: count_expenses_categories_mapped
+        description: |
+          {{ doc("dim_payroll_entities_v2__count_expenses_categories_mapped") }}   
+
+      - name: expenses_categories_last_updated_at
+        description: |
+          {{ doc("dim_payroll_entities_v2__expenses_categories_last_updated_at") }}  
+          

@@ -23,3 +23,4 @@ sources:
       - name: adjustment_compliance_issues
       - name: adjustment_ocr_issues
       - name: ocr_results
+      - name: legal_entity_categories
