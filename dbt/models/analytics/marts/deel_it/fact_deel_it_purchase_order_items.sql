@@ -4,7 +4,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_it',
-    tags = ['hofy'],
+    tags = ['bi_daily'],
 ) }}
 
 with final as (
@@ -47,7 +47,7 @@ with final as (
         quantity,
         received_quantity,
         unit_price_amount,
-        unit_price_amount_usd,
+        unit_price_usd as unit_price_amount_usd,
 
         -- booleans
         is_dropship,
@@ -58,7 +58,7 @@ with final as (
         estimated_receive_on,
         ordered_on
 
-    from {{ ref('stg_hofy_s3__purchase_order_items') }}
+    from {{ ref('int_deel_it_purchase_order_items') }}
 
 )
 

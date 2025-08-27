@@ -182,7 +182,7 @@ final as (
             on
                 purchase_orders.ordered_on = fx_rates.apply_on
                 and raw_purchase_order_items.purchase_order_currency = fx_rates.from_currency
-                and fx_rates.to_currency = 'EUR'
+                and fx_rates.to_currency = 'USD'
 
 )
 
