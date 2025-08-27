@@ -459,26 +459,6 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: total_minutes_called {
-    group_label: "Metrics"
-    type: number
-    sql: ${TABLE}.total_minutes_called ;;
-    description: "Sum of minutes spent in a gong call or meeting per day and csm."
-    html:
-    <a target="new" href="/looks/12959?f[gainsight_activity_timeline.activity_date]={{ reporting_date._value }}&f[dim_salesforce_user.email]={{ csm_email._value }}" title="View Activities">{{ total_minutes_called._value }}</a>
-    ;;
-  }
-
-  dimension: total_calls {
-    group_label: "Metrics"
-    type: number
-    sql: ${TABLE}.total_calls ;;
-    description: "Total number of gong call or GS calls/meetings per day and csm."
-    html:
-    <a target="new" href="/looks/12959?f[gainsight_activity_timeline.activity_date]={{ reporting_date._value }}&f[dim_salesforce_user.email]={{ csm_email._value }}" title="View Activities">{{ total_calls._value }}</a>
-    ;;
-  }
-
   dimension: is_csm_ramping_up {
     group_label: "Booleans"
     label: "Is CSM Ramping Up"
@@ -517,6 +497,18 @@ view: cs_workforce_management {
     type: yesno
     sql: ${TABLE}.is_long_term_pto ;;
     description: "Flag indicating whether or not the CSM is in long-term PTO (30 days or longer) as of the reporting date."
+  }
+
+  dimension: minutes_called {
+    type: number
+    sql: ${TABLE}.total_minutes_called ;;
+    hidden: yes
+  }
+
+  dimension: calls {
+    type: number
+    sql: ${TABLE}.total_calls ;;
+    hidden: yes
   }
 
   dimension_group: reporting {

@@ -28,10 +28,13 @@ view: gainsight_activity_timeline {
       activity_timeline_id,
       organization_id,
       sf_owner_id,
-      reporting_category,
       type_name,
-      activity_date,
       subject,
+      duration_in_mins,
+      organization.company_name,
+      dim_salesforce_user.name,
+      dim_salesforce_user.manager_name,
+      source,
       created_date
     ]
   }
@@ -320,6 +323,13 @@ view: gainsight_activity_timeline {
     type: yesno
     sql: ${TABLE}.is_last_high_exec_activity ;;
     description: "Flag for the last high exec activity."
+  }
+
+  dimension: is_conversation_host {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_conversation_host ;;
+    description: "Flag if the activity was hosted by the sf owner id or if id was just a participant."
   }
 
   dimension_group: activity {

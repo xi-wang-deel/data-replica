@@ -519,6 +519,37 @@ view: +cs_workforce_management {
   }
   #----------------------#
 
+  measure: total_minutes_called {
+    group_label: "Metrics"
+    type: sum
+    sql: coalesce(${minutes_called}, 0) ;;
+    description: "Sum of minutes spent in a gong call or meeting per day and csm."
+    html:
+    <a target="new"
+    href="/looks/12959
+    ?f[gainsight_activity_timeline.created_date]={{ _filters['cs_workforce_management.reporting_date'] | url_encode }}
+    &f[dim_salesforce_user.email]={{ csm_email._value | url_encode }}"
+    title="View Activities">
+    {{ total_minutes_called._value }}
+    </a>
+    ;;
+  }
+
+  measure: total_calls {
+    group_label: "Metrics"
+    type: sum
+    sql: coalesce(${calls}, 0) ;;
+    description: "Total number of gong call or GS calls/meetings per day and csm."
+    html:
+    <a target="new"
+    href="/looks/12959
+    ?f[gainsight_activity_timeline.created_date]={{ _filters['cs_workforce_management.reporting_date'] | url_encode }}
+    &f[dim_salesforce_user.email]={{ csm_email._value | url_encode }}"
+    title="View Activities">
+    {{ total_calls._value }}
+    </a>
+    ;;
+  }
 #}
 
 }
