@@ -7,9 +7,9 @@ models:
     description: >
       Generates yesterday’s per-template recipient breakdown for high-send alerts (>5 emails/user/day, after cooldown).
     columns:
-      - name: alert_date
+      - name: date
         description: |
-          {{ doc('alert_email_template_spam_recipients_csv__alert_date') }}
+          {{ doc('alert_email_template_spam_recipients_csv__date') }}
       - name: template_name
         description: |
           {{ doc('alert_email_template_spam_recipients_csv__template_name') }}

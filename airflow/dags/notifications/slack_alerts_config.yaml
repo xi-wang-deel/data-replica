@@ -595,7 +595,7 @@
   owner: connectivity
   type: query_output_to_message
   schedule_interval: '0 6 * * *'
-  channel: U05RNF03MN3
+  channel: C0999S652DR
   message: ''
   model: alert_email_template_spam_cooldown
 
@@ -603,7 +603,7 @@
   owner: connectivity
   type: send_query_results
   schedule_interval: '2 6 * * *'
-  channel: U05RNF03MN3
+  channel: C0999S652DR
   model: alert_email_template_spam_recipients_csv
   message: 'Full recipient list for yesterday’s high send volume alerts. Please review and follow up. (CSV attached)'
 

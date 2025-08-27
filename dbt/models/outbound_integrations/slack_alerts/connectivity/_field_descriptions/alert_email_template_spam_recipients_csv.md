@@ -1,6 +1,6 @@
 # alert_email_template_spam_recipients_csv
 
-{% docs alert_email_template_spam_recipients_csv__alert_date %}
+{% docs alert_email_template_spam_recipients_csv__date %}
 Date when the alert was generated
 {% enddocs %}
 

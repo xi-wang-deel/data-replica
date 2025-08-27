@@ -151,7 +151,7 @@ eligible as (  -- strict cooldown: suppress if any prior exists in window
 )
 
 select
-    daily_counts.alert_date,
+    daily_counts.alert_date as date,
     daily_counts.email_template_name as template_name,
     eligible.owner_slack_team as owner,
     daily_counts.recipient_key as recipient_email,
