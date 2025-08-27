@@ -1,0 +1,167 @@
+-- alert_email_template_spam_recipients_csv
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts'],
+) }}
+
+{% set irrelevant_templates = 
+    'WITHDRAWAL_TRACKER_NOTIFICATION_ETA_UPDATE_FAILURE_OTHERS', 'CONTRACTOR_RECEIVED_PAYMENT', 
+    'CLIENT_CDD_ENTITY_VERIFIED'
+%}
+
+with bounds as ( -- Date bounds for rolling 7 days
+
+    select
+        dateadd(day, -7, current_date) as start_day,
+        dateadd(day, -1, current_date) as end_day
+
+),
+
+fact_emails as ( -- Base email data filtered for non-test, enabled templates
+
+    select
+        email_sent_at::date as sent_date,
+        email_template_name,
+        email_template_owner_team,
+        lower(trim(email_address)) as recipient_key
+    from {{ ref('fact_emails') }}
+    where
+        is_test_email = false
+        and is_template_disabled = false
+        and has_sent = true
+        and email_source = 'aws'
+        and {{ exclude_internal_emails('email_address') }}
+        and email_template_name not in {{ irrelevant_templates }}  -- exclude irrelevant templates
+
+),
+
+dim_templates as ( -- Template metadata with owner team information
+
+    select distinct
+        template_name as email_template_name,
+        owner_team,
+        owner_slack_group_id,
+        owner_slack_team,
+        template_description,
+        audiences as audience
+    from {{ ref('dim_notification_templates') }}
+    where
+        is_mandatory = false -- exclude mandatory templates
+        and template_name not in {{ irrelevant_templates }}  -- exclude irrelevant templates
+
+),
+
+daily_counts as ( -- Daily per-user sends per template
+
+    select
+        fact_emails.sent_date as alert_date,
+        fact_emails.email_template_name,
+        coalesce(nullif(fact_emails.email_template_owner_team, ''), dim_templates.owner_team) as owner_team,
+        dim_templates.owner_slack_group_id,
+        dim_templates.owner_slack_team,
+        dim_templates.audience,
+        dim_templates.template_description,
+        fact_emails.recipient_key,
+        count(*) as sends_per_user
+    from fact_emails
+        inner join bounds
+            on
+                fact_emails.sent_date >= bounds.start_day
+                and fact_emails.sent_date <= bounds.end_day
+        left join dim_templates on fact_emails.email_template_name = dim_templates.email_template_name
+    group by all
+
+),
+
+templates_over_threshold as ( -- Templates exceeding default per-user/day threshold
+
+    select
+        alert_date,
+        email_template_name,
+        owner_team,
+        owner_slack_group_id,
+        owner_slack_team,
+        audience,
+        template_description,
+        count(distinct recipient_key) as affected_users
+    from daily_counts
+    where sends_per_user > 5 -- default per-user/day threshold
+    group by all
+
+),
+
+-- ===== 2) Cooldown (strict 6-day) =====
+base as (  -- yesterday’s candidates
+
+    select
+        alert_date,
+        email_template_name,
+        owner_team,
+        owner_slack_group_id,
+        owner_slack_team,
+        audience,
+        template_description,
+        affected_users
+    from templates_over_threshold
+    where alert_date = dateadd(day, -1, current_date)
+
+),
+
+recent as (  -- any alert for same template in prior 6 days
+
+    select
+        email_template_name,
+        max(alert_date) as last_alert_date
+    from templates_over_threshold
+    where alert_date between dateadd(day, -7, current_date) and dateadd(day, -2, current_date)
+    group by 1
+
+),
+
+eligible as (  -- strict cooldown: suppress if any prior exists in window
+    select
+        base.alert_date,
+        base.email_template_name,
+        base.owner_team,
+        base.owner_slack_group_id,
+        base.owner_slack_team,
+        case
+            when base.owner_slack_group_id is not null
+                then '<!subteam^' || base.owner_slack_group_id || '|@' || regexp_replace(base.owner_slack_team, '^@', '') || '>'
+            when base.owner_slack_team is not null
+                then '@' || regexp_replace(base.owner_slack_team, '^@', '')
+            else coalesce(base.owner_team, 'unknown')
+        end as owner,
+        base.audience,
+        base.template_description,
+        base.affected_users,
+        case
+            when base.affected_users >= 50 then '🔴'
+            when base.affected_users >= 10 then '🟠'
+            else '🟡'
+        end as severity_emoji
+    from base
+        left join recent  -- noqa
+            on base.email_template_name = recent.email_template_name
+    where recent.email_template_name is null
+
+)
+
+select
+    daily_counts.alert_date,
+    daily_counts.email_template_name as template_name,
+    eligible.owner_slack_team as owner,
+    daily_counts.recipient_key as recipient_email,
+    daily_counts.sends_per_user as sends
+from daily_counts
+    inner join eligible
+        on
+            daily_counts.alert_date = eligible.alert_date
+            and daily_counts.email_template_name = eligible.email_template_name
+where
+    daily_counts.alert_date = dateadd(day, -1, current_date)
+    and daily_counts.sends_per_user > 5
+order by 2, 5 desc, 4

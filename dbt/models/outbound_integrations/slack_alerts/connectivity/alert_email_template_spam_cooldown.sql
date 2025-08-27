@@ -7,6 +7,11 @@
     tags = ['slack_alerts'],
 ) }}
 
+{% set irrelevant_templates = 
+    'WITHDRAWAL_TRACKER_NOTIFICATION_ETA_UPDATE_FAILURE_OTHERS', 'CONTRACTOR_RECEIVED_PAYMENT', 
+    'CLIENT_CDD_ENTITY_VERIFIED'
+%}
+
 with bounds as ( -- Date bounds for rolling 7 days
 
     select
@@ -29,6 +34,7 @@ fact_emails as ( -- Base email data filtered for non-test, enabled templates
         and has_sent = true
         and email_source = 'aws'
         and {{ exclude_internal_emails('email_address') }}
+        and email_template_name not in {{ irrelevant_templates }}  -- exclude irrelevant templates
 
 ),
 
@@ -42,8 +48,9 @@ dim_templates as ( -- Template metadata with owner team information
         template_description,
         audiences as audience
     from {{ ref('dim_notification_templates') }}
-    where is_mandatory = false -- exclude mandatory templates
-    and template_name != 'WITHDRAWAL_TRACKER_NOTIFICATION_ETA_UPDATE_FAILURE_OTHERS'
+    where
+        is_mandatory = false -- exclude mandatory templates
+        and template_name not in {{ irrelevant_templates }}  -- exclude irrelevant templates
 
 ),
 
@@ -144,8 +151,7 @@ eligible as (  -- strict cooldown: suppress if any prior exists in window
 )
 -- noqa: disable=all
 select
-    severity_emoji || ' High send volume alert' || char(10) ||
-    '>5 emails to the same email recipient in one day' || char(10) ||
+    severity_emoji || ' High send volume alert (>5 emails to the same email recipient in one day)' || char(10) ||
     'Template: ' || email_template_name || char(10) ||
     iff(eligible.template_description is not null
         and eligible.template_description != 'todo',
@@ -153,6 +159,7 @@ select
     '') ||
     'Owner: ' || owner || char(10) ||
     'Audience: ' || coalesce(to_varchar(audience), 'unknown') || char(10) ||
-    'Affected email recipients: ' || affected_users as message
+    'Affected email recipients: ' || eligible.affected_users || char(10) ||
+    'Full recipient list attached as CSV.' as message
 from eligible
 order by affected_users desc, email_template_name

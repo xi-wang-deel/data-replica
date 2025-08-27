@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: alert_email_template_spam_recipients_csv
+    config:
+      group: connectivity
+    description: >
+      Generates yesterday’s per-template recipient breakdown for high-send alerts (>5 emails/user/day, after cooldown).
+    columns:
+      - name: alert_date
+        description: |
+          {{ doc('alert_email_template_spam_recipients_csv__alert_date') }}
+      - name: template_name
+        description: |
+          {{ doc('alert_email_template_spam_recipients_csv__template_name') }}
+      - name: owner
+        description: |
+          {{ doc('alert_email_template_spam_recipients_csv__owner') }}
+      - name: recipient_email
+        description: |
+          {{ doc('alert_email_template_spam_recipients_csv__recipient_email') }}
+      - name: sends
+        description: |
+          {{ doc('alert_email_template_spam_recipients_csv__sends') }}
