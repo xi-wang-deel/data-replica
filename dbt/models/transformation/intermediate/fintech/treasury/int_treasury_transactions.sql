@@ -1,15 +1,21 @@
 -- int_treasury_transactions
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
     unique_key = 'financial_transaction_id',
     schema = 'fintech',
-    tags = ['quicksync']
+    transient = false,
+    incremental_strategy='delete+insert',
+    on_schema_change = 'sync_all_columns',
+    tags = ['quicksync', 'daily_full_refresh']
 ) }}
 
 with financial_transactions as (
-    select *
-    from {{ ref('stg_deel_treasury__financial_transactions') }}
+    select t.*
+    from {{ ref('stg_deel_treasury__financial_transactions') }} as t
+    {% if is_incremental() %} --noqa
+        where t._fivetran_synced >= (select dateadd(day, -1, max(uploaded_at)) from {{ this }}) --noqa
+    {% endif %} --noqa
 ),
 
 payments_transactions as (
