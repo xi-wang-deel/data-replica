@@ -42,7 +42,7 @@ view: +monthly_employee_benefits_healthcare {
       ELSE ${invoice_health_allowance_plan_cost}
     END ;;
     value_format_name: decimal_2
-    description: "Cost of health insurance plan based on invoice"
+    description: "Total amount invoiced for healthcare plan"
   }
 
   dimension: invoice_health_allowance_markup_dynamic {
@@ -56,6 +56,19 @@ view: +monthly_employee_benefits_healthcare {
     END ;;
     value_format_name: decimal_2
     description: "Markup on health insurance plan cost based on invoice calculated as 5% of total"
+  }
+
+  dimension: invoice_net_amount_dynamic {
+    label: "Invoice net amount"
+    type: number
+    group_label: "Dynamic amounts"
+    sql:
+    CASE
+      WHEN {% parameter usd_toggle %} THEN ${invoice_net_amount} * ${exchange_rate}
+      ELSE ${invoice_net_amount}
+    END ;;
+    value_format_name: decimal_2
+    description: "Invoiced amount without the 5% markup"
   }
 
   dimension: allianz_total_cost_dynamic {
@@ -82,6 +95,19 @@ view: +monthly_employee_benefits_healthcare {
     END ;;
     value_format_name: decimal_2
     description: "Allianz fixed fee"
+  }
+
+  dimension: allianz_net_amount_dynamic {
+    label: "Allianz net amount"
+    type: number
+    group_label: "Dynamic amounts"
+    sql:
+    CASE
+      WHEN {% parameter usd_toggle %} THEN ${allianz_net_amount}
+      ELSE ${allianz_net_amount} / ${exchange_rate}
+    END ;;
+    value_format_name: decimal_2
+    description: "Allianz amount + 5 USD fixed fee"
   }
 
   dimension: full_contract_coverage_cost_dynamic {

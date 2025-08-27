@@ -101,6 +101,12 @@ view: monthly_employee_benefits_healthcare {
     description: "Type of the amount match between Allianz, Contract and Invoice"
   }
 
+  dimension: group_description {
+    type: string
+    sql: ${TABLE}.group_description ;;
+    description: "Reconciliation grouping for identifying problem areas"
+  }
+
   dimension: number_of_dependents_on_plan {
     type: number
     sql: ${TABLE}.number_of_dependents_on_plan ;;
@@ -174,6 +180,14 @@ view: monthly_employee_benefits_healthcare {
     description: "5 USD fixed fee (unless total cost reported by allianz is <= 0)"
   }
 
+  dimension: allianz_net_amount {
+    type: number
+    group_label: "Amounts"
+    sql: ${TABLE}.allianz_net_amount ;;
+    value_format_name: usd
+    description: "Allianz amount with fee (5 USD)"
+  }
+
   dimension: exchange_rate {
     type: number
     sql: ${TABLE}.exchange_rate ;;
@@ -195,6 +209,14 @@ view: monthly_employee_benefits_healthcare {
     sql: ${TABLE}.invoice_health_allowance_markup ;;
     value_format_name: decimal_2
     description: "Markup on health insurance plan cost based on invoice calculated as 5% of total in local currency"
+  }
+
+  dimension: invoice_net_amount {
+    type: number
+    group_label: "Amounts"
+    sql: ${TABLE}.invoice_net_amount ;;
+    value_format_name: decimal_2
+    description: "Invoice amount without the markup (5%)"
   }
 
   dimension: number_of_duplicate_records {
