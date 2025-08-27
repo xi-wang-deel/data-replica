@@ -51,3 +51,7 @@ Boolean that flags if the activity is one of these 'Meeting', 'Client Visit', 'C
 {% docs stg_gainsight_deel__activity_timeline__is_last_high_exec_activity %}
 Boolean to flag the last is_high_exec_activity per account ordered by created at timestamp.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__is_conversation_host %}
+Boolean to flag if the conversation in Gong was led/hosted by this owner id or if they were a participant.
+{% enddocs %}

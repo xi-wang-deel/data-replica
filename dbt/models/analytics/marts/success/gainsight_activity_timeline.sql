@@ -59,6 +59,7 @@ final as (
         is_high_engagement,
         is_high_exec_activity,
         is_last_high_exec_activity,
+        is_conversation_host,
 
         -- Numerics
         duration_in_mins,

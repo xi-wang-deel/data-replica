@@ -240,3 +240,7 @@ models:
       - name: is_last_high_exec_activity
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_last_high_exec_activity") }}
+      
+      - name: is_conversation_host
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_conversation_host") }}

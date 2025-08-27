@@ -49,6 +49,7 @@ with gs_activity_timeline as (
         act.is_declined_qbr_meeting,
         act.is_submitted_referral,
         act.is_decision_maker_attended,
+        null as is_conversation_host,
         act.duration_in_mins,
         act.activity_date,
         act.created_date,
@@ -71,35 +72,37 @@ with gs_activity_timeline as (
 gong_activities as (
     select
         gc.*,
-        cc.object_id as sf_account_id,
-        org.organization_id
+        split_part(gc.salesforce_account_id_list, ' | ', 1) as sf_account_id,
+        org.organization_id,
+        case
+            -- even if is_meeting is true, we'll consider it a call
+            when gc.is_call then 'Call'
+            -- the meeting was scheduled, but the call was not registered
+            when gc.is_meeting and not gc.is_call then 'Meeting'
+        end as type_name
     from {{ ref('int_gong_conversations') }} as gc
-        left join {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cc
-            on gc.conversation_key = cc.conversation_key
-        left join {{ ref('stg_gong_data_cloud__calls') }} as call
-            on gc.conversation_key = call.conversation_key
         left join {{ ref('stg_salesforce_deel__accounts') }} as org
-            on cc.object_id = org.account_id
+            on sf_account_id = org.account_id
     where
-        cc.object_type = 'account'
-        and lower(call.status) = 'completed'
-        and gc.only_deel_attendees = false
-    -- Some calls are linked to two accounts, we only take one
-    qualify row_number() over (partition by gc.salesforce_user_id_list, gc.conversation_id order by call.call_start_date desc) = 1
+        gc.only_deel_attendees = false
+        and gc.number_of_attendees > 1
 ),
 
 gong_activities_exploded_sf_user as (
     -- This explodes the activities at participant id level
     select
         trim(f.value) as sf_owner_id,
+        case when sf_owner_id = owner_salesforce_user_id then true else false end as is_conversation_host,
         gong_activities.*
     from gong_activities,
         lateral flatten(input => split(gong_activities.salesforce_user_id_list, '|')) as f
+    -- A salesforce_user_id can be associated multiple times to the same call, this removes the dups
+    qualify (row_number() over ( partition by unique_key, sf_owner_id order by sf_owner_id)) = 1
 ),
 
 gong_activity_timeline as (
     select
-        {{ dbt_utils.generate_surrogate_key(['conversation_id', 'sf_owner_id']) }} as activity_timeline_id,
+        {{ dbt_utils.generate_surrogate_key(['unique_key', 'sf_owner_id']) }} as activity_timeline_id,
         null as sf_creator_id,
         null as sf_last_modifier_id,
         null as gs_creator_id,
@@ -113,7 +116,7 @@ gong_activity_timeline as (
         null as user_email,
         null as user_name,
         null as notes_plain_text,
-        'Call' as type_name,
+        type_name,
         null as reporting_category,
         'Gong' as source,
         null as notes,
@@ -138,6 +141,7 @@ gong_activity_timeline as (
         null as is_declined_qbr_meeting,
         null as is_submitted_referral,
         null as is_decision_maker_attended,
+        is_conversation_host,
         call_duration_minutes as duration_in_mins,
         conversation_start_date as activity_date,
         conversation_start_date as created_date,
@@ -275,6 +279,7 @@ final as (
         act.is_high_engagement,
         act.is_high_exec_activity,
         act.is_last_high_exec_activity,
+        act.is_conversation_host,
 
         -- Numerics
         act.duration_in_mins,
