@@ -42,7 +42,7 @@ view: rpt_cs_headcount_planning {
     label: "CSM Region Final"
     type: string
     sql: ${TABLE}.csm_region_final ;;
-    description: "CSM Region, based on the most popular Account Owner Region among their organizations."
+    description: "Final CSM Region, equal to the CSM's region in Salesforce (CSM Region)."
   }
 
   dimension: count_csms_ {

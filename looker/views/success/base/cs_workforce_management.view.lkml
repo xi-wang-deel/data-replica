@@ -55,12 +55,44 @@ view: cs_workforce_management {
     description: "Email address of the CSM."
   }
 
+  dimension: csm_region {
+    group_label: "String Dimensions"
+    label: "CSM Region"
+    type: string
+    sql: ${TABLE}.csm_region ;;
+    description: "Region of the organization's CSM."
+  }
+
+  dimension: csm_sub_region {
+    group_label: "String Dimensions"
+    label: "CSM Sub-Region"
+    type: string
+    sql: ${TABLE}.csm_sub_region ;;
+    description: "Sub-Region of the organization's CSM."
+  }
+
+  dimension: csm_bob_region {
+    group_label: "String Dimensions"
+    label: "CSM BoB Region"
+    type: string
+    sql: ${TABLE}.csm_bob_region ;;
+    description: "CSM 'book-of-business' Region, based on the most popular Account Owner Region among their organizations."
+  }
+
+  dimension: csm_bob_sub_region {
+    group_label: "String Dimensions"
+    label: "CSM BoB Sub-Region"
+    type: string
+    sql: ${TABLE}.csm_bob_sub_region ;;
+    description: "CSM 'book-of-business' Sub-Region, based on the most popular Account Owner Sub-Region among their organizations."
+  }
+
   dimension: csm_region_final {
     group_label: "String Dimensions"
     label: "CSM Region Final"
     type: string
     sql: ${TABLE}.csm_region_final ;;
-    description: "CSM Region, based on the most popular Account Owner Region among their organizations."
+    description: "Final CSM Region, equal to the CSM's region in Salesforce (CSM Region)."
   }
 
   dimension: csm_sub_region_final {
@@ -68,7 +100,7 @@ view: cs_workforce_management {
     label: "CSM Sub-Region Final"
     type: string
     sql: ${TABLE}.csm_sub_region_final ;;
-    description: "CSM Sub-Region, based on the most popular Account Owner Sub-Region among their organizations."
+    description: "Final CSM Sub-Region, equal to the CSM's region in Salesforce (CSM Region)."
   }
 
   dimension: csm_manager_name {

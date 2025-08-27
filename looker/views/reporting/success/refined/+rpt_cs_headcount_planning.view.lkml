@@ -187,6 +187,21 @@ view: +rpt_cs_headcount_planning {
     value_format_name: decimal_0
   }
 
+  dimension: dynamic_count_organizations {
+    group_label: "Numeric Dimensions"
+    label: "Dynamic Count Organizations"
+    description: "Count of organizations based on the selected parameter."
+    sql:
+      {% if count_organizations_total_calculation_parameter._parameter_value == 'count_organizations' %}
+        ${count_organizations}
+      {% elsif count_organizations_total_calculation_parameter._parameter_value == 'count_organizations_product_weight' %}
+        ${count_organizations_product_weight}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
   dimension: count_csms_over_capacity_org_count {
     group_label: "Numeric Dimensions"
     label: "Count CSMs Over-Capacity (Org. Count)"
@@ -262,6 +277,24 @@ view: +rpt_cs_headcount_planning {
     value_format_name: decimal_0
   }
 
+  dimension: dynamic_count_organizations_delta_ {
+    group_label: "Numeric Dimensions"
+    label: "Dynamic Count Organizations Delta"
+    description: "Difference between the maximum number of total logos and the count of organizations based on the selected parameter."
+    sql: ${max_logos_total_} - ${dynamic_count_organizations};;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: dynamic_headcount_delta_ {
+    group_label: "Numeric Dimensions"
+    label: "Dynamic Headcount Delta"
+    description: "Difference between available headcount and required headcount, taking into account the maximum number of logos and the count of organizations based on the selected parameter."
+    sql: ${dynamic_count_organizations_delta_} / nullif(${max_logos_per_csm_}, 0) ;;
+    type: number
+    value_format_name: decimal_1
+  }
+
 #}
 
 ##################
@@ -333,8 +366,8 @@ view: +rpt_cs_headcount_planning {
     group_label: "Workload Metrics"
     label: "Dynamic Count Organizations Delta"
     description: "Difference between the maximum number of total logos and the count of total organizations based on the selected parameter."
-    sql: ${max_logos_total} - ${dynamic_count_organizations_total};;
-    type: number
+    sql: ${dynamic_count_organizations_delta_};;
+    type: sum
     value_format_name: decimal_0
   }
 
@@ -460,8 +493,8 @@ view: +rpt_cs_headcount_planning {
     group_label: "Headcount Metrics"
     label: "Dynamic Headcount Delta"
     description: "Difference between available headcount and required headcount, taking into account the maximum number of logos and the count of total organizations based on the selected parameter."
-    sql: ${dynamic_count_organizations_delta} / nullif(${max_logos_per_csm}, 0) ;;
-    type: number
+    sql: ${dynamic_headcount_delta_};;
+    type: sum
     value_format_name: decimal_1
   }
 
