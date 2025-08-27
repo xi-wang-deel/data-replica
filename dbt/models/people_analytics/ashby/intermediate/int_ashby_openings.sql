@@ -65,8 +65,8 @@ hired_candidates as ( -- The openings are 1:1 to headcount, so each opening can 
         left join deelers_info as di
             on
                 c.candidate_email_address = di.personal_email
-                -- or ov.identifier = di.ats_request_number -- there are some duplicated ats request numbers. This was flagged to TA and will uncomment this snippet when it's solved
-                -- or trim(lower(c.candidate_name)) = trim(lower(di.preferred_name)) -- we have homonymous, the data was being duplicated 
+                or ov.identifier = di.ats_request_number -- there are some duplicated ats request numbers. This was flagged to TA and will uncomment this snippet when it's solved
+                or trim(lower(c.candidate_name)) = trim(lower(di.preferred_name)) -- we have homonymous, the data was being duplicated 
     where a.application_status = 'hired'
 ),
 
@@ -195,7 +195,6 @@ final as (
         o.employment_type,
         b.employment_type_fte_ic,
         b.hc_type,
-        b.deel_job_profile,
         b.sales_job_profile,
         b.prm_pim_family,
 
@@ -224,7 +223,6 @@ final as (
 
         -- Finance & Department Info
         b.finance_department,
-        b.entity,
         b.country_tier,
         b.prm_pim_country,
 
@@ -263,7 +261,9 @@ final as (
         left join team_mapped as tm on o.team_id = tm.team_id
         left join job_user_id as jui
             on o.job_id = jui.job_id
+    qualify count(*) over (partition by o.opening_id) < 2 -- removes homonymous or duplicate ats number openings
 )
 
-select * from final
+select *
+from final
 where identifier != 'TEST-633' -- removes test opening 

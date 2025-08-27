@@ -41,7 +41,7 @@ models:
 
       - name: priority
         description: |
-          {{ doc('int_ashby_openings__priority') }}
+          {{ doc('int_ashby_openings_custom_fields__priority') }}
 
       - name: time_to_fill
         description: |
@@ -49,7 +49,7 @@ models:
 
       - name: is_backfill
         description: |
-          {{ doc('int_ashby_openings__is_backfill') }}
+          {{ doc('int_ashby_openings_custom_fields__is_backfill') }}
 
       - name: team_name
         description: |
@@ -69,23 +69,23 @@ models:
 
       - name: employment_type
         description: |
-          {{ doc('int_ashby_openings__employment_type') }}
+          {{ doc('int_ashby_openings_custom_fields__employment_type') }}
 
       - name: employment_type_fte_ic
         description: |
-          {{ doc('int_ashby_openings__employment_type_fte_ic') }}
+          {{ doc('int_ashby_openings_custom_fields__employment_type_fte_ic') }}
 
       - name: hc_type
         description: |
-          {{ doc('int_ashby_openings__hc_type') }}
+          {{ doc('int_ashby_openings_custom_fields__hc_type') }}
 
       - name: prm_pim_family
         description: |
-          {{ doc('int_ashby_openings__prm_pim_family') }}
+          {{ doc('int_ashby_openings_custom_fields__prm_pim_family') }}
 
       - name: sales_lead
         description: |
-          {{ doc('int_ashby_openings__sales_lead') }}
+          {{ doc('int_ashby_openings_custom_fields__sales_lead') }}
 
       - name: target_hire_date
         description: |
@@ -93,43 +93,43 @@ models:
 
       - name: target_hire_month
         description: |
-          {{ doc('int_ashby_openings__target_hire_month') }}
+          {{ doc('int_ashby_openings_custom_fields__target_hire_month') }}
 
       - name: custom_field_target_hire_date
         description: |
-          {{ doc('int_ashby_openings__custom_field_target_hire_date') }}
+          {{ doc('int_ashby_openings_custom_fields__custom_field_target_hire_date') }}
 
       - name: finance_department
         description: |
-          {{ doc('int_ashby_openings__finance_department') }}
+          {{ doc('int_ashby_openings_custom_fields__finance_department') }}
 
       - name: country_tier
         description: |
-          {{ doc('int_ashby_openings__country_tier') }}
+          {{ doc('int_ashby_openings_custom_fields__country_tier') }}
 
       - name: prm_pim_country
         description: |
-          {{ doc('int_ashby_openings__prm_pim_country') }}
+          {{ doc('int_ashby_openings_custom_fields__prm_pim_country') }}
 
       - name: department_head
         description: |
-          {{ doc('int_ashby_openings__department_head') }}
+          {{ doc('int_ashby_openings_custom_fields__department_head') }}
 
       - name: director
         description: |
-          {{ doc('int_ashby_openings__director') }}
+          {{ doc('int_ashby_openings_custom_fields__director') }}
 
       - name: compensation_range
         description: |
-          {{ doc('int_ashby_openings__compensation_range') }}
+          {{ doc('int_ashby_openings_custom_fields__compensation_range') }}
 
       - name: change_date
         description: |
-          {{ doc('int_ashby_openings__change_date') }}
+          {{ doc('int_ashby_openings_custom_fields__change_date') }}
 
       - name: backfill_name
         description: |
-          {{ doc('int_ashby_openings__backfill_name') }}
+          {{ doc('int_ashby_openings_custom_fields__backfill_name') }}
 
       - name: worker_id
         description: |
