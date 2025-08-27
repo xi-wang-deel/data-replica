@@ -23,10 +23,6 @@ with raw_organizations as (
         created_at,
         customer_since,
         currency,
-        mdm_enabled,
-        mdm_count,
-        mdm_fee_amount,
-        mdm_fee_currency,
         device_config_required,
         laptop_config_fee_amount,
         laptop_config_fee_currency,
@@ -44,6 +40,24 @@ with raw_organizations as (
         byod_storage_fee_amount,
         byod_storage_fee_currency
     from {{ ref('stg_deel_it_public__organizations') }}
+
+),
+
+raw_subscriptions as (
+    -- Extract MDM subscription details for active organizations
+    -- Filters for current MDM subscriptions that are active today and not deleted
+    select
+        organization_id,
+        true as mdm_enabled,
+        quantity as mdm_count,
+        unit_price_amount as mdm_fee_amount,
+        unit_price_currency as mdm_fee_currency
+    from {{ ref('stg_deel_it_public__subscriptions') }}
+    where
+        billing_type = 'mdm' 
+        --coalesce is used to handle the case where the end_on is null, which means the subscription is active indefinitely
+        and current_date between start_date and coalesce(end_date, current_date())
+        and deleted_at is null
 
 ),
 
@@ -463,10 +477,10 @@ final as (
         org_first_order_dates.first_order_plus_3_months,
         coalesce(accounts.handover_date, dateadd(month, 3, org_first_order_dates.first_order_date)) as handover_date,
         raw_organizations.currency,
-        raw_organizations.mdm_enabled,
-        raw_organizations.mdm_count,
-        raw_organizations.mdm_fee_amount,
-        raw_organizations.mdm_fee_currency,
+        raw_subscriptions.mdm_enabled,
+        raw_subscriptions.mdm_count,
+        raw_subscriptions.mdm_fee_amount,
+        raw_subscriptions.mdm_fee_currency,
         raw_organizations.device_config_required,
         raw_organizations.laptop_config_fee_amount,
         raw_organizations.laptop_config_fee_currency,
@@ -591,6 +605,8 @@ final as (
             on raw_organizations.id = hofy_agent.organization_id
         left join cohorts
             on raw_organizations.id = cohorts.organization_id
+        left join raw_subscriptions
+            on raw_organizations.id = raw_subscriptions.organization_id
 
 )
 

@@ -48,22 +48,6 @@ TBD
 TBD
 {% enddocs %}
 
-{% docs stg_deel_it_public__organizations__mdm_enabled %}
-TBD
-{% enddocs %}
-
-{% docs stg_deel_it_public__organizations__mdm_count %}
-TBD
-{% enddocs %}
-
-{% docs stg_deel_it_public__organizations__mdm_fee_amount %}
-TBD
-{% enddocs %}
-
-{% docs stg_deel_it_public__organizations__mdm_fee_currency %}
-TBD
-{% enddocs %}
-
 {% docs stg_deel_it_public__organizations__device_config_required %}
 TBD
 {% enddocs %}

@@ -69,3 +69,4 @@ sources:
       - name: audit_logs
       - name: hris_employees
       - name: admins
+      - name: subscriptions
