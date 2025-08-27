@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: rpt_us_clients
+    config:
+      group: payments
+    description:  |
+
+      Reporting model showing data for US clients contractors, related to wallets and payments.
+
+    columns:
+      - name: legal_entity_id
+        description: |
+          {{ doc("rpt_us_clients__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: duns
+        description: |
+          {{ doc("stg_deel_public__legal_entities__registration_number") }}
+
+      - name: ein
+        description: |
+          {{ doc("stg_deel_public__legal_entities__vat_id") }}
+
+      - name: ein_status
+        description: |
+          {{ doc("rpt_us_clients__ein_status") }}
+
+      - name: has_ubo
+        description: |
+          {{ doc("rpt_us_clients__has_ubo") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_deel_public__legal_entities__industry") }}
+
+      - name: is_active_in_alviere
+        description: |
+          {{ doc("rpt_us_clients__is_active_in_alviere") }}
+
+      - name: is_exceeding_alviere_limits
+        description: |
+          {{ doc("rpt_us_clients__is_exceeding_alviere_limits") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("rpt_us_clients__legal_entity_name") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+
+      - name: postal_address_city
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_city") }}
+
+      - name: postal_address_country
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_country") }}
+
+      - name: postal_address_province
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_province") }}
+
+      - name: postal_address_street
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_street") }}
+
+      - name: sic_number
+        description: |
+          {{ doc("stg_deel_public__legal_entities__sic_number") }}
+
+      - name: alviere_ach_payment_amount
+        description: |
+          {{ doc("rpt_us_clients__alviere_ach_payment_amount") }}
+
+      - name: alviere_push_payment_amount
+        description: |
+          {{ doc("rpt_us_clients__alviere_push_payment_amount") }}
+
+      - name: total_active_contractors
+        description: |
+          {{ doc("rpt_us_clients__total_active_contractors") }}
+
+      - name: total_usc_wallet_enabled
+        description: |
+          {{ doc("rpt_us_clients__total_usc_wallet_enabled") }}
+
+      - name: upcoming_usc_payment
+        description: |
+          {{ doc("rpt_us_clients__upcoming_usc_payment") }}
+
+      - name: usc_last_3_months_amount
+        description: |
+          {{ doc("rpt_us_clients__usc_last_3_months_amount") }}
+
+      - name: wallet_status
+        description: |
+          {{ doc("rpt_us_clients__wallet_status") }}

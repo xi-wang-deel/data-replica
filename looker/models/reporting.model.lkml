@@ -12,6 +12,8 @@ include: "../views/reporting/*/*/*rpt_currency_balance_daily.view.lkml"
 include: "../views/reporting/*/*/*rpt_product_pipeline_sales_forecast.view.lkml"
 include: "../views/reporting/*/*/*rpt_product_pipeline_onboardings_forecast.view.lkml"
 include: "../views/reporting/*/*/*rpt_product_pipeline_stage_analysis.view.lkml"
+include: "../views/reporting/payments/base/rpt_us_clients.view.lkml"
+include: "../views/reporting/payments/base/rpt_usc_contractors.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
@@ -81,6 +83,16 @@ explore: rpt_deel_user_conversations {
 explore: rpt_currency_balance_daily {
   label: "Daily Currency Balance"
   description: "The main goal of this table is to calculate projected balance revenue to assess Pay-Ins 2024 Q1 O1KR2."
+}
+
+explore: rpt_us_clients {
+  label: "USC Clients"
+  description: "Reporting model about US clients and their contractors, related to payments and wallets."
+}
+
+explore: rpt_usc_contractors {
+  label: "US Contractors"
+  description: "Reporting model about US contractors, related to payments and wallets."
 }
 
 explore: rpt_product_pipeline_sales_forecast {
