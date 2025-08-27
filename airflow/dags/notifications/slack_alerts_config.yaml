@@ -599,12 +599,12 @@
   message: ''
   model: alert_email_template_spam_cooldown
 
-- name: alert_email_template_spam_recipients_csv
+- name: alert_email_template_high_send_recipients
   owner: connectivity
   type: send_query_results
   schedule_interval: '2 6 * * *'
   channel: C0999S652DR
-  model: alert_email_template_spam_recipients_csv
+  model: alert_email_template_high_send_recipients
   message: 'Full recipient list for yesterday’s high send volume alerts. Please review and follow up. (CSV attached)'
 
 - name: zendesk_abusive_worker_alert

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: alert_email_template_spam_recipients_csv
+  - name: alert_email_template_high_send_recipients
     config:
       group: connectivity
     description: >

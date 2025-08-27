@@ -1,4 +1,4 @@
--- alert_email_template_spam_recipients_csv
+-- alert_email_template_high_send_recipients
 
 {{ config(
     materialized = 'table',
