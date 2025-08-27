@@ -8,7 +8,9 @@
 ) }}
 
 with final as (
-    select * from {{ ref('int_targets_horseman_region_segment_daily') }}
+    select *
+    from {{ ref('int_targets_horseman_region_segment_daily') }}
+    where qualifying_source_category != 'no_qualifying_source_category_attributed'
 )
 
 select * from final

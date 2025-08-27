@@ -25,7 +25,7 @@ opportunity_targets_2025 as (
 
 opportunity_targets_unioned as (
     select * from opportunity_targets_2024
-    union
+    union all
     select * from opportunity_targets_2025
 ),
 
@@ -60,7 +60,7 @@ ranges_unioned as (
         max(target_month) as end_date
     from opportunity_targets_unioned
     group by all
-    union
+    union all
     select
         region,
         sub_region,

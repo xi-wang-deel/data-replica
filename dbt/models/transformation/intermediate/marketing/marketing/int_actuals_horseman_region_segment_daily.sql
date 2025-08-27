@@ -147,13 +147,13 @@ revenue_general_aggregated as ( -- Aggregated revenue stats without product info
 -- Unionize opp/revenue metrics to get a separate row for 'general'
 opportunity_metrics_unioned as (
     select * from opportunities_aggregated
-    union
+    union all
     select * from opportunity_line_items_aggregated
 ),
 
 revenue_metrics_unioned as (
     select * from revenue_aggregated
-    union
+    union all
     select * from revenue_general_aggregated
 ),
 
