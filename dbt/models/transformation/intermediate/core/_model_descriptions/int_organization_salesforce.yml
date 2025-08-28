@@ -29,7 +29,11 @@ models:
 
       - name: account_owner_segment
         description: |
-          {{ doc("int_organization_salesforce__account_owner_segment") }}            
+          {{ doc("int_organization_salesforce__account_owner_segment") }}  
+
+      - name: account_owner_sub_segment
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_sub_segment") }}
 
       - name: company_size_segment
         description: |
@@ -74,10 +78,6 @@ models:
       - name: deel_it_solutions_consultant_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__deel_it_solutions_consultant_id") }}
-
-      - name: mobility_sdr_account_owner_id
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__mobility_sdr_account_owner_id") }}
 
       - name: main_poc_territory
         description: |

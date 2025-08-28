@@ -17,7 +17,11 @@ models:
 
       - name: account_owner_segment
         description: |
-          {{ doc("int_organization_sales_crediting_windows__account_owner_segment") }}
+          {{ doc("int_organization_salesforce__account_owner_segment") }}  
+
+      - name: account_owner_sub_segment
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_sub_segment") }}
 
       - name: st_window_length_days
         description: |

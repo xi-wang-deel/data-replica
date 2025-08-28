@@ -1,4 +1,4 @@
-# int_organization_salesforce.md
+# int_organization_salesforce
 
 {% docs int_organization_salesforce__account_owner_region %}
 The region (region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source.
@@ -10,6 +10,10 @@ The sub_region (sub_region_c) currently assigned to the account_owner of the org
 
 {% docs int_organization_salesforce__account_owner_segment %}
 The segment (segment_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source.
+{% enddocs %}
+
+{% docs int_organization_salesforce__account_owner_sub_segment %}
+Indicates the specific subcategory within the broader sales segment that the user is supporting (e.g., SMB I, SMB II, MM, ENT).
 {% enddocs %}
 
 {% docs int_organization_salesforce__sdr_owner %}

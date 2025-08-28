@@ -24,6 +24,10 @@ Date trunc month of the crediting date
 The type for the crediting owner, either `CORE` or `SPECIALIST`
 {% enddocs %}
 
+{% docs int_sales_crediting_arr_live__crediting_owner_subtype %}
+The subtype for the crediting owner: null or `AE` for `CORE`; `GP`, `ENGAGE`, or `HRIS` for `SPECIALIST`
+{% enddocs %}
+
 {% docs int_sales_crediting_arr_live__core_credit_id %}
 Represents the Core representative’s ID associated with the corresponding Specialist (null when the record refers to a Core rep)
 {% enddocs %}

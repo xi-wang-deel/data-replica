@@ -100,6 +100,7 @@ salesforce_enrichment as (
         account_id,
         organization_id,
         account_owner_segment,
+        account_owner_sub_segment,
         case
             when account_owner_segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB', 'ALL')
                 then 180
@@ -149,6 +150,7 @@ window_working as (
         fpp.organization_id,
         se.account_id,
         se.account_owner_segment,
+        se.account_owner_sub_segment,
         sud.sales_role = 'GWC' as is_gwc,
         se.sf_crediting_window_exception_days,
         se.standard_crediting_window_length_days,
@@ -246,6 +248,7 @@ final as (
         organization_id,
         account_id,
         account_owner_segment,
+        account_owner_sub_segment,
         sf_crediting_window_exception_days,
         st_window_length_days,
         ic_window_length_days,

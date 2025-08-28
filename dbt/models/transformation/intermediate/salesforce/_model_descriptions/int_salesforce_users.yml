@@ -61,6 +61,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_users__segment") }}
 
+      - name: sub_segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_segment") }}
+
       - name: sales_lead
         description: |
           {{ doc("stg_salesforce_deel_users__sales_lead") }}

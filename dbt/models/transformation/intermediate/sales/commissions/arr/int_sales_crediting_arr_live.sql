@@ -8,9 +8,12 @@
 
 with credits as (
     select
-        * exclude (crediting_date),
-        crediting_date::timestamp_tz as t_crediting_date --this is needed as the daily snapshot cannot have a data type change
-    from {{ ref('int_sales_crediting_arr_union') }}
+        cau.* exclude (crediting_date),
+        cau.crediting_date::timestamp_tz as t_crediting_date, --this is needed as the daily snapshot cannot have a data type change
+        coalesce(rs.primary_product_code, 'no_primary_product_attributed') as primary_product_code
+    from {{ ref('int_sales_crediting_arr_union') }} as cau
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
+            on cau.revenue_stream_id = rs.revenue_stream_id
 ),
 
 account_attribution as (
@@ -21,6 +24,90 @@ account_attribution as (
 latest_attribution_date as (
     select max(partition_date) as max_attribution_date
     from account_attribution
+),
+
+crediting_windows as (
+    select *
+    from {{ ref('int_organization_sales_crediting_windows') }}
+),
+
+-- ==========================
+-- Valid Order Forms logic
+-- ==========================
+
+-- Get the totals per organization and product
+valid_order_forms as (
+    select
+        order_forms.organization_id,
+        order_forms.primary_product_code,
+        order_forms.opportunity_id,
+        order_forms.won_date,
+        opp.opportunity_owner_id,
+        cw.account_owner_segment,
+        cw.account_owner_sub_segment,
+        sum(order_forms.committed_revenue_usd) as total_committed_revenue_usd
+    from {{ ref('int_order_form_line_items') }} as order_forms
+        left join crediting_windows as cw
+            on order_forms.account_id = cw.account_id
+        left join {{ ref('int_salesforce_opportunities_daily') }} as opp
+            on order_forms.opportunity_id = opp.opportunity_id
+                and order_forms.won_date::date = opp.partition_date
+    -- We consider as valid, all order forms signed before the CW end date
+    where 
+        order_forms.won_date <= cw.crediting_window_end
+        and order_forms.won_date is not null
+        and order_forms.won_date::date >= '2025-07-01'
+        -- Policy valid only for MM and SMB2 segments
+        and (
+            cw.account_owner_segment = 'MM' 
+            or
+            (cw.account_owner_segment = 'SMB' and cw.account_owner_sub_segment = 'SMB2')
+        )
+    group by all
+),
+
+-- Compute the adjusted_crediting_arr
+base as (
+    select
+        c.*,
+        vof.opportunity_owner_id,
+        c.crediting_mrr * 12 as crediting_arr,
+        vof.total_committed_revenue_usd,
+        sum(crediting_arr) over (
+            partition by c.organization_id, c.primary_product_code
+            order by c.t_crediting_date
+            rows between unbounded preceding and 1 preceding
+        ) as prior_credits,
+        vof.total_committed_revenue_usd
+            - coalesce(prior_credits, 0) as remaining_commitment,
+        least(
+            crediting_arr,
+            greatest(vof.total_committed_revenue_usd - coalesce(prior_credits, 0), 0)
+        ) as adjusted_crediting_arr
+    from credits as c
+    join valid_order_forms as vof
+        on c.organization_id = vof.organization_id
+            and c.primary_product_code = vof.primary_product_code
+                and c.t_crediting_date::date >= vof.won_date
+),
+
+base_normalized as (
+    select
+        base.uid,
+        base.organization_id,
+        base.contract_id,
+        base.contract_category,
+        base.revenue_stream_id,
+        base.crediting_value_rule,
+        base.adjusted_crediting_arr/12 as crediting_mrr,
+        base.t_crediting_date,
+        base.primary_product_code,
+        base.opportunity_owner_id
+    from base
+        left join {{ ref('stg_salesforce_deel__users') }} as users
+            on base.opportunity_owner_id = users.user_id
+    where users.sales_role = 'AE' -- only AEs
+        and base.adjusted_crediting_arr > 0 -- only additional credits with value   
 ),
 
 -- ==========================
@@ -63,9 +150,23 @@ credits_core_sc as (
         'CORE' as crediting_owner_type,
         null as crediting_owner_subtype,
         uid,
-        * exclude (uid),
+        * exclude (uid, is_valid_deal),
+        null as opportunity_owner_id,
         null as core_credit_id
     from credits_validation    
+    -- Core AEs are skipped in HRIS SPIFF
+    where
+        crediting_value_rule != 'hris'
+
+    union all
+
+    select
+        'CORE' as crediting_owner_type,
+        'AE' as crediting_owner_subtype,
+        {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
+        * exclude (uid), -- already has opportunity_owner_id,
+        uid as core_credit_id -- keep the original uid to allow deduplication furhter
+    from base_normalized
     -- Core AEs are skipped in HRIS SPIFF
     where
         crediting_value_rule != 'hris'
@@ -76,7 +177,8 @@ credits_core_sc as (
         'SPECIALIST' as crediting_owner_type,
         'GP' as crediting_owner_subtype,
         {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
-        * exclude (uid),
+        * exclude (uid, is_valid_deal),
+        null as opportunity_owner_id,
         uid as core_credit_id
     from credits_validation
     where
@@ -90,7 +192,8 @@ credits_core_sc as (
         'SPECIALIST' as crediting_owner_type,
         'ENGAGE' as crediting_owner_subtype,
         {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
-        * exclude (uid),
+        * exclude (uid, is_valid_deal),
+        null as opportunity_owner_id,
         uid as core_credit_id
     from credits_validation
     where
@@ -104,7 +207,8 @@ credits_core_sc as (
         'SPECIALIST' as crediting_owner_type,
         'HRIS' as crediting_owner_subtype,
         {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
-        * exclude (uid),
+        * exclude (uid, is_valid_deal),
+        null as opportunity_owner_id,
         uid as core_credit_id
     from credits_validation
     where
@@ -125,8 +229,10 @@ final as (
         a.account_id,
         c.contract_id,
         c.crediting_owner_type,
+        c.crediting_owner_subtype,
         c.core_credit_id,
         case
+            when c.crediting_owner_type = 'CORE' and c.crediting_owner_subtype = 'AE' then c.opportunity_owner_id
             when c.crediting_owner_type = 'CORE' then a.account_owner_id
             when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'GP' then a.global_payroll_solutions_consultant_id
             when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype in ('ENGAGE', 'HRIS') then a.hris_solutions_consultant_id
@@ -166,7 +272,7 @@ final as (
         left join {{ ref('base_organization') }} as bo
             on c.organization_id = bo.organization_id
 
-        left join {{ ref('int_organization_sales_crediting_windows') }} as cw
+        left join crediting_windows as cw
             on c.organization_id = cw.organization_id
 
         left join latest_attribution_date as la
@@ -176,6 +282,18 @@ final as (
             on
                 c.organization_id = a.organization_id
                 and current_date_crediting_date = a.partition_date
+
+    -- dedup to deal with Core AE duplicates
+    qualify row_number() over (
+        partition by 
+            coalesce(core_credit_id, uid), -- original Core record has core_credit_id, and the additonal stores the original uid as core_credit_id
+            crediting_owner_type,
+            crediting_owner_user_id -- original Core and additional AE credit that have the same crediting_owner_user_id are duplicates that should be removed
+        order by 
+            (crediting_owner_subtype is not null),  -- prioritize original Core credit: crediting_owner_subtype null comes first
+            crediting_owner_subtype
+    ) = 1
 )
 
-select * from final
+select *
+from final
