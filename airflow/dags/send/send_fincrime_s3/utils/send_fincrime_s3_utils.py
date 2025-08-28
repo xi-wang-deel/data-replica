@@ -104,6 +104,13 @@ TABLES_TO_EXPORT = {
         "file_format": "json_format",
         "compression": "None",
     },
+    "safeguardpay_deelers_information": {
+        "s3_path": "external_data/safeguardpay_domo/safeguardpay_deelers_information",
+        "is_delta": False,
+        "add_date_folder": True,  # adds a date folder to the s3 path (YYYYMMDD)
+        "file_format": "json_format",
+        "compression": "None",
+    },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.

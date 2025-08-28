@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: safeguardpay_deelers_information
+    config:
+      group: data_platform
+    description: |
+        This table constains the S3 export definition for the table analytics.data_internal.dim_deelers_information
+        that will be used by SafeguardPay team to be imported to their analytical tool DOMO.
+    columns:
+      - name: data
+        description: |
+          An object column that contains the Deelers information data formated as JSON Object.
+        data_tests:
+          - not_null
