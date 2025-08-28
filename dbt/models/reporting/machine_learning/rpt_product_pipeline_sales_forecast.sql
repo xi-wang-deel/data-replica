@@ -20,7 +20,9 @@ with buffer_raw_data as (
         ('Sales Qualified', 90, 120, 150),
         ('Evaluation', 90, 120, 150),
         ('Proposal \\ Negotiation', 60, 90, 120),
-        ('Mutual Agreement', 30, 90, 120)
+        ('Mutual Agreement', 30, 90, 120),
+        ('Onboarding', 0, 0, 0),
+        ('Closed Won', 0, 0, 0)
             as t (stage_name, smb, mm, ent)
 ),
 
@@ -448,8 +450,7 @@ final as (
         -- switch3: later_naive_or_estimated_GLD hard coded buffer
         case
             when e.later_naive_or_estimated_gld_hard_coded is null then null
-            when bv.buffer_value is null then null
-            else greatest(dateadd(day, bv.buffer_value, current_date), e.later_naive_or_estimated_gld_hard_coded)
+            else greatest(dateadd(day, coalesce(bv.buffer_value, 0), current_date), e.later_naive_or_estimated_gld_hard_coded)
         end as later_naive_or_estimated_gld_hard_coded_buffer,
         -- switch3: later_naive_or_estimated_GLD hard coded no buffer
         e.later_naive_or_estimated_gld_hard_coded as later_naive_or_estimated_gld_hard_coded_no_buffer,
@@ -457,8 +458,7 @@ final as (
         -- switch3: later_naive_or_estimated_GLD dynamic buffer
         case
             when e.later_naive_or_estimated_gld_dynamic is null then null
-            when bv.buffer_value is null then null
-            else greatest(dateadd(day, bv.buffer_value, current_date), e.later_naive_or_estimated_gld_dynamic)
+            else greatest(dateadd(day, coalesce(bv.buffer_value, 0), current_date), e.later_naive_or_estimated_gld_dynamic)
         end as later_naive_or_estimated_gld_dynamic_buffer,
         -- switch3: later_naive_or_estimated_GLD dynamic no buffer
         e.later_naive_or_estimated_gld_dynamic as later_naive_or_estimated_gld_dynamic_no_buffer,
@@ -466,8 +466,7 @@ final as (
         -- switch3: later_naive_or_estimated_GLD dynamic buffer
         case
             when e.naive_gld is null then null
-            when bv.buffer_value is null then null
-            else greatest(dateadd(day, bv.buffer_value, current_date), e.naive_gld)
+            else greatest(dateadd(day, coalesce(bv.buffer_value, 0), current_date), e.naive_gld)
         end as naive_gld_buffer,
         -- switch3: later_naive_or_estimated_GLD dynamic no buffer
         e.naive_gld as naive_gld_no_buffer
