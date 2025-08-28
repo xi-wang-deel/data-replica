@@ -91,8 +91,7 @@ view: +dim_invoice_attributes {
     description: "Count of invoices where days_received_before_estimated < 0"
     type: count_distinct
     sql: ${invoice_id};;
-    filters: [days_received_before_estimated<0]
-    drill_fields: [fact_invoices.detail*]
+    filters: [days_received_before_estimated: "<0"]
   }
 
 }

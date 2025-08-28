@@ -318,6 +318,8 @@ view: dim_invoice_attributes {
     ]
     sql: ${TABLE}.estimated_settlement_at ;;
   description: "Estimated timestamp when the payment for this invoice is expected to be received."
+  }
+
   dimension: credit_balance_type {
     type: yesno
     sql: ${TABLE}.credit_balance_type ;;
