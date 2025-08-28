@@ -6,7 +6,7 @@
     tags = ['hourly']
 ) }}
 
-with crediting_seed as (select * from {{ ref('crediting_value_rev_streams') }}
+with crediting_seed as (select * from {{ ref('stg_seeds__crediting_value_rev_streams') }}
 ),
 
 distinct_crediting_seed as (
@@ -43,6 +43,9 @@ frb as (
         or i.is_within_payment_window
 ),
 
+-- ==========================
+-- Monthly Payment
+-- ==========================
 monthly_revenue as (
     select
         frb.organization_id,
@@ -61,13 +64,16 @@ monthly_revenue as (
         left join {{ ref('int_sales_crediting_arr_contracts') }} as c
             on frb.contract_id = c.contract_id
     where
-        frb.revenue_stream_id in (5, 63, 36, 137, 138, 145, 179)
+        frb.revenue_stream_id in (5, 63, 36, 137, 138, 145, 179, 173, 174)
         and (c.contract_type_group is null or c.contract_type_group != 'fixed')
         and frb.crediting_sales_revenue_date is not null
 
     group by all
 ),
 
+-- ==========================
+-- Multi Payments
+-- ==========================
 -- some contracts can have multiple invoices and payments per month
 -- need separate aggregation on both issued and paid date
 multi_payments as (
@@ -95,6 +101,9 @@ agg_payments as (
     from multi_payments
 ),
 
+-- ==========================
+-- Union of all payments
+-- ==========================
 unioned_revenue as (
     select * from monthly_revenue
 
@@ -103,6 +112,9 @@ unioned_revenue as (
     select * from agg_payments
 ),
 
+-- ==========================
+-- MRR: Incremental logic
+-- ==========================
 incremental_mrr as ( -- Gets the incremental MRR upon each payment in reference to the MRR month
     select
         u.*,
@@ -145,6 +157,9 @@ incremental_mrr_crediting as (
         crediting_mrr > 0
 ),
 
+-- ==========================
+-- HRIS SPIFF logic
+-- ==========================
 -- the below is used for HRIS incremental crediting
 int_organization_contracts_monthly as (
     select

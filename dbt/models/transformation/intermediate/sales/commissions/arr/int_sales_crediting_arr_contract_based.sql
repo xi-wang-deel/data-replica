@@ -12,7 +12,7 @@ with contracts as (
     where contract_category in ('contractor', 'eor')
 ),
 
-crediting_seed as (select * from {{ ref('crediting_value_rev_streams') }}),
+crediting_seed as (select * from {{ ref('stg_seeds__crediting_value_rev_streams') }}),
 
 distinct_crediting_seed as (
     select

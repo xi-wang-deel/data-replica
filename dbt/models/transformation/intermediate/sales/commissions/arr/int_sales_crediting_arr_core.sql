@@ -130,7 +130,7 @@ final as (
         c.crediting_mrr
     from core_credits_working as c
 
-        left join {{ ref('crediting_value_rev_streams') }} as cv
+        left join {{ ref('stg_seeds__crediting_value_rev_streams') }} as cv
             on c.crediting_value_rule = cv.crediting_value_rule
 
     where c.crediting_date >= '2024-12-01'

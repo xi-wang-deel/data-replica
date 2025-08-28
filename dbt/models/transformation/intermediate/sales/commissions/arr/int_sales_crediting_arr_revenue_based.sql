@@ -31,7 +31,7 @@ with revenue as (
 
     from {{ ref('fact_revenues_base') }} as r
 
-        left join {{ ref('crediting_value_rev_streams') }} as cv
+        left join {{ ref('stg_seeds__crediting_value_rev_streams') }} as cv
             on r.revenue_stream_id = cv.revenue_stream_id
 
         left join {{ ref('int_eor_contracts') }} as e

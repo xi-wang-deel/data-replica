@@ -1,0 +1,30 @@
+version: 2
+models:
+  - name: stg_seeds__crediting_value_rev_streams
+    config:
+      group: sales
+    columns:
+      - name: uid
+        data_tests:
+          - unique
+          - not_null
+
+      - name: crediting_value_rule
+        description: |
+          {{ doc("stg_seeds__crediting_value_rev_streams__crediting_value_rule") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("stg_seeds__crediting_value_rev_streams__revenue_stream_id") }}
+
+      - name: comparison_revenue_stream_id
+        description: |
+          {{ doc("stg_seeds__crediting_value_rev_streams__comparison_revenue_stream_id") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("stg_seeds__crediting_value_rev_streams__contract_category") }}
+
+      - name: is_payment_credit_date
+        description: |
+          {{ doc("stg_seeds__crediting_value_rev_streams__is_payment_credit_date") }}

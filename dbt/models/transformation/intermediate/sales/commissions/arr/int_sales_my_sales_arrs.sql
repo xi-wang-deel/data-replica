@@ -12,7 +12,7 @@ with
 
 rev_streams_ids as ( -- Removes crediitng rule duplicates
     select *
-    from {{ ref('crediting_value_rev_streams') }}
+    from {{ ref('stg_seeds__crediting_value_rev_streams') }}
     qualify row_number() over (partition by crediting_value_rule order by revenue_stream_id) = 1
 ),
 
