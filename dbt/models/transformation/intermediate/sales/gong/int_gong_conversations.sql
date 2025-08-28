@@ -46,7 +46,7 @@ gong_calls_only as (
         -- We filter on a specific workspace id to make sure we exclude 
         -- all recruitment calls and only pick up the sales calls
         and workspace_id = 6675085528863208102
-        
+
 ),
 
 gong_all_calls as (
@@ -121,23 +121,45 @@ conversation_participants as (
     from {{ ref('int_gong_conversation_participants') }}
 ),
 
+conversation_participants_enrichment as (
+    select
+        cp.*,
+        ia.management_level_enriched,
+        ip.poc_level
+    from conversation_participants as cp
+        left join {{ ref('int_account_user_enriched') }} as ia
+            on cp.participant_email = ia.account_user_email
+        left join {{ ref('int_profile') }} as ip
+            on cp.participant_email = ip.email
+),
+
 conversation_participants_agg as (
     select
         conversation_key,
         listagg(participant_email, ' | ') within group (order by salesforce_user_id) as participant_email_list,
         listagg(salesforce_user_id, ' | ') within group (order by salesforce_user_id) as salesforce_user_id_list,
+        listagg(
+            case when participant_email not like '%deel%'
+                then coalesce(participant_email,'') 
+                        || ' ( Management level: ' || coalesce(management_level_enriched,'Unknown') 
+                        || ' / Poc level: ' || coalesce(poc_level::string,'Unknown') || ')'
+            end, ' | '
+        ) within group (order by salesforce_user_id) as external_participants_enriched,
         count(distinct participant_name) as number_of_attendees,
         count(distinct case when participant_email like '%deel.com' then participant_email end) as number_of_deel_attendees
-    from conversation_participants
-    where participant_type in ('attendee', -- for calls
-            'organizer', 'required', 'optional') -- for meetings only
+    from conversation_participants_enrichment
+    where
+        participant_type in (
+            'attendee', -- for calls
+            'organizer', 'required', 'optional' -- for meetings only
+        )
     group by 1
 ),
 
 conversation_contexts as (
     select
         conversation_key,
-        listagg(object_id, ' | ') within group (order by object_id) as salesforce_account_id_list,
+        listagg(object_id, ' | ') within group (order by object_id) as salesforce_account_id_list
     from {{ ref('stg_gong_data_cloud__conversation_contexts') }}
     where
         object_type = 'account'
@@ -154,6 +176,7 @@ final as (
         cr.call_language,
         cr.call_duration_minutes,
         cpa.participant_email_list,
+        cpa.external_participants_enriched,
         cpa.salesforce_user_id_list,
         cpa.number_of_attendees,
         cpa.number_of_deel_attendees,
@@ -164,11 +187,12 @@ final as (
         left join conversation_participants_agg as cpa
             on coalesce(gc.conversation_key, gc.meeting_key) = cpa.conversation_key
         left join conversation_participants as cp
-            on coalesce(gc.conversation_key, gc.meeting_key) = cp.conversation_key
+            on
+                coalesce(gc.conversation_key, gc.meeting_key) = cp.conversation_key
                 and gc.owner_id = cp.user_id
                 and cp.salesforce_user_id is not null
         left join conversation_contexts as cc
-            on cc.conversation_key = gc.conversation_key
+            on gc.conversation_key = cc.conversation_key
 )
 
 select * from final

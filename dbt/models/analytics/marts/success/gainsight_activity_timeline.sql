@@ -36,6 +36,7 @@ final as (
         onboarding_timeline_update_type,
         current_onboarding_timeline_update_type,
         escalation_link,
+        external_participants_enriched,
 
         -- Booleans
         is_client_visit_request_approval,

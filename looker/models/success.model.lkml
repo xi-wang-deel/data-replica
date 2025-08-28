@@ -394,12 +394,19 @@ explore: gainsight_activity_timeline {
     relationship: many_to_one
     sql_on: ${gainsight_activity_timeline.organization_id} = ${dim_organization.organization_id} ;;
   }
-  join: dim_salesforce_user {
+  join: csm {
     from: salesforce_users
-    view_label: "Activity Timeline Owner"
+    view_label: "CSM Owner"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${gainsight_activity_timeline.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
+    sql_on: ${gainsight_activity_timeline.sf_owner_id} = ${csm.user_id} ;;
+  }
+  join: csm_manager {
+    view_label: "CSM Manager"
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${csm.manager_id} = ${csm_manager.user_id} ;;
   }
 }
 

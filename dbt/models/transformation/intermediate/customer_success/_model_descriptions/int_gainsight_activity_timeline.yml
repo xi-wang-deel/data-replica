@@ -244,3 +244,7 @@ models:
       - name: is_conversation_host
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_conversation_host") }}
+
+      - name: external_participants_enriched
+        description: |
+          {{ doc("int_gong_conversations__external_participants_enriched") }}

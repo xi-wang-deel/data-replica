@@ -21,6 +21,7 @@ with gs_activity_timeline as (
         act.gs_company_id,
         act.sf_account_id,
         act.external_id,
+        null as external_participants_enriched,
         act.user_email,
         act.user_name,
         act.notes_plain_text,
@@ -113,6 +114,7 @@ gong_activity_timeline as (
         null as gs_company_id,
         sf_account_id,
         null as external_id,
+        external_participants_enriched,
         null as user_email,
         null as user_name,
         null as notes_plain_text,
@@ -256,6 +258,7 @@ final as (
         onboarding.current_notes_plain_text,
         onboarding.current_onboarding_delay_reason,
         onboarding.current_onboarding_timeline_update_type,
+        act.external_participants_enriched,
 
         -- Booleans
         act.is_client_visit_request_approval,

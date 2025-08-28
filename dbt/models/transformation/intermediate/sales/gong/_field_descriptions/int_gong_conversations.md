@@ -33,7 +33,11 @@ The difference, in minutes, between start_datetime and end_datetime
 {% enddocs %}
 
 {% docs int_gong_conversations__participant_email_list %}
-List of participants emails
+List of all participants emails
+{% enddocs %}
+
+{% docs int_gong_conversations__external_participants_enriched %}
+Field containing details of all external participants in the call or meeting, including their email, POC level, and management level. The management level is a normalized field derived from the participant’s job title.
 {% enddocs %}
 
 {% docs int_gong_conversations__salesforce_user_id_list %}

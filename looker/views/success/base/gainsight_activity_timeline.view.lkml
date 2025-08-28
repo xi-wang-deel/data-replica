@@ -35,7 +35,8 @@ view: gainsight_activity_timeline {
       dim_salesforce_user.name,
       dim_salesforce_user.manager_name,
       source,
-      created_date
+      created_date,
+      external_participants_enriched
     ]
   }
 
@@ -158,6 +159,13 @@ view: gainsight_activity_timeline {
     type: string
     sql: ${TABLE}.current_onboarding_timeline_update_type ;;
     description: "Current value for onboarding timeline update type."
+  }
+
+  dimension: external_participants_enriched {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.external_participants_enriched ;;
+    description: "Details of all external participants in the call or meeting, including their email, POC level, and management level."
   }
 
   dimension: escalation_link {

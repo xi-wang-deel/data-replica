@@ -71,3 +71,6 @@ models:
       - name: only_deel_attendees
         description: |
           {{ doc("int_gong_conversations__only_deel_attendees") }}
+      - name: external_participants_enriched
+        description: |
+          {{ doc("int_gong_conversations__external_participants_enriched") }}
