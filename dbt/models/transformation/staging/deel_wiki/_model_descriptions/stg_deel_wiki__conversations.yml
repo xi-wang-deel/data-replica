@@ -67,7 +67,7 @@ models:
           - accepted_values:
               values: ['client', 'deel', 'direct_employee', 'hris_direct_employee',
               'employee', 'peo_employee', 'contractor', 'icp', 'public',
-              'client_temporary', 'tax_advisor', 'vms_vendor', 'individual']
+              'client_temporary', 'tax_advisor', 'vms_vendor', 'individual', 'immigration_vendor']
               config:
                 severity: warn
                 meta: {'slack_channel_id': 'C089V7M657X'}
