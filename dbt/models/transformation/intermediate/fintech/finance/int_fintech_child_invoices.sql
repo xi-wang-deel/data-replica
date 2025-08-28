@@ -513,7 +513,7 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
         )
         and
         (
-            ci.type in ('PAYMENT', 'MOBILITY_OFFCYCLE', 'OFFICE_SOLUTION_SERVICE') and exists (
+            ci.type in ('PAYMENT', 'MOBILITY_OFFCYCLE', 'OFFICE_SOLUTION_SERVICE', 'EOR_TERMINATION_OFFCYCLE') and exists (
                 select 1
                 from base_revenue as rev
                 where
@@ -532,7 +532,12 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
                     'ENTITY_SETUP_SERVICE',
                     'LEGAL_CONSULTING',
                     'US_PAYROLL',
-                    'SHIELD_PERCENTAGE_MANAGEMENT_FEE'
+                    'SHIELD_PERCENTAGE_MANAGEMENT_FEE',
+                    'SHIELD_STANDALONE_MANAGEMENT_FEE',
+                    'NETX_FEE',
+                    'GENERIC_ONE_OFF',
+                    'MANAGED_HR',
+                    'GP_FEE'
                 )
             )
             or (ci.type in ('PEO')) /* This is not 100% fees*/
