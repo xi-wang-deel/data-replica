@@ -23,13 +23,13 @@ with final as (
         -- Timestamps
         asserted_from::timestamp_ntz as effective_from,
         asserted_to::timestamp_ntz as effective_to,
-        created_at,
+        created_at::timestamp_ntz as created_at,
 
         -- Semi-structured data
-        vendorExtra as vendor_extra --noqa
+        parse_json(vendorExtra) as vendor_extra --noqa
 
-    from {{ source('deel_payroll_processing_api', 'tax_vendor_code_mapping') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_processing_api_stream', 'tax_vendor_code_mapping') }}
+    where "_meta/op" != 'd'
 )
 
 select *

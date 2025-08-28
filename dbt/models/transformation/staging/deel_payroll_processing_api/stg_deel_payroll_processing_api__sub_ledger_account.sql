@@ -26,8 +26,8 @@ with final as (
         -- Timestamps
         -- Semi-structured data
 
-    from {{ source('deel_payroll_processing_api', 'sub_ledger_account') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_processing_api_stream', 'sub_ledger_account') }}
+    where "_meta/op" != 'd'
 )
 
 select *

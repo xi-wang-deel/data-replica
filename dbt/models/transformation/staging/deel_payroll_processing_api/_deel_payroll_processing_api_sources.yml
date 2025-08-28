@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_payroll_processing_api
+  - name: deel_payroll_processing_api_stream
     database: RAW
     tables:
       - name: input_payroll_report_columns

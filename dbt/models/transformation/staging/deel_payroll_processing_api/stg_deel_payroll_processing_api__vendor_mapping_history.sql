@@ -29,8 +29,8 @@ with final as (
         -- Semi-structured data
         history
 
-    from {{ source('deel_payroll_processing_api', 'vendor_mapping_history') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_processing_api_stream', 'vendor_mapping_history') }}
+    where "_meta/op" != 'd'
 )
 
 select *

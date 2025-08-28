@@ -20,13 +20,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_processing_api', 'input_payroll_report_columns') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_processing_api_stream', 'input_payroll_report_columns') }}
+    where "_meta/op" != 'd'
 )
 
 select *
