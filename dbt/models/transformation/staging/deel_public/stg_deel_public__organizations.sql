@@ -100,6 +100,8 @@ with final as (
         and deletedat is null
         and {{ filter_out_test_profile_id('creatorid') }}
         and {{ filter_out_test_org_id('id') }}
+        and (is_test = false or is_test is null)
+
 
 )
 
