@@ -124,6 +124,12 @@ view: fact_emails {
     description: "Flags if the email template is mandatory. These are system notifications that users cannot opt out of e.g. 'Reset Password', '2FA'."
   }
 
+  dimension: is_recipient_deel {
+    type: yesno
+    sql: ${TABLE}."IS_RECIPIENT_DEEL" ;;
+    description: "True if the email recipient has a Deel domain."
+  }
+
   dimension: has_sensitive_information {
     type: yesno
     sql: ${TABLE}."HAS_SENSITIVE_INFORMATION" ;;
