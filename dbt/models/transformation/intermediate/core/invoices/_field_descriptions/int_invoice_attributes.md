@@ -177,6 +177,14 @@ Flags if an invoice is paid on time. True if paid on time (on or before due date
 True if the one of the ic hourly reports that are assoicated with this invoice is auto approved.
 {% enddocs %}
 
+{% docs int_invoice_attributes__days_received_before_estimation %}
+Number of days between the estimated settlement timestamp and the actual money received for the payment.
+{% enddocs %}
+
+{% docs int_invoice_attributes__estimated_settlement_at %}
+Estimated timestamp when the payment for this invoice is expected to be received, based on payment provider data.
+{% enddocs %}
+
 {% docs int_invoice_attributes__credits_amount_usd %}
 Total amount of credits used in the invoice
 {% enddocs %}

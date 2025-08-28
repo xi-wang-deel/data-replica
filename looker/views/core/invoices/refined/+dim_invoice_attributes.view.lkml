@@ -22,6 +22,16 @@ view: +dim_invoice_attributes {
         end ;;
   }
 
+  dimension: days_received_before_estimated_group {
+    description: "Grouping category for days received before estimation"
+    type: string
+    sql: case
+          when ${days_received_before_estimated} > 0 then '1) before estimated'
+          when ${days_received_before_estimated} = 0 then '2) on estimation'
+          else '3) after estimation'
+        end ;;
+  }
+
   ##################
   #---MEASURES---#
   ##################
@@ -77,5 +87,12 @@ view: +dim_invoice_attributes {
     description: "% of paid parent invoices that paid on-time"
   }
 
+  measure: count_received_after_estimation {
+    description: "Count of invoices where days_received_before_estimated < 0"
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [days_received_before_estimated<0]
+    drill_fields: [fact_invoices.detail*]
+  }
 
 }

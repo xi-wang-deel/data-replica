@@ -298,6 +298,26 @@ view: dim_invoice_attributes {
     description: "True if the one of the ic hourly reports that are assoicated with this invoice is auto approved."
   }
 
+  dimension: days_received_before_estimated {
+  type: number
+  sql: ${TABLE}.days_received_before_estimated ;;
+  description: "Number of days between the estimated settlement timestamp and the actual money received for the payment."
+  value_format: "0"
+  }
+
+  dimension_group: estimated_settlement {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.estimated_settlement_at ;;
+  description: "Estimated timestamp when the payment for this invoice is expected to be received."
   dimension: credit_balance_type {
     type: yesno
     sql: ${TABLE}.credit_balance_type ;;

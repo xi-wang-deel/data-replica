@@ -74,9 +74,11 @@ with final as (
         days_since_due_date,
         days_paid_before_due,
         saas_fees_service_report_period,
-        one_off_tool_invoice_service_period_date
+        one_off_tool_invoice_service_period_date,
+        days_received_before_estimated,
 
         -- Timestamps
+        estimated_settlement_at
 
         -- Semi-structured data
     from {{ ref('int_invoice_attributes') }}

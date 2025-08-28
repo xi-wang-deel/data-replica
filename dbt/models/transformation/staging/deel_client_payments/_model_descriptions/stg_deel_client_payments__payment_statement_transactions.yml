@@ -63,3 +63,15 @@ models:
       - name: metadata
         description: |
           {{ doc("stg_deel_client_payments__payment_statement_transactions__metadata") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__status") }}
+
+      - name: payment_provider_reference
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_provider_reference") }}
+
+      - name: estimated_settlement_at
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__estimated_settlement_at") }}

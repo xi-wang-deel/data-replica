@@ -191,6 +191,15 @@ alviere_transactions as (
     group by all
 ),
 
+estimated_settlement_date as (
+    select
+        payment_statement_id,
+        estimated_settlement_at
+    from
+        {{ ref('stg_deel_client_payments__payment_statement_transactions') }}
+    where estimated_settlement_at is not null
+),
+
 client_balance_transactions as (
     select
         balance_transactions.item_id as invoice_id,
@@ -683,6 +692,8 @@ invoice_contract_type_attributes as (
         coalesce(dbchr.prepaid_billing_credits_amount_usd, 0)
         + coalesce(dbcsr.prepaid_billing_credits_amount_usd, 0) as prepaid_billing_credits_amount_usd,
         ic_hr.is_ic_auto_approved,
+        esd.estimated_settlement_at,
+        datediff('day', esd.estimated_settlement_at, i.money_received_at) as days_received_before_estimated,
         ca.credit_type as credit_balance_type,
         ca.source as credit_source,
         ca.credits_amount_usd,
@@ -755,6 +766,8 @@ invoice_contract_type_attributes as (
             on i.invoice_id = dbcsr.invoice_id
         left join ic_hourly_report_details as ic_hr
             on i.invoice_id = ic_hr.invoice_id
+        left join estimated_settlement_date as esd
+            on i.consolidated_invoice_id = esd.payment_statement_id
         left join credit_attribution_flags as ca
             on i.invoice_id = ca.invoice_id
 ),
@@ -837,10 +850,11 @@ final as (
         installment_end_date,
         saas_fees_service_report_period,
         one_off_tool_invoice_service_period_date,
-
+        days_received_before_estimated,
 
         -- Timestamps
         contract_created_at,
+        estimated_settlement_at,
 
         -- Semi-structured data
         payload

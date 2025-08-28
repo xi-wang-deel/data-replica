@@ -51,3 +51,15 @@ Timestamp when the payment allocation was last updated
 {% docs stg_deel_client_payments__payment_statement_transactions__metadata %}
 Metadata structure explaining the calculation of the payment amount and payment processing fee, structure depends on the payment method type
 {% enddocs %}
+
+{% docs stg_deel_client_payments__payment_statement_transactions__status %}
+Current status of the payment statement transaction.
+{% enddocs %}
+
+{% docs stg_deel_client_payments__payment_statement_transactions__payment_provider_reference %}
+Reference identifier provided by the payment provider for this transaction.
+{% enddocs %}
+
+{% docs stg_deel_client_payments__payment_statement_transactions__estimated_settlement_at %}
+Estimated timestamp when the payment transaction is expected to settle.
+{% enddocs %}

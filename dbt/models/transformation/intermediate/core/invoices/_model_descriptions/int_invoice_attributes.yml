@@ -208,6 +208,13 @@ models:
         description: |
           {{ doc("int_invoice_attributes__is_ic_auto_approved") }}
 
+      - name: days_received_before_estimation
+        description: |
+          {{ doc("int_invoice_attributes__days_received_before_estimation") }}
+
+      - name: estimated_settlement_at
+        description: |
+          {{ doc("int_invoice_attributes__estimated_settlement_at") }}
       - name: credit_balance_type
         description: |
           {{ doc("int_billing_credits_attribution__credit_type") }}
