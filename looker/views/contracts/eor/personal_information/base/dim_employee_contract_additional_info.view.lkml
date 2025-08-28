@@ -452,6 +452,31 @@ view: dim_employee_contract_additional_info {
 
   }
 
+  dimension: has_tax_relief_questionnaire {
+    type: yesno
+    group_label: "Poland Specific fields"
+    description: "Poland Specific field to state if the client has submitted the copyright tax relief questionnaire when creating the contract"
+    sql: ${TABLE}.has_tax_relief_questionnaire;;
+
+  }
+
+  dimension: tax_relief_status {
+    type: string
+    group_label: "Poland Specific fields"
+    description: "Poland Specific field for the status of the copyright tax relief questionnaire"
+    sql: ${TABLE}.tax_relief_status;;
+
+  }
+
+  dimension: tax_relief_tax_percentage {
+    type: string
+    group_label: "Poland Specific fields"
+    description: "Poland Specific field for the percentage that will be applied for copyright tax relief to the employee"
+    sql: ${TABLE}.tax_relief_tax_percentage;;
+
+  }
+
+
   dimension: ca_sin_expiry_date {
     type: string
     group_label: "Canada Specific fields"
