@@ -47,7 +47,7 @@ dbt_build_daily = DbtCoreOperator(
 dbt_build_daily_full_refresh = DbtCoreOperator(
     dag=dag,
     task_id="dbt_build_daily_full_refresh",
-    dbt_command=f"dbt --use-experimental-parser --full-refresh build -s tag:daily_full_refresh {DBT_CONFIG}",
+    dbt_command=f"dbt --use-experimental-parser build -s tag:daily_full_refresh --full-refresh {DBT_CONFIG}",
     on_failure_callback=dbt_post_execution_callback,
     on_success_callback=dbt_post_execution_callback
 )
