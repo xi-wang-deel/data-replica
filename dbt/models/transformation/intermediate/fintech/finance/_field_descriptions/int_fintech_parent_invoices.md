@@ -226,6 +226,10 @@ Credit amount applied to the invoice
 fee_credit_applied in usd
 {% enddocs %}
 
+{% docs int_fintech_parent_invoices__deel_fee %}
+Deel fee in local currency
+{% enddocs %}
+
 {% docs int_fintech_parent_invoices__deel_fee_usd %}
 Deel fee in usd
 {% enddocs %}

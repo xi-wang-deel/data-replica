@@ -59,6 +59,16 @@ client_payment_match as (
         ns.memo,
         ns.amount_lc,
         ns.amount_usd,
+        pi.payment_amount,
+        pi.payment_amount_usd,
+        pi.fintech_revenue,
+        pi.fintech_revenue_usd,
+        pi.deel_fee,
+        pi.deel_fee_usd,
+        pi.fintech_cost_reconciliation,
+        pi.fintech_cost_reconciliation_usd,
+        pi.outstanding_balance_payment,
+        pi.outstanding_balance_payment_usd,
         coalesce(ns.amount_lc, 0)
         - coalesce(pi.payment_amount, 0)
         + coalesce(pi.fintech_revenue, 0)
@@ -125,6 +135,16 @@ final as (
         --Numerics
         amount_lc,
         amount_usd,
+        payment_amount,
+        payment_amount_usd,
+        fintech_revenue,
+        fintech_revenue_usd,
+        deel_fee,
+        deel_fee_usd,
+        fintech_cost_reconciliation,
+        fintech_cost_reconciliation_usd,
+        outstanding_balance_payment,
+        outstanding_balance_payment_usd,
         diff_lc,
         diff_usd,
 

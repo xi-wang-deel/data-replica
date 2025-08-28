@@ -50,6 +50,46 @@ models:
           {{ doc("int_netsuite_transaction_lines__usd_amount") }}
         data_type: float
       
+      - name: payment_amount
+        description: |
+          {{ doc("int_fintech_parent_invoices__payment_amount") }}
+      
+      - name: payment_amount_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__payment_amount_usd") }}
+      
+      - name: fintech_revenue
+        description: |
+          {{ doc("int_fintech_parent_invoices__fintech_revenue") }}
+
+      - name: fintech_revenue_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__fintech_revenue_usd") }}
+      
+      - name: deel_fee
+        description: |
+          {{ doc("int_fintech_parent_invoices__deel_fee") }}
+
+      - name: deel_fee_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__deel_fee_usd") }}
+      
+      - name: fintech_cost_reconciliation
+        description: |
+          {{ doc("int_fintech_parent_invoices__fintech_cost_reconciliation") }}
+      
+      - name: fintech_cost_reconciliation_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__fintech_cost_reconciliation_usd") }}
+
+      - name: outstanding_balance_payment
+        description: |
+          {{ doc("int_fintech_parent_invoices__outstanding_balance_payment") }} 
+      
+      - name: outstanding_balance_payment_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__outstanding_balance_payment_usd") }} 
+      
       - name: posting_date
         description: |
           {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
