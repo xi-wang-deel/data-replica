@@ -21,13 +21,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        copied_from_legal_entity_at
+        created_at::timestamp_tz as created_at,
+        copied_from_legal_entity_at::timestamp_tz as copied_from_legal_entity_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_inputs_core', 'legal_entity_mapping_statuses') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_inputs_core_stream', 'legal_entity_mapping_statuses') }}
+    where "_meta/op" != 'd'
 )
 
 select *

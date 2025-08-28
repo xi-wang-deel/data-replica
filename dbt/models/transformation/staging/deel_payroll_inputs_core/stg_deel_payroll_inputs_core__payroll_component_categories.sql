@@ -17,17 +17,17 @@ with final as (
         type::string as category_type,
 
         -- Numerics
-        "ORDER" as category_order,
+        "order" as category_order,
 
         -- Booleans
         -- Dates
         -- Timestamps
-        created_at as category_created_at
+        created_at::timestamp_tz as category_created_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_inputs_core', 'payroll_component_categories') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_inputs_core_stream', 'payroll_component_categories') }}
+    where "_meta/op" != 'd'
 )
 
 select *

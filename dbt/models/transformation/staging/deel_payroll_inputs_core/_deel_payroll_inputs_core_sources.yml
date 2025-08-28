@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_payroll_inputs_core
+  - name: deel_payroll_inputs_core_stream
     database: RAW
     tables:
       - name: payroll_components

@@ -21,8 +21,8 @@ with final as (
         -- Timestamps
         -- Semi-structured data
 
-    from {{ source('deel_payroll_inputs_core', 'payroll_component_category_units') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_inputs_core_stream', 'payroll_component_category_units') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -14,7 +14,7 @@ with final as (
         withholding_treatment_id,
         organization_id,
         legal_entity_id,
-        g2n_input_column_id,
+        null as g2n_input_column_id,
         payroll_component_sub_category_id::string as payroll_component_sub_category_id,
 
         -- Strings
@@ -29,15 +29,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_inputs_core', 'payroll_components') }}
-    where
-        _fivetran_deleted = false
-        and deleted_at is null
+    from {{ source('deel_payroll_inputs_core_stream', 'payroll_components') }}
+    where "_meta/op" != 'd'
 )
 
 select *
