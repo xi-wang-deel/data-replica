@@ -20,9 +20,6 @@ organization_monthly_agg as ( -- aggregate data points on organization level to 
         organization_id,
         business_unit,
         primary_product_code,
-        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id', 'business_unit', 'primary_product_code']) }}
-            as unique_key,
-
         max(case when is_custom_fields_used_on_date then 1 else 0 end)
         + max(case when are_direct_employees_onboarded_on_date then 1 else 0 end)
         + max(case when are_direct_employees_offboarded_on_date then 1 else 0 end)
@@ -41,9 +38,8 @@ organization_monthly_agg as ( -- aggregate data points on organization level to 
     group by 1, 2, 3, 4
 ),
 
-final as (
+lookback_windows as (
     select
-        unique_key,
         reporting_month,
         organization_id,
         business_unit,
@@ -85,6 +81,35 @@ final as (
             rows between unbounded preceding and 2 preceding
         ) > 0 and count_custom_data_reports = 0, false) as is_custom_report_inactive_since_two_months_ago
     from organization_monthly_agg
+),
+
+plugin_revenues as (
+    select
+        organization_id,
+        revenue_month,
+        package_type,
+        total_seats as plugin_total_seats,
+        engage_bundle_invoiced_user_count,
+        has_engage_and_plugins,
+        has_more_active_plugin_than_engage_users,
+        total_revenue_deel_plugins_mrr_in_usd,
+        total_revenue_deel_engage_mrr_in_usd
+
+    from {{ ref('int_deel_hr_plugin_revenue_monthly') }}
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['lw.reporting_month', 'lw.organization_id', 'lw.business_unit', 'lw.primary_product_code']) }}
+            as unique_key,
+        lw.*,
+        pr.* exclude (organization_id, revenue_month)
+
+    from lookback_windows as lw
+        left join plugin_revenues as pr
+            on
+                lw.organization_id = pr.organization_id
+                and lw.reporting_month = pr.revenue_month
 )
 
 select * from final

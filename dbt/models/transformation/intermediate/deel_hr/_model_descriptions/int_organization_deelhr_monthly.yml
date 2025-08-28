@@ -9,7 +9,7 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("int_organization_deelhr_daily__unique_key") }}
+          {{ doc("int_organization_deelhr_monthly__unique_key") }}
         data_tests:
           - unique
           - not_null
@@ -29,15 +29,43 @@ models:
       - name: business_unit
         description: |
           {{ doc("int_organization_deelhr_daily__business_unit") }}
-      
+
+      - name: engage_bundle_invoiced_user_count
+        description: |
+          {{ doc("int_organization_deelhr_monthly__engage_bundle_invoiced_user_count") }}
+
+      - name: has_engage_and_plugins
+        description: |
+          {{ doc("int_organization_deelhr_monthly__has_engage_and_plugins") }}
+
+      - name: has_more_active_plugin_than_engage_users
+        description: |
+          {{ doc("int_organization_deelhr_monthly__has_more_active_plugin_than_engage_users") }}
+
       - name: reporting_month
         description: |
           {{ doc("int_organization_deelhr_monthly__reporting_month") }}
       
+      - name: package_type
+        description: |
+          {{ doc("int_organization_deelhr_monthly__package_type") }}
+
+      - name: plugin_total_seats
+        description: |
+          {{ doc("int_organization_deelhr_monthly__plugin_total_seats") }}
+
       - name: primary_product_code
         description: |
           {{ doc("int_organization_deelhr_daily__primary_product_code") }}
  
+      - name: has_engage_and_plugins
+        description: |
+          {{ doc("int_organization_deelhr_monthly__has_engage_and_plugins") }}
+
+      - name: has_more_active_plugin_than_engage_users
+        description: |
+          {{ doc("int_organization_deelhr_monthly__has_more_active_plugin_than_engage_users") }}
+
       - name: has_retained_custom_report_from_previous_month
         description: |
           {{ doc("int_organization_deelhr_monthly__has_retained_custom_report_from_previous_month") }}
@@ -69,3 +97,11 @@ models:
       - name: is_workflow_returning_after_gap
         description: |
           {{ doc("int_organization_deelhr_monthly__is_workflow_returning_after_gap") }}
+
+      - name: total_revenue_deel_engage_mrr_in_usd
+        description: |
+          {{ doc("int_organization_deelhr_monthly__total_revenue_deel_engage_mrr_in_usd") }}
+
+      - name: total_revenue_deel_plugins_mrr_in_usd
+        description: |
+          {{ doc("int_organization_deelhr_monthly__total_revenue_deel_plugins_mrr_in_usd") }}
