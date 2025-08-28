@@ -8,7 +8,20 @@
   )
 }}
 
-with final as (
+with normalized as (  -- Normalize metadata to JSON
+
+    select
+        *,
+        case
+            when typeof(metadata) = 'OBJECT' then metadata
+            when typeof(metadata) = 'VARCHAR' then try_parse_json(try_parse_json(metadata))
+        end as metadata_normalized
+    from {{ source('wikijs_deel_stream', 'conversation_content') }}
+    where "_meta/op" != 'd'
+
+),
+
+final as (
 
     select
         -- IDs
@@ -41,9 +54,9 @@ with final as (
         end as message_type,
 
         case
-            when metadata['escalation_score'] is null then null
-            when metadata['escalation_score']::float > 0.2 then 'forced_escalation'
-            when metadata['escalation_score']::float between 0.0 and 0.2 then 'potential_escalation'
+            when metadata_normalized['escalation_score'] is null then null
+            when metadata_normalized['escalation_score']::float > 0.2 then 'forced_escalation'
+            when metadata_normalized['escalation_score']::float between 0.0 and 0.2 then 'potential_escalation'
             else 'low_chance_of_escalation'
         end as escalation_score_status,
 
@@ -55,7 +68,7 @@ with final as (
         costs:routing::float as routing_cost,
         costs:answer_generation::float as answer_generation_cost,
         routing_cost + answer_generation_cost as cost_per_query,
-        metadata['escalation_score']::float as escalation_score,
+        metadata_normalized['escalation_score']::float as escalation_score,
 
         -- Booleans
         reviewed as is_feedback_reviewed,
@@ -65,10 +78,10 @@ with final as (
         is_agent,
         lower(feedback_group) in ('inaccurate', 'incorrect', 'irrelevant', 'no_answer', 'not_enough_details', 'other', 'thumbs_down', 'wrong_topic')
             as is_negative_feedback,
-        coalesce(metadata['is_urgent_escalation']::boolean, false) as is_urgent_escalation,
-        coalesce(metadata['is_repetitive_escalation']::boolean, false) as is_repetitive_escalation,
+        coalesce(metadata_normalized['is_urgent_escalation']::boolean, false) as is_urgent_escalation,
+        coalesce(metadata_normalized['is_repetitive_escalation']::boolean, false) as is_repetitive_escalation,
         coalesce(answer_type_lowered in ('request_immigration', 'request_process'), false) as is_long_process_request,
-        coalesce(array_size(metadata:"attachments") > 0, false) as has_attachment,
+        coalesce(array_size(metadata_normalized:"attachments") > 0, false) as has_attachment,
 
         -- Dates
 
@@ -82,10 +95,9 @@ with final as (
 
         -- Semi-structured data
         pages as deel_kb_pages,
-        metadata
+        metadata_normalized as metadata
 
-    from {{ source('wikijs_deel_stream', 'conversation_content') }}
-    where "_meta/op" != 'd'
+    from normalized
 
 )
 
