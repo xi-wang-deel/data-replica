@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: int_netsuite_account_changed_after_lock
+    config:
+      group: finance
+    description:  |
+
+      This model flags all financial accounts that have been locked on TMS and have received transactions in netsuite after this.
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: financial_account_id
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__financial_account_lock_id") }}
+
+      - name: journal_entry_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__journal_entry_id") }}
+
+      - name: netsuite_account_id
+        description: |
+          {{ doc("deel_treasury__accounts__netsuite_account_id") }}
+
+      - name: account_number
+        description: |
+          {{ doc("int_netsuite_accounts__account_number") }}
+
+      - name: month
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__cycle") }}
+
+      - name: netsuite_transaction_created_on
+        description: |
+          {{ doc("int_netsuite_account_changed_after_lock__netsuite_transaction_created_on") }}
+
+      - name: posting_month
+        description: |
+          {{ doc("int_netsuite_account_changed_after_lock__posting_month") }}
+
+      - name: tms_lock_date
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__last_lock_date") }}
+
+      - name: transaction_created_at
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__created_at") }}

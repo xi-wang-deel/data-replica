@@ -19,6 +19,7 @@ include: "/looker/views/fintech/payments/*/*withdrawal_notifications.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawals.view.lkml"
 include: "/looker/views/fintech/payments/*/payment_requests_joined.view.lkml"
 include: "/looker/views/fintech/treasury/*/*sardine_transaction_logs.view.lkml"
+include: "/looker/views/fintech/treasury/base/netsuite_account_changed_after_lock.view.lkml"
 
 include: "/looker/views/payroll/payroll/*/*fact_payslips.view.lkml"
 
@@ -31,7 +32,6 @@ include: "/looker/views/reporting/treasury/*/*rpt_financial_account_missing_bala
 include: "/looker/views/reporting/treasury/*/*rpt_treasury_liquidity.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_fx_forecast_daily.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_fx_forecast_consolidated_history.view.lkml"
-
 
 
 
@@ -614,6 +614,10 @@ explore: rpt_fx_forecast_daily {
     type: left_outer
     sql_on:  ${treasury_cash_classified.financial_account_id} = ${dim_treasury_account.financial_account_id} ;;
   }
+}
+
+explore: netsuite_account_changed_after_lock {
+  label: "NS Accounts Changed after TMS Lock"
 }
 #
 
