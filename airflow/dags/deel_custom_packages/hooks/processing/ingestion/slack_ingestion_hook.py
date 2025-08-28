@@ -1,0 +1,493 @@
+import re
+import json
+
+import hashlib as hs
+
+from io import StringIO
+from datetime import datetime
+
+from airflow.hooks.base import BaseHook
+
+from deel_custom_packages.hooks.services.slack.slack_sdk_hook import (
+    SlackSDKHook
+)
+
+from deel_custom_packages.utils.aws_utils import S3Interface
+from deel_custom_packages.utils.snowflake_utils import Snowflake
+
+
+class SlackIngestionHook(BaseHook):
+
+    def __init__(
+        self,
+        slack_app_token: str,
+        slack_app_signing_secret: str,
+        snowflake_target_database: str,
+        snowflake_target_schema: str,
+        snowflake_role: str,
+        snowflake_warehouse: str,
+        snowflake_environment: str,
+        slack_ingestion_start_date: datetime = datetime(2025, 1, 1, 0, 0, 0),
+    ):
+        """
+        This Airflow Hook is responsible or ingesting Slack Data and Store it
+        to Snowflake.
+
+        Args:
+            slack_app_token (str): Slack App Token for authentication.
+            slack_app_signing_secret (str): Slack App Signing Secret for verification.
+            snowflake_target_database (str): Snowflake target database.
+            snowflake_target_schema (str): Snowflake target schema.
+            slack_ingestion_start_date (datetime): Reference data ingestion start date for slack messages.
+        Returns:
+            SlackIngestionHook: An instance of the class SlackIngestionHook.
+        """
+
+        self.snowflake_connection = Snowflake(snowflake_env=snowflake_environment)
+        self.snowflake_target_database = snowflake_target_database
+        self.snowflake_target_schema = snowflake_target_schema
+        self.snowflake_role = snowflake_role
+        self.snowflake_warehouse = snowflake_warehouse
+
+        self.slack_app_token: str = slack_app_token
+        self.slack_app_signing_secret: str = slack_app_signing_secret
+        self.slack_default_oldest_message_timestamp: float = slack_ingestion_start_date.timestamp()
+        self.slack_default_latest_message_timestamp: float = datetime.now().timestamp()
+
+        self.channel_id_hash_salt: str = "SlackIngestionHook"
+
+        self.staging_base_path: str = 'staging/slack'
+
+        self.s3_interface: S3Interface = S3Interface()
+
+        self.slack_sdk_hook: SlackSDKHook = SlackSDKHook(
+            token=slack_app_token,
+            signing_secret=slack_app_signing_secret
+        )
+
+    def __get_data_schema(self, collection_name: str) -> dict:
+        """
+        This function returns the staging file inferred schema
+
+        Args:
+            collection_name (str): The name of the slack collection.
+
+        Returns:
+            dict: A dicitionary containing the file fields and their respective types.
+        """
+
+        try:
+
+            infer_schema_statement = f"""
+                -- Airflow.SlackIngestionHook.__get_data_schema
+                select
+                    upper(column_name) as column_name,
+                    upper(type) as column_type
+                from table (
+                    infer_schema(
+                        location => '@{self.snowflake_target_database}.{self.snowflake_target_schema}.slack_api_stage/{collection_name}',
+                        file_format => '{self.snowflake_target_database}.{self.snowflake_target_schema}.slack_api_json_format'
+                    )
+                )
+            """  # noqa: E501
+
+            results = self.snowflake_connection.execute_query(
+                query=infer_schema_statement,
+                returns_results=True,
+                role=self.snowflake_role,
+                warehouse=self.snowflake_warehouse
+            )
+
+            return {column['COLUMN_NAME']: column['COLUMN_TYPE'] for column in results}
+        except Exception as ex:
+            raise RuntimeError(
+                f"Error while getting Staging data schema. Details: {ex}."
+            )
+
+    def __create_target_table_if_not_exists(self, snowflake_table: str, table_columns: dict) -> bool:
+        """
+        This function is responsible for creating the target Snowflake table if it not exists.
+
+        Args:
+            snowflake_table (str): The Snowflake target table name.
+            table_columns (dict): The Snowflake target table columns.
+        """
+
+        try:
+
+            table_columns_statement = map(lambda column: f"{column[0]} {column[1]}", table_columns.items())
+            table_columns_statement = ",".join(table_columns_statement)
+
+            create_table_statement = f"""
+                -- Airflow.SlackIngestionHook.__create_target_table_if_not_exists
+                create table if not exists {self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_table} (
+                    {table_columns_statement}
+                )
+            """  # noqa: E501
+
+            self.snowflake_connection.execute_query(
+                query=create_table_statement,
+                role=self.snowflake_role,
+                warehouse=self.snowflake_warehouse
+            )
+
+            return True
+        except Exception as ex:
+            raise RuntimeError(
+                f"Error when creating target Snowflake table. Details: {ex}."
+            )
+
+    def __add_missing_columns(self, snowflake_table: str, staging_columns: dict) -> bool:
+        """
+        This function adds new columns to the Snowflake target table if a new column is added
+        to the dataset.
+
+        Args:
+            snowflake_table (str): The name of the target Snowflake table.
+            staging_columns (dict): A dictionary containing the stage stored columns schema.
+
+        Returns:
+            bool: A boolean value which is true when the operation is successfully executed.
+        """
+
+        try:
+
+            get_table_columns_statement = f"""
+                -- Airflow.SlackIngestionHook.__add_missing_columns
+                select
+                    column_name,
+                    data_type as column_type
+                from {self.snowflake_target_database}.information_schema.columns
+                where upper(table_name) = '{snowflake_table.upper()}'
+                and upper(table_schema) = '{self.snowflake_target_schema.upper()}'
+            """
+
+            table_columns_result: list[dict] = self.snowflake_connection.execute_query(
+                query=get_table_columns_statement,
+                returns_results=True,
+                role=self.snowflake_role,
+                warehouse=self.snowflake_warehouse
+            )
+
+            tale_columns: dict = {column["COLUMN_NAME"]: column["COLUMN_TYPE"] for column in table_columns_result}
+
+            missing_columns = staging_columns.keys() - tale_columns.keys()
+
+            if len(missing_columns) == 0:
+                self.log.info(
+                    "There are no columns to add to "
+                    f"{self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_table}."
+                )
+                return True
+
+            for column in missing_columns:
+                self.log.info(
+                    f"Adding Snowflake Column {column} to the Snowflake table "
+                    f"{self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_table}."
+                )
+
+                add_column_statement = f"""
+                    -- Airflow.SlackIngestionHook.__add_missing_columns
+                    alter table {self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_table}
+                    add column if not exists {column} {staging_columns[column]};
+                """
+
+                self.snowflake_connection.execute_query(
+                    query=add_column_statement,
+                    role=self.snowflake_role,
+                    warehouse=self.snowflake_warehouse
+                )
+
+            return True
+        except Exception as ex:
+            raise RuntimeError(
+                f"Error on adding columns to the table "
+                f"{self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_table}.  Details: {ex}."
+            )
+
+    def __copy_data_into_snowflake_table(
+        self,
+        snowflake_table: str,
+        snowflake_stage: str,
+        staging_pattern_expression: str
+    ) -> bool:
+        """
+        This function is responsible for copying the staged data into Snowflake.
+
+        Args:
+            snowflake_table (str): The name of the target Snowflake table.
+            snowflake_stage (str): The name of the target Snowflake stage.
+            collection_name (str): The name of the slack collection.
+
+        Returns:
+            bool: A boolean value which is true when the operation was successfully executed.
+        """
+
+        try:
+
+            copy_into_statement = f"""
+                -- Airflow.SlackIngestionHook.__copy_data_into_snowflake_table
+                copy into {self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_table}
+                from @{self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_stage}
+                pattern = '{staging_pattern_expression}'
+                match_by_column_name = CASE_INSENSITIVE;
+            """
+
+            self.snowflake_connection.execute_query(
+                query=copy_into_statement,
+                role=self.snowflake_role,
+                warehouse=self.snowflake_warehouse
+            )
+
+            return True
+        except Exception as ex:
+            raise RuntimeError(
+                f"Error while copying data to Snowflake. Details: {ex}."
+            )
+
+    def __send_data_to_S3(self, data: list[dict], s3_prefix: str, file_name: str) -> str:
+        """
+        This function loads Slack staging data to S3 and returns the full path of the stored object.
+
+        Args:
+            data (list[dict]): A dictionary list containing the data to be copied to S3.
+            s3_prefix (str): The target S3 Path Prefix.
+            file_name (str): The target S3 file name.
+
+        Returns:
+            str: A string containing the stored object full path.
+        """
+
+        try:
+            file_path: str = f"{self.staging_base_path}/{s3_prefix}"
+            content_buffer: StringIO = StringIO()
+
+            content_buffer.write(json.dumps(data))
+
+            self.s3_interface.write_from_buffer(
+                content=content_buffer,
+                key_folder=file_path,
+                file_name=file_name
+            )
+
+            return f"{file_path}/{file_name}"
+        except Exception as ex:
+            raise RuntimeError(
+                f"Erro when uploading file to S3. Details: {ex}."
+            )
+
+    def __get_conversation_history_reference_timestamps(self, channel_list: list[str]) -> list[dict]:
+        """
+        This function is responsible for querying Snowflake to get the latest timestamp
+        ingested for each Slack channel to work as reference for the ingestion processs.
+
+        Args:
+            channel_filter (str): Slack Ingestion Channel filter.
+
+        Returns:
+            list[dict]: A the list of last timestamps per channel.
+        """
+        self.log.info(f"Getting Slack Conversation History Reference Timestamps. Channel List: {channel_list}")
+
+        normalized_channel_list = map(lambda channel: f"'{channel['channel_name']}'", channel_list)
+        normalized_channel_list = ','.join(normalized_channel_list)
+
+        snowflake_query: str = f"""
+            select
+                cm.channel_id,
+                max(cm.ts) as oldest_reference,
+                extract(
+                    epoch_second from date_trunc('hour', current_timestamp() - INTERVAL '1 HOUR')::timestamp_tz
+                ) as latest_reference
+            from {self.snowflake_target_database}.{self.snowflake_target_schema}.messages cm
+            group by cm.channel_id, latest_reference
+        """
+
+        return self.snowflake_connection.execute_query(
+            query=snowflake_query,
+            role=self.snowflake_role,
+            warehouse=self.snowflake_warehouse,
+            returns_results=True
+        )
+
+    def get_slack_app_channels(
+        self,
+        channel_types: list[str] = ['public_channel'],
+        channel_filter: str = None
+    ) -> list[dict]:
+        """
+        This function is reponsible for getting the Slack channels to which the slack App has
+        joined.
+
+        Args:
+            channel_types (list[str]): A list of channel types to filter the channels.
+                Default is ['public_channel'] which retrieves public channels.
+            channel_filter (str): A regex expression used to filter the retrieved channels by name.
+
+        Returns:
+            list[dict]: A list of Slack channel names and ids to which the Slack App is a member.
+        """
+        self.log.info(
+            f"Getting Slack Channels for the Given Slack APP. Channel Types: {channel_types}."
+        )
+
+        channels, _ = self.slack_sdk_hook.get_user_conversations(
+            conversation_types=channel_types,
+            exclude_archived=True,
+            limit=100,
+            get_all_results=True
+        )
+
+        if len(channels) == 0:
+            self.log.warning(
+                "There are no Slack Channels for the Given Slack APP. "
+                f"Channel Types: {channel_types}. Returning an Empty Object."
+            )
+            return []
+
+        channel_list: list[str] = list(
+            map(
+                lambda channel: {'channel_id': channel.get('id'), 'channel_name': channel.get('name_normalized')},
+                channels
+            )
+        )
+
+        self.log.info(
+            f"Retrieved {len(channel_list)} Slack Channels for the Given Slack APP. Channel Types: {channel_types}."
+        )
+
+        if channel_filter:
+            self.log.info(
+                f"Applying channel pattern filtering to available Slack Channels. Pattern: {channel_filter}."
+            )
+
+            channel_list = list(
+                filter(
+                    lambda channel: re.search(channel_filter, channel['channel_name']),
+                    channel_list
+                )
+            )
+
+        self.log.info(
+            f"Retrieved {len(channel_list)} Slack Channels for the Given Slack APP after filter apply."
+            f" Channel Types: {channel_types}."
+        )
+
+        return channel_list
+
+    def extract_conversations_history(self, channel_list: list[dict]) -> str:
+        """
+        This function collects the slack messages from slack channels
+        specified in the channel_list parameters. The slack App must be in
+        the channels from where we are pulling the messages.
+
+        Args:
+            channel_list (list[dict]): Target Slack channels list from where the messages will be consumed.
+
+        Returns:
+            str: Returns a string containing the Snowflake file filter expression for the currently ingested data.
+        """
+
+        self.log.info(f"Starting the conversations history Ingestion process for {len(channel_list)} Slack channels.")
+
+        stored_starting_intervals: set[str] = set()
+
+        try:
+
+            conversations_reference_timestamps: list[dict] = (
+                self.__get_conversation_history_reference_timestamps(
+                    channel_list=channel_list
+                )
+            )
+
+            for channel in channel_list:
+
+                oldest_timestamp: float = self.slack_default_oldest_message_timestamp
+                latest_timestamp: float = self.slack_default_latest_message_timestamp
+
+                channel_reference_timestamps = list(
+                    filter(
+                        lambda record: record.get('CHANNEL_ID') == channel['channel_id'],
+                        conversations_reference_timestamps
+                    )
+                )
+
+                if len(channel_reference_timestamps) > 0:
+                    latest_timestamp = channel_reference_timestamps[0]["LATEST_REFERENCE"]
+                    oldest_timestamp = channel_reference_timestamps[0]["OLDEST_REFERENCE"]
+
+                result, _ = self.slack_sdk_hook.get_conversations_history(
+                    channel_id=channel['channel_id'],
+                    start_timestamp=oldest_timestamp,
+                    end_timestamp=latest_timestamp
+                )
+
+                if len(result) == 0:
+                    self.log.info(
+                        f"There are no messages to stage for channel {channel}. Oldest: {oldest_timestamp}. "
+                        f"Latest: {latest_timestamp}."
+                    )
+                    continue
+
+                hashed_channel_id: str = hs.sha256(channel['channel_id'].encode("utf-8")).hexdigest()
+                formatted_oldest_timestamp: str = str(oldest_timestamp).replace('.', '_')
+
+                stored_file: str = self.__send_data_to_S3(
+                    data=result,
+                    s3_prefix=f"conversations_history/{channel['channel_id']}/from={formatted_oldest_timestamp}",
+                    file_name=f"slack_conversations_history_{hashed_channel_id}_data.json"
+                )
+
+                stored_starting_intervals.add(formatted_oldest_timestamp)
+
+                self.log.info(f"The file {stored_file} was successfully stored to S3 staging area.")
+
+            self.log.info(f"Data successfully extracted from {len(channel_list)} channels.")
+
+        except Exception as ex:
+            raise ex
+
+        return f".*./conversations_history/.*./from=({'|'.join(stored_starting_intervals)})/.*.json.*."
+
+    def load_conversations_history(self, staging_pattern_expression: str) -> bool:
+        """
+        This function persists the Slack collected Data to Snowflake
+        using the provided staging pattern expression.
+
+        Args:
+            staging_pattern_expression (str): Source data staging pattern expression.
+
+        Returns:
+            bool: A boolean flag which is true when the operation is successfully executed.
+        """
+
+        try:
+            staging_schema = self.__get_data_schema(
+                collection_name='conversations_history'
+            )
+
+            if len(staging_schema.keys()) == 0:
+                raise RuntimeError(
+                    "There is no valid schema to be inferred. Please check your staging data and try again."
+                )
+
+            self.__create_target_table_if_not_exists(
+                snowflake_table="messages",
+                table_columns=staging_schema
+            )
+
+            self.__add_missing_columns(
+                snowflake_table="messages",
+                staging_columns=staging_schema
+            )
+
+            self.__copy_data_into_snowflake_table(
+                snowflake_table="messages",
+                snowflake_stage="slack_api_stage",
+                staging_pattern_expression=staging_pattern_expression
+            )
+
+        except Exception as ex:
+            raise ex
+
+        return True

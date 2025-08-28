@@ -1,7 +1,10 @@
 import logging
 
 from slack_bolt import App
+from slack_sdk import WebClient
 from slack_sdk.web.slack_response import SlackResponse
+from slack_sdk.http_retry.builtin_handlers import RateLimitErrorRetryHandler
+from slack_sdk.http_retry.builtin_interval_calculators import BackoffRetryIntervalCalculator
 
 
 class SlackSDKHook:
@@ -40,8 +43,16 @@ class SlackSDKHook:
         if self.app_instance is None:
             self.__logger.info("There is no active Slack App Instance, initializing Slack App instance.")
 
+            rate_limit_handler: RateLimitErrorRetryHandler = RateLimitErrorRetryHandler(
+                max_retry_count=10,
+                interval_calculator=BackoffRetryIntervalCalculator(backoff_factor=1.5)
+            )
+
             self.app_instance = App(
-                token=self.__token,
+                client=WebClient(
+                    token=self.__token,
+                    retry_handlers=[rate_limit_handler]
+                ),
                 signing_secret=self.__signing_secret
             )
 
@@ -110,3 +121,81 @@ class SlackSDKHook:
             return accumulator, cursor_next_position
         except Exception as ex:
             raise RuntimeError(f"Failed to retrieve Slack user conversations. Details: {ex}")
+
+    def get_conversations_history(
+        self,
+        channel_id: str,
+        start_timestamp: float = None,
+        end_timestamp: float = None,
+        limit: int = 999,
+        cursor: str = None,
+        accumulator: list[dict] = None
+    ) -> tuple[list[dict], str]:
+        """
+        This function retrieves the Slack conversations history through the endpoint
+        conversations.history using the Slack bolt client.
+
+        Args:
+            channel_id (str): The slack channel id from where the messages will be pulled.
+            start_timestamp (float): The starting unix timestamp from when the messages will be ingested.
+            end_timestamp (float): The ending unix timestamp to when the messages will be ingested.
+            limit (int): The maximum number of conversations to retrieve. Default is 1000.
+            cursor (str, optional): The cursor for pagination. Default is None.
+            accumulator (list[dict], optional): An accumulator for storing results across multiple calls.
+        Returns:
+            tuple[list[dict], str]: A tuple containing the API results and the last cursor respectivelly.
+        """
+
+        self.__logger.info(
+            f"Retrieving Slack Messages from conversations.history. Channel ID: {channel_id}. "
+            f" Oldest: {start_timestamp} Latest: {end_timestamp}."
+        )
+
+        try:
+            slack_app = self.__get_slack_app()
+
+            response: SlackResponse = slack_app.client.conversations_history(
+                channel=channel_id,
+                cursor=cursor,
+                limit=limit,
+                oldest=start_timestamp,
+                latest=end_timestamp,
+                inclusive=False  # Remove the timestamps that matches exactly to the lower bound timestamp
+            )
+
+            cursor_next_position: str = response.data.get('response_metadata', {}).get('next_cursor', None)
+
+            messages: list[dict] = response.data.get('messages', [])
+
+            messages = [
+                {
+                    **message,
+                    "channel_id": channel_id,
+                    "_filter_from": float(start_timestamp),
+                    "_filter_to": float(end_timestamp)
+                }
+                for message in messages
+            ]
+
+            print(messages)
+
+            if accumulator:
+                accumulator.extend(messages)
+            else:
+                accumulator = messages
+
+            if cursor_next_position:
+                return self.get_conversations_history(
+                    channel_id=channel_id,
+                    start_timestamp=start_timestamp,
+                    end_timestamp=end_timestamp,
+                    limit=limit,
+                    cursor=cursor,
+                    accumulator=accumulator
+                )
+
+            self.__logger.info(f"There are {len(accumulator)} messages collected from channel {channel_id}.")
+
+            return accumulator, cursor_next_position
+        except Exception as ex:
+            raise RuntimeError(f"Failed to retrieve Slack conversations history. Details: {ex}")
