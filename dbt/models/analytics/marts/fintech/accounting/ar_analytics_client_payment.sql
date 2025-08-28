@@ -9,10 +9,9 @@
 
 select
     -- Unique Key
-    unique_key,
+    invoice_id,
 
     --IDs
-    invoice_id,
     transaction_line_invoice_id,
     journal_entry_id,
     transaction_id,

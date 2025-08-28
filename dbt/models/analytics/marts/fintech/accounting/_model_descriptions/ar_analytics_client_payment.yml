@@ -9,17 +9,12 @@ models:
       This model analyzes client payments, reconciling them with NetSuite transaction lines, when the mapping is 'e. analytics_client_payment'.
 
     columns:
-      - name: unique_key
-        description: |
-          {{ doc("common_fields__unique_key") }}
-        data_tests:
-          - unique
-          - not_null
-  
       - name: invoice_id
         description: |
           {{ doc("int_child_invoices__invoice_id") }}
-        data_type: number
+        data_tests:
+          - unique
+          - not_null
       
       - name: transaction_line_invoice_id
         description: |

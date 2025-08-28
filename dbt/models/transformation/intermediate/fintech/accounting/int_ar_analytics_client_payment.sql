@@ -10,17 +10,45 @@
 }}
 
 with parent_invoices as (
-    select distinct
+    select
         invoice_id,
-        payment_amount,
-        payment_amount_usd,
-        transaction_created_at
+        sum(payment_amount) as payment_amount,
+        sum(payment_amount_usd) as payment_amount_usd,
+        sum(fintech_revenue) as fintech_revenue,
+        sum(fintech_revenue_usd) as fintech_revenue_usd,
+        sum(deel_fee) as deel_fee,
+        sum(deel_fee_usd) as deel_fee_usd,
+        sum(fintech_cost_reconciliation) as fintech_cost_reconciliation,
+        sum(fintech_cost_reconciliation_usd) as fintech_cost_reconciliation_usd,
+        sum(outstanding_balance_payment) as outstanding_balance_payment,
+        sum(outstanding_balance_payment_usd) as outstanding_balance_payment_usd,
+        min(transaction_created_at) as transaction_created_at
     from {{ ref('int_fintech_parent_invoices') }}
+    group by all
+),
+
+netsuite_grouped as (
+    select
+        invoice_id,
+        array_to_string(array_agg(distinct analytics_ns_mapping), ', ') as analytics_ns_mapping,
+        array_to_string(array_agg(distinct memo), ', ') as memo,
+        array_to_string(array_agg(distinct transaction_line_invoice_id), ', ') as transaction_line_invoice_id,
+        array_to_string(array_agg(distinct journal_entry_id), ', ') as journal_entry_id,
+        array_to_string(array_agg(distinct transaction_id), ', ') as transaction_id,
+        array_to_string(array_agg(distinct reconciliation_id), ', ') as reconciliation_id,
+        array_to_string(array_agg(distinct external_id), ', ') as external_id,
+        sum(amount_lc) as amount_lc,
+        sum(amount_usd) as amount_usd,
+        min(posting_date) as posting_date,
+        min(transaction_created_at) as transaction_created_at,
+        min(reversal_date) as reversal_date
+    from {{ ref('int_netsuite_transaction_lines_ar_analytics_mapping') }}
+    where analytics_ns_mapping = 'e. analytics_client_payment'
+    group by invoice_id
 ),
 
 client_payment_match as (
     select
-        ns.unique_key,
         ns.invoice_id,
         ns.transaction_line_invoice_id,
         ns.journal_entry_id,
@@ -31,8 +59,18 @@ client_payment_match as (
         ns.memo,
         ns.amount_lc,
         ns.amount_usd,
-        ns.amount_lc + pi.payment_amount as diff_lc,
-        ns.amount_usd + pi.payment_amount_usd as diff_usd,
+        coalesce(ns.amount_lc, 0)
+        - coalesce(pi.payment_amount, 0)
+        + coalesce(pi.fintech_revenue, 0)
+        + coalesce(pi.deel_fee, 0)
+        + coalesce(pi.fintech_cost_reconciliation, 0)
+        + coalesce(pi.outstanding_balance_payment, 0) as diff_lc,
+        coalesce(ns.amount_usd, 0)
+        - coalesce(pi.payment_amount_usd, 0)
+        + coalesce(pi.fintech_revenue_usd, 0)
+        + coalesce(pi.deel_fee_usd, 0)
+        + coalesce(pi.fintech_cost_reconciliation_usd, 0)
+        + coalesce(pi.outstanding_balance_payment_usd, 0) as diff_usd,
         (extract(year from cast(pi.transaction_created_at as timestamp)) = extract(year from ns.posting_date))
             as is_same_year,
         (
@@ -67,19 +105,17 @@ client_payment_match as (
         pi.transaction_created_at as platform_date,
         ns.transaction_created_at,
         ns.reversal_date
-    from {{ ref('int_netsuite_transaction_lines_ar_analytics_mapping') }} as ns
+    from netsuite_grouped as ns
         left join parent_invoices as pi
             on ns.invoice_id = pi.invoice_id
-    where ns.analytics_ns_mapping = 'e. analytics_client_payment'
 ),
 
 final as (
     select
         -- Unique Key
-        unique_key,
+        invoice_id,
 
         --IDs
-        invoice_id,
         transaction_line_invoice_id,
         journal_entry_id,
         transaction_id,
