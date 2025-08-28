@@ -12,6 +12,10 @@ seeds:
         description: |
           {{ doc("cs_workforce_management__csm_segment_override__csm_id") }}
 
+      - name: csm_email
+        description: |
+          {{ doc("cs_workforce_management__csm_segment_override__csm_email") }}
+
       - name: csm_segment_override
         description: |
           {{ doc("cs_workforce_management__csm_segment_override__csm_segment_override") }}

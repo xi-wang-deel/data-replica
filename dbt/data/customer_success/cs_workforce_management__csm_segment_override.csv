@@ -1,11 +1,15 @@
-csm_id,csm_segment_override,is_peo_csm_override,is_team_lead
-005Vw000002KpmoIAC,ent l2,FALSE,FALSE
-0054P00000DVsvgQAD,smb l1,FALSE,FALSE
-005Vw000005NQ8bIAG,smb l3,FALSE,FALSE
-0056Q000008RPILQA4,smb l3,FALSE,FALSE
-005Vw000003BM0HIAW,smb l3,FALSE,FALSE
-005Vw000006HjQHIA0,smb l3,FALSE,FALSE
-0056Q000008SpJhQAK,mm l1,FALSE,FALSE
-0056Q000008SgG5QAK,mm l1,FALSE,FALSE
-005Vw000001oMpZIAU,mm l1,FALSE,FALSE
-0056Q000007ZGbBQAW,,,TRUE
+csm_id,csm_email,csm_segment_override,is_peo_csm_override,is_team_lead
+005Vw000002KpmoIAC,jeremy.krisberg@deel.com,ent l2,FALSE,FALSE
+0054P00000DVsvgQAD,matias@deel.com,smb l1,FALSE,FALSE
+005Vw000005NQ8bIAG,santiago.velez@deel.com,smb l3,FALSE,FALSE
+0056Q000008RPILQA4,mauricio.garcia@deel.com,smb l3,FALSE,FALSE
+005Vw000003BM0HIAW,alida.moreno@deel.com,smb l3,FALSE,FALSE
+005Vw000006HjQHIA0,engels.torres@deel.com,smb l3,FALSE,FALSE
+0056Q000008SpJhQAK,marina.paredes@deel.com,mm l1,FALSE,FALSE
+0056Q000008SgG5QAK,guilherme.andor@deel.com,mm l1,FALSE,FALSE
+005Vw000001oMpZIAU,yisel.cardenas@deel.com,mm l1,FALSE,FALSE
+0056Q000007ZGbBQAW,daniel.nicolescu@deel.com,,,TRUE
+005Vw000003zpANIAY,chen.chen@deel.com,,FALSE,FALSE
+005Vw000005v2ztIAA,ahmed.kandil@deel.com,mm l2,FALSE,FALSE
+005Vw0000063UXaIAM,prashanth.choudhary@deel.com,mm l3,FALSE,FALSE
+005Vw000003BM9xIAG,anthony.beddo@deel.com,mm l2,FALSE,FALSE
