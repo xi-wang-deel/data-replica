@@ -91,10 +91,10 @@
 # Fintech
 /dbt/models/transformation/intermediate/fintech @letsdeel/fintech-analytics-data-team @letsdeel/ops-analytics-data-team
 /dbt/models/analytics/marts/fintech @letsdeel/fintech-analytics-data-team @letsdeel/ops-analytics-data-team
-/dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @aaron-hockey-deel @carlos-lopez-deel
-/dbt/models/transformation/intermediate/fintech/finance/int_fintech_child_invoices.sql @aaron-hockey-deel @carlos-lopez-deel
+/dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @aaron-hockey-deel @carlos-lopez-deel @kevyn-borges-deel
+/dbt/models/transformation/intermediate/fintech/finance/int_fintech_child_invoices.sql @aaron-hockey-deel @carlos-lopez-deel @kevyn-borges-deel
 /dbt/models/transformation/intermediate/core/invoices @aaron-hockey-deel @carlos-lopez-deel
-/dbt/models/analytics/marts/core/invoices @aaron-hockey-deel @carlos-lopez-deel
+/dbt/models/analytics/marts/core/invoices @aaron-hockey-deel @carlos-lopez-deel @kevyn-borges-deel
 /looker/views/core/invoices @letsdeel/fintech-analytics-data-team @letsdeel/ops-analytics-data-team
 
 # HR / Engage / Onboarding / Mobility
