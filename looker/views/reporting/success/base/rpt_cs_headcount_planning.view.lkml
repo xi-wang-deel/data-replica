@@ -264,6 +264,14 @@ view: rpt_cs_headcount_planning {
     hidden: yes
   }
 
+  dimension: is_last_available_reporting_date {
+    group_label: "Flags"
+    label: "Is Last Available Reporting Date"
+    type: yesno
+    sql: ${TABLE}.is_last_available_reporting_date ;;
+    description: "Flag indicating whether or not the Reporting Date is the last available (to be used as a filter in dashboards)."
+  }
+
   dimension_group: reporting {
     type: time
     timeframes: [

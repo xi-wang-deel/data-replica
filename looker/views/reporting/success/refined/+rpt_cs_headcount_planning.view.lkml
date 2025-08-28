@@ -11,11 +11,11 @@ view: +rpt_cs_headcount_planning {
   parameter: count_organizations_total_calculation_parameter {
     type: unquoted
     allowed_value: {
-      label: "Count Organization "
+      label: "Count Organizations"
       value: "count_organizations"
     }
     allowed_value: {
-      label: "Count Organization w/ Product Weight"
+      label: "Count Organizations w/ Product Weight"
       value: "count_organizations_product_weight"
     }
     default_value: "count_organizations"
@@ -86,9 +86,9 @@ view: +rpt_cs_headcount_planning {
     description: "Count of organizations on the Reporting Date."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${count_organizations_excluding_scale_}
+        ifnull(${count_organizations_excluding_scale_}, 0)
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${count_organizations_}
+        ifnull(${count_organizations_}, 0)
       {% endif %}
     ;;
     type: number
@@ -99,7 +99,7 @@ view: +rpt_cs_headcount_planning {
     group_label: "Numeric Dimensions"
     label: "Count Scale Organizations"
     description: "Count of Scale organizations on the Reporting Date."
-    sql: ${count_organizations_} - ${count_organizations_excluding_scale_};;
+    sql: ifnull(${count_organizations_}, 0) - ifnull(${count_organizations_excluding_scale_}, 0);;
     type: number
     value_format_name: decimal_0
   }
@@ -113,22 +113,22 @@ view: +rpt_cs_headcount_planning {
         ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
         and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
       %}
-          ${count_csms_excluding_ramping_up_and_long_term_pto_}
+          ifnull(${count_csms_excluding_ramping_up_and_long_term_pto_}, 0)
       {% elsif
         ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
         and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
       %}
-          ${count_csms_excluding_ramping_up_}
+          ifnull(${count_csms_excluding_ramping_up_}, 0)
       {% elsif
         ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
         and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
       %}
-          ${count_csms_excluding_long_term_pto_}
+          ifnull(${count_csms_excluding_long_term_pto_}, 0)
       {% elsif
         ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
         and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
       %}
-          ${count_csms_}
+          ifnull(${count_csms_}, 0)
       {% endif %}
     ;;
     type: number
@@ -144,22 +144,22 @@ view: +rpt_cs_headcount_planning {
         ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
         and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
       %}
-          ${max_logos_total_excluding_ramping_up_and_long_term_pto_}
+          ifnull(${max_logos_total_excluding_ramping_up_and_long_term_pto_}, 0)
       {% elsif
         ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
         and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
       %}
-          ${max_logos_total_excluding_ramping_up_}
+          ifnull(${max_logos_total_excluding_ramping_up_}, 0)
       {% elsif
         ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
         and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
       %}
-          ${max_logos_total_excluding_long_term_pto_}
+          ifnull(${max_logos_total_excluding_long_term_pto_}, 0)
       {% elsif
         ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
         and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
       %}
-          ${max_logos_total__}
+          ifnull(${max_logos_total__}, 0)
       {% endif %}
     ;;
     type: number
@@ -178,9 +178,9 @@ view: +rpt_cs_headcount_planning {
     * (Other): 0.25"
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${count_organizations_product_weight_excluding_scale_}
+        ifnull(${count_organizations_product_weight_excluding_scale_}, 0)
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${count_organizations_product_weight_}
+        ifnull(${count_organizations_product_weight_}, 0)
       {% endif %}
     ;;
     type: number
@@ -208,9 +208,9 @@ view: +rpt_cs_headcount_planning {
     description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > Max Logos)."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${count_csms_over_capacity_org_count_excluding_scale_}
+        ifnull(${count_csms_over_capacity_org_count_excluding_scale_}, 0)
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${count_csms_over_capacity_org_count_}
+        ifnull(${count_csms_over_capacity_org_count_}, 0)
       {% endif %}
     ;;
     type: number
@@ -223,9 +223,9 @@ view: +rpt_cs_headcount_planning {
     description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations (with product weights) in their BoB (Organization Count Product Weight > Max Logos)."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${count_csms_over_capacity_org_count_product_weight_excluding_scale_}
+        ifnull(${count_csms_over_capacity_org_count_product_weight_excluding_scale_}, 0)
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${count_csms_over_capacity_org_count_product_weight_}
+        ifnull(${count_csms_over_capacity_org_count_product_weight_}, 0)
       {% endif %}
     ;;
     type: number
@@ -238,9 +238,9 @@ view: +rpt_cs_headcount_planning {
     description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations (with segment weights) in their BoB (Organization Count ENT L1 * ENT L1 Weight + Organization Count ENT L2 * ENT L2 Weight + (...) > 1)."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${count_csms_over_capacity_org_count_segment_weight_excluding_scale_}
+        ifnull(${count_csms_over_capacity_org_count_segment_weight_excluding_scale_}, 0)
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${count_csms_over_capacity_org_count_segment_weight_}
+        ifnull(${count_csms_over_capacity_org_count_segment_weight_}, 0)
       {% endif %}
     ;;
     type: number
@@ -253,9 +253,9 @@ view: +rpt_cs_headcount_planning {
     description: "Count of CSMs that are considered 'over-capacity' based on the ARR of their BoB (CSM Book Size USD > Ideal Book Size USD)."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${count_csms_over_capacity_arr_excluding_scale_}
+        ifnull(${count_csms_over_capacity_arr_excluding_scale_}, 0)
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${count_csms_over_capacity_arr_}
+        ifnull(${count_csms_over_capacity_arr_}, 0)
       {% endif %}
     ;;
     type: number
@@ -268,9 +268,9 @@ view: +rpt_cs_headcount_planning {
     description: "Count of CSMs that are considered 'over-capacity' based on their 'worst perspective' workload (highest workload across: Workload based on Organization Count, Workload based on Organization Count with Product Weight, Workload based on Organization Count with Segment Weight, Workload based on ARR)."
     sql:
       {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
-        ${count_csms_over_capacity_worst_perspective_excluding_scale_}
+        ifnull(${count_csms_over_capacity_worst_perspective_excluding_scale_}, 0)
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
-        ${count_csms_over_capacity_worst_perspective_}
+        ifnull(${count_csms_over_capacity_worst_perspective_}, 0)
       {% endif %}
     ;;
     type: number
