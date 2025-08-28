@@ -498,6 +498,16 @@ view: tickets{
       description: "Ticket was created between starting employee onboarding and last update of onboarding or onbording completion."
     }
 
+    dimension: mobility_case_link {
+      type: string
+      group_label: "Mobility"
+      sql: ${TABLE}.mobility_case_link ;;
+      description: "Link to the mobility case in admin"
+      link: {
+        url: "{{ mobility_case_link }}"
+      }
+    }
+
     ######## Spam filters ########
 
     dimension: is_spam_root_cause {

@@ -1465,3 +1465,7 @@ models:
         description: |
           {{ doc("int_root_causes__ds_zd_rc_contextual_top_issues_2") }}
 
+      - name: mobility_case_link
+        description: |
+          {{ doc("zendesk_support_deel_tickets__mobility_case_link") }}
+

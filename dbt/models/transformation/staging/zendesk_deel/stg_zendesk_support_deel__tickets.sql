@@ -164,6 +164,7 @@ with final as (
         tic.custom_escalation_macro_type as escalation_macro_type,
         tic.custom_fin_tech_client_invoices_and_client_payments_escalation_type as fintech_escalation_type,
         tic.custom_success_scale_request_type as success_scale_pooled_request_type,
+        tic.custom_case_link as mobility_case_link,
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as zd_app_ai_sentiment_comment_count,

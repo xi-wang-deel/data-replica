@@ -306,6 +306,7 @@ final as (
         tickets.escalation_macro_type,
         tickets.fintech_escalation_type,
         tickets.success_scale_pooled_request_type,
+        tickets.mobility_case_link,
 
         --airc.ai_root_cause,
         --cm2.domain_label as ai_domain,

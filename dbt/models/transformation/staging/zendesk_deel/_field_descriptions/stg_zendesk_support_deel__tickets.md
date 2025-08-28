@@ -600,3 +600,7 @@ This field helps differentiate specific types of fintech-related escalations.
 {% docs zendesk_support_deel_tickets__success_scale_pooled_request_type %} 
 Classifies Request Types only related to Success Scale Pooled tickets.
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__mobility_case_link %} 
+Link to the mobility case in admin
+{% enddocs %}

@@ -50,3 +50,7 @@ models:
       - name: via_channel_raw
         description: |
           {{ doc("base_zendesk_support_deel__tickets__via_channel_raw") }}
+
+      - name: mobility_case_link
+        description: |
+          {{ doc("zendesk_support_deel_tickets__mobility_case_link") }}

@@ -123,7 +123,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     group_label: "ZD Actions"
     type: sum
     sql: ${times_solved_by_agent} ;;
-    description: "Number of tickets solved by the agent (and not reopened again)"
+    description: "Number of times tickets are solved by the agent, even if they're reopened"
     drill_fields: [ticket_details*]
   }
 

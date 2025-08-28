@@ -113,3 +113,4 @@ sources:
       - name: braze_campaign_projections
       - name: true_up_exceptions
       - name: expiry_exceptions
+      - name: deel_employee_subteam_mapping

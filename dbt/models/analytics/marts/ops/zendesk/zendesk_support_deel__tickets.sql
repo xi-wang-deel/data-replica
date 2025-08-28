@@ -443,6 +443,7 @@ select
     end as absorbed_by_group,
     coalesce(req.worker_type, 'Unknown') as worker_type,
     ine.intryc_reviewee_name,
+    t.mobility_case_link,
 
     -- Numerics
     t.advance_amount,

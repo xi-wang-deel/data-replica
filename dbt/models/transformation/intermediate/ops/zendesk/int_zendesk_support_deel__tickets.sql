@@ -436,6 +436,7 @@ final as (
         t.escalation_macro_type,
         t.fintech_escalation_type,
         t.success_scale_pooled_request_type,
+        t.mobility_case_link,
 
         substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
         substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,
