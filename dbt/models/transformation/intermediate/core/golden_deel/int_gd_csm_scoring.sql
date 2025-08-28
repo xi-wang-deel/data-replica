@@ -65,7 +65,7 @@ csm_scoring as (
         iff(product_hub.integrations_expense_management_usage_level = 'adopted', 1, 0) as points_integration_expense_management,
         iff(product_hub.integrations_hris_usage_level = 'adopted', 1, 0) as points_integration_hris,
         iff(product_hub.is_deel_engage_enabled = true, 1, 0) as points_integration_deel_engage,
-        iff(product_hub.integrations_hris_usage_level = 'adopted', 1, 0) as points_integration_sso,
+        iff(product_hub.sso_integrations_usage_level = 'adopted', 1, 0) as points_integration_sso,
         iff(product_hub.integrations_equity_usage_level = 'adopted', 1, 0) as points_integration_equity,
         iff(product_hub.is_api_integration_adopted = true, 1, 0) as points_integration_api,
 
@@ -160,4 +160,3 @@ csm_scoring as (
 
 select *
 from csm_scoring
-
