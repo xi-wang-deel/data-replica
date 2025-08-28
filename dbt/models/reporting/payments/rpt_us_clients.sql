@@ -17,7 +17,7 @@ with payment_statements as (
         left join {{ ref('stg_deel_client_payments__payment_statement_transactions') }} as pst
             on ps.invoice_id = pst.payment_statement_id
     where
-        ps.paid_at::date between '2025-03-01' and '2025-05-31'
+        ps.paid_at::date between dateadd('day', -90, current_date) and current_date
         and (
             ps.beneficiary_details['provider']::text = 'alviere'
             or ps.payment_method = 'alviere_ach'
@@ -34,7 +34,7 @@ invoices_last_3_months as (
         contract_id,
         sum(amount_usd) as sum_amount_usd
     from {{ ref('dim_child_invoices') }}
-    where paid_at::date between '2025-03-01' and '2025-05-31'
+    where paid_at::date between dateadd('day', -90, current_date) and current_date
     group by all
 ),
 
