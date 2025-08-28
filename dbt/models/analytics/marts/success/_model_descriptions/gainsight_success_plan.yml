@@ -366,3 +366,7 @@ models:
       - name: onboarding_project_name
         description: |
           {{ doc("stg_gainsight_deel__success_plan__onboarding_project_name") }}
+      
+      - name: due_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__due_date") }}

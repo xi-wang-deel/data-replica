@@ -513,6 +513,10 @@ models:
       - name: created_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__created_date") }}
+      
+      - name: due_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
 
       - name: active_date
         description: |

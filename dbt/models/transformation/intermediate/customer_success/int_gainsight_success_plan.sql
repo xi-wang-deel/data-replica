@@ -238,6 +238,7 @@ final as (
         success_plan.actual_start_date,
         success_plan.created_date,
         success_plan.active_date,
+        success_plan.due_date,
         -- we began tracking these events at a given point, use a coalesce to backfill with closed_date
         iff(is_cancelled = true, coalesce(ocm.onboarding_cancelled_activity_date, success_plan.closed_date), null) as cancelled_date,
         success_plan.closed_date,

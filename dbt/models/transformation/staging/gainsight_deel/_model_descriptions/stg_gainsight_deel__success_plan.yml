@@ -442,6 +442,10 @@ models:
       - name: active_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__active_date") }}
+      
+      - name: due_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
 
       - name: closed_date
         description: |

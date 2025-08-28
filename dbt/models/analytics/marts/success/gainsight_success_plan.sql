@@ -97,6 +97,7 @@ final as (
         target_start_date,
         target_first_payment_date,
         onboarding_project_created_date,
+        due_date,
 
         -- Timestamps
         created_at,
