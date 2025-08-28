@@ -485,3 +485,9 @@
   named_range: historical_engagement_scores
   schedule: HOURS_03
   owner: people
+
+- table_name: ops_payroll_engines_cost_per_payslip
+  sheet_url: https://docs.google.com/spreadsheets/d/10NkOqIlp6ttWC8FNkuLjwMKDy4XZZ02M5mmUg7GYSlc/edit?gid=0#gid=0
+  named_range: payroll_engines_cost_per_payslip
+  schedule: DAYS_01
+  owner: ops
