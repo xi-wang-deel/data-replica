@@ -18,11 +18,18 @@ with create_cases as (
         ns.journal_entry_id,
         ns.reconciliation_id,
         ns.external_id,
+        ns.analytics_ns_mapping,
+        ns.memo,
         ns.amount_lc,
         ns.amount_usd,
         ns.amount_lc + ci.amount as diff_lc,
         ns.amount_usd + ci.amount_usd as diff_usd,
-        ns.analytics_ns_mapping,
+        (extract(year from ci.issued_at) = extract(year from ns.posting_date))
+            as is_same_year,
+        (
+            extract(year from ci.issued_at) = extract(year from ns.posting_date)
+            and extract(quarter from ci.issued_at) = extract(quarter from ns.posting_date)
+        ) as is_same_quarter,
         case
             when
                 abs(diff_lc) < 1
@@ -44,8 +51,8 @@ with create_cases as (
                 and (abs(diff_lc) >= 1 or abs(diff_usd) >= 1)
                 then 'Case 02.01 Amount Mismatch'
         end as match_case_description,
-        ns.memo,
         ns.posting_date,
+        ci.issued_at as platform_date,
         ns.transaction_created_at,
         ns.reversal_date
 
@@ -80,8 +87,13 @@ final as (
         diff_lc,
         diff_usd,
 
+        --Booleans
+        is_same_year,
+        is_same_quarter,
+
         --Dates
         posting_date,
+        platform_date,
         transaction_created_at,
         reversal_date
 

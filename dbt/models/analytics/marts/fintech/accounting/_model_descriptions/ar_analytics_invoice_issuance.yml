@@ -75,6 +75,14 @@ models:
         description: |
           {{ doc("int_ar_analytics_invoice_issuance__diff_usd") }}
       
+      - name: is_same_year
+        description: |
+          {{ doc("int_ar_analytics_invoice_issuance__is_same_year") }}
+        
+      - name: is_same_quarter
+        description: |
+          {{ doc("int_ar_analytics_invoice_issuance__is_same_quarter") }}
+      
       - name: memo
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
@@ -83,6 +91,10 @@ models:
       - name: transaction_created_at
         description: |
           {{ doc("stg_netsuite_deel__transactions__created_at") }} 
+      
+      - name: platform_date
+        description: |
+          {{ doc("int_child_invoices__issued_at") }}
 
       - name: reversal_date
         description: |

@@ -31,9 +31,12 @@ select
     diff_usd,
 
     --Booleans
+    is_same_year,
+    is_same_quarter,
 
     --Dates
     posting_date,
+    platform_date,
     transaction_created_at,
     reversal_date
 
