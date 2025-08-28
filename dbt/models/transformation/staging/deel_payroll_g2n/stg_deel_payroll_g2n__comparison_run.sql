@@ -30,14 +30,14 @@ with final as (
         is_finished,
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        output
+        parse_json(output) as output
 
-    from {{ source('deel_payroll_g2n', 'comparison_run') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_g2n_stream', 'comparison_run') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -23,14 +23,14 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        metadata
+        parse_json(metadata) as metadata
 
-    from {{ source('deel_payroll_g2n', 'comparison_data_source') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_g2n_stream', 'comparison_data_source') }}
+    where "_meta/op" != 'd'
 )
 
 select *

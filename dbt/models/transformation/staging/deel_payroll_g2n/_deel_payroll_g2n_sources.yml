@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_payroll_g2n
+  - name: deel_payroll_g2n_stream
     database: RAW
     tables:
       - name: g2n_input_variances

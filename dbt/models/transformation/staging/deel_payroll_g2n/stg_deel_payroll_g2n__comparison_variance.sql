@@ -29,13 +29,13 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_g2n', 'comparison_variance') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_g2n_stream', 'comparison_variance') }}
+    where "_meta/op" != 'd'
 )
 
 select *

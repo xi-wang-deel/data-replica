@@ -33,8 +33,8 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_g2n', 'g2n_report_items_variance_reasons') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_g2n_stream', 'g2n_report_items_variance_reasons') }}
+    where "_meta/op" != 'd'
 )
 
 select *
