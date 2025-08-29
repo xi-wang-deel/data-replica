@@ -2333,7 +2333,9 @@ explore: organization {
     fields: [
       organization_profile_information.citizen_country,
       organization_profile_information.tax_residence_country,
-      organization_profile_information.users_id
+      organization_profile_information.users_id,
+      organization_profile_information.phone_number,
+      organization_profile_information.last_login_date
     ]
     sql_on: ${dim_organization_profiles.profile_id} = ${organization_profile_information.profile_id} ;;
   }
