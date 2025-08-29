@@ -7,7 +7,16 @@
     tags = ['daily', 'engage']
 ) }}
 
-with final as (
+with scheduled_interviews as (
+    select
+        organization_id,
+        count(distinct scheduled_interview_id) as count_scheduled_interviews
+    from {{ ref('stg_deel_ats__scheduled_interviews') }}
+    group by all
+),
+
+
+final as (
     select
         -- Primary Key
         fo.organization_features_id,
@@ -34,6 +43,7 @@ with final as (
         -- Numerics
         a.candidate_id_sequence_current_value,
         a.application_id_sequence_current_value,
+        si.count_scheduled_interviews,
 
         -- Strings
         f.slug,
@@ -47,6 +57,8 @@ with final as (
             on fo.feature_id = f.features_id
         left join {{ ref('stg_deel_ats__calcom_organizations') }} as co
             on co.organization_id = a.ats_organization_id
+        left join scheduled_interviews as si
+            on si.organization_id = a.ats_organization_id
 
 )
 

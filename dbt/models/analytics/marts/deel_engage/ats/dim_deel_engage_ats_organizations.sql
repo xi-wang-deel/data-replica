@@ -34,6 +34,7 @@ with final as (
         -- Numerics
         candidate_id_sequence_current_value,
         application_id_sequence_current_value,
+        count_scheduled_interviews,
 
         -- Strings
         slug,

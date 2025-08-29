@@ -91,5 +91,6 @@ models:
         description: |      
           {{ doc("stg_deel_ats__calcom_organizations__dwd_type_slug") }}
 
-
-      
+      - name: count_scheduled_interviews
+        description: |
+          {{ doc("int_deel_engage_ats_organizations__count_scheduled_interviews") }}
