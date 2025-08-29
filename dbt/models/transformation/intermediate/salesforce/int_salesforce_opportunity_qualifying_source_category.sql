@@ -23,7 +23,7 @@
 */
 {% set sales_qualified_cutoff_date = '2025-07-01' %}
 -- The date we freeze the QSC data for historical snapshot
-{% set historical_snapshot_date = '2025-08-24' %}
+{% set historical_snapshot_date = '2025-08-28' %}
 
 
 with opportunities_base as (
@@ -114,24 +114,6 @@ mql_history as (
     where mq.marketing_qualified_at >= '{{ marketing_qualified_cutoff_date }}'
 ),
 
-/*Historical Qualifying Source Category& Horseman stamped by Salesforce before Snowflake took over.
-  Freezed to protect the data from being overwritten or changed.
-*/
-qualifying_source_category_historical as (
-    select
-        opportunity_id,
-        sales_qualified_date,
-        qualifying_source_category,
-        horseman
-    from opportunity_history
-    where
-        partition_date = '{{ historical_snapshot_date }}'
-        and (sales_qualified_date < '{{ sales_qualified_cutoff_date }}'
-            -- there are old records without the sales qualified date but with qualifying source category
-            or (sales_qualified_date is null and nullif(qualifying_source_category, 'no_qualifying_source_category_attributed') is not null)
-            )
-),
-
 -- Start calculating current Qualifying Source Category
 with_user_history as (
     select
@@ -166,8 +148,16 @@ with_opportunity_history as (
         wuh.account_id,
         wuh.opportunity_created_by_role_group,
         -- main POC and CSM should be set at the time of qualification
-        max_by(oh.main_poc_contact_id, iff(wuh.sales_qualified_date >= oh.partition_date_corrected, oh.partition_date_corrected, null)) as opportunity_main_poc_contact_id_at_sqo,
-        coalesce(max_by(oh.account_csm_manager_id, iff(wuh.sales_qualified_date >= oh.partition_date_corrected, oh.partition_date_corrected, null)) is not null, false) as has_account_csm_manager_at_sqo,
+        max_by(
+            oh.main_poc_contact_id,
+            iff(wuh.sales_qualified_date >= oh.partition_date_corrected, oh.partition_date_corrected, null)
+        ) as opportunity_main_poc_contact_id_at_sqo,
+        coalesce(
+            max_by(
+                oh.account_csm_manager_id,
+                iff(wuh.sales_qualified_date >= oh.partition_date_corrected, oh.partition_date_corrected, null)
+            ) is not null, false
+        ) as has_account_csm_manager_at_sqo,
         -- SDR owner should be set at the time of qualification, but we add 10 days to catch the case when the SDR owner is set after the opportunity is qualified
         coalesce(max_by(oh.sdr_owner_id, oh.partition_date_corrected) is not null, false) as has_opportunity_sdr_owner_id_at_sqo
     from
@@ -189,7 +179,7 @@ with_mql_history as (
             datediff(day, marketing_qualified_date_at_sqo, ob.sales_qualified_date) <= 90,
             false
         ) as has_mql_to_sqo_within_90d,
-        coalesce(opportunity_created_at <= max(mqlh.marketing_qualified_at), false) as is_opportunity_created_before_mql
+        coalesce(ob.opportunity_created_at <= max(mqlh.marketing_qualified_at), false) as is_opportunity_created_before_mql
     from
         with_opportunity_history as ob
         -- the last Marketing Qualified date& reason of POC at the time ofqualification
@@ -204,10 +194,11 @@ with_sdr_meaningful_connection as (
     select
         wmh.*,
         -- check if there are any activities of any contacts linked to the account of the opportunity
-        exists (
+        exists(
             select 1
             from activities as ac
-            where ac.account_id = wmh.account_id
+            where
+                ac.account_id = wmh.account_id
                 and ac.meaningful_activity_date < wmh.marketing_qualified_date_at_sqo
                 and ac.meaningful_activity_date >= dateadd('day', -60, wmh.marketing_qualified_date_at_sqo)
         ) as has_sdr_meaningful_connection
@@ -293,25 +284,31 @@ qualifying_source_category_current as (
         *,
         coalesce(
             case
-                when last_qsc_reattribution_case = 'SDR'
+                when
+                    last_qsc_reattribution_case = 'SDR'
                     and qualifying_source_category != 'no_qualifying_source_category_attributed'
                     then 'SDR'
-                when last_qsc_reattribution_case = 'Partner'
+                when
+                    last_qsc_reattribution_case = 'Partner'
                     and qualifying_source_category in ('Partner Demo', 'Partner Referral')
                     then 'Partner'
-                when last_qsc_reattribution_case = 'Partner'
+                when
+                    last_qsc_reattribution_case = 'Partner'
                     and qualifying_source_category = 'Partner Influenced'
                     and has_opportunity_sdr_owner_id_at_sqo = true
                     then 'SDR'
-                when last_qsc_reattribution_case = 'Partner'
+                when
+                    last_qsc_reattribution_case = 'Partner'
                     and qualifying_source_category = 'Partner Influenced'
                     and has_opportunity_sdr_owner_id_at_sqo = false
                     then 'AE'
-                else horseman_initial end,
-        'no_qualifying_horseman_attributed') as horseman
+                else horseman_initial
+            end, 'no_qualifying_horseman_attributed'
+        ) as horseman
     from with_qsc_final_reattribution
 ),
 
+-- noqa: disable=ST03,PRS,RF02
 /* On the top of QSC, add new field the SC Referral Source:
     If the account has had an open or closed won opportunity in the last 90 days before this one,
     and the account owner is an AE or GWC, then the QSC is overwritten as AE or GWC Referral.
@@ -320,31 +317,60 @@ qualifying_source_category_current as (
 qualifying_source_category_current_enriched as (
     select
         qscc.*,
-        exists (
+        exists(
             select 1
             from opportunities_base as ob
-            where ob.account_id = qscc.account_id
+            where
+                ob.account_id = qscc.account_id
                 -- the account should have either an open opportunity before this one or a closed won opportunity in the last 90 days before this one
                 and ob.opportunity_created_at < qscc.opportunity_created_at
-                and (ob.opportunity_close_date > qscc.opportunity_created_at::date
-                    or
-                    (ob.stage_name = 'closed won' and ob.opportunity_close_date between dateadd('days', -90, qscc.opportunity_created_at::date) and qscc.opportunity_created_at::date)
+                and (
+                    ob.opportunity_close_date > qscc.opportunity_created_at::date
+                    or (
+                        ob.stage_name = 'closed won'
+                        and ob.opportunity_close_date between dateadd('days', -90, qscc.opportunity_created_at::date)
+                        and qscc.opportunity_created_at::date
+                    )
                 )
         ) as has_account_had_open_or_closed_won_opportunity,
         case
-            when has_account_had_open_or_closed_won_opportunity
+            when
+                has_account_had_open_or_closed_won_opportunity
                 and uh.solution_consultant_role in ('AE', 'GWC')
                 then uh.solution_consultant_role || ' Referral'
-            else qualifying_source_category
+            else qscc.qualifying_source_category
         end as solution_consultant_referral_source_category
     from qualifying_source_category_current as qscc
         left join account_history as ah
-            on qscc.account_id = ah.account_id
-            and qscc.sales_qualified_date = ah.partition_date
+            on
+                qscc.account_id = ah.account_id
+                and qscc.sales_qualified_date = ah.partition_date
         -- account owner properties at the time of qualification
         left join user_history as uh
-            on ah.account_owner_id = uh.user_id
-            and ah.partition_date = uh.partition_date
+            on
+                ah.account_owner_id = uh.user_id
+                and ah.partition_date = uh.partition_date
+),
+
+/*Historical Qualifying Source Category& Horseman stamped by Salesforce before Snowflake took over.
+  Freezed to protect the data from being overwritten or changed.
+*/
+qualifying_source_category_historical as (
+    select
+        uh.opportunity_id,
+        uh.sales_qualified_date,
+        uh.qualifying_source_category,
+        uh.horseman
+    from opportunity_history as uh
+    where
+        uh.partition_date = '{{ historical_snapshot_date }}'
+        and (
+            uh.sales_qualified_date < '{{ sales_qualified_cutoff_date }}'
+            -- there are old records without the sales qualified date but with qualifying source category
+            or (uh.sales_qualified_date is null and nullif(uh.qualifying_source_category, 'no_qualifying_source_category_attributed') is not null)
+        )
+        -- exclude opportunities that included in the current
+        and not exists (select 1 from qualifying_source_category_current_enriched as qscc where qscc.opportunity_id = uh.opportunity_id)
 ),
 
 qualifying_source_category_base as (
@@ -354,6 +380,8 @@ qualifying_source_category_base as (
 
     select * from qualifying_source_category_historical
 ),
+-- noqa: enable=ST03,PRS,RF02
+
 
 final as (
     select
@@ -383,7 +411,7 @@ final as (
         opportunity_created_at,
         sales_qualified_date,
         marketing_qualified_date_at_sqo,
-        last_reattribution_case_created_at,
+        last_reattribution_case_created_at
 
     from qualifying_source_category_base
 )
