@@ -88,3 +88,7 @@ models:
         description: |
           {{ doc("rpt_all_payroll_companies_base__is_paygroup_org") }}          
 
+      - name: payroll_engine_cost_per_payslip
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_engines_cost_per_payslip__payroll_engine_cost_per_payslip") }}          
+

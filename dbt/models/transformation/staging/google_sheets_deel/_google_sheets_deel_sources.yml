@@ -114,3 +114,4 @@ sources:
       - name: true_up_exceptions
       - name: expiry_exceptions
       - name: deel_employee_subteam_mapping
+      - name: ops_payroll_engines_cost_per_payslip

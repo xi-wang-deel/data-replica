@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: int_payroll_engines_cost_per_payslip
+    config:
+      group: ops
+    description: |
+      Intermediate model exposing the payroll engine cost-per-payslip by country and company.
+      Mirrors the staging model with standardized ops schema and is used for downstream
+      joins in reporting. Includes temporal validity via month_from and month_to.
+
+      Granularity: One row per country, company, and validity period
+
+    columns:
+      - name: payroll_engines_cost_per_payslip_id
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_engines_cost_per_payslip__payroll_engines_cost_per_payslip_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_engines_cost_per_payslip__country_code") }}
+        data_tests:
+          - not_null
+
+      - name: company_name
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_engines_cost_per_payslip__company_name") }}
+        data_tests:
+          - not_null
+
+      - name: payroll_engine_cost_per_payslip
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_engines_cost_per_payslip__payroll_engine_cost_per_payslip") }}
+
+      - name: month_from
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_engines_cost_per_payslip__month_from") }}
+        data_tests:
+          - not_null
+
+      - name: month_to
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_engines_cost_per_payslip__month_to") }}
+
+      - name: data_ingested_at
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_payroll_engines_cost_per_payslip__data_ingested_at") }}
+

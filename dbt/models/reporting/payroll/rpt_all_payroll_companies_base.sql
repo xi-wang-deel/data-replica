@@ -22,6 +22,10 @@ deel_internal_contracts as (
             on int_deel.hris_profile_id = contracts.hris_profile_id
 ),
 
+cost_per_payslip_cte as (
+    select * from {{ ref('int_payroll_engines_cost_per_payslip') }}
+),
+
 agg_astute as (
     select
         date_trunc('month', file_date) as month,
@@ -503,9 +507,16 @@ select
     coalesce(union_final.count_cycles, 0) as count_cycles,
     coalesce(union_final.count_regular_cycles, 0) as count_regular_cycles,
     coalesce(union_final.count_offcycles, 0) as count_offcycles,
+    coalesce(cost.payroll_engine_cost_per_payslip, 0) as payroll_engine_cost_per_payslip,
     c.payroll_region,
     c.payroll_subregion,
     c.payroll_region_tier
+
 from union_final
     left join {{ ref('dim_country') }} as c
         on union_final.country = c.alpha_2
+    left join cost_per_payslip_cte as cost
+        on
+            union_final.country = cost.country_code
+            and union_final.company_name = cost.company_name
+            and union_final.month between cost.month_from and cost.month_to
