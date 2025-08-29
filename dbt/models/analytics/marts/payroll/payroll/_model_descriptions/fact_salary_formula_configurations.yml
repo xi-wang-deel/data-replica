@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: fact_salary_formula_configurations
+    config:
+      group: payroll
+    description: |
+
+      This table records salary formula configurations. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_salary_formula_configurations__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: icp_id
+        description: |
+          {{ doc("fact_salary_formula_configurations__icp_id") }}
+
+      - name: icp_name
+        description: |
+          {{ doc("fact_salary_formula_configurations__icp_name") }}
+
+      - name: country
+        description: |
+          {{ doc("fact_salary_formula_configurations__country") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("fact_salary_formula_configurations__experience_type") }}
+
+      - name: is_missing_g2n_salary_formula
+        description: |
+          {{ doc("fact_salary_formula_configurations__is_missing_g2n_salary_formula") }}
+
+      - name: is_missing_cycle_salary
+        description: |
+          {{ doc("fact_salary_formula_configurations__is_missing_cycle_salary") }}
+
+      - name: is_missing_formulas
+        description: |
+          {{ doc("fact_salary_formula_configurations__is_missing_formulas") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_salary_formula_configurations__status") }}

@@ -15,3 +15,5 @@ sources:
       - name: comparison_variance
       - name: icp_g2n_report_consolidation
       - name: g2n_settings
+      - name: salary_formula_configurations
+      - name: salary_formula_cycle_configurations
