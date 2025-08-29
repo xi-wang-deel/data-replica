@@ -110,7 +110,7 @@ TABLES_TO_EXPORT = {
         "add_date_folder": False,  # adds a date folder to the s3 path (YYYYMMDD)
         "file_format": "csv_pipe_separated",
         "compression": "None",
-        "single_file": True,
+        "single_file": False,
     },
 }
 
