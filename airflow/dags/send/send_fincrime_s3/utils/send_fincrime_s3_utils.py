@@ -233,12 +233,19 @@ def extract_delta(
     if add_date_folder:
         s3_path = add_date_folder_to_s3_path(s3_path, start_date)
 
+    field_optionally_enclosed_by = (
+        'FIELD_OPTIONALLY_ENCLOSED_BY = \'"\'' if 'csv' in file_format.lower() else ''
+    )
+
     unload_sql = f"""
         USE SCHEMA {raw_db}.API;
         COPY INTO @S3_STAGE_LOOKER_EXPORTS/{s3_path}/{csv_file_name}
         from {outbound_integrations_db}.{schema}.{table_name}
-        FILE_FORMAT = (FORMAT_NAME = '{file_format}'
-                      {f'COMPRESSION = {compression}' if compression else ''} )
+        FILE_FORMAT = (
+            FORMAT_NAME = '{file_format}'
+            {f'COMPRESSION = {compression}' if compression else ''}
+            {field_optionally_enclosed_by}
+        )
         OVERWRITE = TRUE
         SINGLE = {str(single_file).upper()}
         HEADER = {'TRUE' if 'csv' in file_format.lower() else 'FALSE'}
