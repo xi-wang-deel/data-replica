@@ -26,6 +26,14 @@ sources:
       - name: ddd_int_worker_contracts
       - name: ddd_int_workers
 
+  - name: int_people
+    database: customer_analytics_reporting
+    tables:
+      - name: ddd_int_employment_terms_scd
+      - name: ddd_int_employment_terms
+      - name: ddd_int_worker_contracts
+      - name: ddd_int_workers
+
   - name: ddd_time_tracking
     database: customer_analytics_reporting
     tables:

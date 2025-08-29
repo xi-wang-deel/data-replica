@@ -17,10 +17,11 @@ last_currency_exchange_rates as ( -- Getting the most recent exchange rate of ev
 
 variable_compensation_base as ( -- CTE to build variable compensation base for Deelers, includes all var comp types
     select
+        cvc.variable_compensation_id,
         coalesce(hp1.hris_profile_id, hp2.hris_profile_id) as hris_profile_id,
         coalesce(c1.contract_oid, c2.contract_oid) as contract_oid,
         vcws.work_statement_id,
-        case when cvc.title = 'Commison' then 'Commission' else cvc.title end as title,
+        case when lower(cvc.title) like any ('%commi%', '%comi%') then 'Commission' else cvc.title end as title,
         cvc.type,
         cvc.frequency,
         cvc.compensation_amount,
@@ -49,6 +50,7 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
     union all
 
     select
+        vc.variable_compensation_id,
         c.hris_profile_id,
         c.contract_oid,
         null as work_statement_id,
@@ -70,16 +72,27 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
 ),
 
 last_variable_compensation as ( -- As we don't have an 'inactive' status for bonus and commissions and a worker can just have one of them at time, we need to get the last entry
-    select b.*
+    select
+        b.*,
+        case
+            when
+                cs.contract_category = 'independent_contractor'
+                and lower(b.status) = 'active'
+                and coalesce(et.employment_term_status, '') not in ('', 'outdated')
+                then true
+            when cs.contract_category = 'global_payroll' and cs.status in ('in_progress', 'completed', 'onboarded') then true
+            when cs.contract_category in ('eor', 'hris_direct_employee') and lower(b.status) = 'active' then true
+        end as contract_types_conditions
+
     from variable_compensation_base as b
-        left join {{ source('int_ddd_people', 'ddd_int_employment_terms') }} as et
+        left join {{ source('int_people', 'ddd_int_employment_terms') }} as et
             on b.work_statement_id = et.work_statement_id
+        left join {{ source('ddd_people', 'dim_worker_contracts_source') }} as cs
+            on b.contract_oid = cs.contract_id
     where
-        lower(b.title) in ('bonus', 'commission', 'commissions')
-        and (
-            (lower(b.status) = 'active' and coalesce(et.employment_term_status, '') != 'outdated')
-            or (lower(b.status) = 'pending' and et.employment_term_status = 'active')
-        )
+        lower(b.title) like any ('%bonus%', '%commission%')
+        and contract_types_conditions
+        and cs.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
     -- This will retrieve all the variable compensation where their status is active and the associated employment term is not outdated
     -- or when the variable compensation is pending but the employment term is already active
     qualify row_number() over (partition by b.contract_oid order by b.effective_date desc, b.updated_at desc) = 1
@@ -87,6 +100,7 @@ last_variable_compensation as ( -- As we don't have an 'inactive' status for bon
 
 bonuses as ( -- CTE to extract out just Bonuses from variable compensation base and apply transformations
     select
+        vcb.variable_compensation_id,
         vcb.hris_profile_id,
         vcb.contract_oid,
         vcb.work_statement_id,
@@ -105,11 +119,12 @@ bonuses as ( -- CTE to extract out just Bonuses from variable compensation base 
     from last_variable_compensation as vcb
         left join last_currency_exchange_rates as fx_t
             on vcb.currency = fx_t.to_currency
-    where lower(vcb.title) = 'bonus' and lower(fx_t.from_currency) = 'usd'
+    where lower(vcb.title) like '%bonus%' and lower(fx_t.from_currency) = 'usd'
 ),
 
 commission as ( -- CTE to extract out just Commissions from variable compensation base and apply transformations
     select
+        vcb.variable_compensation_id,
         vcb.hris_profile_id,
         vcb.contract_oid,
         vcb.work_statement_id,
@@ -124,11 +139,12 @@ commission as ( -- CTE to extract out just Commissions from variable compensatio
     from last_variable_compensation as vcb
         left join last_currency_exchange_rates as fx_t
             on vcb.currency = fx_t.to_currency
-    where (lower(vcb.title) = 'commission' or lower(vcb.title) = 'commissions') and lower(fx_t.from_currency) = 'usd'
+    where lower(vcb.title) = 'commission' and lower(fx_t.from_currency) = 'usd'
 ),
 
 final as (
     select
+        coalesce(b.variable_compensation_id, c.variable_compensation_id) as variable_compensation_id,
         hp.worker_id,
         hp.preferred_name,
         coalesce(b.hris_profile_id, c.hris_profile_id) as hris_profile_id,
