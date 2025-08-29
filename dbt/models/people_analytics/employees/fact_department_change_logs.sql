@@ -49,7 +49,7 @@ select
     d.change_date,
     d.change_order
 from department_hierarchy as d
-    left join {{ source('int_ddd_people', 'ddd_int_worker_contracts') }} as c
+    left join {{ source('int_people', 'ddd_int_worker_contracts') }} as c
         on d.hris_profile_id = c.hris_profile_id
 where
     c.organization_uuid = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
