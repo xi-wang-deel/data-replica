@@ -11,28 +11,28 @@
 
 with src as (
     select
-        t.* exclude (eid, deel_email_address, personal_email),
-        coalesce(hc.worker_id::text, t.eid::text) as eid,
-        coalesce(hc.work_email, t.deel_email_address) as deel_email_address,
+        t.* exclude (worker_id, work_email, personal_email),
+        coalesce(hc.worker_id::text, t.worker_id::text) as worker_id,
+        coalesce(hc.work_email, t.work_email) as work_email,
         coalesce(hc.personal_email, t.personal_email) as personal_email
     from {{ ref('stg_employees__termination_tracker') }} as t
         left join {{ ref('dim_deel_employees_hris_cleaned') }} as hc
             on
-                t.eid::text = hc.worker_id::text
+                t.worker_id::text = hc.worker_id::text
                 or trim(lower(t.team_member_full_name)) = trim(lower(hc.preferred_name))
                 or trim(lower(t.personal_email)) = trim(lower(hc.personal_email))
-                or trim(lower(t.deel_email_address)) = trim(lower(hc.work_email))
+                or trim(lower(t.work_email)) = trim(lower(hc.work_email))
 
 ),
 
 prep as (
     select
-        nullif(trim(eid), '') as worker_id,
+        nullif(trim(worker_id), '') as worker_id,
         nullif(trim(team_member_full_name), '') as worker_name,
-        nullif(trim(deel_email_address), '') as deel_work_email,
+        nullif(trim(work_email), '') as deel_work_email,
         nullif(trim(personal_email), '') as personal_email_latest,
         nullif(trim(assignee), '') as jira_assignee,
-        nullif(trim(manager_text_), '') as manager_name,
+        nullif(trim(manager_name), '') as manager_name,
         nullif(trim(hrbp), '') as hrbp,
 
         case
@@ -41,13 +41,13 @@ prep as (
         end as is_eligible_for_rehire,
 
         case
-            when upper(trim(is_a_people_manager)) = 'YES' then true
-            when upper(trim(is_a_people_manager)) = 'NO' then false
+            when upper(trim(is_manager)) = 'YES' then true
+            when upper(trim(is_manager)) = 'NO' then false
         end as is_people_manager,
 
         case
-            when regrettable_non_regrettable ilike 'Regrettable' then true
-            when regrettable_non_regrettable ilike 'Non-Regrettable' then false
+            when termination_impact ilike 'Regrettable' then true
+            when termination_impact ilike 'Non-Regrettable' then false
         end as is_regrettable,
 
         nullif(trim(termination_type), '') as termination_type_raw,
@@ -66,22 +66,22 @@ prep as (
         nullif(trim(issue_type), '') as jira_issue_type,
         nullif(trim(priority), '') as jira_priority,
 
-        try_to_timestamp_ntz(created) as created_ts_utc,
-        updated as updated_ts_utc,
-        try_to_timestamp_ntz(finalised_end_date_time) as finalised_end_ts_utc,
-        try_to_date(termination_date_people_) as termination_date_people,
+        created_at as created_ts_utc,
+        updated_at as updated_ts_utc,
+        finalized_at as finalised_end_ts_utc,
+        termination_date_people,
 
-        nullif(trim(department_people_), '') as department_path_people,
-        nullif(trim(employee_location), '') as employee_location,
-        nullif(trim(acquired_company_hire), '') as acquired_company,
+        nullif(trim(department), '') as department_path_people,
+        nullif(trim(worker_location), '') as employee_location,
+        nullif(trim(acquired_org), '') as acquired_company,
 
-        nullif(trim(termination_reason_code_vol_), '') as termination_reason_code_vol,
-        nullif(trim(termination_reason_code_invol_), '') as termination_reason_code_invol,
+        nullif(trim(termination_reason_code_vol), '') as termination_reason_code_vol,
+        nullif(trim(termination_reason_code_invol), '') as termination_reason_code_invol,
 
         nullif(trim(summary), '') as jira_summary
     from src
     where not (
-        trim(eid) is null
+        trim(worker_id) is null
         and (termination_type ilike '%#N/A%' or trim(termination_type) = '')
     )
 ),

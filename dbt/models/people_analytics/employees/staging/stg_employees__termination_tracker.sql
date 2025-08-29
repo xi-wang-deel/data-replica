@@ -14,51 +14,52 @@ with final as (
         -- Primary Key
 
         -- IDs
-        eid,
+        try_to_number(eid) as worker_id,
 
         -- Strings
         assignee,
-        deel_email_address,
-        -- termination_reason,
-        department_people as department_people_,
-        acquired_company_hire,
-        -- current_department,
-        termination_reason_code_vol as termination_reason_code_vol_,
+        deel_email_address as work_email,
+        termination_reason,
+        department_people as department,
+        acquired_company_hire as acquired_org,
+        current_department,
+        termination_reason_code_vol,
         -- personal_email_deel_,
         personal_email,
-        manager_text as manager_text_,
+        manager_text as manager_name,
         summary,
         team_member_full_name,
         hrbp,
         eligible_for_rehire,
-        is_a_people_manager,
-        regrettable_non_regrettable,
+        regrettable_non_regrettable as termination_impact,
         termination_type,
         status,
-        finalised_end_date_time,
         priority,
-        created::text as created,
         issue_type,
-        termination_date_people as termination_date_people_,
-        employee_location,
-        termination_reason_code_invol as termination_reason_code_invol_,
-        updated,
+        employee_location as worker_location,
+        termination_reason_code_invol,
 
         -- Numerics
         _row,
 
         -- Booleans
-
+        is_a_people_manager::boolean as is_manager,
         -- Dates
+        termination_date_people::date as termination_date_people,
+        final_termination_date::date as final_termination_date,
 
         -- Timestamps
-        inserted_at::timestamp_tz as _fivetran_synced
+        inserted_at::timestamp as inserted_at,
+        created::timestamp as created_at,
+        updated::timestamp as updated_at,
+        finalised_end_date_time::timestamp as finalized_at
 
         -- Semi-structured data
 
         -- Other
 
     from {{ source('google_sheets_inhouse_ingestion', 'termination_tracker') }}
+    where lower(trim(team_member_full_name)) != 'test'
 )
 
 select *

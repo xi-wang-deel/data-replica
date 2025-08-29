@@ -6,38 +6,45 @@ models:
       group: people
     description: |
       This staging file is for preparing the people_analytics_raw.google_sheets.termination_tracker source for downstream data modeling.
+    data_tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: 3000
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+              
     columns:
-      - name: eid
+      - name: worker_id
         description: |
-          {{ doc("stg_employees__termination_tracker__eid") }}
+          {{ doc("stg_employees__termination_tracker__worker_id") }}
       
       - name: assignee
         description: |
           {{ doc("stg_employees__termination_tracker__assignee") }}
       
-      - name: deel_email_address
+      - name: work_email
         description: |
-          {{ doc("stg_employees__termination_tracker__deel_email_address") }}
+          {{ doc("stg_employees__termination_tracker__work_email") }}
       
       - name: termination_reason
         description: |
           {{ doc("stg_employees__termination_tracker__termination_reason") }}
       
-      - name: department_people_
+      - name: department
         description: |
-          {{ doc("stg_employees__termination_tracker__department_people_") }}
+          {{ doc("stg_employees__termination_tracker__department") }}
       
-      - name: acquired_company_hire
+      - name: acquired_org
         description: |
-          {{ doc("stg_employees__termination_tracker__acquired_company_hire") }}
+          {{ doc("stg_employees__termination_tracker__acquired_org") }}
       
       - name: current_department
         description: |
           {{ doc("stg_employees__termination_tracker__current_department") }}
       
-      - name: termination_reason_code_vol_
+      - name: termination_reason_code_vol
         description: |
-          {{ doc("stg_employees__termination_tracker__termination_reason_code_vol_") }}
+          {{ doc("stg_employees__termination_tracker__termination_reason_code_vol") }}
       
       - name: personal_email_deel_
         description: |
@@ -47,9 +54,9 @@ models:
         description: |
           {{ doc("stg_employees__termination_tracker__personal_email") }}
       
-      - name: manager_text_
+      - name: manager_name
         description: |
-          {{ doc("stg_employees__termination_tracker__manager_text_") }}
+          {{ doc("stg_employees__termination_tracker__manager_name") }}
       
       - name: summary
         description: |
@@ -67,13 +74,13 @@ models:
         description: |
           {{ doc("stg_employees__termination_tracker__eligible_for_rehire") }}
       
-      - name: is_a_people_manager
+      - name: is_manager
         description: |
-          {{ doc("stg_employees__termination_tracker__is_a_people_manager") }}
+          {{ doc("stg_employees__termination_tracker__is_manager") }}
       
-      - name: regrettable_non_regrettable
+      - name: termination_impact
         description: |
-          {{ doc("stg_employees__termination_tracker__regrettable_non_regrettable") }}
+          {{ doc("stg_employees__termination_tracker__termination_impact") }}
       
       - name: termination_type
         description: |
@@ -83,37 +90,37 @@ models:
         description: |
           {{ doc("stg_employees__termination_tracker__status") }}
       
-      - name: finalised_end_date_time
+      - name: finalized_at
         description: |
-          {{ doc("stg_employees__termination_tracker__finalised_end_date_time") }}
+          {{ doc("stg_employees__termination_tracker__finalized_at") }}
       
       - name: priority
         description: |
           {{ doc("stg_employees__termination_tracker__priority") }}
       
-      - name: created
+      - name: created_at
         description: |
-          {{ doc("stg_employees__termination_tracker__created") }}
+          {{ doc("stg_employees__termination_tracker__created_at") }}
       
       - name: issue_type
         description: |
           {{ doc("stg_employees__termination_tracker__issue_type") }}
       
-      - name: termination_date_people_
+      - name: termination_date_people
         description: |
-          {{ doc("stg_employees__termination_tracker__termination_date_people_") }}
+          {{ doc("stg_employees__termination_tracker__termination_date_people") }}
       
-      - name: employee_location
+      - name: worker_location
         description: |
-          {{ doc("stg_employees__termination_tracker__employee_location") }}
+          {{ doc("stg_employees__termination_tracker__worker_location") }}
       
-      - name: termination_reason_code_invol_
+      - name: termination_reason_code_invol
         description: |
-          {{ doc("stg_employees__termination_tracker__termination_reason_code_invol_") }}
+          {{ doc("stg_employees__termination_tracker__termination_reason_code_invol") }}
       
-      - name: updated
+      - name: updated_at
         description: |
-          {{ doc("stg_employees__termination_tracker__updated") }}
+          {{ doc("stg_employees__termination_tracker__updated_at") }}
       
       - name: _row
         description: |
