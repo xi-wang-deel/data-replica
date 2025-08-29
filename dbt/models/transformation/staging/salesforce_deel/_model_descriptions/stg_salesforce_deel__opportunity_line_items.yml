@@ -9,7 +9,9 @@ models:
       Slack Channel ID: C04SEHYPA85
 
       Table that holds line items associated with an opportunity. Each line has a product type, eg EOR, and a 
-      quantity; the number of items of this type that's included
+      quantity; the number of items of this type that's included. 
+      
+      Currency fields are converted to USD using the exchange rate set in Salesforce on opportunity line item level, stored as conversion_rate_c.
 
     columns:
       - name: opportunity_id

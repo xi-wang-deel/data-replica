@@ -9,9 +9,7 @@ models:
 
       Slack Channel ID: C04SEHYPA85
 
-      Table that holds daily records of the raw Opportunity Line Items table.
-      Holds line items associated with an opportunity. Each line has a product type, eg EOR, and a 
-      quantity; the number of items of this type that's included
+      Table that holds daily records of the raw Opportunity Line Items table. This table contains daily snapshots of the Opportunity object in Salesforce. Not meant for being queried directly, for any downstream work, prefer using `int_salesforce_opportunity_line_items_daily`.
 
     columns:
       - name: id

@@ -120,7 +120,7 @@ final as (
         line_items.expected_mrr,
         line_items.one_time_revenue * 0.5 as expected_one_time_revenue,
         line_items.net_price,
-        line_items.discount,
+        quote_line_items.discount,
         line_items.order_form_minimum_payment,
         line_items.order_form_duration,
         line_items.count_parallel_runs,

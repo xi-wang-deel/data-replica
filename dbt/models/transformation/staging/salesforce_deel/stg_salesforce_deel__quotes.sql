@@ -6,7 +6,15 @@
     tags = ['salesforce']
 ) }}
 
-with final as (
+with quotes as (
+    select
+        *,
+        coalesce(conversion_rate_c, 1) as conversion_rate
+    from {{ source('salesforce', 'quote') }}
+    where is_deleted = false
+),
+
+final as (
     select
         -- IDs
         id as quote_id,
@@ -28,7 +36,7 @@ with final as (
 
         -- Numerics
         discount / 100 as quote_discount,
-        grand_total as tcv_usd,
+        grand_total / conversion_rate as tcv_usd,
 
         -- Booleans
         is_syncing,
@@ -43,9 +51,7 @@ with final as (
         created_date as quote_created_at,
         approval_start_date_c as quote_approval_started_at,
         last_modified_date as quote_last_modified_at
-
-    from {{ source('salesforce', 'quote') }}
-    where is_deleted = false
+    from quotes
 )
 
 select * from final

@@ -7,7 +7,7 @@ models:
     description: |
       Data Owner: GTM Analytics
 
-      Staging model for Quotes from Dealhub in Salesforce
+      Staging model for Quotes from Dealhub in Salesforce. Currency fields are converted to USD using the exchange rate set in Salesforce on quote level, stored as conversion_rate_c.
 
     columns:
       - name: quote_id

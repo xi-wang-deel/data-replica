@@ -7,7 +7,18 @@
   )
 }}
 
-with final as (
+with opportunities as (
+    select
+        *,
+        coalesce(conversion_rate_c, 1) as conversion_rate
+    from {{ source('salesforce', 'opportunity') }}
+    where
+        not is_deleted
+        and not _fivetran_deleted
+        and lp_opportunity_id_c is null -- to remove the opps from LegalPad
+),
+
+final as (
     select
         -- IDs
         id as opportunity_id,
@@ -130,7 +141,7 @@ with final as (
         -- Numeric
         expected_contractors_c as num_expected_ic,
         expected_ftes_c as num_expected_eor,
-        expected_mrr_currency_c as expected_mrr,
+        expected_mrr_currency_c / conversion_rate as expected_mrr,
         last_stage_change_in_days as num_days_since_last_stage_change,
         amount,
         loyalty_credits_c as loyalty_credits,
@@ -164,11 +175,7 @@ with final as (
         created_date as opportunity_created_at,
         medicc_last_updated_c as medicc_last_updated
 
-    from {{ source('salesforce', 'opportunity') }}
-    where
-        not is_deleted
-        and not _fivetran_deleted
-        and lp_opportunity_id_c is null -- to remove the opps from LegalPad
+    from opportunities
 )
 
 select *

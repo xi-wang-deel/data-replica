@@ -7,7 +7,18 @@
   )
 }}
 
-with final as (
+with
+opportunity_line_items as (
+    select
+        *,
+        coalesce(conversion_rate_c, 1) as conversion_rate
+    from {{ source('salesforce', 'opportunity_line_item') }}
+    where
+        not is_deleted
+        and not _fivetran_deleted
+),
+
+final as (
     select
         -- IDs
         opportunity_id,
@@ -25,14 +36,13 @@ with final as (
         dealhub_quantity_c as dealhub_quantity,
         quantity as line_item_quantity,
         quantity_first_pay_cycle_c as line_item_quantity_first_pay_cycle,
-        unit_price as line_item_unit_price,
-        list_price_cpq_c as line_item_list_price,
-        net_price_per_unit_for_consumption_c as net_price,
-        1 - net_price_per_unit_for_consumption_c / nullif(unit_price / nullif(dealhub_duration_c, 0), 0) as discount,
-        total_price,
-        expected_mrr_currency_c as expected_mrr,
-        one_time_revenue_currency_c as one_time_revenue,
-        minimum_payment_c as order_form_minimum_payment,
+        unit_price / conversion_rate as line_item_unit_price,
+        list_price_cpq_c / conversion_rate as line_item_list_price,
+        net_price_per_unit_for_consumption_c / conversion_rate as net_price,
+        total_price / conversion_rate as total_price,
+        expected_mrr_currency_c / conversion_rate as expected_mrr,
+        one_time_revenue_currency_c / conversion_rate as one_time_revenue,
+        minimum_payment_c / conversion_rate as order_form_minimum_payment,
         dealhub_duration_c as order_form_duration,
         count_parallel_runs_c as count_parallel_runs,
 
@@ -45,12 +55,8 @@ with final as (
         created_date as line_item_created_at,
         last_modified_date as line_item_last_modified_at
 
-    from -- raw.salesforce.opportunity_line_items
-        {{ source('salesforce', 'opportunity_line_item') }}
+    from opportunity_line_items
 
-    where
-        not is_deleted
-        and not _fivetran_deleted
 )
 
 select * from final

@@ -6,7 +6,15 @@
     tags = ['salesforce']
 ) }}
 
-with final as (
+with quote_line_items as (
+    select
+        *,
+        coalesce(conversion_rate_c, 1) as conversion_rate
+    from {{ source('salesforce', 'quote_line_item') }}
+    where is_deleted = false
+),
+
+final as (
     select
         -- IDs
         id as quote_line_item_id,
@@ -21,12 +29,12 @@ with final as (
         -- Numerics
         dealhub_duration_c as duration,
         dealhub_quantity_c as quantity,
-        unit_price as unit_price,
-        discount as discount,
-        list_price as list_price,
-        net_price_per_unit_for_consumption_c as sales_price,
-        item_net_price_c as total_price,
-        dcr_fee_percet_c as dcr_fee_percent,
+        unit_price / conversion_rate as unit_price,
+        discount,
+        list_price / conversion_rate as list_price,
+        net_price_per_unit_for_consumption_c / conversion_rate as sales_price,
+        item_net_price_c / conversion_rate as total_price,
+        null as dcr_fee_percent,
         dcr_fee_type_c as dcr_fee_type,
         ic_contract_type_c as ic_contract_type,
 
@@ -37,8 +45,7 @@ with final as (
         -- Timestamps
         created_date as quote_line_item_created_at
 
-    from {{ source('salesforce', 'quote_line_item') }}
-    where is_deleted = false
+    from quote_line_items
 )
 
 select * from final
