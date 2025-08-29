@@ -487,25 +487,7 @@ explore: overdue_invoices {
     relationship: many_to_many
     sql_on: ${overdue_invoices.organization_id} = ${dim_contracts.organization_id} ;;
   }
-  join: fact_payment_requests {
-    view_label: "Blocked EOR Payments"
-    relationship: one_to_many
-    sql_on: ${dim_contracts.contract_oid} = ${fact_payment_requests.beneficiary_id}
-        and (${fact_payment_requests.last_automation_result_error_code} = 'payout_blocked_by_credit_control' or ${fact_payment_requests.last_automation_result_message} = 'Payment blocked by credit control')
-        and ${fact_payment_requests.product} = 'EOR'
-        and ${fact_payment_requests.payout_type} not like '%PENNY_TEST%';;
-    fields: [
-      fact_payment_requests.first_execution_date,
-      fact_payment_requests.first_execution_raw,
-      fact_payment_requests.first_execution_time,
-      fact_payment_requests.last_execution_date,
-      fact_payment_requests.last_execution_raw,
-      fact_payment_requests.last_execution_time,
-      fact_payment_requests.count_request_ids,
-      fact_payment_requests.count_packages,
-      fact_payment_requests.payout_type
-    ]
-    }
+
   join: payment_requests {
     from: fact_payment_requests
     view_label: "EOR Payment Requests"
@@ -533,6 +515,20 @@ explore: overdue_invoices {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
+  }
+
+  join: prepaid_billing_periods {
+    from: prepaid_billing_periods
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${overdue_invoices.invoice_id} = ${prepaid_billing_periods.invoice_id} ;;
+  }
+
+  join: prepaid_billing_client_contracts {
+    from: prepaid_billing_client_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${prepaid_billing_client_contracts.prepaid_billing_client_contract_id} = ${prepaid_billing_periods.prepaid_billing_client_contract_id}  ;;
   }
 }
 
