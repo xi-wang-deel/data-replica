@@ -156,8 +156,8 @@ csm_segment_calculation as (
     select
         csb.*,
         case
-            -- 1 single EOR and EOR-only always Pooled Scale ---
-            when csb.is_one_eor_only then 'Pooled Scale'
+            -- 1 single EOR and EOR-only and segment in SMB or MM always Pooled Scale ---
+            when csb.is_one_eor_only and csb.segment_enriched in ('SMB', 'MM') then 'Pooled Scale'
             -- More than 1 EOR and EOR-only always L3 ---
             when csb.is_multiple_eor and csb.total_saas_arr_without_deel_it between 0 and 35000 then 'L3'
             -- ARR ≥ $159K → L1 ---
