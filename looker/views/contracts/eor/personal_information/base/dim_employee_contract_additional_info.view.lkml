@@ -570,7 +570,7 @@ view: dim_employee_contract_additional_info {
 
   dimension: full_name_katakana {
     type: string
-    sql: ${TABLE}.first_name_katakana || ${TABLE}.middle_name_katakana ||${TABLE}.last_name_katakana ;;
+    sql: CONCAT(COALESCE(${TABLE}.first_name_katakana,''),' ', iff(${TABLE}.middle_name_katakana is null,'',CONCAT(${TABLE}.middle_name_katakana,' ')), COALESCE(${TABLE}.last_name_katakana,'')) ;;
   }
 
   ####### MEASURES ##########
