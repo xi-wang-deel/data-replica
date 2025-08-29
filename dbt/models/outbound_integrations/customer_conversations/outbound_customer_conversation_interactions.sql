@@ -17,6 +17,7 @@ with final as (
         channel,
         subject,
         organization_id,
+        organization_name,
         participants,
         participants_array,
         sender_email,
@@ -46,7 +47,12 @@ with final as (
         deel_ai_agent_communication_reasoning,
         deel_ai_resolution_reasoning,
         gainsight_type_name,
-        gainsight_source
+        gainsight_source,
+        sentiment_score_frustration,
+        sentiment_score_gratitude,
+        sentiment_score_urgency,
+        sentiment_score_confusion,
+        sentiment_score_satisfaction
     from {{ ref('fact_customer_conversation_interactions') }}
 
 )
