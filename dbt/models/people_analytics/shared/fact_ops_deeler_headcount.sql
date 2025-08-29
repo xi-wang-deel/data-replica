@@ -37,6 +37,7 @@ final as (
         we.work_email,
         f.department_top_level,
         f.ops_department,
+        f.ops_subteam,
         f.department_tier_2,
         f.department_tier_3,
         f.department_tier_4,

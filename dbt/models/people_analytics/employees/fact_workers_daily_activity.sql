@@ -25,6 +25,15 @@ with date_base as (
 org_structure as (
     select
         *,
+        case
+            when department_tier_3 = 'FinTech Operations'
+                then coalesce(nullif(department_tier_4, ''), 'FinTech Other')
+            when department_tier_2 in ('Customer Operations', 'Operations')
+                then nullif(department_tier_3, '')
+            when department_tier_2 in ('Safeguard Global', 'Safeguard Pay')
+                then 'Payroll Operations'
+            else nullif(department_tier_2, '')
+        end as ops_department,
         min(dbt_valid_from) over (partition by hris_profile_id) as first_record_at,
         max(dbt_valid_from) over (partition by hris_profile_id) as last_record_at,
         dbt_valid_from = first_record_at as is_first_record,
@@ -144,15 +153,8 @@ final as (
         org.department_tier_5,
         org.department_tier_6,
         org.department_route,
-        case
-            when org.department_tier_3 = 'FinTech Operations'
-                then coalesce(nullif(org.department_tier_4, ''), 'FinTech Other')
-            when org.department_tier_2 in ('Customer Operations', 'Operations')
-                then nullif(org.department_tier_3, '')
-            when org.department_tier_2 in ('Safeguard Global', 'Safeguard Pay')
-                then 'Payroll Operations'
-            else nullif(org.department_tier_2, '')
-        end as ops_department,
+        org.ops_department,
+        subteam.subteam as ops_subteam,
         ddl.control_mapping as business_control,
         hc.residence_country,
         mi.manager_preferred_name,
@@ -301,6 +303,11 @@ final as (
             on lower(org.department) = lower(ddl.department_hr)
         left join {{ ref('dim_deel_employees_hris_cleaned') }} as hc
             on dd.worker_id = hc.worker_id
+        left join {{ ref('stg_google_sheets_deel__deel_employee_subteam_mapping') }} as subteam
+            on
+                dd.work_email = subteam.deel_work_email
+                and org.ops_department = subteam.ops_department
+                and d.base_date between subteam.effective_from and subteam.effective_to
 )
 
 select

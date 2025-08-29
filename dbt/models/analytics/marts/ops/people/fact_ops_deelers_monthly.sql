@@ -44,6 +44,7 @@ final as (
         work_email,
         department_top_level,
         ops_department,
+        ops_subteam,
         department_tier_2,
         department_tier_3,
         department_tier_4,

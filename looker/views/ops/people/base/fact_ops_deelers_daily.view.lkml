@@ -65,6 +65,13 @@ view: fact_ops_deelers_daily {
     description: "The ops department - created using various department tiers alongside Ops context."
   }
 
+  dimension: ops_subteam {
+    group_label: "Department"
+    type: string
+    sql: ${TABLE}.ops_subteam ;;
+    description: "The ops subteam - managed manually via a google sheet mapping at the moment."
+  }
+
   dimension: department_tier_2 {
     group_label: "Department"
     type: string

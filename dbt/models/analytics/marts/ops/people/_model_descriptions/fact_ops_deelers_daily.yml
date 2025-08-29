@@ -155,3 +155,7 @@ models:
       - name: ooo_weeks_out
         description: |
           {{ doc("dim_deelers_absences__weeks_out") }}
+
+      - name: ops_subteam
+        description: |
+          {{ doc("stg_google_sheets_deel__deel_employee_subteam_mapping__subteam") }}

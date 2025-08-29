@@ -26,6 +26,7 @@ with monthly_base as (
         department,
         finance_department,
         ops_department,
+        ops_subteam,
         department_tier_2,
         department_tier_3,
         department_tier_4,
@@ -64,6 +65,7 @@ base as (
         base_month,
         department_top_level,
         ops_department,
+        ops_subteam,
         department_tier_2,
         department_tier_3,
         department_tier_4,
@@ -83,10 +85,11 @@ base as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['base_month','department_top_level', 'department_tier_2', 
-            'department_tier_3', 'department_tier_4', 'contract_country', 'job_title']) }} as unique_key,
+            'department_tier_3', 'department_tier_4', 'contract_country', 'job_title', 'ops_subteam']) }} as unique_key,
         base_month,
         department_top_level,
         ops_department,
+        ops_subteam,
         department_tier_2,
         department_tier_3,
         department_tier_4,

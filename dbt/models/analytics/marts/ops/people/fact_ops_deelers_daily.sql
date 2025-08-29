@@ -111,6 +111,7 @@ final as (
         headcount.work_email,
         headcount.department_top_level,
         headcount.ops_department,
+        headcount.ops_subteam,
         headcount.division,
         headcount.department_tier_2,
         headcount.department_tier_3,
@@ -161,6 +162,7 @@ final as (
             on
                 headcount.worker_id = ooo.worker_id
                 and headcount.base_date between ooo.pto_start_date and ooo.pto_end_date
+
     where headcount.department_top_level = 'COGS'
 
     qualify row_number() over (partition by headcount.unique_key order by ooo.days_out desc) = 1
