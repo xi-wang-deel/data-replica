@@ -30,6 +30,9 @@ course_standardization_map as (
         ('Anti-Money Laundering', 'Anti-Money Laundering', 'Compliance at Deel'),
         ('Risk Reporting', 'Risk Reporting', 'Compliance at Deel'),
         ('Privacy and Data Protection Compliance', 'Privacy and Data Protection', 'Compliance at Deel'),
+        ('AI Literacy', 'Privacy and Data Protection', 'Compliance at Deel'),
+        ('Data Breaches: Detection, Response and Prevention', 'Privacy and Data Protection', 'Compliance at Deel'),
+        ('Introduction to Data Protection & Privacy', 'Privacy and Data Protection', 'Compliance at Deel'),
         ('Deel Code of Conduct Policy', 'Code of Conduct Policy', 'Deel Policies'),
         ('Deel\'s Acceptable Use Policy', 'Acceptable Use Policy', 'Deel Policies'),
         ('Deel Acceptable Use Policy', 'Acceptable Use Policy', 'Deel Policies'),
@@ -89,6 +92,9 @@ filtered_journeys as (
                 '%Risk Reporting%'
             ) then 'Deel Learning - Single Courses'
             when
+                j.journey_title ilike 'Compliance at Deel: Privacy Data Protection, Data Breaches, and AI Literacy'
+                then 'Deel Learning - Single Courses'
+            when
                 j.journey_title ilike 'Welcome to Deel: Get to Know Us%' and j.step_title ilike any ('%Compliance at Deel%', '%Deel Policies%')
                 then 'Safeguard'
             when
@@ -147,19 +153,15 @@ engage_courses as (
         inner join workers as w on a.assignee_hris_organization_user_id = w.user_id
 ),
 
-all_courses as (
-    select * from engage_courses
-),
-
-standard_courses as (
+engage_courses_standard as (
     select
         a.worker_id,
         a.work_email,
         m.cleaned_course_name as course_name,
         a.source,
-        a.enrollment_date,
-        a.completion_date,
-        a.percentage,
+        min(a.enrollment_date) as enrollment_date,
+        min(a.completion_date) as completion_date,
+        min(a.percentage) as percentage,
         dateadd(day, 365, a.completion_date) as renewal_date,
         case
             when current_date() > renewal_date then 'Overdue'
@@ -173,8 +175,9 @@ standard_courses as (
             when status = 'In Progress' then 3
             when status = 'Overdue' then 4
         end as status_order
-    from all_courses as a
+    from engage_courses as a
         left join course_standardization_map as m on a.course_name = m.course_name
+    group by all
     qualify row_number() over (partition by a.worker_id, m.cleaned_course_name order by status_order asc nulls last) = 1
 ),
 
@@ -193,7 +196,7 @@ final as (
         s.renewal_date,
         coalesce(s.status, 'Not Started') as course_status
     from workers_courses as w
-        left join standard_courses as s on w.worker_id = s.worker_id and w.course_name = s.course_name
+        left join engage_courses_standard as s on w.worker_id = s.worker_id and w.course_name = s.course_name
 )
 
 select * from final
