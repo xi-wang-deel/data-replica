@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: benefits_off_cycle
+    config:
+      group: ops
+    description: |
+      Aggregated view of pending benefits off-cycle ingests, including contract counts.
+    columns:
+      - name: benefits_off_cycle_id
+        description: |
+          {{ doc("benefits_off_cycle__benefits_off_cycle_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_benefits__off_cycle_ingests__status") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_benefits__off_cycle_ingests__country_code") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_benefits__off_cycle_ingests__created_at") }}
+
+      - name: benefit_name
+        description: |
+          {{ doc("stg_deel_benefits__off_cycle_ingests__benefit_name") }}
+
+      - name: employee_selected_plan_name
+        description: |
+          {{ doc("stg_deel_benefits__off_cycle_ingests__employee_selected_plan_name") }}
+
+      - name: employee_selected_provider_name
+        description: |
+          {{ doc("stg_deel_benefits__off_cycle_ingests__employee_selected_provider_name") }}
+
+      - name: enrollment_status
+        description: |
+          {{ doc("stg_deel_benefits__off_cycle_ingests__enrollment_status") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_benefits__off_cycle_ingests__contract_oid") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_benefits__off_cycle_ingests__type") }}
+
+      - name: contract_count
+        description: |
+          {{ doc("benefits_off_cycle__contract_count") }}
