@@ -9,9 +9,9 @@
 with final as (
     select
         -- IDs
-        id,
-        time_off_type_id,
-        uid,
+        id::string as ID,
+        time_off_type_id::string as time_off_type_id,
+        uid::string as uid,
 
         -- Strings
         description,
@@ -24,11 +24,11 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
-    from {{ source('deel_time_off', 'approval_rules') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_time_off_stream', 'approval_rules') }}
+    where "_meta/op" != 'd'
 )
 
 select *

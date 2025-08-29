@@ -11,12 +11,12 @@
 with final as (
     select
         -- Primary Key
-        id,
+        id::string as ID,
 
         -- IDs
-        uid,
-        organization_id,
-        time_off_id,
+        uid::varchar as uid,
+        organization_id::string as organization_id,
+        time_off_id::string as time_off_id,
 
         -- Strings
         type,
@@ -26,24 +26,23 @@ with final as (
         amount,
 
         -- Booleans
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
         date,
 
         -- Timestamps
-        created_at,
-        _fivetran_synced,
-        updated_at,
-        deleted_at
+        created_at::timestamp_tz as created_at,
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_time_off', 'time_off_dailies') }}
-    where _fivetran_deleted = false
-      and deleted_at is null
+    from {{ source('deel_time_off_stream', 'time_off_dailies') }}
+    where "_meta/op" != 'd'
 )
 
 select *

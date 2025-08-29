@@ -9,11 +9,11 @@
 with final as (
     select
         -- IDs
-        id as time_off_event_id,
-        time_off_id,
-        policy_id,
-        profile_id,
-        uid,
+        id::string as time_off_event_id,
+        time_off_id::string as time_off_id,
+        policy_id::string as policy_id,
+        profile_id::string as profile_id,
+        uid::string as uid,
 
         -- Strings
         type,
@@ -29,11 +29,11 @@ with final as (
         accrual_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
-    from {{ source('deel_time_off', 'events') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_time_off_stream', 'events') }}
+    where "_meta/op" != 'd'
 )
 
 select *

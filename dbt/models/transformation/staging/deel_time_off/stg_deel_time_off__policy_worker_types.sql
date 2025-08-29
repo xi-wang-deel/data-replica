@@ -9,18 +9,18 @@
 with final as (
     select
         -- IDs
-        id as policy_worker_type_id,
-        policy_id,
+        id::string as policy_worker_type_id,
+        policy_id::string as policy_id,
 
         -- Strings
         worker_type,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
-    from {{ source('deel_time_off', 'policy_worker_types') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_time_off_stream', 'policy_worker_types') }}
+    where "_meta/op" != 'd'
 )
 
 select *

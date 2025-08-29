@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_time_off__time_off_approvals
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C05B5SLE8CX

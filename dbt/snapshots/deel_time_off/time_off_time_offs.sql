@@ -11,8 +11,8 @@
 }}
 
 select
-    {{ dbt_utils.star(source('deel_time_off', 'time_offs')) }}
+    {{ dbt_utils.star(source('deel_time_off_stream', 'time_offs')) }}
 from
-    {{ source('deel_time_off', 'time_offs') }}
+    {{ source('deel_time_off_stream', 'time_offs') }}
 
 {% endsnapshot %}

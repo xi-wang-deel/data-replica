@@ -14,8 +14,8 @@
 -- this snapshot is disabled
 
 select
-    {{ dbt_utils.star(source('deel_time_off', 'time_off_approvals')) }}
+    {{ dbt_utils.star(source('deel_time_off_stream', 'time_off_approvals')) }}
 from
-    {{ source('deel_time_off', 'time_off_approvals') }}
+    {{ source('deel_time_off_stream', 'time_off_approvals') }}
 
 {% endsnapshot %}

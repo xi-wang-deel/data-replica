@@ -9,12 +9,12 @@
 with final as (
     select
         -- IDs
-        id as time_off_employment_id,
-        uid,
-        profile_id,
-        contract_id,
-        eor_legal_entity_id,
-        client_legal_entity_id,
+        id::string as time_off_employment_id,
+        uid::string as uid,
+        profile_id::string as profile_id,
+        contract_id::string as contract_id,
+        eor_legal_entity_id::string as eor_legal_entity_id,
+        client_legal_entity_id::string as client_legal_entity_id,
 
         -- Strings
         status,
@@ -26,7 +26,7 @@ with final as (
         part_time_percentage,
 
         -- Booleans
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
         is_ended,
 
         -- Dates
@@ -37,11 +37,11 @@ with final as (
         organization_start_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
-    from {{ source('deel_time_off', 'employments') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_time_off_stream', 'employments') }}
+    where "_meta/op" != 'd'
 )
 
 select *

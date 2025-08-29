@@ -10,10 +10,11 @@
 
 with final as (
     select
-             -- IDs
-        id,
-        policy_id,
-        uid,
+        -- IDs
+        id::string as ID,
+        id::string as time_off_type_id,
+        policy_id::string as policy_id,
+        uid::varchar as uid,
 
         -- Strings
         "_meta/op" as meta_op,

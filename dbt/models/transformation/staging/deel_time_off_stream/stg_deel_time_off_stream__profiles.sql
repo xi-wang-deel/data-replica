@@ -11,13 +11,14 @@
 with final as (
     select
         -- Primary Key
-        id as time_off_profile_id,
+        id::string as ID,
+        id::string as time_off_profile_id,
 
         -- IDs
-        uid,
-        client_profile_id,
-        organization_id,
-        hris_profile_id,
+        uid::varchar as uid,
+        client_profile_id::string as client_profile_id,
+        organization_id::string as organization_id,
+        hris_profile_id::string as hris_profile_id,
 
         -- Strings
         "_meta/op" as meta_op,

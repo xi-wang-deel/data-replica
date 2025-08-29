@@ -9,27 +9,27 @@
 with final as (
     select
         -- IDs
-        id as time_off_profile_id,
-        hris_profile_id,
-        client_profile_id,
-        organization_id,
-        uid,
+        id::string as time_off_profile_id,
+        hris_profile_id::string as hris_profile_id,
+        client_profile_id::string as client_profile_id,
+        organization_id::string as organization_id,
+        uid::varchar as uid,
 
         -- Strings
-        country,
-        worker_type,
+        null as country,
+        null as worker_type,
 
         -- Numerics
 
         -- Dates
-        end_date,
+        null as end_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
-    from {{ source('deel_time_off', 'profiles') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_time_off_stream', 'profiles') }}
+    where "_meta/op" != 'd'
 )
 
 select *

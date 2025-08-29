@@ -12,9 +12,9 @@
 }}
 
 select
-    {{ dbt_utils.star(source('deel_time_off', 'events')) }},
+    {{ dbt_utils.star(source('deel_time_off_stream', 'events')) }},
     null as deleted_at
 from
-    {{ source('deel_time_off', 'events') }}
+    {{ source('deel_time_off_stream', 'events') }}
 
 {% endsnapshot %}

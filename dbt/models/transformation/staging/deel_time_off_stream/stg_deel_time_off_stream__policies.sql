@@ -11,12 +11,13 @@
 with final as (
     select
         -- IDs
-        id as policy_id,
-        origin_policy_id,
-        policy_type_id,
-        policy_origin_type,
-        organization_id,
-        uid,
+        id::string as ID,
+        id::string as policy_id,
+        origin_policy_id::string as origin_policy_id,
+        policy_type_id::string as policy_type_id,
+        policy_origin_type::string as policy_origin_type,
+        organization_id::string as organization_id,
+        uid::varchar as uid,
 
         -- Strings
         "_meta/op" as meta_op,

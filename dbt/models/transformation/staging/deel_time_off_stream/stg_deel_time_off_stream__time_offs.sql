@@ -11,22 +11,23 @@
 with final as (
     select
         -- Primary Key
-        id as time_off_id,
+        id::string as ID,
+        id::string as time_off_id,
 
         -- IDs
-        engage_id,
+        engage_id::string as engage_id,
         is_paid,
-        time_off_type_id,
-        recipient_profile_id,
-        requester_profile_id,
-        contract_oid,
-        external_integration_id,
-        contractor_time_off_id,
-        organization_id,
-        uid,
-        eor_time_off_id,
-        time_off_event_id,
-        original_employment_id,
+        time_off_type_id::string as time_off_type_id,
+        recipient_profile_id::string as recipient_profile_id,
+        requester_profile_id::string as requester_profile_id,
+        contract_oid::string as contract_oid,
+        external_integration_id::string as external_integration_id,
+        contractor_time_off_id::string as contractor_time_off_id,
+        organization_id::string as organization_id,
+        uid::varchar as uid,
+        eor_time_off_id::string as eor_time_off_id,
+        time_off_event_id::string as time_off_event_id,
+        original_employment_id::string as original_employment_id,
 
         -- Strings
         "_meta/op" as meta_op,

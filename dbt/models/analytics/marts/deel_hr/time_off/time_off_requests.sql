@@ -67,7 +67,7 @@ time_off_profiles as ( --getting the time off profile columns
 requester_profiles as ( --getting the requestor profile id
     select
         t.time_off_id,
-        coalesce(bp.profile_id, p.client_profile_id)::int as requestor_profile_id,
+        coalesce(bp.profile_id, p.client_profile_id) as requestor_profile_id,
         p.organization_id,
         p.is_client_profile,
         p.is_hris_profile

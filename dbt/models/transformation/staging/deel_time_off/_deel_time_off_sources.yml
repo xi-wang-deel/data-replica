@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_time_off
+  - name: deel_time_off_stream
     database: raw
     tables:
       - name: approval_rules
@@ -18,3 +18,6 @@ sources:
       - name: policy_adopter_exceptions
       - name: policy_profiles
       - name: time_off_dailies
+      - name: time_off_approvals_live
+      - name: profiles_live
+      - name: time_offs_live

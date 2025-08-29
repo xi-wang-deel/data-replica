@@ -11,12 +11,13 @@
 with final as (
     select
          -- IDs
-        id as time_off_employment_id,
-        uid,
-        profile_id,
-        contract_id,
-        eor_legal_entity_id,
-        client_legal_entity_id,
+        id::string as ID,
+        id::string as time_off_employment_id,
+        uid::varchar as uid,
+        profile_id::string as profile_id,
+        contract_id::string as contract_id,
+        eor_legal_entity_id::string as eor_legal_entity_id,
+        client_legal_entity_id::string as client_legal_entity_id,
 
         -- Strings
         "_meta/op" as meta_op,

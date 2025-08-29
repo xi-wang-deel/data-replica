@@ -9,11 +9,11 @@
 with final as (
     select
         -- IDs
-        id as time_off_approval_id,
-        time_off_id,
-        reviewer_profile_id,
-        approval_rule_id,
-        uid,
+        id::string as time_off_approval_id,
+        time_off_id::string as time_off_id,
+        reviewer_profile_id::string as reviewer_profile_id,
+        approval_rule_id::string as approval_rule_id,
+        uid::varchar as uid,
 
         -- Strings
         status as approval_status,
@@ -24,11 +24,11 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
-    from {{ source('deel_time_off', 'time_off_approvals') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_time_off_stream', 'time_off_approvals') }}
+    where "_meta/op" != 'd'
 
 )
 
