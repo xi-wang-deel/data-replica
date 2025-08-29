@@ -117,3 +117,17 @@ models:
       - name: revenue_stream_type
         description: |
           {{ doc("stg_deel_revenue__new_revenue_type") }} 
+
+      - name: line_item_type
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__type") }}
+
+      - name: line_item_id
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__line_item_id") }}
+          
+          
+          
+          
+          
+          

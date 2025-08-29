@@ -188,4 +188,12 @@ models:
 
       - name: primary_product_code
         description: |
-          {{ doc("fact_revenues_base__primary_product_code") }}    
+          {{ doc("fact_revenues_base__primary_product_code") }}   
+
+      - name: line_item_type
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__type") }}
+
+      - name: line_item_id
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__line_item_id") }}

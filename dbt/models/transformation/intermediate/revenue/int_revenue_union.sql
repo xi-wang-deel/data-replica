@@ -2370,34 +2370,6 @@ with revenue_union as (
         null as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_deel_it_s3') }}
-
-    union all
-
-    select
-        unique_key,
-        null as line_item_id,
-        null as line_item_type,
-        null as report_id,
-        null as transaction_id,
-        invoice_id,
-        null as invoice_oid,
-        null as contract_id,
-        revenue_stream_id,
-        null as payment_method,
-        null as profile_id,
-        null as team_id,
-        organization_id,
-        false as is_card_transaction,
-        revenue_date,
-        sales_revenue_date,
-        type,
-        currency,
-        revenue_in_usd,
-        revenue_in_usd as amount_in_local_currency,
-        conversion_rate as fx_rate,
-        invoice_status as status,
-        'Regular revenue' as modification_category
-    from {{ ref('int_rev_deel_it') }}
 ),
 
 org_map as (
