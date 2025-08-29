@@ -16,6 +16,36 @@ view: +fact_ops_support_cases {
 ##################
 
 #{
+
+  parameter: percentile_picker {
+    label: "Percentile Picker"
+    group_label: "Parameters"
+    type: unquoted
+
+    allowed_value: {label: "p99" value: "0.99"}
+    allowed_value: {label: "p95" value: "0.95"}
+    allowed_value: {label: "p90" value: "0.90"}
+    allowed_value: {label: "p85" value: "0.85"}
+    allowed_value: {label: "p80" value: "0.80"}
+    allowed_value: {label: "p75 (Q3)" value: "0.75"}
+    allowed_value: {label: "p70" value: "0.70"}
+    allowed_value: {label: "p65" value: "0.65"}
+    allowed_value: {label: "p60" value: "0.60"}
+    allowed_value: {label: "p55" value: "0.55"}
+    allowed_value: {label: "p50 (Median)" value: "0.50"}
+    allowed_value: {label: "p45" value: "0.45"}
+    allowed_value: {label: "p40" value: "0.40"}
+    allowed_value: {label: "p35" value: "0.35"}
+    allowed_value: {label: "p30" value: "0.30"}
+    allowed_value: {label: "p25 (Q1)" value: "0.25"}
+    allowed_value: {label: "p20" value: "0.20"}
+    allowed_value: {label: "p15" value: "0.15"}
+    allowed_value: {label: "p10" value: "0.10"}
+    allowed_value: {label: "p5" value: "0.05"}
+
+    default_value: "0" ##to force users choose a value
+  }
+
 #}
 
 ############
@@ -1284,6 +1314,199 @@ measure: median_agent_time_to_close_calendar_minutes {
   }
 
 ######################################################
+#  Calendar Minutes - Percentiles
+######################################################
+
+  measure: frt_calendar_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for FRT Calendar Minutes"
+    group_label: "SLAs - FRT"
+    group_item_label: "Percentiles Calendar Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${frt_calendar_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of FRT Calendar Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: nrt_calendar_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for NRT Calendar Minutes"
+    group_label: "SLAs - NRT"
+    group_item_label: "Percentiles Calendar Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${nrt_calendar_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of NRT Calendar Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: tpt_calendar_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for TPT Calendar Minutes"
+    group_label: "SLAs - TPT"
+    group_item_label: "Percentiles Calendar Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${tpt_calendar_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of TPT Calendar Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: time_to_close_calendar_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for Time to Close Calendar Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "Percentiles Calendar Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${time_to_close_calendar_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of Time to Close Calendar Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: agent_time_to_close_calendar_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for Agent Time to Close Calendar Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "Agent Percentiles Calendar Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${agent_time_to_close_calendar_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of Agent Time to Close Calendar Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: ai_time_to_close_calendar_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for AI Time to Close Calendar Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "AI Percentiles Calendar Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${ai_time_to_close_calendar_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of AI Time to Close Calendar Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+
+
+
+######################################################
 #  Business Minutes - Averages
 ######################################################
 
@@ -1410,6 +1633,198 @@ measure: median_ai_time_to_close_business_minutes {
   value_format_name: decimal_1
   drill_fields: [slas*]
 }
+
+#####################################################
+#  Business Minutes - Percentiles
+######################################################
+
+  measure: frt_business_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for FRT Business Minutes"
+    group_label: "SLAs - FRT"
+    group_item_label: "Percentiles Business Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${frt_business_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of FRT Business Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: nrt_business_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for NRT Business Minutes"
+    group_label: "SLAs - NRT"
+    group_item_label: "Percentiles Business Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${nrt_business_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of NRT Business Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: tpt_business_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for TPT Business Minutes"
+    group_label: "SLAs - TPT"
+    group_item_label: "Percentiles Business Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${tpt_business_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of TPT Business Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: time_to_close_business_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for Time to Close Business Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "Percentiles Business Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${time_to_close_business_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of Time to Close Business Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: agent_time_to_close_business_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for Agent Time to Close Business Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "Agent Percentiles Business Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${agent_time_to_close_business_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of Agent Time to Close Business Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: ai_time_to_close_business_minutes_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for AI Time to Close Business Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "AI Percentiles Business Minutes (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${ai_time_to_close_business_minutes}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of AI Time to Close Business Minutes based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+
 
 ######################################################
 #  Calendar Hours - Averages
@@ -1540,6 +1955,199 @@ measure: median_ai_time_to_close_calendar_hours {
 }
 
 ######################################################
+#  Calendar Hours - Percentiles
+######################################################
+
+  measure: frt_calendar_hours_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for FRT Calendar Hours"
+    group_label: "SLAs - FRT"
+    group_item_label: "Percentiles Calendar Hours (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${frt_calendar_hours}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of FRT Calendar Hours based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: nrt_calendar_hours_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for NRT Calendar Hours"
+    group_label: "SLAs - NRT"
+    group_item_label: "Percentiles Calendar Hours (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${total_nrt_calendar_hours}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of NRT Calendar Hours based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+
+measure: tpt_calendar_hours_percentile {
+  label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+           elsif percentile_picker._parameter_value == '0.95' %}p95{%
+           elsif percentile_picker._parameter_value == '0.90' %}p90{%
+           elsif percentile_picker._parameter_value == '0.85' %}p85{%
+           elsif percentile_picker._parameter_value == '0.80' %}p80{%
+           elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+           elsif percentile_picker._parameter_value == '0.70' %}p70{%
+           elsif percentile_picker._parameter_value == '0.65' %}p65{%
+           elsif percentile_picker._parameter_value == '0.60' %}p60{%
+           elsif percentile_picker._parameter_value == '0.55' %}p55{%
+           elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+           elsif percentile_picker._parameter_value == '0.45' %}p45{%
+           elsif percentile_picker._parameter_value == '0.40' %}p40{%
+           elsif percentile_picker._parameter_value == '0.35' %}p35{%
+           elsif percentile_picker._parameter_value == '0.30' %}p30{%
+           elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+           elsif percentile_picker._parameter_value == '0.20' %}p20{%
+           elsif percentile_picker._parameter_value == '0.15' %}p15{%
+           elsif percentile_picker._parameter_value == '0.10' %}p10{%
+          elsif percentile_picker._parameter_value == '0.05' %}p5{%
+           else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for TPT Calendar Hours"
+  group_label: "SLAs - TPT"
+  group_item_label: "Percentiles Calendar Hours (Use with Percentile Picker Filter)"
+  type: number
+  sql: approx_percentile(${tpt_calendar_hours}, {% parameter percentile_picker %}) ;;
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "Calculates the percentile of TPT Calendar Hours based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: time_to_close_calendar_hours_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for Time to Close Calendar Hours"
+    group_label: "SLAs - TTC"
+    group_item_label: "Percentiles Calendar Hours (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${time_to_close_calendar_hours}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of Time to Close Calendar Hours based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: agent_time_to_close_calendar_hours_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for Agent Time to Close Calendar Hours"
+    group_label: "SLAs - TTC"
+    group_item_label: "Agent Percentiles Calendar Hours (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${agent_time_to_close_calendar_hours}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of Agent Time to Close Calendar Hours based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: ai_time_to_close_calendar_hours_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for AI Time to Close Calendar Hours"
+    group_label: "SLAs - TTC"
+    group_item_label: "AI Percentiles Calendar Hours (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${ai_time_to_close_calendar_hours}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of AI Time to Close Calendar Hours based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+
+
+######################################################
 #  Business Hours - Averages
 ######################################################
 
@@ -1626,6 +2234,137 @@ measure: median_time_to_close_business_hours {
   value_format_name: decimal_1
   drill_fields: [slas*]
 }
+
+######################################################
+#  Business Hours - Percentiles
+######################################################
+
+  measure: frt_business_hours_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for FRT Business Hours"
+    group_label: "SLAs - FRT"
+    group_item_label: "Percentiles Business Hours (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${frt_business_hours}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of FRT Business Hours based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: nrt_business_hours_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for NRT Business Hours"
+    group_label: "SLAs - NRT"
+    group_item_label: "Percentiles Business Hours (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${total_nrt_business_hours}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of NRT Business Hours based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: tpt_business_hours_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for TPT Business Hours"
+    group_label: "SLAs - TPT"
+    group_item_label: "Percentiles Business Hours (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${tpt_business_hours}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of TPT Business Hours based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+  measure: time_to_close_business_hours_percentile {
+    label: "{% if percentile_picker._parameter_value == '0.99' %}p99{%
+    elsif percentile_picker._parameter_value == '0.95' %}p95{%
+    elsif percentile_picker._parameter_value == '0.90' %}p90{%
+    elsif percentile_picker._parameter_value == '0.85' %}p85{%
+    elsif percentile_picker._parameter_value == '0.80' %}p80{%
+    elsif percentile_picker._parameter_value == '0.75' %}p75 (Q3){%
+    elsif percentile_picker._parameter_value == '0.70' %}p70{%
+    elsif percentile_picker._parameter_value == '0.65' %}p65{%
+    elsif percentile_picker._parameter_value == '0.60' %}p60{%
+    elsif percentile_picker._parameter_value == '0.55' %}p55{%
+    elsif percentile_picker._parameter_value == '0.5' %}p50 (Median){%
+    elsif percentile_picker._parameter_value == '0.45' %}p45{%
+    elsif percentile_picker._parameter_value == '0.40' %}p40{%
+    elsif percentile_picker._parameter_value == '0.35' %}p35{%
+    elsif percentile_picker._parameter_value == '0.30' %}p30{%
+    elsif percentile_picker._parameter_value == '0.25' %}p25 (Q1){%
+    elsif percentile_picker._parameter_value == '0.20' %}p20{%
+    elsif percentile_picker._parameter_value == '0.15' %}p15{%
+    elsif percentile_picker._parameter_value == '0.10' %}p10{%
+    elsif percentile_picker._parameter_value == '0.05' %}p5{%
+    else %}⚠️ Select Percentile with Picker! ⚠️{% endif %} for Time to Close Business Hours"
+    group_label: "SLAs - TTC"
+    group_item_label: "Percentiles Business Hours (Use with Percentile Picker Filter)"
+    type: number
+    sql: approx_percentile(${time_to_close_business_hours}, {% parameter percentile_picker %}) ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "Calculates the percentile of Time to Close Business Hours based on the 'Percentile Picker' parameter. Use the parameter to select which percentile to display (e.g., p50, p75, p95)."
+  }
+
+
+
 
 ######################################################
 #  Calendar Minutes - P95

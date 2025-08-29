@@ -12,7 +12,7 @@ view: +fact_ops_headcount_support_rate {
 ## Owner:'HANNAH_WEBB' ;;
 ## Created date:02/28/25;;
 ## Updated date:02/28/25;;
-## Description:'Extends Base View'
+## Description:'Extends Base View '
 
 #}
 

@@ -185,6 +185,46 @@ view: zendesk_support_deel__agent_ai_sat_score {
 
   ##Agent AISAT = agent performance fairness (agent-perspective, ops-owned). to evaluate/compare agents fairly.
 
+  dimension: agent_aisat_customer_sentiment_score_duplicated {
+    label: "Agent AISAT Customer Sentiment Score"
+    group_label: "3 - Agent AISAT"
+    type: number
+    sql: ${TABLE}.customer_sentiment_score ;;
+    description: "The customer sentiment score. Is the same for Deel & Agent AISAT"
+  }
+
+  dimension: agent_aisat_customer_sentiment_reasoning_duplicated {
+    label: "Agent AISAT Customer Sentiment Reasoning"
+    group_label: "3 - Agent AISAT"
+    type: string
+    sql: ${TABLE}.customer_sentiment_reasoning ;;
+    description: "A detailed explanation of the customer sentiment score. Is the same for Deel & Agent AISAT"
+  }
+
+  dimension: agent_aisat_agent_communication_score_duplicated {
+    label: "Agent AISAT Agent Communication Score"
+    group_label: "3 - Agent AISAT"
+    type: number
+    sql: ${TABLE}.agent_communication_score ;;
+    description: "AI Agent Communication Score. Is the same for both Deel & Agent AISAT"
+  }
+
+  dimension: agent_aisat_agent_communication_reasoning_duplicated {
+    label: "Agent AISAT Agent Communication Reasoning"
+    group_label: "3 - Agent AISAT"
+    type: string
+    sql: ${TABLE}.agent_communication_reasoning ;;
+    description: "A brief explanation or rationale behind the agent communication score, providing insights into why the score was assigned. Is the same for Deel & Agent AISAT"
+  }
+
+  dimension: agent_aisat_resolution_score {
+    label: "Agent AISAT Resolution Score"
+    group_label: "4 - Agent AISAT"
+    type: number
+    sql: ${TABLE}.agent_aisat_resolution_score ;;
+    description: "Score assigned by the agent AISAT for ticket resolution."
+  }
+
   dimension: agent_aisat_resolution_reasoning {
     label: "Agent AISAT Resolution Reasoning"
     group_label: "4 - Agent AISAT"
@@ -199,6 +239,14 @@ view: zendesk_support_deel__agent_ai_sat_score {
     type: string
     sql: ${TABLE}.agent_aisat_resolution_suggestions ;;
     description: "Suggestions provided by the agent AISAT for improving ticket resolution."
+  }
+
+  dimension: agent_aisat_operational_metrics_score {
+    label: "Agent AISAT Operational Metrics Score"
+    group_label: "4 - Agent AISAT"
+    type: number
+    sql: ${TABLE}.agent_aisat_operational_metrics_score ;;
+    description: "Score assigned by the agent AISAT for operational metrics."
   }
 
   dimension: agent_aisat_operational_metrics_reasoning {
@@ -217,12 +265,36 @@ view: zendesk_support_deel__agent_ai_sat_score {
     description: "Suggestions for improving operational metrics provided by the agent AISAT."
   }
 
-  dimension: agent_aisat_operational_metrics_score {
-    label: "Agent AISAT Operational Metrics Score"
-    group_label: "4 - Agent AISAT"
-    type: number
-    sql: ${TABLE}.agent_aisat_operational_metrics_score ;;
-    description: "Score assigned by the agent AISAT for operational metrics."
+  dimension: agent_aisat_is_enduser_disconnected_reasoning {
+    label: "Agent AISAT Is EndUser Disconnected Reasoning"
+    group_label: "3 - Agent AISAT"
+    type: string
+    sql: ${TABLE}.is_enduser_disconnected_reasoning ;;
+    description: "Indicates whether there is any evidence in the conversation that the end user disconnected or stopped responding prematurely. This reasoning is extracted from the conversation transcript and explains why the disconnection was or was not detected. Is the same for both Deel & Agent AISAT"
+  }
+
+  dimension: agent_aisat_is_escalated_by_agent_reasoning {
+    label: "Agent AISAT Is Escalated By Agent Reasoning"
+    group_label: "3 - Agent AISAT"
+    type: string
+    sql: ${TABLE}.is_escalated_by_agent_reasoning ;;
+    description: "Provides the reasoning behind whether the agent escalated the case. This includes references to the agent handing off the issue to a specialized or higher support team, which qualifies as an escalation. Is the same for both Deel & Agent AISAT"
+  }
+
+  dimension: agent_aisat_is_enduser_disconnected {
+    label: "Agent AISAT Is EndUser Disconnected?"
+    group_label: "3 - Agent AISAT"
+    type: yesno
+    sql: ${TABLE}.is_enduser_disconnected;;
+    description: "Boolean flag indicating whether the end user disconnected or stopped responding before the conversation ended. A value of `true` means the user disengaged prematurely; `false` means the conversation ended naturally. Is the same for both Deel & Agent AISAT"
+  }
+
+  dimension: agent_aisat_is_escalated_by_agent {
+    label: "Agent AISAT Is Escalated By Agent?"
+    group_label: "3 - Agent AISAT"
+    type: yesno
+    sql: ${TABLE}.is_escalated_by_agent ;;
+    description: "Boolean flag indicating whether the agent escalated the case to another team or support tier. A value of `true` means the agent handed the issue off to a specialized team; `false` means the agent handled the issue directly. Is the same for both Deel & Agent AISAT"
   }
 
   dimension: agent_aisat_final_score {
@@ -231,14 +303,6 @@ view: zendesk_support_deel__agent_ai_sat_score {
     type: number
     sql: ${TABLE}.agent_aisat_final_score ;;
     description: "Final overall score assigned by the agent AISAT."
-  }
-
-  dimension: agent_aisat_resolution_score {
-    label: "Agent AISAT Resolution Score"
-    group_label: "4 - Agent AISAT"
-    type: number
-    sql: ${TABLE}.agent_aisat_resolution_score ;;
-    description: "Score assigned by the agent AISAT for ticket resolution."
   }
 
 
