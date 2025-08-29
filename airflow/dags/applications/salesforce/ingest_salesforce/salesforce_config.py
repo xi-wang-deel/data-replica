@@ -282,4 +282,22 @@ MODELS_CONFIG = {
             "event_at": "Event_At__C",
         },
     },
+
+    "account_country_insights": {
+        "table_name": "OUTBOUND_SALESFORCE_ACCOUNT_COUNTRIES",
+        "pk": "Id",
+        "schedule_interval": "0 */2 * * *",
+        "salesforce_object": "account_country_insights__c",
+        "ingestion_type": "upsert",
+        "skip_old_failed": True,
+        "column_mappings": {
+            "account_id": "Account__c",
+            "active_contracts": "Number_of_Contracts__c",
+            "contract_product_list": "Product_List__c",
+            "country_name": "Country__c",
+            "estimated_employee_count": "Estimated_Number_of_Employees__c",
+            "last_2_months_revenue": "Revenue__c",
+            "salesforce_account_country_id": "Id",
+        },
+    },
 }
