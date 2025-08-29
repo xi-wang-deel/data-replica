@@ -6145,6 +6145,13 @@ view: dim_eor_contracts {
     sql: ${TABLE}.onboarding_is_not_invited ;;
   }
 
+  dimension: is_dfs_contract {
+    type:  yesno
+    group_label: "Contract Core Info"
+    description: "Flag indicating whether or not the contract is a DFS contract"
+    sql: ${TABLE}.is_dfs_contract ;;
+  }
+
 #}
 
 ##################

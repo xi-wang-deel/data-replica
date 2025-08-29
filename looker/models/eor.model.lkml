@@ -885,6 +885,13 @@ explore: eor_contracts {
     relationship: one_to_one
     sql_on: ${eor_contracts_base.eor_contract_id} = ${dim_eor_contract_copyright_tax_relief_documents.eor_contract_id} ;;
   }
+  join: dim_dfsworkplace_arrangements {
+    from:  dim_dfsworkplace_arrangements
+    view_label: "DFS Workfplace Arrangements"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_contracts_base.contract_id} = ${dim_dfsworkplace_arrangements.contract_id} ;;
+  }
 }
 
 explore: eor_contracts_expected_to_start_aggregated {

@@ -2529,4 +2529,11 @@ for the last three months from the last paid invoice. The field is pulled from i
     description: "Flag (T/F) indicating if benefit is managed through internal benAdmin"
   }
 
+  dimension: is_dfs_contract {
+    type:  yesno
+    group_label: "Contract Core Info"
+    description: "Flag indicating whether or not the contract is a DFS contract"
+    sql: ${TABLE}.is_dfs_contract ;;
+  }
+
   }

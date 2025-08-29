@@ -27,6 +27,7 @@ include: "/looker/views/contracts/eor/countries/base/dim_core_ops_country_owner.
 include: "/looker/views/contracts/eor/documents/base/i9_sections_1.view.lkml"
 include: "/looker/views/contracts/eor/documents/base/i9_sections_2.view.lkml"
 include: "/looker/views/contracts/eor/refined/+dim_eor_contracts.view.lkml"
+include: "/looker/views/contracts/eor/misc/base/dim_dfsworkplace_arrangements.view.lkml"
 include: "/looker/views/core/base/contract_personal_information.view.lkml"
 include: "/looker/views/core/base/dim_hris_profiles.view.lkml"
 include: "/looker/views/core/base/dim_legal_entity.view.lkml"
@@ -315,6 +316,12 @@ explore: dim_contracts {
     fields: [has_active_manager, has_active_direct_reports, is_department_filled]
     relationship: one_to_many
     sql_on: ${dim_contracts.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
+  }
+  join: dim_dfsworkplace_arrangements {
+    from:  dim_dfsworkplace_arrangements
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_contracts.contract_id} = ${dim_dfsworkplace_arrangements.contract_id} ;;
   }
 }
 
