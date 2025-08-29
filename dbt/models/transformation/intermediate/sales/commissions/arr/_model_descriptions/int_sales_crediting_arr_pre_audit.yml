@@ -32,10 +32,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_name") }}
 
-      - name: is_credit_within_exception
-        description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__is_credit_within_exception") }}
-
       - name: crediting_owner_id
         description: |
           {{ doc("int_sales_crediting_arr_pre_audit__crediting_owner_id") }}
@@ -96,18 +92,6 @@ models:
         description: |
           {{ doc("salesforce_users__manager_name") }}
 
-      - name: segment
-        description: |
-          {{ doc("stg_salesforce_deel_users__segment") }}
-
-      - name: region
-        description: |
-          {{ doc("stg_salesforce_deel_users__region") }}
-
-      - name: sub_region
-        description: |
-          {{ doc("stg_salesforce_deel_users__sub_region") }}
-
       - name: crediting_status
         description: |
           {{ doc("int_sales_crediting_arr_pre_audit__crediting_status") }}
@@ -120,21 +104,13 @@ models:
         description: |
           {{ doc("int_sales_crediting_arr_live__is_admin_synced") }}
 
-      - name: is_window_exception
-        description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__is_window_exception") }}
-
-      - name: requested_exception_days
-        description: |
-          {{ doc("stg_deel_public__sales_exception_requests__exception_days") }}
-
       - name: is_audit_override
         description: |
           {{ doc("int_sales_crediting_arr_pre_audit__is_audit_override") }}
 
-      - name: audit_row_file
+      - name: audit_file_row
         description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__audit_row_file") }}
+          {{ doc("int_sales_crediting_arr_pre_audit__audit_file_row") }}
 
       - name: is_credit_status_due
         description: |

@@ -73,6 +73,7 @@ new_infra_pre_audit as (
         false as is_audit_override,
         null as audit_file_row,
         case
+            when c.crediting_owner_subtype = 'AE' then true
             when
                 u.crediting_owner_job_title like 'Account Executive%'
                 and u.segment = 'SMB'
