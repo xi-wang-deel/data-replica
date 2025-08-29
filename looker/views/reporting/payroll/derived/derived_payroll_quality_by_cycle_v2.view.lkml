@@ -1,125 +1,144 @@
 view: derived_payroll_quality_by_cycle_v2 {
-    derived_table: {
-      sql: with quality_pct as
+  derived_table: {
+    sql: with quality_pct as
               (
               select payroll_event_id,
                      contract_payroll_quality_v2,
                      count(distinct contract_oid) as count_contracts,
                      count(distinct contract_oid)/ sum(count_contracts) OVER (partition by payroll_event_id ) as quality_pct
 
-              from ANALYTICS.rpt_payroll.rpt_payroll_quality_by_contract
-              where net_pay > 0 and net_pay is not null
-              group by 1,2
-              order by payroll_event_id
-              ),
+      from ANALYTICS.rpt_payroll.rpt_payroll_quality_by_contract
+      where net_pay > 0 and net_pay is not null
+      group by 1,2
+      order by payroll_event_id
+      ),
 
-            quality_cycle as (
-              select
-                payroll_event_id,
-                contract_payroll_quality_v2 as payroll_cycle_quality
-              from quality_pct
-              qualify row_number() over (
-                partition by payroll_event_id
-                order by
-                  quality_pct desc,
-                  case contract_payroll_quality_v2
-                    when 'missing_calendar' then 1
-                    when 'missing_payment'  then 2
-                    when 'bad'              then 3
-                    when 'satisfactory'     then 4
-                    when 'perfect'          then 5
-                    else 6
-                  end asc
-              ) = 1
-            ),
+      payslips as (
+      select
+      payroll_event_id,
+      count(distinct case when has_payslip_published_ontime_justified then contract_oid end)::float
+      / nullif(count(distinct contract_oid), 0)                                        as pct_payslips_ontime,
+      case
+      when count(distinct case when has_payslip_published_ontime_justified then contract_oid end)::float
+      / nullif(count(distinct contract_oid), 0) > 0.5
+      then true else false
+      end                                                                                as has_cycle_payslips_ontime
+      from ANALYTICS.rpt_payroll.rpt_payroll_quality_by_contract
+      where net_pay is not null and net_pay > 0
+      group by 1
+      ),
 
-            cycle_order_join as (
-            select
-                   pc.payroll_event_id,
-                   pc.payroll_legal_entity_id,
-                   pc.organization_id,
-                   pc.cycle_start_date,
-                   pc.cycle_end_date,
-                   pc.is_first_regular_cycle_approved,
-                   max(ql.count_g2n_content_changed) as count_g2n_content_changed
-                   from ANALYTICS.payroll.fact_payroll_cycles pc
-                   left join ANALYTICS.rpt_payroll.rpt_payroll_quality_by_contract ql
-                   on pc.payroll_event_id = ql.payroll_event_id
-                   where pc.payroll_event_type != 'PARALLEL'
-                   group by all
-            ),
+      quality_cycle as (
+      select
+      payroll_event_id,
+      contract_payroll_quality_v2 as payroll_cycle_quality
+      from quality_pct
+      qualify row_number() over (
+      partition by payroll_event_id
+      order by
+      quality_pct desc,
+      case contract_payroll_quality_v2
+      when 'missing_calendar' then 1
+      when 'missing_payment'  then 2
+      when 'bad'              then 3
+      when 'satisfactory'     then 4
+      when 'perfect'          then 5
+      else 6
+      end asc
+      ) = 1
+      ),
 
-            cycle_order as (
-            select
-                   payroll_event_id,
-                   payroll_legal_entity_id,
-                   organization_id,
-                   cycle_start_date,
-                   cycle_end_date,
-                   is_first_regular_cycle_approved,
-                   count_g2n_content_changed,
-                   row_number() over (partition by payroll_legal_entity_id order by cycle_start_date asc) as cycle_order
-                   from cycle_order_join
-            ),
+      cycle_order_join as (
+      select
+      pc.payroll_event_id,
+      pc.payroll_legal_entity_id,
+      pc.organization_id,
+      pc.cycle_start_date,
+      pc.cycle_end_date,
+      pc.is_first_regular_cycle_approved,
+      max(ql.count_g2n_content_changed) as count_g2n_content_changed
+      from ANALYTICS.payroll.fact_payroll_cycles pc
+      left join ANALYTICS.rpt_payroll.rpt_payroll_quality_by_contract ql
+      on pc.payroll_event_id = ql.payroll_event_id
+      where pc.payroll_event_type != 'PARALLEL'
+      group by all
+      ),
+
+      cycle_order as (
+      select
+      payroll_event_id,
+      payroll_legal_entity_id,
+      organization_id,
+      cycle_start_date,
+      cycle_end_date,
+      is_first_regular_cycle_approved,
+      count_g2n_content_changed,
+      row_number() over (partition by payroll_legal_entity_id order by cycle_start_date asc) as cycle_order
+      from cycle_order_join
+      ),
 
 
-            pim_v2 as (
-            select entity_id,
-                   pim_1_email as assigned_email
-                  from ANALYTICS.customer_success.gainsight_success_plan
-            ),
+      pim_v2 as (
+      select entity_id,
+      pim_1_email as assigned_email
+      from ANALYTICS.customer_success.gainsight_success_plan
+      ),
 
-            pim as (
-            select
-                   calendar_activity_date,
-                   legal_entity_id,
-                   assigned_email,
-                   assigned_full_name,
-                   assigned_role
-                  from ANALYTICS.ops.fact_entity_assignments_activity
-                  where assigned_role = 'PIM'
-            ),
+      pim as (
+      select
+      calendar_activity_date,
+      legal_entity_id,
+      assigned_email,
+      assigned_full_name,
+      assigned_role
+      from ANALYTICS.ops.fact_entity_assignments_activity
+      where assigned_role = 'PIM'
+      ),
 
-            quality_join as (
-            select qc.*,
-                   co.organization_id,
-                   co.is_first_regular_cycle_approved,
-                   co.count_g2n_content_changed,
-                   co.cycle_order,
-                   coalesce(p2.assigned_email ,pim.assigned_email) as pim_assigned_email
-            from quality_cycle qc
-            left join cycle_order co
-            on qc.payroll_event_id = co.payroll_event_id
-            left join pim_v2 p2
-            on co.payroll_legal_entity_id = p2.entity_id
-            left join pim
-            on co.payroll_legal_entity_id = pim.legal_entity_id
-            and co.cycle_end_date = pim.calendar_activity_date
-            ),
+      quality_join as (
+      select qc.*,
+      co.organization_id,
+      co.is_first_regular_cycle_approved,
+      co.count_g2n_content_changed,
+      co.cycle_order,
+      ps.pct_payslips_ontime,
+      ps.has_cycle_payslips_ontime,
+      coalesce(p2.assigned_email ,pim.assigned_email) as pim_assigned_email
+      from quality_cycle qc
+      left join cycle_order co
+      on qc.payroll_event_id = co.payroll_event_id
+      left join pim_v2 p2
+      on co.payroll_legal_entity_id = p2.entity_id
+      left join pim
+      on co.payroll_legal_entity_id = pim.legal_entity_id
+      and co.cycle_end_date = pim.calendar_activity_date
+      left join payslips ps
+      on qc.payroll_event_id = ps.payroll_event_id
+      ),
 
-            sup_ops as (
-            select
-                  payroll_event_id,
-                  organization_id,
-                  count(distinct support_case_id) as count_support_cases,
-                  count(distinct case when is_outbound = false then support_case_id end) as count_inbound_support_cases
-            from analytics.ops.fact_ops_support_cases
-            group by 1, 2
-            )
+      sup_ops as (
+      select
+      payroll_event_id,
+      organization_id,
+      count(distinct support_case_id) as count_support_cases,
+      count(distinct case when is_outbound = false then support_case_id end) as count_inbound_support_cases
+      from analytics.ops.fact_ops_support_cases
+      group by 1, 2
+      )
 
-            select qj.*,
-                   d.preferred_name as pim_assigned_full_name,
-                   so.count_support_cases,
-                   so.count_inbound_support_cases
+      select qj.*,
+      d.preferred_name as pim_assigned_full_name,
+      so.count_support_cases,
+      so.count_inbound_support_cases
 
-            from quality_join qj
-            left join ANALYTICS.data_internal.dim_deelers_categorization d
-            on qj.pim_assigned_email = d.work_email
-            left join sup_ops so
-            on qj.payroll_event_id = so.payroll_event_id
-            and qj.organization_id = so.organization_id
-              ;;
-    }
+      from quality_join qj
+      left join ANALYTICS.data_internal.dim_deelers_categorization d
+      on qj.pim_assigned_email = d.work_email
+      left join sup_ops so
+      on qj.payroll_event_id = so.payroll_event_id
+      and qj.organization_id = so.organization_id
+      ;;
+  }
 
   parameter: cycles_for_maturity_flag {
     type: unquoted
@@ -149,14 +168,14 @@ view: derived_payroll_quality_by_cycle_v2 {
 
 
   dimension: payroll_event_id {
-      type: string
-      primary_key: yes
-      sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
+    type: string
+    primary_key: yes
+    sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
   }
 
   dimension: payroll_cycle_quality {
-      type: string
-      sql: ${TABLE}."PAYROLL_CYCLE_QUALITY" ;;
+    type: string
+    sql: ${TABLE}."PAYROLL_CYCLE_QUALITY" ;;
   }
 
   dimension: cycle_order {
@@ -216,6 +235,19 @@ view: derived_payroll_quality_by_cycle_v2 {
     type: number
     sql: ${TABLE}.count_inbound_support_cases ;;
     description: "Count distinct number of inbound support cases"
+  }
+
+  dimension: has_cycle_payslips_ontime {
+    type: yesno
+    sql: ${TABLE}.has_cycle_payslips_ontime ;;
+    description: "TRUE if the majority (> 0.5) payslips of the cycle were ontime"
+  }
+
+  dimension: pct_payslips_ontime {
+    type: number
+    sql: ${TABLE}.pct_payslips_ontime ;;
+    description: "The percentage of payslips published ontime out of all published payslips in the cycle"
+    value_format: "0.0000"
   }
 
   measure: count_cycles {
@@ -297,4 +329,4 @@ view: derived_payroll_quality_by_cycle_v2 {
     description: "Avg number of the inbound Support Cases"
   }
 
-  }
+}
