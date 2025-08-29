@@ -121,3 +121,13 @@ seeds:
         description: '{{ doc("stg_hubspot_deel__form_submissions_page_path") }}'
       - name: funnel_type
         description: '{{ doc("stg_hubspot_deel__form_submissions_funnel_type") }}'
+
+  - name: templates_exclusion_from_alerts
+    config:
+      group: connectivity
+    description: |
+      A list of email template names that should be excluded from high send recipient alerts.
+    columns:
+      - name: template_name
+        description: |
+          Name of the email template to exclude from alert processing

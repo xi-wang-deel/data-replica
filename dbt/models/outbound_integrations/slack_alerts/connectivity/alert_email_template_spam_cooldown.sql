@@ -7,11 +7,6 @@
     tags = ['slack_alerts'],
 ) }}
 
-{% set irrelevant_templates = 
-    'WITHDRAWAL_TRACKER_NOTIFICATION_ETA_UPDATE_FAILURE_OTHERS', 'CONTRACTOR_RECEIVED_PAYMENT', 
-    'CLIENT_CDD_ENTITY_VERIFIED'
-%}
-
 with bounds as ( -- Date bounds for rolling 7 days
 
     select
@@ -23,34 +18,38 @@ with bounds as ( -- Date bounds for rolling 7 days
 fact_emails as ( -- Base email data filtered for non-test, enabled templates
 
     select
-        email_sent_at::date as sent_date,
-        email_template_name,
-        email_template_owner_team,
-        lower(trim(email_address)) as recipient_key
-    from {{ ref('fact_emails') }}
+        emails.email_sent_at::date as sent_date,
+        emails.email_template_name,
+        emails.email_template_owner_team,
+        lower(trim(emails.email_address)) as recipient_key
+    from {{ ref('fact_emails') }} as emails
+        left join {{ ref('templates_exclusion_from_alerts') }} as exclusions
+            on emails.email_template_name = exclusions.template_name
     where
-        is_test_email = false
-        and is_template_disabled = false
-        and has_sent = true
-        and email_source = 'aws'
-        and {{ exclude_internal_emails('email_address') }}
-        and email_template_name not in {{ irrelevant_templates }}  -- exclude irrelevant templates
+        emails.is_test_email = false
+        and emails.is_template_disabled = false
+        and emails.has_sent = true
+        and emails.email_source = 'aws'
+        and {{ exclude_internal_emails('emails.email_address') }}
+        and exclusions.template_name is null  -- exclude irrelevant templates
 
 ),
 
 dim_templates as ( -- Template metadata with owner team information
 
     select distinct
-        template_name as email_template_name,
-        owner_team,
-        owner_slack_group_id,
-        owner_slack_team,
-        template_description,
-        audiences as audience
-    from {{ ref('dim_notification_templates') }}
+        templates.template_name as email_template_name,
+        templates.owner_team,
+        templates.owner_slack_group_id,
+        templates.owner_slack_team,
+        templates.template_description,
+        templates.audiences as audience
+    from {{ ref('dim_notification_templates') }} as templates
+        left join {{ ref('templates_exclusion_from_alerts') }} as exclusions
+            on templates.template_name = exclusions.template_name
     where
-        is_mandatory = false -- exclude mandatory templates
-        and template_name not in {{ irrelevant_templates }}  -- exclude irrelevant templates
+        templates.is_mandatory = false -- exclude mandatory templates
+        and exclusions.template_name is null  -- exclude irrelevant templates
 
 ),
 
