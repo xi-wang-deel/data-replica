@@ -366,6 +366,8 @@ final as (
 
     where
         fi.status in ('paid', 'processing', 'refunded', 'credited', 'failed')
+        --to-do: remove this below after dev fixes the dup in prod
+        and c.invoice_id <> 34673429
 )
 
 select *
