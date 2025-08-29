@@ -108,8 +108,9 @@ TABLES_TO_EXPORT = {
         "s3_path": "external_data/safeguardpay_domo/safeguardpay_deelers_information",
         "is_delta": False,
         "add_date_folder": False,  # adds a date folder to the s3 path (YYYYMMDD)
-        "file_format": "json_format",
+        "file_format": "csv_pipe_separated",
         "compression": "None",
+        "single_file": True,
     },
 }
 
