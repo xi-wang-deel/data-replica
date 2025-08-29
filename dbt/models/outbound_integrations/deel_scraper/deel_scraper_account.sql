@@ -33,13 +33,6 @@ account_users as (
     select * from {{ ref('int_account_users') }}
 ),
 
-cognism_accounts as (
-    -- Don't include accounts that have already been scraped in the last 90 days
-    select distinct salesforce_account_id as account_id
-    from {{ ref('stg_cognism_account') }}
-    where account_enrichment_date > current_date - 90
-),
-
 linkedin_accounts as (
     -- Don't include accounts that have already been scraped in the last 90 days
     select distinct salesforce_object_id as account_id
@@ -72,7 +65,6 @@ final as (
             when su.sales_role is not null then 1
             else 0
         end as account_priority,
-        ca.account_id is not null as has_fresh_data_cognism,
         lia.account_id is not null as has_fresh_data_linkedin
     from
         accounts as a
@@ -82,13 +74,11 @@ final as (
             on a.account_id = so.account_id
         left join account_user_conversions_aggregated as auc
             on a.account_id = auc.account_id
-        left join cognism_accounts as ca
-            on a.account_id = ca.account_id
         left join linkedin_accounts as lia
             on a.account_id = lia.account_id
         left join salesforce_users as su
             on a.account_owner_id = su.user_id
-    where lia.account_id is null or ca.account_id is null
+    where lia.account_id is null
 )
 
 select * from final

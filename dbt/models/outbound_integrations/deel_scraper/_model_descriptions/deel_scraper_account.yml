@@ -29,10 +29,6 @@ models:
         description: |
           {{ doc("deel_scraper_account__account_priority") }}
 
-      - name: has_fresh_data_cognism
-        description: |
-          {{ doc("deel_scraper_account__has_fresh_data_cognism") }}
-
       - name: has_fresh_data_linkedin
         description: |
           {{ doc("deel_scraper_account__has_fresh_data_linkedin") }}

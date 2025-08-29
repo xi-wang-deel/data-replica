@@ -10,10 +10,6 @@ Priority based on urgency to scrape the account:
 5 - Everybody else - don't need to be scraped
 {% enddocs %}
 
-{% docs deel_scraper_account__has_fresh_data_cognism %}
-The account has been scraped by Cognism within the last 90 days
-{% enddocs %}
-
 {% docs deel_scraper_account__has_fresh_data_linkedin %}
 The account has been scraped by our LinkedIn scraper within the last 90 days
 {% enddocs %}

@@ -44,3 +44,7 @@ models:
       - name: company_linkedin_url
         description: |
           {{ doc("stg_salesforce_deel_accounts__linkedin_url") }}
+
+      - name: has_fresh_data_linkedin
+        description: |
+          {{ doc("deel_scraper_account__has_fresh_data_linkedin") }}

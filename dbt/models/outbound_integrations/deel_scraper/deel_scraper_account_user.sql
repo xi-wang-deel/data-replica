@@ -27,11 +27,11 @@ account_users as (
     select * from {{ ref('int_account_users') }}
 ),
 
-cognism_account_users as (
+linkedin_accounts as (
     -- Don't include accounts that have already been scraped in the last 90 days
-    select distinct salesforce_prospect_id
-    from {{ ref('stg_cognism_account_user') }}
-    where cognism_prospect_enriched_at > current_date - 90
+    select distinct salesforce_object_id as salesforce_prospect_id
+    from {{ ref('stg_linkedin_scraper_account') }}
+    where updated_at > current_date - 90
 ),
 
 account_user_conversions_aggregated as (
@@ -63,7 +63,8 @@ final as (
             when sa.account_type = 'Customer' then 2
             when su.sales_role is not null then 1
             else 0
-        end as account_user_priority
+        end as account_user_priority,
+        la.salesforce_prospect_id is not null as has_fresh_data_linkedin
     from
         account_users as p
         left join accounts as sa
@@ -72,11 +73,12 @@ final as (
             on sa.account_id = so.account_id
         left join account_user_conversions_aggregated as auc
             on p.lead_contact_id = auc.lead_contact_id
-        left join cognism_account_users as ca
-            on p.lead_contact_id = ca.salesforce_prospect_id
         left join salesforce_users as su
             on sa.account_owner_id = su.user_id
-    where ca.salesforce_prospect_id is null
+        left join linkedin_accounts as la
+            on p.lead_contact_id = la.salesforce_prospect_id
+    where
+        la.salesforce_prospect_id is null
 )
 
 select * from final
