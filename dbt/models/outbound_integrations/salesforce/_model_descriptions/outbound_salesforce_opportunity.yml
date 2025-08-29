@@ -22,3 +22,15 @@ models:
       - name: horseman
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}
+
+      - name: opportunity_type_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }} 
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }} 
+
+      - name: updated_at
+        description: |
+          {{ doc("outbound_salesforce_opportunity__updated_at") }} 

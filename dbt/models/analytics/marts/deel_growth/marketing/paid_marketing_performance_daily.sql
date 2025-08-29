@@ -7,7 +7,7 @@
     tags = ['bi_daily']
 ) }}
 
-{% set opportunity_types = ['new_logo', 'expansion', 'cross_sell', 'returning_logo', 'no_products'] %}
+{% set opportunity_types = ['new_logo', 'expansion', 'cross_sell', 'no_products'] %}
 
 with platforms as (
     select * from {{ ref('int_tmp_paid_marketing_platforms') }}

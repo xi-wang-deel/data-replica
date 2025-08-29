@@ -16,29 +16,32 @@ with opportunities as (
     select
         *,
         {{ dbt_utils.generate_surrogate_key(
-            ['qualifying_source_category', 'qualifying_horseman']
+            ['qualifying_source_category', 'qualifying_horseman', 'opportunity_type_gtm']
         ) }} as qsc_key
     from {{ ref('stg_salesforce_deel__opportunities') }}
-    where sales_qualified_date >= '{{ start_date }}'
 ),
 
 qualifying_source_category_stamped as (
     select
         *,
         {{ dbt_utils.generate_surrogate_key(
-            ['qualifying_source_category', 'qualifying_horseman']
+            ['qualifying_source_category', 'qualifying_horseman', 'opportunity_type_gtm']
         ) }} as qsc_key
     from {{ ref('int_salesforce_opportunities') }}
-    where sales_qualified_date >= '{{ start_date }}'
+    where
+        sales_qualified_date >= '{{ start_date }}'
+        or (sales_qualified_date is null and opportunity_created_at >= '{{ start_date }}')
 ),
 
 final as (
     select
+        qsc.account_id,
         qsc.opportunity_id,
         qsc.sales_qualified_date,
         qsc.qualifying_source_category,
         -- pikclist option doesn't support no_qualifying_horseman_attributed, need to null
         nullif(qsc.qualifying_horseman, 'no_qualifying_horseman_attributed') as horseman,
+        qsc.opportunity_type_gtm,
         current_timestamp as updated_at
     from qualifying_source_category_stamped as qsc
     {% if is_incremental() %} --noqa
@@ -48,4 +51,6 @@ final as (
     {% endif %} --noqa
 )
 
-select * from final
+select *
+from final
+order by account_id desc

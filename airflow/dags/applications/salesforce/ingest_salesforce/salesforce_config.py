@@ -238,7 +238,8 @@ MODELS_CONFIG = {
         "column_mappings": {
             "opportunity_id": "ID",
             "qualifying_source_category": "Qualifying_Source_Category__c",
-            "horseman": "Horseeman__c"
+            "horseman": "Horseeman__c",
+            "opportunity_type_gtm": "GTM_Opportunity_Type__c",
         },
     },
     "contact_admin": {

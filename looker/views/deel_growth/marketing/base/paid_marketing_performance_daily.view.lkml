@@ -456,42 +456,6 @@ view: paid_marketing_performance_daily {
     value_format_name: usd_0
   }
 
-  measure: opportunities_returning_logo_sales_qualified {
-    type: sum
-    group_label: "Conversion Metrics"
-    label: "# SQO - Returning Logo"
-    sql: ${TABLE}.opportunities_returning_logo_sales_qualified ;;
-    description: "# Sales Qualified Opportunities"
-    value_format_name: decimal_1
-  }
-
-  measure: opportunities_returning_logo_won {
-    type: sum
-    group_label: "Conversion Metrics"
-    label: "# CW - Returning Logo"
-    sql: ${TABLE}.opportunities_returning_logo_won ;;
-    description: "# Won Opportunities"
-    value_format_name: decimal_1
-  }
-
-  measure: pipeline_mrr_returning_logo {
-    type: sum
-    group_label: "Revenue Metrics [$]"
-    label: "$ Pipeline MRR - Returning Logo"
-    sql: ${TABLE}.pipeline_mrr_returning_logo ;;
-    description: "Total $ pipeline generated"
-    value_format_name: usd_0
-  }
-
-  measure: estimated_arr_forecast_returning_logo {
-    type: sum
-    group_label: "Revenue Metrics [$]"
-    label: "$ Est. ARR - Returning Logo"
-    sql: ${TABLE}.estimated_arr_forecast_returning_logo ;;
-    description: "Estimated Won ARR based on pipeline and probability to close"
-    value_format_name: usd_0
-  }
-
   measure: opportunities_no_products_sales_qualified {
     type: sum
     group_label: "Conversion Metrics"
@@ -532,7 +496,7 @@ view: paid_marketing_performance_daily {
     type: number
     group_label: "Conversion Metrics"
     label: "# SQO"
-    sql: coalesce(${opportunities_new_logo_sales_qualified}, 0) + coalesce(${opportunities_cross_sell_sales_qualified}, 0) + coalesce(${opportunities_expansion_sales_qualified}, 0) + coalesce(${opportunities_returning_logo_sales_qualified}, 0)  + coalesce(${opportunities_no_products_sales_qualified}, 0);;
+    sql: coalesce(${opportunities_new_logo_sales_qualified}, 0) + coalesce(${opportunities_cross_sell_sales_qualified}, 0) + coalesce(${opportunities_expansion_sales_qualified}, 0) + coalesce(${opportunities_no_products_sales_qualified}, 0);;
     description: "# Sales Qualified Opportunities"
     value_format_name: decimal_1
   }
@@ -541,7 +505,7 @@ view: paid_marketing_performance_daily {
     type: number
     group_label: "Conversion Metrics"
     label: "# CW"
-    sql: coalesce(${opportunities_new_logo_won}, 0) + coalesce(${opportunities_cross_sell_won}, 0) + coalesce(${opportunities_expansion_won}, 0) + coalesce(${opportunities_returning_logo_won}, 0) + coalesce(${opportunities_no_products_won}, 0) ;;
+    sql: coalesce(${opportunities_new_logo_won}, 0) + coalesce(${opportunities_cross_sell_won}, 0) + coalesce(${opportunities_expansion_won}, 0) + coalesce(${opportunities_no_products_won}, 0) ;;
     description: "# Won Opportunities"
     value_format_name: decimal_1
   }
@@ -550,7 +514,7 @@ view: paid_marketing_performance_daily {
     type: number
     group_label: "Revenue Metrics [$]"
     label: "$ Pipeline MRR"
-    sql: coalesce(${pipeline_mrr_new_logo}, 0) + coalesce(${pipeline_mrr_cross_sell}, 0) + coalesce(${pipeline_mrr_expansion}, 0)+ coalesce(${pipeline_mrr_returning_logo}, 0)+ coalesce(${pipeline_mrr_no_products}, 0) ;;
+    sql: coalesce(${pipeline_mrr_new_logo}, 0) + coalesce(${pipeline_mrr_cross_sell}, 0) + coalesce(${pipeline_mrr_expansion}, 0) + coalesce(${pipeline_mrr_no_products}, 0) ;;
     description: "Total $ pipeline generated"
     value_format_name: usd_0
   }
@@ -559,7 +523,7 @@ view: paid_marketing_performance_daily {
     type: number
     group_label: "Revenue Metrics [$]"
     label: "$ Est. ARR"
-    sql: coalesce(${estimated_arr_forecast_new_logo}, 0) + coalesce(${estimated_arr_forecast_cross_sell}, 0) + coalesce(${estimated_arr_forecast_expansion}, 0) + coalesce(${estimated_arr_forecast_returning_logo}, 0) + coalesce(${estimated_arr_forecast_no_products}, 0) ;;
+    sql: coalesce(${estimated_arr_forecast_new_logo}, 0) + coalesce(${estimated_arr_forecast_cross_sell}, 0) + coalesce(${estimated_arr_forecast_expansion}, 0) + coalesce(${estimated_arr_forecast_no_products}, 0) ;;
     description: "Estimated Won ARR based on pipeline and probability to close"
     value_format_name: usd_0
   }

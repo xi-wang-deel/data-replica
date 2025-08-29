@@ -108,6 +108,7 @@ with final as (
         champion_c as winn_ai_champion,
         economic_buyer_1_c as winn_ai_economic_buyer,
         aws_mppo_offer_status_c as aws_offer_status,
+        gtm_opportunity_type_c as opportunity_type_gtm,
 
         -- Booleans
         is_won,

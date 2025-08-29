@@ -1,4 +1,4 @@
--- int_salesforce_opportunity_type_gtm.sql
+-- int_salesforce_opportunity_type_gtm
 
 {{ config(
     schema = 'salesforce',
@@ -85,8 +85,9 @@ with_types as ( -- Set gtm_revenue_type based on the last revenue date for each 
         ) as last_account_revenue_date_diff,
         case
             when primary_product_code is null then 'no_products'
-            when last_account_revenue_date_diff is null then 'new_logo'
-            when last_account_revenue_date_diff > 180 then 'returning_logo'
+            when
+                last_account_revenue_date_diff is null
+                or last_account_revenue_date_diff > 180 then 'new_logo'
             when
                 last_account_revenue_date_diff <= 180
                 and (
