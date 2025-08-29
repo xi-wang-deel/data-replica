@@ -57,6 +57,12 @@ view: fact_deel_engage_assignments {
     description: "Unique identifier for the assignment"
   }
 
+  dimension: assignable_id {
+    type: string
+    sql: ${TABLE}.assignable_id ;;
+    description: "Unique identifier for the assignable item"
+  }
+
   dimension: supplementary_assignment_id {
     type: string
     sql: ${TABLE}.supplementary_assignment_id ;;

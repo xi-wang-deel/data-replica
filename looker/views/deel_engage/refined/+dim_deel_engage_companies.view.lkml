@@ -45,6 +45,12 @@ view: +dim_deel_engage_companies {
 
 #{
 
+  dimension_group: activated_after_signed {
+    type: duration
+    intervals: [week, month, year]
+    sql_start: ${TABLE}.engage_enabled_date ;;
+    sql_end: ${TABLE}.org_activated_date;;
+  }
 
 
 #}
@@ -188,6 +194,7 @@ view: +dim_deel_engage_companies {
     filters: [days_to_adopted_timestamp: ">0"]
     description: "The average number of days from engage enabled to the adoption timestamp i.e. 30% of workers each with an assignment"
   }
+
 
 #}
 

@@ -66,7 +66,8 @@ explore: dim_deel_engage_companies {
     from: fact_deel_engage_assignments
     type: left_outer
     relationship: one_to_many
-    sql_on: ${company_users.hris_organization_user_id} = ${assignments.hris_organization_user_id}  ;;
+    sql_on: ${company_users.hris_organization_user_id} = ${assignments.hris_organization_user_id}
+    AND (${assignments.hris_organization_user_id} = ${completions.completion_by_hris_organization_user_id});;
   }
 
   join: assignments_goals {
@@ -74,7 +75,7 @@ explore: dim_deel_engage_companies {
     from: fact_deel_engage_assignments
     type: left_outer
     relationship: one_to_many
-    sql_on: ${goals.goal_id} = ${assignments_goals.assignment_id} AND ${assignments_goals.assignment_type} = 'goal' ;;
+    sql_on: ${goals.goal_id} = ${assignments_goals.assignable_id} AND ${assignments_goals.assignment_type} = 'goal' ;;
     fields: [assignments_goals.goal_owner_name]
   }
 
@@ -118,6 +119,14 @@ explore: dim_deel_engage_companies {
     sql_on: ${dim_deel_engage_companies.organization_id} =  ${journeys.organization_id};;
   }
 
+  join: deel_academy_journeys {
+    view_label: "Deel Academy Learning Journeys"
+    from: dim_deel_engage_journey_structure
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${assignments.assignable_id} =  ${deel_academy_journeys.journey_id};;
+  }
+
   join: learning_programs{
     view_label: "Learning Programs"
     from: dim_deel_engage_learning_programs
@@ -139,7 +148,6 @@ explore: dim_deel_engage_companies {
     OR (${completions.completable_id} = ${journeys.step_id})
     OR (${completions.completable_id} = ${journeys.task_id})
     OR (${completions.completable_id} = ${learning_programs.learning_program_id})
-    OR (${assignments.hris_organization_user_id} = ${completions.completion_by_hris_organization_user_id})
     )
     ;;
   }

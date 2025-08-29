@@ -15,6 +15,23 @@ view: dim_deel_engage_review_cycle_task_hierarchy {
 ## Updated date:03/24/25;;
 ## Description:'';;
 
+# ############
+# #---SETS---#
+# ############
+
+#{
+  set: detail {
+    fields: [
+      review_cycle_id,
+      organization_id,
+      review_cycle_title
+      ]
+  }
+
+
+#}
+
+
 #}
 
 ##################
@@ -177,6 +194,7 @@ view: dim_deel_engage_review_cycle_task_hierarchy {
 
   measure: count_review_cycle_id {
     type: count_distinct
+    drill_fields: [detail*]
     sql: ${TABLE}.review_cycle_id ;;
     description: "count of primary identifier for the review cycle"
   }

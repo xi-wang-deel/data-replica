@@ -74,6 +74,23 @@ view: +fact_deel_engage_assignments {
   }
 
 
+  dimension: assignment_status {
+    type: string
+    sql: CASE WHEN ${TABLE}.started_at IS NULL THEN 'Not Started'
+              WHEN ${TABLE}.completed_at IS NOT NULL THEN 'Completed'
+              ELSE 'In Progress' END;;
+    html:
+    {% if value == 'Completed' %}
+    <p style="color: black; background-color: #C2EEB5;">{{ value }}</p>
+    {% elsif value == 'In Progress' %}
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
+    {% else %}
+    <p style="color: white; background-color: #FFA69B;">{{ value }}</p>
+    {% endif %} ;;
+    description: "Completion status of the assignment"
+  }
+
+
 #}
 
 ################
@@ -99,9 +116,9 @@ view: +fact_deel_engage_assignments {
   }
 
   measure: count_completions {
-    type: number
+    type: count_distinct
     label: "Count - Completions"
-    sql: count(case when ${completions.percentage} = 100 then ${assignments.assignment_id} end);;
+    sql: case when ${completions.percentage} = 100 then ${assignments.assignment_id} end;;
     drill_fields: [detail_2*]
     description: "Count of total completions."
   }
@@ -133,9 +150,9 @@ view: +fact_deel_engage_assignments {
   }
 
   measure: count_distinct_user_id_with_completion {
-    type: number
+    type: count_distinct
     label: "Count distinct - Users with Completions"
-    sql: count(distinct case when ${completions.percentage} = 100 then ${assignments.hris_organization_user_id} end);;
+    sql: case when ${completions.percentage} = 100 then ${assignments.hris_organization_user_id} end;;
     drill_fields: [detail_2*]
     description: "Count of unique users with completed assignments."
     value_format_name: decimal_0
@@ -160,9 +177,9 @@ view: +fact_deel_engage_assignments {
   }
 
   measure: count_distinct_user_id_assignment_id_with_completions {
-    type: number
+    type: count_distinct
     label: "Count distinct - User/Assignment Pairs with Completion"
-    sql: count(distinct case when ${completions.percentage} = 100 then concat(${hris_organization_user_id}, ${assignment_id}) end);;
+    sql: case when ${completions.percentage} = 100 then concat(${hris_organization_user_id}, ${assignment_id}) end);;
     drill_fields: [detail_2*]
     description: "Count of distinct pairs of user_id / assignment_id with completion."
     value_format_name: decimal_0
