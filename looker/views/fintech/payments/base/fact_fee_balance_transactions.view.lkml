@@ -67,6 +67,20 @@ view: fact_fee_balance_transactions {
       description: "Amount on the transaction"
     }
 
+    dimension: product_type {
+      type: string
+      sql: ${TABLE}.product_type ;;
+      description: "Product Type that the credits were allocated to.
+        Use `prepaid_billing_period_allocations` for how billing periods are allocated to product type."
+    }
+
+    dimension: legal_entity_id {
+      type: number
+      sql: ${TABLE}.legal_entity_id ;;
+      description: "Legal Entity that the credits were allocated to.
+        Use `prepaid_billing_period_allocations` for how billing periods are allocated to legal entity."
+    }
+
     dimension_group: created {
       type: time
       timeframes: [
