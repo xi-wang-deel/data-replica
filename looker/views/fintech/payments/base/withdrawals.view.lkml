@@ -313,6 +313,7 @@ view: withdrawals {
 
   dimension: date_granularity_dynamic {
     group_label: "Dynamic Dimensions"
+    label: "Withdrawals Created Date"
     description: "Date field that can be set to a specified aggregate level via parameter selection."
     sql:
     {% if date_granularity_param._parameter_value == 'Daily' %}
@@ -636,4 +637,5 @@ view: withdrawals {
     drill_fields: [detail*]
     value_format: "0.0%"
   }
+
 }

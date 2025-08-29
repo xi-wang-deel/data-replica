@@ -1351,6 +1351,12 @@ explore: withdrawals {
     relationship: many_to_one
     sql_on: ${withdrawals.withdrawer_profile_id} = ${contractor.profile_id} ;;
   }
+  join: withdrawal_country {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawals.country} = ${withdrawal_country.alpha_2} ;;
+  }
   join: contractor_country {
     from: dim_country
     type: left_outer
