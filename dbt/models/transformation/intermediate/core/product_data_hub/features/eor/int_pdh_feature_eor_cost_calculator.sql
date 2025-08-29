@@ -33,7 +33,6 @@ joined as (
                     'eor cost calculator - employee cost calculated', 'eor cost calculator - start employee cost calculation'
                 )
                 and evt.event_at::date between org.reporting_date::date - 90 and org.reporting_date::date
-    where org.eor_contracts_active > 0
     group by all
 ),
 
