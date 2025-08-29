@@ -58,6 +58,7 @@ view: derived_payroll_payslips_per_prm {
       from assignments
       group by 1
     )
+
     select
       a.payroll_event_id,
       a.experience_type,
@@ -73,6 +74,7 @@ view: derived_payroll_payslips_per_prm {
       coalesce(p.count_published_payslips, 0) as count_published_payslips,
       pc.count_prm_assigned,
       eef.factor_adjustment as normalized_entity_size,
+      coalesce(ecp.payroll_engine_cost_per_payslip, 0) as payroll_engine_cost_per_payslip,
       case when pc.count_prm_assigned > 0 then coalesce(p.count_published_payslips, 0) / pc.count_prm_assigned else 0 end as count_payslips_per_prm,
       case when pc.count_prm_assigned > 0 then 1.0 / pc.count_prm_assigned else 0 end as count_cycles_per_prm,
       case when pc.count_prm_assigned > 0 then eef.factor_adjustment / pc.count_prm_assigned else 0 end as count_norm_entities_per_prm
@@ -80,7 +82,11 @@ view: derived_payroll_payslips_per_prm {
     left join agg_payslips p using (payroll_event_id)
     left join prm_counts pc using (payroll_event_id)
     left join transformation.ops.int_payroll_entities_employees_factor eef
-      on greatest(coalesce(p.count_published_payslips, 0), 1) between eef.employees_from and eef.employees_to;;
+        on greatest(coalesce(p.count_published_payslips, 0), 1) between eef.employees_from and eef.employees_to
+    left join transformation.ops.int_payroll_engines_cost_per_payslip ecp
+        on a.payroll_legal_entity_country_code = ecp.country_code
+        and a.cycle_start_date between ecp.month_from and ecp.month_to
+        and ecp.company_name = 'Deel';;
   }
 
   dimension: payroll_event_id {
@@ -195,6 +201,12 @@ view: derived_payroll_payslips_per_prm {
     group_label: "Normalized Entities"
   }
 
+  dimension: payroll_engine_cost_per_payslip {
+    type: number
+    sql: ${TABLE}."PAYROLL_ENGINE_COST_PER_PAYSLIP" ;;
+    group_label: "Cost per payslip for the payroll engine, sourced from google sheets ingest model."
+  }
+
   dimension: count_norm_entities_per_prm {
     type: number
     sql: ${TABLE}."COUNT_NORM_ENTITIES_PER_PRM" ;;
@@ -272,7 +284,13 @@ view: derived_payroll_payslips_per_prm {
     drill_fields: [payroll_event_id, dim_legal_entity.legal_entity_name, payroll_legal_entity_id, payroll_legal_entity_country_code, cycle_start_date, cycle_start_date, normalized_entity_size, count_prm_assigned]
   }
 
-
+  measure: total_payroll_engine_cost {
+    type: sum
+    sql: ${count_payslips_per_prm} * ${payroll_engine_cost_per_payslip} ;;
+    group_label: "Total estimated Payroll Engine costs"
+    value_format: "\"$\"#,##0"
+    drill_fields: [detail*]
+  }
 
   set: detail {
     fields: [
@@ -284,6 +302,7 @@ view: derived_payroll_payslips_per_prm {
       assigned_user_id,
       assigned_email,
       assigned_full_name,
+      payroll_engine_cost_per_payslip,
       normalized_entity_size,
       count_published_payslips,
       count_prm_assigned,

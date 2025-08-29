@@ -56,6 +56,18 @@ view: rpt_all_payroll_companies_base {
     sql: ${TABLE}.is_paygroup_org ;;
   }
 
+  dimension: count_regular_payslips_raw {
+      type: number
+      sql: ${TABLE}.count_regular_payslips ;;
+      hidden: yes
+  }
+
+    dimension: payroll_engine_cost_per_payslip {
+    type: number
+    sql: ${TABLE}."PAYROLL_ENGINE_COST_PER_PAYSLIP" ;;
+    description: "Cost per payslip for the payroll engine, sourced from google sheets ingest model."
+  }
+
     measure: count_organizations {
       type: sum
       sql: ${TABLE}."COUNT_ORGANIZATIONS" ;;
@@ -104,12 +116,21 @@ view: rpt_all_payroll_companies_base {
     sql: ${TABLE}.count_offcycles ;;
   }
 
+    measure: total_payroll_engine_cost {
+      type: sum
+      sql: ${count_regular_payslips_raw} * ${payroll_engine_cost_per_payslip} ;;
+      value_format: "\"$\"#,##0"
+      description: "Total estimated Payroll Engine costs"
+      drill_fields: [detail*]
+    }
+
     set: detail {
       fields: [
         month,
         company_name,
         subsidiary_name,
         country,
+        payroll_engine_cost_per_payslip,
         count_organizations,
         count_entities,
         count_employees,
