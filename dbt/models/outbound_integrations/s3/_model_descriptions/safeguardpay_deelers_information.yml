@@ -8,8 +8,309 @@ models:
         This table constains the S3 export definition for the table analytics.data_internal.dim_deelers_information
         that will be used by SafeguardPay team to be imported to their analytical tool DOMO.
     columns:
-      - name: data
+      - name: worker_id
         description: |
-          An object column that contains the Deelers information data formated as JSON Object.
+          {{ doc('ddd_int_employment_terms__worker_id') }}
         data_tests:
+          - unique
           - not_null
+
+      - name: hris_employment_id
+        description: |
+          {{ doc('ddd_int_employment_terms__hris_employment_id') }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc('ddd_int_employment_terms__client_legal_entity_id') }}
+
+      - name: contract_oid
+        description: |
+          {{ doc('stg_deel_public__contract__contract_oid') }}
+
+      - name: preferred_first_name
+        description: |
+          {{ doc('ddd_int_workers__preferred_first_name') }}
+
+      - name: preferred_last_name
+        description: |
+          {{ doc('ddd_int_workers__preferred_last_name') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: work_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
+
+      - name: group_name
+        description: |
+          {{ doc('ddd_int_worker_contracts__group_name') }}
+
+      - name: worker_start_date
+        description: |
+          {{ doc('ddd_int_workers__start_date') }}
+
+      - name: contract_start_date
+        description: |
+          {{ doc('ddd_int_employment_terms__start_date') }}
+
+      - name: worker_status
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_status') }}
+
+      - name: contract_status
+        description: |
+          {{ doc('ddd_int_worker_contracts__status') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: manager_first_name
+        description: |
+          {{ doc('ddd_int_workers__manager_first_name') }}
+
+      - name: manager_last_name
+        description: |
+          {{ doc('ddd_int_workers__manager_last_name') }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc('ddd_int_workers__manager_work_email') }}
+
+      - name: manager_worker_id
+        description: |
+          {{ doc('ddd_int_workers__manager_worker_id') }}
+
+      - name: job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: tenure_days
+        description: |
+          {{ doc('ddd_int_workers__tenure_days') }}
+
+      - name: tenure_months
+        description: |
+          {{ doc('ddd_int_workers__tenure_months') }}
+
+      - name: tenure_years
+        description: |
+          {{ doc('ddd_int_workers__tenure_years') }}
+
+      - name: timezone
+        description: |
+          {{ doc('ddd_int_workers__timezone') }}
+
+      - name: count_direct_reports
+        description: |
+          {{ doc('dim_workers_source__count_direct_reports') }}
+
+      - name: is_manager
+        description: |
+          {{ doc('dim_workers_source__is_manager') }}
+
+      - name: department
+        description: |
+          {{ doc('dim_deel_employees_hris__department') }}
+
+      - name: deel_people_id
+        description: |
+          {{ doc('ddd_int_employment_terms__deel_people_id') }}
+
+      - name: seniority_level
+        description: |
+          {{ doc('ddd_int_employment_terms__seniority_level') }}
+
+      - name: type
+        description: |
+          {{ doc('dim_deel_employees_hris__type') }}
+
+      - name: parent_department
+        description: |
+          {{ doc('dim_department_lookup__parent_department') }}
+
+      - name: hr_business_partner
+        description: |
+          {{ doc('dim_deel_employees_hris__hr_business_partner') }}
+
+      - name: manager_level_2
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_2') }}
+
+      - name: manager_level_3
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_3') }}
+
+      - name: manager_level_4
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_4') }}
+
+      - name: manager_level_5
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_5') }}
+
+      - name: manager_level_6
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_6') }}
+
+      - name: manager_level_7
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_7') }}
+
+      - name: manager_level_8
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_8') }}
+
+      - name: manager_level_9
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_9') }}
+
+      - name: manager_level_10
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_10') }}
+
+      - name: business_control
+        description: |
+          {{ doc('dim_deel_employees_hris__business_control') }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc('dim_deel_employees_hris__legal_entity_name') }}
+
+      - name: tenure_tier
+        description: |
+          {{ doc('dim_deel_employees_hris__tenure_tier') }}
+
+      - name: sot_finance_department
+        description: |
+          {{ doc("dim_deel_employees_hris__sot_finance_department") }}
+
+      - name: manager_route
+        description: |
+          {{ doc("dim_deel_employees_hris__manager_route") }}
+
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__slack_user_id") }}
+
+      - name: sales_region
+        description: |
+          {{ doc('dim_deel_employees_hris__sales_region') }}
+
+      - name: sales_subregion
+        description: |
+          {{ doc('dim_deel_employees_hris__sales_subregion') }}
+
+      - name: sales_segment
+        description: |
+          {{ doc('dim_deel_employees_hris__sales_segment') }}
+
+      - name: sales_product_line
+        description: |
+          {{ doc('dim_deel_employees_hris__sales_product_line') }}
+
+      - name: sales_team
+        description: |
+          {{ doc('dim_deel_employees_hris__sales_team') }}
+
+      - name: acquired_org
+        description: |
+          {{ doc('dim_deel_employees_hris__acquired_org') }}
+
+      - name: region
+        description: |
+          {{ doc('dim_deel_employees_hris__region') }}
+
+      - name: external_id
+        description: |
+          {{ doc('deel_public_hris_profiles__external_id') }}
+
+      - name: days_in_current_role
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__days_in_current_role') }}
+
+      - name: months_in_current_role
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__months_in_current_role') }}
+
+      - name: years_in_current_role
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__years_in_current_role') }}
+
+      - name: time_in_role_bucket
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__time_in_role_bucket') }}
+
+      - name: division
+        description: |
+          {{ doc("dim_deel_org_structure__division") }}
+
+      - name: has_manager_role
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__has_manager_role") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_hris_profiles__hris_profile_id") }}
+
+      - name: department_route
+        description: |
+          {{ doc('dim_deel_org_structure__department_route') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_org_structure__finance_department') }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_3') }}
+
+      - name: department_tier_4
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_4') }}
+
+      - name: department_tier_5
+        description: |
+          {{ doc('dim_deel_org_structure__department_tier_5') }}
+
+      - name: department_top_level
+        description: |
+          {{ doc('dim_deel_employees_hris__department_top_level')}}
+
+      - name: job_profile
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__job_profile')}}
+
+      - name: hrbp_email
+        description: |
+          {{ doc('dim_department_lookup__hrbp_email')}}
+
+      - name: department_head
+        description: |
+          {{ doc('dim_department_lookup__dept_head')}}
+
+      - name: contract_type
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_type')}}
+
+      - name: hc_planning_group
+        description: |
+          {{ doc("stg_deel__hc_planning_counts__hc_planning_group") }}
+
+      - name: generation_bucket
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__generation_bucket") }}
+
+      - name: residence_country_code
+        description: |
+          {{ doc('ddd_int_workers__residence_country_code') }}
+
+      - name: residence_country
+        description: |
+          {{ doc('dim_deel_employees_hris__residence_country') }}

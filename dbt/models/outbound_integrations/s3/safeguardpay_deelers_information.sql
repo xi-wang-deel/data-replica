@@ -10,5 +10,5 @@
     ) 
 }}
 
-select object_construct(*) as data
+select *
 from {{ ref('dim_deelers_information') }}
