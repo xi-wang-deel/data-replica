@@ -62,6 +62,16 @@ view: revenues {
     sql: ${TABLE}."PROFILE_ID" ;;
   }
 
+  dimension: line_item_id {
+    type: number
+    sql: ${TABLE}."LINE_ITEM_ID" ;;
+  }
+
+  dimension: line_item_type {
+    type: string
+    sql: ${TABLE}."LINE_ITEM_TYPE" ;;
+  }
+
   dimension: team_id {
     type: number
     sql: ${TABLE}."TEAM_ID" ;;

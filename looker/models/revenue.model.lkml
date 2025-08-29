@@ -15,6 +15,7 @@ include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 
 include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
 include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*fact_invoice_line_item.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*fact_saas_fees.view.lkml"
@@ -168,6 +169,22 @@ explore: revenues {
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${revenue_contracts.contract_id} ;;
   }
+
+  join: fact_invoice_line_item {
+    view_label: "Invoice Line Items"
+    from: fact_invoice_line_item
+    fields: [
+      fact_invoice_line_item.line_item_id,
+      fact_invoice_line_item.description,
+      fact_invoice_line_item.sum_total_lc,
+      fact_invoice_line_item.sum_total_usd,
+      fact_invoice_line_item.original_currency
+    ]
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${revenues.line_item_id} = ${fact_invoice_line_item.line_item_id} ;;
+  }
+
 
   join: revenue_cor_contracts {
     from: dim_ic_contracts
