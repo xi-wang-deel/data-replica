@@ -64,4 +64,6 @@ final as (
     where ac.property_values_key != sac.property_values_key or sac.salesforce_account_country_id is null
 )
 
-select * from final
+select *
+from final
+qualify row_number() over (partition by account_country_key order by updated_at desc) = 1
