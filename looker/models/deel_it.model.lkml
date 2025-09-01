@@ -1,6 +1,5 @@
 connection: "snowflake_analytics"
 
-
 # Specific other schemas includes, order alphabetically
 include: "/looker/views/deel_it/*/*.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
@@ -154,6 +153,35 @@ explore: fact_deel_it_contracts {
 
 explore: fact_deel_it_deliveries {
   view_label: "» Deel IT Deliveries"
+  description: "Deliveries and their statuses"
+
+  join: fact_deel_it_shipments{
+    view_label: "Deel IT Shipments"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_deel_it_shipments.id} = ${fact_deel_it_deliveries.shipment_id} ;;
+    fields: [
+      fact_deel_it_shipments.courier,
+      fact_deel_it_shipments.courier_reference,
+      fact_deel_it_shipments.warehouse_name,
+      fact_deel_it_shipments.assigned_user_name,
+      fact_deel_it_shipments.backorder_on_date,
+      fact_deel_it_shipments.booked_on_date,
+      fact_deel_it_shipments.completed_on_date,
+      fact_deel_it_shipments.created_at_date,
+      fact_deel_it_shipments.estimated_availability_start_on_date,
+      fact_deel_it_shipments.estimated_availability_end_on_date,
+      fact_deel_it_shipments.last_shipment_tracking_update_estimated_date_of_arrival_date,
+      fact_deel_it_shipments.latest_with_courier_on_date,
+      fact_deel_it_shipments.scheduled_on_date,
+      fact_deel_it_shipments.shipment_tracking_created_at_date,
+      fact_deel_it_shipments.shipment_tracking_updated_at_date,
+      fact_deel_it_shipments.shipment_class,
+      fact_deel_it_shipments.last_shipment_tracking_update_message,
+      fact_deel_it_shipments.from_type,
+      fact_deel_it_shipments.to_type
+    ]
+  }
 }
 
 explore: fact_deel_it_inspections {
@@ -421,7 +449,6 @@ explore: fact_deel_it_request_items {
 explore: fact_deel_it_requests {
   view_label: "» Deel IT Requests"
 }
-
 
 explore: fact_deel_it_saas_subscriptions {
   view_label: "» Deel IT Saas Subscriptions"
