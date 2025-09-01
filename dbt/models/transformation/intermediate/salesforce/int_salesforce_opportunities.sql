@@ -356,6 +356,7 @@ final as (
         oq.winn_ai_economic_buyer,
         oq.benefit_referrals_benefit_category_type,
         oq.aws_offer_status,
+        oq.currency_code,
 
         -- Numeric
         olia.num_products,

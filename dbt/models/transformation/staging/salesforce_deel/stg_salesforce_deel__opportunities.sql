@@ -124,6 +124,7 @@ final as (
         economic_buyer_1_c as winn_ai_economic_buyer,
         aws_mppo_offer_status_c as aws_offer_status,
         gtm_opportunity_type_c as opportunity_type_gtm,
+        currency_iso_code as currency_code,
 
         -- Booleans
         is_won,
@@ -147,7 +148,7 @@ final as (
         expected_ftes_c as num_expected_eor,
         expected_mrr_currency_c / conversion_rate as expected_mrr,
         last_stage_change_in_days as num_days_since_last_stage_change,
-        amount,
+        amount / conversion_rate as amount,
         loyalty_credits_c as loyalty_credits,
         partner_credits_c as partner_credits,
         credit_rollover_allowed_c / 100 as credit_rollover_percent_allowed,

@@ -25,6 +25,7 @@ final as (
         -- Strings
         country_c as country,
         year_c as line_item_year,
+        currency_iso_code as currency_code,
 
         -- Numerics
         dealhub_duration_c as duration,

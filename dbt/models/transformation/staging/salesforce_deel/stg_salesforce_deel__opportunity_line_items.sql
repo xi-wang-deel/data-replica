@@ -31,6 +31,7 @@ final as (
         country_c as line_item_country_name,
         year_c as order_form_year,
         cross_sell_eligibility_c as cross_sell_eligibility,
+        currency_iso_code as currency_code,
 
         -- Numerics
         dealhub_quantity_c as dealhub_quantity,

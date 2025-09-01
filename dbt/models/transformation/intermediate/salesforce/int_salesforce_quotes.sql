@@ -42,6 +42,7 @@ quotes_approvals as (
         approval_workflows.dealhub_workflow_status,
         approval_workflows.auto_approver,
         quotes.supersede_reason_description,
+        quotes.currency_code,
 
         -- Numerics
         quotes.quote_discount,

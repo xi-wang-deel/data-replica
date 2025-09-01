@@ -111,6 +111,7 @@ final as (
         coalesce(business_units.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         lifecycle_opportunity_types.lifecycle_opportunity_line_item_type,
         opportunity_types_gtm.opportunity_type_gtm,
+        line_items.currency_code,
 
         -- Numerics
         line_items.line_item_quantity,

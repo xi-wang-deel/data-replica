@@ -33,6 +33,7 @@ final as (
         dh_payment_frequency_c as quote_payment_frequency,
         dh_payment_term_c as quote_payment_term,
         supersede_reason_description_c as supersede_reason_description,
+        currency_iso_code as currency_code,
 
         -- Numerics
         discount / 100 as quote_discount,
