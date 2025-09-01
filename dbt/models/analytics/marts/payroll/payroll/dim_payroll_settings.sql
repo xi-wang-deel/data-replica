@@ -25,6 +25,7 @@ payroll_report_preferences as (
     select *
     from {{ ref('stg_deel_employment__payroll_report_preferences') }}
     where type = 'ENABLE_SUBMISSION_DOCUMENTS_TAB'
+    qualify row_number() over (partition by payroll_legal_entity_id order by created_at) = 1
 ),
 
 stg_payroll_settings_enriched as (
@@ -59,7 +60,7 @@ live_entities_count as (
                 t1.organization_id = t2.organization_id
                 and (t2.deactivated_at is null or t1.deactivated_at < t2.deactivated_at)
     where t1.deactivated_at is not null
-    group by 1, 2
+    group by all
 ),
 
 final as (
