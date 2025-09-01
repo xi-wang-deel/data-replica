@@ -8,13 +8,14 @@ models:
 
       Daily view of Deel IT's inventory. Inventory is all the items we currently hold in our warehouses, irrespective of whether we own them or not (indicated by the ownership field). We do not include items that we own but are currently out on lease (for all hofy owner items see fixed assets mart). This table allows to understand the value of the items we are currently hold to say This is how much cash we have locked up in inventory right now.
 
-    data_tests:
-    - dbt_utils.unique_combination_of_columns:
-        combination_of_columns:
-          - item_id
-          - date_day
-
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+        
       - name: assigned_warehouse_id
         description: |
           {{ doc("fact_deel_it_inventory_daily__assigned_warehouse_id") }}

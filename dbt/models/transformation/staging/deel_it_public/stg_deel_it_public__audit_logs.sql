@@ -23,7 +23,8 @@ with final as (
         stored_data['IsActive']::boolean as is_active,
         stored_data['ModelV2']['ID']::varchar as modelv2_id,
         stored_data['AuditableModel']['ID']::varchar as auditable_model_id,
-        stored_data['Status']::varchar as status
+        stored_data['Status']::varchar as status,
+        stored_data['Grade']::varchar as grade
     from {{ source('deelit_public_stream', 'audit_logs') }}
     -- Estuary ingestion column to remove soft deletes
     where "_meta/op" != 'd'

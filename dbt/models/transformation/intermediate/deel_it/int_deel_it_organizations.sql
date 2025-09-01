@@ -54,7 +54,7 @@ raw_subscriptions as (
         unit_price_currency as mdm_fee_currency
     from {{ ref('stg_deel_it_public__subscriptions') }}
     where
-        billing_type = 'mdm' 
+        billing_type = 'mdm'
         --coalesce is used to handle the case where the end_on is null, which means the subscription is active indefinitely
         and current_date between start_date and coalesce(end_date, current_date())
         and deleted_at is null

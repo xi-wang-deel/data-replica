@@ -51,3 +51,7 @@ TBD
 {% docs stg_deel_it_public__audit_logs__status %}
 TBD
 {% enddocs %}
+
+{% docs stg_deel_it_public__audit_logs__grade %}
+TBD
+{% enddocs %}

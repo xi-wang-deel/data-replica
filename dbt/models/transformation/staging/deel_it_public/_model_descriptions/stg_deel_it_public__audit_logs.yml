@@ -50,3 +50,6 @@ models:
 
       - name: status
         description: '{{ doc("stg_deel_it_public__audit_logs__status") }}'
+
+      - name: grade
+        description: '{{ doc("stg_deel_it_public__audit_logs__grade") }}'

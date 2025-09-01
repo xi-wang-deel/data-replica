@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_deel_it_item_state_changes
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that tracks item state changes over time by analyzing log events.
+      This model identifies when items change grades and creates effective date ranges
+      for each state change, providing a historical view of item quality progression.
+
+    columns:
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_item_state_changes__item_id") }}
+        data_tests:
+          - not_null
+
+      - name: grade
+        description: |
+          {{ doc("int_deel_it_item_state_changes__grade") }}
+
+      - name: apply_from
+        description: |
+          {{ doc("int_deel_it_item_state_changes__apply_from") }}
+
+      - name: apply_to
+        description: |
+          {{ doc("int_deel_it_item_state_changes__apply_to") }}
