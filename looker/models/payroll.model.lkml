@@ -1109,6 +1109,15 @@ explore: dim_gp_entities {
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${rpt_payroll_okrs_time_to_value.payroll_legal_entity_id};;
   }
 
+  join: fact_salary_formula_configurations {
+    view_label: "Salary Formula Configurations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:
+    ${dim_gp_entities.icp_id} = ${fact_salary_formula_configurations.icp_id}
+    AND ${dim_gp_entities.country_code} = ${fact_salary_formula_configurations.country}
+    AND ${fact_salary_formula_configurations.experience_type} = 'GP' ;;
+  }
 }
 
 explore: fact_gp_employments_activity {
