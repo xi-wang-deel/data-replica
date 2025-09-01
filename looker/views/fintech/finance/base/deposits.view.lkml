@@ -103,6 +103,24 @@ view: deposits {
     description: "Definition from contract_type_main enriched with shielded (cor), negative contract_ids (fee) etc"
   }
 
+  dimension: contract_name {
+    type: string
+    sql: ${TABLE}.contract_name ;;
+    description: "Name given to this contract, sometimes can be the name of the worker"
+  }
+
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    description: "Name of the organization responsible for the invoice"
+  }
+
+  dimension: recipient_legal_entity_name {
+    type: string
+    sql: ${TABLE}.recipient_legal_entity_name ;;
+    description: "Name of the legal entity that received the deposit or refund"
+  }
+
   dimension: data_source {
     type: string
     sql: ${TABLE}.data_source ;;
