@@ -22,8 +22,8 @@ models:
         description: '{{ doc("deel_public_organization__id") }}'
         data_tests:
           - dbt_expectations.expect_column_unique_value_count_to_be_between:
-              min_value: 3240
-              max_value: 5510
+              min_value: 4700
+              max_value: 6650
               row_condition: "has_active_api_usage = true
               and reporting_month = date_trunc('month', current_date - interval '1 month')"
               severity: warn
