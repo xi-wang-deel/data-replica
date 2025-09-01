@@ -96,11 +96,11 @@ multiple_published_payslip as (
         payroll_event_type,
         cycle_start_date,
         cycle_end_date,
-        count(1) as count_payslips,
-        array_agg(distinct payslip_id) as payslip_id_same_cycle_array,
+        count(*) as count_payslips,
+        array_agg(distinct payslip_id) as payslip_id_same_cycle_array
     from payslips_published
     group by all
-    having count(1) > 1 --two or more published payslip per cycle
+    having count(*) > 1 --two or more published payslip per cycle
 ),
 
 deleted_payslips as (
@@ -296,6 +296,9 @@ final as (
             when
                 payout_package_id is not null and deel_platform_id is null and is_external_debtor_provider = true
                 then '03.02 Payslip only | external debtor provider'
+            when
+                payout_package_id is not null and deel_platform_id is null and debtor_provider is null
+                then '03.05 Payslip only | provider is null, likely paid externally'
             when
                 payout_package_id is not null and deel_platform_id is null and possible_reconciliation_id_array is not null
                 then '03.03 Payslip only | has possible pair'
