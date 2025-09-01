@@ -173,3 +173,102 @@ models:
         description: |
           {{ doc("int_client_intelligence_account__closed_escalations") }}
 
+      - name: latest_funding_date_enriched
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__latest_funding_date_enriched") }}
+
+      - name: saas_revenue_6_months_ago
+        data_type: real
+        description: |
+          {{ doc("int_client_intelligence_account__saas_revenue_6_months_ago") }}
+
+      - name: saas_revenue_last_6_months
+        data_type: real
+        description: |
+          {{ doc("int_client_intelligence_account__saas_revenue_last_6_months") }}
+
+      - name: saas_revenue_last_month
+        data_type: real
+        description: |
+          {{ doc("int_client_intelligence_account__saas_revenue_last_month") }}
+
+      - name: won_opportunities_last_90_days
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__won_opportunities_last_90_days") }}
+
+      - name: open_opportunities
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__open_opportunities") }}
+
+      - name: employee_growth_1_year_enriched
+        data_type: double
+        description: |
+          {{ doc("int_client_intelligence_account__employee_growth_1_year_enriched") }}
+
+      - name: number_of_locations_enriched
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__number_of_locations_enriched") }}
+
+      - name: latest_funding_amount_enriched
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__latest_funding_amount_enriched") }}
+
+      - name: annual_revenue_enriched
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__annual_revenue_enriched") }}
+
+      - name: num_employees_enriched
+        data_type: real
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched") }}
+
+      - name: churned_sub_reason
+        data_type: string
+        description: |
+          {{ doc("int_client_intelligence_account__churned_sub_reason") }}
+
+      - name: active_product_list_6_months_ago
+        data_type: array
+        description: |
+          {{ doc("int_client_intelligence_account__active_product_list_6_months_ago") }}
+
+      - name: active_product_list
+        data_type: array
+        description: |
+          {{ doc("int_client_intelligence_account__active_product_list") }}
+
+      - name: account_access_email_chain
+        data_type: string
+        description: |
+          {{ doc("int_client_intelligence_account__saas_revenue_last_6_months") }}
+
+      - name: segment_enriched
+        data_type: string
+        description: |
+          {{ doc("int_account_enriched_num_employees__segment_enriched") }}
+
+      - name: hq_country_iso_2_enriched
+        data_type: string
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched") }}
+
+      - name: sub_region_enriched
+        data_type: string
+        description: |
+          {{ doc("int_account_enriched_country__sub_region_enriched") }}
+
+      - name: region_enriched
+        data_type: string
+        description: |
+          {{ doc("int_account_enriched_country__region_enriched") }}
+
+      - name: account_industry
+        data_type: string
+        description: |
+          {{ doc("int_account_enriched_firmographics__industry_enriched") }}

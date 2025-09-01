@@ -187,7 +187,7 @@ Sum of SaaS revenue in the last month
 Sum of SaaS revenue in the last 6 months
 {% enddocs %}
 
-{% docs int_client_intelligence_account__saas_revenue_6_months_go %}
+{% docs int_client_intelligence_account__saas_revenue_6_months_ago %}
 Sum of SaaS revenue between 6 months ago and 5 months ago
 {% enddocs %}
 
@@ -197,4 +197,8 @@ Date when the account first had SaaS revenue
 
 {% docs int_client_intelligence_account__last_saas_revenue_date %}
 Date when the account last had SaaS revenue
+{% enddocs %}
+
+{% docs int_client_intelligence_account__account_access_email_chain %}
+List of emails of the people that are in the Account team in Salesforce and their hierarchy above(manager, direct, etc) 
 {% enddocs %}

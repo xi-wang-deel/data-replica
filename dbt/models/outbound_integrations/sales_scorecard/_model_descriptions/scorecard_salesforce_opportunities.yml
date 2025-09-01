@@ -1,0 +1,468 @@
+version: 2
+
+models:
+  - name: scorecard_salesforce_opportunities
+    config:
+      group: marketing
+    description: |
+      Data Owner: Petter Premberg
+
+      This model holds info about opportunities created in Salesforce. Note: Opportunity owner and SDR owner fields 
+      are based on the creation time of the opportunity. Those fields are described by the names,
+      not documented specifically here
+
+    columns:
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+      - name: opportunity_close_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
+
+      - name: opportunity_is_won
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_won") }}
+
+      - name: opportunity_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
+
+      - name: opportunity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+
+      - name: stage_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+
+      - name: lost_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
+
+      - name: lost_sub_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }}
+
+      - name: opportunity_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
+
+      - name: lifecycle_opportunity_type
+        description: |
+          {{ doc("int_salesforce_opportunities__lifecycle_opportunity_type") }}
+
+      - name: main_value
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__main_value") }}
+
+      - name: main_challenge
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__main_challenge") }}
+
+      - name: num_expected_ic
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }}
+
+      - name: num_expected_eor
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_salesforce_opportunity_revenue__opportunity_revenue_usd") }}
+
+      - name: pipeline_arr_generated
+        description: |
+          {{ doc("int_salesforce_opportunity_revenue__pipeline_arr_generated") }}
+
+      - name: pipeline_arr_open
+        description: |
+          {{ doc("int_salesforce_opportunity_revenue__pipeline_arr_open") }}
+
+      - name: realized_revenue
+        description: |
+          {{ doc("int_salesforce_opportunity_revenue__realized_revenue") }}
+
+      - name: estimated_sqo_arr_forecast
+        description: |
+          {{ doc("int_salesforce_opportunities__estimated_sqo_arr_forecast") }}
+
+      - name: quote_discount
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_discount") }}
+
+      - name: tcv_usd
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__tcv_usd") }}    
+
+      - name: opportunity_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
+
+      - name: first_demo_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__first_demo_date") }}
+
+      - name: closed_won_date
+        description: |
+          {{ doc("deel_marketing_int_salesforce_opportunities__closed_won_date") }}
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+      - name: is_superseding_quote
+        description: |
+          {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
+
+      - name: is_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_renewal") }}
+
+      - name: is_sales_led_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_sales_led_renewal") }}
+
+      - name: is_credit_rollover_enabled
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_credit_rollover_enabled") }}
+
+      - name: has_quote
+        description: |
+          {{ doc("int_salesforce_opportunities__has_quote") }}
+
+      - name: has_auto_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__has_auto_renewal") }}
+
+      - name: has_opted_out_of_auto_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__has_opted_out_of_auto_renewal") }}
+
+      - name: order_form_signed_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
+
+      - name: global_payroll_solution_engineer_user_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__global_payroll_solution_engineer_user_id") }}  
+
+      - name: peo_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__peo_solutions_consultant_id") }}  
+
+      - name: related_associated_opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__related_associated_opportunity_id") }}
+
+      - name: renewal_opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__renewal_opportunity_id") }}      
+
+      - name: num_products
+        description: |
+          {{ doc("int_salesforce_opportunities__num_products") }}           
+
+      - name: is_multi_product
+        description: |
+          {{ doc("int_salesforce_opportunities__is_multi_product") }}
+
+      - name: has_dhr
+        description: |
+          {{ doc("int_salesforce_opportunities__has_dhr") }}
+
+      - name: discovery_sheet
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__discovery_sheet") }}  
+
+      - name: metrics
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__metrics") }}  
+
+      - name: economic_buyer
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__economic_buyer") }}  
+
+      - name: decision_process
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__decision_process") }}  
+
+      - name: decision_criteria
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__decision_criteria") }}  
+
+      - name: identify_pain
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__identify_pain") }}  
+
+      - name: competitor_list_closed_won
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__competitor_list_closed_won") }}  
+
+      - name: champion
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__champion") }}  
+
+      - name: champion_details
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__champion_details") }}  
+
+      - name: medicc_last_updated
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__medicc_last_updated") }}
+
+      - name: next_step
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__next_step") }}
+
+      - name: next_step_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__next_step_date") }}
+
+      - name: opportunity_won_date
+        description: |
+          {{ doc("int_salesforce_opportunities__opportunity_won_date") }}    
+
+      - name: final_quote_approval_status
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_status") }}
+
+      - name: auto_approver
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__quote_auto_approver") }}
+
+      - name: has_auto_approved_quote
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__is_auto_approved") }}
+
+      - name: first_quote_approval_at
+        description: |
+          {{ doc("int_salesforce_opportunities__first_quote_approval_at") }}
+
+      - name: last_quote_approval_at
+        description: |
+          {{ doc("int_salesforce_opportunities__last_quote_approval_at") }}       
+
+      - name: first_quote_approver
+        description: |
+          {{ doc("int_salesforce_opportunities__first_quote_approver") }}
+
+      - name: last_quote_approver
+        description: |
+          {{ doc("int_salesforce_opportunities__last_quote_approver") }}
+
+      - name: quote_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_owner_id") }} 
+
+      - name: quote_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_created_at") }} 
+
+      - name: quote_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_last_modified_at") }}
+
+      - name: has_syncing_quote
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__is_syncing") }}
+
+      - name: pre_qualification_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__pre_qualification_date") }}
+
+      - name: evaluation_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__evaluation_date") }}
+
+      - name: proposal_negotiation_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__proposal_negotiation_date") }}
+
+      - name: mutual_agreement_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__mutual_agreement_date") }}
+
+      - name: onboarding_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__onboarding_date") }}
+
+      - name: opportunity_type_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }}
+
+      - name: closed_won_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__closed_won_reason") }}
+
+      - name: closed_won_details
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__closed_won_details") }}
+
+      - name: days_in_sqo
+        description: |
+          {{ doc("int_salesforce_opportunities__days_in_sqo") }}
+
+      - name: days_in_evaluation
+        description: |
+          {{ doc("int_salesforce_opportunities__days_in_evaluation") }}
+
+      - name: days_in_proposal
+        description: |
+          {{ doc("int_salesforce_opportunities__days_in_proposal") }}
+
+      - name: days_in_mutual_agreement
+        description: |
+          {{ doc("int_salesforce_opportunities__days_in_mutual_agreement") }}
+
+      - name: days_in_onboarding
+        description: |
+          {{ doc("int_salesforce_opportunities__days_in_onboarding") }}
+
+      - name: loyalty_credits
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__loyalty_credits") }}
+
+      - name: partner_credits
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__partner_credits") }}
+
+      - name: credit_rollover_percent_allowed
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__credit_rollover_percent_allowed") }}
+
+      - name: auto_renewal_opt_out_days
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__auto_renewal_opt_out_days") }}
+
+      - name: late_renewal_dd_exception_days
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__late_renewal_dd_exception_days") }}
+
+      - name: method_of_booking
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__method_of_booking") }}
+
+      - name: quote_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_start_date") }}    
+
+      - name: quote_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_end_date") }}
+
+      - name: previous_auto_renewal_opt_out_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__previous_auto_renewal_opt_out_date") }}
+
+      - name: opted_out_of_auto_renewal_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opted_out_of_auto_renewal_date") }}
+
+      - name: partnership_sub_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__partnership_sub_type") }}
+
+      - name: qualifying_source_category
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category") }}
+
+      - name: qualifying_horseman
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}
+
+      - name: solution_consultant_referral_source_category
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__solution_consultant_referral_source_category") }}
+
+      - name: is_winn_ai_opp
+        description: |
+          {{ doc("int_salesforce_opportunities__is_winn_ai_opp") }}
+
+      - name: winn_ai_champion
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__winn_ai_champion") }}
+
+      - name: winn_ai_economic_buyer
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__winn_ai_economic_buyer") }}
+
+      - name: benefit_referrals_benefit_category_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals_benefit_category_type") }}
+
+      - name: closed_won_arr_ratio_last_month
+        description: |
+          {{ doc("int_salesforce_opportunities__closed_won_arr_ratio_last_month") }}
+
+      - name: closed_arr_last_month
+        description: |
+          {{ doc("int_salesforce_opportunities__closed_arr_last_month") }}
+
+      - name: closed_won_arr_last_month
+        description: |
+          {{ doc("int_salesforce_opportunities__closed_won_arr_last_month") }}
+
+      - name: estimated_arr_category
+        description: |
+          {{ doc("int_salesforce_opportunities__estimated_arr_category") }}
+
+      - name: marketing_qualified_date_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__marketing_qualified_date_at_sqo") }}
+
+      - name: marketing_qualified_reason_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__marketing_qualified_reason_at_sqo") }}
+
+      - name: has_sdr_meaningful_connection
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_sdr_meaningful_connection") }}
+
+      - name: has_opportunity_sdr_owner_id_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_opportunity_sdr_owner_id_at_sqo") }}
+
+      - name: has_account_csm_manager_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_account_csm_manager_at_sqo") }}
+
+      - name: has_mql_to_sqo_within_90d
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_mql_to_sqo_within_90d") }}
+
+      - name: opportunity_created_by_role_group
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_role_group") }}
+
+      - name: aws_billing_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__aws_billing_id") }}
+
+      - name: aws_offer_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__aws_offer_id") }}
+
+      - name: aws_offer_status
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__aws_offer_status") }}
+
+      - name: is_aws_marketplace
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_aws_marketplace") }}
+
+      - name: is_rfp_required
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_rfp_required") }}

@@ -81,10 +81,6 @@ models:
         description: |
           {{ doc("int_csm_segment__csm_segment") }}
 
-      - name: region_enriched
-        description: |
-          {{ doc("int_account_enriched_country__region_enriched") }}
-
       - name: hq_country_iso_2_enriched_source
         description: |
           {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_source") }}
@@ -255,7 +251,7 @@ models:
         description: |
           {{ doc("int_client_intelligence_account__last_cs_high_exec_activity_date") }}
 
-      - name: _active_product_list
+      - name: active_product_list
         description: |
           {{ doc("int_client_intelligence_account__active_product_list") }}
 
@@ -279,9 +275,9 @@ models:
         description: |
           {{ doc("int_client_intelligence_account__saas_revenue_last_month") }}
 
-      - name: saas_revenue_6_months_go
+      - name: saas_revenue_6_months_ago
         description: |
-          {{ doc("int_client_intelligence_account__saas_revenue_6_months_go") }}
+          {{ doc("int_client_intelligence_account__saas_revenue_6_months_ago") }}
 
       - name: first_saas_revenue_date
         description: |
@@ -290,3 +286,11 @@ models:
       - name: last_saas_revenue_date
         description: |
           {{ doc("int_client_intelligence_account__last_saas_revenue_date") }}
+
+      - name: saas_revenue_last_6_months
+        description: |
+          {{ doc("int_client_intelligence_account__saas_revenue_last_6_months") }}
+
+      - name: account_access_email_chain
+        description: |
+          {{ doc("int_client_intelligence_account__account_access_email_chain") }}

@@ -1,0 +1,156 @@
+version: 2
+
+models:
+  - name: scorecard_salesforce_users_daily
+    config:
+      group: marketing
+    description: |
+      Data Owner: Petter Premberg
+    columns:
+      - name: user_date_id
+        description: |
+          {{ doc("int_salesforce_users_daily__user_date_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__user_id") }}
+
+      - name: manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__manager_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__email") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__title") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__country") }}
+
+      - name: region
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__sub_region") }}
+
+      - name: region_tier
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__region_tier") }}
+
+      - name: deel_department
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__deel_department") }}
+
+      - name: segment
+        description: |
+          {{ doc("int_salesforce_users_daily__segment") }}
+
+      - name: sub_segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_segment") }}
+
+      - name: sales_role
+        description: |
+          {{ doc("int_salesforce_users_daily__sales_role") }}
+
+      - name: sales_lead
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__user_id") }}
+
+      - name: manager
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__manager") }}
+
+      - name: role
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__role") }}
+
+      - name: seniority_level
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__seniority_level") }}
+
+      - name: products
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__products") }}
+
+      - name: user_timezone
+        description: |
+          {{ doc("int_salesforce_users_daily__user_timezone") }}
+
+      - name: hours_to_utc
+        description: |
+          {{ doc("int_salesforce_users_daily__hours_to_utc") }}
+
+      - name: products
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__products") }}
+
+      - name: crediting_role
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__crediting_role") }}
+
+      - name: sub_department
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_department") }}
+
+      - name: department
+        description: |
+          {{ doc("stg_salesforce_deel_users__deel_department") }}
+
+
+      - name: is_manager
+        description: |
+          {{ doc("stg_salesforce_deel_users__is_manager") }}
+
+      - name: is_currently_active
+        description: |
+          {{ doc("stg_salesforce_deel_users__is_currently_active") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_salesforce_deel_users__is_currently_active") }}
+
+      - name: user_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_created_at") }}
+
+      - name: user_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_last_modified_at") }}
+
+      - name: segment_detailed
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment_detailed") }} 
+
+      - name: partition_date
+        description: |
+          {{ doc("int_salesforce_users_daily__partition_date") }}
+
+      - name: max_partition_date
+        description: |
+          {{ doc("int_salesforce_users_daily__max_partition_date") }}
+
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}
+
+      - name: role_group
+        description: |
+          {{ doc("int_salesforce_users_daily__role_group") }}
+
+      - name: solution_consultant_role
+        description: |
+          {{ doc("int_salesforce_users_daily__solution_consultant_role") }}

@@ -135,7 +135,27 @@ final as (
         cia.activities_json,
         cia.total_escalations,
         cia.open_escalations,
-        cia.closed_escalations
+        cia.closed_escalations,
+        cia.account_industry,
+        cia.region_enriched,
+        cia.sub_region_enriched,
+        cia.hq_country_iso_2_enriched,
+        cia.segment_enriched,
+        cia.account_access_email_chain,
+        cia.active_product_list,
+        cia.active_product_list_6_months_ago,
+        cia.churned_sub_reason,
+        cia.num_employees_enriched,
+        cia.annual_revenue_enriched,
+        cia.latest_funding_amount_enriched,
+        cia.number_of_locations_enriched,
+        cia.employee_growth_1_year_enriched,
+        cia.open_opportunities,
+        cia.won_opportunities_last_90_days,
+        cia.saas_revenue_last_month,
+        cia.saas_revenue_last_6_months,
+        cia.saas_revenue_6_months_ago,
+        cia.latest_funding_date_enriched
 
     from client_intelligence_account as cia
         left join organizations_last_month_revenue as olmr

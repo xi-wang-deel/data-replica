@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: scorecard_salesforce_opportunity_line_items
+    config:
+      group: marketing
+    columns:
+      - name: line_item_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_type_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }}
+
+      - name: dcr_fee_percent
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__dcr_fee_percent") }}
+
+      - name: dcr_fee_type
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__dcr_fee_type") }}
+
+      - name: ic_contract_type
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__ic_contract_type") }}
+
+      - name: count_parallel_runs
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__count_parallel_runs") }}
+
+      - name: qualifying_source_category
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category") }}
+
+      - name: qualifying_horseman
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}

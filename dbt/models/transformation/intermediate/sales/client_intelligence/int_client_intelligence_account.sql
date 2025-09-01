@@ -308,10 +308,27 @@ cs_churn_reason as (
     group by 1
 ),
 
+active_contracts as (
+    select
+        fc.organization_id,
+        count(distinct fc.contract_id) as count_total_contracts_active,
+        count(distinct case when fc.contract_type_main = 'ic' then fc.contract_oid end) as count_ic_contracts_active,
+        count(distinct case when fc.contract_type_main = 'cor' then fc.contract_oid end) as count_cor_contracts_active,
+        count(distinct case when fc.contract_type_main = 'peo' then fc.contract_oid end) as count_peo_contracts_active,
+        count(distinct case when fc.contract_type_main = 'eor' then fc.contract_oid end) as count_eor_contracts_active,
+        count(distinct case when fc.contract_type_main = 'gp' then fc.contract_oid end) as count_gp_contracts_active,
+        count(distinct iff(fc.is_usp_embedded_contract = true, fc.contract_oid, null)) as count_usp_contracts_active,
+    from {{ ref('int_contracts') }} as fc
+    where fc.is_active_now
+    group by 1
+    order by 1 desc
+),
+
 organization_metrics as (
     select
         ae.account_id,
         btbo.pbc_balance_usd,
+        pbi.overdue_invoices,
         pbi.overdue_amount_usd,
         pbi.pending_not_overdue_usd,
         ebo.total_escalations,
@@ -406,6 +423,7 @@ final as (
         -- Numerics
         ae.num_employees_enriched,
         om.pbc_balance_usd,
+        om.overdue_invoices,
         om.overdue_amount_usd,
         om.pending_not_overdue_usd,
         om.total_escalations,
@@ -426,6 +444,13 @@ final as (
         ar.saas_revenue_last_month,
         ar.saas_revenue_last_6_months,
         ar.saas_revenue_6_months_ago,
+        contracts.count_total_contracts_active,
+        contracts.count_ic_contracts_active,
+        contracts.count_cor_contracts_active,
+        contracts.count_peo_contracts_active,
+        contracts.count_eor_contracts_active,
+        contracts.count_gp_contracts_active,
+        contracts.count_usp_contracts_active,
 
         -- Booleans
         coalesce(om.is_golden_organization, false) as is_golden_organization,
@@ -466,6 +491,8 @@ final as (
             on ae.account_id = om.account_id
         left join cs_churn_reason as ccr
             on ae.account_id = ccr.account_id
+        left join active_contracts as contracts
+            on contracts.organization_id = ae.organization_id
 )
 
 select * from final

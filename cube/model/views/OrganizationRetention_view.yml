@@ -1,0 +1,7 @@
+views:
+
+  - name: OrganizationRetention_view
+    title: Churn
+    cubes:
+      - join_path: OrganizationRetention
+        includes: "*"

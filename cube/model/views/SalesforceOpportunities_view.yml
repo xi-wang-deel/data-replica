@@ -1,0 +1,7 @@
+views:
+
+  - name: SalesforceOpportunities_view
+    title: Salesforceopportunities View
+    cubes:
+      - join_path: SalesforceOpportunities
+        includes: "*"

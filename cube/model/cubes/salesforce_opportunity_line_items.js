@@ -1,0 +1,304 @@
+cube('SalesforceOpportunityLineItems', {
+  sql_table: 'DBT_SALES_SCORECARD.SCORECARD_SALESFORCE_OPPORTUNITY_LINE_ITEMS',
+
+  joins: {
+    SalesforceOpportunities: {
+      sql: `${SalesforceOpportunityLineItems.opportunityId} = ${SalesforceOpportunities.opportunityId}`,
+      relationship: 'many_to_one',
+    },
+  },
+
+  dimensions: {
+    opportunityId: {
+      sql: '"OPPORTUNITY_ID"',
+      type: 'string',
+      title: 'Opportunity ID',
+      description: 'Identifier for an opportunity in Salesforce',
+      meta: {
+        format: 'id',
+      },
+    },
+
+    lineItemId: {
+      sql: '"LINE_ITEM_ID"',
+      type: 'string',
+      primaryKey: true,
+      description: 'Identifier for a line item (i.e. a product) under an opportunity in Salesforce',
+      meta: {
+        format: 'id',
+      },
+    },
+
+    accountId: {
+      sql: '"ACCOUNT_ID"',
+      type: 'string',
+      title: 'Account ID',
+      meta: {
+        format: 'id',
+      },
+    },
+
+    opportunityOwnerRegion: {
+      sql: '"OPPORTUNITY_OWNER_REGION"',
+      type: 'string',
+      title: 'Opportunity Owner Region',
+    },
+
+    opportunityOwnerSubRegion: {
+      sql: '"OPPORTUNITY_OWNER_SUB_REGION"',
+      type: 'string',
+      title: 'Opportunity Owner Sub-Region',
+    },
+
+    opportunityOwnerSegment: {
+      sql: '"OPPORTUNITY_OWNER_SEGMENT"',
+      type: 'string',
+      title: 'Opportunity Owner Segment',
+    },
+
+    opportunityOwnerSubSegment: {
+      sql: '"OPPORTUNITY_OWNER_SUB_SEGMENT"',
+      type: 'string',
+      title: 'Opportunity Owner Sub-Segment',
+    },
+
+    qualifyingSourceCategory: {
+      sql: '"QUALIFYING_SOURCE_CATEGORY"',
+      type: 'string',
+      title: 'Qualifying Source Category',
+    },
+
+    qualifyingHorseman: {
+      sql: '"QUALIFYING_HORSEMAN"',
+      type: 'string',
+      title: 'Qualifying Horseman',
+    },
+
+    productCode: {
+      sql: '"PRODUCT_CODE"',
+      type: 'string',
+      title: 'Product Code',
+      description: 'The type of product the line item is for, eg "EOR", "IC"',
+    },
+
+    lineItemName: {
+      sql: '"LINE_ITEM_NAME"',
+      type: 'string',
+      title: 'Line Item Name',
+      description: 'The name of the line item',
+    },
+
+    productName: {
+      sql: '"PRODUCT_NAME"',
+      type: 'string',
+      title: 'Product Name',
+    },
+
+    lineItemCountryName: {
+      sql: '"LINE_ITEM_COUNTRY_NAME"',
+      type: 'string',
+      title: 'Line Item Country Name',
+      description: 'The country that the line item applies to',
+    },
+
+    orderFormYear: {
+      sql: '"ORDER_FORM_YEAR"',
+      type: 'string',
+      title: 'Order Form Year',
+      description: 'In Dealhub, different years of a deal are recorded as separate line items. This tells us the year that the line item is for (e.g. "Year 1")',
+    },
+
+    businessUnit: {
+      sql: '"BUSINESS_UNIT"',
+      type: 'string',
+      title: 'Business Unit',
+      description: 'The business unit that the primary product in question belongs to',
+    },
+
+    primaryProductCode: {
+      sql: '"PRIMARY_PRODUCT_CODE"',
+      type: 'string',
+      title: 'Primary Product Code',
+      description: 'The product code of the primary product, as written in Salesforce\'s Product 2 object (e.g. EOR)',
+    },
+
+    lifecycleOpportunityLineItemType: {
+      sql: '"LIFECYCLE_OPPORTUNITY_LINE_ITEM_TYPE"',
+      type: 'string',
+      title: 'Lifecycle Opportunity Line Item Type',
+      description: 'Product level information about what part of the customer\'s lifecycle the line item represents.',
+    },
+
+    opportunityTypeGtm: {
+      sql: '"OPPORTUNITY_TYPE_GTM"',
+      type: 'string',
+      title: 'Opportunity Type GTM',
+      description: 'Type of opportunity according to the 2025 sales plan.',
+    },
+
+    lineItemQuantity: {
+      sql: '"LINE_ITEM_QUANTITY"',
+      type: 'number',
+      title: 'Line Item Quantity',
+      description: 'The number of forecasted items needed for this opportunity.',
+    },
+
+    lineItemQuantityFirstPayCycle: {
+      sql: '"LINE_ITEM_QUANTITY_FIRST_PAY_CYCLE"',
+      type: 'number',
+      title: 'Line Item Quantity First Pay Cycle',
+    },
+
+    lineItemUnitPrice: {
+      sql: '"LINE_ITEM_UNIT_PRICE"',
+      type: 'number',
+      title: 'Line Item Unit Price',
+      description: 'The price per unit paid by the customer in question, after discounts',
+    },
+
+    lineItemListPrice: {
+      sql: '"LINE_ITEM_LIST_PRICE"',
+      type: 'number',
+      title: 'Line Item List Price',
+      description: 'The list price per unit before discounts',
+    },
+
+    expectedMrr: {
+      sql: '"EXPECTED_MRR"',
+      type: 'number',
+      title: 'Expected MRR',
+      description: 'The last date for which the deal is active',
+    },
+
+    netPrice: {
+      sql: '"NET_PRICE"',
+      type: 'number',
+      title: 'Net Price',
+      description: 'The price for one unit, for one month',
+    },
+
+    discount: {
+      sql: '"DISCOUNT"',
+      type: 'number',
+      title: 'Discount',
+    },
+
+    orderFormMinimumPayment: {
+      sql: '"ORDER_FORM_MINIMUM_PAYMENT"',
+      type: 'number',
+      title: 'Order Form Minimum Payment',
+      description: 'Minimum payment for the line item',
+    },
+
+    orderFormDuration: {
+      sql: '"ORDER_FORM_DURATION"',
+      type: 'number',
+      title: 'Order Form Duration',
+      description: 'The duration of the deal, in months',
+    },
+
+    countParallelRuns: {
+      sql: '"COUNT_PARALLEL_RUNS"',
+      type: 'number',
+      title: 'Count Parallel Runs',
+      description: 'Count of parallel runs associated with the opportunity line item.',
+    },
+
+    dcrFeePercent: {
+      sql: '"DCR_FEE_PERCENT"',
+      type: 'number',
+      title: 'DCR Fee Percent',
+      description: 'Percent DCR fee for the quote line item',
+    },
+
+    dcrFeeType: {
+      sql: '"DCR_FEE_TYPE"',
+      type: 'string',
+      title: 'DCR Fee Type',
+      description: 'Type of DCR fee for the quote line item',
+    },
+
+    icContractType: {
+      sql: '"IC_CONTRACT_TYPE"',
+      type: 'string',
+      title: 'IC Contract Type',
+      description: 'Type of IC Contract for the quote line item',
+    },
+
+    isFirstStartYear: {
+      sql: '"IS_FIRST_START_YEAR"',
+      type: 'boolean',
+      title: 'Is First Start Year',
+      description: 'True if the year of the order form start date is the first for the opportunity the line item is for',
+    },
+
+    isFirstInvoiceYear: {
+      sql: '"IS_FIRST_INVOICE_YEAR"',
+      type: 'boolean',
+      title: 'Is First Invoice Year',
+      description: 'True if the year of the first_invoice_date is the first for the opportunity the line item is for',
+    },
+
+    firstInvoiceDate: {
+      sql: '"FIRST_INVOICE_DATE"',
+      type: 'time',
+      title: 'First Invoice Date',
+      description: 'The date of the first invoice for each line item',
+    },
+
+    orderFormStartDate: {
+      sql: '"ORDER_FORM_START_DATE"',
+      type: 'time',
+      title: 'Order Form Start Date',
+      description: 'The first date for which the deal is active',
+    },
+
+    orderFormEndDate: {
+      sql: '"ORDER_FORM_END_DATE"',
+      type: 'time',
+      title: 'Order Form End Date',
+    },
+
+    salesQualifiedDate: {
+      sql: '"SALES_QUALIFIED_DATE"',
+      type: 'time',
+      title: 'Sales Qualified Date',
+    },
+
+    lineItemCreatedAt: {
+      sql: '"LINE_ITEM_CREATED_AT"',
+      type: 'time',
+      title: 'Line Item Created At',
+      description: 'The time when the line item was created',
+    },
+
+    lineItemLastModifiedAt: {
+      sql: '"LINE_ITEM_LAST_MODIFIED_AT"',
+      type: 'time',
+      title: 'Line Item Last Modified At',
+      description: 'The last time the line item was modified',
+    },
+  },
+
+  measures: {
+    count: {
+      sql: 'line_item_id',
+      type: 'count',
+      title: 'Count',
+    },
+
+    crossSellArr: {
+      sql: `${expectedMrr} * 12`,
+      type: 'sum',
+      title: 'Cross Sell ARR',
+      meta: {
+        groupLabel: 'Metric_OL',
+        format: 'currency',
+      },
+      description: '$ Cross Sell ARR',
+      filters: [{
+        sql: `${opportunityTypeGtm} = 'cross_sell'`,
+      }],
+    },
+  },
+});
