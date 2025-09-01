@@ -86,6 +86,8 @@ final as (
         diff_lc,
         diff_usd,
 
+        --Booleans
+
         --Dates
         posting_date,
         transaction_created_at,

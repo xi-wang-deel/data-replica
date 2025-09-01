@@ -65,6 +65,7 @@ final as (
         ns.transaction_line_invoice_id,
         ns.journal_entry_id,
         ns.transaction_id,
+        ns.manual_transaction_pair_id,
         ns.reconciliation_id,
         ns.external_id,
 
@@ -94,6 +95,9 @@ final as (
         -- Numerics
         ns.lc_amount as amount_lc,
         ns.usd_amount as amount_usd,
+
+        -- Booleans
+        ns.is_manual_transaction_matching,
 
         -- Dates
         ns.posting_date,

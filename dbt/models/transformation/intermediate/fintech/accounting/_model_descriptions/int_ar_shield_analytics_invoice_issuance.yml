@@ -44,7 +44,7 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transactions__external_id") }}
         data_type: string
-
+      
       - name: amount_lc
         description: |
           {{ doc("int_netsuite_transaction_lines__lc_amount") }}

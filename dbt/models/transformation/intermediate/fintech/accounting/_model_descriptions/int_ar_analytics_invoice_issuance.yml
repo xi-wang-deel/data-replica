@@ -82,7 +82,7 @@ models:
       - name: is_same_quarter
         description: |
           {{ doc("int_ar_analytics_invoice_issuance__is_same_quarter") }}
-                
+      
       - name: memo
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__memo") }}

@@ -7,20 +7,38 @@
     tags = ['hourly']
 ) }}
 
-select
-    unique_key,
-    invoice_id,
-    transaction_line_invoice_id,
-    journal_entry_id,
-    transaction_id,
-    reconciliation_id,
-    external_id,
-    analytics_ns_mapping,
-    memo,
-    amount_lc,
-    amount_usd,
-    posting_date,
-    transaction_created_at,
-    reversal_date
+with final as (
+    select
+        -- Unique Key
+        unique_key,
 
-from {{ ref('int_netsuite_transaction_lines_ar_analytics_mapping') }}
+        --IDs
+        invoice_id,
+        transaction_line_invoice_id,
+        journal_entry_id,
+        transaction_id,
+        reconciliation_id,
+        manual_transaction_pair_id,
+        external_id,
+
+        --Strings
+        analytics_ns_mapping,
+        memo,
+
+        --Numerics
+        amount_lc,
+        amount_usd,
+
+        --Booleans
+        is_manual_transaction_matching,
+
+        --Dates
+        posting_date,
+        transaction_created_at,
+        reversal_date
+
+    from {{ ref('int_netsuite_transaction_lines_ar_analytics_mapping') }}
+)
+
+select *
+from final

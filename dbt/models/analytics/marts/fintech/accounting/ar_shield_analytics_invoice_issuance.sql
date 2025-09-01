@@ -30,7 +30,6 @@ select
     diff_lc,
     diff_usd,
 
-    --Booleans
 
     --Dates
     posting_date,

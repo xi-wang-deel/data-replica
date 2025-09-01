@@ -213,3 +213,11 @@ models:
       - name: transaction_created_at
         description: |
           {{ doc("stg_netsuite_deel__transactions__created_at") }}
+
+      - name: is_manual_transaction_matching
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__is_manual_transaction_matching") }}
+      
+      - name: manual_transaction_pair_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__manual_transaction_pair_id") }}

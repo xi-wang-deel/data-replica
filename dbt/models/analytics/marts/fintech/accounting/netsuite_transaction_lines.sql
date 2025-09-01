@@ -16,6 +16,7 @@ with final as (
         invoice_id,
         journal_entry_id,
         transaction_id,
+        manual_transaction_pair_id,
         transaction_line_invoice_id,
         profile_id,
         organization_id,
@@ -53,6 +54,7 @@ with final as (
         link_to_inv,
         -- Booleans
         is_ns_automated_creation,
+        is_manual_transaction_matching,
 
         -- Dates
         transaction_date,

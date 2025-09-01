@@ -30,6 +30,7 @@ final as (
         t.invoice_id,
         t.journal_entry_id,
         t.transaction_id,
+        t.manual_transaction_pair_id,
         tl.entity_id,
         tl.transaction_line_invoice_id,
         tl.subsidiary_id,
@@ -86,6 +87,10 @@ final as (
         t.link_to_inv,
         -- Booleans
         iff(created_by_email = 'felix@deel.com', true, false) as is_ns_automated_creation,
+        case
+            when t.is_manual_transaction_matching = 'T' then true
+            when t.is_manual_transaction_matching = 'F' then false
+        end as is_manual_transaction_matching,
 
         -- Dates
         t.transaction_date,

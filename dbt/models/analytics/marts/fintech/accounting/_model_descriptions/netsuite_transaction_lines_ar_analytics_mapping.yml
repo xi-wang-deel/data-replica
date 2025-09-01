@@ -44,6 +44,10 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transactions__external_id") }}
         data_type: string
+      
+      - name: manual_transaction_pair_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__manual_transaction_pair_id") }}
 
       - name: amount_lc
         description: |
@@ -65,6 +69,10 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
         data_type: string
+      
+      - name: is_manual_transaction_matching
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__is_manual_transaction_matching") }}
       
       - name: transaction_created_at
         description: |

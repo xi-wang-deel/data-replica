@@ -59,3 +59,21 @@ Creation timestamp of the transaction in Netsuite
 {% docs stg_netsuite_deel__transactions__entity_id %}
 NetSuite entity id
 {% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__is_manual_transaction_matching %}
+Custom boolean field indicating if JE has been manually matched
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__manual_transaction_pair_id %}
+Custom field indicating manual matching JE
+{% enddocs %}
+
+
+{% docs stg_netsuite_deel__transactions___fivetran_synced %}
+Timestamp of when the record was synced via Fivetran
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__posting_period_id %}
+NetSuite posting period id
+{% enddocs %}
+

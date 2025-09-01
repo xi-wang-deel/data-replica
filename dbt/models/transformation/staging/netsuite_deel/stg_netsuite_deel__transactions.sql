@@ -25,12 +25,14 @@ with final as (
         approvalstatus as approval_status_id,
         -- Strings
         custbody_deel_link_to_inv as link_to_inv,
+        custbodymanual_transaction_pair as manual_transaction_pair_id,
         type,
 
         -- Numerics
         exchangerate as exchange_rate,
 
         -- Booleans
+        custbodymanual_transaction_matching as is_manual_transaction_matching,
 
         -- Dates
         trandate::date as transaction_date,
