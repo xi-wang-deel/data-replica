@@ -149,6 +149,30 @@ connectivity_activity as (
 
 ),
 
+first_invoice as ( -- org start proxy (first invoice due)
+
+    select
+        organization_id,
+        first_due_date as org_first_invoice_due_date,
+        date_trunc('month', first_due_date) as org_first_invoice_due_month
+    from {{ ref('base_organization') }}
+    where
+        first_due_date is not null
+        and first_due_date <= current_date
+
+),
+
+accounting_adoption as ( -- org has ≥1 activated accounting integration (ever)
+
+    select
+        organization_id,
+        max(iff(is_activated, 1, 0)) = 1 as has_activated_accounting_integration
+    from {{ ref('fact_integrations') }}
+    where integration_category = 'accounting'
+    group by 1
+
+),
+
 final as (
 
     select
@@ -167,12 +191,27 @@ final as (
             as has_active_connectivity_usage,
         connectivity_activity.has_active_api_usage,
         connectivity_activity.has_active_deel_integration,
-        connectivity_activity.has_active_partner_integration
+        connectivity_activity.has_active_partner_integration,
+
+        -- "new client" flags (month-aligned and rolling 3 months relative to activity month)
+        iff(
+            first_invoice.org_first_invoice_due_month = active_orgs_monthly.activity_month,
+            true, false
+        ) as is_new_client_this_month,
+        iff(
+            first_invoice.org_first_invoice_due_month between
+            dateadd(month, -2, active_orgs_monthly.activity_month)
+            and active_orgs_monthly.activity_month,
+            true, false
+        ) as is_new_client_last_3m,
+
+        first_invoice.org_first_invoice_due_month,
+
+        -- org-level adoption flag
+        coalesce(accounting_adoption.has_activated_accounting_integration, false) as has_ever_activated_accounting_integration
 
     from active_orgs_monthly
-    /* left joining to get all orgs with active contract as the denominator of adoption metric,
-    and to get revenue/GMV from those orgs,
-    will be changed when required upstream models are created */
+    -- left joining to get all orgs with active contract as the denominator of adoption metric, and to get revenue/GMV from those orgs
         left join connectivity_activity
             on
                 active_orgs_monthly.organization_id = connectivity_activity.organization_id
@@ -193,6 +232,10 @@ final as (
             on
                 active_orgs_monthly.organization_id = gp_integration_gmv_monthly.organization_id
                 and active_orgs_monthly.activity_month = gp_integration_gmv_monthly.gmv_month
+        left join first_invoice
+            on active_orgs_monthly.organization_id = first_invoice.organization_id
+        left join accounting_adoption
+            on active_orgs_monthly.organization_id = accounting_adoption.organization_id
 
 )
 

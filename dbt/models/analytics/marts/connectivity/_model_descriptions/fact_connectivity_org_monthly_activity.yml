@@ -71,3 +71,19 @@ models:
       - name: gp_integration_gmv_usd
         description: |
           {{ doc("fact_connectivity_org_monthly_activity__gp_integration_gmv_usd") }}
+
+      - name: is_new_client_this_month
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__is_new_client_this_month") }}
+
+      - name: is_new_client_last_3m
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__is_new_client_last_3m") }}
+
+      - name: org_first_invoice_due_month
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__org_first_invoice_due_month") }}
+
+      - name: has_ever_activated_accounting_integration
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__has_ever_activated_accounting_integration") }}

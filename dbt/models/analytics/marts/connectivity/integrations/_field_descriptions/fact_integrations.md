@@ -19,3 +19,23 @@ Details of the integration in json, storing data for audit purposes.
 {% docs fact_integrations__count_of_enabled_gp_entities %}
 Number of GP entities synced by the integration.
 {% enddocs %}
+
+{% docs fact_integrations__days_to_activation_from_first_invoice_due_date %}
+Number of days from the organization's first invoice due date to when this integration was activated.
+{% enddocs %}
+
+{% docs fact_integrations__is_activated_within_30d_of_first_invoice_due_date %}
+True if the integration was activated within 30 days of the organization's first invoice due date.
+{% enddocs %}
+
+{% docs fact_integrations__is_activated_within_90d_of_first_invoice_due_date %}
+True if the integration was activated within 90 days of the organization's first invoice due date.
+{% enddocs %}
+
+{% docs fact_integrations__is_first_accounting_activation_for_org %}
+True if this is the first accounting integration activated for the organization.
+{% enddocs %}
+
+{% docs fact_integrations__org_first_invoice_due_date %}
+The organization's first invoice due date, used as a reference point for timing analysis.
+{% enddocs %}

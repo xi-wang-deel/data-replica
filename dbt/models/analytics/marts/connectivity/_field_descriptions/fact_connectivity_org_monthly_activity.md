@@ -39,3 +39,19 @@ Total amount of GMV associated with paid and processing invoices.
 {% docs fact_connectivity_org_monthly_activity__gp_integration_gmv_usd %}
 Total amount of GMV from the organizations activated a GP integration.
 {% enddocs %}
+
+{% docs fact_connectivity_org_monthly_activity__is_new_client_this_month %}
+True if the org’s first invoice due month matches the current activity month.
+{% enddocs %}
+
+{% docs fact_connectivity_org_monthly_activity__is_new_client_last_3m %}
+True if the org became a client within the last 3 months relative to the activity month.
+{% enddocs %}
+
+{% docs fact_connectivity_org_monthly_activity__has_ever_activated_accounting_integration %}
+True if the org has ever activated at least one accounting integration.
+{% enddocs %}
+
+{% docs fact_connectivity_org_monthly_activity__org_first_invoice_due_month %}
+Month of the org’s first invoice due date.
+{% enddocs %}

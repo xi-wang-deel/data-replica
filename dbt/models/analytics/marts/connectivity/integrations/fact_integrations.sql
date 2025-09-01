@@ -45,6 +45,35 @@ gp_legal_entities as (
 
 ),
 
+first_invoice as ( -- org "start" proxy (first invoice due date)
+
+    select
+        organization_id,
+        first_due_date as org_first_invoice_due_date
+    from {{ ref('base_organization') }}
+    where
+        first_due_date is not null
+        and first_due_date <= current_date()
+
+),
+
+first_accounting_activation as ( -- first activated accounting integration per org
+
+    select
+        integration_id,
+        organization_id,
+        true as is_first_accounting_activation
+    from integrations
+    where
+        integration_category = 'accounting'
+        and is_activated = true
+    qualify row_number() over (
+        partition by organization_id
+        order by integration_activated_at
+    ) = 1
+
+),
+
 final as (
 
     select
@@ -65,6 +94,17 @@ final as (
         -- Numerics
         gp_legal_entities.count_of_enabled_gp_entities,
 
+        -- Days from org start to this integration's activation
+        case
+            when
+                integrations.integration_activated_at is not null
+                and first_invoice.org_first_invoice_due_date is not null
+                then greatest(
+                    0,
+                    datediff('day', first_invoice.org_first_invoice_due_date, integrations.integration_activated_at)
+                )
+        end as days_to_activation_from_first_invoice_due_date,
+
         -- Booleans
         integrations.is_activated,
         iff(gp_legal_entities.integration_id is not null, true, false) as is_gp_synced,
@@ -72,6 +112,25 @@ final as (
             as is_accounting_first_sync_within_first_week_since_connected,
         iff(accounting_first_sync.accounting_first_sync_at <= integrations.integration_connected_at + interval '1 month', true, false)
             as is_accounting_first_sync_within_first_month_since_connected,
+
+        -- helper flags
+        iff(
+            integrations.integration_activated_at is not null
+            and first_invoice.org_first_invoice_due_date is not null
+            and datediff('day', first_invoice.org_first_invoice_due_date, integrations.integration_activated_at) between 0 and 30,
+            true, false
+        ) as is_activated_within_30d_of_first_invoice_due_date,
+        iff(
+            integrations.integration_activated_at is not null
+            and first_invoice.org_first_invoice_due_date is not null
+            and datediff('day', first_invoice.org_first_invoice_due_date, integrations.integration_activated_at) between 0 and 90,
+            true, false
+        ) as is_activated_within_90d_of_first_invoice_due_date,
+
+        iff(first_accounting_activation.is_first_accounting_activation, true, false) as is_first_accounting_activation_for_org,
+
+        -- Dates
+        first_invoice.org_first_invoice_due_date,
 
         -- Timestamps
         integrations.integration_created_at,
@@ -88,6 +147,10 @@ final as (
             on integrations.integration_id = accounting_first_sync.integration_id
         left join gp_legal_entities
             on integrations.integration_id = gp_legal_entities.integration_id
+        left join first_invoice
+            on integrations.organization_id = first_invoice.organization_id
+        left join first_accounting_activation
+            on integrations.integration_id = first_accounting_activation.integration_id
 
 )
 
