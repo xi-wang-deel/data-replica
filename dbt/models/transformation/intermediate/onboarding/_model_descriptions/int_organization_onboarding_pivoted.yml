@@ -193,6 +193,9 @@ models:
       - name: hris_activation_create_custom_widget_step_at
         description: |
           {{ doc("int_organization_onboarding_pivoted__hris_activation_create_custom_widget_step_at") }}
+      - name: hris_activation_setup_accounting_integrations_step_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__hris_activation_setup_accounting_integrations_step_at") }}
 
       - name: deel_ats_explore_ats_step_at
         description: |
@@ -233,6 +236,10 @@ models:
       - name: is_hris_activation_create_custom_widget_step_completed
         description: |
           {{ doc("int_organization_onboarding_pivoted__is_hris_activation_create_custom_widget_step_completed") }}
+
+      - name: is_hris_activation_setup_accounting_integrations_step_completed
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__is_hris_activation_setup_accounting_integrations_step_completed") }}
 
       - name: is_deel_ats_explore_ats_step_completed
         description: |
