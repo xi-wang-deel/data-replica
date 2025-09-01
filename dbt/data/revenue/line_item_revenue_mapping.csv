@@ -108,6 +108,7 @@ EOR_FERTILITY_FEE,141,eor_fertility_fee,standard
 PREPAID_BILLING_EXPIRED_CREDITS,146,expired_prepaid_billing_credits,standard
 EOR_TAX_RULING,149,eor_tax_ruling_fee,standard
 DEEL_IT_REPLACEMENT,120,equipment_purchase,special
+DEEL_IT_STOREFRONT_FEE,184,storefront_fee,special
 DEEL_IT_PURCHASE,120,equipment_purchase,special
 DEEL_IT_DEVICE_UNLOCK_FEE,124,it_services,special
 DEEL_IT_LAPTOP_CONFIG,124,it_services,special
