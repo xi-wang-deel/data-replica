@@ -166,6 +166,14 @@ conversation_contexts as (
     group by 1
 ),
 
+scorecard_results as (
+    select
+        conversation_key,
+        round(avg(answer_score), 2) as avg_score
+    from {{ ref('int_gong_scorecard') }}
+    group by 1
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['gc.conversation_key', 'gc.meeting_key']) }} as unique_key,
@@ -180,7 +188,9 @@ final as (
         cpa.salesforce_user_id_list,
         cpa.number_of_attendees,
         cpa.number_of_deel_attendees,
-        iff(number_of_attendees = number_of_deel_attendees, true, false) as only_deel_attendees
+        iff(number_of_attendees = number_of_deel_attendees, true, false) as only_deel_attendees,
+        sr.conversation_key is not null as has_evaluated_scorecard,
+        sr.avg_score as scorecard_avg_result
     from gong_conversations as gc
         left join call_recordings as cr
             on gc.conversation_key = cr.conversation_key
@@ -193,6 +203,8 @@ final as (
                 and cp.salesforce_user_id is not null
         left join conversation_contexts as cc
             on gc.conversation_key = cc.conversation_key
+        left join scorecard_results as sr
+            on gc.conversation_key = sr.conversation_key
 )
 
 select * from final

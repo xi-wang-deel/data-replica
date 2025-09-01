@@ -51,6 +51,8 @@ with gs_activity_timeline as (
         act.is_submitted_referral,
         act.is_decision_maker_attended,
         null as is_conversation_host,
+        null as has_evaluated_scorecard,
+        null as scorecard_avg_result,
         act.duration_in_mins,
         act.activity_date,
         act.created_date,
@@ -144,6 +146,8 @@ gong_activity_timeline as (
         null as is_submitted_referral,
         null as is_decision_maker_attended,
         is_conversation_host,
+        has_evaluated_scorecard,
+        scorecard_avg_result,
         call_duration_minutes as duration_in_mins,
         conversation_start_date as activity_date,
         conversation_start_date as created_date,
@@ -283,9 +287,11 @@ final as (
         act.is_high_exec_activity,
         act.is_last_high_exec_activity,
         act.is_conversation_host,
+        act.has_evaluated_scorecard,
 
         -- Numerics
         act.duration_in_mins,
+        act.scorecard_avg_result,
 
         -- Dates
         act.activity_date,

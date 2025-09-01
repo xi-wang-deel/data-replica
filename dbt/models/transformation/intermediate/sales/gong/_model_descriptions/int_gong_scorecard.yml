@@ -1,0 +1,51 @@
+
+version: 2
+
+models:
+  - name: int_gong_scorecard
+    config:
+      group: sales
+    description: |
+        Data Owner: Sales Analytics Engineering      
+
+        DEV Owner: N/A
+
+        This model combines scorecard answers with user details. Each row represents a single answer, including the manager who gave the scorecard, the owner who received it, and key details of the scorecard.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__answer_id") }}
+      - name: conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__conversation_key") }}
+      - name: manager_name
+        description: |
+          {{ doc("int_gong_scorecard__manager_name") }}
+      - name: manager_email
+        description: |
+          {{ doc("int_gong_scorecard__manager_email") }}
+      - name: owner_name
+        description: |
+          {{ doc("int_gong_scorecard__owner_name") }}
+      - name: owner_email
+        description: |
+          {{ doc("int_gong_scorecard__owner_email") }}
+      - name: scorecard_name
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__scorecard_name") }}
+      - name: question_text
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__question_text") }}
+      - name: answer_text
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__answer_text") }}
+      - name: answer_score
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__answer_score") }}
+      - name: answer_created_date
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__answer_created_at") }}

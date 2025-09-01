@@ -55,3 +55,11 @@ The total number of attendees on the call (Calculated by counting the distinct p
 {% docs int_gong_conversations__only_deel_attendees %}
 True if the number_of_attendees equals number_of_deel_attendees, meaning that all participants are Deelers
 {% enddocs %}
+
+{% docs int_gong_conversations__has_evaluated_scorecard %}
+True if conversation had the scorecard evaluated.
+{% enddocs %}
+
+{% docs int_gong_conversations__scorecard_avg_result %}
+The average score of the conversation based on all the answers provided in the scorecard.
+{% enddocs %}
