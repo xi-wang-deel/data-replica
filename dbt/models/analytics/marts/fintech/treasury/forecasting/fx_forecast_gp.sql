@@ -358,7 +358,7 @@ gp_liability_payout as (
 gp_liability_payin as (
     select
         'gp_liability_payin' as forecast_type,
-        'INCOMING' as direction,
+            'INCOMING' as direction,
         s.currency_code as currency,
         s.date as forecast_date,
         sum(coalesce(f.forecast_amount_lc, 0)) as forecast_amount_lc,

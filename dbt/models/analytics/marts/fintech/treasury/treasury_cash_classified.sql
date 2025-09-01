@@ -30,6 +30,7 @@ with final as (
         cash_category_l3,
         cash_category_method,
         contract_type,
+        fx_forecast_allocation,
         -- Numerics
         amount_usd,
         -- Booleans

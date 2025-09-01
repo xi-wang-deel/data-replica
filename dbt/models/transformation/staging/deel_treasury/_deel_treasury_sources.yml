@@ -59,3 +59,4 @@ sources:
     tables:
       - name: liquidity_manual_adjustments
       - name: liquidity_eom_snapshot_lock
+      - name: fx_forecast_manual_input

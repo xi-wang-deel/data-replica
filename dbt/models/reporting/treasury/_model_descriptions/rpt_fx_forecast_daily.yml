@@ -132,6 +132,10 @@ models:
         description: |
           {{ doc("rpt_fx_forecast_daily__fx_forecast_rolling_amount_usd") }}
 
+      - name: fx_forecast_rolling_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_forecast_rolling_amount_lc") }}
+
       - name: fx_forecast_balance_amount_usd
         description: |
           {{ doc("rpt_fx_forecast_daily__fx_forecast_balance_amount_usd") }}
@@ -143,3 +147,59 @@ models:
       - name: fx_forecast_balance_amount_lc
         description: |
           {{ doc("rpt_fx_forecast_daily__fx_forecast_balance_amount_lc") }}
+
+      - name: one_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_fact_amount_usd") }}
+
+      - name: two_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_fact_amount_usd") }}
+
+      - name: three_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_fact_amount_usd") }}
+
+      - name: four_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_fact_amount_usd") }}
+
+      - name: five_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_fact_amount_usd") }}
+
+      - name: six_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_fact_amount_usd") }}
+
+      - name: seven_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_fact_amount_usd") }}
+
+      - name: one_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_forecast_amount_usd") }}
+
+      - name: two_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_forecast_amount_usd") }}
+
+      - name: three_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_forecast_amount_usd") }}
+
+      - name: four_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_forecast_amount_usd") }}
+
+      - name: five_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_forecast_amount_usd") }}
+
+      - name: six_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_forecast_amount_usd") }}
+
+      - name: seven_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__rolling_forecast_amount_usd") }}

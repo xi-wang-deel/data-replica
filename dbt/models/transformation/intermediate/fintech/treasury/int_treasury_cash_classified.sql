@@ -339,6 +339,44 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
 
 ),
 
+fx_forecast_allocation as (
+    select
+        *,
+        case
+            when direction = 'INCOMING' then
+                case
+                    when cash_category_l1 = 'funding' and cash_category_l2 = 'invoice' and cash_category_l3 = 'invoice_ic' then 'ic_payin'
+                    when cash_category_l1 = 'funding' and cash_category_l2 = 'invoice' and cash_category_l3 = 'invoice_eor' then 'eor_payin'
+                    when cash_category_l1 = 'funding' and cash_category_l2 = 'invoice' and cash_category_l3 in ('invoice_gp', 'invoice_funding_gp') then 'gp_payin'
+                    when cash_category_l1 = 'funding' and cash_category_l2 = 'invoice' and cash_category_l3 = 'invoice_peo' then 'peo_payin'
+                    when cash_category_l1 = 'funding' and cash_category_l2 = 'deposit' and cash_category_l3 = 'deposit_eor' then 'deposit'
+                    when cash_category_l1 = 'financial' and cash_category_l2 = 'account_payable' and cash_category_l3 = 'account_payable' then 'account_payable'
+                    when cash_category_l1 = 'paygroup' then 'paygroup'
+                    when cash_category_l1 = 'subledger' then 'subledger'
+                    when cash_category_l1 = 'funding' then 'funding_unallocated'
+                    when cash_category_l1 = 'financial' then 'financial_unallocated'
+                    when cash_category_l1 = 'not_reconciled' and cash_category_l2 = 'not_reconciled' and cash_category_l3 = 'not_reconciled' then 'not_reconciled'
+                    else 'unallocated'
+                end
+            when direction = 'OUTGOING' then
+                case
+                    when cash_category_l1 = 'withdrawal' and cash_category_l2 = 'withdrawal' and cash_category_l3 = 'withdrawal' then 'ic_payout'
+                    when cash_category_l1 = 'withdrawal' and cash_category_l2 = 'payslip' and cash_category_l3 = 'payslip_eor' then 'eor_payout'
+                    when cash_category_l1 = 'withdrawal' and cash_category_l2 = 'payslip' and cash_category_l3 = 'payslip_gp' then 'gp_payout'
+                    when cash_category_l1 = 'refund' and cash_category_l2 = 'deposit_refund' and cash_category_l3 = 'deposit_refund' then 'refund'
+                    when cash_category_l1 = 'financial' and cash_category_l2 = 'account_payable' and cash_category_l3 = 'account_payable' then 'account_payable'
+                    when cash_category_l1 = 'paygroup' then 'paygroup'
+                    when cash_category_l1 = 'subledger' then 'subledger'
+                    when cash_category_l1 = 'funding' then 'funding_unallocated'
+                    when cash_category_l1 = 'financial' then 'financial_unallocated'
+                    when cash_category_l1 = 'not_reconciled' and cash_category_l2 = 'not_reconciled' and cash_category_l3 = 'not_reconciled' then 'not_reconciled'
+                    else 'unallocated'
+                end
+        end as fx_forecast_allocation
+
+    from classified_tms_transactions_joined
+),
+
 final as (
     select
         -- IDs
@@ -359,6 +397,7 @@ final as (
         cash_category_l3,
         cash_category_method,
         contract_type,
+        fx_forecast_allocation,
         -- Numerics
         amount_usd,
         -- Booleans
@@ -367,7 +406,7 @@ final as (
         created_at
         -- Semi-structured data
 
-    from classified_tms_transactions_joined
+    from fx_forecast_allocation
 )
 
 select * from final

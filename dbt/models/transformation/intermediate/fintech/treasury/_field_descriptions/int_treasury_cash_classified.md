@@ -70,3 +70,7 @@ Unique primary surrogate key (financial_transaction_id, invoice_type, contract_t
 {% docs int_treasury_cash_classified__created_at %}
 created at date for transaction
 {% enddocs %}
+
+{% docs int_treasury_cash_classified__fx_forecast_allocation %}
+Allocation of each of the cash category to match the fx forecast mapping
+{% enddocs %}

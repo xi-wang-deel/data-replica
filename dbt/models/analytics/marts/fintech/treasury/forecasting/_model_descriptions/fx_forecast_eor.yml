@@ -6,7 +6,7 @@ models:
       group: finance
     description:  |
 
-      Table consolidating money in & out for EOR & GP payroll.
+      Table consolidating money in & out for EOR.
 
     columns:
       - name: unique_key

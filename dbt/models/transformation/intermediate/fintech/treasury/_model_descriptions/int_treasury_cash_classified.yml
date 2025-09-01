@@ -62,7 +62,7 @@ models:
         description: |
           {{ doc("int_treasury_cash_classified__provider") }}
 
-      - name: ull_cash_category
+      - name: full_cash_category
         description: |
           {{ doc("int_treasury_cash_classified__full_cash_category") }}
 
@@ -70,7 +70,7 @@ models:
         description: |
           {{ doc("int_treasury_cash_classified__cash_category_l1") }}
 
-      - name: cash_classification_2
+      - name: cash_category_l2
         description: |
           {{ doc("int_treasury_cash_classified__cash_category_l2") }}
 
@@ -85,3 +85,7 @@ models:
       - name: created_at
         description: |
           {{ doc("int_treasury_cash_classified__created_at") }}
+
+      - name: fx_forecast_allocation
+        description: |
+          {{ doc("int_treasury_cash_classified__fx_forecast_allocation") }}

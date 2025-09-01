@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__fx_forecast_manual_input
+    config:
+      group: finance
+    description:  |
+
+      Table exposing manual input for the fx forecast.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_treasury__liquidity_manual_input__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: currency
+        description: |
+          {{ doc("deel_treasury__liquidity_manual_input__currency") }}
+
+      - name: direction
+        description: |
+          {{ doc("deel_treasury__liquidity_manual_input__direction") }}
+
+      - name: fact_amount_usd
+        description: |
+          {{ doc("deel_treasury__liquidity_manual_input__fact_amount_usd") }}
+
+      - name: forecast_amount_usd
+        description: |
+          {{ doc("deel_treasury__liquidity_manual_input__forecast_amount_usd") }}
+
+      - name: fact_amount_lc
+        description: |
+          {{ doc("deel_treasury__liquidity_manual_input__fact_amount_lc") }}
+
+      - name: forecast_amount_lc
+        description: |
+          {{ doc("deel_treasury__liquidity_manual_input__forecast_amount_lc") }}
+
+      - name: forecast_type
+        description: |
+          {{ doc("deel_treasury__liquidity_manual_input__forecast_type") }}
+
+      - name: forecast_date
+        description: |
+          {{ doc("deel_treasury__liquidity_manual_input__forecast_date") }}
+
+      - name: forecasted_at
+        description: |
+          {{ doc("deel_treasury__liquidity_manual_input__forecasted_at") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("deel_treasury__liquidity_manual_input__saved_at") }}

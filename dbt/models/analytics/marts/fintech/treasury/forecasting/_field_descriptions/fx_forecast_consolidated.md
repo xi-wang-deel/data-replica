@@ -51,3 +51,15 @@ PK. Surrogate of currency, direction, forecast_type & forecast_date.
 {% docs fx_forecast_consolidated__forecast_date %}
 Date of the forecast
 {% enddocs %}
+
+{% docs fx_forecast_consolidated__rolling_forecast_amount_usd %}
+Rolling sum for the next X days of forecast amount usd.
+{% enddocs %}
+
+{% docs fx_forecast_consolidated__rolling_fact_amount_usd %}
+Rolling sum for the next X days of fact amount usd.
+{% enddocs %}
+
+{% docs fx_forecast_consolidated__forecast_type_aggregated %}
+Forecast type aggregated to fit cash burn allocation
+{% enddocs %}

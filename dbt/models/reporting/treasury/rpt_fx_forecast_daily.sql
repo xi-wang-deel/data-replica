@@ -8,6 +8,8 @@
     tags = ['hourly']
 ) }}
 
+{% set rolling_offsets = {'one': 0, 'two': 1, 'three': 2, 'four': 3, 'five': 4, 'six': 5, 'seven': 6} %}
+
 with date_spine as (
     select date
     from {{ ref('dim_date') }}
@@ -47,7 +49,13 @@ fx_forecast_consolidated as (
         sum(signed_forecast_amount_usd) as fx_forecast_amount_usd,
         sum(iff(direction = 'OUTGOING', fact_amount_usd, 0)) as fx_fact_outgoing_amount_usd,
         sum(iff(direction = 'INCOMING', fact_amount_usd, 0)) as fx_fact_incoming_amount_usd,
-        sum(signed_fact_amount_usd) as fx_fact_amount_usd
+        sum(signed_fact_amount_usd) as fx_fact_amount_usd,
+
+        -- Rolling forecast and fact
+        {% for key, value in rolling_offsets.items() %}
+        sum({{ key }}_day_rolling_forecast_amount_usd) as {{ key }}_day_rolling_forecast_amount_usd,
+        sum({{ key }}_day_rolling_fact_amount_usd) as {{ key }}_day_rolling_fact_amount_usd,
+        {% endfor %}
 
     from {{ ref('fx_forecast_consolidated') }}
     group by all
@@ -144,6 +152,12 @@ forecast_with_balance_and_transaction as (
         f.fx_fact_incoming_amount_usd,
         f.fx_fact_amount_usd,
 
+        -- Rolling forecast and fact
+        {% for key, value in rolling_offsets.items() %}
+            f.{{ key }}_day_rolling_forecast_amount_usd,
+            f.{{ key }}_day_rolling_fact_amount_usd,
+        {% endfor %}
+
         -- Cash Pooling
         b.cash_pooling_list_account_name,
         b.cash_pooling_list_financial_account_id,
@@ -228,6 +242,10 @@ final as (
         fx_forecast_outgoing_amount_usd,
         fx_forecast_incoming_amount_usd,
         fx_forecast_amount_usd,
+        {% for key, value in rolling_offsets.items() %}
+            {{ key }}_day_rolling_forecast_amount_usd,
+            {{ key }}_day_rolling_fact_amount_usd,
+        {% endfor %}
         fx_fact_outgoing_amount_usd,
         fx_fact_incoming_amount_usd,
         fx_fact_amount_usd,

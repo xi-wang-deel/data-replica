@@ -6,7 +6,7 @@ models:
       group: finance
     description:  |
 
-      Table consolidating money in & out for IC withdrawals.
+      Table consolidating money in & out for IC salaries.
 
     columns:
       - name: unique_key
