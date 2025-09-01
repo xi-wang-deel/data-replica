@@ -26,6 +26,7 @@ campaign_members as (
 conversions_base as (
     select
         coalesce(cm.event_date, cm.created_at::date) as traffic_date,
+        cm.utm_content as ad_name,
         cm.utm_campaign as campaign_name,
         cm.utm_campaign as campaign_join_key,
         cm.utm_source as platform_source,
@@ -38,14 +39,16 @@ conversions_base as (
     from campaign_members as cm
         left join campaign_stats as cs
             on cm.campaign_id = cs.campaign_id
-    where cs.is_download_campaign = true
-       or cs.is_event = true
+    where
+        cs.is_download_campaign = true
+        or cs.is_event = true
     group by all
 ),
 
 costs_base as (
     select
         traffic_date,
+        null as ad_name,
         coalesce(campaign, campaign_name) as campaign_name,
         coalesce(campaign, campaign_name) as campaign_join_key,
         platform_source,
@@ -56,8 +59,9 @@ costs_base as (
         count(distinct iff(is_event = true, campaign_id, null)) as num_events,
         sum(cost) as cost
     from campaign_stats
-    where is_download_campaign = true
-       or is_event = true
+    where
+        is_download_campaign = true
+        or is_event = true
     group by all
 ),
 
@@ -74,7 +78,7 @@ final as (
         traffic_date,
         iso_country_code_2,
         null as ad_id,
-        null as ad_name,
+        ad_name,
         null as campaign_id,
         campaign_name,
         campaign_join_key,
