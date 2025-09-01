@@ -91,3 +91,9 @@ groups:
       name: Data Fintech IC Forecast Monitoring
       slack_group_id: S0913BWH813
       channel: C08HAM1GFBJ # data-fintech-ic-forecast-monitoring
+
+  - name: dba
+    owner:
+      name: DBA Monitoring for Airflow
+      slack_group_id: S060C3EQ29L
+      channel: C029AJ6Q6KC #dev-processes
