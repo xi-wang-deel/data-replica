@@ -112,6 +112,12 @@ view: treasury_cash_classified {
     description: "Shows the L3 category for each financial transaction, adds the contract type to the cash_category_l2"
   }
 
+  dimension: fx_forecast_allocation {
+    type: string
+    sql: ${TABLE}.fx_forecast_allocation ;;
+    description: "Show the FX forecast allocation for each financial transaction"
+  }
+
   dimension: cash_category_method {
     type: string
     sql: ${TABLE}.cash_category_method ;;

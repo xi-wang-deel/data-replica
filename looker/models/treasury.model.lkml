@@ -614,6 +614,15 @@ explore: rpt_fx_forecast_daily {
     type: left_outer
     sql_on:  ${treasury_cash_classified.financial_account_id} = ${dim_treasury_account.financial_account_id} ;;
   }
+  join: fx_forecast_cash_classified_comparison {
+    from: fx_forecast_cash_classified_comparison
+    view_label: "09. TMS Cash Classified Comparison"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fx_forecast_consolidated.currency} = ${fx_forecast_cash_classified_comparison.currency}
+      and ${fx_forecast_consolidated.forecast_date} = ${fx_forecast_cash_classified_comparison.forecast_date}
+      and ${fx_forecast_consolidated.direction} = ${fx_forecast_cash_classified_comparison.direction} ;;
+  }
 }
 
 explore: netsuite_account_changed_after_lock {
