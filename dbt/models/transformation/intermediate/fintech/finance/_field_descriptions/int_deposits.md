@@ -32,6 +32,14 @@ ID of the legal entity that received the deposit or refund
 Type of deposit or refund (e.g. eor, gp, shield)
 {% enddocs %}
 
+{% docs int_deposits__organization_name %}
+Name of the organization responsible for the invoice
+{% enddocs %}
+
+{% docs int_deposits__recipient_legal_entity_name %}
+Name of the legal entity that received the deposit or refund
+{% enddocs %}
+
 {% docs int_deposits__data_source %}
 Source from which the transaction was derived (e.g. hourly_report, credit_note)
 {% enddocs %}

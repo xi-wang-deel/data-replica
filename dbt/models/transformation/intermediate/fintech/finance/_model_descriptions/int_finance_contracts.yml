@@ -56,6 +56,10 @@ models:
         description: |
           {{ doc("int_finance_contracts__contract_aggregation") }}
 
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__contract__name") }}
+
       - name: status
         description: |
           {{ doc("stg_deel_public__contract__status") }}

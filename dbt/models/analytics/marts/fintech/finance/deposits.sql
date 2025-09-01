@@ -21,6 +21,8 @@ with final as (
         recipient_legal_entity_id,
         -- Strings
         type,
+        organization_name,
+        recipient_legal_entity_name,
         contract_aggregation,
         data_source,
         data_description,
@@ -30,6 +32,7 @@ with final as (
         payment_currency,
         status,
         refund_source_deposit_status,
+        contract_name,
         contract_status,
         -- Numerics
         amount,
@@ -41,6 +44,7 @@ with final as (
         -- Dates
         -- Timestamps
         issued_at,
+        paid_at,
         accounting_transaction_at
         -- Semi-structured data
     from {{ ref('int_deposits') }}

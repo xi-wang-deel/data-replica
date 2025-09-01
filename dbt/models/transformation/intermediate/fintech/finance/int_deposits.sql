@@ -43,6 +43,20 @@ stg_deel_public__eor_contracts as (
     from {{ ref('stg_deel_public__eor_contracts') }}
 ),
 
+organizations as (
+    select
+        organization_id,
+        name
+    from {{ ref('stg_deel_public__organizations') }}
+),
+
+legal_entities as (
+    select
+        legal_entity_id,
+        name
+    from {{ ref('stg_deel_public__legal_entities') }}
+),
+
 child_and_credit_notes_invoices as ( --noqa
     {{ dbt_utils.union_relations([ref('int_child_invoices'), ref('int_credit_notes')]) }} --noqa
 ), --noqa
@@ -521,6 +535,8 @@ final as (
         i.recipient_legal_entity_id,
         -- Strings
         hr.type,
+        o.name as organization_name,
+        le.name as recipient_legal_entity_name,
         c.contract_aggregation,
         hr.data_source,
         hr.data_description,
@@ -530,6 +546,7 @@ final as (
         i.payment_currency,
         i.status,
         hr.refund_source_deposit_status,
+        c.name as contract_name,
         c.status as contract_status,
         -- Numerics
         hr.amount,
@@ -565,6 +582,10 @@ final as (
             on i.parent_invoice_id = cb.invoice_id
         left join int_refund_statements as rs
             on i.parent_invoice_id = rs.invoice_id
+        left join organizations as o
+            on i.organization_id = o.organization_id
+        left join legal_entities as le
+            on i.recipient_legal_entity_id = le.legal_entity_id
     where
         i.status not in ('cancelled', 'failed')
 )

@@ -20,6 +20,7 @@ with int_contracts as ( /* union deleted contracts to capture contract_type*/
         client_legal_entity_id,
         contract_type,
         contract_type_main,
+        name,
         status,
         is_active_now,
         false as is_contract_deleted,
@@ -40,6 +41,7 @@ with int_contracts as ( /* union deleted contracts to capture contract_type*/
         dc.client_legal_entity_id,
         dc.contract_type,
         dc.contract_type_main,
+        dc.name,
         dc.status,
         null as is_active_now,
         true as is_contract_deleted,
@@ -77,6 +79,7 @@ final as ( /* product per contract */
             when ic.contract_type = 'shield_msa' then 'cor_fee'
             else 'others'
         end as contract_aggregation,
+        ic.name,
         ic.status,
         ec.eor_type,
 
