@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'client_intelligence_hub',
-    tags = ['client_intelligence_hub']
+    tags = ['jira']
 ) }}
 
 -- Jira Issues
