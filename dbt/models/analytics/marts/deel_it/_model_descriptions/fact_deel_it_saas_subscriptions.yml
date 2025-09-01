@@ -7,14 +7,16 @@ models:
     description:  |
 
       Tracker for organization SaaS subscription status by month
-
-    data_tests:
-    - dbt_utils.unique_combination_of_columns:
-        combination_of_columns:
-          - organization_id
-          - date_month
-
+  
     columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
       - name: organization_id
         description: |
           {{ doc("fact_deel_it_saas_subscriptions__organization_id") }}
