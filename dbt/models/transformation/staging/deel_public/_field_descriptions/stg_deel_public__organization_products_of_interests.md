@@ -19,7 +19,3 @@
 {% docs stg_deel_public__organization_products_of_interests__created_at %}
 ""
 {% enddocs %}
-
-{% docs stg_deel_public__organization_products_of_interests___fivetran_synced %}
-""
-{% enddocs %}

@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: int_organization_product_activations
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        This model identifies the first activation date for each core Deel product (HR, Contractor Management, EOR, etc.)
+        at the organization level. It unions activation data from various sources.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_contract_activity_daily__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: first_deel_hr_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_deel_hr_activation_date") }}
+
+      - name: first_ic_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_ic_activation_date") }}
+
+      - name: first_eor_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_eor_activation_date") }}
+
+      - name: first_gp_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_gp_activation_date") }}
+
+      - name: first_deel_engage_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_deel_engage_activation_date") }}
+
+      - name: first_peo_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_peo_activation_date") }}
+
+      - name: first_benefits_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_benefits_activation_date") }}
+
+      - name: first_mobility_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_mobility_activation_date") }}
+
+      - name: activated_ic_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_ic_contracts") }}
+
+      - name: activated_eor_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_eor_contracts") }}
+      
+      - name: activated_gp_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_gp_contracts") }}
+      
+      - name: activated_peo_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_peo_contracts") }}
+
+      - name: activated_benefits_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_benefits_contracts") }}
+
+      - name: activated_mobility_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_mobility_contracts") }}

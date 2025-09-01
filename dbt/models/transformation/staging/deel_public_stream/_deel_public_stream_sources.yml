@@ -64,3 +64,4 @@ sources:
       - name: customfields_live
       - name: contractcustomfields_live
       - name: my_sales_ops_workbench_extras_live
+      - name: organization_product_of_interest_intents

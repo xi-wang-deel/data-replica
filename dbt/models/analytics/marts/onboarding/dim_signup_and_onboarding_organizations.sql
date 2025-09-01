@@ -1,4 +1,4 @@
--- dim_signup_and_onboarding_organizations.sql
+-- dim_signup_and_onboarding_organizations.sql 
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -20,7 +20,7 @@ first_account_assignation as (
         min(partition_date) as first_account_date
     from {{ ref('int_salesforce_accounts_daily') }}
     where account_owner_id is not null
-    group by 1
+    group by all
 ),
 
 sales_signup_orgs as (
@@ -51,13 +51,27 @@ no_owner_accounts as (
                 fa.first_account_date < coalesce(piv.setup_basic_completed_at, current_date)
 ),
 
-product_interest as (
+product_activations as (
+    select * from {{ ref('int_organization_product_activations') }}
+),
+
+revenue_agg as (
     select
-        organization_id,
-        listagg(product_name, ', ') as interest_products
-    from {{ ref('stg_deel_public__organization_products_of_interests') }}
-    where product_name <> 'DEEL_HR'
-    group by 1
+        rev.organization_id,
+        sum(case when rev.revenue_date <= dateadd(day, 30, onb.setup_basic_completed_at::date) then rev.revenue_in_usd end)
+            as total_revenue_30days_after_onboarding,
+        sum(case when rev.revenue_date <= dateadd(day, 90, onb.setup_basic_completed_at::date) then rev.revenue_in_usd end)
+            as total_revenue_90days_after_onboarding,
+        sum(case when rev.revenue_date <= dateadd(day, 180, onb.setup_basic_completed_at::date) then rev.revenue_in_usd end)
+            as total_revenue_180days_after_onboarding
+    from {{ ref('fact_revenues_base') }} as rev
+        inner join {{ ref('int_organization_onboarding_pivoted') }} as onb
+            on rev.organization_id = onb.organization_id
+    where
+        onb.setup_basic_completed_at is not null
+        and rev.revenue_date >= onb.setup_basic_completed_at::date
+    group by
+        all
 ),
 
 final as (
@@ -144,8 +158,32 @@ final as (
         sso.organization_id is null as is_no_prospect_onboarding,
         noa.organization_id is null as is_no_account_owner_onboarding,
         iff(sso.organization_id is null or noa.organization_id is null, true, false) as is_no_prospect_no_owner_onboarding,
+
+        -- Interest in products at signup
         pi.interest_products,
-        pi.interest_products in ('EMPLOYER_OF_RECORD', 'CONTRACTOR_MANAGEMENT') as is_eor_ic_onboarding
+        pi.interest_products in ('EMPLOYER_OF_RECORD', 'CONTRACTOR_MANAGEMENT') as is_eor_ic_onboarding,
+
+        -- Product activations
+        pa.first_deel_hr_activation_date,
+        pa.first_ic_activation_date,
+        pa.first_eor_activation_date,
+        pa.first_gp_activation_date,
+        pa.first_deel_engage_activation_date,
+        pa.first_peo_activation_date,
+        pa.first_benefits_activation_date,
+        pa.first_mobility_activation_date,
+
+        pa.activated_eor_contracts,
+        pa.activated_ic_contracts,
+        pa.activated_gp_contracts,
+        pa.activated_peo_contracts,
+        pa.activated_benefits_contracts,
+        pa.activated_mobility_contracts,
+
+        -- Revenue after onboarding
+        rev.total_revenue_30days_after_onboarding,
+        rev.total_revenue_90days_after_onboarding,
+        rev.total_revenue_180days_after_onboarding
 
     from
         {{ ref('int_organization_onboarding_pivoted') }} as onb
@@ -157,8 +195,12 @@ final as (
             on onb.organization_id = sso.organization_id
         left join no_owner_accounts as noa
             on onb.organization_id = noa.organization_id
-        left join product_interest as pi
+        left join {{ ref('int_organization_products_of_interest') }} as pi
             on onb.organization_id = pi.organization_id
+        left join product_activations as pa
+            on onb.organization_id = pa.organization_id
+        left join revenue_agg as rev
+            on onb.organization_id = rev.organization_id
 )
 
 select *

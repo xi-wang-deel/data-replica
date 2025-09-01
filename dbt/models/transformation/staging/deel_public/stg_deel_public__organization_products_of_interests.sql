@@ -26,8 +26,7 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        _fivetran_synced
+        created_at
         -- Semi-structured data
 
     from {{ source('deel_public', 'organization_products_of_interests') }}

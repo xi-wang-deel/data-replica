@@ -287,3 +287,71 @@ models:
       - name: interest_products
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__interest_products") }}
+
+      - name: first_ic_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_ic_activation_date") }}
+
+      - name: first_deel_engage_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_deel_engage_activation_date") }}
+
+      - name: first_deel_hr_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_deel_hr_activation_date") }}
+
+      - name: first_eor_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_eor_activation_date") }}
+
+      - name: first_gp_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_gp_activation_date") }}
+
+      - name: first_peo_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_peo_activation_date") }}
+
+      - name: first_benefits_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_benefits_activation_date") }}
+
+      - name: first_mobility_activation_date
+        description: |
+          {{ doc("int_organization_product_activations__first_mobility_activation_date") }}
+      
+      - name: activated_ic_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_ic_contracts") }}
+      
+      - name: activated_eor_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_eor_contracts") }}
+      
+      - name: activated_gp_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_gp_contracts") }}
+      
+      - name: activated_peo_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_peo_contracts") }}
+
+      - name: activated_benefits_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_benefits_contracts") }}
+
+      - name: activated_mobility_contracts
+        description: |
+          {{ doc("int_organization_product_activations__activated_mobility_contracts") }}
+
+      - name: total_revenue_30days_after_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__total_revenue_30days_after_onboarding") }}
+
+      - name: total_revenue_90days_after_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__total_revenue_90days_after_onboarding") }}
+
+      - name: total_revenue_180days_after_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__total_revenue_180days_after_onboarding") }}
