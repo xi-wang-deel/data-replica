@@ -169,6 +169,78 @@ explore: deposit_liabilities {
   }
 }
 
+explore: deposits {
+  view_label: "» Deel Deposits + Refunds (EOR, GP, Shield)"
+  description: "This model captures all deposits and refunds across EOR, SHIELD & GP"
+  join: fact_invoices {
+    from: dim_child_invoices
+    view_label: "1. Fact Invoices"
+    type: left_outer
+    fields: [fact_invoices.invoice_id,
+      fact_invoices.issued_time,
+      fact_invoices.issued_date,
+      fact_invoices.issued_month,
+      fact_invoices.issued_quarter,
+      fact_invoices.paid_time,
+      fact_invoices.money_received_time,
+      fact_invoices.updated_time,
+      fact_invoices.sender_legal_entity_id]
+    relationship: many_to_one
+    sql_on: ${fact_invoices.invoice_id} = ${deposits.invoice_id} ;;
+  }
+  join: sender_dim_legal_entity {
+    from:  dim_legal_entity
+    view_label: "2. Sender Legal Entity"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${fact_invoices.sender_legal_entity_id} = ${sender_dim_legal_entity.legal_entity_id} ;;
+  }
+  join: fintech__margin_payin {
+    from:  fintech__margin_payin
+    view_label: "3. Deposits - Fintech Margin Payin"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${deposits.parent_invoice_id} = ${fintech__margin_payin.invoice_id} ;;
+  }
+  join: parent_fact_transactions {
+    from:  fact_transactions
+    view_label: "4. Refunds - Parent Fact Transactions"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${deposits.transaction_type} = 'refund'
+      and ${parent_fact_transactions.item_id}::text = ${deposits.parent_invoice_id}::text ;;
+  }
+  join: child_fact_transactions {
+    from:  fact_transactions
+    view_label: "5. Refunds - Child Fact Transactions"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${deposits.transaction_type} = 'refund'
+      and ${child_fact_transactions.invoice_id} = ${deposits.invoice_id} ;;
+  }
+  join: withdrawals {
+    from:  withdrawals
+    view_label: "6. Refunds - Withdrawals"
+    fields: [withdrawals.transaction_id,
+      withdrawals.payment_method,
+      withdrawals.payment_method_group,
+      withdrawals.payment_provider,
+      withdrawals.used_psp,
+      withdrawals.type,
+      withdrawals.account_number]
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${withdrawals.transaction_id} = ${parent_fact_transactions.transaction_id} ;;
+  }
+  join: organization {
+    from: dim_organization
+    view_label: "7. Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deposits.organization_id} = ${organization.id} ;;
+  }
+}
+
 explore: contractor_withdrawals_fintech_margin {
   view_label: "» Contractor Withdrawals Fintech Margin"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/contractor_withdrawals_fintech_margin.md"
