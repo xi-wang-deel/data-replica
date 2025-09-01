@@ -8,7 +8,7 @@
     incremental_strategy = 'merge',
     schema = 'deel_public',
     on_schema_change = 'append_new_columns',
-    tags = ['hourly', 'invoice_full_refresh']
+    tags = ['hourly', 'daily_full_refresh']
   )
 }}
 
