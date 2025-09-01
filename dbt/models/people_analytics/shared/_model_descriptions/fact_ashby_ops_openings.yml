@@ -67,14 +67,6 @@ models:
         description: |
           {{ doc('int_ashby_openings__hc_planning_group') }}
 
-      - name: employment_type
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__employment_type') }}
-
-      - name: employment_type_fte_ic
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__employment_type_fte_ic') }}
-
       - name: hc_type
         description: |
           {{ doc('int_ashby_openings_custom_fields__hc_type') }}
@@ -82,10 +74,6 @@ models:
       - name: prm_pim_family
         description: |
           {{ doc('int_ashby_openings_custom_fields__prm_pim_family') }}
-
-      - name: sales_lead
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__sales_lead') }}
 
       - name: target_hire_date
         description: |
@@ -119,10 +107,6 @@ models:
         description: |
           {{ doc('int_ashby_openings_custom_fields__director') }}
 
-      - name: compensation_range
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__compensation_range') }}
-
       - name: change_date
         description: |
           {{ doc('int_ashby_openings_custom_fields__change_date') }}
@@ -154,6 +138,10 @@ models:
       - name: was_found_in_hris
         description: |
           {{ doc('int_ashby_openings__was_found_in_hris') }}
+
+      - name: is_backfill_active
+        description: |
+          {{ doc('int_ashby_openings__is_backfill_active') }}
 
       - name: jira_key
         description: |

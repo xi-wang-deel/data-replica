@@ -43,9 +43,19 @@ deelers_info as (
         manager_worker_id,
         ats_request_number
     from {{ ref('dim_deel_employees_hris_cleaned') }}
+    qualify count(*) over (partition by preferred_name) < 2 -- removes homonymous
 ),
 
-hired_candidates as ( -- The openings are 1:1 to headcount, so each opening can only have at max 1 hired candidate
+backfill_info as (
+    select
+        b.backfill_name,
+        iff(di.worker_status != 'terminated', true, false) as is_backfill_active
+    from base as b
+        inner join deelers_info as di
+            on lower(trim(b.backfill_name)) = lower(trim(di.preferred_name))
+),
+
+hired_candidates as ( -- The openings are 1:1 to headcount, so each opening can only have at max 1 hired candidate.
     select distinct
         oa.opening_id,
         coalesce(di.preferred_name, c.candidate_name) as hired_worker,
@@ -65,8 +75,9 @@ hired_candidates as ( -- The openings are 1:1 to headcount, so each opening can 
         left join deelers_info as di
             on
                 c.candidate_email_address = di.personal_email
-                or ov.identifier = di.ats_request_number -- there are some duplicated ats request numbers. This was flagged to TA and will uncomment this snippet when it's solved
-                or trim(lower(c.candidate_name)) = trim(lower(di.preferred_name)) -- we have homonymous, the data was being duplicated 
+                or ov.identifier = di.ats_request_number -- there are some duplicated ats request numbers. 
+                --  This was flagged to TA and will uncomment this snippet when it's solved (we are removing the duplicates at the end)
+                or trim(lower(c.candidate_name)) = trim(lower(di.preferred_name))
     where a.application_status = 'hired'
 ),
 
@@ -159,9 +170,8 @@ applications as ( -- Each application has an opening linked to it. People apply 
 
 final as (
     select
-    -- Identifiers & Keys
+        -- Identifiers & Keys
         b.opening_id,
-        o.team_id,
         o.job_id,
         o.identifier,
         o.worker_id,
@@ -172,6 +182,7 @@ final as (
         o.close_reason_text,
         b.is_backfill,
         b.backfill_name,
+        bf.is_backfill_active,
         b.priority,
         o.opening_created_at,
         o.opening_updated_at,
@@ -191,11 +202,7 @@ final as (
 
         -- Job Classification & Standardization
         b.standardized_job_title,
-        b.job_seniority_level,
-        o.employment_type,
-        b.employment_type_fte_ic,
         b.hc_type,
-        b.sales_job_profile,
         b.prm_pim_family,
 
         -- Sales-Specific Dimensions
@@ -203,8 +210,6 @@ final as (
         b.sales_region,
         b.sales_sub_region,
         b.sales_segment,
-        b.sales_team,
-        b.sales_lead,
 
         -- Headcount & Approval Tracking
         b.target_hire_month,
@@ -212,7 +217,6 @@ final as (
         o.target_start_date,
         b.cf_target_start_date,
         b.custom_field_target_hire_date,
-        b.approved_by,
         app.number_of_hired_candidates,
         app.number_of_active_candidates,
         app.number_of_archived_candidates,
@@ -242,15 +246,11 @@ final as (
         o.manager_preferred_name,
         o.manager_worker_id,
 
-        --  Compensation
-        b.compensation_range,
-
         -- Audit & Change Tracking
         b.change_history,
         b.change_date,
-        b.audit_test,
-
         iff(o.worker_id is not null, true, false) as was_found_in_hris
+
     from openings as o
         left join base as b
             on o.opening_id = b.opening_id
@@ -261,6 +261,8 @@ final as (
         left join team_mapped as tm on o.team_id = tm.team_id
         left join job_user_id as jui
             on o.job_id = jui.job_id
+        left join backfill_info as bf
+            on b.backfill_name = bf.backfill_name
     qualify count(*) over (partition by o.opening_id) < 2 -- removes homonymous or duplicate ats number openings
 )
 

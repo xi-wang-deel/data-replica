@@ -179,7 +179,7 @@ explore: dim_deel_employees_hris_cleaned {
     join: dim_deel_employees_hris_cleaned {
       view_label: "Worker Data"
       relationship: many_to_one
-      sql_on: ${int_ashby_openings.candidate_name} = ${dim_deel_employees_hris_cleaned.preferred_name} or ${int_ashby_openings.candidate_email_address} = ${dim_deel_employees_hris_cleaned.personal_email} ;;
+      sql_on: ${int_ashby_openings.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id};;
     }
 
     join: stg_deel__hc_planning_counts {

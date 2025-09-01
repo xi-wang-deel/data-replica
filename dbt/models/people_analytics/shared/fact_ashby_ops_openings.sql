@@ -23,7 +23,6 @@ openings as (
         -- Identifiers & Keys
         opening_id,
         job_id,
-        team_id,
         identifier,
         worker_id,
 
@@ -46,13 +45,8 @@ openings as (
         hc_planning_group,
 
         -- Job Classification & Standardization
-        employment_type,
-        employment_type_fte_ic,
         hc_type,
         prm_pim_family,
-
-        -- Sales-Specific Dimensions
-        sales_lead,
 
         -- Headcount & Approval Tracking
         target_hire_date,
@@ -71,10 +65,6 @@ openings as (
         director,
         manager_preferred_name,
         manager_worker_id,
-
-
-        -- Compensation
-        compensation_range,
 
         -- Audit & Change Tracking
         change_date,

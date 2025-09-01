@@ -95,3 +95,7 @@ The name of the recruiting coordinator for the opening.
 {% docs int_ashby_openings__was_found_in_hris %}
 Boolean indicating if the hired worker was found in Deel HRIS table.
 {% enddocs %}
+
+{% docs int_ashby_openings__is_backfill_active %}
+Boolean indicating if the worker being backfilled is still active
+{% enddocs %}

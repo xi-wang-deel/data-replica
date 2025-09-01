@@ -64,14 +64,6 @@ The organizational unit or group.
 The name of the director associated with the opening.
 {% enddocs %}
 
-{% docs int_ashby_openings_custom_fields__compensation_range %}
-The compensation range for the position.
-{% enddocs %}
-
-{% docs int_ashby_openings_custom_fields__employment_type %}
-The type of employment for the role (e.g., 'Full-time', 'Contractor').
-{% enddocs %}
-
 {% docs int_ashby_openings_custom_fields__cf_target_start_date %}
 A custom field for the target start date.
 {% enddocs %}
@@ -84,28 +76,12 @@ The sales lead associated with the opening.
 A custom field for the target hire date.
 {% enddocs %}
 
-{% docs int_ashby_openings_custom_fields__sales_job_profile %}
-The specific sales job profile for the opening.
-{% enddocs %}
-
 {% docs int_ashby_openings_custom_fields__change_date %}
 The date of a specific change recorded in the change history.
 {% enddocs %}
 
-{% docs int_ashby_openings_custom_fields__audit_test %}
-A field used for auditing or testing purposes.
-{% enddocs %}
-
-{% docs int_ashby_openings_custom_fields__employment_type_fte_ic %}
-The classification of the employment type as FTE or IC.
-{% enddocs %}
-
 {% docs int_ashby_openings_custom_fields__priority %}
 The priority level assigned to the job opening.
-{% enddocs %}
-
-{% docs int_ashby_openings_custom_fields__approved_by %}
-The name of the person who approved the opening.
 {% enddocs %}
 
 {% docs int_ashby_openings_custom_fields__prm_pim_country %}
@@ -114,14 +90,6 @@ The specific country for the PRM/PIM opening.
 
 {% docs int_ashby_openings_custom_fields__sub_team %}
 The sub-team or specific group within a larger team.
-{% enddocs %}
-
-{% docs int_ashby_openings_custom_fields__job_seniority_level %}
-The seniority level of the job.
-{% enddocs %}
-
-{% docs int_ashby_openings_custom_fields__sales_team %}
-The specific sales team for the opening.
 {% enddocs %}
 
 {% docs int_ashby_openings_custom_fields__cf_hiring_manager %}

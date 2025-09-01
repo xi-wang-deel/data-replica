@@ -14,10 +14,7 @@ models:
           {{ doc('stg_ashby_deel__openings_history__opening_id') }}
         data_tests:
           - not_null
-
-      - name: author_id
-        description: |
-          {{ doc("int_ashby_openings_history__author_id") }}
+          - unique
 
       - name: author_name
         description: |
@@ -119,25 +116,9 @@ models:
         description: |
           {{ doc('int_ashby_openings_custom_fields__standardized_job_title') }}
 
-      - name: job_seniority_level
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__job_seniority_level') }}
-
-      - name: employment_type
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__employment_type') }}
-
-      - name: employment_type_fte_ic
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__employment_type_fte_ic') }}
-
       - name: hc_type
         description: |
           {{ doc('int_ashby_openings_custom_fields__hc_type') }}
-
-      - name: sales_job_profile
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__sales_job_profile') }}
 
       - name: prm_pim_family
         description: |
@@ -159,14 +140,6 @@ models:
         description: |
           {{ doc('int_ashby_openings_custom_fields__sales_segment') }}
 
-      - name: sales_team
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__sales_team') }}
-
-      - name: sales_lead
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__sales_lead') }}
-
       - name: target_hire_month
         description: |
           {{ doc('int_ashby_openings_custom_fields__target_hire_month') }}
@@ -186,10 +159,6 @@ models:
       - name: custom_field_target_hire_date
         description: |
           {{ doc('int_ashby_openings_custom_fields__custom_field_target_hire_date') }}
-
-      - name: approved_by
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__approved_by') }}
 
       - name: number_of_hired_candidates
         description: |
@@ -263,10 +232,6 @@ models:
         description: |
           {{ doc('int_ashby_openings__recruiting_coordinator') }}
 
-      - name: compensation_range
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__compensation_range') }}
-
       - name: change_history
         description: |
           {{ doc('int_ashby_openings_custom_fields__change_history') }}
@@ -274,10 +239,6 @@ models:
       - name: change_date
         description: |
           {{ doc('int_ashby_openings_custom_fields__change_date') }}
-
-      - name: audit_test
-        description: |
-          {{ doc('int_ashby_openings_custom_fields__audit_test') }}
 
       - name: worker_id
         description: |
