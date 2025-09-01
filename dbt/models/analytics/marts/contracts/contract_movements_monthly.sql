@@ -46,6 +46,7 @@ integrate_revenue as (
 int_contract_movements_temp as (
     select
         date_trunc('month', activated_at_next) as activated_at_next,
+        date_trunc('month', deactivated_at) as deactivated_at,
         organization_id,
         contract_type_main,
         contract_type_group,
@@ -79,8 +80,9 @@ fact_contracts_activity as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['date_trunc(month, d.date)', 'fo.organization_id', 'cm.contract_type_group',
-            'cm.is_created_through_contract_transition_flow', 'cm.is_initiating_contract_of_transition_flow']) }} as unique_key,
+            'cm.is_created_through_contract_transition_flow', 'cm.is_initiating_contract_of_transition_flow', 'cm.deactivated_at']) }} as unique_key,
         date_trunc('month', d.date) as activation_month,
+        cm.deactivated_at as deactivated_at,
         fo.organization_id,
         cm.contract_type_main,
         cm.contract_type_group,

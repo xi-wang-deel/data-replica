@@ -19,6 +19,10 @@ models:
         description: |
           {{ doc("contract_movements__activation_month") }}
 
+      - name: deactivated_at
+        description: |
+          {{ doc("contract_movements__deactivated_at") }}
+
       - name: organization_id
         description: |
           {{ doc("deel_public_hris_profiles__organization_id") }}

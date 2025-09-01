@@ -4,6 +4,10 @@
 Activation month of the contract that has been converted into (next contracts).
 {% enddocs %}
 
+{% docs contract_movements__deactivated_at %}
+Deactivation month of the contract that was converted to a different contract type.
+{% enddocs %}
+
 {% docs contract_movements__num_converted_contracts_to_ic %}
 Number of contracts that is converted to ic contract.
 {% enddocs %}

@@ -57,6 +57,19 @@ view: contract_movements_monthly {
     description: "Activation month of the contract (next contract) that the previous contract has been converted into."
   }
 
+  dimension_group: deactivation {
+    group_label: "Contract movement metrics"
+    type: time
+    timeframes: [
+      raw,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DEACTIVATED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Deactivation month of the contract that was converted to a different contract type."
+  }
+
   dimension: organization_id {
     type: number
     group_label: "Organization"
