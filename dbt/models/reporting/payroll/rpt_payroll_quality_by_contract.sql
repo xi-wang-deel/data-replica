@@ -522,14 +522,15 @@ quality_join as (
             coalesce(r.count_rejected_by_client >= 2, false)
         ) as was_rejected_by_client_2plus,
         coalesce(pc.first_payroll_reverted_at is not null, false) as was_payroll_reverted,
-        iff(
-            pp.payroll_payment_method = 'SELF',
-            true,
-            coalesce(
-                date_trunc(day, coalesce(pr.request_created_at, pp.last_request_created_at)) <= pc.expected_pay_date,
+        case
+            when pp.payroll_payment_method = 'SELF' then true
+            when was_payroll_approved_late = true then true
+            else coalesce(
+                date_trunc('day', coalesce(pr.request_created_at, pp.last_request_created_at))::date
+                <= pc.expected_pay_date::date,
                 false
             )
-        ) as was_payment_ontime,
+        end as was_payment_ontime,
         coalesce(cc.error_pcc_messages_per_contract > 0, false) as has_customer_contact,
         iff(
             rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
