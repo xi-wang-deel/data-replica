@@ -11,22 +11,22 @@
 ) }}
 
 {% set start_date = '2025-07-01' %}
+{% set key_fields = ['qualifying_source_category', 'qualifying_horseman', 'opportunity_type_gtm', 'solution_consultant_referral_source_category'] %}
 
 with opportunities as (
     select
         *,
-        {{ dbt_utils.generate_surrogate_key(
-            ['qualifying_source_category', 'qualifying_horseman', 'opportunity_type_gtm']
-        ) }} as qsc_key
+        {{ dbt_utils.generate_surrogate_key(key_fields) }} as qsc_key
     from {{ ref('stg_salesforce_deel__opportunities') }}
+    where
+        sales_qualified_date >= '{{ start_date }}'
+        or (sales_qualified_date is null and opportunity_created_at >= '{{ start_date }}')
 ),
 
 qualifying_source_category_stamped as (
     select
         *,
-        {{ dbt_utils.generate_surrogate_key(
-            ['qualifying_source_category', 'qualifying_horseman', 'opportunity_type_gtm']
-        ) }} as qsc_key
+        {{ dbt_utils.generate_surrogate_key(key_fields) }} as qsc_key
     from {{ ref('int_salesforce_opportunities') }}
     where
         sales_qualified_date >= '{{ start_date }}'
@@ -41,6 +41,7 @@ final as (
         qsc.qualifying_source_category,
         -- pikclist option doesn't support no_qualifying_horseman_attributed, need to null
         nullif(qsc.qualifying_horseman, 'no_qualifying_horseman_attributed') as horseman,
+        qsc.solution_consultant_referral_source_category,
         qsc.opportunity_type_gtm,
         current_timestamp as updated_at
     from qualifying_source_category_stamped as qsc

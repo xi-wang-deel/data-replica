@@ -503,3 +503,8 @@ Boolean to track if an opportunity is in AWS Marketplace
 {% docs stg_salesforce_deel_opportunities__is_rfp_required %}
 Boolean to track if an opportunity requires RFP.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__solution_consultant_referral_source_category %}
+SSOT for solution consultant team the source of the referral.
+Logic: https://docs.google.com/document/d/1PeF45NvIv4wuOOXuNXFd6dEXtXuKUnOc141UIOx0sRQ/edit?tab=t.0
+{% enddocs %}

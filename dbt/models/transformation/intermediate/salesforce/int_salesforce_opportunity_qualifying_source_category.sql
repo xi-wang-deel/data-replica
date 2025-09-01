@@ -338,7 +338,7 @@ qualifying_source_category_current_enriched as (
                 has_account_had_open_or_closed_won_opportunity
                 and uh.solution_consultant_role in ('AE', 'GWC')
                 then uh.solution_consultant_role || ' Referral'
-            else qscc.qualifying_source_category
+            else coalesce(nullif(qscc.qualifying_source_category, 'no_qualifying_source_category_attributed'), 'no_solution_consultant_referral_source_attributed')
         end as solution_consultant_referral_source_category
     from qualifying_source_category_current as qscc
         left join account_history as ah

@@ -309,7 +309,9 @@ final as (
         -- historicals prior to 2025-07-01 stamped by salesforce, the ones after 2025-07-01 are stamped by Snowflake
         coalesce(oqsc.qualifying_source_category, 'no_qualifying_source_category_attributed') as qualifying_source_category,
         coalesce(oqsc.horseman, 'no_qualifying_horseman_attributed') as qualifying_horseman,
-        oqsc.solution_consultant_referral_source_category,
+        coalesce(
+            oqsc.solution_consultant_referral_source_category, 'no_solution_consultant_referral_source_attributed'
+        ) as solution_consultant_referral_source_category,
         oq.deal_room_status,
         oq.loss_stage,
         oq.missing_product_features,

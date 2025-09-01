@@ -240,6 +240,7 @@ MODELS_CONFIG = {
             "qualifying_source_category": "Qualifying_Source_Category__c",
             "horseman": "Horseeman__c",
             "opportunity_type_gtm": "GTM_Opportunity_Type__c",
+            "solution_consultant_referral_source_category": "SC_Referral_Source__c"
         },
     },
     "contact_admin": {

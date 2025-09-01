@@ -88,6 +88,10 @@ final as (
             nullif(horseeman_c, 'Other'),
             'no_qualifying_horseman_attributed'
         ) as qualifying_horseman,
+        coalesce(
+            sc_referral_source_c,
+            'no_solution_consultant_referral_source_attributed'
+        ) as solution_consultant_referral_source_category,
         stage_of_opportunity_loss_c as loss_stage,
         missing_product_features_c as missing_product_features,
         missing_product_features_detail_c as missing_product_features_detail,

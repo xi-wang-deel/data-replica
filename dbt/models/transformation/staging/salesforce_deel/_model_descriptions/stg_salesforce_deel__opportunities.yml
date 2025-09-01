@@ -466,3 +466,7 @@ models:
       - name: is_rfp_required
         description: |
           {{ doc("stg_salesforce_deel_opportunities__is_rfp_required") }}
+
+      - name: solution_consultant_referral_source_category
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__solution_consultant_referral_source_category") }}
