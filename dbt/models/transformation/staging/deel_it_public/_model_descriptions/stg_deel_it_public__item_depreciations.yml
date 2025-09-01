@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__item_depreciations
+    config:
+      group: deel_it
+    description: |
+      Staging model for item depreciations from Deel IT public stream.
+      Contains depreciation data for fixed assets with period tracking and net book values.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: journal_id
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__journal_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__item_id") }}
+
+      - name: fixed_asset_id
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__fixed_asset_id") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__hofy_subsidiary_id") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__created_by") }}
+
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__updated_by") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__currency") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__amount") }}
+
+      - name: net_book_value_amount
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__net_book_value_amount") }}
+
+      - name: net_book_value_currency
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__net_book_value_currency") }}
+
+      - name: days_in_period
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__days_in_period") }}
+
+      - name: period_start
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__period_start") }}
+
+      - name: period_end
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__period_end") }}
+
+      - name: calculated_at
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__calculated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__created_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__submitted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__item_depreciations__updated_at") }}

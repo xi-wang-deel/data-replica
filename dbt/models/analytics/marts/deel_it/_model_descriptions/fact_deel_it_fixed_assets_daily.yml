@@ -8,13 +8,14 @@ models:
 
       Daily view of Deel IT's fixed assets. These are all the assets that Deel IT owns, irrespective of where they are. We attribute them to our three business entities (UK, US, EU) and store their initial value (typically what we paid to buy them) and what we state their current value to be based on depreciation curves computed in the platform backend and posted to Netsuite.
 
-    data_tests:
-    - dbt_utils.unique_combination_of_columns:
-        combination_of_columns:
-          - id
-          - date_day
-
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: fixed_asset_id
         description: |
           {{ doc("fact_deel_it_fixed_assets_daily__fixed_asset_id") }}
