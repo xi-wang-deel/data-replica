@@ -32,7 +32,7 @@ time_off_requests as (
         time_off.time_off_type,
         sum(tod.amount) as sum_time_off_amount
     from {{ ref('time_off_requests') }} as time_off
-        left join {{ ref('stg_deel_time_off__time_off_dailies') }} as tod
+        inner join {{ ref('stg_deel_time_off__time_off_dailies') }} as tod
             on time_off.time_off_id = tod.time_off_id
     where
         time_off.status in ('USED', 'APPROVED')
@@ -89,11 +89,10 @@ final as (
         left join {{ ref('base_organization') }} as do
             on tor.organization_id = do.organization_id
     where
-        tor.start_date >= current_date() - interval '30 days'
-        and eor.employment_country = 'NL'
+        eor.employment_country = 'NL'
         and eor.has_termination_details = false
         and eor.is_internal = false
-
+        -- and tor.start_date >= current_date() - interval '30 days'
 )
 
 select *
