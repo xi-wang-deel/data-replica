@@ -211,3 +211,7 @@ models:
       - name: employee_agreement_sent_at
         description: |
           {{ doc("stg_deel_public__eor_contracts__employee_agreement_sent_at") }}
+
+      - name: offer_letter_id
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__offer_letter_id") }}

@@ -2126,3 +2126,7 @@ models:
       - name: is_dfs_contract
         description: |
           {{ doc("int_contracts__is_dfs_contract") }}
+
+      - name: offer_letter_id
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__offer_letter_id") }}

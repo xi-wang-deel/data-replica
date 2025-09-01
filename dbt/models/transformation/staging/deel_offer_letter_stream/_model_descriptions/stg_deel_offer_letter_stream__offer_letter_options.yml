@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_offer_letter_stream__offer_letter_options
+    config:
+      group: eor
+    description: |
+      This staging file is for preparing the raw.deel_offer_letter_stream.offer_letter_options source for downstream data modeling.
+    columns:
+      - name: hide_fields
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__hide_fields") }}
+      
+      - name: offer_letter_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__offer_letter_id") }}
+      
+      - name: offer_letter_option_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__offer_letter_option_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: logo_url
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__logo_url") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__updated_at") }}
+      

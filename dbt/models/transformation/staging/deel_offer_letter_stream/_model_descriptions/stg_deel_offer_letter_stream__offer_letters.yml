@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_offer_letter_stream__offer_letters
+    config:
+      group: eor
+    description: |
+      This staging file is for preparing the raw.deel_offer_letter_stream.offer_letters source for downstream data modeling.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__organization_id") }}
+      
+      - name: offer_letter_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__offer_letter_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__contract_id") }}
+
+      - name: file_key
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__file_key") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__status") }}
+      
+      - name: experience
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__experience") }}
+      
+      - name: expires_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__expires_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__updated_at") }}

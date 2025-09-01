@@ -541,6 +541,7 @@ final as (
         ec.work_arrangement,
         ec.work_arrangement_description,
         ec.employee_agreement_sent_at,
+        ec.offer_letter_id,
 
         -- SOW Data
         es.effective_date as sow_effective_date,

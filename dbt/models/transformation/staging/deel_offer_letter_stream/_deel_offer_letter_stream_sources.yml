@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: deel_offer_letter_stream
+    database: raw
+    tables:
+      - name: offer_letters
+      - name: offer_letter_rejections
+      - name: offer_letter_options
+      - name: offer_letter_events

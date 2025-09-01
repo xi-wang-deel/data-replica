@@ -266,3 +266,7 @@ Unique identifier of the instance of the EA Template used for the contract
 {% docs stg_deel_public__eor_contracts__employee_agreement_sent_at %}
 Indicates when EA (Employee Agreement) was sent and available for signing
 {% enddocs %}
+
+{% docs stg_deel_public__eor_contracts__offer_letter_id %}
+ID of Offer Letter, to join to offer_letters table
+{% enddocs %}

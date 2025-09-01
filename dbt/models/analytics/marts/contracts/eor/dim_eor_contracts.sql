@@ -179,6 +179,13 @@ final as (
                                                                      'invoice_id'],
                           relation_alias = 'tax', prefix = 'TAX_REDUCTION_') }},
 
+        -- EOR Offer Letter Fields
+        ol.offer_letter_rejection_id,
+        ol.offer_letter_option_id,
+        {{ dbt_utils.star(from=ref('int_eor_offer_letters'), except=['offer_letter_id', 'offer_letter_rejection_id', 'offer_letter_option_id',
+                                                                     'contract_id', 'organization_id'],
+                          relation_alias = 'ol', prefix = 'OFFER_LETTER_') }},
+
         -- EOR Quote Validation Logs Fields
         qvl.is_ai_validation_task_1_passed,
         qvl.is_ai_validation_task_2_passed,
@@ -217,6 +224,8 @@ final as (
             on ec.team_id = team.team_id
         left join deposits as depo
             on ec.contract_id = depo.contract_id
+        left join {{ ref('int_eor_offer_letters') }} as ol
+            on ec.offer_letter_id = ol.offer_letter_id
         left join {{ ref('stg_deel_public__i9_sections_1') }} as i9_1
             on ec.eor_employee_contract_id = i9_1.contract_id
         left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_2

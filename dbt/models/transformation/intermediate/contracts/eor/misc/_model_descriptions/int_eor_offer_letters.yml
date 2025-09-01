@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: int_eor_offer_letters
+    config:
+      group: eor
+    description: |
+      Table containing data on Offer Letters and their associated options & rejections
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__organization_id") }}
+      
+      - name: offer_letter_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__offer_letter_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__contract_id") }}
+
+      - name: file_key
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__file_key") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__status") }}
+      
+      - name: experience
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__experience") }}
+      
+      - name: expires_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__expires_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__updated_at") }}
+
+      - name: offer_letter_rejection_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_rejections__offer_letter_rejection_id") }}
+
+      - name: offer_letter_option_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__offer_letter_option_id") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_rejections__reason") }}
+
+      - name: hide_fields
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__hide_fields") }}
+
+      - name: logo_url
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__logo_url") }}

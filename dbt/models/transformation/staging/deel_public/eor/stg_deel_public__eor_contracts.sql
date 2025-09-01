@@ -19,6 +19,7 @@ with final as (
         refundmethodid as refund_client_method_id,
         resignationlettertemplateid as resignation_letter_template_id,
         ea_template_instance_id,
+        offer_letter_id,
 
         quoterequestedat as quote_requested_at,
         quoterespondedat as quote_responded_at,

@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_offer_letter_stream__offer_letter_rejections
+    config:
+      group: eor
+    description: |
+      This staging file is for preparing the raw.deel_offer_letter_stream.offer_letter_rejections source for downstream data modeling.
+    columns:
+      - name: offer_letter_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_rejections__offer_letter_id") }}
+      
+      - name: offer_letter_rejection_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_rejections__offer_letter_rejection_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: reason
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_rejections__reason") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_rejections__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_rejections__created_at") }}
+      

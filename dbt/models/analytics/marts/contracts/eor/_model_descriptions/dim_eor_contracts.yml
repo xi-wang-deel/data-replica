@@ -5248,3 +5248,51 @@ models:
       - name: is_dfs_contract
         description: |
           {{ doc("int_contracts__is_dfs_contract") }}
+
+      - name: offer_letter_id
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__offer_letter_id") }}
+
+      - name: offer_letter_file_key
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__file_key") }}
+
+      - name: offer_letter_status
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__status") }}
+
+      - name: offer_letter_experience
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__experience") }}
+
+      - name: offer_letter_expires_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__expires_at") }}
+
+      - name: offer_letter_created_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__created_at") }}
+
+      - name: offer_letter_updated_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__updated_at") }}
+
+      - name: offer_letter_rejection_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_rejections__offer_letter_rejection_id") }}
+
+      - name: offer_letter_option_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__offer_letter_option_id") }}
+
+      - name: offer_letter_rejection_reason
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_rejections__reason") }}
+
+      - name: offer_letter_hide_fields
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__hide_fields") }}
+
+      - name: offer_letter_logo_url
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_options__logo_url") }}
