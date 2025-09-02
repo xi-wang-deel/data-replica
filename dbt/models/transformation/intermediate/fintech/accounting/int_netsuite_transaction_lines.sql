@@ -20,6 +20,12 @@ with stg_netsuite_deel__transaction_lines as (
     from {{ ref('stg_netsuite_deel__transaction_lines') }}
 ),
 
+stg_netsuite_deel__currency_rate as (
+    select *
+    from {{ ref('stg_netsuite_deel__currency_rate') }}
+    qualify row_number() over (partition by base_currency_id, transaction_currency_id, effective_date order by last_modified_date desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -134,13 +140,11 @@ final as (
             on sub.subsidiary_id = abs.subsidiary_id and abs.accounting_book = 2
         left join {{ ref ('stg_netsuite_deel__currencies') }} as c2
             on abs.currency_id = c2.currency_id
-        left join {{ ref('stg_netsuite_deel__currency_rate') }} as crt
+        left join stg_netsuite_deel__currency_rate as crt
             on
                 abs.currency_id = crt.base_currency_id
                 and abs.primary_currency_id = crt.transaction_currency_id
                 and ap.posting_date = crt.effective_date
-
-    qualify row_number() over (partition by tl.unique_key order by crt.last_modified_date desc) = 1
 
 )
 
