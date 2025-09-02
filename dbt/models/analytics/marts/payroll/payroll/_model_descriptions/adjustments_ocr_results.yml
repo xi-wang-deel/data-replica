@@ -12,6 +12,9 @@ models:
       - name: adjustment_ocr_result_id
         description: |
           {{ doc("adjustments_ocr_results__adjustment_ocr_result_id") }}
+        data_tests:
+          - unique
+          - not_null
 
       - name: attachment_id
         description: |

@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: adjustments_attachments
+    config:
+      group: payroll
+    description:  |
+
+      View for joining adjustments and attachments
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("adjustments_attachments__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: adjustment_id
+        description: |
+          {{ doc("adjustments_attachments__adjustment_id") }}
+
+      - name: attachment_id
+        description: |
+          {{ doc("adjustments_attachments__attachment_id") }}
