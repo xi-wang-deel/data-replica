@@ -71,6 +71,12 @@ view: netsuite_transaction_lines {
     description: "Netsuite account type"
   }
 
+  dimension: account_category {
+    type: string
+    sql: ${TABLE}.account_category ;;
+    description: "Netsuite account category"
+  }
+
   dimension: transaction_subsidiary_name {
     type: string
     group_label: " Subsidiary"
@@ -117,12 +123,29 @@ view: netsuite_transaction_lines {
     description: "Amount in USD"
   }
 
+  dimension: subsidiary_currency_amount {
+    type: string
+    sql: ${TABLE}.subsidiary_currency_amount ;;
+    hidden: yes
+    label: "Subsidiary Amount"
+    value_format_name: usd
+    description: "Amount in Subsidiary Currency"
+  }
+
   dimension: fx_rate {
     type: number
     sql: ${TABLE}.fx_rate ;;
     label: "FX Rate"
     value_format: "0.00000"
     description: "FX Rate where USD is the base. E.g. USD Amount * fx_rate = LC Amount."
+  }
+
+  dimension: subsidiary_currency_fx_rate {
+    type: number
+    sql: ${TABLE}.subsidiary_currency_fx_rate ;;
+    label: "Subsidiary FX Rate"
+    value_format: "0.00000"
+    description: "FX Rate of the Subsidiary Currency in secondary book."
   }
 
   dimension: lc_fx_rate {
@@ -137,6 +160,12 @@ view: netsuite_transaction_lines {
     type: string
     sql: ${TABLE}.currency ;;
     description: "Symbol of the local currency."
+  }
+
+  dimension: subsidiary_currency {
+    type: string
+    sql: ${TABLE}.subsidiary_currency ;;
+    description: "Symbol of the subsidiary currency."
   }
 
   dimension: reconciliation_id {

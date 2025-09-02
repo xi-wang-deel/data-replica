@@ -29,6 +29,21 @@ view: +netsuite_transaction_lines {
     description: "Use this field to select the minimum date to include."
   }
 
+  parameter: join_level {
+    type: string
+    group_label: "Join Level"
+    description: "Select the time granularity for the join."
+    allowed_value: {
+      label: "Yearly"
+      value: "yearly"
+    }
+    allowed_value: {
+      label: "Monthly"
+      value: "monthly"
+    }
+    default_value: "yearly"
+  }
+
 #}
 
 ############
@@ -51,6 +66,7 @@ view: +netsuite_transaction_lines {
           entity_id,
           account_name,
           currency,
+          subsidiary_currency,
           memo,
           created_by_email,
           account_subsidiary_name,
@@ -59,8 +75,10 @@ view: +netsuite_transaction_lines {
           vendor_entity_name,
           amount_lc,
           amount_usd,
+          subsidiary_currency_amount,
           fx_rate,
           lc_fx_rate,
+          subsidiary_currency_fx_rate,
           external_id,
           external_id_prefix,
           external_id_suffix,
@@ -110,6 +128,22 @@ view: +netsuite_transaction_lines {
     sql: iff(${is_transaction_lines_in_date_filters} = true, ${amount_lc}, null) ;;
     drill_fields: [detail*]
   }
+
+  dimension: subsidiary_currency_amount_in_date_filters {
+    type: number
+    group_label: "Amounts"
+    description: "Amount in Subsidiary Currency in date filter"
+    sql: iff(${is_transaction_lines_in_date_filters} = true, ${subsidiary_currency_amount}, null) ;;
+    drill_fields: [detail*]
+  }
+
+  dimension: period_type {
+    type: string
+    group_label: " Join Level"
+    sql: {% parameter join_level %} ;;
+    description: "Time granularity for the join with FX table."
+  }
+
 #}
 
 #################
@@ -133,6 +167,16 @@ view: +netsuite_transaction_lines {
     label: "USD Amount"
     value_format_name: usd
     description: "Sum of Amount in USD"
+    drill_fields: [detail*]
+  }
+
+  measure: total_subsidiary_currency_amount {
+    type: sum
+    sql: ${subsidiary_currency_amount} ;;
+    label: "Subsidiary Currency Amount"
+    value_format_name: decimal_2
+    group_label: "Subsidiary Currency Amounts"
+    description: "Sum of Amount in Subsidiary Currency"
     drill_fields: [detail*]
   }
 
@@ -179,6 +223,16 @@ view: +netsuite_transaction_lines {
     value_format_name: usd
     description: "Sum of Amount in USD in date filter"
     drill_fields: [detail*]
+  }
+
+  measure: sum_subsidiary_currency_amount_in_date_filters {
+    type: sum
+    sql: ${subsidiary_currency_amount_in_date_filters} ;;
+    label: "Subsidiary Currency Amount in date filter"
+    value_format_name: decimal_2
+    description: "Sum of Amount in Subsidiary Currency in date filter"
+    drill_fields: [detail*]
+    group_label: "Subsidiary Currency Amounts"
   }
 
 #}

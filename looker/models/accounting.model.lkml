@@ -42,6 +42,12 @@ explore: reconciliation_account_receivable {
   view_label: "» Account Receivable Reconciliation"
 }
 
+explore: fx_ns_attributes {
+  description: "FX attributes for NetSuite transactions"
+  label: "NetSuite | FX NS Attributes"
+  view_label: "» FX NS Attributes"
+}
+
 explore: netsuite_transaction_lines {
   description: "Netsuite transaction lines"
   label: "NetSuite | Transaction lines"
