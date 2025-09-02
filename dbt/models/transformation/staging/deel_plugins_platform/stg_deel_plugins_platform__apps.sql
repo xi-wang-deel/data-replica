@@ -46,3 +46,4 @@ with final as (
 
 select *
 from final
+qualify row_number() over (partition by app_id order by app_created_at desc) = 1
