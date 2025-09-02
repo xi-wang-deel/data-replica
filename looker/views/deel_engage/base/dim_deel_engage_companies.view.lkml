@@ -474,6 +474,12 @@ dimension_group: first_worker_assigned_date {
     description: "The days between engage enabled and when an org is adopted i.e. 30% of workers each have an assignment"
   }
 
+  dimension: engage_admin_email {
+  type: string
+  sql: ${TABLE}.engage_admin_email ;;
+  description: "Email of the primary (most active) Deel Engage Admin"
+}
+
 #}
 
 #{

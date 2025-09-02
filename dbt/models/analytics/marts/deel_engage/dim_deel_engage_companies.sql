@@ -151,6 +151,71 @@ company_adoption as (
 
 ),
 
+admins as (
+    select
+        a.organization_id,
+        a.profile_id,
+        p.email
+    from {{ ref('int_role_assignments') }} as a
+        left join {{ ref('int_profile') }} as p
+            on a.profile_id = p.profile_id
+    where
+        a.role_name = 'Deel Engage Admin'
+        and p.email is not null
+),
+
+creators as (
+    select
+        ajc.organization_id,
+        u.profile_id,
+        count(*) as creation_count
+    from (
+        select
+            organization_id,
+            hris_organization_user_id
+        from {{ ref('int_deel_engage_user_activity_daily') }}
+        where action in (
+            'learning_journey_created',
+            'career_path_created',
+            'survey_created',
+            'career_framework_created',
+            'performance_goal_cycle_created'
+        )
+    ) as ajc
+        left join {{ ref('stg_deel_public__hris_organization_users') }} as u
+            on ajc.hris_organization_user_id = u.hris_organization_user_id
+    where u.profile_id is not null
+    group by 1, 2
+),
+
+all_potential_admins as (
+    select
+        coalesce(admins.organization_id, creators.organization_id) as organization_id,
+        coalesce(admins.profile_id, creators.profile_id) as profile_id,
+        coalesce(admins.email, p.email) as email,
+        (admins.profile_id is not null) as is_official_admin,
+        creators.creation_count
+    from admins
+        full outer join creators
+            on
+                admins.organization_id = creators.organization_id
+                and admins.profile_id = creators.profile_id
+        left join {{ ref('int_profile') }} as p
+            on creators.profile_id = p.profile_id and admins.profile_id is null
+    where coalesce(admins.email, p.email) is not null
+),
+
+engage_admin as (
+    select
+        organization_id,
+        email as engage_admin_email
+    from all_potential_admins
+    qualify row_number() over (
+        partition by organization_id order by is_official_admin desc, creation_count desc nulls last
+    ) = 1
+),
+
+
 final as (
     select
         orgs.organization_id,
@@ -209,7 +274,10 @@ final as (
                 and success_handoff.success_handoff_date is not null
                 then churn_events.churn_date < success_handoff.success_handoff_date
         end as churned_before_success_handoff,
-        company_adoption.workers_when_adopted
+
+        -- misc
+        company_adoption.workers_when_adopted,
+        engage_admin.engage_admin_email
     from {{ ref('base_organization') }} as orgs
         left join first_assignment
             on orgs.organization_id = first_assignment.organization_id
@@ -239,10 +307,12 @@ final as (
         left join churn_events
             on
                 orgs.organization_id = churn_events.organization_id
-
         left join company_adoption
             on
                 orgs.organization_id = company_adoption.organization_id
+        left join engage_admin
+            on
+                orgs.organization_id = engage_admin.organization_id
 )
 
 select * from final

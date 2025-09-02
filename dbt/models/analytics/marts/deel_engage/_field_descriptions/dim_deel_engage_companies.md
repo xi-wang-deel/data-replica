@@ -140,7 +140,10 @@ Indicates whether the organization churned before completing the "Success Handof
 The days between engage enabled and when an org is adopted i.e. 30% of workers each have an assignment
 {% enddocs %}
 
+{% docs dim_deel_engage_companies__engage_admin_email %}
+The email address of the primary Deel Engage admin for the organization, identified by selecting the most active user from 'Deel Engage Admin' roles. Fallback to most active user by content creation.
+{% enddocs %}
 
-
-
-
+{% docs dim_deel_engage_companies__engage_enabled_date %}
+Timestamp for the first time Deel Engage was enabled.
+{% enddocs %}

@@ -175,3 +175,15 @@ models:
         description: |
           {{ doc("int_deel_engage_adoption__workers_when_adopted") }}
 
+      - name: engage_enabled_date
+        description: |
+          {{ doc("dim_deel_engage_companies__engage_enabled_date") }}
+
+      - name: days_to_adopted_timestamp
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_adopted_timestamp") }}
+
+      - name: engage_admin_email
+        description: |
+          {{ doc("dim_deel_engage_companies__engage_admin_email") }}
+
