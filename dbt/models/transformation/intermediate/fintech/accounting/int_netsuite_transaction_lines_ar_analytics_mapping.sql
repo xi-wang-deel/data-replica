@@ -55,6 +55,28 @@ child_invoices as (
     from {{ ref('int_child_invoices') }}
 ),
 
+netsuite_transaction_lines as (
+    select *
+    from {{ ref('int_netsuite_transaction_lines') }}
+    where account_number = '131001' -- Account receivable to track
+),
+
+/*
+This CTE serve to identify JEs with 0 net impact, 0 LC net impact or 0 USD net impact
+*/
+net_impact as (
+    select
+        journal_entry_id,
+        case
+            when sum(lc_amount) = 0 and sum(usd_amount) = 0 then 'a.1 JEs with 0 net impact'
+            when sum(lc_amount) = 0 and sum(usd_amount) != 0 then 'a.2 JEs with 0 LC net impact'
+            when sum(lc_amount) != 0 and sum(usd_amount) = 0 then 'a.3 JEs with 0 USD net impact'
+        end as analytics_ns_mapping
+    from netsuite_transaction_lines
+    where reversal_date is null
+    group by all
+),
+
 final as (
     select
         -- Primary Key
@@ -71,17 +93,21 @@ final as (
 
         -- Strings
         case
+            when ni.analytics_ns_mapping is not null then ni.analytics_ns_mapping
             when ns.reversal_date is not null then 'a. reversed_line'
             when (ns.invoice_id is null and ns.reconciliation_id is null) then 'b. line_missing_info'
             when
-                (ns.usd_amount > 0 and pfr.reconciliation_id_payin is not null) or (ns.usd_amount < 0 and pfrbis.reconciliation_id_return is not null)
+                (ns.usd_amount > 0 and pfr.reconciliation_id_payin is not null)
+                or (ns.usd_amount < 0 and pfrbis.reconciliation_id_return is not null)
                 then 'c. analytics_mapped_return'
             when r.return_id is not null then 'd. unmapped_return'
             when p.invoice_id is not null then 'e. analytics_client_payment'
             when pfc.invoice_id is not null then 'f0. payment_failed_cancelled_invoice'
             when pbis.invoice_id is not null then 'f1. not_analytics_client_payment'
             when (ns.usd_amount > 0 and cbis.invoice_id is not null) then 'f2. payment_with_child_id'
-            when (ns.usd_amount > 0 and ns.reconciliation_id is not null and r.deel_platform_type is not null) then 'f3. payment_tms_invoice_id_ok'
+            when
+                (ns.usd_amount > 0 and ns.reconciliation_id is not null and r.deel_platform_type is not null)
+                then 'f3. payment_tms_invoice_id_ok'
             when (ns.usd_amount > 0 and ns.invoice_id is null) then 'f4. payment_with_no_invoice_id'
             when (ns.usd_amount < 0 and c.invoice_id is not null) then 'g. analytics_invoice_issuance'
             when (ns.usd_amount < 0 and csh.invoice_id is not null) then 'h. shield_analytics_invoice_issuance'
@@ -104,7 +130,9 @@ final as (
         ns.transaction_created_at,
         ns.reversal_date
 
-    from {{ ref('int_netsuite_transaction_lines') }} as ns
+    from netsuite_transaction_lines as ns
+        left join net_impact as ni
+            on ns.journal_entry_id = ni.journal_entry_id
         left join payin_failed_and_returned_payin as pfr
             on ns.reconciliation_id = pfr.reconciliation_id_payin
         left join payin_failed_and_returned_return as pfrbis
