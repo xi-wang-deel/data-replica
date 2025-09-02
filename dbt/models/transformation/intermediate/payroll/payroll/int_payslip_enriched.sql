@@ -9,24 +9,59 @@
   )
 }}
 
-with payslips_source as (
+with payslip_datasource as (
+    select * from {{ ref('stg_deel_public__payslips') }}
+),
+
+/* ----- start of CTEs to improve the data quality of the payslip model ----- */
+
+/* CTE to:
+    1. improve data quality for payroll event ID;
+    3. get contract ID coalescing fields
+*/
+payslip_enriched_data as (
     select
-        payslips.* exclude (global_payroll_contract_id, peo_contract_id, hris_contract_id, from_date, to_date),
-        payslips.ai_invalidation_reason:"grossAmountMatches"::boolean as is_gross_amount_matched,
-        payslips.ai_invalidation_reason:"netPaymentMatches"::boolean as is_net_payment_matched,
-        payslips.ai_invalidation_reason:"payCycleMatches"::boolean as is_pay_cycle_matched,
-        contracts.contract_id,
+        p.* exclude (global_payroll_contract_id, peo_contract_id, hris_contract_id, payroll_event_external_id),
+        coalesce(eorc.contract_id, p.global_payroll_contract_id, p.peo_contract_id, p.hris_contract_id) as contract_id,
+
+        --more data completeness after doing the join when comparing with the payslip data source original dimension
+        coalesce(p.payroll_event_external_id, pck.payroll_event_external_id) as payroll_event_external_id
+
+    from payslip_datasource as p
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eorc -- join to get the contract id for eor contracts
+            on p.eor_contract_id = eorc.eor_contract_id
+        left join {{ ref('int_payroll_package_enriched') }} as pck -- to get payroll_event_external_id data completeness
+            on p.payroll_package_id = pck.payroll_package_id
+        left join {{ ref('int_payroll_events') }} as pe
+        -- there are records with null event id and not null package id and vice versa
+            -- the coalesce is to improve data completeness for payroll event id as FK
+            on coalesce(p.payroll_event_external_id, pck.payroll_event_external_id) = pe.payroll_event_id
+),
+
+payslip_join_contracts as (
+    select
+        p.*,
         contracts.contract_oid,
         contracts.contract_type_main,
-        contracts.worker_email
-    from {{ ref('stg_deel_public__payslips') }} as payslips
-        left join {{ ref('stg_deel_public__eor_contracts') }} as eorc
-            on payslips.eor_contract_id = eorc.eor_contract_id
+        contracts.worker_email,
+
+        -- coalesce since there are payslips records without FK contract_id
+        coalesce(contracts.is_deel_internal_worker, false) as is_deel_internal_worker
+    from payslip_enriched_data as p
         left join {{ ref('int_contracts') }} as contracts
-            on
-                coalesce(eorc.contract_id, payslips.global_payroll_contract_id, payslips.peo_contract_id, payslips.hris_contract_id)
-                = contracts.contract_id
-    where payslips.payslip_deleted_at is null
+            on p.contract_id = contracts.contract_id
+),
+/* ----- end of CTEs to improve the data quality of the payslip model ----- */
+
+
+/* ----- start of CTEs to add business logic to payslip model ----- */
+adding_payslip_metadata as (
+    select
+        payslip_id,
+        ai_invalidation_reason:"grossAmountMatches"::boolean as is_gross_amount_matched,
+        ai_invalidation_reason:"netPaymentMatches"::boolean as is_net_payment_matched,
+        ai_invalidation_reason:"payCycleMatches"::boolean as is_pay_cycle_matched
+    from payslip_join_contracts
 ),
 
 payroll_calendar as (
@@ -56,29 +91,29 @@ users as (
 
 payslip_user_emails as (
     select
-        payslips_source.payslip_id,
+        p.payslip_id,
         publisher.email as publisher_user_email,
         uploader.email as uploader_user_email,
         rejector.email as rejector_user_email
-    from payslips_source
+    from payslip_join_contracts as p
         left join users as publisher
-            on payslips_source.publisher_user_id = publisher.user_id
+            on p.publisher_user_id = publisher.user_id
         left join users as uploader
-            on payslips_source.uploader_user_id = uploader.user_id
+            on p.uploader_user_id = uploader.user_id
         left join users as rejector
-            on payslips_source.rejected_by_user_id = rejector.user_id
+            on p.rejected_by_user_id = rejector.user_id
 ),
 
 payslip_publishing_date_comparison as (
     select
-        payslips_source.payslip_id,
-        payslips_source.payslip_published_at,
+        p.payslip_id,
+        p.payslip_published_at,
         payroll_calendar.expected_payslips_published_date,
-        datediff(day, payslips_source.payslip_published_at, payroll_calendar.expected_payslips_published_date) as payslip_publishing_datediff,
+        datediff(day, p.payslip_published_at, payroll_calendar.expected_payslips_published_date) as payslip_publishing_datediff,
         datediff(day, current_date(), payroll_calendar.expected_payslips_published_date) as days_till_expected_payslip_publishing
-    from payslips_source
+    from payslip_join_contracts as p
         inner join payroll_events
-            on payslips_source.payroll_event_external_id = payroll_events.payroll_event_id
+            on p.payroll_event_external_id = payroll_events.payroll_event_id
         left join payroll_calendar
             --check another approach for cases where calendar is null
             on payroll_events.payroll_calendar_id = payroll_calendar.payroll_calendar_id
@@ -136,19 +171,19 @@ first_last_approvals as (
 
 payslip_approval as ( -- todo: simplify logic using ctes above
     select
-        payslips_source.payslip_id,
+        p.payslip_id,
         listagg(users.email, ' | ') within group (order by payslip_approval.created_at) as list_approver_user_email,
         count(distinct payslip_approval.approver_user_id) as count_payslip_approver,
         min(iff(payslip_approval.approver_user_id < 0, payslip_approval.created_at, null)) as first_bot_approval_at,
         min(iff(payslip_approval.approver_user_id > 0, payslip_approval.created_at, null)) as first_manual_approval_at,
         max(iff(payslip_approval.approver_user_id < 0, payslip_approval.created_at, null)) as last_bot_approval_at,
         max(iff(payslip_approval.approver_user_id > 0, payslip_approval.created_at, null)) as last_manual_approval_at
-    from payslips_source
+    from payslip_join_contracts as p
         inner join {{ ref('stg_deel_public__payslip_approvals') }} as payslip_approval
-            on payslips_source.payslip_id = payslip_approval.payslip_id
+            on p.payslip_id = payslip_approval.payslip_id
         left join users
             on payslip_approval.approver_user_id = users.user_id
-    group by payslips_source.payslip_id
+    group by p.payslip_id
 ),
 
 g2n_amount as (
@@ -175,7 +210,7 @@ sla_payslip_manual_approval as (
         pev.approved_at as payroll_event_version_approved_at,
         round(timestampdiff(minute, pev.approved_at, payslip_approval.last_manual_approval_at) / 60, 2) as client_to_manual_approval_hourdiff,
         round(timestampdiff(minute, p.payslip_uploaded_at, payslip_approval.last_manual_approval_at) / 60, 2) as upload_to_manual_approval_hourdiff
-    from payslips_source as p
+    from payslip_join_contracts as p
         inner join payslip_approval
             on p.payslip_id = payslip_approval.payslip_id
         left join {{ ref('int_payroll_package_enriched') }} as pck
@@ -253,14 +288,17 @@ final as (
         api_integration.is_api_integration,
         payroll_events.has_embedded_payroll_enabled,
         payslips.is_payslip_ai_validated,
-        payslips.is_gross_amount_matched,
-        payslips.is_net_payment_matched,
-        payslips.is_pay_cycle_matched,
+        metadata.is_gross_amount_matched,
+        metadata.is_net_payment_matched,
+        metadata.is_pay_cycle_matched,
+        payslips.is_deel_internal_worker,
 
         -- Dates
         publishing_date.expected_payslips_published_date,
         payroll_events.cycle_start_date,
         payroll_events.cycle_end_date,
+        payslips.from_date,
+        payslips.to_date,
 
         -- Timestamps
         case
@@ -289,9 +327,12 @@ final as (
         payslips.payslip_rejected_at,
         payslips.payslip_uploaded_at,
         payslips.payslip_published_at,
-        payslips.payslip_updated_at
+        payslips.payslip_updated_at,
+        payslips.payslip_deleted_at
 
-    from payslips_source as payslips
+    from payslip_join_contracts as payslips
+        left join adding_payslip_metadata as metadata
+            on payslips.payslip_id = metadata.payslip_id
         left join payslip_publishing_date_comparison as publishing_date
             on payslips.payslip_id = publishing_date.payslip_id
         left join payslip_publishing_status as publishing_status

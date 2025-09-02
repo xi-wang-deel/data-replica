@@ -6,7 +6,8 @@ models:
       group: payroll
     description: |
         
-        SSOT model for public.payslip database enriched with useful information to complement the payslip data source.
+        Payslip intermediate model with data quality issues addressed and business logic added. 
+        It should be referenced if the downstream model needs to access the full volume of records, including the payslips for internal deel contracts
 
     columns:
       - name: payslip_id
@@ -231,3 +232,19 @@ models:
       - name: manual_approval_sla_start_at
         description: |
           {{ doc("int_payslip_enriched__manual_approval_sla_start_at") }}
+
+      - name: payslip_deleted_at
+        description: |
+          {{ doc("deel_public__payslip_deleted_at") }}
+
+      - name: from_date
+        description: |
+          {{ doc("deel_public__payslips_from_date") }}
+
+      - name: to_date
+        description: |
+          {{ doc("deel_public__payslips_to_date") }}
+
+      - name: is_deel_internal_worker
+        description: |
+          {{ doc("int_contracts__is_deel_internal_worker") }}          

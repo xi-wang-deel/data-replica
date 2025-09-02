@@ -117,10 +117,6 @@ models:
         description: |
           {{ doc("fact_payroll_processing__has_embedded_payroll_enabled") }}
 
-      - name: has_g2n_blocking_errors
-        description: |
-          {{ doc("fact_payroll_processing__has_g2n_blocking_errors") }}
-
       - name: is_payslip_published_on_time
         description: |
           {{ doc("fact_payroll_processing__is_payslip_published_on_time") }}

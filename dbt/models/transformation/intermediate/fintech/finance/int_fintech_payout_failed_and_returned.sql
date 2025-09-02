@@ -21,6 +21,7 @@ int_treasury_reconciliations as (
 int_payslip_enriched as (
     select *
     from {{ ref('int_payslip_enriched') }}
+    where payslip_deleted_at is null
 ),
 
 int_refund_statements as (

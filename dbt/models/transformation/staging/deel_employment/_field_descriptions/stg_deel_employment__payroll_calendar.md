@@ -27,3 +27,11 @@ Deadline for receipt of client funds
 {% docs deel_employment_payroll_calendar__payslips_published_date %}
 Deadline for PRM to publish employee payslips
 {% enddocs %}
+
+{% docs deel_employment_payroll_calendar__payroll_calendar_id %}
+ID of the payroll calendar
+{% enddocs %}
+
+{% docs deel_employment_payroll_calendar__pay_date %}
+Expected date for cycle payment
+{% enddocs %}

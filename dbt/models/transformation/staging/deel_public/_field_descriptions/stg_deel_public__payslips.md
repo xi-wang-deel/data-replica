@@ -101,3 +101,7 @@ TRUE if the payslip passed AI approval validation. To be validated = TRUE, the p
 {% docs deel_public__payslips_ai_invalidation_reason %}
 metadata on ai invalidation reason
 {% enddocs %}
+
+{% docs deel_public__payslip_deleted_at %}
+Timestamp of when the payslip record was soft deleted in raw database
+{% enddocs %}

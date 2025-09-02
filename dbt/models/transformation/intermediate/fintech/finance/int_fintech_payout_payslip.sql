@@ -81,6 +81,7 @@ payslips as ( /*payslips*/
         cycle_start_date,
         cycle_end_date
     from {{ ref('int_payslip_enriched') }}
+    where payslip_deleted_at is null
 ),
 
 payslips_published as ( /*filter only published payslips*/

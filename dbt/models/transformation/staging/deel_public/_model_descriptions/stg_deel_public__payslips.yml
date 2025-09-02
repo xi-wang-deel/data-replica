@@ -120,3 +120,6 @@ models:
         description: |
           {{ doc("deel_public__payslips_ai_invalidation_reason") }}
 
+      - name: payslip_deleted_at
+        description: |
+          {{ doc("deel_public__payslip_deleted_at") }}          

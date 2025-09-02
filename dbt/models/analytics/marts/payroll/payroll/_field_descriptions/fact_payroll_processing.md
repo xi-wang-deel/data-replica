@@ -117,10 +117,6 @@ Gross pay is the total amount of money an employee earns in a pay period before 
 "Boolean flag to identify if the payroll setting has embedded payroll enabled. Embedded payroll is an internal term for US Payroll. More information: https://wiki.deel.network/en/internal/pkb/Embedded-payroll/us-embedded-payroll"
 {% enddocs %}
 
-{% docs fact_payroll_processing__has_g2n_blocking_errors %}
-TRUE if the g2n report has at least one blocking error
-{% enddocs %}
-
 {% docs fact_payroll_processing__is_payslip_published_on_time %}
 TRUE if the payslip on time (in the expected day) or early (before the expected day)
 {% enddocs %}

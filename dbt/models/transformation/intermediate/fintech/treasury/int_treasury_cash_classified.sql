@@ -70,6 +70,7 @@ classified_tms_transactions as (
 int_payslip_enriched as (
     select *
     from {{ ref('int_payslip_enriched') }}
+    where payslip_deleted_at is null
 ),
 
 child_invoices_joined as ( /*get child invoice fields and categorize invoice into deposit/mobility and contract type*/

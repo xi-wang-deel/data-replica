@@ -35,6 +35,7 @@ int_payslip_enriched as (
         on events.payroll_event_id = pcc_activity.payroll_event_id
     left join {{ ref('stg_deel_public__payslip_approvals') }} as approval
         on payslip.payslip_id = approval.payslip_id
+    where payslip.payslip_deleted_at is null
     group by all
 ),
 

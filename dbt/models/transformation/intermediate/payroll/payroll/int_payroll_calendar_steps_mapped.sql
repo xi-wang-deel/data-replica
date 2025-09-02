@@ -68,8 +68,10 @@ embedded_payslip_published as (
         payroll_event_external_id,
         min(payslip_published_at) as first_payslip_published_at,
         max(payslip_published_at) as last_payslip_published_at
-    from {{ ref('int_payslip_enriched') }}
-    where has_embedded_payroll_enabled
+    from {{ ref('int_payslip_excl_deelers') }}
+    where
+        has_embedded_payroll_enabled
+        and payslip_deleted_at is null
     group by payroll_event_external_id
 ),
 

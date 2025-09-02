@@ -85,7 +85,8 @@ payslips as (
         payslip_created_at as last_payslip_created_at,
         payslip_published_at as last_payslip_published_at,
         payslip_publishing_status = 'on_time' or payslip_publishing_status = 'early' as is_payslip_published_on_time
-    from {{ ref('int_payslip_enriched') }}
+    from {{ ref('int_payslip_excl_deelers') }}
+    where payslip_deleted_at is null
     qualify row_number() over (partition by payroll_event_external_id, contract_oid order by payslip_created_at desc) = 1
 ),
 

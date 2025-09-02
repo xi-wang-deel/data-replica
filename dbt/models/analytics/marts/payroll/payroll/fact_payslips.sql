@@ -74,7 +74,8 @@ with final as (
         payslip_published_at,
         payslip_updated_at
 
-    from {{ ref('int_payslip_enriched') }}
+    from {{ ref('int_payslip_excl_deelers') }}
+    where payslip_deleted_at is null
 )
 
 select *

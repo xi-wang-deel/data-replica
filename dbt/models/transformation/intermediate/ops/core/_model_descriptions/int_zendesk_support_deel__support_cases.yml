@@ -197,10 +197,6 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_case_metrics__time_to_close_calendar_seconds") }}
 
-      - name: agent_time_to_close_business_seconds
-
-      - name: ai_time_to_close_calendar_seconds
-
       - name: total_next_reply_time_business_seconds
         description: |
           {{ doc("int_zendesk_support_deel__support_case_metrics__total_next_reply_time_business_seconds") }}
@@ -249,10 +245,6 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__agent_support_started_at") }}
 
-      - name: agent_support_closed_at
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__agent_support_closed_at") }}
-
       - name: ai_support_started_at
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__ai_support_started_at") }}
@@ -260,22 +252,6 @@ models:
       - name: ai_support_closed_at
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__ai_support_closed_at") }}
-
-      - name: agent_time_to_close_business_seconds
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__agent_time_to_close_business_seconds") }}
-
-      - name: agent_time_to_close_calendar_seconds
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__agent_time_to_close_calendar_seconds") }}
-
-      - name: ai_time_to_close_business_seconds
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__ai_time_to_close_business_seconds") }}
-
-      - name: ai_time_to_close_calendar_seconds
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__ai_time_to_close_calendar_seconds") }}
 
       - name: case_type
         description: |
@@ -315,4 +291,64 @@ models:
 
       - name: jira_number_of_agent_internal_comments
         description: |
-          {{ doc("int_jira_deel_issues__number_of_comments") }}         
+          {{ doc("int_jira_deel_issues__number_of_comments") }}
+
+      - name: distinct_zd_agents
+        description: "TBD"
+
+      - name: primary_product_code
+        description: "TBD"
+
+      - name: last_issue_status
+        description: "TBD"
+
+      - name: worker_type
+        description: "TBD"
+
+      - name: product_team
+        description: "TBD"
+
+      - name: requester_id
+        description: "TBD"
+
+      - name: product_vertical
+        description: "TBD"
+
+      - name: domain
+        description: "TBD"
+
+      - name: organization_id
+        description: "TBD"
+
+      - name: payroll_event_id
+        description: "TBD"
+
+      - name: escalations
+        description: "TBD"
+
+      - name: last_ticket_status
+        description: "TBD"
+
+      - name: is_fully_handled_by_l1
+        description: "TBD"
+
+      - name: distinct_jira_agents
+        description: "TBD"
+
+      - name: business_unit
+        description: "TBD"
+
+      - name: support_case_status
+        description: "TBD"
+
+      - name: initial_group_category
+        description: "TBD"
+
+      - name: requester_email
+        description: "TBD"
+
+      - name: employee_contract_id
+        description: "TBD"
+
+      - name: solved_excl_pf_issues_at
+        description: "TBD"

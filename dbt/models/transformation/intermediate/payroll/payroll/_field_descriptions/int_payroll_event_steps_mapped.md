@@ -91,3 +91,19 @@ Payroll cycle start date added to the payroll calendar
 {% docs int_payroll_event_steps_mapped__payroll_payment_method %}
 Identify the company responsible for paying workers (DEEL or SELF/client)
 {% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__is_first_regular_cycle %}
+TRUE for the first payroll regular cycle
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__is_first_parallel_cycle %}
+TRUE for the first payroll parallel cycle
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__is_deel_liabilities_report_uploaded %}
+TRUE if the deel liability report was uploaded in the cycle
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__is_gpgl_report_uploaded %}
+TRUE if the GL general ledger report was uploaded for GP cycles
+{% enddocs %}

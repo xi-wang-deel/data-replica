@@ -13,6 +13,8 @@ models:
         data_tests:
           - unique
           - not_null
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_calendar_id") }}
 
       - name: updated_at
         description: |
@@ -41,3 +43,7 @@ models:
       - name: payslips_published_date
         description: |
           {{ doc("deel_employment_payroll_calendar__payslips_published_date") }}
+
+      - name: pay_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__pay_date") }}

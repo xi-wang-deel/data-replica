@@ -60,11 +60,12 @@ int_payslip_enriched as (
             order by payslip_published_at
         ) as next_payslip_published_at
     from
-        {{ ref('int_payslip_enriched') }}
+        {{ ref('int_payslip_excl_deelers') }}
     where
         payroll_event_type = 'REGULAR'
         and net_pay > 0
         and payslip_published_at is not null
+        and payslip_deleted_at is null
 ),
 
 jira_assignees as (

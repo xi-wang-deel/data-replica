@@ -16,7 +16,7 @@ models:
           - not_null
           - unique
 
-      - name: updated_at
+      - name: calendar_updated_at
         description: |
           {{ doc("deel_employment_payroll_calendar__updated_at") }}
 
@@ -142,4 +142,100 @@ models:
 
       - name: payroll_payment_method
         description: |
-          {{ doc("int_payroll_event_steps_mapped__payroll_payment_method") }}          
+          {{ doc("int_payroll_event_steps_mapped__payroll_payment_method") }} 
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("int_payroll_events__cycle_end_date") }}         
+
+      - name: payroll_calendar_id
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_calendar_id") }}                   
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("int_payroll_events__payroll_event_type") }}         
+
+      - name: is_first_regular_cycle
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__is_first_regular_cycle") }}                   
+
+      - name: payment_receipt_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payment_receipt_date") }}         
+
+      - name: expected_pay_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__pay_date") }}                   
+
+      - name: cycle_action_state
+        description: |
+          {{ doc("int_payroll_events__action_state") }}         
+
+      - name: is_deel_liabilities_report_uploaded
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__is_deel_liabilities_report_uploaded") }}                   
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("int_payroll_events__is_payroll_entity_setting_active") }}         
+
+      - name: payroll_event_created_at
+        description: |
+          {{ doc("int_payroll_events__payroll_event_created_at") }}                   
+
+      - name: experience_type
+        description: |
+          {{ doc("int_payroll_events__experience_type") }}         
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("int_payroll_events__cycle_lock_at") }}                   
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("int_payroll_events__is_soft_gp_enabled") }}         
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("int_payroll_events__cycle_start_date") }}                   
+
+      - name: is_first_parallel_cycle
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__is_first_parallel_cycle") }}         
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("int_payroll_events__payroll_settings_id") }}                   
+
+      - name: cycle_state
+        description: |
+          {{ doc("int_payroll_events__state") }}         
+
+      - name: cycle_type
+        description: |
+          {{ doc("int_payroll_events__cycle_type") }}                   
+
+      - name: calendar_updated_at
+        description: |
+          {{ doc("deel_employment_payroll_calendar__updated_at") }}         
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_payroll_events__payroll_legal_entity_id") }}                   
+
+      - name: is_gpgl_report_uploaded
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__is_gpgl_report_uploaded") }}         
+
+      - name: icp_id
+        description: |
+          {{ doc("int_payroll_events__icp_id") }}                   
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("int_payroll_events__payroll_cycle_reference") }}         
+
+      - name: payroll_schedule_id
+        description: |
+          {{ doc("int_payroll_events__payroll_schedule_id") }}                   

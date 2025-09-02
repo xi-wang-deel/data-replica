@@ -66,8 +66,7 @@ models:
           {{ doc("int_zendesk_support_deel__support_cases__groups_list") }}
 
       - name: escalations
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__escalations") }}
+        description: "TBD"
 
       - name: final_escalation_group
         description: |
@@ -225,8 +224,7 @@ models:
           {{ doc("int_zendesk_support_deel__support_cases__agent_support_started_at") }}
 
       - name: agent_support_closed_at
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__agent_support_closed_at") }}
+        description: "TBD"
 
       - name: ai_support_started_at
         description: |
@@ -237,20 +235,16 @@ models:
           {{ doc("int_zendesk_support_deel__support_cases__ai_support_closed_at") }}
 
       - name: agent_time_to_close_business_seconds
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__agent_time_to_close_business_seconds") }}
+        description: "TBD"
 
       - name: agent_time_to_close_calendar_seconds
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__agent_time_to_close_calendar_seconds") }}
+        description: "TBD"
 
       - name: ai_time_to_close_business_seconds
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__ai_time_to_close_business_seconds") }}
+        description: "TBD"
 
       - name: ai_time_to_close_calendar_seconds
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__ai_time_to_close_calendar_seconds") }}
+        description: "TBD"
 
       - name: case_type
         description: |
