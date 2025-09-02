@@ -85,7 +85,7 @@ class KubernetesJobOperatorWithWait(EksPodOperator):
 
 
 default_args = {
-    'owner': get_owner('data_platform'),
+    'owner': get_owner('dba'),
     'start_date': START_DATE,
     'retries': 1,
     'retry_delay': timedelta(minutes=5),

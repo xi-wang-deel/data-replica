@@ -21,6 +21,8 @@ import requests
 
 TEST_SLACK_CHANNEL = "C06E8Q1SF1R"  # test-airflow-alert
 DATA_PIPELINE_CHANNEL = "C06BXR86VJ7"  # data-pipeline-error-alerts
+DATA_PRODUCTS_CHANNEL = "C095P7QARK4"  # alerts-data-products-prod
+AI_PROJECTS_CHANNEL = "C06AAUXM2E5"  # ai-project-alerts
 
 
 class SlackMessages:
@@ -184,7 +186,7 @@ class SlackMessages:
             # )
 
         slack_msg = """
-            :poop: Hi {owner_slack_id}, the *{dag}* dag failed! {emoji}
+            :warninglight: Hi {owner_slack_id}, the *{dag}* dag failed! {emoji}
             *Task*: {task}
             *Execution Time*: {exec_date}
             :scroll: {log_url}
@@ -215,16 +217,21 @@ class SlackMessages:
             self.send_message(message=slack_msg, context=context)
 
         if dag_id.startswith("ds_project_"):
-            channel = "C06AAUXM2E5" if self.is_prod else TEST_SLACK_CHANNEL  # ai-project-alerts
+            channel = AI_PROJECTS_CHANNEL if self.is_prod else TEST_SLACK_CHANNEL
             self.send_message(message=slack_msg, context=context, channel=channel)
 
         if context.get("dag").owner == "Data Fintech IC Forecast Monitoring":
-            main_channel = get_owner_slack_id(owner_name="fintech_ic_forecast", object="channel")
+            main_channel = get_owner_slack_id(owner_name="Data Fintech IC Forecast Monitoring", object="channel")
             channel = main_channel if self.is_prod else TEST_SLACK_CHANNEL
             self.send_message(message=slack_msg, context=context, channel=channel)
 
         if "customer-data-product" in tags:
-            channel = "C095P7QARK4" if self.is_prod else TEST_SLACK_CHANNEL
+            channel = DATA_PRODUCTS_CHANNEL if self.is_prod else TEST_SLACK_CHANNEL
+            self.send_message(message=slack_msg, context=context, channel=channel)
+
+        if context.get("dag").owner == "DBA":
+            main_channel = get_owner_slack_id(owner_name="DBA", object="channel")
+            channel = main_channel if self.is_prod else TEST_SLACK_CHANNEL
             self.send_message(message=slack_msg, context=context, channel=channel)
 
         return

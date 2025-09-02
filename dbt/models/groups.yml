@@ -94,6 +94,6 @@ groups:
 
   - name: dba
     owner:
-      name: DBA Monitoring for Airflow
+      name: DBA
       slack_group_id: S060C3EQ29L
       channel: C029AJ6Q6KC #dev-processes
