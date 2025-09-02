@@ -26,8 +26,8 @@ with final as (
         status,
 
         -- Removed from source
-        null::varchar as fee_title,
-        null::varchar as fee_description,
+        fee_type,
+        fee_value,
 
         work_order_status,
         work_order_hirer_signer_ip,

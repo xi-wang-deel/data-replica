@@ -32,8 +32,8 @@ final as (
 
         -- Strings
         vr.status,
-        vr.fee_title,
-        vr.fee_description,
+        vr.fee_type,
+        vr.fee_value,
         vr.work_order_status,
         vr.work_order_hirer_signer_ip,
         vr.work_order_vendor_signer_ip,

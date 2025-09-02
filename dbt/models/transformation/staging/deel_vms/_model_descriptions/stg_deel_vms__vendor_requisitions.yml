@@ -42,13 +42,13 @@ models:
         description: |
           {{ doc("stg_deel_vms__vendor_requisitions__vendor_id") }}
 
-      - name: fee_description
+      - name: fee_type
         description: |
-          {{ doc("stg_deel_vms__vendor_requisitions__fee_description") }}
+          {{ doc("stg_deel_vms__vendor_requisitions__fee_type") }}
 
-      - name: fee_title
+      - name: fee_value
         description: |
-          {{ doc("stg_deel_vms__vendor_requisitions__fee_title") }}
+          {{ doc("stg_deel_vms__vendor_requisitions__fee_value") }}
 
       - name: created_at
         description: |

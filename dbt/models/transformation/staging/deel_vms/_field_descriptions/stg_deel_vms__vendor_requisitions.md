@@ -28,12 +28,12 @@ Reference to the Profile entity
 Reference to the Vendor entity
 {% enddocs %}
 
-{% docs stg_deel_vms__vendor_requisitions__fee_description %}
-Copy vendor fee description
+{% docs stg_deel_vms__vendor_requisitions__fee_type %}
+Copy vendor fee type
 {% enddocs %}
 
-{% docs stg_deel_vms__vendor_requisitions__fee_title %}
-Copy of vendor fee title
+{% docs stg_deel_vms__vendor_requisitions__fee_value %}
+Copy of vendor fee value
 {% enddocs %}
 
 {% docs stg_deel_vms__vendor_requisitions__created_at %}

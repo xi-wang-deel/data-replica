@@ -78,18 +78,18 @@ view: dim_vendor_requisitions {
     description: "Reference to the Profile entity"
   }
 
-  dimension: fee_title {
+  dimension: fee_type {
     group_label: "Vendor Requisition data"
     type: string
-    sql: ${TABLE}.fee_title ;;
-    description: "Copy of vendor fee title"
+    sql: ${TABLE}.fee_type ;;
+    description: "Copy of vendor fee type"
   }
 
-  dimension: fee_description {
+  dimension: fee_value {
     group_label: "Vendor Requisition data"
     type: string
-    sql: ${TABLE}.fee_description ;;
-    description: "Copy vendor fee description"
+    sql: ${TABLE}.fee_value ;;
+    description: "Copy vendor fee value"
   }
 
   dimension_group: created_at {
