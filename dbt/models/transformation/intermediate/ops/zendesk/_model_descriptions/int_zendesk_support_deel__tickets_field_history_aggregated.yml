@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_group_category_ever") }}
 
+      - name: first_group_subcategory_ever
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_group_subcategory_ever") }}
+
       - name: first_group_ever
         description: |
           {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_group_ever") }}

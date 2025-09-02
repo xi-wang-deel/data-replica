@@ -62,6 +62,7 @@ final as (
         nullif(ticket_field_history.assigned_user_name, 'null') as assigned_user_name,
         nullif(ticket_field_history.assigned_group_name, 'null') as assigned_group_name,
         groups.group_category as assigned_group_category,
+        groups.group_subcategory as assigned_group_subcategory,
         nullif(ticket_field_history.ticket_status, 'null') as ticket_status,
         ticket_field_history.previous_field_value,
 

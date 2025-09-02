@@ -105,7 +105,8 @@ group_positions as (
             else last_group_ever_base
         end as last_group_ever,
         max(iff(field_sequence_order_desc = 1, assigned_group_category, null)) as last_group_category_ever,
-        max(iff(field_sequence_order_asc = 1, assigned_group_category, null)) as first_group_category_ever
+        max(iff(field_sequence_order_asc = 1, assigned_group_category, null)) as first_group_category_ever,
+        max(iff(field_sequence_order_asc = 1, assigned_group_subcategory, null)) as first_group_subcategory_ever
     from
         tickets_field_history
     where field_name = 'group_id'
@@ -267,6 +268,7 @@ final as (
         groups.last_group_ever,
         groups.last_group_category_ever,
         groups.first_group_category_ever,
+        groups.first_group_subcategory_ever,
         still_active.deel_advance_decision,
         still_active.poa_decision,
         still_active.eor_quote_decision,

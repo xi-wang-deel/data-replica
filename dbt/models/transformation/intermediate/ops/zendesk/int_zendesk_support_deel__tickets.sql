@@ -361,6 +361,7 @@ final as (
         t.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
         t.can_be_handled_by_the_support_team,
         t.is_long_process_workbench_link_valid,
+        t.is_ae_leading_the_convo,
         t.reason_for_incident_and_action,
         t.incident_comment,
         t.what_action_is_required_from_payroll,
@@ -532,7 +533,6 @@ final as (
         iff(tg.is_tagged_auto_closed = true, true, false) as has_autoclosed_tag,
         iff(tg.is_tagged_ai_sentiment = true, true, false) as has_ai_sentiment_tag,
         iff(tg.is_tagged_negative_sentiment = true, true, false) as has_negative_sentiment_tag,
-        field_history.last_group_category_ever,
         iff(tg.is_tagged_l1_voice_email = true, true, false) as has_l1_voice_mail_tag,
         iff(tg.is_tagged_scheduled_call = true, true, false) as has_scheduled_call_tag,
         tg.is_tagged_cx_escalated_to_external_teams_max_at as max_escalated_at, --This has all Escalations Stamps
@@ -579,6 +579,8 @@ final as (
         field_history.second_group_ever,
         field_history.last_group_ever,
         field_history.first_group_category_ever,
+        field_history.last_group_category_ever,
+        field_history.first_group_subcategory_ever,
         escalated_gp.last_group_ever as escalated_ticket_last_group_ever,
         coalesce(escalated_gp.last_group_ever, field_history.last_group_ever) as last_group_ever_incl_escalated_ticket,
 

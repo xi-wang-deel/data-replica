@@ -344,6 +344,7 @@ final as (
         tickets.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
         tickets.can_be_handled_by_the_support_team,
         tickets.is_long_process_workbench_link_valid,
+        tickets.is_ae_leading_the_convo,
         b.is_active as brand_is_active,
         b.is_default as brand_is_default,
         (coalesce(tickets.custom_root_cause_support, '') in {{ spam_rc_list }}) as is_spam_root_cause,

@@ -79,6 +79,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel_tickets_field_history__assigned_group_category") }}
 
+      - name: assigned_group_subcategory
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets_field_history__assigned_group_subcategory") }}
+
       - name: ticket_status
         description: |
           {{ doc("int_zendesk_support_deel_tickets_field_history__ticket_status") }}

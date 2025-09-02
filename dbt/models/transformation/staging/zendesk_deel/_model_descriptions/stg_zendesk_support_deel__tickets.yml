@@ -337,6 +337,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__zd_app_ai_urgency_detector_flow") }}
 
+      - name: is_ae_leading_the_convo
+        description: |
+          {{ doc("zendesk_support_deel_tickets__is_ae_leading_the_convo") }}
+
       - name: is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment
         description: |
           {{ doc("zendesk_support_deel_tickets__is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment") }}

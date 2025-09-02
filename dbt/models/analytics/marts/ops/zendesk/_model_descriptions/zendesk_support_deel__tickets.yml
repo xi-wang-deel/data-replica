@@ -286,6 +286,10 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__is_long_process_workbench_link_valid") }}
 
+    - name: is_ae_leading_the_convo
+      description: |
+        {{ doc("zendesk_support_deel_tickets__is_ae_leading_the_convo") }}
+
     - name: deel_advance_decision
       description: |
         {{ doc("zendesk_support_deel_tickets__deel_advance_decision") }}
@@ -401,6 +405,14 @@ models:
     - name: first_group_ever
       description: |
         {{ doc("int_zendesk_support_deel__tickets__first_group_ever") }}
+
+    - name: first_group_category_ever
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets__first_group_category_ever") }}
+
+    - name: first_group_subcategory_ever
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets__first_group_subcategory_ever") }}
 
     - name: first_proactive_call_assignee_name
       description: |

@@ -508,6 +508,18 @@ Custom field to indicate whether the Support AI posted the urgency message in th
 Custom field to indicate whether the tickets are being checked by the AI to detect the urgency
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__is_ae_leading_the_convo %} 
+Indicates whether the Account Executive (AE) is already leading the conversation on a ticket that sits in the Scale Pooled group.  
+
+This field comes from a checkbox in Zendesk called **“AE leading convo”**, added by the CXAA team for the Scale CSM team. Its purpose is to provide cleaner data for reporting by marking tickets where AEs are already engaged, so these tickets can be excluded from SLA and performance metrics.  
+
+**Key points:**  
+- Checking this box **does not stop SLA clocks**.  
+- Tickets **cannot be rerouted** from Zendesk to Gainsight.  
+- Primarily used for **accurate reporting and performance reviews**.  
+- Ultimate solution is AE enablement; this checkbox is a temporary measure to reduce noise in reporting.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__manual_long_process_category %} 
 Custom field to indicate the type of manual long process of the ticket
 {% enddocs %}

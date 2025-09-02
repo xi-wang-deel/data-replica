@@ -182,6 +182,7 @@ with final as (
         tic.custom_ai_urgency_check as zd_app_ai_urgency_check,
         tic.custom_ai_urgency_comment_posted as zd_app_ai_urgency_comment_posted,
         tic.custom_ticket_in_ai_urgency_detector_flow as zd_app_ai_urgency_detector_flow,
+        tic.custom_ae_leading_convo as is_ae_leading_the_convo,
         case
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'potential_payroll_qa_error' then true
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'no_potential_payroll_qa_error' then false

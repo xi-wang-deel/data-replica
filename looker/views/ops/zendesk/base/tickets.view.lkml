@@ -1775,6 +1775,20 @@ view: tickets{
       description: "First Group ever assigned to ticket"
     }
 
+    dimension: first_group_category_ever {
+      group_label: "Group History"
+      type: string
+      sql: ${TABLE}.first_group_category_ever ;;
+      description: "First Group Category ever assigned to ticket"
+    }
+
+    dimension: first_group_subcategory_ever {
+      group_label: "Group History"
+      type: string
+      sql: ${TABLE}.first_group_subcategory_ever ;;
+      description: "First Group SubCategory ever assigned to ticket"
+    }
+
     dimension: second_group_ever {
       group_label: "Group History"
       type: string
@@ -1955,6 +1969,22 @@ view: tickets{
       type: yesno
       sql: ${TABLE}.is_long_process_workbench_link_valid;;
       description: "Indicates if the long process tracker workbench link field contains a valid URL that matches the expected format: 'https://admin.deel.network/ops-workbench/'."
+    }
+
+    dimension: is_ae_leading_the_convo {
+      label: "Is AE leading the Convo?"
+      group_label: "Success"
+      type: yesno
+      sql: ${TABLE}.is_ae_leading_the_convo;;
+      description: "Indicates whether the Account Executive (AE) is already leading the conversation on a ticket that sits in the Scale Pooled group.
+
+                    This field comes from a checkbox in Zendesk called **“AE leading convo”**, added by the CXAA team for the Scale CSM team. Its purpose is to provide cleaner data for reporting by marking tickets where AEs are already engaged, so these tickets can be excluded from SLA and performance metrics.
+
+                    **Key points:**
+                    - Checking this box **does not stop SLA clocks**.
+                    - Tickets **cannot be rerouted** from Zendesk to Gainsight.
+                    - Primarily used for **accurate reporting and performance reviews**.
+                    - Ultimate solution is AE enablement; this checkbox is a temporary measure to reduce noise in reporting."
     }
 
     ########## COMMENTS ##### #####

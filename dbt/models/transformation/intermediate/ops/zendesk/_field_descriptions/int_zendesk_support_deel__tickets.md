@@ -210,6 +210,10 @@ Most recent group category on the ticket
 First group category on the ticket
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__tickets__first_group_subcategory_ever %}
+First group subcategory on the ticket
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__tickets__first_group_id_ever %}
 Unique ID of the first group on the ticket
 {% enddocs %}
