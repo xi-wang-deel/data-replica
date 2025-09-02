@@ -253,6 +253,14 @@ view: fact_ops_support_cases {
     description: "Number of transfers within the support case"
   }
 
+  dimension: ih_requests {
+    group_label: "Movements"
+    label: "IH Requests"
+    type: number
+    sql: ${TABLE}.ih_requests ;;
+    description: "Number of Internal Help requests within the support case"
+  }
+
   dimension: follow_ups {
     group_label: "Movements"
     type: number

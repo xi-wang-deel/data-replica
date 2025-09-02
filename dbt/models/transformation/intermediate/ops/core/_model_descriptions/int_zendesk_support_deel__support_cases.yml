@@ -291,7 +291,23 @@ models:
 
       - name: jira_number_of_agent_internal_comments
         description: |
-          {{ doc("int_jira_deel_issues__number_of_comments") }}
+          {{ doc("int_jira_deel_issues__number_of_comments") }}         
+
+      - name: open_zd_tickets
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__open_zd_tickets") }}
+
+      - name: open_jira_issues
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__open_jira_issues") }} 
+
+      - name: open_wb_tasks
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__open_wb_tasks") }} 
+
+      - name: open_gs_ctas
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__open_gs_ctas") }}
 
       - name: distinct_zd_agents
         description: "TBD"

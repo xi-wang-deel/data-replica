@@ -40,10 +40,13 @@ tickets as (
         ) as escalated_from_ticket_id,
         t.follow_up_from_ticket_id,
         iff(follow_up_from_ticket_id_filtered is not null, null, t.transferred_from_ticket_id) as transferred_from_ticket_id,
+        t.internal_request_original_ticket_id,
         t.deel_ai_conversation_id,
         t.escalator_user_id,
+        t.submitter_id,
         t.created_at,
         t.status,
+        t.support_internal_help_request_type,
         coalesce(lower(replace(t.first_group_category_ever, ' ', '_')), 'unknown_group') as first_group_category,
         g.group_subcategory_lower as first_group_subcategory,
         coalesce(g.group_level, 'Unknown') as first_group_level,
@@ -55,6 +58,7 @@ tickets as (
         t.solved_at,
         t.escalation_declined_user_id,
         t.escalation_decline_reason,
+        (t.form_name = 'Support Internal requests') as is_internal_help,
         t.is_tagged_customer_escalation as is_customer_escalation,
         t.is_tagged_operational_escalation as is_operational_escalation,
         contains(t.all_tags_aggregated, 'support_dsat_ticket') or t.has_tag_dsat_remediation as is_reviews_dsat_ticket,
@@ -89,10 +93,15 @@ jira_escalations as (
 
 workbench_escalations as (
     select
-        *,
-        lower(replace(standardized_team_name, ' ', '_')) as team_name_formatted
-    from {{ ref('int_ops_workbench__task_zendesk_tickets') }}
-    where link_direction = 'zendesk_to_workbench'
+        wb_links.*,
+        lower(replace(wb_links.standardized_team_name, ' ', '_')) as team_name_formatted
+    from {{ ref('int_ops_workbench__task_zendesk_tickets') }} as wb_links
+        left join tickets as t
+            on wb_links.external_zendesk_ticket_id = t.ticket_id
+    where wb_links.link_direction = 'zendesk_to_workbench'
+    -- when tasks were created from tickets with internal help requests, both tickets were linked which caused duplicate tickets movements.
+    -- we use this qualify to remove these duplications and default to the ticket that is NOT internal help
+    qualify row_number() over (partition by wb_links.task_id order by t.is_internal_help) = 1
 ),
 
 gainsight_escalations as (
@@ -120,6 +129,7 @@ original_tickets as (
         escalated_from_ticket_id is null
         and transferred_from_ticket_id is null
         and follow_up_from_ticket_id_filtered is null
+        and internal_request_original_ticket_id is null
         and ticket_id != '2540275' -- weird case where the escalation seemed to happen before the original ticket?
 ),
 /*
@@ -136,7 +146,8 @@ moved_tickets as (
         null as escalated_gainsight_cta_id,
         escalated_from_ticket_id as original_ticket_id,
         'escalation' as movement_type,
-        'zendesk' as tool
+        'zendesk' as tool,
+        escalator_user_id as movement_author_id
     from tickets
     where escalated_from_ticket_id is not null
 
@@ -149,7 +160,8 @@ moved_tickets as (
         null as escalated_gainsight_cta_id,
         ticket_id as original_ticket_id,
         'escalation' as movement_type,
-        'jira' as tool
+        'jira' as tool,
+        null as movement_author_id
     from jira_escalations
 
     union distinct
@@ -161,7 +173,8 @@ moved_tickets as (
         null as escalated_gainsight_cta_id,
         external_zendesk_ticket_id as original_ticket_id,
         'escalation' as movement_type,
-        'workbench' as tool
+        'workbench' as tool,
+        null as movement_author_id
     from workbench_escalations
 
     union distinct
@@ -173,7 +186,8 @@ moved_tickets as (
         cta_id as escalated_gainsight_cta_id,
         ticket_id as original_ticket_id,
         'escalation' as movement_type,
-        'gainsight' as tool
+        'gainsight' as tool,
+        null as movement_author_id
     from gainsight_escalations
 
     union distinct
@@ -185,7 +199,8 @@ moved_tickets as (
         null as escalated_gainsight_cta_id,
         transferred_from_ticket_id as original_ticket_id,
         'transfer' as movement_type,
-        'zendesk' as tool
+        'zendesk' as tool,
+        null as movement_author_id
     from tickets
     where transferred_from_ticket_id is not null
 
@@ -198,9 +213,24 @@ moved_tickets as (
         null as escalated_gainsight_cta_id,
         follow_up_from_ticket_id_filtered as original_ticket_id,
         'follow_up' as movement_type,
-        'zendesk' as tool
+        'zendesk' as tool,
+        submitter_id as movement_author_id
     from tickets
     where follow_up_from_ticket_id_filtered is not null
+
+    union distinct
+
+    select distinct
+        ticket_id as linked_ticket_id,
+        null as escalated_issue_key,
+        null as escalated_wb_task_id,
+        null as escalated_gainsight_cta_id,
+        internal_request_original_ticket_id::numeric as original_ticket_id,
+        'internal_help' as movement_type,
+        'zendesk' as tool,
+        submitter_id as movement_author_id
+    from tickets
+    where internal_request_original_ticket_id is not null
 ),
 
 chain as (
@@ -215,7 +245,8 @@ chain as (
         0 as chain_depth,  -- Initial depth is 0 for the original ticket,
         'zendesk' as tool,
         o.original_ticket_id::string as linked_movement_id,
-        array_construct(o.original_ticket_id::string) as path_nodes
+        array_construct(o.original_ticket_id::string) as path_nodes,
+        null as movement_author_id
     from original_tickets as o -- Only original tickets, no escalation
 
     union all
@@ -231,8 +262,10 @@ chain as (
         t.movement_type as chain_type,
         ec.chain_depth + 1 as chain_depth, -- Increase the depth for each escalation
         t.tool,
-        coalesce(t.linked_ticket_id::string, t.escalated_issue_key::string, t.escalated_wb_task_id::string, t.escalated_gainsight_cta_id::string) as linked_movement_id,
-        array_cat(ec.path_nodes, array_construct(linked_movement_id)) as path_nodes
+        coalesce(t.linked_ticket_id::string, t.escalated_issue_key::string, t.escalated_wb_task_id::string, t.escalated_gainsight_cta_id::string)
+            as linked_movement_id,
+        array_cat(ec.path_nodes, array_construct(linked_movement_id)) as path_nodes,
+        t.movement_author_id
     from moved_tickets as t
         inner join chain as ec
             on t.original_ticket_id = ec.linked_ticket_id  -- Follow the escalation chain
@@ -244,7 +277,7 @@ movements as (
         c.chain_type as movement_type,
         c.original_ticket_id,
         o.deel_ai_conversation_id,
-        iff(movement_type = 'transfer', null, l.escalator_user_id) as movement_author_id, -- we don't yet have a reliable way to get the user doing the transfer
+        c.movement_author_id, -- we don't yet have a reliable way to get the user doing the transfer
         iff(l.is_escalated_from_support, 'L1', o.first_group_level) as moved_from_level,
         coalesce(o.first_group_subcategory, o.first_group_category) as moved_from_group,
         coalesce(l.created_at, j.jira_link_created_at, w.task_created_at, gs.created_at) as moved_at,
@@ -294,6 +327,8 @@ movements as (
             gs.escalation_decline_reason
         ) as escalation_decline_reason,
         case
+            when c.chain_type = 'internal_help'
+                then l.support_internal_help_request_type
             when l.is_tagged_multi_country = true
                 then 'multi_country'
             when l.is_transferred_to_correct_country = true
@@ -400,9 +435,9 @@ joined_movements as (
 
 movements_with_flagged_duplicates as (
 /*
- This CTE flags movements that happen at the same time (within 3 minutes of eachother)
- This mainly happens when multi country escalations happen and a ticket is created for each country.
- */
+    This CTE flags movements that happen at the same time (within 3 minutes of eachother)
+    This mainly happens when multi country escalations happen and a ticket is created for each country.
+    */
     select
         *,
         case
@@ -464,10 +499,10 @@ final as (
             ]
         ) }} as unique_key, -- whilst tickets can be deescalated (so original -> new and new -> original), each movement direction should only happen once
         joined.root_ticket_id,
-        joined.original_ticket_id,
+        joined.original_ticket_id as original_ticket_id,
         joined.original_issue_key,
         joined.original_gainsight_cta_id,
-        joined.linked_ticket_id,
+        joined.linked_ticket_id as linked_ticket_id,
         joined.linked_issue_key,
         joined.linked_wb_task_id,
         joined.linked_gainsight_cta_id,

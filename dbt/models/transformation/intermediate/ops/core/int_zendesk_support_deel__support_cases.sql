@@ -85,13 +85,41 @@ ticket_movement_and_linked_ticket_metrics as (
         min(t.ticket_linked_organization_id) as ticket_linked_organization_id,
         min(t.payroll_affected_employee_email) as payroll_affected_employee_email,
         min(e.event_started_at) as zd_ticket_first_created_at,
-        max(case when e.event_category_activity_rank_desc = 1 then e.event_ended_at end) as solved_at,
-        min_by(
-            e.movement_event_solved_at,
+        max(e.movement_event_solved_at) as max_solved_at,
+        booland_agg(e.movement_event_solved_at is not null) as are_all_movements_solved,
+        count(
+            distinct
+            case
+                when e.movement_event_solved_at is null and e.movement_event_moved_to_tool = 'zendesk'
+                    then e.event_ending_value_raw
+            end
+        ) as open_zd_tickets,
+        count(
+            distinct
+            case
+                when e.movement_event_solved_at is null and e.movement_event_moved_to_tool = 'jira'
+                    then e.event_ending_value_raw
+            end
+        ) as open_jira_issues,
+        count(
+            distinct
+            case
+                when e.movement_event_solved_at is null and e.movement_event_moved_to_tool = 'workbench'
+                    then e.event_ending_value_raw
+            end
+        ) as open_wb_tasks,
+        count(
+            distinct
+            case
+                when e.movement_event_solved_at is null and e.movement_event_moved_to_tool = 'gainsight'
+                    then e.event_ending_value_raw
+            end
+        ) as open_gs_ctas,
+        max(
             case
                 when e.movement_event_moved_to_tool = 'jira' and split(e.event_ending_value_raw, '-')[0] = 'PF'
                     then null
-                else e.event_category_activity_rank_desc
+                else e.movement_event_solved_at
             end
         ) as solved_excl_pf_issues_at,
         count(case when e.event_category in ('escalation', 'transfer', 'deescalation', 'follow_up') then 1 end) as movements,
@@ -99,6 +127,7 @@ ticket_movement_and_linked_ticket_metrics as (
         count(case when e.event_category in ('follow_up') then 1 end) as follow_ups,
         count(case when e.event_category in ('follow_up') and t.requester_role = 'end-user' then 1 end) as follow_ups_by_end_user,
         count(case when e.event_category in ('transfer') then 1 end) as transfers,
+        count(case when e.event_category in ('internal_help') then 1 end) as ih_requests,
         count(distinct e.event_ending_value_raw::string) as distinct_components_involved,
         count(distinct case when e.movement_event_moved_to_tool = 'zendesk' then e.event_ending_value_raw::string end) as distinct_tickets_involved,
         count(distinct case when e.movement_event_moved_to_tool = 'jira' then e.event_ending_value_raw::string end) as distinct_issues_involved,
@@ -158,7 +187,7 @@ other_ticket_metrics as (
         ) as distinct_zd_agents_root_ticket,
         count(
             distinct case
-                when zd_events.event_category = 'assign' and zd_events.root_ticket_id <> zd_events.ticket_id then zd_events.event_starting_value_raw
+                when zd_events.event_category = 'assign' and zd_events.root_ticket_id != zd_events.ticket_id then zd_events.event_starting_value_raw
             end
         ) as distinct_zd_agents_escalated_tickets,
         count(distinct j.jira_assignee_id) as distinct_jira_agents,
@@ -208,18 +237,20 @@ final as (
         requester.email as requester_email,
         last_ticket.status as last_ticket_status,
         last_issue.status_category as last_issue_status,
-        coalesce(
-            case
-                when last_ticket_status in ('solved', 'closed') then 'closed_by_agent'
-                when last_ticket_status is not null then 'open_in_zd'
-            end,
-            case
-                when last_issue_status in ('To Do', 'In Progress') then 'open_in_jira'
-                when last_issue_status = 'Done' then 'closed_by_agent'
-            end
-        ) as support_case_status,
         case
-            when tm.last_group_category = 'Mobility' and root_ticket.zd_rc_0_domain <> 'Mobility'
+            when tm.are_all_movements_solved
+                then 'closed_by_agent'
+            when tm.open_jira_issues > 0
+                then 'open_in_jira'
+            when tm.open_wb_tasks > 0
+                then 'open_in_wb'
+            when tm.open_gs_ctas > 0
+                then 'open_in_gs'
+            when tm.open_zd_tickets > 0
+                then 'open_in_zd'
+        end as support_case_status,
+        case
+            when tm.last_group_category = 'Mobility' and root_ticket.zd_rc_0_domain != 'Mobility'
                 then 'Other Mobility'
             {% for group_category, case_type in case_type_mapping.items() %}
                 when tm.last_group_category = '{{ group_category }}'
@@ -229,12 +260,14 @@ final as (
         end as case_type,
         root_ticket.ds_zd_rc_summary_1 as ai_ticket_issue_summary, -- zendesk ticket summary
         root_ticket.ds_zd_rc_itemised_1 as ai_ticket_issue_itemised, -- zendesk ticket itemised
+
         -- Numerics
         tm.movements,
         tm.escalations,
         tm.follow_ups,
         tm.follow_ups_by_end_user,
         tm.transfers,
+        tm.ih_requests,
         tm.distinct_tickets_involved,
         tm.distinct_issues_involved,
         tm.distinct_wb_tasks_involved,
@@ -270,6 +303,11 @@ final as (
         coalesce(om.distinct_zd_agents_root_ticket, 0) as distinct_agents_root_ticket,
         coalesce(om.distinct_zd_agents_escalated_tickets, 0) + coalesce(om.distinct_jira_agents, 0) as distinct_agents_escalated_tickets,
 
+        tm.open_zd_tickets,
+        tm.open_jira_issues,
+        tm.open_wb_tasks,
+        tm.open_gs_ctas,
+
         deel_ai.conversation_ai_cost_usd,
         om.reopenings_by_end_user,
         om.openings_from_hold,
@@ -283,22 +321,27 @@ final as (
         tm.jira_number_of_agent_internal_comments,
 
         -- Booleans
-        (root_ticket.deel_ai_conversation_id is not null) as was_started_in_ai,
+        (root_ticket.deel_ai_conversation_id is not null) as was_started_in_deel_inbox,
+        (
+            root_ticket.deel_ai_conversation_id is not null
+            and not contains(root_ticket.all_tags_aggregated, 'inhouse_email_flow_without_deel_ai')
+        ) as was_started_in_ai,
         coalesce(
             root_ticket.first_group_category_ever = 'L1 Support'
             and tm.last_group_category = 'L1 Support',
             false
         ) as is_fully_handled_by_l1,
         (root_ticket.outbound_inbound = 'outbound_ticket') as is_outbound,
+        tm.are_all_movements_solved,
 
         -- Timestamps
         om.created_at,
-        tm.solved_at,
+        iff(tm.are_all_movements_solved, tm.max_solved_at, null) as solved_at,
         tm.solved_excl_pf_issues_at,
         iff(was_started_in_ai, tm.zd_ticket_first_created_at, null) as escalated_to_zd_at,
         iff(was_started_in_ai, tm.zd_ticket_first_created_at, om.created_at) as agent_support_started_at,
         iff(was_started_in_ai, om.created_at, null) as ai_support_started_at,
-        coalesce(escalated_to_zd_at, tm.solved_at) as ai_support_closed_at,
+        escalated_to_zd_at as ai_support_closed_at,
 
         -- Semi structured data
         tm.ticket_ids,
@@ -345,7 +388,7 @@ final as (
 
     where
         root_ticket.exclude_from_analytics = false
-        and root_ticket.via_channel_category <> 'internal'
+        and root_ticket.via_channel_category != 'internal'
 )
 
 select *

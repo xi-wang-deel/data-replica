@@ -190,3 +190,15 @@ These do not necessarily have an SLA target and can be used to calculate average
 Number of Speed of Answer metric instances fulfilled by the agent on the ticket on each day.
 These do not necessarily have an SLA target and can be used to calculate average times
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__ih_requests_by_agent %}
+Number of internal help requests made by this agent on this day. Agent is indicated by the submitter on the internal help ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__assistance_ih_requests_by_agent %}
+Number of internal help requests of the assistance type made by this agent on this day. Agent is indicated by the submitter on the internal help ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__reassignment_ih_requests_by_agent %}
+Number of internal help requests of the reassignment type made by this agent on this day. Agent is indicated by the submitter on the internal help ticket
+{% enddocs %}

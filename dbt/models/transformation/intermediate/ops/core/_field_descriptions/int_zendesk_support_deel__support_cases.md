@@ -150,7 +150,7 @@ The channel category of the root ticket
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__support_cases__was_started_in_ai %}
-Boolean to indicate if the support case was initiated with Deel AI and escalated
+Boolean to indicate if the support case was initiated with Deel AI (not just inbox) and escalated
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__support_cases__created_at %}
@@ -223,4 +223,24 @@ If the support case is escalated to an agent, this is the escalation timestamp.
 
 {% docs int_zendesk_support_deel__support_cases__case_type %}
 Categorisation of the support case. This is the Ops department that the support case ends with
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__open_zd_tickets %}
+Number of ZD tickets in the support case that are not closed
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__open_jira_issues %}
+Number of Jira issues in the support case that are not closed
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__open_wb_tasks %}
+Number of WB tasks in the support case that are not closed
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__open_gs_ctas %}
+Number of Gainsight CTAs in the support case that are not closed
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__was_started_in_deel_inbox %}
+Boolean to indicate if the support case started in deel inbox,  ie has a Deel conversation ID. This includes Deel AI and raise an issue
 {% enddocs %}

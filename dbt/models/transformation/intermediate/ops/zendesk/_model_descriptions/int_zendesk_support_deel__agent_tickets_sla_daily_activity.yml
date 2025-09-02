@@ -193,3 +193,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__d_date") }}
 
+      - name: ih_requests_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__ih_requests_by_agent") }}
+
+      - name: assistance_ih_requests_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__assistance_ih_requests_by_agent") }}
+
+      - name: reassignment_ih_requests_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__reassignment_ih_requests_by_agent") }}

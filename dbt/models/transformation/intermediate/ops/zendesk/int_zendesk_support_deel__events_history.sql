@@ -72,13 +72,16 @@ base_tickets as ( -- get the created date of the ticket
 
 chat_sessions as (
     select
-        ticket_id,
-        chat_id,
-        min(created) as chat_started_at,
-        max(created) as chat_ended_at,
-        max(case when role = 'agent' then user_id end) as agent_user_id,
-        max(case when role = 'agent' then user_name end) as agent_user_name
-    from base_conversation
+        c.ticket_id,
+        t.created_at,
+        c.chat_id,
+        min(c.created) as chat_started_at,
+        greatest_ignore_nulls(max(c.created), t.created_at) as chat_ended_at, -- for chats created before the ticket, cover the gap between chats ending a few seconds before ticket creation
+        max(case when c.role = 'agent' then c.user_id end) as agent_user_id,
+        max(case when c.role = 'agent' then c.user_name end) as agent_user_name
+    from base_conversation as c
+    left join base_tickets as t
+        on c.ticket_id = t.ticket_id
     group by all
 ),
 

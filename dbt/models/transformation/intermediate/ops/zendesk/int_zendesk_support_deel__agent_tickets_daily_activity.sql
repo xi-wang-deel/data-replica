@@ -78,13 +78,13 @@ ticket_movement_history as (
     select
         *,
         row_number()
-            over (partition by event_starting_value_raw order by event_started_at asc)
+            over (partition by event_starting_value_raw, event_category order by event_started_at asc)
             as original_ticket_escalation_order_asc
     from
         events_history
 
     where
-        event_category = 'escalation'
+        event_category in ('escalation', 'internal_help')
         and movement_event_moved_from_tool = 'zendesk'
 ),
 
@@ -152,6 +152,21 @@ ticket_escalations as (
         boolor_agg(original_ticket_escalation_order_asc = 1) as was_first_escalated_by_agent
     from
         ticket_movement_history
+    where event_category = 'escalation'
+    group by all
+),
+
+internal_help_requests as (
+    select
+        event_starting_value_raw::string as ticket_id,
+        coalesce(nullif(author_user_id::string, '-1'), event_assigned_agent_id, 'no_user_attributed') as internal_help_user_id,
+        date_trunc('day', event_started_at) as internal_help_date,
+        count(*) as ih_requests,
+        count_if(movement_event_subcategory = 'assistance_request') as assistance_ih_requests,
+        count_if(movement_event_subcategory = 'reassignment_request') as reassignment_ih_requests
+    from
+        ticket_movement_history
+    where event_category = 'internal_help'
     group by all
 ),
 
@@ -353,6 +368,14 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         'productivity' as type
     from
         productivity_actions
+    union distinct
+    select
+        ticket_id,
+        internal_help_user_id::string as user_id,
+        internal_help_date as date,
+        'internal_help' as type
+    from
+        internal_help_requests
 ),
 
 final as (
@@ -470,6 +493,11 @@ final as (
         coalesce(escalations.zendesk_incorrect_escalations, 0) as incorrect_escalations_to_zd_by_agent,
         coalesce(escalations.jira_incorrect_escalations, 0) as incorrect_escalations_to_jira_by_agent,
 
+        -- g. internal help
+        coalesce(ih_requests.ih_requests, 0) as ih_requests_by_agent,
+        coalesce(ih_requests.assistance_ih_requests, 0) as assistance_ih_requests_by_agent,
+        coalesce(ih_requests.reassignment_ih_requests, 0) as reassignment_ih_requests_by_agent,
+
         -- Falcon flags
         max(sla_activity.days_since_frt_first_breached_and_still_unreplied) as days_since_frt_first_breached_and_still_unreplied,
         max(sla_activity.days_since_nrt_first_breached_and_still_unreplied) as days_since_nrt_first_breached_and_still_unreplied,
@@ -551,6 +579,12 @@ final as (
                 t.ticket_id = escalations.ticket_id
                 and date_spine.date = escalations.escalation_date
                 and ta.user_id = escalations.escalation_user_id
+        -- joins internal help for each ticket x user on the day that it happened
+        left join internal_help_requests as ih_requests
+            on
+                t.ticket_id = ih_requests.ticket_id
+                and date_spine.date = ih_requests.internal_help_date
+                and ta.user_id = ih_requests.internal_help_user_id
         -- joins aisat tickets count for each ticket x user on the day that it happened
         left join ticket_aisat_scores as aisat
             on

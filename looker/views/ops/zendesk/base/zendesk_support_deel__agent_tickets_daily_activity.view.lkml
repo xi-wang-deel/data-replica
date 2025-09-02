@@ -470,6 +470,26 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
     hidden: yes
   }
 
+  dimension: ih_requests_by_agent {
+    type: number
+    sql: ${TABLE}.ih_requests_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: assistance_ih_requests_by_agent {
+    type: number
+    sql: ${TABLE}.assistance_ih_requests_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: reassignment_ih_requests_by_agent {
+    type: number
+    sql: ${TABLE}.reassignment_ih_requests_by_agent ;;
+    description: ""
+    hidden: yes
+  }
 
   dimension: was_first_solved_by_agent {
     type: yesno

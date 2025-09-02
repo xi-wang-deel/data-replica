@@ -122,6 +122,11 @@ final as (
         a.incorrect_escalations_to_jira_by_agent,
         a.incorrect_escalations_to_zd_by_agent + a.incorrect_escalations_to_jira_by_agent as incorrect_escalations_by_agent,
 
+        -- g. internal help
+        a.ih_requests_by_agent,
+        a.assistance_ih_requests_by_agent,
+        a.reassignment_ih_requests_by_agent,
+
         -- Booleans
         a.was_first_solved_by_agent,
         a.was_finally_solved_by_agent,

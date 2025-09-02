@@ -86,6 +86,7 @@ view: +fact_ops_support_cases {
       escalations,
       follow_ups,
       transfers,
+      ih_requests,
       escalated_groups_list,
       ticket_ids
     ]
@@ -156,6 +157,13 @@ view: +fact_ops_support_cases {
     type: yesno
     sql: ${escalations} > 0 ;;
     description: "Boolean to show if the support case has zendesk escalations (ie. an agent escalated the case in Zendesk)"
+  }
+
+  dimension: has_zendesk_ih_requests {
+    group_label: "Movements"
+    type: yesno
+    sql: ${ih_requests} > 0 ;;
+    description: "Boolean to show if the support case has zendesk IH requests (ie. an agent requested help from another agent)"
   }
 
   dimension: has_zendesk_transfers {
@@ -749,6 +757,16 @@ view: +fact_ops_support_cases {
     drill_fields: [escalations*]
   }
 
+  measure: count_support_cases_with_zd_ih_requests {
+    label: "Count Cases with ZD IH Requests"
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Internal Help"
+    filters: [has_zendesk_ih_requests: "yes"]
+    description: "Unique count of support cases that had internal help requested on them."
+    drill_fields: [escalations*]
+  }
+
   measure: count_support_cases_with_zd_follow_ups {
     label: "Count Cases with ZD Follow-ups"
     type: count_distinct
@@ -804,6 +822,15 @@ view: +fact_ops_support_cases {
     sql: ${transfers} ;;
     group_label: "Transfers"
     description: "Total number of ZD transfers across the support cases"
+    drill_fields: [escalations*]
+  }
+
+  measure: sum_zd_ih_requests {
+    label: "Count ZD IH Requests"
+    type: sum
+    sql: ${ih_requests} ;;
+    group_label: "Internal Help"
+    description: "Total number of ZD IH requests across the support cases"
     drill_fields: [escalations*]
   }
 

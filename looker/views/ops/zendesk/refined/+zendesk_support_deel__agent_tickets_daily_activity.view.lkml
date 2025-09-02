@@ -830,12 +830,52 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     drill_fields: [escalation_details*]
   }
 
+  measure: count_tickets_with_assistance_ih_requests {
+    label: "Distinct # Tickets with Assistance IH"
+    group_label: "ZD Internal Help"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [assistance_ih_requests_by_agent: "> 0"]
+    description: "Number of tickets with Assistance IH requests"
+    drill_fields: [escalation_details*]
+  }
+
+  measure: count_tickets_with_reassignment_ih_requests {
+    label: "Distinct # Tickets with Reassignments IH"
+    group_label: "ZD Internal Help"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [reassignment_ih_requests_by_agent: "> 0"]
+    description: "Number of tickets with Reassignments IH requests"
+    drill_fields: [escalation_details*]
+  }
+
   measure: pct_assigned_tickets_escalated {
     label: "Escalation Rate"
     group_label: "ZD Escalations"
     type: number
     sql: ${count_tickets_with_escalations} / nullif(${count_tickets_assigned_to_agent}, 0);;
     description: "Proportion of tickets assigned to the agent that were escalated by the agent."
+    value_format_name: percent_2
+    drill_fields: [escalation_details*]
+  }
+
+  measure: pct_assigned_tickets_assistance_ih_requested {
+    label: "IH Assistance Rate"
+    group_label: "ZD Internal Help"
+    type: number
+    sql: ${count_tickets_with_assistance_ih_requests} / nullif(${count_tickets_assigned_to_agent}, 0);;
+    description: "Proportion of tickets assigned to the agent that had assistance IH requests"
+    value_format_name: percent_2
+    drill_fields: [escalation_details*]
+  }
+
+  measure: pct_assigned_tickets_reassignment_ih_requested {
+    label: "IH Reassignment Rate"
+    group_label: "ZD Internal Help"
+    type: number
+    sql: ${count_tickets_with_reassignment_ih_requests} / nullif(${count_tickets_assigned_to_agent}, 0);;
+    description: "Proportion of tickets assigned to the agent that had reassignments IH requests"
     value_format_name: percent_2
     drill_fields: [escalation_details*]
   }
