@@ -491,3 +491,15 @@
   named_range: payroll_engines_cost_per_payslip
   schedule: DAYS_01
   owner: ops
+
+- table_name: tr_tickets
+  sheet_url: https://docs.google.com/spreadsheets/d/1-RxxBr2L6vzOiHeMm_TC3KBa2Uu_jq-xQbxmCxTDt9A/edit?gid=663884510#gid=663884510
+  named_range: TR_ingestion
+  schedule: HOURS_03
+  owner: people
+
+- table_name: ipo_tickets
+  sheet_url: https://docs.google.com/spreadsheets/d/1-RxxBr2L6vzOiHeMm_TC3KBa2Uu_jq-xQbxmCxTDt9A/edit?gid=663884510#gid=663884510
+  named_range: IPO_ingestion
+  schedule: HOURS_03
+  owner: people
