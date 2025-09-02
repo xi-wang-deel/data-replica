@@ -51,7 +51,9 @@ fintech_child_invoices_shield as (
 ),
 
 child_invoices as (
-    select invoice_id
+    select
+        invoice_id,
+        is_written_off
     from {{ ref('int_child_invoices') }}
 ),
 
@@ -95,6 +97,8 @@ final as (
         case
             when ni.analytics_ns_mapping is not null then ni.analytics_ns_mapping
             when ns.reversal_date is not null then 'a. reversed_line'
+            when ns.manual_transaction_pair_id is not null and ns.is_manual_transaction_matching = true then 'a.4.1 manual_matching_true'
+            when ns.manual_transaction_pair_id is not null and ns.is_manual_transaction_matching = false then 'a.4.2 manual_matching_false'
             when (ns.invoice_id is null and ns.reconciliation_id is null) then 'b. line_missing_info'
             when
                 (ns.usd_amount > 0 and pfr.reconciliation_id_payin is not null)
@@ -104,7 +108,8 @@ final as (
             when p.invoice_id is not null then 'e. analytics_client_payment'
             when pfc.invoice_id is not null then 'f0. payment_failed_cancelled_invoice'
             when pbis.invoice_id is not null then 'f1. not_analytics_client_payment'
-            when (ns.usd_amount > 0 and cbis.invoice_id is not null) then 'f2. payment_with_child_id'
+            when (ns.usd_amount > 0 and cbis.invoice_id is not null and cbis.is_written_off = true) then 'f2.1 writting_off_child_invoice'
+            when (ns.usd_amount > 0 and cbis.invoice_id is not null) then 'f2.2 payment_with_child_id'
             when
                 (ns.usd_amount > 0 and ns.reconciliation_id is not null and r.deel_platform_type is not null)
                 then 'f3. payment_tms_invoice_id_ok'
