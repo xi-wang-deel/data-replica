@@ -35,13 +35,13 @@ with int_retention_organization_monthly as (
         saas_revenue_usd_0m,
         saas_revenue_usd_12m,
         mrr_mom,
-        mrr_at_risk_mom,
-        mrr_churned_mom,
-        mrr_contracted_mom,
-        mrr_expanded_mom,
         mrr_new_mom,
+        mrr_expanded_mom,
+        mrr_contracted_mom,
+        mrr_at_risk_mom,
         mrr_returned_mom,
         mrr_won_back_mom,
+        mrr_churned_mom,
         mrr_expanded_yoy,
         mrr_cross_sell_yoy,
         mrr_churned_yoy,
@@ -145,12 +145,12 @@ monthly_products as (
         organization_id,
         count(
             distinct iff(
-                primary_product_code not in ('no_primary_product_attributed', 'lp', 'pyg') and saas_revenue_usd > 0, primary_product_code, null
+                primary_product_code not in ('no_primary_product_attributed') and saas_revenue_usd > 0, primary_product_code, null
             )
         ) as num_saas_generating_primary_products,
         listagg(
             distinct iff(
-                primary_product_code not in ('no_primary_product_attributed', 'lp', 'pyg') and saas_revenue_usd > 0, primary_product_code, null
+                primary_product_code not in ('no_primary_product_attributed') and saas_revenue_usd > 0, primary_product_code, null
             ),
             ' | '
         ) within group (order by 1) as saas_generating_primary_product_codes
@@ -334,7 +334,6 @@ irom_enriched as (
         cts.risk_score,
         cts.consolidation_score,
         cts.tech_stack_score,
-        -- Preparing to avoid conflict with DR-23359
         igsm.csm_client_segment,
         igsm.csm_client_segment_current,
         igsm.csm_journey,
@@ -365,7 +364,9 @@ irom_enriched as (
         ieom.closed_escalations,
         ieom.total_days_to_close,
         ieom.avg_days_to_close,
-        ct.avg_csat_score
+        ct.avg_csat_score,
+        mp.saas_generating_primary_product_codes,
+        mp.num_saas_generating_primary_products
 
     from
         int_retention_organization_monthly as irom
@@ -407,6 +408,10 @@ irom_enriched as (
             on
                 irom.organization_id = ct.organization_id
                 and irom.reporting_month = ct.reporting_month
+        left join monthly_products as mp
+            on
+                irom.organization_id = mp.organization_id
+                and irom.reporting_month = mp.reporting_month
 ),
 
 -- Retrieve revenue for previous months
@@ -416,6 +421,7 @@ irome_lagged as (
         lag(is_active_start_of_month, 1, 0) over (partition by organization_id order by reporting_month asc) as is_active_start_of_last_month,
         lag(is_active_start_of_month, 2, 0) over (partition by organization_id order by reporting_month asc) as is_active_start_of_2m_ago,
         lag(is_active_start_of_month, 3, 0) over (partition by organization_id order by reporting_month asc) as is_active_start_of_3m_ago,
+        lag(is_active_start_of_month, 12, 0) over (partition by organization_id order by reporting_month asc) as is_active_start_of_12m_ago,
         lag(is_churning_end_of_month, 1, 0) over (partition by organization_id order by reporting_month asc) as is_churning_end_of_last_month,
         lag(is_churning_end_of_month, 2, 0) over (partition by organization_id order by reporting_month asc) as is_churning_end_of_2m_ago,
         lag(is_churning_end_of_month, 3, 0) over (partition by organization_id order by reporting_month asc) as is_churning_end_of_3m_ago,
@@ -440,7 +446,13 @@ irome_lagged as (
         lag(total_escalations, 1, null) over (partition by organization_id order by reporting_month asc) as total_escalations_1m,
         lag(total_escalations, 2, null) over (partition by organization_id order by reporting_month asc) as total_escalations_2m,
         lag(total_escalations, 3, null) over (partition by organization_id order by reporting_month asc) as total_escalations_3m,
-        lag(avg_csat_score, 2, null) over (partition by organization_id order by reporting_month asc) as avg_csat_score_2m
+        lag(avg_csat_score, 2, null) over (partition by organization_id order by reporting_month asc) as avg_csat_score_2m,
+        lag(saas_generating_primary_product_codes, 2, null)
+            over (partition by organization_id order by reporting_month asc)
+            as saas_generating_primary_product_codes_2m,
+        lag(saas_generating_primary_product_codes, 12, null)
+            over (partition by organization_id order by reporting_month asc)
+            as saas_generating_primary_product_codes_12m
 
     from
         irom_enriched
@@ -467,6 +479,7 @@ final as (
         iromel.is_active_start_of_last_month,
         iromel.is_active_start_of_2m_ago,
         iromel.is_active_start_of_3m_ago,
+        iromel.is_active_start_of_12m_ago,
         iromel.is_active_end_of_month,
         iromel.is_churning_end_of_month,
         iromel.is_churning_end_of_last_month,
@@ -521,6 +534,9 @@ final as (
         ihgma.is_high_growth_client_12m_based_on_initial_segment,
         ihgma.is_high_growth_client_12m_based_on_final_segment,
         iromel.is_deel_advocate,
+        iromel.saas_generating_primary_product_codes = 'lp' as is_payspace_organization,
+        iromel.saas_generating_primary_product_codes_2m = 'lp' as was_payspace_organization_2m,
+        iromel.saas_generating_primary_product_codes_12m = 'lp' as was_payspace_organization_12m,
 
         -- Strings --
         iromel.saas_revenue_activity_type,
@@ -545,7 +561,9 @@ final as (
         iromel.account_owner_name_current,
         iromel.sales_role_account_owner,
         iromel.sales_role_account_owner_current,
-        mp.saas_generating_primary_product_codes,
+        iromel.saas_generating_primary_product_codes,
+        iromel.saas_generating_primary_product_codes_2m,
+        iromel.saas_generating_primary_product_codes_12m,
 
         -- Numeric --
         iromel.revenue_usd,
@@ -556,18 +574,18 @@ final as (
         iromel.saas_revenue_usd_0m,
         iromel.saas_revenue_usd_1m,
         iromel.saas_revenue_usd_12m,
-        iromel.mrr_at_risk_mom,
-        iromel.mrr_churned_mom,
-        iromel.mrr_contracted_mom,
-        iromel.mrr_expanded_mom,
-        iromel.mrr_mom,
-        iromel.mrr_new_mom,
-        iromel.mrr_returned_mom,
-        iromel.mrr_won_back_mom,
         iromel.mrr_expanded_yoy,
         iromel.mrr_cross_sell_yoy,
         iromel.mrr_churned_yoy,
         iromel.mrr_contracted_yoy,
+        iromel.mrr_mom,
+        iromel.mrr_new_mom,
+        iromel.mrr_expanded_mom,
+        iromel.mrr_contracted_mom,
+        iromel.mrr_at_risk_mom,
+        iromel.mrr_returned_mom,
+        iromel.mrr_won_back_mom,
+        iromel.mrr_churned_mom,
         iromel.engagement_window_length,
         iromel.csm_engagement_framework_score,
         iromel.csm_engagement_framework_score_2m,
@@ -593,7 +611,7 @@ final as (
         iromel.avg_days_to_close,
         iromel.avg_csat_score,
         iromel.avg_csat_score_2m,
-        mp.num_saas_generating_primary_products,
+        iromel.num_saas_generating_primary_products,
         icoi.overdue_invoices_count,
         icoi.overdue_invoices_amount,
         irwm.workers_active_start_of_month,
@@ -619,10 +637,6 @@ final as (
             on
                 iromel.organization_id = ofs.organization_id
                 and iromel.reporting_month = ofs.reporting_month
-        left join monthly_products as mp
-            on
-                iromel.organization_id = mp.organization_id
-                and iromel.reporting_month = mp.reporting_month
         -- we might still want to join this on looker in order to have drill-downs
         left join int_cached_overdue_invoices as icoi
             on

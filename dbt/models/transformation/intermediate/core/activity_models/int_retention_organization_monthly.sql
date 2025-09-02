@@ -96,7 +96,7 @@ activity_base_with_lag as ( -- create support fields for revenue activity
         lag(saas_revenue_usd, 2)
             over (partition by organization_id order by date asc)
             as prev_saas_revenue_usd_2mth, -- the amount of saas revenue per org 2 months ago
-        date = date_trunc('month', current_date) as is_current_month,
+        coalesce(date = date_trunc('month', current_date), false) as is_current_month,
         (saas_revenue_usd is not null) as has_saas_revenue_usd, -- the org has saas revenue in the analyzed month
         (prev_saas_revenue_usd_1mth is not null) as has_prev_saas_revenue_usd_1mth, -- the org has saas revenue 1 month ago
         (prev_saas_revenue_usd_2mth is not null) as has_prev_saas_revenue_usd_2mth, -- the org has saas revenue 2 months ago
@@ -114,17 +114,92 @@ revenue_activity_status as ( -- create the revenue activity per product and reve
             else 'existing_business'
         end as organization_revenue_status, -- this definition is on org level -- todo: to be moved to revenue model as it has no relevance for retention
         case
-            when had_saas_revenue_usd = false and has_saas_revenue_usd = false then 'pre_saas' -- the organization has not generated saas revenue yet, but has other revenue
-            when had_saas_revenue_usd = false and has_saas_revenue_usd = true then 'new_business' -- first saas revenue for this org
-            when has_saas_revenue_usd = false and has_prev_saas_revenue_usd_1mth = true then 'at_risk' -- first month without revenue for this org
-            when has_saas_revenue_usd = false and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = true and is_current_month = true then 'at_risk' -- do not mark as churn yet until the month is not over
-            when has_saas_revenue_usd = false and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = true then 'churn' -- second month without revenue for this org
-            when has_saas_revenue_usd = false and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = false then 'churned' -- more than 2 months without revenue for this org
-            when saas_revenue_usd = prev_saas_revenue_usd_1mth then 'flat' -- no change in the amount of revenue from prev month for this org
-            when saas_revenue_usd > prev_saas_revenue_usd_1mth then 'price_up' -- higher revenue than prev month for this org
-            when saas_revenue_usd < prev_saas_revenue_usd_1mth then 'price_down' -- lower revenue than prev month for this org
-            when has_saas_revenue_usd = true and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = false then 'win_back' -- the organization returns after being churned for that org
-            when has_saas_revenue_usd = true and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = true then 'return' -- the organization returns from 'at risk' for that org
+            -- the organization has not generated saas revenue yet, but has other revenue
+            when
+                not had_saas_revenue_usd
+                and not has_saas_revenue_usd
+                then 'pre_saas'
+            -- first saas revenue for this org
+            when
+                not had_saas_revenue_usd
+                and has_saas_revenue_usd
+                then 'new_business'
+            -- more than 2 months without revenue for this org
+            when
+                had_saas_revenue_usd
+                and not has_saas_revenue_usd
+                and not has_prev_saas_revenue_usd_1mth
+                and not has_prev_saas_revenue_usd_2mth
+                then 'churned'
+            -- do not mark as churn yet until the month is not over
+            when 
+                had_saas_revenue_usd
+                and not has_saas_revenue_usd
+                and not has_prev_saas_revenue_usd_1mth
+                and has_prev_saas_revenue_usd_2mth
+                and is_current_month
+                then 'at_risk'
+            -- second month without revenue for this org
+            when 
+                had_saas_revenue_usd
+                and not has_saas_revenue_usd
+                and not has_prev_saas_revenue_usd_1mth
+                and has_prev_saas_revenue_usd_2mth
+                and not is_current_month
+                then 'churn'
+            -- first month without revenue for this org
+            when 
+                had_saas_revenue_usd
+                and not has_saas_revenue_usd
+                and has_prev_saas_revenue_usd_1mth
+                then 'at_risk'
+            -- the organization returns after being churned
+            when
+                had_saas_revenue_usd
+                and has_saas_revenue_usd
+                and not has_prev_saas_revenue_usd_1mth
+                and not has_prev_saas_revenue_usd_2mth 
+                then 'win_back'
+            -- the organization returns from 'at risk'
+            when
+                had_saas_revenue_usd
+                and has_saas_revenue_usd
+                and not has_prev_saas_revenue_usd_1mth
+                and has_prev_saas_revenue_usd_2mth
+                then 'return'
+            -- no change in the amount of revenue from prev month for this org
+            when
+                had_saas_revenue_usd
+                and has_saas_revenue_usd
+                and has_prev_saas_revenue_usd_1mth
+                and (
+                    has_prev_saas_revenue_usd_2mth
+                    or not has_prev_saas_revenue_usd_2mth
+                )
+                and saas_revenue_usd = prev_saas_revenue_usd_1mth 
+                then 'flat'
+            -- higher revenue than prev month for this org
+            when
+                had_saas_revenue_usd
+                and has_saas_revenue_usd
+                and has_prev_saas_revenue_usd_1mth
+                and (
+                    has_prev_saas_revenue_usd_2mth
+                    or not has_prev_saas_revenue_usd_2mth
+                )
+                and saas_revenue_usd > prev_saas_revenue_usd_1mth 
+                then 'price_up'
+            -- lower revenue than prev month for this org
+            when
+                had_saas_revenue_usd
+                and has_saas_revenue_usd
+                and has_prev_saas_revenue_usd_1mth
+                and (
+                    has_prev_saas_revenue_usd_2mth
+                    or not has_prev_saas_revenue_usd_2mth
+                )
+                and saas_revenue_usd < prev_saas_revenue_usd_1mth
+                then 'price_down'
         end as saas_revenue_activity_type
     from activity_base_with_lag
 ),
@@ -133,7 +208,8 @@ new_product_revenues as (
     select
         reporting_month,
         organization_id,
-        sum(iff(saas_revenue_usd_12m is null and saas_revenue_usd > 0, saas_revenue_usd, 0)) as new_products_saas_revenue_usd_0m,
+        sum(iff(prev_saas_revenue_usd_1mth is null and saas_revenue_usd > 0, saas_revenue_usd, 0)) as mom_new_products_saas_revenue_usd_0m,
+        sum(iff(saas_revenue_usd_12m is null and saas_revenue_usd > 0, saas_revenue_usd, 0)) as yoy_new_products_saas_revenue_usd_0m,
         sum(iff(revenue_usd_12m is null and revenue_usd > 0, revenue_usd, 0)) as new_products_revenue_usd_0m
     from {{ ref('int_retention_organization_product_monthly') }}
     where primary_product_code != 'no_primary_product_attributed'
@@ -143,7 +219,8 @@ new_product_revenues as (
 enriched_revenue_org as ( -- create lags for nrr and churn
     select
         ras.*,
-        npr.new_products_saas_revenue_usd_0m,
+        npr.mom_new_products_saas_revenue_usd_0m,
+        npr.yoy_new_products_saas_revenue_usd_0m,
         npr.new_products_revenue_usd_0m,
 
         lag(ras.saas_revenue_usd, 12, null) over (partition by ras.organization_id order by ras.date asc) as saas_revenue_usd_12m,
@@ -156,7 +233,7 @@ enriched_revenue_org as ( -- create lags for nrr and churn
         lag(ras.num_saas_core_primary_products, 12, null) over (partition by ras.organization_id order by ras.date asc) as num_saas_core_primary_products_12m,
         coalesce(ras.num_saas_core_primary_products, 0) as num_saas_core_primary_products_0m,
 
-        abs(coalesce(ras.saas_revenue_usd, 0) - coalesce(ras.prev_saas_revenue_usd_1mth, ras.prev_saas_revenue_usd_2mth, 0)) as saas_rev_diff,
+        abs(coalesce(ras.saas_revenue_usd, 0) - coalesce(ras.prev_saas_revenue_usd_1mth, iff(is_current_month, ras.prev_saas_revenue_usd_2mth, 0), 0)) as saas_rev_diff,
 
         ras.saas_revenue_activity_type = 'churn' as is_churning_end_of_month, -- churning at the end of the analyzed month
         ras.saas_revenue_activity_type in ('churn', 'churned') as is_churned_end_of_month, -- churned at the end of the month
@@ -240,13 +317,13 @@ final as (
         -- MRR
         iff(
             saas_revenue_usd_12m is not null and is_churned_end_of_month = false,
-            greatest(coalesce(saas_revenue_usd_12m, 0), coalesce(saas_revenue_usd_0m, 0) - coalesce(new_products_saas_revenue_usd_0m, 0))
+            greatest(coalesce(saas_revenue_usd_12m, 0), coalesce(saas_revenue_usd_0m, 0) - coalesce(yoy_new_products_saas_revenue_usd_0m, 0))
             - coalesce(saas_revenue_usd_12m, 0),
             0
         ) as mrr_expanded_yoy,
         iff(
             saas_revenue_usd_12m is not null and is_churned_end_of_month = false,
-            coalesce(new_products_saas_revenue_usd_0m, 0),
+            coalesce(yoy_new_products_saas_revenue_usd_0m, 0),
             0
         ) as mrr_cross_sell_yoy,
         iff(
@@ -266,8 +343,8 @@ final as (
         iff(saas_revenue_activity_type = 'price_down', saas_rev_diff, 0) as mrr_contracted_mom,
         iff(saas_revenue_activity_type = 'at_risk', saas_rev_diff, 0) as mrr_at_risk_mom,
         iff(saas_revenue_activity_type = 'return', saas_revenue_usd, 0) as mrr_returned_mom,
-        iff(saas_revenue_activity_type = 'win_back', saas_rev_diff, 0) as mrr_won_back_mom,
-        iff(saas_revenue_activity_type = 'churn', saas_rev_diff, 0) as mrr_churned_mom,
+        iff(saas_revenue_activity_type = 'win_back', saas_revenue_usd, 0) as mrr_won_back_mom,
+        iff(saas_revenue_activity_type in ('churn', 'churned'), saas_rev_diff, 0) as mrr_churned_mom,
 
         -- NRR and Churn Base Metrics
         count_if(is_churning_end_of_month) as orgs_churning_end_of_month,

@@ -32,6 +32,10 @@ A flag that determines whether or not the organization was active at the beginni
 A flag that determines whether or not the organization was active at the beginning of the month, 3 months prior to the Reporting Month.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__is_active_start_of_12m_ago %}
+A flag that determines whether or not the organization was active at the beginning of the month, 12 months prior to the Reporting Month.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__is_churning_end_of_last_month %}
 A flag for organizations which are churning in the previous Reporting Month.
 {% enddocs %}
@@ -112,6 +116,18 @@ Defines if the organization has a surprise churn (organization had at least 1 es
 Defines if organization had an active Order Form in admin in the reporting month.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__is_payspace_organization %}
+Defines if organization only has revenue for the LP product (PaySpace).
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__was_payspace_organization_2m %}
+Defines if organization only had revenue for the LP product (PaySpace), 2 months prior to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__was_payspace_organization_12m %}
+Defines if organization only had revenue for the LP product (PaySpace), 12 months prior to the Reporting Month.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__client_engagement_status_2m %}
 The engagement status of the organization 2 months prior to the Reporting Month.
 {% enddocs %}
@@ -185,7 +201,15 @@ Sales role of the Account Owner assigned to the organization at the current date
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__saas_generating_primary_product_codes %}
-List of all the primary product codes that are generating revenue for the organization in the month of the reporting month.
+List of all the primary product codes that are generating revenue for the organization in the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__saas_generating_primary_product_codes_2m %}
+List of all the primary product codes that are generating revenue for the organization, 2 months prior to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__saas_generating_primary_product_codes_12m %}
+List of all the primary product codes that are generating revenue for the organization, 12 months prior to the Reporting Month.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__revenue_usd_1m %}

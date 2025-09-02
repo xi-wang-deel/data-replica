@@ -62,6 +62,10 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__is_active_start_of_3m_ago") }}
 
+      - name: is_active_start_of_12m_ago
+        description: |
+          {{ doc("fact_success_organization_monthly__is_active_start_of_12m_ago") }}
+
       - name: is_active_end_of_month
         description: |
           {{ doc("int_retention_organization_monthly__is_active_end_of_month") }}
@@ -169,10 +173,6 @@ models:
       - name: has_order_form
         description: |
           {{ doc("fact_success_organization_monthly__has_order_form") }}
-      
-      - name: is_deel_advocate
-        description: |
-          {{ doc("int_organization_engagement_daily__is_deel_advocate") }}
 
       - name: is_high_growth_client_3m_based_on_initial_segment
         description: |
@@ -197,6 +197,22 @@ models:
       - name: is_high_growth_client_12m_based_on_final_segment
         description: |
           {{ doc("int_high_growth_monthly_activity__is_high_growth_client_12m_based_on_final_segment") }}
+
+      - name: is_deel_advocate
+        description: |
+          {{ doc("int_organization_engagement_daily__is_deel_advocate") }}
+
+      - name: is_payspace_organization
+        description: |
+          {{ doc("fact_success_organization_monthly__is_payspace_organization") }}
+
+      - name: was_payspace_organization_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__was_payspace_organization_2m") }}
+        
+      - name: was_payspace_organization_12m
+        description: |
+          {{ doc("fact_success_organization_monthly__was_payspace_organization_12m") }}
 
       - name: saas_revenue_activity_type
         description: |
@@ -289,6 +305,14 @@ models:
       - name: saas_generating_primary_product_codes
         description: |
           {{ doc("fact_success_organization_monthly__saas_generating_primary_product_codes") }}
+
+      - name: saas_generating_primary_product_codes_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__saas_generating_primary_product_codes_2m") }}
+
+      - name: saas_generating_primary_product_codes_12m
+        description: |
+          {{ doc("fact_success_organization_monthly__saas_generating_primary_product_codes_12m") }}
       
       - name: revenue_usd
         description: |
@@ -322,41 +346,13 @@ models:
         description: |
           {{ doc("int_retention_organization_monthly__saas_revenue_usd_12m") }}
 
-      - name: mrr_mom
-        description: |
-          {{ doc("int_retention_organization_monthly__mrr_mom") }}
-
-      - name: mrr_at_risk_mom
-        description: |
-          {{ doc("int_retention_organization_monthly__mrr_at_risk_mom") }}
-
-      - name: mrr_churned_mom
-        description: |
-          {{ doc("int_retention_organization_monthly__mrr_churned_mom") }}
-
-      - name: mrr_contracted_mom
-        description: |
-          {{ doc("int_retention_organization_monthly__mrr_contracted_mom") }}
-
-      - name: mrr_expanded_mom
-        description: |
-          {{ doc("int_retention_organization_monthly__mrr_expanded_mom") }}
-
-      - name: mrr_new_mom
-        description: |
-          {{ doc("int_retention_organization_monthly__mrr_new_mom") }}
-
-      - name: mrr_returned_mom
-        description: |
-          {{ doc("int_retention_organization_monthly__mrr_returned_mom") }}
-
-      - name: mrr_won_back_mom
-        description: |
-          {{ doc("int_retention_organization_monthly__mrr_won_back_mom") }}
-
       - name: mrr_expanded_yoy
         description: |
           {{ doc("int_retention_organization_monthly__mrr_expanded_yoy") }}
+
+      - name: mrr_cross_sell_yoy
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_cross_sell_yoy") }}
 
       - name: mrr_churned_yoy
         description: |
@@ -366,9 +362,37 @@ models:
         description: |
           {{ doc("int_retention_organization_monthly__mrr_contracted_yoy") }}
 
-      - name: mrr_cross_sell_yoy
+      - name: mrr_mom
         description: |
-          {{ doc("int_retention_organization_monthly__mrr_cross_sell_yoy") }}
+          {{ doc("int_retention_organization_monthly__mrr_mom") }}
+
+      - name: mrr_new_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_new_mom") }}
+
+      - name: mrr_expanded_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_expanded_mom") }}
+
+      - name: mrr_contracted_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_contracted_mom") }}
+
+      - name: mrr_at_risk_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_at_risk_mom") }}
+
+      - name: mrr_returned_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_returned_mom") }}
+
+      - name: mrr_won_back_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_won_back_mom") }}
+
+      - name: mrr_churned_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_churned_mom") }}
 
       - name: engagement_window_length
         description: |
@@ -421,7 +445,6 @@ models:
       - name: tech_stack_score_2m
         description: |
           {{ doc("fact_success_organization_monthly__tech_stack_score_2m") }}
-
 
       - name: total_golden_points
         description: |
