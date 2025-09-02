@@ -39,15 +39,16 @@ deelers_info as (
         work_email,
         preferred_name,
         worker_status,
+        worker_start_date,
         manager_preferred_name,
         manager_worker_id,
         ats_request_number
     from {{ ref('dim_deel_employees_hris_cleaned') }}
-    qualify count(*) over (partition by preferred_name) < 2 -- removes homonymous
 ),
 
 backfill_info as (
-    select
+    select distinct
+    -- same backfill names being used in multiple openings. This was reported to the TA team
         b.backfill_name,
         iff(di.worker_status != 'terminated', true, false) as is_backfill_active
     from base as b
@@ -60,6 +61,7 @@ hired_candidates as ( -- The openings are 1:1 to headcount, so each opening can 
         oa.opening_id,
         coalesce(di.preferred_name, c.candidate_name) as hired_worker,
         di.worker_id,
+        di.worker_start_date,
         di.work_email as hired_worker_email,
         di.manager_preferred_name,
         di.manager_worker_id
@@ -74,10 +76,11 @@ hired_candidates as ( -- The openings are 1:1 to headcount, so each opening can 
             on oa.opening_id = ov.opening_id
         left join deelers_info as di
             on
-                c.candidate_email_address = di.personal_email
-                or ov.identifier = di.ats_request_number -- there are some duplicated ats request numbers. 
-                --  This was flagged to TA and will uncomment this snippet when it's solved (we are removing the duplicates at the end)
-                or trim(lower(c.candidate_name)) = trim(lower(di.preferred_name))
+                case
+                    when concat(c.candidate_email_address, di.personal_email) is not null then c.candidate_email_address = di.personal_email
+                    when concat(ov.identifier, di.ats_request_number) is not null then ov.identifier = di.ats_request_number
+                    else trim(lower(c.candidate_name)) = trim(lower(di.preferred_name))
+                end
     where a.application_status = 'hired'
 ),
 
@@ -92,6 +95,7 @@ openings as ( -- Brings information about the openings, the jobs a worker can ap
         hc.hired_worker,
         hc.worker_id,
         hc.hired_worker_email,
+        hc.worker_start_date as hired_worker_start_date,
         hc.manager_preferred_name,
         hc.manager_worker_id,
         ov.opening_version_description as description,
@@ -233,6 +237,7 @@ final as (
         -- People & Roles
         o.hired_worker,
         o.hired_worker_email,
+        o.hired_worker_start_date,
         au.user_name as author_name,
         au.author_global_role,
         b.department_head,
@@ -263,9 +268,11 @@ final as (
             on o.job_id = jui.job_id
         left join backfill_info as bf
             on b.backfill_name = bf.backfill_name
-    qualify count(*) over (partition by o.opening_id) < 2 -- removes homonymous or duplicate ats number openings
+    qualify count(*) over (partition by o.opening_id) < 2 -- removes homonyms or duplicate ats number openings
 )
 
 select *
 from final
-where identifier != 'TEST-633' -- removes test opening 
+where
+    identifier != 'TEST-633' -- removes test opening 
+    and opening_id is not null
