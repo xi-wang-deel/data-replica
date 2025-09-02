@@ -1584,6 +1584,25 @@ explore: fact_payroll_cycles {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_global_ledger_logs.payroll_event_id} ;;
   }
 
+  join: dim_third_parties {
+    view_label: "Dim Third Parties"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:
+          ${fact_payment_requests.method_client_ref}  = ${dim_third_parties.third_party_id}
+          and ${fact_payment_requests.legal_entity_id} = ${dim_third_parties.legal_entity_id} ;;
+  }
+
+  join: fact_deel_liability_report_items {
+    view_label: "Deel Liability Report Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:
+        ${fact_payroll_cycles.payroll_event_id} = ${fact_deel_liability_report_items.payroll_event_id}
+        and ${fact_payment_requests.method_client_ref} = ${fact_deel_liability_report_items.third_party_id}
+        ;;
+  }
+
 }
 
 explore: dim_gp_countries {
