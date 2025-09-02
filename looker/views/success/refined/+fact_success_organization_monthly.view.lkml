@@ -404,6 +404,16 @@ view: +fact_success_organization_monthly {
     value_format_name: decimal_0
   }
 
+  measure: count_organizations_active_start_of_12m_ago {
+    group_label: "General Metrics"
+    label: "Count Organizations Active Start Of 12M Ago"
+    description: "Number of organizations that were active at the start of the month, 12 months prior to the Reporting Month."
+    sql: ${organization_id};;
+    filters: [is_active_start_of_12m_ago: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
   measure: count_organizations_500_active_start_of_month {
     group_label: "General Metrics"
     label: "Count Organizations >$500 Active Start Of Month"
@@ -477,6 +487,25 @@ view: +fact_success_organization_monthly {
     label: "% Organizations Churning"
     description: "Percentage of churning organizations (active at the start of the month)."
     sql: ${count_organizations_churning} / nullif(${count_organizations_active_start_of_month},0) ;;
+    type: number
+    value_format_name: percent_2
+  }
+
+  measure: count_organizations_churned_annually {
+    group_label: "Churn Metrics"
+    label: "Count Organizations Churned Annually"
+    description: "Number of churned organizations (active at the start of the month, 12 months prior to the Reporting Month)."
+    sql: ${organization_id};;
+    filters: [is_active_start_of_12m_ago: "Yes", is_churned_end_of_month: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: perc_organizations_churned_annually {
+    group_label: "Churn Metrics"
+    label: "% Organizations Churned Annually"
+    description: "Percentage of churned organizations (active at the start of the month, 12 months prior to the Reporting Month)."
+    sql: ${count_organizations_churned_annually} / nullif(${count_organizations_active_start_of_12m_ago},0) ;;
     type: number
     value_format_name: percent_2
   }

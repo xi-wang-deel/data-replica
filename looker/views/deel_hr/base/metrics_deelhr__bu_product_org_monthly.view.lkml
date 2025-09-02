@@ -201,7 +201,6 @@ view: metrics_deelhr__bu_product_org_monthly {
   measure: count {
     hidden: no
     type: count
-    #drill_fields: [detail*]
   }
 
 #}

@@ -127,6 +127,14 @@ view: fact_success_organization_monthly {
     description: "A flag that determines whether or not the organization was active at the beginning of the month, 3 months prior to the Reporting Month."
   }
 
+  dimension: is_active_start_of_12m_ago {
+    group_label: "Organization Flags"
+    label: "Is Active Start of 12M Ago"
+    type: yesno
+    sql: ${TABLE}.is_active_start_of_12m_ago ;;
+    description: "A flag that determines whether or not the organization was active at the beginning of the month, 12 months prior to the Reporting Month."
+  }
+
   dimension: is_active_end_of_month {
     group_label: "Organization Flags"
     label: "Is Active End of Month"
@@ -343,14 +351,6 @@ view: fact_success_organization_monthly {
     description: "Defines if organization had an active Order Form in admin in the Reporting Month."
   }
 
-  dimension: is_deel_advocate {
-    group_label: "Organization Flags"
-    label: "Is Deel Advocate"
-    type: yesno
-    sql: ${TABLE}.is_deel_advocate ;;
-    description: "Defines if organization is deel advocate in the Reporting Month."
-  }
-
   dimension: is_high_growth_client_3m_based_on_initial_segment {
     group_label: "Organization Flags"
     label: "Is High Growth Client (3M - Based on Initial Segment)"
@@ -410,6 +410,38 @@ view: fact_success_organization_monthly {
     description: "Flag that determines whether or not the client can be considered “high growth”, based on its’ 12-month revenue growth rate (growth_rate_3m)
     and its’ segment at the end of the last 12 complete months’ window"
     hidden: yes
+  }
+
+  dimension: is_deel_advocate {
+    group_label: "Organization Flags"
+    label: "Is Deel Advocate"
+    type: yesno
+    sql: ${TABLE}.is_deel_advocate ;;
+    description: "Defines if organization is deel advocate in the Reporting Month."
+  }
+
+  dimension: is_payspace_organization {
+    group_label: "Organization Flags"
+    label: "Is PaySpace Organization"
+    type: yesno
+    sql: ${TABLE}.is_payspace_organization ;;
+    description: "Defines if organization only has revenue for the LP product (PaySpace)."
+  }
+
+  dimension: was_payspace_organization_2m {
+    group_label: "Organization Flags"
+    label: "Was PaySpace Organization 2M"
+    type: yesno
+    sql: ${TABLE}.was_payspace_organization_2m ;;
+    description: "Defines if organization only had revenue for the LP product (PaySpace), 2 months prior to the Reporting Month."
+  }
+
+  dimension: was_payspace_organization_12m {
+    group_label: "Organization Flags"
+    label: "Was PaySpace Organization 12M"
+    type: yesno
+    sql: ${TABLE}.was_payspace_organization_12m ;;
+    description: "Defines if organization only had revenue for the LP product (PaySpace), 12 months prior to the Reporting Month."
   }
 
   dimension: saas_revenue_activity_type {
@@ -577,7 +609,23 @@ view: fact_success_organization_monthly {
     label: "SaaS Generating Primary Product Codes"
     type: string
     sql: ${TABLE}.saas_generating_primary_product_codes ;;
-    description: "List of all the primary product codes that are generating revenue for the organization in the month of the reporting month."
+    description: "List of all the primary product codes that are generating revenue for the organization in the month of the Reporting Month."
+  }
+
+  dimension: saas_generating_primary_product_codes_2m {
+    group_label: "Organization Dimensions"
+    label: "SaaS Generating Primary Product Codes 2M"
+    type: string
+    sql: ${TABLE}.saas_generating_primary_product_codes_2m ;;
+    description: "List of all the primary product codes that are generating revenue for the organization, 2 months prior to the Reporting Month."
+  }
+
+  dimension: saas_generating_primary_product_codes_12m {
+    group_label: "Organization Dimensions"
+    label: "SaaS Generating Primary Product Codes 12M"
+    type: string
+    sql: ${TABLE}.saas_generating_primary_product_codes_12m ;;
+    description: "List of all the primary product codes that are generating revenue for the organization, 12 months prior to the Reporting Month."
   }
 
   dimension: account_owner_name {
@@ -700,32 +748,12 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: mrr_at_risk_mom_ {
+  dimension: mrr_new_mom_ {
     group_label: "Organization Dimensions"
-    label: "MRR At Risk MoM"
+    label: "MRR New MoM"
     type: number
-    sql: ${TABLE}.mrr_at_risk_mom ;;
-    description: "SaaS MRR flagged as at risk, indicating revenue from orgs/products at risk compared to the previous month."
-    value_format_name: usd_0
-    hidden: yes
-  }
-
-  dimension: mrr_churned_mom_ {
-    group_label: "Organization Dimensions"
-    label: "MRR Churned MoM"
-    type: number
-    sql: ${TABLE}.mrr_churned_mom ;;
-    description: "SaaS MRR lost due to organizations/products churned, compared to the previous month."
-    value_format_name: usd_0
-    hidden: yes
-  }
-
-  dimension: mrr_contracted_mom_ {
-    group_label: "Organization Dimensions"
-    label: "MRR Contracted MoM"
-    type: string
-    sql: ${TABLE}.mrr_contracted_mom ;;
-    description: "SaaS MRR reduction from current customers compared to the previous month."
+    sql: ${TABLE}.mrr_new_mom ;;
+    description: "SaaS MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month."
     value_format_name: usd_0
     hidden: yes
   }
@@ -740,12 +768,22 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: mrr_new_mom_ {
+  dimension: mrr_contracted_mom_ {
     group_label: "Organization Dimensions"
-    label: "MRR New MoM"
+    label: "MRR Contracted MoM"
+    type: string
+    sql: ${TABLE}.mrr_contracted_mom ;;
+    description: "SaaS MRR reduction from current customers compared to the previous month."
+    value_format_name: usd_0
+    hidden: yes
+  }
+
+  dimension: mrr_at_risk_mom_ {
+    group_label: "Organization Dimensions"
+    label: "MRR At Risk MoM"
     type: number
-    sql: ${TABLE}.mrr_new_mom ;;
-    description: "SaaS MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month."
+    sql: ${TABLE}.mrr_at_risk_mom ;;
+    description: "SaaS MRR flagged as at risk, indicating revenue from orgs/products at risk compared to the previous month."
     value_format_name: usd_0
     hidden: yes
   }
@@ -766,6 +804,16 @@ view: fact_success_organization_monthly {
     type: number
     sql: ${TABLE}.mrr_won_back_mom ;;
     description: "SaaS MRR regained from won-back organizations/products, compared to the previous month."
+    value_format_name: usd_0
+    hidden: yes
+  }
+
+  dimension: mrr_churned_mom_ {
+    group_label: "Organization Dimensions"
+    label: "MRR Churned MoM"
+    type: number
+    sql: ${TABLE}.mrr_churned_mom ;;
+    description: "SaaS MRR lost due to organizations/products churned, compared to the previous month."
     value_format_name: usd_0
     hidden: yes
   }
