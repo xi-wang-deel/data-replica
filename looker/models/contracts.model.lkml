@@ -161,7 +161,7 @@ explore: dim_ic_contracts {
   join: dim_hris_profiles {
     from:  dim_hris_profiles
     type: left_outer
-    fields: [has_active_manager, has_active_direct_reports, is_department_filled]
+    fields: [has_active_manager, has_active_direct_reports, is_department_filled, external_id]
     relationship: one_to_many
     sql_on: ${dim_ic_contracts.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
   }
@@ -313,7 +313,7 @@ explore: dim_contracts {
   join: dim_hris_profiles {
     from:  dim_hris_profiles
     type: left_outer
-    fields: [has_active_manager, has_active_direct_reports, is_department_filled]
+    fields: [has_active_manager, has_active_direct_reports, is_department_filled, external_id]
     relationship: one_to_many
     sql_on: ${dim_contracts.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
   }

@@ -695,6 +695,7 @@ view: revenues {
       time,
       date,
       week,
+      day_of_week,
       month,
       quarter,
       year
