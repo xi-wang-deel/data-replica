@@ -19,6 +19,18 @@ with organizations as (
 
 ),
 
+deel_it_activated as (
+    select
+        deel_hofy_orgs.organization_id as deel_organization_id,
+        deel_hofy_orgs.hofy_organization_id,
+        deel_org.deel_it_activated_at::date as deel_it_activated_date,
+        coalesce(lower(deel_org.deel_it_status) = 'enabled', false) or deel_hofy_orgs.organization_id is not null as is_deel_it_enabled
+    from {{ ref('int_deel_it_hofy_deel_org_mappings') }} as deel_hofy_orgs
+        inner join {{ ref('stg_deel_public__organizations') }} as deel_org
+            on deel_hofy_orgs.organization_id = deel_org.organization_id
+),
+
+
 -- this free/paid tier logic is only applicable for organizations on the new 'per_seat' platform tier
 -- previously we had bundled orgs with tiers like org_pro_based_lite, pro etc. these are legacy and will be phased out in preference of the new 'per_seat' tier
 platform_tier_configs as (
@@ -41,7 +53,8 @@ organization_contracts as (
         end_on::date as contract_end_date,
         monthly_seat_price_amount,
         paid_seats,
-        contract_term -- added here as it's likely we need it when calculating churn in next 1-2 months. 
+        contract_term,
+        contract_type -- added here as it's likely we need it when calculating churn in next 1-2 months. 
     from {{ ref('stg_deel_it_public__organization_contracts') }}
 
 ),
@@ -52,6 +65,7 @@ organizations_with_contracts as (
     -- Left join captures organizations without contracts (Free tier)
     select
         org.organization_id,
+        dit.deel_organization_id,
         org.organization_created_date,
         org.organization_status,
         oc.contract_id,
@@ -60,12 +74,18 @@ organizations_with_contracts as (
         oc.contract_end_date,
         oc.monthly_seat_price_amount,
         oc.paid_seats,
-        oc.contract_term
+        oc.contract_term,
+        oc.contract_type,
+        dit.deel_it_activated_date,
+        dit.is_deel_it_enabled,
+        least(dit.deel_it_activated_date, '2025-07-01'::date) as start_date_for_free_tier
     from organizations as org
         left join organization_contracts as oc
             on org.organization_id = oc.organization_id
         inner join platform_tier_configs as ptc -- only include orgs with 'per_seat' tier
             on org.organization_id = ptc.organization_id
+        inner join deel_it_activated as dit
+            on org.organization_id = dit.hofy_organization_id
 
 
 ),
@@ -86,6 +106,7 @@ daily_spine as (
     -- Create daily records for each organization to track tier changes over time
     select
         org.organization_id,
+        org.deel_organization_id,
         ds.daily_date,
         org.organization_created_date,
         org.contract_created_date,
@@ -95,11 +116,14 @@ daily_spine as (
         org.contract_id,
         org.monthly_seat_price_amount,
         org.paid_seats,
-        org.contract_term
+        org.contract_term,
+        org.deel_it_activated_date,
+        org.contract_type,
+        org.is_deel_it_enabled
     from organizations_with_contracts as org
         inner join date_spine as ds
             on
-                ds.daily_date between org.organization_created_date
+                ds.daily_date between org.start_date_for_free_tier
                 and coalesce(org.contract_end_date, current_date())
 ),
 
@@ -108,6 +132,7 @@ tier_logic as (
     -- Determine tier status: Free until active contract, Paid during active contract period
     select
         organization_id,
+        deel_organization_id,
         daily_date,
         organization_created_date,
         contract_created_date,
@@ -118,6 +143,9 @@ tier_logic as (
         monthly_seat_price_amount,
         paid_seats,
         contract_term,
+        contract_type,
+        deel_it_activated_date,
+        is_deel_it_enabled,
         case
             when
                 contract_start_date is not null
@@ -134,6 +162,7 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['organization_id','contract_id','daily_date']) }} as unique_key,
         organization_id,
+        deel_organization_id,
         daily_date,
         organization_created_date,
         contract_created_date,
@@ -141,6 +170,9 @@ final as (
         contract_end_date,
         organization_status,
         organization_tier,
+        deel_it_activated_date,
+        contract_type,
+        is_deel_it_enabled,
         iff(organization_tier = 'Paid', monthly_seat_price_amount, 0) as monthly_seat_price_amount,
         iff(organization_tier = 'Paid', paid_seats, 0) as paid_seats,
         iff(organization_tier = 'Paid', contract_id, null) as contract_id,

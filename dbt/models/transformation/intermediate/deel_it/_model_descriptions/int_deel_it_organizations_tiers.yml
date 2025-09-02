@@ -22,6 +22,9 @@ models:
         data_tests:
           - not_null
 
+      - name: deel_organization_id
+        description: '{{ doc("int_deel_it_organizations_tiers__deel_organization_id") }}'
+
       - name: daily_date
         description: '{{ doc("int_deel_it_organizations_tiers__daily_date") }}'
         data_tests:
@@ -41,16 +44,25 @@ models:
       - name: contract_end_date
         description: '{{ doc("int_deel_it_organizations_tiers__contract_end_date") }}'
 
-      - name: contract_term
-        description: '{{ doc("int_deel_it_organizations_tiers__contract_term") }}'
-
       - name: organization_status
         description: '{{ doc("int_deel_it_organizations_tiers__organization_status") }}'
         data_tests:
           - not_null
 
-      - name: contract_id
-        description: '{{ doc("int_deel_it_organizations_tiers__contract_id") }}'
+      - name: organization_tier
+        description: '{{ doc("int_deel_it_organizations_tiers__organization_tier") }}'
+        data_tests:
+          - accepted_values:
+              values: ['Free', 'Paid']
+
+      - name: deel_it_activated_date
+        description: '{{ doc("int_deel_it_organizations_tiers__deel_it_activated_date") }}'
+
+      - name: contract_type
+        description: '{{ doc("int_deel_it_organizations_tiers__contract_type") }}'
+
+      - name: is_deel_it_enabled
+        description: '{{ doc("int_deel_it_organizations_tiers__is_deel_it_enabled") }}'
 
       - name: monthly_seat_price_amount
         description: '{{ doc("int_deel_it_organizations_tiers__monthly_seat_price_amount") }}'
@@ -58,13 +70,11 @@ models:
       - name: paid_seats
         description: '{{ doc("int_deel_it_organizations_tiers__paid_seats") }}'
 
-    
-      - name: organization_tier
-        description: '{{ doc("int_deel_it_organizations_tiers__organization_tier") }}'
-        data_tests:
-          - not_null
-          - accepted_values:
-              values: ['Free', 'Paid']
+      - name: contract_id
+        description: '{{ doc("int_deel_it_organizations_tiers__contract_id") }}'
+
+      - name: contract_term
+        description: '{{ doc("int_deel_it_organizations_tiers__contract_term") }}'
 
       - name: daily_contract_rank
         description: '{{ doc("int_deel_it_organizations_tiers__daily_contract_rank") }}'

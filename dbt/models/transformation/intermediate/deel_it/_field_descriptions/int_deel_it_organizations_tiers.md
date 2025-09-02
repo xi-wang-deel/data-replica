@@ -1,9 +1,11 @@
 # int_deel_it_organizations_tiers
 
-
-
 {% docs int_deel_it_organizations_tiers__organization_id %}
 TBD
+{% enddocs %}
+
+{% docs int_deel_it_organizations_tiers__deel_organization_id %}
+Unique identifier for the organization in the Deel system, used for cross-platform mapping
 {% enddocs %}
 
 {% docs int_deel_it_organizations_tiers__daily_date %}
@@ -26,16 +28,24 @@ TBD
 TBD
 {% enddocs %}
 
-{% docs int_deel_it_organizations_tiers__contract_term %}
-For organizations on paid tier, the length of their per_seat contract term. 
-{% enddocs %} 
-
 {% docs int_deel_it_organizations_tiers__organization_status %}
 TBD
 {% enddocs %}
 
-{% docs int_deel_it_organizations_tiers__contract_id %}
+{% docs int_deel_it_organizations_tiers__organization_tier %}
 TBD
+{% enddocs %}
+
+{% docs int_deel_it_organizations_tiers__deel_it_activated_date %}
+Date when Deel IT integration was activated for the organization
+{% enddocs %}
+
+{% docs int_deel_it_organizations_tiers__contract_type %}
+Type of contract (e.g., per_seat, bundled, etc.)
+{% enddocs %}
+
+{% docs int_deel_it_organizations_tiers__is_deel_it_enabled %}
+Boolean flag indicating whether Deel IT integration is currently enabled for the organization
 {% enddocs %}
 
 {% docs int_deel_it_organizations_tiers__monthly_seat_price_amount %}
@@ -46,8 +56,12 @@ TBD
 TBD
 {% enddocs %}
 
-{% docs int_deel_it_organizations_tiers__organization_tier %}
+{% docs int_deel_it_organizations_tiers__contract_id %}
 TBD
+{% enddocs %}
+
+{% docs int_deel_it_organizations_tiers__contract_term %}
+For organizations on paid tier, the length of their per_seat contract term.
 {% enddocs %}
 
 {% docs int_deel_it_organizations_tiers__daily_contract_rank %}

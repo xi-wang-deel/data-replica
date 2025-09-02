@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_adoption
+    config:
+      group: deel_it
+    description: |
+      This model identifies organizations with Deel IT integration and tracks their adoption journey
+      from free tier to paid tier, including order history and tier transitions. It provides a
+      comprehensive view of organization adoption patterns and helps identify which organizations
+      have successfully moved from free to paid tiers or have demonstrated engagement through orders.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_it_organization_adoption__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_organization_adoption__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: deel_organization_id
+        description: |
+          {{ doc("int_deel_it_organization_adoption__deel_organization_id") }}
+
+      - name: deel_it_activated_date
+        description: |
+          {{ doc("int_deel_it_organization_adoption__deel_it_activated_date") }}
+
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("int_deel_it_organization_adoption__is_deel_it_enabled") }}
+
+      - name: organization_tier
+        description: |
+          {{ doc("int_deel_it_organization_adoption__organization_tier") }}
+
+      - name: tier_transition_date
+        description: |
+          {{ doc("int_deel_it_organization_adoption__tier_transition_date") }}
+
+      - name: first_order_date
+        description: |
+          {{ doc("int_deel_it_organization_adoption__first_order_date") }}
+
+      - name: adoption_date
+        description: |
+          {{ doc("int_deel_it_organization_adoption__adoption_date") }}
+
+      - name: has_ever_ordered_free_tier
+        description: |
+          {{ doc("int_deel_it_organization_adoption__has_ever_ordered_free_tier") }}
