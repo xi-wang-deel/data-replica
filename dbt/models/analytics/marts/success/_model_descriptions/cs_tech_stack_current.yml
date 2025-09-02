@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: cs_tech_stack_current
+    config:
+      group: customer_success
+    description: |
+      This table prepares and standardizes all tech stack-related inputs for each organization. It cleans provider names, removes invalid entries, and tracks historical changes for daily scoring. Downstream models, such as cs_tech_stack_current, use this table as a ready-to-use source for calculating completeness, risk, and other tech stack metrics.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: current_reporting_date
+        description: |
+          {{ doc("cs_tech_stack_current__current_reporting_date") }}
+
+      - name: hris_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__hris_provider_final") }}
+      
+      - name: contractor_eor_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__contractor_eor_provider_final") }}
+      
+      - name: global_payroll_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__global_payroll_provider_final") }}
+      
+      - name: domestic_payroll_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__domestic_payroll_provider_final") }}
+      
+      - name: applicant_tracking_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__applicant_tracking_provider_final") }}
+      
+      - name: last_hris_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__last_hris_provider_update") }}
+
+      - name: last_contractor_eor_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__last_contractor_eor_provider_update") }}
+
+      - name: last_global_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__last_global_payroll_provider_update") }} 
+
+      - name: last_domestic_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__last_domestic_payroll_provider_update") }}
+      
+      - name: last_applicant_tracking_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__last_applicant_tracking_provider_update") }}
+      
+      - name: days_since_last_hris_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__days_since_last_hris_provider_update") }}
+      
+      - name: days_since_last_contractor_eor_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__days_since_last_contractor_eor_provider_update") }}
+
+      - name: days_since_last_global_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__days_since_last_global_payroll_provider_update") }}
+
+      - name: days_since_last_domestic_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__days_since_last_domestic_payroll_provider_update") }}
+
+      - name: days_since_last_applicant_tracking_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__days_since_last_applicant_tracking_provider_update") }}
+    
+      - name: is_last_hris_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__is_last_hris_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_global_payroll_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__is_last_global_payroll_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing") }}
+      
+      - name: has_any_field_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__has_any_field_more_than_6_months_old_or_missing") }}
+
+      - name: has_all_fields_less_than_6_months_old
+        description: |
+          {{ doc("cs_tech_stack_current__has_all_fields_less_than_6_months_old") }}

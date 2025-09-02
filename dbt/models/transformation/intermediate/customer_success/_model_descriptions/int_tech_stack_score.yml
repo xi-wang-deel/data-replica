@@ -1,0 +1,256 @@
+version: 2
+
+models:
+  - name: int_tech_stack_score
+    config:
+      group: customer_success
+    description: |
+      This table represents a daily view on our clients' Tech Stack (HRIS provider, Contractor / EOR provider, GP provider, DP provider and ATS provider).
+      The main goal behind this table is to shed light on our clients’ tech stack in order to assess churn risk (especially high when clients are using high risk competitors) and identify consolidation opportunities.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_tech_stack_score__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__organization_id") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_partition_date") }}
+
+      - name: is_hris_provider_known
+        description: |
+          {{ doc("int_tech_stack_score__is_hris_provider_known") }}
+
+      - name: is_hris_provider_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__is_hris_provider_high_risk_competitor") }}
+
+      - name: is_hris_provider_deel
+        description: |
+          {{ doc("int_tech_stack_score__is_hris_provider_deel") }}
+
+      - name: is_contractor_eor_provider_known
+        description: |
+          {{ doc("int_tech_stack_score__is_contractor_eor_provider_known") }}
+
+      - name: is_contractor_eor_provider_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__is_contractor_eor_provider_high_risk_competitor") }}
+
+      - name: is_contractor_eor_provider_deel
+        description: |
+          {{ doc("int_tech_stack_score__is_contractor_eor_provider_deel") }}
+
+      - name: is_global_payroll_provider_known
+        description: |
+          {{ doc("int_tech_stack_score__is_global_payroll_provider_known") }}
+
+      - name: is_global_payroll_provider_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__is_global_payroll_provider_high_risk_competitor") }}
+
+      - name: is_global_payroll_provider_deel
+        description: |
+          {{ doc("int_tech_stack_score__is_global_payroll_provider_deel") }}
+
+      - name: is_domestic_payroll_provider_known
+        description: |
+          {{ doc("int_tech_stack_score__is_domestic_payroll_provider_known") }}
+
+      - name: is_domestic_payroll_provider_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__is_domestic_payroll_provider_high_risk_competitor") }}
+
+      - name: is_domestic_payroll_provider_deel
+        description: |
+          {{ doc("int_tech_stack_score__is_domestic_payroll_provider_deel") }}
+
+      - name: is_applicant_tracking_provider_known
+        description: |
+          {{ doc("int_tech_stack_score__is_applicant_tracking_provider_known") }}
+
+      - name: is_applicant_tracking_provider_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__is_applicant_tracking_provider_high_risk_competitor") }}
+
+      - name: is_applicant_tracking_provider_deel
+        description: |
+          {{ doc("int_tech_stack_score__is_applicant_tracking_provider_deel") }}
+
+      - name: has_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__has_high_risk_competitor") }}
+
+      - name: has_deel
+        description: |
+          {{ doc("int_tech_stack_score__has_deel") }}
+
+      - name: hris_provider_main
+        description: |
+          {{ doc("int_gs_company_history__hris_provider_main") }}
+
+      - name: hris_provider_other
+        description: |
+          {{ doc("int_gs_company_history__hris_provider_other") }}
+
+      - name: hris_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__hris_provider_final") }}
+
+      - name: hris_provider_final_clean
+        description: |
+          {{ doc("int_tech_stack_score__hris_provider_final_clean") }}
+
+      - name: hris_provider_final_clean_simplified
+        description: |
+          {{ doc("int_tech_stack_score__hris_provider_final_clean_simplified") }}
+      
+      - name: hris_provider_final_clean_aggregated
+        description: |
+          {{ doc("int_tech_stack_score__hris_provider_final_clean_aggregated") }}
+
+      - name: hris_provider_risk_level
+        description: |
+          {{ doc("int_tech_stack_score__hris_provider_risk_level") }}
+      
+      - name: contractor_eor_provider
+        description: |
+          {{ doc("int_gs_company_history__contractor_eor_provider") }}
+
+      - name: contractor_eor_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__contractor_eor_provider_final") }}
+
+      - name: contractor_eor_provider_final_clean
+        description: |
+          {{ doc("int_tech_stack_score__contractor_eor_provider_final_clean") }}
+
+      - name: contractor_eor_provider_final_clean_simplified
+        description: |
+          {{ doc("int_tech_stack_score__contractor_eor_provider_final_clean_simplified") }}
+      
+      - name: contractor_eor_provider_final_clean_aggregated
+        description: |
+          {{ doc("int_tech_stack_score__contractor_eor_provider_final_clean_aggregated") }}
+
+      - name: contractor_eor_provider_risk_level
+        description: |
+          {{ doc("int_tech_stack_score__contractor_eor_provider_risk_level") }}
+
+      - name: global_payroll_provider_main
+        description: |
+          {{ doc("int_gs_company_history__global_payroll_provider_main") }}
+
+      - name: global_payroll_provider_other
+        description: |
+          {{ doc("int_gs_company_history__global_payroll_provider_other") }}
+
+      - name: global_payroll_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__global_payroll_provider_final") }}
+
+      - name: global_payroll_provider_final_clean
+        description: |
+          {{ doc("int_tech_stack_score__global_payroll_provider_final_clean") }}
+
+      - name: global_payroll_provider_final_clean_simplified
+        description: |
+          {{ doc("int_tech_stack_score__global_payroll_provider_final_clean_simplified") }}
+      
+      - name: global_payroll_provider_final_clean_aggregated
+        description: |
+          {{ doc("int_tech_stack_score__global_payroll_provider_final_clean_aggregated") }}
+
+      - name: global_payroll_provider_risk_level
+        description: |
+          {{ doc("int_tech_stack_score__global_payroll_provider_risk_level") }}
+
+      - name: domestic_payroll_provider_main
+        description: |
+          {{ doc("int_gs_company_history__domestic_payroll_provider_main") }}
+
+      - name: domestic_payroll_provider_other
+        description: |
+          {{ doc("int_gs_company_history__domestic_payroll_provider_other") }}
+
+      - name: domestic_payroll_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__domestic_payroll_provider_final") }}
+
+      - name: domestic_payroll_provider_final_clean
+        description: |
+          {{ doc("int_tech_stack_score__domestic_payroll_provider_final_clean") }}
+
+      - name: domestic_payroll_provider_final_clean_simplified
+        description: |
+          {{ doc("int_tech_stack_score__domestic_payroll_provider_final_clean_simplified") }}
+      
+      - name: domestic_payroll_provider_final_clean_aggregated
+        description: |
+          {{ doc("int_tech_stack_score__domestic_payroll_provider_final_clean_aggregated") }}
+
+      - name: domestic_payroll_provider_risk_level
+        description: |
+          {{ doc("int_tech_stack_score__domestic_payroll_provider_risk_level") }}
+
+      - name: applicant_tracking_provider
+        description: |
+          {{ doc("int_gs_company_history__applicant_tracking_provider") }}
+
+      - name: applicant_tracking_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__applicant_tracking_provider_final") }}
+
+      - name: applicant_tracking_provider_final_clean
+        description: |
+          {{ doc("int_tech_stack_score__applicant_tracking_provider_final_clean") }}
+
+      - name: applicant_tracking_provider_final_clean_simplified
+        description: |
+          {{ doc("int_tech_stack_score__applicant_tracking_provider_final_clean_simplified") }}
+      
+      - name: applicant_tracking_provider_final_clean_aggregated
+        description: |
+          {{ doc("int_tech_stack_score__applicant_tracking_provider_final_clean_aggregated") }}
+
+      - name: applicant_tracking_provider_risk_level
+        description: |
+          {{ doc("int_tech_stack_score__applicant_tracking_provider_risk_level") }}
+
+      - name: risk_level_final
+        description: |
+          {{ doc("int_tech_stack_score__risk_level_final") }}
+
+      - name: tech_stack_completion
+        description: |
+          {{ doc("int_tech_stack_score__tech_stack_completion") }}
+
+      - name: data_score
+        description: |
+          {{ doc("int_tech_stack_score__data_score") }}
+
+      - name: fields_with_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__fields_with_high_risk_competitor") }}
+
+      - name: risk_score
+        description: |
+          {{ doc("int_tech_stack_score__risk_score") }}
+
+      - name: consolidation_score
+        description: |
+          {{ doc("int_tech_stack_score__consolidation_score") }}
+      
+      - name: tech_stack_score
+        description: |
+          {{ doc("int_tech_stack_score__tech_stack_score") }}
