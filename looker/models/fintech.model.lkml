@@ -22,9 +22,9 @@ include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
+include: "/looker/views/payroll/payroll/*/adjustments_attachments.view.lkml"
 include: "/looker/views/payroll/payroll/*/adjustments_ocr_results.view.lkml"
 include: "/looker/views/contracts/eor/payroll/*/eor_adjustment_requests.view.lkml"
-
 
 
 ################
@@ -408,12 +408,19 @@ explore: unified_adjustments {
     relationship: many_to_one
     sql_on: ${unified_adjustments.contract_oid} = ${dim_eor_contracts.contract_oid} ;;
   }
+  join: adjustments_attachments {
+    from: adjustments_attachments
+    view_label: "Adjustment Attachments"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${unified_adjustments.adjustments_id} = ${adjustments_attachments.adjustment_id};;
+  }
   join: adjustments_ocr_results {
     from: adjustments_ocr_results
     view_label: "OCR Results"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${adjustments_ai_verify_adjustment_histories.attachment_id} = ${adjustments_ocr_results.attachment_id} ;;
+    sql_on: ${adjustments_attachments.attachment_id} = ${adjustments_ocr_results.attachment_id} ;;
   }
   join: eor_adjustment_requests {
     from: eor_adjustment_requests
