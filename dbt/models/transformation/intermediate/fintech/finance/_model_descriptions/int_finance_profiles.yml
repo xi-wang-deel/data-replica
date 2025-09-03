@@ -23,6 +23,14 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__team_id") }}
 
+      - name: current_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__profile__current_legal_entity_id") }}
+
+      - name: last_organization_id
+        description: |
+          {{ doc("stg_deel_public__profile__last_organization_id") }}
+
       - name: profile_type
         description: |
           {{ doc("stg_deel_public__profile__profile_type") }}
