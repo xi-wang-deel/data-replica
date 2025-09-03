@@ -450,3 +450,7 @@ sources:
       - name: dfsworkplace_arrangements_settings
       - name: plugin_seat_usages
       - name: icp_countries
+  - name: deel_public_stream
+    database: raw
+    tables:
+      - name: auto_withdrawals
