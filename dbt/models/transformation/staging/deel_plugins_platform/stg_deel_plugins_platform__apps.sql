@@ -41,9 +41,9 @@ with final as (
         -- Other
 
     from {{ source('deel_plugins_platform_stream', 'apps') }}
-    where "_meta/op" != 'd'
+    where
+        "_meta/op" != 'd'
+        and app_created_at is not null
 )
 
-select *
-from final
-qualify row_number() over (partition by app_id order by app_created_at desc) = 1
+select * from final
