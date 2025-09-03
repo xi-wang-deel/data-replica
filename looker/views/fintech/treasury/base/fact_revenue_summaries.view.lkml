@@ -151,7 +151,7 @@ view: fact_revenue_summaries {
     type: number
     group_label: "Custom Dimensions"
     description: "EXTRACT(day FROM ${revenue_date})"
-    sql: EXTRACT(day FROM ${balance_raw});;
+    sql: EXTRACT(day FROM ${revenue_date});;
   }
 
 #}
