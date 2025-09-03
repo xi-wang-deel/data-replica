@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fact_mobility_vendors
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        Analytics table for storing vendor information related to mobility vendor portal.
+
+    columns:
+      - name: vendor_id
+        description: |
+          {{ doc("fact_mobility_vendors__vendor_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_mobility_vendors__organization_id") }}
+
+      - name: onboarding_status
+        description: |
+          {{ doc("fact_mobility_vendors__onboarding_status") }}
+
+      - name: vendor_last_login
+        description: |
+          {{ doc("fact_mobility_vendors__vendor_last_login") }}
+
+      - name: vendor_name
+        description: |
+          {{ doc("fact_mobility_vendors__vendor_name") }}
+
+      - name: vendor_created_at
+        description: |
+          {{ doc("fact_mobility_vendors__vendor_created_at") }}
+
+      - name: vendor_updated_at
+        description: |
+          {{ doc("fact_mobility_vendors__vendor_updated_at") }}

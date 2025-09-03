@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: int_mobility_vendor_cases
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        Intermediate table for storing vendor case information related to mobility vendor portal.
+
+    columns:
+      - name: vendor_case_id
+        description: |
+          {{ doc("int_mobility_vendor_cases__vendor_case_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: case_id
+        description: |
+          {{ doc("int_mobility_vendor_cases__case_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("int_mobility_vendor_cases__process_id") }}
+
+      - name: vendor_id
+        description: |
+          {{ doc("int_mobility_vendor_cases__vendor_id") }}
+
+      - name: case_accepted_within_sla
+        description: |
+          {{ doc("int_mobility_vendor_cases__case_accepted_within_sla") }}
+
+      - name: hours_accepted_since_assigning
+        description: |
+          {{ doc("int_mobility_vendor_cases__hours_accepted_since_assigning") }}
+
+      - name: note
+        description: |
+          {{ doc("int_mobility_vendor_cases__note") }}
+
+      - name: rejection_details
+        description: |
+          {{ doc("int_mobility_vendor_cases__rejection_details") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("int_mobility_vendor_cases__rejection_reason") }}
+
+      - name: sla_notification_status
+        description: |
+          {{ doc("int_mobility_vendor_cases__sla_notification_status") }}
+
+      - name: vendor_case_current_status
+        description: |
+          {{ doc("int_mobility_vendor_cases__vendor_case_current_status") }}
+
+      - name: case_accepted_at
+        description: |
+          {{ doc("int_mobility_vendor_cases__case_accepted_at") }}
+
+      - name: expected_completion_date
+        description: |
+          {{ doc("int_mobility_vendor_cases__expected_completion_date") }}
+
+      - name: vendor_case_created_at
+        description: |
+          {{ doc("int_mobility_vendor_cases__vendor_case_created_at") }}
+
+      - name: vendor_case_updated_at
+        description: |
+          {{ doc("int_mobility_vendor_cases__vendor_case_updated_at") }}

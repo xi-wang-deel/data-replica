@@ -141,6 +141,10 @@ vendor_tags as (
     group by 1
 ),
 
+vendor_portal as (
+    select * from {{ ref('int_mobility_vendor_cases') }}
+),
+
 last_public_note as (
 -- we get the last note added for the client to see, this will tell us the last time they were updated
     select
@@ -259,6 +263,7 @@ final as (
         psad.number_of_awaiting_documents_statuses,
         lpn.message as last_external_note,
         iff(pai.petition_ai_id is not null, true, false) as used_petition_ai,
+        iff(vp.vendor_case_id is not null, true, false) as is_vendor_portal_case,
 
         -- slas data
         cases.expected_completion_date,
@@ -352,6 +357,8 @@ final as (
             on cases.case_id = pai.case_id
         left join agents_data as ad
             on cases.case_id = ad.case_id
+        left join vendor_portal as vp
+            on cases.case_id = vp.case_id
 )
 
 select *

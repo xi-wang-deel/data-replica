@@ -279,6 +279,22 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${case_teams.agent_id} = ${case_agents.agent_id};;
   }
 
+  join: mobility_vendor_cases {
+    from: fact_mobility_vendor_cases
+    view_label: "Vendor Portal"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${cases.case_id} = ${mobility_vendor_cases.case_id};;
+  }
+
+  join: mobility_vendors {
+    from: fact_mobility_vendors
+    view_label: "Vendor Portal"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${mobility_vendor_cases.vendor_id} = ${mobility_vendors.vendor_id};;
+  }
+
   join: linked_cases {
     from: fact_mobility_cases
     view_label: "MBP Linked Cases"

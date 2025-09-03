@@ -226,6 +226,10 @@ boolean for the case having an approved quote
 boolean for the case being managed by vendor based on case tags
 {% enddocs %}
 
+{% docs int_mobility_cases__is_vendor_portal_case %}
+boolean for the case being managed by a registered vendor in the vendor portal
+{% enddocs %}
+
 {% docs int_mobility_cases__is_worker_signup_expected %}
 boolean for the case needing the worker to signup
 {% enddocs %}

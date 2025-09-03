@@ -199,6 +199,12 @@ view: fact_mobility_cases {
     description: "If the case is processed by an external vendor or internally"
   }
 
+  dimension: is_vendor_portal_case {
+    type: yesno
+    sql: ${TABLE}.is_vendor_portal_case ;;
+    description: "boolean for the case being managed by a registered vendor in the vendor portal"
+  }
+
   dimension: is_fast_track {
     type: yesno
     sql: ${TABLE}.is_fast_track ;;

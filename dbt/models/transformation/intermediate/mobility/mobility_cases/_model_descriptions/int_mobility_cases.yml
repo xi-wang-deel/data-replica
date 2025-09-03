@@ -236,6 +236,10 @@ models:
         description: |
           {{ doc("int_mobility_cases__is_vendor") }}
 
+      - name: is_vendor_portal_case
+        description: |
+          {{ doc("int_mobility_cases__is_vendor_portal_case") }}
+
       - name: is_worker_signup_expected
         description: |
           {{ doc("int_mobility_cases__is_worker_signup_expected") }}
