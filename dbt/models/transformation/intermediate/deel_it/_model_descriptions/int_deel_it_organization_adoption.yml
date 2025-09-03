@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("int_deel_it_organization_adoption__adoption_date") }}
 
+      - name: valid_to_date
+        description: |
+          {{ doc("int_deel_it_organization_adoption__valid_to_date") }}
+
       - name: has_ever_ordered_free_tier
         description: |
           {{ doc("int_deel_it_organization_adoption__has_ever_ordered_free_tier") }}

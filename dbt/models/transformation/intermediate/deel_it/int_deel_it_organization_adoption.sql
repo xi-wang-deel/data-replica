@@ -108,6 +108,20 @@ aggregate_last_values as (
 
 ),
 
+scd2_logic as (
+
+    select
+        *,
+        coalesce(first_order_date, tier_transition_date) as adoption_date,
+        -- SCD2 valid date range (subtract 1 day to avoid overlapping ranges)
+        dateadd(day, -1, lead(coalesce(first_order_date, tier_transition_date)) over (
+            partition by organization_id
+            order by coalesce(first_order_date, tier_transition_date)
+        )) as valid_to_date
+    from aggregate_last_values
+
+),
+
 final as (
 
     select
@@ -123,13 +137,13 @@ final as (
         -- Dates
         tier_transition_date,
         first_order_date,
-        coalesce(first_order_date, tier_transition_date) as adoption_date,
-
+        adoption_date,
+        valid_to_date,
 
         -- Boolean flags
         has_ever_ordered_free_tier
 
-    from aggregate_last_values
+    from scd2_logic
 )
 
 select *

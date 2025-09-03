@@ -36,6 +36,11 @@ Date of the first order placed by the organization
 The effective adoption date, calculated as the first order date or tier transition date, whichever comes first
 {% enddocs %}
 
+
+{% docs int_deel_it_organization_adoption__valid_to_date %}
+SCD2-style valid end date for the adoption record. Represents the day before the next adoption date for the same organization, or NULL for the most recent record. Used to prevent overlapping date ranges when joining with downstream models.
+{% enddocs %}
+
 {% docs int_deel_it_organization_adoption__has_ever_ordered_free_tier %}
 Boolean flag indicating whether the organization has ever placed an order while on the free tier
 {% enddocs %}
