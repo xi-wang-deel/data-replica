@@ -95,7 +95,9 @@ deel_invoice as (
         f.contract_id,
         date_trunc(month, c.issued_at) as month,
         sum(f.total) as invoice_health_allowance_plan_cost,
-        sum(f.total * 0.05) as invoice_health_allowance_markup
+        sum(f.total * 0.05) as invoice_health_allowance_markup,
+        sum(f.total_usd) as invoice_health_allowance_plan_cost_usd,
+        sum(f.total_usd * 0.05) as invoice_health_allowance_markup_usd
     from {{ ref('int_hourly_report') }} as f
         left join {{ ref('int_child_invoices') }} as c
             on f.invoice_id = c.invoice_id
@@ -143,12 +145,9 @@ pre_final as (
         b.employee_coverage_cost_usd,
         b.adult_dependent_coverage_cost_usd,
         b.child_dependent_coverage_cost_usd,
-        coalesce(
-            b.employee_coverage_cost_usd
-            + b.adult_dependent_coverage_cost_usd * coalesce(b.number_of_adult_dependents_on_plan, 0)
-            + b.child_dependent_coverage_cost_usd * coalesce(b.number_of_child_dependents_on_plan, 0),
-            0
-        ) as full_contract_coverage_cost_usd,
+        b.employee_coverage_cost_usd
+            + coalesce(b.adult_dependent_coverage_cost_usd * b.number_of_adult_dependents_on_plan, 0)
+            + coalesce(b.child_dependent_coverage_cost_usd * b.number_of_child_dependents_on_plan, 0) as full_contract_coverage_cost_usd,
         b.allianz_total_cost_usd,
         case
             when b.allianz_total_cost_usd > 0 then 5
@@ -160,12 +159,15 @@ pre_final as (
         di.invoice_health_allowance_plan_cost,
         di.invoice_health_allowance_markup,
         di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup as invoice_net_amount,
+        di.invoice_health_allowance_plan_cost_usd,
+        di.invoice_health_allowance_markup_usd,
+        di.invoice_health_allowance_plan_cost_usd - di.invoice_health_allowance_markup_usd as invoice_net_amount_usd,
 
         not coalesce(regexp_like(b.contract_oid, '^[0-9]+$') or b.contract_oid = '', false) as is_valid_contract_oid,
 
         coalesce(abs(full_contract_coverage_cost_usd - allianz_net_amount) < 6, false) as is_allianz_contract_reconciled,
-        coalesce(abs(full_contract_coverage_cost_usd - (invoice_net_amount * c.exchange_rate)) < 6, false) as is_invoice_contract_reconciled,
-        coalesce(abs(allianz_net_amount - (invoice_net_amount * c.exchange_rate)) < 6, false) as is_invoice_allianz_reconciled,
+        coalesce(abs(full_contract_coverage_cost_usd - coalesce(invoice_net_amount * c.exchange_rate, invoice_net_amount_usd)) < 6, false) as is_invoice_contract_reconciled,
+        coalesce(abs(allianz_net_amount - coalesce(invoice_net_amount * c.exchange_rate, invoice_net_amount_usd)) < 6, false) as is_invoice_allianz_reconciled,
         case
             when
                 is_allianz_contract_reconciled and is_invoice_contract_reconciled and is_invoice_allianz_reconciled
@@ -261,6 +263,9 @@ final as (
         invoice_health_allowance_plan_cost,
         invoice_health_allowance_markup,
         invoice_net_amount,
+        invoice_health_allowance_plan_cost_usd,
+        invoice_health_allowance_markup_usd,
+        invoice_net_amount_usd,
 
         -- Booleans
         is_valid_contract_oid,

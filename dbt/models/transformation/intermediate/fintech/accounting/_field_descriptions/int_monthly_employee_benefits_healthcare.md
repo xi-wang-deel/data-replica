@@ -41,15 +41,27 @@ Conversion rate between local and base currencies
 {% enddocs %}
 
 {% docs int_monthly_employee_benefits_healthcare__invoice_health_allowance_plan_cost %}
-Invoiced cost for the health allowance plan, 100% of the original total
+Invoiced cost for the health allowance plan in local currency, 100% of the original total
 {% enddocs %}
 
 {% docs int_monthly_employee_benefits_healthcare__invoice_health_allowance_markup %}
-5% of the original total invoiced cost for the health allowance plan
+5% of the original total invoiced cost in local currency for the health allowance plan
 {% enddocs %}
 
 {% docs int_monthly_employee_benefits_healthcare__invoice_net_amount %}
-Invoice amount without the markup (5%)
+Invoice amount in local currency without the markup (5%)
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__invoice_health_allowance_plan_cost_usd %}
+Invoiced cost in usd for the health allowance plan, 100% of the original total
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__invoice_health_allowance_markup_usd %}
+5% of the original total invoiced cost in usd for the health allowance plan
+{% enddocs %}
+
+{% docs int_monthly_employee_benefits_healthcare__invoice_net_amount_usd %}
+Invoice amount in usd without the markup (5%)
 {% enddocs %}
 
 {% docs int_monthly_employee_benefits_healthcare__full_contract_coverage_cost_usd %}

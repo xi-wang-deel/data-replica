@@ -122,6 +122,18 @@ models:
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__invoice_net_amount") }}
 
+      - name: invoice_health_allowance_plan_cost_usd
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_health_allowance_plan_cost_usd") }}
+
+      - name: invoice_health_allowance_markup_usd
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_health_allowance_markup_usd") }}
+
+      - name: invoice_net_amount_usd
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_net_amount_usd") }}
+
       - name: is_valid_contract_oid
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__is_valid_contract_oid") }}
