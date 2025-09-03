@@ -39,6 +39,7 @@ with final as (
         -- Booleans
         is_offered,
         is_active,
+        is_ben_admin,
 
         -- Dates
         month,

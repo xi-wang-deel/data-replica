@@ -103,6 +103,10 @@ models:
         description: |
           {{ doc("int_ba_benefit_enrollment_history_monthly__is_active") }}
 
+      - name: is_ben_admin
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__is_ben_admin") }}
+
       - name: contract_end_at
         description: |
           {{ doc("int_ba_benefit_enrollment_history_monthly__contract_end_at") }}

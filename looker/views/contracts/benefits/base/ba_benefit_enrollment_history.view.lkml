@@ -164,6 +164,12 @@ view: ba_benefit_enrollment_history {
     description: "Indicates if the contract was active on the specified month"
   }
 
+  dimension: is_ben_admin {
+    type: yesno
+    sql: ${TABLE}.is_ben_admin ;;
+    description: "Flag indicating if the benefit provider is administered by Deel in BenAdmin"
+  }
+
   dimension_group: observed {
     type: time
     sql: ${TABLE}.month ;;

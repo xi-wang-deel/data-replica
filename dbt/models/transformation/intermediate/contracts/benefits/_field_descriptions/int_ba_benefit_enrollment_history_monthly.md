@@ -87,6 +87,10 @@ Indicates if the benefit was offered by the client to the employee
 Indicates if the contract was active on the specified month
 {% enddocs %}
 
+{% docs int_ba_benefit_enrollment_history_monthly__is_ben_admin %}
+Flag indicating if the benefit provider is administered by Deel in BenAdmin
+{% enddocs %}
+
 {% docs int_ba_benefit_enrollment_history_monthly__contract_end_at %}
 End date of the contract
 {% enddocs %}

@@ -55,7 +55,8 @@ ba_benefit_providers as (
         p.benefit_id,
         p.benefit_type,
         replace(upper(b.name), ' ', '_') as benefit_name,
-        p.benefit_provider_name
+        p.benefit_provider_name,
+        p.is_administered_by_deel as is_ben_admin
     from {{ ref('stg_deel_benefits__benefit_providers') }} as p
         left join {{ ref('stg_deel_benefits__benefits') }} as b
             on p.benefit_id = b.benefit_id
@@ -108,6 +109,7 @@ final as (
         ) as benefit_type_final,
         coalesce(hist.employee_selected_provider_id, hist.client_selected_provider_id) as ba_benefit_provider_id,
         b.benefit_provider_name,
+        b.is_ben_admin,
         hist.is_offered,
         act.contract_id is not null as is_active,
         hist.employee_period_contribution,
@@ -191,6 +193,7 @@ select
     -- Booleans
     is_offered,
     is_active,
+    is_ben_admin,
 
     -- Dates
     month,
