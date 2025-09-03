@@ -121,6 +121,7 @@ view: fact_mobility_process_quote_items {
     type: sum
     sql: ${usd_amount} ;;
     drill_fields: [detail*]
+    value_format_name: million_thousand_value_format
   }
 
   measure: quote_items {

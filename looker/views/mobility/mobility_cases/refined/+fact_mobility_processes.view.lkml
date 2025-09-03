@@ -23,6 +23,66 @@ view: +fact_mobility_processes {
 
 #{
 
+  parameter: core_dimensions_parameter {
+    group_label: "Core Dimensions"
+    type: unquoted
+    description: "Parameter field to select a core dimension."
+    allowed_value: {
+      label: "Total"
+      value: "overall_total"
+    }
+
+    allowed_value: {
+      label: "Process Status"
+      value: "process_status_name"
+    }
+
+    allowed_value: {
+      label: "Process Status Kind"
+      value: "process_status_kind"
+    }
+
+    allowed_value: {
+      label: "Agent"
+      value: "agent"
+    }
+
+    allowed_value: {
+      label: "Process Status Order"
+      value: "process_status_order"
+    }
+
+    allowed_value: {
+      label: "Process Type"
+      value: "process_type_name"
+    }
+  }
+
+
+
+  dimension: dynamic_core_dimension {
+    group_label: "Core Dimensions"
+    type: string
+    description: "Uses the relevant dimension based on the field selected in core_dimensions_parameter."
+    sql:
+    {% if core_dimensions_parameter._parameter_value == 'overall_total' %}
+    'Overall Total'
+    {% elsif core_dimensions_parameter._parameter_value == 'process_status_name' %}
+      ${process_status_name}
+    {% elsif core_dimensions_parameter._parameter_value == 'agent' %}
+      ${agent}
+    {% elsif core_dimensions_parameter._parameter_value == 'process_status_order' %}
+      ${process_status_order}
+    {% elsif core_dimensions_parameter._parameter_value == 'process_status_kind' %}
+      ${process_status_kind}
+    {% elsif core_dimensions_parameter._parameter_value == 'process_type_name' %}
+      ${process_type_name}
+    {% else %}
+    NULL
+    {% endif %}
+    ;;
+  }
+
 
 #}
 

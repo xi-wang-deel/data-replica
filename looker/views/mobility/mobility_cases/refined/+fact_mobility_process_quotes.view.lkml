@@ -87,7 +87,7 @@ view: +fact_mobility_process_quotes {
   measure: total_invoiced_amount_usd {
     type: sum
     sql: ${invoice_amount_usd} ;;
-    value_format_name: usd
+    value_format_name: million_thousand_value_format
     drill_fields: [detail*]
     description: "Average number of hours it took for the quote to be processed"
   }
@@ -95,7 +95,7 @@ view: +fact_mobility_process_quotes {
   measure: total_paid_amount_usd {
     type: sum
     sql: case when ${is_invoice_paid} then ${invoice_amount_usd} end ;;
-    value_format_name: usd
+    value_format_name: million_thousand_value_format
     drill_fields: [detail*]
     description: "Average number of hours it took for the quote to be processed"
   }

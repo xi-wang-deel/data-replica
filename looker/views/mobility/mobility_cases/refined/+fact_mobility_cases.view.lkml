@@ -32,7 +32,7 @@ view: +fact_mobility_cases {
 
   dimension: is_standalone {
     type: yesno
-    sql: ${case_type_name} in ('SPONSORED_VISA_APPLICATION', 'PRE_HIRE_SPONSORHIPS_VISA_APPLICATION', 'SELF_SPONSORED_VISA_APPLICATION');;
+    sql: ${case_type_name} in ('Self-Sponsored Visa', 'Sponsored Visa');;
     description: "Boolean for if the case is standalone or not"
   }
 
@@ -107,6 +107,109 @@ view: +fact_mobility_cases {
     html: <a href="https://admin.deel.network/mobility/case-management/cases/{{ value }}" target="https://admin.deel.network/mobility/case-management/cases/{{ value }}"><img src="https://cdn1.iconfinder.com/data/icons/user-interface-simple-1/24/-_external_link-512.png" height=16 width=16> {{ value }}</a> ;;
     description: "The Admin link of the Case"
   }
+
+
+  parameter: core_dimensions_parameter {
+    group_label: "Core Dimensions"
+    type: unquoted
+    description: "Parameter field to select a core dimension."
+    allowed_value: {
+      label: "Total"
+      value: "overall_total"
+    }
+
+    allowed_value: {
+      label: "Country"
+      value: "country"
+    }
+
+    allowed_value: {
+      label: "Case Type"
+      value: "case_type_name"
+    }
+
+    allowed_value: {
+      label: "Status"
+      value: "status"
+    }
+
+    allowed_value: {
+      label: "Is Onboarding"
+      value: "is_onboarding"
+    }
+
+    allowed_value: {
+      label: "Origin"
+      value: "origin"
+    }
+
+    allowed_value: {
+      label: "Has New Case"
+      value: "has_new_case"
+    }
+
+    allowed_value: {
+      label: "Is Application Case"
+      value: "is_application_case"
+    }
+
+    allowed_value: {
+      label: "Deel Region"
+      value: "deel_region"
+    }
+
+    allowed_value: {
+      label: "Deel Sub Region"
+      value: "sub_region"
+    }
+
+    allowed_value: {
+      label: "Current Process Status"
+      value: "current_process_status"
+    }
+
+    allowed_value: {
+      label: "Is Standalone"
+      value: "is_standalone"
+    }
+  }
+
+
+
+  dimension: dynamic_core_dimension {
+    group_label: "Core Dimensions"
+    type: string
+    description: "Uses the relevant dimension based on the field selected in core_dimensions_parameter."
+    sql:
+    {% if core_dimensions_parameter._parameter_value == 'overall_total' %}
+    'Overall Total'
+    {% elsif core_dimensions_parameter._parameter_value == 'country' %}
+      ${country}
+    {% elsif core_dimensions_parameter._parameter_value == 'case_type_name' %}
+      ${case_type_name}
+    {% elsif core_dimensions_parameter._parameter_value == 'status' %}
+      ${status}
+    {% elsif core_dimensions_parameter._parameter_value == 'is_onboarding' %}
+      ${is_onboarding}
+    {% elsif core_dimensions_parameter._parameter_value == 'origin' %}
+      ${origin}
+    {% elsif core_dimensions_parameter._parameter_value == 'has_new_case' %}
+      ${has_new_case}
+    {% elsif core_dimensions_parameter._parameter_value == 'is_application_case' %}
+      ${is_application_case}
+    {% elsif core_dimensions_parameter._parameter_value == 'deel_region' %}
+      ${deel_region}
+    {% elsif core_dimensions_parameter._parameter_value == 'sub_region' %}
+      ${sub_region}
+    {% elsif core_dimensions_parameter._parameter_value == 'current_process_status' %}
+      ${current_process_status}
+    {% elsif core_dimensions_parameter._parameter_value == 'is_standalone' %}
+      ${is_standalone}
+    {% else %}
+    NULL
+    {% endif %}
+    ;;
+}
 
 #}
 
