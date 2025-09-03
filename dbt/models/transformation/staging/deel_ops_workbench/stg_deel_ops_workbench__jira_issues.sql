@@ -19,13 +19,13 @@ with final as (
         lower(status) as jira_issue_status,
         lower(status_category) as jira_issue_status_category,
 
-        created_at as jira_issue_created_at,
-        updated_at as jira_issue_updated_at,
+        created_at::timestamp_tz as jira_issue_created_at,
+        updated_at::timestamp_tz as jira_issue_updated_at,
 
         iff(comments = '[]', null, comments) as jira_issue_comments
 
-    from {{ source('deel_ops_workbench', 'jira_issues') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ops_workbench_stream', 'jira_issues') }}
+    where "_meta/op" != 'd'
 
 )
 

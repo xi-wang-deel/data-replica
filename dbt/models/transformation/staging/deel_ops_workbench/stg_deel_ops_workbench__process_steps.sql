@@ -28,10 +28,10 @@ with final as (
         show_on_worker_tracker as is_step_shown_on_worker_tracker,
 
         -- timestamps
-        _fivetran_synced as fivetran_synced_at
+        flow_published_at::timestamp_tz as _fivetran_syncedat
         -- semi-structured data
-    from {{ source('deel_ops_workbench', 'process_steps') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ops_workbench_stream', 'process_steps') }}
+    where "_meta/op" != 'd'
 )
 
 select *

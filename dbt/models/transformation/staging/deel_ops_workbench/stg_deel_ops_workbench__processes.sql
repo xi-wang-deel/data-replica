@@ -36,15 +36,15 @@ with final as (
         ) > estimated_due_date as is_process_sla_breached,
 
         -- timestamps
-        started_at as process_started_at,
-        estimated_due_date as process_estimated_due_at,
-        iff(is_process_completed = true, updated_at, null) as process_completed_at, -- updated_at is taken as proxy
-        created_at as process_created_at,
-        updated_at as process_updated_at,
-        _fivetran_synced as fivetran_synced_at
+        started_at::timestamp_tz as process_started_at,
+        estimated_due_date::timestamp_tz as process_estimated_due_at,
+        iff(is_process_completed = true, updated_at::timestamp_tz, null) as process_completed_at, -- updated_at is taken as proxy
+        created_at::timestamp_tz as process_created_at,
+        updated_at::timestamp_tz as process_updated_at,
+        flow_published_at::timestamp_tz as fivetran_synced_at
         -- Semi-structured data
-    from {{ source('deel_ops_workbench', 'processes') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ops_workbench_stream', 'processes') }}
+    where "_meta/op" != 'd'
 )
 
 select *

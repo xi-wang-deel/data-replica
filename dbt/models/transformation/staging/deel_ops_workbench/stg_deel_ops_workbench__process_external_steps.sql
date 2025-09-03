@@ -23,13 +23,13 @@ with final as (
         -- dates
         suggested_eta as eta_completion_at,
         -- timestamps
-        completed_at,
-        started_at,
-        _fivetran_synced
+        completed_at::timestamp_tz as completed_at,
+        started_at::timestamp_tz as started_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
     from
-        {{ source('deel_ops_workbench', 'process_external_steps') }}
-    where _fivetran_deleted = false
+        {{ source('deel_ops_workbench_stream', 'process_external_steps') }}
+    where "_meta/op" != 'd'
 )
 
 select *

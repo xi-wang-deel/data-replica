@@ -25,13 +25,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at as task_note_created_at,
-        updated_at as task_note_updated_at,
-        _fivetran_synced
+        created_at::timestamp_tz as task_note_created_at,
+        updated_at::timestamp_tz as task_note_updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
-    from {{ source('deel_ops_workbench', 'ops_workbench_task_notes') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ops_workbench_stream', 'ops_workbench_task_notes') }}
+    where "_meta/op" != 'd'
 
 )
 

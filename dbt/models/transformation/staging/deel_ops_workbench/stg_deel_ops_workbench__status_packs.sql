@@ -27,7 +27,7 @@ with final as (
         updated_at::timestamp_tz as status_pack_updated_at,
         flow_published_at::timestamp_tz as fivetran_synced_at
         -- Semi-structured data
-    from {{ source('deel_ops_workbench_stream', 'status_packs_live') }}
+    from {{ source('deel_ops_workbench_stream', 'status_packs') }}
     where
         "_meta/op" != 'd'
         and is_active = true

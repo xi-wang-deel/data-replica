@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_ops_workbench',
-    tags = ['hourly']
+    tags = ['hourly','test-tag']
   )
 }}
 
@@ -23,19 +23,19 @@ with final as (
         -- some records have these old and new values equal to [ null], however, the element isn't actually "null"
         -- from Snowflake's perspective and gives an error. This change casts to a string and checks the string
         -- representation to decide what logic to go with
-        iff(old_value::text = '[null]', null, array_to_string(old_value, ',')) as old_values,
-        iff(new_value::text = '[null]', null, array_to_string(new_value, ',')) as new_values,
+        iff(old_value::text = '[null]', null, old_value) as old_values,
+        iff(new_value::text = '[null]', null, new_value) as new_values,
 
         -- Numerics
         -- Booleans
         -- Dates
 
         -- Timestamps
-        created_at
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
-    from {{ source('deel_ops_workbench', 'activity_logs') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ops_workbench_stream', 'activity_logs') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -28,7 +28,7 @@ with final as (
 
         -- Semi-structured data
         parse_json(replacements) as replacements
-    from {{ source('deel_ops_workbench_stream', 'custom_field_values_live') }}
+    from {{ source('deel_ops_workbench_stream', 'custom_field_values') }}
     where "_meta/op" != 'd'
 )
 

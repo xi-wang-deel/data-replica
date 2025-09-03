@@ -25,13 +25,13 @@ with final as (
 
         comment_count,
 
-        zendesk_created_at as zendesk_ticket_created_at,
-        zendesk_updated_at as zendesk_ticket_updated_at,
-        created_at as record_created_at,
-        updated_at as record_updated_at
+        zendesk_created_at::timestamp_tz as zendesk_ticket_created_at,
+        zendesk_updated_at::timestamp_tz as zendesk_ticket_updated_at,
+        created_at::timestamp_tz as record_created_at,
+        updated_at::timestamp_tz as record_updated_at
 
-    from {{ source('deel_ops_workbench', 'zendesk_tickets') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ops_workbench_stream', 'zendesk_tickets') }}
+    where "_meta/op" != 'd'
 
 )
 

@@ -23,7 +23,7 @@ with final as (
         updated_at::timestamp_tz as updated_at
     -- Semi-structured data
     from
-        {{ source('deel_ops_workbench_stream', 'ops_teams_live') }}
+        {{ source('deel_ops_workbench_stream', 'ops_teams') }}
     where "_meta/op" != 'd'
 )
 

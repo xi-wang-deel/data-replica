@@ -17,11 +17,11 @@ with final as (
 
         is_following as is_following_zendesk_updates,
 
-        created_at as record_created_at,
-        updated_at as record_updated_at
+        created_at::timestamp_tz as record_created_at,
+        updated_at::timestamp_tz as record_updated_at
 
-    from {{ source('deel_ops_workbench', 'tasks_zendesk_tickets') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ops_workbench_stream', 'tasks_zendesk_tickets') }}
+    where "_meta/op" != 'd'
 
 )
 

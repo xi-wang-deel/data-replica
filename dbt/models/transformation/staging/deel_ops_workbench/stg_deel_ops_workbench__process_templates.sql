@@ -23,12 +23,12 @@ with final as (
         external_description as template_external_description,
 
         -- timestamps
-        created_at as process_template_created_at,
-        updated_at as process_template_updated_at,
-        _fivetran_synced as fivetran_synced_at
+        created_at::timestamp_tz as process_template_created_at,
+        updated_at::timestamp_tz as process_template_updated_at,
+        flow_published_at::timestamp_tz as fivetran_synced_at
         -- Semi-structured data
-    from {{ source('deel_ops_workbench', 'process_templates') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ops_workbench_stream', 'process_templates') }}
+    where "_meta/op" != 'd'
 )
 
 select *

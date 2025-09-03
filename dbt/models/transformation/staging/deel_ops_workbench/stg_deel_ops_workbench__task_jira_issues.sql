@@ -17,11 +17,11 @@ with final as (
 
         is_following as is_following_jira_updates,
 
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_ops_workbench', 'task_jira_issues') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_ops_workbench_stream', 'task_jira_issues') }}
+    where "_meta/op" != 'd'
 
 )
 
