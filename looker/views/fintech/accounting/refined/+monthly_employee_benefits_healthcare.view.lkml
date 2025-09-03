@@ -131,7 +131,11 @@ view: +monthly_employee_benefits_healthcare {
     type: number
     group_label: "Dynamic amounts"
     sql:
-    ${full_contract_coverage_cost_dynamic} - ${allianz_net_amount_dynamic};;
+    CASE
+      WHEN ${full_contract_coverage_cost_dynamic} IS NULL THEN - ${allianz_net_amount_dynamic}
+      WHEN ${allianz_net_amount_dynamic} IS NULL THEN ${full_contract_coverage_cost_dynamic}
+      ELSE ${full_contract_coverage_cost_dynamic} - ${allianz_net_amount_dynamic}
+    END;;
     value_format_name: decimal_2
     description: "Difference between contract and sum of Allianz plan cost and Allianz fee"
   }
@@ -141,7 +145,11 @@ view: +monthly_employee_benefits_healthcare {
     type: number
     group_label: "Dynamic amounts"
     sql:
-    ${full_contract_coverage_cost_dynamic} - ${invoice_net_amount_dynamic};;
+    CASE
+      WHEN ${full_contract_coverage_cost_dynamic} IS NULL THEN - ${invoice_net_amount_dynamic}
+      WHEN ${invoice_net_amount_dynamic} IS NULL THEN ${full_contract_coverage_cost_dynamic}
+      ELSE ${full_contract_coverage_cost_dynamic} - ${invoice_net_amount_dynamic}
+    END;;
     value_format_name: decimal_2
     description: "Difference between invoice and sum of contract and invoice markup"
   }
@@ -151,7 +159,11 @@ view: +monthly_employee_benefits_healthcare {
     type: number
     group_label: "Dynamic amounts"
     sql:
-    ${allianz_net_amount_dynamic} - ${invoice_net_amount_dynamic};;
+    CASE
+      WHEN ${allianz_net_amount_dynamic} IS NULL THEN - ${invoice_net_amount_dynamic}
+      WHEN ${invoice_net_amount_dynamic} IS NULL THEN ${allianz_net_amount_dynamic}
+      ELSE ${allianz_net_amount_dynamic} - ${invoice_net_amount_dynamic}
+    END;;
     value_format_name: decimal_2
     description: "Difference between invoice and sum of allianz + fee and invoice markup"
   }
@@ -184,4 +196,4 @@ view: +monthly_employee_benefits_healthcare {
 
 #}
 
-  }
+}
