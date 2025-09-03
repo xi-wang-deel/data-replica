@@ -99,20 +99,21 @@ workbench_org_id as (
             when w.custom_fields_details:"Admin link"::string like '%organizations%'
                 then regexp_substr(w.custom_fields_details:"Admin link"::string, '\\d+')
         end as org_4,
+        regexp_substr(w.custom_fields_details:"Organisation ID"::string, '\\d+') as org_5,
         split_part(replace(replace(replace(w.custom_fields_details:"Contract OID"::string, '[', ''), ']', ''), '"', ''), ',', 0) as w_contract_id,
-        cast(round(coalesce(org_1, org_2, org_3, org_4, c.organization_id), 0) as string) as organization_id
+        cast(round(coalesce(org_1, org_2, org_3, org_4, org_5, c.organization_id), 0) as string) as orgs
     from {{ ref('int_ops_workbench_tasks') }} as w
         left join {{ ref('int_contracts') }} as c
             on w_contract_id = c.contract_oid
     where
         not w.is_jira_form_mirrored
-        and organization_id is not null
+        and orgs is not null
 
 ),
 
 workbench_issues as (
     select
-        organization_id,
+        orgs as organization_id,
         null as oshd_request_type2,
         null as issue_key,
         'ops-workbench' as project_key,
