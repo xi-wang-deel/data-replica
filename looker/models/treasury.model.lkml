@@ -628,6 +628,17 @@ explore: rpt_fx_forecast_daily {
 explore: netsuite_account_changed_after_lock {
   label: "NS Accounts Changed after TMS Lock"
 }
+
+explore: fact_revenue_summaries {
+  label: "JPM Interest Revenue Data"
+  join: fact_interest_rates {
+    from:  fact_interest_rates
+    view_label: "Interest Rates per Currency"
+    relationship: one_to_many
+    type: left_outer
+    sql_on:  ${fact_revenue_summaries.revenue_date} = ${fact_interest_rates.date_date} ;;
+  }
+}
 #
 
 #######################

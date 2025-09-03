@@ -111,7 +111,8 @@ view: fact_treasury_balances {
       week,
       month,
       quarter,
-      year
+      year,
+      day_of_month
     ]
     sql: ${TABLE}.created_at ;;
     description: "Timestamp for financial account creation"

@@ -147,6 +147,13 @@ view: fact_revenue_summaries {
     description: "record updated at"
   }
 
+  dimension: revenue_day {
+    type: number
+    group_label: "Custom Dimensions"
+    description: "EXTRACT(day FROM ${revenue_date})"
+    sql: EXTRACT(day FROM ${balance_raw});;
+  }
+
 #}
 
 }
