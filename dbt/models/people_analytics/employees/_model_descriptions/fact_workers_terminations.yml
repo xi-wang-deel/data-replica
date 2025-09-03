@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: fact_workers_terminations
+    config:
+      group: people
+    description: |
+      Table containing all the workers' termination history. Each row is a termination of a worker, not a contract.
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc("ddd_int_employment_terms__worker_id") }}
+
+      - name: unique_key
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: team_member_full_name
+        description: |
+          {{ doc("stg_deel__tr_tickets__team_member_full_name") }}
+      
+      - name: work_email
+        description: |
+          {{ doc("ddd_int_workers__work_email") }}
+  
+      - name: termination_date
+        description: |
+          {{ doc("stg_deel__tr_tickets__termination_date") }}
+
+      - name: termination_type
+        description: |
+          {{ doc('dim_terminations__termination_type') }}
+
+      - name: type
+        description: |
+          {{ doc('dim_deel_employees_hris__type') }}

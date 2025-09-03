@@ -291,6 +291,23 @@ explore: dim_deel_employees_hris_cleaned {
     }
   }
 
+  explore: fact_workers_terminations {
+    label: "Workers' Termination Data"
+    view_label: "Termination Data"
+
+    join: dim_deel_employees_hris_cleaned {
+      view_label: "Workers' Data"
+      relationship: many_to_one
+      sql_on:
+        ${fact_workers_terminations.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id}
+      or ${fact_workers_terminations.work_email} = ${dim_deel_employees_hris_cleaned.work_email}
+      or lower(trim(${fact_workers_terminations.team_member_full_name})) = trim(lower(${dim_deel_employees_hris_cleaned.preferred_name})) ;;
+    }
+
+  }
+
+
+
   ### SHARED SCHEMA EXPLORES ###
 
 explore: fact_internal_department_costs {
