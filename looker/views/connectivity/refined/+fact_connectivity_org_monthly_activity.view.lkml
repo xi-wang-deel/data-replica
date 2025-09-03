@@ -7,7 +7,7 @@ view: +fact_connectivity_org_monthly_activity {
 
 ## Owner: Marco Mong
 ## Created date: 2024-03-17
-## Updated date: 2024-03-17
+## Updated date: 2025-09-02
 ## Description:
 
 
@@ -334,6 +334,34 @@ view: +fact_connectivity_org_monthly_activity {
     drill_fields: [detail*]
     group_label: "product category organization count"
     description: "Count organizations that have adopted unknown as product category."
+  }
+  # # # # # # # # # # # # # # # Accounting Integrations categories # # # # # # # # # # # # # # #
+
+  measure: count_new_orgs {
+    type: count_distinct
+    group_label: "Activation Timing"
+    description: "count number of organizations where organizations have the first invoice due date within the current month"
+    sql: ${organization_id};;
+    filters: [is_new_client_this_month: "yes"]    
+    drill_fields: [detail*]
+  }
+
+  measure: count_orgs_activated_acc_integration {
+    type: count_distinct
+    group_label: "Activation Timing"
+    description: "count number of organizations where organizations have the first invoice due date within the current month"
+    sql: ${organization_id};;
+    filters: [is_new_client_this_month: "yes", has_ever_activated_accounting_integration: "yes"]    
+    drill_fields: [detail*]
+  }
+
+  measure: perc_new_orgs_activated_acc_integration {
+    type: number
+    group_label: "Activation Timing"
+    description: "percentage of new organizations that activated an accounting integration within the current month"
+    sql:  iff(${count_new_orgs} > 0, ${count_orgs_activated_acc_integration}/${count_new_orgs}, NULL);;
+    value_format_name: percent_1
+    drill_fields: [detail*]
   }
 
   # # # # # # # # # # # # # # # Revenue specific categories # # # # # # # # # # # # # # #

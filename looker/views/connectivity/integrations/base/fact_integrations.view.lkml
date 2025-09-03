@@ -11,7 +11,7 @@ view: fact_integrations {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:03/06/24;;
-## Updated date:03/06/24;;
+## Updated date:09/02/25;;
 ## Description:'';;
 
 #}
@@ -120,6 +120,13 @@ view: fact_integrations {
     description: "Number of GP entities synced by the integration."
   }
 
+  dimension: days_to_activation_from_first_invoice_due_date {
+    type: number
+    group_label: "Activation Timing"
+    sql: ${TABLE}.days_to_activation_from_first_invoice_due_date ;;
+    description: "Number of days from the organization's first invoice due date to when this integration was activated."
+  }
+
   dimension: is_activated {
     type: yesno
     sql: ${TABLE}.is_activated ;;
@@ -142,6 +149,43 @@ view: fact_integrations {
     type: yesno
     sql: ${TABLE}.is_accounting_first_sync_within_first_month_since_connected ;;
     description: "True if the first invoice or GL sync occurred within 1 month of integration connection."
+  }
+
+  dimension: is_activated_within_30d_of_first_invoice_due_date {
+    type: yesno
+    group_label: "Activation Timing"
+    sql: ${TABLE}.is_activated_within_30d_of_first_invoice_due_date ;;
+    description: "True if the integration was activated within 30 days of the organization's first invoice due date."
+  }
+
+  dimension: is_activated_within_90d_of_first_invoice_due_date {
+    type: yesno
+    group_label: "Activation Timing"
+    sql: ${TABLE}.is_activated_within_90d_of_first_invoice_due_date ;;
+    description: "True if the integration was activated within 90 days of the organization's first invoice due date."
+  }
+
+  dimension: is_first_accounting_activation_for_org {
+    type: yesno
+    group_label: "Activation Timing"
+    sql: ${TABLE}.is_first_accounting_activation_for_org ;;
+    description: "True if this is the first accounting integration activated for the organization."
+  }
+
+  dimension_group: org_first_invoice_due_date {
+    type: time
+    group_label: "Activation Timing"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.org_first_invoice_due_date ;;
+    description: "The organization's first invoice due date, used as a reference point for timing analysis."
   }
 
   dimension_group: integration_created_at {

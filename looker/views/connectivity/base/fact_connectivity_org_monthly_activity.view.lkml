@@ -11,7 +11,7 @@ view: fact_connectivity_org_monthly_activity {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:03/14/24;;
-## Updated date:03/14/24;;
+## Updated date:09/02/25;;
 ## Description:'';;
 
 #}
@@ -127,6 +127,39 @@ view: fact_connectivity_org_monthly_activity {
     type: number
     sql: ${TABLE}.gp_integration_gmv_usd ;;
     description: "Total amount of GMV from the organizations activated a GP integration."
+  }
+
+  dimension: is_new_client_this_month {    
+    type: yesno
+    sql: ${TABLE}.is_new_client_this_month ;;
+    description: "True if the org’s first invoice due month matches the current activity month."
+  }
+
+  dimension: is_new_client_last_3m {    
+    type: yesno
+    sql: ${TABLE}.is_new_client_last_3m ;;
+    description: "True if the org became a client within the last 3 months relative to the activity month."
+  }
+
+  dimension_group: org_first_invoice_due_month {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.org_first_invoice_due_month ;;
+    description: "Month of the org’s first invoice due date."
+  }
+
+  dimension: has_ever_activated_accounting_integration {
+    type: yesno
+    sql: ${TABLE}.has_ever_activated_accounting_integration ;;
+    description: "True if the org has ever activated at least one accounting integration."
   }
 #}
 

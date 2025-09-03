@@ -7,7 +7,7 @@ view: +fact_integrations {
 
 ## Owner: Marco Mong
 ## Created date: 2024-03-07
-## Updated date: 2024-03-07
+## Updated date: 2025-09-02
 ## Description:
 
 
@@ -149,6 +149,17 @@ measure: count_activated_integration {
     sql: ${count_of_enabled_gp_entities};;
     drill_fields: [detail*]
   }
+
+  measure: org_level_average_days_to_activation_from_first_invoice_due_date {
+    type: average
+    group_label: "Activation Timing"
+    description: "the average day differences between the organization's first invoice due date to when this integration was activated"
+    sql: ${days_to_activation_from_first_invoice_due_date};;
+    filters: [is_first_accounting_activation_for_org: "yes", integration_category: "accounting"]
+    value_format_name: decimal_1
+    drill_fields: [detail*]
+  }
+  
 #}
 
 }
