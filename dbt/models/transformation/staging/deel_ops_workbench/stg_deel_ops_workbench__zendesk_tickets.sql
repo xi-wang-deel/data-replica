@@ -1,4 +1,4 @@
--- stg_deel_ops_workbench__zendesk_tickets
+-- stg_deel_ops_workbench__zendesk_tickets.sql
 
 {{
   config(

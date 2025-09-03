@@ -1,4 +1,4 @@
--- stg_deel_ops_workbench__task_jira_issues
+-- stg_deel_ops_workbench__task_jira_issues.sql
 
 {{ 
   config(

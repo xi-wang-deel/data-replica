@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__task_configurations_live
+    config:
+      group: connectivity
+    description: |
+      This model stores Ops Workbench task configurations, with one row per configuration.
+
+    columns:
+      - name: task_configuration_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__task_configuration_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations___team_id") }}
+
+      - name: jira_request_type_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__jira_request_type_id") }}
+
+      - name: status_pack_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__status_packs__status_pack_id") }}
+      
+      - name: task_type_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__task_type_name") }}
+
+      - name: task_config_description
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__task_config_description") }}
+
+      - name: task_config_type
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__task_config_type") }}
+
+      - name: source_type
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__source_type") }}
+
+      - name: slack_channel_to_notify
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__slack_channel_to_notify") }}
+      
+      - name: sla_time_seconds
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__sla_time_seconds") }}
+
+      - name: is_country_required
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__is_country_required") }}
+
+      - name: is_manually_created
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__is_manually_created") }}
+
+      - name: is_sla_excluding_weekends
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__is_sla_excluding_weekends") }}
+
+      - name: is_jira_form_mirrored
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__is_jira_form_mirrored") }}
+
+      - name: is_task_config_archived
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__is_task_config_archived") }}
+
+      - name: task_config_created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__created_at") }}
+
+      - name: task_config_updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__updated_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations___fivetran_synced") }}

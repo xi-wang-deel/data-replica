@@ -1,4 +1,4 @@
--- stg_deel_ops_workbench__status_packs
+-- stg_deel_ops_workbench__status_packs.sql
 
     {{
       config(

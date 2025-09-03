@@ -1,4 +1,4 @@
--- stg_deel_ops_workbench__custom_task_statuses
+-- stg_deel_ops_workbench__custom_task_statuses.sql
 
     {{
       config(

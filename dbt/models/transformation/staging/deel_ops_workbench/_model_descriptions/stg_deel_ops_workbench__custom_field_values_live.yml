@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__custom_field_values_live
+    config:
+      group: connectivity
+    description: |
+
+      This model is for storing data about the custom field values created by users related to ops workbench tasks.
+
+    columns:
+      - name: custom_value_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__custom_value_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: custom_field_configuration_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__custom_field_configuration_id") }}
+
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__task_id") }}
+
+      - name: custom_value
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__custom_value") }}
+
+      - name: replacements
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__replacements") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values___fivetran_synced") }}

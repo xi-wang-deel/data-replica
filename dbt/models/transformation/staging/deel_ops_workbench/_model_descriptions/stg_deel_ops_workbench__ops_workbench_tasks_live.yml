@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__ops_workbench_tasks_live
+    config:
+      group: connectivity
+    description: |
+
+      This model is for storing data about ops workbench tasks from the ops_workbench.ops_workbench_tasks source.
+
+    columns:
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__task_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: task_configuration_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__task_configuration_id") }}
+
+      - name: custom_task_status_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_task_statuses__custom_task_status_id") }}
+      
+      - name: assignee_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__assignee_id") }}
+
+      - name: source_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__source_id") }}
+
+      - name: process_step_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__process_step_id") }}
+
+      - name: created_by_user_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__created_by_user_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__name") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__description") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__status") }}
+
+      - name: task_origin
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__task_origin") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__country") }}
+
+      - name: redirect_to_url
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__redirect_to_url") }}
+
+      - name: sla_time_seconds_historic
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__sla_time_seconds_historic") }}
+
+      - name: high_priority
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__high_priority") }}
+
+      - name: is_task_completed
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__is_task_completed") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__created_at") }}
+
+      - name: due_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__due_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__updated_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__completed_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks___fivetran_synced") }}
+
+      - name: sla_paused_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__sla_paused_at") }}
+
+      - name: sla_started_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__sla_started_at") }}          

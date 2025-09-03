@@ -4,7 +4,7 @@
     materialized = 'view',
     schema = 'deel_payroll_data_sync_hub',
     unique_key = 'sync_run_id',
-    tags = ['hourly','test-tag']
+    tags = ['hourly']
 ) }}
 
 with final as (

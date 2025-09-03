@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__custom_field_configurations_live
+    config:
+      group: connectivity
+    description: |
+
+      This model is for storing data about the custom field configurations created by users related to task configuration.
+
+    columns:
+      - name: custom_field_configuration_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__custom_field_configuration_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: task_configuration_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__task_configuration_id") }}
+
+      - name: custom_field_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__custom_field_name") }}
+
+      - name: dropdown_values
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__dropdown_values") }}
+
+      - name: custom_field_type
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__custom_field_type") }}
+
+      - name: mandatory_level
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__mandatory_level") }}
+
+      - name: reference
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__reference") }}
+
+      - name: redirect_to_url
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__redirect_to_url") }}
+
+      - name: is_editable
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__is_editable") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations___fivetran_synced") }}

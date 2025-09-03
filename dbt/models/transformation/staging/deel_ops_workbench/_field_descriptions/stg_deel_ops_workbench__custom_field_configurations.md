@@ -1,5 +1,3 @@
-
-
 # stg_deel_ops_workbench__custom_field_configurations
 
 {% docs stg_deel_ops_workbench__custom_field_configurations__created_at %}

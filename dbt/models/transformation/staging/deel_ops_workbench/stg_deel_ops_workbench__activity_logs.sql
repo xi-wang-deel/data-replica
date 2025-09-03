@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_ops_workbench',
-    tags = ['hourly','test-tag']
+    tags = ['hourly']
   )
 }}
 
