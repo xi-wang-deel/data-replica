@@ -32,7 +32,7 @@ with final as (
         date_day
 
 
-    from {{ ref('stg_hofy_s3__catalogue_daily') }}
+    from {{ ref('int_deel_it_active_catalogue_by_country_by_day') }}
 
 )
 
