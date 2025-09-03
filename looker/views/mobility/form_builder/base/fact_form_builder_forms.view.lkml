@@ -30,6 +30,12 @@ view: fact_form_builder_forms {
     description: "Unique Id for the record"
   }
 
+  dimension: created_by {
+    type: string
+    sql: ${TABLE}.created_by ;;
+    description: "Generated full name of the worker"
+  }
+
   dimension: creator_profile_public_id {
     type: string
     sql: ${TABLE}.creator_profile_public_id ;;

@@ -22,10 +22,18 @@ with form_submissions as (
         1
 ),
 
+profile_name as (
+    select
+        profile_uuid,
+        name
+    from {{ ref('int_profile') }}
+),
+
 final as (
     select
         forms.form_id as form_id,
         forms.creator_profile_public_id,
+        profile.name as created_by,
         forms.organization_public_id,
         f_sub.form_id is not null as has_revision,
         f_sub.number_revisions,
@@ -42,6 +50,8 @@ final as (
         {{ ref('stg_deel_form_builder__forms') }} as forms
         left join form_submissions as f_sub
             on forms.form_id = f_sub.form_id
+        left join profile_name as profile
+            on forms.creator_profile_public_id = profile.profile_uuid
 )
 
 select *

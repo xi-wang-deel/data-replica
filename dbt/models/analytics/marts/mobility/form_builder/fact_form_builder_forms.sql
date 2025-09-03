@@ -14,6 +14,7 @@ with final as (
     select
         form_id,
         creator_profile_public_id,
+        created_by,
         organization_public_id,
         has_revision,
         number_revisions,

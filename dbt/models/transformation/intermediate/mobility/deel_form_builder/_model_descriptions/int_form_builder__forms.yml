@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("stg_deel_form_builder__forms__organization_public_id") }}
 
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_public__profile__name") }}
+
       - name: creator_user_type
         description: |
           {{ doc("stg_deel_form_builder__forms__creator_user_type") }}
