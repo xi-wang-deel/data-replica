@@ -5,7 +5,7 @@ from airflow.decorators import dag
 from airflow.utils.task_group import TaskGroup
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from dbutils.dbutils_backup_databases.utils import KubernetesJobOperatorWithWait, default_args
-from deel_custom_packages.utils.slack_utils import dag_failure_callback
+from deel_custom_packages.utils.slack_utils import dag_failure_callback, dag_success_callback
 from kubernetes.client import models as k8s
 
 # DAG Configuration
@@ -77,8 +77,9 @@ BACKUP_CONFIGS = [
     schedule=SCHEDULE,
     description='Orchestrate multiple database backup jobs in Kubernetes',
     tags=['kubernetes', 'cronjob', 'database', 'backup', 'postgres', 'dba'],
-    on_failure_callback=dag_failure_callback,
     catchup=False,
+    on_failure_callback=dag_failure_callback,
+    on_success_callback=dag_success_callback,
 )
 def main():
     for db_config in BACKUP_CONFIGS:

@@ -236,6 +236,33 @@ class SlackMessages:
 
         return
 
+    def send_dag_success_alert(self, context: Dict[str, Any]):
+        """
+        Sends a success alert message for a dag. To be used as a DAG `on_success_callback` method
+        """
+        dag = context.get("dag")
+        dag_id = dag.dag_id
+        owner_slack_id = self.dag_owner_slack_id(context)
+        owner_name = context.get("dag").owner
+        owner_channel = get_owner_slack_id(owner_name=owner_name, object="channel")
+        channel = owner_channel if self.is_prod else TEST_SLACK_CHANNEL
+
+        slack_msg = """
+            :white_check_mark: Hi {owner_slack_id}, the *{dag}* dag succeeded!
+            *Task*: {task}
+            *Execution Time*: {exec_date}
+            :scroll: {log_url}
+            """.format(
+                task=context.get("task_instance").task_id.split(".")[-1],
+                dag=dag_id,
+                exec_date="{0:%Y-%m-%d %H:%M:%S}".format(context.get("data_interval_start")),
+                log_url=f'<{self.__get_log_url(context=context)}|*Task logs*>',
+                owner_slack_id=owner_slack_id,
+            )
+
+        self.send_message(message=slack_msg, context=context, channel=channel)
+        return
+
     def send_miss_sla(
         self,
         dag: DAG,
@@ -529,3 +556,8 @@ def task_failure_callback(context):
 def miss_slas_callback(context):
     slack = SlackMessages()
     slack.send_miss_sla(context)
+
+
+def dag_success_callback(context):
+    slack = SlackMessages()
+    slack.send_dag_success_alert(context)
