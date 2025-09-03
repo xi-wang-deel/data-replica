@@ -503,3 +503,9 @@
   named_range: IPO_ingestion
   schedule: HOURS_03
   owner: people
+
+- table_name: prm_entity_handover_feedbacks
+  sheet_url: https://docs.google.com/spreadsheets/d/1x0u2nDmAA-AICEXtCEVcGkL3MhuNVnBetSQQYR1UnjI/edit?gid=0#gid=0
+  named_range: FivetranIngestion
+  schedule: DAYS_01
+  owner: payroll
