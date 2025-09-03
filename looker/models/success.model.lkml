@@ -46,6 +46,7 @@ include: "/looker/views/reporting/success/*/*rpt_ic_eor_offboardings.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_gainsight_disengaged_clients.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_onboarding_project.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_scale_pooled_quarterly_reporting.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_cs_ic_risk_smb_pooled.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -513,6 +514,12 @@ explore: rpt_cs_headcount_planning {
   label: "CS Headcount Planning"
   description: "This report is used to provide data on CSM headcounts, and support headcount planning decisions."
   view_label: ">> 1.0. CS Headcount Planning"
+}
+
+explore: rpt_cs_ic_risk_smb_pooled {
+  label: "CS Risk IC SMB Pooled"
+  description: "This report is used to identify organizations at risk based on IC contract activity, historical max contracts, current active contracts and recent deactivation."
+  view_label: "CS Risk IC SMB Pooled"
 }
 
 explore: rpt_cs_onboarding_readiness {

@@ -1,0 +1,33 @@
+# rpt_cs_ic_risk_smb_pooled
+
+{% docs rpt_cs_ic_risk_smb_pooled__account_owner %}
+Name of the account's owner at Deel
+{% enddocs %}
+
+{% docs rpt_cs_ic_risk_smb_pooled__csm %}
+User name of the CSM agent/team
+{% enddocs %}
+
+{% docs rpt_cs_ic_risk_smb_pooled__poc_email %}
+Email address of the primary point of contact (POC) for the organization
+{% enddocs %}
+
+{% docs rpt_cs_ic_risk_smb_pooled__max_active_contracts_ty %}
+Maximum number of active IC contracts observed for the organization since 2025-01-01
+{% enddocs %}
+
+{% docs rpt_cs_ic_risk_smb_pooled__deactivated_contract_oids %}
+Array of unique identifiers (OIDs) for IC contracts deactivated in the last 7 days
+{% enddocs %}
+
+{% docs rpt_cs_ic_risk_smb_pooled__count_contracts_deactivated_this_week %}
+Number of IC contracts deactivated in the last 7 days for the organization
+{% enddocs %}
+
+{% docs rpt_cs_ic_risk_smb_pooled__current_active_ic_contracts %}
+Number of currently active IC contracts for the organization as of today
+{% enddocs %}
+
+{% docs rpt_cs_ic_risk_smb_pooled__date_max_active_contracts_ty %}
+Date on which the organization had the maximum number of active IC contracts
+{% enddocs %}

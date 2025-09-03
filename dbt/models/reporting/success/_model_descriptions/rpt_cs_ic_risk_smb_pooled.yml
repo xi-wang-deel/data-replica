@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: rpt_cs_ic_risk_smb_pooled
+    description: |
+      Daily reporting table that identifies organizations at risk based on IC contract activity, combining historical max contracts, current active contracts, and recent deactivations.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+
+      - name: account_csm_segment
+        description: |
+          {{ doc("int_csm_segment__csm_segment") }}
+      
+      - name: account_owner
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__account_owner") }}
+      
+      - name: csm
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__csm") }}
+
+      - name: poc_email
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__poc_email") }}
+      
+      - name: max_active_contracts_ty
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__max_active_contracts_ty") }}
+      
+      - name: deactivated_contract_oids
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__deactivated_contract_oids") }}
+      
+      - name: count_contracts_deactivated_this_week
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__count_contracts_deactivated_this_week") }}
+      
+      - name: current_active_ic_contracts
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__current_active_ic_contracts") }}
+      
+      - name: date_max_active_contracts_ty
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__date_max_active_contracts_ty") }}
