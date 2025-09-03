@@ -1,5 +1,5 @@
 view: fact_mobility_vendors {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.mobility.fact_mobility_vendors
    -- if prod -- analytics.mobility.fact_mobility_vendors
    ;;
@@ -7,7 +7,7 @@ view: fact_mobility_vendors {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'FLORIS_EEKEN' ;;
@@ -20,7 +20,7 @@ view: fact_mobility_vendors {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: vendor_id {
@@ -45,7 +45,7 @@ view: fact_mobility_vendors {
   dimension: onboarding_status {
     type: string
     sql: ${TABLE}.onboarding_status ;;
-    description: "The onboarding status of each user profile. It indicates whether the vendor is "onboarded" or "invited" based on the presence of a user ID."
+    description: "The onboarding status of each user profile. It indicates whether the vendor is onboarded or invited based on the presence of a user ID."
   }
 
   dimension_group: vendor_created_at {
