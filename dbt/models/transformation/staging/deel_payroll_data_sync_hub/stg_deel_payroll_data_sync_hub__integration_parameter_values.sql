@@ -23,13 +23,13 @@ with final as (
         -- Numerics
         -- Booleans
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_data_sync_hub', 'integration_parameter_values') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_data_sync_hub_stream', 'integration_parameter_values') }}
+    where "_meta/op" != 'd'
 )
 
 select *

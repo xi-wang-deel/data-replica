@@ -4,7 +4,7 @@
     materialized = 'view',
     schema = 'deel_payroll_data_sync_hub',
     unique_key = 'sync_run_id',
-    tags = ['hourly']
+    tags = ['hourly','test-tag']
 ) }}
 
 with final as (
@@ -25,13 +25,13 @@ with final as (
         is_full_sync,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_data_sync_hub', 'sync_runs') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_data_sync_hub_stream', 'sync_runs') }}
+    where "_meta/op" != 'd'
 )
 
 select *
