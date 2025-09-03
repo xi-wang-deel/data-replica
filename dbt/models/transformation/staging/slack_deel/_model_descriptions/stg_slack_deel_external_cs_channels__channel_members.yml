@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_slack_deel_external_cs_channels__channel_members
+    config:
+      group: ops
+    description:  |
+        Staging model for Slack channel members from Deel's external Slack integration.
+
+    columns:
+      # PK
+      - name: unique_key
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channel_members__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      # IDs
+      - name: slack_cs_channel_member_member_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channel_members__slack_cs_channel_member_member_id") }}
+
+      - name: slack_cs_channel_member_channel_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channel_members__slack_cs_channel_member_channel_id") }}
+
+      # Timestamps
+      - name: slack_cs_channel_member_published_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channel_members__slack_cs_channel_member_published_at") }}
+
+      # JSON / Variants
+      - name: slack_cs_channel_member_flow_document
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channel_members__slack_cs_channel_member_flow_document") }}

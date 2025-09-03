@@ -11,3 +11,18 @@ sources:
       - name: users
       - name: user_group
       - name: channel
+  - name: slack_deel_external_stream
+    database: RAW
+    tables:
+      - name: channel_members
+      - name: channel_messages
+      - name: users
+      - name: threads
+      - name: channels
+      - name: messages
+
+
+
+
+
+
