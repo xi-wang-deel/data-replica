@@ -313,7 +313,8 @@ class SlackIngestionHook(BaseHook):
     def get_slack_app_channels(
         self,
         channel_types: list[str] = ['public_channel'],
-        channel_filter: str = None
+        channel_filter: str = None,
+        discover_new_channels: bool = True
     ) -> list[dict]:
         """
         This function is reponsible for getting the Slack channels to which the slack App has
@@ -368,12 +369,88 @@ class SlackIngestionHook(BaseHook):
                 )
             )
 
+        if discover_new_channels:
+            new_slack_channels: list[dict] = self.join_to_new_channels(
+                current_user_channels=channel_list,
+                channel_types=channel_types,
+                channel_filter=channel_filter
+            )
+
+            channel_list.extend(new_slack_channels)
+
         self.log.info(
             f"Retrieved {len(channel_list)} Slack Channels for the Given Slack APP after filter apply."
             f" Channel Types: {channel_types}."
         )
 
         return channel_list
+
+    def join_to_new_channels(
+        self,
+        current_user_channels: list[str],
+        channel_types: list[str] = ['public_channel'],
+        channel_filter: str = None
+    ) -> list[dict]:
+        """
+        This function joins to the slack channels to which the user has access but is not in yet.
+
+        Args:
+            current_user_channels (list[str]): A list of channels on which the user is currently in.
+            channel_types (list[str]): A list of channel types to check if the user is in.
+                Default: ['public_channel'].
+            channel_filter (str): Slack Ingestion Channel filter.
+
+        Returns:
+            list[dict]: A list of channels to which the user has joined.
+        """
+
+        self.log.info("Joining to the new Slack Channels.")
+
+        channels, _ = self.slack_sdk_hook.get_conversations_list(
+            conversation_types=channel_types,
+            get_all_results=True
+        )
+
+        available_slack_channels: list[str] = list(
+            map(
+                lambda channel: {'channel_id': channel.get('id'), 'channel_name': channel.get('name_normalized')},
+                channels
+            )
+        )
+
+        if channel_filter:
+            self.log.info(
+                f"Applying channel pattern filtering to available Slack Channels. Pattern: {channel_filter}."
+            )
+
+            available_slack_channels = list(
+                filter(
+                    lambda channel: re.search(channel_filter, channel['channel_name']),
+                    available_slack_channels
+                )
+            )
+
+        new_channels: list[dict] = [
+            channel for channel in available_slack_channels if channel not in current_user_channels
+        ]
+
+        if len(new_channels) == 0:
+            self.log.info(
+                "There are no new Slack channels to join. All good."
+            )
+
+            return []
+
+        for new_channel in new_channels:
+            self.log.info(f"Joining to slack channel {new_channel['channel_name']}")
+
+            self.slack_sdk_hook.join_conversation(
+                channel_id=new_channel['channel_id']
+            )
+
+        self.log.info(f"The user joined to {len(new_channels)} new Slack channels.")
+
+        return new_channels
 
     def extract_conversations_history(self, channel_list: list[dict]) -> str:
         """

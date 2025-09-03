@@ -60,6 +60,63 @@ class SlackSDKHook:
 
         return self.app_instance
 
+    def get_conversations_list(
+        self,
+        conversation_types: list[str] = ['public_channel'],
+        exclude_archived: bool = True,
+        limit: int = 1000,
+        get_all_results: bool = False,
+        cursor: str = None,
+        accumulator: list[dict] = None
+    ):
+        """
+        This function queries the existing slack channels to which the authenticated user has
+        access to.
+
+        Args:
+            conversation_types (list[str]): A list of conversation types to filter the conversations.
+                Default is ['public_channel'] which retrieves public channels.
+            exclude_archived (bool): A boolean flag which when false returns all archived channels.
+            limit (int): The maximum number of conversations to retrieve. Default is 1000.
+            cursor (str, optional): The cursor for pagination. Default is None.
+            get_all_results (bool): Whether to retrieve all results or just the first page. Default is False.
+            accumulator (list[dict], optional): An accumulator for storing results across multiple calls.
+        """
+
+        self.__logger.info(f"Retrieving Slack conversations list. Cursor Position: {cursor or 'First Page'} ")
+
+        try:
+            slack_app = self.__get_slack_app()
+
+            response: SlackResponse = slack_app.client.conversations_list(
+                cursor=cursor,
+                exclude_archived=exclude_archived,
+                limit=limit,
+                types=conversation_types
+            )
+
+            cursor_next_position: str = response.data.get('response_metadata', {}).get('next_cursor', None)
+
+            if accumulator:
+                accumulator.extend(response.data.get('channels', []))
+            else:
+                accumulator = response.data.get('channels', [])
+
+            if get_all_results and cursor_next_position:
+                return self.get_conversations_list(
+                    conversation_types=conversation_types,
+                    exclude_archived=exclude_archived,
+                    limit=limit,
+                    get_all_results=get_all_results,
+                    cursor=cursor_next_position,
+                    accumulator=accumulator
+                )
+
+            return accumulator, cursor_next_position
+
+        except Exception as ex:
+            raise RuntimeError(f"Failed to retrieve Slack conversations list. Details: {ex}")
+
     def get_user_conversations(
         self,
         conversation_types: list[str] = ['public_channel'],
@@ -177,8 +234,6 @@ class SlackSDKHook:
                 for message in messages
             ]
 
-            print(messages)
-
             if accumulator:
                 accumulator.extend(messages)
             else:
@@ -199,3 +254,27 @@ class SlackSDKHook:
             return accumulator, cursor_next_position
         except Exception as ex:
             raise RuntimeError(f"Failed to retrieve Slack conversations history. Details: {ex}")
+
+    def join_conversation(self, channel_id: str) -> bool:
+        """
+        This function calls the slack conversations.join API
+        and the proved user token joins to the provided channel.
+
+        Args:
+            channel_id: str: The target slack channel id to which the
+                user must join.
+
+        Returns:
+            bool: A boolean flag which is true when the bot successfully joins to the channel.
+        """
+
+        try:
+            slack_app = self.__get_slack_app()
+
+            response: SlackResponse = slack_app.client.conversations_join(
+                channel=channel_id
+            )
+
+            return response.status_code == 200
+        except Exception as ex:
+            raise RuntimeError(f"There was an error when join to the Slack Channel. Details: {ex}.")

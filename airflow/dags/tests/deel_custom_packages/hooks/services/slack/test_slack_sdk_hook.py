@@ -439,3 +439,17 @@ class TestSlackSdkHook(unittest.TestCase):
         )
 
         self.assertEqual(conversation_history_mock.call_count, 2)
+
+    @patch.object(App, 'client')
+    @patch.object(App, '__init__')
+    def test_join_conversations_method_call(self, slack_bolt_mock, slack_bolt_client_mock):
+        conversations_join_mock = Mock()
+
+        slack_bolt_mock.return_value = None
+        slack_bolt_client_mock.conversations_join = conversations_join_mock
+
+        self.slack_sdk_hook.join_conversation(
+            channel_id="some-channel-id"
+        )
+
+        self.assertEqual(conversations_join_mock.call_count, 1)

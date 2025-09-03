@@ -6,7 +6,11 @@ from airflow.decorators import task, dag, task_group
 
 from dag_owners.owners import get_owner
 
-from applications.slack_api.read_slack_api.config import build_slack_data_ingestion_hook, channel_groups
+from applications.slack_api.read_slack_api.config import (
+    build_slack_data_ingestion_hook,
+    build_estuary_slack_management_hook,
+    channel_groups
+)
 
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 
@@ -39,6 +43,23 @@ def main():
 
         return slack_hook.get_slack_app_channels(
             channel_filter=channel_filter
+        )
+
+    @task
+    def update_estuary_connector_config(
+        slack_credentials_secret: str,
+        estuary_connector_name: str,
+        channel_list: list[str]
+    ):
+        logging.info("Updating Estuary Connector config with new Channels.")
+
+        estuary_hook = build_estuary_slack_management_hook(
+            slack_credentials_secret=slack_credentials_secret,
+            estuary_connector_name=estuary_connector_name
+        )
+
+        estuary_hook.update_channel_list(
+            channel_list=channel_list
         )
 
     @task
@@ -81,6 +102,12 @@ def main():
                 channel_filter=config.get('channel_filter', '')
             )
 
+            _update_estuary_connector_config = update_estuary_connector_config(
+                slack_credentials_secret=config.get('slack_credentials_secret', ''),
+                estuary_connector_name=config.get('slack_estuary_connector', ''),
+                channel_list=_get_slack_channel_list
+            )
+
             _extract_slack_channel_messages = extract_slack_channel_messages(
                 slack_credentials_secret=config.get('slack_credentials_secret', ''),
                 channel_list=_get_slack_channel_list
@@ -92,7 +119,7 @@ def main():
             )
 
             _start >> _get_slack_channel_list
-            _extract_slack_channel_messages >> _load_slack_channel_messages
+            [_extract_slack_channel_messages, _update_estuary_connector_config] >> _load_slack_channel_messages
             _load_slack_channel_messages >> _end
 
         _start >> ingestion_tasks() >> _end

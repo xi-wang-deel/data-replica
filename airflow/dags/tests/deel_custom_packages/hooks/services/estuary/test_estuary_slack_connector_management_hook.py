@@ -292,39 +292,6 @@ class TestEstuarySlackConnectorManagementHook(unittest.TestCase):
             }
         }
 
-    @patch.object(SlackSDKHook, 'get_user_conversations')
-    def test_get_slack_app_channels_without_next_cursor(self, get_user_conversations_mock):
-
-        get_user_conversations_mock.return_value = (
-            self.fixture_slack_api_user_conversations_data_without_cursor(), ""
-        )
-
-        get_slack_channels_function = getattr(
-            self.estuary_management_hook, "_EstuarySlackConnectorManagementHook__get_slack_app_channels"
-        )
-
-        available_slack_channel_list = (
-            get_slack_channels_function()
-        )
-
-        self.assertSetEqual(set(available_slack_channel_list), set(['some-channel-name-2', 'some-channel-name-1']))
-
-    @patch.object(SlackSDKHook, 'get_user_conversations')
-    def test_get_slack_app_channels_with_empty_response(self, get_user_conversations_mock):
-        get_user_conversations_mock.return_value = (
-            self.fixture_slack_api_user_conversations_empty_response(), ""
-        )
-
-        get_slack_channels_function = getattr(
-            self.estuary_management_hook, "_EstuarySlackConnectorManagementHook__get_slack_app_channels"
-        )
-
-        available_slack_channel_list = (
-            get_slack_channels_function()
-        )
-
-        self.assertListEqual(available_slack_channel_list, [])
-
     @patch.object(EstuaryFlowHook, 'get_connector_configurations')
     def test_get_estuary_slack_connector_specs_with_valid_connector_config(
         self,
@@ -385,7 +352,18 @@ class TestEstuarySlackConnectorManagementHook(unittest.TestCase):
         get_user_conversations_mock.return_value = (slack_hook_response, "")
         get_connector_configurations_mock.return_value = estuary_connector_response
 
-        self.estuary_management_hook.update_channel_list()
+        self.estuary_management_hook.update_channel_list(
+            channel_list=[
+                {
+                    "channel_id": "some-channel-id-1",
+                    "channel_name": "some-channel-name-1"
+                },
+                {
+                    "channel_id": "some-channel-id-2",
+                    "channel_name": "some-channel-name-2"
+                }
+            ]
+        )
 
         self.assertEqual(publish_estuary_connector_mock.call_count, 0)
 
@@ -406,6 +384,13 @@ class TestEstuarySlackConnectorManagementHook(unittest.TestCase):
         get_user_conversations_mock.return_value = (slack_hook_response, "")
         get_connector_configurations_mock.return_value = estuary_connector_response
 
-        self.estuary_management_hook.update_channel_list()
+        self.estuary_management_hook.update_channel_list(
+            channel_list=[
+                {
+                    "channel_name": "estuary-channel-name",
+                    "channel_id": "some-channel-id"
+                }
+            ]
+        )
 
         self.assertEqual(publish_estuary_connector_mock.call_count, 1)
