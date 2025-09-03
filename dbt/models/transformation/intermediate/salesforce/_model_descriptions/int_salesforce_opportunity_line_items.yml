@@ -30,6 +30,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__count_parallel_runs") }}
 
+      - name: total_price
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__total_price") }}
+
       - name: qualifying_source_category
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category") }}

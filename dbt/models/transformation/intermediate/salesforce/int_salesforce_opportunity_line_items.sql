@@ -118,6 +118,7 @@ final as (
         line_items.line_item_quantity_first_pay_cycle,
         line_items.line_item_unit_price,
         line_items.line_item_list_price,
+        line_items.total_price,
         line_items.expected_mrr,
         line_items.one_time_revenue * 0.5 as expected_one_time_revenue,
         line_items.net_price,

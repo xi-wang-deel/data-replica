@@ -34,6 +34,10 @@ The price per unit paid by the customer in question, after discounts
 The list price per unit before discounts, may change for individual customers 
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunity_line_items__total_price %}
+Total dollars for the line item.
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunity_line_items__line_item_country_name %}
 The country that the line item applies to
 {% enddocs %}
@@ -68,7 +72,7 @@ Minimum payment for the line item
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunity_line_items__order_form_duration %}
-The duration of the deal, in months
+The duration of the line item, in months
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunity_line_items__count_parallel_runs %}

@@ -98,10 +98,17 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."LINE_ITEM_NAME" ;;
   }
 
-  dimension: line_item_order_form_year{
+  dimension: line_item_order_form_year {
     description: "Year of the current line item on the order form"
     type: string
     sql: ${TABLE}."ORDER_FORM_YEAR" ;;
+  }
+
+  dimension: line_item_order_form_duration {
+    label: "Line Item Order Form Duration (Months)"
+    type: number
+    sql: ${TABLE}."ORDER_FORM_DURATION" ;;
+    description: "The duration of the line item, in months"
   }
 
   dimension: product_name {
@@ -234,6 +241,15 @@ view: salesforce_opportunity_line_items {
     type: sum
     sql: ${TABLE}."LINE_ITEM_QUANTITY_FIRST_PAY_CYCLE" * ${TABLE}."LINE_ITEM_QUANTITY" ;;
     value_format_name: usd
+  }
+
+  measure: total_price {
+    type: sum
+    label: "$ Total Price"
+    sql: ${TABLE}."TOTAL_PRICE" ;;
+    value_format_name: usd_0
+    drill_fields: [opportunity_id, salesforce_opportunities.opportunity_name, line_item_name, total_price, expected_mrr, stage_name, sales_qualified_date,salesforce_opportunities.opportunity_close_date,opportunity_type_gtm,primary_product_code]
+    description: "Total dollars for the line item"
   }
 
   measure: total_unit_price {

@@ -51,6 +51,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_list_price") }}
 
+      - name: total_price
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__total_price") }}
+
       - name: expected_mrr
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__expected_mrr") }}
