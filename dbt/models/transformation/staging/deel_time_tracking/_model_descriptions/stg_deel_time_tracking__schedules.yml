@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_time_tracking__schedules
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
 

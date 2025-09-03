@@ -25,15 +25,15 @@ with final as (
         hourly_rate as contract_hourly_rate,
 
         -- Timestamps
-        _fivetran_synced,
-        created_at,
-        updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Booleans
         is_hourly
 
-    from {{ source('deel_time_tracking', 'contracts') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_time_tracking_stream', 'contracts') }}
+    where "_meta/op" != 'd'
 )
 
 select *

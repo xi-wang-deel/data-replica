@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_time_tracking__contracts
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Data Owner: Luiza Milene, EOR Data team
 

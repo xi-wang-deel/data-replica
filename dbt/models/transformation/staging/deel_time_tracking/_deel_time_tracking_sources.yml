@@ -1,12 +1,21 @@
 version: 2
 
 sources:
-  - name: deel_time_tracking
+  - name: deel_time_tracking_stream
     database: RAW
     tables:
       - name: contracts
       - name: shift_state_transitions
-      - name: shifts
-      - name: time_sheets
       - name: schedule_days
       - name: schedules
+      - name: schedule_days_live
+      - name: schedules_live
+      - name: shifts_live
+      - name: shift_state_transitions_live
+      - name: contracts_live
+
+  - name: deel_time_tracking
+    database: RAW
+    tables:
+      - name: time_sheets
+      - name: shifts

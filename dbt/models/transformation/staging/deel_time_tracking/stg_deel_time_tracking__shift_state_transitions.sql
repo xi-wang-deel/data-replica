@@ -16,16 +16,15 @@ with final as (
         created_by as created_by_profile_id,
 
         -- Strings
-        "FROM" as from_state,
-        "TO" as to_state,
+        "from" as from_state,
+        "to" as to_state,
         profile_type,
 
         -- Timestamps
-        created_at
+        created_at::timestamp_tz as created_at
 
-
-    from {{ source('deel_time_tracking', 'shift_state_transitions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_time_tracking_stream', 'shift_state_transitions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

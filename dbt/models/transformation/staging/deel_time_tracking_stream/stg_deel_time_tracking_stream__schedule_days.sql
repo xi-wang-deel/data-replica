@@ -19,7 +19,7 @@ with final as (
         schedule_id,
 
         -- Strings
-        day,
+        "DAY",
         "_meta/op" as meta_op,
         end as shift_end,
         "start" as shift_start,

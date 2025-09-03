@@ -35,15 +35,15 @@ with final as (
         array_contains('HOURLY_EOR_EMPLOYEE'::variant, worker_types) as is_hourly_eor_employee,
 
         -- Timestamps
-        _fivetran_synced,
-        created_at,
-        updated_at
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_time_tracking', 'schedules') }}
+    from {{ source('deel_time_tracking_stream', 'schedules') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

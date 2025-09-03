@@ -10,7 +10,7 @@
 
 with final as (
     select
-         -- IDs
+        -- IDs
         id::string as ID,
         id::string as time_off_employment_id,
         uid::varchar as uid,

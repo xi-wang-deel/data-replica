@@ -38,10 +38,10 @@ with final as (
 
         -- Timestamps
         "START" as shift_start_at,
-        "END" as shift_end_at,
+        end as shift_end_at,
         created_at as shift_created_at,
         updated_at as shift_last_update_at,
-        "DAY" as shift_date_utc_start_at
+        day as shift_date_utc_start_at
 
         -- Semi-structured data
 

@@ -17,19 +17,19 @@ with final as (
 
         -- Strings
         "DAY" as day_of_week,
-        "START" as start_time,
+        "start" as start_time,
         "END" as end_time,
 
         -- Numerics
         work_hours,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        archived_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        archived_at::timestamp_tz as archived_at
 
-    from {{ source('deel_time_tracking', 'schedule_days') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_time_tracking_stream', 'schedule_days') }}
+    where "_meta/op" != 'd'
 )
 
 select *

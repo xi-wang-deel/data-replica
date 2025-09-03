@@ -33,7 +33,7 @@ with final as (
 
         -- Timestamps
         created_at,
-        updated_at,
+        updated_at
 
     from {{ source('deel_time_off_stream', 'time_off_types') }}
     where "_meta/op" != 'd'
