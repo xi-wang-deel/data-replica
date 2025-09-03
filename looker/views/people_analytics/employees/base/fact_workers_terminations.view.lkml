@@ -1,7 +1,7 @@
 view: fact_workers_terminations {
   sql_table_name:
-   -- if dev -- dev_people_analytics.dbt_employees.fact_worker_terminations
-   -- if prod -- people_analytics.dbt_employees.fact_worker_terminations
+   -- if dev -- dev_people_analytics.dbt_employees.fact_workers_terminations
+   -- if prod -- people_analytics.dbt_employees.fact_workers_terminations
    ;;
 
 ##################
