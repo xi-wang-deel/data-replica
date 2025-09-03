@@ -410,6 +410,15 @@ explore: horseman_subregion_sqo_targets {
   }
 }
 
+explore: lifecycle_evergreen_targets {
+  view_label: "Lifecycle Evergreen Targets"
+  join: lifecycle_evergreen_actuals {
+    relationship: one_to_one
+    sql_on: ${lifecycle_evergreen_targets.reporting_date_date} = ${lifecycle_evergreen_actuals.reporting_date_date}
+      and ${lifecycle_evergreen_targets.campaign_id} = ${lifecycle_evergreen_actuals.campaign_id} ;;
+  }
+}
+
 explore: salesforce_prospects {
   label: "Salesforce Prospects"
   join: prospect_owner_current {
