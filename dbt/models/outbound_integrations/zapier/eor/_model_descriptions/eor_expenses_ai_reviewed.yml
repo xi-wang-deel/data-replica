@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: eor_expenses_ai_reviewed
+    config:
+      group: eor
+    description: |
+      
+      EOR expense adjustments that have been reviewed by AI, including AI review results and compliance issues
+
+    columns:
+      - name: eor_expenses_ai_reviewed_id
+        description: |
+          {{ doc("eor_expenses_ai_reviewed__eor_expenses_ai_reviewed_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: adjustments_id
+        description: |
+          {{ doc("unified_adjustments__adjustments_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("unified_adjustments__contract_oid") }}
+
+      - name: prm_expense_link
+
+      - name: contract_type
+        description: |
+          {{ doc("unified_adjustments__contract_type") }}
+
+      - name: adjustment_status
+        description: |
+          {{ doc("unified_adjustments__adjustment_status") }}
+
+      - name: adjustment_title
+        description: |
+          {{ doc("unified_adjustments__adjustment_title") }}
+
+      - name: adjustment_type
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__adjustment_type") }}
+
+      - name: adjustment_category_label
+        description: |
+          {{ doc("unified_adjustments__adjustment_category_label") }}
+
+      - name: original_currency
+        description: |
+          {{ doc("unified_adjustments__original_currency") }}
+
+      - name: ai_review_result
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__result") }}
+
+      - name: last_verifier_email
+        description: |
+          {{ doc("int_adjustments__last_verifier_email") }}
+
+      - name: payroll_verification_status
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__payroll_verification_status") }}
+
+      - name: ai_server_response
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__ai_server_response") }}
+
+      - name: result
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__result") }}
+
+      - name: review_failure_reason
+
+      - name: issue
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_compliance_issues__issue") }}
+
+      - name: permitted_document_types
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_compliance_issues__permitted_document_types") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("int_contracts__employment_country") }}
+
+      - name: is_last_verification_done_by_ai
+        description: |
+          {{ doc("int_adjustments__is_last_verification_done_by_ai") }}
+
+      - name: created_at
+        description: |
+          {{ doc("unified_adjustments__created_at") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__created_at") }}
+
+      - name: ai_reviewed_at
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__reviewed_at") }}
+
+      - name: last_verified_at
+        description: |
+          {{ doc("int_adjustments__last_verified_at") }}
+
+      - name: original_currency_amount
+        description: |
+          {{ doc("int_adjustments__original_currency_amount") }}
+
+      - name: adjustment_amount_usd
+        description: |
+          {{ doc("int_adjustments__amount_usd") }}
