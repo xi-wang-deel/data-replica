@@ -42,6 +42,7 @@ with final as (
         is_from_client_balance,
         is_matching_type,
         -- Dates
+        refund_for_contract_termination_from_date,
         -- Timestamps
         issued_at,
         paid_at,

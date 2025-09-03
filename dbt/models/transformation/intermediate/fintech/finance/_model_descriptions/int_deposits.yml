@@ -123,6 +123,10 @@ models:
         description: |
           {{ doc("int_deposits__paid_at") }}
 
+      - name: refund_for_contract_termination_from_date
+        description: |
+          {{ doc("int_deposits__refund_for_contract_termination_from_date") }}
+
       - name: accounting_transaction_at
         description: |
           {{ doc("int_deposits__accounting_transaction_at") }}          

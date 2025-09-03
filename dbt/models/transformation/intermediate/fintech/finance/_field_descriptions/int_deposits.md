@@ -100,6 +100,10 @@ Boolean, True when type of deposit/refund matches contract's contract_aggregatio
 Timestamp when the invoice was issued
 {% enddocs %}
 
+{% docs int_deposits__refund_for_contract_termination_from_date %}
+Date after which deposit's refunds from contract end are expected
+{% enddocs %}
+
 {% docs int_deposits__paid_at %}
 Timestamp when the invoice was paid
 {% enddocs %}

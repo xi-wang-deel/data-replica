@@ -71,6 +71,13 @@ int_refund_statements as (
     from {{ ref('int_refund_statements') }}
 ),
 
+int_deposit_refunds_contract_termination as (
+    select
+        contract_id,
+        refund_for_contract_termination_from_date
+    from {{ ref('int_deposit_refunds_contract_termination') }}
+),
+
 int_client_balance_transactions as (
     select distinct adjusted_item_id as invoice_id
     from {{ ref('int_client_balance_transactions') }}
@@ -560,6 +567,7 @@ final as (
             else false
         end as is_matching_type,
         -- Dates
+        drct.refund_for_contract_termination_from_date,
         -- Timestamps
         i.issued_at, --this is capturing the deposit.invoice_id for shield refunds
         i.paid_at,
@@ -586,6 +594,8 @@ final as (
             on i.organization_id = o.organization_id
         left join legal_entities as le
             on i.recipient_legal_entity_id = le.legal_entity_id
+        left join int_deposit_refunds_contract_termination as drct
+            on hr.contract_id = drct.contract_id
     where
         i.status not in ('cancelled', 'failed')
 )
