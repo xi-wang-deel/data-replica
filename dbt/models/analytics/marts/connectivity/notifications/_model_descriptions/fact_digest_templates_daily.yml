@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fact_digest_templates_daily
+    config:
+      group: connectivity
+    description: |
+      Daily metrics on the new Digest (since Aug 20, 2025), showing template-level attribution of saved notifications and overall reduction in individual email sends.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("common_fields__reporting_date") }}
+
+      - name: template_name
+        description: |
+          {{ doc("fact_digest_templates_daily__template_name") }}
+
+      - name: digested_notifications
+        description: |
+          {{ doc("fact_digest_templates_daily__digested_notifications") }}
+
+      - name: emails_saved_attributed
+        description: |
+          {{ doc("fact_digest_templates_daily__emails_saved_attributed") }}
+
+      - name: daily_total_counterfactual_emails_digest
+        description: |
+          {{ doc("fact_digest_templates_daily__daily_total_counterfactual_emails_digest") }}
+
+      - name: daily_total_digest_emails_sent
+        description: |
+          {{ doc("fact_digest_templates_daily__daily_total_digest_emails_sent") }}
+
+      - name: daily_total_emails_saved
+        description: |
+          {{ doc("fact_digest_templates_daily__daily_total_emails_saved") }}
+
+      - name: overall_total_non_digest_emails_sent
+        description: |
+          {{ doc("fact_digest_templates_daily__overall_total_non_digest_emails_sent") }}
+
+      - name: overall_total_counterfactual_emails
+        description: |
+          {{ doc("fact_digest_templates_daily__overall_total_counterfactual_emails") }}
+
+      - name: overall_total_actual_emails
+        description: |
+          {{ doc("fact_digest_templates_daily__overall_total_actual_emails") }}
