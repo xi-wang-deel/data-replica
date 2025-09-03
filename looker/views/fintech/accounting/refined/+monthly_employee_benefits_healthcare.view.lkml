@@ -38,7 +38,8 @@ view: +monthly_employee_benefits_healthcare {
     group_label: "Dynamic amounts"
     sql:
     CASE
-      WHEN {% parameter usd_toggle %} THEN ${invoice_health_allowance_plan_cost} * ${exchange_rate}
+      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NOT NULL THEN ${invoice_health_allowance_plan_cost} * ${exchange_rate}
+      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NULL THEN ${invoice_health_allowance_plan_cost_usd}
       ELSE ${invoice_health_allowance_plan_cost}
     END ;;
     value_format_name: decimal_2
@@ -51,7 +52,8 @@ view: +monthly_employee_benefits_healthcare {
     group_label: "Dynamic amounts"
     sql:
     CASE
-      WHEN {% parameter usd_toggle %} THEN ${invoice_health_allowance_markup} * ${exchange_rate}
+      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NOT NULL THEN ${invoice_health_allowance_markup} * ${exchange_rate}
+      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NULL THEN ${invoice_health_allowance_markup_usd}
       ELSE ${invoice_health_allowance_markup}
     END ;;
     value_format_name: decimal_2
@@ -64,7 +66,8 @@ view: +monthly_employee_benefits_healthcare {
     group_label: "Dynamic amounts"
     sql:
     CASE
-      WHEN {% parameter usd_toggle %} THEN ${invoice_net_amount} * ${exchange_rate}
+      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NOT NULL THEN ${invoice_net_amount} * ${exchange_rate}
+      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NULL THEN ${invoice_net_amount_usd}
       ELSE ${invoice_net_amount}
     END ;;
     value_format_name: decimal_2
@@ -128,14 +131,7 @@ view: +monthly_employee_benefits_healthcare {
     type: number
     group_label: "Dynamic amounts"
     sql:
-    CASE
-      WHEN ${invoice_health_allowance_plan_cost} > 0
-        THEN (CASE
-          WHEN {% parameter usd_toggle %} THEN ${full_contract_coverage_cost_usd} - ${allianz_total_cost_usd} - ${allianz_fee_usd}
-          ELSE (${full_contract_coverage_cost_usd} - ${allianz_total_cost_usd} - ${allianz_fee_usd}) / ${exchange_rate}
-          END
-        )
-    END ;;
+    ${full_contract_coverage_cost_dynamic} - ${allianz_net_amount_dynamic};;
     value_format_name: decimal_2
     description: "Difference between contract and sum of Allianz plan cost and Allianz fee"
   }
@@ -145,14 +141,7 @@ view: +monthly_employee_benefits_healthcare {
     type: number
     group_label: "Dynamic amounts"
     sql:
-    CASE
-      WHEN ${invoice_health_allowance_plan_cost} > 0
-        THEN (CASE
-          WHEN {% parameter usd_toggle %} THEN (${invoice_health_allowance_plan_cost} - ${invoice_health_allowance_markup}) * ${exchange_rate} - ${full_contract_coverage_cost_usd}
-          ELSE ${invoice_health_allowance_plan_cost} - ${invoice_health_allowance_markup} - ${full_contract_coverage_cost_usd} / ${exchange_rate}
-          END
-        )
-    END ;;
+    ${full_contract_coverage_cost_dynamic} - ${invoice_net_amount_dynamic};;
     value_format_name: decimal_2
     description: "Difference between invoice and sum of contract and invoice markup"
   }
@@ -162,14 +151,7 @@ view: +monthly_employee_benefits_healthcare {
     type: number
     group_label: "Dynamic amounts"
     sql:
-    CASE
-      WHEN ${invoice_health_allowance_plan_cost} > 0
-        THEN (CASE
-          WHEN {% parameter usd_toggle %} THEN (${invoice_health_allowance_plan_cost} - ${invoice_health_allowance_markup}) * ${exchange_rate} - ${allianz_total_cost_usd} - ${allianz_fee_usd}
-          ELSE ${invoice_health_allowance_plan_cost} - ${invoice_health_allowance_markup} - (${allianz_total_cost_usd} + ${allianz_fee_usd}) / ${exchange_rate}
-          END
-        )
-    END ;;
+    ${allianz_net_amount_dynamic} - ${invoice_net_amount_dynamic};;
     value_format_name: decimal_2
     description: "Difference between invoice and sum of allianz + fee and invoice markup"
   }

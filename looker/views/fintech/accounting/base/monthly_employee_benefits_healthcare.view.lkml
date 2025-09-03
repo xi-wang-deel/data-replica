@@ -12,7 +12,7 @@ view: monthly_employee_benefits_healthcare {
 
 ## Owner: Mariia Khafizova ;;
 ## Created date: 2025-07-07 ;;
-## Updated date: 2025-07-09 ;;
+## Updated date: 2025-09-03 ;;
 ## Description: Monthly employee healthcare benefits data exported from ThanksBen and enriched. ;;
 
 #}
@@ -200,7 +200,7 @@ view: monthly_employee_benefits_healthcare {
     group_label: "Amounts"
     sql: ${TABLE}.invoice_health_allowance_plan_cost ;;
     value_format_name: decimal_2
-    description: "Cost of health insurance plan based on invoice in local currency"
+    description: "Cost of health insurance plan in local currency"
   }
 
   dimension: invoice_health_allowance_markup {
@@ -216,7 +216,31 @@ view: monthly_employee_benefits_healthcare {
     group_label: "Amounts"
     sql: ${TABLE}.invoice_net_amount ;;
     value_format_name: decimal_2
-    description: "Invoice amount without the markup (5%)"
+    description: "Invoice amount in local currency without the markup (5%)"
+  }
+
+  dimension: invoice_health_allowance_plan_cost_usd {
+    type: number
+    group_label: "Amounts"
+    sql: ${TABLE}.invoice_health_allowance_plan_cost_usd ;;
+    value_format_name: decimal_2
+    description: "Cost of health insurance plan in usd"
+  }
+
+  dimension: invoice_health_allowance_markup_usd {
+    type: number
+    group_label: "Amounts"
+    sql: ${TABLE}.invoice_health_allowance_markup_usd ;;
+    value_format_name: decimal_2
+    description: "Markup on health insurance plan cost based on invoice calculated as 5% of total in usd"
+  }
+
+  dimension: invoice_net_amount_usd {
+    type: number
+    group_label: "Amounts"
+    sql: ${TABLE}.invoice_net_amount_usd ;;
+    value_format_name: decimal_2
+    description: "Invoice amount in usd without the markup (5%)"
   }
 
   dimension: number_of_duplicate_records {
