@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: int_deel_it_deliveries_shipping_working_days
+    config:
+      group: deel_it
+
+    description: |
+      Calculates working days between order date and when the item is with courier for shipping.
+      This model replicates the count_working_days macro logic specifically for shipping performance metrics.
+      Uses calendar table to exclude weekends from the calculation.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_deliveries_shipping_working_days__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: working_days_from_order_date_to_with_courier_on
+        description: |
+          {{ doc("int_deel_it_deliveries_shipping_working_days__working_days_from_order_date_to_with_courier_on") }}
