@@ -247,4 +247,8 @@ models:
 
       - name: is_deel_internal_worker
         description: |
-          {{ doc("int_contracts__is_deel_internal_worker") }}          
+          {{ doc("int_contracts__is_deel_internal_worker") }}
+
+      - name: payslip_publish_mode
+        description: |
+          {{ doc("int_payslip_enriched__payslip_publish_mode") }}          

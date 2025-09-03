@@ -61,6 +61,7 @@ final as (
         packages.payroll_event_external_type,
         packages.icp_id,
         packages.customer_deliverable_id,
+        packages.auto_publish_settings_id,
         gp_gl_report.gp_gl_template_id,
 
         -- Strings

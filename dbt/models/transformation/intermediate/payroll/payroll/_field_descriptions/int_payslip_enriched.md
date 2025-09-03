@@ -222,3 +222,8 @@ The timestamp when the manual approval for payslips SLA starts. This follows the
 - GP payslips: If the time diff between client approval and manual approval is negative, it takes the payslip upload time, otherwise it is is the client approval time.
 {% enddocs %}
 
+{% docs int_payslip_enriched__payslip_publish_mode %}
+Null if the payslip wasn't published
+AUTO_PUBLISH if the payslip was published on auto mode
+MANUAL if the payslip was published manually
+{% enddocs %}

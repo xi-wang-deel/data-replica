@@ -48,6 +48,7 @@ with final as (
         ai_approval_matched_on,
         first_approver_user_email,
         last_approver_user_email,
+        payslip_publish_mode,
 
         -- Numerics
         net_pay,

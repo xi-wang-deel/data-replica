@@ -35,6 +35,7 @@ final as (
         packages.uploader_id,
         packages.gp_gl_template_id,
         packages.customer_deliverable_id,
+        packages.auto_publish_settings_id,
 
         -- Strings
         payroll_events.experience_type,

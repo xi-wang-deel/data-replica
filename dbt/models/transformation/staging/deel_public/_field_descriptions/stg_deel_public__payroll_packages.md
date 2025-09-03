@@ -123,3 +123,7 @@ FK for customer deliverable table
 {% docs stg_deel_public__payroll_packages__payroll_event_external_version %}
 Reference to the payroll event version in employment service
 {% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__auto_publish_settings_id %}
+Auto publish setting ID
+{% enddocs %}

@@ -220,6 +220,13 @@ sla_payslip_manual_approval as (
                 pck.payroll_event_external_id = pev.payroll_event_id
                 and pck.payroll_event_external_version = pev.version
 ),
+payroll_packages as (
+    select 
+    distinct
+    payroll_package_id,
+    auto_publish_settings_id
+    from {{ ref('stg_deel_public__payroll_packages') }}
+),
 
 final as (
     select
@@ -253,6 +260,11 @@ final as (
         payslips.ai_approval_matched_on,
         first_approver_email.email as first_approver_user_email,
         last_approver_email.email as last_approver_user_email,
+        case
+            when payslips.payslip_published_at is null then null
+            when aut.auto_publish_settings_id is not null AND payslips.publisher_user_id is null then 'AUTO_PUBLISH'
+            else 'MANUAL'
+        end as payslip_publish_mode,
 
         -- Numerics
         g2n_amount.net_pay,
@@ -361,6 +373,8 @@ final as (
             on fla.last_approver_user_id = last_approver_email.user_id
         left join sla_payslip_manual_approval as sla
             on payslips.payslip_id = sla.payslip_id
+        left join payroll_packages as aut
+            on payslips.payroll_package_id = aut.payroll_package_id
 )
 
 select *

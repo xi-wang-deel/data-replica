@@ -135,3 +135,7 @@ models:
       - name: payroll_event_external_version
         description: |
           {{ doc("stg_deel_public__payroll_packages__payroll_event_external_version") }}          
+      
+      - name: auto_publish_settings_id
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__auto_publish_settings_id") }}          

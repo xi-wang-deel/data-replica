@@ -219,3 +219,7 @@ models:
       - name: manual_approval_payslip_hours
         description: |
           {{ doc("int_payslip_enriched__manual_approval_payslip_hours") }}
+      
+      - name: payslip_publish_mode
+        description: |
+          {{ doc("int_payslip_enriched__payslip_publish_mode") }}

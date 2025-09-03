@@ -39,6 +39,7 @@ with final as (
         last_approver_user_email,
         rejected_reason,
         ai_approval_matched_on,
+        payslip_publish_mode,
 
         -- Numerics
         net_pay,

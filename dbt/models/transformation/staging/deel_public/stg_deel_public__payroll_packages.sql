@@ -21,7 +21,8 @@ with final as (
         payroll_event_external_type,
         icp_id,
         customer_deliverable_id,
-
+        auto_publish_settings_id,
+        
         -- Strings
         description,
         country,

@@ -244,3 +244,7 @@ models:
       - name: to_date
         description: |
           {{ doc("deel_public__payslips_to_date") }}
+
+      - name: payslip_publish_mode
+        description: |
+          {{ doc("int_payslip_enriched__payslip_publish_mode") }}
