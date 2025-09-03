@@ -12,7 +12,8 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_hr',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 

@@ -29,9 +29,9 @@ qes as (
 ),
 
 hourly_eor as (
-    select distinct tt.contract_id
-    from {{ ref('int_deel_time_tracking') }} as tt
-    where tt.is_hourly = true
+    select distinct tt.internal_contract_id as contract_id
+    from {{ ref('int_deel_time_tracking_new') }} as tt
+    where tt.is_contract_hourly = true
 ),
 
 ea_client_review as (

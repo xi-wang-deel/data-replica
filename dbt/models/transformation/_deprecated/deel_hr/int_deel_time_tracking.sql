@@ -10,7 +10,8 @@
 {{ config(
     materialized = 'table',
     schema = 'deel_hr',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 with time_tracking_contracts as (
