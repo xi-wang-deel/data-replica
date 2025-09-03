@@ -9,6 +9,7 @@
 }}
 
 with final as (
+
     select
         -- IDs
         id as activity_logs_id,
@@ -18,24 +19,30 @@ with final as (
         -- Strings
         activity_log_type,
         affected_entity['type']::text as affected_entity_type,
-        -- don't show PII user names
-        iff(affected_entity_type = 'OpsUser', null, affected_entity_name) as affected_entity_name,
-        -- some records have these old and new values equal to [ null], however, the element isn't actually "null"
-        -- from Snowflake's perspective and gives an error. This change casts to a string and checks the string
-        -- representation to decide what logic to go with
-        iff(old_value::text = '[null]', null, old_value) as old_values,
-        iff(new_value::text = '[null]', null, new_value) as new_values,
+        iff(affected_entity['type']::text = 'OpsUser', null, affected_entity_name) as affected_entity_name,
 
-        -- Numerics
-        -- Booleans
-        -- Dates
+        -- Normalize booleans only; pass other values through as-is (string)
+        case
+            when new_value is null then null
+            when lower(regexp_replace(new_value::string, '\\s', '')) in ('true', '[true]') then 'true'
+            when lower(regexp_replace(new_value::string, '\\s', '')) in ('false', '[false]') then 'false'
+            when lower(regexp_replace(new_value::string, '\\s', '')) in ('null', '[null]') then null
+            else new_value::string
+        end as new_values,
+
+        case
+            when old_value is null then null
+            when lower(regexp_replace(old_value::string, '\\s', '')) in ('true', '[true]') then 'true'
+            when lower(regexp_replace(old_value::string, '\\s', '')) in ('false', '[false]') then 'false'
+            when lower(regexp_replace(old_value::string, '\\s', '')) in ('null', '[null]') then null
+            else old_value::string
+        end as old_values,
 
         -- Timestamps
         created_at::timestamp_tz as created_at
-
-        -- Semi-structured data
     from {{ source('deel_ops_workbench_stream', 'activity_logs') }}
     where "_meta/op" != 'd'
+
 )
 
 select *
