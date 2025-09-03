@@ -288,7 +288,7 @@ MODELS_CONFIG = {
     "account_country_insights": {
         "table_name": "OUTBOUND_SALESFORCE_ACCOUNT_COUNTRIES",
         "pk": "Id",
-        "schedule_interval": "0 */2 * * *",
+        "schedule_interval": "@daily",
         "salesforce_object": "account_country_insights__c",
         "ingestion_type": "upsert",
         "skip_old_failed": True,
