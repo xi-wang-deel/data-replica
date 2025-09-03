@@ -72,3 +72,4 @@ sources:
       - name: subscriptions
       - name: item_depreciations
       - name: fixed_assets
+      - name: storage_assignments

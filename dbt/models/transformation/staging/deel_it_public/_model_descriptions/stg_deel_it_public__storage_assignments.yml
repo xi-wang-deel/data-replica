@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__storage_assignments
+    config:
+      group: deel_it
+
+    description: |
+      Staging model for storage assignments from deel_it_public_stream source
+
+    columns:
+      - name: storage_assignment_id
+        description: '{{ doc("stg_deel_it_public__storage_assignments__storage_assignment_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: '{{ doc("stg_deel_it_public__storage_assignments__status") }}'
+
+      - name: item_id
+        description: '{{ doc("stg_deel_it_public__storage_assignments__item_id") }}'
+
+      - name: management_contract_id
+        description: '{{ doc("stg_deel_it_public__storage_assignments__management_contract_id") }}'
+
+      - name: organization_id
+        description: '{{ doc("stg_deel_it_public__storage_assignments__organization_id") }}'
+
+      - name: warehouse_id
+        description: '{{ doc("stg_deel_it_public__storage_assignments__warehouse_id") }}'
+
+      - name: collection_assignment_id
+        description: '{{ doc("stg_deel_it_public__storage_assignments__collection_assignment_id") }}'
+
+      - name: delivery_assignment_id
+        description: '{{ doc("stg_deel_it_public__storage_assignments__delivery_assignment_id") }}'
+
+      - name: collection_pending_at
+        description: '{{ doc("stg_deel_it_public__storage_assignments__collection_pending_at") }}'
+
+      - name: collection_cancelled_at
+        description: '{{ doc("stg_deel_it_public__storage_assignments__collection_cancelled_at") }}'
+
+      - name: collection_with_courier_on
+        description: '{{ doc("stg_deel_it_public__storage_assignments__collection_with_courier_on") }}'
+
+      - name: at_warehouse_on
+        description: '{{ doc("stg_deel_it_public__storage_assignments__at_warehouse_on") }}'
+
+      - name: delivery_pending_at
+        description: '{{ doc("stg_deel_it_public__storage_assignments__delivery_pending_at") }}'
+
+      - name: delivery_with_courier_on
+        description: '{{ doc("stg_deel_it_public__storage_assignments__delivery_with_courier_on") }}'
+
+      - name: delivered_on
+        description: '{{ doc("stg_deel_it_public__storage_assignments__delivered_on") }}'
