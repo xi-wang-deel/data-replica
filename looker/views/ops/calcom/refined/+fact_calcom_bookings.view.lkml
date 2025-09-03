@@ -86,7 +86,7 @@ view: +fact_calcom_bookings {
     label: "Booking Link"
     group_label: "1 - Booking Details"
     type: string
-    sql: ${booking_id}  ;;
+    sql: ${booking_uid}  ;;
     html:<a href="https://app.cal.com/booking/{{ value }}" target="_blank">📅 {{ value }}</a>;;
     description: "Hyperlink to Cal.com UI"
   }
