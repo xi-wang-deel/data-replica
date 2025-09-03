@@ -148,88 +148,88 @@ view: fact_pms_cycle_state_summary {
 
 # AVERAGE measure type
 
-  measure: avg_minutes_inputs_submitted {
+  measure: avg_hours_inputs_submitted {
     type: average
     value_format_name: decimal_2
     group_label: "State Durations - Average Measure"
-    sql: ${TABLE}.minutes_inputs_submitted ;;
-    description: "Average Duration in minutes the cycle spent in the INPUTS SUBMITTED state"
+    sql: (${TABLE}.minutes_inputs_submitted)/60 ;;
+    description: "Average Duration in hours the cycle spent in the INPUTS SUBMITTED state"
   }
 
-  measure: avg_minutes_processing {
+  measure: avg_hours_processing {
     type: average
     value_format_name: decimal_2
     group_label: "State Durations - Average Measure"
-    sql: ${TABLE}.minutes_processing ;;
-    description: "Average Duration in minutes the cycle spent in the PROCESSING state"
+    sql: (${TABLE}.minutes_processing)/60 ;;
+    description: "Average Duration in hours the cycle spent in the PROCESSING state"
   }
 
-  measure: avg_minutes_pending_review {
+  measure: avg_hours_pending_review {
     type: average
     value_format_name: decimal_2
     group_label: "State Durations - Average Measure"
-    sql: ${TABLE}.minutes_pending_review ;;
-    description: "Average Duration in minutes the cycle spent in the PENDING REVIEW state"
+    sql: (${TABLE}.minutes_pending_review)/60 ;;
+    description: "Average Duration in hours the cycle spent in the PENDING REVIEW state"
   }
 
-  measure: avg_minutes_pending_approval {
+  measure: avg_hours_pending_approval {
     type: average
     value_format_name: decimal_2
     group_label: "State Durations - Average Measure"
-    sql: ${TABLE}.minutes_pending_approval ;;
-    description: "Average Duration in minutes the cycle spent in the PENDING APPROVAL state"
+    sql: (${TABLE}.minutes_pending_approval)/60 ;;
+    description: "Average Duration in hours the cycle spent in the PENDING APPROVAL state"
   }
 
-  measure: avg_minutes_pending_outputs {
+  measure: avg_hours_pending_outputs {
     type: average
     value_format_name: decimal_2
     group_label: "State Durations - Average Measure"
-    sql: ${TABLE}.minutes_pending_outputs ;;
-    description: "Average Duration in minutes the cycle spent in the PENDING OUTPUTS state"
+    sql: (${TABLE}.minutes_pending_outputs)/60 ;;
+    description: "Average Duration in hours the cycle spent in the PENDING OUTPUTS state"
   }
 
 # MEDIAN measure type
 # need to do percentile_cont(0.5) within group (order by ${TABLE}.minutes_inputs_submitted) instead of type: median to avoid
  # symmetric Aggregates with percentiles error (snowflake dialect don't have the measure type median_distinct)
 
-  measure: median_minutes_inputs_submitted {
+  measure: median_hours_inputs_submitted {
     type: number
     value_format_name: decimal_2
     group_label: "State Durations - Median Measure"
-    sql: percentile_cont(0.5) within group (order by ${TABLE}.minutes_inputs_submitted) ;;
-    description: "Median Duration in minutes the cycle spent in the INPUTS SUBMITTED state"
+    sql: (percentile_cont(0.5) within group (order by ${TABLE}.minutes_inputs_submitted))/60 ;;
+    description: "Median Duration in hours the cycle spent in the INPUTS SUBMITTED state"
   }
 
-  measure: median_minutes_processing {
+  measure: median_hours_processing {
     type: number
     value_format_name: decimal_2
     group_label: "State Durations - Median Measure"
-    sql: percentile_cont(0.5) within group (order by ${TABLE}.minutes_processing) ;;
-    description: "Median Duration in minutes the cycle spent in the PROCESSING state"
+    sql: (percentile_cont(0.5) within group (order by ${TABLE}.minutes_processing))/60 ;;
+    description: "Median Duration in hours the cycle spent in the PROCESSING state"
   }
 
-  measure: median_minutes_pending_review {
+  measure: median_hours_pending_review {
     type: number
     value_format_name: decimal_2
     group_label: "State Durations - Median Measure"
-    sql: percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_review) ;;
-    description: "Median Duration in minutes the cycle spent in the PENDING REVIEW state"
+    sql: (percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_review))/60 ;;
+    description: "Median Duration in hours the cycle spent in the PENDING REVIEW state"
   }
 
-  measure: median_minutes_pending_approval {
+  measure: median_hours_pending_approval {
     type: number
     value_format_name: decimal_2
     group_label: "State Durations - Median Measure"
-    sql: percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_approval) ;;
-    description: "Median Duration in minutes the cycle spent in the PENDING APPROVAL state"
+    sql: (percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_approval))/60 ;;
+    description: "Median Duration in hours the cycle spent in the PENDING APPROVAL state"
   }
 
-  measure: median_minutes_pending_outputs {
+  measure: median_hours_pending_outputs {
     type: number
     value_format_name: decimal_2
     group_label: "State Durations - Median Measure"
-    sql: percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_outputs) ;;
-    description: "Median Duration in minutes the cycle spent in the PENDING OUTPUTS state"
+    sql: (percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_outputs))/60 ;;
+    description: "Median Duration in hours the cycle spent in the PENDING OUTPUTS state"
   }
 
 #######################
@@ -238,88 +238,88 @@ view: fact_pms_cycle_state_summary {
 
 # AVERAGE measure type
 
-  measure: avg_minutes_inputs_submitted_to_processing {
+  measure: avg_hours_inputs_submitted_to_processing {
     type: average
     value_format_name: decimal_2
     group_label: "State Transition Durations - Average Measure"
-    sql: ${TABLE}.minutes_inputs_submitted_to_processing ;;
-    description: "Average Duration in minutes the cycle spent in all transitions from INPUTS SUBMITTED to PROCESSING state"
+    sql: (${TABLE}.minutes_inputs_submitted_to_processing)/60 ;;
+    description: "Average Duration in hours the cycle spent in all transitions from INPUTS SUBMITTED to PROCESSING state"
   }
 
-  measure: avg_minutes_processing_to_pending_review {
+  measure: avg_hours_processing_to_pending_review {
     type: average
     value_format_name: decimal_2
     group_label: "State Transition Durations - Average Measure"
-    sql: ${TABLE}.minutes_processing_to_pending_review ;;
-    description: "Average Duration in minutes the cycle spent in all transitions from PROCESSING to PENDING REVIEW state"
+    sql: (${TABLE}.minutes_processing_to_pending_review)/60 ;;
+    description: "Average Duration in hours the cycle spent in all transitions from PROCESSING to PENDING REVIEW state"
   }
 
-  measure: avg_minutes_pending_review_to_pending_approval {
+  measure: avg_hours_pending_review_to_pending_approval {
     type: average
     value_format_name: decimal_2
     group_label: "State Transition Durations - Average Measure"
-    sql: ${TABLE}.minutes_pending_review_to_pending_approval ;;
-    description: "Average Duration in minutes the cycle spent in all transitions from PENDING REVIEW to PENDING APPROVAL state"
+    sql: (${TABLE}.minutes_pending_review_to_pending_approval)/60 ;;
+    description: "Average Duration in hours the cycle spent in all transitions from PENDING REVIEW to PENDING APPROVAL state"
   }
 
-  measure: avg_minutes_pending_approval_to_pending_outputs {
+  measure: avg_hours_pending_approval_to_pending_outputs {
     type: average
     value_format_name: decimal_2
     group_label: "State Transition Durations - Average Measure"
-    sql: ${TABLE}.minutes_pending_approval_to_pending_outputs ;;
-    description: "Average Duration in minutes the cycle spent in all transitions from PENDING APPROVAL to PENDING OUTPUTS state"
+    sql: (${TABLE}.minutes_pending_approval_to_pending_outputs)/60 ;;
+    description: "Average Duration in hours the cycle spent in all transitions from PENDING APPROVAL to PENDING OUTPUTS state"
   }
 
-  measure: avg_minutes_pending_outputs_to_completed {
+  measure: avg_hours_pending_outputs_to_completed {
     type: average
     value_format_name: decimal_2
     group_label: "State Transition Durations - Average Measure"
-    sql: ${TABLE}.minutes_pending_outputs_to_completed ;;
-    description: "Average Duration in minutes the cycle spent in all transitions from PENDING OUTPUTS to COMPLETED state"
+    sql: (${TABLE}.minutes_pending_outputs_to_completed)/60 ;;
+    description: "Average Duration in hours the cycle spent in all transitions from PENDING OUTPUTS to COMPLETED state"
   }
 
 # MEDIAN measure type
 # need to do percentile_cont(0.5) within group (order by ${TABLE}.minutes_inputs_submitted) instead of type: median to avoid
  # symmetric Aggregates with percentiles error (snowflake dialect don't have the measure type median_distinct)
 
-  measure: median_minutes_inputs_submitted_to_processing {
+  measure: median_hours_inputs_submitted_to_processing {
     type: number
     value_format_name: decimal_2
     group_label: "State Transition Durations - Median Measure"
-    sql: percentile_cont(0.5) within group (order by ${TABLE}.minutes_inputs_submitted_to_processing) ;;
-    description: "Median Duration in minutes the cycle spent in all transitions from INPUTS SUBMITTED to PROCESSING state"
+    sql: (percentile_cont(0.5) within group (order by ${TABLE}.minutes_inputs_submitted_to_processing))/60 ;;
+    description: "Median Duration in hours the cycle spent in all transitions from INPUTS SUBMITTED to PROCESSING state"
   }
 
-  measure: median_minutes_processing_to_pending_review {
+  measure: median_hours_processing_to_pending_review {
     type: number
     value_format_name: decimal_2
     group_label: "State Transition Durations - Median Measure"
-    sql: percentile_cont(0.5) within group (order by ${TABLE}.minutes_processing_to_pending_review) ;;
-    description: "Median Duration in minutes the cycle spent in all transitions from PROCESSING to PENDING REVIEW state"
+    sql: (percentile_cont(0.5) within group (order by ${TABLE}.minutes_processing_to_pending_review))/60 ;;
+    description: "Median Duration in hours the cycle spent in all transitions from PROCESSING to PENDING REVIEW state"
   }
 
-  measure: median_minutes_pending_review_to_pending_approval {
+  measure: median_hours_pending_review_to_pending_approval {
     type: number
     value_format_name: decimal_2
     group_label: "State Transition Durations - Median Measure"
-    sql: percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_review_to_pending_approval) ;;
-    description: "Median Duration in minutes the cycle spent in all transitions from PENDING REVIEW to PENDING APPROVAL state"
+    sql: (percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_review_to_pending_approval))/60 ;;
+    description: "Median Duration in hours the cycle spent in all transitions from PENDING REVIEW to PENDING APPROVAL state"
   }
 
-  measure: median_minutes_pending_approval_to_pending_outputs {
+  measure: median_hours_pending_approval_to_pending_outputs {
     type: number
     value_format_name: decimal_2
     group_label: "State Transition Durations - Median Measure"
-    sql: percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_approval_to_pending_outputs) ;;
-    description: "Median Duration in minutes the cycle spent in all transitions from PENDING APPROVAL to PENDING OUTPUTS state"
+    sql: (percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_approval_to_pending_outputs))/60 ;;
+    description: "Median Duration in hours the cycle spent in all transitions from PENDING APPROVAL to PENDING OUTPUTS state"
   }
 
-  measure: median_minutes_pending_outputs_to_completed {
+  measure: median_hours_pending_outputs_to_completed {
     type: number
     value_format_name: decimal_2
     group_label: "State Transition Durations - Median Measure"
-    sql: percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_outputs_to_completed) ;;
-    description: "Median Duration in minutes the cycle spent in all transitions from PENDING OUTPUTS to COMPLETED state"
+    sql: (percentile_cont(0.5) within group (order by ${TABLE}.minutes_pending_outputs_to_completed))/60 ;;
+    description: "Median Duration in hours the cycle spent in all transitions from PENDING OUTPUTS to COMPLETED state"
   }
 
 #################
@@ -335,20 +335,20 @@ view: fact_pms_cycle_state_summary {
   }
 
 
-  measure: total_avg_transition_elapsed_minutes {
+  measure: total_avg_transition_elapsed_hours {
     type: average
     value_format_name: decimal_2
     group_label: "Total metrics"
-    sql: ${TABLE}.total_transition_elapsed_minutes ;;
-    description: "Total average time the cycle spent to go from the first to the last PMS state"
+    sql: (${TABLE}.total_transition_elapsed_minutes)/60 ;;
+    description: "Total average time in hours the cycle spent to go from the first to the last PMS state"
   }
 
-  measure: total_median_transition_elapsed_minutes {
+  measure: total_median_transition_elapsed_hours {
     type: number
     value_format_name: decimal_2
     group_label: "Total metrics"
-    sql: percentile_cont(0.5) within group (order by ${TABLE}.total_transition_elapsed_minutes) ;;
-    description: "Total median time the cycle spent to go from the first to the last PMS state"
+    sql: (percentile_cont(0.5) within group (order by ${TABLE}.total_transition_elapsed_minutes))/60 ;;
+    description: "Total median time the cycle spent in hours to go from the first to the last PMS state"
   }
 
 
