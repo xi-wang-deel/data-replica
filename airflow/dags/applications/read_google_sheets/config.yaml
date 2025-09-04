@@ -509,3 +509,15 @@
   named_range: FivetranIngestion
   schedule: DAYS_01
   owner: payroll
+
+- table_name: gsc_onb_watchman_schedule
+  sheet_url: https://docs.google.com/spreadsheets/d/1sDj991sOqSCJ_RWLx4MA-iwjb-lTBEYqQOFHuO3zfdw/edit?gid=0#gid=0
+  named_range: gsc_onb_watchman_schedule
+  schedule: DAYS_01
+  owner: ops
+
+- table_name: hrx_urgent_assist_tracker
+  sheet_url: https://docs.google.com/spreadsheets/d/1Ay2nLoBJMGTq9ZCQ1Yo149-F5DeQoTr6qMcFdxkJ2Y4/edit?gid=970496528#gid=970496528
+  named_range: slack_hrx_urgent_requests_closed_by
+  schedule: HOURS_01
+  owner: ops
