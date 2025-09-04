@@ -80,7 +80,6 @@ view:  +gainsight_activity_timeline {
       duration_in_mins,
       source,
       is_conversation_host,
-      scorecard_avg_result,
       external_participants_enriched,
       internal_participants
     ]
