@@ -26,7 +26,9 @@ final as (
         left join success_plan_deletions as spd
             on sp.gsid = spd.gsid
     -- filter out deletes from API data
-    where spd.gsid is null and monday_item_id_gc != 'N/A'
+    where
+        spd.gsid is null
+        and (monday_item_id_gc != 'N/A' or monday_item_id_gc is null)
 )
 
 select *
