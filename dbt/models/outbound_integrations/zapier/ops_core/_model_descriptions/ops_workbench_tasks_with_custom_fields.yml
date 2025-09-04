@@ -1,0 +1,119 @@
+version: 2
+
+models:
+  - name: ops_workbench_tasks_with_custom_fields
+    config:
+      group: ops
+    description: |
+      Ops workbench tasks with associated custom fields. This model joins task data with custom field configurations and values to provide a comprehensive view of WB Tasks to the AA Team, in order to prevent duplicates from being inserted under their Zapier integrated processes.
+    columns:
+      - name: ops_workbench_tasks_with_custom_fields_id
+        description: |
+          {{ doc("ops_workbench_tasks_with_custom_fields__ops_workbench_tasks_with_custom_fields_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__task_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__process_id") }}
+
+      - name: source_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__source_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__name") }}
+
+      - name: task_type_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__task_type_name") }}
+
+      - name: custom_field_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__custom_field_name") }}
+
+      - name: custom_value
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__custom_value") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__country") }}
+
+      - name: country_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__country_name") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__status") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("int_ops_workbench_tasks__assignee_email") }}
+
+      - name: admin_link
+        description: |
+          {{ doc("int_ops_workbench_tasks__admin_link") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__description") }}
+
+      - name: source_type
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__source_type") }}
+
+      - name: is_breached_sla
+        description: |
+          {{ doc("int_ops_workbench_tasks__is_breached_sla") }}
+
+      - name: is_task_assigned
+        description: |
+          {{ doc("ops_workbench_tasks_with_custom_fields__is_task_assigned") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__created_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__completed_at") }}
+
+      - name: escalated_at
+        description: |
+          {{ doc("int_ops_workbench_tasks__escalated_at") }}
+
+      - name: first_status_change_at
+        description: |
+          {{ doc("int_ops_workbench_tasks__first_status_change_at") }}
+
+      - name: last_reopened_at
+        description: |
+          {{ doc("int_ops_workbench_tasks__last_reopened_at") }}
+
+      - name: moved_in_progress_at
+        description: |
+          {{ doc("int_ops_workbench_tasks__moved_in_progress_at") }}
+
+      - name: moved_to_do_at
+        description: |
+          {{ doc("int_ops_workbench_tasks__moved_to_do_at") }}
+
+      - name: on_hold_at
+        description: |
+          {{ doc("int_ops_workbench_tasks__on_hold_at") }}
+
+      - name: due_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__due_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__updated_at") }}

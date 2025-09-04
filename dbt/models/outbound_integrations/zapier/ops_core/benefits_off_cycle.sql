@@ -1,7 +1,7 @@
 -- benefits_off_cycle.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'zapier',
     tags = ['daily']

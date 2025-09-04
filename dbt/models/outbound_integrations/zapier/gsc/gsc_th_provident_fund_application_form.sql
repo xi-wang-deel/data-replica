@@ -1,7 +1,7 @@
 -- gsc_th_provident_fund_application_form.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'zapier',
     tags = ['daily']

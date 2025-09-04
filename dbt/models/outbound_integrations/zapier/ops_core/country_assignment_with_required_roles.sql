@@ -1,7 +1,7 @@
 -- country_assignment_with_required_roles.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'zapier',
     tags = ['daily']
@@ -26,7 +26,7 @@ final as (
 
     select
         -- Primary Key
-        {{ dbt_utils.generate_surrogate_key(['r.country_code', 'r.assignment_id']) }} as country_assignment_id,
+        {{ dbt_utils.generate_surrogate_key(['r.country_code', 'a.assigned_slack_user_id']) }} as country_assignment_id,
 
         -- IDs
         a.assigned_slack_user_id,
@@ -50,11 +50,11 @@ final as (
         -- Other
 
     from role_requirements as r
-        left join assignments as a
+        inner join assignments as a
             on r.country_code = a.country_code
             and r.assignment_id = a.assignment_id
 
-    qualify row_number() over (partition by r.country_code, r.assignment_id order by a.country_assignment_created_at desc) = 1
+    qualify row_number() over (partition by r.country_code, a.assigned_slack_user_id order by a.country_assignment_created_at desc) = 1
 
 )
 

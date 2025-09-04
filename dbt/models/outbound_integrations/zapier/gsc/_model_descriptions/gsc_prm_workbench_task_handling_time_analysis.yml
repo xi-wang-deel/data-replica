@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: gsc_prm_workbench_task_handling_time_analysis
+    config:
+      group: ops
+    description: |
+      GSC PRM team workbench task handling time analysis. Provides average handling time per task type from in-progress to completion, excluding time spent escalated or on hold. Consumes data from ops workbench tasks and aggregates by completion date and task type. Used for weekly tracking and AI-driven insights into task performance.
+    columns:
+      - name: gsc_prm_workbench_task_handling_time_analysis_id
+        description: |
+          {{ doc("gsc_prm_workbench_task_handling_time_analysis__gsc_prm_workbench_task_handling_time_analysis_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: completed_date
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__completed_at") }}
+
+      - name: task_type_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__task_type_name") }}
+
+      - name: avg_handling_time_from_in_progress_excluding_escalated_and_on_hold
+        description: |
+          {{ doc("gsc_prm_workbench_task_handling_time_analysis__avg_handling_time_from_in_progress_excluding_escalated_and_on_hold") }}
