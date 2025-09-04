@@ -18,6 +18,7 @@ with withdrawals as (
         account_number,
         withdrawal_method,
         client_method,
+        profile_id as withdrawer_profile_id,
         payments_method_uuid,
         status,
         reference,
@@ -131,7 +132,6 @@ joined_decorated as (
     select
         w.*,
         -- IDs
-        t.profile_id as withdrawer_profile_id,
         lpc.organization_id as last_payin_organization_id,
 
         -- Strings
