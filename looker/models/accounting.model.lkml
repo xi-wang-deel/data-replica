@@ -127,6 +127,18 @@ explore: reconciliation_client_balance_transactions {
   view_label: "» Client Balance Transactions"
 }
 
+explore: reconciliation_payslips_payin {
+  description: "This table reconciles payslips pay-in transactions data with NetSuite transaction lines."
+  label: "NetSuite | Payslips Pay-in"
+  view_label: "» Payslips Pay-in"
+}
+
+explore: reconciliation_payslips_payout {
+  description: "This table reconciles payslips pay-out transactions data with NetSuite transaction lines."
+  label: "NetSuite | Payslips Pay-out"
+  view_label: "» Payslips Pay-out"
+}
+
 explore: balance_sheet {
   description: "Consolidates cumulative account balances in USD for each balance date (end of month)
       Segmented by transaction type: standard je, reversal je and FX revaluations"
