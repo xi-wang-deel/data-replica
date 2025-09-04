@@ -264,7 +264,7 @@ class SlackSDKHook:
                     start_timestamp=start_timestamp,
                     end_timestamp=end_timestamp,
                     limit=limit,
-                    cursor=cursor,
+                    cursor=cursor_next_position,
                     accumulator=accumulator,
                     current_iteration=current_iteration+1
                 )
