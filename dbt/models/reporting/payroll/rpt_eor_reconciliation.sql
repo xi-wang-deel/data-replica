@@ -82,11 +82,8 @@ deduction_hourly_report as (
 ),
 
 invoices as (
-    {{ dbt_utils.union_relations([
-        ref('dim_child_invoices'),
-        ref('dim_payment_statements'),
-        ref('dim_refund_statements')
-    ]) }}
+    select *
+    from {{ ref('dim_child_invoices') }}
 ),
 
 fact_invoices as (
@@ -521,9 +518,15 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
 
             when ig2n.invoice_component_type = 'allowance'
                 then
-                    ig2n.allowance_non_taxable
-                    + ig2n.other_wage_additions
-                    + ig2n.allowance___other
+                    case
+                        when ig2n.payroll_legal_entity_id = '27643' --Deel Poland
+                            then
+                                ig2n.allowance
+                        else
+                            ig2n.allowance_non_taxable
+                            + ig2n.other_wage_additions
+                            + ig2n.allowance___other
+                    end
             when ig2n.invoice_component_type = 'salary_advance' then ig2n.adjustment_amount
             when
                 ig2n.invoice_component_type = 'employer_cost'
@@ -604,14 +607,27 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
                 then coalesce(ig2n.expenses_net, ig2n.expense_reimbursement_not_taxable)
             when ig2n.invoice_component_type = 'g2n_other_adjustments' then ig2n.other_adjustments
             when ig2n.invoice_component_type = 'g2n_subcategory_vacation_payout'
-                then iff(ig2n.vacation_pay_current_month = 0, ig2n.eor_ops_vacation_accrual_payout, ig2n.vacation_pay_current_month)
+                then
+                    case
+                        when ig2n.payroll_legal_entity_id = '27704'
+                            then ig2n.vacation_payout
+                        else iff(ig2n.vacation_pay_current_month = 0, ig2n.eor_ops_vacation_accrual_payout, ig2n.vacation_pay_current_month)
+                    end
             when ig2n.invoice_component_type = 'g2n_odp_offset' then ig2n.odp_offset
             when ig2n.invoice_component_type = 'g2n_subcategory_wage_additions'
                 then
-                    ig2n.vacation_payout
-                    + ig2n._13th_14th_month
-                    + ig2n.other_wage_additions
-                    + ig2n.backdated_salary
+                    case
+                        when ig2n.payroll_legal_entity_id = '27704'
+                            then
+                                ig2n._13th_14th_month
+                                + ig2n.other_wage_additions
+                                + ig2n.backdated_salary
+                        else
+                            ig2n.vacation_payout
+                            + ig2n._13th_14th_month
+                            + ig2n.other_wage_additions
+                            + ig2n.backdated_salary
+                    end
             when ig2n.invoice_component_type = 'g2n_gross_deductions' then ig2n.g2n_gross_deductions
             else 0
 
@@ -644,9 +660,15 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
 
             when ig2n.invoice_component_type = 'allowance'
                 then
-                    ig2n.allowance_non_taxable_contract_currency
-                    + ig2n.other_wage_additions_contract_currency
-                    + ig2n.allowance___other_contract_currency
+                    case
+                        when ig2n.payroll_legal_entity_id = '27643' --Deel Poland
+                            then
+                                ig2n.allowance_contract_currency
+                        else
+                            ig2n.allowance_non_taxable_contract_currency
+                            + ig2n.other_wage_additions_contract_currency
+                            + ig2n.allowance___other_contract_currency
+                    end
             when ig2n.invoice_component_type = 'salary_advance' then ig2n.adjustment_amount
             when
                 ig2n.invoice_component_type = 'employer_cost'
@@ -731,18 +753,32 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
                 then coalesce(ig2n.expenses_net_contract_currency, ig2n.expense_reimbursement_not_taxable_contract_currency)
             when ig2n.invoice_component_type = 'g2n_other_adjustments' then ig2n.other_adjustments_contract_currency
             when ig2n.invoice_component_type = 'g2n_subcategory_vacation_payout'
-                then iff(
-                    ig2n.vacation_pay_current_month_contract_currency = 0,
-                    ig2n.eor_ops_vacation_accrual_payout_contract_currency,
-                    ig2n.vacation_pay_current_month_contract_currency
-                )
+                then
+                    case
+                        when ig2n.payroll_legal_entity_id = '27704'
+                            then ig2n.vacation_payout_contract_currency
+                        else
+                            iff(
+                                ig2n.vacation_pay_current_month_contract_currency = 0,
+                                ig2n.eor_ops_vacation_accrual_payout_contract_currency,
+                                ig2n.vacation_pay_current_month_contract_currency
+                            )
+                    end
             when ig2n.invoice_component_type = 'g2n_odp_offset' then ig2n.odp_offset_contract_currency
             when ig2n.invoice_component_type = 'g2n_subcategory_wage_additions'
                 then
-                    ig2n.vacation_payout_contract_currency
-                    + ig2n._13th_14th_month_contract_currency
-                    + ig2n.other_wage_additions_contract_currency
-                    + ig2n.backdated_salary_contract_currency
+                    case
+                        when ig2n.payroll_legal_entity_id = '27704'
+                            then
+                                ig2n._13th_14th_month_contract_currency
+                                + ig2n.other_wage_additions_contract_currency
+                                + ig2n.backdated_salary_contract_currency
+                        else
+                            ig2n.vacation_payout_contract_currency
+                            + ig2n._13th_14th_month_contract_currency
+                            + ig2n.other_wage_additions_contract_currency
+                            + ig2n.backdated_salary_contract_currency
+                    end
             when ig2n.invoice_component_type = 'g2n_gross_deductions' then ig2n.g2n_gross_deductions_contract_currency
             else 0
 

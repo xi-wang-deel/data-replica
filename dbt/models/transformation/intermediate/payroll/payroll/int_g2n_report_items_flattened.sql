@@ -65,7 +65,7 @@
         'Advance Vacation Deduction', 'Backdated Salary', 'Net Deduction',
         'Sales Commission', 'Vacation Leave Payout', 'Unpaid Leave - Deduction',
         'Ex-gratia', 'Sick allowance', 'Performance Bonus', 'PTO Payout',
-        'Hourly pay'
+        'Hourly pay', 'Annual leave', 'Time Off Payout'
     ]
 -%}
 
@@ -339,7 +339,9 @@ coalescing_transformed_fields as (
         sick_allowance,
         performance_bonus,
         pto_payout,
-        hourly_pay
+        hourly_pay,
+        annual_leave,
+        time_off_payout
 
     from all_transformed_fields
 ),
@@ -403,6 +405,7 @@ vacation_payouts as (
         + coalesce(vacation_pay_variable_parts, 0)
         + coalesce(vacation_pay_12_directly_on_salary, 0)
         + coalesce(vacation_leave_payout, 0)
+        + coalesce(time_off_payout, 0)
             as vacation_payout
     from all_transformed_fields
 ),
@@ -412,6 +415,7 @@ g2n_subcategory_pay_rate as (
         g2n_report_item_id,
         coalesce(maternity_leave_pay, 0)
         + coalesce(salary_part_of_month, 0)
+        + coalesce(annual_leave, 0)
             as g2n_subcategory_pay_rate
     from all_transformed_fields
 ),
