@@ -306,6 +306,18 @@ explore: dim_deel_employees_hris_cleaned {
 
   }
 
+  explore: im_headcount {
+    label: "Headcount"
+    view_label: "IM Headcount"
+    description: "Headcount information mart combining HRIS, ATS, and Jira request data for openings, backfills, and department resolution."
+
+    join: dim_deel_employees_hris_cleaned {
+      view_label: "Worker Data"
+      relationship: many_to_one
+      sql_on: ${im_headcount.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
+    }
+  }
+
 
 
   ### SHARED SCHEMA EXPLORES ###

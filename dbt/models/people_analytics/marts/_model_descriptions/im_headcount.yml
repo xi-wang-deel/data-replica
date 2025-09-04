@@ -1,0 +1,247 @@
+version: 2
+
+models:
+  - name: im_headcount
+    config:
+      group: people
+    description: |
+      Headcount information mart combining HRIS, ATS, and Jira request data for openings, backfills, and department resolution.
+
+    columns:
+      - name: opening_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_id') }}
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - unique:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          
+
+      - name: identifier
+        description: |
+          {{ doc('int_ashby_openings__identifier') }}
+
+      - name: opening_state
+        description: |
+          {{ doc('int_ashby_openings_history__opening_state') }}
+
+      - name: resolved_department_route
+        description: |
+          {{ doc('im_headcount__resolved_department_route') }}
+
+      - name: resolution_method
+        description: |
+          {{ doc('im_headcount__resolution_method') }}
+
+      - name: job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: hc_type
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__hc_type') }}
+
+      - name: team_name
+        description: |
+          {{ doc('int_ashby_openings__team_name') }}
+
+      - name: opening_finance_dept
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__finance_department') }}
+
+      - name: opening_created_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opening_created_at') }}
+
+      - name: opened_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opened_at') }}
+
+      - name: closed_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__closed_at') }}
+
+      - name: target_start_date
+        description: |
+          {{ doc('int_ashby_openings__target_start_date') }}
+
+      - name: is_backfill
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__is_backfill') }}
+
+      - name: opening_backfill_name
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__backfill_name') }}
+
+      - name: backfilled_person_found
+        description: |
+          {{ doc('im_headcount__backfilled_person_found') }}
+
+      - name: backfilled_person_status
+        description: |
+          {{ doc('im_headcount__backfilled_person_status') }}
+
+      - name: backfilled_termination_date
+        description: |
+          {{ doc('im_headcount__backfilled_termination_date') }}
+
+      - name: backfilled_last_work_date
+        description: |
+          {{ doc('im_headcount__backfilled_last_work_date') }}
+
+      - name: backfill_validation
+        description: |
+          {{ doc('im_headcount__backfill_validation') }}
+
+      - name: date_overlap_check
+        description: |
+          {{ doc('im_headcount__date_overlap_check') }}
+
+      - name: hiring_manager
+        description: |
+          {{ doc('stg_deel__ipo_requests__hiring_manager') }}
+
+      - name: hiring_manager_email
+        description: |
+          {{ doc('int_ashby_openings__hiring_manager_email') }}
+
+      - name: department_head
+        description: |
+          {{ doc('dim_department_lookup__dept_head') }}
+
+      - name: recruiter
+        description: |
+          {{ doc('int_ashby_openings__recruiter') }}
+
+      - name: hired_worker
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: hired_worker_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
+
+      - name: jira_key
+        description: |
+          {{ doc('im_combined_requests__key') }}
+
+      - name: request_status
+        description: |
+          {{ doc('stg_deel__ipo_requests__status') }}
+
+      - name: request_created_date
+        description: |
+          {{ doc('stg_deel__ipo_requests__created_at') }}
+
+      - name: request_resolved_date
+        description: |
+          {{ doc('stg_deel__ipo_requests__resolved_at') }}
+
+      - name: request_resolution_days
+        description: |
+          {{ doc('im_combined_requests__days_to_resolution') }}
+
+      - name: change_type
+        description: |
+          {{ doc('stg_deel__ipo_requests__type_of_change_to_existing_approved_headcount') }}
+
+      - name: request_backfill_type
+        description: |
+          {{ doc('stg_deel__ipo_requests__backfill_type') }}
+
+      - name: request_backfill_for
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: requested_job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: reason_for_role
+        description: |
+          {{ doc('stg_deel__ipo_requests__reason_for_role') }}
+
+      - name: number_of_headcount_requested
+        description: |
+          {{ doc('stg_deel__ipo_requests__number_of_headcount_requested') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+
+      - name: worker_name
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: worker_status
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_status') }}
+
+      - name: worker_start_date
+        description: |
+          {{ doc('ddd_int_workers__start_date') }}
+
+      - name: actual_job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: worker_country
+        description: |
+          {{ doc('ddd_int_employment_terms__contract_country') }}
+
+      - name: resolved_department
+        description: |
+          {{ doc('im_headcount__resolved_department') }}
+
+      - name: resolved_dept_top_level
+        description: |
+          {{ doc('im_headcount__resolved_dept_top_level') }}
+
+      - name: resolved_finance_dept
+        description: |
+          {{ doc('im_headcount__resolved_finance_dept') }}
+
+      - name: worker_manager
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: worker_manager_route
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_route') }}
+
+      - name: time_to_fill
+        description: |
+          {{ doc('int_ashby_openings__time_to_fill') }}
+
+      - name: total_number_of_candidates
+        description: |
+          {{ doc('int_ashby_openings__total_number_of_candidates') }}
+
+      - name: number_of_active_candidates
+        description: |
+          {{ doc('int_ashby_openings__number_of_active_candidates') }}
+
+      - name: request_to_close_days
+        description: |
+          {{ doc('im_headcount__request_to_close_days') }}
+
+      - name: close_to_start_days
+        description: |
+          {{ doc('im_headcount__close_to_start_days') }}
+
+      - name: total_time_to_start
+        description: |
+          {{ doc('im_headcount__total_time_to_start') }}
+
+      - name: target_vs_actual_start
+        description: |
+          {{ doc('im_headcount__target_vs_actual_start') }}
+
+      - name: pipeline_status
+        description: |
+          {{ doc('im_headcount__pipeline_status') }}
