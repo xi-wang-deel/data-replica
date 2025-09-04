@@ -36,37 +36,60 @@ BACKUP_CONFIGS = [
     {
         "name": "sorted",
         "daily_cronjob": "daily-backup-prod-sorted-pg16",
-        "anonym_cronjob": "anonym-sf-cronjob-prod-sorted-allfull-pg16",
+        "anonym_cronjobs": ["anonym-sf-cronjob-prod-sorted-allfull-pg16"],
     },
     {
         "name": "cards",
         "daily_cronjob": "daily-backup-prod-cards-pg16",
-        "anonym_cronjob": "anonym-sf-cronjob-prod-cards-allfull-pg16",
+        "anonym_cronjobs": ["anonym-sf-cronjob-prod-cards-allfull-pg16"],
     },
     {
         "name": "compensation_management",
         "daily_cronjob": "daily-backup-prod-compensation-management-pg16",
-        "anonym_cronjob": "anonym-sf-cronjob-prod-comp-mgmt-allfull-pg16",
+        "anonym_cronjobs": ["anonym-sf-cronjob-prod-comp-mgmt-allfull-pg16"],
     },
     {
         "name": "mail",
         "daily_cronjob": "daily-backup-prod-mail-pg16",
-        "anonym_cronjob": "anonym-sf-cronjob-prod-mail-empty-pg16",
+        "anonym_cronjobs": ["anonym-sf-cronjob-prod-mail-empty-pg16"],
     },
     {
         "name": "payments_orchestrator",
         "daily_cronjob": "daily-backup-prod-payments-orchestrator-pg16",
-        "anonym_cronjob": "anonym-sf-cronjob-prod-pay-orch-allfull-pg16",
+        "anonym_cronjobs": ["anonym-sf-cronjob-prod-pay-orch-allfull-pg16"],
     },
     {
         "name": "spicedb",
         "daily_cronjob": "daily-backup-prod-spicedb-pg16",
-        "anonym_cronjob": "anonym-sf-cronjob-prod-spicedb-allfull-pg16",
+        "anonym_cronjobs": ["anonym-sf-cronjob-prod-spicedb-allfull-pg16"],
     },
     {
         "name": "time_and_attendance",
         "daily_cronjob": "daily-backup-prod-time-and-attendance-pg16",
-        "anonym_cronjob": "anonym-sf-cronjob-prod-taa-allfull-pg16",
+        "anonym_cronjobs": ["anonym-sf-cronjob-prod-taa-allfull-pg16"],
+    },
+    {
+        "name": "deel_it",
+        "daily_cronjob": "daily-backup-prod-deel-it-pg16",
+        "anonym_cronjobs": [
+            "anonym-sf-cronjob-prod-deel-it-allfull-pg16",
+            "anonym-sf-cronjob-prod-deel-it-empty-pg16"
+        ]
+    },
+    {
+        "name": "engage_plugins",
+        "daily_cronjob": "daily-backup-prod-engage-plugins-pg16",
+        "anonym_cronjobs": ["anonym-sf-cronjob-prod-engage-allfull-pg16"],
+    },
+    {
+        "name": "general_ledger",
+        "daily_cronjob": "daily-backup-prod-general-ledger-pg16",
+        "anonym_cronjobs": ["anonym-sf-cronjob-prod-general-ledger-allfull-pg16"],
+    },
+    {
+        "name": "wikijs",
+        "daily_cronjob": "daily-backup-prod-wikijs-pg16",
+        "anonym_cronjobs": ["anonym-sf-cronjob-prod-wikijs-allfull-pg16"],
     }
 ]
 
@@ -85,7 +108,7 @@ def main():
     for db_config in BACKUP_CONFIGS:
         db_name = db_config["name"]
         daily_cronjob = db_config["daily_cronjob"]
-        anonym_cronjob = db_config["anonym_cronjob"]
+        anonym_cronjobs = db_config["anonym_cronjobs"]
 
         with TaskGroup(group_id=f'backup_{db_name}'):
             daily_task = KubernetesJobOperatorWithWait(
@@ -102,21 +125,24 @@ def main():
                 **k8s_config
             )
 
-            anonym_task = KubernetesJobOperatorWithWait(
-                task_id=f'anonym_backup_{db_name}',
-                pod_name=f'trigger-{anonym_cronjob}',
-                cmds=['kubectl'],
-                arguments=[
-                    'create',
-                    'job',
-                    f'--from=cronjob/{anonym_cronjob}',
-                    f'{anonym_cronjob}-{{{{ ds_nodash }}}}'
-                ],
-                job_name=f'{anonym_cronjob}-{{{{ ds_nodash }}}}',
-                **k8s_config
-            )
+            for i, anonym_cronjob in enumerate(anonym_cronjobs):
+                suffix = f"_{i+1}" if len(anonym_cronjobs) > 1 else ""
 
-            daily_task >> anonym_task
+                anonym_task = KubernetesJobOperatorWithWait(
+                    task_id=f'anonym_backup_{db_name}{suffix}',
+                    pod_name=f'trigger-{anonym_cronjob}',
+                    cmds=['kubectl'],
+                    arguments=[
+                        'create',
+                        'job',
+                        f'--from=cronjob/{anonym_cronjob}',
+                        f'{anonym_cronjob}-{{{{ ds_nodash }}}}'
+                    ],
+                    job_name=f'{anonym_cronjob}-{{{{ ds_nodash }}}}',
+                    **k8s_config
+                )
+
+                daily_task >> anonym_task
 
 
 main()

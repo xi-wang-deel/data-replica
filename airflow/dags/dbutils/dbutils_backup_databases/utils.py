@@ -7,7 +7,7 @@ from dag_owners.owners import get_owner
 import time
 
 
-START_DATE = datetime(2025, 9, 2)
+START_DATE = datetime(2025, 9, 4)
 
 
 class KubernetesJobOperatorWithWait(EksPodOperator):
@@ -17,8 +17,8 @@ class KubernetesJobOperatorWithWait(EksPodOperator):
         self,
         job_name: str,
         kube_config: Optional[str] = None,
-        poke_interval: int = 60,
-        timeout: int = 14400,
+        poke_interval: int = 120,
+        timeout: int = 43200,
         *args, **kwargs
     ):
         super().__init__(*args, **kwargs)
