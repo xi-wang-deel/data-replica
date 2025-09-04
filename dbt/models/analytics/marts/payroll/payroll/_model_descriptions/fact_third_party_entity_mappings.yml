@@ -55,3 +55,11 @@ models:
       - name: count_entities_per_country
         description: |
           {{ doc("fact_third_party_entity_mappings__count_entities_per_country") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("dim_third_parties__third_party_id") }}
+      
+      - name: third_party_name
+        description: |
+          {{ doc("dim_third_parties__third_party_name") }}

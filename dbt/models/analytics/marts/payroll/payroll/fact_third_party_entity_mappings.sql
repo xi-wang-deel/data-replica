@@ -29,7 +29,9 @@ active_payroll_entities as (
         country_code as legal_entity_country_code,
         experience_type
     from {{ ref('dim_payroll_entities') }}
-    where payroll_legal_entity_id::int > 0 --removing negative entities from PEO. It is not real entities
+    where
+        is_payroll_entity_active = true
+        and payroll_legal_entity_id::int > 0 --removing negative entities from PEO. It is not real entities
 ),
 
 tp_mapping as (
@@ -45,75 +47,64 @@ third_parties as (
 ),
 
 /*
-    Below is the logic to get Third Parties mandatories for all entities in a country, from int_third_parties, and the non-mandatories at entity level, from third_party_entity_mappings
-    The steps are:
-     1. get the mandatory TP IDs for all entities in that country
-     2. get the non- madantory TP IDs for each entity
-     3. Use INTERSECT to get the TP ID || ENTITY ID in both ctes, mandatory and optional. Due to data source design, mandatory TPs could also have a record in the third_party_entity_mappings table but with different timestamps. For these cases, the created at and updated at will be the timestamps when the entity was mapped to the TP
-     4. Use MINUS to get the TP ID || ENTITY ID that it is not mandatory
-     5. Enrich the INTERSECT cases with fields to apply to all records in the cte
-     6. Enrich the MINUS cases with fields to apply to all records in the cte
-     7. Unional all records to get the whole dataset of entities IDs and their TP IDs
-
+  business rule:
+  - if tp.is_mandatory_for_all_entities = true (and tp.legal_entity_id is null) for a given country,
+    then *every active entity* in that country must have that TP mapping,
+    even if there is no row in the mapping table.
+  - optional mappings come from the mapping table (entity-level).
 */
 
+-- all (entity, tp) pairs mandated by country-level mandatory TPs
 mandatory as (
     select
         tp.third_party_id,
         pe.payroll_legal_entity_id
-
     from active_payroll_entities as pe
-        left join third_parties as tp
+        inner join third_parties as tp
             on
                 pe.legal_entity_country_code = tp.third_party_country
                 and tp.legal_entity_id is null
                 and tp.is_mandatory_for_all_entities = true
 ),
 
+-- all optional (entity, tp) pairs from the mapping table
 optional as (
     select
         map.third_party_id,
         pe.payroll_legal_entity_id
-
     from active_payroll_entities as pe
         left join tp_mapping as map
             on pe.payroll_legal_entity_id = map.legal_entity_id
 ),
 
-mandatory_intersect_optional as (
-    select * from mandatory
-    intersect
-    select * from optional
-),
-
+-- optional only (exclude those already covered by mandatory)
 optional_minus_mandatory as (
     select * from optional
     minus
     select * from mandatory
 ),
 
-mandatory_intersect_optional_enriched as (
+-- enrich mandatory with flags/timestamps from TP (no mapping row required)
+mandatory_enriched as (
     select
-        mio.*,
-        tp.is_mandatory_for_all_entities,
-        -- get the created_at and updated_at data from mapping model considering when the TP ID was mapped to the entity before being mandatory.
-        coalesce(map.created_at::timestamp_ntz, tp.created_at::timestamp_ntz) as entity_mapping_created_at,
-        coalesce(map.updated_at::timestamp_ntz, tp.updated_at::timestamp_ntz) as entity_mapping_updated_at
-    from mandatory_intersect_optional as mio
+        m.third_party_id,
+        m.payroll_legal_entity_id,
+        true as is_mandatory_for_all_entities,
+        tp.created_at::timestamp_ntz as entity_mapping_created_at,
+        tp.updated_at::timestamp_ntz as entity_mapping_updated_at
+    from mandatory as m
         inner join third_parties as tp
             on
-                mio.third_party_id = tp.third_party_id
+                m.third_party_id = tp.third_party_id
                 and tp.legal_entity_id is null
                 and tp.is_mandatory_for_all_entities = true
-        left join tp_mapping as map
-            on
-                mio.third_party_id = map.third_party_id
-                and mio.payroll_legal_entity_id = map.legal_entity_id
 ),
 
+-- enrich optional-only with mapping timestamps
 optional_minus_mandatory_enriched as (
     select
-        omm.*,
+        omm.third_party_id,
+        omm.payroll_legal_entity_id,
         false as is_mandatory_for_all_entities,
         map.created_at::timestamp_ntz as entity_mapping_created_at,
         map.updated_at::timestamp_ntz as entity_mapping_updated_at
@@ -124,19 +115,16 @@ optional_minus_mandatory_enriched as (
                 and omm.payroll_legal_entity_id = map.legal_entity_id
 ),
 
-
 unioned_results as (
-    select * from mandatory_intersect_optional_enriched
+    select * from mandatory_enriched
     union all
     select * from optional_minus_mandatory_enriched
 ),
 
-
 final as (
     select
-        -- IDs
-        {{ dbt_utils.generate_surrogate_key(['u.third_party_id', 'u.payroll_legal_entity_id','pe.experience_type', 'u.entity_mapping_created_at']) }}
-            as unique_key,
+        -- Ids
+        {{ dbt_utils.generate_surrogate_key(['u.third_party_id', 'u.payroll_legal_entity_id','pe.experience_type']) }} as unique_key,
         u.third_party_id,
         u.payroll_legal_entity_id,
         pe.organization_id,
@@ -149,18 +137,14 @@ final as (
 
         -- Numerics
         ce.count_entities_per_country,
+
         -- Booleans
         tp.is_archived,
         u.is_mandatory_for_all_entities,
 
-        -- Booleans
-
-        -- Dates
-
-        -- Timestamps
+        -- timestamps
         u.entity_mapping_created_at,
         u.entity_mapping_updated_at
-
     from unioned_results as u
         inner join active_payroll_entities as pe
             on u.payroll_legal_entity_id = pe.payroll_legal_entity_id
