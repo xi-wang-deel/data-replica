@@ -81,6 +81,10 @@ models:
         description: |
           {{ doc("rev_saas_fees_and_premium__revenue_date") }}
 
+      - name: revenue_date_ts
+        description: |
+          {{ doc("fact_revenues_base__revenue_date_ts") }}
+
       - name: sales_revenue_date
         description: |
           {{ doc("rev_saas_fees_and_premium__sales_revenue_date") }}

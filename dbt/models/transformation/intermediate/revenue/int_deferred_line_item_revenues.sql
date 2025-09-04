@@ -78,6 +78,7 @@ final as (
         -- Dates
         --Determining the different recognition dates
         dd.date_month as revenue_date,
+        null as revenue_date_ts,
         dd.date_month as sales_revenue_date,
 
         --Booleans
@@ -125,6 +126,7 @@ final as (
         -- Dates
         --Determining the different recognition dates
         dd.date_month as revenue_date,
+        null as revenue_date_ts,
         dd.date_month as sales_revenue_date,
 
         --Booleans

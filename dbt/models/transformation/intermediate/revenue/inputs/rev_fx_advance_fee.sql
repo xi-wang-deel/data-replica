@@ -71,6 +71,7 @@ final as (
 
         -- Timestamps
         tr.created_at::date as revenue_date,
+        tr.created_at as revenue_date_ts,
         tr.created_at::date as sales_revenue_date
 
     from

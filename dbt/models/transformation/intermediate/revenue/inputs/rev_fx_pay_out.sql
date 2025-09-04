@@ -78,6 +78,7 @@ joins_payout as (
         tr.transaction_id,
         tr.invoice_id,
         w.paid_at::date as paid_date,
+        w.paid_at as paid_at,
         w.payment_method,
         om.contract_id,
         om.organization_id,
@@ -113,6 +114,7 @@ joins_payout as (
         tr.transaction_id,
         tr.invoice_id,
         w.created_at::date as paid_date,
+        w.created_at as paid_at,
         w.payment_method,
         om.contract_id,
         om.organization_id,
@@ -167,6 +169,7 @@ union_payout as (
             {{ type }} as amount_in_local_currency,
             {{ type }} / p.fx_rate as revenue_in_usd,
             p.paid_date as revenue_date,
+            p.paid_at as revenue_date_ts,
             p.paid_date as sales_revenue_date
 
         from joins_payout as p
@@ -204,6 +207,7 @@ final as (
 
         -- Timestamps
         revenue_date,
+        revenue_date_ts,
         sales_revenue_date
 
     from union_payout

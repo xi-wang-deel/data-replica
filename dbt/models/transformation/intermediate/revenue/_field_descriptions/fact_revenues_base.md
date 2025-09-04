@@ -64,5 +64,9 @@ Primary product code of the given revenue. It can be eor, cor, ic, etc
 Count of organizations linked to a given profile
 {% enddocs %}
 
+{% docs fact_revenues_base__revenue_date_ts %}
+Timestamp for the revenue date based on issued date, pay date and etc. Can be null when it's deferrals once TS is N/A
+{% enddocs %}
+
 
 

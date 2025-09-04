@@ -52,6 +52,7 @@ invoices as (
 base as (
     select
         r.revenue_date::date as revenue_date,
+        r.revenue_date_ts,
         r.sales_revenue_date,
         r.line_item_id,
         r.line_item_type,
@@ -169,6 +170,7 @@ active_org_input as ( -- should be taken from fact_organization_activity but had
 final as (
     select
         b.revenue_date,
+        b.revenue_date_ts,
         b.sales_revenue_date,
         b.line_item_id,
         b.line_item_type,

@@ -21,6 +21,7 @@ transactions as (
     select
         transaction_id,
         created_at::date as created_date,
+        created_at,
         invoice_id,
         team_id,
         currency,
@@ -71,7 +72,8 @@ final as (
 
         -- Timestamps
         tr.created_date as revenue_date,
-        tr.created_date as sales_revenue_date
+        tr.created_date as sales_revenue_date,
+        tr.created_at as revenue_date_ts
 
     from
         transactions as tr

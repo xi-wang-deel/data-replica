@@ -236,6 +236,10 @@ final as (
             when mf.type in ('cor_start_delay', 'ic_start_delay', 'eor_start_delay', 'gp_start_delay') then mf.period_date
             else mf.issued_at::date
         end as revenue_date,
+        case
+            when mf.type in ('cor_start_delay', 'ic_start_delay', 'eor_start_delay', 'gp_start_delay') then mf.period_date
+            else mf.issued_at
+        end as revenue_date_ts,
         mf.contract_id,
         mf.contract_type,
         mf.contract_oid,
@@ -267,6 +271,7 @@ final as (
             when mf.type = 'global_hr_dpo_as_a_service_annual_subscription_fee' then 55
         end as revenue_stream_id,
         mf.date_month as revenue_date,
+        null as revenue_date_ts,
         mf.contract_id,
         mf.contract_type,
         mf.contract_oid,

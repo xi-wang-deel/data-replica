@@ -83,6 +83,7 @@ reports_with_invoices as (
         inv.transaction_id,
         inv.profile_id,
         inv.issued_at::date as issued_date,
+        inv.issued_at,
         inv.organization_id,
         coalesce(et.country, eor_c.employment_country) as employment_country,
         inv.status as invoice_status,
@@ -241,7 +242,8 @@ final as (
         -- Timestamps
         issued_date as revenue_date,
         issued_date as sales_revenue_date,
-        issued_date as invoice_issued_date
+        issued_date as invoice_issued_date,
+        issued_at as revenue_date_ts,
     from invoices_with_visas
 )
 

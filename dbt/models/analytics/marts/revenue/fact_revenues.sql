@@ -25,6 +25,7 @@ final as (
     select
         b.revenue_date,
         b.sales_revenue_date,
+        b.revenue_date_ts,
         b.line_item_id,
         b.line_item_type,
         b.transaction_id,

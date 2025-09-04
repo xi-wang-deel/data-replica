@@ -27,6 +27,7 @@ benefits_amounts as (
     select
         r.hourly_report_id as report_id,
         i.issued_at::date as issued_date,
+        i.issued_at,
         r.contract_id,
         r.invoice_id,
         r.total,
@@ -86,6 +87,7 @@ benefits_amounts as (
     select
         r.hourly_report_id as report_id,
         i.issued_at::date as issued_date,
+        i.issued_at,
         r.contract_id,
         r.invoice_id,
         r.total,

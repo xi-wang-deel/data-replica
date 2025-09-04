@@ -27,6 +27,7 @@ invoice as (--handling small transformation to get contract_oid by description a
         profile_id,
         organization_id,
         issued_at::date as issued_date,
+        issued_at,
         status,
         transaction_id,
         conversion_rate,
@@ -63,6 +64,7 @@ invoice_contracts as (--joining together invoices + contracts to complement data
         invoice.transaction_id,
         invoice.organization_id,
         invoice.issued_date,
+        invoice.issued_at,
         invoice.status,
         invoice.currency_rates,
         invoice.invoice_status,
@@ -107,6 +109,7 @@ final as (--final model joining CTEs together
 
         -- Timestamps
         i.issued_date as revenue_date,
+        i.issued_at as revenue_date_ts,
         i.paid_date as sales_revenue_date
     from
         service_reports as sr

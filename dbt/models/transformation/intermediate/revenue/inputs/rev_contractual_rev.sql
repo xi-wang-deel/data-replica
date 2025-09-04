@@ -33,6 +33,7 @@ with final as (
 
         -- Timestamps
         created_at::date as revenue_date,
+        created_at as revenue_date_ts,
         created_at::date as sales_revenue_date
 
     from

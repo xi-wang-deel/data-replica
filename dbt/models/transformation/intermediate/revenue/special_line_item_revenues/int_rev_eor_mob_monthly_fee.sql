@@ -106,6 +106,7 @@ final as (
 
         -- Dates
         issued_at::date as revenue_date,
+        issued_at as revenue_date_ts,
         issued_at::date as sales_revenue_date,
 
         --Booleans
@@ -137,6 +138,7 @@ final as (
 
         -- Dates
         issued_at::date as revenue_date,
+        issued_at as revenue_date_ts,
         issued_at::date as sales_revenue_date,
 
         --Booleans

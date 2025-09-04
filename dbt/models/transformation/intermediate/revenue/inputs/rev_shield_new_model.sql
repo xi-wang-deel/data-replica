@@ -30,6 +30,7 @@ with final as (
 
         -- Timestamps
         coalesce(hr.service_period, inv.issued_at)::date as revenue_date,
+        coalesce(hr.service_period, inv.issued_at) as revenue_date_ts,
         coalesce(hr.service_period, inv.issued_at)::date as sales_revenue_date
     from
         {{ ref('int_child_invoices') }} as inv
@@ -69,6 +70,7 @@ with final as (
 
         -- Timestamps
         inv.issued_at::date as revenue_date,
+        inv.issued_at as revenue_date_ts,
         inv.issued_at::date as sales_revenue_date
     from
         {{ ref('int_child_invoices') }} as inv

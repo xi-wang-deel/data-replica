@@ -40,6 +40,7 @@ fx_spread_invoices as (
         paid_at,
         paid_at::date as paid_date,
         issued_at::date as issued_date,
+        issued_at,
         payment_currency as currency,
         exchange_fee,
         currency_rates,
@@ -121,6 +122,8 @@ spread as (
         coalesce(tr.team_id, inv.team_id) as team_id,
         inv.organization_id,
         inv.paid_at::date as paid_date,
+        inv.paid_at,
+        inv.issued_at,
         inv.currency,
         tr.amount,
         inv.exchange_fee,
@@ -173,6 +176,7 @@ unioned as (
 
         -- Timestamps
         coalesce(paid_date, issued_date) as revenue_date,
+        coalesce(paid_at, issued_at) as revenue_date_ts,
         coalesce(paid_date, issued_date) as sales_revenue_date
         --Refunds won't have paid_at, so we recognize using issued at
     from spread
@@ -204,6 +208,7 @@ unioned as (
 
         -- Timestamps
         coalesce(paid_date, issued_date) as revenue_date,
+        coalesce(paid_at, issued_at) as revenue_date_ts,
         coalesce(paid_date, issued_date) as sales_revenue_date
         --Refunds won't have paid_at, so we recognize using issued at
     from spread
@@ -235,6 +240,7 @@ unioned as (
 
         -- Timestamps
         coalesce(paid_date, issued_date) as revenue_date,
+        coalesce(paid_at, issued_at) as revenue_date_ts,
         coalesce(paid_date, issued_date) as sales_revenue_date
         --Refunds won't have paid_at, so we recognize using issued at
     from spread

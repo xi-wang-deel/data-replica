@@ -21,6 +21,7 @@ transactions as (
     select
         t.card_transaction_id as transaction_id,
         t.created_at::date as created_date,
+        t.created_at,
         t.worker_id as profile_id,
         t.transaction_currency as currency,
         t.card_issuer,
@@ -54,6 +55,7 @@ contract_org_attribution as (
     select
         t.transaction_id,
         t.created_date,
+        t.created_at,
         t.profile_id,
         om.contract_id,
         om.organization_id,
@@ -97,6 +99,7 @@ final as (
 
         -- Timestamps
         created_date as revenue_date,
+        created_at as revenue_date_ts,
         created_date as sales_revenue_date
     from contract_org_attribution
     where revenue_in_usd > 0

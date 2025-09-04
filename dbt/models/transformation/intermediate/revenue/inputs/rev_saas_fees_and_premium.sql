@@ -68,6 +68,7 @@ fees as (
         fees.status as invoice_status,
         fees.paid_at::date as paid_date,
         fees.issued_at::date as issued_date,
+        fees.issued_at,
         fees.currency,
         iff(cont.contract_id is not null, shd.contract_id is not null, te.is_deel_shield) as is_deel_shield,
         iff(fees.contract_id = -221, true, false) as is_deel_premium,
@@ -126,6 +127,7 @@ final as (
 
         -- Timestamps
         issued_date as revenue_date,
+        issued_at as revenue_date_ts,
         paid_date as sales_revenue_date
 
     from fees

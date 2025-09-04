@@ -74,6 +74,18 @@ final as (
                 then coalesce(rp.service_period, ci.issued_at)::date
             else coalesce(gpi.inv_cycle_end_date, ci.issued_at)::date
         end as revenue_date,
+        case
+            when
+                mp.revenue_stream_code in (
+                    'deel_shield_monthly_fee',
+                    'shield_unrealized_commitment_fee',
+                    'contractor_unrealized_commitment_fee',
+                    'eor_unrealized_commitment_fee',
+                    'gp_unrealized_commitment_fee'
+                )
+                then coalesce(rp.service_period, ci.issued_at)
+            else coalesce(gpi.inv_cycle_end_date, ci.issued_at)
+        end as revenue_date_ts,
         ci.paid_at::date as sales_revenue_date,
 
         --Booleans

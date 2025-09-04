@@ -39,6 +39,7 @@ transactions as (
         t.card_transaction_id,
         t.worker_id as profile_id,
         t.created_at::date as created_date,
+        t.created_at,
         t.card_issuer,
         t.card_id,
         --subtracting refunds from the transactions and aligning then under the same currency
@@ -74,6 +75,7 @@ transactions_org_attribution as (
         t.card_transaction_id,
         t.profile_id,
         t.created_date,
+        t.created_at,
         t.card_id,
         t.card_issuer,
         om.contract_id,
@@ -105,6 +107,7 @@ transactions_revenue_rates as (
         toa.card_transaction_id as transaction_id,
         toa.profile_id,
         toa.created_date,
+        toa.created_at,
         toa.card_issuer,
         toa.transaction_currency as currency,
         toa.contract_id,
@@ -153,6 +156,7 @@ final as (
 
         -- Timestamps
         created_date as revenue_date,
+        created_at as revenue_date_ts,
         created_date as sales_revenue_date
     from transactions_revenue_rates
 )

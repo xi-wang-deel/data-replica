@@ -50,6 +50,7 @@ final as (
         -- Dates
         --Determining the different recognition dates
         ci.issued_at::date as revenue_date,
+        ci.issued_at as revenue_date_ts,
         ci.issued_at::date as sales_revenue_date,
 
         --Booleans

@@ -26,6 +26,7 @@ with deel_it_revenues as (
 
         -- Dates
         revenue_date,
+        null as revenue_date_ts,
         sales_revenue_date,
 
         --Booleans
@@ -70,6 +71,7 @@ manual_inputs as (
 
         -- Dates
         revenue_date,
+        null as revenue_date_ts,
         sales_revenue_date,
 
         --Booleans

@@ -103,6 +103,7 @@ final as (
 
         -- Dates
         dd.date_month as revenue_date,
+        null as revenue_date_ts,
         dd.date_month as sales_revenue_date,
 
         --Booleans
@@ -141,6 +142,7 @@ final as (
 
         -- Dates
         issued_date as revenue_date,
+        null as revenue_date_ts,
         issued_date as sales_revenue_date,
 
         --Booleans
@@ -175,6 +177,7 @@ final as (
 
         -- Dates
         issued_date as revenue_date,
+        null as revenue_date_ts,
         issued_date as sales_revenue_date,
 
         --Booleans
@@ -209,6 +212,7 @@ final as (
 
         -- Dates
         dd.date_month as revenue_date,
+        null as revenue_date_ts,
         dd.date_month as sales_revenue_date,
 
         --Booleans
