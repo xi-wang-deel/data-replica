@@ -13,7 +13,7 @@
 with load_treasury_account as (
     select
         financial_account_id,
-        currency_code,
+        iff(currency_code = 'USDC', 'USD', currency_code) as currency_code,
         name
 
     from {{ ref('dim_treasury_account') }}

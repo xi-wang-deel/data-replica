@@ -263,3 +263,7 @@ Recommended buffer for the seven-day forecast based on the six-day actuals in US
 {% docs ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd %}
 Recommended buffer for the seven-day forecast based on the seven-day actuals in USD.
 {% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__manual_adjustment_buffer %}
+Percentual buffer added on top of the forecast to prevent from underfunding
+{% enddocs %}

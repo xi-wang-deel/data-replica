@@ -14,14 +14,19 @@
 
 with cash_classified as (
     select
-        created_at::date as date,
-        currency,
-        direction,
-        fx_forecast_allocation,
-        sum(abs(amount_usd)) as tms_cash_amount_usd
+        tcc.created_at::date as date,
+        tcc.currency,
+        tcc.direction,
+        tcc.fx_forecast_allocation,
+        sum(abs(tcc.amount_usd)) as tms_cash_amount_usd
 
-    from {{ ref('int_treasury_cash_classified') }}
-    where created_at >= '2024-01-01'
+    from {{ ref('int_treasury_cash_classified') }} as tcc
+    left join {{ ref('int_treasury_reconciliations') }} as r
+        on r.reconciliation_id = tcc.reconciliation_id
+    where tcc.created_at >= '2023-01-01'
+        and tcc.cash_category_l1 != 'intercompany'
+        and r.is_processed != false
+        and tcc.fx_forecast_allocation != 'forecast_out_of_scope'
     group by all
 ),
 

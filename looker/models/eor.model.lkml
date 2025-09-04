@@ -40,6 +40,7 @@ include: "/looker/views/fintech/payments/invoices/*/*fact_invoices_payment_cycle
 include: "/looker/views/fintech/payments/invoices/*/*fact_invoice_payments_transactions.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_payment_cycle.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_payment_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payments_transaction_allocations.view.lkml"
 include: "/looker/views/fintech/treasury/*/*fact_treasury_reconciliations.view.lkml"
 include: "/looker/views/core/invoices/base/dim_child_invoices.view.lkml"
 include: "/looker/views/core/invoices/base/dim_payment_statements.view.lkml"
@@ -666,6 +667,13 @@ explore: eor_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
+  }
+
+  join: fact_payments_transaction_allocations {
+      from: fact_payments_transaction_allocations
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${payment_transactions.payment_transaction_id} = ${fact_payments_transaction_allocations.payments_transaction_id};;
   }
 
   join: eor_employee_onboarding_logs {

@@ -160,4 +160,22 @@ Refunded amount associated with invoice payments allocation.
 Unique identifier for the organization associated with the invoice payment allocation.
 {% enddocs %}
 
+{% docs int_invoice_payments_allocation__external_resource_id %}
+External ressource id
+{% enddocs %}
 
+{% docs int_invoice_payments_allocation__count_invoices_allocated %}
+Number of invoices allocated for a given transaction
+{% enddocs %}
+
+{% docs int_invoice_payments_allocation__reason %}
+Allocation reason
+{% enddocs %}
+
+{% docs int_invoice_payments_allocation__note %}
+Note from the allocation
+{% enddocs %}
+
+{% docs int_invoice_payments_allocation__invoice_ref %}
+Ref from the invoice
+{% enddocs %}

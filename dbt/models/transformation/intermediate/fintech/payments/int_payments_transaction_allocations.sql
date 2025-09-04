@@ -17,7 +17,9 @@ payments_transaction_allocations__payment_statement as (/*payment statements fro
     select
         pta.payments_transaction_allocations_id,
         pta.amount as amount_allocated_to_ps,
-        pta.amount * div0(ps.amount_usd, ps.amount) as amount_allocated_to_ps_usd
+        pta.amount * div0(ps.amount_usd, ps.amount) as amount_allocated_to_ps_usd,
+        ps.ref
+
     from payments_transaction_allocations as pta
         left join {{ ref('int_payment_statements') }} as ps
             on pta.invoice_id = ps.invoice_id
@@ -43,7 +45,9 @@ payments_transaction_allocations__manual_refunds as (/* amount from manual refun
     select
         pta.payments_transaction_allocations_id,
         pta.amount as amount_refunded,
-        pta.amount * div0(ci.amount_usd, ci.amount) as amount_refunded_usd
+        pta.amount * div0(ci.amount_usd, ci.amount) as amount_refunded_usd,
+        ci.ref
+
     from payments_transaction_allocations as pta
         left join {{ ref('int_child_invoices') }} as ci
             on pta.invoice_id = ci.invoice_id
@@ -69,6 +73,7 @@ final as (
         pta.payments_transaction_id,
         pta.resource_type,
         pta.invoice_id,
+        coalesce(ps.ref, mr.ref) as invoice_ref,
         pta.external_resource_id,
         -- Strings
         pta.reason,
@@ -81,6 +86,7 @@ final as (
         cb.amount_allocated_to_balance_usd,
         mr.amount_refunded,
         mr.amount_refunded_usd,
+        count(distinct pta.invoice_id) over (partition by pta.payments_transaction_id) as count_invoices_allocated,
 
         -- Booleans
         ar.invoice_id is not null as is_automatically_reconciled,

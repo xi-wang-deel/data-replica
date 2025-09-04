@@ -301,3 +301,7 @@ models:
       - name: buffer_seven_day_forecast_seven_day_actual_usd
         description: |
           {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd") }}
+
+      - name: manual_adjustment_buffer
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__manual_adjustment_buffer") }}

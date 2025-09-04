@@ -215,21 +215,21 @@ explore: payment_transactions {
   from: fact_payment_transactions
   join: admin_payments_transaction_info {
     from: fact_admin_payment_transaction_info
-    view_label: "Admin Payment Transactions Info"
+    view_label: "1. Admin Payment Transactions Info"
     type: left_outer
     relationship: one_to_one
     sql_on: ${payment_transactions.payment_transaction_id} = ${admin_payments_transaction_info.payments_transaction_id} ;;
   }
   join: invoice_payments_transactions {
     from: fact_invoice_payments_transactions
-    view_label: "Invoice Payment Transactions Map"
+    view_label: "3. Invoice Payment Transactions Map"
     type: left_outer
     relationship: one_to_many
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
   }
   join: invoices {
     from: dim_payment_statements
-    view_label: "Invoices"
+    view_label: "4. Invoices"
     type: left_outer
     relationship: many_to_one
     sql_on: ${invoice_payments_transactions.invoice_id} = ${invoices.invoice_id} ;;
@@ -237,38 +237,40 @@ explore: payment_transactions {
   join: team {
     from: dim_team
     type: left_outer
+    view_label: "7. Team"
     relationship: many_to_one
     sql_on: ${team.team_id} = ${invoices.team_id} ;;
   }
   join: automation_approval_results {
     from: automation_approval_results
+    view_label: "6. Automation Approval Results"
     type: left_outer
     relationship: many_to_many
     sql_on: ${invoice_payments_transactions.invoice_id} = ${automation_approval_results.resource_id} ;;
   }
   join: dim_organization {
     from: dim_organization
-    view_label: "Payment Organization"
+    view_label: "8. Payment Organization"
     type: left_outer
     relationship: many_to_one
     sql_on: ${admin_payments_transaction_info.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: dim_legal_entity {
     from: dim_legal_entity
-    view_label: "Invoice Recipient Legal Entity"
+    view_label: "9. Invoice Recipient Legal Entity"
     type: left_outer
     relationship: many_to_one
     sql_on: ${invoices.recipient_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
   join: fact_payments_transaction_allocations {
     from: fact_payments_transaction_allocations
-    view_label: "Payments Transaction Allocations"
+    view_label: "2. Payments Transaction Allocations"
     type: left_outer
     relationship: one_to_many
     sql_on: ${payment_transactions.payment_transaction_id} = ${fact_payments_transaction_allocations.payments_transaction_id};;
   }
   join: payment_notes {
-    view_label: "Payment Notes"
+    view_label: "5. Payment Notes"
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_legal_entity.legal_entity_id} = ${payment_notes.entity_id} where ${dim_legal_entity.entity_type} = ‘PaymentsTransaction’;;

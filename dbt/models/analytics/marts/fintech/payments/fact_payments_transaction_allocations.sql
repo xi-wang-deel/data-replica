@@ -14,6 +14,7 @@ with final as (
         payments_transaction_id,
         resource_type,
         invoice_id,
+        invoice_ref,
         external_resource_id,
         -- Strings
         reason,
@@ -26,6 +27,7 @@ with final as (
         amount_allocated_to_balance_usd,
         amount_refunded,
         amount_refunded_usd,
+        count_invoices_allocated,
 
         -- Booleans
         is_automatically_reconciled,

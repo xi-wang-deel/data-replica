@@ -109,6 +109,7 @@ include: "/looker/views/fintech/payments/*/*auto_billing_configurations.view.lkm
 include: "/looker/views/fintech/payments/wallets/*/*client_wallets.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_bts_payment_requests.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_payment_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payments_transaction_allocations.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_pro_rata_payments.view.lkml"
 include: "/looker/views/fintech/payments/*/*payment_issues.view.lkml"
 include: "/looker/views/fintech/payments/*/*payments.view.lkml"
@@ -756,6 +757,13 @@ explore: payment_statements {
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
   }
 
+  join: fact_payments_transaction_allocations {
+      from: fact_payments_transaction_allocations
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${payment_transactions.payment_transaction_id} = ${fact_payments_transaction_allocations.payments_transaction_id};;
+  }
+
   join: sender_legal_entity_details {
     from: dim_legal_entity
     type: left_outer
@@ -955,6 +963,13 @@ explore: credit_notes {
     type: left_outer
     relationship: many_to_one
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
+  }
+
+  join: fact_payments_transaction_allocations {
+      from: fact_payments_transaction_allocations
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${payment_transactions.payment_transaction_id} = ${fact_payments_transaction_allocations.payments_transaction_id};;
   }
 
   join: sender_legal_entity_details {
@@ -1165,6 +1180,13 @@ explore: refund_statements {
     type: left_outer
     relationship: many_to_one
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
+  }
+
+  join: fact_payments_transaction_allocations {
+      from: fact_payments_transaction_allocations
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${payment_transactions.payment_transaction_id} = ${fact_payments_transaction_allocations.payments_transaction_id};;
   }
 
   join: sender_legal_entity_details {
@@ -2070,11 +2092,6 @@ explore: contractor_file_requirements_and_uploads {
     sql_on: ${contractor_file_requirements_and_uploads.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
-
-explore: fact_payment_transactions {
-  label: "Direct Transactions"
-}
-
 
 ##### Displaying all invoices ###### To be refactored later in a new invoices table in DBT
 

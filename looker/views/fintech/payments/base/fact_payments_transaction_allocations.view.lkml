@@ -38,6 +38,13 @@ view: fact_payments_transaction_allocations {
     description: "Foreign key referencing the payments_transaction table"
   }
 
+  dimension: invoice_ref {
+    group_label: "IDs"
+    type: number
+    sql: ${TABLE}.invoice_ref ;;
+    description: "Invoice ref"
+  }
+
   dimension: invoice_id {
     group_label: "IDs"
     type: number
@@ -49,6 +56,12 @@ view: fact_payments_transaction_allocations {
     type: string
     sql: ${TABLE}.resource_type ;;
     description: ""
+  }
+
+  dimension: count_invoices_allocated {
+    type: number
+    sql: ${TABLE}.count_invoices_allocated;;
+    description: "Number of invoices allocated to a given payment transaction"
   }
 
   dimension: amount {
