@@ -12,7 +12,7 @@ view: deposits {
 
 ## Owner:'Mariia Khafizova' ;;
 ## Created date:08/20/25;;
-## Updated date:08/29/25;;
+## Updated date:09/04/25;;
 ## Description:'';;
 
 #}
@@ -209,6 +209,13 @@ view: deposits {
     type: yesno
     sql: ${TABLE}.is_matching_type ;;
     description: "Boolean, True when type of deposit/refund matches contract's contract_aggregation (EOR, GP or IC)"
+  }
+
+  dimension_group: refund_for_contract_termination_from {
+    type: time
+    description: "Date after which deposit's refunds from contract end are expected"
+    timeframes: [date, week, month, quarter, year]
+    sql: ${TABLE}.refund_for_contract_termination_from_date ;;
   }
 
   dimension_group: issued {
