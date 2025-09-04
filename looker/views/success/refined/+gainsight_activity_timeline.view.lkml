@@ -23,6 +23,8 @@ view:  +gainsight_activity_timeline {
 
 #}
 
+
+
 ######################
 #------MEASURES------#
 ######################
@@ -34,6 +36,7 @@ view:  +gainsight_activity_timeline {
     type: count_distinct
     sql: ${activity_timeline_id} ;;
     description: "Count of distinct activities."
+    drill_fields: [activity_timeline_success_tracking_detail*]
   }
 
   measure: count_onboarding_activity_delayed {
@@ -63,6 +66,23 @@ view:  +gainsight_activity_timeline {
       onboarding_delay_reason,
       notes_plain_text,
       onboarding_timeline_update_type
+    ]
+  }
+
+  set: activity_timeline_success_tracking_detail {
+    fields: [
+      activity_timeline_id,
+      dim_organization.organization_id,
+      dim_organization.company_name,
+      created_date,
+      owner_name,
+      subject,
+      duration_in_mins,
+      source,
+      is_conversation_host,
+      scorecard_avg_result,
+      external_participants_enriched,
+      internal_participants
     ]
   }
 

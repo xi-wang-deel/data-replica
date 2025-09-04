@@ -188,3 +188,11 @@ Brief description of activity timeline.
 {% docs stg_gainsight_deel__activity_timeline__duration_in_mins %}
 Minutes the activity lasted.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__external_participants %}
+Field containing the emails of the external participants in the call or meeting
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__internal_participants %}
+Field containing the emails of the internal participants in the call or meeting.
+{% enddocs %}

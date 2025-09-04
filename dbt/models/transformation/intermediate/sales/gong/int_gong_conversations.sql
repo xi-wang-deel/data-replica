@@ -145,6 +145,7 @@ conversation_participants_agg as (
                         || ' / Poc level: ' || coalesce(poc_level::string,'Unknown') || ')'
             end, ' | '
         ) within group (order by salesforce_user_id) as external_participants_enriched,
+        listagg(case when participant_email like '%deel%' then coalesce(participant_email,'') end) as internal_participants,
         count(distinct participant_name) as number_of_attendees,
         count(distinct case when participant_email like '%deel.com' then participant_email end) as number_of_deel_attendees
     from conversation_participants_enrichment
@@ -185,6 +186,7 @@ final as (
         cr.call_duration_minutes,
         cpa.participant_email_list,
         cpa.external_participants_enriched,
+        cpa.internal_participants,
         cpa.salesforce_user_id_list,
         cpa.number_of_attendees,
         cpa.number_of_deel_attendees,

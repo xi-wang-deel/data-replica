@@ -23,6 +23,8 @@ final as (
         success_plan_id,
 
         -- Strings
+        owner_email,
+        owner_name,
         source,
         reporting_category,
         type_name,
@@ -37,6 +39,7 @@ final as (
         current_onboarding_timeline_update_type,
         escalation_link,
         external_participants_enriched,
+        internal_participants,
 
         -- Booleans
         is_client_visit_request_approval,

@@ -40,6 +40,10 @@ List of all participants emails
 Field containing details of all external participants in the call or meeting, including their email, POC level, and management level. The management level is a normalized field derived from the participant’s job title.
 {% enddocs %}
 
+{% docs int_gong_conversations__internal_participants %}
+Field containing the emails of the internal participants in the call or meeting, found through email containing 'deel'.
+{% enddocs %}
+
 {% docs int_gong_conversations__salesforce_user_id_list %}
 List of the participants Salesforce user IDs 
 {% enddocs %}

@@ -8,7 +8,8 @@ models:
       This table is for enriching our activity_timeline data with gainsight objects. On rows in this table will represent an Activity Timeline.
     columns:
       - name: activity_timeline_id
-        description: ""
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__activity_timeline_id") }}
         data_tests:
           - unique
           - not_null
@@ -39,7 +40,11 @@ models:
 
       - name: owner_email
         description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__user_email") }}
+          {{ doc("int_gainsight_activity_timeline__owner_email") }}
+      
+      - name: owner_name
+        description: |
+          {{ doc("int_gainsight_activity_timeline__owner_name") }}
 
       - name: gs_company_id
         description: |
@@ -52,10 +57,6 @@ models:
       - name: organization_id
         description: |
           {{ doc("stg_gainsight_deel__company__organization_id") }}
-
-      - name: user_email
-        description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__user_email") }}
 
       - name: notes_plain_text
         description: |
@@ -76,10 +77,6 @@ models:
       - name: notes
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__notes") }}
-
-      - name: user_name
-        description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__user_name") }}
 
       - name: subject
         description: |
@@ -227,23 +224,23 @@ models:
 
       - name: is_low_engagement
         description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__is_low_engagement") }}
+          {{ doc("int_gainsight_activity_timeline__is_low_engagement") }}
 
       - name: is_high_engagement
         description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__is_high_engagement") }}
+          {{ doc("int_gainsight_activity_timeline__is_high_engagement") }}
 
       - name: is_high_exec_activity
         description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__is_high_exec_activity") }}
+          {{ doc("int_gainsight_activity_timeline__is_high_exec_activity") }}
       
       - name: is_last_high_exec_activity
         description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__is_last_high_exec_activity") }}
+          {{ doc("int_gainsight_activity_timeline__is_last_high_exec_activity") }}
       
       - name: is_conversation_host
         description: |
-          {{ doc("stg_gainsight_deel__activity_timeline__is_conversation_host") }}
+          {{ doc("int_gainsight_activity_timeline__is_conversation_host") }}
       
       - name: has_evaluated_scorecard
         description: |
@@ -256,3 +253,7 @@ models:
       - name: external_participants_enriched
         description: |
           {{ doc("int_gong_conversations__external_participants_enriched") }}
+      
+      - name: internal_participants
+        description: |
+          {{ doc("int_gong_conversations__internal_participants") }}

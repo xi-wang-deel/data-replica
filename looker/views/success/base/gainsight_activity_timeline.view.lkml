@@ -18,31 +18,6 @@ view: gainsight_activity_timeline {
 #}
 
 ##################
-#------SETS------#
-##################
-
-#{
-
-  set: detail {
-    fields: [
-      activity_timeline_id,
-      organization_id,
-      sf_owner_id,
-      type_name,
-      subject,
-      duration_in_mins,
-      organization.company_name,
-      dim_salesforce_user.name,
-      dim_salesforce_user.manager_name,
-      source,
-      created_date,
-      external_participants_enriched
-    ]
-  }
-
-#}
-
-##################
 #---DIMENSIONS---#
 ##################
 
@@ -96,6 +71,20 @@ view: gainsight_activity_timeline {
     type: string
     sql: ${TABLE}.type_name ;;
     description: "GS Type entered on the Activity record"
+  }
+
+  dimension: owner_email {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.owner_email ;;
+    description: "An email of a user who created an Activity"
+  }
+
+  dimension: owner_name {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.owner_name ;;
+    description: "The name of a user who created an Activity"
   }
 
   dimension: subject {
@@ -166,6 +155,13 @@ view: gainsight_activity_timeline {
     type: string
     sql: ${TABLE}.external_participants_enriched ;;
     description: "Details of all external participants in the call or meeting, including their email, POC level, and management level."
+  }
+
+  dimension: internal_participants {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.internal_participants ;;
+    description: "List of emails of internal participants in the call or meeting."
   }
 
   dimension: escalation_link {
@@ -391,20 +387,6 @@ view: gainsight_activity_timeline {
     type: date_time
     sql: ${TABLE}.updated_at ;;
     description: "Timestamp that the Activity record was last updated"
-  }
-
-#}
-
-##################
-#----MEASURES----#
-##################
-
-#{
-
-  measure: count_activity_timeline {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
   }
 
 #}

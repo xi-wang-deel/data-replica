@@ -21,7 +21,8 @@ with gs_activity_timeline as (
         act.gs_company_id,
         act.sf_account_id,
         act.external_id,
-        null as external_participants_enriched,
+        act.external_participants as external_participants_enriched,
+        act.internal_participants,
         act.user_email,
         act.user_name,
         act.notes_plain_text,
@@ -50,7 +51,12 @@ with gs_activity_timeline as (
         act.is_declined_qbr_meeting,
         act.is_submitted_referral,
         act.is_decision_maker_attended,
-        null as is_conversation_host,
+        iff(
+            (act.type_name = 'Call' or act.type_name = 'Meeting') and
+            contains(act.internal_participants, act.user_name),
+            true,
+            false
+        ) as is_conversation_host,
         null as has_evaluated_scorecard,
         null as scorecard_avg_result,
         act.duration_in_mins,
@@ -117,6 +123,7 @@ gong_activity_timeline as (
         sf_account_id,
         null as external_id,
         external_participants_enriched,
+        internal_participants,
         null as user_email,
         null as user_name,
         null as notes_plain_text,
@@ -187,7 +194,8 @@ salesforce_users as (
         user_id,
         title,
         cs_role,
-        email
+        email,
+        name
     from {{ ref('int_salesforce_users') }}
 ),
 
@@ -197,6 +205,7 @@ activities_enriched as (
         su.title as account_csm_job_title,
         su.cs_role,
         su.email,
+        su.name,
         cs.csm_segment,
         case when su.cs_role like '%director%' or su.cs_role = 'head_of_cs' then true end as is_director_led,
         case when su.cs_role like '%manager%' then true end as is_manager_led,
@@ -238,14 +247,13 @@ final as (
         act.gs_owner_id,
         act.sf_owner_id,
         coalesce(act.owner_email, act.email) as owner_email,
+        coalesce(act.user_name, act.name) as owner_name,
         act.gs_company_id,
         act.sf_account_id,
         act.external_id,
         act.organization_id,
 
         -- Strings
-        act.user_email,
-        act.user_name,
         act.account_csm_job_title,
         act.notes_plain_text,
         act.type_name,
@@ -263,6 +271,7 @@ final as (
         onboarding.current_onboarding_delay_reason,
         onboarding.current_onboarding_timeline_update_type,
         act.external_participants_enriched,
+        act.internal_participants,
 
         -- Booleans
         act.is_client_visit_request_approval,

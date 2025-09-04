@@ -32,26 +32,34 @@ Boolean that flags if the activity was lead by a CSM.
 Job title of the account csm.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__is_low_engagement %}
+{% docs int_gainsight_activity_timeline__is_low_engagement %}
 Boolean that flags if the activity is considered low engagement, defined as Email' or 'Slack/WhatsApp'.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__is_high_engagement %}
+{% docs int_gainsight_activity_timeline__is_high_engagement %}
 Boolean that flags if the activity is considered high engagement, defined as not Email' nor 'Slack/WhatsApp'.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__is_high_touch_meeting %}
+{% docs int_gainsight_activity_timeline__is_high_touch_meeting %}
 Boolean that flags if the activity is one of these 'Meeting', 'Client Visit', 'Client Business Review', 'Call'.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__is_high_exec_activity %}
+{% docs int_gainsight_activity_timeline__is_high_exec_activity %}
 Boolean that flags if the activity is one of these 'Meeting', 'Client Visit', 'Client Business Review', 'Call' and is lead by a CS director and the account belongs to L1 segment or is lead by a CS manager and the account belongs to L2 segment or is lead by a CSM and the account belongs to L3 segment.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__is_last_high_exec_activity %}
+{% docs int_gainsight_activity_timeline__is_last_high_exec_activity %}
 Boolean to flag the last is_high_exec_activity per account ordered by created at timestamp.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__is_conversation_host %}
+{% docs int_gainsight_activity_timeline__is_conversation_host %}
 Boolean to flag if the conversation in Gong was led/hosted by this owner id or if they were a participant.
+{% enddocs %}
+
+{% docs int_gainsight_activity_timeline__owner_email %}
+An email of a user who created an Activity
+{% enddocs %}
+
+{% docs int_gainsight_activity_timeline__owner_name %}
+The name of a user who created an Activity
 {% enddocs %}

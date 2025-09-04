@@ -39,6 +39,8 @@ with final as (
         ant_new_onboarding_delayed_reasons_c as onboarding_delay_reason,
         ant_onboarding_timeline_update_type_c as onboarding_timeline_update_type,
         ant_escalation_link_c as escalation_link,
+        internal_attendees as internal_participants,
+        external_attendees as external_participants,
 
         -- Booleans
         ant_client_visit_request_approval_c as is_client_visit_request_approval,
