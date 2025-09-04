@@ -1453,6 +1453,10 @@ dimension: number_of_total_assignees {
   type: number
   sql: ${TABLE}.number_of_total_assignees ;;
   description: "Total number of assignments for the issue, counting all assignee changes (including repeated assignments to the same person)."
+  link: {
+    label: "View Assignee History"
+    url: "https://deel.cloud.looker.com/explore/jira/fact_jira_issues?fields=fact_jira_issues.jira_issue_link,issues_events_history.event_category,issues_events_history.event_started_at_time,issues_events_history.event_starting_value_name&f[issues_events_history.event_category]=Assignee&f[fact_jira_issues.jira_issue_link]={{ jira_issue_link._value }}&sorts=issues_events_history.event_started_at_time+asc"
+  }
 }
 
 dimension: number_of_total_escalated_to {
@@ -1460,12 +1464,20 @@ dimension: number_of_total_escalated_to {
   type: number
   sql: ${TABLE}.number_of_total_escalated_to ;;
   description: "Total number of times the issue was escalated, counting all changes (including repeated escalations to the same team)."
+  link: {
+    label: "View Escalated To History"
+    url: "https://deel.cloud.looker.com/explore/jira/fact_jira_issues?fields=fact_jira_issues.jira_issue_link,issues_events_history.event_category,issues_events_history.event_started_at_time,issues_events_history.event_starting_value_name&f[issues_events_history.event_category]=Escalate%20to&f[fact_jira_issues.jira_issue_link]={{ jira_issue_link._value }}&sorts=issues_events_history.event_started_at_time+asc"
+  }
 }
 
 dimension: number_of_distinct_assignees {
   type: number
   sql: ${TABLE}.number_of_distinct_assignees ;;
   description: "Total number of unique users that have been assigned to the issue."
+  link: {
+    label: "View Assignee History"
+    url: "https://deel.cloud.looker.com/explore/jira/fact_jira_issues?fields=fact_jira_issues.jira_issue_link,issues_events_history.event_category,issues_events_history.event_started_at_time,issues_events_history.event_starting_value_name&f[issues_events_history.event_category]=Assignee&f[fact_jira_issues.jira_issue_link]={{ jira_issue_link._value }}&sorts=issues_events_history.event_started_at_time+asc"
+  }
 }
 
 dimension: number_of_distinct_escalated_to {
@@ -1473,6 +1485,10 @@ dimension: number_of_distinct_escalated_to {
   type: number
   sql: ${TABLE}.number_of_distinct_escalated_to ;;
   description: "Total number of unique teams to which the issue has been escalated."
+  link: {
+    label: "View Escalated To History"
+    url: "https://deel.cloud.looker.com/explore/jira/fact_jira_issues?fields=fact_jira_issues.jira_issue_link,issues_events_history.event_category,issues_events_history.event_started_at_time,issues_events_history.event_starting_value_name&f[issues_events_history.event_category]=Escalate%20to&f[fact_jira_issues.jira_issue_link]={{ jira_issue_link._value }}&sorts=issues_events_history.event_started_at_time+asc"
+  }
 }
 
   dimension: number_of_comments {
