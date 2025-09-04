@@ -268,7 +268,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         coalesce(ihr.type in ('management_fee'), false) as is_revenue_management_fee,    /* extra, already in is_revenue. To calculate eor_exclusivity_fee */
         coalesce(ihr.type in ('gp_employee_funding', 'us_payroll_employee_funding', 'peo_employee_funding', 'eor_funding_statement'), false)
             as is_employee_funding,
-        ihr.type in ('mobility_document_management') as is_mobility_document_management,
+        ihr.type in ('mobility_document_management', 'mobility_document_review') as is_mobility_document_management,
         case
             when fc.is_contract_ic then false
             when ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type in ('g2n_net_pay') and is_hr_deposit = false then true
