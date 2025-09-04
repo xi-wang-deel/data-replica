@@ -56,7 +56,7 @@ final as (
             on cr.payroll_calendar_change_request_id = cc.payroll_calendar_change_request_id
     where
         cc.change_status in ('IN_PROGRESS', 'NOT_STARTED')
-        and cc.created_at between current_timestamp - interval '65 hours' and current_timestamp - interval '64 hours'
+        and cc.created_at between current_timestamp - interval '66.5 hours' and current_timestamp - interval '65.5 hours'
     group by all
 )
 
