@@ -11,7 +11,7 @@ with final as (
         -- IDs
         id as overdue_justifications_id,
         tracking_cycle_id,
-        tracking_task_id,
+        null as tracking_task_id,
 
         -- Strings
         reason,
@@ -22,13 +22,12 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_payroll_control_center', 'task_overdue_justifications') }}
+    from {{ source('deel_payroll_control_center_stream', 'task_overdue_justifications') }}
     where
-        _fivetran_deleted = false
-        and deleted_at is null
+        "_meta/op" != 'd'
 )
 
 select *

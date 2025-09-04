@@ -18,10 +18,10 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        created_at
-    from {{ source('deel_payroll_control_center', 'justification_tasks') }}
+        created_at::timestamp_tz as created_at
+    from {{ source('deel_payroll_control_center_stream', 'justification_tasks') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

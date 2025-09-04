@@ -1,17 +1,20 @@
 version: 2
 
 sources:
-  - name: deel_payroll_control_center
+  - name: deel_payroll_control_center_stream
     database: RAW
     tables:
-      - name: icp_countries
       - name: payroll_tracking_cycles
-      - name: payroll_tracking_phases
       - name: payroll_tracking_tasks
-      - name: payroll_tracking_phase_tasks
-      - name: payslip_status_tracking
-      - name: profile
       - name: tracking_task_actions
       - name: cycle_activity
       - name: task_overdue_justifications
       - name: justification_tasks
+  - name: deel_payroll_control_center
+    database: RAW
+    tables:
+      - name: icp_countries
+      - name: payroll_tracking_phase_tasks
+      - name: payroll_tracking_phases
+      - name: payslip_status_tracking
+      - name: profile

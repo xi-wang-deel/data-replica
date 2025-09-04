@@ -23,13 +23,12 @@ with final as (
         has_event,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_payroll_control_center', 'tracking_task_actions') }}
+    from {{ source('deel_payroll_control_center_stream', 'tracking_task_actions') }}
     where
-        _fivetran_deleted = false
-        and deleted_at is null
+        "_meta/op" != 'd'
 )
 
 select *

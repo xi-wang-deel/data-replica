@@ -25,14 +25,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        action_at,
-        created_at,
-        updated_at
+        action_at::timestamp_tz as action_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_control_center', 'cycle_activity') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payroll_control_center_stream', 'cycle_activity') }}
+    where "_meta/op" != 'd'
 )
 
 select *

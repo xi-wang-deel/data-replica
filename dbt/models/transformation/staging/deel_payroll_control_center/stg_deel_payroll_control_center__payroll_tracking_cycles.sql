@@ -30,25 +30,25 @@ with final as (
         -- Numerics
         -- Booleans
         is_new,
-        is_done,
+        null as is_done,
         is_live_for_event,
 
         -- Dates
-        cycle_start,
-        cycle_end,
+        cycle_start::timestamp_tz as cycle_start,
+        cycle_end::timestamp_tz as cycle_end,
 
         -- Timestamps
-        started_at,
-        completed_at,
-        created_at,
-        updated_at,
-        pay_date
+        null::timestamp_tz as started_at,
+        null::timestamp_tz as completed_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        pay_date::timestamp_tz as pay_date
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_control_center', 'payroll_tracking_cycles') }}
+    from {{ source('deel_payroll_control_center_stream', 'payroll_tracking_cycles') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_entity_id('legal_entity_id') }}
 )
 

@@ -26,18 +26,18 @@ with final as (
 
         -- Dates
         -- Timestamps
-        due_at,
-        completed_at,
-        created_at,
-        updated_at,
+        due_at::timestamp_tz as due_at,
+        completed_at::timestamp_tz as completed_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
 
         -- Semi-structured data
-        meta
+        parse_json(meta) as meta
 
-    from {{ source('deel_payroll_control_center', 'payroll_tracking_tasks') }}
+    from {{ source('deel_payroll_control_center_stream', 'payroll_tracking_tasks') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *
