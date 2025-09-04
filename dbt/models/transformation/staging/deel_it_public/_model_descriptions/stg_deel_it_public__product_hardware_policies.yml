@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__product_hardware_policies
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.product_hardware_policies source for downstream data modeling.
+      It cleans and transforms product hardware policy mapping data to enable product availability by hardware policy.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__product_hardware_policies__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: product_id
+        description: |
+          {{ doc("stg_deel_it_public__product_hardware_policies__product_id") }}
+      
+      - name: hardware_policy_id
+        description: |
+          {{ doc("stg_deel_it_public__product_hardware_policies__hardware_policy_id") }}
+

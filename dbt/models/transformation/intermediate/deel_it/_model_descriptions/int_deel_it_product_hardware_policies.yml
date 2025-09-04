@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: int_deel_it_product_hardware_policies
+    config:
+      group: deel_it
+
+    description: |
+      Enriched product hardware policies with organization, product, and category information.
+      This model joins product hardware policies with hardware policies, organizations, products,
+      and product category hierarchy to provide a comprehensive view of product availability
+      by hardware policy and organization.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: hardware_policy_id
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__hardware_policy_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__organization_id") }}
+
+      - name: product_id
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__product_id") }}
+
+      - name: hardware_policy_name
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__hardware_policy_name") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__organization_name") }}
+
+      - name: product_name
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__product_name") }}
+
+      - name: product_tier
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__product_tier") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__product_category") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__parent_product_category") }}
+
+      - name: is_refurbished
+        description: |
+          {{ doc("int_deel_it_product_hardware_policies__is_refurbished") }}

@@ -4,7 +4,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_it',
-    tags = ['hofy'],
+    tags = ['bi_daily']
 ) }}
 
 with final as (
@@ -33,7 +33,7 @@ with final as (
 
         -- dates
 
-    from {{ ref('stg_hofy_s3__product_hardware_policies') }}
+    from {{ ref('int_deel_it_product_hardware_policies') }}
 
 )
 
