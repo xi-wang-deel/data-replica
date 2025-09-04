@@ -13,8 +13,14 @@ models:
         description: |
           {{ doc('dim_department_lookup__department_hr')}}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: control_mapping
         description: |

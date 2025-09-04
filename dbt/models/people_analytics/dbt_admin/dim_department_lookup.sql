@@ -24,3 +24,4 @@ with final as (
 )
 
 select * from final
+qualify row_number() over (partition by department_hr order by control_mapping nulls last) = 1 -- removes the new Benefits department that was duplicated in the sheet
