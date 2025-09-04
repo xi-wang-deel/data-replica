@@ -67,7 +67,8 @@ class SlackSDKHook:
         limit: int = 1000,
         get_all_results: bool = False,
         cursor: str = None,
-        accumulator: list[dict] = None
+        accumulator: list[dict] = None,
+        current_iteration: int = 0
     ):
         """
         This function queries the existing slack channels to which the authenticated user has
@@ -81,6 +82,7 @@ class SlackSDKHook:
             cursor (str, optional): The cursor for pagination. Default is None.
             get_all_results (bool): Whether to retrieve all results or just the first page. Default is False.
             accumulator (list[dict], optional): An accumulator for storing results across multiple calls.
+            current_iteration (int): A parameter the limits the maximum iterations for big list of channels.
         """
 
         self.__logger.info(f"Retrieving Slack conversations list. Cursor Position: {cursor or 'First Page'} ")
@@ -102,14 +104,21 @@ class SlackSDKHook:
             else:
                 accumulator = response.data.get('channels', [])
 
-            if get_all_results and cursor_next_position:
+            if get_all_results and cursor_next_position and current_iteration < 100:
                 return self.get_conversations_list(
                     conversation_types=conversation_types,
                     exclude_archived=exclude_archived,
                     limit=limit,
                     get_all_results=get_all_results,
                     cursor=cursor_next_position,
-                    accumulator=accumulator
+                    accumulator=accumulator,
+                    current_iteration=current_iteration+1
+                )
+
+            if current_iteration == 100:
+                self.__logger.info(
+                    "There are too much conversations to ingest, finishing ingestion"
+                    " round after 100 cursor iterations"
                 )
 
             return accumulator, cursor_next_position
@@ -125,7 +134,8 @@ class SlackSDKHook:
         cursor: str = None,
         user_id: str = None,
         get_all_results: bool = False,
-        accumulator: list[dict] = None
+        accumulator: list[dict] = None,
+        current_iteration: int = 0
     ) -> tuple[list[dict], str]:
         """
         This method retrieves the list of conversations for a user, meaning that,
@@ -140,7 +150,7 @@ class SlackSDKHook:
             user_id (str, optional): The user ID to filter conversations by. Default is None.
             get_all_results (bool): Whether to retrieve all results or just the first page. Default is False.
             accumulator (list[dict], optional): An accumulator for storing results across multiple calls.
-
+            current_iteration (int): A parameter the limits the maximum iterations for big list of channels.
         Returns:
             dict: Returns a dictionary containg the list of user conversations.
         """""
@@ -164,7 +174,7 @@ class SlackSDKHook:
             else:
                 accumulator = response.data.get('channels', [])
 
-            if get_all_results and cursor_next_position:
+            if get_all_results and cursor_next_position and current_iteration < 100:
                 return self.get_user_conversations(
                     conversation_types=conversation_types,
                     exclude_archived=exclude_archived,
@@ -172,7 +182,14 @@ class SlackSDKHook:
                     cursor=cursor_next_position,
                     user_id=user_id,
                     get_all_results=get_all_results,
-                    accumulator=accumulator
+                    accumulator=accumulator,
+                    current_iteration=current_iteration+1
+                )
+
+            if current_iteration == 100:
+                self.__logger.info(
+                    "There are too much user conversations to ingest, finishing ingestion"
+                    " round after 100 cursor iterations"
                 )
 
             return accumulator, cursor_next_position
@@ -186,7 +203,8 @@ class SlackSDKHook:
         end_timestamp: float = None,
         limit: int = 999,
         cursor: str = None,
-        accumulator: list[dict] = None
+        accumulator: list[dict] = None,
+        current_iteration: int = 0
     ) -> tuple[list[dict], str]:
         """
         This function retrieves the Slack conversations history through the endpoint
@@ -199,6 +217,7 @@ class SlackSDKHook:
             limit (int): The maximum number of conversations to retrieve. Default is 1000.
             cursor (str, optional): The cursor for pagination. Default is None.
             accumulator (list[dict], optional): An accumulator for storing results across multiple calls.
+            current_iteration (int): A parameter the limits the maximum iterations for big history channels.
         Returns:
             tuple[list[dict], str]: A tuple containing the API results and the last cursor respectivelly.
         """
@@ -239,14 +258,21 @@ class SlackSDKHook:
             else:
                 accumulator = messages
 
-            if cursor_next_position:
+            if cursor_next_position and current_iteration < 100:
                 return self.get_conversations_history(
                     channel_id=channel_id,
                     start_timestamp=start_timestamp,
                     end_timestamp=end_timestamp,
                     limit=limit,
                     cursor=cursor,
-                    accumulator=accumulator
+                    accumulator=accumulator,
+                    current_iteration=current_iteration+1
+                )
+
+            if current_iteration == 100:
+                self.__logger.info(
+                    "There are too much conversations history to ingest, finishing ingestion"
+                    " round after 100 cursor iterations"
                 )
 
             self.__logger.info(f"There are {len(accumulator)} messages collected from channel {channel_id}.")
