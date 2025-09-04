@@ -314,7 +314,7 @@ view: fact_ba_change_report {
       quarter,
       year
     ]
-    sql: ${TABLE}.ended_or_opted_out_at ;;
+    sql: ${TABLE}.effective_to ;;
     description: "Benefit end date as per benefits admin table"
   }
 
