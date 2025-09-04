@@ -1,4 +1,4 @@
-{% docs stg_hofy_s3__reporting_quarter %}
+A{% docs stg_hofy_s3__reporting_quarter %}
 The Hofy quarter in which the reporting_date falls
 {% enddocs %}
 

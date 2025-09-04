@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_deel_it_contract_to_main_item_supplier
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that maps contracts to their main item suppliers through the purchase order items.
+      This model provides the relationship between contracts, items, and suppliers by joining through
+      the purchase order items table to identify which supplier provided the main item for each contract.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_contract_to_main_item_supplier__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: supplier_id
+        description: |
+          {{ doc("int_deel_it_contract_to_main_item_supplier__supplier_id") }}
+
+      - name: supplier_name
+        description: |
+          {{ doc("int_deel_it_contract_to_main_item_supplier__supplier_name") }}
+
+      - name: supplier_name_top_20
+        description: |
+          {{ doc("int_deel_it_contract_to_main_item_supplier__supplier_name_top_20") }}

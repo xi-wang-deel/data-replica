@@ -13,277 +13,273 @@ models:
 
       - name: unique_key
         description: |
-          {{ doc('stg_hofy_s3__unique_key') }}
+          {{ doc('common_fields__unique_key') }}
         data_tests:
           - not_null
           - unique
 
       - name: reporting_date
         description: |
-          {{ doc('stg_hofy_s3__reporting_date') }}
+          {{ doc('fact_deel_it_bookings__reporting_date') }}
         data_tests:
           - not_null
 
       - name: reporting_quarter
         description: |
-          {{ doc('stg_hofy_s3__reporting_quarter') }}
+          {{ doc('fact_deel_it_bookings__reporting_quarter') }}
 
       - name: tcv_source_type
         description: |
-          {{ doc('stg_hofy_s3__tcv_source_type') }}
+          {{ doc('fact_deel_it_bookings__tcv_source_type') }}
         data_tests:
           - not_null
 
       - name: organization_id
         description: |
-          {{ doc('stg_hofy_s3__hofy_organization_id') }}
+          {{ doc('fact_deel_it_bookings__organization_id') }}
         data_tests:
           - not_null
 
       - name: organization_name
         description: |
-          {{ doc('stg_hofy_s3__organization_name') }}
+          {{ doc('fact_deel_it_bookings__organization_name') }}
 
       - name: cohort_start_date
         description: |
-          {{ doc('stg_hofy_s3__cohort_start_date') }}
-
-      - name: usd_tcv
-        description: |
-          {{ doc('stg_hofy_s3__usd_tcv') }}
+          {{ doc('fact_deel_it_bookings__cohort_start_date') }}
 
       - name: attainment_multiplier
         description: |
-          {{ doc('stg_hofy_s3__attainment_multiplier') }}
+          {{ doc('fact_deel_it_bookings__attainment_multiplier') }}
 
       - name: attainment_billing_uplift
         description: |
-          {{ doc('stg_hofy_s3__attainment_billing_uplift') }}
+          {{ doc('fact_deel_it_bookings__attainment_billing_uplift') }}
 
       - name: attainment_usd
         description: |
-          {{ doc('stg_hofy_s3__attainment_usd') }}
+          {{ doc('fact_deel_it_bookings__attainment_usd') }}
 
       - name: account_executive_owner
         description: |
-          {{ doc('stg_hofy_s3__account_executive_owner') }}
+          {{ doc('fact_deel_it_bookings__account_executive_owner') }}
 
       - name: billing_entity_country_name
         description: |
-          {{ doc('stg_hofy_s3__billing_entity_country_name') }}
+          {{ doc('fact_deel_it_bookings__billing_entity_country_name') }}
 
       - name: billing_entity_default_country_name
         description: |
-          {{ doc('stg_hofy_s3__billing_entity_default_country_name') }}
+          {{ doc('fact_deel_it_bookings__billing_entity_default_country_name') }}
 
       - name: billing_entity_default_country_region
         description: |
-          {{ doc('stg_hofy_s3__billing_entity_default_country_region') }}
+          {{ doc('fact_deel_it_bookings__billing_entity_default_country_region') }}
 
       - name: billing_entity_region
         description: |
-          {{ doc('stg_hofy_s3__billing_entity_region') }}
+          {{ doc('fact_deel_it_bookings__billing_entity_region') }}
 
       - name: bundle_type
         description: |
-          {{ doc('stg_hofy_s3__bundle_type') }}
+          {{ doc('fact_deel_it_bookings__bundle_type') }}
 
       - name: cohort_name
         description: |
-          {{ doc('stg_hofy_s3__cohort_name') }}
+          {{ doc('fact_deel_it_bookings__cohort_name') }}
 
       - name: company_size_segment
         description: |
-          {{ doc('stg_hofy_s3__company_size_segment') }}
+          {{ doc('fact_deel_it_bookings__company_size_segment') }}
 
       - name: contract_addon_id
         description: |
-          {{ doc('stg_hofy_s3__contract_addon_id') }}
+          {{ doc('fact_deel_it_bookings__contract_addon_id') }}
 
       - name: contract_id
         description: |
-          {{ doc('stg_hofy_s3__contract_id') }}
+          {{ doc('fact_deel_it_bookings__contract_id') }}
 
       - name: currency
         description: |
-          {{ doc('stg_hofy_s3__currency') }}
+          {{ doc('fact_deel_it_bookings__currency') }}
 
       - name: customer_acquisition_channel_l1
         description: |
-          {{ doc('stg_hofy_s3__customer_acquisition_channel_l1') }}
+          {{ doc('fact_deel_it_bookings__customer_acquisition_channel_l1') }}
 
       - name: customer_success_owner
         description: |
-          {{ doc('stg_hofy_s3__customer_success_owner') }}
+          {{ doc('fact_deel_it_bookings__customer_success_owner') }}
 
       - name: deel_customer_type
         description: |
-          {{ doc('stg_hofy_s3__deel_customer_type') }}
+          {{ doc('fact_deel_it_bookings__deel_customer_type') }}
 
       - name: end_user_country_code
         description: |
-          {{ doc('stg_hofy_s3__end_user_country_code') }}
+          {{ doc('fact_deel_it_bookings__end_user_country_code') }}
 
       - name: end_user_country_name
         description: |
-          {{ doc('stg_hofy_s3__end_user_country_name') }}
+          {{ doc('fact_deel_it_bookings__end_user_country_name') }}
 
       - name: end_user_region
         description: |
-          {{ doc('stg_hofy_s3__end_user_region') }}
+          {{ doc('fact_deel_it_bookings__end_user_region') }}
 
       - name: first_order_date
         description: |
-          {{ doc('stg_hofy_s3__first_order_date') }}
+          {{ doc('fact_deel_it_bookings__first_order_date') }}
 
       - name: fx_rate_date
         description: |
-          {{ doc('stg_hofy_s3__fx_rate_date') }}
+          {{ doc('fact_deel_it_bookings__fx_rate_date') }}
 
       - name: fx_rate_to_usd
         description: |
-          {{ doc('stg_hofy_s3__fx_rate_to_usd') }}
+          {{ doc('fact_deel_it_bookings__fx_rate_to_usd') }}
 
       - name: handover_date
         description: |
-          {{ doc('stg_hofy_s3__handover_date') }}
+          {{ doc('fact_deel_it_bookings__handover_date') }}
 
       - name: hofy_account_owner
         description: |
-          {{ doc('stg_hofy_s3__hofy_account_owner') }}
+          {{ doc('fact_deel_it_bookings__hofy_account_owner') }}
 
       - name: hofy_opportunity_owner
         description: |
-          {{ doc('stg_hofy_s3__hofy_opportunity_owner') }}
+          {{ doc('fact_deel_it_bookings__hofy_opportunity_owner') }}
 
       - name: hofy_sales_territory
         description: |
-          {{ doc('stg_hofy_s3__hofy_sales_territory') }}
+          {{ doc('fact_deel_it_bookings__hofy_sales_territory') }}
 
       - name: industry_l1
         description: |
-          {{ doc('stg_hofy_s3__industry_l1') }}
+          {{ doc('fact_deel_it_bookings__industry_l1') }}
 
       - name: industry_l1_top_20
         description: |
-          {{ doc('stg_hofy_s3__industry_l1_top_20') }}
+          {{ doc('fact_deel_it_bookings__industry_l1_top_20') }}
 
       - name: initial_term
         description: |
-          {{ doc('stg_hofy_s3__initial_term') }}
+          {{ doc('fact_deel_it_bookings__initial_term') }}
 
       - name: invoice_entry_id
         description: |
-          {{ doc('stg_hofy_s3__invoice_entry_id') }}
+          {{ doc('fact_deel_it_bookings__invoice_entry_id') }}
 
       - name: is_deel
         description: |
-          {{ doc('stg_hofy_s3__is_deel') }}
+          {{ doc('fact_deel_it_bookings__is_deel') }}
 
       - name: is_shipment_from_hofy_warehouse
         description: |
-          {{ doc('stg_hofy_s3__is_shipment_from_hofy_warehouse') }}
+          {{ doc('fact_deel_it_bookings__is_shipment_from_hofy_warehouse') }}
 
       - name: is_shipment_from_main_hofy_warehouse
         description: |
-          {{ doc('stg_hofy_s3__is_shipment_from_main_hofy_warehouse') }}
+          {{ doc('fact_deel_it_bookings__is_shipment_from_main_hofy_warehouse') }}
 
       - name: is_shipment_warehouse_in_core_country
         description: |
-          {{ doc('stg_hofy_s3__is_shipment_warehouse_in_core_country') }}
+          {{ doc('fact_deel_it_bookings__is_shipment_warehouse_in_core_country') }}
 
       - name: is_within_org_first_3_months
         description: |
-          {{ doc('stg_hofy_s3__is_within_org_first_3_months') }}
+          {{ doc('fact_deel_it_bookings__is_within_org_first_3_months') }}
 
       - name: new_or_expansion_tcv
         description: |
-          {{ doc('stg_hofy_s3__new_or_expansion_tcv') }}
+          {{ doc('fact_deel_it_bookings__new_or_expansion_tcv') }}
 
       - name: onboarding_specialist_owner
         description: |
-          {{ doc('stg_hofy_s3__onboarding_specialist_owner') }}
+          {{ doc('fact_deel_it_bookings__onboarding_specialist_owner') }}
 
       - name: org_decile_all_time
         description: |
-          {{ doc('stg_hofy_s3__org_decile_all_time') }}
+          {{ doc('fact_deel_it_bookings__org_decile_all_time') }}
 
       - name: org_decile_monthly
         description: |
-          {{ doc('stg_hofy_s3__org_decile_monthly') }}
+          {{ doc('fact_deel_it_bookings__org_decile_monthly') }}
 
       - name: partner_organization_id
         description: |
-          {{ doc('stg_hofy_s3__partner_organization_id') }}
+          {{ doc('fact_deel_it_bookings__partner_organization_id') }}
 
       - name: payment_schema
         description: |
-          {{ doc('stg_hofy_s3__payment_schema') }}
+          {{ doc('fact_deel_it_bookings__payment_schema') }}
 
       - name: product_type
         description: |
-          {{ doc('stg_hofy_s3__product_type') }}
+          {{ doc('fact_deel_it_bookings__product_type') }}
 
       - name: purchase_contract_id
         description: |
-          {{ doc('stg_hofy_s3__purchase_contract_id') }}
+          {{ doc('fact_deel_it_bookings__purchase_contract_id') }}
 
       - name: recurring_vs_one_off
         description: |
-          {{ doc('stg_hofy_s3__recurring_vs_one_off') }}
+          {{ doc('fact_deel_it_bookings__recurring_vs_one_off') }}
 
       - name: rental_contract_id
         description: |
-          {{ doc('stg_hofy_s3__rental_contract_id') }}
+          {{ doc('fact_deel_it_bookings__rental_contract_id') }}
 
       - name: reporting_month
         description: |
-          {{ doc('stg_hofy_s3__reporting_month') }}
+          {{ doc('fact_deel_it_bookings__reporting_month') }}
 
       - name: reporting_quarter_reverse_age
         description: |
-          {{ doc('stg_hofy_s3__reporting_quarter_reverse_age') }}
+          {{ doc('fact_deel_it_bookings__reporting_quarter_reverse_age') }}
 
       - name: reporting_type
         description: |
-          {{ doc('stg_hofy_s3__reporting_type') }}
+          {{ doc('fact_deel_it_bookings__reporting_type') }}
 
       - name: salesforce_account_id
         description: |
-          {{ doc('stg_hofy_s3__salesforce_account_id') }}
+          {{ doc('fact_deel_it_bookings__salesforce_account_id') }}
 
       - name: shipment_type
         description: |
-          {{ doc('stg_hofy_s3__shipment_type') }}
+          {{ doc('fact_deel_it_bookings__shipment_type') }}
 
       - name: shipment_warehouse_country_name
         description: |
-          {{ doc('stg_hofy_s3__shipment_warehouse_country_name') }}
+          {{ doc('fact_deel_it_bookings__shipment_warehouse_country_name') }}
 
       - name: shipment_warehouse_country_region
         description: |
-          {{ doc('stg_hofy_s3__shipment_warehouse_country_region') }}
+          {{ doc('fact_deel_it_bookings__shipment_warehouse_country_region') }}
 
       - name: shipment_warehouse_name
         description: |
-          {{ doc('stg_hofy_s3__shipment_warehouse_name') }}
+          {{ doc('fact_deel_it_bookings__shipment_warehouse_name') }}
 
       - name: shipment_warehouse_type
         description: |
-          {{ doc('stg_hofy_s3__shipment_warehouse_type') }}
+          {{ doc('fact_deel_it_bookings__shipment_warehouse_type') }}
 
       - name: supplier_name
         description: |
-          {{ doc('stg_hofy_s3__supplier_name') }}
+          {{ doc('fact_deel_it_bookings__supplier_name') }}
 
       - name: tcv
         description: |
-          {{ doc('stg_hofy_s3__tcv') }}
+          {{ doc('fact_deel_it_bookings__tcv') }}
 
       - name: tcv_discount_usd
         description: |
-          {{ doc('stg_hofy_s3__tcv_discount_usd') }}
+          {{ doc('fact_deel_it_bookings__tcv_discount_usd') }}
 
       - name: tcv_usd
         description: |
-          {{ doc('stg_hofy_s3__tcv_usd') }}
+          {{ doc('fact_deel_it_bookings__tcv_usd') }}
