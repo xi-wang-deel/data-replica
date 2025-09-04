@@ -111,7 +111,8 @@ view: fact_revenue_summaries {
       week,
       month,
       quarter,
-      year
+      year,
+      day_of_month
     ]
     sql: ${TABLE}.revenue_date ;;
     description: "Date for the revenue summary"
