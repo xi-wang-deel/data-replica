@@ -6,7 +6,8 @@ models:
       group: payroll
     description:  |
 
-      Table containing data for US Registrations. Relevant for PEO and USP entities. 
+      Table containing records to track client support for US Registrations. Relevant for PEO and USP entities.
+      Support can be directed to the third-party support partner Middesk or to Deel Support (Deel JIRA ticket).
 
     columns:
       - name: unique_key
@@ -107,3 +108,15 @@ models:
       - name: agency_value
         description: |
           {{ doc("fact_us_registrations__agency_value") }}
+
+      - name: jira_issue_key
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__jira_issue_key") }}
+
+      - name: jira_issue_id
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__jira_issue_id") }}
+
+      - name: has_jira_ticket_open
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__has_jira_ticket_open") }}

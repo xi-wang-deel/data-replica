@@ -71,3 +71,16 @@ US registration items, json with registration information about each item
 {% docs stg_deel_managed_hr__middesk_registrations__agencies %}
 Json for US registration agencies
 {% enddocs %}
+
+{% docs stg_deel_managed_hr__middesk_registrations__jira_issue_key %}
+Jira issue key of the request. It is the string part that identifies the JIRA ticket, eg. LCSD-3618 for the ticket url https://letsdeel.atlassian.net/browse/LCSD-3618
+{% enddocs %}
+
+{% docs stg_deel_managed_hr__middesk_registrations__jira_issue_id %}
+Jira issue ID of the request
+{% enddocs %}
+
+{% docs stg_deel_managed_hr__middesk_registrations__has_jira_ticket_open %}
+TRUE identifies whether a JIRA ticket was created for Deel support rather than third-party support provided by the partner Middesk.
+Logic: only records with "MANUAL" status creates a JIRA ticket  
+{% enddocs %}
