@@ -1656,6 +1656,14 @@ explore: fact_deel_ai_agent_conversations {
   description: "This provides details of agent conversations on Deel AI, with one row per message."
 }
 
+explore: fact_ai_copilot_responses {
+  from: fact_ai_copilot_responses
+  label: "Deel AI Copilot Responses"
+  group_label: "Connectivity - Deel AI"
+  view_label: "Deel AI Copilot Responses"
+  description: "This table provides AI copilot suggested responses, with one row per suggested response."
+}
+
 explore: fact_profile_events {
   label: "Profile Events"
   view_label: "» Profile Events"
