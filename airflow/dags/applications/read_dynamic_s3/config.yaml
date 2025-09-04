@@ -1,5 +1,5 @@
 - name: mastertax_company_tax
-  schedule_interval: 7 22 * * *
+  schedule_interval: 34 7 * * *
   s3_bucket: deel-data-import
   file_path: company_tax/
   file_pattern: ".*.csv"
