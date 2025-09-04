@@ -182,13 +182,6 @@ view: gainsight_activity_timeline {
     description: "Minutes the activity lasted."
   }
 
-  dimension: scorecard_avg_result {
-    group_label: "Activity Timeline Dimensions"
-    type: number
-    sql: ${TABLE}.scorecard_avg_result ;;
-    description: "The average score of the conversation based on all the answers provided in the scorecard."
-  }
-
   dimension: is_client_visit_request_approval {
     group_label: "Activity Timeline Booleans"
     type: yesno
@@ -341,13 +334,6 @@ view: gainsight_activity_timeline {
     type: yesno
     sql: ${TABLE}.is_conversation_host ;;
     description: "Flag if the activity was hosted by the sf owner id or if id was just a participant."
-  }
-
-  dimension: has_evaluated_scorecard {
-    group_label: "Activity Timeline Booleans"
-    type: yesno
-    sql: ${TABLE}.has_evaluated_scorecard ;;
-    description: "Flag if the activity had the scorecard evaluated."
   }
 
   dimension_group: activity {

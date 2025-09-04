@@ -18,6 +18,7 @@ final as (
     select
         -- IDs
         activity_timeline_id,
+        gong_conversation_key,
         organization_id,
         sf_owner_id,
         success_plan_id,
@@ -64,11 +65,9 @@ final as (
         is_high_exec_activity,
         is_last_high_exec_activity,
         is_conversation_host,
-        has_evaluated_scorecard,
 
         -- Numerics
         duration_in_mins,
-        scorecard_avg_result,
 
         -- Dates
         activity_date,

@@ -22,18 +22,18 @@ models:
       - name: conversation_key
         description: |
           {{ doc("stg_gong_data_cloud__scorecard_answers__conversation_key") }}
-      - name: manager_name
+      - name: scorecard_giver_name
         description: |
-          {{ doc("int_gong_scorecard__manager_name") }}
-      - name: manager_email
+          {{ doc("int_gong_scorecard__scorecard_giver_name") }}
+      - name: scorecard_giver_email
         description: |
-          {{ doc("int_gong_scorecard__manager_email") }}
-      - name: owner_name
+          {{ doc("int_gong_scorecard__scorecard_giver_email") }}
+      - name: scorecard_receiver_name
         description: |
-          {{ doc("int_gong_scorecard__owner_name") }}
-      - name: owner_email
+          {{ doc("int_gong_scorecard__scorecard_receiver_name") }}
+      - name: scorecard_receiver_email
         description: |
-          {{ doc("int_gong_scorecard__owner_email") }}
+          {{ doc("int_gong_scorecard__scorecard_receiver_email") }}
       - name: scorecard_name
         description: |
           {{ doc("stg_gong_data_cloud__scorecard_answers__scorecard_name") }}

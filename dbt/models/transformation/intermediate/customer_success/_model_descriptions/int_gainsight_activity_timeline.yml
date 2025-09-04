@@ -14,6 +14,10 @@ models:
           - unique
           - not_null
 
+      - name: gong_conversation_key
+        description: |
+          {{ doc("int_gainsight_activity_timeline__gong_conversation_key") }}
+
       - name: sf_creator_id
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__sf_creator_id") }}
@@ -241,14 +245,6 @@ models:
       - name: is_conversation_host
         description: |
           {{ doc("int_gainsight_activity_timeline__is_conversation_host") }}
-      
-      - name: has_evaluated_scorecard
-        description: |
-          {{ doc("int_gong_conversations__has_evaluated_scorecard") }}
-
-      - name: scorecard_avg_result
-        description: |
-          {{ doc("int_gong_conversations__scorecard_avg_result") }}
 
       - name: external_participants_enriched
         description: |

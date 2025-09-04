@@ -63,3 +63,7 @@ An email of a user who created an Activity
 {% docs int_gainsight_activity_timeline__owner_name %}
 The name of a user who created an Activity
 {% enddocs %}
+
+{% docs int_gainsight_activity_timeline__gong_conversation_key %}
+The unique identifier of a gong conversation.
+{% enddocs %}

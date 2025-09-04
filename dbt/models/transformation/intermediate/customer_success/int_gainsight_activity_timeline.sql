@@ -11,6 +11,7 @@
 with gs_activity_timeline as (
     select
         act.activity_timeline_id,
+        null as gong_conversation_key,
         act.sf_creator_id,
         act.sf_last_modifier_id,
         act.gs_creator_id,
@@ -57,8 +58,6 @@ with gs_activity_timeline as (
             true,
             false
         ) as is_conversation_host,
-        null as has_evaluated_scorecard,
-        null as scorecard_avg_result,
         act.duration_in_mins,
         act.activity_date,
         act.created_date,
@@ -112,6 +111,7 @@ gong_activities_exploded_sf_user as (
 gong_activity_timeline as (
     select
         {{ dbt_utils.generate_surrogate_key(['unique_key', 'sf_owner_id']) }} as activity_timeline_id,
+        conversation_key as gong_conversation_key,
         null as sf_creator_id,
         null as sf_last_modifier_id,
         null as gs_creator_id,
@@ -153,8 +153,6 @@ gong_activity_timeline as (
         null as is_submitted_referral,
         null as is_decision_maker_attended,
         is_conversation_host,
-        has_evaluated_scorecard,
-        scorecard_avg_result,
         call_duration_minutes as duration_in_mins,
         conversation_start_date as activity_date,
         conversation_start_date as created_date,
@@ -240,6 +238,7 @@ final as (
     select
         -- IDs
         act.activity_timeline_id,
+        act.gong_conversation_key,
         act.sf_creator_id,
         act.sf_last_modifier_id,
         act.gs_creator_id,
@@ -296,11 +295,9 @@ final as (
         act.is_high_exec_activity,
         act.is_last_high_exec_activity,
         act.is_conversation_host,
-        act.has_evaluated_scorecard,
 
         -- Numerics
         act.duration_in_mins,
-        act.scorecard_avg_result,
 
         -- Dates
         act.activity_date,

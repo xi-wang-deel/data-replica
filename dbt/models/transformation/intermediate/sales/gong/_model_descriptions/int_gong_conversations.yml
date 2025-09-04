@@ -71,12 +71,6 @@ models:
       - name: only_deel_attendees
         description: |
           {{ doc("int_gong_conversations__only_deel_attendees") }}
-      - name: has_evaluated_scorecard
-        description: |
-          {{ doc("int_gong_conversations__has_evaluated_scorecard") }}
-      - name: scorecard_avg_result
-        description: |
-          {{ doc("int_gong_conversations__scorecard_avg_result") }}
       - name: external_participants_enriched
         description: |
           {{ doc("int_gong_conversations__external_participants_enriched") }}
