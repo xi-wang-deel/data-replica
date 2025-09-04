@@ -10,7 +10,7 @@ with changelogs as (
     select *
     from {{ ref('base_jira_deel__field_history') }}
     where
-        field_name in ('Status', 'Assignee', 'Number of Questions Processed')
+        field_name in ('Status', 'Assignee', 'Number of Questions Processed', 'Escalate to')
 ),
 
 issues as (

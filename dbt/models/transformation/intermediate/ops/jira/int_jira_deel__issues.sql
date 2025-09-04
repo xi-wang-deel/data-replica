@@ -352,8 +352,14 @@ int_jira_changelogs_fields as (--retrieve all int_jira_changelogs fields
                 null
             )
         ) as team__handling_last_update_at,
+        count(iff(ijc_fields.field_name = 'Assignee' and ijc_fields.field_value_name is not null, ijc_fields.field_value_name, null))
+            as number_of_total_assignees,
+        count(iff(ijc_fields.field_name = 'Escalate to' and ijc_fields.field_value_name is not null, ijc_fields.field_value_name, null))
+            as number_of_total_escalated_to,
         count(distinct iff(ijc_fields.field_name = 'Assignee' and ijc_fields.field_value_name is not null, ijc_fields.field_value_name, null))
-            as number_of_assignees,
+            as number_of_distinct_assignees,
+        count(distinct iff(ijc_fields.field_name = 'Escalate to' and ijc_fields.field_value_name is not null, ijc_fields.field_value_name, null))
+            as number_of_distinct_escalated_to,
         min(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name = 'Escalated', ijc_fields.field_value_name, null))
             as escalated_status_update,
         min(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name = 'Escalated', ijc_fields.field_updated_at, null))
@@ -1344,7 +1350,10 @@ final as ( -- final to combine all CTEs
         ijc_fields.times_reopened,
         ijc_fields.was_ever_on_3rd_party_enquiry_status,
         ijc_fields.last_field_update_date,
-        coalesce(ijc_fields.number_of_assignees, 0) as number_of_assignees,
+        coalesce(ijc_fields.number_of_total_assignees, 0) as number_of_total_assignees,
+        coalesce(ijc_fields.number_of_total_escalated_to, 0) as number_of_total_escalated_to,
+        coalesce(ijc_fields.number_of_distinct_assignees, 0) as number_of_distinct_assignees,
+        coalesce(ijc_fields.number_of_distinct_escalated_to, 0) as number_of_distinct_escalated_to,
         iff(ijc_fields.team_handling in ('DEV', 'Infra', 'Admin Team'), 'DEV', ijc_fields.team_handling) as team_handling,
         coalesce(ijc_fields.high_value, epic_fs.high_value) as high_value,
         ijc_fields.escalated_to,

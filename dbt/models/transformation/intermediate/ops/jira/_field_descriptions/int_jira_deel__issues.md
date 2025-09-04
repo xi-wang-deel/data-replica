@@ -4172,10 +4172,20 @@ Source: JIRA  -int_jira_deel_changelogs_fields -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_deel_issues__number_of_assignees %}
-Service Desk:  # of users that have been assigned to the issue -
-Source: JIRA  -int_jira_deel_changelogs_fields - 
-Business Owner: .
+{% docs int_jira_deel_issues__number_of_total_assignees %}
+Total number of assignments for the issue, counting all assignee changes (including repeated assignments to the same person).
+{% enddocs %}
+
+{% docs int_jira_deel_issues__number_of_total_escalated_to %}
+Total number of times the issue was escalated, counting all changes (including repeated escalations to the same team/person).
+{% enddocs %}
+
+{% docs int_jira_deel_issues__number_of_distinct_assignees %}
+Total number of unique users that have been assigned to the issue.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__number_of_distinct_escalated_to %}
+Total number of unique users or teams to which the issue has been escalated.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__team_handling %}

@@ -2550,9 +2550,21 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__last_field_update_date") }}
 
-      - name: number_of_assignees
+      - name: number_of_total_assignees
         description: |
-          {{doc("int_jira_deel_issues__number_of_assignees") }}
+          {{doc("int_jira_deel_issues__number_of_total_assignees") }}
+
+      - name: number_of_total_escalated_to
+        description: |
+          {{doc("int_jira_deel_issues__number_of_total_escalated_to") }}
+
+      - name: number_of_distinct_assignees
+        description: |
+          {{doc("int_jira_deel_issues__number_of_distinct_assignees") }}
+
+      - name: number_of_distinct_escalated_to
+        description: |
+          {{doc("int_jira_deel_issues__number_of_distinct_escalated_to") }}
 
       - name: team_handling
         description: |

@@ -1449,13 +1449,31 @@ dimension_group: sla_starting_timer{
   description: "Categorized based on Issue Type"
   }
 
-  dimension: number_of_assignees {
-    type: number
-    sql: ${TABLE}.number_of_assignees  ;;
-    description: "Service Desk:  # of users that have been assigned to the issue -
-    Source: JIRA  -int_jira_deel_changelogs_fields -
-    Business Owner: ."
-  }
+dimension: number_of_total_assignees {
+  type: number
+  sql: ${TABLE}.number_of_total_assignees ;;
+  description: "Total number of assignments for the issue, counting all assignee changes (including repeated assignments to the same person)."
+}
+
+dimension: number_of_total_escalated_to {
+  label: "Number of Total 'Escalated to'"
+  type: number
+  sql: ${TABLE}.number_of_total_escalated_to ;;
+  description: "Total number of times the issue was escalated, counting all changes (including repeated escalations to the same team)."
+}
+
+dimension: number_of_distinct_assignees {
+  type: number
+  sql: ${TABLE}.number_of_distinct_assignees ;;
+  description: "Total number of unique users that have been assigned to the issue."
+}
+
+dimension: number_of_distinct_escalated_to {
+  label: "Number of distinct 'Escalated to'"
+  type: number
+  sql: ${TABLE}.number_of_distinct_escalated_to ;;
+  description: "Total number of unique teams to which the issue has been escalated."
+}
 
   dimension: number_of_comments {
     type: number
