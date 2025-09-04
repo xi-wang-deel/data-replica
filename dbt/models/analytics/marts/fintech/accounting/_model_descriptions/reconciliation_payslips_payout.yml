@@ -1,0 +1,174 @@
+version: 2
+
+models:
+  - name: reconciliation_payslips_payout
+    config:
+      group: finance
+    description: |
+      Each row represents a payout reconciliation record aligning platform payslips and payout packages with NetSuite payout journal entries, including platform-only and NetSuite-only cases
+
+    columns:
+      - name: surrogate_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payslip_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__payslip_id") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__payout_package_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__reconciliation_id") }}
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_journal_entry_id") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__source") }}
+
+      - name: payslip_match_case_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__payslip_match_case_description") }}
+
+      - name: tms_deel_platform_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__tms_deel_platform_type") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__match_case_description") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__amount_usd") }}
+
+      - name: amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__amount_lc") }}
+
+      - name: ns_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_amount_usd") }}
+
+      - name: ns_amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_amount_lc") }}
+
+      - name: diff_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__diff_lc") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__diff_usd") }}
+
+      - name: is_tms_reconciled
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__is_tms_reconciled") }}
+
+      - name: is_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__is_amount_consistent") }}
+
+      - name: is_ns_automated_creation
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__is_ns_automated_creation") }}
+
+      - name: is_duplicate_payslip
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__is_duplicate_payslip") }}
+
+      - name: is_payroll_test
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__is_payroll_test") }}
+
+      - name: is_payslip_with_payroll_test
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__is_payslip_with_payroll_test") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_transaction_date") }}
+
+      - name: ns_posting_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_posting_date") }}
+
+      - name: payslip_published_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__payslip_published_at") }}
+
+      - name: tms_transaction_created_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__tms_transaction_created_date") }}
+
+      - name: ns_journal_entry_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_journal_entry_id_array") }}
+
+      - name: ns_external_id_prefix_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_external_id_prefix_array") }}
+
+      - name: ns_external_id_suffix_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_external_id_suffix_array") }}
+
+      - name: ns_reconciliation_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_reconciliation_id_array") }}
+
+      - name: ns_transaction_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_transaction_id_array") }}
+
+      - name: ns_payslip_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_payslip_id_array") }}
+
+      - name: ns_created_by_email_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_created_by_email_array") }}
+
+      - name: ns_posting_date_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_posting_date_array") }}
+
+      - name: ns_account_number_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__ns_account_number_array") }}
+
+      - name: tms_direction_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__tms_direction_array") }}
+
+      - name: tms_reconciliation_tag_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payout__tms_reconciliation_tag_array") }}
+
+      - name: dbt_valid_to
+        description: |
+          {{ doc("common_fields__dbt_valid_to") }}
+
+      - name: dbt_valid_from
+        description: |
+          {{ doc("common_fields__dbt_valid_from") }}
+
+      - name: dbt_updated_at
+        description: |
+          {{ doc("common_fields__dbt_updated_at") }}
+
+      - name: dbt_scd_id
+        description: |
+          {{ doc("common_fields__dbt_scd_id") }}
+
+      - name: report_type
+        description: |
+          {{ doc("reconciliation_account_receivable__report_type") }}

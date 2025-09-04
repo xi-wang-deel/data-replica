@@ -195,7 +195,7 @@ models:
         description: |
           {{ doc("common_fields__dbt_valid_from") }}
 
-      - name: common_fields__dbt_updated_at
+      - name: dbt_updated_at
         description: |
           {{ doc("common_fields__dbt_updated_at") }}     
 
