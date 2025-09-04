@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__ops_p4p_performance_kpis
+    config:
+      group: ops
+    description:  |
+
+      Table containing the configuration for the individual KPIs calculation for the Ops teams (P4P).
+
+    columns:
+      - name: kpi_id
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_id") }}
+        data_tests:
+          - not_null
+
+      - name: score_id
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__score_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: description
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__description") }}
+
+      - name: high_threshold
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__high_threshold") }}
+      
+      - name: kpi_assignment_type
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_assignment_type") }}
+      
+      - name: kpi_assignment_id
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_assignment_id") }}
+
+      - name: kpi_name
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_name") }}
+      
+      - name: kpi_source
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_source") }}
+
+      - name: low_threshold
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__low_threshold") }}
+
+      - name: scoring_weight
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__scoring_weight") }}
+
+      - name: kpi_type
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_type") }}
+      
+      - name: kpi_unit_type
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_unit_type") }}
+      
+      - name: strategy
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__strategy") }}
+
+      - name: subteam
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__subteam") }}
+
+      - name: team
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__team") }}
+      
+      - name: threshold_type
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__threshold_type") }}
+
+      - name: valid_from
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__valid_from") }}
+
+      - name: valid_to
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__valid_to") }}

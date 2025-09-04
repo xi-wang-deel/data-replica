@@ -28,7 +28,7 @@ models:
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zendesk_user_id") }}
 
-      - name: date
+      - name: reporting_date
         description: |
           {{ doc("int_core_ops_agent_daily_activity__reporting_date") }}
 
@@ -244,7 +244,7 @@ models:
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_incorrect_escalations_to_zd") }}
 
-      - name: zd_incorrect_escalations_to_zd
+      - name: zd_incorrect_escalations_to_jira
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_incorrect_escalations_to_jira") }}
 
@@ -271,3 +271,91 @@ models:
       - name: jira_avg_csat_score
         description: |
           {{ doc("int_core_ops_agent_daily_activity__jira_avg_csat_score") }}
+
+      - name: jira_issues_handled
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_handled") }}
+    
+      - name: zd_resolution_time_instances
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_resolution_time_instances") }}
+
+      - name: zd_tickets_with_neutral_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_neutral_csat") }}
+
+      - name: zd_tickets_with_positive_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_positive_csat") }}
+
+      - name: zd_incorrect_escalations_to_jira
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_incorrect_escalations_to_jira") }}
+
+      - name: manager_deel_work_email
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__manager_deel_work_email") }}
+
+      - name: zd_next_reply_time_instances
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_next_reply_time_instances") }}
+
+      - name: zd_tickets_with_neutral_aisat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_neutral_aisat") }}
+
+      - name: zd_first_reply_time_instances
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_first_reply_time_instances") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_rt
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_rt") }}
+
+      - name: zd_tickets_with_aisat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_aisat") }}
+
+      - name: zd_aisat_total
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_aisat_total") }}
+
+      - name: zd_tickets_with_positive_aisat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_positive_aisat") }}
+
+      - name: zd_reply_time_instances
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_reply_time_instances") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_rt
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_rt") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__hris_profile_id") }}
+
+      - name: zd_tickets_with_negative_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_negative_csat") }}
+
+      - name: zd_requester_wait_time_instances
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_requester_wait_time_instances") }}
+
+      - name: zd_avg_aisat_score
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_avg_aisat_score") }}
+
+      - name: zd_tickets_with_negative_aisat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_negative_aisat") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_speed_of_answer
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_speed_of_answer") }}
+
+      - name: zd_speed_of_answer_instances
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_speed_of_answer_instances") }}

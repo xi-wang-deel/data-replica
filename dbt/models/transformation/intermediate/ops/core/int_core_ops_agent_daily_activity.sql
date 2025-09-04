@@ -90,6 +90,12 @@ daily_agent_zendesk_events as (
         sum(next_reply_time_sla_fulfilled_count_by_agent) as next_reply_time_fulfillments,
         sum(requester_wait_time_sla_fulfilled_count_by_agent) as requester_wait_time_fulfillments,
         sum(resolution_time_sla_fulfilled_count_by_agent) as resolution_time_fulfillments,
+        sum(first_reply_time_fulfilled_instances_by_agent) as first_reply_time_fulfilled_instances,
+        sum(next_reply_time_fulfilled_instances_by_agent) as next_reply_time_fulfilled_instances,
+        sum(reply_time_fulfilled_instances_by_agent) as reply_time_fulfilled_instances,
+        sum(requester_wait_time_fulfilled_instances_by_agent) as requester_wait_time_fulfilled_instances,
+        sum(resolution_time_fulfilled_instances_by_agent) as resolution_time_fulfilled_instances,
+        sum(speed_of_answer_fulfilled_instances_by_agent) as speed_of_answer_fulfilled_instances,
         count(distinct case when first_reply_breach_count_by_agent > 0 then ticket_id end) as tickets_with_frt_breach,
         count(distinct case when next_reply_breach_count_by_agent > 0 then ticket_id end) as tickets_with_nrt_breach,
         count(distinct case when requester_wait_time_breach_count_by_agent > 0 then ticket_id end) as tickets_with_tpt_breach,
@@ -98,6 +104,8 @@ daily_agent_zendesk_events as (
         sum(total_business_seconds_used_to_fulfill_nrt_by_agent) as total_business_seconds_used_to_fulfill_nrt,
         sum(total_business_seconds_used_to_fulfill_tpt_by_agent) as total_business_seconds_used_to_fulfill_tpt,
         sum(total_business_seconds_used_to_fulfill_trt_by_agent) as total_business_seconds_used_to_fulfill_trt,
+        sum(total_business_seconds_used_to_fulfill_rt_by_agent) as total_business_seconds_used_to_fulfill_rt,
+        sum(total_business_seconds_used_to_fulfill_speed_of_answer_by_agent) as total_business_seconds_used_to_fulfill_speed_of_answer,
         sum(public_comment_count_by_agent) as public_comments,
         sum(internal_comment_count_by_agent) as internal_comments,
         sum(escalations_to_zd_by_agent) as escalations_to_zd,
@@ -172,7 +180,7 @@ user_activity_ranges as ( -- join min and max activity dates from ZD and Jira fo
             on daily_agent_zendesk_events.agent_user_id = deel_employees.zendesk_user_id
     group by all
 
-    union
+    union distinct
 
     select
         deel_employees.zendesk_user_id::string as zendesk_user_id,
@@ -194,7 +202,7 @@ user_activity_ranges as ( -- join min and max activity dates from ZD and Jira fo
             on daily_agent_jira_events.agent_user_id = deel_employees.jira_user_id
     group by all
 
-    union
+    union distinct
 
     select
         daily_assigned_zendesk_events.eod_assigned_agent_id::string as zendesk_user_id,
@@ -279,6 +287,8 @@ final as (
         z.total_business_seconds_used_to_fulfill_nrt as zd_total_business_seconds_used_to_fulfill_nrt,
         z.total_business_seconds_used_to_fulfill_tpt as zd_total_business_seconds_used_to_fulfill_tpt,
         z.total_business_seconds_used_to_fulfill_trt as zd_total_business_seconds_used_to_fulfill_trt,
+        z.total_business_seconds_used_to_fulfill_rt as zd_total_business_seconds_used_to_fulfill_rt,
+        z.total_business_seconds_used_to_fulfill_speed_of_answer as zd_total_business_seconds_used_to_fulfill_speed_of_answer,
         coalesce(z.first_reply_time_breaches, 0) as zd_first_reply_time_breaches,
         coalesce(z.next_reply_time_breaches, 0) as zd_next_reply_time_breaches,
         coalesce(z.requester_wait_time_breaches, 0) as zd_requester_wait_time_breaches,
@@ -291,6 +301,12 @@ final as (
         coalesce(z.next_reply_time_fulfillments, 0) as zd_next_reply_time_fulfillments,
         coalesce(z.requester_wait_time_fulfillments, 0) as zd_requester_wait_time_fulfillments,
         coalesce(z.resolution_time_fulfillments, 0) as zd_resolution_time_fulfillments,
+        coalesce(z.first_reply_time_fulfilled_instances, 0) as zd_first_reply_time_instances,
+        coalesce(z.next_reply_time_fulfilled_instances, 0) as zd_next_reply_time_instances,
+        coalesce(z.reply_time_fulfilled_instances, 0) as zd_reply_time_instances,
+        coalesce(z.requester_wait_time_fulfilled_instances, 0) as zd_requester_wait_time_instances,
+        coalesce(z.resolution_time_fulfilled_instances, 0) as zd_resolution_time_instances,
+        coalesce(z.speed_of_answer_fulfilled_instances, 0) as zd_speed_of_answer_instances,
         coalesce(z.tickets_with_frt_breach, 0) as zd_tickets_with_frt_breach,
         coalesce(z.tickets_with_nrt_breach, 0) as zd_tickets_with_nrt_breach,
         coalesce(z.tickets_with_tpt_breach, 0) as zd_tickets_with_tpt_breach,

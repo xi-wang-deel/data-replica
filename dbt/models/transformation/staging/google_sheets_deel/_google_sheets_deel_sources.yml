@@ -115,3 +115,5 @@ sources:
       - name: expiry_exceptions
       - name: deel_employee_subteam_mapping
       - name: ops_payroll_engines_cost_per_payslip
+      - name: ops_performance_kpis
+      - name: ops_p4p_manager_ratings

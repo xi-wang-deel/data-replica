@@ -280,3 +280,83 @@ Total of all CSAT scores this agent received on Jira on this day
 {% docs int_core_ops_agent_daily_activity__jira_avg_csat_score %}
 Average of all CSAT scores this agent received on Jira on this day
 {% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__jira_issues_handled %}
+Number of Jira issues handled by the agent on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_resolution_time_instances %}
+Number of Zendesk tickets with a resolution time SLA instance for this agent on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_neutral_csat %}
+Number of Zendesk tickets with CSAT scores of 3 on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_positive_csat %}
+Number of Zendesk tickets with CSAT scores of 4 or 5 on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__manager_deel_work_email %}
+Deel work email address of the agent's manager
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_next_reply_time_instances %}
+Number of Zendesk tickets with a next reply time SLA instance for this agent on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_neutral_aisat %}
+Number of Zendesk tickets with AISAT scores of 3 on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_first_reply_time_instances %}
+Number of Zendesk tickets with a first reply time SLA instance for this agent on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_rt %}
+Total number of business seconds taken for all reply time SLAs fulfilled by this agent across all tickets on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_aisat %}
+Number of Zendesk tickets with AISAT scores on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_aisat_total %}
+Total of all AISAT scores this agent received on Zendesk on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_positive_aisat %}
+Number of Zendesk tickets with AISAT scores of 4 or 5 on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_reply_time_instances %}
+Number of Zendesk tickets with a reply time SLA instance for this agent on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_speed_of_answer %}
+Total number of business seconds taken for all speed of answer SLAs fulfilled by this agent across all tickets on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__hris_profile_id %}
+Unique HRIS profile ID of the agent
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_requester_wait_time_instances %}
+Number of Zendesk tickets with a requester wait time SLA instance for this agent on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_avg_aisat_score %}
+Average of all AISAT scores this agent received on Zendesk on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_speed_of_answer_instances %}
+Number of Zendesk tickets with a speed of answer SLA instance for this agent on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_negative_csat %}
+Number of Zendesk tickets with CSAT scores of 1 or 2 on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_negative_aisat %}
+Number of Zendesk tickets with AISAT scores of 1 or 2 on this
+{% enddocs %}
