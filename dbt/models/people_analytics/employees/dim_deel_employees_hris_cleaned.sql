@@ -269,7 +269,7 @@ hris_profiles as (
 
 probation_periods as (
     select
-        contract_oid, 
+        contract_oid,
         eor_probation_period
     from {{ ref('dim_eor_contracts') }}
 ),
@@ -300,7 +300,18 @@ final as (
                 then 'active'
             else 'terminated'
         end as worker_status,
-        coalesce(ci.actual_end_date, t.end_date) as termination_end_date,
+
+        -- # hardcoded termination end dates for CMOD workers. Dates provided by Ohad Ivry
+        case
+            when wi.contract_id = '3pzk5p8' then '2025-05-31'
+            when wi.contract_id = 'mz9p5xq' then '2025-05-15'
+            when wi.contract_id = '3npj6ew' then '2025-05-30'
+            when wi.contract_id = 'm4q8ddp' then '2025-05-28'
+            when wi.contract_id = 'm67r95k' then '2025-04-30'
+            when wi.contract_id = 'mrgk97g' then '2025-02-14'
+            else
+                coalesce(ci.actual_end_date, t.end_date)
+        end as termination_end_date,
         coalesce(t.last_date_of_work, termination_end_date) as last_date_of_work,
         t.termination_impact,
         t.termination_reason,
