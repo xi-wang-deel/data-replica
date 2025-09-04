@@ -121,6 +121,19 @@ view: fact_us_registrations {
     type: yesno
     sql: ${TABLE}."WANTS_SWH" ;;
   }
+  dimension: jira_issue_key {
+    type: string
+    sql: ${TABLE}.jira_issue_key ;;
+  }
+  dimension: jira_issue_id {
+    type: string
+    sql: ${TABLE}.jira_issue_id ;;
+  }
+  dimension: has_jira_ticket_open {
+    type: yesno
+    sql: ${TABLE}.has_jira_ticket_open ;;
+  }
+
 
 ##################
 #----MEASURES----#
