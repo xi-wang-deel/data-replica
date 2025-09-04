@@ -223,7 +223,7 @@ class SlackSDKHook:
         """
 
         self.__logger.info(
-            f"Retrieving Slack Messages from conversations.history. Channel ID: {channel_id}. "
+            f"Retrieving Slack Messages from conversations.history. Channel ID: {channel_id}. Cursor: {cursor}"
             f" Oldest: {start_timestamp} Latest: {end_timestamp}."
         )
 
