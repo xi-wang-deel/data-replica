@@ -13,6 +13,7 @@ sources:
       - name: jira_ticket_status_changes
       - name: maintenance_cycles
       - name: page_events
+      - name: suggested_responses
 
   - name: wikijs_public_stream
     database: RAW

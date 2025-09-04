@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: fact_ai_copilot_responses
+    config:
+      group: connectivity
+    description: |
+      This table provides details of AI copilot suggested responses, with one row per suggested response.
+
+    columns:
+      - name: suggested_response_id
+        description: |
+          {{ doc("stg_deel_wiki__suggested_responses__suggested_response_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: conversation_content_id
+        description: |
+          {{ doc("stg_deel_wiki__suggested_responses__conversation_content_id") }}
+
+      - name: suggested_ai_response
+        description: |
+          {{ doc("stg_deel_wiki__suggested_responses__suggested_ai_response") }}
+
+      - name: feedback
+        description: |
+          {{ doc("stg_deel_wiki__suggested_responses__feedback") }}
+
+      - name: is_response_accepted
+        description: |
+          {{ doc("stg_deel_wiki__suggested_responses__is_response_accepted") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_wiki__suggested_responses__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_wiki__suggested_responses__updated_at") }} 
