@@ -488,6 +488,12 @@ explore: fact_payslips {
     AND ${payroll_qa_flags.qa_type} IN ('gp_payslips','eor_payslips') ;;
   }
 
+  join: derived_payroll_payslips_per_prm {
+    view_label: "PRM Payslips and Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payslips.payroll_event_external_id} = ${derived_payroll_payslips_per_prm.payroll_event_id} ;;
+  }
 }
 
 explore: payroll_packages {

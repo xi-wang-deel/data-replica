@@ -381,6 +381,16 @@ This includes taxes, social security contributions, and other withholdings."
     sql: ${TABLE}.net_pay ;;
   }
 
+  dimension: payslip_publish_mode {
+    type: string
+    description: "Null if the payslip wasn't published
+    AUTO_PUBLISH if the payslip was published on auto mode
+    MANUAL if the payslip was published manually
+    "
+    sql: ${TABLE}.payslip_publish_mode ;;
+  }
+
+
   #####################
   #       MEASURES    #
   #####################

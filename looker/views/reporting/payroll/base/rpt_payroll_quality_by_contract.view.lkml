@@ -678,6 +678,14 @@ view: rpt_payroll_quality_by_contract {
     description: "The last timestamp of when the support ticket was solved or closed"
   }
 
+  dimension: was_payroll_approved_late {
+    type: yesno
+    group_label: "Payroll Timeliness Metrics"
+    sql: ${TABLE}.was_payroll_approved_late ;;
+    description: "TRUE if the cycle was approved late"
+
+  }
+
   measure: count_deleted_g2n {
     type: sum
     value_format_name: decimal_0

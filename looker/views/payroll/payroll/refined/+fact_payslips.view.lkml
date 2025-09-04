@@ -23,7 +23,6 @@ view: +fact_payslips {
     description: "Payslips published timestamp converted to Pacific Time used for PEO team since they are US based"
   }
 
-
   measure: count_uploaded_5_days_before_cycle_end {
     type: count
     filters: [is_uploaded_5_days_before_cycle_end: "yes"]
