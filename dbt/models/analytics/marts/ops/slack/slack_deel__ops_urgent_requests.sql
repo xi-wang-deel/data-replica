@@ -22,6 +22,7 @@ with final as (
         urgent_request_slack_link,
         urgent_request_priority,
         urgent_request_submitted_by,
+        urgent_request_country,
 
 
         -- Numbers
@@ -38,7 +39,8 @@ with final as (
         -- Timestamps
         urgent_request_created_at,
         urgent_request_first_reply_at,
-        urgent_request_resolved_at
+        urgent_request_resolved_at,
+        _fivetran_synced
 
         -- JSON
 

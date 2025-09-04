@@ -20,6 +20,7 @@ with final as (
         assist_link as urgent_request_slack_link,
         priority as urgent_request_priority,
         submitted_by as urgent_request_submitted_by,
+        country as urgent_request_country,
 
 
         -- Numbers

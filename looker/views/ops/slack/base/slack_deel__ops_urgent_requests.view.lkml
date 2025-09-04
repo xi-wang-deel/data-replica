@@ -83,6 +83,14 @@ view: slack_deel__ops_urgent_requests {
     description: "The email of the person who submitted the urgent request, providing accountability and contact information for follow-up."
   }
 
+  dimension: urgent_request_country {
+    label: "Country"
+    group_label: "1 - Requests Details"
+    type: string
+    sql: ${TABLE}.urgent_request_country ;;
+    description: "The country where the urgent request originated from. Null for many records, as not all teams are required to use it and it was released on Sep-25."
+  }
+
   dimension: urgent_request_reassignment_count {
     label: "Reassignment Count"
     group_label: "1 - Requests Details"

@@ -48,6 +48,10 @@ The priority level assigned to the urgent request, helping categorize urgency an
 The email of the person who submitted the urgent request, providing accountability and contact information for follow-up.
 {% enddocs %}
 
+{% docs stg_google_sheets_deel_ops_urgent_requests__urgent_request_country %}
+The country where the urgent request originated from. Null for many records, as not all teams are required to use it and it was released on Sep-25.
+{% enddocs %}
+
 {% docs stg_google_sheets_deel_ops_urgent_requests___fivetran_synced %}
 Indicates when the record was last synced with Fivetran, ensuring data consistency and freshness.
 {% enddocs %}

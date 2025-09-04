@@ -55,6 +55,10 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_is_non_urgent") }}
 
+      - name: urgent_request_country
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_country") }}
+
       - name: urgent_request_priority
         description: |
           {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_priority") }}
