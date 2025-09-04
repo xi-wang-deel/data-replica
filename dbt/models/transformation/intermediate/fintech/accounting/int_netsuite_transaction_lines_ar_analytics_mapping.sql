@@ -53,7 +53,9 @@ fintech_child_invoices_shield as (
 child_invoices as (
     select
         invoice_id,
-        is_written_off
+        is_written_off,
+        status,
+        parent_invoice_id
     from {{ ref('int_child_invoices') }}
 ),
 
@@ -109,12 +111,18 @@ final as (
             when pfc.invoice_id is not null then 'f0. payment_failed_cancelled_invoice'
             when pbis.invoice_id is not null then 'f1. not_analytics_client_payment'
             when (ns.usd_amount > 0 and cbis.invoice_id is not null and cbis.is_written_off = true) then 'f2.1 writting_off_child_invoice'
-            when (ns.usd_amount > 0 and cbis.invoice_id is not null) then 'f2.2 payment_with_child_id'
+            when
+                (ns.usd_amount > 0 and cbis.invoice_id is not null and cbis.status = 'credited' and cbis.parent_invoice_id is null)
+                then 'f2.2 crediting_parentless_child_invoice'
+            when (ns.usd_amount > 0 and cbis.invoice_id is not null) then 'f2.3 payment_with_child_id'
             when
                 (ns.usd_amount > 0 and ns.reconciliation_id is not null and r.deel_platform_type is not null)
                 then 'f3. payment_tms_invoice_id_ok'
             when (ns.usd_amount > 0 and ns.invoice_id is null) then 'f4. payment_with_no_invoice_id'
             when (ns.usd_amount < 0 and c.invoice_id is not null) then 'g. analytics_invoice_issuance'
+            when
+                (ns.usd_amount < 0 and cbis.invoice_id is not null and cbis.status = 'credited' and cbis.parent_invoice_id is null)
+                then 'g.2 invoice_issuance_of_credited_parentless_child'
             when (ns.usd_amount < 0 and csh.invoice_id is not null) then 'h. shield_analytics_invoice_issuance'
             when (ns.usd_amount < 0 and cbis.invoice_id is not null) then 'i. other_invoice_issuance'
             when (ns.usd_amount < 0 and ns.invoice_id is null and ns.reconciliation_id is not null) then 'j. negative_ar_no_invoice_with_rec'
