@@ -548,6 +548,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__hofy_equipment_revenue_lc") }}      
 
+      - name: deel_it_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_it_revenue_lc") }}
+
+      - name: deel_it_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_it_revenue_usd") }}
+
       - name: premium_revenue_lc
         description: |
           {{ doc("int_fintech_child_invoices__premium_revenue_lc") }}
@@ -614,7 +622,7 @@ models:
 
       - name: other_revenue_lc
         description: |
-          { doc("int_fintech_child_invoices__other_revenue_lc") }       
+          { doc("int_fintech_child_invoices__other_revenue_lc") }
 
       - name: other_revenue_usd
         description: |

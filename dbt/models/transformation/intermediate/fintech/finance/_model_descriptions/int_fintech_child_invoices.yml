@@ -607,6 +607,14 @@ models:
       - name: deel_engage_fee_usd
         description: |
           { doc("int_fintech_child_invoices__deel_engage_fee_usd") }
+      
+      - name: deel_it_revenue_lc
+        description: |
+          { doc("int_fintech_child_invoices__deel_it_revenue_lc") }
+
+      - name: deel_it_revenue_usd
+        description: |
+          { doc("int_fintech_child_invoices__deel_it_revenue_usd") }
 
       - name: consulting_services_fee_lc
         description: |
@@ -626,8 +634,8 @@ models:
 
       - name: other_revenue_lc
         description: |
-          { doc("int_fintech_child_invoices__other_revenue_lc") }       
+          { doc("int_fintech_child_invoices__other_revenue_lc") }
 
       - name: other_revenue_usd
         description: |
-          { doc("int_fintech_child_invoices__other_revenue_usd") }                 
+          { doc("int_fintech_child_invoices__other_revenue_usd") }

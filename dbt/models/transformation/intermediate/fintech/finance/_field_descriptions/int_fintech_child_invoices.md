@@ -512,3 +512,11 @@ Invoice amount (LC) when invoice.contract_id = -251
 {% docs int_fintech_child_invoices__prepaid_funding_statement_usd %}
 Invoice amount (USD) when invoice.contract_id = -251
 {% enddocs %}
+
+{% docs int_fintech_child_invoices__deel_it_revenue_lc %}
+Revenue from Deel IT services in local currency
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__deel_it_revenue_usd %}
+Revenue from Deel IT services in USD
+{% enddocs %}

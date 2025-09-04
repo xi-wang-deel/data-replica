@@ -133,6 +133,8 @@ with final as (
         wework_access_fee_revenue_usd,
         hofy_equipment_revenue_lc,
         hofy_equipment_revenue_usd,
+        deel_it_revenue_lc,
+        deel_it_revenue_usd,
         premium_revenue_lc,
         premium_revenue_usd,
         backgroup_checks_revenue_lc,
