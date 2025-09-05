@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: int_organization_ats_daily
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        This model provides a daily summary of an organization's engagement with the Applicant Tracking System (ATS).
+
+        It includes flags for enabled features and counts of key activities like job creation, candidate management, and interviews.
+        The grain of the model is one row per organization per day.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_ats_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_organization_ats_daily__reporting_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: is_ats_base_enabled
+        description: |
+          {{ doc("int_organization_ats_daily__is_ats_base_enabled") }}
+
+      - name: is_offer_email_customization_enabled
+        description: |
+          {{ doc("int_organization_ats_daily__is_offer_email_customization_enabled") }}
+
+      - name: is_interview_scheduling_enabled
+        description: |
+          {{ doc("int_organization_ats_daily__is_interview_scheduling_enabled") }}
+
+      - name: is_email_integration_enabled
+        description: |
+          {{ doc("int_organization_ats_daily__is_email_integration_enabled") }}
+
+      - name: is_any_ats_feature_enabled
+        description: |
+          {{ doc("int_organization_ats_daily__is_any_ats_feature_enabled") }}
+
+      - name: count_jobs_created
+        description: |
+          {{ doc("int_organization_ats_daily__count_jobs_created") }}
+
+      - name: count_candidates_created
+        description: |
+          {{ doc("int_organization_ats_daily__count_candidates_created") }}
+
+      - name: count_candidate_emails_sent
+        description: |
+          {{ doc("int_organization_ats_daily__count_candidate_emails_sent") }}
+
+      - name: count_job_postings_created
+        description: |
+          {{ doc("int_organization_ats_daily__count_job_postings_created") }}
+
+      - name: count_job_postings_publications
+        description: |
+          {{ doc("int_organization_ats_daily__count_job_postings_publications") }}
+
+      - name: count_linkedin_job_boards_created
+        description: |
+          {{ doc("int_organization_ats_daily__count_linkedin_job_boards_created") }}
+
+      - name: count_external_career_pages_created
+        description: |
+          {{ doc("int_organization_ats_daily__count_external_career_pages_created") }}
+
+      - name: count_application_evaluations
+        description: |
+          {{ doc("int_organization_ats_daily__count_application_evaluations") }}
+
+      - name: count_interviews_scheduled
+        description: |
+          {{ doc("int_organization_ats_daily__count_interviews_scheduled") }}
+
+      - name: count_interview_plans_created
+        description: |
+          {{ doc("int_organization_ats_daily__count_interview_plans_created") }}
+
+      - name: count_candidate_stage_changes
+        description: |
+          {{ doc("int_organization_ats_daily__count_candidate_stage_changes") }}

@@ -32,6 +32,7 @@ sources:
       - name: career_page_settings
       - name: calcom_organizations
       - name: scheduled_interviews
+      - name: activities
 
   - name: deel_ats
     database: raw
