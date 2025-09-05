@@ -778,6 +778,28 @@ view: fact_ops_support_cases {
     description: "Total of all messages from the AI conversation linked to the root ticket. This can be used to count both either number of customer messages with AI or AI messages sent to the customer, as relationship between those is always 1 to 1."
   }
 
+  dimension: first_requester_public_comment {
+    group_label: "Messages"
+    type: string
+    sql: ${TABLE}.first_requester_public_comment ;;
+    description: "Content of the first public comment made by the requester."
+  }
+
+  dimension: length_first_requester_public_comment {
+    group_label: "Messages"
+    type: number
+    sql: ${TABLE}.length_first_requester_public_comment ;;
+    description: "Length in characters of the first public comment made by the requester."
+  }
+
+  dimension: requester_contact_number_rolling_30d {
+    group_label: "Requester"
+    hidden: yes
+    type: number
+    sql: ${TABLE}.requester_contact_number_rolling_30d ;;
+    description: "Rolling 30-day count of unique contact numbers associated with the requester."
+  }
+
 #}
 
 }

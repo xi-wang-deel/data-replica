@@ -597,6 +597,14 @@ view: +fact_ops_support_cases {
     description: "Total of both public and internal messages from agents across Zendesk and Jira, linked to the root ticket."
   }
 
+  dimension: requester_contact_number_rolling_30d_grouped {
+    label: "Requester Support Case Number Rolling 30 Days"
+    group_label: "Requester"
+    type: string
+    sql: iff(${requester_contact_number_rolling_30d} >= 4, 'More than 4', ${requester_contact_number_rolling_30d}::string) ;;
+    description: "Rolling 30-day count of support cases opened by the requester"
+  }
+
 
 #}
 
@@ -3651,6 +3659,65 @@ measure: pct_ttc_below_24h {
     value_format: "0.##"
   }
 
+  ######################################################
+  #  Length of requester first comment
+  ######################################################
 
+  measure: avg_length_first_requester_public_comment {
+    group_label: "Length of first requester comment"
+    label: "Average Length of First Requester Public Comment"
+    type: average
+    sql: ${length_first_requester_public_comment} ;;
+    description: "Average length in characters of the first public comment made by the requester."
+    value_format_name: decimal_0
+  }
+
+  measure: median_length_first_requester_public_comment {
+    group_label: "Length of first requester comment"
+    label: "Median Length of First Requester Public Comment"
+    type: median
+    sql: ${length_first_requester_public_comment} ;;
+    description: "Median length in characters of the first public comment made by the requester."
+    value_format_name: decimal_0
+  }
+
+  measure: min_length_first_requester_public_comment {
+    group_label: "Length of first requester comment"
+    label: "Min Length of First Requester Public Comment"
+    type: min
+    sql: ${length_first_requester_public_comment} ;;
+    description: "Minimum length in characters of the first public comment made by the requester."
+    value_format_name: decimal_0
+  }
+
+  measure: p25_length_first_requester_public_comment {
+    group_label: "Length of first requester comment"
+    label: "25th Percentile Length of First Requester Public Comment"
+    type: percentile
+    sql: ${length_first_requester_public_comment} ;;
+    description: "25th percentile length in characters of the first public comment made by the requester."
+    value_format_name: decimal_0
+    percentile: 25
+  }
+
+  measure: p75_length_first_requester_public_comment {
+    group_label: "Length of first requester comment"
+    label: "75th Percentile Length of First Requester Public Comment"
+    type: percentile
+    sql: ${length_first_requester_public_comment} ;;
+    description: "75th percentile length in characters of the first public comment made by the requester."
+    value_format_name: decimal_0
+    percentile: 75
+  }
+
+  measure: max_length_first_requester_public_comment {
+    group_label: "Length of first requester comment"
+    label: "Max Length of First Requester Public Comment"
+    type: max
+    sql: ${length_first_requester_public_comment} ;;
+    description: "Maximum length in characters of the first public comment made by the requester."
+    value_format_name: decimal_0
+  }
 #}
+
 }
