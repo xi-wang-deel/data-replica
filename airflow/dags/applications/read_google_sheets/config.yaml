@@ -521,3 +521,9 @@
   named_range: slack_hrx_urgent_requests_closed_by
   schedule: HOURS_01
   owner: ops
+
+- table_name: ashby_general_openings
+  sheet_url: https://docs.google.com/spreadsheets/d/1RzDHUWoOtKzlpLpoIgYfDeTVw6pmHGqtdkkcabAHDf4/edit?gid=52970068#gid=52970068
+  named_range: Ingestion
+  schedule: HOURS_03
+  owner: people
