@@ -33,7 +33,6 @@ with final as (
         -- Booleans
 
         -- Dates
-        openings_latest_versions_jobs_opened_at::date as jobs_opened_at,
         openings_opened_at::date as opened_at,
 
         -- Timestamps

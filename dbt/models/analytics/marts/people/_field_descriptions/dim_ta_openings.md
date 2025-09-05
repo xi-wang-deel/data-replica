@@ -10,10 +10,6 @@ A unique identifier for each job opening in the Applicant Tracking System (ATS).
 The type of headcount associated with the job opening (e.g., Net New, Backfill).
 {% enddocs %}
 
-{% docs dim_ta_openings__jobs_opened_at %}
-The date when the job opening was created.
-{% enddocs %}
-
 {% docs dim_ta_openings__job %}
 The title or name of the job associated with the opening.
 {% enddocs %}

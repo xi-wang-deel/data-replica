@@ -5,19 +5,18 @@ models:
     config:
       group: people
     description: |
-      This staging file is for preparing the people_analytics_raw.google_sheets_inhouse_ingestion.ashby_general_openings source for downstream data modeling.
+      Model containing the openings coming from our ATS. Each row is an opening.
     columns:
       - name: opening_id
         description: |
           {{ doc("dim_ta_openings__opening_id") }}
+        data_tests:
+          - not_null
+          - unique
       
       - name: hc_type
         description: |
           {{ doc("dim_ta_openings__hc_type") }}
-      
-      - name: jobs_opened_at
-        description: |
-          {{ doc("dim_ta_openings__jobs_opened_at") }}
       
       - name: job
         description: |
