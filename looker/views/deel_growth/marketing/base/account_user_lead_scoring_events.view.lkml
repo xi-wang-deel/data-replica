@@ -99,9 +99,17 @@ view: account_user_lead_scoring_events {
     description: "Marketing qualified reason associated with the event."
   }
 
-  dimension: event_at {
-    group_label: "Event History"
-    type: string
+  dimension_group: event {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.event_at;;
     description: "The timestamp of when the event occurred."
   }
