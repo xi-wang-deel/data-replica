@@ -155,6 +155,7 @@ applications as ( -- Each application has an opening linked to it. People apply 
     select
         o.opening_id,
         ah.is_job_confidential,
+        ah.job_title,
         count(distinct ah.candidate_id) as total_number_of_candidates,
         count(distinct case when lower(ah.interview_stage_type) = 'hired' then ah.candidate_id end) as number_of_hired_candidates,
         count(distinct case when lower(ah.interview_stage_type) = 'active' then ah.candidate_id end) as number_of_active_candidates,
@@ -192,8 +193,8 @@ final as (
         o.opening_updated_at,
         o.opened_at,
         o.closed_at,
-        o.is_archived,
-        app.is_job_confidential,
+        coalesce(o.is_archived, false) as is_archived,
+        coalesce(app.is_job_confidential, false) as is_job_confidential,
         datediff(day, o.opened_at, o.closed_at) as time_to_fill,
 
         -- Team & Org Structure
@@ -205,6 +206,7 @@ final as (
         b.sub_team,
 
         -- Job Classification & Standardization
+        app.job_title,
         b.standardized_job_title,
         b.hc_type,
         b.prm_pim_family,
