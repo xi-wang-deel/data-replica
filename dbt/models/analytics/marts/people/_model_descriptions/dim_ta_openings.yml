@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: dim_ta_openings
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets_inhouse_ingestion.ashby_general_openings source for downstream data modeling.
+    columns:
+      - name: opening_id
+        description: |
+          {{ doc("dim_ta_openings__opening_id") }}
+      
+      - name: hc_type
+        description: |
+          {{ doc("dim_ta_openings__hc_type") }}
+      
+      - name: jobs_opened_at
+        description: |
+          {{ doc("dim_ta_openings__jobs_opened_at") }}
+      
+      - name: job
+        description: |
+          {{ doc("dim_ta_openings__job") }}
+      
+      - name: opened_at
+        description: |
+          {{ doc("dim_ta_openings__opened_at") }}
+      
+      - name: head_of_department
+        description: |
+          {{ doc("dim_ta_openings__head_of_department") }}
+      
+      - name: hiring_manager
+        description: |
+          {{ doc("dim_ta_openings__hiring_manager") }}
+      
+      - name: description
+        description: |
+          {{ doc("dim_ta_openings__description") }}
+      
+      - name: status
+        description: |
+          {{ doc("dim_ta_openings__status") }}
+      
+      - name: team
+        description: |
+          {{ doc("dim_ta_openings__team") }}
+      
+      - name: target_hire_month
+        description: |
+          {{ doc("dim_ta_openings__target_hire_month") }}
+      
+      - name: recruiter
+        description: |
+          {{ doc("dim_ta_openings__recruiter") }}
+      
+      - name: inserted_at
+        description: |
+          {{ doc("dim_ta_openings__inserted_at") }}
+      

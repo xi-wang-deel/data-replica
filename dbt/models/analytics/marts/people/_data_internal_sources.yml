@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: google_sheets_inhouse_ingestion
+    database: people_analytics_raw
+    tables:
+      - name: ashby_general_openings
