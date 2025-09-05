@@ -852,6 +852,15 @@ netsuite_transaction_in_platform as (
         lateral flatten(input => split(u.ns_list_transaction_id, ',')) as f
 ),
 
+transaction_multiple_pairings as ( /* transaction + reconciliation pairs that have links to multiple ns JEs */
+    select
+        transaction_id,
+        tms_reconciliation_id
+    from unioned_platform
+    group by all
+    having count(distinct ns_journal_entry_id) > 1
+),
+
 transaction_netsuite_only as (
     select
     -- IDs
@@ -941,10 +950,15 @@ unioned_platform_and_netsuite as (
 joined_platform_profile_id as (
     select
         u.*,
+        iff(tmp.transaction_id is not null, true, false) as is_multi_paired_transaction,
         iff(p.profile_id is not null, true, false) as is_netsuite_profile_in_contractor_balance
 
     from unioned_platform_and_netsuite as u
         left join unique_contractor_profile as p on u.ns_profile_id = p.profile_id
+        left join transaction_multiple_pairings as tmp
+            on
+                u.transaction_id = tmp.transaction_id
+                and u.tms_reconciliation_id = tmp.tms_reconciliation_id
 ),
 
 date_match as (
@@ -1036,8 +1050,13 @@ final as ( /* final table */
                                     else 'Case 07.00: LC Amount Matching & USD Amount Matching | Currency matching | Same profile'
                                 end
                         when
+                            is_multi_paired_transaction = true
+                            then
+                                'Case 08.01: LC Amount Matching & USD Amount Matching | Currency matching | Not matching profile '
+                                || '| Already Reconciled with different JE'
+                        when
                             has_same_profile_id = false
-                            then 'Case 08: LC Amount Matching & USD Amount Matching | Currency matching | Not matching profile'
+                            then 'Case 08.02: LC Amount Matching & USD Amount Matching | Currency matching | Not matching profile'
                     end
             when transaction_currency != ns_currency
                 then -- Compares only USD amount
