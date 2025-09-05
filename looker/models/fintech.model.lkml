@@ -15,6 +15,7 @@ include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*fact_invoice_line_item.view.lkml"
 include: "/looker/views/core/*/*fact_work_statements.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
@@ -538,6 +539,14 @@ explore: overdue_invoices {
     type: left_outer
     relationship: many_to_one
     sql_on: ${prepaid_billing_client_contracts.prepaid_billing_client_contract_id} = ${prepaid_billing_periods.prepaid_billing_client_contract_id}  ;;
+  }
+
+  join: fact_invoice_line_item {
+    from: fact_invoice_line_item
+    view_label: "Invoice Line Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${overdue_invoices.invoice_id} = ${fact_invoice_line_item.invoice_id} ;;
   }
 }
 
