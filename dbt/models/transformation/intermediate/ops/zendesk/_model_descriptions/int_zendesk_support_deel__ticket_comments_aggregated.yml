@@ -20,6 +20,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__agent_comments_list") }}
 
+      - name: agent__public_comments_list
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__agent_public_comments_list") }}
+
+      - name: agent_internal_comments_list
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__agent_internal_comments_list") }}
+
       - name: all_comments_list
         description: |
           {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__all_comments_list") }}

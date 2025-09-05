@@ -62,6 +62,8 @@ all_comments_aggregated as (
         max(case when role = 'agent' then created end) as last_agent_comment_created_at,
         max(case when role = 'end-user' then created end) as last_requester_comment_created_at,
         listagg(iff(role = 'agent', body, null), ' | ') within group (order by created) as agent_comments_list,
+        listagg(iff(role = 'agent' and is_public = true, body, null), ' | ') within group (order by created) as agent_public_comments_list,
+        listagg(iff(role = 'agent' and is_public = false, body, null), ' | ') within group (order by created) as agent_internal_comments_list,
         listagg(iff(role = 'end-user', body, null), ' | ') within group (order by created) as requester_comments_list,
         listagg(body, ' | ') within group (order by created) as all_comments_list
     from base_conversation
@@ -111,6 +113,8 @@ final as (
 
         -- Semi structured data
         a.agent_comments_list,
+        a.agent_public_comments_list,
+        a.agent_internal_comments_list,
         a.requester_comments_list,
         a.all_comments_list
 

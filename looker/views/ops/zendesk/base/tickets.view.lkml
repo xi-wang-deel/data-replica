@@ -2211,6 +2211,22 @@ view: tickets{
       description: "List of all comments (both Internal & Public) left on the ticket by requesters or agents. This dimension provides a comprehensive view of interactions and should be only used with a 'contains' filter to search for specific comments within the comments list."
     }
 
+    dimension: agent_internal_comments_list {
+      group_label: "Comments - Internal"
+      label: "Agent - Internal Comments Aggregated"
+      type: string
+      sql: ${TABLE}.agent_internal_comments_list;;
+      description: "List of all Internal comments left on the ticket by agents. This dimension provides a comprehensive view of interactions and should be only used with a 'contains' filter to search for specific comments within the comments list."
+    }
+
+    dimension: agent_public_comments_list {
+      group_label: "Comments - Public"
+      label: "Agent - Public Comments Aggregated"
+      type: string
+      sql: ${TABLE}.agent_public_comments_list;;
+      description: "List of all Public comments left on the ticket by agents. This dimension provides a comprehensive view of interactions and should be only used with a 'contains' filter to search for specific comments within the comments list."
+    }
+
     dimension_group: last_agent_comment_created_at {
       group_label: "Comments - All(Public/Internal)"
       label: "Agent - Last Comment At"
@@ -2840,11 +2856,45 @@ view: tickets{
       sql: ${TABLE}.admin_tag ;;
       description: "Admin category tag assigned in ticket"
     }
-    dimension: is_paygroup_tag_in_admin {
+
+    dimension: is_org_tagged_paygroup_in_admin {
+      label: "Is Org tagged 'Paygroup'?"
       group_label: "Admin Tags"
       type: yesno
-      sql: ${TABLE}.is_paygroup_tag_in_admin ;;
-      description:  "Identifies tickets from organizations with paygroup tags in Admin ('paygroup', 'pay group customer')"
+      sql: ${TABLE}.is_org_tagged_paygroup_in_admin ;;
+      description: "Indicates whether the organization linked to the ticket is tagged as Paygroup in admin."
+    }
+
+    dimension: is_org_tagged_ab_test_control_group_in_admin {
+      label: "Is Org tagged 'AB Test Control Group'?"
+      group_label: "Admin Tags"
+      type: yesno
+      sql: ${TABLE}.is_org_tagged_ab_test_control_group_in_admin ;;
+      description: "Indicates whether the organization linked to the ticket is tagged as part of the AB test control group in admin."
+    }
+
+    dimension: is_org_tagged_ab_test_experimental_group_in_admin {
+      label: "Is Org tagged 'AB Test Experimental Group'?"
+      group_label: "Admin Tags"
+      type: yesno
+      sql: ${TABLE}.is_org_tagged_ab_test_experimental_group_in_admin ;;
+      description: "Indicates whether the organization linked to the ticket is tagged as part of the AB test experimental group in admin."
+    }
+
+    dimension: org_tagged_ab_test_control_group_in_admin_at {
+      label: "Org tagged 'AB Test Control Group' At"
+      group_label: "Admin Tags"
+      type: time
+      sql: ${TABLE}.org_tagged_ab_test_control_group_in_admin_at ;;
+      description: "The timestamp when the organization linked to the ticket was tagged as part of the AB test control group in admin."
+    }
+
+    dimension: org_tagged_ab_test_experimental_group_in_admin_at {
+      label: "Org tagged 'AB Test Experimental Group' At"
+      group_label: "Admin Tags"
+      type: time
+      sql: ${TABLE}.org_tagged_ab_test_experimental_group_in_admin_at ;;
+      description: "The timestamp when the organization linked to the ticket was tagged as part of the AB test experimental group in admin."
     }
 
     dimension: tags {

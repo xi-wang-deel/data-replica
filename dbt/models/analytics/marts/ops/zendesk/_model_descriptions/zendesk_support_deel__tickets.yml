@@ -314,6 +314,14 @@ models:
       description: |
         {{ doc("zendesk_support_deel__tickets__all_comments_list") }}
 
+    - name: agent__public_comments_list
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__agent_public_comments_list") }}
+
+    - name: agent_internal_comments_list
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__agent_internal_comments_list") }}
+
     - name: enduser_abandoned_after_5m_frt
       description: |
         {{ doc("zendesk_support_deel__tickets__enduser_abandoned_after_5m_frt") }}
@@ -722,9 +730,25 @@ models:
       description: |
         {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_norah_spam") }}
 
-    - name: is_paygroup_tag_in_admin
+    - name: is_org_tagged_paygroup_in_admin
       description: |
-        {{ doc("int_zendesk_support_deel__tickets__is_paygroup_tag_in_admin") }}
+        {{ doc("int_zendesk_support_deel__tickets__is_org_tagged_paygroup_in_admin") }}
+
+    - name: is_org_tagged_ab_test_control_group_in_admin
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets__is_org_tagged_ab_test_control_group_in_admin") }}
+
+    - name: is_org_tagged_ab_test_experimental_group_in_admin
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets__is_org_tagged_ab_test_experimental_group_in_admin") }}
+
+    - name: org_tagged_ab_test_control_group_in_admin_at
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets__org_tagged_ab_test_control_group_in_admin_at") }}
+
+    - name: org_tagged_ab_test_experimental_group_in_admin_at
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets__org_tagged_ab_test_experimental_group_in_admin_at") }}
 
     - name: is_poa_approved
       description: |

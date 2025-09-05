@@ -560,7 +560,9 @@ select
     t.is_fastlane_declined,
     t.tags_l2_confirmed,
     t.ticket_linked_organization_id,
-    t.is_paygroup_tag_in_admin,
+    t.is_org_tagged_paygroup_in_admin,
+    t.is_org_tagged_ab_test_control_group_in_admin,
+    t.is_org_tagged_ab_test_experimental_group_in_admin,
     t.tags_escalated_to_phone_support,
     t.ih_reason_coaching_opportunity,
     t.ih_reason_enablement_opportunity,
@@ -644,6 +646,8 @@ select
     t.last_agent_comment_created_at,
     t.first_requester_comment_created_at,
     t.last_requester_comment_created_at,
+    t.org_tagged_ab_test_control_group_in_admin_at,
+    t.org_tagged_ab_test_experimental_group_in_admin_at,
     escalated_from.created_at as ticket_escalated_from_created_at,
     metric.agent_work_time_breached_at,
     metric.requester_wait_time_breached_at,
@@ -664,6 +668,8 @@ select
 
     -- Semi-structured data
     t.agent_comments_list,
+    t.agent_public_comments_list,
+    t.agent_internal_comments_list,
     t.requester_comments_list,
     t.all_comments_list
 

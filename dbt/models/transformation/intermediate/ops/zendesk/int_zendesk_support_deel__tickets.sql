@@ -106,10 +106,16 @@ satisfaction_ratings as (
     group by all
 ),
 
-paygroup_admin_tags as ( --CTE to get organizations tagged as paygroup in Admin
-    select distinct cast(organization_id as varchar) as organization_id
+admin_tags as ( --CTE to get organizations tags in Admin
+    select
+        cast(organization_id as varchar) as organization_id,
+        boolor_agg(tag_id in ({{ paygroup_tag_ids() }})) as is_org_tagged_paygroup_in_admin,
+        max(iff(tag_id = '512', true, false)) as is_org_tagged_ab_test_control_group_in_admin,
+        max(iff(tag_id = '513', true, false)) as is_org_tagged_ab_test_experimental_group_in_admin,
+        max(iff(tag_id = '512', tag_assigned_at, null)) as org_tagged_ab_test_control_group_in_admin_at,
+        max(iff(tag_id = '513', tag_assigned_at, null)) as org_tagged_ab_test_experimental_group_in_admin_at
     from {{ ref('product_admin_tags') }}
-    where tag_id in ({{ paygroup_tag_ids() }})
+    group by organization_id
 ),
 
 int_contracts as (
@@ -543,7 +549,11 @@ final as (
         tg.is_tagged__1_zd_incident_min_at as tag_l1_incident_at,
         tg.is_tagged_escalation_declined_min_at as tag_escalation_declined_at,
         tg.is_tagged__1_zd_incident_reviewed_at_min_at as tag_l1_incident_reviewed_at,
-        iff(admin_tags.organization_id is not null, true, false) as is_paygroup_tag_in_admin,
+        admin_tags.is_org_tagged_paygroup_in_admin,
+        admin_tags.is_org_tagged_ab_test_control_group_in_admin,
+        admin_tags.is_org_tagged_ab_test_experimental_group_in_admin,
+        admin_tags.org_tagged_ab_test_control_group_in_admin_at,
+        admin_tags.org_tagged_ab_test_experimental_group_in_admin_at,
         case
             when
                 t.all_tags_aggregated ilike '%withdrawals__rfi%'
@@ -621,6 +631,8 @@ final as (
         comments.last_agent_comment_created_at,
         comments.last_requester_comment_created_at,
         comments.agent_comments_list,
+        comments.agent_public_comments_list,
+        comments.agent_internal_comments_list,
         comments.requester_comments_list,
         comments.all_comments_list,
         comments.number_of_attachments,
@@ -639,7 +651,7 @@ final as (
             on t.ticket_id = field_history.ticket_id
         left join tickets_field_history_aggregated as escalated_gp
             on t.escalated_side_ticket_id = escalated_gp.ticket_id
-        left join paygroup_admin_tags as admin_tags
+        left join admin_tags as admin_tags
             on tg.ticket_linked_organization_id = admin_tags.organization_id
         left join satisfaction_ratings as csat
             on t.ticket_id = csat.ticket_id

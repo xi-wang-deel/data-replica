@@ -184,8 +184,24 @@ Indicates whether the ticket has a tag for no response from the user during revi
 Indicates whether the ticket is tagged with an upset client marker.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__tickets__is_paygroup_tag_in_admin %}
+{% docs int_zendesk_support_deel__tickets__is_org_tagged_paygroup_in_admin %}
 Indicates whether the organization linked to the ticket is tagged as Paygroup in admin
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__is_org_tagged_ab_test_control_group_in_admin %}
+Indicates whether the organization linked to the ticket is tagged as part of the AB test control group in admin
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__is_org_tagged_ab_test_experimental_group_in_admin %}
+Indicates whether the organization linked to the ticket is tagged as part of the AB test experimental group in admin
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__org_tagged_ab_test_control_group_in_admin_at %}
+The timestamp when the organization linked to the ticket was tagged as part of the AB test control group in admin
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__org_tagged_ab_test_experimental_group_in_admin_at %}
+The timestamp when the organization linked to the ticket was tagged as part of the AB test experimental group in admin
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__tickets__custom_fincrime_ops_case_category %}

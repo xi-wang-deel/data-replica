@@ -19,8 +19,6 @@ include: "/looker/views/ops/jira/*/*fact_jira_slas.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 
-include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
-
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
 include: "/looker/views/success/base/gainsight_call_to_action.view.lkml"
@@ -245,14 +243,6 @@ explore: tickets {
     type: left_outer
     sql_on: coalesce(${requester.profile_organization_id}, ${tickets.ticket_linked_organization_id}) = ${organization.id} ;;
     relationship: one_to_one
-  }
-
-  join: organization_tags {
-    from: fact_admin_tags
-    type: left_outer
-    sql_on: ${organization.organization_id} = ${organization_tags.organization_id} ;;
-    relationship: many_to_one
-    fields: [organization_tags.tag_id, organization_tags.tag_assigned_date]
   }
 
   join: enduser_profile {

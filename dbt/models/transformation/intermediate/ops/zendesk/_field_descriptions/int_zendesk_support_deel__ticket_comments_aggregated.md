@@ -12,6 +12,14 @@ List of all public comments left on the ticket by an end user. This is primarily
 List of all public comments left on the ticket by any user. This is primarily used for filtering in Looker.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__agent_public_comments_list %}
+List of all public comments left on the ticket by agents. This is primarily used for filtering in Looker.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__agent_internal_comments_list %}
+List of all internal comments left on the ticket by agents. This is primarily used for filtering in Looker.
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_public_comments %}
 The total number of public comments left on the ticket by an agent. This metric includes only the publicly visible comments made by agents handling the ticket.
 {% enddocs %}
