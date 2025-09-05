@@ -6152,6 +6152,97 @@ view: dim_eor_contracts {
     sql: ${TABLE}.is_dfs_contract ;;
   }
 
+  dimension: offer_letter_id {
+    type: string
+    group_label: "EOR Offer Letters"
+    description: "ID of the offer letter of the contract"
+    sql: ${TABLE}.offer_letter_id ;;
+
+  }
+
+  dimension_group: offer_letter_created_at {
+    type: time
+    group_label: "EOR Offer Letters"
+    timeframes: [time, date, week, month, year]
+    description: "Timestamp when the offer letter was created"
+    sql: ${TABLE}.offer_letter_created_at ;;
+
+  }
+
+  dimension_group: offer_letter_expires_at {
+    type: time
+    group_label: "EOR Offer Letters"
+    timeframes: [time, date, week, month, year]
+    description: "Timestamp when the offer letter expires"
+    sql: ${TABLE}.offer_letter_expires_at ;;
+
+  }
+
+  dimension_group: offer_letter_updated_at {
+    type: time
+    group_label: "EOR Offer Letters"
+    timeframes: [time, date, week, month, year]
+    description: "Timestamp when the offer letter is updated"
+    sql: ${TABLE}.offer_letter_updated_at ;;
+
+  }
+
+  dimension: offer_letter_experience {
+    type: string
+    group_label: "EOR Offer Letters"
+    description: "Type of the offer letter template"
+    sql: ${TABLE}.offer_letter_experience ;;
+
+  }
+
+  dimension: offer_letter_file_key {
+    type: string
+    group_label: "EOR Offer Letters"
+    description: "Key of the file in the storage system"
+    sql: ${TABLE}.offer_letter_file_key ;;
+
+  }
+
+  dimension: offer_letter_hide_fields {
+    type: string
+    group_label: "EOR Offer Letters"
+    description: "Array of fields that should be hidden in the offer letter"
+    sql: ${TABLE}.offer_letter_hide_fields ;;
+
+  }
+
+  dimension: offer_letter_rejection_reason {
+    type: string
+    group_label: "EOR Offer Letters"
+    description: "Reason why the offer letter was rejected"
+    sql: ${TABLE}.offer_letter_rejection_reason ;;
+
+  }
+
+  dimension: offer_letter_status {
+    type: string
+    group_label: "EOR Offer Letters"
+    description: "Current status of the offer letter"
+    sql: ${TABLE}.offer_letter_status ;;
+
+  }
+
+  dimension: offer_letter_option_id {
+    type: number
+    group_label: "EOR Offer Letters"
+    description: "Primary key for the offer letter options"
+    sql: ${TABLE}.offer_letter_option_id ;;
+
+  }
+
+  dimension: offer_letter_rejection_id {
+    type: number
+    group_label: "EOR Offer Letters"
+    description: "Primary key for the offer letter rejections"
+    sql: ${TABLE}.offer_letter_rejection_id ;;
+
+  }
+
 #}
 
 ##################
