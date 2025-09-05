@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__ops_hrx_urgent_assist_tracker
+    config:
+      group: ops
+    description: |
+
+      OPS Owner: HRX Team
+
+      This model is for staging data from the HRX urgent assist tracker Google Sheet.
+      It tracks urgent requests that are escalated to the HRX team and their resolution status.
+      
+      Source Google Sheet: https://docs.google.com/spreadsheets/d/1Ay2nLoBJMGTq9ZCQ1Yo149-F5DeQoTr6qMcFdxkJ2Y4/edit?gid=970496528#gid=970496528
+      
+      The data includes information about urgent assist requests, escalation reasons, assigned managers,
+      resolution status, and timing metrics for tracking team performance.
+
+    columns:
+      - name: hrx_urgent_assist_tracker_id
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_urgent_assist_tracker_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hrx_urgent_request_slack_link
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_urgent_request_slack_link") }}
+
+      - name: hrx_urgent_request_escalation_reason
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_urgent_request_escalation_reason") }}
+
+      - name: hrx_ops_manager_on_call
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_ops_manager_on_call") }}
+
+      - name: hrx_reject_reason
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_reject_reason") }}
+
+      - name: hrx_remarks
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_remarks") }}
+
+      - name: hrx_status
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_status") }}
+
+      - name: hrx_urgent_topic
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_urgent_topic") }}
+
+      - name: hrx_real_issue_yn
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_real_issue_yn") }}
+
+      - name: hrx_urgent_request_close_time_raw
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_urgent_request_close_time_raw") }}
+
+      - name: hrx_urgent_request_review_time_raw
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_urgent_request_review_time_raw") }}
+
+      - name: hrx_data_ingested_at
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_data_ingested_at") }}

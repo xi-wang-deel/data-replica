@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: int_slack_deel__ops_urgent_requests
+    config:
+      group: ops
+    description: |
+
+      OPS Owner: Mohamed Tantawy (mohamed.tantawy@deel.com)
+
+      This model is for storing data for gsheet tracking slack channel ID C07A87X3867 urgent requests workflow.
+      Gsheet documentation link: https://docs.google.com/spreadsheets/d/1hZfcxvEdtlXD8Ma-r9d9swNhPFitMT_iu5NsIQ9IND8/edit?gid=1451775280#gid=1451775280
+      
+
+    columns:
+      - name: urgent_request_id
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: urgent_request_escalation_reason
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_escalation_reason") }}
+
+      - name: urgent_request_root_cause
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_root_cause") }}
+
+      - name: urgent_request_team
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_team") }}
+
+      - name: urgent_request_slack_link
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_slack_link") }}
+
+      - name: urgent_request_priority
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_priority") }}
+
+      - name: urgent_request_submitted_by
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_submitted_by") }}
+
+      - name: hrx_ops_manager_on_call
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_ops_manager_on_call") }}
+
+      - name: hrx_reject_reason
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_reject_reason") }}
+
+      - name: hrx_urgent_topic
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_hrx_urgent_assist_tracker__hrx_urgent_topic") }}
+
+      - name: urgent_request_reassignment_count
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_reassignment_count") }}
+
+      - name: urgent_request_is_non_urgent
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_is_non_urgent") }}
+
+      - name: hrx_is_closed
+        description: |
+          {{ doc("base_slack_deel__hrx_urgent_assist_tracker__hrx_is_closed") }}
+
+      - name: urgent_request_created_at
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_created_at") }}
+
+      - name: urgent_request_first_reply_at
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_first_reply_at") }}
+
+      - name: urgent_request_resolved_at
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_resolved_at") }}
+
+      - name: hrx_closed_at
+        description: |
+          {{ doc("base_slack_deel__hrx_urgent_assist_tracker__hrx_closed_at") }}
+
+      - name: hrx_manager_slack_user_id
+        description: |
+          {{ doc("stg_slack_deel__users__slack_user_id") }}
+
+      - name: hrx_manager_first_name
+        description: |
+          {{ doc("stg_slack_deel__users__profile_first_name") }}
+
+      - name: hrx_manager_last_name
+        description: |
+          {{ doc("stg_slack_deel__users__profile_last_name") }}
+
+      - name: hrx_manager_full_name
+        description: |
+          {{ doc("int_slack_deel__ops_urgent_requests__hrx_manager_full_name") }}
+
+      - name: hrx_manager_email
+        description: |
+          {{ doc("stg_slack_deel__users__profile_email") }}
+
+      - name: urgent_request_country
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_country") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests___fivetran_synced") }}

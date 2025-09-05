@@ -117,3 +117,5 @@ sources:
       - name: ops_payroll_engines_cost_per_payslip
       - name: ops_performance_kpis
       - name: ops_p4p_manager_ratings
+      - name: hrx_urgent_assist_tracker
+      - name: gsc_onb_watchman_schedule
