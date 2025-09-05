@@ -75,3 +75,7 @@ models:
       - name: worker_cost_usd
         description: |
           {{ doc("fact_ops_headcount_support_rate__worker_cost_usd") }}
+
+      - name: subteam
+        description: |
+          {{ doc("stg_google_sheets_deel__deel_employee_subteam_mapping__subteam") }}

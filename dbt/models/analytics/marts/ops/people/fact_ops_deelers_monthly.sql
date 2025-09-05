@@ -58,6 +58,9 @@ final as (
         manager_simplified_job_title,
         role_type,
 
+        -- Numerics
+        monthly_role_type_count,
+
         -- Dates
         base_month,
 

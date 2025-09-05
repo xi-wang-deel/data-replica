@@ -66,7 +66,9 @@ headcount_with_role_type as (
             when base_month = date_trunc(month, current_date) and base_date = current_date
                 then not was_terminated_this_month_remove_contract_change
         end as is_active_end_of_month_or_now,
-        count_if(is_active_end_of_month_or_now) over (partition by ops_department, simplified_job_title, base_month) as monthly_role_type_count,
+        count_if(is_active_end_of_month_or_now)
+            over (partition by ops_department, coalesce(ops_subteam, 'NA'), simplified_job_title, base_month)
+            as monthly_role_type_count,
         case
             -- this should obscure any role titles that have less than 3 people working in them by grouping together as "other".
             -- the reason for this is to protect the salary data
@@ -128,6 +130,7 @@ final as (
 
         -- Numerics
         ooo.weeks_out as ooo_weeks_out,
+        headcount.monthly_role_type_count,
 
         -- Dates
         headcount.base_month,

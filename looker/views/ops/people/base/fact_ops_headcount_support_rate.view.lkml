@@ -51,6 +51,13 @@ view: fact_ops_headcount_support_rate {
       sql: ${TABLE}.department ;;
       description: "Company departments, this is normally a tier 3 department, but sometimes takes Tier 2."
     }
+    dimension: subteam {
+      label: "Subteam"
+      group_label: "1 -  Department"
+      type: string
+      sql: ${TABLE}.subteam ;;
+      description: "Subteam of the ops department."
+    }
     dimension: headcount {
       label: "Headcount #"
       group_label: "1 -  Department"

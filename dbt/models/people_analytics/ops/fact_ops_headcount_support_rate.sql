@@ -30,8 +30,8 @@ internal_department_costs as (
     select
         *,
         ops_department as department, -- refactor department to take the org restructure into account
-        --         coalesce(ops_subteam, 'NA') as subteam,
-        sum(headcount) over (partition by department, simplified_job_title, base_month) as monthly_role_type_count,
+        coalesce(ops_subteam, 'NA') as subteam,
+        sum(headcount) over (partition by department, simplified_job_title, subteam, base_month) as monthly_role_type_count,
         case
             -- this should obscure any role titles that have less than 3 people working in them by grouping together as "other".
             -- the reason for this is to protect the salary data
@@ -115,7 +115,7 @@ monthly_ai_workload_tasks as (
 monthly_headcount as (
     select
         ops_department as department,
-        --         coalesce(ops_subteam, 'NA') as subteam,
+        coalesce(ops_subteam, 'NA') as subteam,
         role_type,
         base_month,
         is_active_role_type,
@@ -130,7 +130,7 @@ monthly_headcount as (
 monthly_worker_cost as (
     select
         department,
-        --         subteam,
+        subteam,
         base_month,
         role_type,
         sum(headcount) as worker_cost_headcount,
@@ -146,7 +146,7 @@ joined as (
         -- Strings
         hc.department,
         hc.role_type,
-        --         hc.subteam,
+        hc.subteam,
 
         -- Numerics
         hc.headcount,
@@ -185,7 +185,7 @@ joined as (
             on
                 hc.base_month = cost.base_month
                 and hc.department = cost.department
-                --                 and (hc.subteam = cost.subteam or cost.subteam is null)
+                and hc.subteam = cost.subteam
                 and hc.role_type = cost.role_type
         left join monthly_support_cases as sc
             on
@@ -206,7 +206,7 @@ joined as (
         -- Strings
         ai.department,
         ai.role_type,
-        --         null as ops_subteam,
+        null as subteam,
 
         -- Numerics
         1 as headcount,
@@ -247,7 +247,7 @@ joined as (
         -- Strings
         ai_tasks.team as department,
         ai_tasks.role_type,
-        --         null as ops_subteam,
+        null as subteam,
 
         -- Numerics
         1 as headcount,
@@ -286,12 +286,12 @@ joined as (
 final as (
     select
         -- Primary key
-        {{ dbt_utils.generate_surrogate_key(['month', 'role_type', 'department']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['month', 'role_type', 'department', 'subteam']) }} as unique_key,
 
         -- Strings
         department,
         role_type,
-        --         subteam,
+        subteam,
 
         -- Numerics
         headcount,
