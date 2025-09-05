@@ -52,6 +52,8 @@ with final as (
         prepaid_billing_credits_amount_usd,
         credits_amount_usd,
         invoice_credit_amount_dif,
+        original_invoice_amount_usd,
+        original_invoice_amount_lc,
 
         -- Booleans
         is_eor_invoice,

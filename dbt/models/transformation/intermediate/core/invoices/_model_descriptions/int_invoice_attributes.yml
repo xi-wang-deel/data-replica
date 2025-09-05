@@ -238,3 +238,11 @@ models:
       - name: is_partially_paid_with_credits
         description: |
           {{ doc("int_invoice_attributes__is_partially_paid_with_credits") }}
+
+      - name: original_invoice_amount_usd
+        description: |
+          {{ doc("int_invoice_attributes__original_invoice_amount_usd") }}
+
+      - name: original_invoice_amount_lc
+        description: |
+          {{ doc("int_invoice_attributes__original_invoice_amount_lc") }}

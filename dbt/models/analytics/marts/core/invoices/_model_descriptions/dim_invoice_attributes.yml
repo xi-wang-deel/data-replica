@@ -212,3 +212,11 @@ models:
       - name: estimated_settlement_at
         description: |
           {{ doc("int_invoice_attributes__estimated_settlement_at") }}
+
+      - name: original_invoice_amount_usd
+        description: |
+          {{ doc("int_invoice_attributes__original_invoice_amount_usd") }}
+
+      - name: original_invoice_amount_lc
+        description: |
+          {{ doc("int_invoice_attributes__original_invoice_amount_lc") }}

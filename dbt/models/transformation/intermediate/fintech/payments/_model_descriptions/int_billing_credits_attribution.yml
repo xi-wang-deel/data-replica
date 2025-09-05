@@ -69,6 +69,14 @@ models:
         description: |
           {{ doc("int_billing_credits_attribution__fee_credit_applied_usd") }}
 
-      - name: fee_credit_applied_usd
+      - name: amount_usd
         description: |
           {{ doc("int_billing_credits_attribution__amount_usd") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("int_billing_credits_attribution__cancelled_at") }}
+
+      - name: invoice_amount_lc
+        description: |
+          {{ doc("int_billing_credits_attribution__invoice_amount_lc") }}

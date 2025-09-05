@@ -200,3 +200,11 @@ Flags if an invoice is fully paid with credits
 {% docs int_invoice_attributes__is_partially_paid_with_credits %}
 Flags if an invoice is partially paid with credits
 {% enddocs %}
+
+{% docs int_invoice_attributes__original_invoice_amount_usd %}
+The original, invoice amount in USD. This is the amount of the invoice + the credits used, since if credits are used they are discounted from the final invoice amount.
+{% enddocs %}
+
+{% docs int_invoice_attributes__original_invoice_amount_lc %}
+The original, invoice amount in LC. This is the amount of the invoice + the credits used, since if credits are used they are discounted from the final invoice amount.
+{% enddocs %}

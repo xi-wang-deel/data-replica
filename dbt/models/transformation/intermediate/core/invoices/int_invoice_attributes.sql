@@ -438,24 +438,45 @@ credit_attribution as (
         invoice_id,
         listagg(credit_type) as credit_type,
         listagg(source) as source,
+        sum(amount) as credits_amount_lc,
         sum(amount_usd) as credits_amount_usd,
+        sum(coalesce(invoice_amount_lc, 0)) as invoice_amount_lc,
         sum(coalesce(invoice_amount_usd, 0)) as invoice_amount_usd
     from {{ ref('int_billing_credits_attribution') }}
+    where invoice_id is not null
     group by all
 ),
 
 credit_attribution_flags as (
     select
-        invoice_id,
-        credit_type,
-        source,
-        credits_amount_usd,
-        invoice_amount_usd,
-        abs(invoice_amount_usd) - abs(credits_amount_usd) as invoice_credit_amount_dif,
-        iff((invoice_credit_amount_dif != 0 AND invoice_amount_usd != 0), true, false) as is_partially_paid_with_credits,
+        ca.invoice_id,
+        ca.credit_type,
+        ca.source,
+        ca.credits_amount_usd,
+        ca.invoice_amount_usd,
+        round(
+            coalesce(coalesce(dbchr.prepaid_billing_credits_amount_usd, 0), coalesce(dbcsr.prepaid_billing_credits_amount_usd, 0)),
+            0)
+            as prepaid_billing_coalesced,
+        abs(ca.invoice_amount_usd) - abs(ca.credits_amount_usd) as invoice_credit_amount_dif,
+        iff((invoice_credit_amount_dif != 0 and ca.invoice_amount_usd != 0), true, false) as is_partially_paid_with_credits,
         -- in child invoices, amount can be 0 when an invoice is fully paid with credits
-        iff((credits_amount_usd != 0 and invoice_amount_usd = 0) or invoice_credit_amount_dif = 0, true, false) AS is_fully_paid_with_credits
-    from credit_attribution
+        iff((ca.credits_amount_usd != 0 and ca.invoice_amount_usd = 0) or invoice_credit_amount_dif = 0, true, false) as is_fully_paid_with_credits,
+        iff(
+            round(invoice_credit_amount_dif, 0) = 0 or prepaid_billing_coalesced = 0,
+            ca.invoice_amount_usd,
+            coalesce(ca.invoice_amount_usd + abs(ca.credits_amount_usd), 0))
+            as original_invoice_amount_usd,
+        iff(
+            round(invoice_credit_amount_dif, 0) = 0 or prepaid_billing_coalesced = 0,
+            ca.invoice_amount_lc,
+            coalesce(ca.invoice_amount_lc + abs(ca.credits_amount_lc), 0))
+            as original_invoice_amount_lc
+    from credit_attribution as ca
+        left join dbc_used_hourly_report as dbchr
+            on ca.invoice_id = dbchr.invoice_id
+        left join dbc_used_service_report as dbcsr
+            on ca.invoice_id = dbcsr.invoice_id
 ),
 
 invoice_contract_type_attributes as (
@@ -696,10 +717,12 @@ invoice_contract_type_attributes as (
         datediff('day', esd.estimated_settlement_at, i.money_received_at) as days_received_before_estimated,
         ca.credit_type as credit_balance_type,
         ca.source as credit_source,
-        ca.credits_amount_usd,
-        ca.invoice_credit_amount_dif,
-        ca.is_fully_paid_with_credits,
-        ca.is_partially_paid_with_credits
+        coalesce(ca.credits_amount_usd, 0) as credits_amount_usd,
+        coalesce(ca.invoice_credit_amount_dif, 0) as invoice_credit_amount_dif,
+        coalesce(ca.is_fully_paid_with_credits, false) as is_fully_paid_with_credits,
+        coalesce(ca.is_partially_paid_with_credits, false) as is_partially_paid_with_credits,
+        coalesce(ca.original_invoice_amount_usd, i.amount_usd) as original_invoice_amount_usd,
+        coalesce(ca.original_invoice_amount_lc, i.amount) as original_invoice_amount_lc
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -824,6 +847,8 @@ final as (
         prepaid_billing_credits_amount_usd,
         credits_amount_usd,
         invoice_credit_amount_dif,
+        original_invoice_amount_usd,
+        original_invoice_amount_lc,
 
         -- Booleans
         is_eor_invoice,
