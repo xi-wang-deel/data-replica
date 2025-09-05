@@ -124,6 +124,19 @@ def get_ingestion_config(environment: str = "PROD") -> list[dict]:
                 f"deel/{lower_environment}/materialization/snowflake/landing/mail_db/"
             ),
             "default_parallelism": 30
+        },
+        {
+            "source_db": "ddd_l2",
+            "snowflake_landing_database": landing_database,
+            "snowflake_raw_database": raw_database,
+            "snowflake_schema_pattern": "DDD_L2_STREAM",
+            "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
+            "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
+            "estuary_collection_prefix": f"deel/{lower_environment}/source/aurora_postgres/data/l2_replica/",
+            "estuary_materialization_prefix": (
+                f"deel/{lower_environment}/materialization/snowflake/landing/l2_replica/"
+            ),
+            "default_parallelism": 30
         }
     ]
 
