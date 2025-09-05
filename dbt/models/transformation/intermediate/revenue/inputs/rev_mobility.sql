@@ -217,6 +217,9 @@ final as (
         fx_rate,
         coalesce(case
             when
+            --invoices from 2022, manually adjusting once we can't fix the source from a long time ago
+                invoice_id in (6171069, 8020315, 9980738, 9961054) then 0
+            when
             --we had the mobility fee merged with eor in the past, so here we are bringing the amount charged for mobility and when we don't have, we use the mobility price
                 mobility_type = 'mobility_monthly_fee'
                 and is_mobility_fee_charged = true then coalesce(mobility_fee, mobility_management_fee)
@@ -226,6 +229,8 @@ final as (
             else report_total
         end, 0) as amount_charged_lc,
         coalesce(case
+            --invoices from 2022, manually adjusting once we can't fix the source from a long time ago
+            when invoice_id in (6171069, 8020315, 9980738, 9961054) then 0
             when
             ---we had the mobility fee merged with eor in the past, so here we are bringing the amount charged for mobility and when we don't have, we use the mobility price
                 mobility_type = 'mobility_monthly_fee'

@@ -216,8 +216,11 @@ eor_conversion as (
         end, 2) as management_fee_usd,
         coalesce(e.adjustments, 0) as adjustments,
         coalesce(e.adjustments / fx_rate, 0) as adjustments_usd,
-        case when management_fee > 0 then e.mobility_management_fee else 0 end as mobility_management_fee,
-        case when management_fee > 0 then e.mobility_management_fee_usd else 0 end as mobility_management_fee_usd,
+        --invoices from 2022, manually adjusting once we can't fix the source from a long time ago
+        case when e.invoice_id in (6171069, 8020315, 9980738, 9961054) then 0
+            when management_fee > 0 then e.mobility_management_fee else 0 end as mobility_management_fee,
+        case when e.invoice_id in (6171069, 8020315, 9980738, 9961054) then 0
+            when management_fee > 0 then e.mobility_management_fee_usd else 0 end as mobility_management_fee_usd,
         coalesce(e.immigration_fees, 0) as imm_fees,
         coalesce(e.immigration_fees / fx_rate, 0) as imm_fees_usd,
         coalesce(e.expense_fees, 0) as expense_fees,
