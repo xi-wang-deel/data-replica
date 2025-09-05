@@ -360,7 +360,7 @@ view: dim_invoice_attributes {
     type: number
     label: "Original Invoice Amount (USD)"
     description: "The original invoice amount in US Dollars."
-    value_format_name: usd  // Formats the number as $1,234.56
+    value_format: "#,##0.00" 
     sql: ${TABLE}.original_invoice_amount_usd ;;
   }
 
@@ -368,7 +368,7 @@ view: dim_invoice_attributes {
     type: number
     label: "Original Invoice Amount (Local Currency)"
     description: "The original invoice amount in the local currency."
-    value_format: "#,##0.00" // Generic format for two decimal places.
+    value_format: "#,##0.00" 
     sql: ${TABLE}.original_invoice_amount_lc ;;
   }
 
