@@ -61,7 +61,25 @@ final as (
         coalesce(post_performance.post_other_clicks, 0) as post_other_clicks,
         coalesce(post_performance.post_subscribers_gained, 0) as post_subscribers_gained,
         coalesce(post_performance.post_likes, 0) as post_likes,
-        coalesce(post_performance.post_dislikes, 0) as post_dislikes
+        coalesce(post_performance.post_dislikes, 0) as post_dislikes,
+        coalesce(post_performance.post_tag_comments, 0) as post_tag_comments,
+        coalesce(post_performance.post_tag_reactions, 0) as post_tag_reactions,
+        coalesce(post_performance.post_tag_shares, 0) as post_tag_shares,
+        coalesce(post_performance.post_tag_clicks, 0) as post_tag_clicks,
+        coalesce(post_performance.post_tag_video_views, 0) as post_tag_video_views,
+        coalesce(post_performance.post_tag_paid_video_views, 0) as post_tag_paid_video_views,
+        coalesce(post_performance.post_tag_organic_video_views, 0) as post_tag_organic_video_views,
+        coalesce(post_performance.post_tag_impressions, 0) as post_tag_impressions,
+        coalesce(post_performance.post_tag_paid_impressions, 0) as post_tag_paid_impressions,
+        coalesce(post_performance.post_tag_organic_impressions, 0) as post_tag_organic_impressions,
+        coalesce(post_performance.post_tag_engagements, 0) as post_tag_engagements,
+        coalesce(post_performance.post_tag_saves, 0) as post_tag_saves,
+        coalesce(post_performance.post_tag_story_replies, 0) as post_tag_story_replies,
+        coalesce(post_performance.post_tag_other_engagements, 0) as post_tag_other_engagements,
+        coalesce(post_performance.post_tag_other_clicks, 0) as post_tag_other_clicks,
+        coalesce(post_performance.post_tag_subscribers_gained, 0) as post_tag_subscribers_gained,
+        coalesce(post_performance.post_tag_likes, 0) as post_tag_likes,
+        coalesce(post_performance.post_tag_dislikes, 0) as post_tag_dislikes
     from profile_performance
     full outer join post_performance
         on profile_performance.unique_key = post_performance.unique_key

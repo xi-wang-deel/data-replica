@@ -95,6 +95,25 @@ final as (
         coalesce(post.post_subscribers_gained / post.num_post_tags, 0) as post_subscribers_gained,
         coalesce(post.post_likes / post.num_post_tags, 0) as post_likes,
         coalesce(post.post_dislikes / post.num_post_tags, 0) as post_dislikes,
+        -- Tag level metrics, inflated by the number of tags per post
+        coalesce(post.post_comments, 0) as post_tag_comments,
+        coalesce(post.post_reactions, 0) as post_tag_reactions,
+        coalesce(post.post_shares, 0) as post_tag_shares,
+        coalesce(post.post_clicks, 0) as post_tag_clicks,
+        coalesce(post.post_video_views, 0) as post_tag_video_views,
+        coalesce(post.post_paid_video_views, 0) as post_tag_paid_video_views,
+        coalesce(post.post_organic_video_views, 0) as post_tag_organic_video_views,
+        coalesce(post.post_impressions, 0) as post_tag_impressions,
+        coalesce(post.post_paid_impressions, 0) as post_tag_paid_impressions,
+        coalesce(post.post_organic_impressions, 0) as post_tag_organic_impressions,
+        coalesce(post.post_engagements, 0) as post_tag_engagements,
+        coalesce(post.post_saves, 0) as post_tag_saves,
+        coalesce(post.post_story_replies, 0) as post_tag_story_replies,
+        coalesce(post.post_other_engagements, 0) as post_tag_other_engagements,
+        coalesce(post.post_other_clicks, 0) as post_tag_other_clicks,
+        coalesce(post.post_subscribers_gained, 0) as post_tag_subscribers_gained,
+        coalesce(post.post_likes, 0) as post_tag_likes,
+        coalesce(post.post_dislikes, 0) as post_tag_dislikes
     from post_analytics_with_tags as post
     left join tags as tag
         on post.post_tag_id = tag.tag_id
