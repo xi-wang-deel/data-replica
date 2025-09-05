@@ -83,6 +83,7 @@ new_infra_pre_audit as (
             when u.crediting_role = 'Expansion' then true
             when u.crediting_role = 'New Business' and crediting_status = 'new' then true
             when u.crediting_role = 'Both' then true
+            when c.revenue_stream_id = '-1' and crediting_status = 'specialist' then true
             else false
         end as is_credit_status_due,
         case
