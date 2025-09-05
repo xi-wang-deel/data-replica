@@ -318,6 +318,18 @@ explore: dim_deel_employees_hris_cleaned {
     }
   }
 
+explore: access_test {
+  sql_always_where: 1 = 1
+
+  {% if access_test.enable_manager_filter_str._parameter_value == "'Yes'" %}
+  and contains(${manager_route_inclusive}, '{{ _user_attributes["name"] }}')
+  {% endif %}
+
+  {% if access_test.enable_hrbp_filter_str._parameter_value == "'Yes'" %}
+  and ${hr_business_partner} = '{{ _user_attributes["name"] }}'
+  {% endif %} ;;
+
+}
 
 
   ### SHARED SCHEMA EXPLORES ###
