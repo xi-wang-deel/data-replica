@@ -2301,6 +2301,25 @@ explore: organization {
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
   }
 
+  join: contract_profile {
+    from: dim_profile
+    type: left_outer
+    sql_on: ${contracts.worker_profile_id} = ${dim_profile.profile_id};;
+    relationship: many_to_one
+  }
+
+  join: hris_profiles {
+    from: dim_hris_profiles
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${contract_profile.users_id} = ${hris_profiles.user_id} ;;
+  }
+
+  join: fact_admin_tags {
+    relationship: one_to_many
+    sql_on: ${contracts.worker_profile_id} = ${fact_admin_tags.profile_id} ;;
+  }
+
   join: dim_signup_and_onboarding_contracts {
     type: left_outer
     relationship: one_to_one

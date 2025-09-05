@@ -24,41 +24,13 @@ models:
         description: |
           {{ doc("int_mobility_processes__agent_manager_name") }}
 
-      - name: agent_id
+      - name: agent_profile_id
         description: |
-          {{ doc("int_mobility_processes__agent_id") }}
+          {{ doc("int_mobility_processes__agent_profile_uuid") }}
 
       - name: case_id
         description: |
           {{ doc("int_mobility_cases__case_id") }}
-
-      - name: csm_agent_id
-        description: |
-          {{ doc("int_mobility_processes__csm_agent_id") }}
-
-      - name: gm_agent_id
-        description: |
-          {{ doc("int_mobility_processes__gm_agent_id") }}
-
-      - name: hrx_agent_id
-        description: |
-          {{ doc("int_mobility_processes__hrx_agent_id") }}
-
-      - name: hrx_agent
-        description: |
-          {{ doc("int_mobility_processes__hrx_agent") }}
-
-      - name: gm_agent
-        description: |
-          {{ doc("int_mobility_processes__gm_agent") }}
-
-      - name: gm_agent_manager_name
-        description: |
-          {{ doc("int_mobility_processes__gm_agent_manager_name") }}
-
-      - name: csm_agent
-        description: |
-          {{ doc("int_mobility_processes__csm_agent") }}
 
       - name: document_type_id
         description: |

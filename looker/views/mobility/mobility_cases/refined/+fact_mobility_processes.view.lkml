@@ -9,7 +9,7 @@ view: +fact_mobility_processes {
   set: detail {
     fields: [case_id,
       process_id,
-      gm_agent,
+      agent,
       process_type_name,
       process_status_name,
       is_closed]

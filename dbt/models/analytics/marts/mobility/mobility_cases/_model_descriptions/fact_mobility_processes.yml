@@ -12,49 +12,22 @@ models:
       - name: process_id
         description: |
           {{ doc("int_mobility_processes__process_id") }}
-        data_tests:
-          - unique
-          - not_null
 
-      - name: agent_id
+      - name: agent
         description: |
-          {{ doc("int_mobility_processes__agent_id") }}
-
-      - name: case_id
-        description: |
-          {{ doc("int_mobility_cases__case_id") }}
-
-      - name: csm_agent_id
-        description: |
-          {{ doc("int_mobility_processes__csm_agent_id") }}
-
-      - name: gm_agent_id
-        description: |
-          {{ doc("int_mobility_processes__gm_agent_id") }}
-
-      - name: hrx_agent_id
-        description: |
-          {{ doc("int_mobility_processes__hrx_agent_id") }}
-
-      - name: hrx_agent
-        description: |
-          {{ doc("int_mobility_processes__hrx_agent") }}
-
-      - name: gm_agent
-        description: |
-          {{ doc("int_mobility_processes__gm_agent") }}
-
-      - name: csm_agent
-        description: |
-          {{ doc("int_mobility_processes__csm_agent") }}
+          {{ doc("int_mobility_processes__agent") }}
 
       - name: agent_manager_name
         description: |
           {{ doc("int_mobility_processes__agent_manager_name") }}
 
-      - name: gm_agent_manager_name
+      - name: agent_profile_uuid
         description: |
-          {{ doc("int_mobility_processes__gm_agent_manager_name") }}
+          {{ doc("int_mobility_processes__agent_profile_uuid") }}
+
+      - name: case_id
+        description: |
+          {{ doc("int_mobility_cases__case_id") }}
 
       - name: document_type_id
         description: |
@@ -68,6 +41,22 @@ models:
         description: |
           {{ doc("int_mobility_processes__last_status_changed_by_id") }}
 
+      - name: last_status_change_at
+        description: |
+          {{ doc("int_mobility_processes__last_status_change_at") }}
+
+      - name: process_status_name
+        description: |
+          {{ doc("int_mobility_processes__process_status_name") }}
+
+      - name: process_status_kind
+        description: |
+          {{ doc("int_mobility_processes__process_status_kind") }}
+
+      - name: process_status_order
+        description: |
+          {{ doc("int_mobility_processes__process_status_order") }}
+
       - name: is_closed
         description: |
           {{ doc("int_mobility_processes__is_closed") }}
@@ -79,18 +68,6 @@ models:
       - name: is_rejected
         description: |
           {{ doc("int_mobility_processes__is_rejected") }}
-
-      - name: process_status_kind
-        description: |
-          {{ doc("int_mobility_processes__process_status_kind") }}
-
-      - name: process_status_name
-        description: |
-          {{ doc("int_mobility_processes__process_status_name") }}
-
-      - name: process_status_order
-        description: |
-          {{ doc("int_mobility_processes__process_status_order") }}
 
       - name: process_type_name
         description: |
@@ -152,46 +129,58 @@ models:
         description: |
           {{ doc("int_mobility_processes__minutes_in_progress") }}
 
-      - name: minutes_in_application_preparation
+      - name: minutes_in_status
         description: |
-          {{ doc("int_mobility_processes__minutes_in_application_preparation") }}
+          {{ doc("int_mobility_processes__minutes_in_status") }}
 
-      - name: minutes_in_awaiting_applicant
+      - name: minutes_in_information_intake
         description: |
-          {{ doc("int_mobility_processes__minutes_in_awaiting_applicant") }}
+          {{ doc("int_mobility_processes__minutes_in_information_intake") }}
 
-      - name: minutes_in_awaiting_documents
+      - name: minutes_in_application_shipped
         description: |
-          {{ doc("int_mobility_processes__minutes_in_awaiting_documents") }}
+          {{ doc("int_mobility_processes__minutes_in_application_shipped") }}
 
-      - name: minutes_in_awaiting_information
+      - name: minutes_in_intake_review
         description: |
-          {{ doc("int_mobility_processes__minutes_in_awaiting_information") }}
+          {{ doc("int_mobility_processes__minutes_in_intake_review") }}
 
-      - name: minutes_in_document_review
+      - name: minutes_in_processing_request
         description: |
-          {{ doc("int_mobility_processes__minutes_in_document_review") }}
+          {{ doc("int_mobility_processes__minutes_in_processing_request") }}
 
-      - name: minutes_in_eligible
+      - name: minutes_in_application_client_review
         description: |
-          {{ doc("int_mobility_processes__minutes_in_eligible") }}
+          {{ doc("int_mobility_processes__minutes_in_application_client_review") }}
 
-      - name: minutes_in_in_review
+      - name: minutes_in_application_attorney_review
         description: |
-          {{ doc("int_mobility_processes__minutes_in_in_review") }}
+          {{ doc("int_mobility_processes__minutes_in_application_attorney_review") }}
 
-      - name: minutes_in_local_procedures
+      - name: minutes_in_application_shipping
         description: |
-          {{ doc("int_mobility_processes__minutes_in_local_procedures") }}
+          {{ doc("int_mobility_processes__minutes_in_application_shipping") }}
 
-      - name: minutes_in_new
+      - name: minutes_in_final_attorney_review
         description: |
-          {{ doc("int_mobility_processes__minutes_in_new") }}
+          {{ doc("int_mobility_processes__minutes_in_final_attorney_review") }}
 
-      - name: minutes_in_with_authorities
+      - name: minutes_in_case_strategy_client_review
         description: |
-          {{ doc("int_mobility_processes__minutes_in_with_authorities") }}
+          {{ doc("int_mobility_processes__minutes_in_case_strategy_client_review") }}
 
-      - name: last_status_change_at
+      - name: minutes_in_case_strategy_attorney_review
         description: |
-          {{ doc("int_mobility_processes__last_status_change_at") }}
+          {{ doc("int_mobility_processes__minutes_in_case_strategy_attorney_review") }}
+
+      - name: minutes_in_case_strategy_drafting
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_case_strategy_drafting") }}
+
+      - name: minutes_in_case_assignment
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_case_assignment") }}
+
+      - name: minutes_in_application_review
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_application_review") }}

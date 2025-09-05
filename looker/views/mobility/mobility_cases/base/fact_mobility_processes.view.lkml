@@ -49,28 +49,10 @@ view: fact_mobility_processes {
     description: "Unique ID for the record"
   }
 
-  dimension: agent_id {
+  dimension: agent_profile_uuid {
     type: string
-    sql: ${TABLE}.agent_id ;;
+    sql: ${TABLE}.agent_profile_uuid ;;
     description: "ID of the agent assigned to the case"
-  }
-
-  dimension: hrx_agent_id {
-    type: string
-    sql: ${TABLE}.hrx_agent_id ;;
-    description: "Id of the HRX Agent supporting the process"
-  }
-
-  dimension: gm_agent_id {
-    type: string
-    sql: ${TABLE}.gm_agent_id ;;
-    description: "Id of the GM Agent supporting the process"
-  }
-
-  dimension: csm_agent_id {
-    type: string
-    sql: ${TABLE}.csm_agent_id ;;
-    description: "Id of the CSM Agent supporting the process"
   }
 
   dimension: agent {
@@ -79,34 +61,10 @@ view: fact_mobility_processes {
     description: "Agent assigned to the case"
   }
 
-  dimension: hrx_agent {
-    type: string
-    sql: ${TABLE}.hrx_agent ;;
-    description: "HRX Agent supporting the process"
-  }
-
-  dimension: gm_agent {
-    type: string
-    sql: ${TABLE}.gm_agent ;;
-    description: "GM Agent supporting the process"
-  }
-
-  dimension: gm_agent_manager_name {
-    type: string
-    sql: ${TABLE}.gm_agent_manager_name ;;
-    description: "Name of the Manager of the GM agent supporting the process"
-  }
-
   dimension: agent_manager_name {
     type: string
     sql: ${TABLE}.agent_manager_name ;;
     description: "Name of the Manager of the agent supporting the process"
-  }
-
-  dimension: csm_agent {
-    type: string
-    sql: ${TABLE}.csm_agent ;;
-    description: "CSM Agent supporting the process"
   }
 
   dimension: document_type_id {

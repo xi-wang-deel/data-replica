@@ -50,31 +50,36 @@ last_public_note as (
     qualify row_number() over (partition by process_id order by created_at desc) = 1
 ),
 
+agent_detail as (
+    select
+        a.agent_id,
+        pp.profile_uuid,
+        pp.signature as agent_name,
+        am.manager_name
+    from {{ ref('stg_deel_public__profile') }} as pp
+      left join {{ ref('stg_deel_mobility__agents') }} as a
+        on a.public_profile_id = pp.profile_uuid
+      left join {{ ref('int_deel_employees') }} as am
+        on pp.user_id = am.deel_user_id
+),
+
 final as (
     select
         -- ids
         process.process_id,
         process.case_id,
         coalesce(
-            process.active_agent_id,
-            process.gm_agent_id,
-            process.hrx_agent_id,
-            process.csm_agent_id
-        ) as agent_id,
-        process.hrx_agent_id,
-        process.gm_agent_id,
-        process.csm_agent_id,
+            ag_det.profile_uuid,
+            process.gm_agent_id
+        ) as agent_profile_uuid,
         coalesce(
-            agent_prof.signature,
-            gm_prof.signature,
-            hrx_prof.signature,
-            csm_prof.signature
+            ag_det.agent_name,
+            gm_prof.agent_name
         ) as agent,
-        agent_manager.manager_name as agent_manager_name,
-        hrx_prof.signature as hrx_agent,
-        gm_prof.signature as gm_agent,
-        deel_empl.manager_name as gm_agent_manager_name,
-        csm_prof.signature as csm_agent,
+        coalesce(
+            ag_det.manager_name,
+            gm_prof.manager_name
+        ) as agent_manager_name,
         process.document_type_id,
         process.legal_entity_id,
 
@@ -122,28 +127,14 @@ final as (
             on updates.process_status_id = status.process_status_id
         left join status_duration
             on process.process_id = status_duration.process_id
-        left join {{ ref('stg_deel_public__profile') }} as hrx_prof
-            on process.hrx_agent_id = hrx_prof.profile_uuid
-        left join {{ ref('stg_deel_public__profile') }} as gm_prof
+        left join agent_detail as gm_prof
             on process.gm_agent_id = gm_prof.profile_uuid
-        left join {{ ref('stg_deel_public__profile') }} as agent_prof
-            on process.active_agent_id = agent_prof.profile_uuid
-        left join {{ ref('stg_deel_public__profile') }} as csm_prof
-            on process.csm_agent_id = csm_prof.profile_uuid
+        left join agent_detail as ag_det
+            on process.active_agent_id = ag_det.agent_id
         left join first_strategy_status as fss
             on process.process_id = fss.process_id
         left join last_public_note as lpn
             on process.process_id = lpn.process_id
-        left join {{ ref('int_deel_employees') }} as deel_empl
-            on gm_prof.user_id = deel_empl.deel_user_id
-        left join {{ ref('int_deel_employees') }} as agent_manager
-            on
-                coalesce(
-                    agent_prof.user_id,
-                    gm_prof.user_id,
-                    hrx_prof.user_id,
-                    csm_prof.user_id
-                ) = agent_manager.deel_user_id
 
 )
 

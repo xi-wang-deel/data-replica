@@ -728,6 +728,13 @@ explore: dim_signup_and_onboarding_organization_steps {
     relationship: many_to_one
   }
 
+  join: fact_admin_tags {
+    from: fact_admin_tags
+    type: left_outer
+    sql_on: ${dim_organization.organization_id} = ${fact_admin_tags.organization_id} ;;
+    relationship: one_to_many
+  }
+
   join: dim_organization {
     from: dim_organization
     type: left_outer

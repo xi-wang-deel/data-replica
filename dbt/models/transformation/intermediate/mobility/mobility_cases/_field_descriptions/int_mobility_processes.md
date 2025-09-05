@@ -8,36 +8,8 @@ Name of the agent assigned to the case. Field is a coalesce of various agent fie
 Name of the Manager of the agent assigned to the case.
 {% enddocs %}
 
-{% docs int_mobility_processes__agent_id %}
+{% docs int_mobility_processes__agent_profile_uuid %}
 ID of the agent assigned to the case
-{% enddocs %}
-
-{% docs int_mobility_processes__csm_agent_id %}
-Id of the CSM Agent supporting the process
-{% enddocs %}
-
-{% docs int_mobility_processes__csm_agent %}
-Name of the csm agent supporting the process
-{% enddocs %}
-
-{% docs int_mobility_processes__gm_agent_id %}
-Id of the GM Agent supporting the process
-{% enddocs %}
-
-{% docs int_mobility_processes__gm_agent %}
-Name of the gm agent supporting the process
-{% enddocs %}
-
-{% docs int_mobility_processes__gm_agent_manager_name %}
-Name of the Manager of the GM agent supporting the process
-{% enddocs %}
-
-{% docs int_mobility_processes__hrx_agent_id %}
-Id of the HRX Agent supporting the process
-{% enddocs %}
-
-{% docs int_mobility_processes__hrx_agent %}
-Name of the hrx agent supporting the process
 {% enddocs %}
 
 {% docs int_mobility_processes__last_status_changed_by_id %}

@@ -281,7 +281,7 @@ explore:  deel_mobility_visa_applicants {
 
   join: mobility_vendor_cases {
     from: fact_mobility_vendor_cases
-    view_label: "Vendor Portal"
+    view_label: "MBP Vendor Cases"
     type: left_outer
     relationship: one_to_one
     sql_on: ${cases.case_id} = ${mobility_vendor_cases.case_id};;
@@ -289,8 +289,8 @@ explore:  deel_mobility_visa_applicants {
 
   join: mobility_vendors {
     from: fact_mobility_vendors
-    view_label: "Vendor Portal"
-    type: left_outer
+    view_label: "MBP Vendor Portal"
+    type: full_outer
     relationship: many_to_one
     sql_on: ${mobility_vendor_cases.vendor_id} = ${mobility_vendors.vendor_id};;
   }
@@ -351,7 +351,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP Process Agents"
     type: full_outer
     relationship: many_to_one
-    sql_on: ${processes.gm_agent_id} = ${process_agents.public_profile_id};;
+    sql_on: ${processes.agent_profile_uuid} = ${process_agents.public_profile_id};;
   }
 
   join: process_stage_duration {

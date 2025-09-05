@@ -172,6 +172,11 @@ view: +fact_mobility_cases {
       label: "Is Standalone"
       value: "is_standalone"
     }
+
+    allowed_value: {
+      label: "Is Vendor Portal"
+      value: "is_vendor_portal"
+    }
   }
 
 
@@ -203,6 +208,8 @@ view: +fact_mobility_cases {
       ${sub_region}
     {% elsif core_dimensions_parameter._parameter_value == 'current_process_status' %}
       ${current_process_status}
+    {% elsif core_dimensions_parameter._parameter_value == 'is_vendor_portal' %}
+      ${is_vendor_portal_case}
     {% elsif core_dimensions_parameter._parameter_value == 'is_standalone' %}
       ${is_standalone}
     {% else %}
