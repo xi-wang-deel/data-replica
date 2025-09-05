@@ -39,6 +39,12 @@ explore: fact_fee_balance_transactions {
     relationship: one_to_one
     sql_on: ${fact_fee_balance_transactions.fee_balance_transaction_id} = ${deel_billing_credits.balance_transaction_id} ;;
   }
+  join: customer_success_manager {
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
+  }
 }
 
 named_value_format: currency_value_format {
