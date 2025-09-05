@@ -159,6 +159,12 @@ explore: dim_deelers_information{
   view_label: "Deelers Information"
 }
 
+explore: dim_ta_openings{
+  label: "TA Openings"
+  description: "Model containing the openings coming from our ATS. Each row is an opening."
+  view_label: "TA Openings"
+}
+
 ####### BASE JOIN to add documentation to all Looker Explores #############
 
 explore: fact_looker_model_explores {
