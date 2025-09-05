@@ -61,6 +61,6 @@ looker_test_suite checkout --branch_name DR-123
 - **No Looker UI Required**: All operations are performed via command line - you never need to open Looker's web interface
 - **Automatic Branch Switching**: The `lint` command automatically switches to your specified branch before validation
 - **Chrome Integration**: This script works by automating Chrome browser interactions with Looker
-- **Authentication**: Ensure your Chrome profile is authenticated with Looker (default: `"Profile 1"`). To find your Chrome profile folder name: go to `chrome://version/` and check the "Profile Path" - the last part (e.g., `Profile 1`) is your folder name.
+- **Authentication**: Ensure your Chrome profile is authenticated with Looker (default: `"Profile 1"`, `"Profile 2"` or `"Default"`). To find your Chrome profile folder name: go to `chrome://version/` and check the "Profile Path" - the last part (e.g., `Profile 1`) is your folder name.
 - **Development Mode**: The script automatically enters Looker's development mode when needed
 

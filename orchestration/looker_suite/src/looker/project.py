@@ -42,7 +42,11 @@ class LookerProjectManager:
                     self.run_pull_active_branches()
                     continue
                 else:
-                    logging.error(f"Branch '{branch_name}' not found.")
+                    results = resp_data["operations"][0].get("results", [])
+                    error_message = "\n".join(results)
+                    if error_message == "base branch or ref required when checking out a new branch":
+                        error_message = f"Branch '{branch_name}' not found."
+                    logging.error(f"{error_message}")
                     sys.exit(1)
 
             last_commit = get_last_commit_unix(branch_name)
