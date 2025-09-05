@@ -24,6 +24,7 @@ view: metrics_ats__bu_product_org_daily {
 #{
 
   dimension: unique_key {
+    primary_key: yes
     type: string
     sql: ${TABLE}.unique_key ;;
     description: "A surrogate key generated from the combination of reporting_date and organization_id to uniquely identify each row."
