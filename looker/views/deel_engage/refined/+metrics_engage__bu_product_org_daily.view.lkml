@@ -594,4 +594,13 @@ view: +metrics_engage__bu_product_org_daily {
     sql: ${TABLE}.count_active_users_surveys ;;
     description: "The number of distinct users who performed any Survey-related action on the given date, including creation, submission and related assignments. If used across multiple dates the same user can be counted multiple times"
   }
+
+  measure: count_monthly_activated_workers {
+    label: "# Workers x Monthly"
+    group_label: "Core Metrics"
+    type: sum
+    sql: case when day(${TABLE}.reporting_date) = 1 then ${TABLE}.total_active_worker_users_count else 0 end;;
+    description: "The monthly sum of activated workers in Deel Engage - to be used with the reporting date"
+  }
+
 }

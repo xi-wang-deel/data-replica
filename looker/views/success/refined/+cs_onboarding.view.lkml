@@ -96,6 +96,26 @@ view:  +cs_onboarding {
 #}
 
 ##################
+#----DIMENSIONS----#
+##################
+
+#{
+
+  dimension: org_size_flag {
+    group_label: "Onboarding Metrics"
+    type: string
+    sql: case when ${TABLE}.sales_expected_total_quantity > 300 the 'Over 300 Workers'
+              when ${TABLE}.sales_expected_total_quantity > 100 then 'Over 100 Workers'
+              else '100 or Fewer Workers'
+          end ;;
+    description: "Shows the sales expected total quantity of workers that an org will have"
+    drill_fields: [success_plan_detail_v3*]
+  }
+
+
+#}
+
+##################
 #----MEASURES----#
 ##################
 

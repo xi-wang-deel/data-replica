@@ -72,4 +72,11 @@ view: +fact_deel_engage_user_activity_daily {
     description: "The sum of actions on a given day"
   }
 
+  measure: sum_number_of_actions {
+    label: "Total User Actions"
+    type: sum
+    sql: ${TABLE}.count_number_actions ;;
+    description: "The sum of actions on a given day"
+  }
+
 }
