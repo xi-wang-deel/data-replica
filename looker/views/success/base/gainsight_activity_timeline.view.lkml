@@ -31,6 +31,14 @@ view: gainsight_activity_timeline {
     description: "GS unique ID for the Activity Record"
   }
 
+  dimension: conversation_key {
+    group_label: "Activity Timeline Dimensions"
+    hidden: yes
+    type: string
+    sql: ${TABLE}.gong_conversation_key ;;
+    description: "ID for a gong conversation"
+  }
+
   dimension: organization_id {
     group_label: "Activity Timeline FK"
     type: string

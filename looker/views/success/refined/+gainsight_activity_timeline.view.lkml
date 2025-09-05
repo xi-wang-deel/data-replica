@@ -79,6 +79,7 @@ view:  +gainsight_activity_timeline {
       subject,
       duration_in_mins,
       source,
+      gong_scorecard.has_scorecard,
       is_conversation_host,
       external_participants_enriched,
       internal_participants

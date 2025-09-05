@@ -26,6 +26,7 @@ include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
+include: "/looker/views/deel_growth/sales/*/*gong_scorecard.view.lkml"
 
 include: "/looker/views/fintech/payments/*/*payment_issues.view.lkml"
 
@@ -395,12 +396,26 @@ explore: gainsight_activity_timeline {
     relationship: many_to_one
     sql_on: ${gainsight_activity_timeline.organization_id} = ${dim_organization.organization_id} ;;
   }
-  join: csm {
+  join: gong_scorecard {
+    view_label: "Gong Scorecard"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gainsight_activity_timeline.conversation_key} = ${gong_scorecard.conversation_key} ;;
+  }
+  join: gong_scorecard_giver {
     from: salesforce_users
-    view_label: "CSM Owner"
+    view_label: "Gong Scorecard Giver"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${gainsight_activity_timeline.sf_owner_id} = ${csm.user_id} ;;
+    sql_on: ${gong_scorecard.scorecard_giver_email} = ${gong_scorecard_giver.email} ;;
+  }
+  join: csm {
+    view_label: "CSM Owner"
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gainsight_activity_timeline.owner_email} = ${csm.email} ;;
+    sql_where: ${csm.cs_role} = 'csm' ;;
   }
   join: csm_manager {
     view_label: "CSM Manager"
