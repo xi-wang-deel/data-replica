@@ -45,8 +45,8 @@ def main():
     run_dbt = DbtCoreOperator(
         task_id="run_dbt",
         dbt_command="{{ params.bash_command }}",
-        on_failure_callback=dbt_post_execution_callback,
-        on_success_callback=dbt_post_execution_callback,
+        on_failure_callback=lambda context: dbt_post_execution_callback(context, send_failure_alerts=False),
+        on_success_callback=lambda context: dbt_post_execution_callback(context, send_failure_alerts=False),
     )
 
     run_bash = CustomBashOperator(
