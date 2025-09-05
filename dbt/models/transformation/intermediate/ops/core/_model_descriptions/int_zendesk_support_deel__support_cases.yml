@@ -368,3 +368,11 @@ models:
 
       - name: solved_excl_pf_issues_at
         description: "TBD"
+      
+      - name: length_first_ticket_comment
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__length_first_ticket_comment") }}
+      
+      - name: first_ticket_comment
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_ticket_comment") }}

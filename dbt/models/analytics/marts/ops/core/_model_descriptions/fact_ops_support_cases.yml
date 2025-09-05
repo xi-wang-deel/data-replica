@@ -309,3 +309,15 @@ models:
       - name: ai_number_of_requester_public_comments
         description: |
           {{ doc("int_deel_ai_chat_support_conversations__messages") }}
+
+      - name: first_requester_public_comment
+        description: |
+          {{ doc("fact_ops_support_cases__first_requester_public_comment") }}
+
+      - name: length_first_requester_public_comment
+        description: |
+          {{ doc("fact_ops_support_cases__length_first_requester_public_comment") }}
+
+      - name: requester_contact_number_rolling_30d
+        description: |
+          {{ doc("fact_ops_support_cases__requester_contact_number_rolling_30d") }}

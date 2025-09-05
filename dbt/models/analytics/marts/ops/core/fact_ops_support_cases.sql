@@ -107,7 +107,9 @@ joined as (
         zd.number_of_agent_internal_comments as zd_number_of_agent_internal_comments,
         zd.number_of_requester_internal_comments as zd_number_of_requester_internal_comments,
         zd.jira_number_of_agent_internal_comments,
-        deel_ai.messages as ai_number_of_requestor_public_comments
+        deel_ai.messages as ai_number_of_requestor_public_comments,
+        zd.first_ticket_comment as first_requester_public_comment,
+        zd.length_first_ticket_comment as length_first_requester_public_comment
     from
         int_zendesk_support_cases as zd
 
@@ -206,7 +208,9 @@ joined as (
         null as zd_number_of_agent_internal_comments,
         null as zd_number_of_requester_internal_comments,
         null as jira_number_of_agent_internal_comments,
-        messages as ai_number_of_requestor_public_comments
+        messages as ai_number_of_requestor_public_comments,
+        first_message as first_requester_public_comment,
+        length_first_message as length_first_requester_public_comment
     from
         int_deel_ai_conversations
 
@@ -310,6 +314,9 @@ final as (
         joined.zd_number_of_requester_internal_comments,
         joined.jira_number_of_agent_internal_comments,
         joined.ai_number_of_requestor_public_comments,
+        joined.first_requester_public_comment,
+        joined.length_first_requester_public_comment,
+        count(*) over (partition by joined.requester_email order by cast(joined.created_at as timestamp_ntz) range between interval '30 days' preceding and current row) as requester_contact_number_rolling_30d,
 
         -- Timestamps
         joined.created_at,

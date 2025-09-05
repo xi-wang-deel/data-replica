@@ -80,7 +80,9 @@ aggregates as (
         sum(cost_per_query) as conversation_ai_cost_usd,
         count(distinct conversation_pk_id) as messages,
         ticket_ids,
-        datediff('second', conversation_initiated_at, last_message_at) as chat_length_calendar_seconds
+        datediff('second', conversation_initiated_at, last_message_at) as chat_length_calendar_seconds,
+        min_by(question, message_created_at) as first_message,
+        length(min_by(question, message_created_at)) as length_first_message
 
     from chat_support_conversations_statuses
 
@@ -121,6 +123,8 @@ final as (
         a.conversation_ai_cost_usd,
         a.messages,
         aisat.final_sat_score as aisat_score,
+        a.first_message,
+        a.length_first_message,
 
         -- Booleans
         a.is_escalated_without_ticket,

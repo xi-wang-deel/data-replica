@@ -120,3 +120,10 @@ The total number of attachments left on the ticket by an agent.
 The total number of attachments left on the ticket by the requester.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__first_ticket_comment %}
+First comment made on the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__length_first_ticket_comment %}
+Length in characters of the comment made on the ticket
+{% enddocs %}

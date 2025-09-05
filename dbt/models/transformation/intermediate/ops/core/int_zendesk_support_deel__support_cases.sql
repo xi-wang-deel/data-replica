@@ -260,6 +260,7 @@ final as (
         end as case_type,
         root_ticket.ds_zd_rc_summary_1 as ai_ticket_issue_summary, -- zendesk ticket summary
         root_ticket.ds_zd_rc_itemised_1 as ai_ticket_issue_itemised, -- zendesk ticket itemised
+        root_ticket.first_ticket_comment,
 
         -- Numerics
         tm.movements,
@@ -319,6 +320,8 @@ final as (
         tm.number_of_agent_internal_comments,
         tm.number_of_requester_internal_comments,
         tm.jira_number_of_agent_internal_comments,
+
+        root_ticket.length_first_ticket_comment,
 
         -- Booleans
         (root_ticket.deel_ai_conversation_id is not null) as was_started_in_deel_inbox,

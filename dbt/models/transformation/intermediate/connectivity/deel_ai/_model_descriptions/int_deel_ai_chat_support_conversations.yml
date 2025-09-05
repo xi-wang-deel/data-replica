@@ -131,3 +131,11 @@ models:
       - name: messages
         description: |
           {{ doc("int_deel_ai_chat_support_conversations__messages") }}
+
+      - name: first_message
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__first_message") }}
+
+      - name: length_first_message
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__length_first_message") }}

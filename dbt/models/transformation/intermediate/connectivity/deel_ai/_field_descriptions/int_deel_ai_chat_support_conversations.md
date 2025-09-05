@@ -48,3 +48,10 @@ Total cost of AI chat (sum of all messages cost)
 Number of messages exchanged within the AI conversation
 {% enddocs %}
 
+{% docs int_deel_ai_chat_support_conversations__first_message %}
+First message sent by the user in the conversation
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__length_first_message %}
+Length in characters of the first message sent by the user in the conversation
+{% enddocs %}

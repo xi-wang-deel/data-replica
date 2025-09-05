@@ -33,3 +33,15 @@ For agent handled tickets, the source is zendesk_ticket_summary. Where a ticket 
 by both AI and Agent, we include only the summary from the agent conversation. This is because is some instances
 AI conversations are merely customers asking to speak to an agent, therefore they are not as descriptive.
 {% enddocs %}
+
+{% docs fact_ops_support_cases__first_requester_public_comment %}
+First comment made on the root ticket or AI conversation
+{% enddocs %}
+
+{% docs fact_ops_support_cases__length_first_requester_public_comment %}
+Length in characters of the first comment made on the root ticket or AI conversation
+{% enddocs %}
+
+{% docs fact_ops_support_cases__requester_contact_number_rolling_30d %}
+Support case number for the same requester in the previous rolling 30 days (including the last case)
+{% enddocs %}

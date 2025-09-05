@@ -54,6 +54,8 @@ all_comments_aggregated as (
         ticket_id,
         -- consider all comments types
         min(created) as first_comment_created_at,
+        min_by(body, created) as first_ticket_comment,
+        length(min_by(body, created)) as length_first_ticket_comment,
         min(case when role = 'agent' then created end) as first_agent_comment_created_at,
         min(case when role = 'end-user' then created end) as first_requester_comment_created_at,
         max(created) as last_comment_created_at,
@@ -73,7 +75,7 @@ final as (
         a.ticket_id,
 
         -- Strings
-
+        a.first_ticket_comment,
         -- Booleans
 
         -- Numerics
@@ -87,6 +89,7 @@ final as (
         coalesce(p.number_of_attachments, 0) as number_of_attachments,
         coalesce(p.number_of_agent_attachments, 0) as number_of_agent_attachments,
         coalesce(p.number_of_requester_attachments, 0) as number_of_requester_attachments,
+        coalesce(a.length_first_ticket_comment, 0) as length_first_ticket_comment,
 
         -- Timestamps
         p.first_public_comment_created_at,

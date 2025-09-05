@@ -1476,4 +1476,12 @@ models:
       - name: mobility_case_link
         description: |
           {{ doc("zendesk_support_deel_tickets__mobility_case_link") }}
+          
+      - name: length_first_ticket_comment
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__length_first_ticket_comment") }}
+      
+      - name: first_ticket_comment
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_ticket_comment") }}
 

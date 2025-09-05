@@ -626,6 +626,8 @@ final as (
         comments.number_of_attachments,
         comments.number_of_agent_attachments,
         comments.number_of_requester_attachments,
+        comments.first_ticket_comment,
+        comments.length_first_ticket_comment,
 
         submitter.email as submitter_email
 
