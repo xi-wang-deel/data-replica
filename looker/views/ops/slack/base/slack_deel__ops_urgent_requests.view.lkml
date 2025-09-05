@@ -158,6 +158,96 @@ view: slack_deel__ops_urgent_requests {
     description: "Timestamp for the resolution to the urgent request. This tracks the Total Resolution Time (FRT), which is the second or last button the team presses depending on the workflow setup."
   }
 
+  dimension: hrx_manager_slack_user_id {
+    hidden: yes
+    label: "HRX Manager Slack User ID"
+    group_label: "3 - HRX Requests Resolutions"
+    type: string
+    sql: ${TABLE}.hrx_manager_slack_user_id ;;
+    description: "Unique ID of the slack user"
+  }
+
+  dimension: hrx_ops_manager_on_call {
+    label: "Manager On Call"
+    group_label: "3 - HRX Requests Resolutions"
+    type: string
+    sql: ${TABLE}.hrx_ops_manager_on_call ;;
+    description: "The slack profile display name of the HRX operations manager on call handling the urgent request"
+  }
+
+  dimension: hrx_reject_reason {
+    label: "Reject Reason"
+    group_label: "3 - HRX Requests Resolutions"
+    type: string
+    sql: ${TABLE}.hrx_reject_reason ;;
+    description: "The reason provided when an urgent assist request is rejected"
+  }
+
+  dimension: hrx_urgent_topic {
+    label: "Urgent Topic"
+    group_label: "3 - HRX Requests Resolutions"
+    type: string
+    sql: ${TABLE}.hrx_urgent_topic ;;
+    description: "The topic or category of the urgent request (e.g., Onboarding, Offboarding, Not HRX Scope)"
+  }
+
+  dimension: hrx_manager_first_name {
+    label: "Manager First Name"
+    group_label: "3 - HRX Requests Resolutions"
+    type: string
+    sql: ${TABLE}.hrx_manager_first_name ;;
+    description: "First name of slack user"
+  }
+
+  dimension: hrx_manager_last_name {
+    label: "Manager Last Name"
+    group_label: "3 - HRX Requests Resolutions"
+    type: string
+    sql: ${TABLE}.hrx_manager_last_name ;;
+    description: "Last name of slack user"
+  }
+
+  dimension: hrx_manager_full_name {
+    label: "Manager Full Name"
+    group_label: "3 - HRX Requests Resolutions"
+    type: string
+    sql: ${TABLE}.hrx_manager_full_name ;;
+    description: "Full name of the HRX operations manager (concatenation of first and last name from Slack user profile)"
+  }
+
+  dimension: hrx_manager_email {
+    label: "Manager Email"
+    group_label: "3 - HRX Requests Resolutions"
+    type: string
+    sql: ${TABLE}.hrx_manager_email ;;
+    html: <a href="mailto:{{ value }}" target="_blank">{{ value }}</a> ;;
+    description: "Deel email address of the slack user"
+  }
+
+  dimension: hrx_is_closed {
+    label: "Is Closed"
+    group_label: "3 - HRX Requests Resolutions"
+    type: yesno
+    sql: ${TABLE}.hrx_is_closed ;;
+    description: "Boolean flag indicating whether the HRX urgent request has been closed (has a close timestamp). Used to filter for completed requests only."
+  }
+
+  dimension_group: hrx_closed_at {
+    label: "HRX Closed"
+    group_label: "3 - HRX Requests Resolutions"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hrx_closed_at ;;
+    description: "The parsed timestamp when the HRX urgent request was closed, standardized from various date formats found in the raw data"
+  }
 
 #}
 
