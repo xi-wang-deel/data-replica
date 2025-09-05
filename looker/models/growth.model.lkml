@@ -847,6 +847,9 @@ explore: account_user_lead_scoring_events {
   }
 }
 
+explore: social_marketing_platforms_performance {
+}
+
 explore: paid_channels_subregion_sqo_targets {
 }
 
