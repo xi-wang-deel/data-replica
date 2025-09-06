@@ -34,7 +34,10 @@ taa_data_base as (
         ss.summary['totalPayableHours']::float as leave_hours_taken,
         ss.effective_date
     from {{ ref('stg_deel_time_and_attendance__shifts') }} as ss
-    where ss.description not ilike 'RTDA%'
+    where
+        ss.description not ilike 'RTDA%'
+        and ss.description is not null
+        and ss.source != 'DEEL_TIME_TRACKING'
 ),
 
 taa_data_by_cycle as (
@@ -49,10 +52,10 @@ taa_data_by_cycle as (
         cyc.cycle_start_date,
         cyc.cycle_end_date
     from taa_data_base as taa
-    inner join cycle_date_base as cyc
-        on
-            taa.contract_id = cyc.contract_id
-            and taa.shift_date::date between cyc.cycle_start_date and cyc.cycle_end_date
+        inner join cycle_date_base as cyc
+            on
+                taa.contract_id = cyc.contract_id
+                and taa.shift_date::date between cyc.cycle_start_date and cyc.cycle_end_date
 ),
 
 taa_data_aggregated_by_cycle as (
