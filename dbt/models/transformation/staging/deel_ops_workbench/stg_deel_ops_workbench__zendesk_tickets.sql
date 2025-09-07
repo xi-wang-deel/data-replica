@@ -37,3 +37,7 @@ with final as (
 
 select *
 from final
+where zendesk_ticket_id not in (
+    '0000c01e-f351-42e5-a3f2-23cb1287133d',
+    '0003e18d-b513-43b6-ae2b-99d3ce331a26'
+)
