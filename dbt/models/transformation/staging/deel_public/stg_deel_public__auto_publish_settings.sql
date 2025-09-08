@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        id::string as id,
+        id::string as auto_publish_settings_id,
         payroll_event_id,
         legal_entity_id,
         toggled_by_user_id,

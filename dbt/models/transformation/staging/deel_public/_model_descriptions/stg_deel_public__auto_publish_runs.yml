@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_public__auto_publish_runs
+    config:
+      group: payroll
+    description:  |
+
+      Staging table that holds information on errors when payslips auto publishing ran
+
+    columns:
+      - name: auto_publish_run_id
+        description: |
+          {{ doc("stg_deel_public__auto_publish_runs__auto_publish_run_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: auto_publish_settings_id
+        description: |
+          {{ doc("stg_deel_public__auto_publish_runs__auto_publish_settings_id") }}
+
+      - name: errors_list
+        description: |
+          {{ doc("stg_deel_public__auto_publish_runs__errors_list") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__auto_publish_runs__created_at") }}
+
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public__auto_publish_runs__flow_published_at") }}
+
+      - name: run_at
+        description: |
+          {{ doc("stg_deel_public__auto_publish_runs__run_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__auto_publish_runs__updated_at") }}

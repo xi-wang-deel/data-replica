@@ -1,6 +1,6 @@
 # stg_deel_public__auto_publish_settings
 
-{% docs stg_deel_public__auto_publish_settings__id %}
+{% docs stg_deel_public__auto_publish_settings__auto_publish_settings_id %}
 ID of the schedule publish event
 {% enddocs %}
 

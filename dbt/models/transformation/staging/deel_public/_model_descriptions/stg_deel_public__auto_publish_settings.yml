@@ -9,9 +9,9 @@ models:
       Table Description: This table records events related to auto-publishing settings for payroll packages on a payroll cycle granular level.
 
     columns:
-      - name: id
+      - name: auto_publish_settings_id
         description: |
-          {{ doc("stg_deel_public__auto_publish_settings__id") }}
+          {{ doc("stg_deel_public__auto_publish_settings__auto_publish_settings_id") }}
         data_tests:
           - unique
           - not_null

@@ -454,3 +454,4 @@ sources:
     database: raw
     tables:
       - name: auto_withdrawals
+      - name: auto_publish_runs
