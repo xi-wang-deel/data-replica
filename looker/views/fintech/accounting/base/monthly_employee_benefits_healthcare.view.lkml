@@ -12,7 +12,7 @@ view: monthly_employee_benefits_healthcare {
 
 ## Owner: Mariia Khafizova ;;
 ## Created date: 2025-07-07 ;;
-## Updated date: 2025-09-03 ;;
+## Updated date: 2025-09-08 ;;
 ## Description: Monthly employee healthcare benefits data exported from ThanksBen and enriched. ;;
 
 #}
@@ -180,19 +180,12 @@ view: monthly_employee_benefits_healthcare {
     description: "5 USD fixed fee (unless total cost reported by allianz is <= 0)"
   }
 
-  dimension: allianz_net_amount {
+  dimension: allianz_net_amount_usd {
     type: number
     group_label: "Amounts"
-    sql: ${TABLE}.allianz_net_amount ;;
+    sql: ${TABLE}.allianz_net_amount_usd ;;
     value_format_name: usd
     description: "Allianz amount with fee (5 USD)"
-  }
-
-  dimension: exchange_rate {
-    type: number
-    sql: ${TABLE}.exchange_rate ;;
-    value_format_name: decimal_4
-    description: "Exchange rate from local currency to base currency"
   }
 
   dimension: invoice_health_allowance_plan_cost {

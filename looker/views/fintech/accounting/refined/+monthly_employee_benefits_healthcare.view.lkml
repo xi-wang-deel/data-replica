@@ -8,7 +8,7 @@ view: +monthly_employee_benefits_healthcare {
 
 ## Owner:'Mariia Khafizova' ;;
 ## Created date: 10/07/25
-## Updated date: 20/08/25
+## Updated date: 08/09/25
 
 
 ##################
@@ -16,13 +16,6 @@ view: +monthly_employee_benefits_healthcare {
 ##################
 
 #{
-
-  parameter: usd_toggle {
-    label: "Show amounts in USD?"
-    type: yesno
-    default_value: "yes"
-    description: "Use this field to switch between USD and LC amounts"
-  }
 
 #}
 
@@ -32,109 +25,15 @@ view: +monthly_employee_benefits_healthcare {
 
 #{
 
-  dimension: invoice_health_allowance_plan_cost_dynamic {
-    label: "Invoice plan cost"
-    type: number
-    group_label: "Dynamic amounts"
-    sql:
-    CASE
-      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NOT NULL THEN ${invoice_health_allowance_plan_cost} * ${exchange_rate}
-      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NULL THEN ${invoice_health_allowance_plan_cost_usd}
-      ELSE ${invoice_health_allowance_plan_cost}
-    END ;;
-    value_format_name: decimal_2
-    description: "Total amount invoiced for healthcare plan"
-  }
-
-  dimension: invoice_health_allowance_markup_dynamic {
-    label: "Invoice 5% markup"
-    type: number
-    group_label: "Dynamic amounts"
-    sql:
-    CASE
-      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NOT NULL THEN ${invoice_health_allowance_markup} * ${exchange_rate}
-      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NULL THEN ${invoice_health_allowance_markup_usd}
-      ELSE ${invoice_health_allowance_markup}
-    END ;;
-    value_format_name: decimal_2
-    description: "Markup on health insurance plan cost based on invoice calculated as 5% of total"
-  }
-
-  dimension: invoice_net_amount_dynamic {
-    label: "Invoice net amount"
-    type: number
-    group_label: "Dynamic amounts"
-    sql:
-    CASE
-      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NOT NULL THEN ${invoice_net_amount} * ${exchange_rate}
-      WHEN {% parameter usd_toggle %} AND ${exchange_rate} IS NULL THEN ${invoice_net_amount_usd}
-      ELSE ${invoice_net_amount}
-    END ;;
-    value_format_name: decimal_2
-    description: "Invoiced amount without the 5% markup"
-  }
-
-  dimension: allianz_total_cost_dynamic {
-    label: "Allianz plan cost"
-    type: number
-    group_label: "Dynamic amounts"
-    sql:
-    CASE
-      WHEN {% parameter usd_toggle %} THEN ${allianz_total_cost_usd}
-      ELSE ${allianz_total_cost_usd} / ${exchange_rate}
-    END ;;
-    value_format_name: decimal_2
-    description: "Allianz reported health insurance cost (including dependants)"
-  }
-
-  dimension: allianz_fee_dynamic {
-    label: "Allianz fee"
-    type: number
-    group_label: "Dynamic amounts"
-    sql:
-    CASE
-      WHEN {% parameter usd_toggle %} THEN ${allianz_fee_usd}
-      ELSE ${allianz_fee_usd} / ${exchange_rate}
-    END ;;
-    value_format_name: decimal_2
-    description: "Allianz fixed fee"
-  }
-
-  dimension: allianz_net_amount_dynamic {
-    label: "Allianz net amount"
-    type: number
-    group_label: "Dynamic amounts"
-    sql:
-    CASE
-      WHEN {% parameter usd_toggle %} THEN ${allianz_net_amount}
-      ELSE ${allianz_net_amount} / ${exchange_rate}
-    END ;;
-    value_format_name: decimal_2
-    description: "Allianz amount + 5 USD fixed fee"
-  }
-
-  dimension: full_contract_coverage_cost_dynamic {
-    label: "Contract plan cost"
-    type: number
-    group_label: "Dynamic amounts"
-    sql:
-    CASE
-      WHEN {% parameter usd_toggle %} THEN ${full_contract_coverage_cost_usd}
-      ELSE ${full_contract_coverage_cost_usd} / ${exchange_rate}
-    END ;;
-    value_format_name: decimal_2
-    description: "Full contract health insurance cost (including dependants)"
-  }
-
   dimension: diff_contract_allianz_dynamic {
     label: "Diff between contract and Allianz"
     type: number
-    group_label: "Dynamic amounts"
+    group_label: "Diffs"
     sql:
     CASE
-      WHEN ${full_contract_coverage_cost_dynamic} IS NULL THEN - ${allianz_net_amount_dynamic}
-      WHEN ${allianz_net_amount_dynamic} IS NULL THEN ${full_contract_coverage_cost_dynamic}
-      ELSE ${full_contract_coverage_cost_dynamic} - ${allianz_net_amount_dynamic}
+      WHEN ${full_contract_coverage_cost_usd} IS NULL THEN - ${allianz_net_amount_usd}
+      WHEN ${allianz_net_amount_usd} IS NULL THEN ${full_contract_coverage_cost_usd}
+      ELSE ${full_contract_coverage_cost_usd} - ${allianz_net_amount_usd}
     END;;
     value_format_name: decimal_2
     description: "Difference between contract and sum of Allianz plan cost and Allianz fee"
@@ -143,12 +42,12 @@ view: +monthly_employee_benefits_healthcare {
   dimension: diff_invoice_contract_dynamic {
     label: "Diff between contract and invoice"
     type: number
-    group_label: "Dynamic amounts"
+    group_label: "Diffs"
     sql:
     CASE
-      WHEN ${full_contract_coverage_cost_dynamic} IS NULL THEN - ${invoice_net_amount_dynamic}
-      WHEN ${invoice_net_amount_dynamic} IS NULL THEN ${full_contract_coverage_cost_dynamic}
-      ELSE ${full_contract_coverage_cost_dynamic} - ${invoice_net_amount_dynamic}
+      WHEN ${full_contract_coverage_cost_usd} IS NULL THEN - ${invoice_net_amount_usd}
+      WHEN ${invoice_net_amount_usd} IS NULL THEN ${full_contract_coverage_cost_usd}
+      ELSE ${full_contract_coverage_cost_usd} - ${invoice_net_amount_usd}
     END;;
     value_format_name: decimal_2
     description: "Difference between invoice and sum of contract and invoice markup"
@@ -157,12 +56,12 @@ view: +monthly_employee_benefits_healthcare {
   dimension: diff_invoice_allianz_dynamic {
     label: "Diff between Allianz and invoice"
     type: number
-    group_label: "Dynamic amounts"
+    group_label: "Diffs"
     sql:
     CASE
-      WHEN ${allianz_net_amount_dynamic} IS NULL THEN - ${invoice_net_amount_dynamic}
-      WHEN ${invoice_net_amount_dynamic} IS NULL THEN ${allianz_net_amount_dynamic}
-      ELSE ${allianz_net_amount_dynamic} - ${invoice_net_amount_dynamic}
+      WHEN ${allianz_net_amount_usd} IS NULL THEN - ${invoice_net_amount_usd}
+      WHEN ${invoice_net_amount_usd} IS NULL THEN ${allianz_net_amount_usd}
+      ELSE ${allianz_net_amount_usd} - ${invoice_net_amount_usd}
     END;;
     value_format_name: decimal_2
     description: "Difference between invoice and sum of allianz + fee and invoice markup"
