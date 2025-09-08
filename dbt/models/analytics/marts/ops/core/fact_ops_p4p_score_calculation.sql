@@ -81,11 +81,7 @@ all_metrics_with_roles as (
         deelers_information.job_title as employee_role,
         deelers_information.manager_preferred_name as manager_name,
         deelers_information.manager_route as manager_route,
-        iff(
-            deelers_information.department in ('Client Pod', 'Core Pod', 'Country Pod', 'Customer Advocate'),
-            'Customer Support',
-            deelers_information.department
-        ) as team,
+        deelers_information.department as team,
         deelers_information.department_route as team_route
     from
         metrics as m
@@ -163,16 +159,15 @@ metrics_config as (
         -- Dynamic high_threshold using join
         iff(k.threshold_type = 'Percentile', high_pctl.value, k.high_threshold) as high_threshold_dynamic
     from metrics_pivoted as m
-        -- Inner Join on KPI, team and date to apply the scoring logic
+        -- Inner Join on KPI, and date to apply the scoring logic
         inner join ops_kpis as k
             on
                 m.kpi_id = k.kpi_id
-                and m.team = k.team
                 and m.reporting_month between coalesce(k.valid_from, '2025-07-01') and coalesce(k.valid_to, current_date) -- Inclusive range
                 -- KPIs can be assigned to roles or specific employees (using work email), and this is set on the KPI config sheet
                 and case
-                -- If KPI is assigned to role(s), join by employee role
-                    when k.kpi_assignment_type = 'Role' then array_contains(m.employee_role::variant, split(k.kpi_assignment_id, ','))
+                -- If KPI is assigned to role(s), join by team and employee role
+                    when k.kpi_assignment_type = 'Role' then m.team = k.team and array_contains(m.employee_role::variant, split(k.kpi_assignment_id, ','))
                     -- If KPI is assigned to email(s), join by employee email
                     when k.kpi_assignment_type = 'Email' then array_contains(m.employee_email::variant, split(k.kpi_assignment_id, ','))
                 end
