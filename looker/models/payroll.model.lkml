@@ -1609,6 +1609,14 @@ explore: fact_payroll_cycles {
         ;;
   }
 
+  join: fact_auto_publish_errors {
+    view_label: "Auto Publishing Errors"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:
+        ${fact_payroll_cycles.payroll_event_id} = ${fact_auto_publish_errors.payroll_event_id}
+        ;;
+  }
 }
 
 explore: dim_gp_countries {
