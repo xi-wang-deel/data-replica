@@ -16,6 +16,17 @@ with organization_users as (
     from {{ ref('stg_deel_public__hris_organization_users') }}
 ),
 
+product_activations as (
+    select distinct pa.organization_id
+    from {{ ref('int_product_activations') }} as pa
+    where coalesce(
+        pa.is_deel_engage_career_enabled,
+        pa.is_deel_engage_learning_enabled,
+        pa.is_deel_engage_performance_enabled,
+        pa.is_deel_engage_surveys_enabled
+    ) = true
+),
+
 -- CAREER METRICS     
 deel_engage_career_paths as (
     select
@@ -599,7 +610,9 @@ final as (
     from actions_union as f
         left join {{ ref('stg_deel_engage__key_actions') }} as map
             on f.action = map.action
-    where f.organization_id not in (select distinct test_org_id from {{ ref('stg_test_organizations') }})
+    where
+        f.organization_id not in (select distinct test_org_id from {{ ref('stg_test_organizations') }})
+        and f.organization_id in (select pa.organization_id from product_activations as pa)
 
 )
 

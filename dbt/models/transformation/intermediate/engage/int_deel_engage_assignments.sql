@@ -15,6 +15,17 @@ with organization_users as (
     from {{ ref('stg_deel_public__hris_organization_users') }}
 ),
 
+product_activations as (
+    select distinct pa.organization_id
+    from {{ ref('int_product_activations') }} as pa
+    where coalesce(
+        pa.is_deel_engage_career_enabled,
+        pa.is_deel_engage_learning_enabled,
+        pa.is_deel_engage_performance_enabled,
+        pa.is_deel_engage_surveys_enabled
+    ) = true
+),
+
 goals as (
     select
         a.assignment_id::varchar as assignment_id,
@@ -244,7 +255,9 @@ final as (
     from names
         left join supplementary_completions as supplementary
             on names.assignment_id = supplementary.assignment_id
-    where {{ filter_out_test_org_id('names.organization_id ') }}
+    where
+        {{ filter_out_test_org_id('names.organization_id ') }}
+        and names.organization_id in (select pa.organization_id from product_activations as pa)
 )
 
 select * from final
