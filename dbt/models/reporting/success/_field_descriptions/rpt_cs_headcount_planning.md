@@ -20,6 +20,10 @@ Count of CSMs on the Reporting Date, excluding those that are in long-term PTO (
 Count of CSMs on the Reporting Date, excluding those that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
 {% enddocs %}
 
+{% docs rpt_cs_headcount_planning__max_logos_per_csm_80perc %}
+80% of the maximum number of organizations per CSM, taking into account their region and CSM segment.
+{% enddocs %}
+
 {% docs rpt_cs_headcount_planning__max_logos_total %}
 Maximum number of organizations for all CSMs, taking into account their region and CSM segment.
 {% enddocs %}
@@ -40,6 +44,98 @@ Maximum number of organizations for all CSMs, taking into account their region a
 Count of CSMs that are considered "over-capacity" based on the number of organizations in their BoB (Organization Count > Max Logos).
 {% enddocs %}
 
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_ramping_up %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations in their BoB (Organization Count > Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_long_term_pto %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations in their BoB (Organization Count > Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations in their BoB (Organization Count > Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations in their BoB (Organization Count > 80% Max Logos).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_ramping_up %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations in their BoB (Organization Count > 80% Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_long_term_pto %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations in their BoB (Organization Count > 80% Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations in their BoB (Organization Count > 80% Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_ramping_up %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_long_term_pto %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations in their BoB (Organization Count between 80% and 100% of 80% of Max Logos).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations in their BoB (Organization Count between 80% and 100% of 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_long_term_pto %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations in their BoB (Organization Count between 80% and 100% of 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations in their BoB (Organization Count between 80% and 100% of 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations in their BoB (Organization Count below 80% of Max Logos).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_ramping_up %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_long_term_pto %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations in their BoB (Organization Count below 80% of 80% of Max Logos).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_ramping_up %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_long_term_pto %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
 {% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_product_weight %}
 Count of CSMs that are considered "over-capacity" based on the number of organizations (with product weights) in their BoB (Organization Count Product Weight > Max Logos).
 {% enddocs %}
@@ -58,6 +154,98 @@ Count of CSMs that are considered "over-capacity" based on their "worst perspect
 
 {% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_scale %}
 Count of CSMs that are considered "over-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > Max Logos).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_scale_and_ramping_up %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_scale_and_long_term_pto %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_scale %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > 80% of Max Logos).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_scale_and_long_term_pto %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "over-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_scale %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of Max Logos).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_scale_and_long_term_pto %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_scale %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of 80% of 80% of Max Logos).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_long_term_pto %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "nearing-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_scale %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of Max Logos).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_scale_and_ramping_up %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_scale_and_long_term_pto %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_scale %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of 80% of Max Logos).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_scale_and_long_term_pto %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer).
+{% enddocs %}
+
+{% docs rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto %}
+Count of CSMs that are considered "under-capacity" based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are "ramping-up" (started within the previous 45 days) and/or in long-term PTO (30 days or longer).
 {% enddocs %}
 
 {% docs rpt_cs_headcount_planning__count_csms_over_capacity_org_count_product_weight_excluding_scale %}

@@ -174,9 +174,17 @@ models:
         description: |
           {{ doc("cs_workforce_management__max_logos") }}
 
+      - name: max_logos_80perc
+        description: |
+          {{ doc("cs_workforce_management__max_logos_80perc") }}
+
       - name: segment_weight
         description: |
           {{ doc("cs_workforce_management__segment_weight") }}
+
+      - name: segment_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__segment_weight_80perc") }}
 
       - name: ideal_book_size_usd
         description: |
@@ -186,37 +194,73 @@ models:
         description: |
           {{ doc("cs_workforce_management__entl1_weight") }}
 
+      - name: entl1_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__entl1_weight_80perc") }}
+
       - name: entl2_weight
         description: |
           {{ doc("cs_workforce_management__entl2_weight") }}
+
+      - name: entl2_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__entl2_weight_80perc") }}
 
       - name: entl3_weight
         description: |
           {{ doc("cs_workforce_management__entl3_weight") }}
 
+      - name: entl3_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__entl3_weight_80perc") }}
+
       - name: mml1_weight
         description: |
           {{ doc("cs_workforce_management__mml1_weight") }}
+
+      - name: mml1_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__mml1_weight_80perc") }}
 
       - name: mml2_weight
         description: |
           {{ doc("cs_workforce_management__mml2_weight") }}
 
+      - name: mml2_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__mml2_weight_80perc") }}
+
       - name: mml3_weight
         description: |
           {{ doc("cs_workforce_management__mml3_weight") }}
+
+      - name: mml3_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__mml3_weight_80perc") }}
 
       - name: smbl1_weight
         description: |
           {{ doc("cs_workforce_management__smbl1_weight") }}
 
+      - name: smbl1_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__smbl1_weight_80perc") }}
+
       - name: smbl2_weight
         description: |
           {{ doc("cs_workforce_management__smbl2_weight") }}
 
+      - name: smbl2_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__smbl2_weight_80perc") }}
+
       - name: smbl3_weight
         description: |
           {{ doc("cs_workforce_management__smbl3_weight") }}
+
+      - name: smbl3_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__smbl3_weight_80perc") }}
 
       - name: total_minutes_called
         description: |

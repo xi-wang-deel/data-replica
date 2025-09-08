@@ -15,7 +15,9 @@ thresholds as (
         region,
         iff(is_peo_csm, '(peo)', segment) as segment,
         max_logos,
-        1 / max_logos as segment_weight
+        0.8 * max_logos as max_logos_80perc,
+        1 / max_logos as segment_weight,
+        1 / max_logos_80perc as segment_weight_80perc
 
     from {{ ref('cs_workforce_management__thresholds') }}
 ),
@@ -27,6 +29,7 @@ cs_workforce_management_with_workloads as (
         
         -- Workloads
         count_organizations / nullif(max_logos, 0) as workload_org_count,
+        count_organizations / nullif(max_logos_80perc, 0) as workload_org_count_80perc,
         count_organizations_product_weight / nullif(max_logos, 0) as workload_org_count_product_weight,
         (
             count_organizations_entl1 * entl1_weight +
@@ -49,6 +52,7 @@ cs_workforce_management_with_workloads as (
 
         -- Workloads excluding Scale clients
         count_organizations_excluding_scale / nullif(max_logos, 0) as workload_org_count_excluding_scale,
+        count_organizations_excluding_scale / nullif(max_logos_80perc, 0) as workload_org_count_excluding_scale_80perc,
         count_organizations_product_weight_excluding_scale / nullif(max_logos, 0) 
             as workload_org_count_product_weight_excluding_scale,
         (
@@ -68,7 +72,7 @@ cs_workforce_management_with_workloads as (
             workload_org_count_product_weight_excluding_scale,
             workload_org_count_segment_weight_excluding_scale,
             workload_arr_excluding_scale
-        ) as workload_worst_perspective_excluding_scale,
+        ) as workload_worst_perspective_excluding_scale
 
     from {{ ref('cs_workforce_management') }}
 ),
@@ -96,6 +100,7 @@ spine as (
         end) as count_csms_excluding_ramping_up_and_long_term_pto,
 
         avg(max_logos) as max_logos_per_csm,
+        avg(max_logos_80perc) as max_logos_per_csm_80perc,
 
         sum(max_logos) as max_logos_total,
         sum(case when not is_csm_ramping_up then max_logos end) as max_logos_total_excluding_ramping_up,
@@ -106,25 +111,282 @@ spine as (
             then max_logos 
         end) as max_logos_total_excluding_ramping_up_and_long_term_pto,
 
+        ---------- Workloads (all organizations)
+        ----- Workload based on Org. Count
+        --- Over-Capacity
+        -- 100%
         count(case when workload_org_count > 1 then csm_id end)
             as count_csms_over_capacity_org_count,
+        count(case when 
+            workload_org_count > 1
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_over_capacity_org_count_excluding_ramping_up,
+        count(case when 
+            workload_org_count > 1
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_over_capacity_org_count_excluding_long_term_pto,
+        count(case when 
+            workload_org_count > 1
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_over_capacity_org_count_excluding_ramping_up_and_long_term_pto,
+        -- 80%
+        count(case when workload_org_count_80perc > 1 then csm_id end)
+            as count_csms_over_capacity_org_count_80perc,
+        count(case when 
+            workload_org_count_80perc > 1
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_over_capacity_org_count_80perc_excluding_ramping_up,
+        count(case when 
+            workload_org_count_80perc > 1
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_over_capacity_org_count_80perc_excluding_long_term_pto,
+        count(case when 
+            workload_org_count_80perc > 1
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_over_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto,
+        --- Nearing-Capacity
+        -- 100%
+        count(case when workload_org_count between 0.8 and 1 then csm_id end)
+            as count_csms_nearing_capacity_org_count,
+        count(case when 
+            workload_org_count between 0.8 and 1
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_excluding_ramping_up,
+        count(case when 
+            workload_org_count between 0.8 and 1
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_excluding_long_term_pto,
+        count(case when 
+            workload_org_count between 0.8 and 1
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_excluding_ramping_up_and_long_term_pto,
+        -- 80%
+        count(case when workload_org_count_80perc between 0.8 and 1 then csm_id end)
+            as count_csms_nearing_capacity_org_count_80perc,
+        count(case when 
+            workload_org_count_80perc between 0.8 and 1
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up,
+        count(case when 
+            workload_org_count_80perc between 0.8 and 1
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_80perc_excluding_long_term_pto,
+        count(case when 
+            workload_org_count_80perc between 0.8 and 1
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto,
+        --- Under-Capacity
+        -- 100%
+        count(case when workload_org_count < 0.8 then csm_id end)
+            as count_csms_under_capacity_org_count,
+        count(case when 
+            workload_org_count < 0.8
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_under_capacity_org_count_excluding_ramping_up,
+        count(case when 
+            workload_org_count < 0.8
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_under_capacity_org_count_excluding_long_term_pto,
+        count(case when 
+            workload_org_count < 0.8
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_under_capacity_org_count_excluding_ramping_up_and_long_term_pto,
+        -- 80%
+        count(case when workload_org_count_80perc < 0.8 then csm_id end)
+            as count_csms_under_capacity_org_count_80perc,
+        count(case when 
+            workload_org_count_80perc < 0.8
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_under_capacity_org_count_80perc_excluding_ramping_up,
+        count(case when 
+            workload_org_count_80perc < 0.8
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_under_capacity_org_count_80perc_excluding_long_term_pto,
+        count(case when 
+            workload_org_count_80perc < 0.8
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_under_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto,
+        ----- Workload based on Org. Count w/ Product Weight
+        --- Over-Capacity
+        -- 100%
         count(case when workload_org_count_product_weight > 1 then csm_id end)
             as count_csms_over_capacity_org_count_product_weight,
+        ----- Workload based on Org. Count w/ Segment Weight
+        --- Over-Capacity
+        -- 100%
         count(case when workload_org_count_segment_weight > 1 then csm_id end)
             as count_csms_over_capacity_org_count_segment_weight,
+        ----- Workload based on ARR
+        --- Over-Capacity
+        -- 100%
         count(case when workload_arr > 1 then csm_id end)
             as count_csms_over_capacity_arr,
+        ----- Worst Perspective Workload
+        --- Over-Capacity
+        -- 100%
         count(case when workload_worst_perspective > 1 then csm_id end)
             as count_csms_over_capacity_worst_perspective,
-
+        ---------- Workloads excluding Scale
+        ----- Workload based on Org. Count
+        --- Over-Capacity
+        -- 100%
         count(case when workload_org_count_excluding_scale > 1 then csm_id end)
             as count_csms_over_capacity_org_count_excluding_scale,
+        count(case when 
+            workload_org_count_excluding_scale > 1
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_over_capacity_org_count_excluding_scale_and_ramping_up,
+        count(case when 
+            workload_org_count_excluding_scale > 1
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_over_capacity_org_count_excluding_scale_and_long_term_pto,
+        count(case when 
+            workload_org_count_excluding_scale > 1
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_over_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto,
+        -- 80%
+        count(case when workload_org_count_excluding_scale_80perc > 1 then csm_id end)
+            as count_csms_over_capacity_org_count_80perc_excluding_scale,
+        count(case when 
+            workload_org_count_excluding_scale_80perc > 1
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up,
+        count(case when 
+            workload_org_count_excluding_scale_80perc > 1
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_over_capacity_org_count_80perc_excluding_scale_and_long_term_pto,
+        count(case when 
+            workload_org_count_excluding_scale_80perc > 1
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto,
+        --- Nearing-Capacity
+        -- 100%
+        count(case when workload_org_count_excluding_scale between 0.8 and 1 then csm_id end)
+            as count_csms_nearing_capacity_org_count_excluding_scale,
+        count(case when 
+            workload_org_count_excluding_scale between 0.8 and 1
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up,
+        count(case when 
+            workload_org_count_excluding_scale between 0.8 and 1
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_excluding_scale_and_long_term_pto,
+        count(case when 
+            workload_org_count_excluding_scale between 0.8 and 1
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto,
+        -- 80%
+        count(case when workload_org_count_excluding_scale_80perc between 0.8 and 1 then csm_id end)
+            as count_csms_nearing_capacity_org_count_80perc_excluding_scale,
+        count(case when 
+            workload_org_count_excluding_scale_80perc between 0.8 and 1
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up,
+        count(case when 
+            workload_org_count_excluding_scale_80perc between 0.8 and 1
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_long_term_pto,
+        count(case when 
+            workload_org_count_excluding_scale_80perc between 0.8 and 1
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto,
+        --- Under-Capacity
+        -- 100%
+        count(case when workload_org_count_excluding_scale < 0.8 then csm_id end)
+            as count_csms_under_capacity_org_count_excluding_scale,
+        count(case when 
+            workload_org_count_excluding_scale < 0.8
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_under_capacity_org_count_excluding_scale_and_ramping_up,
+        count(case when 
+            workload_org_count_excluding_scale < 0.8
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_under_capacity_org_count_excluding_scale_and_long_term_pto,
+        count(case when 
+            workload_org_count_excluding_scale < 0.8
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_under_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto,
+        -- 80%
+        count(case when workload_org_count_excluding_scale_80perc < 0.8 then csm_id end)
+            as count_csms_under_capacity_org_count_80perc_excluding_scale,
+        count(case when 
+            workload_org_count_excluding_scale_80perc < 0.8
+            and not is_csm_ramping_up
+            then csm_id
+        end) as count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up,
+        count(case when 
+            workload_org_count_excluding_scale_80perc < 0.8
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_under_capacity_org_count_80perc_excluding_scale_and_long_term_pto,
+        count(case when 
+            workload_org_count_excluding_scale_80perc < 0.8
+            and not is_csm_ramping_up
+            and not is_long_term_pto
+            then csm_id
+        end) as count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto,
+        ----- Workload based on Org. Count w/ Product Weight
+        --- Over-Capacity
+        -- 100%
         count(case when workload_org_count_product_weight_excluding_scale > 1 then csm_id end)
             as count_csms_over_capacity_org_count_product_weight_excluding_scale,
+        ----- Workload based on Org. Count w/ Segment Weight
+        --- Over-Capacity
+        -- 100%
         count(case when workload_org_count_segment_weight_excluding_scale > 1 then csm_id end)
             as count_csms_over_capacity_org_count_segment_weight_excluding_scale,
+        ----- Workload based on ARR
+        --- Over-Capacity
+        -- 100%
         count(case when workload_arr_excluding_scale > 1 then csm_id end)
             as count_csms_over_capacity_arr_excluding_scale,
+        ----- Worst Perspective Workload
+        --- Over-Capacity
+        -- 100%
         count(case when workload_worst_perspective_excluding_scale > 1 then csm_id end)
             as count_csms_over_capacity_worst_perspective_excluding_scale
 
@@ -146,12 +408,13 @@ count_organizations as (
         
         -- Fallback in case the segment doesn't exist in the spine (no CSMs assigned to the segment)
         t.max_logos as max_logos_per_csm_fallback,
+        t.max_logos_80perc as max_logos_per_csm_80perc_fallback,
 
         count(icwm.organization_id) as count_organizations,
         count(case when not icwm.is_scale then icwm.organization_id end) as count_organizations_excluding_scale,
 
         sum(icwm.workload_weight) as count_organizations_product_weight,
-        sum(case when not icwm.is_scale then icwm.workload_weight end) as count_organizations_product_weight_excluding_scale,
+        sum(case when not icwm.is_scale then icwm.workload_weight end) as count_organizations_product_weight_excluding_scale
 
     from 
         int_cs_workforce_management as icwm
@@ -176,6 +439,7 @@ csms_and_organizations as (
         s.count_csms_excluding_ramping_up_and_long_term_pto,
 
         coalesce(s.max_logos_per_csm, co.max_logos_per_csm_fallback) as max_logos_per_csm,
+        coalesce(s.max_logos_per_csm_80perc, co.max_logos_per_csm_80perc_fallback) as max_logos_per_csm_80perc,
         
         s.max_logos_total,
         s.max_logos_total_excluding_ramping_up,
@@ -183,11 +447,57 @@ csms_and_organizations as (
         s.max_logos_total_excluding_ramping_up_and_long_term_pto,
         
         s.count_csms_over_capacity_org_count,
+        s.count_csms_over_capacity_org_count_excluding_ramping_up,
+        s.count_csms_over_capacity_org_count_excluding_long_term_pto,
+        s.count_csms_over_capacity_org_count_excluding_ramping_up_and_long_term_pto,
+        s.count_csms_over_capacity_org_count_80perc,
+        s.count_csms_over_capacity_org_count_80perc_excluding_ramping_up,
+        s.count_csms_over_capacity_org_count_80perc_excluding_long_term_pto,
+        s.count_csms_over_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto,
+        s.count_csms_nearing_capacity_org_count,
+        s.count_csms_nearing_capacity_org_count_excluding_ramping_up,
+        s.count_csms_nearing_capacity_org_count_excluding_long_term_pto,
+        s.count_csms_nearing_capacity_org_count_excluding_ramping_up_and_long_term_pto,
+        s.count_csms_nearing_capacity_org_count_80perc,
+        s.count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up,
+        s.count_csms_nearing_capacity_org_count_80perc_excluding_long_term_pto,
+        s.count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto,
+        s.count_csms_under_capacity_org_count,
+        s.count_csms_under_capacity_org_count_excluding_ramping_up,
+        s.count_csms_under_capacity_org_count_excluding_long_term_pto,
+        s.count_csms_under_capacity_org_count_excluding_ramping_up_and_long_term_pto,
+        s.count_csms_under_capacity_org_count_80perc,
+        s.count_csms_under_capacity_org_count_80perc_excluding_ramping_up,
+        s.count_csms_under_capacity_org_count_80perc_excluding_long_term_pto,
+        s.count_csms_under_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto,
         s.count_csms_over_capacity_org_count_product_weight,
         s.count_csms_over_capacity_org_count_segment_weight,
         s.count_csms_over_capacity_arr,
         s.count_csms_over_capacity_worst_perspective,
         s.count_csms_over_capacity_org_count_excluding_scale,
+        s.count_csms_over_capacity_org_count_excluding_scale_and_ramping_up,
+        s.count_csms_over_capacity_org_count_excluding_scale_and_long_term_pto,
+        s.count_csms_over_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto,
+        s.count_csms_over_capacity_org_count_80perc_excluding_scale,
+        s.count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up,
+        s.count_csms_over_capacity_org_count_80perc_excluding_scale_and_long_term_pto,
+        s.count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto,
+        s.count_csms_nearing_capacity_org_count_excluding_scale,
+        s.count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up,
+        s.count_csms_nearing_capacity_org_count_excluding_scale_and_long_term_pto,
+        s.count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto,
+        s.count_csms_nearing_capacity_org_count_80perc_excluding_scale,
+        s.count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up,
+        s.count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_long_term_pto,
+        s.count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto,
+        s.count_csms_under_capacity_org_count_excluding_scale,
+        s.count_csms_under_capacity_org_count_excluding_scale_and_ramping_up,
+        s.count_csms_under_capacity_org_count_excluding_scale_and_long_term_pto,
+        s.count_csms_under_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto,
+        s.count_csms_under_capacity_org_count_80perc_excluding_scale,
+        s.count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up,
+        s.count_csms_under_capacity_org_count_80perc_excluding_scale_and_long_term_pto,
+        s.count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto,
         s.count_csms_over_capacity_org_count_product_weight_excluding_scale,
         s.count_csms_over_capacity_org_count_segment_weight_excluding_scale,
         s.count_csms_over_capacity_arr_excluding_scale,
@@ -225,16 +535,63 @@ final as (
         count_csms_excluding_long_term_pto,
         count_csms_excluding_ramping_up_and_long_term_pto,
         max_logos_per_csm,
+        max_logos_per_csm_80perc,
         max_logos_total,
         max_logos_total_excluding_ramping_up,
         max_logos_total_excluding_long_term_pto,
         max_logos_total_excluding_ramping_up_and_long_term_pto,
         count_csms_over_capacity_org_count,
+        count_csms_over_capacity_org_count_excluding_ramping_up,
+        count_csms_over_capacity_org_count_excluding_long_term_pto,
+        count_csms_over_capacity_org_count_excluding_ramping_up_and_long_term_pto,
+        count_csms_over_capacity_org_count_80perc,
+        count_csms_over_capacity_org_count_80perc_excluding_ramping_up,
+        count_csms_over_capacity_org_count_80perc_excluding_long_term_pto,
+        count_csms_over_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto,
+        count_csms_nearing_capacity_org_count,
+        count_csms_nearing_capacity_org_count_excluding_ramping_up,
+        count_csms_nearing_capacity_org_count_excluding_long_term_pto,
+        count_csms_nearing_capacity_org_count_excluding_ramping_up_and_long_term_pto,
+        count_csms_nearing_capacity_org_count_80perc,
+        count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up,
+        count_csms_nearing_capacity_org_count_80perc_excluding_long_term_pto,
+        count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto,
+        count_csms_under_capacity_org_count,
+        count_csms_under_capacity_org_count_excluding_ramping_up,
+        count_csms_under_capacity_org_count_excluding_long_term_pto,
+        count_csms_under_capacity_org_count_excluding_ramping_up_and_long_term_pto,
+        count_csms_under_capacity_org_count_80perc,
+        count_csms_under_capacity_org_count_80perc_excluding_ramping_up,
+        count_csms_under_capacity_org_count_80perc_excluding_long_term_pto,
+        count_csms_under_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto,
         count_csms_over_capacity_org_count_product_weight,
         count_csms_over_capacity_org_count_segment_weight,
         count_csms_over_capacity_arr,
         count_csms_over_capacity_worst_perspective,
         count_csms_over_capacity_org_count_excluding_scale,
+        count_csms_over_capacity_org_count_excluding_scale_and_ramping_up,
+        count_csms_over_capacity_org_count_excluding_scale_and_long_term_pto,
+        count_csms_over_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto,
+        count_csms_over_capacity_org_count_80perc_excluding_scale,
+        count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up,
+        count_csms_over_capacity_org_count_80perc_excluding_scale_and_long_term_pto,
+        count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto,
+        count_csms_nearing_capacity_org_count_excluding_scale,
+        count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up,
+        count_csms_nearing_capacity_org_count_excluding_scale_and_long_term_pto,
+        count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto,
+        count_csms_nearing_capacity_org_count_80perc_excluding_scale,
+        count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up,
+        count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_long_term_pto,
+        count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto,
+        count_csms_under_capacity_org_count_excluding_scale,
+        count_csms_under_capacity_org_count_excluding_scale_and_ramping_up,
+        count_csms_under_capacity_org_count_excluding_scale_and_long_term_pto,
+        count_csms_under_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto,
+        count_csms_under_capacity_org_count_80perc_excluding_scale,
+        count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up,
+        count_csms_under_capacity_org_count_80perc_excluding_scale_and_long_term_pto,
+        count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto,
         count_csms_over_capacity_org_count_product_weight_excluding_scale,
         count_csms_over_capacity_org_count_segment_weight_excluding_scale,
         count_csms_over_capacity_arr_excluding_scale,

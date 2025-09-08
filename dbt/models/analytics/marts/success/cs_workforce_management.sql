@@ -76,8 +76,11 @@ activities as (
         created_date,
         sum(duration_in_mins) as total_minutes_called,
         count(activity_id) as total_calls
+
     from {{ ref('int_gainsight_activity_timeline') }}
+
     where type_name in ('Call', 'Meeting')
+
     group by 1, 2
 ),
 
@@ -285,17 +288,28 @@ final as (
         c.csm_book_size_usd,
         c.csm_book_size_usd_excluding_scale,
         c.max_logos,
+        c.max_logos * 0.8 as max_logos_80perc,
         c.segment_weight,
+        c.segment_weight / 0.8 as segment_weight_80perc,
         c.ideal_book_size_usd,
         c.entl1_weight,
+        c.entl1_weight / 0.8 as entl1_weight_80perc,
         c.entl2_weight,
+        c.entl2_weight / 0.8 as entl2_weight_80perc,
         c.entl3_weight,
+        c.entl3_weight / 0.8 as entl3_weight_80perc,
         c.mml1_weight,
+        c.mml1_weight / 0.8 as mml1_weight_80perc,
         c.mml2_weight,
+        c.mml2_weight / 0.8 as mml2_weight_80perc,
         c.mml3_weight,
+        c.mml3_weight / 0.8 as mml3_weight_80perc,
         c.smbl1_weight,
+        c.smbl1_weight / 0.8 as smbl1_weight_80perc,
         c.smbl2_weight,
+        c.smbl2_weight / 0.8 as smbl2_weight_80perc,
         c.smbl3_weight,
+        c.smbl3_weight / 0.8 as smbl3_weight_80perc,
         c.total_minutes_called,
         c.total_calls,
 

@@ -44,6 +44,10 @@ models:
         description: |
           {{ doc("cs_workforce_management__max_logos") }}
 
+      - name: max_logos_per_csm_80perc
+        description: |
+          {{ doc("rpt_cs_headcount_planning__max_logos_per_csm_80perc") }}
+
       - name: max_logos_total
         description: |
           {{ doc("rpt_cs_headcount_planning__max_logos_total") }}
@@ -63,6 +67,98 @@ models:
       - name: count_csms_over_capacity_org_count
         description: |
           {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count") }}
+        
+      - name: count_csms_over_capacity_org_count_excluding_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_ramping_up") }}
+
+      - name: count_csms_over_capacity_org_count_excluding_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_long_term_pto") }}
+
+      - name: count_csms_over_capacity_org_count_excluding_ramping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_ramping_up_and_long_term_pto") }}
+      
+      - name: count_csms_over_capacity_org_count_80perc
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc") }}
+
+      - name: count_csms_over_capacity_org_count_80perc_excluding_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_ramping_up") }}
+
+      - name: count_csms_over_capacity_org_count_80perc_excluding_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_long_term_pto") }}
+
+      - name: count_csms_over_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto") }}
+
+      - name: count_csms_nearing_capacity_org_count
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count") }}
+
+      - name: count_csms_nearing_capacity_org_count_excluding_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_ramping_up") }}
+
+      - name: count_csms_nearing_capacity_org_count_excluding_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_long_term_pto") }}
+
+      - name: count_csms_nearing_capacity_org_count_excluding_ramping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_ramping_up_and_long_term_pto") }}
+
+      - name: count_csms_nearing_capacity_org_count_80perc
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc") }}
+
+      - name: count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up") }}
+
+      - name: count_csms_nearing_capacity_org_count_80perc_excluding_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_long_term_pto") }}
+
+      - name: count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto") }}
+
+      - name: count_csms_under_capacity_org_count
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count") }}
+
+      - name: count_csms_under_capacity_org_count_excluding_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_ramping_up") }}
+
+      - name: count_csms_under_capacity_org_count_excluding_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_long_term_pto") }}
+
+      - name: count_csms_under_capacity_org_count_excluding_ramping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_ramping_up_and_long_term_pto") }}
+
+      - name: count_csms_under_capacity_org_count_80perc
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc") }}
+
+      - name: count_csms_under_capacity_org_count_80perc_excluding_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_ramping_up") }}
+
+      - name: count_csms_under_capacity_org_count_80perc_excluding_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_long_term_pto") }}
+
+      - name: count_csms_under_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto") }}
 
       - name: count_csms_over_capacity_org_count_product_weight
         description: |
@@ -83,6 +179,98 @@ models:
       - name: count_csms_over_capacity_org_count_excluding_scale
         description: |
           {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_scale") }}
+
+      - name: count_csms_over_capacity_org_count_excluding_scale_and_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_scale_and_ramping_up") }}
+
+      - name: count_csms_over_capacity_org_count_excluding_scale_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_scale_and_long_term_pto") }}
+
+      - name: count_csms_over_capacity_org_count_excluding_rscale_and_amping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto") }}
+
+      - name: count_csms_over_capacity_org_count_80perc_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_scale") }}
+
+      - name: count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up") }}
+
+      - name: count_csms_over_capacity_org_count_80perc_excluding_scale_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_scale_and_long_term_pto") }}
+
+      - name: count_csms_over_capacity_org_count_80perc_excluding_rscale_and_amping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto") }}
+
+      - name: count_csms_nearing_capacity_org_count_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_scale") }}
+
+      - name: count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up") }}
+
+      - name: count_csms_nearing_capacity_org_count_excluding_scale_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_scale_and_long_term_pto") }}
+
+      - name: count_csms_nearing_capacity_org_count_excluding_rscale_and_amping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto") }}
+
+      - name: count_csms_nearing_capacity_org_count_80perc_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_scale") }}
+
+      - name: count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up") }}
+
+      - name: count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_long_term_pto") }}
+
+      - name: count_csms_nearing_capacity_org_count_80perc_excluding_rscale_and_amping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto") }}
+
+      - name: count_csms_under_capacity_org_count_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_scale") }}
+
+      - name: count_csms_under_capacity_org_count_excluding_scale_and_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_scale_and_ramping_up") }}
+
+      - name: count_csms_under_capacity_org_count_excluding_scale_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_scale_and_long_term_pto") }}
+
+      - name: count_csms_under_capacity_org_count_excluding_rscale_and_amping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto") }}
+
+      - name: count_csms_under_capacity_org_count_80perc_excluding_scale
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_scale") }}
+
+      - name: count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up") }}
+
+      - name: count_csms_under_capacity_org_count_80perc_excluding_scale_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_scale_and_long_term_pto") }}
+
+      - name: count_csms_under_capacity_org_count_80perc_excluding_rscale_and_amping_up_and_long_term_pto
+        description: |
+          {{ doc("rpt_cs_headcount_planning__count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto") }}
 
       - name: count_csms_over_capacity_org_count_product_weight_excluding_scale
         description: |
