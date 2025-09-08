@@ -13,9 +13,9 @@ with
 
 /*---SEEDS---*/
 thresholds as (
-    select *,
-    1 / max_logos as segment_weight
-
+    select
+        *,
+        1 / max_logos as segment_weight
     from {{ ref('cs_workforce_management__thresholds') }}
 ),
 /*-----------*/
@@ -43,20 +43,19 @@ long_term_pto as (
 ),
 
 int_cs_workforce_management_with_pto as (
-    select 
+    select
         icwm.*,
         ltp.work_email is not null as is_long_term_pto
-
-    from 
+    from
         {{ ref('int_cs_workforce_management') }} as icwm
         left join long_term_pto as ltp
-            on 
+            on
                 icwm.csm_email = ltp.work_email
                 and icwm.reporting_date >= ltp.pto_start_date
                 and icwm.reporting_date <= ltp.pto_end_date
 
     -- CSMs flagged as acting as team leads should not be taken into account when estimating capacity
-    where not is_csm_team_lead
+    where not icwm.is_csm_team_lead
 ),
 
 revenue as (
@@ -78,9 +77,7 @@ activities as (
         count(activity_id) as total_calls
 
     from {{ ref('int_gainsight_activity_timeline') }}
-
-    where type_name in ('Call', 'Meeting')
-
+    where type_name = 'Call'
     group by 1, 2
 ),
 
@@ -119,28 +116,25 @@ csm_daily_enriched as (
 
         -- Organization count per CSM Segment
         {% for seg in segments %}
-            count(case 
-                when 
+            count(case
+                when
                     icwmwp.client_csm_segment = '{{ seg }}'
                     then icwmwp.organization_id
             end) as count_organizations_{{ seg | replace(" ", "") }},
-            --{% if not loop.last %},{% endif %}
         {% endfor %}
 
         -- Organization count per CSM Segment, excluding clients in Scale
         {% for seg in segments %}
-            count(case 
-                when 
+            count(case
+                when
                     icwmwp.client_csm_segment = '{{ seg }}'
                     and not icwmwp.is_scale
                     then icwmwp.organization_id
             end) as count_organizations_{{ seg | replace(" ", "") }}_excluding_scale,
-            --{% if not loop.last %},{% endif %}
         {% endfor %}
 
         sum(r.arr_usd) as csm_book_size_usd,
-        sum(case when not icwmwp.is_scale then r.arr_usd end) as csm_book_size_usd_excluding_scale,
-
+        sum(case when not icwmwp.is_scale then r.arr_usd end) as csm_book_size_usd_excluding_scale
     from
         int_cs_workforce_management_with_pto as icwmwp
         left join revenue as r
@@ -243,90 +237,88 @@ calculation as (
 final as (
     select
         -- IDs --
-        {{ dbt_utils.generate_surrogate_key(['c.reporting_date', 'c.csm_id']) }} as unique_key,
-        c.csm_id,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'csm_id']) }} as unique_key,
+        csm_id,
 
         -- Strings --
-        c.csm_name,
-        c.csm_email,
-        c.csm_manager_name,
-        c.csm_job_title_adjusted,
-        c.csm_job_title_client_revenue_segment,
-        c.csm_bob_client_ts_segment,
-        c.csm_region,
-        c.csm_sub_region,
-        c.csm_bob_region,
-        c.csm_bob_sub_region,
-        c.csm_region_final,
-        c.csm_sub_region_final,
-        c.csm_segment_final,
-        c.csm_segment_final_with_peo,
-
+        csm_name,
+        csm_email,
+        csm_manager_name,
+        csm_job_title_adjusted,
+        csm_job_title_client_revenue_segment,
+        csm_bob_client_ts_segment,
+        csm_region,
+        csm_sub_region,
+        csm_bob_region,
+        csm_bob_sub_region,
+        csm_region_final,
+        csm_sub_region_final,
+        csm_segment_final,
+        csm_segment_final_with_peo,
         -- Numeric --
-        c.count_organizations,
-        c.count_organizations_excluding_scale,
-        c.count_organizations_product_weight,
-        c.count_organizations_product_weight_excluding_scale,
-        c.count_organizations_entl1,
-        c.count_organizations_entl2,
-        c.count_organizations_entl3,
-        c.count_organizations_mml1,
-        c.count_organizations_mml2,
-        c.count_organizations_mml3,
-        c.count_organizations_smbl1,
-        c.count_organizations_smbl2,
-        c.count_organizations_smbl3,
-        c.count_organizations_entl1_excluding_scale,
-        c.count_organizations_entl2_excluding_scale,
-        c.count_organizations_entl3_excluding_scale,
-        c.count_organizations_mml1_excluding_scale,
-        c.count_organizations_mml2_excluding_scale,
-        c.count_organizations_mml3_excluding_scale,
-        c.count_organizations_smbl1_excluding_scale,
-        c.count_organizations_smbl2_excluding_scale,
-        c.count_organizations_smbl3_excluding_scale,
-        c.csm_book_size_usd,
-        c.csm_book_size_usd_excluding_scale,
-        c.max_logos,
-        c.max_logos * 0.8 as max_logos_80perc,
-        c.segment_weight,
-        c.segment_weight / 0.8 as segment_weight_80perc,
-        c.ideal_book_size_usd,
-        c.entl1_weight,
-        c.entl1_weight / 0.8 as entl1_weight_80perc,
-        c.entl2_weight,
-        c.entl2_weight / 0.8 as entl2_weight_80perc,
-        c.entl3_weight,
-        c.entl3_weight / 0.8 as entl3_weight_80perc,
-        c.mml1_weight,
-        c.mml1_weight / 0.8 as mml1_weight_80perc,
-        c.mml2_weight,
-        c.mml2_weight / 0.8 as mml2_weight_80perc,
-        c.mml3_weight,
-        c.mml3_weight / 0.8 as mml3_weight_80perc,
-        c.smbl1_weight,
-        c.smbl1_weight / 0.8 as smbl1_weight_80perc,
-        c.smbl2_weight,
-        c.smbl2_weight / 0.8 as smbl2_weight_80perc,
-        c.smbl3_weight,
-        c.smbl3_weight / 0.8 as smbl3_weight_80perc,
-        c.total_minutes_called,
-        c.total_calls,
+        count_organizations,
+        count_organizations_excluding_scale,
+        count_organizations_product_weight,
+        count_organizations_product_weight_excluding_scale,
+        count_organizations_entl1,
+        count_organizations_entl2,
+        count_organizations_entl3,
+        count_organizations_mml1,
+        count_organizations_mml2,
+        count_organizations_mml3,
+        count_organizations_smbl1,
+        count_organizations_smbl2,
+        count_organizations_smbl3,
+        count_organizations_entl1_excluding_scale,
+        count_organizations_entl2_excluding_scale,
+        count_organizations_entl3_excluding_scale,
+        count_organizations_mml1_excluding_scale,
+        count_organizations_mml2_excluding_scale,
+        count_organizations_mml3_excluding_scale,
+        count_organizations_smbl1_excluding_scale,
+        count_organizations_smbl2_excluding_scale,
+        count_organizations_smbl3_excluding_scale,
+        csm_book_size_usd,
+        csm_book_size_usd_excluding_scale,
+        max_logos,
+        max_logos * 0.8 as max_logos_80perc,
+        segment_weight,
+        segment_weight / 0.8 as segment_weight_80perc,
+        ideal_book_size_usd,
+        entl1_weight,
+        entl1_weight / 0.8 as entl1_weight_80perc,
+        entl2_weight,
+        entl2_weight / 0.8 as entl2_weight_80perc,
+        entl3_weight,
+        entl3_weight / 0.8 as entl3_weight_80perc,
+        mml1_weight,
+        mml1_weight / 0.8 as mml1_weight_80perc,
+        mml2_weight,
+        mml2_weight / 0.8 as mml2_weight_80perc,
+        mml3_weight,
+        mml3_weight / 0.8 as mml3_weight_80perc,
+        smbl1_weight,
+        smbl1_weight / 0.8 as smbl1_weight_80perc,
+        smbl2_weight,
+        smbl2_weight / 0.8 as smbl2_weight_80perc,
+        smbl3_weight,
+        smbl3_weight / 0.8 as smbl3_weight_80perc,
+        total_minutes_called,
+        total_calls,
 
         -- Booleans --
-        c.is_csm_ramping_up,
-        c.is_peo_csm,
-        c.is_csm_segment_overridden,
-        c.is_last_available_reporting_date,
-        c.is_long_term_pto,
+        is_csm_ramping_up,
+        is_peo_csm,
+        is_csm_segment_overridden,
+        is_last_available_reporting_date,
+        is_long_term_pto,
 
         -- Dates / Timestamps --
-        c.reporting_date
+        reporting_date
 
     from
-        calculation as c
+        calculation
 )
 
 select *
-
 from final
