@@ -27,12 +27,15 @@ with final as (
         transaction_subsidiary_full_name,
         currency,
         account_category,
+        subsidiary_currency,
+        memo,
 
         -- Numerics
         account_number,
         transaction_year,
         usd_amount,
         lc_amount,
+        subsidiary_currency_amount,
         -- Booleans
 
         -- Dates

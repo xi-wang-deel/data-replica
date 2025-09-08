@@ -41,6 +41,12 @@ int_forex as (
         from_currency = 'USD' /* Currently, all rates are in USD. This condition is included in case it changes in the future */
 ),
 
+stg_netsuite_deel__currency_rate as (
+    select *
+    from {{ ref('stg_netsuite_deel__currency_rate') }}
+    qualify row_number() over (partition by base_currency_id, transaction_currency_id, effective_date order by last_modified_date desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -61,6 +67,8 @@ final as (
         sub.subsidiary_name as transaction_subsidiary_name,
         sub.subsidiary_full_name as transaction_subsidiary_full_name,
         crr.symbol as transaction_currency,
+        crr2.symbol as subsidiary_currency,
+        tl.memo,
         nsacc.account_category,
         -- Numerics
         crt.exchange_rate,
@@ -70,6 +78,10 @@ final as (
             else tal.amount * -1 / fx.fx_rate /* in case the crt.exchange_rate is null, use fintech fx as backup*/
         end as usd_amount,
         tl.net_amount * -1 as lc_amount,
+        case
+            when round(lc_amount, 2) = round(usd_amount, 2) then round((usd_amount * crt.exchange_rate), 2)
+            else lc_amount
+        end as subsidiary_currency_amount,
 
         -- Dates
         t.transaction_date,
@@ -107,6 +119,15 @@ final as (
             on
                 crr.symbol = fx.to_currency
                 and date_trunc(day, fx.conversion_date) = date_trunc(day, ap.posting_date)
+        left join {{ ref('stg_netsuite_deel__accounting_book_subsidiaries') }} as abs
+            on sub.subsidiary_id = abs.subsidiary_id and abs.accounting_book = 2
+        left join {{ ref('stg_netsuite_deel__currencies') }} as crr2
+            on abs.currency_id = crr2.currency_id
+        left join stg_netsuite_deel__currency_rate as crt2
+            on
+                abs.currency_id = crt2.base_currency_id
+                and sub.subsidiary_currency_id = crt2.transaction_currency_id
+                and ap.posting_date = crt2.effective_date
     where
         t.type = 'FxReval'
         and tal.transaction_line_id > 0

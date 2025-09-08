@@ -82,11 +82,39 @@ models:
       - name: transaction_date
         description: |
           {{ doc("stg_netsuite_deel__transactions__transaction_date") }}
-
-      - name: posting_period
-        description: |
-          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
-
+          
       - name: account_category
         description: |
           {{ doc("int_netsuite_accounts__account_category") }}
+
+      - name: subsidiary_currency
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}
+      
+      - name: memo
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
+    
+      - name: subsidiary_currency_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__subsidiary_currency_amount") }}
+      
+      - name: transaction_currency
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}
+      
+      - name: reversal_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__reversal_transaction_id") }}
+      
+      - name: posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }} 
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields___fivetran_synced") }}
+
+      - name: lc_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__lc_amount") }}
