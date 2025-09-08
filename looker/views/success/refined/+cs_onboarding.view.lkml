@@ -104,7 +104,7 @@ view:  +cs_onboarding {
   dimension: org_size_flag {
     group_label: "Onboarding Metrics"
     type: string
-    sql: case when ${TABLE}.sales_expected_total_quantity > 300 the 'Over 300 Workers'
+    sql: case when ${TABLE}.sales_expected_total_quantity > 300 then 'Over 300 Workers'
               when ${TABLE}.sales_expected_total_quantity > 100 then 'Over 100 Workers'
               else '100 or Fewer Workers'
           end ;;
