@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: fact_time_tracking_timesheet_reports
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        The model provides an overview of timesheet report interpretation metrics, including contract details, organizational information, payroll cycles, and financial metrics, aggregated at the contract and payroll cycle level.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__unique_key") }}
+        data_tests:
+        - not_null
+        - unique
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__organization_id") }}
+
+      - name: count_timesheet_contracts
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_contracts") }}
+
+      - name: count_timesheet_late_approval_records
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_late_approval_records") }}
+
+      - name: count_timesheet_on_call_records
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_on_call_records") }}
+
+      - name: count_timesheet_payroll_cycles
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_payroll_cycles") }}
+
+      - name: count_timesheet_summary_records
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_summary_records") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__reporting_month") }}

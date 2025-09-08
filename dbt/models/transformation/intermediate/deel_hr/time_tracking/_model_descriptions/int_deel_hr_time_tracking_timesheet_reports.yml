@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_deel_hr_time_tracking_timesheet_reports
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        The model provides an overview of timesheet report interpretation metrics, including contract details, organizational information, payroll cycles, and financial metrics, aggregated at the contract and payroll cycle level.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_hr_time_tracking_timesheet_reports__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_hr_time_tracking_timesheet_reports__contract_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_hr_time_tracking_timesheet_reports__organization_id") }}
+
+      - name: payroll_cycle_id
+        description: |
+          {{ doc("int_deel_hr_time_tracking_timesheet_reports__payroll_cycle_id") }}
+
+      - name: event_timestamp
+        description: |
+          {{ doc("int_deel_hr_time_tracking_timesheet_reports__event_timestamp") }}
+
+      - name: interpretation_category
+        description: |
+          {{ doc("int_deel_hr_time_tracking_timesheet_reports__interpretation_category") }}
+
+      - name: org_country_full_name
+        description: |
+          {{ doc("int_deel_hr_time_tracking_timesheet_reports__org_country_full_name") }}
+
+      - name: records_count
+        description: |
+          {{ doc("int_deel_hr_time_tracking_timesheet_reports__records_count") }}

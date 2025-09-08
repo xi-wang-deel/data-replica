@@ -75,6 +75,14 @@ explore: deel_hr_monthly {
     relationship: many_to_one
     sql_on: ${deel_hr_monthly.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: fact_time_tracking_timesheet_reports {
+    view_label: "Timesheet Reports"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_hr_monthly.organization_id} = ${fact_time_tracking_timesheet_reports.organization_id}
+      and ${deel_hr_monthly.reporting_month_month} = ${fact_time_tracking_timesheet_reports.reporting_month_month} ;;
+  }
 }
 
 explore: fact_worker_org_structure_monthly {}

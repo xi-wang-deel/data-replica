@@ -189,7 +189,6 @@ view: metrics_deelhr__bu_product_org_monthly {
     description: "The total monthly recurring revenue (MRR) in USD generated from Deel Engage subscriptions."
   }
 
-
 #}
 
 ##################
