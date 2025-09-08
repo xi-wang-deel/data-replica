@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_dos__change_request_objects
+    config:
+      group: data_platform
     description: |
         Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
         Slack Channel ID: C05B5SLE8CX
