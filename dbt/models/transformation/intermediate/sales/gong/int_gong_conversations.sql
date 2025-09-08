@@ -119,6 +119,13 @@ conversation_participants as (
         participant_name,
         participant_type
     from {{ ref('int_gong_conversation_participants') }}
+    where
+        participant_type in (
+            'attendee', -- for calls
+            'organizer', 'required', 'optional' -- for meetings only
+        )
+    -- Removing payspace users using both payspace and deel emails on the same conversation
+    and participant_email not like '%payspace%'
 ),
 
 conversation_participants_enrichment as (
@@ -133,6 +140,18 @@ conversation_participants_enrichment as (
             on cp.participant_email = ip.email
 ),
 
+distinct_conversation_participants as (
+    select distinct
+        conversation_key,
+        participant_email,
+        participant_name,
+        salesforce_user_id,
+        management_level_enriched,
+        poc_level
+    from
+        conversation_participants_enrichment
+),
+
 conversation_participants_agg as (
     select
         conversation_key,
@@ -145,15 +164,14 @@ conversation_participants_agg as (
                         || ' / Poc level: ' || coalesce(poc_level::string,'Unknown') || ')'
             end, ' | '
         ) within group (order by salesforce_user_id) as external_participants_enriched,
-        listagg(case when participant_email like '%deel%' then coalesce(participant_email,'') end) as internal_participants,
+        listagg(
+            case when participant_email like '%deel%'
+                then participant_email
+            end, ' | '
+        ) within group (order by salesforce_user_id) as internal_participants,
         count(distinct participant_name) as number_of_attendees,
         count(distinct case when participant_email like '%deel.com' then participant_email end) as number_of_deel_attendees
-    from conversation_participants_enrichment
-    where
-        participant_type in (
-            'attendee', -- for calls
-            'organizer', 'required', 'optional' -- for meetings only
-        )
+    from distinct_conversation_participants
     group by 1
 ),
 

@@ -53,8 +53,8 @@ with gs_activity_timeline as (
         act.is_submitted_referral,
         act.is_decision_maker_attended,
         iff(
-            (act.type_name = 'Call' or act.type_name = 'Meeting') and
-            contains(act.internal_participants, act.user_name),
+            (act.type_name = 'Call' or act.type_name = 'Meeting')
+            and contains(act.internal_participants, act.user_name),
             true,
             false
         ) as is_conversation_host,
@@ -98,14 +98,12 @@ gong_activities as (
 
 gong_activities_exploded_sf_user as (
     -- This explodes the activities at participant id level
-    select
+    select distinct
         trim(f.value) as sf_owner_id,
-        case when sf_owner_id = owner_salesforce_user_id then true else false end as is_conversation_host,
+        coalesce(sf_owner_id = gong_activities.owner_salesforce_user_id, false) as is_conversation_host,
         gong_activities.*
     from gong_activities,
-        lateral flatten(input => split(gong_activities.salesforce_user_id_list, '|')) as f
-    -- A salesforce_user_id can be associated multiple times to the same call, this removes the dups
-    qualify (row_number() over ( partition by unique_key, sf_owner_id order by sf_owner_id)) = 1
+        lateral flatten(input => split(gong_activities.salesforce_user_id_list, ' | ')) as f
 ),
 
 gong_activity_timeline as (
