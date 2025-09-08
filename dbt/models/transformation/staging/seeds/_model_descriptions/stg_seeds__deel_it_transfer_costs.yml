@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_transfer_costs
+    config:
+      group: deel_it
+    description: |
+      TBD
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: country_code
+        description: |
+          {{ doc("stg_seeds__deel_it_transfer_costs__country_code") }}
+          
+      - name: transfer_cost_usd
+        description: |
+          {{ doc("stg_seeds__deel_it_transfer_costs__transfer_cost_usd") }}

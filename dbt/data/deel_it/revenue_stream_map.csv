@@ -35,3 +35,4 @@ revenue_stream_id,invoice_entry_type,revenue_stream_name
 125,app_resale,it_software_resale
 127,byod_storage_fee,storage
 126,it_seat,platform_subscription
+184,storefront_fee,storefront_fee

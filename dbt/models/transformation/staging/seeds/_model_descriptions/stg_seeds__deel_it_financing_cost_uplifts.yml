@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_financing_cost_uplifts
+    config:
+      group: deel_it
+    description: |
+      TBD
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: payment_type
+        description: |
+          {{ doc("stg_seeds__deel_it_financing_cost_uplifts__payment_type") }}
+        data_tests:
+          - not_null
+      - name: rental_length
+        description: |
+          {{ doc("stg_seeds__deel_it_financing_cost_uplifts__rental_length") }}
+        data_tests:
+          - not_null
+      - name: financing_cost_uplift
+        description: |
+          {{ doc("stg_seeds__deel_it_financing_cost_uplifts__financing_cost_uplift") }}
+        data_tests:
+          - not_null

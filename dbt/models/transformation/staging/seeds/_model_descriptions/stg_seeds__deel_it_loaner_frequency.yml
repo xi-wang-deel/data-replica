@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_loaner_frequency
+    config:
+      group: deel_it
+    description: |
+      TBD
+    columns:
+      - name: product_category
+        description: |
+          {{ doc("stg_seeds__deel_it_loaner_frequency__product_category") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: loaner_frequency
+        description: |
+          {{ doc("stg_seeds__deel_it_loaner_frequency__loaner_frequency") }}
+        data_tests:
+          - not_null

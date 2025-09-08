@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_addon_service_costs
+    config:
+      group: deel_it
+    description: |
+      TBD
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: addon_id
+        description: |
+          {{ doc("stg_seeds__deel_it_addon_service_costs__addon_id") }}
+        data_tests:
+          - not_null
+      - name: duration
+        description: |
+          {{ doc("stg_seeds__deel_it_addon_service_costs__duration") }}
+        data_tests:
+          - not_null
+      - name: addon_type
+        description: |
+          {{ doc("stg_seeds__deel_it_addon_service_costs__addon_type") }}
+      - name: addon_name
+        description: |
+          {{ doc("stg_seeds__deel_it_addon_service_costs__addon_name") }}
+      - name: service_cost_prc_of_purchase
+        description: |
+          {{ doc("stg_seeds__deel_it_addon_service_costs__service_cost_prc_of_purchase") }}
+      - name: service_cost_fixed_usd
+        description: |
+          {{ doc("stg_seeds__deel_it_addon_service_costs__service_cost_fixed_usd") }}

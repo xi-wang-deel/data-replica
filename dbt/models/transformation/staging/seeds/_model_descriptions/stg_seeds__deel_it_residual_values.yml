@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_residual_values
+    config:
+      group: deel_it
+    description: |
+      TBD
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: product_brand
+        description: |
+          {{ doc("stg_seeds__deel_it_residual_values__product_brand") }}
+        data_tests:
+          - not_null
+      - name: subscription_length
+        description: |
+          {{ doc("stg_seeds__deel_it_residual_values__subscription_length") }}
+        data_tests:
+          - not_null
+      - name: residual_value_pct
+        description: |
+          {{ doc("stg_seeds__deel_it_residual_values__residual_value_pct") }}
+        data_tests:
+          - not_null

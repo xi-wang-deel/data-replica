@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_recovery_rate_non_devices
+    config:
+      group: deel_it
+    description: |
+      TBD
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: product_category
+        description: |
+          {{ doc("stg_seeds__deel_it_recovery_rate_non_devices__product_category") }}
+        data_tests:
+          - not_null
+      - name: recovery_rate
+        description: |
+          {{ doc("stg_seeds__deel_it_recovery_rate_non_devices__recovery_rate") }}
+        data_tests:
+          - not_null

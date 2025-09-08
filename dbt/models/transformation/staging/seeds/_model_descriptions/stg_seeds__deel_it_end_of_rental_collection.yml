@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_end_of_rental_collection
+    config:
+      group: deel_it
+    description: |
+      TBD
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: product_category
+        description: |
+          {{ doc("stg_seeds__deel_it_end_of_rental_collection__product_category") }}
+        data_tests:
+          - not_null
+      - name: collection_cost_usd
+        description: |
+          {{ doc("stg_seeds__deel_it_end_of_rental_collection__collection_cost_usd") }}
+        data_tests:
+          - not_null

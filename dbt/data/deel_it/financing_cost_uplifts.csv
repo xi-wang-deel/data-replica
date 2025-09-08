@@ -1,0 +1,13 @@
+payment_type,rental_length,financing_cost_uplift
+Monthly,6,0.0483
+Monthly,12,0.0901
+Monthly,24,0.1604
+Monthly,36,0.2218
+Annual,6,0.0483
+Annual,12,0.0901
+Annual,24,0.1099
+Annual,36,0.1813
+Upfront,6,0.00
+Upfront,12,0.00
+Upfront,24,0.00
+Upfront,36,0.00

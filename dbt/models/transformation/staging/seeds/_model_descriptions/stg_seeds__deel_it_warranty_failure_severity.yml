@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_warranty_failure_severity
+    config:
+      group: deel_it
+    description: |
+      TBD
+    columns:
+      - name: is_device
+        description: |
+          {{ doc("stg_seeds__deel_it_warranty_failure_severity__is_device") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: warranty_failure_severity
+        description: |
+          {{ doc("stg_seeds__deel_it_warranty_failure_severity__warranty_failure_severity") }}
+        data_tests:
+          - not_null
