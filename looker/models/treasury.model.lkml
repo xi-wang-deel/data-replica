@@ -565,80 +565,80 @@ explore: ic_forecast_model_output_daily_payout {
 }
 
 explore: rpt_fx_forecast_daily {
-  label: "Treasury | FX Forecast"
-  view_label: "» Treasury | FX Forecast"
-  join: fx_forecast_consolidated {
-    from: fx_forecast_consolidated
-    view_label: "01. FX Forecast Breakdown"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${rpt_fx_forecast_daily.currency} = ${fx_forecast_consolidated.currency}
-      and ${rpt_fx_forecast_daily.forecast_date} = ${fx_forecast_consolidated.forecast_date} ;;
-  }
-  join: rpt_fx_forecast_consolidated_history {
-    from: rpt_fx_forecast_consolidated_history
-    view_label: "02. FX Forecast Breakdown History"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${rpt_fx_forecast_daily.currency} = ${rpt_fx_forecast_consolidated_history.currency}
-      and ${rpt_fx_forecast_daily.forecast_date} = ${rpt_fx_forecast_consolidated_history.forecast_date} ;;
-  }
-  join: src_fact_fx_orders {
-    from: fact_fx_orders
-    view_label: "06. Source Currency FX orders"
-    type:  left_outer
-    relationship: one_to_many
-    sql_on: ${src_fact_fx_orders.source_currency_code} = ${rpt_fx_forecast_daily.currency}
-      and ${src_fact_fx_orders.value__date} = ${rpt_fx_forecast_daily.forecast_date};;
-  }
-  join: dest_fact_fx_orders {
-    from: fact_fx_orders
-    view_label: "07. Destination Currency FX orders"
-    type:  left_outer
-    relationship: one_to_many
-    sql_on: ${dest_fact_fx_orders.destination_currency_code} = ${rpt_fx_forecast_daily.currency}
-      and ${dest_fact_fx_orders.value__date} = ${rpt_fx_forecast_daily.forecast_date};;
-  }
-  join: treasury_cash_classified {
-    from: treasury_cash_classified
-    view_label: "08. TMS Cash Classified"
-    type:  left_outer
-    relationship: one_to_many
-    sql_on:  ${rpt_fx_forecast_daily.currency} = ${treasury_cash_classified.currency}
-      and ${rpt_fx_forecast_daily.forecast_date} = ${treasury_cash_classified.created_at_date};;
-  }
-  join: dim_treasury_account {
-    from:  dim_treasury_account
-    view_label: "04. Treasury Account"
-    relationship: many_to_one
-    type: left_outer
-    sql_on:  ${treasury_cash_classified.financial_account_id} = ${dim_treasury_account.financial_account_id} ;;
-  }
-  join: fx_forecast_cash_classified_comparison {
-    from: fx_forecast_cash_classified_comparison
-    view_label: "09. TMS Cash Classified Comparison"
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${fx_forecast_consolidated.currency} = ${fx_forecast_cash_classified_comparison.currency}
-      and ${fx_forecast_consolidated.forecast_date} = ${fx_forecast_cash_classified_comparison.forecast_date}
-      and ${fx_forecast_consolidated.direction} = ${fx_forecast_cash_classified_comparison.direction} ;;
-  }
-}
+      label: "Treasury | FX Forecast"
+      view_label: "» Treasury | FX Forecast"
+      join: fx_forecast_consolidated {
+        from: fx_forecast_consolidated
+        view_label: "01. FX Forecast Breakdown"
+        type: left_outer
+        relationship: one_to_many
+        sql_on: ${rpt_fx_forecast_daily.currency} = ${fx_forecast_consolidated.currency}
+          and ${rpt_fx_forecast_daily.forecast_date} = ${fx_forecast_consolidated.forecast_date} ;;
+      }
+      join: rpt_fx_forecast_consolidated_history {
+        from: rpt_fx_forecast_consolidated_history
+        view_label: "02. FX Forecast Breakdown History"
+        type: left_outer
+        relationship: one_to_many
+        sql_on: ${rpt_fx_forecast_daily.currency} = ${rpt_fx_forecast_consolidated_history.currency}
+          and ${rpt_fx_forecast_daily.forecast_date} = ${rpt_fx_forecast_consolidated_history.forecast_date} ;;
+      }
+      join: src_fact_fx_orders {
+        from: fact_fx_orders
+        view_label: "06. Source Currency FX orders"
+        type:  left_outer
+        relationship: one_to_many
+        sql_on: ${src_fact_fx_orders.source_currency_code} = ${rpt_fx_forecast_daily.currency}
+          and ${src_fact_fx_orders.value__date} = ${rpt_fx_forecast_daily.forecast_date};;
+      }
+      join: dest_fact_fx_orders {
+        from: fact_fx_orders
+        view_label: "07. Destination Currency FX orders"
+        type:  left_outer
+        relationship: one_to_many
+        sql_on: ${dest_fact_fx_orders.destination_currency_code} = ${rpt_fx_forecast_daily.currency}
+          and ${dest_fact_fx_orders.value__date} = ${rpt_fx_forecast_daily.forecast_date};;
+      }
+      join: treasury_cash_classified {
+        from: treasury_cash_classified
+        view_label: "08. TMS Cash Classified"
+        type:  left_outer
+        relationship: one_to_many
+        sql_on:  ${rpt_fx_forecast_daily.currency} = ${treasury_cash_classified.currency}
+          and ${rpt_fx_forecast_daily.forecast_date} = ${treasury_cash_classified.created_at_date};;
+      }
+      join: dim_treasury_account {
+        from:  dim_treasury_account
+        view_label: "04. Treasury Account"
+        relationship: many_to_one
+        type: left_outer
+        sql_on:  ${treasury_cash_classified.financial_account_id} = ${dim_treasury_account.financial_account_id} ;;
+      }
+      join: fx_forecast_cash_classified_comparison {
+        from: fx_forecast_cash_classified_comparison
+        view_label: "09. TMS Cash Classified Comparison"
+        type: left_outer
+        relationship: many_to_many
+        sql_on: ${fx_forecast_consolidated.currency} = ${fx_forecast_cash_classified_comparison.currency}
+          and ${fx_forecast_consolidated.forecast_date} = ${fx_forecast_cash_classified_comparison.forecast_date}
+          and ${fx_forecast_consolidated.direction} = ${fx_forecast_cash_classified_comparison.direction} ;;
+      }
+    }
 
-explore: netsuite_account_changed_after_lock {
-  label: "NS Accounts Changed after TMS Lock"
-}
+    explore: netsuite_account_changed_after_lock {
+      label: "NS Accounts Changed after TMS Lock"
+    }
 
-explore: fact_revenue_summaries {
-  label: "JPM Interest Revenue Data"
-  join: fact_interest_rates {
-    from:  fact_interest_rates
-    view_label: "Interest Rates per Currency"
-    relationship: one_to_many
-    type: left_outer
-    sql_on:  ${fact_revenue_summaries.revenue_date} = ${fact_interest_rates.date_date} ;;
-  }
-}
+    explore: fact_revenue_summaries {
+      label: "JPM Interest Revenue Data"
+      join: fact_interest_rates {
+        from:  fact_interest_rates
+        view_label: "Interest Rates per Currency"
+        relationship: one_to_many
+        type: left_outer
+        sql_on:  ${fact_revenue_summaries.revenue_date} = ${fact_interest_rates.date_date} ;;
+      }
+    }
 #
 
 #######################
