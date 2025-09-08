@@ -2443,6 +2443,13 @@ explore: fact_payroll_processing {
     sql_on: ${fact_payroll_processing.payroll_event_id} = ${derived_custom_statuses_unified_definitions.payroll_event_id} and  ${fact_payroll_processing.contract_oid} = ${derived_custom_statuses_unified_definitions.contract_oid} ;;
   }
 
+  join: fact_payout_packages {
+    view_label: "Payout Packages"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_processing.payout_package_id} = ${fact_payout_packages.payout_package_id} ;;
+  }
+
 }
 
 explore: fact_payspace_entity_metrics {
