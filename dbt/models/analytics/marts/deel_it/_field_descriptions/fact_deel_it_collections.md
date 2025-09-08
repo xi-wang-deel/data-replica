@@ -52,6 +52,10 @@ Name of the warehouse the collection is going to
 Text giving the exception reason
 {% enddocs %}
 
+{% docs fact_deel_it_collections__assignment_notes %}
+Notes that fulfilment team members add to furnish greater information about the assignment. Occasionally, backorder details and dates and inspection dates and details of such miscellany are also added. 
+{% enddocs %}
+
 {% docs fact_deel_it_collections__assignment_status %}
 Current status of the assignment for the item being collected
 {% enddocs %}

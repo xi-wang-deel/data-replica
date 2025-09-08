@@ -74,6 +74,10 @@ models:
         description: |
           {{ doc("int_deel_it_collections__assignment_exception") }}
 
+      - name: assignment_notes
+        description: |
+          {{ doc("int_deel_it_collections__assignment_notes") }}
+
       - name: is_loaner
         description: |
           {{ doc("int_deel_it_collections__is_loaner") }}

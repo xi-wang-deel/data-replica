@@ -64,6 +64,10 @@ tbd
 tbd
 {% enddocs %}
 
+{% docs int_deel_it_collections__assignment_notes %}
+Notes that fulfilment team members add to furnish greater information about the assignment. Occasionally, backorder details and dates and inspection dates and details of such miscellany are also added. 
+{% enddocs %}
+
 {% docs int_deel_it_collections__is_loaner %}
 tbd
 {% enddocs %}

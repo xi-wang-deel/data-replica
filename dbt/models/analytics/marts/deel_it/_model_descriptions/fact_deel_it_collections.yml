@@ -63,6 +63,10 @@ models:
       - name: assignment_exception
         description: |
           {{ doc("fact_deel_it_collections__assignment_exception") }}
+          
+      - name: assignment_notes
+        description: |
+          {{ doc("fact_deel_it_collections__assignment_notes") }}
 
       - name: assignment_status
         description: |

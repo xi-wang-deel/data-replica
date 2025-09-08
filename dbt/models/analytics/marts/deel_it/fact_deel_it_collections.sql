@@ -26,6 +26,7 @@ with final as (
 
         -- strings
         assignment_exception,
+        assignment_notes,
         assignment_status,
         collection_reason,
         courier,

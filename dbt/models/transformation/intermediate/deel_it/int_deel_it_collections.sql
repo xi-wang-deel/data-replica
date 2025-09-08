@@ -27,7 +27,8 @@ with assignments as (
         is_redistribution,
         is_store_and_reuse_collection,
         assignment_exception,
-        collection_reason
+        collection_reason,
+        assignment_notes
     from {{ ref('int_deel_it_assignments') }}
 
 ),
@@ -189,6 +190,7 @@ final as (
         shipments.courier_reference,
         assignments.collection_reason,
         assignments.assignment_exception,
+        assignments.assignment_notes,
         assignments.is_loaner,
         assignments.is_replacement,
         assignments.is_redistribution,
