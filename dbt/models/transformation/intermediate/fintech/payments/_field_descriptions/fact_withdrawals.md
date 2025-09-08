@@ -1,4 +1,3 @@
-
 # fact_withdrawals
 
 {% docs fact_withdrawals__last_payin_organization_id %}

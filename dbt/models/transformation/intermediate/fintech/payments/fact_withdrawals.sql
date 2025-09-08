@@ -83,6 +83,16 @@ payments as (
         and is_payment_request_part_payment = false
 ),
 
+payments_fintech as (
+    select
+        transaction_id,
+        first_succeeded_at,
+        last_succeeded_at,
+        first_eta_at,
+        last_eta_at
+    from {{ ref('int_payments') }}
+),
+
 delayed_withdrawals as (
     select distinct payment_id
     from {{ ref('fact_withdrawal_notifications') }}
@@ -150,7 +160,11 @@ joined_decorated as (
 
         -- Timestamps
         fco.first_ever_failed_cancelled_at,
-        fpa.first_ever_paid_at
+        fpa.first_ever_paid_at,
+        pf.first_succeeded_at,
+        pf.last_succeeded_at,
+        pf.first_eta_at,
+        pf.last_eta_at
 
     from
         withdrawals as w
@@ -166,6 +180,8 @@ joined_decorated as (
             on w.withdrawal_id = fpa.withdrawal_id
         left join payments as p
             on w.transaction_id = p.transaction_id
+        left join payments_fintech as pf
+            on w.transaction_id = pf.transaction_id
         left join delayed_withdrawals as dw
             on p.payment_id = dw.payment_id
         left join last_payin_to_contractor as lpc
@@ -251,6 +267,10 @@ final as (
         j.updated_at,
         j.first_ever_failed_cancelled_at,
         j.first_ever_paid_at,
+        j.first_eta_at,
+        j.last_eta_at,
+        j.first_succeeded_at,
+        j.last_succeeded_at,
         j._fivetran_synced
 
         -- Semi-structured data

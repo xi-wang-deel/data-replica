@@ -184,3 +184,19 @@ models:
       - name: first_ever_paid_at
         description: |
           {{ doc("fact_withdrawals__first_ever_paid_at") }}
+
+      - name: first_eta_at
+        description: |
+          {{ doc("int_payments__first_eta_at") }}
+
+      - name: last_eta_at
+        description: |
+          {{ doc("int_payments__last_eta_at") }}
+
+      - name: first_succeeded_at
+        description: |
+          {{ doc("int_payments__first_succeeded_at") }}
+
+      - name: last_succeeded_at
+        description: |
+          {{ doc("int_payments__last_succeeded_at") }}

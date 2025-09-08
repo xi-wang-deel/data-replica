@@ -64,7 +64,11 @@ select
     created_at,
     updated_at,
     first_ever_failed_cancelled_at,
-    first_ever_paid_at
+    first_ever_paid_at,
+    first_eta_at,
+    last_eta_at,
+    first_succeeded_at,
+    last_succeeded_at
 
     -- Semi-structured data
 from {{ ref('fact_withdrawals') }}
