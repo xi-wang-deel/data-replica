@@ -4,39 +4,25 @@ models:
   - name: fact_deel_it_service_uptake
     config:
       group: deel_it
-    description:  |
-
-      Metric table to compute 2025 OKRs. To be persisted properly once deel it migration completed. 
+    description: |
+      Monthly service uptake metrics that aggregates daily service uptake data into monthly summaries. 
+      This model calculates the average number of distinct services used by organizations over a 12-month rolling window.
+      It provides insights into service adoption patterns and helps track the evolution of service usage over time.
 
     columns:
       - name: unique_key
         description: |
           {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
 
-      - name: date_day
+      - name: date_month
         description: |
-          {{ doc("stg_hofy_s3__organization_service_uptake_daily__date_day") }}
-      
-      - name: hofy_organization_id
-        description: |
-          {{ doc("stg_hofy_s3__organization_service_uptake_daily__hofy_organization_id") }}
+          {{ doc("fact_deel_it_service_uptake__date_month") }}
+        data_tests:
+          - not_null
 
-      - name: invoice_entry_id
+      - name: avg_service_uptake
         description: |
-          {{ doc("stg_hofy_s3__organization_service_uptake_daily__invoice_entry_id") }}
-      
-      - name: organization_billing_country_code
-        description: |
-          {{ doc("stg_hofy_s3__organization_service_uptake_daily__organization_billing_country_code") }}
-
-      - name: organization_billing_country_name
-        description: |
-          {{ doc("stg_hofy_s3__organization_service_uptake_daily__organization_billing_country_name") }}
-
-      - name: service_category 
-        description: |
-          {{ doc("stg_hofy_s3__organization_service_uptake_daily__service_category") }}
-
-      - name: is_deel_it_organization
-        description: |
-          {{ doc("stg_hofy_s3__organization_service_uptake_daily__is_deel_it_organization") }}
+          {{ doc("fact_deel_it_service_uptake__avg_service_uptake") }}
