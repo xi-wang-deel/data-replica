@@ -71,25 +71,6 @@ int_finance_contracts as (
     from {{ ref('int_finance_contracts') }}
 ),
 
-netsuite_currency as (
-    select
-        dc.alpha_2 as mapping_country_code,
-        cr.exchange_rate,
-        cr.effective_date,
-        date_trunc(month, cr.effective_date) as month
-
-    from {{ ref('stg_netsuite_deel__currency_rate') }} as cr
-        left join {{ ref('stg_netsuite_deel__currencies') }} as c1
-            on cr.transaction_currency_id = c1.currency_id
-        left join {{ ref('stg_netsuite_deel__currencies') }} as c2
-            on cr.base_currency_id = c2.currency_id
-        left join {{ ref('stg_seeds_countries') }} as dc
-            on c1.symbol = dc.currency_code
-    where
-        c2.symbol in ('USD')
-        and extract(day from cr.effective_date) = 4
-),
-
 deel_invoice as (
     select
         f.contract_id,
@@ -153,9 +134,8 @@ pre_final as (
             when b.allianz_total_cost_usd > 0 then 5
             when b.allianz_total_cost_usd is not null then 0
         end as allianz_fee_usd,
-        b.allianz_total_cost_usd + allianz_fee_usd as allianz_net_amount,
+        b.allianz_total_cost_usd + allianz_fee_usd as allianz_net_amount_usd,
         b.number_of_duplicate_records,
-        c.exchange_rate,
         di.invoice_health_allowance_plan_cost,
         di.invoice_health_allowance_markup,
         di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup as invoice_net_amount,
@@ -165,9 +145,9 @@ pre_final as (
 
         not coalesce(regexp_like(b.contract_oid, '^[0-9]+$') or b.contract_oid = '', false) as is_valid_contract_oid,
 
-        coalesce(abs(full_contract_coverage_cost_usd - allianz_net_amount) < 6, false) as is_allianz_contract_reconciled,
-        coalesce(abs(full_contract_coverage_cost_usd - coalesce(invoice_net_amount * c.exchange_rate, invoice_net_amount_usd)) < 6, false) as is_invoice_contract_reconciled,
-        coalesce(abs(allianz_net_amount - coalesce(invoice_net_amount * c.exchange_rate, invoice_net_amount_usd)) < 6, false) as is_invoice_allianz_reconciled,
+        coalesce(abs(full_contract_coverage_cost_usd - allianz_net_amount_usd) < 6, false) as is_allianz_contract_reconciled,
+        coalesce(abs(full_contract_coverage_cost_usd - invoice_net_amount_usd) < 6, false) as is_invoice_contract_reconciled,
+        coalesce(abs(allianz_net_amount_usd - invoice_net_amount_usd) < 6, false) as is_invoice_allianz_reconciled,
         case
             when
                 is_allianz_contract_reconciled and is_invoice_contract_reconciled and is_invoice_allianz_reconciled
@@ -189,9 +169,9 @@ pre_final as (
             else 'Case 09: Other'
         end as reconciliation_case_description,
         case
-            when allianz_net_amount is null and invoice_net_amount is not null
+            when allianz_net_amount_usd is null and invoice_net_amount is not null
                 then 'NO ALLIANZ'
-            when invoice_net_amount is null and allianz_net_amount is not null
+            when invoice_net_amount is null and allianz_net_amount_usd is not null
                 then 'NO INVOICE'
             when not (is_allianz_contract_reconciled) and not (is_invoice_contract_reconciled)
                 then
@@ -211,10 +191,6 @@ pre_final as (
         b.reported_month,
         b.fivetran_synced_at
     from stg_monthly_employee_benefits_healthcare as b
-        left join netsuite_currency as c
-            on
-                b.country_prefix = c.mapping_country_code
-                and b.reported_month = c.month
         left join int_finance_contracts as fc
             on b.contract_oid = fc.contract_oid
         left join deel_invoice as di
@@ -257,9 +233,8 @@ final as (
         full_contract_coverage_cost_usd,
         allianz_total_cost_usd,
         allianz_fee_usd,
-        allianz_net_amount,
+        allianz_net_amount_usd,
         number_of_duplicate_records,
-        exchange_rate,
         invoice_health_allowance_plan_cost,
         invoice_health_allowance_markup,
         invoice_net_amount,

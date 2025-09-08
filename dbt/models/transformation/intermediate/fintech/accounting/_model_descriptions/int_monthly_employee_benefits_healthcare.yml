@@ -98,17 +98,13 @@ models:
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__allianz_fee_usd") }}
 
-      - name: allianz_net_amount
+      - name: allianz_net_amount_usd
         description: |
-          {{ doc("int_monthly_employee_benefits_healthcare__allianz_net_amount") }}
+          {{ doc("int_monthly_employee_benefits_healthcare__allianz_net_amount_usd") }}
 
       - name: number_of_duplicate_records
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__number_of_duplicate_records") }}
-
-      - name: exchange_rate
-        description: |
-          {{ doc("int_monthly_employee_benefits_healthcare__exchange_rate") }}
 
       - name: invoice_health_allowance_plan_cost
         description: |

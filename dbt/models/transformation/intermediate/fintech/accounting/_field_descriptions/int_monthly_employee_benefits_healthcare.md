@@ -36,10 +36,6 @@ Number of dependent adults linked to employee's plan
 Number of dependent children linked to employee's plan
 {% enddocs %}
 
-{% docs int_monthly_employee_benefits_healthcare__exchange_rate %}
-Conversion rate between local and base currencies
-{% enddocs %}
-
 {% docs int_monthly_employee_benefits_healthcare__invoice_health_allowance_plan_cost %}
 Invoiced cost for the health allowance plan in local currency, 100% of the original total
 {% enddocs %}
@@ -72,7 +68,7 @@ Full cost of health insurance plan including dependants, USD
 5 USD fixed fee (unless total cost reported by allianz is <= 0)
 {% enddocs %}
 
-{% docs int_monthly_employee_benefits_healthcare__allianz_net_amount %}
+{% docs int_monthly_employee_benefits_healthcare__allianz_net_amount_usd %}
 Allianz amount with fee (5 USD)
 {% enddocs %}
 
