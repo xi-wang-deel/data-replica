@@ -48,7 +48,7 @@ load_client_balance_transactions_reconciliation as (
         left join {{ ref('int_treasury_transactions') }} as ftt
             on ct.financial_transaction_id = ftt.financial_transaction_id
     where
-        ct.type not in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT')
+        ct.type not in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT', 'ONE_OFF_FUNDING')
         or ct.type is null
 ),
 
@@ -323,7 +323,9 @@ union_all_joined_netsuite_platform as ( /* union all cases with NS platform join
 ),
 
 list_union_all_joined_netsuite_platform_with_pair as ( /* list all client_balance_transaction_id with a NS join */
-    select f.value::string as client_balance_transaction_id, u.ns_journal_entry_id_array
+    select
+        f.value::string as client_balance_transaction_id,
+        u.ns_journal_entry_id_array
     from union_all_joined_netsuite_platform as u,
         lateral flatten(input => u.client_balance_transaction_id_array) as f
 ),
