@@ -33,15 +33,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        recall_initiated_at,
-        created_at,
-        updated_at
+        recall_initiated_at::timestamp_tz as recall_initiated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payments', 'payment_issues') }}
+    from {{ source('deel_payments_stream', 'payment_issues') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

@@ -22,7 +22,7 @@ with final as (
         provider_ref,
         coalesce(data['method']['data']['bic'], data['bic'])::varchar as beneficiary_swift,
         data['method']['data']['intermediary']['bic']::varchar as intermediary_swift,
-        method_id,
+        method_id_old as method_id,
         method_uuid,
         paysend_global_id,
         jpm_ach_trace_id,
@@ -76,17 +76,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        initiated_at,
+        created_at::timestamp as created_at,
+        updated_at::timestamp as updated_at,
+        initiated_at::timestamp as initiated_at,
         -- Semi-structured data
         result,
-        fees,
-        data,
-        exceeded_limits
-    from {{ source('deel_payments', 'payment') }}
+        parse_json(fees) as fees,
+        parse_json(data) as data,
+        parse_json(exceeded_limits) as exceeded_limits
+    from {{ source('deel_payments_stream', 'payment') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

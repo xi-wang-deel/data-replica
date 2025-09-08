@@ -43,20 +43,20 @@ with final as (
         -- Dates
 
         -- Timestamps
-        due_date,
-        created_at,
-        updated_at,
-        deleted_at,
-        _fivetran_synced,
+        due_date::timestamp as due_date,
+        created_at::timestamp as created_at,
+        updated_at::timestamp as updated_at,
+        deleted_at::timestamp as deleted_at,
+        flow_published_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        clearing_file_s3_key,
-        data,
-        last_credit_control_criteria_check
+        parse_json(clearing_file_s3_key) as clearing_file_s3_key,
+        parse_json(data) as data,
+        parse_json(last_credit_control_criteria_check) as last_credit_control_criteria_check
 
-    from {{ source('deel_payments', 'payment_requests') }}
+    from {{ source('deel_payments_stream', 'payment_requests') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

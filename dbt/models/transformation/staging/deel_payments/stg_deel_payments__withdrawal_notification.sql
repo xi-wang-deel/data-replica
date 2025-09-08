@@ -33,16 +33,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        data['eta']['timestamp']::timestamp_ntz as eta_at,
-        completed_at,
-        created_at,
-        updated_at,
+        data['eta']['timestamp']::timestamp_tz as eta_at,
+        completed_at::timestamp_tz as completed_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
         data
-    from {{ source('deel_payments', 'withdrawalnotification') }}
+    from {{ source('deel_payments_stream', 'withdrawalnotification') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

@@ -17,7 +17,7 @@ with final as (
         provider,
         provider_ref,
         type,
-        account,
+        NULL as account,
         currency,
         description,
 
@@ -29,15 +29,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
+        created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
-        data
+        parse_json(data) as data
 
     from
-        {{ source('deel_payments', 'transaction') }}
+        {{ source('deel_payments_stream', 'transaction') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

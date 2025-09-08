@@ -1,20 +1,20 @@
 version: 2
 
 sources:
-  - name: deel_payments
+  - name: deel_payments_stream
     database: RAW
     tables:
-      - name: method
-      - name: transaction
-      - name: payment
-      - name: withdrawalnotification
-      - name: method_validations
-      - name: provider_settings
-      - name: payment_issues
-      - name: payment_packages
-      - name: payment_requests
-      - name: payment_automations
-      - name: debit_confirmations
-      - name: assignment_rules
-      - name: beneficiaries
-      - name: payment_request_activity_logs
+        - name: method
+        - name: transaction
+        - name: payment
+        - name: withdrawalnotification
+        - name: method_validations
+        - name: provider_settings
+        - name: payment_issues
+        - name: payment_packages
+        - name: payment_requests
+        - name: payment_automations
+        - name: debit_confirmations
+        - name: assignment_rules
+        - name: beneficiaries
+        - name: payment_request_activity_logs
