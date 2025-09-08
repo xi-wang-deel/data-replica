@@ -64,6 +64,20 @@ view: +rpt_cs_headcount_planning {
     description: "Select an option for the headcount calculations (excluding or including CSMs in long-term PTO - 30 days or longer)."
   }
 
+  parameter: csm_capacity_parameter {
+    type: unquoted
+    allowed_value: {
+      label: "100% Capacity"
+      value: "100perc_capacity"
+    }
+    allowed_value: {
+      label: "80% Capacity"
+      value: "80perc_capacity"
+    }
+    default_value: "100perc_capacity"
+    description: "Select an option for the headcount calculations (assuming each CSM can manage 100% of their max logos or 80%)."
+  }
+
 #}
 
 ##################
@@ -129,6 +143,21 @@ view: +rpt_cs_headcount_planning {
         and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
       %}
           ifnull(${count_csms_}, 0)
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: max_logos_per_csm {
+    group_label: "Numeric Dimensions"
+    label: "Max Logos Per CSM"
+    description: "Maximum number of organizations per CSM, taking into account their region, CSM segment and the CSM Capacity parameter."
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ifnull(${max_logos_per_csm_}, 0)
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ifnull(${max_logos_per_csm_80perc_}, 0)
       {% endif %}
     ;;
     type: number
@@ -205,12 +234,366 @@ view: +rpt_cs_headcount_planning {
   dimension: count_csms_over_capacity_org_count {
     group_label: "Numeric Dimensions"
     label: "Count CSMs Over-Capacity (Org. Count)"
-    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > Max Logos)."
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > Max Logos). Dynamic based on the CSM Capacity parameter."
     sql:
-      {% if scale_exclusion_parameter._parameter_value == 'scale_excluded' %}
+      {% if
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
         ifnull(${count_csms_over_capacity_org_count_excluding_scale_}, 0)
-      {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
         ifnull(${count_csms_over_capacity_org_count_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_80perc_excluding_scale_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_80perc_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_excluding_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_excluding_scale_and_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_excluding_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_80perc_excluding_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_excluding_scale_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_excluding_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_80perc_excluding_scale_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_over_capacity_org_count_80perc_excluding_long_term_pto_}, 0)
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: count_csms_nearing_capacity_org_count {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity (Org. Count)"
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos). Dynamic based on the CSM Capacity parameter."
+    sql:
+      {% if
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_excluding_scale_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_80perc_excluding_scale_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_80perc_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_excluding_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_excluding_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_excluding_scale_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_excluding_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_nearing_capacity_org_count_80perc_excluding_long_term_pto_}, 0)
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: count_csms_under_capacity_org_count {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity (Org. Count)"
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations in their BoB (Organization Count below 80% of Max Logos). Dynamic based on the CSM Capacity parameter."
+    sql:
+      {% if
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_excluding_scale_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_80perc_excluding_scale_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_80perc_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_excluding_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_excluding_scale_and_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_excluding_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_excluded'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_included'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_80perc_excluding_ramping_up_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_excluding_scale_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '100perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_excluding_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_excluded'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_80perc_excluding_scale_and_long_term_pto_}, 0)
+      {% elsif
+        scale_exclusion_parameter._parameter_value == 'scale_included'
+        and csm_capacity_parameter._parameter_value == '80perc_capacity'
+        and ramping_up_exclusion_parameter._parameter_value == 'ramping_up_included'
+        and long_term_pto_exclusion_parameter._parameter_value == 'long_term_pto_excluded'
+      %}
+        ifnull(${count_csms_under_capacity_org_count_80perc_excluding_long_term_pto_}, 0)
       {% endif %}
     ;;
     type: number
@@ -289,8 +672,8 @@ view: +rpt_cs_headcount_planning {
   dimension: dynamic_headcount_delta_ {
     group_label: "Numeric Dimensions"
     label: "Dynamic Headcount Delta"
-    description: "Difference between available headcount and required headcount, taking into account the maximum number of logos and the count of organizations based on the selected parameter."
-    sql: ${dynamic_count_organizations_delta_} / nullif(${max_logos_per_csm_}, 0) ;;
+    description: "Difference between available headcount and required headcount, taking into account the maximum number of logos based on the CSM Capacity parameter and the count of organizations based on the selected parameter."
+    sql: ${dynamic_count_organizations_delta_} / nullif(${max_logos_per_csm}, 0) ;;
     type: number
     value_format_name: decimal_1
   }
@@ -371,11 +754,11 @@ view: +rpt_cs_headcount_planning {
     value_format_name: decimal_0
   }
 
-  measure: max_logos_per_csm {
+  measure: max_logos_per_csm_avg {
     group_label: "Workload Metrics"
     label: "Max Logos per CSM"
-    description: "Maximum number of logos per CSM."
-    sql: ${max_logos_per_csm_} ;;
+    description: "Average maximum number of logos per CSM, taking into account their region, CSM segment and the CSM Capacity parameter."
+    sql: ${max_logos_per_csm} ;;
     type: average
     value_format_name: decimal_0
   }
@@ -398,6 +781,51 @@ view: +rpt_cs_headcount_planning {
     value_format_name: decimal_0
   }
 
+  measure: perc_csms_over_capacity_org_count {
+    group_label: "Workload Metrics"
+    label: "% Total CSMs Over-Capacity (Org. Count)"
+    description: "Percentage of CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > Max Logos). Dynamic based on the CSM Capacity parameter."
+    sql: ${count_csms_over_capacity_org_count_total} / ${count_csms_total} ;;
+    type: number
+    value_format_name: percent_0
+  }
+
+  measure: count_csms_nearing_capacity_org_count_total {
+    group_label: "Workload Metrics"
+    label: "Count Total CSMs Nearing-Capacity (Org. Count)"
+    description: "Count of total CSMs that are considered 'nearing-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos)."
+    sql: ${count_csms_nearing_capacity_org_count} ;;
+    type: sum
+    value_format_name: decimal_0
+  }
+
+  measure: perc_csms_nearing_capacity_org_count {
+    group_label: "Workload Metrics"
+    label: "% CSMs Nearing-Capacity (Org. Count)"
+    description: "Percentage of CSMs that are considered 'nearing-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos). Dynamic based on the CSM Capacity parameter."
+    sql: ${count_csms_nearing_capacity_org_count_total} / ${count_csms_total} ;;
+    type: number
+    value_format_name: percent_0
+  }
+
+  measure: count_csms_under_capacity_org_count_total {
+    group_label: "Workload Metrics"
+    label: "Count Total CSMs Under-Capacity (Org. Count)"
+    description: "Count of total CSMs that are considered 'under-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos)."
+    sql: ${count_csms_under_capacity_org_count} ;;
+    type: sum
+    value_format_name: decimal_0
+  }
+
+  measure: perc_csms_under_capacity_org_count {
+    group_label: "Workload Metrics"
+    label: "% CSMs Under-Capacity (Org. Count)"
+    description: "Percentage of CSMs that are considered 'under-capacity' based on the number of organizations in their BoB (Organization Count below 80% of Max Logos). Dynamic based on the CSM Capacity parameter."
+    sql: ${count_csms_under_capacity_org_count_total} / ${count_csms_total} ;;
+    type: number
+    value_format_name: percent_0
+  }
+
   measure: count_csms_over_capacity_org_count_product_weight_total {
     group_label: "Workload Metrics"
     label: "Count Total CSMs Over-Capacity (Org. Count w/ Product Weight)"
@@ -405,42 +833,6 @@ view: +rpt_cs_headcount_planning {
     sql: ${count_csms_over_capacity_org_count_product_weight} ;;
     type: sum
     value_format_name: decimal_0
-  }
-
-  measure: count_csms_over_capacity_org_count_segment_weight_total {
-    group_label: "Workload Metrics"
-    label: "Count Total CSMs Over-Capacity (Org. Count w/ Segment Weight)"
-    description: "Count of total CSMs that are considered 'over-capacity' based on the number of organizations (with segment weights) in their BoB (Organization Count ENT L1 * ENT L1 Weight + Organization Count ENT L2 * ENT L2 Weight + (...) > 1)."
-    sql: ${count_csms_over_capacity_org_count_segment_weight} ;;
-    type: sum
-    value_format_name: decimal_0
-  }
-
-  measure: count_csms_over_capacity_arr_total {
-    group_label: "Workload Metrics"
-    label: "Count Total CSMs Over-Capacity (ARR)"
-    description: "Count of total CSMs that are considered 'over-capacity' based on the ARR of their BoB (CSM Book Size USD > Ideal Book Size USD)."
-    sql: ${count_csms_over_capacity_arr} ;;
-    type: sum
-    value_format_name: decimal_0
-  }
-
-  measure: count_csms_over_capacity_worst_perspective_total {
-    group_label: "Workload Metrics"
-    label: "Count Total CSMs Over-Capacity (Worst Perspective)"
-    description: "Count of total CSMs that are considered 'over-capacity' based on their 'worst perspective' workload (highest workload across: Workload based on Organization Count, Workload based on Organization Count with Product Weight, Workload based on Organization Count with Segment Weight, Workload based on ARR)."
-    sql: ${count_csms_over_capacity_worst_perspective} ;;
-    type: sum
-    value_format_name: decimal_0
-  }
-
-  measure: perc_csms_over_capacity_org_count {
-    group_label: "Workload Metrics"
-    label: "% CSMs Over-Capacity (Org. Count)"
-    description: "Percentage of total CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > Max Logos)."
-    sql: ${count_csms_over_capacity_org_count_total} / nullif(${count_csms_total}, 0);;
-    type: number
-    value_format_name: percent_0
   }
 
   measure: perc_csms_over_capacity_org_count_product_weight {
@@ -452,6 +844,15 @@ view: +rpt_cs_headcount_planning {
     value_format_name: percent_0
   }
 
+  measure: count_csms_over_capacity_org_count_segment_weight_total {
+    group_label: "Workload Metrics"
+    label: "Count Total CSMs Over-Capacity (Org. Count w/ Segment Weight)"
+    description: "Count of total CSMs that are considered 'over-capacity' based on the number of organizations (with segment weights) in their BoB (Organization Count ENT L1 * ENT L1 Weight + Organization Count ENT L2 * ENT L2 Weight + (...) > 1)."
+    sql: ${count_csms_over_capacity_org_count_segment_weight} ;;
+    type: sum
+    value_format_name: decimal_0
+  }
+
   measure: perc_csms_over_capacity_org_count_segment_weight {
     group_label: "Workload Metrics"
     label: "% CSMs Over-Capacity (Org. Count w/ Segment Weight)"
@@ -459,6 +860,15 @@ view: +rpt_cs_headcount_planning {
     sql: ${count_csms_over_capacity_org_count_segment_weight_total} / nullif(${count_csms_total}, 0);;
     type: number
     value_format_name: percent_0
+  }
+
+  measure: count_csms_over_capacity_arr_total {
+    group_label: "Workload Metrics"
+    label: "Count Total CSMs Over-Capacity (ARR)"
+    description: "Count of total CSMs that are considered 'over-capacity' based on the ARR of their BoB (CSM Book Size USD > Ideal Book Size USD)."
+    sql: ${count_csms_over_capacity_arr} ;;
+    type: sum
+    value_format_name: decimal_0
   }
 
   measure: perc_csms_over_capacity_arr {
@@ -470,11 +880,29 @@ view: +rpt_cs_headcount_planning {
     value_format_name: percent_0
   }
 
+  measure: count_csms_over_capacity_worst_perspective_total {
+    group_label: "Workload Metrics"
+    label: "Count Total CSMs Over-Capacity (Worst Perspective)"
+    description: "Count of total CSMs that are considered 'over-capacity' based on their 'worst perspective' workload (highest workload across: Workload based on Organization Count, Workload based on Organization Count with Product Weight, Workload based on Organization Count with Segment Weight, Workload based on ARR)."
+    sql: ${count_csms_over_capacity_worst_perspective} ;;
+    type: sum
+    value_format_name: decimal_0
+  }
+
   measure: perc_csms_over_capacity_worst_perspective {
     group_label: "Workload Metrics"
     label: "% CSMs Over-Capacity (Worst Perspective)"
     description: "Percentage of total CSMs that are considered 'over-capacity' based on their 'worst perspective' workload (highest workload across: Workload based on Organization Count, Workload based on Organization Count with Product Weight, Workload based on Organization Count with Segment Weight, Workload based on ARR)."
     sql: ${count_csms_over_capacity_worst_perspective_total} / nullif(${count_csms_total}, 0);;
+    type: number
+    value_format_name: percent_0
+  }
+
+  measure: dynamic_used_team_capacity {
+    group_label: "Workload Metrics"
+    label: "Dynamic Used Team Capacity"
+    description: "Percentage of Max Logos that is already being 'used', taking into account the count of total organizations based on the selected parameter."
+    sql: ${dynamic_count_organizations_total} / nullif(${max_logos_total}, 0) ;;
     type: number
     value_format_name: percent_0
   }

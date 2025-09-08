@@ -60,6 +60,21 @@ view: +cs_workforce_management {
     default_value: "scale_included"
     description: "Select an option for the workload calculations (excluding or including clients in the Scale segment)."
   }
+
+  parameter: csm_capacity_parameter {
+    type: unquoted
+    allowed_value: {
+      label: "100% Capacity"
+      value: "100perc_capacity"
+    }
+    allowed_value: {
+      label: "80% Capacity"
+      value: "80perc_capacity"
+    }
+    default_value: "100perc_capacity"
+    description: "Select an option for the headcount calculations (assuming each CSM can manage 100% of their max logos or 80%)."
+  }
+
 #}
 
 ##################
@@ -123,6 +138,21 @@ view: +cs_workforce_management {
       {% elsif scale_exclusion_parameter._parameter_value == 'scale_included' %}
         ${count_organizations_product_weight_}
       {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: dynamic_count_organizations {
+    group_label: "Numeric Dimensions"
+    label: "Dynamic Count Organizations"
+    description: "Count of organizations based on the selected parameter."
+    sql:
+    {% if count_organizations_total_calculation_parameter._parameter_value == 'count_organizations' %}
+    ${count_organizations}
+    {% elsif count_organizations_total_calculation_parameter._parameter_value == 'count_organizations_product_weight' %}
+    ${count_organizations_product_weight}
+    {% endif %}
     ;;
     type: number
     value_format_name: decimal_0
@@ -263,6 +293,171 @@ view: +cs_workforce_management {
     value_format_name: decimal_0
   }
 
+  dimension: max_logos {
+    group_label: "Numeric Dimensions"
+    label: "Max Logos"
+    description: "Maximum number of organizations per CSM, taking into account their region, CSM segment and the CSM Capacity parameter."
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ${max_logos_}
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ${max_logos_80perc_}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: segment_weight {
+    group_label: "Numeric Dimensions"
+    label: "Segment Weight"
+    description: "Organization weight within a CSM's portfolio, based on their maximum number of organizations, taking into account their region, CSM segment and CSM Capacity Parameter (e.g. CSMs managing an 'ent l1' company in North America should have a maximum of 8 organizations therefore the segment weight is 1 / 8 = 0.125, meaning that each organization represents 12.5% of their portfolio)."
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ${segment_weight_}
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ${segment_weight_80perc_}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: entl1_weight {
+    group_label: "Numeric Dimensions"
+    label: "ENT L1 Weight"
+    description: "BoB weight of an organization in the 'ENT L1' segment, based on the CSM Capacity parameter"
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ${entl1_weight_}
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ${entl1_weight_80perc_}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: entl2_weight {
+    group_label: "Numeric Dimensions"
+    label: "ENT L2 Weight"
+    description: "BoB weight of an organization in the 'ENT L2' segment, based on the CSM Capacity parameter"
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ${entl2_weight_}
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ${entl2_weight_80perc_}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: entl3_weight {
+    group_label: "Numeric Dimensions"
+    label: "ENT L3 Weight"
+    description: "BoB weight of an organization in the 'ENT L3' segment, based on the CSM Capacity parameter"
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ${entl3_weight_}
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ${entl3_weight_80perc_}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: mml1_weight {
+    group_label: "Numeric Dimensions"
+    label: "MM L1 Weight"
+    description: "BoB weight of an organization in the 'MM L1' segment, based on the CSM Capacity parameter"
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ${mml1_weight_}
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ${mml1_weight_80perc_}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: mml2_weight {
+    group_label: "Numeric Dimensions"
+    label: "MM L2 Weight"
+    description: "BoB weight of an organization in the 'MM L2' segment, based on the CSM Capacity parameter"
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ${mml2_weight_}
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ${mml2_weight_80perc_}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: mml3_weight {
+    group_label: "Numeric Dimensions"
+    label: "MM L3 Weight"
+    description: "BoB weight of an organization in the 'MM L3' segment, based on the CSM Capacity parameter"
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ${mml3_weight_}
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ${mml3_weight_80perc_}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: smbl1_weight {
+    group_label: "Numeric Dimensions"
+    label: "SMB L1 Weight"
+    description: "BoB weight of an organization in the 'SMB L1' segment, based on the CSM Capacity parameter"
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ${smbl1_weight_}
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ${smbl1_weight_80perc_}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: smbl2_weight {
+    group_label: "Numeric Dimensions"
+    label: "SMB L2 Weight"
+    description: "BoB weight of an organization in the 'SMB L2' segment, based on the CSM Capacity parameter"
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ${smbl2_weight_}
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ${smbl2_weight_80perc_}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: smbl3_weight {
+    group_label: "Numeric Dimensions"
+    label: "SMB L3 Weight"
+    description: "BoB weight of an organization in the 'SMB L3' segment, based on the CSM Capacity parameter"
+    sql:
+      {% if csm_capacity_parameter._parameter_value == '100perc_capacity' %}
+        ${smbl3_weight_}
+      {% elsif csm_capacity_parameter._parameter_value == '80perc_capacity' %}
+        ${smbl3_weight_80perc_}
+      {% endif %}
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
   dimension: csm_book_size_usd {
     group_label: "Numeric Dimensions"
     label: "CSM Book Size USD"
@@ -276,6 +471,24 @@ view: +cs_workforce_management {
     ;;
     type: number
     value_format: "[>=1000000000]$#,##0.0,,,'B';[>=1000000]$#,##0.0,,\"M\";[>=1000]$#,##0.0,\"K\";$#"
+  }
+
+  dimension: dynamic_count_organizations_delta_ {
+    group_label: "Numeric Dimensions"
+    label: "Dynamic Count Organizations Delta"
+    description: "Difference between the maximum number of logos and the count of total organizations based on the selected parameter."
+    sql: ${max_logos} - ${dynamic_count_organizations} ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  dimension: dynamic_headcount_delta_ {
+    group_label: "Numeric Dimensions"
+    label: "Dynamic Headcount Delta"
+    description: "Difference between available headcount and required headcount, taking into account the maximum number of logos based on the CSM Capacity parameter and the Count Organizations total based on the selected parameter."
+    sql: ${dynamic_count_organizations_delta_} / nullif(${max_logos}, 0) ;;
+    type: number
+    value_format_name: decimal_1
   }
 
 #}
@@ -326,15 +539,9 @@ view: +cs_workforce_management {
   measure: dynamic_count_organizations_total {
     group_label: "General Metrics"
     label: "Dynamic Count Organizations Total"
-    description: "Count of total organizations total based on the selected parameter."
-    sql:
-      {% if count_organizations_total_calculation_parameter._parameter_value == 'count_organizations' %}
-        ${count_organizations_total}
-      {% elsif count_organizations_total_calculation_parameter._parameter_value == 'count_organizations_product_weight' %}
-        ${count_organizations_product_weight_total}
-      {% endif %}
-    ;;
-    type: number
+    description: "Count of total organizations based on the selected parameter."
+    sql: ${dynamic_count_organizations};;
+    type: sum
     value_format_name: decimal_0
     drill_fields: [workload_detail*]
   }
@@ -345,8 +552,8 @@ view: +cs_workforce_management {
     group_label: "Headcount Metrics"
     label: "Dynamic Headcount Delta"
     description: "Difference between available headcount and required headcount, taking into account the maximum number of logos and the Count Organizations total based on the selected parameter."
-    sql: ${dynamic_count_organizations_delta} / nullif(${avg_max_logos}, 0) ;;
-    type: number
+    sql: ${dynamic_headcount_delta_};;
+    type: sum
     value_format_name: decimal_1
     drill_fields: [workload_detail*]
   }
@@ -502,8 +709,8 @@ view: +cs_workforce_management {
     group_label: "Workload Metrics"
     label: "Dynamic Count Organizations Delta"
     description: "Difference between the maximum number of logos and the count of total organizations based on the selected parameter."
-    sql: ${max_logos_total} - ${dynamic_count_organizations_total} ;;
-    type: number
+    sql: ${dynamic_count_organizations_delta_};;
+    type: sum
     value_format_name: decimal_0
     drill_fields: [workload_detail*]
   }

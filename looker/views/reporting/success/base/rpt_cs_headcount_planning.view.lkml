@@ -90,6 +90,15 @@ view: rpt_cs_headcount_planning {
     hidden: yes
   }
 
+  dimension: max_logos_per_csm_80perc_ {
+    group_label: "Numeric Dimensions"
+    label: "Max Logos per CSM"
+    type: number
+    sql: ${TABLE}.max_logos_per_csm_80perc ;;
+    description: "80% of the maximum number of organizations per CSM, taking into account their region and CSM segment."
+    hidden: yes
+  }
+
   dimension: max_logos_total__ {
     group_label: "Numeric Dimensions"
     label: "Max Logos Total"
@@ -135,6 +144,213 @@ view: rpt_cs_headcount_planning {
     hidden: yes
   }
 
+  dimension: count_csms_over_capacity_org_count_excluding_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_excluding_ramping_up ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_excluding_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity (Org Count, excl. Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_excluding_long_term_pto ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_excluding_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_excluding_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_80perc_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity 80% (Org Count)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_80perc ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > 80% of Max Logos)."
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_80perc_excluding_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity 80% (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_80perc_excluding_ramping_up ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_80perc_excluding_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity 80% (Org Count, excl. Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_80perc_excluding_long_term_pto ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity 80% (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations in their BoB (Organization Count > 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity (Org Count)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_excluding_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_excluding_ramping_up ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_excluding_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity (Org Count, excl. Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_excluding_long_term_pto ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_excluding_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_excluding_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_80perc_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity 80% (Org Count)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_80perc ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of 80% of Max Logos)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity 80% (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_80perc_excluding_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity 80% (Org Count, excl. Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_80perc_excluding_long_term_pto ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity 80% (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations in their BoB (Organization Count between 80% and 100% of 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity (Org Count)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations in their BoB (Organization Count below 80% of Max Logos)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_excluding_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_excluding_ramping_up ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_excluding_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity (Org Count, excl. Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_excluding_long_term_pto ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_excluding_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_excluding_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_80perc_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity 80% (Org Count)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_80perc ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations in their BoB (Organization Count below 80% of 80% of Max Logos)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_80perc_excluding_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity 80% (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_80perc_excluding_ramping_up ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_80perc_excluding_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity 80% (Org Count, excl. Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_80perc_excluding_long_term_pto ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity 80% (Org Count, excl. Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_80perc_excluding_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
   dimension: count_csms_over_capacity_org_count_product_weight_ {
     group_label: "Numeric Dimensions"
     label: "Count CSMs Over-Capacity (Org Count w/ Product Weight)"
@@ -177,6 +393,213 @@ view: rpt_cs_headcount_planning {
     type: number
     sql: ${TABLE}.count_csms_over_capacity_org_count_excluding_scale ;;
     description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > Max Logos)."
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_excluding_scale_and_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_excluding_scale_and_ramping_up ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_excluding_scale_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity (Org Count, excl. Scale & Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_excluding_scale_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_80perc_excluding_scale_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity 80% (Org Count excl. Scale)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_80perc_excluding_scale ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > 80% of Max Logos)."
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity 80% (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_80perc_excluding_scale_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity 80% (Org Count, excl. Scale & Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_80perc_excluding_scale_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Over-Capacity 80% (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_over_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'over-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count > 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_excluding_scale_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity (Org Count excl. Scale)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_excluding_scale ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of Max Logos)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_excluding_scale_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity (Org Count, excl. Scale & Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_excluding_scale_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_80perc_excluding_scale_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity 80% (Org Count excl. Scale)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_80perc_excluding_scale ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of 80% of Max Logos)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity 80% (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity 80% (Org Count, excl. Scale & Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Nearing-Capacity 80% (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_nearing_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'nearing-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count between 80% and 100% of 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_excluding_scale_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity (Org Count excl. Scale)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_excluding_scale ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of Max Logos)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_excluding_scale_and_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_excluding_scale_and_ramping_up ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_excluding_scale_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity (Org Count, excl. Scale & Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_excluding_scale_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_excluding_scale_and_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_80perc_excluding_scale_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity 80% (Org Count excl. Scale)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_80perc_excluding_scale ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of 80% of Max Logos)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity 80% (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days)."
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_80perc_excluding_scale_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity 80% (Org Count, excl. Scale & Ramping-Up & Long-Term PTO)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_80perc_excluding_scale_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are in long-term PTO (30 days or longer)"
+    hidden: yes
+  }
+
+  dimension: count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto_ {
+    group_label: "Numeric Dimensions"
+    label: "Count CSMs Under-Capacity 80% (Org Count, excl. Scale & Ramping-Up)"
+    type: number
+    sql: ${TABLE}.count_csms_under_capacity_org_count_80perc_excluding_scale_and_ramping_up_and_long_term_pto ;;
+    description: "Count of CSMs that are considered 'under-capacity' based on the number of organizations (excluding the ones in Scale) in their BoB (Organization Count below 80% of 80% of Max Logos), excluding CSMs that are 'ramping-up' (started within the previous 45 days) and/or in long-term PTO (30 days or longer)."
     hidden: yes
   }
 

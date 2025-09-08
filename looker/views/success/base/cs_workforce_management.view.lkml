@@ -382,7 +382,7 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: max_logos {
+  dimension: max_logos_ {
     group_label: "Variables"
     label: "Max Logos"
     type: number
@@ -392,13 +392,34 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: segment_weight {
+  dimension: max_logos_80perc_ {
+    group_label: "Variables"
+    label: "Max Logos 80%"
+    type: number
+    sql: ${TABLE}.max_logos_80perc ;;
+    description: "80% of the maximum number of organizations per CSM, taking into account their region and CSM segment."
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  dimension: segment_weight_ {
     group_label: "Variables"
     label: "Segment Weight"
     type: number
     sql: ${TABLE}.segment_weight ;;
-    description: "Organization weight within a CSM's portfolio, based on their maximum number organizations taking into account their region and CSM segment (e.g. CSMs managing an 'ent l1' company in North America should have a maximum of 8 organizations therefore the segment weight is 1 / 8 = 0.125, meaning that each organization represents 12.5% of their portfolio)."
+    description: "Organization weight within a CSM's portfolio, based on their maximum number of organizations, taking into account their region and CSM segment (e.g. CSMs managing an 'ent l1' company in North America should have a maximum of 8 organizations therefore the segment weight is 1 / 8 = 0.125, meaning that each organization represents 12.5% of their portfolio)."
     value_format_name: decimal_3
+    hidden: yes
+  }
+
+  dimension: segment_weight_80perc_ {
+    group_label: "Variables"
+    label: "Segment Weight 80%"
+    type: number
+    sql: ${TABLE}.segment_weight_80perc ;;
+    description: "Organization weight within a CSM's portfolio, based on 80% of their maximum number of organizations, taking into account their region and CSM segment (e.g. CSMs managing an 'ent l1' company in North America should have a maximum of 8 organizations therefore the segment weight is 1 / 8 = 0.125, meaning that each organization represents 12.5% of their portfolio)."
+    value_format_name: decimal_3
+    hidden: yes
   }
 
   dimension: ideal_book_size_usd {
@@ -410,8 +431,9 @@ view: cs_workforce_management {
     value_format: "[>=1000000000]$#,##0.0,,,'B';[>=1000000]$#,##0.0,,\"M\";[>=1000]$#,##0.0,\"K\";$#"
   }
 
-  dimension: entl1_weight {
+  dimension: entl1_weight_ {
     group_label: "Variables"
+    label: "ENT L1 Weight"
     type: number
     sql: ${TABLE}.entl1_weight ;;
     description: "BoB weight of an organization in the 'ENT L1' segment - to be used for pivoting in Looker."
@@ -419,8 +441,19 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: entl2_weight {
+  dimension: entl1_weight_80perc_ {
     group_label: "Variables"
+    label: "ENT L1 Weight 80%"
+    type: number
+    sql: ${TABLE}.entl1_weight_80perc ;;
+    description: "BoB weight (80% capacity) of an organization in the 'ENT L1' segment - to be used for pivoting in Looker."
+    value_format_name: decimal_3
+    hidden: yes
+  }
+
+  dimension: entl2_weight_ {
+    group_label: "Variables"
+    label: "ENT L2 Weight"
     type: number
     sql: ${TABLE}.entl2_weight ;;
     description: "BoB weight of an organization in the 'ENT L2' segment - to be used for pivoting in Looker."
@@ -428,8 +461,19 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: entl3_weight {
+  dimension: entl2_weight_80perc_ {
     group_label: "Variables"
+    label: "ENT L2 Weight 80%"
+    type: number
+    sql: ${TABLE}.entl2_weight_80perc ;;
+    description: "BoB weight (80% capacity) of an organization in the 'ENT L2' segment - to be used for pivoting in Looker."
+    value_format_name: decimal_3
+    hidden: yes
+  }
+
+  dimension: entl3_weight_ {
+    group_label: "Variables"
+    label: "ENT L3 Weight"
     type: number
     sql: ${TABLE}.entl3_weight ;;
     description: "BoB weight of an organization in the 'ENT L3' segment - to be used for pivoting in Looker."
@@ -437,8 +481,19 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: mml1_weight {
+  dimension: entl3_weight_80perc_ {
     group_label: "Variables"
+    label: "ENT L3 Weight 80%"
+    type: number
+    sql: ${TABLE}.entl3_weight_80perc ;;
+    description: "BoB weight (80% capacity) of an organization in the 'ENT L3' segment - to be used for pivoting in Looker."
+    value_format_name: decimal_3
+    hidden: yes
+  }
+
+  dimension: mml1_weight_ {
+    group_label: "Variables"
+    label: "MM L1 Weight"
     type: number
     sql: ${TABLE}.mml1_weight ;;
     description: "BoB weight of an organization in the 'MM L1' segment - to be used for pivoting in Looker."
@@ -446,8 +501,19 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: mml2_weight {
+  dimension: mml1_weight_80perc_ {
     group_label: "Variables"
+    label: "MM L1 Weight 80%"
+    type: number
+    sql: ${TABLE}.mml1_weight_80perc ;;
+    description: "BoB weight (80% capacity) of an organization in the 'MM L1' segment - to be used for pivoting in Looker."
+    value_format_name: decimal_3
+    hidden: yes
+  }
+
+  dimension: mml2_weight_ {
+    group_label: "Variables"
+    label: "MM L2 Weight"
     type: number
     sql: ${TABLE}.mml2_weight ;;
     description: "BoB weight of an organization in the 'MM L2' segment - to be used for pivoting in Looker."
@@ -455,8 +521,19 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: mml3_weight {
+  dimension: mml2_weight_80perc_ {
     group_label: "Variables"
+    label: "MM L2 Weight 80%"
+    type: number
+    sql: ${TABLE}.mml2_weight_80perc ;;
+    description: "BoB weight (80% capacity) of an organization in the 'MM L2' segment - to be used for pivoting in Looker."
+    value_format_name: decimal_3
+    hidden: yes
+  }
+
+  dimension: mml3_weight_ {
+    group_label: "Variables"
+    label: "MM L3 Weight"
     type: number
     sql: ${TABLE}.mml3_weight ;;
     description: "BoB weight of an organization in the 'MM L3' segment - to be used for pivoting in Looker."
@@ -464,8 +541,19 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: smbl1_weight {
+  dimension: mml3_weight_80perc_ {
     group_label: "Variables"
+    label: "MM L3 Weight 80%"
+    type: number
+    sql: ${TABLE}.mml3_weight_80perc ;;
+    description: "BoB weight (80% capacity) of an organization in the 'MM L3' segment - to be used for pivoting in Looker."
+    value_format_name: decimal_3
+    hidden: yes
+  }
+
+  dimension: smbl1_weight_ {
+    group_label: "Variables"
+    label: "SMB L1 Weight"
     type: number
     sql: ${TABLE}.smbl1_weight ;;
     description: "BoB weight of an organization in the 'SMB L1' segment - to be used for pivoting in Looker."
@@ -473,8 +561,19 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: smbl2_weight {
+  dimension: smbl1_weight_80perc_ {
     group_label: "Variables"
+    label: "SMB L1 Weight 80%"
+    type: number
+    sql: ${TABLE}.smbl1_weight_80perc ;;
+    description: "BoB weight (80% capacity) of an organization in the 'SMB L1' segment - to be used for pivoting in Looker."
+    value_format_name: decimal_3
+    hidden: yes
+  }
+
+  dimension: smbl2_weight_ {
+    group_label: "Variables"
+    label: "SMB L2 Weight"
     type: number
     sql: ${TABLE}.smbl2_weight ;;
     description: "BoB weight of an organization in the 'SMB L2' segment - to be used for pivoting in Looker."
@@ -482,11 +581,32 @@ view: cs_workforce_management {
     hidden: yes
   }
 
-  dimension: smbl3_weight {
+  dimension: smbl2_weight_80perc_ {
     group_label: "Variables"
+    label: "SMB L2 Weight 80%"
+    type: number
+    sql: ${TABLE}.smbl2_weight_80perc ;;
+    description: "BoB weight (80% capacity) of an organization in the 'SMB L2' segment - to be used for pivoting in Looker."
+    value_format_name: decimal_3
+    hidden: yes
+  }
+
+  dimension: smbl3_weight_ {
+    group_label: "Variables"
+    label: "SMB L3 Weight"
     type: number
     sql: ${TABLE}.smbl3_weight ;;
     description: "BoB weight of an organization in the 'SMB L3' segment - to be used for pivoting in Looker."
+    value_format_name: decimal_3
+    hidden: yes
+  }
+
+  dimension: smbl3_weight_80perc_ {
+    group_label: "Variables"
+    label: "SMB L3 Weight 80%"
+    type: number
+    sql: ${TABLE}.smbl3_weight_80perc ;;
+    description: "BoB weight (80% capacity) of an organization in the 'SMB L3' segment - to be used for pivoting in Looker."
     value_format_name: decimal_3
     hidden: yes
   }
