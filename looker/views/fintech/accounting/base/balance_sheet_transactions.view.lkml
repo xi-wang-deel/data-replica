@@ -136,9 +136,49 @@ view: balance_sheet_transactions {
 
   dimension: usd_amount {
     type: number
-    value_format_name: decimal_1
+    value_format_name: usd
     sql: ${TABLE}.usd_amount ;;
+    label: "USD Amount"
     description: "Amount for the transaction in USD"
+  }
+
+  dimension: lc_amount {
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.lc_amount ;;
+    description: "Amount for the transaction in the local currency"
+  }
+
+  dimension: subsidiary_currency_amount {
+    type: number
+    value_format_name: decimal_1
+    sql: ${TABLE}.subsidiary_currency_amount ;;
+    label: "Subsidiary Currency Amount"
+    description: "Amount in Subsidiary Currency"
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}.currency ;;
+    description: "Symbol of the local currency"
+  }
+
+  dimension: subsidiary_currency {
+    type: string
+    sql: ${TABLE}.subsidiary_currency ;;
+    description: "Symbol of the subsidiary currency"
+  }
+
+  dimension: account_category {
+    type: string
+    sql: ${TABLE}.account_category ;;
+    description: "Netsuite account category"
+  }
+
+  dimension: memo {
+    type: string
+    sql: ${TABLE}.memo ;;
+    description: "Memo"
   }
 
   dimension_group: transaction {

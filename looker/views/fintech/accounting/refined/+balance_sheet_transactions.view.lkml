@@ -33,9 +33,14 @@ view: +balance_sheet_transactions {
         account_description,
         subsidiary_name,
         transaction_type,
+        memo,
+        subsidiary_currency_amount,
         account_number,
         transaction_year,
         usd_amount,
+        lc_amount,
+        subsidiary_currency_amount,
+        subsidiary_currency,
         transaction_date,
         reversal_date,
         posting_date
@@ -127,6 +132,22 @@ view: +balance_sheet_transactions {
     value_format_name: decimal_0
     sql: ${usd_amount} ;;
     description: "Cumulative USD account balance as of the balance date, incorporating all journal entries (JE) and FX revaluations"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_lc_amount {
+    type: sum
+    value_format_name: decimal_0
+    sql: ${lc_amount} ;;
+    description: "Cumulative Local Currency account balance as of the balance date, incorporating all journal entries (JE) and FX revaluations"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_subsidiary_currency_amount {
+    type: sum
+    value_format_name: decimal_0
+    sql: ${subsidiary_currency_amount} ;;
+    description: "Cumulative Subsidiary Currency account balance as of the balance date, incorporating all journal entries (JE) and FX revaluations"
     drill_fields: [detail*]
   }
 
