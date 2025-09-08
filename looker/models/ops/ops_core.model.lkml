@@ -207,6 +207,15 @@ explore: fact_ops_deelers_daily {
   }
 }
 
+explore: fact_ops_p4p_scores {
+  view_label: "» P4P Scores"
+  label: "P4P Scores"
+  join: kpi_scores {
+    sql: LEFT JOIN LATERAL FLATTEN(input => fact_ops_p4p_scores.kpi_scores) AS kpi_scores ;;
+    relationship: one_to_many
+  }
+}
+
 
 
 # VALUE FORMATS
