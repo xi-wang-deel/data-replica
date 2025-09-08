@@ -91,4 +91,18 @@ Always shows the client LE entity that the contract is associated with for all c
 
 #}
 
+##################
+#---MEASURES---#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+  }
+
+
+#}
+
 }

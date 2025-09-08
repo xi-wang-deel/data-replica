@@ -85,24 +85,6 @@ explore: deel_hr_monthly {
   }
 }
 
-explore: fact_worker_org_structure_monthly {}
-
-explore: deel_hr_usage {
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${deel_hr_usage.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
-explore: time_off_policies {
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${time_off_policies.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
 
 explore: time_off_requests {
   join: time_off_policies {
@@ -129,32 +111,6 @@ explore: time_off_requests {
     relationship: many_to_one
     fields: [dim_contracts.contract_oid, dim_contracts.contract_type, dim_contracts.admin_dash_link, dim_contracts.client_profile_id, dim_contracts.contract_type_group, dim_contracts.contract_type_main, dim_contracts.country, dim_contracts.effective_date, dim_contracts.worker_name]
     sql_on: ${time_off_requests.contract_oid} = ${dim_contracts.contract_oid} ;;
-  }
-}
-
-explore: deel_hr_dynamic_fields {
-  from: deel_hr_custom_field_usage
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${deel_hr_dynamic_fields.organization_id} = ${organization.organization_id} ;;
-  }
-}
-
-explore: fact_approval_requests {
-  view_label: "Approvals"
-  from: fact_approval_requests
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_approval_requests.organization_id} = ${dim_organization.organization_id} ;;
-  }
-
-  join: data_change_request_fields {
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${fact_approval_requests.approval_request_id} = ${data_change_request_fields.approval_request_id} ;;
   }
 }
 
@@ -286,18 +242,6 @@ explore: deel_hr_activation {
   }
 }
 
-explore: deel_hr_mass_edit_usage {
-  view_label: "Bulk Edit Usage"
-  join: dim_organization {
-    view_label: "Organization"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${deel_hr_mass_edit_usage.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
-explore: deel_hr_hris_change_requests {}
-
 explore: deel_time_tracking_new {
   label: "Deel Time Tracking"
 
@@ -339,16 +283,6 @@ explore: deel_time_tracking_new {
     relationship: many_to_one
     fields: [dim_eor_contracts.eor_legal_entity_name]
     sql_on: ${deel_time_tracking_new.contract_oid} = ${dim_eor_contracts.contract_oid} ;;
-  }
-}
-
-
-explore: fact_deel_hr_plugins_connection_activity {
-  view_label: "Connection Activity"
-  join: dim_organization {
-    view_label: "Organization"
-    relationship: many_to_one
-    sql_on: ${fact_deel_hr_plugins_connection_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
 
@@ -449,7 +383,7 @@ explore: fact_hiring_salary_insight_reports {
 ##################### DEEL HR EXPLORE
 explore: deel_hr {
   from: dim_organization
-  view_label: ">> Organizations"
+  view_label: ">>>> Organizations"
   ######## 1. BASE TABLES JOINS
   join: dim_hris_profiles {
     view_label: ">> HRIS Profiles"
@@ -474,17 +408,11 @@ explore: deel_hr {
     relationship: one_to_one
     sql_on: ${dim_contracts.eor_contract_id} = ${dim_eor_contracts.eor_contract_id} ;;
   }
-  ##join: dim_legal_entity {
-##    view_label: "Legal Entity"
-##    type: left_outer
-##    relationship: one_to_one
-##    sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
-  # check join
   join: dim_legal_entity {
-    view_label: ">> Contracts - Legal Entity"
+    view_label: ">> Legal Entity"
     type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    relationship: one_to_many
+    sql_on: ${deel_hr.organization_id} = ${dim_legal_entity.organization_id} ;;
   }
   ######## 2. VIEWS JOINED AT ORGANIZATION LEVEL
 
@@ -872,6 +800,12 @@ explore: deel_hr {
     type: left_outer
     relationship: many_to_many
     sql_on: ${metrics_deelhr__bu_product_org_daily.organization_id} = ${fact_organization_monthly.organization_id} and ${metrics_deelhr__bu_product_org_daily.reporting_month} = ${fact_organization_monthly.reporting_month};;
+  }
+    join: fact_time_tracking_timesheet_reports {
+    view_label: "Timesheet Reports Interpretation"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_time_tracking_timesheet_reports.legal_entity_id} ;;
   }
   # Time Off Requests
   join: time_off_request_policy {

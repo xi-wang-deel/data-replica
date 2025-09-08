@@ -24,8 +24,15 @@ view: fact_approval_requests {
 #{
 
   set: detail {
-    fields: [
-    ]
+    fields: [approval_request_id,
+        approval_policy_id,
+        domain,
+        request_status,
+        request_requested_at_date,
+        request_updated_at_date,
+        resolution_event_last_sent_at_date,
+        minutes_to_resolve_request,
+        organization_id]
   }
 
 #}
