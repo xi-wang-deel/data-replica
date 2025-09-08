@@ -4,13 +4,14 @@
   config(
     materialized = 'view',
     schema = 'hofy_s3',
-    tags = ['hofy']
+    tags = ['hofy'],
+    enabled = false
   )
 }}
 
 with source as (
 
-    select 
+    select
         "date_day" as date_day,
         "organization_id" as hofy_organization_id,
         "organization_country_name" as organization_country_name,
@@ -21,7 +22,7 @@ with source as (
 
 )
 
-select 
+select
     {{ dbt_utils.generate_surrogate_key(
         [
           'hofy_organization_id',
@@ -30,5 +31,5 @@ select
           'laptop_user_id'
         ]
     ) }} as unique_key,
-        *  
+    *
 from source
