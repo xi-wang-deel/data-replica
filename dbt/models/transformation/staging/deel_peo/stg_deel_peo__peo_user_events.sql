@@ -25,14 +25,14 @@ with final as (
         -- Booleans
 
         -- Dates
-        event_date,
+        event_date::timestamp_tz as event_date,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_peo', 'peo_user_events') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_user_events') }}
+    where "_meta/op" != 'd'
 )
 
 select *

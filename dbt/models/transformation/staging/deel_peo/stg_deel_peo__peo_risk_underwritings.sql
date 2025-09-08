@@ -34,15 +34,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        operation_start_time,
-        operation_end_time
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        replace(operation_start_time, 'Z', '') as operation_start_time,
+        replace(operation_end_time, 'Z', '') as operation_end_time
 
         -- Semi-structured data
 
-    from {{ source('deel_peo', 'peo_risk_underwritings') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_risk_underwritings') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -26,17 +26,17 @@ with final as (
         array_contains('401K_OFFERINGS'::variant, services) as is_401_retirement_enabled,
 
         -- Dates
-        peo_start_date,
+        peo_start_date::timestamp_tz as peo_start_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        services
+        parse_json(services) as services
 
-    from {{ source('deel_peo', 'peo_organization_applications') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_organization_applications') }}
+    where "_meta/op" != 'd'
 )
 
 select *

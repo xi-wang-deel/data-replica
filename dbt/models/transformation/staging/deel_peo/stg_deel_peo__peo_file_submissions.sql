@@ -30,16 +30,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        rejected_at,
-        approved_at,
-        archived_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        rejected_at::timestamp_tz as rejected_at,
+        approved_at::timestamp_tz as approved_at,
+        archived_at::timestamp_tz as archived_at
 
         -- Semi-structured data
 
-    from {{ source('deel_peo', 'peo_file_submissions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_file_submissions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

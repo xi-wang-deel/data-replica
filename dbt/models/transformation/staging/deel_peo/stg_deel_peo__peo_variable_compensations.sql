@@ -21,23 +21,23 @@ with final as (
         timeline,
 
         -- Numerics
-        amount as compensation_amount,
+        amount::number as compensation_amount,
 
         -- Booleans
         has_incentive_plan,
 
         -- Dates
-        effective_date,
+        effective_date::timestamp_tz as effective_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced as fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_peo', 'peo_variable_compensations') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_variable_compensations') }}
+    where "_meta/op" != 'd'
 )
 
 select *

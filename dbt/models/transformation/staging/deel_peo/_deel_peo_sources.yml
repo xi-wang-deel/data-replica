@@ -1,8 +1,8 @@
 version: 2
 
 sources:
-  - name: deel_peo
-    schema: deel_peo
+  - name: deel_peo_stream
+    schema: deel_peo_stream
     database: RAW
     tables:
       - name: payslip_generation_requests

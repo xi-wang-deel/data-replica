@@ -27,13 +27,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_peo', 'peo_prospects') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_prospects') }}
+    where "_meta/op" != 'd'
 )
 
 select *

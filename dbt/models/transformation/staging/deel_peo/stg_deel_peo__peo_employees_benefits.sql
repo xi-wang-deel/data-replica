@@ -22,21 +22,21 @@ with final as (
         status,
 
         -- Numerics
-        premium_cost,
+        premium_cost::number as premium_cost,
         percentage,
-        employee_contribution,
-        total_contribution,
+        employee_contribution::number as employee_contribution,
+        total_contribution::number as total_contribution,
 
         -- Dates
         coverage_start_date,
         coverage_end_date,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_peo', 'peo_employees_benefits') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_employees_benefits') }}
+    where "_meta/op" != 'd'
 )
 
 select *

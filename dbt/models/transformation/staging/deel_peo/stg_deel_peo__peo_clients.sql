@@ -33,18 +33,18 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        active_date as activated_at,
-        deactivated_date as deactivated_at,
-        prism_sync_date as prism_synced_at,
-        status_date as status_updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        active_date::timestamp_tz as activated_at,
+        deactivated_date::timestamp_tz as deactivated_at,
+        prism_sync_date::timestamp_tz as prism_synced_at,
+        status_date::timestamp_tz as status_updated_at
 
         -- Semi-structured data
 
 
-    from {{ source('deel_peo', 'peo_clients') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_clients') }}
+    where "_meta/op" != 'd'
 )
 
 select *

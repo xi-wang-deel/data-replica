@@ -25,15 +25,15 @@ with final as (
         -- Numerics
         -- Booleans
         -- Dates
-        sync_date,
+        sync_date::timestamp_tz as sync_date,
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_peo', 'peo_work_locations') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_work_locations') }}
+    where "_meta/op" != 'd'
 )
 
 select *

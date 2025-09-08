@@ -27,14 +27,14 @@ select
     last_name,
 
     -- Timestamps
-    created_at,
-    updated_at,
+    created_at::timestamp_tz as created_at,
+    updated_at::timestamp_tz as updated_at,
 
     -- Fivetran flags
-    _fivetran_synced,
-    _fivetran_deleted
+    _record_merged_at::timestamp_tz as _fivetran_synced,
+    "_meta/op" = 'd' as _fivetran_deleted
 
-from {{ source('deel_peo', 'peo_contracts') }}
+from {{ source('deel_peo_stream', 'peo_contracts') }}
 
 
 {% endsnapshot %}

@@ -31,7 +31,7 @@ with final as (
         severance_type,
 
         -- Numerics
-        severance_amount,
+        severance_amount::number as severance_amount,
         time_off_unused_days,
         time_off_used_days,
         time_off_vacation_days_policy,
@@ -43,15 +43,15 @@ with final as (
         has_severance,
 
         -- Dates
-        desired_contract_end_date,
-        final_payment_date,
+        desired_contract_end_date::timestamp_tz as desired_contract_end_date,
+        final_payment_date::timestamp_tz as final_payment_date,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_peo', 'peo_employee_terminations') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_employee_terminations') }}
+    where "_meta/op" != 'd'
     qualify row_number() over (partition by peo_contract_id order by updated_at desc) = 1
 )
 

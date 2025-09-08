@@ -32,16 +32,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        accepted_electronic_consent_fill_date as accepted_electronic_consent_fill_at,
-        acknowledged_wse_notice_date as acknowledged_wse_notice_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        accepted_electronic_consent_fill_date::timestamp_tz as accepted_electronic_consent_fill_at,
+        acknowledged_wse_notice_date::timestamp_tz as acknowledged_wse_notice_at
 
         -- Semi-structured data
 
 
-    from {{ source('deel_peo', 'peo_employee_profiles') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_employee_profiles') }}
+    where "_meta/op" != 'd'
 )
 
 select *

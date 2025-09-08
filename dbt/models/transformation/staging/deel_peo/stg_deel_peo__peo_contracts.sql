@@ -55,19 +55,19 @@ with final as (
         last_hire_date::date as last_hire_date,
         i9_alien_registration_expiration::date as i9_alien_registration_expiration_date,
         is_active,
-        prism_active_date,
+        prism_active_date::timestamp_tz as prism_active_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        active_date as activated_at,
-        deactivated_date as deactivated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        active_date::timestamp_tz as activated_at,
+        deactivated_date::timestamp_tz as deactivated_at
 
         -- Semi-structured data
 
 
-    from {{ source('deel_peo', 'peo_contracts') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'peo_contracts') }}
+    where "_meta/op" != 'd'
 )
 
 select *

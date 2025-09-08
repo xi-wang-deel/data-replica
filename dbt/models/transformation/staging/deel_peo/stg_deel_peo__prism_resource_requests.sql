@@ -19,11 +19,11 @@ with final as (
         resource,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_peo', 'prism_resource_requests') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_peo_stream', 'prism_resource_requests') }}
+    where "_meta/op" != 'd'
 )
 
 select *
