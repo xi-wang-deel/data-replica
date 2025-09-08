@@ -59,7 +59,7 @@ processes as (
         left join {{ ref('fact_mobility_cases') }} as cases
             on process.case_id = cases.case_id
         left join {{ ref('dim_profile') }} as profile
-            on process.gm_agent_id::varchar = profile.profile_id::varchar
+            on process.agent_profile_uuid = profile.profile_uuid
         left join {{ ref('dim_contracts') }} as contracts
             on cases.contract_oid = contracts.contract_oid
 ),
@@ -81,7 +81,7 @@ union_cte as (
         close_date as close_date
     from jira_tickets
 
-    union
+    union all
 
     select
         process_id::varchar as id,
