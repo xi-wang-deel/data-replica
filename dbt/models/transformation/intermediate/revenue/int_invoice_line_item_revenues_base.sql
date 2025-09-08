@@ -5,11 +5,12 @@
     tags = ['hourly'],
 ) }}
 
+
 {% set manual_stream_ids = ('115', '144', '78', '55', '84')
     %}
 --Manual streams have inputs from Payroll Add-ons, Mobility Services and Deel Engage that can impact in line item reporting
 with deel_it_revenues as (
-        select
+    select
         -- IDs
         unique_key,
         line_item_id,
@@ -93,5 +94,5 @@ final as (
 
 select
     *,
-    true as is_ready_to_switch,
+    true as is_ready_to_switch
 from final

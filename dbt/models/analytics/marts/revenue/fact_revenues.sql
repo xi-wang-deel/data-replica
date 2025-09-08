@@ -7,6 +7,7 @@
     tags = ["hourly", "revenue"],
 ) }}
 
+
 with revenue as (
     select *
     from {{ ref('fact_revenues_base') }}

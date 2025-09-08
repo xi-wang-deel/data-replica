@@ -8,6 +8,7 @@
   )
 }}
 
+
 -- TODO:
 -- Make model incremental
 -- Get missing contract IDs
@@ -2272,7 +2273,7 @@ with revenue_union as (
         fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
-        from {{ ref('rev_background_checks') }}
+    from {{ ref('rev_background_checks') }}
     where
         {{ switch_to_line_items_revenue() }}
 
