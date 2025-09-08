@@ -98,5 +98,12 @@ models:
           {{ doc("int_client_intelligence_account_signals__signal_report_text_clean") }}
         data_type: string
 
+      - name: is_valid_today
+        description: |
+          {{ doc("int_client_intelligence_account_signals__is_valid_today") }}
+        data_type: boolean
 
-
+      - name: name_for_sales_prod_recommender
+        description: |
+          {{ doc("int_client_intelligence_account_signals__name_for_sales_prod_recommender") }}
+        data_type: string

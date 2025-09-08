@@ -78,3 +78,11 @@ models:
       - name: signal_report_text_clean
         description: |
           {{ doc("int_client_intelligence_account_signals__signal_report_text_clean") }}
+
+      - name: is_valid_today
+        description: |
+          {{ doc("int_client_intelligence_account_signals__is_valid_today") }}
+
+      - name: name_for_sales_prod_recommender
+        description: |
+          {{ doc("int_client_intelligence_account_signals__name_for_sales_prod_recommender") }}

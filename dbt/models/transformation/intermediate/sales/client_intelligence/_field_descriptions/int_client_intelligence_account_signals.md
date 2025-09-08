@@ -71,3 +71,11 @@ name of the org linked to the signal
 {% docs int_client_intelligence_account_signals__signal_report_text_clean %}
 Clean text with the profile and org name
 {% enddocs %}
+
+{% docs int_client_intelligence_account_signals__is_valid_today %}
+Boolean to check if the event is valid based on the event_date and the current_date
+{% enddocs %}
+
+{% docs int_client_intelligence_account_signals__name_for_sales_prod_recommender %}
+Naming convention for Sales Product recommender
+{% enddocs %}

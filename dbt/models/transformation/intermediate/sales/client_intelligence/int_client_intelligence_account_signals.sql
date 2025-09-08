@@ -1,9 +1,9 @@
 -- int_client_intelligence_account_signals.sql
 
 {{ config(
-    materialized = 'table',
-    schema = 'sales',
-    tags = ['salesforce'],
+   materialized = 'table',
+   schema = 'sales',
+   tags = ['salesforce']
 ) }}
 
 with account_org as (
@@ -16,9 +16,22 @@ account_users as (
     from {{ ref('int_account_users') }}
 ),
 
+/*############################
+##       Product Signals    ##
+############################*/
+
+--signals that are currently in the Lead Score marked as PQLs
 product_signals as (
     select distinct
-        1 as signal_id,
+        case
+        when event_category='eor_quote_not_accepted_5_days' then 1
+        when event_category='ic_contract_24m' then 5
+        when event_category='moderate_risk_misclassification_assessment_result' then 6
+        when event_category='high_risk_misclassification_assessment_result' then 7
+        when event_category='temp_eor_quote_opening_entity' then 8
+        when event_category='ic_contract_18m' then 9 end
+            as signal_id,
+        event_category,
         ao.organization_id,
         cast(account_user_id as string) as object_id,
         'account_user' as object_type,
@@ -26,10 +39,14 @@ product_signals as (
     from {{ ref('int_account_product_signals') }} as ps
         left join account_org as ao
             on ps.account_id = ao.sf_account_id
-    where ps.event_category = 'eor_quote_not_accepted_5_days'
     group by all
 ),
 
+
+/*############################
+##       Market Signals     ##
+############################*/
+--Signals from enrichment engine. Only capture signals that are stable and can be incremental
 market_signals as (
     select
         2 as signal_id,
@@ -38,9 +55,14 @@ market_signals as (
         'account' as object_type,
         ae.latest_funding_date_enriched as event_date
     from {{ ref('int_account_enriched') }} as ae
-    where ae.latest_funding_date_enriched >= current_date - 180
+    where ae.latest_funding_date_enriched is not null
 ),
 
+
+/*############################
+##       Account Signals    ##
+############################*/
+--Internal signals for Organizations
 account_signals as (
     select
         3 as signal_id,
@@ -49,9 +71,44 @@ account_signals as (
         'opportunity' as object_type,
         renewal_month as event_date
     from {{ ref('cih_organizations_overview') }}
-    where renewal_month <= current_date + 90
+    where renewal_month is not null
 ),
 
+--EOR in 2+ Countries Signal
+eor_countries as (
+    select
+      date,
+      organization_id,
+      count(distinct iff(contract_oid is not null, worker_country, null)) as num_countries
+    from {{ ref('int_contract_activity_daily') }}
+    where is_active_on_date
+      and primary_product_code = 'eor'
+    group by 1, 2
+    having num_countries > 1
+),
+
+eor_two_plus_countries as (
+    select
+        10 as signal_id,
+        date as event_date,
+        organization_id,
+        cast(organization_id as string) as object_id,
+        'organization' as object_type,
+        num_countries,
+        -- Get the previous date for the same organization
+        lag(date, 1) over (partition by organization_id order by date asc) as previous_date,
+        -- Calculate the difference in days between the current and previous date
+        datediff('day', lag(date, 1) over (partition by organization_id order by date asc), date) as days_since_previous_event
+    from eor_countries
+    qualify days_since_previous_event is null  or days_since_previous_event > 1
+    order by organization_id, date
+),
+
+
+/*############################
+##       Lead Signals       ##
+############################*/
+--Internal signals that we can link back to a lead/contact
 lead_signals as (
     select
         4 as signal_id,
@@ -60,7 +117,6 @@ lead_signals as (
         'profile' as object_type,
         created_at::date as event_date
     from {{ ref('int_organization_profiles') }}
-    where created_at >= current_date - 10
 ),
 --source https://docs.google.com/spreadsheets/d/1JtxIQ5i3zh4GyLAjEWWopYjQGEjE92aZRGjkfCfROdo/edit?gid=962202882#gid=962202882
 
@@ -76,6 +132,8 @@ signal_spine as (
     select signal_id, organization_id, event_date, object_id, object_type from lead_signals
     union all
     select signal_id, organization_id, event_date, object_id, object_type from market_signals
+    union all
+    select signal_id, organization_id, event_date, object_id, object_type from eor_two_plus_countries
 
 ),
 
@@ -90,6 +148,7 @@ final as (
         coalesce(ip.name,concat(au.account_user_first_name,' ',au.account_user_last_name),'no_name') as profile_name,
         coalesce(ao.name,'no_name') as org_name,
         replace(replace(replace(seed.signal_report_text,'${contact_name}',profile_name),'${organization_name}',org_name),'${date}',spine.event_date) as signal_report_text_clean,
+        current_date between least(event_date,dateadd(day,valid_num_days,event_date)) and greatest(event_date,dateadd(day,valid_num_days,event_date)) as is_valid_today,
         {{ dbt_utils.generate_surrogate_key(['spine.organization_id','spine.signal_id','spine.object_id','spine.event_date']) }} as unique_key
     from signal_spine as spine
         left join signal_seed as seed
