@@ -101,6 +101,15 @@ with final as (
         role_c as role,
         seniority_level_c as seniority_level,
         products_c as products,
+        case
+            when products_c = 'Mobility' then 'mob'
+            when products_c in ('Enterprise Global Payroll', 'Global Payroll') then 'gp'
+            when products_c = 'Deel IT' then 'it'
+            when products_c = 'HRIS' then 'hris'
+            when products_c = 'PEO' then 'peo'
+            when products_c = 'Local Payroll' then 'lp'
+            else 'general'
+        end as product_routing_category,
         department,
         time_zone_sid_key as user_timezone,
 

@@ -126,7 +126,7 @@ final as (
         case
             {% for role, patterns in cs_role_patterns.items() %}
                 {% for pattern in patterns %}
-                    when lower(title) like '{{ pattern }}' then '{{ role }}'
+                    when lower(u.title) like '{{ pattern }}' then '{{ role }}'
                 {% endfor %}
             {% endfor %}
             else 'other'
@@ -157,6 +157,15 @@ final as (
         u.role_c as role,
         u.seniority_level_c as seniority_level,
         u.products_c as products,
+        case
+            when u.products_c = 'Mobility' then 'mob'
+            when u.products_c in ('Enterprise Global Payroll', 'Global Payroll') then 'gp'
+            when u.products_c = 'Deel IT' then 'it'
+            when u.products_c = 'HRIS' then 'hris'
+            when u.products_c = 'PEO' then 'peo'
+            when u.products_c = 'Local Payroll' then 'lp'
+            else 'general'
+        end as product_routing_category,
         u.department,
         u.time_zone_sid_key as user_timezone,
 

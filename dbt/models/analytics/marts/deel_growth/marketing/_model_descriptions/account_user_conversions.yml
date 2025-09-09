@@ -88,3 +88,48 @@ models:
       - name: nurtured_at
         description: |
           {{ doc("int_account_user_conversions__nurtured_at") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_source") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_campaign") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_term") }}
+
+      - name: funnel_stage
+        description: |
+          {{ doc("int_marketing_campaigns__funnel_stage") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_program") }}
+
+      - name: marketing_team
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_team") }}
+
+      - name: has_correct_routing_sub_region
+        description: |
+          {{ doc("int_account_user_conversions__has_correct_routing_sub_region") }}
+
+      - name: has_correct_routing_product
+        description: |
+          {{ doc("int_account_user_conversions__has_correct_routing_product") }}
+
+      - name: has_correct_routing_role
+        description: |
+          {{ doc("int_account_user_conversions__has_correct_routing_role") }}
+
+      - name: has_correct_routing
+        description: |
+          {{ doc("int_account_user_conversions__has_correct_routing") }}  
+

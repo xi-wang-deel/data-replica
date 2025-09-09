@@ -12,11 +12,11 @@ with marketing_qualified as (
 ),
 
 account_users as (
-    select * from {{ ref('int_account_users') }}
+    select * from {{ ref('int_account_user_enriched') }}
 ),
 
 salesforce_users as (
-    select * from {{ ref('stg_salesforce_deel__users') }}
+    select * from {{ ref('int_salesforce_users_daily') }}
 ),
 
 salesforce_activities as (
@@ -30,23 +30,40 @@ salesforce_opportunities as (
 salesforce_contact_history as (
     select
         ch.*,
-        au.account_user_id
+        au.account_user_id,
+        ch.new_value in ('Unqualified', 'Nurture') as is_unqualified_nurtured,
+        case when ch.field_changed = 'Owner' then ch.new_value end as owner_id
     from {{ ref('stg_salesforce_deel__contact_history') }} as ch
         left join account_users as au
             on ch.contact_id = au.contact_id
-    where ch.field_changed = 'Contact_Status__c'
+    where (
+        ch.field_changed = 'Contact_Status__c'
         and ch.new_value in ('Unqualified', 'Nurture')
+    )
+    or ch.field_changed = 'Owner'
 ),
 
 salesforce_lead_history as (
     select
         lh.*,
-        au.account_user_id
+        au.account_user_id,
+        lh.new_value in ('Unqualified', 'Nurture') as is_unqualified_nurtured,
+        case when lh.field_changed = 'Owner' then lh.new_value end as owner_id
     from {{ ref('stg_salesforce_deel__lead_history') }} as lh
         left join account_users as au
             on lh.lead_id = au.lead_id
-    where lh.field_changed = 'Status'
+    where (
+        lh.field_changed = 'Status'
         and lh.new_value in ('Unqualified', 'Nurture')
+    )
+    or lh.field_changed = 'Owner'
+),
+
+
+salesforce_contact_lead_history as (
+    select * from salesforce_contact_history
+    union all
+    select * from salesforce_lead_history
 ),
 
 marketing_campaigns as (
@@ -69,6 +86,11 @@ marketing_qualified_enriched as (
         ) }} as marketing_program_unique_key,
         mp.marketing_program,
         mp.marketing_team,
+        case
+            when mq.products_of_interest is null or mq.products_of_interest in ('general', 'eor', 'ic', 'cor') then 'general'
+            when mq.products_of_interest in ('comp', 'ats', 'wfp') then 'hris'
+            else mq.products_of_interest
+        end as product_routing_category
     from marketing_qualified as mq
         left join marketing_campaigns as mc
             on marketing_campaign_unique_key = mc.unique_key
@@ -84,6 +106,7 @@ account_users_mql_enriched as (
         mq.* exclude (account_user_id, unique_key),
         au.contact_id,
         au.owner_id,
+        au.sub_region_enriched,
         sus.name in ('Frank Owner', 'SFDC Admin') or au.owner_id is null
         or sus.name like '%Integration%' as is_unrouted
     from
@@ -91,7 +114,48 @@ account_users_mql_enriched as (
         left join marketing_qualified_enriched as mq
             on au.account_user_id = mq.account_user_id
         left join salesforce_users as sus
-            on au.owner_id = sus.user_id
+            on
+                au.owner_id = sus.user_id
+                and mq.marketing_qualified_at::date = sus.partition_date
+),
+
+routing as (
+    select
+        au.unique_key,
+        coalesce(au.sub_region_enriched = sus.sub_region, false) as has_correct_routing_sub_region,
+        coalesce(au.product_routing_category = sus.product_routing_category, false) as has_correct_routing_product,
+        case
+            when (
+                au.marketing_qualified_reason like ('% Demo') and sus.sales_role in ('Solutions Consultant', 'AE')
+                or (sus.sales_role in ('SDR') and au.product_routing_category != 'general')
+            ) then true
+            when not au.marketing_qualified_reason like ('% Demo') and sus.sales_role = 'SDR' then true
+            when au.event_lifecycle_status != 'new_logo' and sus.sales_role in ('GWC', 'GWC SDR') then true
+            else false
+        end as has_correct_routing_role,
+        has_correct_routing_product and has_correct_routing_role as has_correct_routing
+    from
+        account_users_mql_enriched as au
+        inner join salesforce_contact_lead_history as clh
+            on
+                au.account_user_id = clh.account_user_id
+                and clh.owner_id is not null
+                and clh.changed_at between au.marketing_qualified_at and au.marketing_qualified_at + interval '90 days'
+        inner join salesforce_users as sus
+            on
+                clh.owner_id = sus.user_id
+                and au.marketing_qualified_at::date = sus.partition_date
+),
+
+routing_aggregated as (
+    select
+        unique_key,
+        max(has_correct_routing_sub_region) as has_correct_routing_sub_region,
+        max(has_correct_routing_product) as has_correct_routing_product,
+        max(has_correct_routing_role) as has_correct_routing_role,
+        max(has_correct_routing) as has_correct_routing
+    from routing
+    group by 1
 ),
 
 -- Gather all activities following an MQL, or all activities for a user if non-MQLd
@@ -167,13 +231,6 @@ opportunities_aggregated as (
     group by 1
 ),
 
-
-salesforce_contact_lead_history as (
-    select * from salesforce_contact_history
-    union all
-    select * from salesforce_lead_history
-),
-
 unqualified_events as (
     select
         me.unique_key,
@@ -186,7 +243,9 @@ unqualified_events as (
     from
         account_users_mql_enriched as me
         left join salesforce_contact_lead_history as clh
-            on me.account_user_id = clh.account_user_id
+            on
+                me.account_user_id = clh.account_user_id
+                and clh.is_unqualified_nurtured = true
 ),
 
 unqualified_events_aggregated as (
@@ -224,6 +283,10 @@ final as (
 
         -- Booleans
         me.is_unrouted,
+        r.has_correct_routing_sub_region,
+        r.has_correct_routing_product,
+        r.has_correct_routing_role,
+        r.has_correct_routing,
 
         -- Dates
         oa.sales_qualified_date,
@@ -238,7 +301,8 @@ final as (
         aa.first_demo_booked_at,
         aa.first_demo_occurred_at,
         uea.unqualified_at,
-        uea.nurtured_at
+        uea.nurtured_at,
+        case when aa.first_sales_activity_at is null then least_ignore_nulls(uea.unqualified_at, uea.nurtured_at) end as rejected_at
     from
         account_users_mql_enriched as me
         left join activities_aggregated as aa
@@ -247,6 +311,8 @@ final as (
             on me.unique_key = oa.unique_key
         left join unqualified_events_aggregated as uea
             on me.unique_key = uea.unique_key
+        left join routing_aggregated as r
+            on me.unique_key = r.unique_key
 )
 
 select * from final

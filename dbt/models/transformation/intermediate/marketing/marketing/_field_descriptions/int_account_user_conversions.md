@@ -43,3 +43,24 @@ True if the Contact/Lead is not currently owned by anyone or by a system user (S
 {% docs int_account_user_conversions__first_activity_owner_id %}
 User ID of the Deel employee who owns the first activity after MQL
 {% enddocs %}
+
+{% docs int_account_user_conversions__rejected_at %}
+The first time the prospect was unqualified or nurtured, without having any activity with our sales team
+{% enddocs %}
+
+{% docs int_account_user_conversions__has_correct_routing_sub_region %}
+True if the prospect has been routed to a user in the same sub-region as their enriched country
+{% enddocs %}
+
+{% docs int_account_user_conversions__has_correct_routing_product %}
+True if the prospect has been routed to a user specializing in the same product as MQL Product Category (or Deel Core for the general category)
+{% enddocs %}
+
+{% docs int_account_user_conversions__has_correct_routing_role %}
+True if the prospect has been routed to the correct role; AE for demo requests, SDRs for non-demos or product specific demos, GWC or GWC SDRs for existing business
+{% enddocs %}
+
+{% docs int_account_user_conversions__has_correct_routing %}
+True if the prospect has been routed to the correct role and correct product
+{% enddocs %}
+

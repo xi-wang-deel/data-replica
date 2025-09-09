@@ -85,6 +85,10 @@ models:
         description: |
           {{ doc("int_account_user_conversions__first_activity_owner_id") }}
 
+      - name: rejected_at
+        description: |
+          {{ doc("int_account_user_conversions__rejected_at") }}
+
       - name: owner_id
         description: |
           {{ doc("stg_salesforce_deel_contacts__owner_id") }}
@@ -120,3 +124,23 @@ models:
       - name: marketing_team
         description: |
           {{ doc("int_marketing_campaigns__marketing_team") }}
+
+      - name: is_unrouted
+        description: |
+          {{ doc("int_account_user_conversions__is_unrouted") }}
+
+      - name: has_correct_routing_sub_region
+        description: |
+          {{ doc("int_account_user_conversions__has_correct_routing_sub_region") }}
+
+      - name: has_correct_routing_product
+        description: |
+          {{ doc("int_account_user_conversions__has_correct_routing_product") }}
+
+      - name: has_correct_routing_role
+        description: |
+          {{ doc("int_account_user_conversions__has_correct_routing_role") }}
+
+      - name: has_correct_routing
+        description: |
+          {{ doc("int_account_user_conversions__has_correct_routing") }}  

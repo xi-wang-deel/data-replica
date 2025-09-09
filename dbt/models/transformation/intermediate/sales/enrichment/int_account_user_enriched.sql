@@ -101,7 +101,7 @@ organization_profiles as (
     from {{ ref('stg_deel_public__organization_profiles') }} as op
         left join department_mapping as dm
             on op.department = dm.deel_admin_department
-    qualify 1 = row_number() over(partition by op.profile_id order by op.updated_at desc)
+    qualify 1 = row_number() over (partition by op.profile_id order by op.updated_at desc)
 ),
 
 final as (
@@ -112,6 +112,7 @@ final as (
         au.contact_id,
         au.lead_id,
         au.sdr_owner_id,
+        au.owner_id,
         au.deel_client_profile_id,
 
         --Strings

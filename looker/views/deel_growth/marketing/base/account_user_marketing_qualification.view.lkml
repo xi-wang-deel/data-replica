@@ -122,9 +122,34 @@ view: account_user_marketing_qualification {
 
   dimension: is_unrouted {
     label: "Is Unrouted"
+    group_label: "Routing"
     type: yesno
     sql: ${TABLE}.is_unrouted ;;
     description: "True if the SDR owner for the account user is a system user or null."
+  }
+
+  dimension: has_correct_routing_product {
+    label: "Has Correct Routing Info - Product"
+    group_label: "Routing"
+    type: yesno
+    sql: ${TABLE}.has_correct_routing_product ;;
+    description: "True if the MQL product of interest matches the assigned user's products"
+  }
+
+  dimension: has_correct_routing_role {
+    label: "Has Correct Routing Info - Role"
+    group_label: "Routing"
+    type: yesno
+    sql: ${TABLE}.has_correct_routing_role ;;
+    description: "True if the MQL reason matches the assigned user's role"
+  }
+
+  dimension: has_correct_routing {
+    label: "Has Correct Routing Info"
+    group_label: "Routing"
+    type: yesno
+    sql: ${TABLE}.has_correct_routing ;;
+    description: "True if the MQL reason + product of interest matches the assigned user's role"
   }
 
   dimension_group: marketing_qualified {
@@ -283,6 +308,23 @@ view: account_user_marketing_qualification {
     sql: ${TABLE}.nurtured_at ;;
     description: "The first date when a prospect's status was set to Nurtured in Salesforce"
   }
+
+  dimension_group: rejected {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.rejected_at ;;
+    description: "The first date when a prospect's status was set to Nurtured in Salesforce"
+  }
+
   dimension_group: opportunity_cross_sell_sales_qualified {
     view_label: "Pipeline Timing"
     type: time
@@ -418,21 +460,57 @@ view: account_user_marketing_qualification {
     drill_fields: [drill_set*]
   }
 
-  measure: num_unqualified_nurtured {
+  measure: num_rejected {
     group_label: "User Counts"
     type: count_distinct
-    label: "# Unqualified / Nurtured"
+    label: "# Rejected"
     sql: ${account_user_id} ;;
-    filters: [is_pre_unqualified_nurtured: "Yes"]
+    filters: [rejected_date: "-null"]
     drill_fields: [drill_set*]
   }
 
-  measure: num_unrouted {
+  measure: num_pending {
     group_label: "User Counts"
+    type: number
+    label: "# Pending"
+    sql: ${num_marketing_qualified} - ${num_sales_accepted} - ${num_rejected} ;;
+    drill_fields: [drill_set*]
+    description: "Number of Marketing qualified users neither accepted nor rejected"
+  }
+
+  measure: num_unrouted {
+    group_label: "Routing"
     type: count_distinct
     label: "# Unrouted"
     sql: ${account_user_id} ;;
     filters: [is_unrouted: "Yes"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_correct_routing {
+    group_label: "Routing"
+    type: count_distinct
+    label: "# Correct Routing"
+    sql: ${account_user_id} ;;
+    filters: [has_correct_routing: "Yes"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_correct_routing_product {
+    group_label: "Routing"
+    type: count_distinct
+    label: "# Correct Routing - Product"
+    sql: ${account_user_id} ;;
+    filters: [has_correct_routing_product: "Yes"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_correct_routing_role {
+    group_label: "Routing"
+    type: count_distinct
+    label: "# Correct Routing - Role"
+    sql: ${account_user_id} ;;
+    filters: [has_correct_routing_role: "Yes"]
     drill_fields: [drill_set*]
   }
 
@@ -508,19 +586,51 @@ view: account_user_marketing_qualification {
     value_format_name: percent_1
   }
 
-  measure: perc_unqualified_nurtured {
+  measure: perc_rejected {
     group_label: "User Ratios"
     type: number
-    label: "% Unqualified / Nurtured"
-    sql: ${num_unqualified_nurtured} / nullif(${num_account_users}, 0) ;;
+    label: "% Rejected"
+    sql: ${num_rejected} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
   measure: perc_unrouted {
-    group_label: "User Ratios"
+    group_label: "Routing"
     type: number
     label: "% Unrouted"
     sql: ${num_unrouted} / nullif(${num_account_users}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_pending {
+    group_label: "User Ratios"
+    type: number
+    label: "% Pending"
+    sql: ${num_pending} / nullif(${num_account_users}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_correct_routing {
+    group_label: "Routing"
+    type: number
+    label: "% Correct Routing"
+    sql: ${num_correct_routing} / nullif(${num_account_users}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_correct_routing_product {
+    group_label: "Routing"
+    type: number
+    label: "% Correct Routing - Product"
+    sql: ${num_correct_routing_product} / nullif(${num_account_users}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_correct_routing_role {
+    group_label: "Routing"
+    type: number
+    label: "% Correct Routing - Role"
+    sql: ${num_correct_routing_role} / nullif(${num_account_users}, 0) ;;
     value_format_name: percent_1
   }
 
