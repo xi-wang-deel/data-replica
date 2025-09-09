@@ -121,7 +121,15 @@ monthly_headcount as (
         is_active_role_type,
         count_if(is_active_end_of_month_or_now) as headcount,
         count_if(was_hired_this_month) as new_starters,
-        count_if(was_terminated_this_month) as terminated_workers
+        count_if(was_terminated_this_month) as terminated_workers,
+        case
+            -- align department naming with support case_type mapping
+            -- TODO(CE mapping): Replace this hardcoded mapping with a central, scalable mapping source
+            -- in line with the pending TODO in `int_zendesk_support_deel__support_cases` (move mapping
+            -- to a ZD GSheet or shared reference model). This is a temporary stopgap to restore the join.
+            when ops_department = 'Customer Experience' then 'Customer Support & Services'
+            else ops_department
+        end as case_type_department
     from
         fact_ops_deelers_monthly
     group by all
@@ -190,7 +198,7 @@ joined as (
         left join monthly_support_cases as sc
             on
                 hc.base_month = sc.closed_month
-                and hc.department = sc.case_type
+                and hc.case_type_department = sc.case_type
                 and hc.is_active_role_type = true -- only want support cases for active role types
         left join monthly_workload_tasks as tasks
             on
