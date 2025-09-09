@@ -16,7 +16,7 @@ with final as (
         destination_currency,
         provider,
         -- Numerics
-        rate::number as rate,
+        rate as rate,
         -- Booleans
         -- Timestamps
         -- Dates
