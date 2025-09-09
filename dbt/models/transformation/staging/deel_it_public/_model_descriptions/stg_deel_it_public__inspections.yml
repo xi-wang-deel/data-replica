@@ -20,6 +20,10 @@ models:
         description: |
           {{ doc("stg_deel_it_public__inspections__item_id") }}
 
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_it_public__inspections__public_id") }}
+
       - name: shipment_id
         description: |
           {{ doc("stg_deel_it_public__inspections__shipment_id") }}

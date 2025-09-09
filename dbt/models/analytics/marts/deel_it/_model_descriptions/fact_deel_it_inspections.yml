@@ -114,4 +114,4 @@ models:
 
       - name: pin_lock_removal_status
         description: |
-          {{ doc("stg_hofy_s3__inspections__pin_lock_removal_status") }}
+          {{ doc("int_deel_it_inspections__pin_lock_removal_status") }}

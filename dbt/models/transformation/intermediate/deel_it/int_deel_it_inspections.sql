@@ -13,6 +13,7 @@ with raw_inspections as (
     select
         id,
         item_id,
+        public_id,
         assignment_id,
         status,
         status_updated_at,
@@ -135,6 +136,7 @@ final as (
         -- IDs
         raw_inspections.id,
         raw_inspections.item_id,
+        raw_inspections.public_id,
         items.public_id as item_public_id,
         raw_inspections.assignment_id,
         assignments.public_id as assignment_public_id,

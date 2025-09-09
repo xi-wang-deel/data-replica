@@ -13,6 +13,7 @@ with final as (
     select
         id,
         item_id,
+        concat('INS-', upper(LEFT(id::varchar, 8))) as public_id,
         shipment_id,
         assignment_id,
         warehouse_id,

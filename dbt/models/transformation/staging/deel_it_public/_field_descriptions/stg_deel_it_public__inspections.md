@@ -8,6 +8,10 @@ TBD
 TBD
 {% enddocs %}
 
+{% docs stg_deel_it_public__inspections__public_id %}
+TBD
+{% enddocs %}
+
 {% docs stg_deel_it_public__inspections__shipment_id %}
 TBD
 {% enddocs %}

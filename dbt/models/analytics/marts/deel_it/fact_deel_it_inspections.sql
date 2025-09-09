@@ -4,7 +4,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_it',
-    tags = ['hofy'],
+    tags = ['bi_daily'],
 ) }}
 
 with final as (
@@ -47,7 +47,7 @@ with final as (
         status_updated_at,
         user_account_removal_status_updated_at
 
-    from {{ ref('stg_hofy_s3__inspections') }}
+    from {{ ref('int_deel_it_inspections') }}
 
 )
 

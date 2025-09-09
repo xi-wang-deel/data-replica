@@ -25,6 +25,10 @@ models:
         description: |
           {{ doc("int_deel_it_inspections__item_public_id") }}
 
+      - name: public_id
+        description: |
+          {{ doc("int_deel_it_inspections__public_id") }}
+
       - name: assignment_id
         description: |
           {{ doc("int_deel_it_inspections__assignment_id") }}
