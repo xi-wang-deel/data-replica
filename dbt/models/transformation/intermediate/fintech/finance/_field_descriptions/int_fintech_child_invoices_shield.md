@@ -34,6 +34,10 @@ Identifier for the credit note invoice related to the refund process, from the s
 Identifier for the refund statement related to the refund process 
 {% enddocs %}
 
+{% docs int_fintech_child_invoices_shield__payment_method %}
+Payment method of the invoice
+{% enddocs %}
+
 {% docs int_fintech_child_invoices_shield__shield_payment_method %}
 Payment method of shield child invoice linked through shield_msa_invoice_id OR shield_source_contract_id (hourly_report)
 {% enddocs %}
@@ -123,6 +127,14 @@ This is the contract_id corresponding to the amount being charged extra.
 {% docs int_fintech_child_invoices_shield__deel_shield_extra_fee_lc %}
 For the old shield invoices (with parent_invoice_id), in some cases the shield management_fee from the hourly report is charged in a different invoice.  
 This is the amount in LC corresponding to the amount being charged extra.
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__others_hourly_amount_lc %}
+Hourly report amount type that's not in 'shield_service', 'deposit', 'refund', 'management_fee'
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__others_hourly_amount_usd %}
+Hourly report amount type that's not in 'shield_service', 'deposit', 'refund', 'management_fee'
 {% enddocs %}
 
 {% docs int_fintech_child_invoices_shield__deel_shield_extra_fee_usd %}

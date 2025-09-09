@@ -29,6 +29,7 @@ with final as (
         status,
         shield_status,
         refund_status,
+        description,
         deposit_refund_source,
         -- Numerics
         amount,

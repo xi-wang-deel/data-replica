@@ -176,11 +176,25 @@ deposits_gp__hourly_report as ( /*GP invoices from hourly report */
     group by all
 ),
 
-deposits_shield as ( /* shield invoices with deposit lc*/
+deposits_shield__shield_deposit_amount as ( /* shield invoices with deposit lc*/
     select *
     from int_fintech_child_invoices_shield
     where
         abs(total_shield_deposit_lc) > 0
+),
+
+deposits_shield__credited_deposits as ( /* shield credited invoices */
+    select *
+    from int_fintech_child_invoices_shield as i
+    where
+        description ilike '%deposit invoice for%'
+        and type = 'shield_without_parent_invoice_id__credited_without_hr'
+        and not exists ( /* this shouldn't happen, but being cautions to avoid errors */
+            select 1
+            from deposits_shield__shield_deposit_amount as d
+            where
+                i.invoice_id = d.invoice_id
+        )
 ),
 
 union_deposits as (
@@ -240,7 +254,22 @@ union_deposits as (
         'deposit' as transaction_type,
         'int_fintech_child_invoices_shield' as data_source,
         '3.1 int_fintech_child_invoices_shield where total_shield_deposit_lc >0' as data_description
-    from deposits_shield
+    from deposits_shield__shield_deposit_amount
+
+    union all
+
+    select
+        contract_id,
+        invoice_id,
+        null as deposit_type,
+        status,
+        amount,
+        amount_usd,
+        'shield' as type,
+        'deposit' as transaction_type,
+        'int_fintech_child_invoices_shield' as data_source,
+        '3.2 int_fintech_child_invoices_shield, credited where description = deposit invoice for' as data_description
+    from deposits_shield__credited_deposits
 ),
 
 /* REFUNDS */
@@ -413,23 +442,7 @@ refunds_shield__without_credit_note as ( /* cases where the refund was done of p
         and deposit_refund_source != 'credit_note'
 ),
 
-unioned_deposits_refunds as (
-    select
-        contract_id,
-        invoice_id,
-        null as refund_for_invoice_id,
-        deposit_type,
-        null as refund_source_deposit_status,
-        amount,
-        amount_usd,
-        type,
-        transaction_type,
-        data_source,
-        data_description
-    from union_deposits
-
-    union all
-
+union_refunds as (
     select
         contract_id,
         credit_note_invoice_id as invoice_id,
@@ -527,6 +540,89 @@ unioned_deposits_refunds as (
         '7.1 int_fintech_child_invoices_shield.has_deposit_refund = true and int_fintech_child_invoices_shield.deposit_refund_source != credit_note'
             as data_description
     from refunds_shield__without_credit_note
+),
+
+refunds__credit_notes_amount as (
+    /* cases where the full credit note amount matches the full credit amount,
+    but the deposits model were not able to capture it with the logic above
+    for these cases, the model will add the negative amount of the deposit amount */
+    select
+        cn.contract_id,
+        cn.refund_for as refund_for_invoice_id,
+        cn.invoice_id as credit_note_invoice_id,
+
+        ud.type,
+        null as deposit_type,
+        cn.currency as currency,
+        c.contract_type,
+        ud.status as refund_source_deposit_status,
+
+        sum(ud.amount) * -1 as amount,
+        sum(ud.amount_usd) * -1 as amount_usd
+    from int_credit_notes as cn
+        inner join union_deposits as ud
+            on cn.refund_for = ud.invoice_id
+        inner join int_child_invoices as ci
+            on cn.refund_for = ci.invoice_id
+        left join int_finance_contracts as c
+            on cn.contract_id = c.contract_id
+    where
+        abs(cn.amount + ci.amount) < 0.01
+        and not exists (
+            select 1
+            from union_refunds as re
+            where
+                cn.invoice_id = re.invoice_id
+        )
+    group by all
+),
+
+unioned_deposits_refunds as (
+    select
+        contract_id,
+        invoice_id,
+        null as refund_for_invoice_id,
+        deposit_type,
+        null as refund_source_deposit_status,
+        amount,
+        amount_usd,
+        type,
+        transaction_type,
+        data_source,
+        data_description
+    from union_deposits
+
+    union all
+
+    select
+        contract_id,
+        invoice_id,
+        refund_for_invoice_id,
+        null as deposit_type,
+        refund_source_deposit_status,
+        amount,
+        amount_usd,
+        type,
+        transaction_type,
+        data_source,
+        data_description
+    from union_refunds
+
+    union all
+
+    select
+        contract_id,
+        credit_note_invoice_id as invoice_id,
+        refund_for_invoice_id,
+        null as deposit_type,
+        refund_source_deposit_status,
+        amount,
+        amount_usd,
+        type,
+        'refund' as transaction_type,
+        'credit_note' as data_source,
+        '8.0 credit notes with the same amount as the deposit refund' as data_description
+    from refunds__credit_notes_amount
 ),
 
 final as (

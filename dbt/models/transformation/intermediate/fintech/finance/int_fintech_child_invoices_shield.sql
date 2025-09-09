@@ -258,7 +258,7 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
         )
 ),
 
-int_shield_child_invoices as ( -- union old and new shield invoices
+union_shield as (
     select *
     from base_old_shield
 
@@ -266,6 +266,61 @@ int_shield_child_invoices as ( -- union old and new shield invoices
 
     select *
     from base_new_shield
+),
+
+base_shield_credited as (
+    select
+        'shield_without_parent_invoice_id__credited_without_hr' as type,
+        null as hr_invoice_id,
+        i.invoice_id,
+        i.contract_id,
+        i.parent_invoice_id,
+        null as shield_child_invoice_id,
+        null as shield_parent_invoice_id,
+        null as adjusted_parent_invoice_id,
+        null as shield_contract_id,
+
+        i.status as status,
+        null as shield_status,
+
+        null as shield_amount,
+        null as shield_amount_usd,
+        null as amount_usd_check,
+        null as shield_payment_method,
+        1 as shield_rn,
+        1 as invoice_rn,
+
+        null as total_shield_service_usd,
+        null as total_shield_service_lc,
+        null as total_shield_deposit_usd,
+        null as total_shield_deposit_lc,
+        null as total_shield_refund_usd,
+        null as total_shield_refund_lc,
+        null as total_shield_management_fee_usd,
+        null as others_hourly_amount_usd,
+        null as others_hourly_amount_lc,
+        null as extra_shield_source_contract_id
+    from int_child_invoices as i
+    where
+        i.contract_type = 'shield_msa'
+        and i.status = 'credited'
+        and i.payment_method is null
+        and not exists (
+            select 1
+            from union_shield as us
+            where
+                i.invoice_id = us.shield_child_invoice_id
+        )
+),
+
+int_shield_child_invoices as ( -- union old and new shield invoices
+    select *
+    from union_shield
+
+    union all
+
+    select *
+    from base_shield_credited
 ),
 
 final as (
@@ -290,6 +345,7 @@ final as (
         c.status,
         c.shield_status,
         sdr.refund_status,
+        fi.description,
         case
             when c.total_shield_deposit_lc = 0 then null
             when credit_note_invoice_id is not null then 'credit_note'

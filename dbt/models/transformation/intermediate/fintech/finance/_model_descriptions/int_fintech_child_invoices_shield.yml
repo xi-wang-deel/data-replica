@@ -68,6 +68,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__type") }}
 
+      - name: payment_method
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__payment_method") }}
+
       - name: shield_payment_method
         description: |
           {{ doc("int_fintech_child_invoices_shield__shield_payment_method") }}
@@ -83,6 +87,10 @@ models:
       - name: refund_status
         description: |
           {{ doc("int_fintech_child_invoices_shield__refund_status") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__invoice__description") }}
 
       - name: deposit_refund_source
         description: |
@@ -151,6 +159,14 @@ models:
       - name: deel_shield_extra_fee_usd
         description: |
           {{ doc("int_fintech_child_invoices_shield__deel_shield_extra_fee_usd") }}
+
+      - name: others_hourly_amount_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__others_hourly_amount_lc") }}
+
+      - name: others_hourly_amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__others_hourly_amount_usd") }}
 
       - name: refunded_off_platform
         description: |
