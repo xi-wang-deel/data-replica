@@ -113,6 +113,13 @@ view: fact_deel_it_collections {
     description: "Text giving the exception reason"
   }
 
+  dimension: assignmentnotes {
+    type: string
+    group_label: "Assignment"
+    sql: ${TABLE}.assignment_notes ;;
+    description: "Notes that fulfilment team members add to furnish greater information about the assignment. Occasionally, backorder details and dates and inspection dates and details of such miscellany are also added."
+  }
+
   dimension: assignment_status {
     type: string
     group_label: "Assignment"
