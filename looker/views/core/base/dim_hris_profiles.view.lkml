@@ -63,7 +63,7 @@ view: dim_hris_profiles {
     description: "User Address ID"
     group_label: "IDs"
   }
-  
+
   dimension: external_id {
     type: number
     sql: ${TABLE}.external_id ;;
@@ -242,9 +242,9 @@ Profiles are not eligible if any of the below is met:
     group_label: "EOR Equity info"
   }
 
-  dimension: is_hris_profile_misclass_assesment_eligible {
+  dimension: class_assesment_eligible {
     type: yesno
-    sql: ${TABLE}.is_hris_profile_misclass_assesment_eligible ;;
+    sql: ${TABLE}.class_assesment_eligible ;;
     description: "Boolean returns true if hris profile has at least 1 active IC contract attach to it doesn't have shield or premium"
     group_label: "Misclassification info"
   }
@@ -255,7 +255,7 @@ Profiles are not eligible if any of the below is met:
     description: "Boolean returns true if hris profile has a misclassification_assessment"
     group_label: "Misclassification info"
   }
-  
+
   dimension: has_active_manager {
     type: yesno
     sql: ${TABLE}.has_active_manager ;;
