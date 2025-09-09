@@ -42,6 +42,7 @@ outbound_arr as ( -- This CTE selects the required columns and only the latest r
         contract_category,
         crediting_value_rule,
         revenue_stream_id,
+        revenue_stream_name,
         crediting_window_start,
         crediting_window_end,
         crediting_mrr,

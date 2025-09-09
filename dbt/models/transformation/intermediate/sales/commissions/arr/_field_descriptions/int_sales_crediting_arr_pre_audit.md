@@ -31,3 +31,19 @@ Null for all in this table - used in downstream
 {% docs int_sales_crediting_arr_pre_audit__crediting_role %}
 Uses the salesforce role to defne the crediting role for expansion or new business
 {% enddocs %}
+
+{% docs int_sales_crediting_arr_pre_audit__is_live %}
+Boolean indicating if this is live data (true) or historical data (false)
+{% enddocs %}
+
+{% docs int_sales_crediting_arr_pre_audit__snapshot_date %}
+Date when the snapshot was taken for this record
+{% enddocs %}
+
+{% docs int_sales_crediting_arr_pre_audit__id %}
+Sequential row number for ordering records within the same crediting date, organization, contract, and crediting value rule
+{% enddocs %}
+
+{% docs int_sales_crediting_arr_pre_audit__data_source %}
+Source of the data: 'live_data' for current records or 'historical_snapshot' for historical records
+{% enddocs %}

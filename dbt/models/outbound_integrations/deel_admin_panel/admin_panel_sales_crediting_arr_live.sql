@@ -23,6 +23,7 @@ with final as (
         contract_category,
         crediting_value_rule,
         revenue_stream_id,
+        revenue_stream_name,
         crediting_window_start,
         crediting_window_end,
         crediting_mrr,

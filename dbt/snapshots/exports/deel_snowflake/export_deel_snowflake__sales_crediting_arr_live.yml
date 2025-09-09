@@ -45,6 +45,10 @@ snapshots:
         description: |
           {{ doc("int_sales_crediting_arr_contract_based__revenue_stream_id") }}
 
+      - name: revenue_stream_name
+        description: |
+          {{ doc("stg_deel_revenue__new_revenue_stream") }}
+
       - name: crediting_value_rule
         description: |
           {{ doc("int_sales_crediting_arr_contract_based__crediting_value_rule") }}

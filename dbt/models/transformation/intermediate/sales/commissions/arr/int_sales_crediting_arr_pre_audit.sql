@@ -37,6 +37,7 @@ new_infra_pre_audit as (
         c.contract_category,
         c.crediting_value_rule,
         c.revenue_stream_id,
+        c.revenue_stream_name,
         c.crediting_mrr,
         c.crediting_arr,
 
@@ -120,6 +121,7 @@ historical_data as ( -- adding historical data in here to give full history in o
         contract_category,
         crediting_value_rule,
         revenue_stream_id,
+        null as revenue_stream_name, -- historical data doesn't have this field
         crediting_mrr,
         crediting_arr,
         crediting_window_start,

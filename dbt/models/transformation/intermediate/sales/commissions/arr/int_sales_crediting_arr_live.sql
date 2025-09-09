@@ -10,7 +10,8 @@ with credits as (
     select
         cau.* exclude (crediting_date),
         cau.crediting_date::timestamp_tz as t_crediting_date, --this is needed as the daily snapshot cannot have a data type change
-        coalesce(rs.primary_product_code, 'no_primary_product_attributed') as primary_product_code
+        coalesce(rs.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        rs.new_revenue_stream as revenue_stream_name
     from {{ ref('int_sales_crediting_arr_union') }} as cau
         left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on cau.revenue_stream_id = rs.revenue_stream_id
@@ -98,6 +99,7 @@ base_normalized as (
         base.contract_id,
         base.contract_category,
         base.revenue_stream_id,
+        base.revenue_stream_name,
         base.crediting_value_rule,
         base.adjusted_crediting_arr/12 as crediting_mrr,
         base.t_crediting_date,
@@ -150,7 +152,15 @@ credits_core_sc as (
         'CORE' as crediting_owner_type,
         null as crediting_owner_subtype,
         uid,
-        * exclude (uid, is_valid_deal),
+        organization_id,
+        contract_id,
+        contract_category,
+        revenue_stream_id,
+        revenue_stream_name,
+        crediting_value_rule,
+        crediting_mrr,
+        t_crediting_date,
+        primary_product_code,
         null as opportunity_owner_id,
         null as core_credit_id
     from credits_validation    
@@ -164,7 +174,16 @@ credits_core_sc as (
         'CORE' as crediting_owner_type,
         'AE' as crediting_owner_subtype,
         {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
-        * exclude (uid), -- already has opportunity_owner_id,
+        organization_id,
+        contract_id,
+        contract_category,
+        revenue_stream_id,
+        revenue_stream_name,
+        crediting_value_rule,
+        crediting_mrr,
+        t_crediting_date,
+        primary_product_code,
+        opportunity_owner_id,
         uid as core_credit_id -- keep the original uid to allow deduplication furhter
     from base_normalized
     -- Core AEs are skipped in HRIS SPIFF
@@ -177,7 +196,15 @@ credits_core_sc as (
         'SPECIALIST' as crediting_owner_type,
         'GP' as crediting_owner_subtype,
         {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
-        * exclude (uid, is_valid_deal),
+        organization_id,
+        contract_id,
+        contract_category,
+        revenue_stream_id,
+        revenue_stream_name,
+        crediting_value_rule,
+        crediting_mrr,
+        t_crediting_date,
+        primary_product_code,
         null as opportunity_owner_id,
         uid as core_credit_id
     from credits_validation
@@ -192,7 +219,15 @@ credits_core_sc as (
         'SPECIALIST' as crediting_owner_type,
         'ENGAGE' as crediting_owner_subtype,
         {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
-        * exclude (uid, is_valid_deal),
+        organization_id,
+        contract_id,
+        contract_category,
+        revenue_stream_id,
+        revenue_stream_name,
+        crediting_value_rule,
+        crediting_mrr,
+        t_crediting_date,
+        primary_product_code,
         null as opportunity_owner_id,
         uid as core_credit_id
     from credits_validation
@@ -207,7 +242,15 @@ credits_core_sc as (
         'SPECIALIST' as crediting_owner_type,
         'HRIS' as crediting_owner_subtype,
         {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
-        * exclude (uid, is_valid_deal),
+        organization_id,
+        contract_id,
+        contract_category,
+        revenue_stream_id,
+        revenue_stream_name,
+        crediting_value_rule,
+        crediting_mrr,
+        t_crediting_date,
+        primary_product_code,
         null as opportunity_owner_id,
         uid as core_credit_id
     from credits_validation
@@ -242,6 +285,7 @@ final as (
         c.contract_category,
         c.crediting_value_rule,
         c.revenue_stream_id,
+        c.revenue_stream_name,
         c.t_crediting_date as crediting_date,
         date_trunc(month, c.t_crediting_date) as crediting_month,
         c.crediting_mrr,

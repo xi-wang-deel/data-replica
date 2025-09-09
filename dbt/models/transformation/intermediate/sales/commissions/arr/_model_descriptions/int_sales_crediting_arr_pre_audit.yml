@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("int_sales_crediting_arr_contract_based__revenue_stream_id") }}
 
+      - name: revenue_stream_name
+        description: |
+          {{ doc("stg_deel_revenue__new_revenue_stream") }}
+
       - name: crediting_value_rule
         description: |
           {{ doc("int_sales_crediting_arr_contract_based__crediting_value_rule") }}
@@ -135,3 +139,23 @@ models:
       - name: crediting_arr
         description: |
           {{ doc("int_sales_crediting_arr_live__crediting_arr") }}
+
+      - name: is_live
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__is_live") }}
+
+      - name: snapshot_date
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__snapshot_date") }}
+
+      - name: id
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__id") }}
+
+      - name: data_source
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__data_source") }}
+
+      - name: current_date_crediting_date
+        description: |
+          {{ doc("int_sales_crediting_arr_live__current_date_crediting_date") }}
