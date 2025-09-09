@@ -89,6 +89,14 @@ csm_scoring as (
             1,
             0
         ) as points_ic_bundle,
+        iff(
+            product_hub.deel_hr_usage_level = 'engaged'
+            and product_hub.time_off_usage_level = 'adopted'
+            and product_hub.org_structure_usage_level = 'adopted'
+            and product_hub.custom_field_usage_level = 'adopted',
+            1,
+            0
+        ) as points_deelhr_bundle,
 
         --TOTAL POINTS
         points_feature_workflows
@@ -142,7 +150,8 @@ csm_scoring as (
         + points_integration_api as integration_points,
 
         points_eor_bundle
-        + points_ic_bundle as bundle_points,
+        + points_ic_bundle
+        + points_deelhr_bundle as bundle_points,
 
         feature_points + product_points + integration_points + engagement_points + bundle_points as total_points,
 

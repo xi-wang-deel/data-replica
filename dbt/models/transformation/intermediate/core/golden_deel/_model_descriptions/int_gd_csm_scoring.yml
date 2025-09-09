@@ -235,6 +235,10 @@ models:
         description: |
           {{ doc("int_golden_deel__points_ic_bundle") }}
 
+      - name: points_deelhr_bundle
+        description: |
+          {{ doc("int_golden_deel__points__deelhr_bundle") }}
+
       - name: bundle_points
         description: |
           {{ doc("int_golden_deel__bundle_points") }}

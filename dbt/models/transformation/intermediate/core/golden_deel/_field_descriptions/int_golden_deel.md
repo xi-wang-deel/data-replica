@@ -796,6 +796,10 @@ Points granted for CSMs for adopting a following EOR product bundle: EOR contrac
 Points granted for CSMs for adopting a following IC product bundle: IC contracts + Deel AI + Deel HR Org Chart + Deel HR Time Off + Deel HR
 {% enddocs %}
 
+{% docs int_golden_deel__points__deelhr_bundle %}
+Points granted for CSMs for adopting a following Deel HR product bundle: Deel HR + Deel HR Time Off + Deel HR Org Structure + Deel HR Custom Fields
+{% enddocs %}
+
 {% docs int_golden_deel__bundle_points %}
 Total points granted for CSMs due to bundle adoption.
 {% enddocs %}
