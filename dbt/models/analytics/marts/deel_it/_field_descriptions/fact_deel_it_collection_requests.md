@@ -1,3 +1,5 @@
+# fact_deel_it_collection_requests
+
 {% docs fact_deel_it_collection_requests__collection_shipment_id %}
 UUID for the shipment
 {% enddocs %}
@@ -148,6 +150,10 @@ Whether the collection was cancelled
 
 {% docs fact_deel_it_collection_requests__was_completed %}
 Whether the collection was completed
+{% enddocs %}
+
+{% docs fact_deel_it_collection_requests__was_escalated %}
+Whether the collection was escalated to a manager due to user issues
 {% enddocs %}
 
 {% docs fact_deel_it_collection_requests__collection_shipment_created_at %}

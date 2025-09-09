@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__collection_request_packagings
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.collection_request_packagings source for downstream data modeling.
+      It cleans and transforms collection request packaging data including tracking information and status.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_packagings__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: collection_request_id
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_packagings__collection_request_id") }}
+        data_tests:
+          - not_null
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_packagings__status") }}
+      
+      - name: tracking_link
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_packagings__tracking_link") }}
+      
+      - name: tracking_reference
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_packagings__tracking_reference") }}

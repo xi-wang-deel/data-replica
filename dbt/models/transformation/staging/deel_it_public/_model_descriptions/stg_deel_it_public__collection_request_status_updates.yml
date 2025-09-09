@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__collection_request_status_updates
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.collection_request_status_updates source for downstream data modeling.
+      It cleans and transforms collection request status update data to track status changes over time.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_status_updates__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: collection_request_id
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_status_updates__collection_request_id") }}
+        data_tests:
+          - not_null
+      
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_status_updates__created_by") }}
+      
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_status_updates__updated_by") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_status_updates__status") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_status_updates__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_status_updates__updated_at") }}
+      
+      - name: status_updated_at
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_status_updates__status_updated_at") }}

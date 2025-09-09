@@ -164,6 +164,10 @@ models:
         description: |
           {{ doc("fact_deel_it_collection_requests__was_completed") }}
 
+      - name: was_escalated
+        description: |
+          {{ doc("fact_deel_it_collection_requests__was_escalated") }}
+
       - name: collection_shipment_created_at
         description: |
           {{ doc("fact_deel_it_collection_requests__collection_shipment_created_at") }}

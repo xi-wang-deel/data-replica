@@ -74,4 +74,8 @@ sources:
       - name: fixed_assets
       - name: storage_assignments
       - name: product_hardware_policies
+      - name: collection_requests
+      - name: collection_request_status_updates
+      - name: collection_request_packagings
+      - name: collection_request_packaging_status_updates
       - name: byod_orders
