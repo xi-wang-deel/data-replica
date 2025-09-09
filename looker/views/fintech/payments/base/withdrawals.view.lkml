@@ -390,6 +390,92 @@ view: withdrawals {
     sql_end: ${paid_raw} ;;
   }
 
+  dimension_group: first_eta {
+    type: time
+    description: "First ETA notification received date"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_ETA_AT" ;;
+  }
+
+  dimension_group: last_succeeded {
+    type: time
+    description: "Last Date the payment was succesful"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LAST_SUCCEEDED_AT" ;;
+  }
+
+  dimension_group: time_to_succeed {
+    type: duration
+    intervals: [minute, hour, day, week, month, year]
+    sql_start: ${TABLE}."FIRST_ETA_AT" ;;
+    sql_end: ${TABLE}."LAST_SUCCEEDED_AT" ;;
+  }
+
+  dimension: time_to_succeed_bucket {
+    type: string
+    description: "Buckets grouping time from receiving first ETA notification until payment was succesfull"
+    label: "Time to Succeed Bucket"
+    case: {
+      when: {
+        label: "0. Before ETA"
+        sql: ${minutes_time_to_succeed} <= 0 ;;
+      }
+      when: {
+        label: "1. 1-5 mins"
+        sql: ${minutes_time_to_succeed} <= 5 ;;
+      }
+      when: {
+        label: "2. 5-30 mins"
+        sql: ${minutes_time_to_succeed} <= 30 ;;
+      }
+      when: {
+        label: "3. 30-60 mins"
+        sql: ${minutes_time_to_succeed} <= 60 ;;
+      }
+      when: {
+        label: "4. 1-6 hs"
+        sql: ${hours_time_to_succeed} <= 6 ;;
+      }
+      when: {
+        label: "5. 6-12 hs"
+        sql: ${hours_time_to_succeed} <= 12 ;;
+      }
+      when: {
+        label: "6. 12-24 hs"
+        sql: ${hours_time_to_succeed} <= 24 ;;
+      }
+      when: {
+        label: "7. 1-2 days"
+        sql: ${days_time_to_succeed} <= 2 ;;
+      }
+      when: {
+        label: "8. 3-5 days"
+        sql: ${days_time_to_succeed} <= 5 ;;
+      }
+      when: {
+        label: "9. >5 days"
+        sql: ${days_time_to_succeed} > 5 ;;
+      }
+      else: "10. N/A"
+    }
+  }
+
 
   ############
   #---SETS---#
@@ -398,10 +484,15 @@ view: withdrawals {
   set: detail {
     fields: [
       withdrawal_id,
+      created_date,
       currency,
       withdrawal_amount_usd,
       status,
-      payment_method
+      payment_method,
+      payment_provider,
+      first_eta_date,
+      last_succeeded_date,
+      time_to_succeed_bucket
     ]
   }
 

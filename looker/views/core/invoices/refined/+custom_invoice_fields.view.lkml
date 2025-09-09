@@ -17,6 +17,18 @@ view: custom_invoice_fields {
 #}
 
 ##################
+  #---PARAMETERS---#
+  ##################
+
+  parameter: date_granularity_param {
+    type: unquoted
+    allowed_value: {value: "Daily"}
+    allowed_value: {value: "Weekly"}
+    allowed_value: {value: "Monthly"}
+    allowed_value: {value: "Quarterly"}
+  }
+
+##################
 #---DIMENSIONS---#
 ##################
 
@@ -45,40 +57,76 @@ view: custom_invoice_fields {
       end ;;
   }
 
-  dimension: paid_dynamic_timeframe {
-    type: string
+  dimension: created_dynamic_timeframe {
+    group_label: "Dynamic Dimensions"
+    label: "Created Date Breakdown"
     sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${paid_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${paid_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${paid_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${paid_quarter}
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - paid."
+    {% if date_granularity_param._parameter_value == 'Daily' %}
+      ${processed_date}
+    {% elsif date_granularity_param._parameter_value == 'Weekly' %}
+      ${processed_week}
+    {% elsif date_granularity_param._parameter_value == 'Monthly' %}
+      ${processed_month}
+    {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
+      ${processed_quarter}
+    {% else %}
+      ${processed_date}
+    {% endif %} ;;
+    description: "Dynamic timeframe allowing date agregation - created."
+  }
+
+  dimension: paid_dynamic_timeframe {
+    group_label: "Dynamic Dimensions"
+    label: "Paid Date Breakdown"
+    sql:
+    {% if date_granularity_param._parameter_value == 'Daily' %}
+      ${paid_date}
+    {% elsif date_granularity_param._parameter_value == 'Weekly' %}
+      ${paid_week}
+    {% elsif date_granularity_param._parameter_value == 'Monthly' %}
+      ${paid_month}
+    {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
+      ${paid_quarter}
+    {% else %}
+      ${paid_date}
+    {% endif %} ;;
+    description: "Dynamic timeframe allowing date agregation - paid."
   }
 
   dimension: processed_dynamic_timeframe {
-    type: string
+    group_label: "Dynamic Dimensions"
+    label: "Processed Date Breakdown"
     sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${processed_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${processed_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${processed_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${processed_quarter}
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - processed."
+    {% if date_granularity_param._parameter_value == 'Daily' %}
+      ${processed_date}
+    {% elsif date_granularity_param._parameter_value == 'Weekly' %}
+      ${processed_week}
+    {% elsif date_granularity_param._parameter_value == 'Monthly' %}
+      ${processed_month}
+    {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
+      ${processed_quarter}
+    {% else %}
+      ${processed_date}
+    {% endif %} ;;
+    description: "Dynamic timeframe allowing date agregation - processed."
   }
 
   dimension: payment_processed_dynamic_timeframe {
-    type: string
+    group_label: "Dynamic Dimensions"
+    label: "Payment Processed Date Breakdown"
     sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${payment_processed_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${payment_processed_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${payment_processed_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${payment_processed_quarter}
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - payment_processed."
+    {% if date_granularity_param._parameter_value == 'Daily' %}
+      ${payment_processed_date}
+    {% elsif date_granularity_param._parameter_value == 'Weekly' %}
+      ${payment_processed_week}
+    {% elsif date_granularity_param._parameter_value == 'Monthly' %}
+      ${payment_processed_month}
+    {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
+      ${payment_processed_quarter}
+    {% else %}
+      ${payment_processed_date}
+    {% endif %} ;;
+    description: "Dynamic timeframe allowing date agregation - payment_processed."
   }
 
   dimension: time_from_issued {
