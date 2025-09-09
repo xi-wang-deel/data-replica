@@ -5,7 +5,7 @@ ID of the conversation content.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__conversation_id %}
-Id of the conversation, link to the conversations table
+ID of the Deel AI conversation.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback %}

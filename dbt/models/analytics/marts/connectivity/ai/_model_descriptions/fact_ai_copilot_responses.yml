@@ -19,6 +19,10 @@ models:
         description: |
           {{ doc("stg_deel_wiki__suggested_responses__conversation_content_id") }}
 
+      - name: conversation_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_id") }}
+
       - name: suggested_ai_response
         description: |
           {{ doc("stg_deel_wiki__suggested_responses__suggested_ai_response") }}
