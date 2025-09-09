@@ -99,11 +99,12 @@ gong_activities as (
 gong_activities_exploded_sf_user as (
     -- This explodes the activities at participant id level
     select distinct
-        trim(f.value) as sf_owner_id,
-        coalesce(sf_owner_id = gong_activities.owner_salesforce_user_id, false) as is_conversation_host,
+        regexp_substr(trim(f.value), '\\(SF ID: ([A-Za-z0-9]+)\\)', 1, 1, 'e') as sf_owner_id,
+        regexp_substr(trim(f.value), '\\(Participant Type: ([^)]+)\\)', 1, 1, 'e') as participant_type,
+        coalesce(participant_type in ('attendee', 'organizer'), false) as is_conversation_host,
         gong_activities.*
     from gong_activities,
-        lateral flatten(input => split(gong_activities.salesforce_user_id_list, ' | ')) as f
+        lateral flatten(input => split(gong_activities.internal_participants, ' | ')) as f
 ),
 
 gong_activity_timeline as (

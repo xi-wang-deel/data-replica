@@ -122,10 +122,20 @@ conversation_participants as (
     where
         participant_type in (
             'attendee', -- for calls
+            'invitee', -- for non-hosted calls
             'organizer', 'required', 'optional' -- for meetings only
         )
     -- Removing payspace users using both payspace and deel emails on the same conversation
     and participant_email not like '%payspace%'
+    -- The same participant can join both as attendee & invitee so we just take the name once
+    qualify row_number() over (partition by conversation_key, participant_email
+        order by
+            case
+                when participant_type = 'attendee' then 1 -- Highest priority
+                when participant_type = 'invitee' then 2
+                else 3 -- Other roles
+            end
+    ) = 1
 ),
 
 conversation_participants_enrichment as (
@@ -145,6 +155,7 @@ distinct_conversation_participants as (
         conversation_key,
         participant_email,
         participant_name,
+        participant_type,
         salesforce_user_id,
         management_level_enriched,
         poc_level
@@ -166,7 +177,9 @@ conversation_participants_agg as (
         ) within group (order by salesforce_user_id) as external_participants_enriched,
         listagg(
             case when participant_email like '%deel%'
-                then participant_email
+                then coalesce(participant_email, '')
+                || ' (Participant Type: ' || participant_type || ')'
+                || ' (SF ID: ' || salesforce_user_id || ')'
             end, ' | '
         ) within group (order by salesforce_user_id) as internal_participants,
         count(distinct participant_name) as number_of_attendees,
