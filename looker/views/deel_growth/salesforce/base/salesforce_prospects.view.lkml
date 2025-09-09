@@ -139,6 +139,15 @@ view: salesforce_prospects {
     sql: ${TABLE}."EMAIL_VALIDATION_DETAIL" ;;
   }
 
+  dimension: prospect_email {
+    type: string
+    group_label: "Prospect Email Details"
+    sql: ${TABLE}.prospect_email ;;
+    description: "Prospect email address"
+    required_access_grants: [can_access_pii_data]
+  }
+
+
   dimension: lead_source {
     group_label: "Lead Source"
     type: string
