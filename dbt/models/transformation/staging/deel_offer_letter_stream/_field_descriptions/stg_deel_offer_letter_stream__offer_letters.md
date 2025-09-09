@@ -35,3 +35,7 @@ Timestamp when record was created
 {% docs stg_deel_offer_letter_stream__offer_letters__updated_at %}
 Timestamp when record was updated
 {% enddocs %}
+
+{% docs stg_deel_offer_letter_stream__offer_letters__cancel_reason %}
+Reason for cancellation
+{% enddocs %}

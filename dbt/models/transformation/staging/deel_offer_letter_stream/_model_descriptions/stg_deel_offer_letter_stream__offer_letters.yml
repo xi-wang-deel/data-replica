@@ -33,6 +33,10 @@ models:
       - name: experience
         description: |
           {{ doc("stg_deel_offer_letter_stream__offer_letters__experience") }}
+
+      - name: cancel_reason
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__cancel_reason") }}
       
       - name: expires_at
         description: |

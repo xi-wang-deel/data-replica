@@ -26,6 +26,7 @@ with final as (
         rejection_reason,
         hide_fields,
         logo_url,
+        cancel_reason,
 
         -- Numerics
 

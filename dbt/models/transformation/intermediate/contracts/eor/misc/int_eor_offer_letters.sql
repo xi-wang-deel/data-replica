@@ -27,6 +27,7 @@ with final as (
         olr.reason as rejection_reason,
         olo.hide_fields,
         olo.logo_url,
+        ol.cancel_reason,
 
         -- Numerics
 

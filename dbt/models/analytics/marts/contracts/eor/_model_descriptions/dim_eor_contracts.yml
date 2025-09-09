@@ -5296,3 +5296,7 @@ models:
       - name: offer_letter_logo_url
         description: |
           {{ doc("stg_deel_offer_letter_stream__offer_letter_options__logo_url") }}
+
+      - name: offer_letter_cancel_reason
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letters__cancel_reason") }}

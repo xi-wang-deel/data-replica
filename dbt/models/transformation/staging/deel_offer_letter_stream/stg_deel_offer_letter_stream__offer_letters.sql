@@ -21,6 +21,7 @@ with final as (
         file_key,
         status,
         experience,
+        cancel_reason,
 
         -- Numerics
 
