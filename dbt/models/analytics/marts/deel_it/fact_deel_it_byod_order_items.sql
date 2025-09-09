@@ -4,7 +4,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_it',
-    tags = ['hofy'],
+    tags = ['bi_daily'],
 ) }}
 
 with final as (
@@ -52,7 +52,7 @@ with final as (
         -- booleans 
         is_warehouse_in_core_country,
         is_main_hofy_warehouse,
-        is_deel_it_ready,
+        deel_it_ready as is_deel_it_ready,
 
         -- timestamps
         created_at,
@@ -63,7 +63,7 @@ with final as (
         with_courier_at,
         deel_last_updated_at
 
-    from {{ ref('stg_hofy_s3__byod_order_items') }}
+    from {{ ref('int_deel_it_byod_order_items') }}
 )
 
 select * from final

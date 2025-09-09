@@ -1,0 +1,183 @@
+version: 2
+
+models:
+  - name: int_deel_it_byod_order_items
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive intermediate model that consolidates BYOD order item information including order details,
+      organization data, warehouse information, variant details, and product information. This model provides
+      a complete view of BYOD order items with their operational context and organizational details.
+
+    columns:
+      - name: byod_order_item_id
+        description: |
+          {{ doc("int_deel_it_byod_order_items__byod_order_item_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: byod_order_id
+        description: |
+          {{ doc("int_deel_it_byod_order_items__byod_order_id") }}
+
+      - name: storage_fee_amount
+        description: |
+          {{ doc("int_deel_it_byod_order_items__storage_fee_amount") }}
+
+      - name: storage_fee_currency
+        description: |
+          {{ doc("int_deel_it_byod_order_items__storage_fee_currency") }}
+
+      - name: unit_purchase_price_amount
+        description: |
+          {{ doc("int_deel_it_byod_order_items__unit_purchase_price_amount") }}
+
+      - name: unit_purchase_price_currency
+        description: |
+          {{ doc("int_deel_it_byod_order_items__unit_purchase_price_currency") }}
+
+      - name: grace_period_in_months
+        description: |
+          {{ doc("int_deel_it_byod_order_items__grace_period_in_months") }}
+
+      - name: expected_quantity
+        description: |
+          {{ doc("int_deel_it_byod_order_items__expected_quantity") }}
+
+      - name: received_quantity
+        description: |
+          {{ doc("int_deel_it_byod_order_items__received_quantity") }}
+
+      - name: outstanding_quantity
+        description: |
+          {{ doc("int_deel_it_byod_order_items__outstanding_quantity") }}
+
+      - name: order_reference
+        description: |
+          {{ doc("int_deel_it_byod_order_items__order_reference") }}
+
+      - name: byod_order_public_id
+        description: |
+          {{ doc("int_deel_it_byod_order_items__byod_order_public_id") }}
+
+      - name: status
+        description: |
+          {{ doc("int_deel_it_byod_order_items__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_byod_order_items__created_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("int_deel_it_byod_order_items__completed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_deel_it_byod_order_items__updated_at") }}
+
+      - name: estimated_receive_on
+        description: |
+          {{ doc("int_deel_it_byod_order_items__estimated_receive_on") }}
+
+      - name: partially_received_at
+        description: |
+          {{ doc("int_deel_it_byod_order_items__partially_received_at") }}
+
+      - name: with_courier_at
+        description: |
+          {{ doc("int_deel_it_byod_order_items__with_courier_at") }}
+
+      - name: courier_reference
+        description: |
+          {{ doc("int_deel_it_byod_order_items__courier_reference") }}
+
+      - name: tracking_link
+        description: |
+          {{ doc("int_deel_it_byod_order_items__tracking_link") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_byod_order_items__variant_id") }}
+
+      - name: sku
+        description: |
+          {{ doc("int_deel_it_byod_order_items__sku") }}
+
+      - name: os
+        description: |
+          {{ doc("int_deel_it_byod_order_items__os") }}
+
+      - name: variant_style
+        description: |
+          {{ doc("int_deel_it_byod_order_items__variant_style") }}
+
+      - name: product_name
+        description: |
+          {{ doc("int_deel_it_byod_order_items__product_name") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("int_deel_it_byod_order_items__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_deel_it_byod_order_items__product_category") }}
+
+      - name: warehouse_id
+        description: |
+          {{ doc("int_deel_it_byod_order_items__warehouse_id") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("int_deel_it_byod_order_items__warehouse_name") }}
+
+      - name: warehouse_country_code
+        description: |
+          {{ doc("int_deel_it_byod_order_items__warehouse_country_code") }}
+
+      - name: warehouse_country_name
+        description: |
+          {{ doc("int_deel_it_byod_order_items__warehouse_country_name") }}
+
+      - name: warehouse_country_region
+        description: |
+          {{ doc("int_deel_it_byod_order_items__warehouse_country_region") }}
+
+      - name: is_warehouse_in_core_country
+        description: |
+          {{ doc("int_deel_it_byod_order_items__is_warehouse_in_core_country") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("int_deel_it_byod_order_items__is_main_hofy_warehouse") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_byod_order_items__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_byod_order_items__organization_name") }}
+
+      - name: deel_uuid
+        description: |
+          {{ doc("int_deel_it_byod_order_items__deel_uuid") }}
+
+      - name: deel_it_ready
+        description: |
+          {{ doc("int_deel_it_byod_order_items__deel_it_ready") }}
+
+      - name: deel_last_updated_at
+        description: |
+          {{ doc("int_deel_it_byod_order_items__deel_last_updated_at") }}
+
+      - name: organization_type
+        description: |
+          {{ doc("int_deel_it_byod_order_items__organization_type") }}
+
+      - name: organization_status
+        description: |
+          {{ doc("int_deel_it_byod_order_items__organization_status") }}
