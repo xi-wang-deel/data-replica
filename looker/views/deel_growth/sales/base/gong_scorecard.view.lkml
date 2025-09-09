@@ -84,6 +84,20 @@ view: gong_scorecard {
     label: "Has Scorecard evaluated?"
     sql: ${TABLE}.unique_key is not null ;;
   }
+
+  dimension_group: answer_created {
+    group_label: "Scorecard Dates"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.answer_created_date ;;
+    description: "The timestamp on which the scorecard was created."
+  }
 #}
 
 }
