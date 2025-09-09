@@ -8,14 +8,34 @@
   )
 }}
 
-with normalized as (  -- Normalize metadata to JSON
+with normalized as (  -- Normalize metadata & pages to JSON
 
     select
         *,
+        -- metadata → OBJECT or NULL (handles double-encoded)
         case
             when typeof(metadata) = 'OBJECT' then metadata
             when typeof(metadata) = 'VARCHAR' then try_parse_json(try_parse_json(metadata))
-        end as metadata_normalized
+        end as metadata_normalized,
+        -- pages → ARRAY (preferred) or NULL (handles ARRAY/OBJECT/VARCHAR/double-encoded)
+        case
+            when typeof(pages) = 'ARRAY' then pages
+            when typeof(pages) = 'OBJECT' then array_construct(pages)
+            when typeof(pages) = 'NULL_VALUE' then null
+            when typeof(pages) = 'VARCHAR'
+                then
+                    case
+                        when typeof(try_parse_json(pages)) = 'ARRAY'
+                            then try_parse_json(pages)
+                        when typeof(try_parse_json(pages)) = 'OBJECT'
+                            then array_construct(try_parse_json(pages))
+                        when typeof(try_parse_json(try_parse_json(pages))) = 'ARRAY'
+                            then try_parse_json(try_parse_json(pages))
+                        when typeof(try_parse_json(try_parse_json(pages))) = 'OBJECT'
+                            then array_construct(try_parse_json(try_parse_json(pages)))
+                        when regexp_like(pages::string, '^[\\s]*$') then null
+                    end
+        end as pages_normalized
     from {{ source('wikijs_deel_stream', 'conversation_content') }}
     where "_meta/op" != 'd'
 
@@ -116,7 +136,7 @@ final as (
         slack_message_ts::timestamp as slack_message_sent_at,
 
         -- Semi-structured data
-        pages as deel_kb_pages,
+        pages_normalized as deel_kb_pages,
         metadata_normalized as metadata
 
     from normalized
