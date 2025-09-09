@@ -108,6 +108,14 @@ view: fact_organization_monthly {
     description: "Number of non core products on which the organization has SaaS revenue in the observed month"
   }
 
+  dimension: primary_product_code_list {
+    type: string
+    hidden: no
+    view_label: ">>> Organization Dimensions"
+    sql: ${TABLE}.primary_product_code_list ;;
+    description: "List of primary products on which the organization has SaaS revenue in the observed month"
+  }
+
 #}
 
 ##################

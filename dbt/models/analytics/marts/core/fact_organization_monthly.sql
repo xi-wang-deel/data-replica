@@ -109,10 +109,21 @@ organization_revenue_monthly as (
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id']) }} as unique_key,
         reporting_month,
         organization_id,
-        count(case when saas_revenue_usd > 0
-            then nullif(primary_product_code, 'no_primary_product_attributed') end) as products_w_saas_revenue,
-        count(case when saas_revenue_usd > 0 and primary_product_code in ('mob', 'it', 'gp', 'peo', 'eng', 'usp')
-            then nullif(primary_product_code, 'no_primary_product_attributed') end) as non_core_products_w_saas_revenue,
+        count(case
+            when saas_revenue_usd > 0
+                then nullif(primary_product_code, 'no_primary_product_attributed')
+        end) as products_w_saas_revenue,
+        count(case
+            when saas_revenue_usd > 0 and primary_product_code in ('mob', 'it', 'gp', 'peo', 'eng', 'usp')
+                then nullif(primary_product_code, 'no_primary_product_attributed')
+        end) as non_core_products_w_saas_revenue,
+        nullif(listagg(
+            case
+                when saas_revenue_usd > 0
+                    then nullif(primary_product_code, 'no_primary_product_attributed')
+            end, ' | '
+        ) within group (order by primary_product_code),
+        '') as primary_product_code_list,
         sum(recurring_revenue_usd) as recurring_revenue_usd,
         sum(unrealized_commitment_revenue_usd) as unrealized_commitment_revenue_usd
     from {{ ref('int_organization_revenue_monthly') }}
@@ -126,7 +137,7 @@ organization_won_order_forms_monthly as (
     select
         unique_key,
         new_commit_acv,
-        renewal_acv,
+        renewal_acv
     from {{ ref('int_order_form_won_monthly') }}
     {% if is_incremental() %}
         where reporting_month >= '{{ max_date }}' -- noqa
@@ -185,7 +196,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         orm.orgs_churn_mom,
         orm.orgs_win_back_mom,
 
-        -- retention metrics for monthly and yearly MRR comparison based on saas revenue activity type 
+        -- retention metrics for monthly and yearly MRR comparison based on saas revenue activity type
         orm.mrr_new_mom,
         orm.mrr_expanded_mom,
         orm.mrr_contracted_mom,
@@ -216,10 +227,11 @@ final as ( -- join all aggregations together and use date spine to represent all
         -- products active
         orevm.products_w_saas_revenue,
         orevm.non_core_products_w_saas_revenue,
+        coalesce(orevm.primary_product_code_list, 'no_primary_product_attributed') as primary_product_code_list,
 
         -- won order form ACV
         owofm.new_commit_acv,
-        owofm.renewal_acv,
+        owofm.renewal_acv
 
     from active_org_date_spine as acods
         left join organization_won_monthly as ocwm
