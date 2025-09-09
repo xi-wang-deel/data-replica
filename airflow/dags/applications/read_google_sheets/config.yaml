@@ -527,3 +527,9 @@
   named_range: Ingestion
   schedule: HOURS_03
   owner: people
+
+- table_name: native_engine_enabled_countries
+  sheet_url: https://docs.google.com/spreadsheets/d/1ybHwOoa_0VMuxKTj_s4Xqf8NexIPlRiRmG7b030-x8Y/edit?gid=1255899078#gid=1255899078
+  named_range: IngestionRange
+  schedule: DAYS_01
+  owner: payroll
