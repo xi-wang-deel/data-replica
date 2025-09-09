@@ -36,6 +36,12 @@ view: fact_ai_copilot_responses {
     description: "ID of the Deel AI message this AI copilot suggested response is associated with."
   }
 
+  dimension: conversation_id {
+    type: string
+    sql: ${TABLE}.conversation_id ;;
+    description: "ID of the Deel AI conversation."
+  }
+
   dimension: suggested_ai_response {
     type: string
     sql: ${TABLE}.suggested_ai_response ;;
@@ -84,6 +90,24 @@ view: fact_ai_copilot_responses {
     description: "Timestamp when the suggested response was last updated."
   }
 
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+measure: count_responses {
+    type: count_distinct
+    sql: ${suggested_response_id} ;;
+    description: "Count total number of AI copilot suggested responses."
+  }
+
+measure: count_messages {
+    type: count_distinct
+    sql: ${conversation_content_id} ;;
+    description: "Count total number of AI conversations messages with suggested responses."
+  }  
 #}
 
 }

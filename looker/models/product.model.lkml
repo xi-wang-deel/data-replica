@@ -1669,6 +1669,21 @@ explore: fact_ai_copilot_responses {
   group_label: "Connectivity - Deel AI"
   view_label: "Deel AI Copilot Responses"
   description: "This table provides AI copilot suggested responses, with one row per suggested response."
+
+  join: tickets {
+    type: left_outer
+    view_label: "Tickets Info"
+    relationship: many_to_one
+    sql_on: ${fact_ai_copilot_responses.conversation_id} = ${tickets.deel_ai_conversation_id} ;;
+    fields: [tickets_view_pure_set*]
+  }
+
+  join: zendesk_support_deel__agent_ai_sat_score {
+    view_label: "Ticket AISAT Score"
+    relationship: one_to_one
+    sql_on: ${tickets.id} = ${zendesk_support_deel__agent_ai_sat_score.ticket_id} ;;
+  }
+
 }
 
 explore: fact_profile_events {
