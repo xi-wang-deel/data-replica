@@ -133,7 +133,7 @@ peo_entity_details as (
 expenses_component_mapping as (
     select
         lec.legal_entity_id,
-        max_by(lec.last_updated_by_id, updated_at) as expenses_categories_last_updated_by_id,
+        max_by(lec.last_updated_by_id, lec.updated_at) as expenses_categories_last_updated_by_id,
         max(lec.updated_at) as expenses_categories_last_updated_at,
         count(*) as count_expenses_categories_mapped,
         case
@@ -277,3 +277,6 @@ final as (
 
 select *
 from final
+
+qualify -- temp hotfix
+    row_number() over (partition by payroll_legal_entity_id order by payroll_entity_created_at desc) = 1

@@ -156,3 +156,6 @@ final as (
 
 select *
 from final
+
+qualify -- temp hotfix
+    row_number() over (partition by unique_key order by entity_mapping_created_at desc) = 1
