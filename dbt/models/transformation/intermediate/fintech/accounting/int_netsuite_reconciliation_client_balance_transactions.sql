@@ -488,7 +488,7 @@ final as (
         case
             when ns_journal_entry_id_array is null and client_balance_type in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT')
                 then '03.01 platform only | eor_funding'
-            when ns_journal_entry_id in ('JEINC56405274', 'JEINC60116742') then '04.01.02 ns only | manual with pair'
+            when ns_journal_entry_id in ('JEINC56405274', 'JEINC60116742', 'JEINC55400330') then '02.99 match with issues: Klarna manual pairing' /*one off from payops*/
 
             /*03. platform only*/
             when source = 'platform_only'
