@@ -53,10 +53,10 @@ joined as (
             else 0
         end as metric_value,
         case
-            when metric_value = 1 then 'purchased'
+            when order_forms.purchase_date is not null then 'purchased_of'
             else 'not_purchased'
         end as feature_metric_status,
-        feature_metric_status = 'purchased' as is_observed
+        feature_metric_status = 'purchased_of' as is_observed
     from spine
         left join order_forms as order_forms
             on

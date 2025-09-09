@@ -36,7 +36,8 @@ order_forms as (
 revenue as (
     select
         spine.reporting_date,
-        revenue.organization_id::int as organization_id
+        revenue.organization_id::int as organization_id,
+        max(revenue.revenue_date) as last_revenue_date
     from spine
         left join {{ ref('fact_revenues_base') }} as revenue
             on
@@ -45,7 +46,7 @@ revenue as (
                 and revenue.status = 'paid'
                 and revenue.revenue_in_usd > 0
                 and revenue.revenue_date between date_trunc('month', spine.reporting_date)
-                - interval '2 month' and spine.reporting_date
+                - interval '6 month' and spine.reporting_date
     group by all
 ),
 
@@ -60,7 +61,7 @@ organization_product_eligibility as (
 ),
 
 -- In the final query we first check orderforms whether there is prepayment, if yes we consider product as purchased (on a given date).
--- If there is no OF or OF is not prepaid, we take the linked revenue stream and check whether there is/was revenue in the reporting month or month preceding; if yes we consider product as purchased. 
+-- If there is no OF or OF is not prepaid, we take the linked revenue stream and check whether there is/was revenue in the reporting month or month preceding; if yes we consider product as purchased.
 joined as (
     select
         spine.reporting_date,
@@ -75,10 +76,16 @@ joined as (
             else 0
         end as metric_value,
         case
-            when metric_value = 1 then 'purchased'
+            when order_forms.purchase_date is not null then 'purchased_of'
+            when
+                revenue.last_revenue_date between date_trunc('month', spine.reporting_date) - interval '2 month' and spine.reporting_date
+                then 'purchased_2m'
+            when
+                revenue.last_revenue_date between date_trunc('month', spine.reporting_date) - interval '6 month' and spine.reporting_date
+                then 'purchased_6m'
             else 'not_purchased'
         end as feature_metric_status,
-        feature_metric_status = 'purchased' as is_observed
+        feature_metric_status in ('purchased_of', 'purchased_2m', 'purchased_6m') as is_observed
     from spine
         left join order_forms as order_forms
             on
