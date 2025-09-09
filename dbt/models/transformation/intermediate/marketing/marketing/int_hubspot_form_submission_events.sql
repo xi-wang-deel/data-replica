@@ -1,4 +1,4 @@
--- int_hubspot_form_submission_events.sql
+--- int_hubspot_form_submission_events.sql
 
 {{
   config(
@@ -86,6 +86,7 @@ form_submissions as (
         bs.utm_place,
         bs.campaign_name,
         null as content_name,
+        null as content_funnel_type,
         bs.page_url,
         bs.page_path,
         bs.lead_source_detail,
@@ -135,6 +136,7 @@ content_downloads as (
         bs.utm_place,
         bs.campaign_name,
         bs.content_name,
+        coalesce(ftmf.funnel_type, bs.funnel_type) as content_funnel_type,
         bs.page_url,
         bs.page_path,
         bs.lead_source_detail,
@@ -142,7 +144,9 @@ content_downloads as (
         bs.lead_source_detail_enriched,
         case
             when bs.utm_medium = 'partner-inapp' then 'partner_contributed'
-            else coalesce(ftmf.funnel_type, bs.funnel_type)
+            when bs.utm_medium = 'partner' and content_funnel_type is not null
+                then 'partner_' || content_funnel_type
+            else content_funnel_type
         end as event_category,
         'content_downloaded' as event_action,
         bs.content_name as event_label,

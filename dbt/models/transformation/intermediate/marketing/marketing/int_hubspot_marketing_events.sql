@@ -87,7 +87,7 @@ attendances as (
     from events_with_contacts
     where
         event_type in
-        ('deel_hosted_event', 'partner_hosted_event', 'tradeshow', 'partner_tradeshow', 'partner_sponsored_event', 'partner_webinar')
+        ('deel_hosted_event', 'partner_hosted_event', 'tradeshow', 'partner_tradeshow', 'partner_sponsored_event', 'partner_webinar', 'abm_campaign')
         and event_status in ('registered', 'attended')
     -- dedup same events happening on the same day
     qualify row_number() over (

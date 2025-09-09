@@ -54,3 +54,7 @@ moderate_risk_misclassification_assessment_result,PQL,Product
 payroll_product_self_sign_up,Product Self Sign Up,Product
 ai_workforce_waitlist,Product Self Sign Up,Product
 new_org_admin,PQL,Product
+partner_bofu,Partner Content Download,Partner Influenced
+partner_mofu,Partner Content Download,Partner Influenced
+partner_tofu,Partner Content Download,Partner Influenced
+abm_campaign,ABM:Gift Opt-in,Marketing Direct
