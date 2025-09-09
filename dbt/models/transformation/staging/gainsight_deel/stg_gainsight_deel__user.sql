@@ -59,6 +59,7 @@ with final as (
             '1P019XF2KPYLTZI3R0OJLYZZXD68D0N4SNOH',
             '1P019XF2KPYLTZI3R02BYDNA8BQZUF7UEM5S'
         )
+    qualify row_number() over (partition by sf_user_id order by case when gs_user_id is not null then 1 else 2 end) = 1
 )
 
 select *
