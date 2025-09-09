@@ -641,6 +641,14 @@ explore: fact_payment_requests {
     sql_on: ${fact_payment_requests.request_id} = ${dim_payment_request_activity_logs.payment_request_id} ;;
   }
 
+  join: fact_payroll_cycles {
+    from: fact_payroll_cycles
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payment_requests.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
 }
 
 explore: payment_requests_joined {}
