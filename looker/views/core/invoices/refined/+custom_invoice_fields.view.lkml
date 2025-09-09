@@ -62,15 +62,15 @@ view: custom_invoice_fields {
     label: "Created Date Breakdown"
     sql:
     {% if date_granularity_param._parameter_value == 'Daily' %}
-      ${processed_date}
+      ${created_date}}
     {% elsif date_granularity_param._parameter_value == 'Weekly' %}
-      ${processed_week}
+      ${created_week}
     {% elsif date_granularity_param._parameter_value == 'Monthly' %}
-      ${processed_month}
+      ${created_month}
     {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
-      ${processed_quarter}
+      ${created_quarter}
     {% else %}
-      ${processed_date}
+      ${created_date}
     {% endif %} ;;
     description: "Dynamic timeframe allowing date agregation - created."
   }

@@ -26,9 +26,11 @@ view: +dim_invoice_attributes {
     description: "Grouping category for days received before estimation"
     type: string
     sql: case
-          when ${days_received_before_estimated} > 0 then '1) before estimated'
+          when ${days_received_before_estimated} > 0 then '1) before estimation'
           when ${days_received_before_estimated} = 0 then '2) on estimation'
-          else '3) after estimation'
+          when ${days_received_before_estimated} < 0 then '3) after estimation'
+          when ${days_received_before_estimated} is null and ${estimated_settlement_date} < current_date() then '3) after estimation'
+          else '4) estimation not due'
         end ;;
   }
 
@@ -88,10 +90,10 @@ view: +dim_invoice_attributes {
   }
 
   measure: count_received_after_estimation {
-    description: "Count of invoices where days_received_before_estimated < 0"
+    description: "Count of invoices where days_received_before_estimated < 0 or not received yet and estimated settlement date is due"
     type: count_distinct
     sql: ${invoice_id};;
-    filters: [days_received_before_estimated: "<0"]
+    filters: [days_received_before_estimated_group: "3) after estimation"]
   }
 
 }
