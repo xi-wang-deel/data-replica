@@ -108,7 +108,7 @@ final as (
         ci.conversion_rate,
         --to-do: this was a isolated fix regarding invoice 34461230 issued wrong for PEO to unblock the sales comp process
         --the long term fix will be made in early september once the introduction of partial refunds impacts other streams
-        iff(mp.revenue_stream_id = 73, li.total-li.amount_refunded, li.total) as amount_in_local_currency,
+        iff(mp.revenue_stream_id = 73, li.total - li.amount_refunded, li.total) as amount_in_local_currency,
         div0null(amount_in_local_currency, ci.conversion_rate) as revenue_in_usd
 
     from line_item as li
@@ -134,6 +134,7 @@ final as (
             (
                 li.type in ('EOR_NON_STATUTORY_EMPLOYER_COST', 'EOR_HEALTH_AND_SAFETY_TRAINING_COST')
                 and li.description ilike '%Safety Training%'
+                or li.description ilike 'Non Statutory Employer Contributions: Contribution to Jan-Aug 2025%'
             )
             or li.type not in ('EOR_NON_STATUTORY_EMPLOYER_COST', 'EOR_HEALTH_AND_SAFETY_TRAINING_COST')
         )
@@ -144,4 +145,3 @@ select
     {{ dbt_utils.generate_surrogate_key(['line_item_id', 'invoice_id', 'revenue_stream_id']) }} as unique_key,
     *
 from final
-
