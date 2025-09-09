@@ -714,7 +714,7 @@ invoice_contract_type_attributes as (
         + coalesce(dbcsr.prepaid_billing_credits_amount_usd, 0) as prepaid_billing_credits_amount_usd,
         ic_hr.is_ic_auto_approved,
         esd.estimated_settlement_at,
-        datediff('day', esd.estimated_settlement_at, i.money_received_at) as days_received_before_estimated,
+        datediff('day', i.money_received_at, esd.estimated_settlement_at) as days_received_before_estimated,
         ca.credit_type as credit_balance_type,
         ca.source as credit_source,
         coalesce(ca.credits_amount_usd, 0) as credits_amount_usd,
