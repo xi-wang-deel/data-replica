@@ -36,15 +36,15 @@ with final as (
         payroll_cycle_start,
         payroll_cycle_end,
         -- Timestamps
-        flow_published_at::timestamp_tz as _fivetran_synced,
-        created_at::timestamp_tz as created_at,
-        updated_at::timestamp_tz as updated_at
+        _fivetran_synced,
+        created_at,
+        updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payments_stream', 'payment_packages') }}
+    from {{ source('deel_payments', 'payment_packages') }}
     where
-        "_meta/op" != 'd'
+        _fivetran_deleted = false
         and deleted_at is null
 )
 

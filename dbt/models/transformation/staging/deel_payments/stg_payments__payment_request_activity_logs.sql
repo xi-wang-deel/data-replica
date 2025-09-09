@@ -30,17 +30,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at::timestamp_tz as created_at,
-        flow_published_at::timestamp_tz as _fivetran_synced,
-        updated_at::timestamp_tz as updated_at
+        created_at,
+        _fivetran_synced,
+        updated_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_payments_stream', 'payment_request_activity_logs') }}
+    from {{ source('deel_payments', 'payment_request_activity_logs') }}
     where
-        "_meta/op" != 'd'
+        _fivetran_deleted = false
         and deleted_at is null
 )
 

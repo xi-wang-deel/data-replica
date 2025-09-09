@@ -66,22 +66,22 @@ with final as (
         funds_distribution,
 
         -- Booleans
-        default_old as is_default, --noqa
+        "DEFAULT" as is_default, --noqa
         is_active_version,
 
         -- Dates
 
         -- Timestamps
-        created_at::timestamp_tz as created_at,
-        updated_at::timestamp_tz as updated_at,
-        archived_at::timestamp_tz as archived_at,
-        NULL::timestamp_tz as deleted_at,
-        flow_published_at::timestamp_tz as _fivetran_synced,
+        created_at,
+        updated_at,
+        archived_at,
+        deleted_at,
+        _fivetran_synced,
 
         -- Semi-structured data
         data
-    from {{ source('deel_payments_stream', 'method') }}
-    where "_meta/op" != 'd'
+    from {{ source('deel_payments', 'method') }}
+    where _fivetran_deleted = false
 )
 
 select * from final

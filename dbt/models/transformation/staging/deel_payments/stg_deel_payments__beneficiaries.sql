@@ -21,12 +21,12 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        created_at::timestamp_tz as created_at,
-        updated_at::timestamp_tz as updated_at
+        created_at,
+        updated_at
         -- Semi-structured data
 
-    from {{ source('deel_payments_stream', 'beneficiaries') }}
-    where "_meta/op" != 'd'
+    from {{ source('deel_payments', 'beneficiaries') }}
+    where _fivetran_deleted = false
 )
 
 select * from final

@@ -27,13 +27,13 @@ with final as (
         -- Dates
         initiation_date,
         -- Timestamps
-        created_at::timestamp_tz as created_at,
-        updated_at::timestamp_tz as updated_at,
+        created_at,
+        updated_at,
         -- Semi-structured data
         result
-    from {{ source('deel_payments_stream', 'payment_automations') }}
+    from {{ source('deel_payments', 'payment_automations') }}
     where
-        "_meta/op" != 'd'
+        _fivetran_deleted = false
 )
 
 select *

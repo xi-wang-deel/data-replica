@@ -19,12 +19,12 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        confirmed_at::timestamp_tz as confirmed_at,
+        confirmed_at
         -- Semi-structured data
 
-    from {{ source('deel_payments_stream', 'debit_confirmations') }}
+    from {{ source('deel_payments', 'debit_confirmations') }}
     where
-        "_meta/op" != 'd'
+        _fivetran_deleted = false
 )
 
 select *
