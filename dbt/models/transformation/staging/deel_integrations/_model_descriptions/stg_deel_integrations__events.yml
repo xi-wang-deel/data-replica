@@ -56,7 +56,7 @@ models:
           {{ doc("stg_deel_integrations__events__event_status") }}
         data_tests:
           - accepted_values:
-              values: ['setting_up', 'ready', 'auth_required']
+              values: ['setting_up', 'ready', 'auth_required', 'failed']
               config:
                 severity: warn
                 where: "event_type = 'integration_status_change'"
