@@ -415,7 +415,7 @@ explore: gainsight_activity_timeline {
     type: left_outer
     relationship: many_to_one
     sql_on: ${gainsight_activity_timeline.owner_email} = ${csm.email} ;;
-    sql_where: ${csm.cs_role} = 'csm' ;;
+    sql_where: ${csm.cs_role} in ('senior_csm', 'csm', 'associate_csm') ;;
   }
   join: csm_manager {
     view_label: "CSM Manager"
