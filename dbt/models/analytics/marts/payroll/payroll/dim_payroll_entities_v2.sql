@@ -40,17 +40,20 @@ g2n_cycle_entities as (
 ),
 
 -- TODO: move payroll type logic to a macro and change here and in int_legal_entity
--- TODO: create an slack alert to send to data payroll internal channel checking the assumption one entity one distinct experience type
 active_payroll_types as (
-    select distinct -- one entity could have 2+ active settings but only one experience type
+    select
         payroll_legal_entity_id,
-        case
-            when (experience_type = 'GP' and is_soft_gp_enabled) then 'PAYROLL_CONNECT'
-            when (experience_type = 'GP' and has_embedded_payroll_enabled) then 'US_PAYROLL'
-            else experience_type
-        end as active_payroll_type
+        listagg(
+            case
+                when (experience_type = 'GP' and is_soft_gp_enabled) then 'PAYROLL_CONNECT'
+                when (experience_type = 'GP' and has_embedded_payroll_enabled) then 'US_PAYROLL'
+                else experience_type
+            end,
+            ', '
+        ) as active_payroll_type
     from {{ ref('stg_deel_employment__payroll_settings') }}
     where is_payroll_entity_setting_active = true
+    group by 1
 ),
 
 non_active_payroll_types as (
@@ -162,7 +165,6 @@ expenses_component_mapping_adj as (
 final as (
     select
         -- IDs
-        /* All entity types */
         pe.payroll_legal_entity_id,
         le.organization_id as payroll_organization_id,
         flpc.first_payroll_event_id,
@@ -171,14 +173,9 @@ final as (
         flpc.last_payroll_event_id,
         flrpc.last_regular_payroll_event_id,
         ecm.expenses_categories_last_updated_by_id,
-
-        /* GP experience type specific fields - it includes the payroll types 'GP', 'PAYROLL_CONNECT', 'US_PAYROLL' */
-
-        /* PEO experience type specific fields */
         peo__ed.prism_client_id as peo__prism_client_id,
 
         -- Strings
-        /* All entity types */
         le.legal_entity_name as payroll_legal_entity_name,
         le.country_code as payroll_legal_entity_country_code,
         apt.active_payroll_type,
@@ -191,59 +188,36 @@ final as (
         ecm.expenses_categories_last_updated_by_name,
         ecm.expenses_component_mapping_status,
 
-        /* GP experience type specific fields - it includes the payroll types 'GP', 'PAYROLL_CONNECT', 'US_PAYROLL' */
         case
-            when apt.active_payroll_type in ('GP', 'PAYROLL_CONNECT', 'US_PAYROLL') then
+            when apt.active_payroll_type like 'GP' or apt.active_payroll_type like 'PAYROLL_CONNECT' or apt.active_payroll_type like 'US_PAYROLL' then
                 case
                     when gp__rcce.payroll_legal_entity_id is not null then 'PRM'
                     else 'PIM'
                 end
         end as gp__pam_entity_ownership,
 
-        /* PEO experience type specific fields */
-
         -- Numerics
-        /* All entity types */
-        case
-            when apt.active_payroll_type in ('PAYROLL_CONNECT', 'US_PAYROLL', 'GP') then le.count_gp_contracts_active
-            when apt.active_payroll_type = 'PEO' then le.count_peo_contracts_active
-            when apt.active_payroll_type = 'EOR' then le.count_eor_contracts_active
-        end as count_payroll_contracts_active,
+        le.count_gp_contracts_active,
+        le.count_peo_contracts_active,
+        le.count_eor_contracts_active,
         ecm.count_expenses_categories_mapped,
 
-        /* GP experience type specific fields - it includes the payroll types 'GP', 'PAYROLL_CONNECT', 'US_PAYROLL' */
-        /* PEO experience type specific fields */
-
         -- Booleans
-        /* All entity types */
         aps.payroll_legal_entity_id is not null as has_active_payroll_settings,
         ce.payroll_legal_entity_id is not null as has_cycle_last_complete_day,
         g2n.client_legal_entity_id is not null as has_g2n_cycle_last_complete_day,
-
-        /* Specific entity types */
         le.is_fx_config_enabled,
 
-        /* GP experience type specific fields - it includes the payroll types 'GP', 'PAYROLL_CONNECT', 'US_PAYROLL' */
-        /* PEO experience type specific fields */
-
         -- Dates
-        /* All entity types */
         flpc.first_cycle_start_date,
         flppc.first_parallel_cycle_start_date,
         flrpc.first_regular_cycle_start_date,
         flpc.last_cycle_start_date,
         flrpc.last_regular_cycle_start_date,
 
-        /* GP experience type specific fields - it includes the payroll types 'GP', 'PAYROLL_CONNECT', 'US_PAYROLL' */
-        /* PEO experience type specific fields */
-
         -- Timestamps
-        /* All entity types */
         le.created_at as payroll_entity_created_at,
         ecm.expenses_categories_last_updated_at
-
-        /* GP experience type specific fields - it includes the payroll types 'GP', 'PAYROLL_CONNECT', 'US_PAYROLL' */
-        /* PEO experience type specific fields */
 
     from payroll_entities as pe
         inner join {{ ref('int_legal_entity') }} as le --considering only entities in int legal entities pool
@@ -277,6 +251,3 @@ final as (
 
 select *
 from final
-
-qualify -- temp hotfix
-    row_number() over (partition by payroll_legal_entity_id order by payroll_entity_created_at desc) = 1

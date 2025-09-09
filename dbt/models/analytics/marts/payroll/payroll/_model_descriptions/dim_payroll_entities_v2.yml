@@ -50,10 +50,6 @@ models:
         description: |
           {{ doc("dim_payroll_entities_v2__active_payroll_type") }}
 
-      - name: count_payroll_contracts_active
-        description: |
-          {{ doc("dim_payroll_entities_v2__count_payroll_contracts_active") }}
-
       - name: gp__pam_entity_ownership
         description: |
           {{ doc("dim_payroll_entities_v2__gp__pam_entity_ownership") }}
@@ -149,5 +145,17 @@ models:
 
       - name: expenses_categories_last_updated_at
         description: |
-          {{ doc("dim_payroll_entities_v2__expenses_categories_last_updated_at") }}  
+          {{ doc("dim_payroll_entities_v2__expenses_categories_last_updated_at") }}
+
+      - name: count_gp_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_gp_contracts_active") }}
+
+      - name: count_peo_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_peo_contracts_active") }}
+
+      - name: count_eor_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_eor_contracts_active") }}          
           
