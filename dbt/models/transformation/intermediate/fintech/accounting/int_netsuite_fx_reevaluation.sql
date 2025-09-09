@@ -79,7 +79,7 @@ final as (
         end as usd_amount,
         tl.net_amount * -1 as lc_amount,
         case
-            when round(lc_amount, 2) = round(usd_amount, 2) then round((usd_amount * crt.exchange_rate), 2)
+            when round(lc_amount, 2) = round(usd_amount, 2) and subsidiary_currency is not null then round((usd_amount * crt.exchange_rate), 2)
             else lc_amount
         end as subsidiary_currency_amount,
 

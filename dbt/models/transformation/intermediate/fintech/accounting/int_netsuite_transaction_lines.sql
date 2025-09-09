@@ -84,7 +84,7 @@ final as (
         tl.net_amount * -1 as lc_amount,
         round((tl.net_amount * t.exchange_rate), 2) * -1 as usd_amount,
         case
-            when round(lc_amount, 2) = round(usd_amount, 2) then round((usd_amount * crt.exchange_rate), 2)
+            when round(lc_amount, 2) = round(usd_amount, 2) and subsidiary_currency is not null then round((usd_amount * crt.exchange_rate), 2)
             else lc_amount
         end as subsidiary_currency_amount,
         1 / nullif(t.exchange_rate, 0) as fx_rate,
