@@ -202,6 +202,10 @@ models:
         description: |
           {{ doc("stg_deel_public_eor__eor_sow__effective_date") }}
 
+      - name: seniority_date
+        description: |
+          {{ doc("stg_deel_public_eor__eor_sow__seniority_date") }}
+
       - name: end_date
         description: |
           {{ doc("stg_deel_public_eor__eor_sow__end_date") }}

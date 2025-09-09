@@ -471,7 +471,7 @@ final as (
         es.end_date as sow_end_date,
         es.end_date is not null as is_definite_contract,
         ec.exclusivity_end,
-        ec.seniority_date,
+        es.seniority_date, 
 
         -- Data Derived from Signature/Onboarding Timestamps
         iff(

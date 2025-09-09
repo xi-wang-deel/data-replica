@@ -670,3 +670,4 @@ This is null if the contract does not have a corresponding termination.
 {% docs int_eor_contracts__count_cancelled_terminations %}
 Number of cancelled terminations of the EOR contract
 {% enddocs %}
+

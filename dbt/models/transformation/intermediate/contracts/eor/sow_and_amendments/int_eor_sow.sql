@@ -73,6 +73,7 @@ select
     sow.effective_date,
     convert_timezone(c.timezone, sow.effective_date) as effective_timezone,
     sow.end_date,
+    sow.seniority_date,
 
     -- Timestamps
     sow.created_at,

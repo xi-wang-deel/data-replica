@@ -108,6 +108,10 @@ Contract end date indicated on SOW
 Effective date - date when SOW comes to life.
 {% enddocs %}
 
+{% docs stg_deel_public_eor__eor_sow__seniority_date %}
+Seniority date - if employee was working before 
+{% enddocs %}
+
 {% docs stg_deel_public_eor__eor_sow__sent_to_client_at %}
 Date contract sent to the client
 {% enddocs %}

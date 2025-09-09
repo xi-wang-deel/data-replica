@@ -70,6 +70,7 @@ with final as (
         latestart as late_start_date,
         effectivedate as effective_date,
         enddate as end_date,
+        seniority_date,
 
         -- Timestamps
         createdat as created_at,

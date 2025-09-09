@@ -106,7 +106,7 @@ final as (
                                     'organization_type', 'holidays_type', 'probation_period_type',
                                     'probation_period', 'has_probation_period', 'management_fee_usd',
                                     'management_fee', 'health_benefit', 'salary_effective_timezone',
-                                    'salary_effective_at', 'updated_at'
+                                    'salary_effective_at', 'updated_at', 'seniority_date'
                                 ],
                           relation_alias = 'es', prefix = 'SOW_') }},
 

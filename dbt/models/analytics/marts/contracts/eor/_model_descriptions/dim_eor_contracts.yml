@@ -1404,7 +1404,7 @@ models:
 
       - name: seniority_date
         description: |
-          {{ doc("stg_deel_public__eor_contracts__seniority_date") }}
+          {{ doc("stg_deel_public_eor__eor_sow__seniority_date") }}
 
       - name: is_fully_countersigned
         description: |
