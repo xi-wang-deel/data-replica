@@ -19,12 +19,11 @@ with organization_users as (
 product_activations as (
     select distinct pa.organization_id
     from {{ ref('int_product_activations') }} as pa
-    where coalesce(
-        pa.is_deel_engage_career_enabled,
-        pa.is_deel_engage_learning_enabled,
-        pa.is_deel_engage_performance_enabled,
-        pa.is_deel_engage_surveys_enabled
-    ) = true
+    where
+        pa.is_deel_engage_career_enabled
+        or pa.is_deel_engage_learning_enabled
+        or pa.is_deel_engage_performance_enabled
+        or pa.is_deel_engage_surveys_enabled
 ),
 
 -- CAREER METRICS     
