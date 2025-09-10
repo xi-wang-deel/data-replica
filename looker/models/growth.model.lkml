@@ -839,11 +839,17 @@ explore: rpt_paid_marketing_abm_performance {
 }
 
 explore: account_user_lead_scoring_events {
-  view_label: "Account Users Lead Scoring Events"
+  view_label: "Account User Events"
   join: dim_account_user_enriched {
     view_label: "Enrichment: Account Users"
     relationship: many_to_one
     sql_on: ${account_user_lead_scoring_events.account_user_id} = ${dim_account_user_enriched.account_user_id} ;;
+  }
+  join: account_user_marketing_qualification {
+    view_label: "MQLs"
+    relationship: many_to_one
+    sql_on: ${account_user_lead_scoring_events.account_user_id} = ${account_user_marketing_qualification.account_user_id}
+      and datediff(days, ${account_user_lead_scoring_events.event_raw}::date, ${account_user_marketing_qualification.marketing_qualified_raw}::date) between 0 and 90 ;;
   }
 }
 

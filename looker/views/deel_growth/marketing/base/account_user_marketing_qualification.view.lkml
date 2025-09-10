@@ -517,8 +517,8 @@ view: account_user_marketing_qualification {
   measure: perc_sales_accepted {
     group_label: "User Ratios"
     type: number
-    label: "% Sales Accepted"
-    sql: ${num_sales_accepted} / nullif(${num_account_users}, 0) ;;
+    label: "% MQL > SAL"
+    sql: ${num_sales_accepted} / nullif(${num_marketing_qualified}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -541,8 +541,8 @@ view: account_user_marketing_qualification {
   measure: perc_sales_qualified {
     group_label: "User Ratios"
     type: number
-    label: "% Sales Qualified"
-    sql: ${num_sales_qualified} / nullif(${num_account_users}, 0) ;;
+    label: "% MQL > SQO"
+    sql: ${num_sales_qualified} / nullif(${num_marketing_qualified}, 0) ;;
     value_format_name: percent_1
   }
 

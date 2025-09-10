@@ -35,6 +35,7 @@ view: account_user_lead_scoring_events {
   }
 
   dimension: account_user_id {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.account_user_id ;;
     description: "Surrogate key generated from lead_id if one exists, otherwise contact_id"
@@ -42,6 +43,7 @@ view: account_user_lead_scoring_events {
 
   dimension: account_id {
     type: string
+    group_label: "IDs"
     sql: ${TABLE}.account_id ;;
     description: "Account ID tied to the user's Contact on Salesforce"
     link: {
@@ -51,49 +53,42 @@ view: account_user_lead_scoring_events {
   }
 
   dimension: event_action {
-    group_label: "Event History"
     type: string
     sql: ${TABLE}.event_action;;
     description: "The specific user action."
   }
 
   dimension: event_category {
-    group_label: "Event History"
     type: string
     sql: ${TABLE}.event_category;;
     description: "The category of the event. It provides further details to action."
   }
 
   dimension: event_label {
-    group_label: "Event History"
     type: string
     sql: ${TABLE}.event_label;;
     description: "The object the action is performed on. e.g., form title for form fill action, event name for the event attendance action."
   }
 
   dimension: event_score {
-    group_label: "Event History"
-    type: string
+    type: number
     sql: ${TABLE}.event_score;;
     description: "The score of the event."
   }
 
   dimension: event_engagement_level {
-    group_label: "Event History"
     type: string
     sql: ${TABLE}.event_engagement_level;;
     description: "The engagement level associated with the event, providing contextual information about user interaction e.g., demo, hot lead."
   }
 
   dimension: products_of_interest {
-    group_label: "Event History"
     type: string
     sql: ${TABLE}.products_of_interest;;
     description: "List of primary products associated with the event."
   }
 
   dimension: marketing_qualified_reason {
-    group_label: "Event History"
     type: string
     sql: ${TABLE}.marketing_qualified_reason;;
     description: "Marketing qualified reason associated with the event."
@@ -120,10 +115,10 @@ view: account_user_lead_scoring_events {
 #---MEASURES---#
 ##################
 
-  measure: num_account_users {
+  measure: num_marketing_engaged {
     group_label: "Counts"
     type: count_distinct
-    label: "# Account Users"
+    label: "# MEL"
     sql: ${account_user_id} ;;
   }
 
@@ -132,6 +127,14 @@ view: account_user_lead_scoring_events {
     type: count_distinct
     label: "# Events"
     sql: ${event_id} ;;
+  }
+
+  measure: perc_event_mql {
+    type: number
+    group_label: "Ratios"
+    label: "% Event > MQL"
+    sql: ${account_user_marketing_qualification.num_marketing_qualified} / ${num_marketing_engaged} ;;
+    value_format_name: percent_1
   }
 
   }
