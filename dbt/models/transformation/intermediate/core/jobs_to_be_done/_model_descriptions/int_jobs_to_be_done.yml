@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: int_jobs_to_be_done
+    config:
+      group: data_platform
+    description: |
+        The model is used to define and track user journey completion metrics by mapping start and end events with their corresponding properties. It supports business analysis of user job completion rates and timing across different verticals and teams.
+        Key use cases:
+        - Tracking user journey completion rates
+        - Measuring time-to-completion for specific tasks
+        - Analyzing task success rates across different teams and verticals
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_jtbd_amplitude__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_uuid
+        description: |
+          {{ doc("int_jtbd_amplitude__user_uuid") }}
+        data_tests:
+          - not_null
+
+      - name: job_name
+        description: |
+          {{ doc("jobs_to_be_done_attributes__job_name") }}
+        data_tests:
+          - not_null
+
+      - name: start_time
+        description: |
+          {{ doc("int_jtbd_amplitude__start_time") }}
+        data_tests:
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_jtbd_amplitude__reporting_date") }}
+
+      - name: end_time
+        description: |
+          {{ doc("int_jtbd_amplitude__end_time") }}
+
+      - name: time_seconds_to_completion
+        description: |
+          {{ doc("int_jtbd_amplitude__time_seconds_to_completion") }}
+
+      - name: time_minutes_to_completion
+        description: |
+          {{ doc("int_jtbd_amplitude__time_minutes_to_completion") }}
+
+      - name: is_completed
+        description: |
+          {{ doc("int_jtbd_amplitude__is_completed") }}

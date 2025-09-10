@@ -1,0 +1,60 @@
+version: 2
+
+seeds:
+  - name: jobs_to_be_done_attributes
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+
+    columns:
+      - name: job_name
+        description: |
+          {{ doc("jobs_to_be_done_attributes__job_name") }}
+        data_tests:
+          - not_null
+
+      - name: start_event
+        description: |
+          {{ doc("jobs_to_be_done_attributes__start_event") }}
+        data_tests:
+          - not_null
+
+      - name: end_event
+        description: |
+          {{ doc("jobs_to_be_done_attributes__end_event") }}
+        data_tests:
+          - not_null
+
+      - name: time_limit_minutes
+        description: |
+          {{ doc("jobs_to_be_done_attributes__time_limit_minutes") }}
+        data_tests:
+          - not_null
+
+      - name: vertical
+        description: |
+          {{ doc("jobs_to_be_done_attributes__vertical") }}
+        data_tests:
+          - not_null
+
+      - name: team
+        description: |
+          {{ doc("jobs_to_be_done_attributes__team") }}
+        data_tests:
+          - not_null
+
+      - name: start_event_property_name
+        description: |
+          {{ doc("jobs_to_be_done_attributes__start_event_property_name") }}
+
+      - name: start_event_property_values
+        description: |
+          {{ doc("jobs_to_be_done_attributes__start_event_property_values") }}
+
+      - name: end_event_property_name
+        description: |
+          {{ doc("jobs_to_be_done_attributes__end_event_property_name") }}
+
+      - name: end_event_property_values
+        description: |
+          {{ doc("jobs_to_be_done_attributes__end_event_property_values") }}
