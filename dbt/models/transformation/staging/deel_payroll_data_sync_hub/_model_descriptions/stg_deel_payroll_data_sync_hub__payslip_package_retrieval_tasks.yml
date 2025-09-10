@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks
+    config:
+      group: payroll
+    description:  |
+
+      Staging model with payslip package retrieval tasks
+
+    columns:
+      - name: payslip_package_retrieval_task_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__payslip_package_retrieval_task_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__organization_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__payroll_event_id") }}
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__payroll_package_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__profile_id") }}
+
+      - name: count_expected_payslips
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__count_expected_payslips") }}
+
+      - name: count_processed_payslips
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__count_processed_payslips") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__status") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__vendor") }}
+
+      - name: retrieval_created_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__retrieval_created_at") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__cycle_start_date") }}
+
+      - name: retrieval_updated_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks__retrieval_updated_at") }}

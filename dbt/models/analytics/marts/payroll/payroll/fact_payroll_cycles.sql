@@ -520,6 +520,7 @@ real_time_payroll_integrations as (
     from {{ ref('int_rtp_integration') }}
 ),
 
+/* UNION ALL to join logic that apply to results before 2025-07-01 with logic valid from 2025-07-01 */
 payslip_retrieval_deel_local as (
     select
         payroll_event_external_id,
@@ -530,7 +531,19 @@ payslip_retrieval_deel_local as (
         and package_type in ('GPPayslips', 'payslips')
         and has_payroll_vendor_integration
         and vendor = 'PAYSPACE'
+        and date_trunc(month, work_cycle_start_date) < '2025-07-01'
     group by all
+
+    union all
+
+    select distinct
+        payroll_event_id as payroll_event_external_id,
+        true as has_payslip_retrieval_dl
+    from {{ ref('stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks') }}
+    where
+        status = 'RETRIEVAL_COMPLETED'
+        and vendor = 'PAYSPACE'
+        and date_trunc(month, cycle_start_date) >= '2025-07-01'
 ),
 
 invoices as (

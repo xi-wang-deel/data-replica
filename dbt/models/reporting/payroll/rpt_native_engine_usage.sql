@@ -44,7 +44,7 @@ regular_cycle_lag_lead_cycles as (
 
 onboarding_integration_prep as (
     -- the logic aligned with stakeholder is to count the data update in the next regular cycle (see sheets link on top of model)
-    select distinct
+    select
         pp.payroll_event_id,
         pe.employment_created_at,
         pe.contract_oid,
@@ -76,7 +76,7 @@ onboarding_integration as (
 
 data_update_integration_prep as (
     -- the logic aligned with stakeholder is to count the data update in the next regular cycle (see sheets link on top of model)
-    select distinct
+    select
         pp.payroll_event_id,
         pp.cycle_start_date,
         pp.cycle_end_date,
@@ -147,10 +147,11 @@ employee_sync_integration as (
     group by all
 ),
 
-
+/* UNION ALL to join logic that apply to results before 2025-07-01 with logic valid from 2025-07-01 */
 payslip_retrieval as (
     select
         pc.payroll_event_id,
+        pc.has_payslip_retrieval_dl,
         count(distinct pp.payslip_id) as cnt_payslips
     from {{ ref('fact_payroll_cycles') }} as pc
         left join {{ ref('fact_payslips') }} as pp
@@ -158,7 +159,21 @@ payslip_retrieval as (
     where
         pc.has_payslip_retrieval_dl = true
         and pp.payslip_status = 'published'
-    group by 1
+        and date_trunc(month, pc.cycle_start_date) < '2025-07-01'
+    group by 1, 2
+
+    union all
+
+    select
+        pc.payroll_event_id,
+        pc.has_payslip_retrieval_dl,
+        pprt.count_processed_payslips as cnt_payslips
+    from {{ ref('fact_payroll_cycles') }} as pc
+        inner join {{ ref('stg_deel_payroll_data_sync_hub__payslip_package_retrieval_tasks') }} as pprt
+            on pc.payroll_event_id = pprt.payroll_event_id
+    where date_trunc(month, pc.cycle_start_date) >= '2025-07-01'
+    /* one payroll event could have 2+ payslip retrieval. Getting the most recent retrieval */
+    qualify row_number() over (partition by pc.payroll_event_id order by pprt.retrieval_updated_at desc) = 1
 ),
 
 rtp_syncs as (
@@ -178,10 +193,10 @@ g2n_retrieval as (
     select
         g2n.payroll_event_id,
         count(distinct g2n.history_log_record_id) as cnt_dl_g2n_retrieved,
-        count(distinct case when status = 'SUCCESS' then g2n.history_log_record_id end) as cnt_success_dl_g2n_retrieved,
+        count(distinct case when g2n.status = 'SUCCESS' then g2n.history_log_record_id end) as cnt_success_dl_g2n_retrieved,
         cnt_dl_g2n_retrieved = cnt_success_dl_g2n_retrieved as has_g2n_retrieval_dl
     from {{ ref('fact_g2n_retrieval') }} as g2n
-    where source = 'PAYSPACE'
+    where g2n.source = 'PAYSPACE'
     group by all
 ),
 
@@ -226,8 +241,7 @@ final as (
             true,
             false
         ) as has_employee_sync_integration_automation,
-        iff(pr.payroll_event_id is null, false, true) as has_payslip_retrieval_dl_automation,
-
+        coalesce(pr.has_payslip_retrieval_dl, false) as has_payslip_retrieval_dl_automation,
 
         -- Dates
         pc.cycle_start_date,

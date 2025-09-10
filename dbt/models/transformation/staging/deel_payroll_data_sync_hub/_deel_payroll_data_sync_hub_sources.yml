@@ -11,6 +11,7 @@ sources:
       - name: sync_entities 
       - name: sync_runs
       - name: history_log_records
+      - name: payslip_package_retrieval_tasks
 
   - name: deel_payroll_data_sync_hub
     database: RAW
