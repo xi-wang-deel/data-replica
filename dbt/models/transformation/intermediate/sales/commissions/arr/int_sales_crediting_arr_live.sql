@@ -11,7 +11,10 @@ with credits as (
         cau.* exclude (crediting_date),
         cau.crediting_date::timestamp_tz as t_crediting_date, --this is needed as the daily snapshot cannot have a data type change
         coalesce(rs.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        rs.new_revenue_stream as revenue_stream_name
+        case 
+            when cau.revenue_stream_id = '-1' then 'HRIS'
+            else rs.new_revenue_stream 
+        end as revenue_stream_name
     from {{ ref('int_sales_crediting_arr_union') }} as cau
         left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on cau.revenue_stream_id = rs.revenue_stream_id

@@ -42,7 +42,7 @@ models:
 
       - name: revenue_stream_name
         description: |
-          {{ doc("stg_deel_revenue__new_revenue_stream") }}
+          {{ doc("int_sales_crediting_arr_live__revenue_stream_name") }}
 
       - name: crediting_value_rule
         description: |

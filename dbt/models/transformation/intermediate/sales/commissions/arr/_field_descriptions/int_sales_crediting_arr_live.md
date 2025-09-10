@@ -39,3 +39,7 @@ Annualized Recurring Revenue (ARR) calculated by multiplying crediting_mrr by 12
 {% docs int_sales_crediting_arr_live__crediting_owner_user_id %}
 User ID of the credited sales rep, determined based on the crediting_owner_type and crediting_owner_subtype: core account owner for CORE, global payroll solutions consultant for SPECIALIST–GP, or HRIS solutions consultant for SPECIALIST–ENGAGE.
 {% enddocs %}
+
+{% docs int_sales_crediting_arr_live__revenue_stream_name %}
+Descriptive name of the revenue stream. For HRIS credits (revenue_stream_id = -1), returns 'HRIS'. For all other revenue streams, returns the new_revenue_stream name from stg_deel_revenue__revenue_streams.
+{% enddocs %}
