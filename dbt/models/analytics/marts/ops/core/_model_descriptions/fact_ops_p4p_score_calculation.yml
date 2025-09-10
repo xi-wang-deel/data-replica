@@ -39,6 +39,10 @@ models:
       - name: total_score
         description: |
           {{ doc("fact_ops_p4p_score_calculation__total_score") }}
+      
+      - name: subteam
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__subteam") }}
 
       - name: team
         description: |

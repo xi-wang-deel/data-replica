@@ -23,6 +23,7 @@ final as (
         kpi_source as kpi_source,
         kpi_type as kpi_type,
         kpi_name as kpi_name,
+        kpi_category as kpi_category,
         kpi_unit_type as kpi_unit_type,
         description as description,
         strategy as strategy,

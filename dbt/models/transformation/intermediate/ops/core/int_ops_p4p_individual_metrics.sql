@@ -283,7 +283,8 @@ workbench as (
     select
         assignee_email as employee_email,
         cast(date_trunc('month', completed_at) as timestamp_ntz) as reporting_month,
-        cast(count(distinct case when source_type = 'PAYMENT_ISSUE' and status = 'CLOSED' then task_id end) as float) as workbench_n_tasks_fintech,
+        cast(count(distinct case when name like '%Payment Issue%' and status = 'CLOSED' then task_id end) as float)
+            as workbench_n_tasks_fintech,
         cast(count(distinct case when status = 'CLOSED' then task_id end) as float) as workbench_n_tasks
     from workbench_tasks
     where

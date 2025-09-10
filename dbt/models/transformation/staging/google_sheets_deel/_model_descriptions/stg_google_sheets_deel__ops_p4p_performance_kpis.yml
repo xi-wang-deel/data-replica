@@ -37,6 +37,10 @@ models:
       - name: kpi_assignment_id
         description: |
           {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_assignment_id") }}
+      
+      - name: kpi_category
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_category") }}
 
       - name: kpi_name
         description: |

@@ -142,12 +142,15 @@ metrics_config as (
         m.manager_name,
         m.manager_route,
         m.team,
+        k.subteam,
         m.team_route,
         m.kpi_id,
-        m.kpi_value,
+        iff(k.kpi_category = 'Productivity', coalesce(m.kpi_value, 0), m.kpi_value) as kpi_value, -- For productivity KPIs, treat missing values as 0
         k.score_id,
         k.kpi_name,
+        k.description as kpi_description,
         k.kpi_source,
+        k.kpi_category,
         k.kpi_unit_type,
         k.scoring_weight,
         k.threshold_type,
@@ -167,7 +170,9 @@ metrics_config as (
                 -- KPIs can be assigned to roles or specific employees (using work email), and this is set on the KPI config sheet
                 and case
                 -- If KPI is assigned to role(s), join by team and employee role
-                    when k.kpi_assignment_type = 'Role' then m.team = k.team and array_contains(m.employee_role::variant, split(k.kpi_assignment_id, ','))
+                    when
+                        k.kpi_assignment_type = 'Role'
+                        then m.team = k.team and array_contains(m.employee_role::variant, split(k.kpi_assignment_id, ','))
                     -- If KPI is assigned to email(s), join by employee email
                     when k.kpi_assignment_type = 'Email' then array_contains(m.employee_email::variant, split(k.kpi_assignment_id, ','))
                 end
@@ -198,11 +203,14 @@ score_calculation as (
         manager_name,
         manager_route,
         team,
+        subteam,
         team_route,
         kpi_id,
         kpi_value,
         kpi_name,
+        kpi_description,
         kpi_source,
+        kpi_category,
         kpi_unit_type,
         strategy,
         scoring_weight,
@@ -246,12 +254,15 @@ final as (
         manager_name,
         manager_route,
         team,
+        subteam,
         team_route,
         sum(kpi_score) as total_score,
         array_agg(object_construct(
             'kpi_id', kpi_id,
             'kpi_name', kpi_name,
+            'kpi_description', kpi_description,
             'kpi_source', kpi_source,
+            'kpi_category', kpi_category,
             'kpi_unit_type', kpi_unit_type,
             'kpi_value', kpi_value,
             'scoring_weight', scoring_weight,

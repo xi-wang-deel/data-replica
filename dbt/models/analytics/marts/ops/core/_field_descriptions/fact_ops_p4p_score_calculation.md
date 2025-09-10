@@ -33,6 +33,10 @@ Reporting month corresponding to the metrics.
 Total performance score for the employee and month, calculated from all the applicable individual KPIs for the performance period.
 {% enddocs %}
 
+{% docs fact_ops_p4p_score_calculation__subteam %}
+The subteam the agent belongs to.
+{% enddocs %}
+
 {% docs fact_ops_p4p_score_calculation__team %}
 The team the agent belongs to.
 {% enddocs %}

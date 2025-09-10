@@ -75,12 +75,18 @@ view: fact_ops_p4p_scores {
     sql: ${TABLE}.snapshot_date ;;
     description: "Date when the snapshot was taken."
   }
+  dimension: subteam {
+    type: string
+    group_label: "1. Employee Information"
+    sql: ${TABLE}.subteam ;;
+    description: "The subteam the employee belongs to."
+  }
 
   dimension: team {
     type: string
     group_label: "1. Employee Information"
     sql: ${TABLE}.team ;;
-    description: "The team the agent belongs to."
+    description: "The team the employee belongs to."
   }
 
   dimension: team_route {
@@ -125,6 +131,20 @@ view: kpi_scores {
     group_label: "1. KPI Parameters and config"
     sql: ${TABLE}.value:kpi_id::string ;;
     description: "ID of the KPI, without taking into consideration the way it will be used to calculate the score (for example, number of ZD tickets solved)."
+  }
+
+  dimension: kpi_category {
+    type: string
+    group_label: "1. KPI Parameters and config"
+    sql: ${TABLE}.value:kpi_category::string ;;
+    description: "Indicates the category of the KPI (Productivity, Speed or Quality)."
+  }
+
+  dimension: kpi_description {
+    type: string
+    group_label: "1. KPI Parameters and config"
+    sql: ${TABLE}.value:kpi_description::string ;;
+    description: "Description of the KPI."
   }
 
   dimension: kpi_name {
@@ -173,7 +193,7 @@ view: kpi_scores {
   dimension: high_threshold {
     type: number
     group_label: "1. KPI Parameters and config"
-    value_format_name: decimal_0
+    value_format_name: decimal_2
     sql: ${TABLE}.value:high_threshold ;;
     description: "High threshold to be used in the calculation of the score."
   }
@@ -181,7 +201,7 @@ view: kpi_scores {
   dimension: high_threshold_dynamic {
     type: number
     group_label: "1. KPI Parameters and config"
-    value_format_name: decimal_0
+    value_format_name: decimal_2
     sql: ${TABLE}.value:high_threshold_dynamic ;;
     description: "Final dynamic high threshold to be used in the calculation of the score. If the threshold type is fixed, it will be the same as the high threshold, whereas for percentile thresholds it returns the percentile value."
   }
@@ -197,7 +217,7 @@ view: kpi_scores {
   dimension: low_threshold {
     type: number
     group_label: "1. KPI Parameters and config"
-    value_format_name: decimal_0
+    value_format_name: decimal_2
     sql: ${TABLE}.value:low_threshold ;;
     description: "Low threshold to be used in the calculation of the score."
   }
@@ -205,7 +225,7 @@ view: kpi_scores {
   dimension: low_threshold_dynamic {
     type: number
     group_label: "1. KPI Parameters and config"
-    value_format_name: decimal_0
+    value_format_name: decimal_2
     sql: ${TABLE}.value:low_threshold_dynamic ;;
     description: "Final dynamic low threshold to be used in the calculation of the score. If the threshold type is fixed, it will be the same as the low threshold, whereas for percentile thresholds it returns the percentile value."
   }
