@@ -651,6 +651,12 @@ dimension: count_journey_completions {
     description: "The number of distinct users who performed any Survey-related action on the given date, including creation, submission and related assignments"
   }
 
+  dimension: count_assigned_tags {
+    group_label: "Core Metrics"
+    type: number
+    sql: ${TABLE}.count_assigned_tags ;;
+    description: "The total number of tags assignment within Deel Engage"
+  }
 
   dimension: total_active_worker_users_count {
     group_label: "Core Metrics"

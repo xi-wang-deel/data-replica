@@ -478,6 +478,7 @@ user_activity_daily as (
         sum(case when action = 'assignment_completed_review' then count_number_actions else 0 end) as count_review_completions,
         sum(case when action = 'assignment_completed_survey' then count_number_actions else 0 end) as count_survey_completions,
         sum(case when action like 'assignment_completed_%' then count_number_actions else 0 end) as count_assignments_completed,
+        sum(case when action = 'tag_assigned' then count_number_actions else 0 end) as count_assigned_tags,
 
         -- product-level active user counts
         count(distinct case when action in (
@@ -662,6 +663,9 @@ final as (
         coalesce(uad.count_users_completed_review_assignments, 0) as count_users_completed_review_assignments,
         coalesce(uad.count_users_completed_survey_assignments, 0) as count_users_completed_survey_assignments,
         coalesce(uad.count_users_completed_assignments, 0) as count_users_completed_assignments,
+
+        -- tags
+        coalesce(uad.count_assigned_tags, 0) as count_assigned_tags,
 
         -- engage active user counts
         coalesce(uad.count_active_users_engage, 0) as count_active_users_engage,

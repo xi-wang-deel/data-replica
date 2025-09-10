@@ -1,4 +1,4 @@
--- stg_deel_engage__key_actions
+-- stg_deel_engage__key_actions.sql
 
 {{
   config(
@@ -7,7 +7,7 @@
     unique_key = 'action',
     tags = ['daily', 'engage']
   )
-}} 
+}}
 
 with final as (
     select

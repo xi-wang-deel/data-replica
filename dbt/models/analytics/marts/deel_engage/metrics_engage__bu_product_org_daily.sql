@@ -99,6 +99,7 @@ with final as (
         count_active_users_surveys,
 
         -- misc
+        count_assigned_tags,
         total_active_worker_users_count,
         invoiced_users,
         invoice_month,

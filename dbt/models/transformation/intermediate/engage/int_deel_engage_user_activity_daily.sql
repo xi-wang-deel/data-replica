@@ -589,6 +589,17 @@ assignment_completions_union as (
 
 ),
 
+deel_engage_tags_assigned as (
+    select
+        t.organization_id,
+        t.tag_assigned_at::date as reporting_date,
+        t.created_by_hris_organization_user_id::varchar as hris_organization_user_id, -- User who created tag. User who assigned is not available in BE data.
+        'tag_assigned' as action,
+        count(distinct t.tagging_id) as count_number_actions
+    from {{ ref('int_deel_engage_tags') }} as t
+    group by all
+),
+
 actions_union as (
     select * from career_actions_union
     union all
@@ -601,6 +612,8 @@ actions_union as (
     select * from assignment_actions_union
     union all
     select * from assignment_completions_union
+    union all
+    select * from deel_engage_tags_assigned
 ),
 
 final as (

@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_deel_engage_tags
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        This table contains data about tags applied to different entities in Deel Engage, such as competencies, courses or goals.
+
+    columns:
+      - name: tagging_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_category_competencies__competency_category_competency_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: taggable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_category_competencies__taggable_id") }}
+
+      - name: competency_category_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_category_competencies__competency_category_id") }}
+
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_categories__created_by_hris_organization_user_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_categories__organization_id") }}
+
+      - name: tag_title
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_categories__title") }}
+
+      - name: taggable_type
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_category_competencies__taggable_type") }}
+
+      - name: tag_created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_categories__created_at") }}
+
+      - name: tag_assigned_at
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_category_competencies__created_at") }}

@@ -291,6 +291,10 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_active_users_performance") }}
 
+      - name: count_assigned_tags
+        description: |
+          {{ doc("int_organization_engage_daily__count_assigned_tags") }}
+
       - name: count_active_users_engage
         description: |
           {{ doc("int_organization_engage_daily__count_active_users_engage") }}

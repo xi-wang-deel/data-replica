@@ -224,6 +224,10 @@ The number of career development plans for the organization
 The number of AI-created development plans for the organization
 {% enddocs %}
 
+{% docs int_organization_engage_daily__count_assigned_tags %}
+The number of tags assignments for the organization on the given date.
+{% enddocs %}
+
 {% docs int_organization_engage_daily__count_active_users_engage %}
 The number of distinct users who performed any Engage-related action for the organization on the given date.
 {% enddocs %}

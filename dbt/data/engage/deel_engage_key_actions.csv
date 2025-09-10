@@ -43,3 +43,4 @@ survey_created_with_attachment,Survey
 assignment_created_survey,Survey
 assignment_assignee_survey,Survey
 assignment_completed_survey,Survey
+tag_assigned,Cross-Module
