@@ -72,3 +72,6 @@ models:
         description: |
           {{ doc("int_deel_engage_assignments__completed_at") }}
 
+      - name: issued_certificates
+        description: |
+          {{ doc("int_deel_engage_assignments__issued_certificates") }}

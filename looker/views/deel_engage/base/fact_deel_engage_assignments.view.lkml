@@ -180,6 +180,12 @@ view: fact_deel_engage_assignments {
     description: "Timestamp for assignment completion"
   }
 
+  dimension: issued_certificates {
+    type: string
+    sql: ${TABLE}.issued_certificates ;;
+    description: "Title of the certificate issued by completing the assignment"
+  }
+
 
 #}
 

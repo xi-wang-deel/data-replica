@@ -25,7 +25,8 @@ with final as (
         updated_at,
         assigned_at,
         started_at,
-        completed_at
+        completed_at,
+        issued_certificates
     from {{ ref('int_deel_engage_assignments') }}
 )
 

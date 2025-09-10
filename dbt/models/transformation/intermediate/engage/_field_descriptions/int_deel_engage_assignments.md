@@ -36,3 +36,7 @@ Assignee full name
 Assignee email address.
 {% enddocs %}
 
+{% docs int_deel_engage_assignments__issued_certificates %}
+Title of the certificate issued by completing the assignment.
+{% enddocs %}
+

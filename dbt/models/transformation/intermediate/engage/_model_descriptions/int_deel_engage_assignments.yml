@@ -71,3 +71,7 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__assignments__assigned_by_hris_organization_user_id") }}
 
+      - name: issued_certificates
+        description: |
+          {{ doc("int_deel_engage_assignments__issued_certificates") }}
+

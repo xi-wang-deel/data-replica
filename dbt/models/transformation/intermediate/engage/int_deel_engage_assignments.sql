@@ -234,6 +234,18 @@ supplementary_completions as (
     from survey_submissions
 ),
 
+issued_certificates as (
+    select
+        issued.assignment_id,
+        issued.received_by_hris_organization_user_id,
+        listagg(certs.title, ' | ') as issued_certificates
+    from {{ ref('stg_deel_hr_suite__issued_certificates') }} as issued
+        inner join {{ ref('stg_deel_hr_suite__certificates') }} as certs
+            on issued.certificate_id = certs.certificates_id
+    where certs.marked_as_deleted_by_hris_organization_user_id is null
+    group by all
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['names.assignment_id', 'names.hris_organization_user_id', 'names.created_at']) }} as unique_key,
@@ -250,11 +262,15 @@ final as (
         names.assignment_type,
         names.assigned_by_hris_organization_user_id,
         coalesce(names.started_at, supplementary.started_at) as started_at,
-        coalesce(names.completed_at, supplementary.completed_at) as completed_at
-
+        coalesce(names.completed_at, supplementary.completed_at) as completed_at,
+        certs.issued_certificates
     from names
         left join supplementary_completions as supplementary
             on names.assignment_id = supplementary.assignment_id
+        left join issued_certificates as certs
+            on
+                names.assignment_id = certs.assignment_id
+                and names.hris_organization_user_id = certs.received_by_hris_organization_user_id
     where
         {{ filter_out_test_org_id('names.organization_id ') }}
         and names.organization_id in (select pa.organization_id from product_activations as pa)
