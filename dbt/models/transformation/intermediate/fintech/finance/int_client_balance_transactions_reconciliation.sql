@@ -21,11 +21,6 @@ int_invoice_payments_allocation as (
     from {{ ref('int_invoice_payments_allocation') }}
 ),
 
-fact_withdrawals as (
-    select *
-    from {{ ref('fact_withdrawals') }}
-),
-
 int_fintech_parent_invoices as (
     select *
     from {{ ref('int_fintech_parent_invoices') }}
@@ -70,6 +65,15 @@ int_client_balance_transactions_netting as ( /* these are pay-in and pay-out tra
     group by all
 ),
 
+int_fee_balance_transactions as (
+    select
+        fee_balance_transaction_id,
+        amount
+    from {{ ref('int_fee_balance_transactions') }}
+    where
+        type = 'PREPAID_BILLING_EXPIRED_CREDIT'
+),
+
 int_client_balance_transactions_cumulative as ( /*calculate cumulative sum and flags (is_current_balance and is_eod_balance) */
     select
         *,
@@ -112,6 +116,8 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cb.type,
         case
             when cb.adjusted_type in ('EOR_FUNDING_PAY_OUT') and cs.invoice_id is not null then 'EOR_FUNDING_PAY_OUT_REFUND'
+            when cb.adjusted_type in ('MANUAL_ADJUSTMENT') and cb.currency = 'USD' and fbt.fee_balance_transaction_id is not null
+                then 'DBC_FUNDING_TO_GB_TRANSFER'
             else cb.adjusted_type
         end as adjusted_type,
         cb.amount,
@@ -133,6 +139,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         w.tms_fee_usd,
         w.extra_cost_usd,
         case
+            when adjusted_type in ('DBC_FUNDING_TO_GB_TRANSFER') then 'dbc_balance'
             when cb.adjusted_type = 'BALANCE_TRANSFER' then 'payments_transaction_allocations'
             when cb.adjusted_type in ('EOR_FUNDING_PAY_OUT') and cs.invoice_id is not null then 'dim_credit_notes'
             when cb.adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT') then 'fintech__margin_payin'
@@ -148,20 +155,23 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         fmr.invoice_id is not null as is_refund_invoice,
         cs.invoice_id is not null as is_credit_note,
         coalesce(tr.count_adjusted_type > 1, false) as is_netting_payment,
+        fbt.fee_balance_transaction_id is not null and cb.currency = 'USD' as is_fee_balance_transaction,
         is_payments_transaction_allocations
         or is_payin
         or is_tms_withdrawal
         or is_refund_invoice
         or is_child_invoice
         or is_credit_note
-        or is_netting_payment as is_paired,
+        or is_netting_payment
+        or is_fee_balance_transaction as is_paired,
         case
-        /* only calculate the amount_diff for TMS. the other models already have a formula to calculate the amount diff */
+        /* only calculate the amount_diff for TMS; the other models already have a formula to calculate the amount diff */
             when is_paired and join_type in ('payments_transaction_allocations', 'fintech__margin_payin', 'fintech_margin_refund_payin') then 0
             when join_type = 'fintech_child_invoices' then abs(cb.amount) - abs(ci.amount)
             when join_type = 'tms_withdrawls' then w.amount_diff
             when join_type = 'dim_credit_notes' then abs(cb.amount) - abs(cs.amount)
             when join_type = 'client_balance_netting' then tr.transactions_netting_amount_diff_lc
+            when join_type = 'dbc_balance' then abs(cb.amount + fbt.amount)
         end as amount_diff_lc,
         coalesce(abs(amount_diff_lc) < 1, false) as is_amount_consistent_lc,
         case
@@ -203,6 +213,11 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             on
                 cb.adjusted_item_id = tr.adjusted_item_id
                 and cb.adjusted_type in ('EOR_FUNDING_PAY_IN_NETTING', 'EOR_FUNDING_PAY_OUT_NETTING')
+
+        left join int_fee_balance_transactions as fbt
+            on
+                cb.adjusted_item_id = fbt.fee_balance_transaction_id
+                and cb.adjusted_type in ('MANUAL_ADJUSTMENT')
 ),
 
 final as (
