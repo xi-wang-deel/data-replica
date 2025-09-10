@@ -172,3 +172,35 @@ models:
       - name: sentiment_score_urgency
         description: |
           {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__urgency") }}
+
+      - name: initiator
+        description: |
+          {{ doc("outbound_customer_conversation_interactions__initiator") }}
+
+      - name: audience_category
+        description: |
+          {{ doc("outbound_customer_conversation_interactions__audience_category") }}
+
+      - name: deel_participants
+        description: |
+          {{ doc("outbound_customer_conversation_interactions__deel_participants") }}
+
+      - name: total_deel_participants
+        description: |
+          {{ doc("outbound_customer_conversation_interactions__total_deel_participants") }}
+
+      - name: external_participants
+        description: |
+          {{ doc("outbound_customer_conversation_interactions__external_participants") }}
+
+      - name: total_external_participants
+        description: |
+          {{ doc("outbound_customer_conversation_interactions__total_external_participants") }}
+
+      - name: aisat_score_normalized
+        description: |
+          {{ doc("outbound_customer_conversation_interactions__aisat_score_normalized") }}
+
+      - name: sentiment_category
+        description: |
+          {{ doc("outbound_customer_conversation_interactions__sentiment_category") }}

@@ -48,7 +48,8 @@ gong_interactions as (
         null as deel_ai_agent_communication_reasoning,
         null as deel_ai_resolution_reasoning,
         null as gainsight_type_name,
-        null as gainsight_source
+        null as gainsight_source,
+        null as aisat_score
     from {{ ref('int_gong_interactions') }}
 
 ),
@@ -90,7 +91,8 @@ zendesk_interactions as (
         null as deel_ai_agent_communication_reasoning,
         null as deel_ai_resolution_reasoning,
         null as gainsight_type_name,
-        null as gainsight_source
+        null as gainsight_source,
+        aisat_score
     from {{ ref('int_zendesk_interactions') }}
 
 ),
@@ -132,7 +134,8 @@ salesforce_interactions as (
         null as deel_ai_agent_communication_reasoning,
         null as deel_ai_resolution_reasoning,
         null as gainsight_type_name,
-        null as gainsight_source
+        null as gainsight_source,
+        null as aisat_score
     from {{ ref('int_salesforce_email_interactions') }}
 
 ),
@@ -174,7 +177,8 @@ deel_ai_interactions as (
         agent_communication_reasoning as deel_ai_agent_communication_reasoning,
         resolution_reasoning as deel_ai_resolution_reasoning,
         null as gainsight_type_name,
-        null as gainsight_source
+        null as gainsight_source,
+        aisat_score
     from {{ ref('int_deel_ai_interactions') }}
 
 ),
@@ -216,7 +220,8 @@ braze_interactions as (
         null as deel_ai_agent_communication_reasoning,
         null as deel_ai_resolution_reasoning,
         null as gainsight_type_name,
-        null as gainsight_source
+        null as gainsight_source,
+        null as aisat_score
     from {{ ref('int_braze_interactions') }}
 
 ),
@@ -258,7 +263,8 @@ hubspot_interactions as (
         null as deel_ai_agent_communication_reasoning,
         null as deel_ai_resolution_reasoning,
         null as gainsight_type_name,
-        null as gainsight_source
+        null as gainsight_source,
+        null as aisat_score
     from {{ ref('int_hubspot_interactions') }}
 
 ),
@@ -300,7 +306,8 @@ aws_interactions as (
         null as deel_ai_agent_communication_reasoning,
         null as deel_ai_resolution_reasoning,
         null as gainsight_type_name,
-        null as gainsight_source
+        null as gainsight_source,
+        null as aisat_score
     from {{ ref('int_aws_email_interactions') }}
 
 ),
@@ -342,7 +349,8 @@ gainsight_interactions as (
         null as deel_ai_agent_communication_reasoning,
         null as deel_ai_resolution_reasoning,
         type_name as gainsight_type_name,
-        source as gainsight_source
+        source as gainsight_source,
+        null as aisat_score
     from {{ ref('int_gainsight_interactions') }}
 
 ),
@@ -389,6 +397,14 @@ main_union as (
 
 ),
 
+sentiments as ( -- Hotfix to fix duplicates
+
+    select *
+    from {{ ref('stg_data_science_deel__customer_conversation_interaction_sentiments') }}
+    qualify row_number() over (partition by interaction_key order by saved_at desc) = 1
+
+),
+
 final as (
 
     select
@@ -402,7 +418,7 @@ final as (
     from main_union as mu
         left join {{ ref('base_organization') }} as bo
             on mu.organization_id::string = bo.organization_id::string
-        left join {{ ref('stg_data_science_deel__customer_conversation_interaction_sentiments') }} as sent
+        left join sentiments as sent
             on mu.interaction_key::string = sent.interaction_key::string
 
 

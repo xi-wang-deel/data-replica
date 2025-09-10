@@ -149,7 +149,7 @@ final as (
         pf.interaction,
         pf.url,
         pf.activity_owner_role,
-        conv_tags.ai_issues_summary,
+        summaries.issue_summary as ai_issues_summary,
         conv_tags.ai_root_cause_category,
         conv_tags.ai_root_cause_subcategory,
         conv_tags.ai_root_cause_summary,
@@ -158,6 +158,8 @@ final as (
     from pre_final as pf
         left join {{ ref('int_account_users') }} as a
             on pf.sender_email = a.account_user_email
+        left join {{ ref('stg_data_science_deel__salesforce_interaction_summary') }} as summaries
+            on pf.interaction_key::string = summaries.interaction_key::string
         left join {{ ref('stg_data_science_deel__deel_ai_tagging_contextual_root_cause_salesforce') }} as conv_tags
             on pf.interaction_key::string = conv_tags.interaction_key::string
     group by all
