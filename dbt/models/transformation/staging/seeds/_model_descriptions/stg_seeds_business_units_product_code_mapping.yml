@@ -30,3 +30,7 @@ models:
       - name: product_category_comp
       - name: is_product_sor
       - name: is_product_credit_eligible
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("stg_seeds_business_units_product_code_mapping__revenue_stream_id") }}

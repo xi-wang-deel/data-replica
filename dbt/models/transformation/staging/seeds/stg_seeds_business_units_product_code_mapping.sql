@@ -15,7 +15,8 @@ with final as (
         is_primary_recurring,
         product_category_comp,
         is_product_sor,
-        is_product_credit_eligible
+        is_product_credit_eligible,
+        revenue_stream_id
     from {{ ref('business_units_product_code_mapping') }}
 )
 

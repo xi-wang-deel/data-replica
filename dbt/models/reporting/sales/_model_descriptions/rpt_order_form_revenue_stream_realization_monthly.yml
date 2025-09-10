@@ -1,0 +1,131 @@
+version: 2
+
+models:
+  - name: rpt_order_form_revenue_stream_realization_monthly
+    config:
+      group: sales
+    description:  |
+      WORK IN PROGRESS TABLE.
+      Table gives the full set of revenues and commitments by organization and revenue stream.
+      Calculate realization of commitments at the revenue stream level by mapping salesforce product codes to revenue stream IDs.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_order_forms__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("int_order_form_line_items__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_order_form_line_items__primary_product_code") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__revenue_stream_id") }}
+
+      - name: original_revenue_stream_ids_array
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__original_revenue_stream_ids_array") }}
+
+      - name: product_codes_mapped_array
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__product_codes_mapped_array") }}
+
+      - name: product_codes_mapped
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__product_codes_mapped") }}
+
+      - name: committed_one_time_revenue_usd
+        description: |
+          {{ doc("int_order_form_line_items__committed_one_time_revenue_usd") }}
+
+      - name: committed_primary_recurring_quantity
+        description: |
+          {{ doc("int_order_form_line_items__committed_primary_recurring_quantity") }}
+
+      - name: committed_recurring_revenue_usd
+        description: |
+          {{ doc("int_order_form_line_items__committed_recurring_revenue_usd") }}
+
+      - name: committed_revenue_usd
+        description: |
+          {{ doc("int_order_form_line_items__committed_revenue_usd") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
+
+      - name: recurring_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__recurring_revenue_usd") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_order_form_products_monthly__reporting_month") }}
+
+      - name: has_realization_comparison
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__has_realization_comparison") }}
+
+      - name: net_realized_commitment_usd
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__net_realized_commitment_usd") }}
+
+      - name: gross_realized_commitment_usd
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__gross_realized_commitment_usd") }}
+
+      - name: under_realized_commitment_usd
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__under_realized_commitment_usd") }}
+
+      - name: over_realized_commitment_usd
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__over_realized_commitment_usd") }}
+
+      - name: has_recurring_realization_comparison
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__has_recurring_realization_comparison") }}
+
+      - name: net_realized_recurring_commitment_usd
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__net_realized_recurring_commitment_usd") }}
+
+      - name: gross_realized_recurring_commitment_usd
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__gross_realized_recurring_commitment_usd") }}
+
+      - name: under_realized_recurring_commitment_usd
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__under_realized_recurring_commitment_usd") }}
+
+      - name: over_realized_recurring_commitment_usd
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__over_realized_recurring_commitment_usd") }}
+
+      - name: activated_comparison_month
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__activated_comparison_month") }}      
+
+      - name: net_activated_recurring_revenue_usd
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__net_activated_recurring_revenue_usd") }}
+
+      - name: gross_activated_recurring_revenue_usd
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__gross_activated_recurring_revenue_usd") }}
+
+      - name: activatable_recurring_revenue_usd
+        description: |
+          {{ doc("rpt_order_form_revenue_stream_realization_monthly__activatable_recurring_revenue_usd") }}
+

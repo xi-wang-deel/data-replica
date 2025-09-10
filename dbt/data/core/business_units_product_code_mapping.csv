@@ -1,444 +1,508 @@
-domain_product_name,primary_product_code,business_unit,is_recurring,is_primary_recurring,product_category_comp,is_product_sor,is_product_credit_eligible
-EOR,eor,eor,TRUE,TRUE,EOR,FALSE,TRUE
-ESU-L,,expert_services,TRUE,FALSE,ENTITY_SETUP,FALSE,TRUE
-NZL-O-C-Employee enrollment in KiwiSaver,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PAY-CIDM,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-BEL-O-C-Monthly tax declaration submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NLD-O-C-Wage tax number request,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-MYS-O-C-Payment of monthly witholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-JPN-M-C-Support for social insurance,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PAY-ESLIPS,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-MYS-O-C-Lodge annual client withholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-KEN-O-C-Monthly Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GBR-M-C-Request termination calculation using,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GP-T3,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GP_Invest_declaration,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PAY-MOD-OC,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PAY-BANK,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PER-M-C-Income tax Reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GBR-O-C-Employee enrollment and registration,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-MYS-O-C-Payment of monthly pension,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GBR-M-C-Pay all Tax,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NLD-O-C-Taxes calculation for equity,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-ESU,,expert_services,FALSE,FALSE,ENTITY_SETUP,FALSE,TRUE
-SHD-A,cor,contractor,TRUE,TRUE,SHIELD,FALSE,TRUE
-PAY-EC,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-Payroll Offboarding Fee,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-ISR-M-C-Pension monthly report,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PAY-MAN,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-AUS-O-C-Superannuation Contribution,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-ISR-M-C-Monthly report for the tax,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GES-1,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NOR-M-C-Income report,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-BEL-O-C-Taxes calculation for equity,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-BGR-O-C-Quarterly and yearly reports,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-ISR-M-C-Monthly Bituach Leumi report,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-AUS-O-C-Payment-of-State-payroll-taxes,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PAY-MEAL,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PAY-VISA,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GP,gp,payroll,TRUE,TRUE,GP,TRUE,TRUE
-IC,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE
-MOB-SA,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
-PRT-M-C-Monthly Social Security submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PRT-M-C-Accidents at Work Insurance,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PAY-EXCEPT,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-BGR-M-C-Filing tax returns for disability,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PGGP,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GBR-O-C-Pension,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NOR-M-C-Liability payment report,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PER-M-C-Process and payslips for Mandatory,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-BEL-O-C-Accidents at Work Insurance,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NLD-O-C- ruling request,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PRT-M-C-registration on social security,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-AUS-O-C-Payment-of-Workers-Compensation,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-HKG-O-C-Monthly MPF Submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GBR-M-C-Reporting the Payroll Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PAY-ADVPAY,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PRC,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
-PEO Implementation Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-SHD,cor,contractor,TRUE,TRUE,SHIELD,FALSE,TRUE
-ENG,eng,hris,TRUE,TRUE,ENGAGE,FALSE,TRUE
-HKG-O-C-Provide IR56F or IR56G,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-SGP-O-C-Government Reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-HHS,eng,hris,FALSE,FALSE,,FALSE,FALSE
-PRT-M-C-Social Security Unemployment documents,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-Franchise Registration State Filing Fee,usp,us_services,FALSE,FALSE,,FALSE,FALSE
-PER-M-C-AFP NET Report,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-DNK-O-C-Additional pension reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NGA-M-C-Tax certificates for the employees,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-USP,usp,us_services,TRUE,TRUE,US_PAYROLL,TRUE,TRUE
-SGP-O-C-IR21,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GBR-M-C-Informing to gov of termination,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NZL-O-C-Inform Inland Revenue of termination,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PRT-M-C-Enroll employee in social,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-BGR-O-C- 37a of the Ordinance,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PER-M-C-Process and payslips for Mandatory CTS,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-HKG-O-C-Payment of MPF,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PYG-IC,ic,contractor,FALSE,FALSE,,FALSE,FALSE
-AUS-O-C-Lodgment-of-State-payroll -taxes,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NLD-O-C-Monthly tax declaration submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-CHE-M-C-Pension,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-SWE-O-C-Employee certificates to Arbetgivarintyg,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PAY-CLA,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-PAY-SU,gp,payroll,FALSE,FALSE,GP,FALSE,TRUE
-GP End of the Year Report,gp,payroll,TRUE,FALSE,OTHER,FALSE,FALSE
-PEO-T2,peo,us_services,TRUE,TRUE,PEO,TRUE,TRUE
-Franchise Registration Setup & Service Fee,usp,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-SGP-O-C-Monthly CPF Submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-AUS-O-C-Payment-of-superannuation,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-CHE-M-C-Registrations,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-AUS-O-C-Tax liability payments to Inland,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-MYS-O-C-Payment of LEVY for client,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NZL-O-C-Tax liability payments to Inland,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-BGR-M-C-Registration of new EAs,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-Deel HR + Engage,eng,hris,TRUE,FALSE,,FALSE,TRUE
-GP-T2,gp,payroll,TRUE,FALSE,,FALSE,FALSE
-PRT-O-C-Social Security registration proof,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-HKG-O-C-MPF new member enrolment,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-AUS-O-C-Payroll Tax lodgement,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-URY-M-C-Process and payslips for Mandatory,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-UK Payroll,gp,payroll,TRUE,FALSE,GP,TRUE,TRUE
-PTF,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
-IC-P,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE
-Managed HR,,expert_services,TRUE,FALSE,GP,FALSE,TRUE
-PAY-OB,gp,payroll,FALSE,FALSE,GP,TRUE,TRUE
-NLD-O-C-Taxation split payroll,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-BGR-M-C-Sibmit Declaration Form 1,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NLD-O-C-Reimbursement request for maternity,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GBR-O-C-registration in Pension Fund,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-BGR-M-C-Processing social security,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-ZAF-O-C-Monthly Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-AUS-O-C-Payment-of-payg-taxes,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NLD-O-C-Pension monthly deduction employee,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-JPN-O-C-Payment of monthly witholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-DHR-P,,hris,FALSE,FALSE,,FALSE,FALSE
-SWE-O-C-Reports to pension providers,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-NLD-O-C-Employee enrollment and registration,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-AUS-O-C-ATO PAYG Lodgement via STP,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-Payroll Registration Setup & Service Fee,usp,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-PEO-T1,peo,us_services,TRUE,TRUE,PEO,TRUE,TRUE
-Parallel Payroll Fee,gp,payroll,FALSE,FALSE,GP,FALSE,TRUE
-MOB-EOR,mob,mobility,TRUE,TRUE,EOR,FALSE,TRUE
-PRT-M-C-Monthly IRS submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-POL-M-C-TAX,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-ISR-M-C-161 for termination employees,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-POL-M-C-ZUS,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-POL-M-C-PPK,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-HKG-O-C-IR56E,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-GBR-M-C-Perform termination calculation within,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-MYS-O-C-Payment of monthly social,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-Global rerun of payroll and reports,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-SWE-O-C-Additional pension reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-JPN-O-C-Payment of monthly clients,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-BGC,,,FALSE,FALSE,OTHER,FALSE,FALSE
-EAS,,,TRUE,FALSE,EQUITY,FALSE,TRUE
-GCS-1,,,TRUE,FALSE,CONSULTING,FALSE,TRUE
-GCS-2,,,TRUE,FALSE,CONSULTING,FALSE,TRUE
-Loyalty Credit,,,FALSE,FALSE,,FALSE,FALSE
-PAY-SU-PC,gp,payroll,FALSE,FALSE,GP,FALSE,TRUE
-GCS-3,,,TRUE,FALSE,CONSULTING,FALSE,TRUE
-DCP,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE
-DCE,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE
-RS,,,TRUE,FALSE,,FALSE,TRUE
-PSP,lp,payroll,TRUE,FALSE,PAYSPACE,FALSE,TRUE
-PSP-AGLS,lp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE
-PSP-CB,lp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE
-PSP-CPR,lp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE
-PSP-IMP,lp,payroll,FALSE,FALSE,PAYSPACE,FALSE,TRUE
-Implementation_Fees_One_Time,,,FALSE,FALSE,,FALSE,TRUE
-GP_Country_Fee,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
-GP_Software_Fee,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
-ATS,ats,hris,TRUE,TRUE,DEEL_ATS,FALSE,TRUE
-HRS_E2E,,,FALSE,FALSE,OTHER,FALSE,TRUE
-U-PLT-DEELIT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-TS_DEEL_IT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-TSH_DEEL_IT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-MDM-M-12,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-MDM-M-12-EXPERT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-DLM-M-12,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-PLT-Enterprise,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-PLT-FLT-PLUS-LAPTOPS,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-PLT-LITE,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-PLT-PRO,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-PLT-FLT-PLUS-PHONES,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-PLT-FLT-LAPTOPS,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-PLT-FLT-PHONES,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-U-PLT-ENTRY,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-PRECONFIG,it,deel_it,FALSE,FALSE,DEEL_IT,FALSE,FALSE
-WFP,wfp,hris,TRUE,TRUE,DEEL_WFP,FALSE,TRUE
-Deel Compensation,comp,hris,TRUE,TRUE,DEEL_COMP,FALSE,TRUE
-U-EP-FP,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
-Global Handware Management,it,deel_it,TRUE,FALSE,,FALSE,FALSE
-U-MDM-M-12-UNMANAGED,it,deel_it,TRUE,FALSE,,FALSE,FALSE
-U-MDM-U-12,it,deel_it,TRUE,FALSE,,FALSE,FALSE
-U-PLT-FLT-PHONES_copy,it,deel_it,TRUE,FALSE,,FALSE,FALSE
-BAM,,,TRUE,FALSE,,FALSE,FALSE
-DPI,eng,hris,TRUE,FALSE,,FALSE,FALSE
-Managed_USP,usp,us_services,TRUE,FALSE,,FALSE,FALSE
-Versori Annual Maintenance,,,TRUE,FALSE,,FALSE,FALSE
-US - O-1A,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Premium Processing,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-GB - Skilled Worker Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - L-1A,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - EB-2 NIW,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - L-1B,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - EB-1A,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-AE - Standard Employment Work Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-NL - Highly Skilled Migrant Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - E2,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Consular TN,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-HK - General Work Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-ES - Digital Nomad Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-ID - Work Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-NL - Change of employer/Transfer,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - H-1B,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-ES - Skilled Worker Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - O-1 Pro,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-IT - EU Blue Card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-AE - Dependent Visa Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-IT - Digital Nomad Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Fast Track,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Asylum Program Fee (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - H-1B TRANSFER,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-UK - Sponsor License application (standalone),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-DE - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - O-1B,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-ES - New/Re-application of Remote Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-GB - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-AE - Golden Visa Permit (nominations + application & EID card),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-AE - Remote visa: New/Re-application,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-JP - Highly Skilled Professional (HSP i),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-PT - New/Re-application of Digital Nomad,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-SA - Iqama / Muqueem (work permit),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-AE - NSID (non-sponsored ID Card),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - O-1 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-NL - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-ES - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - E-1,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - B1 with ARGO,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - L-1 Pro,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Consular Support,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-CA - non LMIA permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - EB-2 PERM,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-FR - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - I-140 Filing Fees,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - H-1B Lottery Entry,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-ES - EU Blue Card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - EB-1C,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - O-1 Filing Fees  (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-CY - Change of Employer (COE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-NL - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-KR - E7 Special Activities Designated visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Anti-Fraud Fees,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - border TN,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-IE - Initial application (main applicant),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Asylum Program Fee (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-FR - Prefecture Notification,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-MX - Temporary residence status including id / securing consulate appointment (applicable to people receiving salary in Mexico),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - EB-3 PERM,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-SE - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - EB-1A Pro,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-CA - LMIA - A,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-ES - Dependent Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - L-1 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-PT - Highly Skilled Worker & D1 Work Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-ES - Change of employer/Transfer,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-PL - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-ZA - Critical Skills Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - OPT STEM,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-AE - Dependent Golden Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-GB - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - ACWIA Fees (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - O-1 Filing Fees (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-SA - Sponsorship transfer (work permit),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - E3 Consular,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - I-485 (Principle) Legal/Service Fee,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - O-1A Renewal,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-CA - Digital Nomad Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-AE - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-MX - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-JP - Dependents (submitted with main applicant),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-DE - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-JP - Engineer / Specialist (EG/SH),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-QA - Residence Permit (Work Permit),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-CY - Dependent Res. Permit (Reunification or Temp Visit),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-SE - Notification,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-FR - Visa Salarie with Employment enforcibility,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-HK - Mainland Nationals,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-NL - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-FR - Skilled Worker/Tech Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-VN - New Work Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-All regions - Documentation fee (management/coodination of legalization/apostille/translations) per request,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
-PT - Business Travel Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - H-1B Filing Fees (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-BE - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-CY - Work/Residence Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-NL - Dependent Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-SA - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-LT - Blue Card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-FR - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-LT - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - H-1B1,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Consular Green Card [Dependent],mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-SA - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - ACWIA Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-I-485 (Derivative) Legal/Service Fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
-US - B1 without ARGO,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - I-485 Filing Fees,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-FR - Work Authorisation,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-PL - Declaration of Work Entrustment,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - L-1 Filing Fees  (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - OPT STEM + I-765,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Consular Green Card (+2800/dependent),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - H-1B Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-MX - Change of employer/Transfer,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - H-1B Lottery Govt Fees,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-FI - Visa Cancellation (notifications),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-PL - Notification,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - ARGO Consult,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-GR - DNV,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - O-1 Agent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-CA - Spouse Legal Fee,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-Finland - WAV Renewal (Labour Authorities - Emp & Econ Dev Office),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
-CA - Temporary Resident Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - OPT,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - L-1 Filing Fees (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-LT - Visa Cancelation,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - I-485 AP,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-AE - Non-sponsored ID card for Golden visa holders,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - O-1 Filing Fees  (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - E-3 Filing Fees (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - I-765 (EAD),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-CA - PR (permanent residency) consultation for assessment purposes - if client client closes with Deel this amount will not be charged,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - I-485 EAD,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - CPT,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - I-140 Filing fee,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - EAD Filing Fee,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Attorney hour,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - I-539 Filing Fees,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - H-1B1 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - I-539 (+100/dependent),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-Expat Country Services,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
-Mobility,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
-US - O-1 Renewal,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-UK - Skilled Worker Visa (Deel Sponsored),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Consular Support - Promotion,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - I-485 Filing Fees - Child Under 14 Years Old,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - Consular Support (Basic),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-GP Bank File,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GL_Customized Configurations & Integrations,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GL_Base_Integrations,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-P11d_P11db,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-P11d,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GL_Base_Integrations_Standard,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GL_Base_Integrations_Premium,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-DEU-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-NLD-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-ITA-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-BEL-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-POL-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-DNK-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-AUT-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-FIN-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-NOR-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-SVN-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-HUN-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-SVK-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-LTU-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-EST-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-HRV-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-CYP-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-MLT-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-LVA-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP-GRC-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GP_Provident_Fund_Registration,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-DE-JAE,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-DE-VBG,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-DE-STATISTIC,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-DE-SCHWERB,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-DE-KSVG,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-DE-AUDIT,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-BEL-M-C-Compte individuel,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-PAY-RISK,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-SGP-O-C-Government Paid Maternity Leave,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-SGP-O-C-Year End Tax Reporting,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-SGP-O-C-Government Paid Paternity Leave,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-DNK-O-C-Leave reporting,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-DNK-O-C-Pension enrolment,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-DE_Soka_bau_maintain,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-DE_Soka_Bau_register,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-DE_Soka_bau_consulting,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-SK_vendor_contact_for_new_hire,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-SK_DC_Pension_calculation_and_payment,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-SK-O-C-statutory-payments,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GRC-O-C-Visiting the Social Security C,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GRC-O-C-Additional Non automated lodgement,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GRC-O-C-Visiting the Tax Authority,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GRC-O-C-Advance payment and loans,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GRC-O-C-Meal vouchers management,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GRC-O-C-report to the tax office monthly retention,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-GRC-O-C-Visiting the Social Security M,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-TWN-O-C-Additional-End-of-Year-Report,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-TWN-O-C-De-registration-of-employee-account,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-TWN-O-C-Statutory-insurance,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-PAYE,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Pension_fund_management,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-770_data_part_DP,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-UNILAV,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Payment_F24,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Annual-INAIL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Conservation_of_LUL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-INAIL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Individual_CU_form,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-IRAP_ISA_Report,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Disabled_Employees_communication,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Generic_Change_Request,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-"IT-770 ""AUTONOMI""",gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-"IT-CU ""AUTONOMI""",gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-DURF and DURC: official request through the INPS website,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Opening of insurance position at INAIL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Opening of a social security position at INPS,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-A1 (Management for posted workers),gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Management of PEC (Certified Email) on behalf of the company,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Smart Working (Remote Work) Communication to the authorities,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Payment to the authorities and to third parties on behalf of the client,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Other Ad-Hoc tasks to be quoted upon request,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Provide Employee Agreement in Italian,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Provide Employee Agreement in Italian plus English,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-IT-Company_Registration_with_Pension_Funds,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-U-PLT-10pepm,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-RRS_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-Laptop,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-SE - Standard Work Permit (SWP),it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-ED_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-CCD_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-U-IAM-DEELIT,it,deel_it,TRUE,FALSE,OTHER,FALSE,FALSE
-BYOD_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
-PSP-ET,lp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
-CH - B EU/EFTA Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-HK - Visa extension same employer,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-Mobility_Agent_Fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
-UK - Dependent Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-US - E-2 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-EU Temporary Protection Permit (WAV) (Ukrainian Nationals Only),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
-US - Consular Green Card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-AE - Job title amendment in the standard visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-CO - Registration SIRE (Immigration) + RUTEC (labour) registration: any non-Colombian employee,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-UK - Skilled Worker Visa (Client Sponsored),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-AU - New Temporary Skill Shortage Visa 482 application (TSS Nomination + Visa Application),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-DK - Work and Residence Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-PL - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE
-PEO_Delivery Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-PEO_Payroll_Frequency,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-PEO_Admin_fees,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-PEO_401k_Admin_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-PEO_COBRA_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-PEO_Retroactive_Fees_or_Charges,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-PEO_Late_Payment_Fee_Interest_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-PEO_Timeco_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-PEO_401k_Establishment_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-PEO_Early_Termination_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-PEO_Global_rerun,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
-Deel_Talent_EOR,talent,hris,FALSE,FALSE,,FALSE,FALSE
-IC-Deel_Talent,talent,hris,FALSE,FALSE,,FALSE,FALSE
-Deel_Talent,talent,hris,FALSE,FALSE,,FALSE,FALSE
+domain_product_name,primary_product_code,business_unit,is_recurring,is_primary_recurring,product_category_comp,is_product_sor,is_product_credit_eligible,revenue_stream_id
+EOR,eor,eor,TRUE,TRUE,EOR,FALSE,TRUE,9
+ESU-L,,expert_services,TRUE,FALSE,ENTITY_SETUP,FALSE,TRUE,150
+NZL-O-C-Employee enrollment in KiwiSaver,gp,payroll,FALSE,FALSE,,FALSE,FALSE,
+PAY-CIDM,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+BEL-O-C-Monthly tax declaration submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+NLD-O-C-Wage tax number request,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+MYS-O-C-Payment of monthly witholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+JPN-M-C-Support for social insurance,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PAY-ESLIPS,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+MYS-O-C-Lodge annual client withholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+KEN-O-C-Monthly Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+GBR-M-C-Request termination calculation using,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+GP-T3,gp,payroll,FALSE,FALSE,,FALSE,FALSE,
+GP_Invest_declaration,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PAY-MOD-OC,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PAY-BANK,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PER-M-C-Income tax Reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+GBR-O-C-Employee enrollment and registration,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+MYS-O-C-Payment of monthly pension,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+GBR-M-C-Pay all Tax,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+NLD-O-C-Taxes calculation for equity,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+ESU,,expert_services,FALSE,FALSE,ENTITY_SETUP,FALSE,TRUE,111
+SHD-A,cor,contractor,TRUE,TRUE,SHIELD,FALSE,TRUE,5
+PAY-EC,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+Payroll Offboarding Fee,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+ISR-M-C-Pension monthly report,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PAY-MAN,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+AUS-O-C-Superannuation Contribution,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+ISR-M-C-Monthly report for the tax,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+GES-1,gp,payroll,FALSE,FALSE,,FALSE,FALSE,
+NOR-M-C-Income report,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+BEL-O-C-Taxes calculation for equity,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+BGR-O-C-Quarterly and yearly reports,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+ISR-M-C-Monthly Bituach Leumi report,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+AUS-O-C-Payment-of-State-payroll-taxes,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PAY-MEAL,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PAY-VISA,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+GP,gp,payroll,TRUE,TRUE,GP,TRUE,TRUE,36
+IC,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE,28
+MOB-SA,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE,144
+PRT-M-C-Monthly Social Security submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PRT-M-C-Accidents at Work Insurance,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PAY-EXCEPT,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+BGR-M-C-Filing tax returns for disability,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PGGP,gp,payroll,FALSE,FALSE,,FALSE,FALSE,
+GBR-O-C-Pension,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+NOR-M-C-Liability payment report,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PER-M-C-Process and payslips for Mandatory,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+BEL-O-C-Accidents at Work Insurance,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+NLD-O-C- ruling request,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PRT-M-C-registration on social security,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+AUS-O-C-Payment-of-Workers-Compensation,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+HKG-O-C-Monthly MPF Submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+GBR-M-C-Reporting the Payroll Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PAY-ADVPAY,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PRC,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE,182
+PEO Implementation Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,73
+SHD,cor,contractor,TRUE,TRUE,SHIELD,FALSE,TRUE,5
+ENG,eng,hris,TRUE,TRUE,ENGAGE,FALSE,TRUE,115
+HKG-O-C-Provide IR56F or IR56G,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+SGP-O-C-Government Reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+HHS,,expert_services,FALSE,FALSE,,FALSE,FALSE,114
+PRT-M-C-Social Security Unemployment documents,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+Franchise Registration State Filing Fee,usp,us_services,FALSE,FALSE,,FALSE,FALSE,
+PER-M-C-AFP NET Report,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+DNK-O-C-Additional pension reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+NGA-M-C-Tax certificates for the employees,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+USP,usp,us_services,TRUE,TRUE,US_PAYROLL,TRUE,TRUE,63
+SGP-O-C-IR21,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+GBR-M-C-Informing to gov of termination,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+NZL-O-C-Inform Inland Revenue of termination,gp,payroll,FALSE,FALSE,,FALSE,FALSE,
+PRT-M-C-Enroll employee in social,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+BGR-O-C- 37a of the Ordinance,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PER-M-C-Process and payslips for Mandatory CTS,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+HKG-O-C-Payment of MPF,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PYG-IC,ic,contractor,FALSE,FALSE,,FALSE,FALSE,
+AUS-O-C-Lodgment-of-State-payroll -taxes,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+NLD-O-C-Monthly tax declaration submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+CHE-M-C-Pension,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+SWE-O-C-Employee certificates to Arbetgivarintyg,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PAY-CLA,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+PAY-SU,gp,payroll,FALSE,FALSE,GP,FALSE,TRUE,51
+GP End of the Year Report,gp,payroll,TRUE,FALSE,OTHER,FALSE,FALSE,79
+PEO-T2,peo,us_services,TRUE,TRUE,PEO,TRUE,TRUE,73
+Franchise Registration Setup & Service Fee,usp,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,65
+SGP-O-C-Monthly CPF Submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+AUS-O-C-Payment-of-superannuation,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+CHE-M-C-Registrations,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+AUS-O-C-Tax liability payments to Inland,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+MYS-O-C-Payment of LEVY for client,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+NZL-O-C-Tax liability payments to Inland,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+BGR-M-C-Registration of new EAs,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+Deel HR + Engage,eng,hris,TRUE,FALSE,,FALSE,TRUE,
+GP-T2,gp,payroll,TRUE,FALSE,,FALSE,FALSE,36
+PRT-O-C-Social Security registration proof,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+HKG-O-C-MPF new member enrolment,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+AUS-O-C-Payroll Tax lodgement,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+URY-M-C-Process and payslips for Mandatory,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+UK Payroll,gp,payroll,TRUE,FALSE,GP,TRUE,TRUE,36
+PTF,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE,46
+IC-P,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE,34
+Managed HR,,expert_services,TRUE,FALSE,GP,FALSE,TRUE,114
+PAY-OB,gp,payroll,FALSE,FALSE,GP,TRUE,TRUE,45
+NLD-O-C-Taxation split payroll,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+BGR-M-C-Sibmit Declaration Form 1,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+NLD-O-C-Reimbursement request for maternity,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+GBR-O-C-registration in Pension Fund,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+BGR-M-C-Processing social security,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+ZAF-O-C-Monthly Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+AUS-O-C-Payment-of-payg-taxes,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+NLD-O-C-Pension monthly deduction employee,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+JPN-O-C-Payment of monthly witholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+DHR-P,eng,hris,FALSE,FALSE,,FALSE,FALSE,115
+SWE-O-C-Reports to pension providers,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+NLD-O-C-Employee enrollment and registration,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+AUS-O-C-ATO PAYG Lodgement via STP,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+Payroll Registration Setup & Service Fee,usp,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,64
+PEO-T1,peo,us_services,TRUE,TRUE,PEO,TRUE,TRUE,73
+Parallel Payroll Fee,gp,payroll,FALSE,FALSE,GP,FALSE,TRUE,80
+MOB-EOR,mob,mobility,TRUE,TRUE,EOR,FALSE,TRUE,38
+PRT-M-C-Monthly IRS submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+POL-M-C-TAX,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+ISR-M-C-161 for termination employees,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+POL-M-C-ZUS,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+POL-M-C-PPK,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+HKG-O-C-IR56E,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+GBR-M-C-Perform termination calculation within,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+MYS-O-C-Payment of monthly social,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+Global rerun of payroll and reports,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+SWE-O-C-Additional pension reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+JPN-O-C-Payment of monthly clients,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
+BGC,,expert_services,FALSE,FALSE,OTHER,FALSE,FALSE,44
+EAS,,expert_services,TRUE,FALSE,EQUITY,FALSE,TRUE,42
+GCS-1,,expert_services,TRUE,FALSE,CONSULTING,FALSE,TRUE,85
+GCS-2,,expert_services,TRUE,FALSE,CONSULTING,FALSE,TRUE,85
+Loyalty Credit,,,FALSE,FALSE,,FALSE,FALSE,
+PAY-SU-PC,gp,payroll,FALSE,FALSE,GP,FALSE,TRUE,51
+GCS-3,,expert_services,TRUE,FALSE,CONSULTING,FALSE,TRUE,85
+DCP,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE,28
+DCE,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE,28
+RS,,hris,TRUE,FALSE,,FALSE,TRUE,181
+PSP,lp,payroll,TRUE,FALSE,PAYSPACE,FALSE,TRUE,
+PSP-AGLS,lp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE,
+PSP-CB,lp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE,
+PSP-CPR,lp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE,
+PSP-IMP,lp,payroll,FALSE,FALSE,PAYSPACE,FALSE,TRUE,
+Implementation_Fees_One_Time,,,FALSE,FALSE,,FALSE,TRUE,
+GP_Country_Fee,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE,145
+GP_Software_Fee,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE,138
+ATS,ats,hris,TRUE,TRUE,DEEL_ATS,FALSE,TRUE,173
+HRS_E2E,,expert_services,FALSE,FALSE,OTHER,FALSE,TRUE,85
+U-PLT-DEELIT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-TS_DEEL_IT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-TSH_DEEL_IT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-MDM-M-12,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-MDM-M-12-EXPERT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-DLM-M-12,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-PLT-Enterprise,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-PLT-FLT-PLUS-LAPTOPS,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-PLT-LITE,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-PLT-PRO,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-PLT-FLT-PLUS-PHONES,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-PLT-FLT-LAPTOPS,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-PLT-FLT-PHONES,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+U-PLT-ENTRY,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,126
+PRECONFIG,it,deel_it,FALSE,FALSE,DEEL_IT,FALSE,FALSE,
+WFP,wfp,hris,TRUE,TRUE,DEEL_WFP,FALSE,TRUE,174
+Deel Compensation,comp,hris,TRUE,TRUE,DEEL_COMP,FALSE,TRUE,179
+U-EP-FP,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE,
+Global Handware Management,it,deel_it,TRUE,FALSE,,FALSE,FALSE,
+U-MDM-M-12-UNMANAGED,it,deel_it,TRUE,FALSE,,FALSE,FALSE,
+U-MDM-U-12,it,deel_it,TRUE,FALSE,,FALSE,FALSE,
+U-PLT-FLT-PHONES_copy,it,deel_it,TRUE,FALSE,,FALSE,FALSE,
+BAM,,,TRUE,FALSE,,FALSE,FALSE,
+DPI,eng,hris,TRUE,FALSE,,FALSE,FALSE,37
+Managed_USP,usp,us_services,TRUE,FALSE,,FALSE,FALSE,63
+Versori Annual Maintenance,,others,TRUE,FALSE,,FALSE,FALSE,131
+US - O-1A,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - Premium Processing,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+GB - Skilled Worker Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - L-1A,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - EB-2 NIW,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - L-1B,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - EB-1A,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+AE - Standard Employment Work Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+NL - Highly Skilled Migrant Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - E2,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - Consular TN,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+HK - General Work Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+ES - Digital Nomad Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+ID - Work Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+NL - Change of employer/Transfer,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - H-1B,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+ES - Skilled Worker Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - O-1 Pro,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+IT - EU Blue Card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+AE - Dependent Visa Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+IT - Digital Nomad Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - Fast Track,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - Asylum Program Fee (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - H-1B TRANSFER,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+UK - Sponsor License application (standalone),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+DE - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - O-1B,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+ES - New/Re-application of Remote Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+GB - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+AE - Golden Visa Permit (nominations + application & EID card),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+AE - Remote visa: New/Re-application,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+JP - Highly Skilled Professional (HSP i),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+PT - New/Re-application of Digital Nomad,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+SA - Iqama / Muqueem (work permit),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+AE - NSID (non-sponsored ID Card),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - O-1 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+NL - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+ES - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - E-1,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - B1 with ARGO,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - L-1 Pro,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - Consular Support,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+CA - non LMIA permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - EB-2 PERM,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+FR - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - I-140 Filing Fees,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - H-1B Lottery Entry,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+ES - EU Blue Card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - EB-1C,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - O-1 Filing Fees  (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+CY - Change of Employer (COE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+NL - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+KR - E7 Special Activities Designated visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - Anti-Fraud Fees,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - border TN,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+IE - Initial application (main applicant),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - Asylum Program Fee (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+FR - Prefecture Notification,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+MX - Temporary residence status including id / securing consulate appointment (applicable to people receiving salary in Mexico),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - EB-3 PERM,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+SE - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - EB-1A Pro,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+CA - LMIA - A,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+ES - Dependent Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - L-1 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+PT - Highly Skilled Worker & D1 Work Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+ES - Change of employer/Transfer,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+PL - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+ZA - Critical Skills Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - OPT STEM,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+AE - Dependent Golden Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+GB - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - ACWIA Fees (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - O-1 Filing Fees (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+SA - Sponsorship transfer (work permit),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - E3 Consular,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - I-485 (Principle) Legal/Service Fee,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - O-1A Renewal,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+CA - Digital Nomad Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+AE - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+MX - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+JP - Dependents (submitted with main applicant),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+DE - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+JP - Engineer / Specialist (EG/SH),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+QA - Residence Permit (Work Permit),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+CY - Dependent Res. Permit (Reunification or Temp Visit),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+SE - Notification,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+FR - Visa Salarie with Employment enforcibility,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+HK - Mainland Nationals,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+NL - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+FR - Skilled Worker/Tech Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+VN - New Work Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+All regions - Documentation fee (management/coodination of legalization/apostille/translations) per request,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE,144
+PT - Business Travel Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - H-1B Filing Fees (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+BE - EU blue card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+CY - Work/Residence Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+NL - Dependent Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+SA - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+LT - Blue Card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+FR - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+LT - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - H-1B1,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - Consular Green Card [Dependent],mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+SA - Dependent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - ACWIA Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+I-485 (Derivative) Legal/Service Fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE,144
+US - B1 without ARGO,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - I-485 Filing Fees,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+FR - Work Authorisation,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+PL - Declaration of Work Entrustment,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - L-1 Filing Fees  (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - OPT STEM + I-765,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - Consular Green Card (+2800/dependent),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - H-1B Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+MX - Change of employer/Transfer,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - H-1B Lottery Govt Fees,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+FI - Visa Cancellation (notifications),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+PL - Notification,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - ARGO Consult,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+GR - DNV,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - O-1 Agent,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+CA - Spouse Legal Fee,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+Finland - WAV Renewal (Labour Authorities - Emp & Econ Dev Office),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE,
+CA - Temporary Resident Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - OPT,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - L-1 Filing Fees (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+LT - Visa Cancelation,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - I-485 AP,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+AE - Non-sponsored ID card for Golden visa holders,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - O-1 Filing Fees  (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - E-3 Filing Fees (26+),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - I-765 (EAD),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+CA - PR (permanent residency) consultation for assessment purposes - if client client closes with Deel this amount will not be charged,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - I-485 EAD,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - CPT,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - I-140 Filing fee,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - EAD Filing Fee,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - Attorney hour,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - I-539 Filing Fees,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - H-1B1 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - I-539 (+100/dependent),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+Expat Country Services,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+Mobility,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE,
+US - O-1 Renewal,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+UK - Skilled Worker Visa (Deel Sponsored),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - Consular Support - Promotion,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+US - I-485 Filing Fees - Child Under 14 Years Old,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - Consular Support (Basic),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+GP Bank File,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,170
+GL_Customized Configurations & Integrations,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,171
+GL_Base_Integrations,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,171
+P11d_P11db,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+P11d,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GL_Base_Integrations_Standard,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,171
+GL_Base_Integrations_Premium,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,171
+GP-DEU-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-NLD-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-ITA-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-BEL-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-POL-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-DNK-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-AUT-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-FIN-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-NOR-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-SVN-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-HUN-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-SVK-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-LTU-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-EST-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-HRV-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,
+GP-CYP-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-MLT-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-LVA-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GP-GRC-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,
+GP_Provident_Fund_Registration,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+DE-JAE,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+DE-VBG,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+DE-STATISTIC,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+DE-SCHWERB,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+DE-KSVG,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+DE-AUDIT,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+BEL-M-C-Compte individuel,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+PAY-RISK,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+SGP-O-C-Government Paid Maternity Leave,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+SGP-O-C-Year End Tax Reporting,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+SGP-O-C-Government Paid Paternity Leave,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+DNK-O-C-Leave reporting,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+DNK-O-C-Pension enrolment,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+DE_Soka_bau_maintain,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+DE_Soka_Bau_register,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+DE_Soka_bau_consulting,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+SK_vendor_contact_for_new_hire,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+SK_DC_Pension_calculation_and_payment,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+SK-O-C-statutory-payments,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GRC-O-C-Visiting the Social Security C,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GRC-O-C-Additional Non automated lodgement,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GRC-O-C-Visiting the Tax Authority,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GRC-O-C-Advance payment and loans,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GRC-O-C-Meal vouchers management,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GRC-O-C-report to the tax office monthly retention,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+GRC-O-C-Visiting the Social Security M,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+TWN-O-C-Additional-End-of-Year-Report,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+TWN-O-C-De-registration-of-employee-account,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+TWN-O-C-Statutory-insurance,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+PAYE,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,
+IT-Pension_fund_management,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-770_data_part_DP,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-UNILAV,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Payment_F24,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Annual-INAIL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Conservation_of_LUL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-INAIL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Individual_CU_form,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-IRAP_ISA_Report,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Disabled_Employees_communication,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Generic_Change_Request,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+"IT-770 ""AUTONOMI""",gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+"IT-CU ""AUTONOMI""",gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-DURF and DURC: official request through the INPS website,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Opening of insurance position at INAIL,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Opening of a social security position at INPS,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-A1 (Management for posted workers),gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Management of PEC (Certified Email) on behalf of the company,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Smart Working (Remote Work) Communication to the authorities,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Payment to the authorities and to third parties on behalf of the client,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Other Ad-Hoc tasks to be quoted upon request,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Provide Employee Agreement in Italian,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Provide Employee Agreement in Italian plus English,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+IT-Company_Registration_with_Pension_Funds,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,78
+U-PLT-10pepm,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE,
+RRS_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE,
+Laptop,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE,
+SE - Standard Work Permit (SWP),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE,144
+ED_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE,
+CCD_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE,
+U-IAM-DEELIT,it,deel_it,TRUE,FALSE,OTHER,FALSE,FALSE,
+BYOD_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE,
+PSP-ET,lp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE,
+CH - B EU/EFTA Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+HK - Visa extension same employer,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+Mobility_Agent_Fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE,
+UK - Dependent Visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+US - E-2 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+EU Temporary Protection Permit (WAV) (Ukrainian Nationals Only),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE,
+US - Consular Green Card,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+AE - Job title amendment in the standard visa,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+CO - Registration SIRE (Immigration) + RUTEC (labour) registration: any non-Colombian employee,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+UK - Skilled Worker Visa (Client Sponsored),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+AU - New Temporary Skill Shortage Visa 482 application (TSS Nomination + Visa Application),mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,144
+DK - Work and Residence Permit,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+PL - Renewal/Extension,mob,mobility,FALSE,FALSE,EOR,FALSE,TRUE,
+PEO_Delivery Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
+PEO_Payroll_Frequency,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
+PEO_Admin_fees,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
+PEO_401k_Admin_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
+PEO_COBRA_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
+PEO_Retroactive_Fees_or_Charges,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
+PEO_Late_Payment_Fee_Interest_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
+PEO_Timeco_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
+PEO_401k_Establishment_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
+PEO_Early_Termination_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
+PEO_Global_rerun,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
+Deel_Talent_EOR,talent,hris,FALSE,FALSE,,FALSE,FALSE,181
+IC-Deel_Talent,talent,hris,FALSE,FALSE,,FALSE,FALSE,181
+Deel_Talent,talent,hris,TRUE,FALSE,,FALSE,FALSE,181
+DHR,,,TRUE,FALSE,,FALSE,FALSE,115
+Immigration_Retainer,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+BGC_Softchecks,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
+EPI_USE Workday Integration,,others,TRUE,FALSE,,FALSE,FALSE,131
+GB - Skilled Worker Visa Standard Support (EOR),mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+US - EB-1 post visa,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+GCS-4,,expert_services,TRUE,FALSE,,FALSE,FALSE,85
+CS - Consulting Service,,expert_services,TRUE,FALSE,,FALSE,FALSE,48
+GB - Skilled Worker Visa Fast-Track Support (EOR),mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+AU - New Temporary Skill Shortage Visa 482 application (TSS Nomination + Visa Application) - EOR,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+CS - Employee Handbook Drafting,,expert_services,TRUE,FALSE,,FALSE,FALSE,85
+BGC_Credential Verification,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
+IE - Dependent Initial application,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+AE - Golden Visa Permit (Including NSID) Package + VIP service / fast track medical + biometrics,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+US - L-1A subsequent,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+US - E2 Employee,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+GB - Change of employer/transfer Fast-Track Support (EOR),mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+HiBob,,others,TRUE,FALSE,,FALSE,FALSE,131
+UKG Pro,,others,TRUE,FALSE,,FALSE,FALSE,131
+RTW,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+AU - Dependent Visa (together with the main applicant),mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+CS - Custom Employee Agreement Drafting,,expert_services,TRUE,FALSE,,FALSE,FALSE,85
+Entity_Incorporation_Registered Resident legal rep/directorship fee,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+ESUR,,expert_services,FALSE,FALSE,,FALSE,FALSE,111
+DK - Change of employer/Transfer,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+BGC_Employment Verification,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
+VN - Work Permit,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+Entity_Incorporation_Virtual Bank Account Assistance,,expert_services,FALSE,FALSE,,FALSE,FALSE,111
+EPI_USE Workday Onboarding and Base Solution,,others,TRUE,FALSE,,FALSE,FALSE,131
+CS - Employee Benefits Recommendations,,expert_services,TRUE,FALSE,,FALSE,FALSE,85
+PT - D3 High Skilled Migrant,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+HK - Change of employer/Transfer,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+Entity_Incorporation_Registered local/virtual business address,,expert_services,FALSE,FALSE,,FALSE,FALSE,111
+US - Marriage-Based Green Card,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+Versori Integration Build,,others,TRUE,FALSE,,FALSE,FALSE,131
+CS - Standard Employee Agrement Template,,expert_services,TRUE,FALSE,,FALSE,FALSE,85
+US - USCIS E3,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+TW - Residence + Work Permit,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+Switzerland - Legal Consultation,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+MX - Employer registration / update,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+VN - Dependents,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+PAY-OB_MUSP,gp,payroll,FALSE,FALSE,,FALSE,FALSE,51
+CS - Misclassification Assesment,,expert_services,TRUE,FALSE,,FALSE,FALSE,85
+US - Visa Resubmission,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+CL - Work Permit (Visa Sujeta a Contrato),mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+BGC_Criminal,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
+Entity_Incorporation_Required share capital,,expert_services,FALSE,FALSE,,FALSE,FALSE,111
+ID - Dependents,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+TW - Visa Transfer/Change of Employer,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+QA - Renewal/Extension,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+EPI_USE Workday Consulting Engagement,,others,TRUE,FALSE,,FALSE,FALSE,131
+CS - Employee Termination,,expert_services,TRUE,FALSE,,FALSE,FALSE,85
+QA - Dependent Renewal/Extension,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+CS - Custom Consulting Add-on,,expert_services,TRUE,FALSE,,FALSE,FALSE,85
+US - I-539,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+BGC_Education Verification,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
+TW - Dependent Visa,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+US - I-824,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+CA - Business Visa - TRV (Temporary Resident Visa),mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+US - I-824 Filing Fees,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
+BGC_Standard US criminal check,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
+BGC_Digital Reference Check,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
+BGC_Pro US criminal check,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
+BGC_Identity check,,expert_services,FALSE,FALSE,,FALSE,FALSE,44

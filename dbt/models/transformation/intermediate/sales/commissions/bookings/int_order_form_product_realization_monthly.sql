@@ -8,12 +8,13 @@
 with committed_monthly as (
     select
         coalesce(organization_id::int::text, 'no_organization_attributed') as organization_id_fixed,
+        coalesce(business_unit, 'no_business_unit_attributed') as business_unit_fixed,
+        coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code_fixed,
+        primary_product_code,
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id_fixed',
-            'business_unit', 'primary_product_code']) }}
+            'business_unit_fixed', 'primary_product_code_fixed']) }}
             as unique_key,
         reporting_month,
-        business_unit,
-        primary_product_code,
         sum(committed_revenue_usd) as committed_revenue_usd,
         sum(committed_recurring_revenue_usd) as committed_recurring_revenue_usd,
         sum(committed_one_time_revenue_usd) as committed_one_time_revenue_usd,
@@ -41,8 +42,8 @@ spine as (
         unique_key,
         reporting_month,
         organization_id_fixed as organization_id,
-        business_unit,
-        primary_product_code
+        business_unit_fixed as business_unit,
+        primary_product_code_fixed as primary_product_code
     from committed_monthly
     union distinct
     select
