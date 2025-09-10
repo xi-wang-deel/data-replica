@@ -26,8 +26,7 @@ active_payroll_entities as (
         payroll_legal_entity_id,
         organization_id,
         legal_entity_name,
-        country_code as legal_entity_country_code,
-        experience_type
+        country_code as legal_entity_country_code
     from {{ ref('dim_payroll_entities') }}
     where
         is_payroll_entity_active = true
@@ -121,10 +120,18 @@ unioned_results as (
     select * from optional_minus_mandatory_enriched
 ),
 
+experience_types as (
+    select distinct
+        payroll_legal_entity_id,
+        experience_type
+    from {{ ref('dim_payroll_settings') }}
+    where is_payroll_entity_setting_active = true
+),
+
 final as (
     select
         -- Ids
-        {{ dbt_utils.generate_surrogate_key(['u.third_party_id', 'u.payroll_legal_entity_id','pe.experience_type']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['u.third_party_id', 'u.payroll_legal_entity_id','et.experience_type']) }} as unique_key,
         u.third_party_id,
         u.payroll_legal_entity_id,
         pe.organization_id,
@@ -133,7 +140,7 @@ final as (
         pe.legal_entity_name,
         pe.legal_entity_country_code,
         tp.third_party_name,
-        pe.experience_type,
+        et.experience_type,
 
         -- Numerics
         ce.count_entities_per_country,
@@ -152,10 +159,9 @@ final as (
             on u.third_party_id = tp.third_party_id
         left join count_entities as ce
             on pe.legal_entity_country_code = ce.country_code
+        left join experience_types as et
+            on u.payroll_legal_entity_id = et.payroll_legal_entity_id
 )
 
 select *
 from final
-
-qualify -- temp hotfix
-    row_number() over (partition by unique_key order by entity_mapping_created_at desc) = 1
