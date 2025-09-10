@@ -44,6 +44,7 @@ load_client_balance_transactions_reconciliation as (
         ct.*,
         ct.amount as amount_lc,
         ftt.reconciliation_id
+
     from {{ ref('int_client_balance_transactions_reconciliation') }} as ct
         left join {{ ref('int_treasury_transactions') }} as ftt
             on ct.financial_transaction_id = ftt.financial_transaction_id
@@ -454,7 +455,7 @@ union_all_platform_netsuite_enriched as ( /* with the final union all, enrich th
         ps.status in ('cancelled') as is_ps_cancelled,
         fps.invoice_id and fps.is_paired_tms_transaction as is_paid_and_paired_invoice,
         pfr.reconciliation_id is not null as is_tms_failed_or_returned,
-        cb.financial_transaction_id is not null as is_cb_tms_reconciled,
+        cb.is_paired as is_cb_is_paired,
         npp.ns_journal_entry_id_array as ns_journal_entry_id_paired_array
     from union_all_platform_netsuite as pn
         left join load_client_balance_transactions_reconciliation as cb
@@ -494,9 +495,9 @@ final as (
             when source = 'platform_only'
                 then
                     case
-                        when client_balance_type = 'MANUAL_ADJUSTMENT' then '03.01 platform only | manual adjustment'
-                        when abs(diff_usd) > 10000 then '03.02 platform only | big diff'
-                        when is_cb_tms_reconciled = false then '03.03 platform only | not tms reconciled'
+                        when is_cb_is_paired = false then '03.01 platform only | unpaired'
+                        when client_balance_type = 'MANUAL_ADJUSTMENT' then '03.02 platform only | manual adjustment'
+                        when abs(diff_usd) > 10000 then '03.03 platform only | big diff'
                         else '03.00 platform only'
                     end
 
