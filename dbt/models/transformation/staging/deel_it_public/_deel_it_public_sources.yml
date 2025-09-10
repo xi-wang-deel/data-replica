@@ -79,3 +79,4 @@ sources:
       - name: collection_request_packagings
       - name: collection_request_packaging_status_updates
       - name: byod_orders
+      - name: collection_request_items

@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__collection_request_items
+    config:
+      group: deel_it
+    description: |
+      Staging model for collection request items from Deel IT public stream.
+      Contains individual items within collection requests with packaging status and item details.
+      Each row represents a single item in a collection request.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_items__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: collection_request_id
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_items__collection_request_id") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_items__assignment_id") }}
+
+      - name: manufacturer_packaging_status
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_items__manufacturer_packaging_status") }}
+
+      - name: cardboard_box_packaging_status
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_items__cardboard_box_packaging_status") }}
+
+      - name: missing_item_note
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_items__missing_item_note") }}
+
+      - name: has_charging_block
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_items__has_charging_block") }}
+
+      - name: missing_item
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_items__missing_item") }}
+
+      - name: disabled
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_items__disabled") }}
+
+      - name: has_charging_cable
+        description: |
+          {{ doc("stg_deel_it_public__collection_request_items__has_charging_cable") }}

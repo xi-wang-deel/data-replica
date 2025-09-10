@@ -72,6 +72,10 @@ models:
         description: |
           {{ doc("fact_deel_it_collection_request_items__shipment_labels_status") }}
 
+      - name: shipment_status
+        description: |
+          {{ doc("fact_deel_it_collection_request_items__shipment_status") }}
+
       - name: packaging_sent_to_user_date
         description: |
           {{ doc("fact_deel_it_collection_request_items__packaging_sent_to_user_date") }}

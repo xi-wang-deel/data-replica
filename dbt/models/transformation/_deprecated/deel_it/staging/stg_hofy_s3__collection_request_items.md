@@ -65,5 +65,3 @@ Overall status of the collection shipment (completed, inflight etc)
 {% docs stg_hofy_s3__collection_request_items__packaging_sent_to_user_date %}
 Date when we sent new packaging to the user so they could box up the order ready for collection.
 {% enddocs %}
-
-

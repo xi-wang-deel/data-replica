@@ -1,3 +1,5 @@
+# fact_deel_it_collection_request_items
+
 {% docs fact_deel_it_collection_request_items__assignment_id %}
 ID of the assignment for this collection. Null until the collection is approved.
 {% enddocs %}
@@ -56,6 +58,10 @@ When the collected item arrives back at our warehouse.
 
 {% docs fact_deel_it_collection_request_items__shipment_labels_status %}
 When we have to post shipment labels to the customer we track their status
+{% enddocs %}
+
+{% docs fact_deel_it_collection_request_items__shipment_status %}
+Current status of the shipment for collecting this item
 {% enddocs %}
 
 {% docs fact_deel_it_collection_request_items__packaging_sent_to_user_date %}
