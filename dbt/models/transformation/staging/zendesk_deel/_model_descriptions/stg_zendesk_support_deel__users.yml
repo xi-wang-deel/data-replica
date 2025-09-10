@@ -169,15 +169,6 @@ models:
     description: |
       {{ doc("stg_zendesk_support_deel__users__is_automation_user") }}
 
-    # Dates
-  - name: agent_cohort
-    description: |
-      {{ doc("stg_zendesk_support_deel__users__agent_cohort") }}
-
-  - name: agent_cohort_starting_flag
-    description: |
-      {{ doc("stg_zendesk_support_deel__users__agent_cohort_starting_flag") }}
-
     # Timestamps
   - name: created_at
     description: |

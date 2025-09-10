@@ -274,6 +274,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__d_date") }}
 
+      - name: agent_cohort
+        description: |
+          {{ doc("int_zendesk_support_deel__users__agent_cohort") }}
+
+      - name: agent_cohort_starting_flag
+        description: |
+          {{ doc("int_zendesk_support_deel__users__agent_cohort_starting_flag") }}
+
       - name: total_business_seconds_used_to_fulfill_speed_of_answer
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__total_business_seconds_used_to_fulfill_speed_of_answer") }}

@@ -28,6 +28,7 @@ profiles as (
             as profile_type_base
     from {{ ref('stg_deel_public__profile') }}
 ),
+-- Removed standalone HRIS CTE; source HRIS start date in zd_email_admin_data to keep a single join spine
 
 group_members as (
     select
@@ -50,8 +51,8 @@ zd_email_admin_data as (
         max(iff(coalesce(profile_pt.tag_name, contract_pt.tag_name) = 'expedite', true, false)) as is_profile_tagged_in_admin_as_expedite,
         max(org.organization_id) as profile_organization_id,
         listagg(distinct org.name, ', ') within group (order by org.name) as organization_name,
-        min(eor.start_date) as employee_start_date,
-        min(p.is_employee) as is_employee,
+        min(hris.start_date) as employee_start_date,
+        min(iff(hris.hris_profile_id is not null, true, false)) as is_employee,
         max_by(p.profile_type_base, p.created_at) as last_created_profile_type
     from
         zd_users as u
@@ -65,100 +66,108 @@ zd_email_admin_data as (
             on eor.contract_id = contract_pt.contract_id
         left join {{ ref('stg_deel_public__organizations') }} as org
             on p.last_organization_id = org.organization_id
+        left join {{ ref('int_hris_profiles') }} as hris
+            on lower(p.email) = lower(hris.work_email)
     where
         p.profile_type not in ('icp')
     group by 1
-)
+),
 
-select
+final as (
+    select
 
     -- IDs
-    u.user_id,
-    u.custom_role_id,
-    u.external_id,
-    u.locale_id,
-    u.organization_id,
-    ad.profile_organization_id,
-    coalesce(u.slack_user_id, su.slack_user_id) as slack_user_id,
+        u.user_id,
+        u.custom_role_id,
+        u.external_id,
+        u.locale_id,
+        u.organization_id,
+        ad.profile_organization_id,
+        coalesce(u.slack_user_id, su.slack_user_id) as slack_user_id,
 
-    -- Strings
-    u.name,
-    u.alias,
-    u.authenticity_token,
-    u.details,
-    u.email,
-    u.standarized_deel_email,
-    u.locale,
-    u.notes,
-    u.phone,
-    u.remote_photo_url,
-    u.role,
-    u.signature,
-    u.ticket_restriction,
-    u.time_zone,
-    u.iana_time_zone,
-    u.iana_standard_timezone,
-    u.url,
-    u.support_team_lead,
-    u.pod_affiliation,
-    ad.profile_type,
-    ad.last_created_profile_type,
-    case
-        when ad.last_created_profile_type in ('client', 'client_temporary') then 'client'
-        when ad.last_created_profile_type = 'deel' then 'deel_internal'
-        when ad.last_created_profile_type = 'direct_employee' then 'gp'
-        when ad.last_created_profile_type = 'hris_direct_employee' then 'hris_direct_employee'
-        when ad.last_created_profile_type = 'eor_employee' then 'eor'
-        when ad.last_created_profile_type = 'peo_employee' then 'peo_employee'
-        when ad.last_created_profile_type = 'contractor' then 'ic'
-    end as worker_type,
-    ad.is_profile_tagged_in_admin_as_vip_eor,
-    ad.is_profile_tagged_in_admin_as_expedite,
-    ad.organization_name,
-    g.group_names,
-    g.group_categories,
-    g.group_ids,
-    su.time_zone as slack_user_timezone,
-    orga.department as agent_department,
-    orga.manager_deel_work_email as agent_direct_manager_email,
-    orga.manager_name as agent_direct_manager_name,
+        -- Strings
+        u.name,
+        u.alias,
+        u.authenticity_token,
+        u.details,
+        u.email,
+        u.standarized_deel_email,
+        u.locale,
+        u.notes,
+        u.phone,
+        u.remote_photo_url,
+        u.role,
+        u.signature,
+        u.ticket_restriction,
+        u.time_zone,
+        u.iana_time_zone,
+        u.iana_standard_timezone,
+        u.url,
+        u.support_team_lead,
+        u.pod_affiliation,
+        ad.profile_type,
+        ad.last_created_profile_type,
+        case
+            when ad.last_created_profile_type in ('client', 'client_temporary') then 'client'
+            when ad.last_created_profile_type = 'deel' then 'deel_internal'
+            when ad.last_created_profile_type = 'direct_employee' then 'gp'
+            when ad.last_created_profile_type = 'hris_direct_employee' then 'hris_direct_employee'
+            when ad.last_created_profile_type = 'eor_employee' then 'eor'
+            when ad.last_created_profile_type = 'peo_employee' then 'peo_employee'
+            when ad.last_created_profile_type = 'contractor' then 'ic'
+        end as worker_type,
+        ad.is_profile_tagged_in_admin_as_vip_eor,
+        ad.is_profile_tagged_in_admin_as_expedite,
+        ad.organization_name,
+        g.group_names,
+        g.group_categories,
+        g.group_ids,
+        su.time_zone as slack_user_timezone,
+        orga.department as agent_department,
+        orga.manager_deel_work_email as agent_direct_manager_email,
+        orga.manager_name as agent_direct_manager_name,
 
-    -- Numerics
-    u.user_age,
-    su.utc_offset_hours as slack_user_utc_offset_hours,
+        -- Numerics
+        u.user_age,
+        su.utc_offset_hours as slack_user_utc_offset_hours,
 
-    -- Booleans
-    u.is_active,
-    u.is_chat_only,
-    u.is_suspended,
-    u.is_moderator,
-    u.has_only_private_comments,
-    u.is_restricted_agent,
-    u.is_shared,
-    u.is_shared_agent,
-    u.has_two_factor_auth_enabled,
-    u.is_verified,
+        -- Booleans
+        u.is_active,
+        u.is_chat_only,
+        u.is_suspended,
+        u.is_moderator,
+        u.has_only_private_comments,
+        u.is_restricted_agent,
+        u.is_shared,
+        u.is_shared_agent,
+        u.has_two_factor_auth_enabled,
+        u.is_verified,
 
-    -- Dates
-    u.agent_cohort,
-    u.agent_cohort_starting_flag,
-    ad.employee_start_date,
+        -- Dates
+        case when u.role in ('agent', 'admin') then date_trunc(week, ad.employee_start_date) end as agent_cohort,
+        case when u.role in ('agent', 'admin') then date_trunc(week, dateadd(week, 4, ad.employee_start_date)) end as agent_cohort_starting_flag,
+        ad.employee_start_date,
 
-    -- Timestamps
-    u.created_at,
-    u.last_login_at,
-    u.updated_at
+        -- Timestamps
+        u.created_at,
+        u.last_login_at,
+        u.updated_at
 
     -- Semi-structured data
 
 
-from
-    zd_users as u
-    left join zd_email_admin_data as ad
-        on u.user_id = ad.user_id
-    left join group_members as g
-        on u.user_id = g.user_id
-    left join slack_users as su
-        on u.email = su.profile_email
-    left join org_chart as orga
-        on u.standarized_deel_email = orga.deel_work_email
+    from
+        zd_users as u
+        left join zd_email_admin_data as ad
+            on u.user_id = ad.user_id
+        left join group_members as g
+            on u.user_id = g.user_id
+        left join slack_users as su
+            on u.email = su.profile_email
+        left join org_chart as orga
+            on u.standarized_deel_email = orga.deel_work_email
+-- no extra HRIS join here; employee_start_date is already populated in ad
+)
+
+select *
+from final

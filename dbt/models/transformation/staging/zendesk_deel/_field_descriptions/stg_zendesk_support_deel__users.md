@@ -162,16 +162,6 @@ Automation for JIRA (user_id = 4957301690897)
 JIRA Admin (user_id = 384010408438)  
 {% enddocs %}
 
-## Dates
-
-{% docs stg_zendesk_support_deel__users__agent_cohort %}
-Timestamp for agents starting day and assigned them to a specific cohort.
-{% enddocs %}
-
-{% docs stg_zendesk_support_deel__users__agent_cohort_starting_flag %}
-Agents official starting day after 3 weeks of onboarding. This flag is to consider only tickets they handled once they officially finished their onboarding
-{% enddocs %}
-
 ## Timestamps
 
 {% docs stg_zendesk_support_deel__users__created_at %}

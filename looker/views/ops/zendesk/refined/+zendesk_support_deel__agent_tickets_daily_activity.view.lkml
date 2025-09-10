@@ -84,6 +84,54 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
 #}
 
 
+################
+#--DIMENSIONS--#
+################
+
+#{
+
+dimension_group: cohort_since_today {
+    label: "Since Agent Cohort"
+    group_label: "Agent Cohort"
+    type: duration
+    intervals: [day, week, month]
+    sql_start: ${agent_cohort} ;;
+    sql_end: current_date() ;;
+    description: "Time since the agent cohort date"
+  }
+
+  dimension_group: cohort_flag_since_today {
+    label: "Since Agent Cohort Flag"
+    group_label: "Agent Cohort"
+    type: duration
+    intervals: [day, week, month]
+    sql_start: ${agent_cohort_starting_flag} ;;
+    sql_end: current_date() ;;
+    description: "Time since the 4-week training completion flag"
+  }
+
+  dimension_group: cohort_vs_reporting_date {
+    label: "Cohort vs Reporting Date"
+    group_label: "Agent Cohort"
+    type: duration
+    intervals: [day, week, month]
+    sql_start: ${agent_cohort} ;;
+    sql_end: ${reporting_date_date} ;;
+    description: "Time between agent cohort and reporting_date"
+  }
+
+  dimension_group: cohort_flag_vs_reporting_date {
+    label: "Cohort Flag vs Reporting Date"
+    group_label: "Agent Cohort"
+    type: duration
+    intervals: [day, week, month]
+    sql_start: ${agent_cohort_starting_flag} ;;
+    sql_end: ${reporting_date_date} ;;
+    description: "Time between agent cohort starting flag and reporting_date"
+  }
+
+#}
+
 #################
 #--- MEASURES ---#
 #################

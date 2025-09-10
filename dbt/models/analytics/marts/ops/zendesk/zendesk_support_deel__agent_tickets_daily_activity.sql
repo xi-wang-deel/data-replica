@@ -47,6 +47,8 @@ final as (
 
         -- Dates
         a.d_date as reporting_date,
+        u.agent_cohort as agent_cohort,
+        u.agent_cohort_starting_flag as agent_cohort_starting_flag,
 
         -- Numerics
 

@@ -112,15 +112,15 @@ models:
 
       - name: agent_cohort
         description: |
-          {{ doc("stg_zendesk_support_deel__users__agent_cohort") }}
+          {{ doc("int_zendesk_support_deel__users__agent_cohort") }}
 
       - name: agent_cohort_starting_flag
         description: |
-          {{ doc("stg_zendesk_support_deel__users__agent_cohort_starting_flag") }}
+          {{ doc("int_zendesk_support_deel__users__agent_cohort_starting_flag") }}
 
       - name: agent_cohort_flag
         description: |
-          {{ doc("stg_zendesk_support_deel__users__agent_cohort_starting_flag") }}
+          {{ doc("int_zendesk_support_deel__users__agent_cohort_starting_flag") }}
 
       - name: evaluation_time
         description: |

@@ -33,7 +33,15 @@ Profile type of the user
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__users__employee_start_date %}
-Start date of the employee from Deel admin
+Employment start date sourced from HRIS profiles (work_email match). Represents the worker’s first day according to HR data.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__users__agent_cohort %}
+Cohort week for the agent, computed as week-truncated `employee_start_date` (HRIS-based) and only for roles agent/admin.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__users__agent_cohort_starting_flag %}
+Four-week training completion flag for agents/admin, computed as week-truncated `employee_start_date + 4 weeks`.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__users__agent_department %}

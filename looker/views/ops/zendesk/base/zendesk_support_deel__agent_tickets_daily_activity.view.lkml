@@ -141,6 +141,22 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
     description: "Calendar date"
   }
 
+  dimension: agent_cohort {
+    group_label: "Agent"
+    type: date
+    sql: ${TABLE}.agent_cohort ;;
+    description: "Cohort week for the agent, computed as week-truncated employee_start_date (HRIS-based) and only for roles agent/admin."
+  }
+
+  dimension: agent_cohort_starting_flag {
+    group_label: "Agent"
+    type: date
+    sql: ${TABLE}.agent_cohort_starting_flag ;;
+    description: "Four-week training completion flag for agents/admin, computed as week-truncated employee_start_date + 4 weeks."
+  }
+
+  # (Intentionally no derived calculations here; refined layer handles transformations)
+
   dimension: total_business_seconds_used_to_fulfill_frt_by_agent {
     type: number
     sql: ${TABLE}.total_business_seconds_used_to_fulfill_frt_by_agent ;;

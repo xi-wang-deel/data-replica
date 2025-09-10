@@ -75,9 +75,6 @@ zd_users as (
         iff(u.id in {{ automation_users_list }}, true, false) as is_automation_user,
 
         -- Dates
-        case when u.role in ('agent', 'admin') then date_trunc(week, u.custom_support_cohort_date) end as agent_cohort,
-        case when u.role in ('agent', 'admin') then date_trunc(week, dateadd(week, 4, u.custom_support_cohort_date)) end
-            as agent_cohort_starting_flag,
 
         -- Timestamps
         u.created_at,
@@ -140,8 +137,6 @@ system_user as ( -- CTE to create system user with -1 as the ID
         true as is_automation_user,
 
         -- Dates
-        null as agent_cohort,
-        null as agent_cohort_starting_flag,
 
         -- Timestamps
         null as created_at,
