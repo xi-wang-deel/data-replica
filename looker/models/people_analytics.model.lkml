@@ -331,6 +331,18 @@ explore: access_test {
 
 }
 
+explore: fact_daily_workers {
+  label: "Workers"
+  view_label: "Daily Workers"
+  description: "Daily worker status information mart combining HRIS data to track active and terminated workers."
+
+  join: dim_deel_employees_hris_cleaned {
+    view_label: "Worker Data"
+    relationship: many_to_one
+    sql_on: ${fact_daily_workers.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
+  }
+}
+
 
   ### SHARED SCHEMA EXPLORES ###
 

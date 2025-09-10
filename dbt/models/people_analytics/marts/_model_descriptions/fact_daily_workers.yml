@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: fact_daily_workers
+    config:
+      group: people
+    description: |
+      Daily worker status information mart combining HRIS data to track active and terminated workers.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - calendar_date
+            - worker_id
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+    columns:
+      - name: calendar_date
+        description: |
+          {{ doc('fact_daily_workers__calendar_date') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+
+      - name: worker_status
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_status') }}
+
+      - name: worker_start_date
+        description: |
+          {{ doc('ddd_int_workers__start_date') }}
+
+      - name: end_date
+        description: |
+          {{ doc('ddd_int_terminations__termination_end_date') }}
+
+      - name: termination_type
+        description: |
+          {{ doc('dim_terminations__termination_type') }}
+
+      - name: termination_impact
+        description: |
+          {{ doc('ddd_int_terminations__termination_impact') }}
+
+      - name: is_active
+        description: |
+          {{ doc('fact_daily_workers__is_active') }}
+
+      - name: is_terminated
+        description: |
+          {{ doc('fact_daily_workers__is_terminated') }}
+
+      - name: is_first_day
+        description: |
+          {{ doc('fact_daily_workers__is_first_day') }}
+
+      - name: is_termination_day
+        description: |
+          {{ doc('fact_daily_workers__is_termination_day') }}
+
+      - name: was_active_beginning_of_month
+        description: |
+          {{ doc('fact_daily_workers__was_active_beginning_of_month') }}
+
+      - name: was_active_beginning_of_quarter
+        description: |
+          {{ doc('fact_daily_workers__was_active_beginning_of_quarter') }}
+
+      - name: was_active_beginning_of_year
+        description: |
+          {{ doc('fact_daily_workers__was_active_beginning_of_year') }}
+
+      - name: was_active_end_of_month
+        description: |
+          {{ doc('fact_daily_workers__was_active_end_of_month') }}
+
+      - name: was_active_end_of_quarter
+        description: |
+          {{ doc('fact_daily_workers__was_active_end_of_quarter') }}
+
+      - name: was_active_end_of_year
+        description: |
+          {{ doc('fact_daily_workers__was_active_end_of_year') }}
+
+      - name: was_terminated_this_month
+        description: |
+          {{ doc('fact_daily_workers__was_terminated_this_month') }}
+
+      - name: was_terminated_this_quarter
+        description: |
+          {{ doc('fact_daily_workers__was_terminated_this_quarter') }}
+
+      - name: was_terminated_this_year
+        description: |
+          {{ doc('fact_daily_workers__was_terminated_this_year') }}
