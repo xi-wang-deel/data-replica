@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: int_deel_it_warranty_costs
+    config:
+      group: deel_it
+    description: |
+      Intermediate model that calculates warranty costs for rental and purchase contracts.
+      This model handles both bundled warranty costs (included in rental) and unbundled
+      warranty addon costs (purchased separately).
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_warranty_costs__contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_warranty_costs__rental_contract_id") }}
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_warranty_costs__purchase_contract_id") }}
+      - name: procurement_amount
+        description: |
+          {{ doc("int_deel_it_warranty_costs__procurement_amount") }}
+      - name: country_multiplier
+        description: |
+          {{ doc("int_deel_it_warranty_costs__country_multiplier") }}
+      - name: warranty_price
+        description: |
+          {{ doc("int_deel_it_warranty_costs__warranty_price") }}
+      - name: service_cost_prc_of_purchase
+        description: |
+          {{ doc("int_deel_it_warranty_costs__service_cost_prc_of_purchase") }}
+      - name: fx_rate_to_usd
+        description: |
+          {{ doc("int_deel_it_warranty_costs__fx_rate_to_usd") }}
+      - name: rental_length
+        description: |
+          {{ doc("int_deel_it_warranty_costs__rental_length") }}
+      - name: warranty_months
+        description: |
+          {{ doc("int_deel_it_warranty_costs__warranty_months") }}
+      - name: warranty_failure_severity
+        description: |
+          {{ doc("int_deel_it_warranty_costs__warranty_failure_severity") }}
+      - name: failure_rate
+        description: |
+          {{ doc("int_deel_it_warranty_costs__failure_rate") }}
+      - name: has_purchased_unbundled_warranty
+        description: |
+          {{ doc("int_deel_it_warranty_costs__has_purchased_unbundled_warranty") }}
+      - name: unbundled_warranty_cost_usd
+        description: |
+          {{ doc("int_deel_it_warranty_costs__unbundled_warranty_cost_usd") }}
+      - name: bundled_warranty_cost_usd
+        description: |
+          {{ doc("int_deel_it_warranty_costs__bundled_warranty_cost_usd") }}
+      - name: warranty_cost_usd
+        description: |
+          {{ doc("int_deel_it_warranty_costs__warranty_cost_usd") }}

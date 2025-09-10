@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_deel_it_financing_costs
+    config:
+      group: deel_it
+    description: |
+      Intermediate model that calculates financing costs for rental contracts.
+      This model applies financing cost uplifts based on payment schema and rental length
+      to determine the additional cost of financing equipment rentals.
+    columns:
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_financing_costs__rental_contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: financing_cost_usd
+        description: |
+          {{ doc("int_deel_it_financing_costs__financing_cost_usd") }}
+

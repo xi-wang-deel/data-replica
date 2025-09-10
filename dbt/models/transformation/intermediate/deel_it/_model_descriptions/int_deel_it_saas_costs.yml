@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_deel_it_saas_costs
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that calculates SaaS costs based on TCV from services. 
+      This model applies a 10% cost rate to SaaS Total Contract Value (TCV) 
+      to estimate the cost of goods sold for SaaS services.
+
+    columns:
+      - name: invoice_entry_id
+        description: |
+          {{ doc("int_deel_it_saas_costs__invoice_entry_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: tcv_usd
+        description: |
+          {{ doc("int_deel_it_saas_costs__tcv_usd") }}
+
+      - name: saas_cost_usd
+        description: |
+          {{ doc("int_deel_it_saas_costs__saas_cost_usd") }}
+

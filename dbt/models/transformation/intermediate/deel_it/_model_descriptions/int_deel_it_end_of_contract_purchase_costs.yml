@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: int_deel_it_end_of_contract_purchase_costs
+    config:
+      group: deel_it
+    description: |
+      Intermediate model that calculates end of contract purchase costs for rental contracts.
+      This model determines the cost when customers purchase equipment at the end of rental
+      based on residual values and procurement amounts.
+    columns:
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_end_of_contract_purchase_costs__rental_contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_end_of_contract_purchase_costs__contract_id") }}
+      - name: ended_on
+        description: |
+          {{ doc("int_deel_it_end_of_contract_purchase_costs__ended_on") }}
+      - name: procurement_amount
+        description: |
+          {{ doc("int_deel_it_end_of_contract_purchase_costs__procurement_amount") }}
+      - name: procurement_currency
+        description: |
+          {{ doc("int_deel_it_end_of_contract_purchase_costs__procurement_currency") }}
+      - name: residual_value_pct
+        description: |
+          {{ doc("int_deel_it_end_of_contract_purchase_costs__residual_value_pct") }}
+      - name: fx_rate_to_usd
+        description: |
+          {{ doc("int_deel_it_end_of_contract_purchase_costs__fx_rate_to_usd") }}
+      - name: end_of_contract_purchase_cost_usd
+        description: |
+          {{ doc("int_deel_it_end_of_contract_purchase_costs__end_of_contract_purchase_cost_usd") }}
+
