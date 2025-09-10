@@ -1,7 +1,7 @@
 view: gong_user_activities {
   sql_table_name:
-   -- if dev -- dev_analytics.sales.gong_scorecard
-   -- if prod -- analytics.sales.gong_scorecard
+   -- if dev -- dev_analytics.sales.gong_user_activities
+   -- if prod -- analytics.sales.gong_user_activities
    ;;
 
 ##################
