@@ -139,7 +139,8 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         w.tms_fee_usd,
         w.extra_cost_usd,
         case
-            when adjusted_type in ('DBC_FUNDING_TO_GB_TRANSFER') then 'dbc_balance'
+            when cb.adjusted_type in ('MANUAL_ADJUSTMENT') and cb.currency = 'USD' and fbt.fee_balance_transaction_id is not null
+                then 'dbc_balance'
             when cb.adjusted_type = 'BALANCE_TRANSFER' then 'payments_transaction_allocations'
             when cb.adjusted_type in ('EOR_FUNDING_PAY_OUT') and cs.invoice_id is not null then 'dim_credit_notes'
             when cb.adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT') then 'fintech__margin_payin'
