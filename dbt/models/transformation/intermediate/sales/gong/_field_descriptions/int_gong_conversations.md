@@ -28,6 +28,10 @@ Salesforce user ID of the conversation owner
 List of the Salesforce account IDs associated with the conversation (based on contexts data)
 {% enddocs %}
 
+{% docs int_gong_conversations__salesforce_account_name_list %}
+List of the Salesforce account names associated with the conversation (based on contexts data)
+{% enddocs %}
+
 {% docs int_gong_conversations__call_duration_minutes %}
 The difference, in minutes, between start_datetime and end_datetime
 {% enddocs %}

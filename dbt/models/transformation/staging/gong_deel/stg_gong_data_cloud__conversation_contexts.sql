@@ -12,6 +12,7 @@ with final as (
         {{ dbt_utils.generate_surrogate_key(['conversation_key', 'object_id']) }} as unique_key,
         conversation_key,
         object_id,
+        mapped_fields_snapshot:name::string as salesforce_account_name,
 
         -- Strings
         object_type,

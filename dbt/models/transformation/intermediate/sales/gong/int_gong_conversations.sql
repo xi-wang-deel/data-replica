@@ -125,10 +125,11 @@ conversation_participants as (
             'invitee', -- for non-hosted calls
             'organizer', 'required', 'optional' -- for meetings only
         )
-    -- Removing payspace users using both payspace and deel emails on the same conversation
-    and participant_email not like '%payspace%'
+        -- Removing payspace users using both payspace and deel emails on the same conversation
+        and participant_email not like '%payspace%'
     -- The same participant can join both as attendee & invitee so we just take the name once
-    qualify row_number() over (partition by conversation_key, participant_email
+    qualify row_number() over (
+        partition by conversation_key, participant_email
         order by
             case
                 when participant_type = 'attendee' then 1 -- Highest priority
@@ -169,17 +170,21 @@ conversation_participants_agg as (
         listagg(participant_email, ' | ') within group (order by salesforce_user_id) as participant_email_list,
         listagg(salesforce_user_id, ' | ') within group (order by salesforce_user_id) as salesforce_user_id_list,
         listagg(
-            case when participant_email not like '%deel%'
-                then coalesce(participant_email,'') 
-                        || ' ( Management level: ' || coalesce(management_level_enriched,'Unknown') 
-                        || ' / Poc level: ' || coalesce(poc_level::string,'Unknown') || ')'
+            case
+                when participant_email not like '%deel%'
+                    then
+                        coalesce(participant_email, '')
+                        || ' ( Management level: ' || coalesce(management_level_enriched, 'Unknown')
+                        || ' / Poc level: ' || coalesce(poc_level::string, 'Unknown') || ')'
             end, ' | '
         ) within group (order by salesforce_user_id) as external_participants_enriched,
         listagg(
-            case when participant_email like '%deel%'
-                then coalesce(participant_email, '')
-                || ' (Participant Type: ' || participant_type || ')'
-                || ' (SF ID: ' || salesforce_user_id || ')'
+            case
+                when participant_email like '%deel%'
+                    then
+                        coalesce(participant_email, '')
+                        || ' (Participant Type: ' || participant_type || ')'
+                        || ' (SF ID: ' || salesforce_user_id || ')'
             end, ' | '
         ) within group (order by salesforce_user_id) as internal_participants,
         count(distinct participant_name) as number_of_attendees,
@@ -191,6 +196,7 @@ conversation_participants_agg as (
 conversation_contexts as (
     select
         conversation_key,
+        listagg(salesforce_account_name, ' | ') within group (order by object_id) as salesforce_account_name_list,
         listagg(object_id, ' | ') within group (order by object_id) as salesforce_account_id_list
     from {{ ref('stg_gong_data_cloud__conversation_contexts') }}
     where
@@ -204,6 +210,7 @@ final as (
         gc.* exclude (owner_id),
         gc.owner_id,
         cp.salesforce_user_id as owner_salesforce_user_id,
+        cc.salesforce_account_name_list,
         cc.salesforce_account_id_list,
         cr.call_language,
         cr.call_duration_minutes,
@@ -213,7 +220,7 @@ final as (
         cpa.salesforce_user_id_list,
         cpa.number_of_attendees,
         cpa.number_of_deel_attendees,
-        iff(number_of_attendees = number_of_deel_attendees, true, false) as only_deel_attendees
+        iff(cpa.number_of_attendees = cpa.number_of_deel_attendees, true, false) as only_deel_attendees
     from gong_conversations as gc
         left join call_recordings as cr
             on gc.conversation_key = cr.conversation_key

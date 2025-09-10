@@ -50,6 +50,9 @@ models:
       - name: salesforce_account_id_list
         description: |
           {{ doc("int_gong_conversations__salesforce_account_id_list") }}
+      - name: salesforce_account_name_list
+        description: |
+          {{ doc("int_gong_conversations__salesforce_account_name_list") }}
       - name: call_language
         description: |
           {{ doc("stg_gong_data_cloud__call_recordings__call_language") }}
