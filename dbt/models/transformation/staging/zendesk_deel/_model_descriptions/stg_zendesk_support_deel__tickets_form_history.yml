@@ -1,49 +1,51 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__tickets_form_history
+- name: stg_zendesk_support_deel__tickets_form_history
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Returns a list of ticket fields for the drop-down ticket form.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_forms/
+
+  columns:
+    # IDs
+  - name: unique_key
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__unique_key") }}
+    data_tests:
+      - not_null
+      - unique
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: form_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__form_id") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+    # Strings
+  - name: name
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__name") }}
 
-      Returns a list of ticket fields for the drop-down ticket form.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_forms/
+  - name: display_name
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__display_name") }}
 
-    columns:
-      - name: unique_key
-        description: |
-          {{ doc("zendesk_support_deel_tickets_form_history__unique_key") }}
-        data_tests:
-          - not_null
-          - unique
+    # Booleans
+  - name: is_end_user_visible
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__is_end_user_visible") }}
 
-      - name: form_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets_form_history__form_id") }}
+  - name: is_active
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__is_active") }}
 
-      - name: name
-        description: |
-          {{ doc("zendesk_support_deel_tickets__name") }}
+    # Timestamps
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__updated_at") }}
 
-      - name: display_name
-        description: |
-          {{ doc("zendesk_support_deel_tickets_form_history__display_name") }}
-
-      - name: is_end_user_visible
-        description: |
-          {{ doc("zendesk_support_deel_tickets_form_history__is_end_user_visible") }}
-
-      - name: is_active
-        description: |
-          {{ doc("zendesk_support_deel_tickets_form_history__is_active") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("zendesk_support_deel_tickets_form_history__updated_at") }}
-
-      - name: created_at
-        description: |
-          {{ doc("zendesk_support_deel_tickets_form_history__created_at") }}
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__created_at") }}

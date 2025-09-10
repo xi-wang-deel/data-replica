@@ -1,21 +1,28 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__ticket_macro_reference
-    config:
-      group: customer_success
-    description: |
-      Data Owner: Javier Gamboa, CX Data
+- name: stg_zendesk_support_deel__ticket_macro_reference
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+    Staging model for Zendesk Support Ticket Macro References, storing the relationship between tickets and macros along with creation timestamps.  
 
-      Slack Channel ID: C0514AZSN9Z
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  columns:
+      # IDs
+    - name: ticket_macro_reference_id
+      description: |
+        {{ doc("stg_zendesk_support_deel__ticket_macro_reference__ticket_macro_reference_id") }}
+      data_tests:
+        - unique
+        - not_null
 
-    columns:
-      - name: ticket_macro_reference_id
-        data_tests:
-          - unique
-          - not_null
+    - name: macro_id
+      description: |
+        {{ doc("stg_zendesk_support_deel__ticket_macro_reference__macro_id") }}
 
-      - name: macro_id
-      - name: created_at
+      # Timestamps
+    - name: created_at
+      description: |
+        {{ doc("stg_zendesk_support_deel__ticket_macro_reference__created_at") }}

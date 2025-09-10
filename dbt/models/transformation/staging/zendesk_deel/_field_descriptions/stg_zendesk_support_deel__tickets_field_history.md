@@ -1,25 +1,41 @@
 # stg_zendesk_support_deel__tickets_field_history
 
-{% docs zendesk_support_deel_tickets_field_history__field_name %} 
-Shows the name for the updated field
+## IDs
+
+{% docs stg_zendesk_support_deel__tickets_field_history__unique_key %}
+Model Primary Key (ticket id, field name, updated at)
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_field_history__updated %} 
-Timestamp for the moment the update happened
+{% docs stg_zendesk_support_deel__tickets_field_history__ticket_id %}
+Unique identifier for Ticket (VARCHAR)
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_field_history__is_update_active %} 
-Boolean indicating if this field update is still active
-{% enddocs %}
-
-{% docs zendesk_support_deel_tickets_field_history___fivetran_synced %} 
-Timestamp for the moment the fivetran sync happened
-{% enddocs %}
-
-{% docs zendesk_support_deel_tickets_field_history__user_id %} 
+{% docs stg_zendesk_support_deel__tickets_field_history__user_id %}
 Unique identifier of the user that triggered the change
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_field_history__unique_key %} 
-Unique key of model (ticket id, field name, updated at)
+## Strings
+
+{% docs stg_zendesk_support_deel__tickets_field_history__field_name %}
+Shows the name for the updated field
+{% enddocs %}
+
+{% docs stg_zendesk_support_deel__tickets_field_history__value %}
+Description for Value (VARCHAR)
+{% enddocs %}
+
+## Boolean
+
+{% docs stg_zendesk_support_deel__tickets_field_history__is_update_active %}
+True if update is still active
+{% enddocs %}
+
+## Timestamps
+
+{% docs stg_zendesk_support_deel__tickets_field_history__updated %}
+Timestamp for the moment the update happened
+{% enddocs %}
+
+{% docs stg_zendesk_support_deel__tickets_field_history___fivetran_synced %}
+Timestamp for the moment the fivetran sync happened
 {% enddocs %}

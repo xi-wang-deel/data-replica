@@ -1,61 +1,63 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__organizations
+- name: stg_zendesk_support_deel__organizations
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Just as agents can be segmented into groups in Zendesk Support, your customers (end-users) can be segmented into organizations. You can manually assign customers to an organization or automatically assign them to an organization by their email address domain. Organizations can be used in business rules to route tickets to groups of agents or to send email notifications.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/organizations/organizations/
+
+  columns:
+    # IDs
+  - name: organization_id
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__organizations__organization_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: external_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__external_id") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  - name: group_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__group_id") }}
 
-      Just as agents can be segmented into groups in Zendesk Support, your customers (end-users) can be segmented into organizations. You can manually assign customers to an organization or automatically assign them to an organization by their email address domain. Organizations can be used in business rules to route tickets to groups of agents or to send email notifications.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/organizations/organizations/
+    # Strings
+  - name: details
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__details") }}
 
-    columns:
-      - name: organization_id
-        description: |
-          {{ doc("zendesk_support_deel_organizations__organization_id") }}
-        data_tests:
-          - unique
-          - not_null
+  - name: name
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__name") }}
 
-      - name: created_at
-        description: |
-          {{ doc("zendesk_support_deel_organizations__created_at") }}
+  - name: notes
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__notes") }}
 
-      - name: details
-        description: |
-          {{ doc("zendesk_support_deel_organizations__details") }}
+  - name: url
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__url") }}
 
-      - name: external_id
-        description: |
-          {{ doc("zendesk_support_deel_organizations__external_id") }}
+    # Booleans
+  - name: is_shared_comments
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__is_shared_comments") }}
 
-      - name: name
-        description: |
-          {{ doc("zendesk_support_deel_organizations__name") }}
+  - name: is_shared_tickets
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__is_shared_tickets") }}
 
-      - name: notes
-        description: |
-          {{ doc("zendesk_support_deel_organizations__notes") }}
+    # Timestamps
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__created_at") }}
 
-      - name: is_shared_comments
-        description: |
-          {{ doc("zendesk_support_deel_organizations__is_shared_comments") }}
-
-      - name: is_shared_tickets
-        description: |
-          {{ doc("zendesk_support_deel_organizations__is_shared_tickets") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("zendesk_support_deel_organizations__updated_at") }}
-
-      - name: url
-        description: |
-          {{ doc("zendesk_support_deel_organizations__url") }}
-
-      - name: group_id
-        description: |
-          {{ doc("zendesk_support_deel_groups__group_id") }}
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__updated_at") }}

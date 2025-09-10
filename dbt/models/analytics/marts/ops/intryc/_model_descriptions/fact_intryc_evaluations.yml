@@ -90,19 +90,19 @@ models:
 
       - name: pod_affiliation
         description: |
-          {{ doc("zendesk_support_deel_users__pod_affiliation") }}
+          {{ doc("stg_zendesk_support_deel__users__pod_affiliation") }}
 
       - name: agent_age
         description: |
-          {{ doc("zendesk_support_deel_users__user_age") }}
+          {{ doc("stg_zendesk_support_deel__users__user_age") }}
 
       - name: agent_cohort
         description: |
-          {{ doc("zendesk_support_deel_users__agent_cohort") }}
+          {{ doc("stg_zendesk_support_deel__users__agent_cohort") }}
 
       - name: agent_cohort_starting_flag
         description: |
-          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}
+          {{ doc("stg_zendesk_support_deel__users__agent_cohort_starting_flag") }}
 
       - name: evaluation_product_question_comment
         description: |

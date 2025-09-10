@@ -115,7 +115,7 @@ models:
       - name: form_name
         data_type: string
         description: |
-                {{ doc("base_zendesk_support_deel__tickets__form_name") }}
+                {{ doc("stg_zendesk_support_deel__tickets_form_history__name") }}
 
       - name: issue_domain
         data_type: string

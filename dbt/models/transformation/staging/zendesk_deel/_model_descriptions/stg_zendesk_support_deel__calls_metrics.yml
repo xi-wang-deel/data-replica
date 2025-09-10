@@ -1,78 +1,84 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__calls_metrics
+- name: stg_zendesk_support_deel__calls_metrics
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    This model is for storing the zendesk calls details. Light transformations are performed here to make the user data ready for further data modeling.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/voice/talk-api/incremental_exports/.
+
+  columns:
+    # IDs
+  - name: call_metric_id
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__calls_metrics__call_metric_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__ticket_id") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  - name: agent_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__agent_id") }}
 
-      This model is for storing the zendesk calls details. Light transformations are performed here to make the user data ready for further data modeling.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/voice/talk-api/incremental_exports/.
+    # Strings
+  - name: direction
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__direction") }}
 
-    columns:
-      - name: call_metric_id
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__call_metric_id") }}
-        data_tests:
-          - unique
-          - not_null
+  - name: completion_status
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__completion_status") }}
 
-      - name: ticket_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+  - name: call_recording_consent
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__call_recording_consent") }}
 
-      - name: agent_id
-        description: |
-          {{ doc("zendesk_support_deel_users__user_id") }}
+    # Numerics
+  - name: duration
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__duration") }}
 
-      - name: direction
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__direction") }}
+  - name: wait_time
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__wait_time") }}
 
-      - name: completion_status
-        description: ""
+  - name: hold_time
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__hold_time") }}
 
-      - name: call_recording_consent
-        description: ""
+  - name: talk_time
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__talk_time") }}
 
-      - name: duration
-        description: ""
+  - name: time_to_answer
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__time_to_answer") }}
 
-      - name: wait_time
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__wait_time") }}
+  - name: wrap_up_time
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__wrap_up_time") }}
 
-      - name: hold_time
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__hold_time") }}
+  - name: consultation_time
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__consultation_time") }}
 
-      - name: talk_time
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__talk_time") }}
+  - name: phone_number
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__phone_number") }}
 
-      - name: time_to_answer
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__time_to_answer") }}
+    # Timestamps
 
-      - name: wrap_up_time
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__wrap_up_time") }}
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__created_at") }}
 
-      - name: consultation_time
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__consultation_time") }}
-
-      - name: phone_number
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__phone_number") }}
-
-      - name: created_at
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__created_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__updated_at") }}
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__updated_at") }}

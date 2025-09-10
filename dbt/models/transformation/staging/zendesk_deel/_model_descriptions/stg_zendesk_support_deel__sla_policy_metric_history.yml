@@ -1,48 +1,59 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__sla_policy_metric_history
-    config:
-      group: ops
+- name: stg_zendesk_support_deel__sla_policy_metric_history
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    This model is for storing the zendesk SLAs metric History .
+    Table links many-to-many SLAs & tickets and therefore has no primary key.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/business-rules/sla_policies/
+
+  columns:
+    # IDs
+  - name: unique_key
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__sla_policy_metric_history__unique_key") }}
+    data_tests:
+      - not_null
+      - unique
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: sla_policy_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_metric_history__sla_policy_id") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+    # Strings
 
-      This model is for storing the zendesk SLAs metric History .
-      Table links many-to-many SLAs & tickets and therefore has no primary key.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/business-rules/sla_policies/
+  - name: priority
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_metric_history__priority") }}
 
-    columns:
-      - name: unique_key
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__unique_key") }}
-        data_tests:
-          - not_null
-          - unique
+  - name: metric
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_metric_history__metric") }}
 
-      - name: sla_policy_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy__sla_policy_id") }}
+    # Numerics
 
-      - name: sla_policy_updated_at
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__updated_at") }}
+  - name: target_in_minutes
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_metric_history__target_in_minutes") }}
 
-      - name: priority
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__priority") }}
+  - name: index
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_metric_history__index") }}
 
-      - name: metric
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__metric") }}
+    # Booleans
+  - name: is_business_hours
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_metric_history__is_business_hours") }}
 
-      - name: target
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__target") }}
+  - name: is_latest
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_metric_history__is_latest") }}
 
-      - name: business_hours
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__business_hours") }}
+    # Timestamps
+  - name: sla_policy_updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_metric_history__sla_policy_updated_at") }}

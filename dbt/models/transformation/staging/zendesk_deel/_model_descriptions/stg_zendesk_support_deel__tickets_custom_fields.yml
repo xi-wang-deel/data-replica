@@ -1,29 +1,29 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__tickets_custom_fields
+- name: stg_zendesk_support_deel__tickets_custom_fields
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Ticket Custom Fields
+    Fivretran history documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_fields/
+
+  columns:
+    # IDs
+  - name: custom_field_id
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__tickets_custom_fields__custom_field_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+    # Strings
+  - name: title
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_custom_fields__title") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
-
-      Ticket Custom Fields
-      Fivretran history documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_fields/
-
-    columns:
-      - name: custom_field_id
-        description: |
-          {{ doc("zendesk_support_deel__tickets_custom_fields__custom_field_id") }}
-        data_tests:
-          - unique
-          - not_null
-
-      - name: title
-        description: |
-          {{ doc("zendesk_support_deel__tickets_custom_fields__title") }}
-
-      - name: type
-        description: |
-          {{ doc("zendesk_support_deel__tickets_custom_fields__type") }}
+  - name: type
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_custom_fields__type") }}

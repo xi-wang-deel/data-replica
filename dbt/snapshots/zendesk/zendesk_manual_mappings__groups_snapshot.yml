@@ -13,7 +13,7 @@ snapshots:
     columns:
       - name: group_id
         description: |
-          {{ doc("zendesk_support_deel_groups__group_id") }}
+          {{ doc("stg_zendesk_support_deel__groups__group_id") }}
         data_tests:
           - unique:
               where: "dbt_valid_to is null"
@@ -21,32 +21,32 @@ snapshots:
 
       - name: name
         description: |
-          {{ doc("zendesk_support_deel_groups__name") }}
+          {{ doc("stg_zendesk_support_deel__groups__name") }}
 
       - name: created_at
         description: |
-          {{ doc("zendesk_support_deel_groups__created_at") }}
+          {{ doc("stg_zendesk_support_deel__groups__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("zendesk_support_deel_groups__updated_at") }}
+          {{ doc("stg_zendesk_support_deel__groups__updated_at") }}
 
       - name: group_category
         description: |
-          {{ doc("zendesk_manual_mappings__groups_snapshot__group_category") }}
+          {{ doc("stg_zendesk_support_deel__groups__group_category") }}
 
       - name: group_subcategory
         description: |
-          {{ doc("zendesk_manual_mappings__groups_snapshot__group_subcategory") }}
+          {{ doc("stg_zendesk_support_deel__groups__group_subcategory") }}
 
       - name: group_status
         description: |
-          {{ doc("zendesk_manual_mappings__groups_snapshot__group_status") }}
+          {{ doc("stg_zendesk_support_deel__groups__group_status") }}
 
       - name: poc
         description: |
-          {{ doc("zendesk_manual_mappings__groups_snapshot__poc") }}
+          {{ doc("stg_zendesk_support_deel__groups__group_poc") }}
 
       - name: description
         description: |
-          {{ doc("zendesk_manual_mappings__groups_snapshot__description") }}
+          {{ doc("stg_zendesk_support_deel__groups__group_description") }}

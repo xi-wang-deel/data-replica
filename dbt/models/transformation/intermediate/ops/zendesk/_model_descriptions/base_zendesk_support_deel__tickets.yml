@@ -12,45 +12,583 @@ models:
       eg. form_name from form_id and brand_name from brand_id
 
     columns:
+      ## IDs
       - name: ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
         data_tests:
           - not_null
           - unique
 
+      - name: assignee_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__assignee_id") }}
+
+      - name: brand_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__brand_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__external_id") }}
+
+      - name: forum_topic_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__forum_topic_id") }}
+
+      - name: group_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__group_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__organization_id") }}
+
+      - name: requester_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__requester_id") }}
+
+      - name: problem_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__problem_id") }}
+
+      - name: submitter_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__submitter_id") }}
+
+      - name: ticket_form_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_form_id") }}
+
+      - name: via_source_from_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__via_source_from_id") }}
+
+      - name: sunshine_user_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__sunshine_user_id") }}
+
+      - name: sunshine_conversation_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__sunshine_conversation_id") }}
+
+      - name: ex_escalated_ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__ex_escalated_ticket_id") }}
+
+      - name: escalated_from_ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__escalated_from_ticket_id") }}
+
       - name: transferred_from_ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__transferred_from_ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__transferred_from_ticket_id") }}
 
       - name: follow_up_from_ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__follow_up_from_ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__follow_up_from_ticket_id") }}
 
-      - name: seconds_spent_on_last_ticket_update
+      - name: fin_crime_escalated_ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__seconds_spent_on_last_ticket_update") }}
+          {{ doc("stg_zendesk_support_deel__tickets__fin_crime_escalated_ticket_id") }}
 
-      - name: total_seconds_spent_on_ticket
+      - name: payroll_escalated_ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__total_seconds_spent_on_ticket") }}
+          {{ doc("stg_zendesk_support_deel__tickets__payroll_escalated_ticket_id") }}
+
+      - name: legal_escalated_ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__legal_escalated_ticket_id") }}
+
+      - name: mobility_escalated_ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__mobility_escalated_ticket_id") }}
+
+      - name: global_payroll_escalated_ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__global_payroll_escalated_ticket_id") }}
+
+      - name: escalator_user_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__escalator_user_id") }}
+
+      - name: side_ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__side_ticket_id") }}
+
+      - name: deel_ai_conversation_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__deel_ai_conversation_id") }}
+
+      - name: zowie_conversation_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__zowie_conversation_id") }}
+
+      - name: escalated_side_ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__escalated_side_ticket_id") }}
+
+      ## Strings
+      - name: description
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__description") }}
+
+      - name: priority
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__priority") }}
+
+      - name: recipient_email
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__recipient_email") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__status") }}
+
+      - name: subject
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__subject") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__type") }}
+
+      - name: url
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__url") }}
+
+      - name: via_source_from_title
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__via_source_from_title") }}
+
+      - name: relationship_to_source
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__relationship_to_source") }}
+
+      - name: user_role_in_admin
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__user_role_in_admin") }}
+
+      - name: issue_type
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__issue_type") }}
+
+      - name: entry_point
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__entry_point") }}
+
+      - name: requester_country
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__requester_country") }}
+
+      - name: employee_country
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__employee_country") }}
+
+      - name: employee_country_enterprise
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__employee_country_enterprise") }}
+
+      - name: support_internal_help_request_type
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__support_internal_help_request_type") }}
+
+      - name: opening_team_identity
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__opening_team_identity") }}
+
+      - name: what_is_your_request_or_inquiry_related_to
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__what_is_your_request_or_inquiry_related_to") }}
+
+      - name: what_is_the_target_pod
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__what_is_the_target_pod") }}
+
+      - name: why_did_the_user_reach_out
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__why_did_the_user_reach_out") }}
+
+      - name: csat_owner_agent_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__csat_owner_agent_id") }}
+
+      - name: csat_owner_agent_name
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__csat_owner_agent_name") }}
+
+      - name: csat_reason
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__csat_reason") }}
+
+      - name: agent_resolution
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__agent_resolution") }}
+
+      - name: other_feedback
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__other_feedback") }}
+
+      - name: agent_csat_followup
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__agent_csat_followup") }}
+
+      - name: agent_csat_score
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__agent_csat_score") }}
+
+      - name: deel_cs_csat_score
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__deel_cs_csat_score") }}
+
+      - name: agent_empathy_score
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__agent_empathy_score") }}
+
+      - name: csat_answer1
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__csat_answer1") }}
+
+      - name: csat_answer2
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__csat_answer2") }}
+
+      - name: csat_additional_feedback
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__csat_additional_feedback") }}
+
+      - name: internal_help_reason
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__internal_help_reason") }}
+
+      - name: why_sla_missed
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__why_sla_missed") }}
+
+      - name: how_easy_difficult_was_this_to_handle
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__how_easy_difficult_was_this_to_handle") }}
+
+      - name: agent_feedback
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__agent_feedback") }}
+
+      - name: what_is_the_issue_about_techops
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__what_is_the_issue_about_techops") }}
+
+      - name: explain_the_core_issue_reported_techops
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__explain_the_core_issue_reported_techops") }}
+
+      - name: od_article_efficiency
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__od_article_efficiency") }}
+
+      - name: is_there_a_relevant_open_deel_article
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__is_there_a_relevant_open_deel_article") }}
+
+      - name: is_the_relevant_information_available_in_open_deel
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__is_the_relevant_information_available_in_open_deel") }}
+
+      - name: would_you_suggest_adding_it_in_open_deel
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__would_you_suggest_adding_it_in_open_deel") }}
+
+      - name: link_to_open_deel_article_used
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__link_to_open_deel_article_used") }}
+
+      - name: was_screen_sharing_used
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__was_screen_sharing_used") }}
+
+      - name: created_half_interval
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__created_half_interval") }}
+
+      - name: created_date_category
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__created_date_category") }}
+
+      - name: timezone
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__timezone") }}
+
+      - name: destination_country
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__destination_country") }}
+
+      - name: incident_type
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__incident_type") }}
+
+      - name: reason_for_incident_and_action
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__reason_for_incident_and_action") }}
+
+      - name: incident_comment
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__incident_comment") }}
+
+      - name: what_action_is_required_from_payroll
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__what_action_is_required_from_payroll") }}
+
+      - name: choose_the_stakeholder
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__choose_the_stakeholder") }}
+
+      - name: zd_app_ai_sentiment
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__zd_app_ai_sentiment") }}
+
+      - name: zd_app_ai_sentiment_reasoning
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__zd_app_ai_sentiment_reasoning") }}
+
+      - name: zd_app_ai_summary
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__zd_app_ai_summary") }}
+
+      - name: zd_app_ai_urgency_check
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__zd_app_ai_urgency_check") }}
+
+      - name: zd_app_ai_urgency_comment_posted
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__zd_app_ai_urgency_comment_posted") }}
+
+      - name: zd_app_ai_urgency_detector_flow
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__zd_app_ai_urgency_detector_flow") }}
+
+      - name: vensure_issue_reporter_name_and_department
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__vensure_issue_reporter_name_and_department") }}
+
+      - name: vensure_escalation_topic
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__vensure_escalation_topic") }}
+
+      - name: vensure_issue_urgency
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__vensure_issue_urgency") }}
+
+      - name: manual_long_process_category
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__manual_long_process_category") }}
+
+      - name: reason_for_fast_lane
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__reason_for_fast_lane") }}
+
+      - name: proactive_call_rejection_reason
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__proactive_call_rejection_reason") }}
+
+      - name: proactive_call_rejection_reason_other
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__proactive_call_rejection_reason_other") }}
+
+      - name: credit_control_reason
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__credit_control_reason") }}
+
+      - name: long_process_tracker_status
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__long_process_tracker_status") }}
+
+      - name: long_process_workbench_tracker_value
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__long_process_workbench_tracker_value") }}
+
+      - name: long_process_sla_business_days
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__long_process_sla_business_days") }}
+
+      - name: hofy_product_area
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__hofy_product_area") }}
+
+      - name: g2n_was_the_variance_report_used
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__g2n_was_the_variance_report_used") }}
+
+      - name: g2n_why_do_we_still_need_to_escalate
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__g2n_why_do_we_still_need_to_escalate") }}
+
+      - name: g2n_what_was_the_reason_provided
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__g2n_what_was_the_reason_provided") }}
+
+      - name: g2n_have_you_been_overpaid_or_underpaid
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__g2n_have_you_been_overpaid_or_underpaid") }}
 
       - name: escalation_decline_reason
         description: |
-          {{ doc("zendesk_support_deel_tickets__escalation_decline_reason") }}
-          
+          {{ doc("stg_zendesk_support_deel__tickets__escalation_decline_reason") }}
+
+      - name: outbound_inbound
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__outbound_inbound") }}
+
+      - name: escalation_macro_type
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__escalation_macro_type") }}
+
+      - name: fintech_escalation_type
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__fintech_escalation_type") }}
+
+      - name: success_scale_pooled_request_type
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__success_scale_pooled_request_type") }}
+
+      - name: mobility_case_link
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__mobility_case_link") }}
+
+      - name: via_channel_raw
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__via_channel") }}
+
+      - name: via_channel
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__via_channel") }}
+
+      - name: via_channel_category
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_channels__via_channel_category") }}
+
+      - name: sf_tier
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__value") }}
+
+      - name: sf_team_size
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_field_sf_team_size_category__value") }}
+
+      - name: brand_name
+        description: |
+          {{ doc("stg_zendesk_support_deel__brands__name") }}
+
+      - name: zd_profile_type
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_field_profile_type__value") }}
+
+      - name: admin_tag
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_field_admin_tag__value") }}
+
+      - name: all_tags_aggregated
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_tag__tag") }}
+
+      - name: form_name
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_form_history__name") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_zendesk_support_deel__organizations__name") }}
+
+       ## Numerics
+      - name: zd_app_ai_sentiment_comment_count
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__zd_app_ai_sentiment_comment_count") }}
+
+      - name: seconds_spent_on_last_ticket_update
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__seconds_spent_on_last_ticket_update") }}
+
+      - name: total_seconds_spent_on_ticket
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__total_seconds_spent_on_ticket") }}
+
+      ## Booleans
+
+      - name: is_allow_channelback
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__is_allow_channelback") }}
+
+      - name: has_incidents
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__has_incidents") }}
+
+      - name: is_public
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__is_public") }}
+
+      - name: is_jira_active
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__is_jira_active") }}
+
+      - name: was_manager_involved
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__was_manager_involved") }}
+
+      - name: has_manager_reviewed
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__has_manager_reviewed") }}
+
+      - name: is_this_a_long_process
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__is_this_a_long_process") }}
+
+      - name: is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment") }}
+
+      - name: can_be_handled_by_the_support_team
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__can_be_handled_by_the_support_team") }}
+
+      - name: is_long_process_workbench_link_valid
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__is_long_process_workbench_link_valid") }}
+
+      - name: is_ae_leading_the_convo
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__is_ae_leading_the_convo") }}
+
+      - name: brand_is_active
+        description: |
+          {{ doc("stg_zendesk_support_deel__brands__is_active") }}
+
+      - name: brand_is_default
+        description: |
+          {{ doc("stg_zendesk_support_deel__brands__is_default") }}
+
       - name: is_spam_root_cause
         description: |
           {{ doc("base_zendesk_support_deel__tickets__is_spam_root_cause") }}
 
-      - name: outbound_inbound
+      - name: first_comment_is_public
         description: |
-          {{ doc("zendesk_support_deel_tickets__outbound_inbound") }}
+          {{ doc("stg_zendesk_support_deel__tickets_comments__is_public") }}
 
-      - name: via_channel_raw
+      - name: payroll_affected_employee_contract_oid
         description: |
-          {{ doc("base_zendesk_support_deel__tickets__via_channel_raw") }}
+          {{ doc("base_zendesk_support_deel__tickets__payroll_affected_employee_contract_oid") }}
+          
 
-      - name: mobility_case_link
+      ##Dates
+
+
+      ##Timestamps
+      - name: created_at
         description: |
-          {{ doc("zendesk_support_deel_tickets__mobility_case_link") }}
+          {{ doc("stg_zendesk_support_deel__tickets__created_at") }}
+
+      - name: due_at
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__due_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__updated_at") }}

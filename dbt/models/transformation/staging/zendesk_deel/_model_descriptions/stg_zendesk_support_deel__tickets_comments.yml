@@ -1,59 +1,59 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__tickets_comments
-    config:
-      group: ops
+- name: stg_zendesk_support_deel__tickets_comments
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Ticket Comment table shows all existing comments in tickets - chats not included
+    Fivretran history documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/
+
+  columns:
+    # IDs
+  - name: comment_id
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__tickets_comments__comment_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comments__ticket_id") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  - name: user_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comments__user_id") }}
 
-      Ticket Comment table shows all existing comments in tickets - chats not included
-      Fivretran history documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/
+    # Strings
+  - name: body
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comments__body") }}
 
-    columns:
-      - name: comment_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets_comments__comment_id") }}
-        data_tests:
-          - unique
-          - not_null
+  - name: via_channel
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comments__via_channel") }}
 
-      - name: ticket_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+    # Booleans
+  - name: is_facebook_comment
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comments__is_facebook_comment") }}
 
-      - name: created
-        description: |
-          {{ doc("zendesk_support_deel_tickets_comments__created") }}
+  - name: is_public
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comments__is_public") }}
 
-      - name: body
-        description: |
-          {{ doc("zendesk_support_deel_tickets_comments__body") }}
+  - name: is_tweet
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comments__is_tweet") }}
 
-      - name: facebook_comment
-        description: |
-          {{ doc("zendesk_support_deel_tickets_comments__facebook_comment") }}
+  - name: is_voice_comment
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comments__is_voice_comment") }}
 
-      - name: public
-        description: |
-          {{ doc("zendesk_support_deel_tickets_comments__public") }}
-
-      - name: tweet
-        description: |
-          {{ doc("zendesk_support_deel_tickets_comments__tweet") }}
-
-      - name: user_id
-        description: |
-          {{ doc("zendesk_support_deel_users__user_id") }}
-
-      - name: voice_comment
-        description: |
-          {{ doc("zendesk_support_deel_tickets_comments__voice_comment") }}
-
-      - name: via_channel
-        description: |
-          {{ doc("zendesk_support_deel_tickets__via_channel") }}
+    # Timestamps
+  - name: created
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comments__created") }}

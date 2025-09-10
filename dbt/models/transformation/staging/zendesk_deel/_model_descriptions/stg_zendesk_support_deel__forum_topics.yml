@@ -1,29 +1,29 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__forum_topics
+- name: stg_zendesk_support_deel__forum_topics
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    A topic represents a collection of community posts on a subject.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/help_center/help-center-api/topics/#show-topic
+
+  columns:
+    # IDs
+  - name: forum_topic_id
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__forum_topics__forum_topic_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+    # Strings
+  - name: name
+    description: |
+      {{ doc("stg_zendesk_support_deel__forum_topics__name") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
-
-      A topic represents a collection of community posts on a subject.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/help_center/help-center-api/topics/#show-topic
-
-    columns:
-      - name: forum_topic_id
-        description: |
-          {{ doc("zendesk_support_deel_forum_topics__forum_topic_id") }}
-        data_tests:
-          - unique
-          - not_null
-
-      - name: name
-        description: |
-          {{ doc("zendesk_support_deel_forum_topics__name") }}
-
-      - name: description
-        description: |
-          {{ doc("zendesk_support_deel_forum_topics__description") }}
+  - name: description
+    description: |
+      {{ doc("stg_zendesk_support_deel__forum_topics__description") }}

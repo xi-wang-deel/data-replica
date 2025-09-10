@@ -1,29 +1,28 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__organizations_members
+- name: stg_zendesk_support_deel__organizations_members
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    A membership links a user to an organization. Organizations can have many users. Users can be in many organizations if the account supports multiple organizations. You can use the API to list users in an organization, and reassign organization members.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/organizations/organization_memberships/
+
+  columns:
+    # IDs
+  - name: organization_member_id
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__organizations_members__organization_member_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: user_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations_members__organization_member_id") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
-
-      A membership links a user to an organization. Organizations can have many users. Users can be in many organizations if the account supports multiple organizations. You can use the API to list users in an organization, and reassign organization members.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/organizations/organization_memberships/
-
-    columns:
-      - name: organization_member_id
-        description: |
-          {{ doc("zendesk_support_deel_organizations_members__organization_member_id") }}
-        data_tests:
-          - unique
-          - not_null
-
-      - name: user_id
-        description: |
-          {{ doc("zendesk_support_deel_users__user_id") }}
-
-      - name: organization_id
-        description: |
-          {{ doc("zendesk_support_deel_organizations__organization_id") }}
+  - name: organization_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__organization_id") }}

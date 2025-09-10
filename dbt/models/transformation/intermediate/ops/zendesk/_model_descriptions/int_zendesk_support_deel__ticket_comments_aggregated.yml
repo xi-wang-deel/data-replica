@@ -11,7 +11,7 @@ models:
     columns:
       - name: ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
         data_tests:
           - not_null
           - unique

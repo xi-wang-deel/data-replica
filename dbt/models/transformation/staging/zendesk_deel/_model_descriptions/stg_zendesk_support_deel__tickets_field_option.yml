@@ -1,37 +1,38 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__tickets_field_option
+- name: stg_zendesk_support_deel__tickets_field_option
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Returns a list of custom ticket field options for the given drop-down ticket field.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_fields/#list-ticket-field-options
+
+  columns:
+    # IDs
+  - name: unique_key
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__tickets_field_option__unique_key") }}
+    data_tests:
+      - not_null
+      - unique
+      
+  - name: ticket_custom_field_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_option__ticket_custom_field_id") }}
 
-      Slack Channel ID: C0514AZSN9Z
+    # Strings
+  - name: name
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_option__name") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  - name: value
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_option__value") }}
 
-      Returns a list of custom ticket field options for the given drop-down ticket field.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_fields/#list-ticket-field-options
-
-    columns:
-      - name: unique_key
-        description: |
-          {{ doc("zendesk_support_deel_tickets_field_option__unique_key") }}
-        data_tests:
-          - not_null
-          - unique
-
-      - name: default
-        description: |
-          {{ doc("zendesk_support_deel_tickets_field_option__default") }}
-
-      - name: name
-        description: |
-          {{ doc("zendesk_support_deel_tickets_field_option__name") }}
-
-      - name: value
-        description: |
-          {{ doc("zendesk_support_deel_tickets_field_option__value") }}
-
-      - name: ticket_custom_field_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets_field_option__ticket_custom_field_id") }}
+    # Booleans
+  - name: is_default
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_option__is_default") }}

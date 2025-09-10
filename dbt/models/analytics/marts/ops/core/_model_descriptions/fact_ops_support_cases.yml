@@ -11,7 +11,7 @@ models:
     columns:
       - name: deel_ai_conversation_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__deel_ai_conversation_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__deel_ai_conversation_id") }}
 
       - name: final_linked_id
         description: |

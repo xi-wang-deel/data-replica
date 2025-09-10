@@ -11,22 +11,23 @@ models:
         Base model on a sla x ticket granularity. It tracks each SLA that is applied to a ticket and when it is fulfilled/breached
 
     columns:
+      # IDs
+      - name: unique_key
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ticket_id
+        description: |
+          {{ doc("stg_api_zendesk_support_deel__all_metric_events__ticket_id") }}
+
       - name: instance_id
         description: |
           {{ doc("base_zendesk_support_deel__slas__instance_id") }}
 
-      - name: ticket_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
-
-      - name: business_minutes_used_to_fulfill_sla
-        description: |
-          {{ doc("base_zendesk_support_deel__slas__business_minutes_used_to_fulfill_sla") }}
-
-      - name: calendar_minutes_used_to_fullfill_sla
-        description: |
-          {{ doc("base_zendesk_support_deel__slas__calendar_minutes_used_to_fullfill_sla") }}
-
+      # Strings
       - name: metric
         description: |
           {{ doc("base_zendesk_support_deel__slas__metric") }}
@@ -35,29 +36,41 @@ models:
         description: |
           {{ doc("base_zendesk_support_deel__slas__sla_name") }}
 
+      # Numerics
       - name: sla_target_in_minutes
         description: |
           {{ doc("base_zendesk_support_deel__slas__sla_target_in_minutes") }}
 
-      - name: unique_key
+      - name: calendar_minutes_used_to_fullfill_sla
         description: |
-          {{ doc("base_zendesk_support_deel__slas__unique_key") }}
-        data_tests:
-          - unique
-          - not_null
+          {{ doc("base_zendesk_support_deel__slas__calendar_minutes_used_to_fullfill_sla") }}
 
-      - name: last_status_update_at
+      - name: business_minutes_used_to_fulfill_sla
         description: |
-          {{ doc("base_zendesk_support_deel__slas__last_status_update_at") }}
+          {{ doc("base_zendesk_support_deel__slas__business_minutes_used_to_fulfill_sla") }}
 
+      # Booleans
+      # (none yet)
+
+      # Dates
+      # (none yet)
+
+      # Timestamps
       - name: sla_applied_at
         description: |
           {{ doc("base_zendesk_support_deel__slas__sla_applied_at") }}
+
+      - name: sla_fullfilled_at
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__sla_fullfilled_at") }}
 
       - name: sla_breached_at
         description: |
           {{ doc("base_zendesk_support_deel__slas__sla_breached_at") }}
 
-      - name: sla_fullfilled_at
+      - name: last_status_update_at
         description: |
-          {{ doc("base_zendesk_support_deel__slas__sla_fullfilled_at") }}
+          {{ doc("base_zendesk_support_deel__slas__last_status_update_at") }}
+
+      # Semi-structured data
+

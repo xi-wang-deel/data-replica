@@ -16,7 +16,7 @@ models:
 
       - name: csat_owner_agent_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__csat_owner_agent_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__csat_owner_agent_id") }}
 
       - name: top_agent_by_assigned_time_id
         description: |

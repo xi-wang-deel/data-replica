@@ -11,6 +11,7 @@ with final as (
     select distinct
 
         -- IDs
+        audit_history_key,
         audit_id,
         ticket_id,
         event_id,
@@ -22,13 +23,11 @@ with final as (
         actor_id,
         external_message_id,
         support_attachment_id,
-        audit_history_key,
 
         -- Strings
         actor_name,
         actor_type,
         event_type,
-        status_ts,
         reason,
         status,
         type,
@@ -43,6 +42,7 @@ with final as (
         filename,
 
         -- Numerics
+        status_ts,
 
         -- Booleans
         is_history_context,

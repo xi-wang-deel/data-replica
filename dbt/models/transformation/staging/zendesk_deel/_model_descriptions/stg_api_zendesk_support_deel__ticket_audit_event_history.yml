@@ -1,145 +1,155 @@
 version: 2
 
 models:
-  - name: stg_api_zendesk_support_deel__ticket_audit_event_history
-    config:
-      group: ops
+- name: stg_api_zendesk_support_deel__ticket_audit_event_history
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Audits are a read-only history of all updates to a ticket. When a ticket is updated in Zendesk Support, an audit is stored. Each audit represents a single update to the ticket. An update can consist of one or more events.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/
+
+  columns:
+    # IDs
+  - name: audit_history_key
     description: |
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__audit_history_key") }}
+    data_tests:
+    - {'unique': {'where': "updated_at >= current_date - interval '30 days'"}}
+    - {'not_null': {'where': "updated_at >= current_date - interval '30 days'"}}
 
-      Audits are a read-only history of all updates to a ticket. When a ticket is updated in Zendesk Support, an audit is stored. Each audit represents a single update to the ticket. An update can consist of one or more events.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/
+  - name: audit_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__audit_id") }}
 
-    columns:
-      - name: audit_id
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit__audit_id") }}
+  - name: ticket_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__ticket_id") }}
 
-      - name: ticket_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+  - name: event_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__event_id") }}
 
-      - name: event_id
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__event_id") }}
+  - name: chat_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__chat_id") }}
 
-      - name: chat_id
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__chat_id") }}
+  - name: message_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__message_id") }}
 
-      - name: message_id
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__message_id") }}
+  - name: chat_index
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__chat_index") }}
 
-      - name: chat_index
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__chat_index") }}
+  - name: parent_message_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__parent_message_id") }}
 
-      - name: parent_message_id
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__parent_message_id") }}
+  - name: visitor_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__visitor_id") }}
 
-      - name: visitor_id
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__visitor_id") }}
+  - name: actor_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__actor_id") }}
 
-      - name: actor_id
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__actor_id") }}
+  - name: external_message_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__external_message_id") }}
 
-      - name: external_message_id
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__external_message_id") }}
+  - name: support_attachment_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__support_attachment_id") }}
 
-      - name: support_attachment_id
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__support_attachment_id") }}
+    # Strings
 
-      - name: actor_name
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__actor_name") }}
+  - name: actor_name
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__actor_name") }}
 
-      - name: actor_type
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__actor_type") }}
+  - name: actor_type
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__actor_type") }}
 
-      - name: event_type
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__event_type") }}
+  - name: event_type
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__event_type") }}
 
-      - name: status_ts
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__status_ts") }}
+  - name: reason
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__reason") }}
 
-      - name: reason
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__reason") }}
+  - name: status
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__status") }}
 
-      - name: status
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__status") }}
+  - name: type
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__type") }}
 
-      - name: type
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__type") }}
+  - name: original_message_type
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__original_message_type") }}
 
-      - name: original_message_type
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__original_message_type") }}
+  - name: message
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__message") }}
 
-      - name: message
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__message") }}
+  - name: mime_type
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__mime_type") }}
 
-      - name: original_message
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__original_message") }}
+  - name: size
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__size") }}
 
-      - name: is_history_context
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__is_history_context") }}
+  - name: options
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__options") }}
 
-      - name: mime_type
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__mime_type") }}
+  - name: support_upload_token
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__support_upload_token") }}
 
-      - name: tags
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__tags") }}
+  - name: message_source
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__message_source") }}
 
-      - name: size
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__size") }}
+  - name: url
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__url") }}
 
-      - name: options
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__options") }}
+  - name: filename
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__filename") }}
 
-      - name: support_upload_token
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__support_upload_token") }}
+    # Numerics
+  - name: status_ts
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__status_ts") }}
 
-      - name: message_source
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__message_source") }}
+    # Booleans
+  - name: is_history_context
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__is_history_context") }}
 
-      - name: url
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__url") }}
+    # Timestamps
+  - name: timestamp
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__timestamp") }}
 
-      - name: filename
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__filename") }}
+  - name: updated_at
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__updated_at") }}
 
-      - name: updated_at
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__updated_at") }}
+    # Semi-structured data
 
-      - name: audit_history_key
-        description: |
-          {{ doc("api_zendesk_support_deel__ticket_audit_event_history__audit_history_key") }}
-        data_tests:
-          - unique:
-              where: "updated_at >= current_date - interval '30 days'"
-          - not_null:
-              where: "updated_at >= current_date - interval '30 days'"
+  - name: original_message
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__original_message") }}
+
+  - name: tags
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__ticket_audit_event_history__tags") }}

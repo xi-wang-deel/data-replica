@@ -1,68 +1,78 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__groups
-    config:
-      group: ops
+- name: stg_zendesk_support_deel__groups
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    When support requests arrive in Zendesk Support, they can be assigned to a group. Groups serve as the core element of ticket workflow; support agents are organized into groups and tickets can be assigned to a group only, or to an assigned agent within a group. A ticket can never be assigned to an agent without also being assigned to a group.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/groups/groups/
+
+  columns:
+    # IDs
+  - name: group_id
     description: |
+      {{ doc("stg_zendesk_support_deel__groups__group_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+    # Strings
+  - name: name
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__name") }}
 
-      When support requests arrive in Zendesk Support, they can be assigned to a group. Groups serve as the core element of ticket workflow; support agents are organized into groups and tickets can be assigned to a group only, or to an assigned agent within a group. A ticket can never be assigned to an agent without also being assigned to a group.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/groups/groups/
+  - name: url
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__url") }}
 
-    columns:
-      - name: group_id
-        description: |
-          {{ doc("zendesk_support_deel_groups__group_id") }}
-        data_tests:
-          - unique
-          - not_null
+  - name: group_status
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__group_status") }}
 
-      - name: created_at
-        description: |
-          {{ doc("zendesk_support_deel_groups__created_at") }}
+  - name: ops_department
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__ops_department") }}
 
-      - name: name
-        description: |
-          {{ doc("zendesk_support_deel_groups__name") }}
+  - name: group_category
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__group_category") }}
 
-      - name: updated_at
-        description: |
-          {{ doc("zendesk_support_deel_groups__updated_at") }}
+  - name: group_subcategory
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__group_subcategory") }}
 
-      - name: url
-        description: |
-          {{ doc("zendesk_support_deel_groups__url") }}
+  - name: operational_unit
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__operational_unit") }}
 
-      - name: group_status
-        description: |
-          {{ doc("zendesk_support_deel_groups__status") }}
+  - name: group_level
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__group_level") }}
 
-      - name: group_category
-        description: |
-          {{ doc("zendesk_support_deel_groups__group_category") }}
+  - name: group_poc
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__group_poc") }}
 
-      - name: group_subcategory
-        description: |
-          {{ doc("zendesk_support_deel_groups__group_subcategory") }}
+  - name: group_description
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__group_description") }}
 
-      - name: group_level
-        description: |
-          {{ doc("zendesk_support_deel_groups__group_level") }}
+  - name: group_subcategory_lower
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__group_subcategory_lower") }}
 
-      - name: group_poc
-        description: |
-          {{ doc("zendesk_support_deel_groups__group_poc") }}
+  - name: group_category_lower
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__group_category_lower") }}
 
-      - name: group_description
-        description: |
-          {{ doc("zendesk_support_deel_groups__group_description") }}
+    # Timestamps
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__created_at") }}
 
-      - name: group_category_lower
-        description: |
-          {{ doc("zendesk_support_deel_groups__group_category_lower") }}
-
-      - name: group_subcategory_lower
-        description: |
-          {{ doc("zendesk_support_deel_groups__group_subcategory_lower") }}
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__updated_at") }}

@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: playvox_deel__evaluations
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa
 
-      Slack Channel ID: 
-
-      Model Description: Table from with Playvox evaluations aggregated table.
+      Playvox evaluations aggregated table.
 
     columns:
       - name: evaluation_id
@@ -28,27 +28,31 @@ models:
 
       - name: agent
         description: |
-          {{ doc("zendesk_support_deel_users__name") }}
+          {{ doc("stg_zendesk_support_deel__users__name") }}
+
+      - name: user_status
+        description: |
+          {{ doc("stg_playvox_deel_users__status") }}
 
       - name: support_team_lead
         description: |
-          {{ doc("zendesk_support_deel_users__support_team_lead") }}
+          {{ doc("stg_zendesk_support_deel__users__support_team_lead") }}
 
       - name: pod_affiliation
         description: |
-          {{ doc("zendesk_support_deel_users__pod_affiliation") }}
+          {{ doc("stg_zendesk_support_deel__users__pod_affiliation") }}
 
       - name: team_leader
         description: |
-          {{ doc("zendesk_support_deel_users__name") }}
+          {{ doc("stg_zendesk_support_deel__users__name") }}
 
       - name: team_name
         description: |
-          {{ doc("zendesk_support_deel_users__support_team_lead") }}
+          {{ doc("stg_zendesk_support_deel__users__support_team_lead") }}
 
       - name: evaluator
         description: |
-          {{ doc("zendesk_support_deel_users__name") }}
+          {{ doc("stg_zendesk_support_deel__users__name") }}
 
       - name: platform
         description: |
@@ -76,7 +80,7 @@ models:
 
       - name: agent_age
         description: |
-          {{ doc("zendesk_support_deel_users__user_age") }}
+          {{ doc("stg_zendesk_support_deel__users__user_age") }}
 
       - name: points
         description: |
@@ -108,15 +112,15 @@ models:
 
       - name: agent_cohort
         description: |
-          {{ doc("zendesk_support_deel_users__agent_cohort") }}
+          {{ doc("stg_zendesk_support_deel__users__agent_cohort") }}
 
       - name: agent_cohort_starting_flag
         description: |
-          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}
+          {{ doc("stg_zendesk_support_deel__users__agent_cohort_starting_flag") }}
 
       - name: agent_cohort_flag
         description: |
-          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}
+          {{ doc("stg_zendesk_support_deel__users__agent_cohort_starting_flag") }}
 
       - name: evaluation_time
         description: |

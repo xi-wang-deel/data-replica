@@ -23,14 +23,21 @@ with sent_results as (
 
 final as (
     select
+
+        -- IDs
         {{ dbt_utils.generate_surrogate_key(['unique_key', 'zendesk_ticket_id', 'ops_alert_type']) }} as unique_key,
         run_id,
+        zendesk_ticket_id,
+
+        -- Strings
         dag_name,
         slack_message,
-        zendesk_ticket_id,
         ops_alert_type,
         ops_platform,
+
+        -- Timestamps
         created_at
+
     from sent_results
     where ops_platform = 'zendesk'
     qualify row_number() over (partition by unique_key order by created_at) = 1

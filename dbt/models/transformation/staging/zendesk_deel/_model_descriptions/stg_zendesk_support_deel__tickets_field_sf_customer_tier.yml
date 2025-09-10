@@ -1,36 +1,38 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__tickets_field_sf_customer_tier
+- name: stg_zendesk_support_deel__tickets_field_sf_customer_tier
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Returns a list of fields for the custom drop-down salesforce customer tier.
+
+  columns:
+    # IDs
+  - name: unique_key
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__unique_key") }}
+    data_tests:
+      - not_null
+      - unique
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: sf_customer_tier_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__sf_customer_tier_id") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__ticket_id") }}
 
-      Returns a list of fields for the custom drop-down profile_type.
+    # Strings
+  - name: value
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__value") }}
 
-    columns:
-      - name: profile_type_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__sf_customer_tier_id") }}
+    # Numerics
 
-      - name: ticket_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
-
-      - name: value
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__value") }}
-
-      - name: index
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__index") }}
-
-      - name: unique_key
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__unique_key") }}
-        data_tests:
-          - not_null
-          - unique
+  - name: index
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__index") }}

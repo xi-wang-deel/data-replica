@@ -1,4 +1,3 @@
-
 # base_zendesk_support_deel__tickets_field_history
 
 {% docs base_zendesk_support_deel_tickets_field_history__tickets_field_history_unique_id %} 
@@ -31,4 +30,8 @@ Raw name of the field that has changed. This might be an ID field.
 
 {% docs base_zendesk_support_deel_tickets_field_history__is_updated_by_automation_user %} 
 Boolean to indicate if the field change was updated by a user that is flagged as an "automation user" this is .
+{% enddocs %}
+
+{% docs base_zendesk_support_deel_tickets_field_history__build_source %} 
+Indicates if build is from incremental run or from full refresh run
 {% enddocs %}

@@ -23,7 +23,7 @@ models:
 
       - name: ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
 
       - name: business_days_since_frt_first_breached_and_still_unreplied
         description: |

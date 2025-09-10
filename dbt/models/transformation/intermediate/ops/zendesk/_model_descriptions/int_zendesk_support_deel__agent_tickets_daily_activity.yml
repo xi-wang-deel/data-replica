@@ -33,11 +33,11 @@ models:
 
       - name: ticket_linked_organization_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
 
       - name: ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
 
       - name: agent_day_key
         description: |
@@ -83,7 +83,7 @@ models:
 
       - name: custom_product_team
         description: |
-          {{ doc("zendesk_support_deel_tickets__custom_product_team") }}
+          {{ doc("stg_zendesk_support_deel__tickets__custom_product_team") }}
 
       - name: is_ticket_created
         description: |

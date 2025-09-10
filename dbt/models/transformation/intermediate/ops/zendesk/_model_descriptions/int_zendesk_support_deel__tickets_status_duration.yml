@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_zendesk_support_deel__tickets_status_duration
+    config:
+      group: ops
     description:  |
         
         Data Owner: Javier Gamboa [Central Ops]
@@ -11,7 +13,7 @@ models:
     columns:
       - name: ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
         data_tests:
           - unique
           - not_null

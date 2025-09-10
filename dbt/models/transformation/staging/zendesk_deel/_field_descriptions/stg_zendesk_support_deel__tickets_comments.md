@@ -1,29 +1,50 @@
 # stg_zendesk_support_deel__tickets_comments
 
-{% docs zendesk_support_deel_tickets_comments__comment_id %} 
+## IDs
+
+{% docs stg_zendesk_support_deel__tickets_comments__comment_id %}
 Primary key. Automatically assigned when the ticket is created
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_comments__created %} 
-Timestamp for comment creation
+{% docs stg_zendesk_support_deel__tickets_comments__ticket_id %}
+Unique identifier for Ticket (VARCHAR)
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_comments__body %} 
+{% docs stg_zendesk_support_deel__tickets_comments__user_id %}
+Unique identifier for User (VARCHAR)
+{% enddocs %}
+
+## Strings
+
+{% docs stg_zendesk_support_deel__tickets_comments__body %}
 Message body. Full text detail
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_comments__facebook_comment %} 
-Shows the details for facebook messages
+{% docs stg_zendesk_support_deel__tickets_comments__via_channel %}
+Description for Via Channel (VARCHAR)
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_comments__public %} 
-Boolean to flag if the message is public
+## Booleans
+
+{% docs stg_zendesk_support_deel__tickets_comments__is_facebook_comment %}
+True if Is Facebook Comment
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_comments__tweet %} 
-Shows Tweet message detail
+{% docs stg_zendesk_support_deel__tickets_comments__is_public %}
+True if comment Is Public 
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_comments__voice_comment %} 
-Shows voice comment message detail
+{% docs stg_zendesk_support_deel__tickets_comments__is_tweet %}
+True if comment Is Tweet 
 {% enddocs %}
+
+{% docs stg_zendesk_support_deel__tickets_comments__is_voice_comment %}
+True if comment Is Voice Comment 
+{% enddocs %}
+
+## Timestamps
+
+{% docs stg_zendesk_support_deel__tickets_comments__created %}
+Timestamp for comment creation
+{% enddocs %}
+

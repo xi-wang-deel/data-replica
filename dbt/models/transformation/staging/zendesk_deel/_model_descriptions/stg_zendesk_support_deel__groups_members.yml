@@ -1,29 +1,37 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__groups_members
+- name: stg_zendesk_support_deel__groups_members
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    A membership links an agent to a group. Groups can have many agents, as agents can be in many groups. You can use the API to list what agents are in which groups, and reassign group members.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/groups/group_memberships/
+
+  columns:
+    # IDs
+  - name: group_member_id
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__groups_members__group_member_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: group_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups_members__group_id") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  - name: user_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups_members__user_id") }}
 
-      A membership links an agent to a group. Groups can have many agents, as agents can be in many groups. You can use the API to list what agents are in which groups, and reassign group members.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/groups/group_memberships/
+    # Booleans
+  - name: is_support_agent
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups_members__is_support_agent") }}
 
-    columns:
-      - name: group_member_id
-        description: |
-          {{ doc("zendesk_support_deel_groups_members__group_member_id") }}
-        data_tests:
-          - unique
-          - not_null
-
-      - name: group_id
-        description: |
-          {{ doc("zendesk_support_deel_groups__group_id") }}
-
-      - name: user_id
-        description: |
-          {{ doc("zendesk_support_deel_users__user_id") }}
+  - name: _fivetran_deleted
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups_members___fivetran_deleted") }}

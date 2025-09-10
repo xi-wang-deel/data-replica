@@ -1,45 +1,49 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__root_causes_custom_object_mapping
-    config:
-      group: ops
+- name: stg_zendesk_support_deel__root_causes_custom_object_mapping
+  config:
+    group: ops
+  description: |
+
+    OPS Owner: steven.underwood@deel.com, jennifer.west@deel.com
+
+    This model is for storing the zendesk Root Cause Custom Object details. Light transformations are performed here to make the Root Cause data ready for further data modeling.
+    Endpoint: https://letsdeel.zendesk.com//api/v2/custom_objects/root_cause_profile_visibility/records
+    Root Cause Master List: https://docs.google.com/spreadsheets/d/1LcRrGh5In8R2-qssFA3M5f5Io9TYb6xpOkCae7sYO5M/edit?gid=0#gid=0
+
+  columns:
+    # IDs
+  - name: root_cause_id
     description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      OPS Owner: steven.underwood@deel.com, jennifer.west@deel.com
+    # Strings
+  - name: root_cause_raw_name
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_raw_name") }}
 
-      This model is for storing the zendesk Root Cause Custom Object details. Light transformations are performed here to make the Root Cause data ready for further data modeling.
-      Endpoint: https://letsdeel.zendesk.com//api/v2/custom_objects/root_cause_profile_visibility/records
-      Root Cause Master List: https://docs.google.com/spreadsheets/d/1LcRrGh5In8R2-qssFA3M5f5Io9TYb6xpOkCae7sYO5M/edit?gid=0#gid=0
+  - name: root_causes_description
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_description") }}
 
-    columns:
-      - name: root_cause_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_id") }}
-        data_tests:
-          - unique
-          - not_null
+  - name: root_causes_visible_to_profile_types
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_visible_to_profile_types") }}
 
-      - name: root_cause_raw_name
-        description: |
-          {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_raw_name") }}
+    # Timestamps
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__created_at") }}
 
-      - name: rc_description
-        description: |
-          {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_description") }}
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__updated_at") }}
 
-      - name: rc_visible_to_profile_types
-        description: |
-          {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_visible_to_profile_types") }}
-
-      - name: created_at
-        description: |
-          {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__created_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__updated_at") }}
-
-      - name: root_cause_json
-        description: |
-          {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_json") }}
+    # Semi-structured data
+  - name: root_cause_json
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_json") }}

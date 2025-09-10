@@ -20,7 +20,7 @@ models:
 
       - name: ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
 
       - name: organization_id
         description: |
@@ -40,7 +40,7 @@ models:
 
       - name: channel
         description: |
-          {{ doc("zendesk_support_deel_tickets__via_channel") }}
+          {{ doc("stg_zendesk_support_deel__tickets__via_channel") }}
 
       - name: contracts_core_oshd_tickets
         description: |

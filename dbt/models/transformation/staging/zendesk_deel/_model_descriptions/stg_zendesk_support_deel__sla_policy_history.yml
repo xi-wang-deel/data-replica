@@ -1,42 +1,44 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__sla_policy_history
+- name: stg_zendesk_support_deel__sla_policy_history
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    This model is for storing the zendesk tickets SLAs applied to each ticket .
+    Table links many-to-many SLAs & tickets and therefore has no primary key.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/business-rules/sla_policies/
+
+  columns:
+    # IDs
+  - name: unique_key
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__unique_key") }}
+    data_tests:
+      - not_null
+      - unique
+      
+  - name: sla_policy_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__sla_policy_id") }}
 
-      Slack Channel ID: C0514AZSN9Z
+    # Strings
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  - name: title
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__title") }}
 
-      This model is for storing the zendesk tickets SLAs applied to each ticket .
-      Table links many-to-many SLAs & tickets and therefore has no primary key.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/business-rules/sla_policies/
+  - name: description
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__description") }}
 
-    columns:
-      - name: sla_policy_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy__sla_policy_id") }}
+    # Timestamps
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__updated_at") }}
 
-      - name: unique_key
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_history__unique_key") }}
-        data_tests:
-          - not_null
-          - unique
-
-      - name: updated_at
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_history__updated_at") }}
-
-      - name: title
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_history__title") }}
-
-      - name: description
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_history__description") }}
-
-      - name: created_at
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_history__created_at") }}
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__created_at") }}

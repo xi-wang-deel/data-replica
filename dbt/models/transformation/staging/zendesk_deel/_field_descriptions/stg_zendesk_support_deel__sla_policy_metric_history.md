@@ -1,25 +1,48 @@
 # stg_zendesk_support_deel__sla_policy_metric_history
 
-{% docs zendesk_support_deel_tickets_sla_policy_metric_history__updated_at %} 
-The time of the last update of the SLA policy
+## IDs
+
+{% docs stg_zendesk_support_deel__sla_policy_metric_history__unique_key %}
+Model Primary Key
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_sla_policy_metric_history__priority %} 
+{% docs stg_zendesk_support_deel__sla_policy_metric_history__sla_policy_id %}
+Unique identifier for Sla Policy (VARCHAR)
+{% enddocs %}
+
+## Strings
+
+{% docs stg_zendesk_support_deel__sla_policy_metric_history__priority %}
 TPriority that a ticket must match
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_sla_policy_metric_history__metric %} 
+{% docs stg_zendesk_support_deel__sla_policy_metric_history__metric %}
 The definition of the time that is being measured
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_sla_policy_metric_history__target %} 
-The time within which the end-state for a metric should be met
+## Numerics
+
+{% docs stg_zendesk_support_deel__sla_policy_metric_history__target_in_minutes %}
+Description for Target In Minutes (VARCHAR)
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_sla_policy_metric_history__business_hours %} 
-Boolean indicates whether the metric targets are being measured in business hours or calendar hours
+{% docs stg_zendesk_support_deel__sla_policy_metric_history__index %}
+Description for Index (VARCHAR)
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets_sla_policy_metric_history__unique_key %} 
-Unique key of model ('sla_policy_id','priority','metric','target','business_hours','index')
+## Booleans
+
+{% docs stg_zendesk_support_deel__sla_policy_metric_history__is_business_hours %}
+True if sla policy is in business hours
 {% enddocs %}
+
+{% docs stg_zendesk_support_deel__sla_policy_metric_history__is_latest %}
+True if record is latest sla policy
+{% enddocs %}
+
+## Timestamps
+
+{% docs stg_zendesk_support_deel__sla_policy_metric_history__sla_policy_updated_at %}
+Description for Sla Policy Updated At (TIMESTAMP)
+{% enddocs %}
+

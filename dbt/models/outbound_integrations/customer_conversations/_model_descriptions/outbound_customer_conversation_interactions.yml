@@ -103,11 +103,11 @@ models:
 
       - name: zendesk_brand_name
         description: |
-          {{ doc("base_zendesk_support_deel__tickets__brand_name") }}
+          {{ doc("stg_zendesk_support_deel__brands__name") }}
 
       - name: zendesk_via_channel
         description: |
-          {{ doc("zendesk_support_deel_tickets__via_channel") }}
+          {{ doc("stg_zendesk_support_deel__tickets__via_channel") }}
 
       - name: zendesk_csat_answer1
         description: |

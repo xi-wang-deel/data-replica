@@ -1,25 +1,45 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__ticket_macro
-    config:
-      group: customer_success
+- name: stg_zendesk_support_deel__ticket_macro
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+    Staging model for Zendesk Support Macros, containing metadata such as IDs, titles, descriptions, URLs, status, and timestamps. 
+
+  columns:
+    # IDs
+  - name: macro_id
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__ticket_macro__macro_id") }}
+    data_tests:
+      - unique
+      - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+    # Strings
+  - name: macro_title
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__macro_title") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  - name: macro_description
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__macro_description") }}
 
-    columns:
-      - name: macro_id
-        data_tests:
-          - unique
-          - not_null
+  - name: macro_url
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__macro_url") }}
 
-      - name: macro_title
-      - name: macro_description
-      - name: created_at
-      - name: updated_at
-      - name: macro_url
-      - name: is_active
+    # Booleans
+  - name: is_active
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__is_active") }}
+
+    # Timestamps
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__created_at") }}
+
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__updated_at") }}

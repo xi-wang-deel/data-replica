@@ -8,15 +8,27 @@
 
 with final as (
     select
-        id          as macro_id,
-        title       as macro_title,
+        -- IDs
+        id as macro_id,
+
+        -- Strings
+        title as macro_title,
         description as macro_description,
+        url as macro_url,
+        -- Numerics
+
+        -- Booleans
+        active as is_active,
+        -- Dates
+
+        -- Timestamps
         created_at,
-        updated_at,
-        url         as macro_url,
-        active      as is_active
+        updated_at
+
+        -- Semi-structured data
+
     from {{ source('zendesk_support', 'macro') }}
-    )
+)
 
 select *
 from final

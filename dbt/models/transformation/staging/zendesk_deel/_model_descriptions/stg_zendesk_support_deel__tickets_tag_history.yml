@@ -1,46 +1,51 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__tickets_tag_history
-    config:
-      group: ops
+- name: stg_zendesk_support_deel__tickets_tag_history
+  config:
+    group: ops
+  description: |
+    OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+    This model is for storing the zendesk tickets tag history to check the moment Tags were added or removed
+    Table links many-to-many tags & tickets and therefore has no primary key.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/#audit-events
+
+  columns:
+    # IDs
+  - name: unique_key
     description: |
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+      {{ doc("zendesk_support_deel_tickets_tag_history__unique_key") }}
+    data_tests:
+      - unique:
+          where: "updated >= current_date - interval '30 days'"
+      - not_null:
+          where: "updated >= current_date - interval '30 days'"
 
-      This model is for storing the zendesk tickets tag history to check the moment Tags were added or removed
-      Table links many-to-many tags & tickets and therefore has no primary key.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/#audit-events
 
-    columns:
-      - name: tag
-        description: |
-          {{ doc("zendesk_support_deel_tickets_tag__tag") }}
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_tag_history__ticket_id") }}
 
-      - name: unique_key
-        description: |
-          {{ doc("zendesk_support_deel_tickets_tag_history__unique_key") }}
-        data_tests:
-          - unique:
-              where: "updated >= current_date - interval '30 days'"
-          - not_null:
-              where: "updated >= current_date - interval '30 days'"
+  - name: user_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_tag_history__user_id") }}
 
-      - name: tagged
-        description: |
-          {{ doc("zendesk_support_deel_tickets_tag_history__tagged") }}
+    # Strings
+  - name: tag
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_tag_history__tag") }}
 
-      - name: is_still_tagged
-        description: |
-          {{ doc("zendesk_support_deel_tickets_tag_history__is_still_tagged") }}
+    # Booleans
+  - name: is_tagged
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_tag_history__is_tagged") }}
 
-      - name: user_id
-        description: |
-          {{ doc("zendesk_support_deel_users__user_id") }}
+  - name: is_still_tagged
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_tag_history__is_still_tagged") }}
 
-      - name: updated
-        description: |
-          {{ doc("zendesk_support_deel_tickets_tag_history__updated") }}
-
-      - name: ticket_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+    # Timestamps
+  - name: updated
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_tag_history__updated") }}

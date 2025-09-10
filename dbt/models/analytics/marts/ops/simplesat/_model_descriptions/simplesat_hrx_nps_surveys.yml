@@ -53,7 +53,7 @@ models:
 
       - name: zd_user_id
         description: |
-          {{ doc("zendesk_support_deel_users__user_id") }}
+          {{ doc("stg_zendesk_support_deel__users__user_id") }}
 
       - name: question_title
         description: |

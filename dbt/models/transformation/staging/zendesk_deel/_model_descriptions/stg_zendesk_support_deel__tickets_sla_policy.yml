@@ -1,33 +1,37 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__tickets_sla_policy
+- name: stg_zendesk_support_deel__tickets_sla_policy
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    This model is for storing the zendesk tickets SLAs applied to each ticket .
+    Table links many-to-many SLAs & tickets and therefore has no primary key.
+    A Service Level Agreement is a documented agreement between a support provider and their customers that specifies performance measures for support.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/business-rules/sla_policies/
+
+  columns:
+    # IDs
+  - name: unique_key
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_zendesk_support_deel__tickets_sla_policy__unique_key") }}
+    data_tests:
+      - unique
+      - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_sla_policy__ticket_id") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  - name: sla_policy_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_sla_policy__sla_policy_id") }}
 
-      This model is for storing the zendesk tickets SLAs applied to each ticket .
-      Table links many-to-many SLAs & tickets and therefore has no primary key.
-      A Service Level Agreement is a documented agreement between a support provider and their customers that specifies performance measures for support.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/business-rules/sla_policies/
+    # Strings
 
-    columns:
-      - name: unique_key
-        data_tests:
-          - unique
-          - not_null
-
-      - name: sla_policy_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy__sla_policy_id") }}
-
-      - name: policy_applied_at
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy__policy_applied_at") }}
-
-      - name: ticket_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+    # Timestamps
+  - name: policy_applied_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_sla_policy__policy_applied_at") }}

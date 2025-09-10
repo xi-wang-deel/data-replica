@@ -1,63 +1,65 @@
 version: 2
 
 models:
-  - name: stg_api_zendesk_support_deel__all_metric_events
-    config:
-      group: ops
+- name: stg_api_zendesk_support_deel__all_metric_events
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Ticket metric/sla events API to track reply times, agent work times, and requester wait times.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_metric_events/
+
+  columns:
+    # IDs
+  - name: metric_event_id
     description: |
-      Data Owner: Javier Gamboa, CX Data
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__metric_event_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: ticket_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__ticket_id") }}
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  - name: instance_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__instance_id") }}
 
-      Ticket metric/sla events API to track reply times, agent work times, and requester wait times.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_metric_events/
+    # Strings
+  - name: metric
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__metric") }}
 
-    columns:
-      - name: metric_event_id
-        description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__metric_event_id") }}
-        data_tests:
-          - unique
-          - not_null
+  - name: event_type
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__event_type") }}
 
-      - name: ticket_id
-        description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+    # Numerics
+  - name: metric_instance_event_order_desc
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__metric_instance_event_order_desc") }}
 
-      - name: metric
-        description: |
-          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__metric") }}
+    # Booleans
+  - name: is_deleted
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__is_deleted") }}
 
-      - name: instance_id
-        description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__instance_id") }}
+    # Timestamps
+  - name: event_at
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__event_at") }}
 
-      - name: event_type
-        description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__event_type") }}
+  - name: next_event_at
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__next_event_at") }}
 
-      - name: event_at
-        description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__event_at") }}
+    # Semi-structured data
+  - name: status
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__status") }}
 
-      - name: next_event_at
-        description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__next_event_at") }}
-
-      - name: deleted
-        description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__deleted") }}
-
-      - name: status
-        description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__status") }}
-
-      - name: sla
-        description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__sla") }}
-
-      - name: metric_instance_event_order_desc
-        description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__metric_instance_event_order_desc") }}
+  - name: sla
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__sla") }}

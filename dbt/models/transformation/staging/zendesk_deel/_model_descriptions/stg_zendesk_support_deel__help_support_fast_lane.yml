@@ -1,95 +1,98 @@
 version: 2
 
 models:
-  - name: stg_zendesk_support_deel__help_support_fast_lane
-    config:
-      group: ops
-    description: |
-      Data Owner: Javier Gamboa, CX Data
+- name: stg_zendesk_support_deel__help_support_fast_lane
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
 
-      Slack Channel ID: C0514AZSN9Z
+    Fast Lane Escalated Tickets in Slack Channel
+    Fivretran documentation link: https://docs.google.com/spreadsheets/d/1E-ENuW3BGnb6GDamPJyXvJP1jGA1XBNDmVaFYDdOlSU/edit#gid=1494063400
 
-      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+  columns:
+    # IDs
+    - name: id_row
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__id_row") }}
+      data_tests:
+        - not_null
+        - unique
 
-      Fast Lane Escalated Tickets in Slack Channel
-      Fivretran documentation link: https://docs.google.com/spreadsheets/d/1E-ENuW3BGnb6GDamPJyXvJP1jGA1XBNDmVaFYDdOlSU/edit#gid=1494063400
+    # Strings
+    - name: requester
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__requester") }}
 
-    columns:
-      - name: id_row
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__id_row") }}
-        data_tests:
-          - not_null
-          - unique
+    - name: requester_department
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__requester_department") }}
 
-      - name: requester
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__requester") }}
+    - name: reason_for_fast_lane
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__reason_for_fast_lane") }}
 
-      - name: created_time
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__created_time") }}
+    - name: support_category
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__support_category") }}
 
-      - name: requester_department
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__requester_department") }}
+    - name: zendesk_link
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__zendesk_link") }}
 
-      - name: reason_for_fast_lane
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__reason_for_fast_lane") }}
+    - name: zendesk_ticket_link
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__zendesk_ticket_link") }}
 
-      - name: support_category
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__support_category") }}
+    - name: jira_link
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__jira_link") }}
 
-      - name: zendesk_link
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__zendesk_link") }}
+    - name: jira_issue_link
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__jira_issue_link") }}
 
-      - name: zendesk_ticket_link
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__zendesk_ticket_link") }}
+    - name: jira_assignee
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__jira_assignee") }}
 
-      - name: jira_link
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__jira_link") }}
+    - name: customer_email
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__customer_email") }}
 
-      - name: jira_issue_link
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__jira_issue_link") }}
+    - name: admin_contract_link
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__admin_contract_link") }}
 
-      - name: jira_assignee
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__jira_assignee") }}
+    - name: issue_description
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__issue_description") }}
 
-      - name: customer_email
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__customer_email") }}
+    - name: approver
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__approver") }}
 
-      - name: admin_contract_link
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__admin_contract_link") }}
+    - name: company_trust_source
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__company_trust_source") }}
 
-      - name: issue_description
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__issue_description") }}
+    - name: company_trust_main_issue_driver
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__company_trust_main_issue_driver") }}
 
-      - name: approver
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__approver") }}
+    - name: reviews_team_approval_status
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__reviews_team_approval_status") }}
 
-      - name: approval_time
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__approval_time") }}
+    - name: rca
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__rca") }}
 
-      - name: company_trust_source
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__company_trust_source") }}
+    # Timestamps
+    - name: created_time
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__created_time") }}
 
-      - name: approval_time
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__company_trust_main_issue_driver") }}
-
-      - name: reviews_team_approval_status
-        description: |
-          {{ doc("gsheet_deel_help_support_fast_lane__reviews_team_approval_status") }}
+    - name: approval_time
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__approval_time") }}

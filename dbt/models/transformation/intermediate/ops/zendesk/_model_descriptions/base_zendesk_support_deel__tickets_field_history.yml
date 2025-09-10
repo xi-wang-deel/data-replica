@@ -12,13 +12,13 @@ models:
     columns:
       - name: ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
         data_tests:
           - not_null
 
       - name: user_id
         description: |
-          {{ doc("zendesk_support_deel_tickets_field_history__user_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets_field_history__user_id") }}
 
       - name: tickets_field_history_unique_id
         description: |
@@ -53,12 +53,12 @@ models:
 
       - name: field_updated_at
         description: |
-          {{ doc("zendesk_support_deel_tickets_field_history__updated") }}
-
-      - name: is_update_active
-        description: |
-          {{ doc("zendesk_support_deel_tickets_field_history__is_update_active") }}
+          {{ doc("stg_zendesk_support_deel__tickets_field_history__updated") }}
 
       - name: is_updated_by_automation_user
         description: |
           {{ doc("base_zendesk_support_deel_tickets_field_history__is_updated_by_automation_user") }}
+
+      - name: build_source
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__build_source") }}

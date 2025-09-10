@@ -22,11 +22,11 @@ models:
 
       - name: instance_id
         description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__instance_id") }}
+          {{ doc("stg_api_zendesk_support_deel__all_metric_events__instance_id") }}
 
       - name: ticket_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
 
       - name: root_ticket_id
         description: |
@@ -70,7 +70,7 @@ models:
 
       - name: metric
         description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__instance_id") }}
+          {{ doc("stg_api_zendesk_support_deel__all_metric_events__metric") }}
 
       - name: metric_source
         description: |

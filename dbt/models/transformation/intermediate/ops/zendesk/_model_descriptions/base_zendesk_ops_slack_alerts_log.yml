@@ -6,33 +6,32 @@ models:
       group: ops
     description: |
       This model logs alerts sent and set up by the central ops data team.
+
+    ## IDs
     columns:
       - name: unique_key
         description: |
-          {{ doc("common_fields__unique_key") }}
+          {{ doc("base_zendesk_ops_slack_alerts_log__unique_key") }}
         data_tests:
           - unique
           - not_null
-
-      - name: dag_name
-        description: |
-          { { doc("stg_deel_airflow__slack_alert_results__dag_name") } }
 
       - name: run_id
         description: |
           { { doc("stg_deel_airflow__slack_alert_results__run_id") } }
 
-      - name: created_at
+      - name: zendesk_ticket_id
         description: |
-         { { doc("stg_deel_airflow__slack_alert_results__created_at") } }
+          {{ doc("base_zendesk_ops_slack_alerts_log__zendesk_ticket_id") }}
+
+    ## Strings
+      - name: dag_name
+        description: |
+          { { doc("stg_deel_airflow__slack_alert_results__dag_name") } }
 
       - name: slack_message
         description: |
           {{ doc("base_zendesk_ops_slack_alerts_log__slack_message") }}
-
-      - name: zendesk_ticket_id
-        description: |
-          {{ doc("base_zendesk_ops_slack_alerts_log__zendesk_ticket_id") }}
 
       - name: ops_alert_type
         description: |
@@ -41,3 +40,8 @@ models:
       - name: ops_platform
         description: |
           {{ doc("base_zendesk_ops_slack_alerts_log__ops_platform") }}
+
+    ## Timestamps
+      - name: created_at
+        description: |
+         { { doc("stg_deel_airflow__slack_alert_results__created_at") } }

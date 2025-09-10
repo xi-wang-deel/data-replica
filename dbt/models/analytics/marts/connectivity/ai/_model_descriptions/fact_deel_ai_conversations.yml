@@ -39,7 +39,7 @@ models:
 
       - name: sunshine_conversation_id
         description: |
-          {{ doc("zendesk_support_deel_tickets__sunshine_conversation_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__sunshine_conversation_id") }}
 
       - name: ticket_ids
         description: |
