@@ -2348,6 +2348,13 @@ If this value is null, it indicates that the organization has not yet started ge
     description: "Points granted for CSMs for adopting a following IC product bundle: IC contracts + Deel AI + Deel HR Org Chart + Deel HR Time Off + Deel HR"
   }
 
+  dimension: points_deelhr_bundle {
+    type: number
+    group_label: "Points - bundles"
+    sql: ${TABLE}.points_deelhr_bundle ;;
+    description: "Points granted for CSMs for adopting a following Deel HR product bundle: Deel HR + Deel HR Time Off + Deel HR Org Structure + Deel HR Custom Fields"
+  }
+
   dimension: feature_points {
     label: "Feature Points"
     group_label: "Points - aggregated"
