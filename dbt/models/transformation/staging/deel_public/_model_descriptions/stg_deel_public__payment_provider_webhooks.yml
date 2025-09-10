@@ -45,4 +45,19 @@ models:
       - name: payload
         description: |
           {{ doc("stg_deel_public__payment_provider_webhooks__payload") }}
+
+      - name: payload_type
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__payload_type") }}
+
+      - name: failure_description
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__failure_description") }}
       
+      - name: failure_code
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__failure_code") }}
+
+      - name: payload_action
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__payload_action") }}

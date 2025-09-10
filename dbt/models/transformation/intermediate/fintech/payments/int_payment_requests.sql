@@ -69,7 +69,6 @@ payment_request_parts as (
         p.initiated_at as request_initiated_at,
         p.provider,
         p.provider_ref as external_id,
-        p.manual_provider is null as is_payment_executed_via_api,
         p.manual_provider as manual_psp
     from {{ ref('stg_deel_payments__payment') }} as p
         left join automations as pa
@@ -283,7 +282,7 @@ final as (
         prs.is_payroll_offcycle as payroll_is_offcycle,
         pp.automated_flow as is_ocp,
         (prr.payment_request_id is not null) as is_payment_retried,
-        prp.is_payment_executed_via_api,
+        prp.manual_psp is null or (dc.payment_id is not null and dc.treasury_id is null) as is_payment_executed_via_api,
         dc.is_debit_confirmed,
         prp.is_automation_triggered,
         (ewa.payment_request_id is not null) as is_earned_wage_access,

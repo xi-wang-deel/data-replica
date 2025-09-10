@@ -56,10 +56,6 @@ The correct contract ID for SaaS fees, as they still set to be -207 and -208 ori
 Type of Invoice Cycle as shows up on Contract Details - Payment Cycles modal in admin: one_off, internal_data, cycle
 {% enddocs %}
 
-{% docs int_invoice_attributes__payment_method_custom %}
-Payment method concatenating the type and vendor of payment methods whenever it's ach, to identify if vendor is alviere or stripe.
-{% enddocs %}
-
 {% docs int_invoice_attributes__pro_rata %}
 Sum of pro rata type invoice line items
 {% enddocs %}
@@ -207,4 +203,28 @@ The original, invoice amount in USD. This is the amount of the invoice + the cre
 
 {% docs int_invoice_attributes__original_invoice_amount_lc %}
 The original, invoice amount in LC. This is the amount of the invoice + the credits used, since if credits are used they are discounted from the final invoice amount.
+{% enddocs %}
+
+{% docs int_invoice_attributes__payment_method_custom %}
+Custom payment method that will flag if alviere is part of the payment method. Uses beneficiary provider, payment method vendor and payment method to build the logic.
+{% enddocs %}
+
+{% docs int_invoice_attributes__saas_fees_service_report_period %}
+Period the saas fees are attributed to, obtained from service reports
+{% enddocs %}
+
+{% docs int_invoice_attributes__days_received_before_estimated %}
+Number of days the payment is received before the estimated date. Negative will mean the payment is received after the estimated date.
+{% enddocs %}
+
+{% docs int_invoice_attributes__installment_period %}
+Number of installment for prepaid billing data to attribute to sales crediting logic. Based on prepaid billing contracts
+{% enddocs %}
+
+{% docs int_invoice_attributes__contract_length_years %}
+Length of the prepaid billing contract, in years
+{% enddocs %}
+
+{% docs int_invoice_attributes__installment_year %}
+Year of the installment of the prepaid billing contract
 {% enddocs %}

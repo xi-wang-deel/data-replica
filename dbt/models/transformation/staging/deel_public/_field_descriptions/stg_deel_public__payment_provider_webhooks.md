@@ -28,3 +28,19 @@ when this webhook has been processed
 {% docs stg_deel_public__payment_provider_webhooks__payload %}
 payload received
 {% enddocs %}
+
+{% docs stg_deel_public__payment_provider_webhooks__payload_type %}
+payload type, extracted from the payload json
+{% enddocs %}
+
+{% docs stg_deel_public__payment_provider_webhooks__failure_description %}
+payload failure description, extracted from the payload json
+{% enddocs %}
+
+{% docs stg_deel_public__payment_provider_webhooks__failure_code %}
+payload failure code, extracted from the payload json
+{% enddocs %}
+
+{% docs stg_deel_public__payment_provider_webhooks__payload_action %}
+payload action, extracted from the payload json
+{% enddocs %}

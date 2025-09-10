@@ -52,10 +52,6 @@ models:
         description: |
           {{ doc("stg_deel_payments__invoice_category") }}
 
-      - name: admin_invoice_cycle_type
-        description: |
-          {{ doc("int_invoice_attributes__admin_invoice_cycle_type") }}
-
       - name: pro_rata
         description: |
           {{ doc("int_invoice_attributes__pro_rata") }}
@@ -79,18 +75,6 @@ models:
       - name: is_management_fee
         description: |
           {{ doc("int_invoice_attributes__is_management_fee") }}
-
-      - name: deleted_at
-        description: |
-          {{ doc("int_child_invoices__invoice_id") }}
-
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("int_child_invoices__invoice_id") }}
-
-      - name: _fivetran_synced
-        description: |
-          {{ doc("int_child_invoices__invoice_id") }}
 
       - name: transformed_contractor_profile_id
         description: |
@@ -168,10 +152,6 @@ models:
         description: |
           {{ doc("int_invoice_attributes__is_issued_via_billing_service") }}
 
-      - name: saas_fee_service_report_period
-        description: |
-          {{ doc("int_invoice_attributes__saas_fee_service_report_period") }}
-
       - name: one_off_tool_invoice_service_period_date
         description: |
           {{ doc("int_invoice_attributes__one_off_tool_invoice_service_period_date") }}
@@ -208,9 +188,9 @@ models:
         description: |
           {{ doc("int_invoice_attributes__is_ic_auto_approved") }}
 
-      - name: days_received_before_estimation
+      - name: days_received_before_estimated
         description: |
-          {{ doc("int_invoice_attributes__days_received_before_estimation") }}
+          {{ doc("int_invoice_attributes__days_received_before_estimated") }}
 
       - name: estimated_settlement_at
         description: |
@@ -246,3 +226,83 @@ models:
       - name: original_invoice_amount_lc
         description: |
           {{ doc("int_invoice_attributes__original_invoice_amount_lc") }}
+
+      - name: payload
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__payload") }}
+
+      - name: failure_description
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__failure_description") }}
+
+      - name: payment_method_custom
+        description: |
+          {{ doc("int_invoice_attributes__payment_method_custom") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("int_child_invoices__invoice_oid") }}
+
+      - name: prepaid_billing_client_contract_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__prepaid_billing_client_contract_id") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__created_at") }}
+
+      - name: failure_code
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__failure_code") }}
+
+      - name: saas_fees_service_report_period
+        description: |
+          {{ doc("int_invoice_attributes__saas_fees_service_report_period") }}
+
+      - name: billing_frequency
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__billing_frequency") }}
+
+      - name: payload_type
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__payload_type") }}
+
+      - name: installment_period
+        description: |
+          {{ doc("int_invoice_attributes__installment_period") }}
+
+      - name: is_parent_invoice
+        description: |
+          {{ doc("int_child_invoices__is_parent_invoice") }}
+
+      - name: payload_action
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__payload_action") }}
+
+      - name: contract_length_years
+        description: |
+          {{ doc("int_invoice_attributes__contract_length_years") }}
+
+      - name: contract_start_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__start_date") }}
+
+      - name: contract_end_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__end_date") }}
+
+      - name: installment_start_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__start_date") }}
+
+      - name: installment_year
+        description: |
+          {{ doc("int_invoice_attributes__installment_year") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: installment_end_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__end_date") }}

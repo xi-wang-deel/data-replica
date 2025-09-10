@@ -112,22 +112,6 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment_packages__name") }}
 
-      - name: automation_status
-        description: |
-          {{ doc("stg_deel_payments__payment_automations__status") }}
-
-      - name: automation_result_message
-        description: |
-          {{ doc("stg_deel_payments__automation_result_message") }}
-
-      - name: automation_result_name
-        description: |
-          {{ doc("stg_deel_payments__automation_result_name") }}
-
-      - name: automation_result_reason
-        description: |
-          {{ doc("stg_deel_payments__automation_result_reason") }}
-
       - name: automation_result
         description: |
           {{ doc("stg_deel_payments__payment_automations__result") }}
@@ -200,10 +184,6 @@ models:
         description: |
           {{ doc("int_payment_requests__request_last_retried_at") }}
 
-      - name: execution_date
-        description: |
-          {{ doc("stg_deel_payments__payment_automations__initiation_date") }}
-
       - name: psp_response_payload
         description: |
           {{ doc("stg_deel_payments__payment__result") }}
@@ -232,14 +212,6 @@ models:
         description: |
           {{ doc("int_payment_requests__is_earned_wage_access") }}
 
-      - name: automation_result_error_code
-        description: |
-          {{ doc("stg_deel_payments__automation_result_error_code") }}
-
-      - name: last_credit_control_check
-        description: |
-          {{ doc("stg_deel_payments__payment_requests__last_credit_control_check") }}
-
       - name: last_credit_control_criteria_check
         description: |
           {{ doc("stg_deel_payments__payment_requests__last_credit_control_criteria_check") }}
@@ -259,4 +231,87 @@ models:
       - name: checks_failed
         description: |
           {{ doc("int_payment_requests__checks_failed") }}
-      
+
+      - name: last_automation_result_reason
+        description: |
+          {{ doc("int_payment_requests__last_automation_result_reason") }}
+
+      - name: first_automation_result_reason
+        description: |
+          {{ doc("int_payment_requests__first_automation_result_reason") }}
+
+      - name: first_automation_result_error_code
+        description: |
+          {{ doc("int_payment_requests__first_automation_result_error_code") }}
+
+      - name: first_automation_result_message
+        description: |
+          {{ doc("int_payment_requests__first_automation_result_message") }}
+
+      - name: request_completed_at
+        description: |
+          {{ doc("int_payment_requests__request_completed_at") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_payment_requests__invoice_id") }}
+
+      - name: first_automation_result_name
+        description: |
+          {{ doc("int_payment_requests__first_automation_result_name") }}
+
+      - name: invoice_due_date
+        description: |
+          {{ doc("int_payment_requests__invoice_due_date") }}
+
+      - name: first_execution_date
+        description: |
+          {{ doc("int_payment_requests__first_execution_date") }}
+
+      - name: first_automation_result
+        description: |
+          {{ doc("int_payment_requests__first_automation_result") }}
+
+      - name: last_automation_result_message
+        description: |
+          {{ doc("int_payment_requests__last_automation_result_message") }}
+
+      - name: last_automation_status
+        description: |
+          {{ doc("int_payment_requests__last_automation_status") }}
+
+      - name: provider
+        description: |
+          {{ doc("int_payment_requests__provider") }}
+
+      - name: last_automation_result
+        description: |
+          {{ doc("int_payment_requests__last_automation_result") }}
+
+      - name: last_automation_result_error_code
+        description: |
+          {{ doc("int_payment_requests__last_automation_result_error_code") }}
+
+      - name: payout_package_name
+        description: |
+          {{ doc("int_payment_requests__payout_package_name") }}
+
+      - name: method_client_ref
+        description: |
+          {{ doc("int_payment_requests__method_client_ref") }}
+
+      - name: last_automation_result_name
+        description: |
+          {{ doc("int_payment_requests__last_automation_result_name") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("int_payment_requests__assignee_id") }}
+
+      - name: last_execution_date
+        description: |
+          {{ doc("int_payment_requests__last_execution_date") }}
+
+      - name: first_automation_status
+        description: |
+          {{ doc("int_payment_requests__first_automation_status") }}

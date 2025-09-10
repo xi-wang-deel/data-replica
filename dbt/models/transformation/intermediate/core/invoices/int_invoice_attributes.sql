@@ -51,7 +51,73 @@ invoices as (
         domain,
         contract_type,
         is_paid_to_contractor,
-        processed_at
+        processed_at,
+        case
+            when payment_method_type = 'pull'
+                then
+                    datediff(
+                        'day',
+                        due_date,
+                        coalesce(paid_at, current_timestamp)
+                    )
+            when payment_method_type = 'push' and is_net_payment_terms = false
+                then
+                    datediff(
+                        'day',
+                        due_date,
+                        coalesce(money_received_at, current_timestamp)
+                    )
+            when payment_method_type = 'push' and is_net_payment_terms = true
+                then
+                    datediff(
+                        'day',
+                        coalesce(money_received_at, current_timestamp),
+                        due_date
+                    )
+            else
+                datediff(
+                    'day',
+                    due_date,
+                    coalesce(money_received_at, current_timestamp)
+                )
+        end as days_since_due_date,
+        case
+            when payment_method_type = 'pull'
+                then
+                    datediff('day', paid_at, due_date)
+            when payment_method_type = 'push'
+                then
+                    datediff('day', coalesce(money_received_at, paid_at), due_date)
+        end as days_paid_before_due,
+        case
+            when (
+                status = 'processing'
+                or (
+                    status = 'pending'
+                    and shield_shielded_status = 'processing'
+                )
+            )
+            and contract_id > 0
+            and amount > 0
+                then 'processing'
+            when
+                status = 'pending'
+                and shield_shielded_status = 'pending'
+                and contract_id > 0
+                and amount > 0
+                and (
+                    current_timestamp() <= due_date
+                    or due_date is null
+                )
+                then 'pending'
+            -- overdue if pending and past due date
+            when
+                status = 'pending'
+                and shield_shielded_status = 'pending'
+                and contract_id > 0
+                and amount > 0
+                and current_timestamp() > due_date then 'overdue'
+        end as initial_receivable_status
     from base_invoices
 ),
 
@@ -70,7 +136,15 @@ contracts as (
         c.name,
         c.contract_type,
         c.contract_type_main,
-        coalesce(scs.contract_id is not null, false) as is_contract_shielded
+        coalesce(scs.contract_id is not null, false) as is_contract_shielded,
+        case
+            when c.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
+            when c.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then c.contract_type
+            when c.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
+
+            when c.contract_type in ('peo') then c.contract_type
+            else 'others'
+        end as invoice_contract_type
     from {{ ref('stg_deel_public__contract') }} as c
         left join shield_contracts as scs
             on c.contract_id = scs.contract_id
@@ -94,42 +168,22 @@ eor_invoice_line_item_check as (
     group by 1
 ),
 
+-- previous way got the contract oid from the invoice description, but getting it from service reports
+-- is much more reliable and it will not give us weird and wrong contract oids
 deel_fees_related_contract_id as (
-    select distinct
+    select
         i.invoice_id,
-        case
-            when
-                i.contract_id in ('-207', '-208')
-                then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
-        end as saas_fees_contract_oid,
-        case
-            when
-                i.contract_id in ('-214')
-                then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
-        end as equipment_fees_contract_oid,
-        case
-            when
-                i.contract_id in ('-215')
-                then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
-        end as dpa_fees_contract_oid,
-        case
-            when
-                i.contract_id in ('-217')
-                then substring(i.description, position('from Payment', i.description) + 14, position('from Payment', i.description) + 21)
-        end as outstanding_balance_payment_id,
-        case
-            when
-                i.contract_id in ('-221')
-                then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
-        end as premium_fees_contract_oid,
-
-        coalesce(saas_fees_contract_oid, equipment_fees_contract_oid, dpa_fees_contract_oid, premium_fees_contract_oid, cs.contract_oid)
-            as transformed_contract_oid
-    from
-        invoices as i
-        left join contracts as cs
-            on i.contract_id = cs.contract_id
-    where i.contract_id in ('-207', '-208', '-214', '-215', '-217', '-221')
+        listagg(distinct c.contract_oid, ', ') as transformed_contract_oid,
+        count(distinct c.contract_oid) as n_contracts -- there can be multiple contracts in one invoice
+    from invoices as i
+        left join {{ ref('stg_deel_public__service_reports') }} as r
+            on i.invoice_id = r.invoice_id
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on r.contract_id = c.contract_id
+    where
+        c.contract_oid is not null
+        and c.contract_oid not rlike '.*-\\d{3}$'
+    group by 1
 ),
 
 eor_invoices as (
@@ -481,24 +535,13 @@ credit_attribution_flags as (
 
 invoice_contract_type_attributes as (
     select
+        -- IDs
         i.invoice_id,
         i.invoice_oid,
         i.organization_id,
-        i.is_parent_invoice,
         i.contract_id,
-        dfrci.transformed_contract_oid,
-        iff(dfrci.saas_fees_contract_oid is not null, cs.contract_id, null) as saas_fees_contract_id,
-        coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
-        coalesce(cs_internal.client_profile_id, i.profile_id) as transformed_client_profile_id,
-        i.is_net_payment_terms,
-        case
-            when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then cs.contract_type
-            when cs.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
-
-            when cs.contract_type in ('peo') then cs.contract_type
-            else 'others'
-        end as invoice_contract_type,
+        -- Contract Attributes 
+        cs.invoice_contract_type,
         case
             when cs_internal.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
             when
@@ -508,14 +551,24 @@ invoice_contract_type_attributes as (
             when cs_internal.contract_type in ('peo') then 'peo'
             else 'others'
         end as internal_invoice_contract_type,
+        dfrci.transformed_contract_oid,
+        dfrci.n_contracts,
+        iff(dfrci.transformed_contract_oid is not null, cs.contract_id, null) as saas_fees_contract_id,
+        coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
+        coalesce(cs_internal.client_profile_id, i.profile_id) as transformed_client_profile_id,
         case
-            when invoice_contract_type = 'others' and internal_invoice_contract_type != 'others' then internal_invoice_contract_type
-            when internal_invoice_contract_type = 'others' and invoice_contract_type != 'others' then invoice_contract_type
+            when cs.invoice_contract_type = 'others' and internal_invoice_contract_type != 'others' then internal_invoice_contract_type
+            when internal_invoice_contract_type = 'others' and cs.invoice_contract_type != 'others' then cs.invoice_contract_type
             else 'others'
         end as final_invoice_contract_type,
+        pbn.contract_created_at,
+        pbn.contract_start_date,
+        pbn.contract_end_date,
+        pbn.contract_length_years,
+        -- Invoice Attributes
+        i.is_parent_invoice,
+        i.is_net_payment_terms,
         case
-            when final_invoice_contract_type = 'eor' then 'eor'
-            when final_invoice_contract_type = 'peo' then 'peo'
             when
                 final_invoice_contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
                 and cs.is_contract_shielded = true or cs_internal.is_contract_shielded = true
@@ -563,45 +616,10 @@ invoice_contract_type_attributes as (
         early_payout.early_payout_fee,
         coalesce(alv.is_alviere_transaction, false) as is_alviere_transaction,
         alv.payment_method_custom,
-        case
-            when i.payment_method_type = 'pull'
-                then
-                    datediff(
-                        'day',
-                        i.due_date,
-                        coalesce(i.paid_at, current_timestamp)
-                    )
-            when i.payment_method_type = 'push' and i.is_net_payment_terms = false
-                then
-                    datediff(
-                        'day',
-                        i.due_date,
-                        coalesce(i.money_received_at, current_timestamp)
-                    )
-            when i.payment_method_type = 'push' and i.is_net_payment_terms = true
-                then
-                    datediff(
-                        'day',
-                        coalesce(i.money_received_at, current_timestamp),
-                        i.due_date
-                    )
-            else
-                datediff(
-                    'day',
-                    i.due_date,
-                    coalesce(i.money_received_at, current_timestamp)
-                )
-        end as days_since_due_date,
-        case
-            when i.payment_method_type = 'pull'
-                then
-                    datediff('day', i.paid_at, i.due_date)
-            when i.payment_method_type = 'push'
-                then
-                    datediff('day', coalesce(i.money_received_at, i.paid_at), i.due_date)
-        end as days_paid_before_due,
+        i.days_since_due_date,
+        i.days_paid_before_due,
         -- coalescing because null means -> no paid at / money received at
-        iff(coalesce(days_paid_before_due, -100) > 0, true, false) as is_paid_on_time,
+        iff(coalesce(i.days_paid_before_due, -100) > 0, true, false) as is_paid_on_time,
         cbt.client_balance_transactions_amount,
         sum(i.payment_amount) over (partition by transactions_totals.payments_transaction_id) as total_payment_amount,
         transactions_totals.invoice_transactions_amount * i.payment_amount / total_payment_amount as invoice_transactions_amount,
@@ -612,53 +630,21 @@ invoice_contract_type_attributes as (
         or invoice_transactions_amount is null as is_paid_with_correct_amount,
         coalesce(
             (i.automation_rule_id > 0 or i.automation_rule_id = -202)  -- automated  
-            and days_paid_before_due >= 0  -- on-time  
+            and i.days_paid_before_due >= 0  -- on-time  
             and is_paid_with_correct_amount = true, false
         ) as is_perfectly_paid_parent_invoice,
         pbn.prepaid_billing_client_contract_id,
         pbn.billing_frequency,
-        pbn.contract_created_at,
-        pbn.contract_start_date,
-        pbn.contract_end_date,
         pbn.installment_start_date,
         pbn.installment_end_date,
-        pbn.contract_length_years,
         pbn.installment_year,
         pbn.installment_period,
         -- Receivable Statuses - mirrors Client front-end, fields used by CSMs
+        i.initial_receivable_status,
         case
-            when (
-                i.status = 'processing'
-                or (
-                    i.status = 'pending'
-                    and i.shield_shielded_status = 'processing'
-                )
-            )
-            and i.contract_id > 0
-            and i.amount > 0
-                then 'processing'
-            when
-                i.status = 'pending'
-                and i.shield_shielded_status = 'pending'
-                and i.contract_id > 0
-                and i.amount > 0
-                and (
-                    current_timestamp() <= i.due_date
-                    or i.due_date is null
-                )
-                then 'pending'
-            -- overdue if pending and past due date
-            when
-                i.status = 'pending'
-                and i.shield_shielded_status = 'pending'
-                and i.contract_id > 0
-                and i.amount > 0
-                and current_timestamp() > i.due_date then 'overdue'
-        end as initial_receivable_status,
-        case
-            when cs.contract_type in ('shield_msa', 'gp_client_agreement') and initial_receivable_status in ('pending', 'overdue') then null
-            when cs.contract_type = 'gp_client_agreement' and initial_receivable_status = 'processing' then null
-            else initial_receivable_status
+            when cs.contract_type in ('shield_msa', 'gp_client_agreement') and i.initial_receivable_status in ('pending', 'overdue') then null
+            when cs.contract_type = 'gp_client_agreement' and i.initial_receivable_status = 'processing' then null
+            else i.initial_receivable_status
         end as receivable_status,
         iff(i.contract_id < 0, cs.name, i.contract_type) as custom_contract_type,
         case
