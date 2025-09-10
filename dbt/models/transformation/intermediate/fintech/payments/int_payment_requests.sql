@@ -282,7 +282,7 @@ final as (
         prs.is_payroll_offcycle as payroll_is_offcycle,
         pp.automated_flow as is_ocp,
         (prr.payment_request_id is not null) as is_payment_retried,
-        prp.manual_psp is null or (dc.payment_id is not null and dc.treasury_id is null) as is_payment_executed_via_api,
+        prp.manual_psp is null and not (dc.payment_id is not null and dc.treasury_id is null) as is_payment_executed_via_api,
         dc.is_debit_confirmed,
         prp.is_automation_triggered,
         (ewa.payment_request_id is not null) as is_earned_wage_access,
