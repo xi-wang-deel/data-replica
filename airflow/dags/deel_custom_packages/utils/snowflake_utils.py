@@ -878,6 +878,7 @@ class Snowflake:
         table_name: str,
         unique_keys: list,
         order_by: str,
+        order_by_type: str = "desc",
         warehouse: str = None,
         role: str = None,
     ):
@@ -889,7 +890,9 @@ class Snowflake:
                 select
                     *
                 from {db}.{schema}.{table_name}
-                qualify row_number() over (partition by {', '.join(unique_keys)} order by {order_by}) = 1
+                qualify row_number() over (
+                    partition by {', '.join(unique_keys)} order by {order_by} {order_by_type}
+                ) = 1
             )
         """
         queries = [
