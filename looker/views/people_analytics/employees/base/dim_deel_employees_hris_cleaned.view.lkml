@@ -1236,6 +1236,18 @@ view: dim_deel_employees_hris_cleaned {
     description: "Timestamp of the time the table was built"
   }
 
+    dimension: week_day_worker_start {
+    type: string
+    sql: case dayname(${worker_start_date})
+      when 'Mon' then 'Monday'
+      when 'Tue' then 'Tuesday'
+      when 'Wed' then 'Wednesday'
+      when 'Thu' then 'Thursday'
+      when 'Fri' then 'Friday'
+      when 'Sat' then 'Saturday'
+      when 'Sun' then 'Sunday' end;;
+  }
+
 #}
 
 }

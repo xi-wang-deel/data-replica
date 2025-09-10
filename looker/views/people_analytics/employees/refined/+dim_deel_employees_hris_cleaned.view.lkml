@@ -306,6 +306,10 @@ view: +dim_deel_employees_hris_cleaned {
     group_label: "Employment Dates and Tenure"
   }
 
+  dimension_group: week_day_worker_start {
+    group_label: "Employment Dates and Tenure"
+  }
+
   dimension_group: contract_start{
     group_label: "Employment Dates and Tenure"
   }
