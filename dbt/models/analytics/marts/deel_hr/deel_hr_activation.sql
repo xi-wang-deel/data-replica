@@ -31,7 +31,10 @@ habit_moments as ( -- This CTE is used to find the earliest setup, aha, and habi
         max_by(setup_reached_reason, reporting_date) as setup_reached_reason,
         max_by(workforce_source_on_setup_date, reporting_date) as workforce_source_on_setup_date,
         max_by(is_percentage_workers_on_deel_above_threshold, reporting_date) as is_percentage_workers_on_deel_above_threshold,
-        max_by(is_num_habit_features_used_above_threshold, reporting_date) as is_num_habit_features_used_above_threshold
+        max_by(is_num_habit_features_used_above_threshold, reporting_date) as is_num_habit_features_used_above_threshold,
+        max_by(has_used_hris_integration_l90d, reporting_date) as has_used_hris_integration_l90d,
+        max_by(has_gp_or_hris_active_workers, reporting_date) as has_gp_or_hris_active_workers
+
     from
         {{ ref('int_deel_hr_activation') }}
     group by
@@ -175,6 +178,8 @@ final as (
         habit_moments.workforce_source_on_setup_date,
         habit_moments.is_percentage_workers_on_deel_above_threshold,
         habit_moments.is_num_habit_features_used_above_threshold,
+        habit_moments.has_used_hris_integration_l90d,
+        habit_moments.has_gp_or_hris_active_workers,
         org.company_size_segment,
         case when habit_moments.setup_date is not null then td.diff end as worker_diff_on_setup_date,
         td.diff as worker_diff_on_termination_date,

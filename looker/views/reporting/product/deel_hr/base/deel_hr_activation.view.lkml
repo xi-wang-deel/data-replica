@@ -290,6 +290,20 @@ view: deel_hr_activation {
     sql: ${TABLE}."IS_NUM_HABIT_FEATURES_USED_ABOVE_THRESHOLD" ;;
   }
 
+  dimension: has_used_hris_integration_l90d {
+    type: yesno
+    group_label: "3) Org Data"
+    description: "Whether the organization has used any HRIS integration in the previous 90 days."
+    sql: ${TABLE}."HAS_USED_HRIS_INTEGRATION_L90D" ;;
+  }
+
+  dimension: has_gp_or_hris_active_workers {
+    type: yesno
+    group_label: "3) Org Data"
+    description: "Whether the organization currently has any active GP or HRIS workers."
+    sql: ${TABLE}."HAS_GP_OR_HRIS_ACTIVE_WORKERS" ;;
+  }
+
   measure: count {
     group_label: "Counts"
     type: count

@@ -66,3 +66,15 @@ models:
       - name: is_num_habit_features_used_above_threshold
         description: |
           {{ doc('int_deel_hr_activation__is_num_habit_features_used_above_threshold') }}
+
+      - name: current_active_workers
+        description: |
+          {{ doc('int_deel_hr_activation_setup__active_count') }}      
+
+      - name: has_used_hris_integration_l90d
+        description: |
+          {{ doc('int_deel_hr_activation_setup__has_used_hris_integration_l90d') }}      
+
+      - name: has_gp_or_hris_active_workers
+        description: |
+          {{ doc('int_deel_hr_activation_setup__has_gp_or_hris_active_workers') }}

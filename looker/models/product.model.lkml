@@ -126,6 +126,7 @@ include: "/looker/views/onboarding/verifications/*/*fact_background_check_settin
 
 
 include: "/looker/views/reporting/product/deel_public/*/*rpt_organization_document_summary.view.lkml"
+include: "/looker/views/reporting/product/deel_hr/*/*deel_hr_activation.view.lkml"
 
 
 include: "/looker/views/revenue/*/*dim_revenue_stream.view.lkml"
@@ -1205,6 +1206,16 @@ explore: golden_deel {
     fields: [deel_hr_first_adoption_date, deel_hr_first_adoption_week, deel_hr_first_adoption_month]
     sql_on: ${golden_deel.organization_id} = ${golden_deel_max_adoption_per_org.organization_id};;
   }
+
+  join: deel_hr_activation {
+    view_label: "Deel HR Setup - Requirements Details"
+    from: deel_hr_activation
+    type: left_outer
+    relationship: one_to_one
+    fields: [percentage_workers_on_deel,current_total_workforce,current_active_workers,has_used_hris_integration_l90d,has_gp_or_hris_active_workers]
+    sql_on: ${golden_deel.organization_id} = ${deel_hr_activation.organization_id};;
+  }
+
 }
 
 explore: golden_deel_history {
