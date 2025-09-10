@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_gong_data_cloud__user_conversation_gong_activities
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering      
+
+      DEV Owner: N/A
+
+      This model is for staging the data from the gong_data_cloud.stg_gong_data_cloud__user_conversation_gong_activities source.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_gong_data_cloud__user_conversation_gong_activities__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: |
+          {{ doc("stg_gong_data_cloud__user_conversation_gong_activities__user_id") }}
+      - name: conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__user_conversation_gong_activities__conversation_key") }}
+      - name: activity_type
+        description: |
+          {{ doc("stg_gong_data_cloud__user_conversation_gong_activities__activity_type") }}
+      - name: activity_date
+        description: |
+          {{ doc("stg_gong_data_cloud__user_conversation_gong_activities__activity_date") }}

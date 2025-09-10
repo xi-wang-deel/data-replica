@@ -1,0 +1,35 @@
+
+version: 2
+
+models:
+  - name: int_gong_user_activities
+    config:
+      group: sales
+    description: |
+        Data Owner: Sales Analytics Engineering      
+
+        DEV Owner: N/A
+
+        This model stores user activity information. Each row represents one type of activity per user on a conversation.
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_gong_data_cloud__user_conversation_gong_activities__unique_key") }}
+      - name: conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__user_conversation_gong_activities__conversation_key") }}
+      - name: user_name
+        description: |
+          {{ doc("int_gong_user_activities__user_name") }}
+      - name: user_email
+        description: |
+          {{ doc("int_gong_user_activities__user_email") }}
+      - name: activity_date
+        description: |
+          {{ doc("stg_gong_data_cloud__user_conversation_gong_activities__activity_date") }}
+      - name: activity_type
+        description: |
+          {{ doc("stg_gong_data_cloud__user_conversation_gong_activities__activity_type") }}
