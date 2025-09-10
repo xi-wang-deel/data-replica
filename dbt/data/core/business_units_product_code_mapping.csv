@@ -441,3 +441,4 @@ PEO_Early_Termination_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
 PEO_Global_rerun,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
 Deel_Talent_EOR,talent,hris,FALSE,FALSE,,FALSE,FALSE
 IC-Deel_Talent,talent,hris,FALSE,FALSE,,FALSE,FALSE
+Deel_Talent,talent,hris,FALSE,FALSE,,FALSE,FALSE
