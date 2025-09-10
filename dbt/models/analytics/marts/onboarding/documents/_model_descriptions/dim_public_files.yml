@@ -65,3 +65,23 @@ models:
       - name: sv_deleted_by_id
         description: |
           {{ doc("deel_public_files__sv_deleted_by_id") }}
+
+      - name: is_mass_upload
+        description: |
+          {{ doc("dim_public_files__is_mass_upload") }}
+
+      - name: sv_last_downloaded_at
+        description: |
+          {{ doc("dim_public_files__sv_last_downloaded_at") }}
+
+      - name: sv_file_has_folder
+        description: |
+          {{ doc("dim_public_files__sv_file_has_folder") }}
+
+      - name: sv_file_has_tag
+        description: |
+          {{ doc("dim_public_files__sv_file_has_tag") }}
+
+      - name: sv_file_number_tags
+        description: |
+          {{ doc("dim_public_files__sv_file_number_tags") }}

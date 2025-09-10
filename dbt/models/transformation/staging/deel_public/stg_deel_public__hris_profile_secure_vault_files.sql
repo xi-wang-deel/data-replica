@@ -18,9 +18,10 @@ with final as (
         hris_profile_secure_documents_folder_id,
         created_by_id,
         deleted_by_id,
+        organization_id,
 
         -- Strings
-
+        metadata,
         -- Numerics
 
         -- Booleans

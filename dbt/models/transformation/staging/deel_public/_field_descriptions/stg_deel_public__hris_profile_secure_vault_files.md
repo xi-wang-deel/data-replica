@@ -31,3 +31,15 @@ timestamp of record deletion
 {% docs stg_deel_public__hris_profile_secure_vault_files__last_downloaded_at %}
 timestamp of record last download
 {% enddocs %}
+
+{% docs stg_deel_public__hris_profile_secure_vault_files__organization_id %}
+Organization ID
+{% enddocs %}
+
+{% docs stg_deel_public__hris_profile_secure_vault_files__metadata %}
+JSON object to store file metadata (e.g. is_mass_upload)
+{% enddocs %}
+
+{% docs stg_deel_public__hris_profile_secure_vault_files__hris_profile_secure_documents_folder_id %}
+Reference to the Secure Documents Folder model.
+{% enddocs %}

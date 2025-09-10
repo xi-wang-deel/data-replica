@@ -43,3 +43,15 @@ models:
       - name: last_downloaded_at
         description: |
           {{ doc("stg_deel_public__hris_profile_secure_vault_files__last_downloaded_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__organization_id") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__metadata") }}
+
+      - name: hris_profile_secure_documents_folder_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__hris_profile_secure_documents_folder_id") }}

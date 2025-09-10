@@ -26,7 +26,8 @@ file_base as (
         sv_pfiles.hris_profile_secure_documents_folder_id is not null or sv_files.organization_documents_folder_id is not null
             as sv_file_has_folder,
         d_tags.hris_secure_vault_file_id is not null as sv_file_has_tag,
-        d_tags.sv_file_number_tags
+        d_tags.sv_file_number_tags,
+        coalesce(try_parse_json(sv_pfiles.metadata):isMassUpload::boolean, false) as is_mass_upload
     from
         {{ ref('stg_deel_public__files') }} as p_files
         left join {{ ref('stg_deel_public__organization_secure_vault_files') }} as sv_files
@@ -77,7 +78,8 @@ final as (
         sv_last_downloaded_at,
         sv_file_has_folder,
         sv_file_has_tag,
-        sv_file_number_tags
+        sv_file_number_tags,
+        is_mass_upload
     from gp_msa_organization_id
 
     union all
@@ -99,7 +101,8 @@ final as (
         sv_last_downloaded_at,
         sv_file_has_folder,
         sv_file_has_tag,
-        sv_file_number_tags
+        sv_file_number_tags,
+        is_mass_upload
     from other_organization_id
 
 )
