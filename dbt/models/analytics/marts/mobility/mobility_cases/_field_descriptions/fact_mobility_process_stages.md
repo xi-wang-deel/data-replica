@@ -17,3 +17,7 @@ May be null if the process is currently in this status.
 {% docs fact_mobility_process_stages__stage_completed %}
 Boolean flag indicating whether the stage was exited (i.e., moved to another stage).
 {% enddocs %}
+
+{% docs fact_mobility_process_stages__minutes_in_status_percentile %}
+Percentile minutes to complete the process stage for that month
+{% enddocs %}

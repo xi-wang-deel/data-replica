@@ -39,12 +39,40 @@ aggregated as (
 
 ),
 
+outliers as (
+    select
+        date_trunc('month', stage_completion_date::date) as completion_month,
+        process_status_name,
+        count(distinct process_id) as number_processes
+    from aggregated
+    group by 1, 2
+),
+
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['process_id', 'process_status_name']) }} as process_stage_id,
-        *
-    from aggregated
+        {{ dbt_utils.generate_surrogate_key(['ag.process_id', 'ag.process_status_name']) }} as process_stage_id,
+        ag.process_id,
+        ag.process_status_name,
+        ag.stage_start_date,
+        ag.stage_completion_date,
+        ag.is_stage_completed,
+        ag.minutes_in_status,
+        ag.processing_agent_name,
+        div0(
+            row_number() over (
+                partition by date_trunc('month', ag.stage_completion_date::date), ag.process_status_name
+                order by ag.minutes_in_status asc
+            ),
+            o.number_processes
+        ) as minutes_in_status_percentile
+    from
+        aggregated as ag
+        left join outliers as o
+            on
+                date_trunc('month', ag.stage_completion_date::date) = o.completion_month
+                and
+                ag.process_status_name = o.process_status_name
 )
 
 select * from final

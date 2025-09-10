@@ -54,3 +54,7 @@ models:
       - name: processing_agent_name
         description: |
           {{ doc("int_mobility_process_stage_duration__processing_agent_name") }}
+
+      - name: minutes_in_status_percentile
+        description: |
+          {{ doc("fact_mobility_process_stages__minutes_in_status_percentile") }}

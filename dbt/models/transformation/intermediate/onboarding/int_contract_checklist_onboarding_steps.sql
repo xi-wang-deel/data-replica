@@ -40,6 +40,14 @@ with new_onboarding_framework_events as ( -- obtaining the onboarding steps from
     ) = 1
 ),
 
+start_date as (
+    select
+        contract_oid,
+        min(current_step_completed_at) as contract_created_at
+    from new_onboarding_framework_events
+    group by 1
+),
+
 base_data as (
     select
         replace(new_onboarding_framework_events.checklist_type, '_onboarding', '') as profile_type,
@@ -49,10 +57,12 @@ base_data as (
         new_onboarding_framework_events.is_dismissible,
         new_onboarding_framework_events.checklist_type,
         new_onboarding_framework_events.is_migrated,
-        con.created_at as contract_created_at
+        least(con.created_at, sd.contract_created_at) as contract_created_at
     from new_onboarding_framework_events
         left join {{ ref('stg_deel_public__contract') }} as con
             on new_onboarding_framework_events.contract_oid = con.contract_oid
+        left join start_date as sd
+            on new_onboarding_framework_events.contract_oid = sd.contract_oid
 ),
 
 step_durations as (

@@ -80,6 +80,12 @@ May be null if the process is currently in this status."
     description: "Boolean for the stage being completed"
   }
 
+  dimension: minutes_in_status_percentile {
+    type: number
+    sql: ${TABLE}.minutes_in_status_percentile ;;
+    description: "Percentile minutes to complete the process stage for that month"
+  }
+
   dimension: minutes_in_status {
     type: number
     sql: ${TABLE}.minutes_in_status ;;
