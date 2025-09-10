@@ -88,7 +88,7 @@ unioned_plugins as (
         billing_committed_until_cycle_at,
         billing_status_changed_at,
         billing_created_at,
-        billing_created_at as row_combination_valid_from,
+        coalesce(billing_status_changed_at, billing_created_at) as row_combination_valid_from,
         plugin_end_date as row_combination_valid_to,
         true as is_current_record,
         is_app_active,
