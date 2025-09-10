@@ -107,12 +107,11 @@ view: ba_benefit_enrollment_history {
     description: "Benefit Provider Name"
   }
 
-  dimension: employee_period_contribution {
+  dimension: total_period_contribution_combined {
     type: number
     sql: ${TABLE}.employee_period_contribution ;;
     description: "Total contribution by employee + client for the period.
-    Note: The column name is a misnomer, as this includes both employee and client contributions.
-    Column name is kept as [employee] to remain consistent with existing Benefits data on Prod."
+    Note: The underlying column name is employee_period_contribution but it includes both employee and client contributions."
   }
 
   dimension: total_period_contribution {

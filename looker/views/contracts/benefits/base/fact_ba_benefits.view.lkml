@@ -6,7 +6,7 @@ view: fact_ba_benefits {
 
   dimension: ba_contract_benefit_id {
     type: string
-    sql: ${TABLE}."BA_CONTRACT_BENEFIT_ID" ;;
+    sql: ${TABLE}.ba_contract_benefit_id ;;
     primary_key: yes
     hidden: yes
 
@@ -24,17 +24,17 @@ view: fact_ba_benefits {
   dimension: benefit_type {
     description: "The type of benefit the provider offers e.g. Healthcare, Life Insurance, Meal Voucher, Meantal Health, Pension"
     type: string
-    sql: ${TABLE}."BENEFIT_TYPE" ;;
+    sql: ${TABLE}.benefit_type ;;
     hidden: no
   }
   dimension: benefit_class {
     description: "Class of the benefit"
     type: string
-    sql: ${TABLE}."BENEFIT_CLASS" ;;
+    sql: ${TABLE}.benefit_class ;;
   }
   dimension: client_contribution_type {
     type: string
-    sql: ${TABLE}."CLIENT_CONTRIBUTION_TYPE" ;;
+    sql: ${TABLE}.client_contribution_type ;;
     description: "Contribution type selected by a client:
                   - FIXED_AMOUNT
                   - MATCH
@@ -43,7 +43,7 @@ view: fact_ba_benefits {
   }
   dimension: client_contribution_value {
     type: number
-    sql: ${TABLE}."CLIENT_CONTRIBUTION_VALUE" ;;
+    sql: ${TABLE}.client_contribution_value ;;
     description: "Contribution value of a client in local currency."
     hidden: no
   }
@@ -57,7 +57,7 @@ view: fact_ba_benefits {
   # }
   dimension: client_period_contribution {
     type: number
-    sql: ${TABLE}."CLIENT_PERIOD_CONTRIBUTION" ;;
+    sql: ${TABLE}.client_period_contribution ;;
   }
   # dimension: client_selected_plan_description {
   #   type: string
@@ -65,17 +65,17 @@ view: fact_ba_benefits {
   # }
   dimension: client_selected_plan_id {
     type: string
-    sql: ${TABLE}."CLIENT_SELECTED_PLAN_ID" ;;
+    sql: ${TABLE}.client_selected_plan_id ;;
   }
   dimension: client_selected_plan_name {
     type: string
-    sql: ${TABLE}."CLIENT_SELECTED_PLAN_NAME" ;;
+    sql: ${TABLE}.client_selected_plan_name ;;
     description: "Name of the plan selected by a client (offered to a worker)."
     hidden: no
   }
   dimension: client_selected_plan_policy_number {
     type: string
-    sql: ${TABLE}."CLIENT_SELECTED_PLAN_POLICY_NUMBER" ;;
+    sql: ${TABLE}.client_selected_plan_policy_number ;;
   }
   # dimension: client_selected_provider_billing_period_rule {
   #   type: string
@@ -91,12 +91,12 @@ view: fact_ba_benefits {
   # }
   dimension: client_selected_provider_id {
     type: string
-    sql: ${TABLE}."CLIENT_SELECTED_PROVIDER_ID" ;;
+    sql: ${TABLE}.client_selected_provider_id ;;
   }
   dimension: client_selected_provider_name {
     description: "Name of the provider selected (offered) by a client."
     type: string
-    sql: ${TABLE}."CLIENT_SELECTED_PROVIDER_NAME" ;;
+    sql: ${TABLE}.client_selected_provider_name ;;
     hidden: no
   }
   # dimension: client_selectedplan_price_period {
@@ -106,36 +106,36 @@ view: fact_ba_benefits {
   dimension: client_total_contribution {
     label: "Client Annual Contribution"
     type: number
-    sql: ${TABLE}."CLIENT_TOTAL_CONTRIBUTION" ;;
+    sql: ${TABLE}.client_total_contribution ;;
   }
   dimension: contract_id {
     type: number
-    sql: ${TABLE}."CONTRACT_ID" ;;
+    sql: ${TABLE}.contract_id ;;
   }
   dimension: contribution_period {
     type: string
-    sql: ${TABLE}."CONTRIBUTION_PERIOD" ;;
+    sql: ${TABLE}.contribution_period ;;
   }
   dimension: cover_all {
     type: yesno
-    sql: ${TABLE}."COVER_ALL" ;;
+    sql: ${TABLE}.cover_all ;;
     description: "Client contribution covers an employee but also dependents"
   }
   dimension: cover_dependents {
     type: yesno
-    sql: ${TABLE}."COVER_DEPENDENTS" ;;
+    sql: ${TABLE}.cover_dependents ;;
     description: "Client contribution covers an employee but also dependents"
   }
   dimension_group: created {
     description: "When the client offered the benefit (this happens when the quote was requested) or the timestamp on the new benefit post an admin change"
     type: time
     timeframes: [time, date]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.created_at AS TIMESTAMP_NTZ) ;;
   }
   dimension_group: deleted_at {
     type: time
     timeframes: [date]
-    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.deleted_at AS TIMESTAMP_NTZ) ;;
     description: "When the benefit was changed in admin, in a meaning that old version of a benefit record was deleted and replaced by the new version."
     hidden: no
   }
@@ -155,11 +155,11 @@ view: fact_ba_benefits {
   }
   dimension: dependents_coverage_cost {
     type: number
-    sql: ${TABLE}."DEPENDENTS_COVERAGE_COST" ;;
+    sql: ${TABLE}.dependents_coverage_cost ;;
   }
   dimension: does_allow_dependents {
     type: yesno
-    sql: ${TABLE}."DOES_ALLOW_DEPENDENTS" ;;
+    sql: ${TABLE}.does_allow_dependents ;;
   }
   # dimension: employee_age {
   #   type: number
@@ -167,20 +167,20 @@ view: fact_ba_benefits {
   # }
   dimension: employee_contribution_type {
     type: string
-    sql: ${TABLE}."EMPLOYEE_CONTRIBUTION_TYPE" ;;
+    sql: ${TABLE}.employee_contribution_type ;;
   }
   dimension: employee_contribution_value {
     label: "Employee Benefit Amount"
     type: number
-    sql: ${TABLE}."EMPLOYEE_CONTRIBUTION_VALUE" ;;
+    sql: ${TABLE}.employee_contribution_value ;;
   }
   dimension: employee_coverage_cost {
     type: number
-    sql: ${TABLE}."EMPLOYEE_COVERAGE_COST" ;;
+    sql: ${TABLE}.employee_coverage_cost ;;
   }
   dimension: employee_gender {
     type: string
-    sql: ${TABLE}."EMPLOYEE_GENDER" ;;
+    sql: ${TABLE}.employee_gender ;;
   }
   # dimension: employee_max_contribution {
   #   type: number
@@ -192,7 +192,7 @@ view: fact_ba_benefits {
   # }
   dimension: employee_period_contribution {
     type: number
-    sql: ${TABLE}."EMPLOYEE_PERIOD_CONTRIBUTION" ;;
+    sql: ${TABLE}.employee_period_contribution ;;
   }
   # dimension: employee_selected_plan_description {
   #   type: string
@@ -200,11 +200,11 @@ view: fact_ba_benefits {
   # }
   dimension: employee_selected_plan_id {
     type: string
-    sql: ${TABLE}."EMPLOYEE_SELECTED_PLAN_ID" ;;
+    sql: ${TABLE}.employee_selected_plan_id ;;
   }
   dimension: employee_selected_plan_name {
     type: string
-    sql: ${TABLE}."EMPLOYEE_SELECTED_PLAN_NAME" ;;
+    sql: ${TABLE}.employee_selected_plan_name ;;
     description: "Name of the plan selected by an employee (this is the correct plan name if employee is enrolled)."
     hidden: no
   }
@@ -214,52 +214,52 @@ view: fact_ba_benefits {
   # }
   dimension: employee_selected_provider_id {
     type: string
-    sql: ${TABLE}."EMPLOYEE_SELECTED_PROVIDER_ID" ;;
+    sql: ${TABLE}.employee_selected_provider_id ;;
   }
   dimension: employee_selected_provider_name {
     description: "Name of the provider plan the employee selected"
     type: string
-    sql: ${TABLE}."EMPLOYEE_SELECTED_PROVIDER_NAME" ;;
+    sql: ${TABLE}.employee_selected_provider_name ;;
   }
   dimension: employee_total_contribution {
     label: "Employee Annual Contribution"
     type: number
-    sql: ${TABLE}."EMPLOYEE_TOTAL_CONTRIBUTION" ;;
+    sql: ${TABLE}.employee_total_contribution ;;
   }
   dimension_group: end_at {
     group_label: "Provider Report Timestamps"
     description: "Either deleted_at of old benefit (when benefit is changed in admin) or timestamp when a contract is terminated or fixed contract ends. Otherwise null."
     type: time
     timeframes: [date]
-    sql: CAST(${TABLE}."OFFERING_ENDED_OR_CONTRACT_TERMINATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.offering_ended_or_contract_terminated_at AS TIMESTAMP_NTZ) ;;
     hidden: no
   }
   dimension_group: ended_or_opted_out_at {
     description: "End date of the benefit, including when the employee opted out of the benefit."
     type: time
     timeframes: [date]
-    sql: CAST(${TABLE}."ENDED_OR_OPTED_OUT_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.ended_or_opted_out_at AS TIMESTAMP_NTZ) ;;
     hidden: no
   }
   dimension_group: opted_out_at {
     description: "Timestamp when the employee opted-out of the benefit."
     type: time
     timeframes: [date]
-    sql: CAST(${TABLE}."OPTED_OUT_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.opted_out_at AS TIMESTAMP_NTZ) ;;
     hidden: no
   }
   dimension_group: estimated_opted_out_at {
     description: "Last day of the previous month from opt-out date."
     type: time
     timeframes: [date]
-    sql: CAST(${TABLE}."ESTIMATED_OPTED_OUT_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.estimated_opted_out_at AS TIMESTAMP_NTZ) ;;
     hidden: no
   }
 
   dimension_group: enrolled {
     type: time
     timeframes: [date]
-    sql: CAST(${TABLE}."ENROLLED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.enrolled_at AS TIMESTAMP_NTZ) ;;
   }
   # dimension_group: first_billing {
   #   type: time
@@ -283,7 +283,7 @@ view: fact_ba_benefits {
   # }
   dimension: has_employee_disability {
     type: yesno
-    sql: ${TABLE}."HAS_EMPLOYEE_DISABILITY" ;;
+    sql: ${TABLE}.has_employee_disability ;;
   }
   dimension: is_benefit_exception {
     type: yesno
@@ -300,7 +300,7 @@ view: fact_ba_benefits {
   # }
   dimension: provider_country {
     type: string
-    sql: ${TABLE}."PROVIDER_COUNTRY" ;;
+    sql: ${TABLE}.provider_country ;;
   }
   # dimension: provider_custom_status {
   #   type: string
@@ -310,17 +310,17 @@ view: fact_ba_benefits {
   #   type: string
   #   sql: ${TABLE}."REJECTION_REASON" ;;
   # }
-  dimension_group: start_at {
+  dimension_group: offered_or_contract_started_at {
     group_label: "Provider Report Timestamps"
     description: "Either actual start date for employee OR new offered Date (created_at) as a result of an admin benefit change"
     type: time
     timeframes: [date]
-    sql: CAST(${TABLE}."OFFERED_OR_CONTRACT_STARTED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.offered_or_contract_started_at AS TIMESTAMP_NTZ) ;;
     hidden: no
   }
   dimension: status {
     type: string
-    sql: ${TABLE}."STATUS" ;;
+    sql: ${TABLE}.status ;;
     description: "One of following benefit statuses:
                     -AWAITING_CONTRACT_ACTIVATION
                     -AWAITING_ENROLLMENT
