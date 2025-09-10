@@ -26,7 +26,7 @@ include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
-include: "/looker/views/deel_growth/sales/*/*gong_scorecard.view.lkml"
+include: "/looker/views/deel_growth/sales/*/*gong_user_activities.view.lkml"
 
 include: "/looker/views/fintech/payments/*/*payment_issues.view.lkml"
 
@@ -396,18 +396,18 @@ explore: gainsight_activity_timeline {
     relationship: many_to_one
     sql_on: ${gainsight_activity_timeline.organization_id} = ${dim_organization.organization_id} ;;
   }
-  join: gong_scorecard {
-    view_label: "Gong Scorecard"
+  join: gong_user_activities {
+    view_label: "Gong User Activity"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${gainsight_activity_timeline.conversation_key} = ${gong_scorecard.conversation_key} ;;
+    sql_on: ${gainsight_activity_timeline.conversation_key} = ${gong_user_activities.conversation_key} ;;
   }
-  join: gong_scorecard_giver {
+  join: gong_user_activities_manager {
     from: salesforce_users
-    view_label: "Gong Scorecard Giver"
+    view_label: "Gong User Activity Manager"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${gong_scorecard.scorecard_giver_email} = ${gong_scorecard_giver.email} ;;
+    sql_on: ${gong_user_activities.user_email} = ${gong_user_activities_manager.email} ;;
   }
   join: csm {
     view_label: "CSM Owner"
