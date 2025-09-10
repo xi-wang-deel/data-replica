@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__payment_session_invoices
+    config:
+      group: deel_it
+
+    description: |
+      Staging model for payment_session_invoices from the deel_it_public source. This model cleans and prepares the payment_session_invoices data for further transformation.
+      Links payment sessions to invoices.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__payment_session_invoices__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_session_id
+        description: |
+          {{ doc("stg_deel_it_public__payment_session_invoices__payment_session_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_it_public__payment_session_invoices__invoice_id") }}

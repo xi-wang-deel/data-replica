@@ -1,3 +1,5 @@
+# fact_deel_it_invoice_entries
+
 {% docs fact_deel_it_invoice_entries__billing_entity_id %}
 UUID for the legal entity buying the contract
 {% enddocs %}
@@ -192,6 +194,10 @@ Revenue realised from this invoice entry in GBP
 
 {% docs fact_deel_it_invoice_entries__revenue_usd %}
 Revenue realised from this invoice entry in USD
+{% enddocs %}
+
+{% docs fact_deel_it_invoice_entries__revenue_date %}
+Date on which revenue is recognized for this invoice entry
 {% enddocs %}
 
 {% docs fact_deel_it_invoice_entries__tax_amount %}

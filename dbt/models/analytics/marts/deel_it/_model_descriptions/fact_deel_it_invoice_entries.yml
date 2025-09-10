@@ -212,6 +212,10 @@ models:
         description: |
           {{ doc("fact_deel_it_invoice_entries__revenue_usd") }}
 
+      - name: revenue_date
+        description: |
+          {{ doc("fact_deel_it_invoice_entries__revenue_date") }}
+
       - name: tax_amount
         description: |
           {{ doc("fact_deel_it_invoice_entries__tax_amount") }}

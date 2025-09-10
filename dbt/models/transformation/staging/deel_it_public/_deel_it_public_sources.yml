@@ -74,6 +74,10 @@ sources:
       - name: fixed_assets
       - name: storage_assignments
       - name: product_hardware_policies
+      - name: payments
+      - name: payment_items
+      - name: payment_session_invoices
+      - name: payment_sessions
       - name: collection_requests
       - name: collection_request_status_updates
       - name: collection_request_packagings

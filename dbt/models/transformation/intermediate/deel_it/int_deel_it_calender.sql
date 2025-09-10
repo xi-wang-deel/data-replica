@@ -12,7 +12,7 @@ with date_spine as (
 
     select date as date_day
     from {{ ref('int_date') }}
-    where date_day between '2021-01-01' and '2028-01-01'
+    where date_day between '2021-01-01' and '2027-12-31'
 
 ),
 

@@ -1,13 +1,190 @@
 -- fact_deel_it_invoice_entries.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_it',
-    tags = ['hofy'],
+    tags = ['bi_daily'],
 ) }}
 
-with final as (
+with invoice_entries as (
+
+    select
+        invoice_entry_id_generated, 
+        id,
+        invoice_id,
+        order_id,
+        invoice_status,
+        rental_contract_id,
+        purchase_contract_id,
+        contract_addon_id,
+        invoice_entry_type,
+        invoice_description,
+        created_at,
+        invoice_time,
+        CAST(invoice_time AS DATE) as invoice_date,
+        revenue_date,
+        actual_fanned_months,
+        is_deferred_and_service_start_date_defaulted,
+        is_deferred_and_service_end_date_defaulted,
+        revenue_recognition_start_on,
+        revenue_recognition_end_on,
+        organization_id,
+        billing_entity_id,
+        hofy_subsidiary_id,
+        price_amount,
+        price_currency,
+        quantity,
+        revenue,
+        tax_code,
+        tax_vat_code,
+        tax_rate,
+        tax_amount,
+        is_invoiced,
+        organization_name,
+        billing_entity_name,
+        company_size_segment,
+        first_order_plus_3_months,
+        handover_date,
+        vat_number,
+        hofy_subsidiary_name,
+        exchange_rate_date,
+        exchange_rate_from_local_currency_to_gbp,
+        exchange_rate_from_local_currency_to_usd,
+        exchange_rate_from_local_currency_to_eur,
+        revenue_gbp,
+        revenue_usd,
+        revenue_eur,
+        new_revenue_type,
+        contract_id,
+        payment_schema,
+        invoice_reference,
+        is_two_invoice,
+        invoice_two_funding_status,
+        end_user_country_code,
+        end_user_country_name,
+        end_user_address_state,
+        end_user_country_region,
+        is_end_user_country_core,
+        billing_entity_country_code,
+        billing_entity_country_name,
+        billing_entity_address_state,
+        billing_entity_country_region,
+        is_billing_entity_country_core,
+        repayment_plan_id,
+        repayment_plan_type,
+        deel_invoice_id,
+        invoicing_subsidiary_id,
+        invoicing_subsidiary_currency,
+        invoicing_subsidiary_exchange_rate,
+        has_overlap_at_deel_invoices,
+        revenue_stream_id,
+        revenue_stream_name,
+        partner_organization_id,
+        deel_uuid, 
+        is_deel, 
+        is_deel_it_organization
+    from {{ ref('int_deel_it_invoice_entries') }}
+
+),
+
+payment_methods as (
+
+    select
+        invoice_id,
+        payment_method,
+        payment_provider,
+        payment_session_type,
+        count_payments,
+        count_payment_methods
+    from {{ ref('int_deel_it_invoice_payment_methods') }}
+
+),
+
+invoice_entries_with_payment_methods as (
+
+select
+    invoice_entries.invoice_entry_id_generated, 
+    invoice_entries.id,
+    invoice_entries.invoice_id,
+    invoice_entries.order_id,
+    invoice_entries.invoice_reference,
+    invoice_entries.invoice_status,
+    invoice_entries.is_invoiced,
+    invoice_entries.invoice_entry_type,
+    invoice_entries.invoice_description,
+    invoice_entries.created_at,
+    invoice_entries.invoice_time,
+    invoice_entries.invoice_date,
+    invoice_entries.revenue_date,
+    invoice_entries.actual_fanned_months,
+    invoice_entries.is_deferred_and_service_start_date_defaulted,
+    invoice_entries.is_deferred_and_service_end_date_defaulted,
+    invoice_entries.revenue_recognition_start_on,
+    invoice_entries.revenue_recognition_end_on,
+    invoice_entries.organization_id,
+    invoice_entries.organization_name,
+    invoice_entries.billing_entity_id,
+    invoice_entries.billing_entity_name,
+    invoice_entries.vat_number,
+    invoice_entries.hofy_subsidiary_id,
+    invoice_entries.hofy_subsidiary_name,
+    invoice_entries.price_amount,
+    invoice_entries.price_currency,
+    invoice_entries.quantity,
+    invoice_entries.revenue,
+    invoice_entries.tax_code,
+    invoice_entries.tax_vat_code,
+    invoice_entries.tax_rate,
+    invoice_entries.tax_amount,
+    invoice_entries.exchange_rate_date,
+    invoice_entries.exchange_rate_from_local_currency_to_gbp,
+    invoice_entries.exchange_rate_from_local_currency_to_usd,
+    invoice_entries.exchange_rate_from_local_currency_to_eur,
+    invoice_entries.revenue_gbp,
+    invoice_entries.revenue_usd,
+    invoice_entries.revenue_eur,
+    invoice_entries.new_revenue_type,
+    invoice_entries.contract_id,
+    invoice_entries.rental_contract_id,
+    invoice_entries.purchase_contract_id,
+    invoice_entries.contract_addon_id,
+    invoice_entries.payment_schema,
+    invoice_entries.is_two_invoice,
+    invoice_entries.invoice_two_funding_status,
+    invoice_entries.end_user_country_code,
+    invoice_entries.end_user_country_name,
+    invoice_entries.end_user_address_state,
+    invoice_entries.end_user_country_region,
+    invoice_entries.is_end_user_country_core,
+    invoice_entries.billing_entity_country_code,
+    invoice_entries.billing_entity_country_name,
+    invoice_entries.billing_entity_address_state,
+    invoice_entries.billing_entity_country_region,
+    invoice_entries.is_billing_entity_country_core,
+    invoice_entries.repayment_plan_id,
+    invoice_entries.repayment_plan_type,
+    invoice_entries.company_size_segment,
+    invoice_entries.deel_invoice_id,
+    invoice_entries.invoicing_subsidiary_id,
+    invoice_entries.invoicing_subsidiary_currency,
+    invoice_entries.invoicing_subsidiary_exchange_rate,
+    invoice_entries.has_overlap_at_deel_invoices,
+    invoice_entries.revenue_stream_id,
+    invoice_entries.revenue_stream_name,
+    payment_methods.payment_method,
+    payment_methods.payment_provider,
+    payment_methods.payment_session_type,
+    invoice_entries.partner_organization_id,
+    invoice_entries.is_deel, 
+    invoice_entries.deel_uuid, 
+    invoice_entries.is_deel_it_organization
+from invoice_entries
+left join payment_methods
+    on invoice_entries.invoice_id = payment_methods.invoice_id
+),
+
+final as (
 
     select
 
@@ -27,7 +204,7 @@ with final as (
         deel_invoice_id,
         invoicing_subsidiary_id,
         revenue_stream_id,
-        deel_organization_uuid,
+        deel_uuid as deel_organization_uuid,
         partner_organization_id,
 
         -- strings
@@ -85,7 +262,7 @@ with final as (
         is_deferred_and_service_end_date_defaulted,
         is_deferred_and_service_start_date_defaulted,
         is_deel,
-        is_organization_on_deel,
+        is_deel_it_organization as is_organization_on_deel,
 
         -- dates
         created_at,
@@ -93,11 +270,12 @@ with final as (
         invoice_date,
         invoice_time,
         revenue_date, 
-        date_service_start, 
-        date_service_end
+        revenue_recognition_start_on as date_service_start, 
+        revenue_recognition_end_on as date_service_end
 
-    from {{ ref('stg_hofy_s3__invoice_entries') }}
-
+    from invoice_entries_with_payment_methods
+    -- Filter for revenue dates after the Hofy acquisition date
+    where cast(revenue_date as date) > date('2024-07-23')
 )
 
 select * from final
