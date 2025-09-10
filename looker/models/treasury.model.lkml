@@ -14,10 +14,13 @@ include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
 include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
+include: "/looker/views/fintech/accounting/*/*netsuite_transaction_lines.view.lkml"
+
 include: "/looker/views/fintech/payments/*/*payments.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawal_notifications.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawals.view.lkml"
 include: "/looker/views/fintech/payments/*/payment_requests_joined.view.lkml"
+
 include: "/looker/views/fintech/treasury/*/*sardine_transaction_logs.view.lkml"
 include: "/looker/views/fintech/treasury/base/netsuite_account_changed_after_lock.view.lkml"
 
@@ -626,11 +629,21 @@ explore: rpt_fx_forecast_daily {
     }
 
     explore: netsuite_account_changed_after_lock {
-      label: "NS Accounts Changed after TMS Lock"
+      label: "Treasury | Netsuite Account Changed After TMS Lock"
+      view_label: "» Treasury | Netsuite Account Changed After TMS Lock"
+      description: "This explore shows the financial accounts that had their Netsuite account changed after the month was locked in TMS"
+      join: netsuite_transaction_lines {
+        from: netsuite_transaction_lines
+        view_label: "1. Netsuite Transaction Lines"
+        type: left_outer
+        relationship: many_to_many
+        sql_on: ${netsuite_account_changed_after_lock.transaction_id} = ${netsuite_transaction_lines.transaction_id};;
+      }
     }
 
     explore: fact_revenue_summaries {
-      label: "JPM Interest Revenue Data"
+      label: "Treasury | Interest Rates Revenue Summaries"
+      view_label: "» Treasury | Interest Rates Revenue Summaries"
       join: fact_interest_rates {
         from:  fact_interest_rates
         view_label: "Interest Rates per Currency"
