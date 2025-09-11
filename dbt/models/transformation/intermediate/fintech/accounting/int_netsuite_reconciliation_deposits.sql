@@ -691,7 +691,6 @@ final as ( /* add categorical fields and booleans descriptions */
                 when source = 'deposit' and is_credited_deposit_fixed = true
                     then
                         case
-                            when type = 'shield' then '03.05.00 platform only | credited without refund: shield'
                             when
                                 is_same_quarter_deposit_refund = true and has_ci_cn_amount_consistent_only_lc = true
                                 then '03.04.00 platform only | credited: deposit + refund lc OR usd net'

@@ -390,7 +390,7 @@ refunds_shield__one_shield_child_invoice as (
         s.contract_id,
         cn.invoice_id,
 
-        cn.refund_for as refund_for_invoice_id,
+        s.invoice_id as refund_for_invoice_id,
         s.status as refund_source_deposit_status,
 
         cn.amount,
@@ -410,11 +410,11 @@ refunds_shield__many_shield_child_invoice as (
         s.contract_id,
         cn.invoice_id,
 
-        cn.refund_for as refund_for_invoice_id,
+        s.invoice_id as refund_for_invoice_id,
         s.status as refund_source_deposit_status,
 
-        cn.amount,
-        cn.amount_usd
+        s.credit_note_amount as amount,
+        s.credit_note_amount_usd as amount_usd
 
     from int_credit_notes as cn
         left join int_fintech_child_invoices_shield as s
@@ -548,7 +548,7 @@ refunds__credit_notes_amount as (
     for these cases, the model will add the negative amount of the deposit amount */
     select
         cn.contract_id,
-        cn.refund_for as refund_for_invoice_id,
+        coalesce(cis1.invoice_id, cn.refund_for) as refund_for_invoice_id,
         cn.invoice_id as credit_note_invoice_id,
 
         ud.type,
@@ -566,15 +566,31 @@ refunds__credit_notes_amount as (
             on cn.refund_for = ci.invoice_id
         left join int_finance_contracts as c
             on cn.contract_id = c.contract_id
+        left join int_fintech_child_invoices_shield as cis1
+            on cn.invoice_id = cis1.shield_credit_note_invoice_id
     where
         abs(cn.amount + ci.amount) < 0.01
-        and not exists (
-            select 1
-            from union_refunds as re
-            where
-                cn.invoice_id = re.invoice_id
+        and (
+            ud.type in ('gp', 'eor')
+            or (ud.type in ('shield') and refund_source_deposit_status = 'credited')
         )
     group by all
+),
+
+refunds__credit_notes_amount_filtered as (
+    select *
+    from refunds__credit_notes_amount as cn
+    where not exists (/* exclude credit notes already captured by previous logic */
+        select 1
+        from union_refunds as re1
+        where
+            cn.credit_note_invoice_id = re1.invoice_id
+    )
+    and not exists (/* for Shield: exclude credit notes for deposit invoices that already have a credit note in the model */
+        select 1
+        from union_refunds as re2
+        where cn.refund_for_invoice_id = re2.refund_for_invoice_id
+    )
 ),
 
 unioned_deposits_refunds as (
@@ -622,7 +638,7 @@ unioned_deposits_refunds as (
         'refund' as transaction_type,
         'credit_note' as data_source,
         '8.0 credit notes with the same amount as the deposit refund' as data_description
-    from refunds__credit_notes_amount
+    from refunds__credit_notes_amount_filtered
 ),
 
 final as (

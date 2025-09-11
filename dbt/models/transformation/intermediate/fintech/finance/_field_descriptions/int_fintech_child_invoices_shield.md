@@ -78,6 +78,22 @@ Deel shield fee, Revenue stream id ('5') realized by deel, in LC
 Deel shield fee, Revenue stream id ('5') realized by deel, in USD
 {% enddocs %}
 
+{% docs int_fintech_child_invoices_shield__credit_note_amount %}
+Amount of the credit note invoice related to the refund process, from the invoice_id
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__credit_note_amount_usd %}
+USD amount of the credit note invoice related to the refund process, from the invoice_id
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__shield_credit_note_amount %}
+Amount of the credit note invoice related to the refund process, from the shield_child_invoice_id
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__shield_credit_note_amount_usd %}
+USD amount of the credit note invoice related to the refund process, from the shield_child_invoice_id
+{% enddocs %}
+
 {% docs int_fintech_child_invoices_shield__count_shield_child_invoice %}
 Count of shield child invoices. 
 Link between the invoice and shield_msa_invoice_id OR shield_source_contract_id

@@ -32,7 +32,9 @@ int_credit_notes_refund_for as (
     select
         refund_for,
         invoice_id,
-        parent_invoice_id
+        parent_invoice_id,
+        amount,
+        amount_usd
     from {{ ref('int_credit_notes') }}
     qualify
         row_number() over (partition by refund_for order by paid_at asc) = 1 -- 3 cases with more than 1 credit note per deposit
@@ -378,8 +380,12 @@ final as (
         c.others_hourly_amount_lc,
         coalesce(sf.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
         coalesce(sf.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
+        cn1.amount as credit_note_amount,
+        cn1.amount_usd as credit_note_amount_usd,
+        cn2.amount as shield_credit_note_amount,
+        cn2.amount_usd as shield_credit_note_amount_usd,
         count(*) over (partition by c.shield_child_invoice_id) as count_shield_child_invoice,
-        row_number() over (partition by c.shield_child_invoice_id order by abs(c.total_shield_deposit_lc) desc)
+        row_number() over (partition by c.shield_child_invoice_id order by abs(fi.amount + cn1.amount) asc, abs(c.total_shield_deposit_lc) desc)
             as rn_count_shield_child_invoice, --this is used to select the right credit note in int_deposits
         coalesce(sf_extra.deel_shield_fee_lc, 0) as deel_shield_extra_fee_lc,
         coalesce(sf_extra.deel_shield_fee_usd, 0) as deel_shield_extra_fee_usd,

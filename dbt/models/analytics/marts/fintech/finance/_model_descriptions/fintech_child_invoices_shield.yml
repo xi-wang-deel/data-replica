@@ -144,6 +144,22 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_usd") }}
 
+      - name: credit_note_amount
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__credit_note_amount") }}
+
+      - name: credit_note_amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__credit_note_amount_usd") }}
+
+      - name: shield_credit_note_amount
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_credit_note_amount") }}
+
+      - name: shield_credit_note_amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_credit_note_amount_usd") }}
+
       - name: count_shield_child_invoice
         description: |
           {{ doc("int_fintech_child_invoices_shield__count_shield_child_invoice") }}
