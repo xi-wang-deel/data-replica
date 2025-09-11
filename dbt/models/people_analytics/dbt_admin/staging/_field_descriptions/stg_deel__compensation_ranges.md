@@ -63,3 +63,19 @@ A reference to a specific row within a dataset or table.
 {% docs stg_deel__compensation_ranges___fivetran_synced %}  
 A timestamp or flag indicating when the data was last synced by Fivetran.  
 {% enddocs %}  
+stg_deel__compensation_ranges__country
+{% docs stg_deel__compensation_ranges__country %}
+The country associated with the compensation data.
+{% enddocs %}
+
+{% docs stg_deel__compensation_ranges__job_family %}
+A grouping of job roles that share similar functions, skills, and responsibilities.
+{% enddocs %}
+
+{% docs stg_deel__compensation_ranges__job_family_group %}
+A higher-level category that groups several related job families.
+{% enddocs %}
+
+{% docs stg_deel__compensation_ranges__manager_or_individual_contributor %}
+Indicates whether a role is a management position or an individual contributor.
+{% enddocs %}

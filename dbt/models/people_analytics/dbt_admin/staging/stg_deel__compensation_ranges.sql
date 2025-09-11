@@ -16,7 +16,11 @@ with final as (
         -- IDs
 
         -- Strings
+        country,
         department,
+        manager_or_individual_contributor,
+        job_family,
+        job_family_group,
         new_hire_grant,
         trim(job_title) as job_title,
         trim(job_profile) as job_profile,

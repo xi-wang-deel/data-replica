@@ -62,4 +62,21 @@ models:
       - name: min_point_comp
         description: |
           {{ doc("stg_deel__compensation_ranges__min_point_comp") }}
+          
+      - name: country
+        description: |
+          {{ doc("stg_deel__compensation_ranges__country") }}
+          
+      - name: job_family
+        description: |
+          {{ doc("stg_deel__compensation_ranges__job_family") }}
+          
+      - name: job_family_group
+        description: |
+          {{ doc("stg_deel__compensation_ranges__job_family_group") }}
+          
+      - name: manager_or_individual_contributor
+        description: |
+          {{ doc("stg_deel__compensation_ranges__manager_or_individual_contributor") }}
+          
   
