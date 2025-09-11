@@ -136,6 +136,12 @@ For a co-term opportunity, this would be the opportunity that is being co-termed
     sql: datediff(days, ${opportunity_created_date}, ${opportunity_decided_date}) ;;
   }
 
+  dimension: opportunity_owner_name {
+    hidden: yes
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_NAME" ;;
+  }
+
   dimension: opportunity_owner_region {
     hidden: yes
     type: string
@@ -152,6 +158,12 @@ For a co-term opportunity, this would be the opportunity that is being co-termed
     hidden: yes
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
+  }
+
+  dimension: opportunity_owner_sub_segment {
+    hidden: yes
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SUB_SEGMENT" ;;
   }
 
   dimension_group: opportunity_close {
@@ -1778,7 +1790,10 @@ This represents the latest date the client that the client can give Deel notice 
   }
 
   set: drill_set {
-    fields: [opportunity_name, opportunity_created_date, first_demo_date, sales_qualified_date, opportunity_close_date, stage_name, expected_mrr, opportunity_owner_id, opportunity_sdr_owner_id]
+    fields: [opportunity_name, stage_name, deal_type, quote_status, tcv_usd, expected_mrr,
+             opportunity_owner_name, opportunity_owner_region, opportunity_owner_sub_region, opportunity_owner_segment, opportunity_owner_sub_segment,
+             opportunity_owner_id, opportunity_sdr_owner_id,
+             opportunity_created_date, first_demo_date, sales_qualified_date, opportunity_close_date, opportunity_won_date]
   }
 
   measure: d_closed_won {

@@ -40,6 +40,7 @@ dealhub_workflows as (
 opportunity_owner as (
     select
         user_id,
+        name,
         region,
         sub_region,
         segment,
@@ -284,6 +285,7 @@ final as (
         oq.opportunity_type,
         oq.stage_name,
         oq.stage_name_ordered,
+        oo.name as opportunity_owner_name,
         oo.region as opportunity_owner_region,
         oo.sub_region as opportunity_owner_sub_region,
         oo.segment as opportunity_owner_segment,
