@@ -49,7 +49,7 @@ load_client_balance_transactions_reconciliation as (
         left join {{ ref('int_treasury_transactions') }} as ftt
             on ct.financial_transaction_id = ftt.financial_transaction_id
     where
-        ct.type not in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT', 'ONE_OFF_FUNDING')
+        ct.type not in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT')
         or ct.type is null
 ),
 
