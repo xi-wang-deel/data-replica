@@ -202,3 +202,13 @@ Date when the account last had SaaS revenue
 {% docs int_client_intelligence_account__account_access_email_chain %}
 List of emails of the people that are in the Account team in Salesforce and their hierarchy above(manager, direct, etc) 
 {% enddocs %}
+
+{% docs int_client_intelligence_account__account_priority %}
+Priority based on urgency to scrape the account:
+0 - Prospect requested a demo
+1 - Prospect deemed Marketing Qualified
+2 - The account has an open opportunity
+3 - Existing customer account
+4 - The account is owned by a user in Sales (Sales Role is not null)
+5 - Everybody else - don't need to be scraped
+{% enddocs %}

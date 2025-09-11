@@ -19,6 +19,14 @@ activities as (
     where completed_at::date <= current_date
 ),
 
+account_user_conversions as (
+    select * from {{ ref('int_account_user_conversions') }}
+),
+
+account_users as (
+    select * from {{ ref('int_account_users') }}
+),
+
 opportunities as (
     select * from {{ ref('int_salesforce_opportunities') }}
 ),
@@ -371,6 +379,47 @@ organization_metrics as (
             on ae.organization_id = gao.organization_id
 ),
 
+account_user_conversions_aggregated as (
+    select
+        au.account_id,
+        max(iauc.marketing_qualified_at > current_date - 90) as had_mql_last_90,
+        max(iauc.first_demo_booked_at > current_date - 90) as had_demo_request_last_90
+    from account_user_conversions as iauc
+        inner join account_users as au
+            on iauc.account_user_id = au.account_user_id
+    where iauc.marketing_qualified_at > current_date - 90 or iauc.first_demo_booked_at > current_date - 90
+    group by 1
+),
+
+account_priority as (
+    select
+        ae.account_id,
+        case
+            when ar.account_id is null then 'prospect'
+            when ar.last_saas_revenue_date >= current_date - interval '180 days' then 'customer'
+            else 'churned'
+        end as account_type,
+        case
+            when auc.had_demo_request_last_90 then 5 --demo in the last 90 days
+            when auc.had_mql_last_90 then 4 --mql in the last 90 days
+            when o.open_opportunities > 0 then 3 --has open opps
+            when account_type = 'customer' then 2
+            when u.sales_role is not null then 1
+            else 0
+        end as account_priority
+    from accounts_enriched ae
+        left join account_user_conversions_aggregated as auc
+            on auc.account_id = ae.account_id
+        left join opps_renewals as o
+            on o.account_id = ae.account_id
+        left join account_revenue as ar
+            on ar.account_id = ae.account_id
+        left join users as u
+            on u.user_id = ae.account_owner_id
+    group by all
+    ),
+
+
 final as (
     select
         -- IDs
@@ -402,11 +451,7 @@ final as (
         ae.num_employees_sources_list,
         ac.account_access_email_chain,
         cs.csm_segment,
-        case
-            when ar.account_id is null then 'prospect'
-            when ar.last_saas_revenue_date >= current_date - interval '180 days' then 'customer'
-            else 'churned'
-        end as account_type,
+        priority.account_type,
         ae.account_owner_name,
         ae.csm_name,
         ors.renewal_status,
@@ -451,6 +496,7 @@ final as (
         contracts.count_eor_contracts_active,
         contracts.count_gp_contracts_active,
         contracts.count_usp_contracts_active,
+        priority.account_priority,
 
         -- Booleans
         coalesce(om.is_golden_organization, false) as is_golden_organization,
@@ -493,6 +539,8 @@ final as (
             on ae.account_id = ccr.account_id
         left join active_contracts as contracts
             on contracts.organization_id = ae.organization_id
+        left join account_priority as priority
+            on priority.account_id = ae.account_id
 )
 
 select * from final
