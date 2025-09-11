@@ -1,120 +1,119 @@
 version: 2
 
 models:
-  - name: int_zendesk_support_deel__tickets_field_history_rf
-    config:
-      group: ops
+- name: int_zendesk_support_deel__tickets_field_history_rf
+  config:
+    group: ops
+  description: |
+    Int model built on top of the base_tickets_field_history. 
+    Adds additional window function calculations to surface some assignee and group details at the time of the field update.
+
+  columns:
+    # IDs
+  - name: ticket_id
     description: |
-      
-      Int model built on top of the base_tickets_field_history. 
-      Adds additional window function calculations to surface some assignee and group details at the time of the field update. 
+      {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
+    data_tests:
+    - not_null
 
-    columns:
-      - name: ticket_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
-        data_tests:
-          - not_null
+  - name: user_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history__user_id") }}
 
-      - name: user_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets_field_history__user_id") }}
+  - name: tickets_field_history_unique_id
+    description: |
+      {{ doc("base_zendesk_support_deel_tickets_field_history__tickets_field_history_unique_id") }}
+    data_tests:
+    - not_null
+    - unique
 
-      - name: tickets_field_history_unique_id
-        description: |
-          {{ doc("base_zendesk_support_deel_tickets_field_history__tickets_field_history_unique_id") }}
-        data_tests:
-          - not_null
-          - unique
+  - name: assigned_user_id
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__assigned_user_id") }}
 
-      - name: field_name_raw
-        description: |
-          {{ doc("base_zendesk_support_deel_tickets_field_history__field_name_raw") }}
+  - name: assigned_group_id
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__assigned_group_id") }}
 
-      - name: field_name
-        description: |
-          {{ doc("base_zendesk_support_deel_tickets_field_history__field_name") }}
+    # Strings
+  - name: field_name_raw
+    description: |
+      {{ doc("base_zendesk_support_deel_tickets_field_history__field_name_raw") }}
 
-      - name: field_value_raw
-        description: |
-          {{ doc("base_zendesk_support_deel_tickets_field_history__field_value_raw") }}
+  - name: field_name
+    description: |
+      {{ doc("base_zendesk_support_deel_tickets_field_history__field_name") }}
 
-      - name: field_value
-        description: |
-          {{ doc("base_zendesk_support_deel_tickets_field_history__field_value") }}
+  - name: field_value_raw
+    description: |
+      {{ doc("base_zendesk_support_deel_tickets_field_history__field_value_raw") }}
 
-      - name: updated_by_user_name
-        description: |
-          {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_name") }}
+  - name: field_value
+    description: |
+      {{ doc("base_zendesk_support_deel_tickets_field_history__field_value") }}
 
-      - name: updated_by_user_role
-        description: |
-          {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_role") }}
+  - name: updated_by_user_name
+    description: |
+      {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_name") }}
 
-      - name: field_updated_at
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets_field_history__updated") }}
+  - name: updated_by_user_role
+    description: |
+      {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_role") }}
 
-      - name: is_update_active
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets_field_history__is_update_active") }}
+  - name: assigned_user_name
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__assigned_user_name") }}
 
-      - name: assigned_user_id
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__assigned_user_id") }}
+  - name: assigned_group_name
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__assigned_group_name") }}
 
-      - name: assigned_group_id
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__assigned_group_id") }}
+  - name: assigned_group_category
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__assigned_group_category") }}
 
-      - name: assigned_user_name
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__assigned_user_name") }}
+  - name: assigned_group_subcategory
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__assigned_group_subcategory") }}
 
-      - name: assigned_group_name
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__assigned_group_name") }}
+  - name: ticket_status
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__ticket_status") }}
 
-      - name: assigned_group_category
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__assigned_group_category") }}
+  - name: previous_field_value
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__previous_field_value") }}
 
-      - name: assigned_group_subcategory
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__assigned_group_subcategory") }}
+  - name: field_sequence_order_asc
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__field_sequence_order_asc") }}
 
-      - name: ticket_status
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__ticket_status") }}
+  - name: field_sequence_order_desc
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__field_sequence_order_desc") }}
 
-      - name: ticket_status
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__ticket_status") }}
+    # Booleans
+  - name: is_update_active
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history__is_update_active") }}
 
-      - name: previous_field_value
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__previous_field_value") }}
+  - name: is_field_first_activity
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__is_field_first_activity") }}
 
-      - name: is_field_first_activity
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__is_field_first_activity") }}
+  - name: is_field_last_activity
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__is_field_last_activity") }}
 
-      - name: is_field_last_activity
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__is_field_last_activity") }}
+  - name: is_updated_by_automation_user
+    description: |
+      {{ doc("base_zendesk_support_deel_tickets_field_history__is_updated_by_automation_user") }}
 
-      - name: is_updated_by_automation_user
-        description: |
-          {{ doc("base_zendesk_support_deel_tickets_field_history__is_updated_by_automation_user") }}
+    # Timestamps
+  - name: field_updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history__updated") }}
 
-      - name: field_sequence_order_asc
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__field_sequence_order_asc") }}
-
-      - name: field_sequence_order_desc
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__field_sequence_order_desc") }}
-
-      - name: field_value_valid_to
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__field_value_valid_to") }}
+  - name: field_value_valid_to
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_rf__field_value_valid_to") }}

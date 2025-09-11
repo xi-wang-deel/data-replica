@@ -285,8 +285,12 @@ final as (
         status_assignee.number_of_cx_distinct_assignees,
         status_assignee.number_of_distinct_groups,
         status_assignee.number_of_cx_distinct_groups,
+        status_assignee.duration_ft_pending_fintech_support,
+        status_assignee.duration_ft_pending_internal_escalations,
+        status_assignee.duration_ft_pending_psp,
         still_active.falcon_reported,
         still_active.csat_score,
+
 
         -- Timestamps
         still_active.csat_created_at,
@@ -299,11 +303,7 @@ final as (
         status_assignee.closed_at,
         status_assignee.first_closed_at,
         status_assignee.first_open_at,
-        status_assignee.first_assigned_at,
-
-        status_assignee.duration_ft_pending_fintech_support,
-        status_assignee.duration_ft_pending_internal_escalations,
-        status_assignee.duration_ft_pending_psp
+        status_assignee.first_assigned_at
 
 
     from

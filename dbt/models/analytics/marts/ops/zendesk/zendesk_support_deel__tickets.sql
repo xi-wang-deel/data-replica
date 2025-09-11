@@ -576,7 +576,6 @@ select
     iff(t.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
     iff(t.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(t.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
-    ab.enduser_abandoned_after_5m_frt,
     iff(metric.agent_work_time_sla_breaches > 0, true, false) as was_agent_work_time_sla_breached,
     iff(metric.requester_wait_time_sla_breaches > 0, true, false) as was_requester_wait_time_sla_breached,
     iff(metric.first_reply_time_sla_breaches > 0, true, false) as was_first_reply_time_sla_breached,
@@ -702,8 +701,6 @@ from
         on t.group_id = g.group_id
     left join first_ever_assignee as first_assignee
         on t.ticket_id = first_assignee.ticket_id
-    left join {{ ref('int_zendesk_support_deel__tickets_abandoned_chats') }} as ab
-        on t.ticket_id = ab.ticket_id
     left join {{ ref('int_zendesk_support_deel__tickets_status_duration') }} as tsd
         on t.ticket_id = tsd.ticket_id
     left join ticket_metrics as metric

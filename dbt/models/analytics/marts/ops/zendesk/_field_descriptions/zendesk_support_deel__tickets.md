@@ -76,10 +76,6 @@ Number of times the 'agent_work_time' SLA is applied to the ticket
 Domain product team
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__enduser_abandoned_after_5m_frt %}
-Indicates if the end user abandoned the chat after 5 min
-{% enddocs %}
-
 {% docs zendesk_support_deel__tickets__escalated_side_ticket_priority %}
 Priority of the escalated side ticket
 {% enddocs %}

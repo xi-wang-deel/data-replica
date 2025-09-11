@@ -338,3 +338,67 @@ This will be the case for tickets before March 7th 2025.
 {% docs int_zendesk_support_deel_tickets__requester_role %}
 User role of the requester
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__escalated_from_ticket_id_cleaned %}
+Escalated ticket ID cleaned: only the original escalated ticket ID if the ticket was not transferred or followed up.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__follow_up_from_ticket_id_cleaned %}
+Follow-up ticket ID cleaned: keeps the follow-up ticket ID as is.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__transferred_from_ticket_id_cleaned %}
+Transferred ticket ID cleaned: only the transferred ticket ID if the ticket was not a follow-up.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__has_csat_score %}
+Indicates whether the ticket has a CSAT score.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__long_process_sla_business_hours %}
+Calculated long process SLA in business hours (converted from business days).
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__outbound_inbound_logic %}
+Ticket categorized as outbound or inbound based on subject, tags, and channel.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__is_root_ticket %}
+Determines if a ticket is a root ticket (not escalated, transferred, or followed-up).
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__tagged_pod %}
+Identifies the pod tagged for the ticket based on escalation and tagging logic.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__is_negative_csat %}
+Indicates whether the CSAT score for the ticket is negative.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__agent_aisat_created_at %}
+Timestamp when the agent AISAT survey was created for the ticket.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__ai_aisat_created_at %}
+Timestamp when the AI AISAT survey was created for the ticket.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__is_not_a_ticket %}
+Indicates whether the record is not considered a ticket (e.g., internal system entries, test cases, or non-ticket events).
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__legal_entity_id %}
+Legal entity ID associated with the ticket, sourced from the Payroll Communication Center.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__affected_employee_contract_id %}
+Contract ID of the affected employee, sourced from the Payroll Communication Center (PCC).
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__payroll_event_id %}
+Payroll event ID associated with the ticket, sourced from the Payroll Communication Center (PCC).
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__payroll_affected_employee_email %}
+Email of the affected employee for the payroll event, sourced from the Payroll Communication Center (PCC).
+{% enddocs %}

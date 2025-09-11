@@ -21,7 +21,7 @@ models:
     - unique
     - not_null
 
-    # Strings
+  # Strings
   - name: root_cause_raw_name
     description: |
       {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__root_cause_raw_name") }}
@@ -30,15 +30,51 @@ models:
     description: |
       {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__root_cause_display_name") }}
 
-  - name: field_name
+  - name: product_team
     description: |
-      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__field_name") }}
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__product_team") }}
 
-  - name: field_value
+  - name: pod
     description: |
-      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__field_value") }}
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__pod") }}
 
-    # Timestamps
+  - name: description
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__description") }}
+
+  - name: domain
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__domain") }}
+
+  - name: product_vertical
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__product_vertical") }}
+
+  - name: contract_type
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__contract_type") }}
+
+  - name: product_feature_list
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__product_feature_list") }}
+
+  - name: relevant_ops_team
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__relevant_ops_team") }}
+
+  - name: formatted_product_team
+    description: "Product team name formatted for readability."
+
+  - name: formatted_domain
+    description: "Domain name formatted for readability."
+
+  - name: formatted_product_vertical
+    description: "Product vertical formatted for readability."
+
+  - name: product_vertical_label
+    description: "Human-readable product vertical label, standardized."
+
+  # Timestamps
   - name: created_at
     description: |
       {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__created_at") }}
@@ -47,7 +83,7 @@ models:
     description: |
       {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__updated_at") }}
 
-    # Semi-structured data
+  # Semi-structured data
   - name: root_cause_json
     description: |
       {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__root_cause_json") }}

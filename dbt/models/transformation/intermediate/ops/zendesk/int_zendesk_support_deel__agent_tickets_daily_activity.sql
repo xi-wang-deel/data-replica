@@ -381,6 +381,9 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
 final as (
     select
 
+        -- Primary ID
+        {{ dbt_utils.generate_surrogate_key(['date_spine.date', 't.ticket_id', 'ta.user_id']) }} as ticket_agent_day_key,
+
         -- IDs
         t.ticket_id,
         coalesce(ta.user_id, 'no_user_attributed') as agent_user_id, --
@@ -389,9 +392,6 @@ final as (
         t.ticket_linked_organization_id,
         {{ dbt_utils.generate_surrogate_key(['date_spine.date', 't.ticket_id']) }} as ticket_day_key,
         {{ dbt_utils.generate_surrogate_key(['date_spine.date', 'agent_user_id']) }} as agent_day_key,
-
-        -- Primary ID
-        {{ dbt_utils.generate_surrogate_key(['date_spine.date', 't.ticket_id', 'agent_user_id']) }} as ticket_agent_day_key,
 
         -- Strings
         daily_update.ticket_status as eod_status,

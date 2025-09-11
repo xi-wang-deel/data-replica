@@ -12,11 +12,11 @@ Unique identifier for each Zendesk root cause.
 The raw option value of the root cause as defined in Zendesk JSON.
 {% enddocs %}
 
-{% docs stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_description %}
+{% docs stg_zendesk_support_deel__root_causes_custom_object_mapping__rc_description %}
 Detailed description of the root cause, extracted from the Zendesk JSON `root_cause_description` field.
 {% enddocs %}
 
-{% docs stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_visible_to_profile_types %}
+{% docs stg_zendesk_support_deel__root_causes_custom_object_mapping__rc_visible_to_profile_types %}
 Comma-separated list of profile types that can view this root cause (e.g., `no_restriction`), deduplicated.
 {% enddocs %}
 

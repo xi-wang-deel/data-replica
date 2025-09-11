@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     schema = 'ops',
-    tags = ['zendesk_support']
+    tags = ['zendesk_support'],
+    enabled = false
 ) }}
 
 with chat_interactions as ( --we wanna see abandoned chats after initial response and enduser-max response

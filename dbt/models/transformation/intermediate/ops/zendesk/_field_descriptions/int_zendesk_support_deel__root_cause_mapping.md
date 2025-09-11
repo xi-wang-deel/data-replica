@@ -1,5 +1,7 @@
 # int_zendesk_support_deel__root_cause_mapping
 
+## Strings
+
 {% docs int_zendesk_support_deel__root_cause_mapping__root_cause_raw_name %}
 Raw name of the root cause as ingested or manually entered before any standardization or enrichment is applied.
 {% enddocs %}
@@ -27,3 +29,4 @@ Business unit responsible for the product or domain where the root cause was ide
 {% docs int_zendesk_support_deel__root_cause_mapping__primary_product_code %}
 Internal product code used to reference the primary product involved in the issue.
 {% enddocs %}
+

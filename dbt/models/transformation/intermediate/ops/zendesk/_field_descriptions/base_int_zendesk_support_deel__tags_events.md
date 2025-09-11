@@ -1560,6 +1560,14 @@ Cases tagged as variance_used
 Cases tagged as variance_reason_unclear
 {% enddocs %}
 
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_support_ticket %}
+Case tagged as "support ticket". These should be tickets that come in to L1.
+{% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined_user_id %}
+User ID of the person who first tagged "escalation declined"
+{% enddocs %}
+
 {% docs base_int_zendesk_support_deel__tags_events__is_tagged_operational_escalation %}
 Cases tagged as an operational escalation (ie. contains the words 'operational_escalation' in the tag name). This means it is an RFI rather than a handoff.
 An RFI is a Request For Information and is an escalation that requires a higher level team to provide information to faciliate support, rather than take over the support case.
@@ -1570,10 +1578,18 @@ Cases tagged as an customer escalation (ie. contains the words 'customer_escalat
 A handoff is an escalation that requires a higher level team to take over the support case and communicate directly with the customer.
 {% enddocs %}
 
-{% docs base_int_zendesk_support_deel__tags_events__is_tagged_support_ticket %}
-Case tagged as "support ticket". These should be tickets that come in to L1.
+{% docs base_int_zendesk_support_deel__tags_events__linked_deel_conversation_id %}
+Indicates if there is a linked Deel conversation ID
 {% enddocs %}
 
-{% docs base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined_user_id %}
-User ID of the person who first tagged "escalation declined"
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_copilot_loaded %}
+Indicates if the ticket is tagged as Copilot loaded
+{% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined_min_at %}
+Timestamp of when the ticket was first tagged as "escalation declined"
+{% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__tagged_deel_conversation_id %}
+Deel conversation ID associated with the tag
 {% enddocs %}

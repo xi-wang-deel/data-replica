@@ -10,6 +10,7 @@ models:
       It surfaces the fields from 'stg_zendesk_support_deel__tickets_field_history', as well as a more readable field value by bringing in other staging models such as group and user names.
 
     columns:
+      ## IDs
       - name: ticket_id
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
@@ -27,6 +28,7 @@ models:
           - not_null
           - unique
 
+      ## Strings
       - name: field_name_raw
         description: |
           {{ doc("base_zendesk_support_deel_tickets_field_history__field_name_raw") }}
@@ -51,14 +53,17 @@ models:
         description: |
           {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_role") }}
 
-      - name: field_updated_at
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets_field_history__updated") }}
-
+    ## Booleans
       - name: is_updated_by_automation_user
         description: |
           {{ doc("base_zendesk_support_deel_tickets_field_history__is_updated_by_automation_user") }}
 
+    ## Timestamps
+      - name: field_updated_at
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_field_history__updated") }}
+
+     ## Macro
       - name: build_source
         description: |
           {{ doc("base_zendesk_support_deel_tickets_field_history__build_source") }}

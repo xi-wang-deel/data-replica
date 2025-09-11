@@ -42,11 +42,11 @@ models:
 
       - name: business_minutes_used_to_fulfill_sla
         description: |
-          {{ doc("int_zendesk_support_deel__embedded_slas__business_minutes_used_to_fulfill_sla") }}
+          {{ doc("int_zendesk_support_deel__embedded_slas__last_business_minutes_used_to_fulfill_sla") }}
 
       - name: calendar_minutes_used_to_fulfill_sla
         description: |
-          {{ doc("int_zendesk_support_deel__embedded_slas__calendar_minutes_used_to_fulfill_sla") }}
+          {{ doc("int_zendesk_support_deel__embedded_slas__last_calendar_minutes_used_to_fulfill_sla") }}
 
       - name: business_seconds_used_to_fulfill_sla
         description: |

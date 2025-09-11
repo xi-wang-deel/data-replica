@@ -1,58 +1,60 @@
 version: 2
 
 models:
-  - name: int_zendesk_support_deel__satisfaction_rating
-    config:
-      group: ops
-    description:  |
-      
-        Brings legacy CSAT scores from deprecated sources together with Amplitude CSAT scores.
-        One row per ticket with a CSAT
+- name: int_zendesk_support_deel__satisfaction_rating
+  config:
+    group: ops
+  description: |
+    Brings legacy CSAT scores from deprecated sources together with Amplitude CSAT scores.
+    One row per ticket with a CSAT
 
-    columns:
-      - name: csat_owner_agent_id
-        description: |
-          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_owner_agent_id") }}
+  columns:
+    # IDs
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      - name: ticket_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
-        data_tests:
-          - unique
-          - not_null
+  - name: csat_owner_agent_id
+    description: |
+      {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_owner_agent_id") }}
 
-      - name: channel
-        description: |
-          {{ doc("int_zendesk_support_deel__satisfaction_rating__channel") }}
+    # Strings
+  - name: channel
+    description: |
+      {{ doc("int_zendesk_support_deel__satisfaction_rating__channel") }}
 
-      - name: csat_agent_email
-        description: |
-          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_agent_email") }}
+  - name: enduser_profile_type
+    description: |
+      {{ doc("int_zendesk_support_deel__satisfaction_rating__enduser_profile_type") }}
 
-      - name: csat_followup_answer
-        description: |
-          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_followup_answer") }}
+  - name: csat_source
+    description: |
+      {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_source") }}
 
-      - name: csat_other_feedback
-        description: |
-          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_other_feedback") }}
+  - name: csat_agent_email
+    description: |
+      {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_agent_email") }}
 
-      - name: csat_reason
-        description: |
-          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_reason") }}
+  - name: csat_reason
+    description: |
+      {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_reason") }}
 
-      - name: csat_score
-        description: |
-          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_score") }}
+  - name: csat_followup_answer
+    description: |
+      {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_followup_answer") }}
 
-      - name: csat_source
-        description: |
-          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_source") }}
+  - name: csat_other_feedback
+    description: |
+      {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_other_feedback") }}
 
-      - name: enduser_profile_type
-        description: |
-          {{ doc("int_zendesk_support_deel__satisfaction_rating__enduser_profile_type") }}
+  - name: csat_score
+    description: |
+      {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_score") }}
 
-      - name: csat_inserted_at
-        description: |
-          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_inserted_at") }}
+    # Timestamps
+  - name: csat_inserted_at
+    description: |
+      {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_inserted_at") }}

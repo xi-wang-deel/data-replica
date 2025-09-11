@@ -1,84 +1,103 @@
 version: 2
 
 models:
-  - name: int_zendesk_support_deel__tickets_base_conversation
-    config:
-      group: ops
-    description:  |
-        
-        Data Owner: Javier Gamboa [Central Ops]
-      
-        Intermediate model to union the comments and chat events on a ticket. 
-        One row per comment/chat event.
+- name: int_zendesk_support_deel__tickets_base_conversation
+  config:
+    group: ops
+  description: |
+    Data Owner: Javier Gamboa [Central Ops]
+    
+    Intermediate model to union the comments and chat events on a ticket. 
+    One row per comment/chat event.
+  columns:
+    # IDs
+  - name: unique_key
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__unique_key") }}
+    data_tests:
+    - unique
+    - not_null
 
-    columns:
-      - name: unique_key
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__unique_key") }}
-        data_tests:
-          - unique
-          - not_null
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
 
-      - name: ticket_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
+  - name: user_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__users__user_id") }}
 
-      - name: user_id
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__user_id") }}
+  - name: message_id
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__message_id") }}
 
-      - name: body
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__body") }}
+  - name: chat_id
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__chat_id") }}
 
-      - name: created
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__created") }}
+    # Strings
+  - name: role
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__role") }}
 
-      - name: is_customer_support
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_customer_support") }}
+  - name: user_email
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__user_email") }}
 
-      - name: is_employee_experience
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_employee_experience") }}
+  - name: type
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__type") }}
 
-      - name: is_payroll
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_payroll") }}
+  - name: body
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__body") }}
 
-      - name: is_public
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_public") }}
+  - name: user_name
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__user_name") }}
 
-      - name: is_consecutive_user_role
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_consecutive_user_role") }}
+    # Numerics
+  - name: number_of_attachments
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__number_of_attachments") }}
 
-      - name: is_consecutive_public_user_role
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_consecutive_public_user_role") }}
+  - name: consecutive_comments_by_user_after_2hs
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__consecutive_comments_by_user_after_2hs") }}
 
-      - name: role
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__role") }}
+    # Booleans
+  - name: is_employee_experience
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_employee_experience") }}
 
-      - name: type
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__type") }}
+  - name: is_customer_support
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_customer_support") }}
 
-      - name: number_of_attachments
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__number_of_attachments") }}
+  - name: is_payroll
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_payroll") }}
 
-      - name: consecutive_comments_by_user_after_2hs
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__consecutive_comments_by_user_after_2hs") }}
+  - name: is_public
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_public") }}
 
-      - name: is_user_followup_after_2hs
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_user_followup_after_2hs") }}
+  - name: is_user_followup_after_2hs
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_user_followup_after_2hs") }}
 
-      - name: is_last_comment_on_ticket
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_last_comment_on_ticket") }}
+  - name: is_consecutive_user_role
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_consecutive_user_role") }}
+
+  - name: is_consecutive_public_user_role
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_consecutive_public_user_role") }}
+
+  - name: is_last_comment_on_ticket
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_last_comment_on_ticket") }}
+
+    # Timestamps
+  - name: created
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_base_conversation__created") }}

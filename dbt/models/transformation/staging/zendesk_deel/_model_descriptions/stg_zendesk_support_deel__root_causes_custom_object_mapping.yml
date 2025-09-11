@@ -26,13 +26,13 @@ models:
     description: |
       {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_raw_name") }}
 
-  - name: root_causes_description
+  - name: rc_description
     description: |
-      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_description") }}
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__rc_description") }}
 
-  - name: root_causes_visible_to_profile_types
+  - name: rc_visible_to_profile_types
     description: |
-      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__root_causes_visible_to_profile_types") }}
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__rc_visible_to_profile_types") }}
 
     # Timestamps
   - name: created_at

@@ -1,169 +1,197 @@
 version: 2
 
 models:
-  - name: int_zendesk_support_deel__tickets_field_history_aggregated
-    config:
-      group: ops
-    description:  |
+- name: int_zendesk_support_deel__tickets_field_history_aggregated
+  config:
+    group: ops
+  description: |
+    Model aggregating data from tickets_field_history model on a ticket level. One row per ticket.
 
-      Model aggregating data from tickets_field_history model on a ticket level. One row per ticket.
+  columns:
+    # IDs
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
+    data_tests:
+    - not_null
+    - unique
 
-    columns:
-      - name: ticket_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
-        data_tests:
-          - not_null
-          - unique
+  - name: first_group_id_ever
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_group_id_ever") }}
 
-      - name: top_agent_by_assigned_time_id
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_assigned_time_id") }}
+  - name: feedback_agent_id
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__feedback_agent_id") }}
 
-      - name: top_agent_by_open_time_id
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_open_time_id") }}
+  - name: agent_assigned_atm_incident_raised_user_id
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__agent_assigned_atm_incident_raised_user_id") }}
 
-      - name: agent_assigned_atm_incident_raised_user_id
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__agent_assigned_atm_incident_raised_user_id") }}
+  - name: csat_owner_agent_id
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__csat_owner_agent_id") }}
 
-      - name: feedback_agent_id
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__feedback_agent_id") }}
+  - name: top_agent_by_assigned_time_id
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_assigned_time_id") }}
 
-      - name: deel_advance_decision
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__deel_advance_decision") }}
+  - name: top_agent_by_open_time_id
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_open_time_id") }}
 
-      - name: eor_quote_decision
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__eor_quote_decision") }}
+    # Strings
+  - name: first_solver_name
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_solver_name") }}
 
-      - name: falcon_reported
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__falcon_reported") }}
+  - name: first_ever_form_name
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_ever_form_name") }}
 
-      - name: first_ever_form_name
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_ever_form_name") }}
+  - name: first_group_ever
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_group_ever") }}
 
-      - name: first_group_category_ever
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_group_category_ever") }}
+  - name: second_group_ever
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__second_group_ever") }}
 
-      - name: first_group_subcategory_ever
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_group_subcategory_ever") }}
+  - name: last_group_ever
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__last_group_ever") }}
 
-      - name: first_group_ever
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_group_ever") }}
+  - name: last_group_category_ever
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__last_group_category_ever") }}
 
-      - name: first_group_id_ever
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_group_id_ever") }}
+  - name: first_group_category_ever
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_group_category_ever") }}
 
-      - name: first_solver_name
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_solver_name") }}
+  - name: first_group_subcategory_ever
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_group_subcategory_ever") }}
 
-      - name: last_group_category_ever
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__last_group_category_ever") }}
+  - name: deel_advance_decision
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__deel_advance_decision") }}
 
-      - name: last_group_ever
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__last_group_ever") }}
+  - name: poa_decision
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__poa_decision") }}
 
-      - name: number_of_assignee_changes
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__number_of_assignee_changes") }}
+  - name: eor_quote_decision
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__eor_quote_decision") }}
 
-      - name: number_of_cx_distinct_assignees
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__number_of_cx_distinct_assignees") }}
+  - name: product_area
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__product_area") }}
 
-      - name: number_of_cx_distinct_groups
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__number_of_cx_distinct_groups") }}
+  - name: request_type
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__request_type") }}
 
-      - name: number_of_distinct_assignees
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__number_of_distinct_assignees") }}
+  - name: csat_group_assigned_category
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__csat_group_assigned_category") }}
 
-      - name: number_of_distinct_groups
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__number_of_distinct_groups") }}
+  - name: csat_agent_csat_followup
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__csat_agent_csat_followup") }}
 
-      - name: poa_decision
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__poa_decision") }}
+  - name: csat_reason
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__csat_reason") }}
 
-      - name: product_area
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__product_area") }}
+    # Booleans
+  - name: is_negative_csat
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__is_negative_csat") }}
 
-      - name: request_type
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__request_type") }}
+    # Numerics
+  - name: number_of_assignee_changes
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__number_of_assignee_changes") }}
 
-      - name: second_group_ever
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__second_group_ever") }}
+  - name: number_of_distinct_assignees
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__number_of_distinct_assignees") }}
 
-      - name: closed_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__closed_at") }}
+  - name: number_of_cx_distinct_assignees
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__number_of_cx_distinct_assignees") }}
 
-      - name: csat_created_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__csat_created_at") }}
+  - name: number_of_distinct_groups
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__number_of_distinct_groups") }}
 
-      - name: first_assigned_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_assigned_at") }}
+  - name: number_of_cx_distinct_groups
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__number_of_cx_distinct_groups") }}
 
-      - name: first_closed_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_closed_at") }}
+  - name: duration_ft_pending_fintech_support
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_fintech_support") }}
 
-      - name: first_open_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_open_at") }}
+  - name: duration_ft_pending_internal_escalations
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_internal_escalations") }}
 
-      - name: first_solved_or_closed_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_solved_or_closed_at") }}
+  - name: duration_ft_pending_psp
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_psp") }}
 
-      - name: first_updated_status_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_updated_status_at") }}
+  - name: falcon_reported
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__falcon_reported") }}
 
-      - name: last_updated_by_assignee_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__last_updated_by_assignee_at") }}
+  - name: csat_score
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__csat_score") }}
 
-      - name: last_updated_by_requester_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__last_updated_by_requester_at") }}
+    # Timestamps
+  - name: csat_created_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__csat_created_at") }}
 
-      - name: last_updated_status_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__last_updated_status_at") }}
+  - name: first_updated_status_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_updated_status_at") }}
 
-      - name: solved_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__solved_at") }}
+  - name: last_updated_status_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__last_updated_status_at") }}
 
-      - name: duration_ft_pending_fintech_support
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_fintech_support") }}
+  - name: last_updated_by_assignee_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__last_updated_by_assignee_at") }}
 
-      - name: duration_ft_pending_internal_escalations
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_internal_escalations") }}
+  - name: last_updated_by_requester_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__last_updated_by_requester_at") }}
 
-      - name: duration_ft_pending_psp
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__duration_ft_pending_psp") }}
+  - name: solved_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__solved_at") }}
+
+  - name: first_solved_or_closed_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_solved_or_closed_at") }}
+
+  - name: closed_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__closed_at") }}
+
+  - name: first_closed_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_closed_at") }}
+
+  - name: first_open_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_open_at") }}
+
+  - name: first_assigned_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_assigned_at") }}

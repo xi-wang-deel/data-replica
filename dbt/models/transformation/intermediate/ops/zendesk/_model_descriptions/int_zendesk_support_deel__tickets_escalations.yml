@@ -1,48 +1,48 @@
 version: 2
 
 models:
-  - name: int_zendesk_support_deel__tickets_escalations
-    config:
-      group: ops
-    description:  |
-      
-        Data Owner: Javier Gamboa [Central Ops]
-      
-        Intermediate model that shows when each ticket was first escalated to HRX (indicated by tag 'escalate_to_emp_exp' being added).
-        One row per ticket.
+- name: int_zendesk_support_deel__tickets_escalations
+  config:
+    group: ops
+  description: |
+    Data Owner: Javier Gamboa [Central Ops]
+    
+    Intermediate model that shows when each ticket was first escalated to HRX (indicated by tag 'escalate_to_emp_exp' being added).
+    One row per ticket.
+  columns:
+    # IDs
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-    columns:
-      - name: ticket_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
-        data_tests:
-          - unique
-          - not_null
+    # Timestamps
+  - name: escalated_to_ex_at
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_escalations__escalated_to_ex_at") }}
 
-      - name: count_comments_from_ex
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_escalations__count_comments_from_ex") }}
+  - name: first_ex_comment_created
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_escalations__first_ex_comment_created") }}
 
-      - name: first_ex_comment_body
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_escalations__first_ex_comment_body") }}
+  - name: first_ex_comment_body
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_escalations__first_ex_comment_body") }}
 
-      - name: first_ex_comment_created
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_escalations__first_ex_comment_created") }}
+  - name: first_ex_comment_signature
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_escalations__first_ex_comment_signature") }}
 
-      - name: first_ex_comment_email
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_escalations__first_ex_comment_email") }}
+  - name: first_ex_comment_email
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_escalations__first_ex_comment_email") }}
 
-      - name: first_ex_comment_signature
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_escalations__first_ex_comment_signature") }}
+  - name: count_comments_from_ex
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_escalations__count_comments_from_ex") }}
 
-      - name: last_comment_created
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_escalations__last_comment_created") }}
-
-      - name: escalated_to_ex_at
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_escalations__escalated_to_ex_at") }}
+  - name: last_comment_created
+    description: |
+      {{ doc("int_zendesk_support_deel__tickets_escalations__last_comment_created") }}

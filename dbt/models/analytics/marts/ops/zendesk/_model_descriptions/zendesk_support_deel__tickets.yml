@@ -292,7 +292,7 @@ models:
 
     - name: deel_advance_decision
       description: |
-        {{ doc("stg_zendesk_support_deel__tickets__deel_advance_decision") }}
+        {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__deel_advance_decision") }}
 
     - name: description
       description: |
@@ -321,10 +321,6 @@ models:
     - name: agent_internal_comments_list
       description: |
         {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__agent_internal_comments_list") }}
-
-    - name: enduser_abandoned_after_5m_frt
-      description: |
-        {{ doc("zendesk_support_deel__tickets__enduser_abandoned_after_5m_frt") }}
 
     - name: eor_quote_decision
       description: |
@@ -529,14 +525,6 @@ models:
     - name: how_easy_difficult_was_this_to_handle
       description: |
         {{ doc("stg_zendesk_support_deel__tickets__how_easy_difficult_was_this_to_handle") }}
-
-    - name: hrx_form_sla_breached_explain_what_happened
-      description: |
-        {{ doc("stg_zendesk_support_deel__tickets__hrx_form_sla_breached_explain_what_happened") }}
-
-    - name: hrx_form_why_was_sla_breached
-      description: |
-        {{ doc("stg_zendesk_support_deel__tickets__hrx_form_why_was_sla_breached") }}
 
     - name: ih_reason_coaching_opportunity
       description: |
@@ -932,7 +920,7 @@ models:
 
     - name: product_area
       description: |
-        {{ doc("stg_zendesk_support_deel__tickets__product_area") }}
+        {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__product_area") }}
 
     - name: reason_for_fast_lane
       description: |

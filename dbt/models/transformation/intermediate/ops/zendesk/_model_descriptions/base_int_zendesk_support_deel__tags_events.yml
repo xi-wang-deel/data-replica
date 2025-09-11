@@ -1101,3 +1101,36 @@ models:
       - name: linked_organization_id_min_at
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__linked_organization_id_min_at") }}
+
+      - name: is_tagged_operational_escalation
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_operational_escalation") }}
+
+      - name: is_tagged_customer_escalation
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_customer_escalation") }}
+
+      - name: is_tagged_support_ticket
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_support_ticket") }}
+
+      - name: linked_deel_conversation_id
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__linked_deel_conversation_id") }}
+
+      - name: is_tagged_copilot_loaded
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_copilot_loaded") }}
+
+      - name: is_tagged_escalation_declined_min_at
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined_min_at") }}
+
+      - name: is_tagged_escalation_declined_user_id
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined_user_id") }}
+
+      - name: tagged_deel_conversation_id
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__tagged_deel_conversation_id") }}
+

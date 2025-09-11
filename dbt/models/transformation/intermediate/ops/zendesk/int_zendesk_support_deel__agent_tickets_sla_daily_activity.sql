@@ -280,6 +280,8 @@ final as (
         -- Strings
         listagg(ta.type, ', ') as sla_activity_types,
 
+        -- Booleans
+
         -- Dates
         ta.date::date as d_date,
 
@@ -350,7 +352,7 @@ final as (
         max(overdues.business_days_since_nrt_first_breached) as business_days_since_nrt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
         max(overdues.business_days_since_tpt_first_breached) as business_days_since_tpt_first_breached_and_still_unsolved
 
-        -- Booleans
+
 
     from
         ticket_activity_joined as ta

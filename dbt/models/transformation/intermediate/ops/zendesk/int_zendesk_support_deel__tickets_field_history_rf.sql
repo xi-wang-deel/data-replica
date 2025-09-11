@@ -47,12 +47,14 @@ groups as (
 
 final as (
     select
+        --IDs
         ticket_field_history.ticket_id,
         ticket_field_history.user_id,
         ticket_field_history.tickets_field_history_unique_id,
         nullif(ticket_field_history.assigned_user_id, 'null') as assigned_user_id,
         nullif(ticket_field_history.assigned_group_id, 'null') as assigned_group_id,
 
+        -- Strings
         ticket_field_history.field_name_raw,
         ticket_field_history.field_name,
         ticket_field_history.field_value_raw,
@@ -66,16 +68,19 @@ final as (
         nullif(ticket_field_history.ticket_status, 'null') as ticket_status,
         ticket_field_history.previous_field_value,
 
+        --Numerics
         ticket_field_history.field_sequence_order_asc,
         ticket_field_history.field_sequence_order_desc,
 
-        ticket_field_history.field_updated_at,
-        ticket_field_history.field_value_valid_to,
-
+        --Booleans
         iff(ticket_field_history.field_value_valid_to is null, true, false) as is_update_active,
         iff(ticket_field_history.field_sequence_order_asc = 1, true, false) as is_field_first_activity,
         iff(ticket_field_history.field_sequence_order_desc = 1, true, false) as is_field_last_activity,
-        ticket_field_history.is_updated_by_automation_user
+        ticket_field_history.is_updated_by_automation_user,
+
+        --Timestamp
+        ticket_field_history.field_updated_at,
+        ticket_field_history.field_value_valid_to
 
     from
         ticket_field_history

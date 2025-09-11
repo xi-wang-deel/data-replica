@@ -1,40 +1,40 @@
 version: 2
 
 models:
-  - name: int_zendesk_support_deel__root_cause_mapping
-    config:
-      group: ops
-    description:  |
-        Model to enrich Root Causes Mapping with other dimensions such as domains, product team, etc
+- name: int_zendesk_support_deel__root_cause_mapping
+  config:
+    group: ops
+  description: |
+    Model to enrich Root Causes Mapping with other dimensions such as domains, product team, etc
+  columns:
+    # Strings
+  - name: root_cause_raw_name
+    description: |
+      {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_raw_name") }}
+    data_tests:
+    - unique
+    - not_null
 
-    columns:
-      - name: root_cause_raw_name
-        description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_raw_name") }}
-        data_tests:
-          - unique
-          - not_null
+  - name: root_cause_display_name
+    description: |
+      {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_display_name") }}
 
-      - name: root_cause_display_name
-        description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_display_name") }}
+  - name: domain_label
+    description: |
+      {{ doc("int_zendesk_support_deel__root_cause_mapping__domain_label") }}
 
-      - name: domain_label
-        description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__domain_label") }}
+  - name: product_team_label
+    description: |
+      {{ doc("int_zendesk_support_deel__root_cause_mapping__product_team_label") }}
 
-      - name: product_team_label
-        description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__product_team_label") }}
+  - name: product_vertical_label
+    description: |
+      {{ doc("int_zendesk_support_deel__root_cause_mapping__product_vertical_label") }}
 
-      - name: product_vertical_label
-        description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__product_vertical_label") }}
+  - name: business_unit
+    description: |
+      {{ doc("int_zendesk_support_deel__root_cause_mapping__business_unit") }}
 
-      - name: business_unit
-        description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__business_unit") }}
-
-      - name: primary_product_code
-        description: |
-          {{ doc("int_zendesk_support_deel__root_cause_mapping__primary_product_code") }}
+  - name: primary_product_code
+    description: |
+      {{ doc("int_zendesk_support_deel__root_cause_mapping__primary_product_code") }}

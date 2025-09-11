@@ -1,128 +1,144 @@
 version: 2
 
 models:
-  - name: int_zendesk_support_deel__ticket_movements
-    config:
-      group: ops
+- name: int_zendesk_support_deel__ticket_movements
+  config:
+    group: ops
+  description: |
+    This model tracks movements between tickets in the form of escalations, transfers and followups.
+    Currently it contains escalations and deescalations (to ZD and Jira), transfers and followups
+    One row per movement (unique by the original_ticket and new_ticket).
+    Follow ups that are created more than two weeks after the original ticket (NOT root), are considered new support cases.
+
+  columns:
+    # IDs
+  - name: unique_key
     description: |
-      
-      This model tracks movements between tickets in the form of escalations, transfers and followups.
-      Currently it contains escalations and deescalations (to ZD and Jira), transfers and followups
-      One row per movement (unique by the original_ticket and new_ticket).
-      Follow ups that are created more than two weeks after the original ticket (NOT root), are considered new support cases.
+      {{ doc("int_zendesk_support_deel__ticket_movements__unique_key") }}
+    data_tests:
+    - not_null
+    - unique
 
-    columns:
-      - name: unique_key
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__unique_key") }}
-        data_tests:
-          - not_null
-          - unique
+  - name: root_ticket_id
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__root_ticket_id") }}
 
-      - name: linked_ticket_id
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__linked_ticket_id") }}
+  - name: original_ticket_id
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__original_ticket_id") }}
 
-      - name: linked_issue_key
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__linked_issue_key") }}
+  - name: original_issue_key
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__original_issue_key") }}
 
-      - name: original_ticket_id
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__original_ticket_id") }}
+  - name: original_gainsight_cta_id
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__original_gainsight_cta_id") }}
 
-      - name: root_ticket_id
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__root_ticket_id") }}
+  - name: linked_ticket_id
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__linked_ticket_id") }}
 
-      - name: movement_author_id
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__movement_author_id") }}
+  - name: linked_issue_key
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__linked_issue_key") }}
 
-      - name: chain_depth
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__chain_depth") }}
+  - name: linked_wb_task_id
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__linked_wb_task_id") }}
 
-      - name: is_escalation_declined
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__is_escalation_declined") }}
+  - name: linked_gainsight_cta_id
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__linked_gainsight_cta_id") }}
 
-      - name: moved_from_level
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_level") }}
+  - name: movement_author_id
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__movement_author_id") }}
 
-      - name: moved_from_group
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_group") }}
+  - name: deel_ai_conversation_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets__deel_ai_conversation_id") }}
 
-      - name: moved_from_tool
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_tool") }}
+    # Strings
+  - name: movement_type
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__movement_type") }}
 
-      - name: moved_to_level
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_level") }}
+  - name: moved_from_tool
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_tool") }}
 
-      - name: moved_to_group
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_group") }}
+  - name: moved_to_tool
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_tool") }}
 
-      - name: moved_to_tool
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_tool") }}
+  - name: moved_from_level
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_level") }}
 
-      - name: movement_type
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__movement_type") }}
+  - name: moved_to_level
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_level") }}
 
-      - name: moved_at
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__moved_at") }}
+  - name: moved_from_group
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_group") }}
 
-      - name: movement_ended_at
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__movement_ended_at") }}
+  - name: moved_to_group
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_group") }}
 
-      - name: movement_order_asc
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__movement_order_asc") }}
+  - name: movement_reason
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__movement_reason") }}
 
-      - name: movement_order_desc
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__movement_order_desc") }}
+  - name: movement_author_name
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__movement_author_name") }}
 
-      - name: movement_reason
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__movement_reason") }}
+  - name: movement_author_role
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__movement_author_role") }}
 
-      - name: movement_author_role
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__movement_author_role") }}
+  - name: chain_depth
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__chain_depth") }}
 
-      - name: movement_author_name
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__movement_author_name") }}
+  - name: movement_order_asc
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__movement_order_asc") }}
 
-      - name: linked_movement_solved_at
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__linked_movement_solved_at") }}
+  - name: movement_order_desc
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__movement_order_desc") }}
 
-      - name: deel_ai_conversation_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__deel_ai_conversation_id") }}
+  - name: duplication_group
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__duplication_group") }}
 
-      - name: linked_gainsight_cta_id
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__linked_gainsight_cta_id") }}
+    # Booleans
+  - name: is_escalation_declined
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__is_escalation_declined") }}
 
-      - name: original_issue_key
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__original_issue_key") }}
+  - name: is_duplicate
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__is_duplicate") }}
 
-      - name: original_gainsight_cta_id
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__original_gainsight_cta_id") }}
+    # Timestamps
+  - name: moved_at
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__moved_at") }}
 
-      - name: linked_wb_task_id
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__linked_wb_task_id") }}
+  - name: movement_ended_at
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__movement_ended_at") }}
+
+  - name: linked_movement_solved_at
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__linked_movement_solved_at") }}
+
+    # Semi structured data
+  - name: path_nodes
+    description: |
+      {{ doc("int_zendesk_support_deel__ticket_movements__path_nodes") }}
