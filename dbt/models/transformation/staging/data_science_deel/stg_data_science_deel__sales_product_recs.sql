@@ -30,7 +30,9 @@ with final as (
 
         -- Semi-structured
     from {{ source('data_science', 'sales_product_recs') }}
+
 )
 
 select *
 from final
+qualify row_number() over (partition by unique_key order by saved_at desc) = 1 -- temp hotifx

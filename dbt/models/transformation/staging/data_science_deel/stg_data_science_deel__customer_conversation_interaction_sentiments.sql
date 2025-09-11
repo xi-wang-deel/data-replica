@@ -36,3 +36,4 @@ with final as (
 
 select *
 from final
+qualify row_number() over (partition by interaction_key order by saved_at desc) = 1 -- temp hotifx
