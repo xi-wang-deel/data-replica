@@ -213,38 +213,25 @@
         qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
     ),
 
-    last_month_churned as (
-        select
-            organization_id,
-            reporting_month
-        from
-            {{ ref('int_retention_organization_monthly') }}
-        where
-            reporting_month = dateadd(month, -1, date_trunc('month', current_date))
-            and is_churned_end_of_month
-    ),
-
-    returned_this_month as (
-        select
-            organization_id,
-            reporting_month
-        from
-            {{ ref('int_retention_organization_monthly') }}
-        where
-            reporting_month = date_trunc('month', current_date)
-            and saas_revenue_activity_type in ('return', 'win_back')
+    saas_revenue_streams as (
+        select revenue_stream_id
+        from {{ ref('dim_revenue_stream') }}
+        where is_saas
     ),
 
     organization_churn_and_return as (
         select
-            rt.organization_id,
-            (replace(rt.reporting_month, '-') || rt.organization_id)::int as tech_id,
-            rt.reporting_month as analysed_month,
-            lm.reporting_month as prev_org_churn_month,
-            true as churned_and_returned
-        from last_month_churned as lm
-            inner join returned_this_month as rt
-                on lm.organization_id = rt.organization_id
+            fr.organization_id,
+            min(fr.revenue_date) as return_date,
+            sum(fr.revenue_in_usd) as return_amount
+        from {{ ref('fact_revenues') }} as fr
+            inner join saas_revenue_streams as srs
+                on fr.revenue_stream_id = srs.revenue_stream_id
+        where
+            fr.revenue_date >= dateadd(month, -2, date_trunc(month, current_date))
+            and fr.revenue_date < current_date
+            and fr.revenue_in_usd > 0
+        group by 1
     ),
 
     accounting_integration_pending as (
@@ -1141,16 +1128,16 @@
         union all
 
         select
-            'Organization Return After Churn' as event,
-            ocr.analysed_month::timestamp_tz as timestamp,
+            'Return After Churn' as event,
+            ocr.return_date::timestamp_tz as timestamp,
             ocr.organization_id,
             null as profile_id,
-            ocr.tech_id,
+            (replace(ocr.return_date, '-') || ocr.organization_id)::int as tech_id,
             null as events_count,
             'https://admin.deel.network/organizations/' || ocr.organization_id || '/overview' as admin_link,
             object_construct(
-                'Returning Month', ocr.analysed_month,
-                'Previous Churn Month', ocr.prev_org_churn_month
+                'Returning Date', ocr.return_date,
+                'Returning Amount', round(ocr.return_amount, 2)
             ) as meta_data
         from organization_churn_and_return as ocr
 
