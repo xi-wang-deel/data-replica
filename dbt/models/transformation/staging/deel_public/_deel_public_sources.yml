@@ -321,7 +321,6 @@ sources:
       - name: pricing_ic_contract
       - name: ic_organization_settings
       - name: country_assignments
-      - name: admin_profile
       - name: admin_team_assignment_definitions
       - name: admin_teams
       - name: admin_profile_entities
@@ -454,5 +453,7 @@ sources:
       - name: abandoned_contracts
       - name: addresses
       - name: admin_product_reviews
+      - name: admin_profile
       - name: auto_publish_runs
+
       
