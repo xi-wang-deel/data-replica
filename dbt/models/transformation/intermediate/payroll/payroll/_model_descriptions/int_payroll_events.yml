@@ -48,10 +48,6 @@ models:
         description: |
           {{ doc("int_payroll_events__payroll_settings_id") }}
 
-      - name: action_state
-        description: |
-          {{ doc("int_payroll_events__action_state") }}
-
       - name: cycle_type
         description: |
           {{ doc("int_payroll_events__cycle_type") }}
@@ -99,10 +95,6 @@ models:
       - name: payroll_payment_method
         description: |
           {{ doc("int_payroll_events__payroll_payment_method") }}
-
-      - name: state
-        description: |
-          {{ doc("int_payroll_events__state") }}
 
       - name: cycle_end_date
         description: |
@@ -191,3 +183,15 @@ models:
       - name: is_entity_country_deel_enabled
         description: |
           {{ doc("int_payroll_events__is_entity_country_deel_enabled") }}
+
+      - name: payroll_cycle_pim
+        description: |
+          {{ doc("int_payroll_events__payroll_cycle_pim") }}
+
+      - name: cycle_state
+        description: |
+          {{ doc("stg_deel_employment__payroll_events__state") }}
+
+      - name: cycle_action_state
+        description: |
+          {{ doc("stg_deel_employment__payroll_events__action_state") }}

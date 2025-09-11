@@ -177,10 +177,21 @@ final as (
         pe.is_eligible_for_pts_report,
         coalesce(entry_syncs.total_sync = entry_syncs.successful_sync, false) as is_rtp_automated,
         vm.legal_entity_id is not null as has_payroll_vendor_integration,
-        --should migrate it in Q3 for a entity payroll model and tiles in dashboard move x-axis to time agnostic
-        {{ dict_deel_local_enabled_countries('le.country_code', 'pe.cycle_start_date') }}
-            as is_entity_country_deel_enabled,
-        {{ dict_deel_local_enabled_countries('le.country_code', 'pe.cycle_start_date', 'vm.vendor') }} as has_deel_local_enabled,
+
+        iff(
+            neec.country_code is not null
+            and pe.cycle_start_date >= neec.enablement_date,
+            true,
+            false
+        ) as is_entity_country_deel_enabled,
+
+        iff(
+            neec.country_code is not null
+            and pe.cycle_start_date >= neec.enablement_date
+            and vm.vendor = 'PAYSPACE',
+            true,
+            false
+        ) as has_deel_local_enabled,
 
         /* flag with accurate information from 16th Feb, the date when the database in the backend was created */
         pe.global_ledger_log_id is not null and gl.gl_report_id_list is null as has_gl_generation_error,
@@ -212,6 +223,8 @@ final as (
             on pe.payroll_event_id = entry_syncs.payroll_event_id
         left join vendor_mapping as vm
             on pe.payroll_event_id = vm.payroll_event_id
+        left join {{ ref('stg_google_sheets_deel__native_engine_enabled_countries') }} as neec
+            on le.country_code = neec.country_code
 )
 
 select *
