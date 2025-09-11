@@ -79,6 +79,7 @@ all_metrics_with_roles as (
         valid_manager_ratings.manager_rating as manager_rating,
         deelers_information.preferred_name as employee_name,
         deelers_information.job_title as employee_role,
+        deelers_information.manager_work_email as manager_email,
         deelers_information.manager_preferred_name as manager_name,
         deelers_information.manager_route as manager_route,
         deelers_information.department as team,
@@ -99,6 +100,7 @@ metrics_pivoted as (
         employee_name,
         employee_role,
         reporting_month,
+        manager_email,
         manager_name,
         manager_route,
         team,
@@ -107,7 +109,7 @@ metrics_pivoted as (
         kpi_value
     from
         all_metrics_with_roles
-        unpivot (
+        unpivot include nulls (
             kpi_value for kpi_id in (
                 {% for kpi in filtered_kpis %}
                     {{ kpi }}{% if not loop.last %}, {% endif %}
@@ -116,24 +118,7 @@ metrics_pivoted as (
         )
 ),
 
--- Calculate percentile values (percentile_cont function doesn't allow for input columns, so we need to calculate all manually)
-{% set percentiles = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9] %}
-
-percentile_thresholds as (
-    {% for p in percentiles %}
-        (select
-            reporting_month,
-            kpi_id,
-            team,
-            {{ p }} as percentile,
-            percentile_cont({{ p }}) within group (order by kpi_value) as value
-        from metrics_pivoted
-        group by reporting_month, kpi_id, team)
-        {% if not loop.last %}union all{% endif %}
-    {% endfor %}
-),
-
--- Join the metrics with the config sheet for each performance period and assignment, and calculate dynamic thresholds when specified.
+-- Join metrics with the config sheet for each performance period and assignment
 metrics_config as (
     select
         m.employee_email,
@@ -156,18 +141,14 @@ metrics_config as (
         k.threshold_type,
         k.low_threshold,
         k.high_threshold,
-        k.strategy,
-        -- Dynamic low_threshold using join
-        iff(k.threshold_type = 'Percentile', low_pctl.value, k.low_threshold) as low_threshold_dynamic,
-        -- Dynamic high_threshold using join
-        iff(k.threshold_type = 'Percentile', high_pctl.value, k.high_threshold) as high_threshold_dynamic
+        k.strategy
     from metrics_pivoted as m
         -- Inner Join on KPI, and date to apply the scoring logic
         inner join ops_kpis as k
             on
                 m.kpi_id = k.kpi_id
                 and m.reporting_month between coalesce(k.valid_from, '2025-07-01') and coalesce(k.valid_to, current_date) -- Inclusive range
-                -- KPIs can be assigned to roles or specific employees (using work email), and this is set on the KPI config sheet
+                -- KPIs can be assigned to roles, manager(s) direct reports, or specific employees (using work email), and this is set on the KPI config sheet
                 and case
                 -- If KPI is assigned to role(s), join by team and employee role
                     when
@@ -175,23 +156,53 @@ metrics_config as (
                         then m.team = k.team and array_contains(m.employee_role::variant, split(k.kpi_assignment_id, ','))
                     -- If KPI is assigned to email(s), join by employee email
                     when k.kpi_assignment_type = 'Email' then array_contains(m.employee_email::variant, split(k.kpi_assignment_id, ','))
+                    -- If KPI is assigned to manager(s), join by manager to get direct reports
+                    when k.kpi_assignment_type = 'Manager Email' then array_contains(m.manager_email::variant, split(k.kpi_assignment_id, ','))
                 end
+),
+
+-- Calculate percentile values based on metrics_config (not metrics_pivoted)
+{% set percentiles = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9] %}
+
+percentile_thresholds as (
+    {% for p in percentiles %}
+        (select
+            reporting_month,
+            kpi_id,
+            team,
+            {{ p }} as percentile,
+            percentile_cont({{ p }}) within group (order by kpi_value) as value
+        from metrics_config
+        group by reporting_month, kpi_id, team)
+        {% if not loop.last %}union all{% endif %}
+    {% endfor %}
+),
+
+-- Apply dynamic thresholds by joining percentiles to metrics_config
+metrics_config_with_thresholds as (
+    select
+        mc.*,
+        -- Dynamic low_threshold using join
+        iff(mc.threshold_type = 'Percentile', low_pctl.value, mc.low_threshold) as low_threshold_dynamic,
+        -- Dynamic high_threshold using join
+        iff(mc.threshold_type = 'Percentile', high_pctl.value, mc.high_threshold) as high_threshold_dynamic
+    from metrics_config as mc
         -- Left join for low threshold percentiles
         left join percentile_thresholds as low_pctl
             on
-                k.threshold_type = 'Percentile'
-                and m.reporting_month = low_pctl.reporting_month
-                and m.kpi_id = low_pctl.kpi_id
-                and m.team = low_pctl.team
-                and k.low_threshold = low_pctl.percentile
+                mc.threshold_type = 'Percentile'
+                and mc.reporting_month = low_pctl.reporting_month
+                and mc.kpi_id = low_pctl.kpi_id
+                and mc.team = low_pctl.team
+                and mc.low_threshold = low_pctl.percentile
         -- Left join for high threshold percentiles
         left join percentile_thresholds as high_pctl
             on
-                k.threshold_type = 'Percentile'
-                and m.reporting_month = high_pctl.reporting_month
-                and m.kpi_id = high_pctl.kpi_id
-                and m.team = high_pctl.team
-                and k.high_threshold = high_pctl.percentile
+                mc.threshold_type = 'Percentile'
+                and mc.reporting_month = high_pctl.reporting_month
+                and mc.kpi_id = high_pctl.kpi_id
+                and mc.team = high_pctl.team
+                and mc.high_threshold = high_pctl.percentile
 ),
 
 -- Calculate the scores using logic and thresholds for each KPI, defined in the sheet
@@ -242,7 +253,7 @@ score_calculation as (
                     / (low_threshold_dynamic - high_threshold_dynamic)
         end as kpi_score,
         {{ dbt_utils.generate_surrogate_key(['employee_email', 'reporting_month', 'score_id']) }} as scoring_instance
-    from metrics_config
+    from metrics_config_with_thresholds
 ),
 
 -- Aggregate data again based on employee and month, with one object array containing each KPI contribution to the total score
