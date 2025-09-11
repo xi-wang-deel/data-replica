@@ -131,7 +131,7 @@
 - name: atidiv_contractor_onboarding_report
   description: Send Atidiv Contractor Onboarding report to Deel SFTP every 6 hours
   owner: data_platform
-  schedule_interval: '0 */6 * * *' # Every 6 hours
+  schedule_interval: '0 */4 * * *' # Every 4 hours
   secret: ATIDIV_DEEL_SFTP
   schema: dbt_customer_analytics
   table: atidiv_contractor_onboarding_report
@@ -144,7 +144,7 @@
 - name: atidiv_contractor_workflow_email_report
   description: Send Atidiv Contractor Workflow emails report to Deel SFTP every 6 hours
   owner: data_platform
-  schedule_interval: '0 */6 * * *' # Every 6 hours
+  schedule_interval: '0 */4 * * *' # Every 4 hours
   secret: ATIDIV_DEEL_SFTP
   schema: dbt_customer_analytics
   table: atidiv_contractor_workflow_email_report
@@ -157,7 +157,7 @@
 - name: atidiv_contractor_emails_report
   description: Send Atidiv Contractor email report to Deel SFTP every 24 hours
   owner: data_platform
-  schedule_interval: '0 12 * * *' # Every day at 1200 UTC
+  schedule_interval: '30 2 * * *' # Every day at 0230 UTC
   secret: ATIDIV_DEEL_SFTP
   schema: dbt_customer_analytics
   table: atidiv_contractor_emails_report
