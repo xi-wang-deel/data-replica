@@ -85,12 +85,13 @@ openings as (
 
         -- Audit & Change Tracking
         change_date,
+        is_archived,
 
         -- Backfill
         backfill_name
 
     from {{ ref('int_ashby_openings') }}
-    where team_top_level = 'COGS' and is_job_confidential = false and is_archived = false
+    where team_top_level = 'COGS' and is_job_confidential = false
 ),
 
 final as (

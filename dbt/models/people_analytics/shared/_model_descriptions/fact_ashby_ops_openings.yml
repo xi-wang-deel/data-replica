@@ -154,3 +154,7 @@ models:
       - name: request_type
         description: |
           {{ doc('im_combined_requests__request_type') }}
+
+      - name: is_archived
+        description: |
+          {{ doc('int_ashby_openings__is_archived') }}
