@@ -74,6 +74,8 @@ sources:
       - name: fixed_assets
       - name: storage_assignments
       - name: product_hardware_policies
+      - name: repairs
+      - name: repair_status_updates
       - name: payments
       - name: payment_items
       - name: payment_session_invoices

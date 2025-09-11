@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__repair_status_updates
+    description: "Staging model for repair status updates tracking repair status changes over time"
+    config:
+      group: "deel_it"
+    columns:
+      - name: repair_status_update_id
+        description: |
+          {{ doc("stg_deel_it_public__repair_status_updates_repair_status_update_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: repair_id
+        description: |
+          {{ doc("stg_deel_it_public__repair_status_updates_repair_id") }}
+        data_tests:
+          - not_null
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__repair_status_updates_created_at") }}
+        data_tests:
+          - not_null
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__repair_status_updates_created_by") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__repair_status_updates_updated_at") }}
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__repair_status_updates_updated_by") }}
