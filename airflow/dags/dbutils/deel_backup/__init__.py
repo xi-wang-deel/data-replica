@@ -3,7 +3,6 @@ from airflow.decorators import dag, task
 from airflow.utils.dag_parsing_context import get_parsing_context
 from deel_custom_packages.utils.airflow_utils import DatasetEnum
 from deel_custom_packages.operators.k8s import CustomKubernetesJobOperatorWithWait
-from deel_custom_packages.utils.slack_utils import dag_failure_callback, dag_success_callback
 from kubernetes.client import models as k8s
 from datetime import datetime, timedelta
 from dag_owners.owners import get_owner
@@ -56,8 +55,6 @@ def make_backup_dag(dag_id, dag_schedule, description, cronjob_name, outlet_data
         description=description,
         tags=['kubernetes', 'cronjob', 'database', 'backup', 'test', job_type],
         catchup=False,
-        on_failure_callback=dag_failure_callback,
-        on_success_callback=dag_success_callback,
     )
     def backup_dag():
         backup_task = CustomKubernetesJobOperatorWithWait(
