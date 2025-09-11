@@ -8,7 +8,10 @@ from datetime import datetime, timedelta
 from dag_owners.owners import get_owner
 import logging
 import yaml
-import time
+from airflow.models import DagRun
+from airflow.utils.state import State
+from airflow.utils.db import provide_session
+from airflow.operators.python import ShortCircuitOperator
 
 START_DATE = datetime(2025, 9, 4)
 default_args = {
@@ -47,7 +50,31 @@ with open(abs_config_path, "r") as file:
     db_backup_configs = yaml.safe_load(file)
 
 
-def make_backup_dag(dag_id, dag_schedule, description, cronjob_name, outlet_dataset, job_type, task_k8s_config):
+@provide_session
+def can_proceed_with_run(dag_id, session=None):
+    """
+    Check if we can proceed with this run.
+    Returns True if there are no other running instances (besides this one).
+    """
+    # Count running/queued DAG runs for this DAG ID
+    running_dags = session.query(DagRun).filter(
+        DagRun.dag_id == dag_id,
+        DagRun.state.in_([State.RUNNING, State.QUEUED])
+    ).count()
+
+    # Subtract 1 to account for the current run
+    other_running_dags = max(0, running_dags - 1)  # Ensure we don't get negative counts
+
+    if other_running_dags > 0:
+        logging.info(f"DAG {dag_id} has {other_running_dags} other active runs - skipping this run")
+        return False  # Cannot proceed, other instances are running
+    else:
+        logging.info(f"DAG {dag_id} has no other active runs - proceeding with this run")
+        return True  # Can proceed, no other instances running
+
+
+def make_backup_dag(dag_id, dag_schedule, description, cronjob_name, outlet_dataset, job_type,
+                    task_k8s_config, schedule_type):
     @dag(
         dag_id=dag_id,
         default_args=default_args,
@@ -57,27 +84,58 @@ def make_backup_dag(dag_id, dag_schedule, description, cronjob_name, outlet_data
         catchup=False,
     )
     def backup_dag():
-        backup_task = CustomKubernetesJobOperatorWithWait(
-            task_id=f'{job_type}_backup_task',
-            pod_name=f'trigger-{cronjob_name}',
-            cmds=['kubectl'],
-            arguments=[
-                'create', 'job',
-                f'--from=cronjob/{cronjob_name}',
-                f'{cronjob_name}-{{{{ ds_nodash }}}}'
-            ],
-            job_name=f'{cronjob_name}-{{{{ ds_nodash }}}}',
-            **task_k8s_config
-        )
         outlets = [DatasetEnum[outlet_dataset].value] if outlet_dataset else []
 
-        @task(outlets=outlets)
-        def end_task():
-            time.sleep(60*3)
-            logging.info(f"{job_type.title()} backup DAG run completed successfully.")
-            return f"{job_type} backup completed at {{{{ ds }}}}"
+        # For dataset-triggered DAGs, check if already running
+        if schedule_type == "Dataset":
+            # Check if this DAG is already running - if so, skip this run
+            check_can_proceed = ShortCircuitOperator(
+                task_id='check_can_proceed',
+                python_callable=lambda: can_proceed_with_run(dag_id),
+                doc_md=f"Proceed only if {dag_id} has no other running or queued instances"
+            )
 
-        backup_task >> end_task()
+            backup_task = CustomKubernetesJobOperatorWithWait(
+                task_id=f'{job_type}_backup_task',
+                pod_name=f'trigger-{cronjob_name}',
+                cmds=['kubectl'],
+                arguments=[
+                    'create', 'job',
+                    f'--from=cronjob/{cronjob_name}',
+                    f'{cronjob_name}-{{{{ ds_nodash }}}}'
+                ],
+                job_name=f'{cronjob_name}-{{{{ ds_nodash }}}}',
+                **task_k8s_config
+            )
+
+            @task(outlets=outlets)
+            def end_task():
+                logging.info(f"{job_type.title()} backup DAG run completed successfully.")
+                return f"{job_type} backup completed at {{{{ ds }}}}"
+
+            check_can_proceed >> backup_task >> end_task()
+
+        else:
+            # Regular scheduled DAG - no need for running check
+            backup_task = CustomKubernetesJobOperatorWithWait(
+                task_id=f'{job_type}_backup_task',
+                pod_name=f'trigger-{cronjob_name}',
+                cmds=['kubectl'],
+                arguments=[
+                    'create', 'job',
+                    f'--from=cronjob/{cronjob_name}',
+                    f'{cronjob_name}-{{{{ ds_nodash }}}}'
+                ],
+                job_name=f'{cronjob_name}-{{{{ ds_nodash }}}}',
+                **task_k8s_config
+            )
+
+            @task(outlets=outlets)
+            def end_task():
+                logging.info(f"{job_type.title()} backup DAG run completed successfully.")
+                return f"{job_type} backup completed at {{{{ ds }}}}"
+
+            backup_task >> end_task()
 
     return backup_dag()
 
@@ -102,7 +160,7 @@ for backup_run in db_backup_configs:
     elif schedule_type == "cron":
         dag_schedule = schedule
     else:
-        raise ValueError("unknown_schedule_type")
+        raise ValueError(f"Unknown schedule_type: {schedule_type}")
 
     task_k8s_config = k8s_config.copy()
     if timeout:
@@ -110,5 +168,5 @@ for backup_run in db_backup_configs:
 
     globals()[dag_id] = make_backup_dag(
         dag_id, dag_schedule, description, cronjob_name,
-        outlet_dataset, job_type, task_k8s_config
+        outlet_dataset, job_type, task_k8s_config, schedule_type
     )
