@@ -1,0 +1,23 @@
+- name: daily_backup_test
+  schedule: "0 2 * * *"
+  schedule_type: cron
+  description: Test daily database backup job in Kubernetes
+  cronjob_name: daily-backup-test-cronjob
+  outlet_dataset: DBUTILS_BACKUP_TRIGGER
+  type: daily
+
+- name: anonym_backup_test
+  schedule: DBUTILS_BACKUP_TRIGGER
+  schedule_type: Dataset
+  description: Anonymization backup triggered by daily backup
+  cronjob_name: anonym-backup-test-cronjob
+  type: anonym
+  timeout: 259200
+
+- name: giger_snapshot_test
+  schedule: DBUTILS_BACKUP_TRIGGER
+  schedule_type: Dataset
+  description: Giger snapshot triggered by daily backup
+  cronjob_name: giger-snapshot-test-cronjob
+  type: giger
+  timeout: 259200
