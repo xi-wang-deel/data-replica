@@ -259,7 +259,6 @@ sources:
       - name: equity_types
       - name: equity_grant_types
       - name: equity_files
-      - name: admin_product_reviews
       - name: equity_enabled_profiles
       - name: equity_enabled_organizations
       - name: scopes
@@ -453,5 +452,7 @@ sources:
     tables:
       - name: auto_withdrawals
       - name: abandoned_contracts
-      - name: auto_publish_runs
       - name: addresses
+      - name: admin_product_reviews
+      - name: auto_publish_runs
+      

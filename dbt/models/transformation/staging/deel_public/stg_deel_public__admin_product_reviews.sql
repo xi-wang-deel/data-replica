@@ -26,21 +26,21 @@ with final as (
         -- Numerics
 
         -- Booleans
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        data
+        parse_json(data) as data,
 
-    from {{ source('deel_public', 'admin_product_reviews') }}
+    from {{ source('deel_public_stream', 'admin_product_reviews') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *
