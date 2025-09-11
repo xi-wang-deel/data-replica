@@ -295,6 +295,11 @@ models:
         description: |
           {{ doc("int_client_intelligence_account__account_access_email_chain") }}
 
+      - name: organization_summary
+        description: |
+          {{ doc("stg_data_science_deel__cih_organizations_summary__organization_summary") }}
+
       - name: account_priority
         description: |
           {{ doc("int_client_intelligence_account__account_priority") }}
+

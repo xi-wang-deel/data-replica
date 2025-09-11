@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__cih_organizations_summary
+    config:
+      group: data_science
+    description: |
+      This model stores the organization summary from the customer conversations
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_data_science_deel__cih_organizations_summary__organization_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: organization_summary
+        description: |
+          {{ doc("stg_data_science_deel__cih_organizations_summary__organization_summary") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("stg_data_science_deel__cih_organizations_summary__saved_at") }}
+
+      - name: summarized_at
+        description: |
+          {{ doc("stg_data_science_deel__cih_organizations_summary__summarized_at") }}

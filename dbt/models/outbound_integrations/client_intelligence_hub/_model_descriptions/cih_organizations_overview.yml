@@ -272,3 +272,8 @@ models:
         data_type: string
         description: |
           {{ doc("int_account_enriched_firmographics__industry_enriched") }}
+
+      - name: organization_summary
+        data_type: variant
+        description: |
+          {{ doc("stg_data_science_deel__cih_organizations_summary__organization_summary") }}

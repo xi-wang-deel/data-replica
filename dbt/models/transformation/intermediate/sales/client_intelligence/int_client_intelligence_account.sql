@@ -332,6 +332,11 @@ active_contracts as (
     order by 1 desc
 ),
 
+conversation_summary as (
+    select *
+    from {{ ref('stg_data_science_deel__cih_organizations_summary') }}
+),
+
 organization_metrics as (
     select
         ae.account_id,
@@ -516,7 +521,8 @@ final as (
         om.last_cs_high_exec_activity_date,
 
         -- Structured Objects
-        wa.activities_json
+        wa.activities_json,
+        os.organization_summary
     from
         accounts_enriched as ae
         left join last_activities as la
@@ -539,6 +545,8 @@ final as (
             on ae.account_id = ccr.account_id
         left join active_contracts as contracts
             on contracts.organization_id = ae.organization_id
+        left join conversation_summary os
+            on os.organization_id = ae.organization_id
         left join account_priority as priority
             on priority.account_id = ae.account_id
 )

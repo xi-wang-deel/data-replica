@@ -38,4 +38,5 @@ sources:
       - name: immigration_ticket_categorisation
       - name: customer_conversation_interaction_sentiments
       - name: salesforce_interaction_summary
+      - name: cih_organizations_summary
 

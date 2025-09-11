@@ -98,6 +98,7 @@ organizations_current_order_form_infos as (
     group by organization_id
 ),
 
+
 final as (
     select
         cia.organization_id,
@@ -155,7 +156,8 @@ final as (
         cia.saas_revenue_last_month,
         cia.saas_revenue_last_6_months,
         cia.saas_revenue_6_months_ago,
-        cia.latest_funding_date_enriched
+        cia.latest_funding_date_enriched,
+        cia.organization_summary
 
     from client_intelligence_account as cia
         left join organizations_last_month_revenue as olmr
@@ -164,7 +166,6 @@ final as (
             on cia.organization_id = aliei.organization_id
         left join organizations_current_order_form_infos as ocofi
             on cia.organization_id = ocofi.organization_id
-
     where cia.organization_id is not null
 )
 
