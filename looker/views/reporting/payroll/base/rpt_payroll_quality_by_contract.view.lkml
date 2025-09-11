@@ -1075,6 +1075,17 @@ view: rpt_payroll_quality_by_contract {
     drill_fields: [cycle_details*]
   }
 
+  measure: count_payroll_cycles_g2n_changed_once_deel_driven {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that g2n content changed once"
+    filters: [ count_g2n_content_changed: "1",
+              cycle_rerun_driver: "Deel Driven"
+    ]
+    drill_fields: [cycle_details*]
+  }
+
   measure: count_cycles_ticket_closed_post_publish {
     type: count_distinct
     group_label: "Satisfactory Cycles"
@@ -1097,6 +1108,12 @@ view: rpt_payroll_quality_by_contract {
     type: number
     sql: ${count_payroll_cycles_g2n_changed_once} + ${count_payroll_cycles_g2n_content_changed_2plus} ;;
     description: "Count distinct payroll cycles that have any g2n report content changed"
+  }
+
+  measure: count_cycles_g2n_content_changed_deel_driven {
+    type: number
+    sql: ${count_payroll_cycles_g2n_changed_once_deel_driven} + ${count_payroll_cycles_g2n_content_changed_2plus} ;;
+    description: "Count distinct payroll cycles that have any g2n report content changed that ONLY driven by Deel"
   }
 
   measure: count_cycles_submitted_1_day_late {

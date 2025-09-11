@@ -23,6 +23,28 @@ view: +fact_payslips {
     description: "Payslips published timestamp converted to Pacific Time used for PEO team since they are US based"
   }
 
+  dimension: current_time_local {
+    type: date_time
+    sql: convert_timezone('UTC', '{{ _user_attributes['timezone'] | default: "UTC" }}', current_timestamp) ;;
+  }
+
+  dimension: upcoming_payslip_publishing_status {
+    type: string
+    sql:
+    case
+      when ${payslip_publishing_status} = 'overdue' then 'overdue'
+
+      when datediff('hour', ${current_time_local}, ${expected_payslips_published_date}) between 0 and 5
+      then 'due_in_6h'
+
+      when datediff('hour', ${current_time_local}, ${expected_payslips_published_date}) between 6 and 24
+      then 'due_in_24h'
+
+      else 'later'
+      end ;;
+    description: "Upcoming payslip publishing status"
+  }
+
   measure: count_uploaded_5_days_before_cycle_end {
     type: count
     filters: [is_uploaded_5_days_before_cycle_end: "yes"]

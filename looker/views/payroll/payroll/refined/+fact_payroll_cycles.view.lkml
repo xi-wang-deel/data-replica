@@ -153,6 +153,28 @@ view: +fact_payroll_cycles {
     description: "Payroll submission timeliness status"
   }
 
+  dimension: current_time_local {
+    type: date_time
+    sql: convert_timezone('UTC', '{{ _user_attributes['timezone'] | default: "UTC" }}', current_timestamp) ;;
+  }
+
+  dimension: upcoming_payroll_packages_status {
+    type: string
+    sql:
+    case
+      when ${payroll_publishing_status} = 'overdue' then 'overdue'
+
+      when datediff('hour', ${current_time_local}, ${expected_payroll_publishing_date}) between 0 and 5
+      then 'due_in_6h'
+
+      when datediff('hour', ${current_time_local}, ${expected_payroll_publishing_date}) between 6 and 24
+      then 'due_in_24h'
+
+      else 'later'
+      end ;;
+    description: "Upcoming payroll package publishing status"
+  }
+
 #########################
 #----CUSTOM MEASURES----#
 #########################
