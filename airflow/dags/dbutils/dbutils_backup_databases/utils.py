@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime
 from kubernetes import client, config
 from kubernetes.client.rest import ApiException
 from typing import Optional
@@ -7,7 +7,7 @@ from dag_owners.owners import get_owner
 import time
 
 
-START_DATE = datetime(2025, 9, 4)
+START_DATE = datetime(2025, 9, 11)
 
 
 class KubernetesJobOperatorWithWait(EksPodOperator):
@@ -87,8 +87,5 @@ class KubernetesJobOperatorWithWait(EksPodOperator):
 default_args = {
     'owner': get_owner('dba'),
     'start_date': START_DATE,
-    'retries': 1,
-    'retry_delay': timedelta(minutes=5),
-    'retry_exponential_backoff': True,
-    'max_retry_delay': timedelta(minutes=30),
+    'retries': 0,
 }
