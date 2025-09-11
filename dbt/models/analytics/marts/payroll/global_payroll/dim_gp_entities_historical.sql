@@ -326,6 +326,11 @@ last_gl_report as (
     group by payroll_legal_entity_id
 ),
 
+prm_handover as (
+    select *
+    from {{ ref('stg_google_sheets_deel__prm_entity_handover_feedbacks') }}
+),
+
 final as (
     select
         -- IDs
@@ -362,6 +367,10 @@ final as (
             when rcce.payroll_legal_entity_id is not null then 'PRM'
             else 'PIM'
         end as pam_entity_ownership,
+        ph.prm_email,
+        ph.pim_email,
+        ph.comments as handover_comment,
+
 
         -- Booleans
         gp_pricing.legal_entity_id is not null as has_pricing_set,
@@ -395,6 +404,8 @@ final as (
         frce.first_regular_active_pg_cycle_start_date,
         regular_approved.first_regular_approved_cycle_start_date,
         datediff(day, mrs.last_payroll_submitted_at, current_date()) as days_since_last_submission,
+        ph.handover_rating,
+        ph.implementation_rating,
 
         -- Timestamps
 
@@ -582,6 +593,8 @@ final as (
             on settings.payroll_legal_entity_id = rcce.payroll_legal_entity_id
         left join last_gl_report as gl
             on settings.payroll_legal_entity_id = gl.payroll_legal_entity_id
+        left join prm_handover as ph
+            on settings.payroll_legal_entity_id = ph.entity_id
 )
 
 select *

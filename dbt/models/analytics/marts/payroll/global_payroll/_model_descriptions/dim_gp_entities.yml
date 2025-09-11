@@ -176,3 +176,23 @@ models:
       - name: pam_entity_ownership
         description: |
           {{ doc("dim_gp_entities_historical__pam_entity_ownership") }}
+
+      - name: handover_comment
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__comments") }}
+
+      - name: handover_rating
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__handover_rating") }}
+
+      - name: implementation_rating
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__implementation_rating") }}
+
+      - name: pim_email
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__pim_email") }}
+
+      - name: prm_email
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__prm_email") }}
