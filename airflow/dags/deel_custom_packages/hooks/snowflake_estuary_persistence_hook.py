@@ -471,7 +471,7 @@ class SnowflakeEstuaryPersistenceHook():
 
             landing_column_types_items = landing_column_types.items()
 
-            primary_keys_statement = map(lambda column: f"{column}", table_primary_keys)
+            primary_keys_statement = map(lambda column: f'"{column}"', table_primary_keys)
             primary_keys_statement: str = ",".join(primary_keys_statement)
 
             landing_source_columns_statement = map(
