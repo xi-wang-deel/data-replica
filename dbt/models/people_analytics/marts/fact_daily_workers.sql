@@ -87,7 +87,6 @@ workers as (
         cross join days as d
     where
         e.worker_status in ('active', 'terminated')
-        and (is_active or is_terminated)
 ),
 
 final as (
