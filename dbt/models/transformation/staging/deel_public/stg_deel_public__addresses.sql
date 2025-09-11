@@ -26,12 +26,12 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        coalesce(created_at, _fivetran_synced) as created_at, --for null cases like address id 1914446
-        coalesce(updated_at, _fivetran_synced) as updated_at
+        coalesce(created_at, _record_merged_at)::timestamp_tz as created_at, --for null cases like address id 1914446
+        coalesce(updated_at, _record_merged_at)::timestamp_tz as updated_at
         -- Semi-structured data
 
-    from {{ source('deel_public', 'addresses') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'addresses') }}
+    where "_meta/op" != 'd'
 )
 
 select *

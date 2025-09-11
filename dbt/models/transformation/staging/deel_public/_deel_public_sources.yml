@@ -223,7 +223,6 @@ sources:
       - name: invoice_sanity_checks
       - name: ba_qualifying_life_events
       - name: contract_addresses
-      - name: addresses
       - name: ba_open_enrollments
       - name: sequencingbooks
       - name: hris_triggers
@@ -455,3 +454,4 @@ sources:
       - name: auto_withdrawals
       - name: abandoned_contracts
       - name: auto_publish_runs
+      - name: addresses
