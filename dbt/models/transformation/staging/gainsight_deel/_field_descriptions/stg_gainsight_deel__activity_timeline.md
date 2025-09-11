@@ -177,6 +177,10 @@ GS creator ID of the activity in the timeline.
 GS owner ID of the activity in the timeline.
 {% enddocs %}
 
+{% docs stg_gainsight_deel__activity_timeline__external_id %}
+External ID of the activity in the timeline.
+{% enddocs %}
+
 {% docs stg_gainsight_deel__activity_timeline__notes_context %}
 Notes context of the activity timeline.
 {% enddocs %}

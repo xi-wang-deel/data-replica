@@ -30,3 +30,7 @@ models:
       - name: external_participants
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__external_participants") }}
+      
+      - name: external_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__external_id") }}

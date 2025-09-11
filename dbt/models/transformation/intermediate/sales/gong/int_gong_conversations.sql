@@ -204,23 +204,50 @@ conversation_contexts as (
     group by 1
 ),
 
+conversation_scorecard as (
+    select
+        conversation_key,
+        true as has_scorecard,
+        avg(answer_score) as avg_scorecard_score
+    from {{ ref('int_gong_scorecard') }}
+    group by 1, 2
+),
+
 final as (
     select
+        -- IDs
         {{ dbt_utils.generate_surrogate_key(['gc.conversation_key', 'gc.meeting_key']) }} as unique_key,
-        gc.* exclude (owner_id),
         gc.owner_id,
         cp.salesforce_user_id as owner_salesforce_user_id,
-        cc.salesforce_account_name_list,
+        cpa.salesforce_user_id_list,
         cc.salesforce_account_id_list,
+        gc.conversation_key,
+        gc.conversation_id,
+        gc.meeting_key,
+
+        -- Strings
+        gc.conversation_title,
+        cc.salesforce_account_name_list,
         cr.call_language,
         cr.call_duration_minutes,
         cpa.participant_email_list,
         cpa.external_participants_enriched,
         cpa.internal_participants,
-        cpa.salesforce_user_id_list,
+
+        -- Numerics
         cpa.number_of_attendees,
         cpa.number_of_deel_attendees,
-        iff(cpa.number_of_attendees = cpa.number_of_deel_attendees, true, false) as only_deel_attendees
+        cs.avg_scorecard_score,
+
+        -- Booleans
+        iff(cpa.number_of_attendees = cpa.number_of_deel_attendees, true, false) as only_deel_attendees,
+        gc.is_meeting,
+        gc.is_call,
+        cs.has_scorecard, 
+
+        -- Dates
+        gc.conversation_start_date,
+        gc.updated_at
     from gong_conversations as gc
         left join call_recordings as cr
             on gc.conversation_key = cr.conversation_key
@@ -233,6 +260,8 @@ final as (
                 and cp.salesforce_user_id is not null
         left join conversation_contexts as cc
             on gc.conversation_key = cc.conversation_key
+        left join conversation_scorecard as cs
+            on gc.conversation_key = cs.conversation_key
 )
 
 select * from final

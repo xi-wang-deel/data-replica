@@ -210,3 +210,19 @@ models:
       - name: owner_name
         description: |
           {{ doc("int_gainsight_activity_timeline__owner_name") }}
+      
+      - name: avg_scorecard_score
+        description: |
+          {{ doc("int_gong_conversations__avg_scorecard_score") }}
+
+      - name: has_scorecard
+        description: |
+          {{ doc("int_gong_conversations__has_scorecard") }}
+      
+      - name: notes_context
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__notes_context") }}
+
+      - name: notes_one_line_description
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__notes_one_line_description") }}

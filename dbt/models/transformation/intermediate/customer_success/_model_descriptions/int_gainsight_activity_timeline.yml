@@ -253,3 +253,15 @@ models:
       - name: internal_participants
         description: |
           {{ doc("int_gong_conversations__internal_participants") }}
+      
+      - name: avg_scorecard_score
+        description: |
+          {{ doc("int_gong_conversations__avg_scorecard_score") }}
+
+      - name: has_scorecard
+        description: |
+          {{ doc("int_gong_conversations__has_scorecard") }}
+      
+      - name: external_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__external_id") }}
