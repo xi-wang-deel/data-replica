@@ -114,7 +114,13 @@ final as (
             when
                 (ns.usd_amount > 0 and cbis.invoice_id is not null and cbis.status = 'credited' and cbis.parent_invoice_id is null)
                 then 'f2.2 crediting_parentless_child_invoice'
-            when (ns.usd_amount > 0 and cbis.invoice_id is not null) then 'f2.3 payment_with_child_id'
+            when
+                (ns.usd_amount > 0 and cbis.invoice_id is not null and cbis.status in ('failed', 'cancelled') and cbis.parent_invoice_id is not null)
+                then 'f2.3 reversing_failed_cancelled_child'
+            when
+                (ns.usd_amount > 0 and cbis.invoice_id is not null and cbis.status in ('failed', 'cancelled') and cbis.parent_invoice_id is null)
+                then 'f2.4 reversing_failed_cancelled_parentless_child'
+            when (ns.usd_amount > 0 and cbis.invoice_id is not null) then 'f2.5 payment_with_child_id'
             when
                 (ns.usd_amount > 0 and ns.reconciliation_id is not null and r.deel_platform_type is not null)
                 then 'f3. payment_tms_invoice_id_ok'
@@ -123,6 +129,12 @@ final as (
             when
                 (ns.usd_amount < 0 and cbis.invoice_id is not null and cbis.status = 'credited' and cbis.parent_invoice_id is null)
                 then 'g.2 invoice_issuance_of_credited_parentless_child'
+            when
+                (ns.usd_amount < 0 and cbis.invoice_id is not null and cbis.status in ('failed', 'cancelled') and cbis.parent_invoice_id is not null)
+                then 'g.3 invoice_issuance_of_failed_cancelled_child'
+            when
+                (ns.usd_amount < 0 and cbis.invoice_id is not null and cbis.status in ('failed', 'cancelled') and cbis.parent_invoice_id is null)
+                then 'g.4 invoice_issuance_of_failed_cancelled_parentless_child'
             when (ns.usd_amount < 0 and csh.invoice_id is not null) then 'h. shield_analytics_invoice_issuance'
             when (ns.usd_amount < 0 and cbis.invoice_id is not null) then 'i. other_invoice_issuance'
             when (ns.usd_amount < 0 and ns.invoice_id is null and ns.reconciliation_id is not null) then 'j. negative_ar_no_invoice_with_rec'
