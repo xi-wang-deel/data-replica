@@ -16,6 +16,10 @@ account_users as (
 ),
 
 salesforce_users as (
+    select * from {{ ref('int_salesforce_users') }}
+),
+
+salesforce_users_daily as (
     select * from {{ ref('int_salesforce_users_daily') }}
 ),
 
@@ -107,44 +111,55 @@ account_users_mql_enriched as (
         au.contact_id,
         au.owner_id,
         au.sub_region_enriched,
-        sus.name in ('Frank Owner', 'SFDC Admin') or au.owner_id is null
-        or sus.name like '%Integration%' as is_unrouted
+        sud.name in ('Frank Owner', 'SFDC Admin') or au.owner_id is null
+        or sud.name like '%Integration%' as is_unrouted
     from
         account_users as au
         left join marketing_qualified_enriched as mq
             on au.account_user_id = mq.account_user_id
-        left join salesforce_users as sus
+        left join salesforce_users_daily as sud
             on
-                au.owner_id = sus.user_id
-                and mq.marketing_qualified_at::date = sus.partition_date
+                au.owner_id = sud.user_id
+                and mq.marketing_qualified_at::date = sud.partition_date
 ),
 
 routing as (
     select
         au.unique_key,
-        coalesce(au.sub_region_enriched = sus.sub_region, false) as has_correct_routing_sub_region,
-        coalesce(au.product_routing_category = sus.product_routing_category, false) as has_correct_routing_product,
+
+        au.marketing_qualified_reason like ('% Demo') as is_demo_request,
+        sud.sales_role in ('Solutions Consultant', 'AE') or su.sales_role in ('Solutions Consultant', 'AE') as is_ae_routed,
+        sud.sales_role in ('SDR') or su.sales_role in ('SDR') as is_sdr_routed,
+        sud.sales_role in ('GWC', 'GWC SDR') or su.sales_role in ('GWC', 'GWC SDR') as is_gwc_routed,
+
+
+        coalesce(au.sub_region_enriched = sud.sub_region, false) as has_correct_routing_sub_region,
+        coalesce(
+            au.product_routing_category = sud.product_routing_category
+            or au.product_routing_category = su.product_routing_category, false
+        ) as has_correct_routing_product,
         case
-            when (
-                au.marketing_qualified_reason like ('% Demo') and sus.sales_role in ('Solutions Consultant', 'AE')
-                or (sus.sales_role in ('SDR') and au.product_routing_category != 'general')
-            ) then true
-            when not au.marketing_qualified_reason like ('% Demo') and sus.sales_role = 'SDR' then true
-            when au.event_lifecycle_status != 'new_logo' and sus.sales_role in ('GWC', 'GWC SDR') then true
+            when is_demo_request and is_ae_routed then true
+            when au.product_routing_category != 'general' and is_sdr_routed then true
+            when not is_demo_request and is_sdr_routed then true
+            when au.event_lifecycle_status != 'new_logo' and is_gwc_routed then true
             else false
         end as has_correct_routing_role,
         has_correct_routing_product and has_correct_routing_role as has_correct_routing
     from
         account_users_mql_enriched as au
-        inner join salesforce_contact_lead_history as clh
+        left join salesforce_contact_lead_history as clh
             on
                 au.account_user_id = clh.account_user_id
                 and clh.owner_id is not null
                 and clh.changed_at between au.marketing_qualified_at and au.marketing_qualified_at + interval '90 days'
-        inner join salesforce_users as sus
+        left join salesforce_users_daily as sud
             on
-                clh.owner_id = sus.user_id
-                and au.marketing_qualified_at::date = sus.partition_date
+                clh.owner_id = sud.user_id
+                and au.marketing_qualified_at::date - 1 = sud.partition_date
+        left join salesforce_users as su
+            on
+                au.owner_id = su.user_id
 ),
 
 routing_aggregated as (
