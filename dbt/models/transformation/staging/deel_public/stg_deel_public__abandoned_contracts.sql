@@ -21,18 +21,18 @@ with final as (
 
         -- Booleans
         opt_out as did_client_opt_out,
-        _fivetran_deleted as is_postgres_deleted,
+        "_meta/op" = 'd' as is_postgres_deleted,
 
         -- Timestamps
-        terminated_at,
-        email_sent_at,
-        created_at,
-        updated_at,
-        _fivetran_synced
+        terminated_at::timestamp_tz as terminated_at,
+        email_sent_at::timestamp_tz as email_sent_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'abandoned_contracts') }}
+    from {{ source('deel_public_stream', 'abandoned_contracts') }}
 )
 
 select *

@@ -27,3 +27,7 @@ Timstamp when a record in this table is created
 {% docs deel_public_abandoned_contracts__updated_at %}
 Timstamp when a record in this table is updated
 {% enddocs %}
+
+{% docs deel_public_abandoned_contracts__fivetran_synced %}
+Timstamp when a record in this table is synced
+{% enddocs %}

@@ -41,3 +41,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public_abandoned_contracts__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_public_abandoned_contracts__fivetran_synced") }}

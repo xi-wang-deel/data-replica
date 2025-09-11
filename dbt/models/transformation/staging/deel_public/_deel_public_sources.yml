@@ -8,7 +8,6 @@ sources:
       - name: auto_billing_configurations
       - name: automation_approval_results
       - name: automationrules
-      - name: abandoned_contracts
       - name: benefit_providers
       - name: client_methods
       - name: client_balance_transactions
@@ -454,4 +453,5 @@ sources:
     database: raw
     tables:
       - name: auto_withdrawals
+      - name: abandoned_contracts
       - name: auto_publish_runs
