@@ -13,9 +13,10 @@ with final as (
         id,
         name,
         description,
-        _fivetran_synced
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        flow_published_at::timestamp_tz as _record_synced_at
     from
-        {{ source('jira', 'resolution') }}
+        {{ source('jira_stream', 'issue_resolutions') }}
 )
 
 select *

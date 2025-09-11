@@ -23,3 +23,7 @@ True if epic is marked as done.
 {% docs jira_deel_epic___fivetran_synced %}
 Fivetran synced timestamp.
 {% enddocs %}
+
+{% docs jira_deel_epic___record_deleted %}
+Record deleted timestamp.
+{% enddocs %}

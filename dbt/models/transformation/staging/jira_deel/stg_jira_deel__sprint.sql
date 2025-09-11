@@ -9,19 +9,22 @@
 }}
 
 with final as (
-    select
+    select distinct -- Remove the duplicated records caused by milisecond on flow_published_at 
         id as sprint_id,
         name,
-        start_date,
-        end_date,
-        complete_date,
-        board_id,
-        _fivetran_synced,
+        startdate as start_date,
+        enddate as end_date,
+        completedate as complete_date,
+        originboardid as board_id,
         goal,
-        _fivetran_deleted,
-        state
+        state,
+        date_trunc('second', flow_published_at) as _fivetran_synced,
+        date_trunc('second', flow_published_at) as _record_synced_at,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        "_meta/op" = 'd' as _record_deleted
     from
-        {{ source('jira', 'sprint') }}
+        {{ source('jira_stream', 'sprints') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -11,14 +11,16 @@
 with final as (
     select
         id as request_id,
-        service_desk_id,
+        servicedeskid as service_desk_id,
         name,
         description,
-        issue_type_id,
-        project_id,
-        _fivetran_synced
+        issuetypeid as issue_type_id,
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        flow_published_at::timestamp_tz as _record_synced_at
     from
-        {{ source('jira', 'request_type') }}
+        {{ source('jira_stream', 'request_types') }}
+    where
+        id is not null
 )
 
 select *

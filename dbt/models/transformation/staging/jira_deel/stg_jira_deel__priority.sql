@@ -22,9 +22,10 @@ with final as (
             else '5) No priority'
         end as priority_order,
         coalesce(name, 'No priority') as priority,
-        _fivetran_synced
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        flow_published_at::timestamp_tz as _record_synced_at,
     from
-        {{ source('jira', 'priority') }}
+        {{ source('jira_stream', 'issue_priorities') }}
 )
 
 select *

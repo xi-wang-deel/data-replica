@@ -4,6 +4,10 @@
 The ID of the field.
 {% enddocs %}
 
+{% docs jira_deel_field__field_name %}
+The name of the field.
+{% enddocs %}
+
 {% docs jira_deel_field__name %}
 The name of the field.
 {% enddocs %}
@@ -22,4 +26,12 @@ Fivetran deleted timestamp.
 
 {% docs jira_deel_field___fivetran_synced %}
 Fivetran synced timestamp.
+{% enddocs %}
+
+{% docs jira_deel_field___record_synced_at %}
+Timestamp of when the record was last synced into the warehouse.
+{% enddocs %}
+
+{% docs jira_deel_field___record_deleted %}
+Record deleted timestamp.
 {% enddocs %}

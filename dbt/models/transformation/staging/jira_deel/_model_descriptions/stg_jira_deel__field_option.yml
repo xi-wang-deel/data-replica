@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_jira_deel__field_option
+    config:
+      group: ops
     description: |
       Data Owner: Data Team
 
@@ -23,10 +25,14 @@ models:
         description: |
           {{ doc("jira_deel_field_option__parent_id") }}
 
-      - name: name
+      - name: field_option_name
         description: |
-          {{ doc("jira_deel_field_option__name") }}
+          {{ doc("jira_deel_field_option__field_option_name") }}
 
       - name: _fivetran_synced
         description: |
           {{ doc("jira_deel_field_option___fivetran_synced") }}
+
+      - name: _record_deleted
+        description: |
+          {{ doc("jira_deel_field_option___record_deleted") }}

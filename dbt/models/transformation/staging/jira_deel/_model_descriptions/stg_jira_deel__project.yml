@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_jira_deel__project
+    config:
+      group: ops
     description: |
       Data Owner: Data Team
 
@@ -43,14 +45,22 @@ models:
         description: |
           {{ doc("jira_deel_project__lead_id") }}
 
-      - name: permission_scheme_id
+      - name: project_name
         description: |
-          {{ doc("jira_deel_project__permission_scheme_id") }}
+          {{ doc("jira_deel_project__project_name") }}
 
       - name: _fivetran_deleted
         description: |
           {{ doc("jira_deel_project___fivetran_deleted") }}
 
-      - name: _fivetran_synced
+      - name: _record_synced_at
         description: |
-          {{ doc("jira_deel_project___fivetran_synced") }}
+          {{ doc("jira_deel_project___record_synced_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("jira_deel_project___fivetran_deleted") }}
+
+      - name: _record_deleted
+        description: |
+          {{ doc("jira_deel_project___record_deleted") }}

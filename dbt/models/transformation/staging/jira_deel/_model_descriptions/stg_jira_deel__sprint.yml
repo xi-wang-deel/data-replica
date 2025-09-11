@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_jira_deel__sprint
+    config:
+      group: ops
     description: |
       Data Owner: Data Team
 
@@ -35,7 +37,7 @@ models:
         description: |
           {{ doc("jira_deel_sprint__complete_date") }}
 
-      - name: board_id")
+      - name: board_id
         description: |
           {{ doc("jira_deel_sprint__board_id") }}
 
@@ -54,3 +56,11 @@ models:
       - name: state
         description: |
           {{ doc("jira_deel_sprint__state") }}
+
+      - name: _record_synced_at
+        description: |
+          {{ doc("jira_deel_sprint___record_synced_at") }}
+
+      - name: _record_deleted
+        description: |
+          {{ doc("jira_deel_sprint___record_deleted") }}

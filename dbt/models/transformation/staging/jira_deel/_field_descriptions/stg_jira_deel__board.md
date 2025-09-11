@@ -19,3 +19,11 @@ Fivetran synced timestamp.
 {% docs jira_deel_board___fivetran_deleted %}
 Fivetran deleted timestamp.
 {% enddocs %}
+
+{% docs jira_deel_board___record_synced_at %}
+Timestamp of when the record was last synced into the warehouse.
+{% enddocs %}
+
+{% docs jira_deel_board___record_deleted %}
+Record deleted timestamp.
+{% enddocs %}

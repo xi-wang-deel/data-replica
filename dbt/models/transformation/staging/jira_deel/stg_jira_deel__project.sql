@@ -11,11 +11,11 @@
 with final as (
     select
         id,
-        project_category_id,
-        lead_id,
-        permission_scheme_id,
+        "projectCategory/id" as project_category_id,
+        "lead/accountId" as lead_id,
+        --permission_scheme_id,
         key,
-        project_type_key,
+        projecttypekey as project_type_key,
         name,
         case
             when lower(name) in ('product-growth', 'growth-prod', 'growth (product)') then 'Growth'
@@ -23,10 +23,12 @@ with final as (
             else name
         end as project_name,
         description,
-        _fivetran_deleted,
-        _fivetran_synced
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        flow_published_at::timestamp_tz as _record_synced_at,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        "_meta/op" = 'd' as _record_deleted
     from
-        {{ source('jira', 'project') }}
+        {{ source('jira_stream', 'projects') }}
 )
 
 select *

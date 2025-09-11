@@ -1,6 +1,29 @@
 version: 2
 
 sources:
+  - name: jira_stream
+    database: RAW
+    tables:
+      - name: boards
+      - name: issue_comments
+      - name: issue_custom_field_options
+      - name: issue_fields
+      - name: epics
+      - name: issue_types
+      - name: issue_priorities
+      - name: project_categories
+      - name: projects
+      - name: jira_streams
+      - name: request_types
+      - name: issue_resolutions
+      - name: sprints
+      - name: users
+      - name: project_versions
+      - name: workflow_status_categories
+      - name: workflow_statuses
+
+
+
   - name: jira
     database: RAW
     tables:

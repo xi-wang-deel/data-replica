@@ -27,3 +27,7 @@ The ID of the project.
 {% docs jira_deel_request_type__fivetran_synced %}
 Fivetran synced timestamp.
 {% enddocs %}
+
+{% docs jira_deel_request_type___record_synced_at %}
+Timestamp of when the record was last synced into the warehouse.
+{% enddocs %}

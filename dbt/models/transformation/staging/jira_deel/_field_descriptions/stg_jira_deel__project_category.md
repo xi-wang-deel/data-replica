@@ -15,3 +15,7 @@ The description of the project category.
 {% docs jira_deel_project_category___fivetran_synced %}
 Fivetran synced timestamp.
 {% enddocs %}
+
+{% docs jira_deel_project_category___record_synced_at %}
+Timestamp of when the record was last synced into the warehouse.
+{% enddocs %}

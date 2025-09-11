@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: dim_jira_boards
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa
 

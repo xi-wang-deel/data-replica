@@ -30,9 +30,9 @@ models:
           - unique:
               where: "email is not null"
 
-      - name: name
+      - name: user_name
         description: |
-          {{ doc("jira_deel_user__name") }}
+          {{ doc("jira_deel_user__user_name") }}
 
       - name: username
         description: |
@@ -45,3 +45,7 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("jira_deel_user___fivetran_synced") }}
+
+      - name: _record_synced_at
+        description: |
+          {{ doc("jira_deel_user___record_synced_at") }}

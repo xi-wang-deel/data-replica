@@ -10,24 +10,25 @@
 
 with final as (
     select
-        u.id,
+        u.accountid as id,
         u.locale,
-        u.time_zone,
-        coalesce(u.email, g.email) as email,
-        u.name as user_name,
-        u.username,
-        iff(u.is_active = false, true, false) as is_user_account_deactivated,
-        u._fivetran_synced
+        u.timezone as time_zone,
+        coalesce(u.emailaddress, g.email) as email,
+        u.displayname as user_name,
+        null as username,
+        iff(u.active = false, true, false) as is_user_account_deactivated,
+        u.flow_published_at::timestamp_tz as _fivetran_synced,
+        u.flow_published_at::timestamp_tz as _record_synced_at
     from
-        {{ source('jira', 'user') }} as u
-        left join {{ source('api', 'jira_users') }} as g
-            on u.id = g.account_id
-    where coalesce(u.email, g.email) != '?'
+        {{ source('jira_stream', 'users') }} as u
+        left join {{ source('api', 'jira_users') }} as g -- TODO: what do we do for this one?
+            on u.accountid = g.account_id
+    where coalesce(u.emailaddress, g.email) != '?'
 
     -- qualify clause to filter out duplicated emails. These duplicates seem to be appearing with ids in the form
     -- 'qm:...', whereas normal ids start with 5,6 or 7. Ordering by id asc ensures that the ids starting with numbers are selected first.
     -- Todo: sync with JIRA ops on users with duplicated emails
-    qualify row_number() over (partition by coalesce(u.email, g.email) order by u.id asc) = 1
+    qualify row_number() over (partition by coalesce(u.emailaddress, g.email) order by u.accountid asc) = 1
 ),
 
 final_with_automation as (
@@ -41,7 +42,8 @@ final_with_automation as (
         'JIRA Automation' as user_name,
         null as username,
         false as is_user_account_deactivated,
-        null as _fivetran_synced
+        null as _fivetran_synced,
+        null as _record_synced_at
 )
 
 select * from final_with_automation

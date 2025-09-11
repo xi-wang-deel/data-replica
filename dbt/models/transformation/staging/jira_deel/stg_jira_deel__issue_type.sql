@@ -50,9 +50,12 @@ with final as (
         end as ops_sd_subcategory,
         description,
         subtask,
-        _fivetran_synced
+        flow_published_at as _fivetran_synced,
+        flow_published_at as _record_synced_at
     from
-        {{ source('jira', 'issue_type') }}
+        {{ source('jira_stream', 'issue_types') }}
+    where
+        id is not null
 )
 
 select *

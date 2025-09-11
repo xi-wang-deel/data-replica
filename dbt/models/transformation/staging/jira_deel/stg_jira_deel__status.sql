@@ -18,10 +18,13 @@ with final as (
             when lower(name) in ('work in progress') then 'In Progress'
             else name
         end as status_name,
-        status_category_id,
-        _fivetran_synced
+        "statusCategory/id" as status_category_id,
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        flow_published_at::timestamp_tz as _record_synced_at
     from
-        {{ source('jira', 'status') }}
+        {{ source('jira_stream', 'workflow_statuses') }}
+    where
+        id is not null
 )
 
 select *

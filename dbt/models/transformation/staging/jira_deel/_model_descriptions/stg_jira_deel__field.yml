@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_jira_deel__field
+    config:
+      group: ops
     description: |
       Data Owner: Data Team
 
@@ -21,9 +23,9 @@ models:
           - unique
           - not_null
 
-      - name: name
+      - name: field_name
         description: |
-          {{ doc("jira_deel_field__name") }}
+          {{ doc("jira_deel_field__field_name") }}
 
       - name: is_custom
         description: |
@@ -37,6 +39,14 @@ models:
         description: |
           {{ doc("jira_deel_field___fivetran_deleted") }}
 
-      - name: _fivetran_synced
+      - name: _record_synced_at
         description: |
-          {{ doc("jira_deel_field___fivetran_synced") }}
+          {{ doc("jira_deel_field___record_synced_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("jira_deel_field___fivetran_deleted") }}
+
+      - name: _record_deleted
+        description: |
+          {{ doc("jira_deel_field___record_deleted") }}

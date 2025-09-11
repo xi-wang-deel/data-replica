@@ -35,3 +35,7 @@ Whether the comment is visible in Jira Service Desk. Defaults to true when comme
 {% docs jira_deel_comment___fivetran_synced %}
 Fivetran synced timestamp.
 {% enddocs %}
+
+{% docs jira_deel_comment___record_synced_at %}
+Timestamp of when the record was last synced into the warehouse.
+{% enddocs %}

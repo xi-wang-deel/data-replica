@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_jira_deel__version
+    config:
+      group: ops
     description: |
       Data Owner: Data Team
 

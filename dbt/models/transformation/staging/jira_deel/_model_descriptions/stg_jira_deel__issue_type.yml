@@ -40,3 +40,11 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("jira_deel_issue_type___fivetran_synced") }}
+
+      - name: _record_synced_at
+        description: |
+          {{ doc("jira_deel_issue_type___record_synced_at") }}
+
+      - name: issue_type
+        description: |
+          {{ doc("jira_deel_issue_type__issue_type") }}

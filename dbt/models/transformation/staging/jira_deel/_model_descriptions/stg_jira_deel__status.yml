@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_jira_deel__status
+    config:
+      group: ops
     description: |
       Data Owner: Data Team
 
@@ -33,4 +35,12 @@ models:
 
       - name: _fivetran_synced
         description: |
-          {{ doc("jira_deel_status___fivetran_synced") }}
+          {{ doc("jira_deel_status__fivetran_synced") }}
+
+      - name: _record_synced_at
+        description: |
+          {{ doc("jira_deel_status__record_synced_at") }}
+
+      - name: status_name
+        description: |
+          {{ doc("jira_deel_status__status_name") }}

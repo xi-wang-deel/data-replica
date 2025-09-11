@@ -41,3 +41,18 @@ models:
 
       - name: close_date
         description: "Date record was resolved / closed"
+
+      - name: agent_name
+        description: "The name of the agent."
+
+      - name: reporter_name
+        description: "The name of the reporter."
+
+      - name: agent_email
+        description: "The email address of the agent."
+
+      - name: applicant_id
+        description: "The unique ID of the applicant."
+        
+      - name: contract_id
+        description: "The unique ID of the contract."

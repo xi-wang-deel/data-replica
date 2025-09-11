@@ -23,3 +23,11 @@ Categorises issue type into Ops Service Desk subcategories
 {% docs jira_deel_issue_type___fivetran_synced %}
 Fivetran synced timestamp.
 {% enddocs %}
+
+{% docs jira_deel_issue_type___record_synced_at %}
+Timestamp of when the record was last synced into the warehouse.
+{% enddocs %}
+
+{% docs jira_deel_issue_type__issue_type %}
+The type of issue.
+{% enddocs %}

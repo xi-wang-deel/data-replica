@@ -11,11 +11,12 @@
 with final as (
     select
         id,
-        parent_id,
-        name as field_option_name,
-        _fivetran_synced
+        optionid as parent_id, 
+        value as field_option_name,
+        "_meta/op" = 'd' as _record_deleted,
+        flow_published_at::timestamp_tz as _fivetran_synced,
     from
-        {{ source('jira', 'field_option') }}
+        {{ source('jira_stream', 'issue_custom_field_options') }}
 )
 
 select *

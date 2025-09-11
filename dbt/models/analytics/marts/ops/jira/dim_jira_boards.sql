@@ -18,6 +18,9 @@ with boards as (
         {{ ref('stg_jira_deel__issue_board') }} as issue_b
         left join {{ ref('stg_jira_deel__board') }} as board
             on issue_b.board_id = board.board_id
+    where
+        issue_b.issue_id is not null
+        and board.board_id is not null
 )
 
 select *

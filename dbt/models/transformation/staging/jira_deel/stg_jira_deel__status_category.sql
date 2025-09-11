@@ -12,9 +12,10 @@ with final as (
     select
         id,
         name,
-        _fivetran_synced
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        flow_published_at::timestamp_tz as _record_synced_at
     from
-        {{ source('jira', 'status_category') }}
+        {{ source('jira_stream', 'workflow_status_categories') }}
 )
 
 select *

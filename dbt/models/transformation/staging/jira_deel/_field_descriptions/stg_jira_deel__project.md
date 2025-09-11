@@ -28,8 +28,8 @@ The category ID the project belongs to.
 The ID of the project lead.
 {% enddocs %}
 
-{% docs jira_deel_project__permission_scheme_id %}
-User permissions on the project.
+{% docs jira_deel_project__project_name %}
+The name of the project.
 {% enddocs %}
 
 {% docs jira_deel_project___fivetran_deleted %}
@@ -38,4 +38,12 @@ Fivetran deleted timestamp.
 
 {% docs jira_deel_project___fivetran_synced %}
 Fivetran synced timestamp.
+{% enddocs %}
+
+{% docs jira_deel_project___record_synced_at %}
+Timestamp of when the record was last synced into the warehouse.
+{% enddocs %}
+
+{% docs jira_deel_project___record_deleted %}
+Record deleted timestamp.
 {% enddocs %}
