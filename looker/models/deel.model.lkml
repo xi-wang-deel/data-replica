@@ -2319,8 +2319,8 @@ explore: organization {
   join: hris_profiles {
     from: dim_hris_profiles
     type: left_outer
-    relationship: many_to_many
-    sql_on: ${contract_profile.users_id} = ${hris_profiles.user_id} ;;
+    relationship: many_to_one
+    sql_on: ${contracts.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
   }
 
   join: fact_admin_tags {
