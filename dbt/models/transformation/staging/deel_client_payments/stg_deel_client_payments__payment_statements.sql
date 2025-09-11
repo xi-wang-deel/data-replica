@@ -17,13 +17,13 @@
 with source as (
     select
         * exclude (payment_method_fees, exchange_fees, payment_fees, user_rates, beneficiary_details, rates, fx_fees_params),
-        parse_json(payment_method_fees) as payment_method_fees,
-        parse_json(exchange_fees) as exchange_fees,
-        parse_json(payment_fees) as payment_fees,
-        parse_json(user_rates) as user_rates,
-        parse_json(beneficiary_details) as beneficiary_details,
-        parse_json(rates) as rates,
-        parse_json(fx_fees_params) as fx_fees_params
+        parse_json(payment_method_fees::varchar) as payment_method_fees,
+        parse_json(exchange_fees::varchar) as exchange_fees,
+        parse_json(payment_fees::varchar) as payment_fees,
+        parse_json(user_rates::varchar) as user_rates,
+        parse_json(beneficiary_details::varchar) as beneficiary_details,
+        parse_json(rates::varchar) as rates,
+        parse_json(fx_fees_params::varchar) as fx_fees_params
     from {{ source('deel_client_payments_stream', 'payment_statements') }}
     where
         "_meta/op" != 'd'

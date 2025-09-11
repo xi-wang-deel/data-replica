@@ -38,7 +38,7 @@ with final as (
         created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
-        parse_json(additional_details) as additional_details
+        parse_json(additional_details::varchar) as additional_details
 
         -- Other
 

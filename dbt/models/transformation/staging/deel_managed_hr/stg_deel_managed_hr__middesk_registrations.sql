@@ -38,8 +38,8 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(items) as items,
-        parse_json(agencies) as agencies
+        parse_json(items::varchar) as items,
+        parse_json(agencies::varchar) as agencies
 
     from {{ source('deel_managed_hr_stream', 'middesk_registrations') }}
     where "_meta/op" != 'd'

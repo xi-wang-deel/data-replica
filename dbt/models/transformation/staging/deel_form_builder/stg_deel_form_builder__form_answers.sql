@@ -20,8 +20,6 @@ with final as (
         -- Strings
         type as answer_type,
         answer,
-        parse_json(selected_option_ids) as selected_option_ids,
-        parse_json(selected_option_strings) as selected_option_strings,
         paragraph,
         value,
         address_country,
@@ -45,12 +43,14 @@ with final as (
 
         created_at::timestamp_tz as created_at,
         updated_at::timestamp_tz as updated_at,
-        flow_published_at::timestamp_tz as _fivetran_synced
+        flow_published_at::timestamp_tz as _fivetran_synced,
+
         -- Semi-structured data
+        parse_json(selected_option_ids::varchar) as selected_option_ids,
+        parse_json(selected_option_strings::varchar) as selected_option_strings
 
     from {{ source('deel_form_builder_stream', 'form_answers') }}
-    where
-        "_meta/op" != 'd'
+    where "_meta/op" != 'd'
 )
 
 select *

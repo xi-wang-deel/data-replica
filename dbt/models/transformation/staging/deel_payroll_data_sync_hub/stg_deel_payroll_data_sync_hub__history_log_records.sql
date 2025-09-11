@@ -15,7 +15,7 @@ with final as (
         contract_oid,
         triggered_by::string as triggered_by_profile_id,
         legal_entity_id::string as legal_entity_id,
-        parse_json(event):data:cycleId::string as payroll_tracking_cycles_id,
+        parse_json(event::varchar):data:cycleId::string as payroll_tracking_cycles_id,
 
         -- Strings
         source::string as source,

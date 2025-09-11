@@ -31,8 +31,8 @@ with final as (
         effective_date::timestamp_tz as effective_at,
         -- Semi-structured data
         {{ fivetran_estuary_variant_mapping('user_types') }} as user_types,
-        parse_json(region_codes) as region_codes,
-        parse_json(notes) as notes
+        parse_json(region_codes::varchar) as region_codes,
+        parse_json(notes::varchar) as notes
     from {{ source('deel_deel_engine_stream', 'rules') }}
     where "_meta/op" != 'd'
 )

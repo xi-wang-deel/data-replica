@@ -32,7 +32,7 @@ with final as (
         flow_published_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        parse_json(dropdown_values) as dropdown_values
+        parse_json(dropdown_values::varchar) as dropdown_values
     from {{ source('deel_ops_workbench_stream', 'custom_field_configurations_live') }}
     where "_meta/op" != 'd'
 )

@@ -34,8 +34,8 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(dropdown_values) as dropdown_values,
-        parse_json(computed_from_fields) as computed_from_fields
+        parse_json(dropdown_values::varchar) as dropdown_values,
+        parse_json(computed_from_fields::varchar) as computed_from_fields
 
     from {{ source('deel_tax_store_stream', 'registration_output_fields') }}
     where "_meta/op" != 'd'

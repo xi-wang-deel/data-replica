@@ -36,9 +36,9 @@ with final as (
         deleted_at::timestamp_tz as deleted_at,
 
         -- Semi-structured data
-        parse_json(recipient_bcc) as recipient_bcc,
-        parse_json(recipient_cc) as recipient_cc,
-        parse_json(recipient_to) as recipient_to
+        parse_json(recipient_bcc::varchar) as recipient_bcc,
+        parse_json(recipient_cc::varchar) as recipient_cc,
+        parse_json(recipient_to::varchar) as recipient_to
 
         -- Other
 

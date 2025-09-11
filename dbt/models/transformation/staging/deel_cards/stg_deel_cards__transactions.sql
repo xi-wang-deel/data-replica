@@ -59,7 +59,7 @@ with final as (
         deletedat::timestamp_tz as deleted_at,
 
         -- Semi-structured data
-        parse_json(apitransaction) as api_transaction
+        parse_json(apitransaction::varchar) as api_transaction
     from
         {{ source('deel_cards_stream', 'transactions') }}
     where

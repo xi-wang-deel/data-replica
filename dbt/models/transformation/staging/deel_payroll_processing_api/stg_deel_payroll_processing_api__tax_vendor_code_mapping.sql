@@ -26,7 +26,7 @@ with final as (
         created_at::timestamp_ntz as created_at,
 
         -- Semi-structured data
-        parse_json(vendorExtra) as vendor_extra --noqa
+        parse_json(vendorExtra::varchar) as vendor_extra --noqa
 
     from {{ source('deel_payroll_processing_api_stream', 'tax_vendor_code_mapping') }}
     where "_meta/op" != 'd'

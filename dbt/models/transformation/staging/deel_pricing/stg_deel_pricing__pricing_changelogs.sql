@@ -27,8 +27,8 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(old_pricing) as old_pricing,
-        parse_json(new_pricing) as new_pricing
+        parse_json(old_pricing::varchar) as old_pricing,
+        parse_json(new_pricing::varchar) as new_pricing
 
     from {{ source('deel_pricing_stream', 'pricing_changelogs') }}
     where

@@ -30,7 +30,7 @@ with final as (
         created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
-        parse_json(payload) as payload
+        parse_json(payload::varchar) as payload
 
         -- Other
 

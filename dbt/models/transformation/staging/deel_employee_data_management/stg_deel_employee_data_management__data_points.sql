@@ -18,7 +18,7 @@ with final as (
         label,
         alias,
         description,
-        "DEFAULT" as default,
+        "DEFAULT" as default, --noqa
         validation_rule,
         validation_error_message,
         input_type,
@@ -37,7 +37,7 @@ with final as (
         created_at::timestamp_tz as created_at,
 
         -- Semi-structured Data
-        parse_json(option_list_values) as option_list_values
+        parse_json(option_list_values::varchar) as option_list_values
         -- meta
 
     from {{ source('deel_employee_data_management_stream', 'data_points') }}

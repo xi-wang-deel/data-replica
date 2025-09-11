@@ -15,7 +15,7 @@ with normalized as (  -- Normalize metadata & pages to JSON
         -- metadata → OBJECT or NULL (handles double-encoded)
         case
             when typeof(metadata) = 'OBJECT' then metadata
-            when typeof(metadata) = 'VARCHAR' then try_parse_json(try_parse_json(metadata))
+            when typeof(metadata) = 'VARCHAR' then try_parse_json(try_parse_json(metadata::varchar))
         end as metadata_normalized,
         -- pages → ARRAY (preferred) or NULL (handles ARRAY/OBJECT/VARCHAR/double-encoded)
         case
@@ -25,14 +25,14 @@ with normalized as (  -- Normalize metadata & pages to JSON
             when typeof(pages) = 'VARCHAR'
                 then
                     case
-                        when typeof(try_parse_json(pages)) = 'ARRAY'
-                            then try_parse_json(pages)
-                        when typeof(try_parse_json(pages)) = 'OBJECT'
-                            then array_construct(try_parse_json(pages))
-                        when typeof(try_parse_json(try_parse_json(pages))) = 'ARRAY'
-                            then try_parse_json(try_parse_json(pages))
-                        when typeof(try_parse_json(try_parse_json(pages))) = 'OBJECT'
-                            then array_construct(try_parse_json(try_parse_json(pages)))
+                        when typeof(try_parse_json(pages::varchar)) = 'ARRAY'
+                            then try_parse_json(pages::varchar)
+                        when typeof(try_parse_json(pages::varchar)) = 'OBJECT'
+                            then array_construct(try_parse_json(pages::varchar))
+                        when typeof(try_parse_json(try_parse_json(pages::varchar))) = 'ARRAY'
+                            then try_parse_json(try_parse_json(pages::varchar))
+                        when typeof(try_parse_json(try_parse_json(pages::varchar))) = 'OBJECT'
+                            then array_construct(try_parse_json(try_parse_json(pages::varchar)))
                         when regexp_like(pages::string, '^[\\s]*$') then null
                     end
         end as pages_normalized

@@ -34,7 +34,7 @@ with final as (
         _record_merged_at as _fivetran_synced,
 
         -- Semi-structured data
-        parse_json(creation_settings) as creation_settings_json
+        parse_json(creation_settings::varchar) as creation_settings_json
 
     from {{ source('deel_hr_suite_stream', 'ai_creation_requests') }}
     where

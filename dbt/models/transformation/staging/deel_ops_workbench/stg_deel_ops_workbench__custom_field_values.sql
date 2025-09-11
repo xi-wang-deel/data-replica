@@ -16,7 +16,8 @@ with final as (
         task_id,
 
         -- Strings
-        coalesce(value::text, to_decimal(amount_value, 38, 2)::text, parse_json(dropdown_multi_select_value)::text, date_value::text) as custom_value,
+        coalesce(value::text, to_decimal(amount_value, 38, 2)::text, parse_json(dropdown_multi_select_value::varchar)::text, date_value::text)
+            as custom_value,
         -- Numerics
         -- Booleans
         -- Dates
@@ -27,7 +28,7 @@ with final as (
         flow_published_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        parse_json(replacements) as replacements
+        parse_json(replacements::varchar) as replacements
     from {{ source('deel_ops_workbench_stream', 'custom_field_values') }}
     where "_meta/op" != 'd'
 )

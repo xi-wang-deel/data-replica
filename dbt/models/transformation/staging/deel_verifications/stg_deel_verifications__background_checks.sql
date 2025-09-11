@@ -33,8 +33,8 @@ with final as (
         bgc.candidate_email,
         bgc.candidate_full_name,
         bgc.invitation_url,
-        parse_json(bgc.response)['status']::string as third_party_status,
-        parse_json(bgc.response)['result']::string as result,
+        parse_json(bgc.response::varchar)['status']::string as third_party_status,
+        parse_json(bgc.response::varchar)['result']::string as result,
 
         -- Numerics
         bgc.price_paid::number as price_paid,
@@ -43,7 +43,7 @@ with final as (
         -- Timestamps
         bgc.completed_at::timestamptz as completed_at,
         bgc.requested_at::timestamptz as requested_at,
-        parse_json(bgc.response)['approvedAt']::timestamp_ntz as approved_at,
+        parse_json(bgc.response::varchar)['approvedAt']::timestamp_ntz as approved_at,
         bgc.created_at::timestamptz as created_at,
         bgc.updated_at::timestamptz as updated_at
 

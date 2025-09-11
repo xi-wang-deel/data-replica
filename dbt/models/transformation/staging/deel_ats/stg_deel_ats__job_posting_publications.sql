@@ -42,7 +42,7 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(category_slugs) as category_slugs
+        parse_json(category_slugs::varchar) as category_slugs
 
         -- Other
 

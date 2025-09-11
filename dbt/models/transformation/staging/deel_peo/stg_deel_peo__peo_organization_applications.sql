@@ -33,7 +33,7 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(services) as services
+        parse_json(services::varchar) as services
 
     from {{ source('deel_peo_stream', 'peo_organization_applications') }}
     where "_meta/op" != 'd'

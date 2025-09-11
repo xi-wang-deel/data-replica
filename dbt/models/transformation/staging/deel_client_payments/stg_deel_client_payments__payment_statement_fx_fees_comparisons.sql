@@ -29,7 +29,7 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(fx_fees_standard) as fx_fees_standard
+        parse_json(fx_fees_standard::varchar) as fx_fees_standard
 
     from {{ source('deel_client_payments_stream', 'payment_statement_fx_fees_comparisons') }}
     where "_meta/op" != 'd'

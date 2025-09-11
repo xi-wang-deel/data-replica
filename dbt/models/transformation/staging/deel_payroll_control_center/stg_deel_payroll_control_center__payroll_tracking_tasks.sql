@@ -33,7 +33,7 @@ with final as (
 
 
         -- Semi-structured data
-        parse_json(meta) as meta
+        parse_json(meta::varchar) as meta
 
     from {{ source('deel_payroll_control_center_stream', 'payroll_tracking_tasks') }}
     where

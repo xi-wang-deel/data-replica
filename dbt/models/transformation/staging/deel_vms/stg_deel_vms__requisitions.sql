@@ -35,7 +35,7 @@ with final as (
         close_reason,
         close_note,
         -- Added logic to accomodate with the wrong format coming from Fivetran previously
-        parse_json(locations) as locations,
+        parse_json(locations::varchar) as locations,
 
         job_family,
         industry,

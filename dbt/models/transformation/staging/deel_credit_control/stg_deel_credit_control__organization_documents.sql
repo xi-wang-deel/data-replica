@@ -25,7 +25,7 @@ with final as (
         created_at::timestamp_tz as created_at,
         updated_at::timestamp_tz as updated_at,
         -- Semi-structured data
-        parse_json(details) as details
+        parse_json(details::varchar) as details
     from {{ source('deel_credit_control_stream', 'credit_control_organization_documents') }}
     where "_meta/op" != 'd'
 )

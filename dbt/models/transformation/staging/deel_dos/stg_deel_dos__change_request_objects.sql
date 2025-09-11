@@ -34,8 +34,8 @@ with final as (
         _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        parse_json(json_value) as json_value,
-        parse_json(old_json_value) as old_json_value
+        parse_json(json_value::varchar) as json_value,
+        parse_json(old_json_value::varchar) as old_json_value
 
 
     from {{ source('deel_dos_stream', 'change_request_objects') }}

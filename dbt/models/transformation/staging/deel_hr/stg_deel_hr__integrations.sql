@@ -18,7 +18,7 @@ with renamed as (
         -- Strings
         lower(type) as type,
         lower(status) as status,
-        lower(parse_json(settings)['syncStatus']::string) as sync_status,
+        lower(parse_json(settings::varchar)['syncStatus']::string) as sync_status,
         case
             when lower(type) in ('bamboohr', 'bamboohrgp', 'hibob', 'workday', 'roots', 'personio')
                 then 'hris'
@@ -34,26 +34,26 @@ with renamed as (
 
         -- Booleans
         case
-            when lower(type) = 'bamboohr' and parse_json(settings):timeOffPlugin:isEnabled::boolean = true
+            when lower(type) = 'bamboohr' and parse_json(settings::varchar):timeOffPlugin:isEnabled::boolean = true
                 then true
-            when lower(type) = 'bamboohr' and parse_json(settings):timeOffPlugin:isEnabled::boolean != true
+            when lower(type) = 'bamboohr' and parse_json(settings::varchar):timeOffPlugin:isEnabled::boolean != true
                 then false
             when lower(type) in ('roots', 'personio')
                 then true
         end as is_time_off_plugin_enabled,
-        parse_json(settings):notificationPlugin:events is not null
-        and parse_json(settings):notificationPlugin:events != '{}' as is_enabled_notification_plugin,
-        coalesce(parse_json(settings)['notificationPlugin']['events']['adjustmentPendingForApproval'] is not null, false)
+        parse_json(settings::varchar):notificationPlugin:events is not null
+        and parse_json(settings::varchar):notificationPlugin:events != '{}' as is_enabled_notification_plugin,
+        coalesce(parse_json(settings::varchar)['notificationPlugin']['events']['adjustmentPendingForApproval'] is not null, false)
             as is_adjustment_pending_for_approval_enabled,
-        coalesce(parse_json(settings)['notificationPlugin']['events']['contractAmendmentReadyToSign'] is not null, false)
+        coalesce(parse_json(settings::varchar)['notificationPlugin']['events']['contractAmendmentReadyToSign'] is not null, false)
             as is_contract_amendment_ready_to_sign_enabled,
-        coalesce(parse_json(settings)['notificationPlugin']['events']['contractReadyToSign'] is not null, false)
+        coalesce(parse_json(settings::varchar)['notificationPlugin']['events']['contractReadyToSign'] is not null, false)
             as is_adjustment_contract_ready_to_sign_enabled,
         iff(
-            parse_json(settings):timeOffGPPlugin:isEnabled = true
-            or parse_json(settings):onboardingGPPlugin:isEnabled = true
-            or parse_json(settings):autoSyncPayslipGPPlugin:isEnabled = true
-            or parse_json(settings):otpGPPlugin:isEnabled = true,
+            parse_json(settings::varchar):timeOffGPPlugin:isEnabled = true
+            or parse_json(settings::varchar):onboardingGPPlugin:isEnabled = true
+            or parse_json(settings::varchar):autoSyncPayslipGPPlugin:isEnabled = true
+            or parse_json(settings::varchar):otpGPPlugin:isEnabled = true,
             true, false
         ) as is_gp_plugin_enabled,
 
@@ -69,7 +69,7 @@ with renamed as (
         activated_at::timestamp_tz as activated_at,
 
         -- Semi-structured data
-        parse_json(settings) as settings
+        parse_json(settings::varchar) as settings
 
     from {{ source('deel_hr_stream', 'integrations') }}
     where deleted_at is null

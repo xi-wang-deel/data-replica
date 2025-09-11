@@ -14,7 +14,7 @@ with parsed_json as (
         conversation_id,
         trim(question) as question,
 
-        try_parse_json(tag) as tag_json,
+        try_parse_json(tag::varchar) as tag_json,
         tag_json['is_personal_question']::boolean as is_personal_question,
         tag_json['is_sop_related']::boolean as is_sop_related,
         tag_json['sop_required']::string as sop_required,

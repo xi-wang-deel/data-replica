@@ -34,7 +34,7 @@ with final as (
         created_at::timestamp_tz as created_at,
         updated_at::timestamp_tz as updated_at,
         -- Semi-structured data
-        parse_json(status_reason_data) as status_reason_data
+        parse_json(status_reason_data::varchar) as status_reason_data
 
 
     from {{ source('deel_fin_account_factory_stream', 'accounts') }}

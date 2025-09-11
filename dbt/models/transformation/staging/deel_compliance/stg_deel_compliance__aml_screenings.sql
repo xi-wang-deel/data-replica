@@ -40,8 +40,8 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(request_payload) as request_payload,
-        parse_json(response_payload) as response_payload
+        parse_json(request_payload::varchar) as request_payload,
+        parse_json(response_payload::varchar) as response_payload
 
         -- Other
 

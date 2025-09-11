@@ -15,7 +15,7 @@ with parsed_json as (
         trim(question) as question,
         saved_at as created_at,
         tag,
-        try_parse_json(tag) as tag_json
+        try_parse_json(tag::varchar) as tag_json
     from {{ ref('stg_data_science_deel__deel_ai_conversation_tag') }}
     qualify row_number() over (partition by id order by saved_at desc) = 1 /* taking last row as some rows have multiple id's */
 
@@ -27,7 +27,7 @@ item_in_interest as (
         parsed_json.conversation_content_id,
         lower(listagg(distinct f.value::string, ', ') within group (order by f.value::string)) as item_in_interest_raw
     from parsed_json,
-        lateral flatten(input => tag_json:item_in_interest) as f
+        lateral flatten(input => parsed_json.tag_json:item_in_interest) as f
     group by 1
 
 ),
@@ -38,7 +38,7 @@ is_product_interest as (
         parsed_json.conversation_content_id,
         boolor_agg(f.value::string) as is_product_interest_raw  -- true if at least one is true
     from parsed_json,
-        lateral flatten(input => tag_json:is_product_interest) as f
+        lateral flatten(input => parsed_json.tag_json:is_product_interest) as f
     group by 1
 
 ),
@@ -49,7 +49,7 @@ line_of_business as (
         parsed_json.conversation_content_id,
         lower(listagg(distinct f.value::string, ', ') within group (order by f.value::string)) as line_of_business_raw
     from parsed_json,
-        lateral flatten(input => tag_json:line_of_business) as f
+        lateral flatten(input => parsed_json.tag_json:line_of_business) as f
     group by 1
 
 ),
@@ -60,7 +60,7 @@ region as (
         parsed_json.conversation_content_id,
         listagg(distinct f.value::string, ', ') within group (order by f.value::string) as regions_raw
     from parsed_json,
-        lateral flatten(input => tag_json:region) as f
+        lateral flatten(input => parsed_json.tag_json:region) as f
     group by 1
 
 ),

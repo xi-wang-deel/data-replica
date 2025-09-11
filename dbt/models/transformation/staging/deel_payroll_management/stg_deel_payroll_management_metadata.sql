@@ -29,7 +29,7 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(value) as value
+        parse_json(value::varchar) as value
 
     from {{ source('deel_payroll_management_stream', 'metadata') }}
     where

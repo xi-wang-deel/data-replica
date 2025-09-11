@@ -13,7 +13,7 @@ with final as (
         -- IDs
         id as comparison_data_source_id,
         comparison_data_group_id,
-        metadata:eventId::string as payroll_event_id,
+        parse_json(metadata::varchar):eventId::string as payroll_event_id,
 
         -- Strings
         type as comparison_type,
@@ -27,7 +27,7 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(metadata) as metadata
+        parse_json(metadata::varchar) as metadata
 
     from {{ source('deel_payroll_g2n_stream', 'comparison_data_source') }}
     where "_meta/op" != 'd'

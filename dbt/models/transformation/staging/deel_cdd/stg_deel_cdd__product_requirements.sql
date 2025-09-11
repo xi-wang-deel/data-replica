@@ -29,7 +29,7 @@ with final as (
         created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
-        parse_json(products_config) as products_config
+        parse_json(products_config::varchar) as products_config
 
         -- Other
 

@@ -36,7 +36,7 @@ with final as (
         _record_merged_at,
 
         -- Semi-structured data
-        parse_json(summary) as summary,
+        parse_json(summary::varchar) as summary,
         meta,
         flow_document,
 

@@ -32,9 +32,9 @@ with final as (
         created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
-        parse_json(new_state) as new_state,
-        parse_json(changed_fields) as changed_fields,
-        parse_json(old_state) as old_state
+        parse_json(new_state::varchar) as new_state,
+        parse_json(changed_fields::varchar) as changed_fields,
+        parse_json(old_state::varchar) as old_state
 
         -- Other
 

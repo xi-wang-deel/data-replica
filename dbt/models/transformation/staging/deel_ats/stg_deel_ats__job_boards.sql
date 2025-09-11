@@ -33,7 +33,7 @@ with final as (
         created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
-        parse_json(settings_json) as settings_json
+        parse_json(settings_json::varchar) as settings_json
 
         -- Other
 

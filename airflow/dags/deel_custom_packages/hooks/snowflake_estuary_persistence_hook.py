@@ -54,6 +54,45 @@ class SnowflakeEstuaryPersistenceHook():
 
         self.max_parallelism = max_parallelism
 
+    def __build_toast_prevention_statement(self, column: str, type: str) -> str:
+        """
+        This function builds the value extraction expression to get
+        incoming values after applying record toast prevention routines.
+
+        Args:
+            column (str): Target Snowflake column name.
+            type (str): Target Snowflake column type.
+
+        Returns:
+            str: A string containing the value extraction expression.
+        """
+
+        if type.upper() == 'VARIANT':
+            return f"""
+                decode("{column}", \'ACTUAL_NULL\', null, coalesce(try_parse_json("{column}"), "{column}"))::{type} as "{column}"
+            """  # noqa: E501
+        else:
+            return f"""
+                decode("{column}", \'ACTUAL_NULL\', null, "{column}")::{type} as "{column}"
+            """
+
+    def __build_last_value_expression(self, column: str, primary_keys: str) -> str:
+        """
+        This function build the last_value expression, responsible to get
+        the last valid value for a sequence of values coming from CDC events.
+
+        Args:
+            column (str): Target Snowflake column name.
+            primary_keys (str): A string containing the target tbale primary keys list.
+
+        Returns:
+            str: A string containing the last_value extraction expression.
+        """
+
+        return f"""
+            last_value("{column}" ignore nulls) over (partition by {primary_keys} order by _source_ts_ms asc, _wal_position asc rows unbounded preceding) as "{column}"
+        """  # noqa: E501
+
     def __get_streams_to_rebuild(self, snowflake_schema_pattern: str) -> list[dict]:
         """
         This function is reponsible for retrieving the Snowflake
@@ -464,19 +503,16 @@ class SnowflakeEstuaryPersistenceHook():
             raw_union_columns_statement = ",".join(raw_union_columns_statement)
 
             toastless_state_columns_statement = map(
-                lambda column: f"""
-                    last_value("{column[0]}" ignore nulls) over (partition by {primary_keys_statement} order by _source_ts_ms asc, _wal_position asc rows unbounded preceding) as "{column[0]}"
-                """.strip(),  # noqa: E501
+                lambda column: self.__build_last_value_expression(column[0], primary_keys_statement),
                 landing_column_types_items
             )
+
             toastless_state_columns_statement = ",".join(toastless_state_columns_statement)
 
             result_columns_statement = map(
-                lambda column: f"""
-                    decode("{column[0]}", \'ACTUAL_NULL\', null, "{column[0]}")::{column[1]} as "{column[0]}"
-                """.strip(),
-                landing_column_types_items
+                lambda column: self.__build_toast_prevention_statement(column[0], column[1]), landing_column_types_items
             )
+
             result_columns_statement = ",".join(result_columns_statement)
 
             snowflake_live_view_statement = f"""
@@ -912,18 +948,20 @@ class SnowflakeEstuaryPersistenceHook():
                     source_query_statement = ",".join(source_query_statement)
 
                     toastless_query_statement = map(
-                        lambda column: f"""
-                            last_value("{column[0]}" ignore nulls) over (partition by {table_primary_keys_statement} order by _source_ts_ms asc, _wal_position asc rows unbounded preceding) as "{column[0]}"
-                        """.strip(),  # noqa: E501
+                        lambda column: self.__build_last_value_expression(column[0], table_primary_keys_statement),
                         table_column_type_items
                     )
+
                     toastless_query_statement = ",".join(toastless_query_statement)
 
                     update_values_statement = map(
-                        lambda column: f'target."{column[0]}" = decode(source."{column[0]}", null, target."{column[0]}", \'ACTUAL_NULL\', null, source."{column[0]}")::{column[1]}',  # noqa: E501
+                        lambda column: (
+                            f'target."{column[0]}" = decode(source."{column[0]}", null, target."{column[0]}", \'ACTUAL_NULL\', null, coalesce(try_parse_json(source."{column[0]}"), source."{column[0]}"))::{column[1]}' if str(column[1]).upper() == 'VARIANT'  # noqa: E501
+                            else f'target."{column[0]}" = decode(source."{column[0]}", null, target."{column[0]}", \'ACTUAL_NULL\', null, source."{column[0]}")::{column[1]}'  # noqa: E501
+                        ),
                         table_column_type_items
                     )
-                    update_values_statement = "\n,".join(update_values_statement)
+                    update_values_statement = ",\n".join(update_values_statement)
 
                     insert_target_table_columns_statement = map(lambda column: f'"{column[0]}"', table_columns_type.items())  # noqa: E501
                     insert_target_table_columns_statement = ",".join(insert_target_table_columns_statement)
@@ -932,10 +970,13 @@ class SnowflakeEstuaryPersistenceHook():
                     insert_primary_keys_values_statement = ",".join(insert_primary_keys_values_statement)
 
                     insert_values_statement = map(
-                        lambda column: f'decode(source."{column[0]}", \'ACTUAL_NULL\', null, source."{column[0]}")::{column[1]}',  # noqa: E501
+                        lambda column: (
+                            f'decode(source."{column[0]}", \'ACTUAL_NULL\', null, coalesce(try_parse_json(source."{column[0]}"), source."{column[0]}"))::{column[1]}' if str(column[1]).upper() == 'VARIANT'  # noqa: E501
+                            else f'decode(source."{column[0]}", \'ACTUAL_NULL\', null, source."{column[0]}")::{column[1]}'  # noqa: E501
+                        ),  # noqa: E501
                         table_column_type_items
                     )
-                    insert_values_statement = ",".join(insert_values_statement)
+                    insert_values_statement = ",\n".join(insert_values_statement)
 
                     if table_primary_keys_statement == "":
                         raise RuntimeError(
@@ -1014,7 +1055,7 @@ class SnowflakeEstuaryPersistenceHook():
 
                 if len(failed_tasks) > 0:
                     raise RuntimeError(
-                        f"There are failed tasks for Snowflake raw data merge. Details: {failed_tasks}."
+                        "There are failed tasks for Snowflake raw data merge. Details: " + '\n'.join(failed_tasks)
                     )
 
             self.logger.info(

@@ -35,7 +35,7 @@ with final as (
         estimated_settlement_date::timestamp_tz as estimated_settlement_at,
 
         -- Semi-structured data
-        parse_json(metadata) as metadata
+        parse_json(metadata::varchar) as metadata
     from {{ source('deel_client_payments_stream', 'payment_statement_transactions') }}
     where "_meta/op" != 'd'
 )

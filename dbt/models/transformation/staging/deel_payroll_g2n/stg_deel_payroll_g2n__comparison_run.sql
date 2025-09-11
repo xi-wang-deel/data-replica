@@ -34,7 +34,7 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(output) as output
+        parse_json(output::varchar) as output
 
     from {{ source('deel_payroll_g2n_stream', 'comparison_run') }}
     where "_meta/op" != 'd'

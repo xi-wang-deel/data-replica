@@ -27,7 +27,7 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(filenames) as filenames
+        parse_json(filenames::varchar) as filenames
 
     from {{ source('deel_peo_stream', 'peo_files') }}
     where "_meta/op" != 'd'

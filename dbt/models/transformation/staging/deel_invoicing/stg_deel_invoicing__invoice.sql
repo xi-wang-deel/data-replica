@@ -53,8 +53,8 @@ with final as (
         issued_on::timestamp_tz as issued_at,
 
         -- Semi-structured data
-        parse_json(issuer_billing_address) as issuer_billing_address,
-        parse_json(recipient_billing_address) as recipient_billing_address
+        parse_json(issuer_billing_address::varchar) as issuer_billing_address,
+        parse_json(recipient_billing_address::varchar) as recipient_billing_address
 
     from {{ source('deel_invoicing_stream', 'invoice') }}
     where "_meta/op" != 'd'
