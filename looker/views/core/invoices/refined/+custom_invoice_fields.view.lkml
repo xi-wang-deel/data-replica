@@ -791,6 +791,12 @@ view: custom_invoice_fields {
     description: "Avg Time to Process (hrs) - time between created and Processed"
   }
 
+  measure: first_money_received_date {
+    type: date
+    description: "The first money received date. For the query subset records, it will take the first money received date of the records"
+    sql: min(${money_received_date}) ;;
+  }
+
 #}
 
   }
