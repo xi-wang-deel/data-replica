@@ -69,7 +69,7 @@ class SnowflakeEstuaryPersistenceHook():
 
         if type.upper() == 'VARIANT':
             return f"""
-                decode("{column}", \'ACTUAL_NULL\', null, coalesce(try_parse_json("{column}"), "{column}"))::{type} as "{column}"
+                decode("{column}", \'ACTUAL_NULL\', null, coalesce(try_parse_json("{column}"), "{column}"::{type}))::{type} as "{column}"
             """  # noqa: E501
         else:
             return f"""
@@ -956,7 +956,7 @@ class SnowflakeEstuaryPersistenceHook():
 
                     update_values_statement = map(
                         lambda column: (
-                            f'target."{column[0]}" = decode(source."{column[0]}", null, target."{column[0]}", \'ACTUAL_NULL\', null, coalesce(try_parse_json(source."{column[0]}"), source."{column[0]}"))::{column[1]}' if str(column[1]).upper() == 'VARIANT'  # noqa: E501
+                            f'target."{column[0]}" = decode(source."{column[0]}", null, target."{column[0]}", \'ACTUAL_NULL\', null, coalesce(try_parse_json(source."{column[0]}"), source."{column[0]}"::{column[1]}))::{column[1]}' if str(column[1]).upper() == 'VARIANT'  # noqa: E501
                             else f'target."{column[0]}" = decode(source."{column[0]}", null, target."{column[0]}", \'ACTUAL_NULL\', null, source."{column[0]}")::{column[1]}'  # noqa: E501
                         ),
                         table_column_type_items
@@ -971,7 +971,7 @@ class SnowflakeEstuaryPersistenceHook():
 
                     insert_values_statement = map(
                         lambda column: (
-                            f'decode(source."{column[0]}", \'ACTUAL_NULL\', null, coalesce(try_parse_json(source."{column[0]}"), source."{column[0]}"))::{column[1]}' if str(column[1]).upper() == 'VARIANT'  # noqa: E501
+                            f'decode(source."{column[0]}", \'ACTUAL_NULL\', null, coalesce(try_parse_json(source."{column[0]}"), source."{column[0]}"::{column[1]}))::{column[1]}' if str(column[1]).upper() == 'VARIANT'  # noqa: E501
                             else f'decode(source."{column[0]}", \'ACTUAL_NULL\', null, source."{column[0]}")::{column[1]}'  # noqa: E501
                         ),  # noqa: E501
                         table_column_type_items
