@@ -92,7 +92,7 @@ marketing_qualified_enriched as (
         mp.marketing_team,
         case
             when mq.products_of_interest is null or mq.products_of_interest in ('general', 'eor', 'ic', 'cor') then 'general'
-            when mq.products_of_interest in ('comp', 'ats', 'wfp') then 'hris'
+            when mq.products_of_interest in ('eng', 'comp', 'ats', 'wfp') then 'hris'
             else mq.products_of_interest
         end as product_routing_category
     from marketing_qualified as mq
@@ -132,12 +132,9 @@ routing as (
         sud.sales_role in ('SDR') or su.sales_role in ('SDR') as is_sdr_routed,
         sud.sales_role in ('GWC', 'GWC SDR') or su.sales_role in ('GWC', 'GWC SDR') as is_gwc_routed,
 
-
         coalesce(au.sub_region_enriched = sud.sub_region, false) as has_correct_routing_sub_region,
-        coalesce(
-            au.product_routing_category = sud.product_routing_category
-            or au.product_routing_category = su.product_routing_category, false
-        ) as has_correct_routing_product,
+        coalesce(au.product_routing_category = sud.product_routing_category, false)
+        or coalesce(au.product_routing_category = su.product_routing_category, false) as has_correct_routing_product,
         case
             when is_demo_request and is_ae_routed then true
             when au.product_routing_category != 'general' and is_sdr_routed then true
