@@ -80,7 +80,8 @@ view:  +gainsight_activity_timeline {
       duration_in_mins,
       source,
       type_name,
-      gong_scorecard.has_scorecard,
+      avg_scorecard_score,
+      has_scorecard,
       is_conversation_host,
       external_participants_enriched,
       internal_participants

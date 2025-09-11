@@ -190,6 +190,20 @@ view: gainsight_activity_timeline {
     description: "Minutes the activity lasted."
   }
 
+  dimension: avg_scorecard_score {
+    group_label: "Activity Timeline Dimensions"
+    type: number
+    sql: ${TABLE}.avg_scorecard_score ;;
+    description: "Average score from the scorecard."
+  }
+
+  dimension: has_scorecard {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.has_scorecard ;;
+    description: "Flag if the conversation has a filled scorecard."
+  }
+
   dimension: is_client_visit_request_approval {
     group_label: "Activity Timeline Booleans"
     type: yesno
