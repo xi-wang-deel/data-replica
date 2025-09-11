@@ -5933,30 +5933,6 @@ view: +tickets {
   # MEASURES FOR BO #
   ###################
 
-
-  measure: count_abandoned_chats {
-    group_label: "CX measures"
-    label: "Count Abandoned Chats"
-    type: count_distinct
-    filters: {
-      field: is_chat_abandoned_by_enduser_after_5m_rt
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count chats enduser never replied back (and first response time was higher than 5m)"
-  }
-
-  measure: pct_abandoned_chats {
-    group_label: "CX measures"
-    label: "% abandoned chats "
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_abandoned_chats}/nullif(${count},0) ;;
-    drill_fields: [ticket_detail*]
-    description: "Percentage of chats enduser never replied back (and first response time was higher than 5m)"
-  }
-
   measure: count_absorption_opportunity {
     group_label: "Absorption"
     label: "Count Absorption Opportunity"

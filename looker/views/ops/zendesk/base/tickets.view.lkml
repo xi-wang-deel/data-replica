@@ -3404,22 +3404,6 @@ view: tickets{
       description: "True if the ZD Ticket is on 'Hold' Status & all its JIRA linked issues are already in 'Closed' status"
     }
 
-    dimension: is_chat_abandoned_by_enduser_after_5m_rt {
-      label: "End-User Abandoned chat after Waiting 5m "
-      group_label: "CX Dimensions"
-      type: yesno
-      sql: ${TABLE}.enduser_abandoned_after_5m_frt;;
-      description: "True if the agent took more than 5 minutes to give the first response and then the enduser doesnt reply back/has left the session. ZD Ticket has the tag: 'other__user_is_non-responsive_from_the_initial_message' and first response is higher than 5 minutes"
-    }
-
-    # dimension: has_tag_l2_slack_consult {
-    #   group_label: "Tags"
-    #   label: "Has l2_slack_consult Tag?"
-    #   type: yesno
-    #   sql: ${TABLE}.has_tag_l2_slack_consult ;;
-    #   description: "Is true if ticket has the l2_slack_consult tag."
-    # }
-
     dimension: has_autoclosed_tag {
       group_label: "Tags"
       label: "Has Autoclosed Tag?"
