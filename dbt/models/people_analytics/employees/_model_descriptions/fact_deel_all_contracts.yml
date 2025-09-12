@@ -157,3 +157,19 @@ models:
       - name: legal_entity_country
         description: |
           {{ doc("stg_deel_public__legal_entities__legal_entity_country") }}
+
+      - name: previous_contract_country
+        description: |
+          {{ doc("fact_deel_all_contracts__previous_contract_country") }}
+
+      - name: has_contract_country_changed
+        description: |
+          {{ doc("fact_deel_all_contracts__has_contract_country_changed") }}
+
+      - name: previous_contract_type_main
+        description: |
+          {{ doc("fact_deel_all_contracts__previous_contract_type_main") }}
+
+      - name: has_contract_type_main_changed
+        description: |
+          {{ doc("fact_deel_all_contracts__has_contract_type_main_changed") }}

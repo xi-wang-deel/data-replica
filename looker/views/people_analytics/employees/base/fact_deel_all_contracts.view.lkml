@@ -310,6 +310,30 @@ in a future Employment Term for the contract."
     description: "Flag to indicate if the amendment is the last one for a given contract"
   }
 
+  dimension: has_contract_country_changed {
+    type: yesno
+    sql: ${TABLE}.has_contract_country_changed ;;
+    description: "Indicates if the contract country has changed between the previous and current contract"
+  }
+
+  dimension: has_contract_type_main_changed {
+    type: yesno
+    sql: ${TABLE}.has_contract_type_main_changed ;;
+    description: "Indicates if the contract type main has changed between the previous and current contract"
+  }
+
+  dimension: previous_contract_country {
+    type: string
+    sql: ${TABLE}.previous_contract_country ;;
+    description: "The contract country of the previous contract"
+  }
+
+  dimension: previous_contract_type_main {
+    type: string
+    sql: ${TABLE}.previous_contract_type_main ;;
+    description: "The contract type main of the previous contract"
+  }
+
 #}
 
 }

@@ -203,7 +203,8 @@ final as (
         jp.job_profile,
         jp.job_level,
         et.seniority_level,
-        et.contract_country,
+        et.contract_country as contract_country_code,
+        coc.country_name as contract_country,
         le.name as legal_entity_name,
         le.legal_entity_country,
         et.is_active_employment_term,
@@ -221,7 +222,11 @@ final as (
         et.end_date,
         et.effective_from::date as effective_from,
         et.effective_to::date as effective_to,
-        row_number() over (partition by et.contract_oid order by coalesce(et.effective_from, current_date) desc) = 1 as is_last_amendment
+        row_number() over (partition by et.contract_oid order by coalesce(et.effective_from, current_date) desc) = 1 as is_last_amendment,
+        lead(contract_country) over (partition by et.worker_id order by et.contract_start_date desc) as previous_contract_country,
+        coalesce(previous_contract_country != contract_country, false) as has_contract_country_changed,
+        lead(et.contract_type_main) over (partition by et.worker_id order by et.contract_start_date desc) as previous_contract_type_main,
+        coalesce(previous_contract_type_main != et.contract_type_main, false) as has_contract_type_main_changed
 
     from employment_terms as et
         left join job_profiles as jp
@@ -244,6 +249,8 @@ final as (
                 and et.effective_from::date = f.conversion_date
         left join workers_info as wi
             on et.worker_id = wi.worker_id
+        left join countries as coc
+            on et.contract_country = coc.country_code
 )
 
 select *
