@@ -19,13 +19,13 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        expiration_date,
-        created_at,
-        updated_at
+        expiration_date::timestamp_ntz as expiration_date,
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
         -- Semi-structured data
 
-    from {{ source('deel_public', 'admin_role_requests') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'admin_role_requests') }}
+    where "_meta/op" != 'd'
 )
 
 select *
