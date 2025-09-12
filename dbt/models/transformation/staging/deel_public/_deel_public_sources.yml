@@ -356,7 +356,6 @@ sources:
       - name: white_label_settings
       - name: white_label_features
       - name: white_label_feature_names
-      - name: admin_profile_skills
       - name: skills
       - name: skill_groups
       - name: skill_options
@@ -454,6 +453,7 @@ sources:
       - name: admin_product_reviews
       - name: admin_profile
       - name: admin_profile_eor_contracts
+      - name: admin_profile_skills
       - name: auto_publish_runs
 
 

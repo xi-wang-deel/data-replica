@@ -21,12 +21,12 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        created_at as profile_skill_created_at,
-        updated_at as profile_skill_updated_at,
-        _fivetran_synced as fivetran_synced_at
+        created_at::timestamp_tz as profile_skill_created_at,
+        updated_at::timestamp_tz as profile_skill_updated_at,
+        flow_published_at::timestamp_tz as fivetran_synced_at
 
-    from {{ source('deel_public', 'admin_profile_skills') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'admin_profile_skills') }}
+    where "_meta/op" != 'd'
 
 )
 
