@@ -413,8 +413,8 @@ refunds_shield__many_shield_child_invoice as (
         s.invoice_id as refund_for_invoice_id,
         s.status as refund_source_deposit_status,
 
-        s.credit_note_amount as amount,
-        s.credit_note_amount_usd as amount_usd
+        coalesce(s.credit_note_amount, s.shield_credit_note_amount) as amount,
+        coalesce(s.credit_note_amount_usd, s.shield_credit_note_amount_usd) as amount_usd
 
     from int_credit_notes as cn
         left join int_fintech_child_invoices_shield as s

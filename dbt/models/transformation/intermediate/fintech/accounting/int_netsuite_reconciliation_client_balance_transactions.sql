@@ -59,6 +59,7 @@ client_balance_transactions_reconciliation__item_id as (
         item_id,
         array_agg(distinct client_balance_transaction_id) as client_balance_transaction_id_array,
         array_agg(distinct client_balance_transaction_id)[0]::string as client_balance_transaction_id,
+        array_agg(distinct type)[0]::string as type,
         max(is_amount_consistent_lc) as is_amount_lc_consistent,
         sum(amount) as amount_lc,
         sum(amount_usd) as amount_usd,
@@ -67,7 +68,15 @@ client_balance_transactions_reconciliation__item_id as (
     from load_client_balance_transactions_reconciliation
     where
         type in (
-            'OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT', 'EOR_FUNDING_PAY_IN', 'ONE_OFF_FUNDING', 'REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT'
+            'OVERPAYMENT',
+            'PAYMENT',
+            'EOR_FUNDING_PAY_OUT',
+            'EOR_FUNDING_PAY_IN',
+            'ONE_OFF_FUNDING',
+            'REFUND',
+            'DEPOSIT_REFUND',
+            'MANUAL_ADJUSTMENT',
+            'BALANCE_TRANSFER'
         )
     group by all
 ),
@@ -207,6 +216,7 @@ joined_netsuite_platform__item_id as (
             on try_to_number(ns.ns_invoice_id) = p.item_id
     where
         ns.ns_external_id_prefix not in ('CLIENT_BALANCE_ALLOCATION', 'CLIENT_BALANCE_APPLIED_ON_WITHDRAWAL')
+        or (ns.ns_external_id_prefix is null and p.type = 'BALANCE_TRANSFER') --manual transactions
 ),
 
 
