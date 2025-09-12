@@ -126,7 +126,7 @@ metrics_config as (
         m.reporting_month,
         m.manager_name,
         m.manager_route,
-        m.team,
+        k.team,
         k.subteam,
         m.team_route,
         m.kpi_id,
@@ -232,20 +232,20 @@ score_calculation as (
         high_threshold_dynamic,
         case
             -- If strategy is 'Increase', the score is higher for higher values
-            when strategy = 'Increase' and kpi_value > high_threshold_dynamic then 100 * scoring_weight
-            when strategy = 'Increase' and kpi_value < low_threshold_dynamic then -100 * scoring_weight
+            when strategy = 'Increase' and kpi_value >= high_threshold_dynamic then 100 * scoring_weight
+            when strategy = 'Increase' and kpi_value <= low_threshold_dynamic then -100 * scoring_weight
             when
-                strategy = 'Increase' and kpi_value >= low_threshold_dynamic and kpi_value <= high_threshold_dynamic
+                strategy = 'Increase' and kpi_value > low_threshold_dynamic and kpi_value < high_threshold_dynamic
                 then
                     (kpi_value - low_threshold_dynamic)
                     * scoring_weight
                     * 100
                     / nullif(high_threshold_dynamic - low_threshold_dynamic, 0)
             -- If strategy is 'Decrease', the score is higher for lower values
-            when strategy = 'Decrease' and kpi_value > low_threshold_dynamic then -100 * scoring_weight
-            when strategy = 'Decrease' and kpi_value < high_threshold_dynamic then 100 * scoring_weight
+            when strategy = 'Decrease' and kpi_value <= high_threshold_dynamic then 100 * scoring_weight
+            when strategy = 'Decrease' and kpi_value >= low_threshold_dynamic then -100 * scoring_weight
             when
-                strategy = 'Decrease' and kpi_value <= low_threshold_dynamic and kpi_value >= high_threshold_dynamic
+                strategy = 'Decrease' and kpi_value < low_threshold_dynamic and kpi_value > high_threshold_dynamic
                 then
                     -(kpi_value - low_threshold_dynamic)
                     * scoring_weight
