@@ -12,6 +12,7 @@ with csat as (
         review_id::varchar as review_id,
         message,
         case
+            when team_name = 'Documents' or product = 'compliance documents and verification' then 'Documents'
             when team_name in ('mobility', 'Immigration') then 'Immigration'
             else team_name
         end as team,
@@ -69,6 +70,8 @@ l2 as (
         issue_description as message,
         case
             when issue_type = 'TechOps - Mobility' then 'Immigration'
+            when issue_type = 'TechOps - Onboarding' then 'Onboarding'
+            when issue_type = 'TechOps - Documents' then 'Documents'
             else issue_type
         end as team,
         'L2' as type
@@ -119,6 +122,11 @@ ai as (
                     or contains(lower(items_in_interest), 'verification letter')
                 )
                 then 'Immigration'
+            when contains(lower(question), 'documents') then 'Documents'
+            when
+                contains(lower(question), 'onboarding')
+                and contains(lower(items_in_interest), 'onboarding')
+                then 'Onboarding'
             else 'Unknown'
         end as team,
         'AI' as type
@@ -133,6 +141,7 @@ feedback as (
         issue_description as message,
         case
             when pf_product_team in ('Mobility', 'Immigration') then 'Immigration'
+            when pf_product_team in ('Onboarding', 'On & Offboarding') then 'Onboarding'
             else pf_product_team
         end as team,
         'Product Feedback' as type

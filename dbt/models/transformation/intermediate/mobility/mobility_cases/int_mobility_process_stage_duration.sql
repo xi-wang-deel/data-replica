@@ -58,7 +58,7 @@ status as (
     select
         updates.process_id,
         updates.process_status_id,
-        replace(status.process_status_friendly_name, ' ', '_') as process_status_name, -- Replace spaces with underscores
+        replace(replace(status.process_status_friendly_name, ' ', '_'), '-', '_') as process_status_name, -- Replace spaces with underscores
         contains(lower(status.process_status_kind), 'final') as is_last_stage,
         status.process_status_order,
         updates.created_at,

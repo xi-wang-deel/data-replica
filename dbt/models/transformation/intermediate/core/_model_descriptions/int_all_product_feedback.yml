@@ -20,10 +20,6 @@ models:
         description: |
           {{ doc("int_all_product_feedback__review_id") }}
 
-      - name: feedback_categories
-        description: |
-          {{ doc("int_all_product_feedback__feedback_categories") }}
-
       - name: message
         description: |
           {{ doc("int_all_product_feedback__message") }}
