@@ -15,8 +15,8 @@ with final as (
         eor_contract_id,
         admin_profile_id
 
-    from {{ source('deel_public', 'admin_profile_eor_contracts') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'admin_profile_eor_contracts') }}
+    where "_meta/op" != 'd'
 )
 
 select *

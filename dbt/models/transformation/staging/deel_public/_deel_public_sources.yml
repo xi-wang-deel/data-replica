@@ -333,7 +333,6 @@ sources:
       - name: gp_invoice_inputs
       - name: my_sales_snowflake_audits
       - name: coworking_accesses
-      - name: admin_profile_eor_contracts
       - name: organization_role_settings
       - name: contract_hourly_report_preset_events
       - name: etl_data_rows
@@ -454,6 +453,8 @@ sources:
       - name: addresses
       - name: admin_product_reviews
       - name: admin_profile
+      - name: admin_profile_eor_contracts
       - name: auto_publish_runs
+
 
       
