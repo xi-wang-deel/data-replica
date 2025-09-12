@@ -1051,7 +1051,7 @@ class SnowflakeEstuaryPersistenceHook():
 
                 for task in as_completed(executor_tasks):
                     if task.exception():
-                        failed_tasks.append(task.exception())
+                        failed_tasks.append(str(task.exception()))
 
                 if len(failed_tasks) > 0:
                     raise RuntimeError(

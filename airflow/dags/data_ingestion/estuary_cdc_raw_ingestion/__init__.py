@@ -25,7 +25,7 @@ from data_ingestion.estuary_cdc_raw_ingestion.config.estuary_flow_config import 
 )
 
 dag_base_name: str = get_current_folder_name()  # estuary_raw_ingestion
-environment_schedules = {"demo": "0 0 * * *", "prod": "*/30 * * * *"}
+environment_schedules = {"demo": "0 0 * * *", "dev": "0 0 * * *", "prod": "*/30 * * * *"}
 
 for environment, schedule in environment_schedules.items():
 
