@@ -24,6 +24,11 @@ class LookerProjectManager:
         for attempt in range(1, max_attempts + 1):
             logging.info(f"Switching to branch: {branch_name}")
             resp = self.api.checkout_branch(branch_name)
+
+            if resp.status_code == 401:
+                logging.error("Authentication failed. Please log in again in Chrome to refresh your Looker session.")
+                sys.exit(1)
+
             resp.raise_for_status()
             resp_data = resp.json()
 
