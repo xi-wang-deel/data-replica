@@ -120,6 +120,26 @@ explore: fact_product_recommendations_adoption {
   }
 }
 
+explore: jobs_to_be_done {
+  label: "Jobs To Be Done"
+  view_label: "» Jobs To Be Done"
+  description: "Jobs To Be Done"
+
+  join: dim_user {
+    view_label: "User Details"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${jobs_to_be_done.user_uuid} = ${dim_user.user_id} ;;
+  }
+
+  join: dim_jobs_to_be_done_attributes {
+    view_label: "Jobs Details"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${jobs_to_be_done.job_name} = ${dim_jobs_to_be_done_attributes.job_name} ;;
+  }
+}
+
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
