@@ -80,6 +80,8 @@ salesforce_order_forms as (
         o.order_form_start_date,
         o.order_form_end_date,
         o.order_form_duration_months,
+        o.quote_start_date,
+        o.quote_end_date,
         o.closed_won_date,
         o.order_form_signed_date as signed_date,
         o.opportunity_won_date as won_date
