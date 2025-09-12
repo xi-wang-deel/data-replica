@@ -56,6 +56,7 @@ new_infra_pre_audit as (
         u.crediting_owner_manager,
         case
             when c.crediting_owner_type = 'SPECIALIST' then 'specialist'
+            when c.crediting_owner_subtype = 'AE' then 'new'
             when u.crediting_role = 'Expansion' then 'expansion'
             when crediting_owner_id is not null and c.crediting_window_start is null
                 then 'new' -- When crediting window haven't started yet - applicable for HRIS
