@@ -1,4 +1,4 @@
--- int_deel_mobility__quote_stage_duration
+-- int_mobility_quote_stage_duration.sql
 
 {{
   config(
@@ -27,3 +27,4 @@ with final as (
 )
 
 select * from final
+qualify row_number() over (partition by unique_key order by updated_at desc) = 1
