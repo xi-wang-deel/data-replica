@@ -15,7 +15,7 @@ with final as (
 
         -- IDs
         notice_period_paid_not_worked as notice_period_paid,
-        eid::number as worker_id,
+        try_to_number(eid) as worker_id,
 
         -- Strings
         contract_country as country,
