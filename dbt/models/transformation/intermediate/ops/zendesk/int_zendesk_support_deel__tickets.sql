@@ -78,14 +78,6 @@ int_root_causes as (
     from {{ ref('int_root_causes') }}
 ),
 
-{#ai_zendesk_ticket_summary as (
-    select
-        ticket_id,
-        issue_summary,
-        issue_itemised
-    from {{ ref('stg_data_science_deel__zendesk_ticket_summary') }}
-),#}
-
 zendesk_ticket_comments as (
     select *
     from {{ ref('int_zendesk_support_deel__ticket_comments_aggregated') }}
@@ -122,7 +114,8 @@ int_contracts as (
     select
         contract_id,
         contract_oid,
-        worker_email
+        worker_email,
+        payroll_legal_entity_id
     from {{ ref('int_contracts') }}
     group by all
 ),
@@ -140,38 +133,28 @@ payroll_communication_center as ( --CTE to add datapoints coming from  PCC
 payroll_affected_employee as (--CTE to get employee affected from ticket messages
     select
         tb.ticket_id,
-        ic.worker_email as payroll_affected_employee_email
+        ic.worker_email as payroll_affected_employee_email,
+        ic.payroll_legal_entity_id
     from
         tickets_base as tb
         left join int_contracts as ic
-            on tb.payroll_affected_employee_contract_oid = ic.contract_oid
+            on coalesce(tb.payroll_affected_employee_contract_oid, tb.contract_oid) = ic.contract_oid
     group by all
 ),
 
 final as (
     select
+
+        --IDs
         t.ticket_id,
-        t.is_allow_channelback,
         t.assignee_id,
         t.brand_id,
-        t.created_at,
-        t.created_date_category,
-        t.created_half_interval,
-        t.description,
-        t.due_at,
         t.external_id,
         t.forum_topic_id,
         t.group_id,
-        t.has_incidents,
-        t.is_public,
-        t.updated_at,
         t.organization_id,
-        t.priority,
         t.problem_id,
-        t.recipient_email,
         t.requester_id,
-        t.status,
-        t.subject,
         t.submitter_id,
         t.sunshine_user_id,
         t.sunshine_conversation_id,
@@ -186,24 +169,98 @@ final as (
         t.global_payroll_escalated_ticket_id,
         t.escalated_side_ticket_id,
         t.escalator_user_id,
-        tg.is_tagged_escalation_declined_user_id as escalation_declined_user_id,
+        t.via_source_from_id,
         t.side_ticket_id,
-        coalesce(t.deel_ai_conversation_id, try_cast(tg.tagged_deel_conversation_id as integer)) as deel_ai_conversation_id,
         t.zowie_conversation_id,
-        field_history.feedback_agent_id,
-        field_history.agent_assigned_atm_incident_raised_user_id,
         t.ticket_form_id,
-        csat.csat_group_id,
+        t.follow_up_from_ticket_id as follow_up_from_ticket_id_cleaned,
+        iff(t.follow_up_from_ticket_id is not null, null, t.transferred_from_ticket_id) as transferred_from_ticket_id_cleaned,
         iff(
             t.transferred_from_ticket_id is not null or t.follow_up_from_ticket_id is not null,
             null,
             t.escalated_from_ticket_id
         ) as escalated_from_ticket_id_cleaned,
-        t.follow_up_from_ticket_id as follow_up_from_ticket_id_cleaned,
-        iff(t.follow_up_from_ticket_id is not null, null, t.transferred_from_ticket_id) as transferred_from_ticket_id_cleaned,
+        case
+            when t.form_name = 'Support Internal requests' and t.external_id is not null
+                then nullif(substring(t.external_id, position('ticket:', t.external_id) + 7), '')
+        end as internal_request_original_ticket_id,
+        tg.is_tagged_escalation_declined_user_id as escalation_declined_user_id,
+        coalesce(t.deel_ai_conversation_id, try_cast(tg.tagged_deel_conversation_id as integer)) as deel_ai_conversation_id,
+        field_history.feedback_agent_id,
+        field_history.agent_assigned_atm_incident_raised_user_id,
+        csat.csat_group_id,
+        coalesce(requester.profile_organization_id::string, ticket_linked_organization_id::string) as deel_organization_id,
+        coalesce(pcc.legal_entity_id, pae.payroll_legal_entity_id) as legal_entity_id,
+        pcc.affected_employee_contract_id,
+        pcc.payroll_event_id,
 
+
+        --Strings
+        t.recipient_email,
+        t.description,
+        t.priority,
+        iff(t.form_name in ('Employee Experience', 'HR Experience'), 'HR Experience', t.form_name) as form_name,
+        t.brand_name,
+        t.status,
+        t.subject,
         t.type,
-        t.url,
+        t.via_source_from_title,
+        t.relationship_to_source,
+        t.user_role_in_admin,
+        t.issue_type,
+        t.support_internal_help_request_type,
+        t.opening_team_identity,
+        t.what_is_your_request_or_inquiry_related_to,
+        t.what_is_the_target_pod,
+        t.why_did_the_user_reach_out,
+        t.internal_help_reason,
+        t.agent_feedback,
+        t.was_manager_involved,
+        t.what_is_the_issue_about_techops,
+        t.explain_the_core_issue_reported_techops,
+        t.od_article_efficiency,
+        t.is_there_a_relevant_open_deel_article,
+        t.is_the_relevant_information_available_in_open_deel,
+        t.would_you_suggest_adding_it_in_open_deel,
+        t.link_to_open_deel_article_used,
+        t.was_screen_sharing_used,
+        t.destination_country,
+        t.incident_type,
+        t.reason_for_incident_and_action,
+        t.incident_comment,
+        t.what_action_is_required_from_payroll,
+        t.choose_the_stakeholder,
+        t.reason_for_fast_lane,
+        t.manual_long_process_category,
+        t.credit_control_reason,
+        t.long_process_tracker_status,
+        t.long_process_workbench_tracker_value,
+        t.long_process_sla_business_days,
+        (split(t.long_process_sla_business_days, '_')[0] * 7 * 24) as long_process_sla_business_hours,
+        t.seconds_spent_on_last_ticket_update,
+        t.total_seconds_spent_on_ticket,
+        t.hofy_product_area,
+        t.g2n_was_the_variance_report_used,
+        t.g2n_why_do_we_still_need_to_escalate,
+        t.g2n_what_was_the_reason_provided,
+        t.g2n_have_you_been_overpaid_or_underpaid,
+        t.escalation_decline_reason,
+        t.sf_tier,
+        t.sf_team_size,
+        t.zd_profile_type,
+        t.escalation_macro_type,
+        t.fintech_escalation_type,
+        t.success_scale_pooled_request_type,
+        t.mobility_case_link,
+        t.requester_country,
+        requester.role as requester_role,
+        coalesce(t.employee_country, t.employee_country_enterprise) as employee_country,
+        submitter.email as submitter_email,
+        pae.payroll_affected_employee_email,
+
+        ---Via Channel & Outbound/Inbound / Entry Point
+        t.entry_point,
+        t.via_channel_raw, -- added for debugging
         case
             when t.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
             when t.via_channel in ('api', 'web') and tg.is_tagged_escalated_to_phone_support = 1 then 'voice'
@@ -258,21 +315,40 @@ final as (
             when via_channel_updated in ('side_conversation', 'sample_ticket') then 'internal'
             else t.via_channel_category
         end as via_channel_category,
-        t.via_source_from_id,
-        t.via_source_from_title,
-        t.relationship_to_source,
-        --t.custom_root_cause_support,
-        t.user_role_in_admin,
-        t.issue_type,
-        t.entry_point,
-        t.requester_country,
-        requester.role as requester_role,
-        coalesce(t.employee_country, t.employee_country_enterprise) as employee_country,
-        t.support_internal_help_request_type,
-        t.opening_team_identity,
-        t.what_is_your_request_or_inquiry_related_to,
-        t.what_is_the_target_pod,
-        t.why_did_the_user_reach_out,
+        case -- for tickets both this field was created, we replicate the logic of the field
+            when
+                t.subject in ('Welcome to Deel, let''s get you signed up', 'Get started on your new role at Deel')
+                and t.via_channel_raw = 'api'
+                then 'outbound_ticket' -- EOR 2.0 outbound bulk emails
+            when
+                t.subject ilike any {{ outbound_subject_list }}
+                then 'outbound_ticket' -- incorrectly categorised as raised here https://letsdeel.slack.com/archives/C08E2N8656V/p1747154366205519?thread_ts=1745313987.016739&cid=C08E2N8656V
+            when
+                t.all_tags_aggregated ilike any (
+                    '%auto_comms_termination_client%'
+                )
+                and t.via_channel_raw = 'api'
+                then 'outbound_ticket' -- termination outbound bulk emails
+            when
+                t.subject ilike any (
+                    '%Your NOC document is available now%', '%Follow up: Your outstanding Deel invoices%'
+                )
+                and t.via_channel_raw = 'api'
+                then 'outbound_ticket' -- outbound emails
+            when
+                coalesce(t.organization_name, '') != 'Deel'
+                and submitter.role in ('agent', 'admin')
+                and t.first_comment_is_public
+                and t.via_channel_raw = 'web' -- webform
+                and not contains(t.all_tags_aggregated, 'internal_form,')
+                then 'outbound_ticket' -- outbound tickets created in UI
+            else 'inbound_ticket' -- default is inbound
+        end as outbound_inbound_logic,
+        coalesce(
+            t.outbound_inbound, -- field directly from ZD
+            outbound_inbound_logic
+        ) as outbound_inbound,
+        t.outbound_inbound as outbound_inbound_raw, -- added for debugging
 
         -- CSAT details
         coalesce(csat.csat_source, 'Zendesk') as csat_source,
@@ -345,131 +421,9 @@ final as (
         t.zd_app_ai_urgency_comment_posted,
         t.zd_app_ai_urgency_detector_flow,
 
-        --Others
-        t.internal_help_reason,
-        t.why_sla_missed,
-        t.how_easy_difficult_was_this_to_handle,
-        t.agent_feedback,
-        t.timezone,
-        t.was_manager_involved,
-        t.what_is_the_issue_about_techops,
-        t.explain_the_core_issue_reported_techops,
-        t.od_article_efficiency,
-        t.is_there_a_relevant_open_deel_article,
-        t.is_the_relevant_information_available_in_open_deel,
-        t.would_you_suggest_adding_it_in_open_deel,
-        t.link_to_open_deel_article_used,
-        t.was_screen_sharing_used,
-        t.destination_country,
-        t.incident_type,
-        t.has_manager_reviewed,
-        t.is_this_a_long_process,
-        t.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
-        t.can_be_handled_by_the_support_team,
-        t.is_long_process_workbench_link_valid,
-        t.is_ae_leading_the_convo,
-        t.reason_for_incident_and_action,
-        t.incident_comment,
-        t.what_action_is_required_from_payroll,
-        t.choose_the_stakeholder,
-        t.reason_for_fast_lane,
-        t.proactive_call_rejection_reason,
-        t.proactive_call_rejection_reason_other,
-        t.vensure_issue_reporter_name_and_department,
-        t.vensure_escalation_topic,
-        t.vensure_issue_urgency,
-        t.manual_long_process_category,
-        t.credit_control_reason,
-        t.long_process_tracker_status,
-        t.long_process_workbench_tracker_value,
-        t.long_process_sla_business_days,
-        (split(t.long_process_sla_business_days, '_')[0] * 7 * 24) as long_process_sla_business_hours,
-        t.hofy_product_area,
-        t.g2n_was_the_variance_report_used,
-        t.g2n_why_do_we_still_need_to_escalate,
-        t.g2n_what_was_the_reason_provided,
-        t.g2n_have_you_been_overpaid_or_underpaid,
-        t.seconds_spent_on_last_ticket_update,
-        t.total_seconds_spent_on_ticket,
-        t.escalation_decline_reason,
-        case -- for tickets both this field was created, we replicate the logic of the field
-            when
-                t.subject in ('Welcome to Deel, let''s get you signed up', 'Get started on your new role at Deel')
-                and t.via_channel_raw = 'api'
-                then 'outbound_ticket' -- EOR 2.0 outbound bulk emails
-            when
-                t.subject ilike any {{ outbound_subject_list }}
-                then 'outbound_ticket' -- incorrectly categorised as raised here https://letsdeel.slack.com/archives/C08E2N8656V/p1747154366205519?thread_ts=1745313987.016739&cid=C08E2N8656V
-            when
-                t.all_tags_aggregated ilike any (
-                    '%auto_comms_termination_client%'
-                )
-                and t.via_channel_raw = 'api'
-                then 'outbound_ticket' -- termination outbound bulk emails
-            when
-                t.subject ilike any (
-                    '%Your NOC document is available now%', '%Follow up: Your outstanding Deel invoices%'
-                )
-                and t.via_channel_raw = 'api'
-                then 'outbound_ticket' -- outbound emails
-            when
-                coalesce(t.organization_name, '') != 'Deel'
-                and submitter.role in ('agent', 'admin')
-                and t.first_comment_is_public
-                and t.via_channel_raw = 'web' -- webform
-                and not contains(t.all_tags_aggregated, 'internal_form,')
-                then 'outbound_ticket' -- outbound tickets created in UI
-            else 'inbound_ticket' -- default is inbound
-        end as outbound_inbound_logic,
-        coalesce(
-            t.outbound_inbound, -- field directly from ZD
-            outbound_inbound_logic
-        ) as outbound_inbound,
-        t.outbound_inbound as outbound_inbound_raw, -- added for debugging
-        t.via_channel_raw, -- added for debugging
-        field_history.deel_advance_decision,
-        field_history.poa_decision,
-        field_history.eor_quote_decision,
-        field_history.product_area,
-        field_history.request_type,
-        field_history.duration_ft_pending_fintech_support,
-        field_history.duration_ft_pending_internal_escalations,
-        field_history.duration_ft_pending_psp,
-        t.brand_name,
-        t.sf_tier,
-        t.sf_team_size,
-        t.zd_profile_type,
-        t.admin_tag,
-        t.escalation_macro_type,
-        t.fintech_escalation_type,
-        t.success_scale_pooled_request_type,
-        t.mobility_case_link,
 
-        substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
-        substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,
-        {{ datediff_hours_excluding_weekends('t.created_at', current_timestamp()) }} as time_from_created_to_now_business_hours,
-        (datediff(minute, t.created_at, current_timestamp()) / 60) as time_from_created_to_now_hours,
-        nullif(field_history.falcon_reported, '') as num_days_flagged_by_falcon,
-
-        iff(t.form_name in ('Employee Experience', 'HR Experience'), 'HR Experience', t.form_name) as form_name,
-        case
-            when t.form_name = 'Support Internal requests' and t.external_id is not null
-                then nullif(substring(t.external_id, position('ticket:', t.external_id) + 7), '')
-        end as internal_request_original_ticket_id,
-        field_history.first_ever_form_name,
+        -- Tickets tagging for different flows
         t.all_tags_aggregated,
-
-        t.is_jira_active,
-        t.is_spam_root_cause,
-        t.brand_is_active,
-        t.brand_is_default,
-
-        --Tickets tagging for different flows
-        (
-            escalated_from_ticket_id_cleaned is null
-            and transferred_from_ticket_id_cleaned is null
-            and follow_up_from_ticket_id_cleaned is null
-        ) as is_root_ticket,
         tg.is_tagged_norah_pod as is_norah,
         tg.is_tagged_cx_escalated_to_external_teams as is_cx_escalated,
         tg.is_tagged_escalated_to__hrx as is_cx_escalated_to_ex,
@@ -499,7 +453,6 @@ final as (
         tg.is_tagged_fastlane_declined as is_fastlane_declined,
         tg.is_tagged_l2_confirmed as tags_l2_confirmed,
         try_cast(tg.ticket_linked_organization_id as integer) as ticket_linked_organization_id,
-        coalesce(requester.profile_organization_id::string, ticket_linked_organization_id::string) as deel_organization_id,
         tg.is_tagged_escalated_to_phone_support as tags_escalated_to_phone_support,
         tg.ih_reason_coaching_opportunity,
         tg.ih_reason_enablement_opportunity,
@@ -549,11 +502,6 @@ final as (
         tg.is_tagged__1_zd_incident_min_at as tag_l1_incident_at,
         tg.is_tagged_escalation_declined_min_at as tag_escalation_declined_at,
         tg.is_tagged__1_zd_incident_reviewed_at_min_at as tag_l1_incident_reviewed_at,
-        admin_tags.is_org_tagged_paygroup_in_admin,
-        admin_tags.is_org_tagged_ab_test_control_group_in_admin,
-        admin_tags.is_org_tagged_ab_test_experimental_group_in_admin,
-        admin_tags.org_tagged_ab_test_control_group_in_admin_at,
-        admin_tags.org_tagged_ab_test_experimental_group_in_admin_at,
         case
             when
                 t.all_tags_aggregated ilike '%withdrawals__rfi%'
@@ -577,13 +525,28 @@ final as (
                 or t.all_tags_aggregated ilike '%proof_of_location%'
                 then 'POA'
         end as custom_fincrime_ops_case_category,
-
-
         contains(t.all_tags_aggregated, 'not_a_ticket') as is_not_a_ticket,
-        coalesce(datediff('second', t.created_at, field_history.first_closed_at) < 2, false) as was_closed_in_under_1_sec,
-        (t.is_spam_root_cause or was_closed_in_under_1_sec or is_not_a_ticket) as exclude_from_analytics,
-        (submitter.role in ('agent', 'admin')) as is_submitted_by_deel,
+        iff(tg.is_tagged_no_activity_for_3_days = true, tg.is_tagged_no_activity_for_3_days_min_at, null) as tagged_no_activity_for_3_days_at,
 
+
+        -- admin tags
+        t.all_admin_tags_aggregated,
+        admin_tags.is_org_tagged_paygroup_in_admin,
+        admin_tags.is_org_tagged_ab_test_control_group_in_admin,
+        admin_tags.is_org_tagged_ab_test_experimental_group_in_admin,
+        admin_tags.org_tagged_ab_test_control_group_in_admin_at,
+        admin_tags.org_tagged_ab_test_experimental_group_in_admin_at,
+
+        --- field_history fields
+        field_history.deel_advance_decision,
+        field_history.poa_decision,
+        field_history.eor_quote_decision,
+        field_history.product_area,
+        field_history.request_type,
+        field_history.duration_ft_pending_fintech_support,
+        field_history.duration_ft_pending_internal_escalations,
+        field_history.duration_ft_pending_psp,
+        field_history.first_ever_form_name,
         field_history.first_group_ever,
         field_history.first_group_id_ever,
         field_history.second_group_ever,
@@ -591,11 +554,6 @@ final as (
         field_history.first_group_category_ever,
         field_history.last_group_category_ever,
         field_history.first_group_subcategory_ever,
-        escalated_gp.last_group_ever as escalated_ticket_last_group_ever,
-        coalesce(escalated_gp.last_group_ever, field_history.last_group_ever) as last_group_ever_incl_escalated_ticket,
-
-        iff(tg.is_tagged_cx_escalated_to_external_teams = true, tg.is_tagged_cx_escalated_to_external_teams_min_at, null) as first_escalated_at,
-        iff(tg.is_tagged_no_activity_for_3_days = true, tg.is_tagged_no_activity_for_3_days_min_at, null) as tagged_no_activity_for_3_days_at,
         field_history.top_agent_by_assigned_time_id,
         field_history.top_agent_by_open_time_id,
         field_history.first_solver_name,
@@ -603,11 +561,10 @@ final as (
         field_history.first_closed_at,
         iff(t.status in ('closed', 'solved'), field_history.solved_at, null) as solved_at,
         field_history.first_open_at,
+        escalated_gp.last_group_ever as escalated_ticket_last_group_ever,
+        coalesce(escalated_gp.last_group_ever, field_history.last_group_ever) as last_group_ever_incl_escalated_ticket,
 
-        pcc.legal_entity_id,
-        pcc.affected_employee_contract_id,
-        pcc.payroll_event_id,
-        pae.payroll_affected_employee_email,
+        --- Comments Fields
         comments.number_of_public_comments,
         comments.number_of_agent_public_comments,
         comments.number_of_requester_public_comments,
@@ -641,7 +598,46 @@ final as (
         comments.first_ticket_comment,
         comments.length_first_ticket_comment,
 
-        submitter.email as submitter_email
+        -- Numerics
+        {{ datediff_hours_excluding_weekends('t.created_at', current_timestamp()) }} as time_from_created_to_now_business_hours,
+        (datediff(minute, t.created_at, current_timestamp()) / 60) as time_from_created_to_now_hours,
+        nullif(field_history.falcon_reported, '') as num_days_flagged_by_falcon,
+
+        -- Boolean
+        t.is_allow_channelback,
+        t.is_public,
+        t.has_incidents,
+        t.is_jira_active,
+        t.is_spam_root_cause,
+        t.brand_is_active,
+        t.brand_is_default,
+        t.has_manager_reviewed,
+        t.is_this_a_long_process,
+        t.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
+        t.can_be_handled_by_the_support_team,
+        t.is_long_process_workbench_link_valid,
+        t.is_ae_leading_the_convo,
+        (submitter.role in ('agent', 'admin')) as is_submitted_by_deel,
+        coalesce(datediff('second', t.created_at, field_history.first_closed_at) < 2, false) as was_closed_in_under_1_sec,
+        (t.is_spam_root_cause or was_closed_in_under_1_sec or is_not_a_ticket) as exclude_from_analytics,
+        (
+            escalated_from_ticket_id_cleaned is null
+            and transferred_from_ticket_id_cleaned is null
+            and follow_up_from_ticket_id_cleaned is null
+        ) as is_root_ticket,
+
+
+        -- Dates
+        t.created_date_category,
+        t.created_half_interval,
+
+        --Timestamps
+        t.created_at,
+        t.due_at,
+        t.updated_at,
+        iff(tg.is_tagged_cx_escalated_to_external_teams = true, tg.is_tagged_cx_escalated_to_external_teams_min_at, null) as first_escalated_at
+
+
 
     from
         tickets_base as t
@@ -663,8 +659,6 @@ final as (
             on t.ticket_id = aisat.ticket_id
         left join int_root_causes as rootcause
             on t.ticket_id = rootcause.ticket_id
-        --left join ai_zendesk_ticket_summary as ai_summary
-        --    on t.ticket_id = ai_summary.ticket_id
         left join payroll_communication_center as pcc
             on t.ticket_id = pcc.zendesk_ticket_id
         left join payroll_affected_employee as pae

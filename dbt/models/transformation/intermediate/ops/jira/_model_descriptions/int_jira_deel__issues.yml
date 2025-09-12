@@ -1021,6 +1021,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_23249_do_you_know_pf_owner") }}
 
+      - name: customfield_19254_success_plan_gsid
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19254_success_plan_gsid") }}
+
       - name: customfield_15990_is_revenue_at_risk_feedback_or_escalation
         description: |
           {{ doc("int_jira_deel_issues__customfield_15990_is_revenue_at_risk_feedback_or_escalation") }}

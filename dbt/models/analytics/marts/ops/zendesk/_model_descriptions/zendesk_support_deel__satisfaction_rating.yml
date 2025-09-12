@@ -81,15 +81,15 @@ models:
 
       - name: csat_group_assigned_category
         description: |
-          {{ doc("int_zendesk_support_deel_tickets__csat_group_category") }}
+          {{ doc("int_zendesk_support_deel__tickets__csat_group_category") }}
 
       - name: csat_group_assigned_name
         description: |
-          {{ doc("int_zendesk_support_deel_tickets__csat_group_name") }}
+          {{ doc("int_zendesk_support_deel__tickets__csat_group_name") }}
 
       - name: csat_group_id
         description: |
-          {{ doc("int_zendesk_support_deel_tickets__csat_group_id") }}
+          {{ doc("int_zendesk_support_deel__tickets__csat_group_id") }}
 
       - name: csat_agent_department
         description: |

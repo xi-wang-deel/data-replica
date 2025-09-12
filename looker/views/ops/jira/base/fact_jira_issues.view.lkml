@@ -5630,6 +5630,17 @@ dimension: number_of_distinct_escalated_to {
     Business Owner: mihir.vibhu@deel.com."
   }
 
+  dimension: customfield_19254_success_plan_gsid {
+    type: string
+    label: "Success Plan GSID"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_19254_success_plan_gsid ;;
+    description: "Product Feedback: Success Plan GSID -
+    label: Success Plan GSID -
+    Source: JIRA - customfield_19254 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
   dimension: customfield_15990_is_revenue_at_risk_feedback_or_escalation {
     type: string
     label: "Revenue at Risk Feedback or Escalation?"

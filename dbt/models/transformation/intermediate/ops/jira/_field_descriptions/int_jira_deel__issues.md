@@ -1366,6 +1366,13 @@ Source: JIRA - customfield_23249 -
 Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_19254_success_plan_gsid %}
+Product Feedback: Success Plan GSID -
+label: Success Plan GSID -
+Source: JIRA - customfield_19254 -
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_15990_is_revenue_at_risk_feedback_or_escalation %}
 Product Feedback: Is this a Revenue at Risk Feedback or Escalation to Re-assess the Feedback? -
 label: Revenue at Risk Feedback or Escalation? -

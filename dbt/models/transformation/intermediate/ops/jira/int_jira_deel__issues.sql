@@ -834,6 +834,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_15954_cal_revenue_at_risk,
         aifhf.customfield_15955_status_revenue_at_risk,
         aifhf.customfield_23249_do_you_know_pf_owner,
+        aifhf.customfield_19254_success_plan_gsid,
         ijc_fields.pf_times_duedate_updated,
         try_to_number(aifhf.customfield_14780_count_assignee_change) as customfield_14780_count_assignee_change,
 

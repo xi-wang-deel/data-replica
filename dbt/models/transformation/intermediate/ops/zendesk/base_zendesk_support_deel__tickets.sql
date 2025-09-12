@@ -89,7 +89,7 @@ zd_profile_type as (
 admin_tag as (
     select
         atg.ticket_id,
-        listagg(distinct atg.value, ', ') within group (order by atg.value) as admin_tag
+        listagg(distinct atg.value, ', ') within group (order by atg.value) as all_admin_tags_aggregated
     from
         {{ ref('stg_zendesk_support_deel__tickets_field_admin_tag') }} as atg
     group by 1
@@ -188,6 +188,8 @@ final as (
         tickets.deel_ai_conversation_id,
         tickets.zowie_conversation_id,
         tickets.escalated_side_ticket_id,
+        tickets.contract_oid,
+        tickets.entity_id,
 
         -- Strings
         tickets.description,
@@ -225,8 +227,6 @@ final as (
         tickets.csat_additional_feedback,
 
         tickets.internal_help_reason,
-        tickets.why_sla_missed,
-        tickets.how_easy_difficult_was_this_to_handle,
         tickets.agent_feedback,
         tickets.what_is_the_issue_about_techops,
         tickets.explain_the_core_issue_reported_techops,
@@ -251,13 +251,8 @@ final as (
         tickets.zd_app_ai_urgency_check,
         tickets.zd_app_ai_urgency_comment_posted,
         tickets.zd_app_ai_urgency_detector_flow,
-        tickets.vensure_issue_reporter_name_and_department,
-        tickets.vensure_escalation_topic,
-        tickets.vensure_issue_urgency,
         tickets.manual_long_process_category,
         tickets.reason_for_fast_lane,
-        tickets.proactive_call_rejection_reason,
-        tickets.proactive_call_rejection_reason_other,
         tickets.credit_control_reason,
         tickets.long_process_tracker_status,
         tickets.long_process_workbench_tracker_value,
@@ -285,7 +280,7 @@ final as (
 
         profile_type.zd_profile_type,
 
-        admin_tag.admin_tag,
+        admin_tag.all_admin_tags_aggregated,
 
         all_tags.all_tags_aggregated,
 

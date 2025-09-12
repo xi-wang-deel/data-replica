@@ -8,10 +8,6 @@ Primary key. Automatically assigned when the ticket is created.
 Indicates the source that captured the CSAT: Zendesk, Simplesat, Cohere or Zowie.
 {% enddocs %}
 
-{% docs zendesk_support_deel__satisfaction_rating__is_negative_csat %}
-Field in the Zendesk Ticket that indicates if the csat is still negative or was reverted afterwards
-{% enddocs %}
-
 {% docs zendesk_support_deel__satisfaction_rating__csat_agent %}
 Agent that recevied the L1 csat score
 {% enddocs %}

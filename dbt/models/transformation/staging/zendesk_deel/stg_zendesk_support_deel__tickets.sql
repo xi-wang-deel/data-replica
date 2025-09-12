@@ -37,6 +37,10 @@ with final as (
         tic.custom_side_ticket_id as side_ticket_id,
         try_to_number(tic.custom_deel_ai_conversation_id) as deel_ai_conversation_id,
         tic.custom_zowie_conversation_id as zowie_conversation_id,
+        coalesce(
+            tic.custom_contract_oid, regexp_substr(tic.custom_contract_url, 'https://admin\.deel\.network/contracts/(.*?)/details', 1, 1, 'e', 1)
+        ) as contract_oid,
+        tic.custom_entity_id as entity_id,
 
         -- Strings
         tic.description,

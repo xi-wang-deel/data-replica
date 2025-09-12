@@ -113,6 +113,14 @@ ID of the Deel AI conversation associated with the ticket.
 ID of the Zowie conversation associated with the ticket.
 {% enddocs %}
 
+{% docs stg_zendesk_support_deel__tickets__contract_oid %}
+Unique identifier for the contract associated with the ticket.
+{% enddocs %}
+
+{% docs stg_zendesk_support_deel__tickets__entity_id %}
+Unique identifier for the entity (e.g., company or organization) associated with the ticket.
+{% enddocs %}
+
 ## Strings
 
 {% docs stg_zendesk_support_deel__tickets__description %} 

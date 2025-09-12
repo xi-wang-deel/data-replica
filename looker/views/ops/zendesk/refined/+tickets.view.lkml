@@ -67,7 +67,7 @@ view: +tickets {
       was_resolution_or_frt_breached, was_next_reply_time_sla_breached, average_business_minutes_first_reply_time, average_business_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, zd_rc_0_domain, zd_rc_0_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
       group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
       last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_public_comment, last_hrx_public_comment_created_at_raw, last_payroll_public_comment_created_at_raw, last_cx_public_comment_created_at_raw, last_hrx_or_payroll_public_comment_created_at_raw, number_of_public_comments, number_of_hrx_public_comments, times_reopened,
-      is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_dsat_remediation, first_escalated_raw, is_jira_active, custom_issue_type, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
+      is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_dsat_remediation, first_escalated_raw, is_jira_active, custom_issue_type, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, all_admin_tags_aggregated, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
       first_assignee_age, count_incorrectly_escalated_tickets, has_tags_escalated_from_support, has_tags_deescalated_to_support, was_first_reply_time_sla_breached, incorrect_level_raise_reason, is_incorrectly_escalated_ticket,
       count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_l1_to_l2, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker, tags, all_comments_list, agent_comments_list, custom_destination_country,number_of_public_comments, number_of_agent_public_comments, number_of_requester_public_comments, number_of_internal_comments, number_of_agent_internal_comments, number_of_requester_internal_comments, number_of_hrx_public_comments, last_agent_public_comment_created_at_time, first_agent_public_comment_created_at_time, last_requester_public_comment_created_at_time, last_public_comment_created_at_time, last_cx_public_comment_created_at_time, last_hrx_public_comment_created_at_time, last_payroll_public_comment_created_at_time, last_hrx_or_payroll_public_comment_created_at_time, agent_comments_list, requester_comments_list, all_comments_list, last_agent_comment_created_at_time, last_requester_comment_created_at_time, last_comment_created_at_time, solved_date,
         distinct_assignees, zd_rc_from_new_app_0, zd_rc_from_new_app_0_domain, zd_rc_from_new_app_0_product_team, zd_rc_from_new_app_0_product_vertical, entry_point
@@ -4154,49 +4154,6 @@ view: +tickets {
       ) THEN TRUE
       ELSE FALSE
     END ;;
-  }
-
-
-  dimension: is_dts_difficult {
-    group_label: "CX DTS"
-    type: yesno
-    hidden: yes
-    sql: ${custom_how_easy_difficult_was_this_to_handle} in ('4 - difficult', '5 - very difficult');;
-    drill_fields: [dts_detail*]
-  }
-
-  measure: count_dts_score_4_or_5  {
-    group_label: "CX DTS"
-    label: "Count Difficult (4&5)"
-    type: count_distinct
-    filters: {
-      field: is_dts_difficult
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [dts_detail*]
-    description: "Total tickets with Deel difficulty DTS score of 4 or 5"
-  }
-
-  measure: count_dts_responses {
-    type: count_distinct
-    group_label: "CX DTS"
-    sql: case
-            when ${custom_how_easy_difficult_was_this_to_handle} is not null then ${id}
-         end ;;
-    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
-    drill_fields: [dts_detail*]
-    description: "Total tickets with Deel difficulty DTS score"
-  }
-
-  measure: pct_dts_difficult {
-    group_label: "CX DTS"
-    label: "% DTS Difficult (4&5)"
-    value_format: "0.00\%"
-    type: number
-    sql: 1.00 * ${count_dts_score_4_or_5}/nullif(${count_dts_responses},0) * 100 ;;
-    drill_fields: [dts_detail*]
-    description: "Percentage of tickets with Deel difficulty DTS score of 4 or 5"
   }
 
   measure: count_screen_shared  {

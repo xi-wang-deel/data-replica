@@ -128,6 +128,14 @@ models:
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__escalated_side_ticket_id") }}
 
+      - name: contract_oid
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__contract_oid") }}
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__entity_id") }}
+
       ## Strings
       - name: description
         description: |
@@ -261,14 +269,6 @@ models:
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__internal_help_reason") }}
 
-      - name: why_sla_missed
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__why_sla_missed") }}
-
-      - name: how_easy_difficult_was_this_to_handle
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__how_easy_difficult_was_this_to_handle") }}
-
       - name: agent_feedback
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__agent_feedback") }}
@@ -365,18 +365,6 @@ models:
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__zd_app_ai_urgency_detector_flow") }}
 
-      - name: vensure_issue_reporter_name_and_department
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__vensure_issue_reporter_name_and_department") }}
-
-      - name: vensure_escalation_topic
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__vensure_escalation_topic") }}
-
-      - name: vensure_issue_urgency
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__vensure_issue_urgency") }}
-
       - name: manual_long_process_category
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__manual_long_process_category") }}
@@ -384,14 +372,6 @@ models:
       - name: reason_for_fast_lane
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__reason_for_fast_lane") }}
-
-      - name: proactive_call_rejection_reason
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__proactive_call_rejection_reason") }}
-
-      - name: proactive_call_rejection_reason_other
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__proactive_call_rejection_reason_other") }}
 
       - name: credit_control_reason
         description: |
@@ -481,7 +461,7 @@ models:
         description: |
           {{ doc("stg_zendesk_support_deel__tickets_field_profile_type__value") }}
 
-      - name: admin_tag
+      - name: all_admin_tags_aggregated
         description: |
           {{ doc("stg_zendesk_support_deel__tickets_field_admin_tag__value") }}
 

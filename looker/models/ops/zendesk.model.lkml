@@ -16,6 +16,7 @@ include: "/looker/views/contracts/eor/countries/*/*dim_core_ops_country_owner.vi
 include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 include: "/looker/views/ops/jira/*/*fact_jira_slas.view.lkml"
 
+include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 
@@ -251,6 +252,14 @@ explore: tickets {
     type: left_outer
     sql_on: ${requester.email} = ${enduser_profile.email} ;;
     relationship: one_to_one
+  }
+
+  join: dim_legal_entity {
+    from: dim_legal_entity
+    type: left_outer
+    sql_on: ${tickets.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    relationship: one_to_one
+    fields: [dim_legal_entity.has_embedded_managed_experience_enabled ]
   }
 
   join: customer_success_manager {

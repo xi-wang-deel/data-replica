@@ -129,6 +129,14 @@ models:
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__zowie_conversation_id") }}
 
+      - name: contract_oid
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__contract_oid") }}
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__entity_id") }}
+
       # Strings
       - name: description
         description: |

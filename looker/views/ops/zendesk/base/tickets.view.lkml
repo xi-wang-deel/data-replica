@@ -103,6 +103,14 @@ view: tickets{
       description: "Hyperlink to Zendesk Ticket UI"
     }
 
+    dimension: legal_entity_id {
+      group_label: "IDs"
+      type: string
+      sql: ${TABLE}.legal_entity_id  ;;
+      html: <a href="https://admin.deel.network/organizations/{{ ticket_linked_organization_id._value }}/entities/{{ value }}/overview" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
+      description: "Admin Hyperlink to the Legal Entity ID linked to the ticket"
+    }
+
     dimension: allow_channelback {
       hidden: yes
       type: yesno
@@ -397,13 +405,6 @@ view: tickets{
       type: string
       sql: ${TABLE}.absorbed_by_group ;;
       description: "For tickets that start in L1 support, this is the group that absorbs the enquiry. For escalated cases this is either often an L2 or L3 group. For non-escalated cases, it is a L1"
-    }
-
-    dimension: timezone {
-      group_label: "» Tickets"
-      type: string
-      sql: ${TABLE}.timezone ;;
-      description: "Core Ops Program linked to the ticket Root Cause"
     }
 
     dimension: escalated_from_ticket_id {
@@ -1321,14 +1322,6 @@ view: tickets{
       type: string
       sql: ${TABLE}.internal_help_reason ;;
       description: "Reason Agent requests Internal Help from another team member"
-    }
-
-    dimension: custom_how_easy_difficult_was_this_to_handle {
-      label: "How easy/difficult was this to handle?"
-      group_label: "CX DTS"
-      type: string
-      sql: ${TABLE}.how_easy_difficult_was_this_to_handle ;;
-      description: "Agent defines ticket difficulty"
     }
 
     dimension: custom_agent_feedback {
@@ -2521,113 +2514,6 @@ view: tickets{
       description: "Timestamp for First Escalation"
     }
 
-    # dimension_group: proactive_call_incident_at {
-    #   group_label: "CX Dimensions"
-    #   type: time
-    #   datatype: timestamp
-    #   timeframes: [
-    #     raw,
-    #     time,
-    #     date,
-    #     week,
-    #     month
-    #   ]
-    #   sql: ${TABLE}.proactive_call_incident_at ;;
-    #   description: "Timestamp for Proactive call incident tags (call_suggested_7days,call_suggested_ai_sentiment,call_suggested_onboarding,call_suggested_multiple_reopens,call_suggested_multiple_reassignments,call_suggested_callme)"
-    # }
-
-    # dimension_group: tag_dsat_no_involvement_at {
-    #   label: "Tagged DSAT No Involvement At"
-    #   group_label: "DSAT"
-    #   type: time
-    #   datatype: timestamp
-    #   timeframes: [
-    #     raw,
-    #     time,
-    #     minute30,
-    #     date,
-    #     week,
-    #     month,
-    #     quarter,
-    #     year,
-    #     hour_of_day,
-    #     day_of_week,
-    #     day_of_month,
-    #     month_name
-    #   ]
-    #   sql: ${TABLE}.tag_dsat_no_involvement_at ;;
-    #   description: "Timestamp for Tag dsat_no_involvement"
-    # }
-
-    # dimension_group: tag_dsat_remediation_at {
-    #   label: "Tagged DSAT Remediation At"
-    #   group_label: "DSAT"
-    #   type: time
-    #   datatype: timestamp
-    #   timeframes: [
-    #     raw,
-    #     time,
-    #     minute30,
-    #     date,
-    #     week,
-    #     month,
-    #     quarter,
-    #     year,
-    #     hour_of_day,
-    #     day_of_week,
-    #     day_of_month,
-    #     month_name
-    #   ]
-    #   sql: ${TABLE}.tag_dsat_remediation_at ;;
-    #   description: "Timestamp for Tag dsat_remediation"
-    # }
-
-    # dimension_group: tag_l1_incorrect_level_raise_at {
-    #   label: "L1 Incorrect Level Raise Tagged At"
-    #   group_label: "Tags"
-    #   type: time
-    #   datatype: timestamp
-    #   timeframes: [
-    #     raw,
-    #     time,
-    #     minute30,
-    #     date,
-    #     week,
-    #     month,
-    #     quarter,
-    #     year,
-    #     hour_of_day,
-    #     day_of_week,
-    #     day_of_month,
-    #     month_name
-    #   ]
-    #   sql: ${TABLE}.tag_l1_incorrect_level_raise_at ;;
-    #   description: "Timestamp tag for 'deescalate_to_support'or 'l1_incorrect_level_raise' "
-    # }
-
-    # dimension_group: tag_escalated_to_phone_support_at {
-    #   label: "L1 Tagged escalated_to_phone_support At"
-    #   group_label: "Tags"
-    #   type: time
-    #   datatype: timestamp
-    #   timeframes: [
-    #     raw,
-    #     time,
-    #     minute30,
-    #     date,
-    #     week,
-    #     month,
-    #     quarter,
-    #     year,
-    #     hour_of_day,
-    #     day_of_week,
-    #     day_of_month,
-    #     month_name
-    #   ]
-    #   sql: ${TABLE}.tag_escalated_to_phone_support_at ;;
-    #   description: "Timestamp for tag escalated_to_phone_support "
-    # }
-
     dimension_group: tag_l1_incident_at {
       label: "Tagged L1_ZD_Incident at"
       group_label: "CX Hygiene"
@@ -2727,44 +2613,6 @@ view: tickets{
       description: "Reason to request Support Fast Lane Help"
     }
 
-    dimension: proactive_call_rejection_reason {
-      label: "Proactive Call Rejection Reason"
-      group_label: "CX Dimensions"
-      type: string
-      sql: ${TABLE}.proactive_call_rejection_reason ;;
-      description: "Custom Field to explain the reason for rejecting the proactive call"
-    }
-
-    dimension: proactive_call_rejection_reason_other {
-      label: "Proactive Call Rejection Reason (Other)"
-      group_label: "CX Dimensions"
-      type: string
-      sql: ${TABLE}.proactive_call_rejection_reason_other ;;
-      description: "Custom Field to explain the reason for rejecting the proactive call when choosing Other"
-    }
-
-    dimension: vensure_issue_reporter_name_and_department {
-      group_label: "Vensure"
-      type: string
-      sql: ${TABLE}.vensure_issue_reporter_name_and_department ;;
-      description: "Vensure Form Customfield to identify Reporter & Department"
-    }
-
-    dimension: vensure_escalation_topic {
-      group_label: "Vensure"
-      type: string
-      sql: ${TABLE}.vensure_escalation_topic ;;
-      description: "Vensure Form Customfield to identify escalation topic"
-    }
-
-    dimension: vensure_issue_urgency {
-      group_label: "Vensure"
-      type: string
-      sql: ${TABLE}.vensure_issue_urgency ;;
-      description: "Vensure Form Customfield to identify issue urgency"
-    }
-
-
     dimension: what_action_is_required_from_payroll {
       label: "What action is required from Payroll?"
       group_label: "Payroll"
@@ -2850,10 +2698,11 @@ view: tickets{
       description: "True if brand is default"
     }
 
-    dimension: admin_tag {
+    dimension: all_admin_tags_aggregated {
+      label: "All Admin Tags"
       group_label: "Admin Tags"
       type: string
-      sql: ${TABLE}.admin_tag ;;
+      sql: ${TABLE}.all_admin_tags_aggregated ;;
       description: "Admin category tag assigned in ticket"
     }
 
@@ -3163,13 +3012,6 @@ view: tickets{
       description: "The 1st ever assignee to the ticket"
     }
 
-    # dimension: proactive_call_assignee_name {
-    #   group_label: "CX Dimensions"
-    #   type: string
-    #   sql: ${TABLE}.first_proactive_call_assignee_name ;;
-    #   description: "The assignee at the time that the proactive call tag was added"
-    # }
-
     dimension: first_assignee_support_team_lead {
       group_label: "First Assignee"
       type: string
@@ -3282,20 +3124,6 @@ view: tickets{
       description: "Freetext to explain what happened."
     }
 
-    # dimension: has_proactive_call_incident {
-    #   group_label: "CX Dimensions"
-    #   type: yesno
-    #   sql: ${TABLE}.has_proactive_call_incident = true;;
-    #   description: "True if tickets have the following tags: call_suggested_7days, call_suggested_ai_sentiment, call_suggested_onboarding, call_suggested_multiple_reopens, call_suggested_multiple_reassignments, call_suggested_callme"
-    # }
-
-    # dimension: has_tags_user_non_responsive {
-    #   group_label: "CX Dimensions"
-    #   type: yesno
-    #   sql: ${TABLE}.tags_non_responsive = true;;
-    #   description: "True if tickets have the following tags: 'other__user_is_non-responsive_from_the_initial_message'"
-    # }
-
     dimension: has_tags_escalated_from_support {
       group_label: "Tags"
       type: yesno
@@ -3309,36 +3137,6 @@ view: tickets{
       sql: ${TABLE}.tags_deescalate_to_support = true;;
       description: "True if tickets have the following tags: deescalate_to_support."
     }
-
-    # dimension: has_tags_l2_misescalated {
-    #   group_label: "Escalations"
-    #   type: yesno
-    #   sql: ${TABLE}.tags_l2_misescalated = true;;
-    #   description: "True if tickets have the following tags: 'l2_misescalated', 'l2_marked_incorrect_level_raise'"
-    # }
-
-    # dimension: has_tags_l2_confirmed{
-    #   group_label: "Escalations"
-    #   type: yesno
-    #   sql: ${TABLE}.tags_l2_confirmed = true;;
-    #   description: "True if tickets have the following tags: l2_confirmed."
-    # }
-
-    # dimension: has_tags_2fa_call_back{
-    #   label: "Is Tagged with 2FA Call Back?"
-    #   group_label: "Tags"
-    #   type: yesno
-    #   sql: ${TABLE}.tags_2fa_call_back = true;;
-    #   description: "True if tickets have the following tags: 2fa-call-back."
-    # }
-
-    # dimension: has_tags_enterprise{
-    #   label: "Is Tagged enterprise?"
-    #   group_label: "Tags"
-    #   type: yesno
-    #   sql: ${TABLE}.tags_enterprise = true;;
-    #   description: "True if tickets have the following tags: enterprise."
-    # }
 
     dimension: ih_reason_coaching_opportunity{
       group_label: "CX Dimensions"
