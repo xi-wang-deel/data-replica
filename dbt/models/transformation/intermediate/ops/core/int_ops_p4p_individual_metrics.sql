@@ -68,7 +68,10 @@ daily_activity as (
         -- AISAT and CSAT
         cast(sum(zd_aisat_total) / nullif(sum(zd_tickets_with_aisat), 0) as float) as zd_avg_aisat,
         cast(sum(zd_csat_total) / nullif(sum(zd_tickets_with_csat), 0) as float) as zd_avg_csat,
-        cast(sum(zd_aisat_total + zd_csat_total) / nullif(sum(zd_tickets_with_aisat + zd_tickets_with_csat), 0) as float) as zd_avg_aicsat,
+        cast(
+            (coalesce(sum(zd_aisat_total), 0) + coalesce(sum(zd_csat_total), 0))
+            / nullif(coalesce(sum(zd_tickets_with_aisat), 0) + coalesce(sum(zd_tickets_with_csat), 0), 0) as float
+        ) as zd_avg_aicsat,
 
         -- SLA Metrics (minutes)
         cast(
