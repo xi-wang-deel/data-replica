@@ -25,7 +25,7 @@ employment_terms as (
         contract_type_main,
         job_title,
         seniority_level,
-        contract_country,
+        contract_country as contract_country_code,
         is_active_employment_term,
         compensation_scale,
         compensation_currency,
@@ -157,7 +157,7 @@ job_profiles as (
         max(cr.job_level) as job_level
     from employment_terms as et
         left join countries as coc
-            on et.contract_country = coc.country_code
+            on et.contract_country_code = coc.country_code
         left join country_tiers as ct
             on coc.country_name = ct.country
         left join {{ ref('dim_compensation_ranges') }} as cr
@@ -203,7 +203,7 @@ final as (
         jp.job_profile,
         jp.job_level,
         et.seniority_level,
-        et.contract_country as contract_country_code,
+        et.contract_country_code,
         coc.country_name as contract_country,
         le.name as legal_entity_name,
         le.legal_entity_country,
@@ -250,7 +250,7 @@ final as (
         left join workers_info as wi
             on et.worker_id = wi.worker_id
         left join countries as coc
-            on et.contract_country = coc.country_code
+            on et.contract_country_code = coc.country_code
 )
 
 select *
