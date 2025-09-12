@@ -16,7 +16,7 @@
               sum(COUNT(DISTINCT case when was_terminated_this_day then worker_id end )) over (partition by base_year order by base_date ) AS terminated_ytd,
 
 
-              from dev_people_analytics.dbt_employees.fact_workers_daily_activity
+              from people_analytics.dbt_employees.fact_workers_daily_activity
 
               group by all
               order by base_date desc;;
