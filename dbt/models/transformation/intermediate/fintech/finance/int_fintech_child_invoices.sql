@@ -332,7 +332,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             as is_eor_extra_month,
         coalesce(ihr.type in (
             'life_insurance', 'health_benefit', 'mental_health', 'health_allowance', 'life_insurance_plan_cost',
-            'health_allowance_plan_cost', 'mental_health_plan_cost'
+            'health_allowance_plan_cost', 'mental_health_plan_cost', 'accident_and_disability'
         ), false) as is_eor_health_allowance,
         coalesce(ihr.type = 'health_and_safety_training_cost', false) as is_eor_health_safety_training
 
