@@ -240,7 +240,7 @@ score_calculation as (
                     (kpi_value - low_threshold_dynamic)
                     * scoring_weight
                     * 100
-                    / (high_threshold_dynamic - low_threshold_dynamic)
+                    / nullif(high_threshold_dynamic - low_threshold_dynamic, 0)
             -- If strategy is 'Decrease', the score is higher for lower values
             when strategy = 'Decrease' and kpi_value > low_threshold_dynamic then -100 * scoring_weight
             when strategy = 'Decrease' and kpi_value < high_threshold_dynamic then 100 * scoring_weight
@@ -250,7 +250,7 @@ score_calculation as (
                     -(kpi_value - low_threshold_dynamic)
                     * scoring_weight
                     * 100
-                    / (low_threshold_dynamic - high_threshold_dynamic)
+                    / nullif(low_threshold_dynamic - high_threshold_dynamic, 0)
         end as kpi_score,
         {{ dbt_utils.generate_surrogate_key(['employee_email', 'reporting_month', 'score_id']) }} as scoring_instance
     from metrics_config_with_thresholds
