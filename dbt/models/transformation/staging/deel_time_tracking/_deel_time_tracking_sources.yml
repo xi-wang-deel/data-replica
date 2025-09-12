@@ -19,3 +19,4 @@ sources:
     tables:
       - name: time_sheets
       - name: shifts
+      - name: contract_schedule_history
