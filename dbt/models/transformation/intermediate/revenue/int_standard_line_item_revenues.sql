@@ -72,6 +72,9 @@ final as (
                     'gp_unrealized_commitment_fee'
                 )
                 then coalesce(rp.service_period, ci.issued_at)::date
+            when
+                mp.revenue_stream_code = 'payroll_add-ons'
+                then coalesce(li.date_service_start, rp.service_period, ci.issued_at)::date
             else coalesce(gpi.inv_cycle_end_date, ci.issued_at)::date
         end as revenue_date,
         case
@@ -87,7 +90,6 @@ final as (
             else coalesce(gpi.inv_cycle_end_date, ci.issued_at)
         end as revenue_date_ts,
         ci.paid_at::date as sales_revenue_date,
-
         --Booleans
         --Determining the different recognition types separating them by blocks
         case
