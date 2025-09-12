@@ -184,7 +184,12 @@ final as (
         null as deel_survey_answer_hris,
         null as deel_survey_free_text_hris,
         ed.account_industry,
-        ed.hq_country_name_enriched,
+        case --fix for encoding in Salesforce
+            when ed.hq_country_name_enriched = 'Réunion' then 'Reunion'
+            when ed.hq_country_name_enriched = 'Åland Islands' then 'Aland Islands'
+            when ed.hq_country_name_enriched = 'Curaçao' then 'Curacao'
+            when ed.hq_country_name_enriched = 'Saint Barthélemy' then 'Saint Barthelemy'
+        end as hq_country_name_enriched,
         ed.sub_region_enriched,
         ed.region_enriched,
         ed.num_employees_enriched,

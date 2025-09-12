@@ -47,7 +47,12 @@ final as (
         ac.account_country_key, --needed for uniqueness
         sac.salesforce_account_country_id, --needed for upsert in Salesforce
         ac.account_id,
-        ac.country_name,
+        case --fix for encoding in Salesforce
+            when ac.country_name = 'Réunion' then 'Reunion'
+            when ac.country_name = 'Åland Islands' then 'Aland Islands'
+            when ac.country_name = 'Curaçao' then 'Curacao'
+            when ac.country_name = 'Saint Barthélemy' then 'Saint Barthelemy'
+        end as country_name,
         ac.contract_product_list,
         ac.estimated_employee_count,
         ac.last_2_months_revenue,
