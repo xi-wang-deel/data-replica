@@ -752,6 +752,38 @@ For payroll cycles paid by SELF (client), it is the timestamp when the client ma
       end ;;
   }
 
+  dimension: handover_comment {
+    type: string
+    sql: ${TABLE}.handover_comment ;;
+    description: "Comments on the handover"
+  }
+
+  dimension: handover_rating {
+    type: number
+    value_format_name: "decimal_0"
+    sql: ${TABLE}.handover_rating ;;
+    description: "Handover rating"
+  }
+
+  dimension: implementation_rating {
+    type: number
+    value_format_name: "decimal_0"
+    sql: ${TABLE}.implementation_rating ;;
+    description: "Implementation rating"
+  }
+
+  dimension: pim_email {
+    type: string
+    sql: ${TABLE}.pim_email ;;
+    description: "PIM email"
+  }
+
+  dimension: prm_email {
+    type: string
+    sql: ${TABLE}.prm_email ;;
+    description: "PRM email"
+  }
+
 ##################
 #--- MEASURES ---#
 ##################
