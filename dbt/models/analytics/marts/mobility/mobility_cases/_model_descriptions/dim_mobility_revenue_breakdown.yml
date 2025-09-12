@@ -9,33 +9,93 @@ models:
       Dim Model used to track different breakdowns of mobility revenues by joining to revenue core models
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: case_id
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__case_id") }}
+
       - name: invoice_id
         description: |
-          {{ doc("rev_background_checks__invoice_id") }}
-        data_tests:
-          - unique
-          - not_null
+          {{ doc("dim_mobility_revenue_breakdown__invoice_id") }}
+
+      - name: mobility_solutions_consultant_id
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__mobility_solutions_consultant_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__revenue_stream_id") }}
+
+      - name: applicant_type
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__applicant_type") }}
+
+      - name: case_status
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__case_status") }}
+
+      - name: case_type_name
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__case_type_name") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__contract_type") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__contract_type_main") }}
 
       - name: country
         description: |
           {{ doc("dim_mobility_revenue_breakdown__country") }}
 
-      - name: standalone_eor_revenue
+      - name: deel_region
         description: |
-          {{ doc("dim_mobility_revenue_breakdown__standalone_eor_revenue") }}
+          {{ doc("dim_mobility_revenue_breakdown__deel_region") }}
+
+      - name: has_previous_case
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__has_previous_case") }}
+
+      - name: is_application_case
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__is_application_case") }}
+
+      - name: is_case_completed
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__is_case_completed") }}
+
+      - name: is_revenue_without_contract
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__is_revenue_without_contract") }}
 
       - name: is_top_10_country
         description: |
           {{ doc("dim_mobility_revenue_breakdown__is_top_10_country") }}
 
-      - name: is_top_10_visa
+      - name: is_top_10_visa_type
         description: |
           {{ doc("dim_mobility_revenue_breakdown__is_top_10_visa_type") }}
 
-      - name: case_id
+      - name: mobility_solutions_consultant
         description: |
-          {{ doc("rev_mobility__case_id") }}
+          {{ doc("dim_mobility_revenue_breakdown__mobility_solutions_consultant") }}
+
+      - name: standalone_eor_revenue
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__standalone_eor_revenue") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__unique_key") }}
 
       - name: visa_type
         description: |
-          {{ doc("rev_mobility__visa_type") }}
+          {{ doc("dim_mobility_revenue_breakdown__visa_type") }}

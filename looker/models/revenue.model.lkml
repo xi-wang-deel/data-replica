@@ -269,7 +269,8 @@ explore: revenues {
     view_label: "Immigration Revenue Breakdown"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${revenues.invoice_id} = ${dim_mobility_revenue_breakdown.invoice_id} ;;
+    sql_on: ${revenues.invoice_id} = ${dim_mobility_revenue_breakdown.invoice_id} 
+      and ${revenues.revenue_stream_id} = ${dim_mobility_revenue_breakdown.revenue_stream_id};;
   }
 
   join: fact_admin_tags {
