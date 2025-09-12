@@ -19,12 +19,12 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        approved_at,
-        rejected_at
+        approved_at::timestamp_ntz as approved_at,
+        rejected_at::timestamp_ntz as rejected_at,
         -- Semi-structured data
 
-    from {{ source('deel_public', 'admin_role_approvals') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'admin_role_approvals') }}
+    where "_meta/op" != 'd'
 )
 
 select *
