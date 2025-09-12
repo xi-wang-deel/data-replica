@@ -1202,6 +1202,14 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}.billing_term ;;
   }
 
+   dimension: next_step {
+    group_label: "MEDDICC"
+    #view_label: "Salesforce Opportunities"
+    description: "Next steps to be taken on the opportunity, defined by the sales rep."
+    type: string
+    sql: ${TABLE}.next_step ;;
+  }
+
   dimension_group: medicc_last_updated {
     group_label: "MEDDICC"
     #view_label: "Salesforce Opportunities"
@@ -2046,7 +2054,8 @@ This represents the latest date the client that the client can give Deel notice 
       d_opportunity_decided_date,
       d_opportunity_close_date,
       period_component,
-      is_aws_marketplace
+      is_aws_marketplace,
+      next_step
     ]
   }
 
@@ -2137,7 +2146,8 @@ This represents the latest date the client that the client can give Deel notice 
       next_step_date,
       closed_won_reason,
       closed_won_details,
-      is_aws_marketplace
+      is_aws_marketplace,
+      next_step
       ]
   }
 
