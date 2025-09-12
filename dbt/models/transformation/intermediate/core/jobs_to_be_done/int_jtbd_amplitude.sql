@@ -21,9 +21,6 @@ with spine as (
 ),
 
 seed_file as (
-    -- This staging model should now select the new columns:
-    -- start_event_property_name, start_event_property_values,
-    -- end_event_property_name, end_event_property_values
     select *
     from {{ ref('stg_data_team__jobs_to_be_done_attributes') }}
 ),
@@ -44,17 +41,18 @@ events as (
         end as event_role,
         seed.time_limit_minutes
     from spine as s
-    join seed_file as seed
-        on s.event_type in (seed.start_event, seed.end_event)
-    where s.event_at >= '2025-01-01'
+        inner join seed_file as seed
+            on s.event_type in (seed.start_event, seed.end_event)
+    where
+        s.event_at >= '2025-01-01'
         and s.is_deel_internal = false
         and s.user_uuid is not null
         -- Apply separate filters for start and end events.
         and (
             -- Logic for START events
             (s.event_type = seed.start_event and (
-                seed.start_event_property_name is null or
-                array_contains(
+                seed.start_event_property_name is null
+                or array_contains(
                     s.event_properties[seed.start_event_property_name]::string::variant,
                     split(seed.start_event_property_values, ',')
                 )
@@ -62,8 +60,8 @@ events as (
             or
             -- Logic for END events
             (s.event_type = seed.end_event and (
-                seed.end_event_property_name is null or
-                array_contains(
+                seed.end_event_property_name is null
+                or array_contains(
                     s.event_properties[seed.end_event_property_name]::string::variant,
                     split(seed.end_event_property_values, ',')
                 )
@@ -90,8 +88,7 @@ ordered_events as (
 ),
 
 valid_starts as (
-    select
-        distinct
+    select distinct
         user_uuid,
         organization_id,
         device_id,
@@ -103,12 +100,13 @@ valid_starts as (
         time_limit_minutes,
         row_number() over (partition by user_uuid, job_name order by event_timestamp) as start_id
     from ordered_events
-    where event_role = 'start'
-      and (
+    where
+        event_role = 'start'
+        and (
             prev_date is null -- valid start if there is no previous event
-         or datediff(minute, prev_date, event_timestamp) > time_limit_minutes  -- valid start if time since previous event (start) is higher than defined time limit
-         or prev_role = 'end' -- valid start if previous event was ending one
-      )
+            or datediff(minute, prev_date, event_timestamp) > time_limit_minutes  -- valid start if time since previous event (start) is higher than defined time limit
+            or prev_role = 'end' -- valid start if previous event was ending one
+        )
 
 ),
 
@@ -124,28 +122,29 @@ matched_sessions as (
         s.job_name,
         s.start_time,
         min(e.event_timestamp) as end_time
-    from valid_starts s
-    left join events e
-      on s.user_uuid = e.user_uuid
-     and e.event_role = 'end'
-     and s.job_name = e.job_name
-     and e.event_timestamp between s.start_time and dateadd(minute, s.time_limit_minutes, s.start_time)
+    from valid_starts as s
+        left join events as e
+            on
+                s.user_uuid = e.user_uuid
+                and e.event_role = 'end'
+                and s.job_name = e.job_name
+                and e.event_timestamp between s.start_time and dateadd(minute, s.time_limit_minutes, s.start_time)
     where e.event_timestamp is not null or datediff(minute, start_time, current_timestamp) > s.time_limit_minutes
-    group by 1,2,3,4,5,6,7,8,9
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9
 ),
 
 final_job_sessions as (
-select
-    {{ dbt_utils.generate_surrogate_key(['user_uuid', 'job_name', 'start_time', 'start_id']) }} as unique_key,
-    user_uuid,
-    job_name,
-    start_time,
-    date_trunc(day, start_time) as reporting_date,
-    end_time,
-    datediff(second, start_time, end_time) as time_seconds_to_completion,
-    round(time_seconds_to_completion / 60, 2) as time_minutes_to_completion,
-    case when end_time is not null then true else false end as is_completed
-from matched_sessions
+    select
+        {{ dbt_utils.generate_surrogate_key(['user_uuid', 'job_name', 'start_time', 'start_id']) }} as unique_key,
+        user_uuid,
+        job_name,
+        start_time,
+        date_trunc(day, start_time) as reporting_date,
+        end_time,
+        datediff(second, start_time, end_time) as time_seconds_to_completion,
+        round(time_seconds_to_completion / 60, 2) as time_minutes_to_completion,
+        coalesce(end_time is not null, false) as is_completed
+    from matched_sessions
 )
 
 select

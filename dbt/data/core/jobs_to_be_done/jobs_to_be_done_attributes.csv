@@ -3,7 +3,7 @@ Set up Automatic Payment,Automatic payments - Set up automatic payments,Automati
 Top up balance,Top up balance - Top up,Top up balance - Pay now,,,,,60,Fintech,Fintech Client Experience
 Top up balance,Top up balance - Top up,Top up balance - Pay later,,,,,60,Fintech,Fintech Client Experience
 Request Background Check,Background Checks - Click on Get Started,Background Checks - Request Background Check,,,,,60,Fintech,Verification
-Withdraw balance,Withdraw balance - Withdraw funds,Withdraw balance - Refund,,,,,60,Fintech,Fintech Client Experience
+Withdraw refund balance,Withdraw balance - Withdraw funds,Withdraw balance - Refund,,,,,60,Fintech,Fintech Client Experience
 Deel Card,Deel Card - Get Deel Card,Deel Card - Review and Order,,,,,60,Fintech,Fintech Contractor Experience
 Pay Invoices - Pull,Payments due - Pay Selected,Client payment flow - Confirm Payment,,,payment_method,"stripe_ach, stripe_card, stripe_sepa_debit, brex, go_cardless, stripe_bacs_debit, go_cardless_becs, client_balance, internal, fee_credits, bt_card, adyen_card, alviere_ach, alviere_ach,alviere_ach, ach, eor_funding_balance",60,Fintech,Fintech Client Experience
 Pay Invoice - Push,Payments due - Pay Selected,Client payment flow - Confirm Payment,,,payment_method,"bank_transfer, bank_transfer,bank_transfer, transferwise, mercury_wire, coinbase, pay_pal, bt_pay_pal",60,Fintech,Fintech Client Experience
