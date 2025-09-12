@@ -12,6 +12,7 @@ include: "../views/reporting/*/*/*rpt_currency_balance_daily.view.lkml"
 include: "../views/reporting/*/*/*rpt_product_pipeline_sales_forecast.view.lkml"
 include: "../views/reporting/*/*/*rpt_product_pipeline_onboardings_forecast.view.lkml"
 include: "../views/reporting/*/*/*rpt_product_pipeline_stage_analysis.view.lkml"
+include: "../views/reporting/ops/refined/rpt_gsc_workbench_coverage.view.lkml"
 include: "../views/reporting/payments/base/rpt_us_clients.view.lkml"
 include: "../views/reporting/payments/base/rpt_usc_contractors.view.lkml"
 
@@ -210,4 +211,10 @@ explore: rpt_product_pipeline_stage_analysis {
   label: "Product Pipeline Stage Analysis"
   view_label: "» Product Pipeline Stage Analysis"
   description: "Product winrates and estimated time to onboarding by segment and Salesforce opportunity stage"
+}
+
+explore: rpt_gsc_workbench_coverage {
+  label: "GSC Workbench Coverage Analysis"
+  view_label: "» GSC Workbench Coverage"
+  description: "Analysis of agent schedule coverage vs workbench task assignments with SLA tracking and performance metrics for ops teams."
 }
