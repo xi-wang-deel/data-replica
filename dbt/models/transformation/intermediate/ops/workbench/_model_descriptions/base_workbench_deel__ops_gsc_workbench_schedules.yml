@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: base_workbench_deel__ops_gsc_workbench_schedules
+    config:
+      group: ops
+    description:  |
+
+      Base model providing a stable interface for GSC (Global Support Center) workbench schedules.
+      
+      This model contains agent shift schedules with associated Workbench source types for coverage analysis.
+      Each record represents a specific time window when an agent is scheduled to handle particular types
+      of Workbench tasks. The source types are stored as JSON arrays to enable flexible, scalable matching
+      with workbench task data.
+      
+      **Business Purpose:**
+      - Track agent availability windows for ops task coverage
+      - Enable precise task-to-agent assignment based on time and source type
+      - Support performance analysis and schedule optimization
+      
+      **Data Source:** Google Sheets maintained by GSC team
+      **Source Link:** https://docs.google.com/spreadsheets/d/1sDj991sOqSCJ_RWLx4MA-iwjb-lTBEYqQOFHuO3zfdw/edit?gid=0#gid=0
+
+    columns:
+      - name: gsc_workbench_schedule_id
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__gsc_workbench_schedule_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agent_name
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__agent_name") }}
+
+      - name: agent_email
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__agent_email") }}
+
+      - name: schedule_start_date
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__schedule_start_date") }}
+
+      - name: schedule_end_date
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__schedule_end_date") }}
+
+      - name: schedule_start_time
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__schedule_start_time") }}
+
+      - name: schedule_end_time
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__schedule_end_time") }}
+
+      - name: schedule_start_timestamp_utc
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__schedule_start_timestamp_utc") }}
+
+      - name: schedule_end_timestamp_utc
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__schedule_end_timestamp_utc") }}
+
+      - name: schedule_name
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__schedule_name") }}
+
+      - name: workbench_source_types
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__workbench_source_types") }}
+
+      - name: data_ingested_at
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__data_ingested_at") }}
+
+
