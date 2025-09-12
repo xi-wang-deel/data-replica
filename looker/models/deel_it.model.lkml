@@ -22,6 +22,11 @@ explore: dim_deel_it_organization_status_periods {
   description: "Explore organization status changes over time. Tracks changes in daily_migration_status and organization_tier to create historical periods. Each row represents a distinct period when an organization had specific status values."
 }
 
+explore: fact_deel_it_monthly_service_uptake_cohorts { 
+  view_label: "» Deel IT Monthly Service Uptake Cohorts"
+  description: "Explore service uptake cohorts over organization age and months. It combines organization activation dates (cohorts) with monthly service usage metrics to enable analysis of how service adoption evolves over time since organizations first became active. The model tracks total active organizations, service usage counts, and averages per month, while maintaining cohort context for retention and growth analysis" 
+}
+
 explore: dim_deel_it_users {
   view_label: "» Deel IT Users"
 }
