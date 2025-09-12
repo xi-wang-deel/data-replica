@@ -34,6 +34,7 @@
         'Total Taxes', 'Total Wage Additions',
         'Net Addition','Remote Working Expenses', 'Bonus - country specific',
         'Expense Reimbursement (not taxable)', 'Wage additions - country specific',
+        'GROSS',
         'Private Medical Insurance', 'Health and Safety Training', '13th/14th Month',
         'Bonus - Other', 'Sign-on Bonus', 'Bonus Payment', 'Taxable allowance - other',
         'Allowance - Other', 'Other Taxes ER', 'ER - Social Security',
@@ -467,6 +468,7 @@ other_pay_rate_components as (
     select
         g2n_report_item_id,
         coalesce(hourly_pay, 0)
+        + coalesce(gross, 0) -- gross pay for India
             as other_pay_rates
     from all_transformed_fields
 ),
