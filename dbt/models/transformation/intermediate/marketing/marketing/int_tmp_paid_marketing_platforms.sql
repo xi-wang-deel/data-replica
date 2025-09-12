@@ -9,7 +9,7 @@
 -- Import CTEs
 with paid_platforms as (
     select * from {{ ref('int_paid_platforms') }}
-    where marketing_team in ('paid', 'regional')
+    where marketing_team in ('paid', 'regional', 'event')
 ),
 
 marketing_campaigns as (
