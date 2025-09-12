@@ -559,3 +559,8 @@ explore: fact_deel_it_organizations {
       fact_integrations.integration_deleted_at_year ]
   }
 }
+
+explore: fact_deel_it_repairs {
+  view_label: "» Deel IT Repairs"
+  description: "Explore for all Deel IT equipment repairs. Tracks repair requests, their status, duration, and associated items. Includes repair metrics and user/organization context for comprehensive repair analysis."
+}
