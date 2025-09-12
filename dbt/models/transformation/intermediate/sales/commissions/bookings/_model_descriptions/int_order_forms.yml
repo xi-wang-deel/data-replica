@@ -6,7 +6,8 @@ models:
     description:  |
       Data Owner: Sales Analytics
 
-      This table gives details on order forms from Salesforce that can be used in the bookings crediting queries
+      This table combines order forms from Salesforce and aggregated prepaid contracts data.
+      Used in the bookings crediting queries, and provides other dimensions useful for order form analytics.
 
     columns:
       - name: opportunity_id
@@ -37,18 +38,24 @@ models:
       - name: quote_number
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_number") }} 
+      - name: quote_name
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_name") }}
       - name: quote_status
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_status") }}
       - name: quote_agreement_term
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_agreement_term") }}
+      - name: quote_agreement_term_years
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_agreement_term_years") }}
       - name: quote_payment_frequency
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_payment_frequency") }} 
       - name: is_superseding
         description: |
-          {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__is_superseding") }}
       - name: is_sales_led_renewal
         description: |
           {{ doc("stg_salesforce_deel_opportunities__is_sales_led_renewal") }}

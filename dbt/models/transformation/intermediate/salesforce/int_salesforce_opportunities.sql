@@ -79,7 +79,10 @@ opportunities as (
         coalesce(olia.opportunity_type_gtm = 'new_logo', false) as is_new_logo,
         coalesce(olia.opportunity_type_gtm = 'cross_sell', false) as is_cross_sell,
         coalesce(olia.opportunity_type_gtm = 'expansion', false) as is_expansion,
-        coalesce(olia.gp_quantity > 0, false) as contains_gp
+        coalesce(olia.gp_quantity > 0, false) as contains_gp,
+        case
+            when o.is_renewal then o.related_associated_opportunity_id
+        end as renewed_opportunity_id
     from {{ ref('stg_salesforce_deel__opportunities') }} as o
         left join opportunity_line_items_aggregated as olia
             on o.opportunity_id = olia.opportunity_id
@@ -90,12 +93,14 @@ opportunities_quotes as (
         o.* exclude quote_id,
         q.quote_number,
         q.quote_id,
+        q.quote_name,
         q.quote_owner_id,
         q.opportunity_id is not null as has_quote,
         q.quote_status,
         q.quote_discount,
         q.tcv_usd,
         q.quote_agreement_term,
+        q.quote_agreement_term_years,
         q.discount_justification,
         q.quote_payment_frequency,
         q.quote_payment_term,
@@ -257,6 +262,85 @@ winn_ai_opportunities as (
         and c.adoption > 0
 ),
 
+/* order forms */
+aggregated_prepaid_billing_invoices as (
+    select
+        opportunity_id,
+        boolor_agg(is_superseding) as is_superseding, -- One Opp cannot create superseding and non-superseding contracts
+        not booland_agg(contract_status in ('CANCELLED', 'TERMINATED')) as has_valid_prepaid_billing_client_contract,
+        boolor_agg(prepaid_billing_client_contract_id is not null) as has_prepaid_billing_client_contract,
+        array_agg(distinct prepaid_billing_client_contract_id) as prepaid_billing_client_contract_ids_array,
+        listagg(distinct contract_id_with_status, ', ') within group (order by contract_id_with_status) as prepaid_billing_client_contract_ids,
+
+        array_agg(distinct organization_id) as prepaid_billing_organization_ids_array,
+        listagg(distinct organization_id, ', ') within group (order by organization_id) as prepaid_billing_organization_ids,
+        max_by(
+            organization_id,
+            case
+                when contract_status not in ('CANCELLED', 'TERMINATED') then total_order_cost + 100000000 -- prioritize valid contracts
+                else total_order_cost
+            end
+        ) as prepaid_billing_organization_id, -- singular organization_id
+
+        max(superseding_sync_reference) as superseded_opportunity_id, -- For now we assume each Opp supersedes over only 1 Opp. TO BE CHANGED
+
+        min(contract_created_at)::date as first_prepaid_billing_client_contract_created_date,
+        min(iff(invoice_status not in ('failed', 'refunded'), invoice_paid_at, null))::timestamp
+            as first_prepaid_billing_client_contract_payment_date,
+
+        min(contract_created_at_local)::date as first_prepaid_billing_client_contract_created_date_local,
+        min(iff(invoice_status not in ('failed', 'refunded'), invoice_paid_at_local, null))::date
+            as first_prepaid_billing_client_contract_payment_date_local,
+        first_prepaid_billing_client_contract_payment_date_local is not null as is_prepaid_billing_client_contract_paid
+
+    from {{ ref('int_prepaid_billing_invoices') }}
+    where opportunity_id is not null
+    group by all
+),
+
+superseded_order_forms as (
+    -- list of superseded order forms
+    select distinct
+        superseding_sync_reference as superseded_opportunity_id,
+        true as is_superseded
+    from {{ ref('int_prepaid_billing_invoices') }}
+    where
+        is_superseding
+        and contract_status != 'CANCELLED'
+        and opportunity_id != superseding_sync_reference
+        and opportunity_id is not null
+),
+
+won_or_synced_order_forms as (
+    select
+        oq.opportunity_id,
+        oq.renewed_opportunity_id,
+        oq.deal_room_status = 'WON'
+        or a.first_prepaid_billing_client_contract_created_date_local is not null as is_won_or_prepaid_billing_client_contract_created
+    from opportunities_quotes as oq
+        left join aggregated_prepaid_billing_invoices as a
+            on oq.opportunity_id = a.opportunity_id
+    where oq.deal_type = 'Committed'
+),
+
+is_won_order_form as (
+    -- committed deal type with at least one of the following must be true:
+    -- (a) the deal room status is won or has a prepaid billing client contract created
+    -- (b) a renewal opportunity referenced this opportunity as its renewed_opportunity_id, and is won or has a prepaid billing client contract created
+    select
+        opportunity_id,
+        exists(
+            select 1
+            from won_or_synced_order_forms as won_renewals
+            where
+                won_renewals.is_won_or_prepaid_billing_client_contract_created
+                and won_or_synced_order_forms.opportunity_id = won_renewals.renewed_opportunity_id
+        ) as is_renewed_order_form,
+        is_won_or_prepaid_billing_client_contract_created or is_renewed_order_form as is_won_order_form
+    from won_or_synced_order_forms
+    where is_won_order_form
+),
+
 final as (
     select
         -- IDs
@@ -276,9 +360,15 @@ final as (
         oq.opportunity_mobility_solutions_consultant_id,
         oq.related_associated_opportunity_id,
         oq.renewal_opportunity_id,
+        oq.renewed_opportunity_id,
         oqsc.opportunity_main_poc_contact_id_at_sqo,
         oq.aws_offer_id,
         oq.aws_billing_id,
+        coalesce(apbi.superseded_opportunity_id, oq.renewed_opportunity_id) as original_opportunity_id,
+        apbi.superseded_opportunity_id,
+        apbi.prepaid_billing_client_contract_ids_array,
+        apbi.prepaid_billing_organization_ids_array,
+        apbi.prepaid_billing_organization_id,
 
         -- Strings
         oq.opportunity_name,
@@ -324,6 +414,7 @@ final as (
         oq.ai_notes_pricing_specifics,
         oq.ai_notes_prospects_pain_points,
         oq.ai_notes_existing_systems,
+        oq.quote_name,
         oq.quote_status,
         oq.quote_agreement_term,
         oq.discount_justification,
@@ -359,6 +450,8 @@ final as (
         oq.benefit_referrals_benefit_category_type,
         oq.aws_offer_status,
         oq.currency_code,
+        apbi.prepaid_billing_client_contract_ids,
+        apbi.prepaid_billing_organization_ids,
 
         -- Numeric
         olia.num_products,
@@ -373,6 +466,7 @@ final as (
         olia.peo_quantity,
         olia.usp_quantity,
         oq.expected_mrr,
+        oq.quote_agreement_term_years,
         orev.pipeline_arr_generated,
         orev.pipeline_arr_open,
         orev.closed_won_arr_forecast,
@@ -426,6 +520,20 @@ final as (
         oqsc.has_sdr_meaningful_connection,
         oq.is_aws_marketplace,
         oq.is_rfp_required,
+        sof.is_superseded as is_superseded_order_form, -- TODO: prepaid centric. Should be updated with SFDC fields in a coalesce to include PAYGO order forms.
+        apbi.is_superseding as is_superseding_order_form, -- TODO: prepaid centric. Should be updated with SFDC fields in a coalesce to include PAYGO order forms.
+        apbi.has_valid_prepaid_billing_client_contract as has_valid_prepaid_billing_client_contract,
+        apbi.has_prepaid_billing_client_contract as has_prepaid_billing_client_contract,
+        apbi.is_prepaid_billing_client_contract_paid as is_prepaid_billing_client_contract_paid,
+        iwof.is_renewed_order_form as is_renewed_order_form,
+        iwof.is_won_order_form as is_won_order_form,
+        -- valid includes: unsynced completely, or synced with a valid contract
+        coalesce(apbi.has_prepaid_billing_client_contract, false) = false
+        or coalesce(apbi.has_valid_prepaid_billing_client_contract, false) as is_valid_order_form_today,
+        is_valid_order_form_today and current_date between oq.order_form_start_date and oq.order_form_end_date as is_active_order_form,
+        is_valid_order_form_today
+        and current_date between least_ignore_nulls(oq.order_form_signed_date::date, oq.order_form_start_date) and oq.order_form_end_date
+            as is_active_or_signed_order_form,
 
         -- Dates
         oq.first_demo_date,
@@ -456,6 +564,10 @@ final as (
         oq.quote_start_date,
         oq.quote_end_date,
         oqsc.marketing_qualified_date_at_sqo,
+        apbi.first_prepaid_billing_client_contract_created_date,
+        apbi.first_prepaid_billing_client_contract_payment_date,
+        apbi.first_prepaid_billing_client_contract_created_date_local,
+        apbi.first_prepaid_billing_client_contract_payment_date_local,
 
         -- Is Won override
         oq.opportunity_won_date is not null as is_won,
@@ -546,6 +658,12 @@ final as (
             on oq.opportunity_id = sdf.opportunity_id
         left join winn_ai_opportunities as w
             on oq.opportunity_id = w.opportunity_id
+        left join superseded_order_forms as sof
+            on oq.opportunity_id = sof.superseded_opportunity_id
+        left join aggregated_prepaid_billing_invoices as apbi
+            on oq.opportunity_id = apbi.opportunity_id
+        left join is_won_order_form as iwof
+            on oq.opportunity_id = iwof.opportunity_id
 )
 
 select * from final

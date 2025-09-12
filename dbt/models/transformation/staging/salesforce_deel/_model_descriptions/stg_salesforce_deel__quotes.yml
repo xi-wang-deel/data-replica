@@ -25,6 +25,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_number") }} 
 
+      - name: quote_name
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_name") }}
+
       - name: quote_status
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_status") }}     
@@ -32,6 +36,14 @@ models:
       - name: quote_agreement_term
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_agreement_term") }}
+
+      - name: quote_agreement_term_years
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_agreement_term_years") }}
+
+      - name: currency_code
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__currency_code") }}
 
       - name: quote_payment_frequency
         description: |

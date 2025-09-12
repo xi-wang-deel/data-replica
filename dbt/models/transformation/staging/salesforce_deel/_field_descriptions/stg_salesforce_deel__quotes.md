@@ -24,6 +24,14 @@ Status of a quote, possible values:
 How long the quote is valid for, in years (e.g. "1 Year")
 {% enddocs %}
 
+{% docs stg_salesforce_deel_quotes__quote_agreement_term_years %}
+Numeric value extracted from quote_agreement_term, representing the number of years
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__currency_code %}
+Currency code for the quote (e.g. USD, EUR, GBP)
+{% enddocs %}
+
 {% docs stg_salesforce_deel_quotes__discount_justification %}
 Free text field to motivate why a specific discount was given
 {% enddocs %}
@@ -105,5 +113,9 @@ Detailed description of why a quote is being superseded
 
 {% docs stg_salesforce_deel_quotes__dealhub_quote_id %}
 Identifier of a quote in Dealhub, a string starting with Q 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_name %}
+Name of the quote
 {% enddocs %}
 

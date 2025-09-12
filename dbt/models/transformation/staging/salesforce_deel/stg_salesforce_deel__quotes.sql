@@ -38,6 +38,7 @@ final as (
         -- Numerics
         discount / 100 as quote_discount,
         grand_total / conversion_rate as tcv_usd,
+        regexp_replace(quote_agreement_term, '[^0-9]') as quote_agreement_term_years,
 
         -- Booleans
         is_syncing,

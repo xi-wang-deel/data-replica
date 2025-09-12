@@ -470,3 +470,15 @@ models:
       - name: solution_consultant_referral_source_category
         description: |
           {{ doc("stg_salesforce_deel_opportunities__solution_consultant_referral_source_category") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__partner_lead_source") }}
+
+      - name: original_order_form_opportunity_ids
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__original_order_form_opportunity_ids") }}
+
+      - name: num_days_since_last_stage_change
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_days_since_last_stage_change") }}

@@ -103,6 +103,22 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_discount") }}
 
+      - name: discount_justification
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__discount_justification") }}
+
+      - name: discount_rationale
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__discount_rationale") }}
+
+      - name: deal_type
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__deal_type") }}
+
+      - name: quote_payment_term
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_payment_term") }}
+
       - name: tcv_usd
         description: |
           {{ doc("stg_salesforce_deel_quotes__tcv_usd") }}    
@@ -125,7 +141,7 @@ models:
 
       - name: is_superseding_quote
         description: |
-          {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
+          {{ doc("stg_salesforce_deel_quotes__is_superseding") }}
 
       - name: is_renewal
         description: |
@@ -266,6 +282,10 @@ models:
       - name: quote_owner_id
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_owner_id") }} 
+
+      - name: quote_name
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_name") }}
 
       - name: quote_created_at
         description: |
@@ -466,3 +486,287 @@ models:
       - name: is_rfp_required
         description: |
           {{ doc("stg_salesforce_deel_opportunities__is_rfp_required") }}
+
+      - name: stage_name_ordered
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name_ordered") }}
+
+      - name: opportunity_owner_region
+        description: |
+          {{ doc("stg_salesforce_deel_users__region") }}
+
+      - name: opportunity_owner_sub_region
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_region") }}
+
+      - name: opportunity_owner_segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment") }}
+
+      - name: opportunity_owner_sub_segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_segment") }}
+
+      - name: loss_detail
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__loss_detail") }}
+
+      - name: competitor_detail
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__competitor_detail") }}
+
+      - name: competitor
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__competitor") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__partner_lead_source") }}
+
+      - name: opportunity_lead_source_category
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source_category") }}
+
+      - name: forecasting_category
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__forecasting_category") }}
+
+      - name: qualifying_source_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__qualifying_source_type") }}
+
+      - name: opportunity_created_by_role_group
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_role_group") }}
+
+      - name: marketing_qualified_reason_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__marketing_qualified_reason_at_sqo") }}
+
+      - name: loss_stage
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__loss_stage") }}
+
+      - name: missing_product_features
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__missing_product_features") }}
+
+      - name: missing_product_features_detail
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__missing_product_features_detail") }}
+
+      - name: ai_notes_closed_lost_reason_category
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_closed_lost_reason_category") }}
+
+      - name: ai_notes_closed_lost_summary
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_closed_lost_summary") }}
+
+      - name: ai_notes_competitor
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_competitor") }}
+
+      - name: ai_notes_pricing_specifics
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_pricing_specifics") }}
+
+      - name: ai_notes_prospects_pain_points
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_prospects_pain_points") }}
+
+      - name: ai_notes_existing_systems
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_existing_systems") }}
+
+      - name: discount_rationale
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__discount_rationale") }}
+
+      - name: payspace_sale_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__payspace_sale_type") }}
+
+      - name: first_quote_approval_reason
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_reasons") }}
+
+      - name: last_quote_approval_reason
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_reasons") }}
+
+      - name: original_order_form_opportunity_ids
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__original_order_form_opportunity_ids") }}
+
+      - name: currency_code
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__currency_code") }}
+
+      - name: prepaid_billing_client_contract_ids
+        description: |
+          {{ doc("int_salesforce_opportunities__prepaid_billing_client_contract_ids") }}
+
+      - name: prepaid_billing_organization_ids
+        description: |
+          {{ doc("int_salesforce_opportunities__prepaid_billing_organization_ids") }}
+
+      - name: prepaid_billing_organization_id
+        description: |
+          {{ doc("int_salesforce_opportunities__prepaid_billing_organization_id") }}
+
+      - name: original_opportunity_id
+        description: |
+          {{ doc("int_salesforce_opportunities__original_opportunity_id") }}
+
+      - name: superseded_opportunity_id
+        description: |
+          {{ doc("int_salesforce_opportunities__superseded_opportunity_id") }}
+
+      - name: prepaid_billing_client_contract_ids_array
+        description: |
+          {{ doc("int_salesforce_opportunities__prepaid_billing_client_contract_ids_array") }}
+
+      - name: prepaid_billing_organization_ids_array
+        description: |
+          {{ doc("int_salesforce_opportunities__prepaid_billing_organization_ids_array") }}
+
+      - name: expected_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__expected_mrr") }}
+
+      - name: quote_agreement_term_years
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_agreement_term_years") }}
+
+      - name: closed_won_arr_forecast
+
+      - name: closed_lost_arr_forecast
+
+      - name: num_days_since_last_stage_change
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_days_since_last_stage_change") }}
+
+      - name: win_probability
+        description: |
+          {{ doc("int_salesforce_opportunities__win_probability") }}
+
+      - name: order_form_duration_months
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_duration_months") }}
+
+      - name: is_created_from_prospect
+        description: |
+          {{ doc("int_salesforce_opportunities__is_created_from_prospect") }}
+
+      - name: is_superseding_quote
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__is_superseding") }}
+
+      - name: is_upfront_billing_term
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_upfront_billing_term") }}
+
+      - name: is_from_legal_pad_migration
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_from_legal_pad_migration") }}
+
+      - name: has_approved_quote
+        description: |
+          {{ doc("int_salesforce_opportunities__has_approved_quote") }}
+
+      - name: has_auto_approved_quote
+        description: |
+          {{ doc("int_salesforce_opportunities__has_auto_approved_quote") }}
+
+      - name: is_superseded_order_form
+        description: |
+          {{ doc("int_salesforce_opportunities__is_superseded_order_form") }}
+
+      - name: is_superseding_order_form
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__is_superseding") }}
+
+      - name: has_valid_prepaid_billing_client_contract
+        description: |
+          {{ doc("int_salesforce_opportunities__has_valid_prepaid_billing_client_contract") }}
+
+      - name: has_prepaid_billing_client_contract
+        description: |
+          {{ doc("int_salesforce_opportunities__has_prepaid_billing_client_contract") }}
+
+      - name: is_prepaid_billing_client_contract_paid
+        description: |
+          {{ doc("int_salesforce_opportunities__is_prepaid_billing_client_contract_paid") }}
+
+      - name: is_won_order_form
+        description: |
+          {{ doc("int_salesforce_opportunities__is_won_order_form") }}
+
+      - name: is_renewed_order_form
+        description: |
+          {{ doc("int_salesforce_opportunities__is_renewed_order_form") }}
+
+      - name: is_valid_order_form_today
+        description: |
+          {{ doc("int_salesforce_opportunities__is_valid_order_form_today") }}
+
+      - name: is_active_order_form
+        description: |
+          {{ doc("int_salesforce_opportunities__is_active_order_form") }}
+
+      - name: is_active_or_signed_order_form
+        description: |
+          {{ doc("int_salesforce_opportunities__is_active_or_signed_order_form") }}
+
+      - name: opportunity_lost_date
+        description: |
+          {{ doc("int_salesforce_opportunities__opportunity_lost_date") }}
+
+      - name: opportunity_decided_date
+        description: |
+          {{ doc("int_salesforce_opportunities__opportunity_decided_date") }}
+
+      - name: first_invoice_date
+        description: |
+          {{ doc("int_salesforce_opportunities__first_invoice_date") }}
+
+      - name: next_step_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__next_step_date") }}
+
+      - name: opportunity_go_live_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_go_live_date") }}
+
+      - name: first_prepaid_billing_client_contract_created_date
+        description: |
+          {{ doc("int_salesforce_opportunities__first_prepaid_billing_client_contract_created_date") }}
+
+      - name: first_prepaid_billing_client_contract_payment_date
+        description: |
+          {{ doc("int_salesforce_opportunities__first_prepaid_billing_client_contract_payment_date") }}
+
+      - name: first_prepaid_billing_client_contract_created_date_local
+        description: |
+          {{ doc("int_salesforce_opportunities__first_prepaid_billing_client_contract_created_date_local") }}
+
+      - name: first_prepaid_billing_client_contract_payment_date_local
+        description: |
+          {{ doc("int_salesforce_opportunities__first_prepaid_billing_client_contract_payment_date_local") }}
+
+      - name: is_won
+        description: |
+          {{ doc("int_salesforce_opportunities__is_won") }}
+      
+      - name: renewed_opportunity_id
+        description: |
+          {{ doc("int_salesforce_opportunities__renewed_opportunity_id") }}
+
+      - name: order_form_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_start_date") }}
+
+      - name: order_form_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_end_date") }}

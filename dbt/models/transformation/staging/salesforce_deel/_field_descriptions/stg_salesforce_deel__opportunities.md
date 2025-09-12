@@ -508,3 +508,11 @@ Boolean to track if an opportunity requires RFP.
 SSOT for solution consultant team the source of the referral.
 Logic: https://docs.google.com/document/d/1PeF45NvIv4wuOOXuNXFd6dEXtXuKUnOc141UIOx0sRQ/edit?tab=t.0
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__original_order_form_opportunity_ids %}
+Original order form opportunity IDs
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__num_days_since_last_stage_change %}
+Number of days since the last stage change
+{% enddocs %}

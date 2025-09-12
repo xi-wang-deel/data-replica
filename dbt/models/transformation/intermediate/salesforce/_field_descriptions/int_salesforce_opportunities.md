@@ -109,3 +109,121 @@ For estimated ARR calculation - the closed ARR ratio for opportunities in the sa
 {% docs int_salesforce_opportunities__estimated_arr_category %}
 The category the opportunity falls under for estimated ARR calculation, based on opportunity type, deal size <> $3000, whether it has GP
 {% enddocs %}
+
+{% docs int_salesforce_opportunities__prepaid_billing_client_contract_ids %}
+A string list of all contract ids and status on an order form
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__prepaid_billing_organization_ids %}
+List of all organization ids associated with the contract
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__prepaid_billing_organization_id %}
+Singular organization_id picked based on the contract with the greatest total_order_cost, prioritizing contracts that are not cancelled or terminated
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__original_opportunity_id %}
+The opportunity id of the superseded order form or renewed opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__superseded_opportunity_id %}
+The opportunity id that was superseded by this opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__prepaid_billing_client_contract_ids_array %}
+An array of all distinct contract ids on an order form
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__prepaid_billing_organization_ids_array %}
+An array of all organization ids associated with the contract
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__win_probability %}
+Probability of winning the opportunity based on current stage
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__is_created_from_prospect %}
+True if the opportunity was created from a prospect contact role
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__has_approved_quote %}
+True if the quote connected to the opportunity has been approved
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__has_auto_approved_quote %}
+True if the quote was automatically approved (approval time < 60 seconds)
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__has_valid_prepaid_billing_client_contract %}
+True if there is an active contract on the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__has_prepaid_billing_client_contract %}
+True if there is a prepaid billing client contract on the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__is_prepaid_billing_client_contract_paid %}
+True if there is a first payment date for the prepaid billing client contract
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__is_won_order_form %}
+True if the order form is won. Deal Type must be `Commmitted`, and at least one of the following must be true:
+(a) the deal room status is won or has a prepaid billing client contract created
+(b) a renewal opportunity referenced this opportunity as its renewed_opportunity_id, and is won or has a prepaid billing client contract created
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__is_renewed_order_form %}
+True if a renewal opportunity was won, and this opportunity is the renewed_opportunity_id.
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__is_valid_order_form_today %}
+Order form is unsynced (meaning no contract in admin), or is synced with at least 1 valid contract
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__opportunity_lost_date %}
+The date an opportunity was Closed Lost
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__opportunity_decided_date %}
+The date an opportunity was either won or lost
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__first_invoice_date %}
+First invoice date from the opportunity line items
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__first_prepaid_billing_client_contract_created_date %}
+First created date for a contract on the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__first_prepaid_billing_client_contract_payment_date %}
+First payment date for a contract on the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__first_prepaid_billing_client_contract_created_date_local %}
+First created date at the org local time zone for a contract on the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__first_prepaid_billing_client_contract_payment_date_local %}
+First payment date at the org local time zone for a contract on the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__is_won %}
+True if the opportunity was won (has opportunity_won_date)
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__is_superseded_order_form %}
+True if the order form was superseded
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__is_active_order_form %}
+`is_valid_order_form_today` is true, and current_date is between the order form start and end date
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__is_active_or_signed_order_form %}
+`is_valid_order_form_today` is true, and current_date is between the earlier date of signature date or start date and end date
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__renewed_opportunity_id %}
+If this opportunity is_renewal, then it is the related_associated_opportunity_id.
+{% enddocs %}

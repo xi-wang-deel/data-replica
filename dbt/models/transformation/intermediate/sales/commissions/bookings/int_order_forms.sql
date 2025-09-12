@@ -64,38 +64,29 @@ salesforce_order_forms as (
         a.account_owner_id,
         o.billing_term,
         o.is_upfront_billing_term,
-        q.quote_number,
-        q.quote_id,
-        q.quote_name,
-        q.quote_status,
+        o.quote_number,
+        o.quote_id,
+        o.quote_name,
+        o.quote_status,
         o.deal_room_status,
         o.quote_agreement_term,
         o.is_sales_led_renewal,
         o.is_renewal,
-        case
-            when o.is_renewal then o.related_associated_opportunity_id
-        end as renewed_opportunity_id,
+        o.renewed_opportunity_id,
         o.renewal_opportunity_id,
         ss.is_superseded,
-        regexp_replace(o.quote_agreement_term, '[^0-9]') as quote_agreement_term_years,
+        o.quote_agreement_term_years,
         o.quote_payment_frequency,
         o.order_form_start_date,
         o.order_form_end_date,
         o.order_form_duration_months,
-        q.quote_start_date,
-        q.quote_end_date,
         o.closed_won_date,
         o.order_form_signed_date as signed_date,
         o.opportunity_won_date as won_date
 
     from salesforce_opps as o
-
-        left join {{ ref('stg_salesforce_deel__quotes') }} as q
-            on o.quote_number = q.quote_number
-
         left join superseded_order_forms as ss
             on o.opportunity_id = ss.superseded_opportunity_id
-
         left join {{ ref('stg_salesforce_deel__accounts') }} as a
             on o.account_id = a.account_id
 
