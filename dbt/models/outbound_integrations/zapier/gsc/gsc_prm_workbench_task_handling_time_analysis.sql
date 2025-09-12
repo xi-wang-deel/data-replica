@@ -18,13 +18,14 @@ final as (
 
     select
         -- Primary Key
-        {{ dbt_utils.generate_surrogate_key(['tasks.task_type_name', 'date(tasks.completed_at)']) }} as gsc_prm_workbench_task_handling_time_analysis_id,
+        {{ dbt_utils.generate_surrogate_key(['tasks.task_type_name', 'tasks.assignee_email', 'date(tasks.completed_at)']) }} as gsc_prm_workbench_task_handling_time_analysis_id,
 
         -- IDs
 
 
         -- Strings
         tasks.task_type_name,
+        tasks.assignee_email,
 
         -- Numerics
         avg(greatest(

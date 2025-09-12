@@ -22,6 +22,10 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations__task_type_name") }}
 
+      - name: assignee_email
+        description: |
+          {{ doc("int_ops_workbench_tasks__assignee_email") }}
+
       - name: avg_handling_time_from_in_progress_excluding_escalated_and_on_hold
         description: |
           {{ doc("gsc_prm_workbench_task_handling_time_analysis__avg_handling_time_from_in_progress_excluding_escalated_and_on_hold") }}

@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: us_registration_compliance
+    description: "US registration compliance data for PEO and USP clients, providing registration status and agency information for outbound integration workflows."
+    group: ops
+    config:
+      materialized: view
+    columns:
+      - name: us_registration_compliance_id
+        description: "{{ doc('us_registration_compliance__us_registration_compliance_id') }}"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__organization_id') }}"
+
+      - name: legal_entity_id
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__legal_entity_id') }}"
+
+      - name: middesk_registration_id
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__middesk_registration_id') }}"
+
+      - name: middesk_registration_oid
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__middesk_registration_oid') }}"
+
+      - name: legal_entity_name
+        description: "The name of the legal entity"
+
+      - name: agency
+        description: "{{ doc('fact_us_registrations__agency') }}"
+
+      - name: agency_key
+        description: "{{ doc('fact_us_registrations__agency_key') }}"
+
+      - name: agency_label
+        description: "{{ doc('fact_us_registrations__agency_label') }}"
+
+      - name: agency_state
+        description: "{{ doc('fact_us_registrations__agency_state') }}"
+
+      - name: agency_status
+        description: "{{ doc('fact_us_registrations__agency_status') }}"
+
+      - name: agency_value
+        description: "{{ doc('fact_us_registrations__agency_value') }}"
+
+      - name: city
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__city') }}"
+
+      - name: middesk_registration_state
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__middesk_registration_state') }}"
+
+      - name: middesk_registration_status
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__middesk_registration_status') }}"
+
+      - name: registration_url
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__registration_url') }}"
+
+
+      - name: is_peo
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__is_peo') }}"
+
+      - name: wants_foreign_reg
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__wants_foreign_reg') }}"
+
+      - name: wants_local_reg
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__wants_local_reg') }}"
+
+      - name: wants_sui
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__wants_sui') }}"
+
+      - name: wants_swh
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__wants_swh') }}"
+
+      - name: created_at
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__created_at') }}"
+
+      - name: updated_at
+        description: "{{ doc('stg_deel_managed_hr__middesk_registrations__updated_at') }}"
+
+      - name: agency_updated_at
+        description: "{{ doc('fact_us_registrations__agency_updated_at') }}"
