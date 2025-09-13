@@ -162,7 +162,7 @@ final as (
         to_date(org.deel_hr_access_status_changed_at) as dhr_last_enabled_date,
         iff(org.csm_email in ('success@deel.com', 'support@deel.com') or org.csm_email is null, false, true) as has_csm,
         iff(obms.organization_id is null, false, true) as has_hris_obm,
-        org.platform_created_at as org_creation_date,
+        coalesce(org.first_payment_date, org.platform_created_at) as org_creation_date,
         habit_moments.setup_date,
         habit_moments.aha_date,
         habit_moments.habit_date,
