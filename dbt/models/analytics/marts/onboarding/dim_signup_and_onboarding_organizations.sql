@@ -74,6 +74,45 @@ revenue_agg as (
         all
 ),
 
+jira_agg as (
+    select
+        onb.organization_id,
+        count(
+            distinct case
+                when jira.created_at < onb.setup_basic_completed_at then jira.issue_id
+            end
+        ) as bugs_before_onboarding_completed,
+        count(
+            distinct case
+                when
+                    jira.created_at >= onb.setup_basic_completed_at and jira.created_at <= dateadd(day, 30, onb.setup_basic_completed_at)
+                    then jira.issue_id
+            end
+        ) as bugs_30days_after_onboarding,
+        count(
+            distinct case
+                when
+                    jira.created_at >= onb.setup_basic_completed_at and jira.created_at <= dateadd(day, 90, onb.setup_basic_completed_at)
+                    then jira.issue_id
+            end
+        ) as bugs_90days_after_onboarding,
+        count(
+            distinct case
+                when
+                    jira.created_at >= onb.setup_basic_completed_at and jira.created_at <= dateadd(day, 180, onb.setup_basic_completed_at)
+                    then jira.issue_id
+            end
+        ) as bugs_180days_after_onboarding
+    from {{ ref('fact_jira_issues') }} as jira
+        inner join {{ ref('int_organization_onboarding_pivoted') }} as onb
+            on jira.opsf_org_id::varchar = onb.organization_id::varchar
+    where
+        onb.setup_basic_completed_at is not null
+        and jira.project_key = 'ENGESC' -- Filtering only for bugs here
+    group by
+        all
+),
+
 final as (
     select
         onb.organization_id,
@@ -185,7 +224,13 @@ final as (
         -- Revenue after onboarding
         rev.total_revenue_30days_after_onboarding,
         rev.total_revenue_90days_after_onboarding,
-        rev.total_revenue_180days_after_onboarding
+        rev.total_revenue_180days_after_onboarding,
+
+        -- Jira issues before and after onboarding
+        coalesce(ja.bugs_before_onboarding_completed, 0) as bugs_before_onboarding_completed,
+        coalesce(ja.bugs_30days_after_onboarding, 0) as bugs_30days_after_onboarding,
+        coalesce(ja.bugs_90days_after_onboarding, 0) as bugs_90days_after_onboarding,
+        coalesce(ja.bugs_180days_after_onboarding, 0) as bugs_180days_after_onboarding
 
     from
         {{ ref('int_organization_onboarding_pivoted') }} as onb
@@ -203,6 +248,8 @@ final as (
             on onb.organization_id = pa.organization_id
         left join revenue_agg as rev
             on onb.organization_id = rev.organization_id
+        left join jira_agg as ja
+            on onb.organization_id = ja.organization_id
 )
 
 select *

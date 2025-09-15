@@ -363,3 +363,19 @@ models:
       - name: total_revenue_180days_after_onboarding
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__total_revenue_180days_after_onboarding") }}
+
+      - name: bugs_30days_after_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__bugs_30days_after_onboarding") }}
+
+      - name: bugs_90days_after_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__bugs_90days_after_onboarding") }}
+
+      - name: bugs_180days_after_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__bugs_180days_after_onboarding") }}
+
+      - name: bugs_before_onboarding_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__bugs_before_onboarding_completed") }}
