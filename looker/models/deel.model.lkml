@@ -167,6 +167,7 @@ include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_entities.view.lk
 include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_entity_steps.view.lkml"
 include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_organizations.view.lkml"
 include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_organization_steps.view.lkml"
+include: "/looker/views/onboarding/*/*fact_organization_post_onboarding.view.lkml"
 include: "/looker/views/onboarding/*/*dim_organization_onboarding_info.view.lkml"
 include: "/looker/views/onboarding/*/*dim_custom_termination_reasons.view.lkml"
 include: "/looker/views/onboarding/*/*dim_products_of_interests.view.lkml"
@@ -2420,6 +2421,13 @@ explore: organization {
     relationship: one_to_one
   }
 
+  join: fact_organization_post_onboarding {
+    from: fact_organization_post_onboarding
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_signup_and_onboarding_organizations.organization_id} = ${fact_organization_post_onboarding.organization_id} ;;
+  }
+
   join: first_contract_type_per_organization {
     from: first_contract_type_per_organization
     type: left_outer
@@ -2545,12 +2553,6 @@ explore: organization {
   join: rpt_product_adoption_date {
     type: left_outer
     sql_on: ${organization.organization_id} = ${rpt_product_adoption_date.organization_id};;
-    relationship: one_to_many
-  }
-
-  join: rpt_product_recommendation_ab_test {
-    type: left_outer
-    sql_on: ${organization.organization_id} = ${rpt_product_recommendation_ab_test.organization_id};;
     relationship: one_to_many
   }
 

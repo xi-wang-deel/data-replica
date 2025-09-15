@@ -1,5 +1,5 @@
 view: fact_organization_post_onboarding {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.onboarding.fact_organization_post_onboarding
    -- if prod -- analytics.onboarding.fact_organization_post_onboarding
    ;;
@@ -7,7 +7,7 @@ view: fact_organization_post_onboarding {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'PABLO_MARTINEZ' ;;
@@ -20,12 +20,13 @@ view: fact_organization_post_onboarding {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
     type: string
     sql: ${TABLE}.unique_key ;;
+    primary_key: yes
     description: "Primary Key"
   }
 
