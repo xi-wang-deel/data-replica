@@ -32,7 +32,7 @@ product_subscription as (
         inner join {{ ref('stg_deel_public__products') }} as prod
             on
                 subscr.product_id = prod.product_id
-    where prod.name = 'Deel Compensation'
+    where prod.key = 'compensation_management'
     qualify row_number() over (partition by subscr.organization_id order by subscr.created_at desc) = 1
 
 ),
