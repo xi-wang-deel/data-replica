@@ -2,38 +2,78 @@ version: 2
 
 models:
   - name: zendesk_support_deel__tickets_status_duration
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa [Central Ops]
       
       Model Description: One row per ticket showing the length of time spent in each status.
 
     columns:
+      # IDs
       - name: ticket_id
-        description: PK
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
         data_tests:
           - unique
           - not_null
+
+      # Numerics
+      ## general metrics
       - name: closed_status_duration_hours
-        description: Calculates how many hours the ticket was in "closed" status
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__closed_status_duration_hours") }}
+
       - name: solved_status_duration_hours
-        description: Calculates how many hours the ticket was in "solved" status
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__solved_status_duration_hours") }}
+
       - name: hold_status_duration_hours
-        description: Calculates how many hours the ticket was in "hold" status
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__hold_status_duration_hours") }}
+
       - name: open_status_duration_hours
-        description: Calculates how many hours the ticket was in "open" status
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__open_status_duration_hours") }}
+
       - name: pending_status_duration_hours
-        description: Calculates how many hours the ticket was in "pending" status
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__pending_status_duration_hours") }}
+
       - name: new_status_duration_hours
-        description: Calculates how many hours the ticket was in "new" status
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__new_status_duration_hours") }}
+
+      - name: partial_inbetween_solved_status_duration_hours
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__partial_inbetween_solved_status_duration_hours") }}
+
+      - name: open_status_duration_hours_before_first_escalation
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__open_status_duration_hours_before_first_escalation") }}
+
+      ## metrics only for EX team
       - name: ex_closed_status_duration_hours
-        description: Calculates how many hours the ticket was in "closed" status for EX team
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__ex_closed_status_duration_hours") }}
+
       - name: ex_solved_status_duration_hours
-        description: Calculates how many hours the ticket was in "solved" status for EX team
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__ex_solved_status_duration_hours") }}
+
       - name: ex_hold_status_duration_hours
-        description: Calculates how many hours the ticket was in "hold" status for EX team
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__ex_hold_status_duration_hours") }}
+
       - name: ex_open_status_duration_hours
-        description: Calculates how many hours the ticket was in "open" status for EX team
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__ex_open_status_duration_hours") }}
+
       - name: ex_pending_status_duration_hours
-        description: Calculates how many hours the ticket was in "pending" status for EX team
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__ex_pending_status_duration_hours") }}
+
       - name: ex_new_status_duration_hours
-        description: Calculates how many hours the ticket was in "new" status for EX team
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_status_duration__ex_new_status_duration_hours") }}
+

@@ -2,28 +2,51 @@ version: 2
 
 models:
   - name: zendesk_support_deel__jira_links
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa [Central Ops]
-      
-      Model Description: Table to join ZD tickets with escalated JIRA issues
-      Table links many-to-many ZD tickets & JIRA Issues and therefore has no primary key.
+      JIRA Issues linked to a Zendesk Ticket
+
     columns:
+      ## IDs
       - name: link_id
+        description: |
+          {{ doc("stg_api_zendesk_support_deel__jira_links__link_id") }}
         data_tests:
           - not_null
           - unique
 
       - name: ticket_id
-        description: ZD ticket unique identifier
+        description: |
+          {{ doc("stg_api_zendesk_support_deel__jira_links__ticket_id") }}
 
       - name: jira_issue_id
-        description: JIRA issue unique identifier
+        description: |
+          {{ doc("stg_api_zendesk_support_deel__jira_links__issue_id") }}
 
+      ## Strings
       - name: jira_issue_key
-        description: JIRA issue Key
+        description: |
+          {{ doc("stg_api_zendesk_support_deel__jira_links__issue_key") }}
 
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status_category__name") }}
+
+      - name: team_owning_the_request
+        description: |
+          {{ doc("int_jira_deel_issues__team_owning_the_request") }}
+
+      ## Booleans
+      - name: was_incorrectly_escalated
+        description: Boolean flag indicating whether the escalation was incorrect
+
+      ## Timestamps
       - name: jira_link_created_at
-        description: Timestamp with jira issue creation
+        description: |
+          {{ doc("stg_api_zendesk_support_deel__jira_links__created_at") }}
 
       - name: jira_link_updated_at
-        description: Timestamp with jira issue last update
+        description: |
+          {{ doc("stg_api_zendesk_support_deel__jira_links__updated_at") }}
+

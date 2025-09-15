@@ -1,57 +1,63 @@
 version: 2
 
 models:
-  - name: zendesk_support_deel__organizations
-    config:
-      group: ops
+- name: zendesk_support_deel__organizations
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Just as agents can be segmented into groups in Zendesk Support, your customers (end-users) can be segmented into organizations. You can manually assign customers to an organization or automatically assign them to an organization by their email address domain. Organizations can be used in business rules to route tickets to groups of agents or to send email notifications.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/organizations/organizations/
+
+  columns:
+    # IDs
+  - name: organization_id
     description: |
-      Data Owner: Javier Gamboa [Central Ops]
-      
-      Organization  details from zendesk support
-    columns:
-      - name: organization_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__organizations__organization_id") }}
-        data_tests:
-          - unique
-          - not_null
+      {{ doc("stg_zendesk_support_deel__organizations__organization_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      - name: external_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__organizations__external_id") }}
+  - name: external_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__external_id") }}
 
-      - name: group_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__groups__group_id") }}
+  - name: group_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__groups__group_id") }}
 
-      - name: details
-        description: |
-          {{ doc("stg_zendesk_support_deel__organizations__details") }}
+    # Strings
+  - name: details
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__details") }}
 
-      - name: is_shared_comments
-        description: |
-          {{ doc("stg_zendesk_support_deel__organizations__is_shared_comments") }}
+  - name: name
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__name") }}
 
-      - name: is_shared_tickets
-        description: |
-          {{ doc("stg_zendesk_support_deel__organizations__is_shared_tickets") }}
+  - name: notes
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__notes") }}
 
-      - name: name
-        description: |
-          {{ doc("stg_zendesk_support_deel__organizations__name") }}
+  - name: url
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__url") }}
 
-      - name: notes
-        description: |
-          {{ doc("stg_zendesk_support_deel__organizations__notes") }}
+    # Booleans
+  - name: is_shared_comments
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__is_shared_comments") }}
 
-      - name: url
-        description: |
-          {{ doc("stg_zendesk_support_deel__organizations__url") }}
+  - name: is_shared_tickets
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__is_shared_tickets") }}
 
-      - name: created_at
-        description: |
-          {{ doc("stg_zendesk_support_deel__organizations__created_at") }}
+    # Timestamps
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__created_at") }}
 
-      - name: updated_at
-        description: |
-          {{ doc("stg_zendesk_support_deel__organizations__updated_at") }}
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__organizations__updated_at") }}

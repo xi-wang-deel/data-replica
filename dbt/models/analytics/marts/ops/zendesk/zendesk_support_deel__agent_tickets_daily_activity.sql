@@ -25,15 +25,15 @@ int_users as (
 
 final as (
     select
+        -- Primary ID
+        a.ticket_agent_day_key,
+
         -- IDs
         a.ticket_id,
         a.agent_user_id, --
         a.eod_assigned_agent_id,
         a.eod_group_id,
         a.ticket_linked_organization_id,
-
-        -- Primary ID
-        a.ticket_agent_day_key,
 
         -- Strings
         u.email as agent_work_email,

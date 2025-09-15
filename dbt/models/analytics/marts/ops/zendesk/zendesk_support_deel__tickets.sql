@@ -246,6 +246,7 @@ select
     t.issue_type,
     t.entry_point,
     t.requester_country,
+    rpt.requester_previous_ticket_recipient_email,
     t.employee_country,
     t.support_internal_help_request_type,
     t.opening_team_identity,
@@ -313,28 +314,25 @@ select
     escalator.name as escalator_name,
     escalator.support_team_lead as escalator_team_lead,
     escalator.pod_affiliation as escalator_pod,
-    iff(t.created_at > escalator.agent_cohort_starting_flag, true, false) as escalator_cohort_flag,
+
     submitter.name as submitter_name,
+    submitter.email as submitter_email,
     submitter.role as submitter_role,
+    submitter.pod_affiliation as submitter_pod,
+    submitter.support_team_lead as submitter_team_lead,
     iff(submitter.role = 'agent', true, false) as is_submitter_agent,
     iff(submitter.role = 'admin', true, false) as is_submitter_admin,
     iff(submitter.role in ('agent', 'admin'), true, false) as is_submitter_deel,
-    iff( -- TODO: deprecate this field and rely instead on new outbound_inbound field
-        (is_submitter_agent = true or is_submitter_admin) --submitter is a DEEL Member
-        and t.recipient_email is not null -- Recipient must be a user to classify API-created tickets
-        and coalesce(t.tags_escalated_from_support, false) = false, -- for L2 API created tickets No escalation tag  are outbound, otherwise inbound escalated tickets
-        'outbound', 'inbound'
-    ) as inbound_or_outbound,
-    submitter.email as submitter_email,
     iff(submitter.email like '%@deel.com%', 'internal', 'customer') as submitter_category,
-    submitter.support_team_lead as submitter_team_lead,
-    submitter.pod_affiliation as submitter_pod,
+
+
 
     t.deel_advance_decision,
     t.poa_decision,
     t.eor_quote_decision,
     t.product_area,
     t.request_type,
+
     -- Root Cause details
     -- Zendesk RC - Original field
     coalesce(t.zd_rc_0, original_ticket.zd_rc_0) as zd_rc_0,
@@ -371,30 +369,20 @@ select
     --t.ai_ticket_issue_summary,
     --t.ai_ticket_issue_itemised,
     -------------------------------
-    escalated_ticket.status as escalated_side_ticket_status,
-    escalated_ticket.priority as escalated_side_ticket_priority,
-    escalated_assignee.name as escalated_ticket_assignee,
+
+    -- SLA
     metric.agent_work_time_sla_name,
     metric.requester_wait_time_sla_name,
     metric.first_reply_time_sla_name,
     metric.next_reply_time_sla_name,
     metric.periodic_update_time_sla_name,
     metric.resolution_time_sla_name,
+
+    -- Escalated
     escalated_from.priority as ticket_escalated_from_priority,
-    rpt.requester_previous_ticket_recipient_email,
-    case
-        when t.form_name = 'Support Internal requests' and submitter.role = 'agent'
-            then submitter.support_team_lead
-    end as internal_help_requester_team_lead,
-    case
-        when t.form_name = 'Support Internal requests' and submitter.role = 'agent'
-            then submitter.pod_affiliation
-    end as internal_help_requester_pod,
-    case
-        when t.outbound_inbound = 'outbound_ticket' then 'outbound'
-        when t.outbound_inbound = 'inbound_ticket' then 'inbound'
-        else t.outbound_inbound -- leaving it for possible nulls or errors
-    end as outbound_inbound,
+    escalated_ticket.status as escalated_side_ticket_status,
+    escalated_ticket.priority as escalated_side_ticket_priority,
+    escalated_assignee.name as escalated_ticket_assignee,
 
     -- New escalation metrics
     coalesce(movements_from_orig.direct_escalations_from_ticket, 0) as direct_escalations,
@@ -414,6 +402,28 @@ select
     coalesce(movements_to_linked.incorrect_escalations_from_this_ticket, 0) as incorrect_escalations_from_this_ticket,
     coalesce(movements_to_linked.incorrect_zd_escalations_from_this_ticket, 0) as incorrect_zd_escalations_from_this_ticket,
     coalesce(movements_to_linked.incorrect_jira_escalations_from_this_ticket, 0) as incorrect_jira_escalations_from_this_ticket,
+
+
+    -- Other Strings
+    case
+        when t.form_name = 'Support Internal requests' and submitter.role = 'agent'
+            then submitter.support_team_lead
+    end as internal_help_requester_team_lead,
+    case
+        when t.form_name = 'Support Internal requests' and submitter.role = 'agent'
+            then submitter.pod_affiliation
+    end as internal_help_requester_pod,
+    case
+        when t.outbound_inbound = 'outbound_ticket' then 'outbound'
+        when t.outbound_inbound = 'inbound_ticket' then 'inbound'
+        else t.outbound_inbound -- leaving it for possible nulls or errors
+    end as outbound_inbound,
+    iff( -- TODO: deprecate this field and rely instead on new outbound_inbound field
+        (is_submitter_agent = true or is_submitter_admin) --submitter is a DEEL Member
+        and t.recipient_email is not null -- Recipient must be a user to classify API-created tickets
+        and coalesce(t.tags_escalated_from_support, false) = false, -- for L2 API created tickets No escalation tag  are outbound, otherwise inbound escalated tickets
+        'outbound', 'inbound'
+    ) as inbound_or_outbound,
     (
         contains(t.all_tags_aggregated, 'support_ticket') -- will replace this with a boolean once currently active tag is fixed
         and t.exclude_from_analytics = false
@@ -578,12 +588,12 @@ select
     metric.is_next_reply_time_last_breach_still_unfulfilled,
     metric.is_periodic_update_time_last_breach_still_unfulfilled,
     metric.is_resolution_time_last_breach_still_unfulfilled,
-    metric.is_current_agent_work_time_last_breach_still_unfulfilled,
-    metric.is_current_requester_wait_time_last_breach_still_unfulfilled,
     metric.is_current_first_reply_time_last_breach_still_unfulfilled,
     metric.is_current_next_reply_time_last_breach_still_unfulfilled,
-    metric.is_current_periodic_update_time_last_breach_still_unfulfilled,
     metric.is_current_resolution_time_last_breach_still_unfulfilled,
+    metric.is_current_agent_work_time_last_breach_still_unfulfilled,
+    metric.is_current_requester_wait_time_last_breach_still_unfulfilled,
+    metric.is_current_periodic_update_time_last_breach_still_unfulfilled,
     t.has_autoclosed_tag,
     t.has_ai_sentiment_tag,
     t.has_negative_sentiment_tag,
@@ -607,6 +617,7 @@ select
     first_assignee.first_assignee_cohort,
     first_assignee.first_assignee_cohort_starting_flag,
     escalator.agent_cohort as escalator_cohort,
+    iff(t.created_at > escalator.agent_cohort_starting_flag, true, false) as escalator_cohort_flag,
     escalator.agent_cohort_starting_flag as escalator_cohort_starting_flag,
 
     -- Timestamps

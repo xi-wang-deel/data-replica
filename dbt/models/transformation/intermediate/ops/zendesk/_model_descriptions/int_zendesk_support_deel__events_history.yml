@@ -31,6 +31,10 @@ models:
         data_tests:
           - not_null
 
+      - name: root_ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__root_ticket_id") }}
+
       - name: author_user_id
         description: |
           {{ doc("stg_zendesk_support_deel__tickets_field_history__user_id") }}
@@ -38,6 +42,10 @@ models:
       - name: event_assigned_agent_id
         description: |
           {{ doc("int_zendesk_support_deel_events_history__event_assigned_agent_id") }}
+
+      - name: event_assigned_group_id
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_assigned_group_id") }}
 
       # Strings
       - name: event_category

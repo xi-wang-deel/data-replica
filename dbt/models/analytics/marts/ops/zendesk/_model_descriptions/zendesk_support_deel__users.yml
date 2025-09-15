@@ -10,6 +10,14 @@ models:
         Model Description: Details about Zendesk users.
 
     columns:
+      ## IDs
+      - name: user_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: custom_role_id
         description: |
           {{ doc("stg_zendesk_support_deel__users__custom_role_id") }}
@@ -30,36 +38,18 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__users__profile_organization_id") }}
 
-      - name: user_id
+      - name: slack_user_id
         description: |
-          {{ doc("stg_zendesk_support_deel__users__user_id") }}
-        data_tests:
-          - unique
-          - not_null
+          {{ doc("stg_slack_deel__users__slack_user_id") }}
 
-      - name: agent_cohort
+      ## Strings
+      - name: name
         description: |
-          {{ doc("int_zendesk_support_deel__users__agent_cohort") }}
-
-      - name: agent_cohort_starting_flag
-        description: |
-          {{ doc("int_zendesk_support_deel__users__agent_cohort_starting_flag") }}
+          {{ doc("stg_zendesk_support_deel__users__name") }}
 
       - name: alias
         description: |
           {{ doc("stg_zendesk_support_deel__users__alias") }}
-
-      - name: assignee_department
-        description: |
-          {{ doc("zendesk_support_deel__users__assignee_department") }}
-
-      - name: assignee_direct_manager_email
-        description: |
-          {{ doc("zendesk_support_deel__users__assignee_direct_manager_email") }}
-
-      - name: assignee_direct_manager_name
-        description: |
-          {{ doc("zendesk_support_deel__users__assignee_direct_manager_name") }}
 
       - name: authenticity_token
         description: |
@@ -73,97 +63,21 @@ models:
         description: |
           {{ doc("stg_zendesk_support_deel__users__email") }}
 
-      - name: has_only_private_comments
+      - name: standarized_deel_email
         description: |
-          {{ doc("stg_zendesk_support_deel__users__has_only_private_comments") }}
-
-      - name: has_two_factor_auth_enabled
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__has_two_factor_auth_enabled") }}
-
-      - name: iana_time_zone
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__iana_time_zone") }}
-
-      - name: iana_standard_timezone
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__iana_standard_timezone") }}
-
-      - name: slack_user_utc_offset_hours
-        description: |
-          {{ doc("stg_slack_deel__users__utc_offset_hours") }}
-
-      - name: slack_user_timezone
-        description: |
-          {{ doc("stg_slack_deel__users__time_zone") }}
-
-      - name: is_active
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__is_active") }}
-
-      - name: is_chat_only
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__is_chat_only") }}
-
-      - name: is_moderator
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__is_moderator") }}
-
-      - name: is_profile_tagged_in_admin_as_vip_eor
-        description: |
-          {{ doc("int_zendesk_support_deel__users__is_profile_tagged_in_admin_as_vip_eor") }}
-
-      - name: is_profile_tagged_in_admin_as_expedite
-        description: |
-          {{ doc("int_zendesk_support_deel__users__is_profile_tagged_in_admin_as_expedite") }}
-
-      - name: is_restricted_agent
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__is_restricted_agent") }}
-
-      - name: is_shared
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__is_shared") }}
-
-      - name: is_shared_agent
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__is_shared_agent") }}
-
-      - name: is_suspended
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__is_suspended") }}
-
-      - name: is_verified
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__is_verified") }}
+          {{ doc("stg_zendesk_support_deel__users__standarized_deel_email") }}
 
       - name: locale
         description: |
           {{ doc("stg_zendesk_support_deel__users__locale") }}
 
-      - name: name
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__name") }}
-
       - name: notes
         description: |
           {{ doc("stg_zendesk_support_deel__users__notes") }}
 
-      - name: organization_name
-        description: |
-          {{ doc("int_zendesk_support_deel__users__organization_name") }}
-
       - name: phone
         description: |
           {{ doc("stg_zendesk_support_deel__users__phone") }}
-
-      - name: pod_affiliation
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__pod_affiliation") }}
-
-      - name: profile_type
-        description: |
-          {{ doc("int_zendesk_support_deel__users__profile_type") }}
 
       - name: remote_photo_url
         description: |
@@ -177,14 +91,6 @@ models:
         description: |
           {{ doc("stg_zendesk_support_deel__users__signature") }}
 
-      - name: standarized_deel_email
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__standarized_deel_email") }}
-
-      - name: support_team_lead
-        description: |
-          {{ doc("stg_zendesk_support_deel__users__support_team_lead") }}
-
       - name: ticket_restriction
         description: |
           {{ doc("stg_zendesk_support_deel__users__ticket_restriction") }}
@@ -193,21 +99,133 @@ models:
         description: |
           {{ doc("stg_zendesk_support_deel__users__time_zone") }}
 
+      - name: iana_time_zone
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__iana_time_zone") }}
+
+      - name: iana_standard_timezone
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__iana_standard_timezone") }}
+
+      - name: slack_user_timezone
+        description: |
+          {{ doc("stg_slack_deel__users__time_zone") }}
+
+      - name: slack_user_utc_offset_hours
+        description: |
+          {{ doc("stg_slack_deel__users__utc_offset_hours") }}
+
       - name: url
         description: |
           {{ doc("stg_zendesk_support_deel__users__url") }}
 
+      - name: support_team_lead
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__support_team_lead") }}
+
+      - name: pod_affiliation
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__pod_affiliation") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_zendesk_support_deel__users__profile_type") }}
+
+      - name: worker_type
+        description: |
+          {{ doc("int_zendesk_support_deel__users__worker_type") }}
+
+      - name: profile_type_list
+        description: |
+          {{ doc("int_zendesk_support_deel__users__profile_type") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_zendesk_support_deel__users__organization_name") }}
+
+      - name: assignee_department
+        description: |
+          {{ doc("zendesk_support_deel__users__assignee_department") }}
+
+      - name: assignee_direct_manager_email
+        description: |
+          {{ doc("zendesk_support_deel__users__assignee_direct_manager_email") }}
+
+      - name: assignee_direct_manager_name
+        description: |
+          {{ doc("zendesk_support_deel__users__assignee_direct_manager_name") }}
+
+      ## Numerics
       - name: user_age
         description: |
           {{ doc("stg_zendesk_support_deel__users__user_age") }}
 
-      - name: created_at
+      ## Booleans
+      - name: is_active
         description: |
-          {{ doc("stg_zendesk_support_deel__users__created_at") }}
+          {{ doc("stg_zendesk_support_deel__users__is_active") }}
+
+      - name: is_chat_only
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__is_chat_only") }}
+
+      - name: is_suspended
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__is_suspended") }}
+
+      - name: is_moderator
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__is_moderator") }}
+
+      - name: has_only_private_comments
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__has_only_private_comments") }}
+
+      - name: is_restricted_agent
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__is_restricted_agent") }}
+
+      - name: is_shared
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__is_shared") }}
+
+      - name: is_shared_agent
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__is_shared_agent") }}
+
+      - name: has_two_factor_auth_enabled
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__has_two_factor_auth_enabled") }}
+
+      - name: is_verified
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__is_verified") }}
+
+      - name: is_profile_tagged_in_admin_as_vip_eor
+        description: |
+          {{ doc("int_zendesk_support_deel__users__is_profile_tagged_in_admin_as_vip_eor") }}
+
+      - name: is_profile_tagged_in_admin_as_expedite
+        description: |
+          {{ doc("int_zendesk_support_deel__users__is_profile_tagged_in_admin_as_expedite") }}
+
+      ## Dates
+      - name: agent_cohort
+        description: |
+          {{ doc("int_zendesk_support_deel__users__agent_cohort") }}
+
+      - name: agent_cohort_starting_flag
+        description: |
+          {{ doc("int_zendesk_support_deel__users__agent_cohort_starting_flag") }}
 
       - name: employee_start_date
         description: |
           {{ doc("int_zendesk_support_deel__users__employee_start_date") }}
+
+      ## Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__created_at") }}
 
       - name: last_login_at
         description: |
@@ -216,3 +234,4 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_zendesk_support_deel__users__updated_at") }}
+

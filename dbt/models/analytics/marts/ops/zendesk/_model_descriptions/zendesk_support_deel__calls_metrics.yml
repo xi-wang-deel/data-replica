@@ -1,13 +1,105 @@
 version: 2
 
 models:
-  - name: zendesk_support_deel__call_metrics
+- name: zendesk_support_deel__calls_metrics
+  config:
+    group: ops
+  description: |
+
+    Table containing Voice Calls Metrics
+
+  columns:
+    # IDs
+  - name: call_metric_id
     description: |
-      Data Owner: Javier Gamboa [Central Ops]
-      
-      Model Description: Call metrics aggregates and structures data related to call metrics, providing various identifiers, string attributes, numeric values, and timestamps relevant to each call.
-    columns:
-      - name: call_metric_id
-        data_tests:
-          - not_null
-          - unique
+      {{ doc("stg_zendesk_support_deel__calls_metrics__call_metric_id") }}
+    data_tests:
+    - not_null
+    - unique
+
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__ticket_id") }}
+
+  - name: agent_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__agent_id") }}
+
+    # Strings
+  - name: direction
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__direction") }}
+
+  - name: completion_status
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__completion_status") }}
+
+  - name: call_recording_consent
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__call_recording_consent") }}
+
+  - name: agent_name
+    description: |
+      {{ doc("stg_zendesk_support_deel__users__name") }}
+
+  - name: agent_support_team_lead
+    description: |
+      {{ doc("stg_zendesk_support_deel__users__support_team_lead") }}
+
+  - name: agent_pod_affiliation
+    description: |
+      {{ doc("stg_zendesk_support_deel__users__pod_affiliation") }}
+
+  - name: call_category_type
+    description: |
+      {{ doc("int_zendesk_support_deel__calls_metrics__call_category_type") }}
+
+    # Numerics
+  - name: duration
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__duration") }}
+
+  - name: wait_time
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__wait_time") }}
+
+  - name: hold_time
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__hold_time") }}
+
+  - name: talk_time
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__talk_time") }}
+
+  - name: time_to_answer
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__time_to_answer") }}
+
+  - name: wrap_up_time
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__wrap_up_time") }}
+
+  - name: consultation_time
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__consultation_time") }}
+
+  - name: phone_number
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__phone_number") }}
+
+  - name: agent_age
+    description: |
+      {{ doc("stg_zendesk_support_deel__users__user_age") }}
+
+    # Booleans
+
+    # Dates
+
+    # Timestamps
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__created_at") }}
+
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__calls_metrics__updated_at") }}

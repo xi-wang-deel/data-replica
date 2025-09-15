@@ -5,10 +5,22 @@ models:
     config:
       group: ops
     description:  |
-
       Agent x ticket x day granularity. This model tracks the activity that each agent does on a ticket on a given day.
 
     columns:
+      ## Primary ID
+      - name: ticket_agent_day_key
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__ticket_agent_day_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      ## IDs
+      - name: ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
+
       - name: agent_user_id
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__agent_user_id") }}
@@ -21,255 +33,44 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_id") }}
 
-      - name: ticket_id
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
-
       - name: ticket_linked_organization_id
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
 
-      - name: agent_qa_score
+      ## Strings
+      - name: agent_work_email
         description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__agent_qa_score") }}
-
-      - name: business_unit
-        description: |
-          {{ doc("business_unit_zendesk_mapping__business_unit") }}
-
-      - name: custom_product_team
-        description: |
-          {{ doc("stg_zendesk_support_deel__tickets__custom_product_team") }}
-
-      - name: eod_assigned_agent_name
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_assigned_agent_name") }}
-
-      - name: eod_group_category
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_category") }}
-
-      - name: eod_group_name
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_name") }}
+          {{ doc("stg_zendesk_support_deel__users__email") }}
 
       - name: eod_status
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_status") }}
 
-      - name: escalations_by_agent
+      - name: eod_assigned_agent_name
         description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__escalations_by_agent") }}
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_assigned_agent_name") }}
 
-      - name: escalations_to_jira_by_agent
+      - name: eod_group_name
         description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__escalations_to_jira_by_agent") }}
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_name") }}
 
-      - name: escalations_to_zd_by_agent
+      - name: eod_group_category
         description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__escalations_to_zd_by_agent") }}
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_category") }}
 
-      - name: first_reply_breach_count_by_agent
+      - name: business_unit
         description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_count_by_agent") }}
-
-      - name: first_reply_breach_unfulfilled_eod_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_unfulfilled_eod_count_by_agent") }}
-
-      - name: first_reply_time_activations
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_activations") }}
-
-      - name: first_reply_time_sla_breached_fulfillment_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_sla_breached_fulfillment_count_by_agent") }}
-
-      - name: first_reply_time_sla_fulfilled_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_sla_fulfilled_count_by_agent") }}
-
-      - name: first_reply_time_instances_by_agent
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_instances_by_agent") }}
-
-      - name: has_csat
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_csat") }}
-
-      - name: has_negative_csat
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_negative_csat") }}
-
-      - name: has_neutral_csat
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_neutral_csat") }}
-
-      - name: has_positive_csat
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_positive_csat") }}
-
-      - name: has_qa
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_qa") }}
-
-      - name: incorrect_escalations_by_agent
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__incorrect_escalations_by_agent") }}
-
-      - name: incorrect_escalations_to_jira_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__incorrect_escalations_to_jira_by_agent") }}
-
-      - name: incorrect_escalations_to_zd_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__incorrect_escalations_to_zd_by_agent") }}
-
-      - name: internal_comment_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__internal_comment_count_by_agent") }}
-
-      - name: is_agent_assigned
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__is_agent_assigned") }}
-
-      - name: is_qa_passed
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__is_qa_passed") }}
-
-      - name: next_reply_breach_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_breach_count_by_agent") }}
-
-      - name: next_reply_breach_unfulfilled_eod_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_breach_unfulfilled_eod_count_by_agent") }}
-
-      - name: next_reply_time_activations
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_activations") }}
-
-      - name: next_reply_time_sla_breached_fulfillment_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_sla_breached_fulfillment_count_by_agent") }}
-
-      - name: next_reply_time_sla_fulfilled_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_sla_fulfilled_count_by_agent") }}
-
-      - name: next_reply_time_instances_by_agent
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_instances_by_agent") }}
+          {{ doc("business_unit_zendesk_mapping__business_unit") }}
 
       - name: primary_product_code
-
-      - name: public_comment_count_by_agent
         description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__public_comment_count_by_agent") }}
+          {{ doc("business_unit_zendesk_mapping__primary_product_code") }}
 
-      - name: requester_wait_time_activations
+      - name: custom_product_team
         description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_activations") }}
+          {{ doc("stg_zendesk_support_deel__tickets__custom_product_team") }}
 
-      - name: requester_wait_time_breach_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_breach_count_by_agent") }}
-
-      - name: requester_wait_time_breach_unfulfilled_eod_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_breach_unfulfilled_eod_count_by_agent") }}
-
-      - name: requester_wait_time_sla_breached_fulfillment_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_sla_breached_fulfillment_count_by_agent") }}
-
-      - name: requester_wait_time_sla_fulfilled_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_sla_fulfilled_count_by_agent") }}
-
-      - name: requester_wait_time_instances_by_agent
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_instances_by_agent") }}
-
-      - name: resolution_time_activations
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__resolution_time_activations") }}
-
-      - name: resolution_time_breach_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_breach_count_by_agent") }}
-
-      - name: resolution_time_breach_unfulfilled_eod_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_breach_unfulfilled_eod_count_by_agent") }}
-
-      - name: resolution_time_sla_breached_fulfillment_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_sla_breached_fulfillment_count_by_agent") }}
-
-      - name: resolution_time_sla_fulfilled_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_sla_fulfilled_count_by_agent") }}
-
-      - name: resolution_time_instances_by_agent
-        description: |
-          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__resolution_time_instances_by_agent") }}
-
-      - name: ticket_agent_day_key
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__ticket_agent_day_key") }}
-        data_tests:
-          - not_null
-          - unique
-
-      - name: ticket_csat_score_for_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__ticket_csat_score_for_agent") }}
-
-      - name: times_assigned_to_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__times_assigned_to_agent") }}
-
-      - name: times_handled_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__times_handled_by_agent") }}
-
-      - name: times_solved_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__times_solved_by_agent") }}
-
-      - name: productivity_actions_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__productivity_actions_by_agent") }}
-
-      - name: total_business_seconds_used_to_fulfill_frt_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_frt_by_agent") }}
-
-      - name: total_business_seconds_used_to_fulfill_nrt_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_nrt_by_agent") }}
-
-      - name: total_business_seconds_used_to_fulfill_tpt_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_tpt_by_agent") }}
-
-      - name: total_business_seconds_used_to_fulfill_trt_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_trt_by_agent") }}
-
-      - name: was_finally_solved_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__was_finally_solved_by_agent") }}
-
-      - name: was_first_escalated_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__was_first_escalated_by_agent") }}
-
-      - name: was_first_solved_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__was_first_solved_by_agent") }}
-
+      ## Dates
       - name: reporting_date
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__d_date") }}
@@ -282,10 +83,113 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__users__agent_cohort_starting_flag") }}
 
-      - name: total_business_seconds_used_to_fulfill_speed_of_answer
+      ## Numerics
+      - name: total_business_seconds_used_to_fulfill_frt_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_frt_by_agent") }}
+
+      - name: total_business_seconds_used_to_fulfill_nrt_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_nrt_by_agent") }}
+
+      - name: total_business_seconds_used_to_fulfill_rt_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_rt_by_agent") }}
+
+      - name: total_business_seconds_used_to_fulfill_tpt_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_tpt_by_agent") }}
+
+      - name: total_business_seconds_used_to_fulfill_trt_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_trt_by_agent") }}
+
+      - name: total_business_seconds_used_to_fulfill_speed_of_answer_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_speed_of_answer_by_agent") }}
 
+      ## SLA Breaches and Fulfillments
+      - name: first_reply_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_sla_fulfilled_count_by_agent") }}
+
+      - name: next_reply_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_sla_fulfilled_count_by_agent") }}
+
+      - name: requester_wait_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_sla_fulfilled_count_by_agent") }}
+
+      - name: resolution_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_sla_fulfilled_count_by_agent") }}
+
+      - name: first_reply_breach_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_count_by_agent") }}
+
+      - name: next_reply_breach_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_breach_count_by_agent") }}
+
+      - name: reply_time_breach_count_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__reply_time_breach_count_by_agent") }}
+
+      - name: requester_wait_time_breach_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_breach_count_by_agent") }}
+
+      - name: resolution_time_breach_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_breach_count_by_agent") }}
+
+      - name: periodic_update_time_breach_count_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__periodic_update_time_breach_count_by_agent") }}
+
+      - name: first_reply_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_sla_breached_fulfillment_count_by_agent") }}
+
+      - name: next_reply_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_sla_breached_fulfillment_count_by_agent") }}
+
+      - name: requester_wait_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_sla_breached_fulfillment_count_by_agent") }}
+
+      - name: resolution_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_sla_breached_fulfillment_count_by_agent") }}
+
+      - name: first_reply_time_instances_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_instances_by_agent") }}
+
+      - name: next_reply_time_instances_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_instances_by_agent") }}
+
+      - name: requester_wait_time_instances_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_instances_by_agent") }}
+
+      - name: resolution_time_instances_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__resolution_time_instances_by_agent") }}
+
+      - name: periodic_update_time_instances_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__periodic_update_time_instances_by_agent") }}
+
+      - name: reply_time_instances_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__reply_time_instances_by_agent") }}
+
+      ## Metrics fulfilled by agent
       - name: first_reply_time_fulfilled_metric_instances_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_fulfilled_instances_by_agent") }}
@@ -293,6 +197,10 @@ models:
       - name: next_reply_time_fulfilled_metric_instances_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_fulfilled_instances_by_agent") }}
+
+      - name: reply_time_fulfilled_metric_instances_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_fulfilled_instances_by_agent") }}
 
       - name: requester_wait_time_fulfilled_metric_instances_by_agent
         description: |
@@ -306,6 +214,111 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__speed_of_answer_fulfilled_instances_by_agent") }}
 
+      ## Ticket changes
+      - name: times_solved_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__times_solved_by_agent") }}
+
+      - name: times_assigned_to_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__times_assigned_to_agent") }}
+
+      - name: times_handled_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__times_handled_by_agent") }}
+
+      - name: productivity_actions_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__productivity_actions_by_agent") }}
+
+      ## Comment count
+      - name: public_comment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__public_comment_count_by_agent") }}
+
+      - name: internal_comment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__internal_comment_count_by_agent") }}
+
+      ## CSAT and QA
+      - name: ticket_csat_score_for_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__ticket_csat_score_for_agent") }}
+
+      - name: ticket_aisat_score_for_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__ticket_aisat_score_for_agent") }}
+
+      - name: agent_qa_score
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__agent_qa_score") }}
+
+      - name: has_csat
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_csat") }}
+
+      - name: has_aisat
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_aisat") }}
+
+      - name: has_qa
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_qa") }}
+
+      - name: is_qa_passed
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__is_qa_passed") }}
+
+      - name: has_positive_csat
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_positive_csat") }}
+
+      - name: has_neutral_csat
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_neutral_csat") }}
+
+      - name: has_negative_csat
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_negative_csat") }}
+
+      - name: has_positive_aisat
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_positive_aisat") }}
+
+      - name: has_neutral_aisat
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_neutral_aisat") }}
+
+      - name: has_negative_aisat
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_negative_aisat") }}
+
+      ## Escalations
+      - name: escalations_to_zd_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__escalations_to_zd_by_agent") }}
+
+      - name: escalations_to_jira_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__escalations_to_jira_by_agent") }}
+
+      - name: escalations_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__escalations_by_agent") }}
+
+      - name: incorrect_escalations_to_zd_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__incorrect_escalations_to_zd_by_agent") }}
+
+      - name: incorrect_escalations_to_jira_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__incorrect_escalations_to_jira_by_agent") }}
+
+      - name: incorrect_escalations_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__incorrect_escalations_by_agent") }}
+
+      ## Internal help
       - name: ih_requests_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__ih_requests_by_agent") }}
@@ -317,4 +330,22 @@ models:
       - name: reassignment_ih_requests_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__reassignment_ih_requests_by_agent") }}
+
+      ## Booleans
+      - name: was_first_solved_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__was_first_solved_by_agent") }}
+
+      - name: was_finally_solved_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__was_finally_solved_by_agent") }}
+
+      - name: was_first_escalated_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__was_first_escalated_by_agent") }}
+
+      - name: is_agent_assigned
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__is_agent_assigned") }}
+
 

@@ -5,91 +5,85 @@ models:
     config:
       group: ops
     description: |
-      
       This table stores all customer satisfaction feedback. The feedback comes from different sources, such as Zendesk or chatbot providers Cohere & Zowie. The table combines all these sources and assigns one satisfaction score (CSAT) per ticket ID. Additionally, the table tracks if customer satisfaction was offered to the customer, even if they haven't replied. This model assumes that each ticket can have only one L1 and only one L2 score and that the table keeps track of the last satisfaction score inserted for each ticket. If in the future you want to extend the model to allow multiple satisfaction scores per ticket, you would need to modify the table structure accordingly.
+
     columns:
+      ## IDs
       - name: ticket_id
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__ticket_id") }}
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
         data_tests:
           - unique
           - not_null
 
+      - name: ticket_linked_organization_id
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__ticket_linked_organization_id") }}
+
+      - name: escalated_from_ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__escalated_from_ticket_id") }}
+
+      - name: csat_agent_user_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__user_id") }}
+
+      ## Strings
       - name: csat_source
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_source") }}
-
-      - name: is_negative_csat
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__is_negative_csat") }}
-
-      - name: csat_agent
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent") }}
-
-      - name: csat_agent_age
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_age") }}
-
-      - name: csat_agent_cohort
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_cohort") }}
-
-      - name: csat_agent_cohort_flag
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_cohort_flag") }}
-
-      - name: csat_agent_cohort_starting_flag
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_cohort_starting_flag") }}
-
-      - name: csat_agent_csat_followup
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_csat_followup") }}
-
-      - name: csat_agent_pod
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_pod") }}
-
-      - name: csat_agent_resolution
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_resolution") }}
-
-      - name: csat_agent_team_lead
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_team_lead") }}
-
-      - name: csat_other_feedback
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_other_feedback") }}
-
-      - name: csat_reason
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_reason") }}
-
-      - name: csat_score
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_score") }}
-
-      - name: created_at
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__created_at") }}
-
-      - name: csat_inserted_at
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__csat_inserted_at") }}
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_source") }}
 
       - name: csat_group_assigned_category
         description: |
           {{ doc("int_zendesk_support_deel__tickets__csat_group_category") }}
 
-      - name: csat_group_assigned_name
+      - name: csat_agent_name
         description: |
-          {{ doc("int_zendesk_support_deel__tickets__csat_group_name") }}
+          {{ doc("stg_zendesk_support_deel__users__name") }}
 
-      - name: csat_group_id
+      - name: csat_agent_email
         description: |
-          {{ doc("int_zendesk_support_deel__tickets__csat_group_id") }}
+          {{ doc("stg_zendesk_support_deel__users__email") }}
+
+      - name: csat_agent_team_lead
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__support_team_lead") }}
+
+      - name: csat_agent_pod
+        description: |
+          {{ doc("stg_zendesk_support_deel__users__pod_affiliation") }}
+
+      - name: csat_reason
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_reason") }}
+
+      - name: csat_agent_resolution
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__agent_resolution") }}
+
+      - name: csat_other_feedback
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_other_feedback") }}
+
+      - name: csat_agent_csat_followup
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_followup_answer") }}
+
+      - name: csat_answer1
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__csat_answer1") }}
+
+      - name: csat_answer2
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__csat_answer2") }}
+
+      - name: csat_additional_feedback
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__csat_additional_feedback") }}
+
+      - name: last_group_category_ever
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__last_group_category_ever") }}
 
       - name: csat_agent_department
         description: |
@@ -103,18 +97,10 @@ models:
         description: |
           {{ doc("int_deel_hr_deel_org_chart__name") }}
 
-      - name: dsat_remediation_ticket_id
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__dsat_remediation_ticket_id") }}
-
-      - name: dsat_remediation_created_at
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__dsat_remediation_created_at") }}
-
       - name: intryc_evaluator_name
         description: |
           {{ doc("stg_intryc_deel__evaluations__evaluator_name") }}
-      
+
       - name: intryc_evaluator_email
         description: |
           {{ doc("stg_intryc_deel__evaluations__evaluator_email") }}
@@ -129,16 +115,61 @@ models:
 
       - name: intryc_list_qa_flywheel_question_comments
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__dsat_remediation_created_at") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__intryc_list_qa_flywheel_question_comments") }}
 
       - name: intryc__list_of_all_question_comments
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__dsat_remediation_created_at") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__intryc__list_of_all_question_comments") }}
+
+      ## Numerics
+      - name: csat_agent_age
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_age") }}
+
+      - name: csat_score
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_score") }}
 
       - name: intryc_evaluation_score
         description: |
           {{ doc("stg_intryc_deel__evaluations__score") }}
 
+      ## Booleans
+      - name: is_tagged_cx_dsat_followup_created
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_cx_dsat_followup_created") }}
+
+      - name: is_tagged_phone_support_dsat_ticket
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_phone_support_dsat_ticket") }}
+
+      - name: is_tagged_dsat
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_dsat") }}
+
+      - name: csat_agent_cohort_flag
+        description: |
+          {{ doc("int_zendesk_support_deel__users__agent_cohort_starting_flag") }}
+
+      - name: is_negative_csat
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__is_negative_csat") }}
+
+      ## Dates
+      - name: csat_agent_cohort
+        description: |
+          {{ doc("int_zendesk_support_deel__users__agent_cohort") }}
+
+      - name: csat_agent_cohort_starting_flag
+        description: |
+          {{ doc("int_zendesk_support_deel__users__agent_cohort_starting_flag") }}
+
       - name: intryc_evaluation_date
         description: |
           {{ doc("stg_intryc_deel__evaluations__completed_at") }}
+
+      ## Timestamps
+      - name: csat_inserted_at
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_inserted_at") }}
+

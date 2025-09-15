@@ -5,7 +5,6 @@ models:
     config:
       group: ops
     description: |
-      
       Model containing data about the SLA metrics measured on each ticket.
       Granularity is on a ticket_id x metric x instance_id level. 
       This means there should be one row per ticket per metric being measured per time that the metric is measured.
@@ -13,6 +12,7 @@ models:
       This model brings in manual calculations from events history, as well as SLA policy details.
 
     columns:
+      ## IDs
       - name: unique_key
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__unique_key") }}
@@ -20,13 +20,13 @@ models:
           - unique
           - not_null
 
-      - name: instance_id
-        description: |
-          {{ doc("stg_api_zendesk_support_deel__all_metric_events__instance_id") }}
-
       - name: ticket_id
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
+
+      - name: instance_id
+        description: |
+          {{ doc("stg_api_zendesk_support_deel__all_metric_events__instance_id") }}
 
       - name: root_ticket_id
         description: |
@@ -40,45 +40,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__slas__metric_fulfilled_assignee_id") }}
 
-      - name: business_minutes_used_to_fulfill_sla
-        description: |
-          {{ doc("int_zendesk_support_deel__embedded_slas__last_business_minutes_used_to_fulfill_sla") }}
-
-      - name: calendar_minutes_used_to_fulfill_sla
-        description: |
-          {{ doc("int_zendesk_support_deel__embedded_slas__last_calendar_minutes_used_to_fulfill_sla") }}
-
-      - name: business_seconds_used_to_fulfill_sla
-        description: |
-          {{ doc("int_zendesk_support_deel__slas__business_seconds_used_to_fulfill_sla") }}
-
-      - name: calendar_seconds_used_to_fulfill_sla
-        description: |
-          {{ doc("int_zendesk_support_deel__slas__calendar_seconds_used_to_fulfill_sla") }}
-
-      - name: has_sla_target
-        description: |
-          {{ doc("int_zendesk_support_deel__slas__has_sla_target") }}
-
-      - name: is_sla_breached
-        description: |
-          {{ doc("int_zendesk_support_deel__slas__is_sla_breached") }}
-
-      - name: is_metric_fulfilled
-        description: |
-          {{ doc("int_zendesk_support_deel__slas__is_metric_fulfilled") }}
-
+      ## Strings
       - name: metric
         description: |
           {{ doc("stg_api_zendesk_support_deel__all_metric_events__metric") }}
 
-      - name: metric_source
+      - name: sla_name
         description: |
-          {{ doc("int_zendesk_support_deel__slas__metric_source") }}
-
-      - name: sla_source
-        description: |
-          {{ doc("int_zendesk_support_deel__slas__sla_source") }}
+          {{ doc("int_zendesk_support_deel__embedded_slas__sla_name") }}
 
       - name: sla_breach_assignee_name
         description: |
@@ -88,14 +57,57 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__slas__metric_fulfilled_assignee_name") }}
 
-      - name: sla_name
+      - name: metric_source
         description: |
-          {{ doc("int_zendesk_support_deel__embedded_slas__sla_name") }}
+          {{ doc("int_zendesk_support_deel__slas__metric_source") }}
 
+      - name: sla_source
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__sla_source") }}
+
+      - name: metric_granularity
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__metric_granularity") }}
+
+      ## Numerics
       - name: sla_target_in_minutes
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__sla_target_in_minutes") }}
 
+      - name: calendar_seconds_used_to_fulfill_sla
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__calendar_seconds_used_to_fulfill_sla") }}
+
+      - name: business_seconds_used_to_fulfill_sla
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__business_seconds_used_to_fulfill_sla") }}
+
+      - name: calendar_minutes_used_to_fulfill_sla
+        description: |
+          {{ doc("int_zendesk_support_deel__embedded_slas__last_calendar_minutes_used_to_fulfill_sla") }}
+
+      - name: business_minutes_used_to_fulfill_sla
+        description: |
+          {{ doc("int_zendesk_support_deel__embedded_slas__last_business_minutes_used_to_fulfill_sla") }}
+
+      ## Booleans
+      - name: is_sla_breached
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__is_sla_breached") }}
+
+      - name: is_metric_fulfilled
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__is_metric_fulfilled") }}
+
+      - name: has_sla_target
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__has_sla_target") }}
+
+      - name: is_target_in_business_hours
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__is_target_in_business_hours") }}
+
+      ## Timestamps
       - name: metric_activated_at
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__metric_activated_at") }}
@@ -108,6 +120,3 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__sla_breached_at") }}
 
-      - name: metric_granularity
-        description: |
-          {{ doc("int_zendesk_support_deel__slas__metric_granularity") }}

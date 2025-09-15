@@ -10,6 +10,10 @@ Unique Identifier of the model. Created from ticket_id, event_category, event_st
 Unique Identifier of the ZD agent assigned to the ticket at the event starting time.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel_events_history__event_assigned_group_id %} 
+Unique Identifier of the ZD group assigned to the ticket at the event starting time.
+{% enddocs %}
+
 ## Strings
 
 {% docs int_zendesk_support_deel_events_history__event_category %} 
