@@ -17,6 +17,7 @@ with final as (
         document_type_id,
         document_name,
         latest_version_id,
+        contract_oid,
 
         -- Strings
 

@@ -12,14 +12,7 @@
 
 
 with final as (
-    select
-        unique_key,
-        contract_oid,
-        document_type_id,
-        document_id,
-        expiry_date,
-        sponsored_by
-    from {{ ref('int_mobility_contract_documents') }}
+    select * from {{ ref('int_mobility_contract_documents') }}
 )
 
 select * from final

@@ -23,3 +23,7 @@ timestamp for record last update
 {% docs stg_deel_mobility__immigration_wallets___fivetran_synced %}
 ""
 {% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallets__contract_oid %}
+The Deel contract oid of the wallet document. If case_id is available in the wallet version, its contract should be considered the source of truth, when no case exists, this is the contract for the document.
+{% enddocs %}

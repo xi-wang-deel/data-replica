@@ -12,7 +12,7 @@
 with final as (
     select
         {{ dbt_utils.generate_surrogate_key(['cases.contract_oid', 'versions.document_id']) }} as unique_key,
-        cases.contract_oid,
+        coalesce(cases.contract_oid, wallets.contract_oid) as contract_oid,
         cases.case_type_id,
         cases.created_at as case_created_at,
         wallets.document_type_id,
