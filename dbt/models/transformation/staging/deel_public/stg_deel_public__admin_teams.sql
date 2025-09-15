@@ -10,11 +10,11 @@ with final as (
     select
         id as admin_team_id,
         name as admin_team_name,
-        created_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
 
-    from {{ source('deel_public', 'admin_teams') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'admin_teams') }}
+    where "_meta/op" != 'd'
 )
 
 select *

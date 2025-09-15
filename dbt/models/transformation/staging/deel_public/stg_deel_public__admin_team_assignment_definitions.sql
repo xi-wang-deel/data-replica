@@ -48,14 +48,14 @@ with final as (
         coalesce(array_contains('GP_ENTITIES'::variant, mandatory_scopes), false) as is_required_for_gp_entity_assignments,
         -- Dates
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
         -- Semi-structured data
-        non_mandatory_countries,
-        mandatory_countries
+        parse_json(non_mandatory_countries) as non_mandatory_countries,
+        parse_json(mandatory_countries) as mandatory_countries
 
-    from {{ source('deel_public', 'admin_team_assignment_definitions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'admin_team_assignment_definitions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

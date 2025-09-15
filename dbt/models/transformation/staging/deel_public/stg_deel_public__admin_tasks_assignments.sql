@@ -15,19 +15,19 @@ with final as (
         organization_id,
         legal_entity_id,
         admin_profile_id,
-        template_id
+        template_id,
 
         -- Strings
         -- Numerics
         -- Booleans
         -- Dates
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
         -- Semi-structured data
 
-    from {{ source('deel_public', 'admin_tasks_assignments') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'admin_tasks_assignments') }}
+    where "_meta/op" != 'd'
 )
 
 select *

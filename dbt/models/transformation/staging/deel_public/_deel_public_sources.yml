@@ -320,8 +320,6 @@ sources:
       - name: pricing_ic_contract
       - name: ic_organization_settings
       - name: country_assignments
-      - name: admin_team_assignment_definitions
-      - name: admin_teams
       - name: admin_profile_entities
       - name: invoice_line_item
       - name: legal_entity_profiles
@@ -422,7 +420,6 @@ sources:
       - name: equity_payroll_cycles
       - name: payroll_calendar_change_requests
       - name: payroll_calendar_changes
-      - name: admin_tasks_assignments
       - name: cycle_task_assignments
       - name: worker_terminations
       - name: worker_termination_contracts
@@ -455,4 +452,7 @@ sources:
       - name: admin_profile_skills
       - name: admin_role_approvals
       - name: admin_role_requests
+      - name: admin_tasks_assignments
+      - name: admin_teams
+      - name: admin_team_assignment_definitions
       - name: auto_publish_runs
