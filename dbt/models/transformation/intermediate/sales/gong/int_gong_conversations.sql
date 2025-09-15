@@ -162,7 +162,7 @@ distinct_conversation_participants as (
         salesforce_user_id,
         management_level_enriched,
         poc_level,
-        case when participant_email like '%deel.com' then true end as is_deeler,
+        coalesce(participant_email like '%deel.com', false) as is_deeler,
         case
             when participant_name is not null then participant_email || '|' || participant_name
             else participant_email
@@ -211,9 +211,9 @@ distinct_accounts as (
 conversation_contexts as (
     select
         cc.conversation_key,
-        listagg(cc.salesforce_account_name, ' | ') within group (order by object_id) as salesforce_account_name_list,
-        listagg(cc.object_id, ' | ') within group (order by object_id) as salesforce_account_id_list,
-        listagg(coalesce(org_by_id.organization_id, org_by_name.organization_id), ' | ') within group (order by object_id) as organization_id_list
+        listagg(cc.salesforce_account_name, ' | ') within group (order by cc.object_id) as salesforce_account_name_list,
+        listagg(cc.object_id, ' | ') within group (order by cc.object_id) as salesforce_account_id_list,
+        listagg(coalesce(org_by_id.organization_id, org_by_name.organization_id), ' | ') within group (order by cc.object_id) as organization_id_list
     from {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cc
         -- join by id first
         left join distinct_accounts as org_by_id
