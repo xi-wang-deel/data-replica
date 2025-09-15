@@ -101,11 +101,13 @@ final as (
             when ns.reversal_date is not null then 'a. reversed_line'
             when ns.manual_transaction_pair_id is not null and ns.is_manual_transaction_matching = true then 'a.4.1 manual_matching_true'
             when ns.manual_transaction_pair_id is not null and ns.is_manual_transaction_matching = false then 'a.4.2 manual_matching_false'
+            when substr(ns.journal_entry_id, 0, 6) = 'JEZAGP' then 'a.99 PaySpace JE'
             when (ns.invoice_id is null and ns.reconciliation_id is null) then 'b. line_missing_info'
             when
                 (ns.usd_amount > 0 and pfr.reconciliation_id_payin is not null)
                 or (ns.usd_amount < 0 and pfrbis.reconciliation_id_return is not null)
                 then 'c. analytics_mapped_return'
+            when r.return_id is not null and substr(ns.journal_entry_id, 0, 5) = 'JEPMP' then 'd.0 unmapped_return PayGroup'
             when r.return_id is not null then 'd. unmapped_return'
             when p.invoice_id is not null then 'e. analytics_client_payment'
             when pfc.invoice_id is not null then 'f0. payment_failed_cancelled_invoice'
@@ -135,6 +137,7 @@ final as (
             when
                 (ns.usd_amount < 0 and cbis.invoice_id is not null and cbis.status in ('failed', 'cancelled') and cbis.parent_invoice_id is null)
                 then 'g.4 invoice_issuance_of_failed_cancelled_parentless_child'
+            when (ns.usd_amount < 0 and cbis.invoice_id is not null and cbis.status = 'pending') then 'g.5 invoice_issuance_of_pending_child'
             when (ns.usd_amount < 0 and csh.invoice_id is not null) then 'h. shield_analytics_invoice_issuance'
             when (ns.usd_amount < 0 and cbis.invoice_id is not null) then 'i. other_invoice_issuance'
             when (ns.usd_amount < 0 and ns.invoice_id is null and ns.reconciliation_id is not null) then 'j. negative_ar_no_invoice_with_rec'
