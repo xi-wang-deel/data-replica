@@ -32,21 +32,21 @@ include: "/looker/views/ops/people/*/*fact_ops_deelers_daily.view.lkml"
 
 #explore: chatbot_deflection {}
 
-explore: zendesk_support_deel__country_tickets {
-  label: "Benefits Ticket Rate by Month and Country"
-  description: "This Explore is for Benefits Zendesk Ticket Rate aggregated by Month and Employee Country (based on Zendesk employee country field)"
-
-  join: tickets {
-    from: tickets
-    view_label: "Tickets Details"
-    type: left_outer
-    sql_on:
-      ${zendesk_support_deel__country_tickets.month_date} = ${tickets.created_date}
-      and ${zendesk_support_deel__country_tickets.zendesk_employee_country} = ${zendesk_support_deel__country_tickets.zendesk_employee_country};;
-    relationship: one_to_many
-    fields: [tickets.tickets_view_pure_set*]
-  }
-}
+#explore: zendesk_support_deel__country_tickets {
+#  label: "Benefits Ticket Rate by Month and Country"
+#  description: "This Explore is for Benefits Zendesk Ticket Rate aggregated by Month and Employee Country (based on Zendesk employee country field)"
+#
+#  join: tickets {
+#    from: tickets
+#    view_label: "Tickets Details"
+#    type: left_outer
+#    sql_on:
+#      ${zendesk_support_deel__country_tickets.month_date} = ${tickets.created_date}
+#      and ${zendesk_support_deel__country_tickets.zendesk_employee_country} = ${zendesk_support_deel__country_tickets.zendesk_employee_country};;
+#    relationship: one_to_many
+#    fields: [tickets.tickets_view_pure_set*]
+#  }
+#}
 
 explore: zendesk_support_deel__daily_activity {
   label: "Daily Activity"
@@ -219,11 +219,11 @@ explore: tickets {
     sql_on: ${tickets_history_fact.ticket_id} = ${tickets.id} ;;
   }
 
-  join: organizations {
-    type: left_outer
-    sql_on: ${tickets.organization_id} = ${organizations.id} ;;
-    relationship: many_to_one
-  }
+ #join: organizations {
+ #  type: left_outer
+ #  sql_on: ${tickets.organization_id} = ${organizations.id} ;;
+ #  relationship: many_to_one
+ #}
 
   join: groups {
     type: left_outer
