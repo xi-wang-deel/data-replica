@@ -28,6 +28,25 @@ view: fact_payroll_parsing_engine_batches {
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
+  dimension: biweekly_start {
+    label: "Biweekly Start"
+    type: date
+    sql:
+    DATEADD(
+      week,
+      - MOD(
+          DATEDIFF(
+            week,
+            DATE_TRUNC('week', DATE_TRUNC('year', CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ))),
+            DATE_TRUNC('week', CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ))
+          ),
+          2
+        ),
+      DATE_TRUNC('week', CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ))
+    )
+  ;;
+  }
+
   dimension: created_by_user_id {
     type: number
     sql: ${TABLE}."CREATED_BY_USER_ID" ;;
