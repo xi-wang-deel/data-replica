@@ -900,7 +900,7 @@ view: dim_deel_employees_hris_cleaned {
   }
 
   dimension: base_pay_rate {
-    type: string
+    type: number
     sql: ${TABLE}.base_pay_rate ;;
     description: "Raw compensation amount, not necessarily scaled to annual."
   }
@@ -914,19 +914,19 @@ view: dim_deel_employees_hris_cleaned {
   }
 
   dimension: estimated_usd_base_annual_compensation {
-    type: string
+    type: number
     sql: ${TABLE}.estimated_usd_base_annual_compensation ;;
     description: "An estimated conversion of the workers annual base pay in their local currency to USD. The conversion is done getting the latest available conversion rate"
   }
 
   dimension: compensation_mid_value {
-    type: string
+    type: number
     sql: ${TABLE}.compensation_mid_value ;;
     description: ""
   }
 
   dimension: flc_multiplier {
-    type: string
+    type: number
     sql: ${TABLE}.flc_multiplier ;;
     description: "Fully Loaded Cost (FLC) multiplier rate. Used within FLC calculations for Full-Time Employee worker types only. Includes estimated employer payroll cost and additional benefits costs, where applicable. Example: Country with 22% estimated employer payroll cost and 15% benefits plan costs would have an FLC of 1.37 = 100% + (22% + 15%)"
   }
@@ -1018,13 +1018,13 @@ view: dim_deel_employees_hris_cleaned {
   }
 
   dimension: target_annual_bonus_pct_base_pay {
-    type: string
+    type: number
     sql: ${TABLE}.target_annual_bonus_pct_base_pay ;;
     description: "The percentage that the bonus corresponds to the base pay salary"
   }
 
   dimension: target_annual_bonus_pct_total_compensation {
-    type: string
+    type: number
     sql: ${TABLE}.target_annual_bonus_pct_total_compensation ;;
     description: "The percentage that the bonus corresponds to the total compensation (base pay + bonus amount)"
   }
@@ -1076,7 +1076,7 @@ view: dim_deel_employees_hris_cleaned {
   }
 
   dimension: commission_split_percentage {
-    type: string
+    type: number
     sql: ${TABLE}.commission_split_percentage ;;
     description: ""
   }
