@@ -1,8 +1,12 @@
 -- int_sales_crediting_bookings_live_outbound.sql
 {{ config(
-    materialized = 'table',
-    schema = 'sales',
-    tags = ['hourly']
+    materialized='incremental',
+    schema='sales',
+    tags=['hourly'],
+    unique_key='uid',
+    incremental_strategy='merge',
+    on_schema_change='sync_all_columns',
+    transient=false
 ) }}
 
 /*
@@ -65,11 +69,34 @@ outbound_bookings as ( -- This CTE selects the required columns and only the lat
     qualify (row_number() over (partition by uid order by dbt_valid_from desc) = 1) -- this is used to pull in the updated and deleted uids
 ),
 
+-- Only available during incremental runs
+-- This is needed to filter out past records that have changed to the current month
+old as (
+    {% if is_incremental() %}
+        select
+            uid,
+            crediting_month as old_crediting_month,
+            is_included_in_outbound as old_is_included_in_outbound
+        from {{ this }}
+    {% else %}
+        select
+            null::varchar as uid,
+            null::date as old_crediting_month,
+            true as old_is_included_in_outbound
+        where false
+    {% endif %}
+),
+
 final as ( -- CTE that defines which records should be sent out to the outbound table
     select
         bks.*,
         cr.is_mass_change, -- Detects if the change rate is below the threshold
         case
+            -- Past months update block
+            when
+                (old.old_crediting_month < bks.crediting_month and current_date > tbd.third_business_day)
+                or old.old_is_included_in_outbound = false
+                then false
             when bks.crediting_month = date_trunc('month', current_date) - interval '1 month' and current_date <= tbd.third_business_day
                 then true
             when bks.crediting_month = date_trunc('month', current_date)
@@ -77,6 +104,8 @@ final as ( -- CTE that defines which records should be sent out to the outbound 
             else false
         end as is_included_in_outbound
     from outbound_bookings as bks
+        left join old -- used to check the existing crediting month before update
+            on bks.uid = old.uid
         cross join {{ ref('mnt_sales_crediting_bookings_change_rate') }} as cr
         cross join third_business_day as tbd
 )
