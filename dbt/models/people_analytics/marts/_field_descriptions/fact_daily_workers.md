@@ -8,6 +8,10 @@ Reference date.
 Indicates if the worker is active on the given calendar date.
 {% enddocs %}
 
+{% docs fact_daily_workers__is_active_today %}
+Indicates if the worker is active on the current date.
+{% enddocs %}
+
 {% docs fact_daily_workers__is_terminated %}
 Indicates if the worker is terminated on the given calendar date.
 {% enddocs %}
@@ -46,6 +50,10 @@ Indicates if the worker was active at the end of the quarter.
 
 {% docs fact_daily_workers__was_active_end_of_year %}
 Indicates if the worker was active at the end of the year.
+{% enddocs %}
+
+{% docs fact_daily_workers__was_terminated_last_12_months %}
+Indicates if the worker was terminated in the last 12 months.
 {% enddocs %}
 
 {% docs fact_daily_workers__was_terminated_this_month %}

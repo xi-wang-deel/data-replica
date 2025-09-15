@@ -140,6 +140,18 @@ view: fact_daily_workers {
     description: "Indicates if the worker was terminated during the current year."
   }
 
+  dimension: was_terminated_last_12_months {
+    type: number
+    sql: ${TABLE}.was_terminated_last_12_months ;;
+    description: "Indicates if the worker was terminated in the last 12 months."
+  }
+
+  dimension: is_active_today {
+    type: number
+    sql: ${TABLE}.is_active_today ;;
+    description: "Indicates if the worker is active on the current date."
+  }
+
 ##################
 #---MEASURES-----#
 ##################
@@ -156,17 +168,40 @@ view: fact_daily_workers {
     label: "Active Workers"
     group_label: "Headcount - Active"
     type: count_distinct
-    sql: CASE WHEN ${is_active} = 1 THEN ${worker_id} END ;;
-    description: "Count of active workers on the selected date."
+    sql:
+    {% if calendar_date._is_selected %}
+      case when ${is_active} = 1 then ${worker_id} end
+     {% elsif calendar_month._is_selected %}
+       case when ${was_active_end_of_month} = 1 or ${is_active_today} = 1 then ${worker_id} end
+     {% elsif calendar_quarter._is_selected %}
+       case when ${was_active_end_of_quarter} = 1 or ${is_active_today} = 1 then ${worker_id} end
+     {% elsif calendar_year._is_selected %}
+       case when ${was_active_end_of_year} = 1 or ${is_active_today} = 1  then ${worker_id} end
+    {% else %}
+    case when ${is_active_today} = 1 then ${worker_id} end
+    {% endif %};;
+    description: "Count of active workers (worker ID) on the selected date. If no date was selected, it shows the total active workers (worker ID)"
   }
 
   measure: count_all_terminations {
-    label: "Terminated Workers (Total)"
+    label: "Terminated Workers"
     group_label: "Headcount - Terminations"
     type: count_distinct
-    sql: CASE WHEN ${is_terminated} = 1 THEN ${worker_id} END ;;
-    description: "Total count of workers terminated historically."
+    sql:
+    {% if calendar_date._is_selected %}
+      case when ${is_termination_day} = 1 then ${worker_id} end
+     {% elsif calendar_month._is_selected %}
+       case when ${was_terminated_this_month} = 1 then ${worker_id} end
+     {% elsif calendar_quarter._is_selected %}
+       case when ${was_terminated_this_quarter} = 1 then ${worker_id} end
+     {% elsif calendar_year._is_selected %}
+       case when ${was_terminated_this_year} = 1 then ${worker_id} end
+    {% else %}
+    case when ${is_termination_day} = 1 then ${worker_id} end
+    {% endif %};;
+    description: "Count of terminated workers (worker ID) on the selected date. If no date was selected, it shows the total terminated workers (worker ID)"
   }
+
 
   measure: count_month_terminations {
     label: "Terminated Workers (Month)"
@@ -190,6 +225,14 @@ view: fact_daily_workers {
     type: count_distinct
     sql: CASE WHEN ${was_terminated_this_year} = 1 THEN ${worker_id} END ;;
     description: "Count of workers terminated year-to-date."
+  }
+
+  measure: count_last_12_months_terminations {
+    label: "Terminated Workers (Last 12 months)"
+    group_label: "Headcount - Terminations"
+    type: count_distinct
+    sql: CASE WHEN ${was_terminated_last_12_months} = 1 THEN ${worker_id} END ;;
+    description: "Count of workers terminated last 12 months."
   }
 
   ## --- ACTIVE WORKERS AT PERIOD START ---
@@ -242,6 +285,18 @@ view: fact_daily_workers {
     description: "Count of workers active at the beginning of the year."
   }
 
+  measure: average_headcount_year {
+    label: "Active Workers (Year Average)"
+    group_label: "Headcount - Active"
+    type: number
+    sql: (
+      (${count_current_active_workers} + ${count_active_workers_beginning_of_year}) / 2
+    ) ;;
+    description: "Average of current workers and workers at the beginning of the year."
+    value_format_name: "decimal_0"
+  }
+
+
   measure: count_voluntary_terminations {
     label: "Voluntary Terminations"
     group_label: "Headcount - Terminations"
@@ -280,6 +335,30 @@ view: fact_daily_workers {
     type: count_distinct
     sql: CASE WHEN ${termination_type} = 'Voluntary' AND ${termination_impact} = 'Regrettable' AND ${was_terminated_this_month} = 1 THEN ${worker_id} END ;;
     description: "Count of voluntary and regrettable terminations."
+  }
+
+  measure: ytd_attrition_pct {
+    label: "YTD Attrition (%)"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE ${count_year_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "Year-to-date attrition rate, calculated as YTD terminations divided by average headcount."
+  }
+
+  measure: ytd_retention_pct {
+    label: "YTD Retention (%)"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE 1 - ${count_year_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "Year-to-date retention rate, calculated as 1 - (YTD terminations divided by average headcount)."
   }
 
 #}
