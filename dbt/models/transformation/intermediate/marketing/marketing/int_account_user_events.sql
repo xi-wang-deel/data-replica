@@ -31,9 +31,9 @@ braze_events as (
 hubspot_events as (
     select * from {{ ref('int_hubspot_touchpoints') }}
     where
-        event_action is not null       
+        event_action is not null
     {% if is_incremental() %}
-        and last_modified_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa1
+        and last_modified_at > dateadd('day', -1, (select max(event_at)::date from {{ this }} )) -- noqa1
     {% endif %}
 ),
 
@@ -52,6 +52,8 @@ hubspot_events_with_account_users as (
         event_label,
         event_engagement_level,
         event_override_attribute,
+        event_host,
+        event_asset,
         products_of_interest as event_products_of_interest,
         event_at::timestamp_tz as event_at,
         event_date,
@@ -74,6 +76,8 @@ amplitude_events_with_account_users as (
         event_label,
         null as event_engagement_level,
         event_override_attribute,
+        event_host,
+        event_asset,
         event_products_of_interest,
         event_at::timestamp_tz as event_at,
         event_date,
@@ -96,6 +100,8 @@ braze_events_with_account_users as (
         event_label,
         null as event_engagement_level,
         event_override_attribute,
+        event_host,
+        event_asset,
         event_products_of_interest,
         event_at::timestamp_tz as event_at,
         event_date,

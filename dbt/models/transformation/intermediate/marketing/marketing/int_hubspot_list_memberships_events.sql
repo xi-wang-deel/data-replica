@@ -48,6 +48,7 @@ final as (
                 then 'content_syndication'
         end as event_category,
         null as event_override_attribute,
+        l.list_name as event_asset,
 
         -- Dates
         lm.added_at::date as event_date,

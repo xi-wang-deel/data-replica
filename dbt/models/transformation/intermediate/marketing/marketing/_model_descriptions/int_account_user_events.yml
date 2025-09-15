@@ -5,10 +5,10 @@ models:
     config:
       group: marketing
     description: |
-      
+
       This model consolidates and transforms data from multiple sources to provide a comprehensive view of user actions and engagement.
       Its event-based structure facilitates the creation of a detailed, chronological timeline of interactions, enabling precise tracking of user behavior across marketing and sales touch-points.
-      Each action is classified into specific event types, allowing for clear segmentation and analysis of engagement patterns. 
+      Each action is classified into specific event types, allowing for clear segmentation and analysis of engagement patterns.
 
     columns:
       - name: unique_key
@@ -21,10 +21,6 @@ models:
       - name: account_user_id
         description: |
           {{ doc("int_account_users__account_user_id") }}
-
-      - name: account_id
-        description: |
-          {{ doc("int_account_users__account_id") }}
 
       - name: event_category
         description: |
@@ -42,6 +38,10 @@ models:
         data_tests:
           - not_null
 
+      - name: event_date
+        description: |
+          {{ doc("int_account_user_events__event_at") }}
+
       - name: event_label
         description: |
           {{ doc("int_account_user_events__event_label") }}
@@ -49,10 +49,6 @@ models:
       - name: event_engagement_level
         description: |
           {{ doc("int_account_user_events__event_engagement_level") }}
-
-      - name: event_unique_key
-        description: |
-          {{ doc("int_account_user_events__event_unique_key") }}
 
       - name: event_products_of_interest
         description: |
@@ -89,3 +85,15 @@ models:
       - name: last_modified_at
         description: |
           {{ doc("int_hubspot_touchpoints__last_modified_at") }}
+
+      - name: event_host
+        description: |
+          {{ doc("int_lead_scoring_events__event_host") }}
+
+      - name: event_asset
+        description: |
+          {{ doc("int_lead_scoring_events__event_asset") }}
+
+      - name: event_override_key
+        description: |
+          {{ doc("int_account_user_events__event_override_key") }}

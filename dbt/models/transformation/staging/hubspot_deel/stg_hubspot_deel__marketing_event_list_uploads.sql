@@ -23,6 +23,8 @@ with final as (
         lower(property_utm_source) as utm_source,
         lower(property_utm_content) as utm_content,
         lower(property_utm_term) as utm_term,
+        case when event_type like 'partner%' then 'partner' else 'deel' end as event_host,
+        event_name as event_asset,
         lower(property_product_s__of_interest) as products_of_interest,
 
         -- Timestamps

@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__marketing_events_attendances_event_attended_at") }}
 
+      - name: event_date
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_events_attendances_event_attended_at") }}
+
       - name: event_label
         description: |
           {{ doc("stg_hubspot_deel__marketing_events_attendances_event_label") }}
@@ -63,3 +67,19 @@ models:
       - name: utm_place
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_utm_place") }}
+
+      - name: event_host
+        description: |
+          {{ doc("int_lead_scoring_events__event_host") }}
+
+      - name: event_asset
+        description: |
+          {{ doc("int_lead_scoring_events__event_asset") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_hubspot_webinar_events_created_at") }}
+
+      - name: products_of_interest
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_products_of_interest") }}

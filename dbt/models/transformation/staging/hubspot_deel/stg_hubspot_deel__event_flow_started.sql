@@ -28,6 +28,7 @@ with raw as (
         'page_clicked' as event_action,
         'navattic_demo' as event_category,
         null as event_override_attribute,
+        lower(property_ue_project_name) as event_asset,
 
         -- Dates
         occurredat::date as event_date,

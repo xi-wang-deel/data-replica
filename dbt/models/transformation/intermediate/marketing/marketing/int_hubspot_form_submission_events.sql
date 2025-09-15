@@ -105,6 +105,8 @@ form_submissions as (
         'form_submitted' as event_action,
         bs.form_name as event_label,
         null as event_override_attribute,
+        null as event_host,
+        event_category as event_asset,
         coalesce(bs.products_of_interest, gtpm.primary_product_codes) as products_of_interest,
 
         -- Dates
@@ -151,6 +153,8 @@ content_downloads as (
         'content_downloaded' as event_action,
         bs.content_name as event_label,
         null as event_override_attribute,
+        null as event_host,
+        bs.content_name as event_asset,
         cfpm.products_of_interest,
 
         -- Dates

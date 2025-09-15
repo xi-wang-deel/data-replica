@@ -70,6 +70,8 @@ unioned as (
         utm_term,
         utm_place,
         content_name,
+        event_host,
+        event_asset,
         products_of_interest,
         event_action,
         event_category,
@@ -92,6 +94,8 @@ unioned as (
         utm_term,
         null as utm_place,
         null as content_name,
+        event_host,
+        event_asset,
         products_of_interest,
         event_action,
         event_category,
@@ -114,6 +118,8 @@ unioned as (
         utm_term,
         utm_place,
         null as content_name,
+        event_host,
+        event_asset,
         products_of_interest,
         event_action,
         event_category,
@@ -136,6 +142,8 @@ unioned as (
         null as utm_term,
         null as utm_place,
         null as content_name,
+        null as event_host,
+        event_asset,
         null as products_of_interest,
         event_action,
         event_category,
@@ -158,6 +166,8 @@ unioned as (
         null as utm_term,
         null as utm_place,
         null as content_name,
+        null as event_host,
+        event_asset,
         products_of_interest,
         event_action,
         event_category,
@@ -193,7 +203,7 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(
             ['account_user_id', 'event_action', 'event_category', 'event_engagement_level', 'event_label', 'event_at']
-        ) }}as unique_key,
+        ) }} as unique_key,
         *
     from with_account_users
 )

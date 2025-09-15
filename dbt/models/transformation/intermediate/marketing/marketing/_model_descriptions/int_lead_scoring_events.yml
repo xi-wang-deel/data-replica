@@ -5,8 +5,8 @@ models:
     config:
       group: marketing
     description: |
-      
-      This model reconciles and scores all lead scoring events. 
+
+      This model reconciles and scores all lead scoring events.
 
     columns:
       - name: unique_key
@@ -97,3 +97,11 @@ models:
           {{ doc("int_lead_scoring_events__event_lifecycle_status") }}
         data_tests:
           - not_null
+
+      - name: event_host
+        description: |
+          {{ doc("int_lead_scoring_events__event_host") }}
+
+      - name: event_asset
+        description: |
+          {{ doc("int_lead_scoring_events__event_asset") }}

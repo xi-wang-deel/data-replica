@@ -64,6 +64,8 @@ integration_events_with_contacts as (
         null as utm_source,
         null as utm_content,
         null as utm_term,
+        'deel' as event_host,
+        e.event_label as event_asset,
         null as products_of_interest,
 
         -- Timestamps
@@ -88,6 +90,8 @@ manual_uploads_events_with_contacts as (
         e.utm_source,
         e.utm_content,
         e.utm_term,
+        e.event_host,
+        e.event_asset,
         e.products_of_interest,
 
         -- Timestamps
@@ -123,6 +127,8 @@ formatted as (
         utm_content,
         utm_term,
         null as utm_place,
+        event_host,
+        event_asset,
         products_of_interest,
 
         -- Dates

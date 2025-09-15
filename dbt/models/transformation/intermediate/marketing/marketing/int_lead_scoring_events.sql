@@ -44,7 +44,7 @@ revenue_streams as (
     select * from {{ ref('stg_deel_revenue__revenue_streams') }}
 ),
 
- -- Extract dates where each account + product had revenue
+-- Extract dates where each account + product had revenue
 revenue_by_product_daily as (
     select
         r.account_id,
@@ -72,13 +72,15 @@ events_unioned as (
         event_action,
         event_label,
         event_engagement_level,
+        event_host,
+        event_asset,
         event_products_of_interest,
         event_at,
         event_date
     from account_user_events
-    
-    union
-    
+
+    union distinct
+
     select
         unique_key,
         account_user_id,
@@ -94,6 +96,8 @@ events_unioned as (
         event_action,
         event_label,
         event_engagement_level,
+        null as event_host,
+        event_category as event_asset,
         event_products_of_interest,
         event_at,
         event_date
@@ -111,7 +115,8 @@ events_cleaned as (
             on eu.account_user_id = au.account_user_id
         left join primary_products as pp
             on eu.event_products_of_interest = pp.primary_product_code
-    where au.has_excluded_email_domain = false
+    where
+        au.has_excluded_email_domain = false
         or (au.is_personal_email and eu.event_category = 'immigration_direct')
 ),
 
@@ -123,12 +128,14 @@ events_with_revenue_dates as (
         max(rd.revenue_date) as max_account_revenue_date
     from events_cleaned as eu
         left join revenue_by_product_daily as rd
-            on eu.account_id = rd.account_id
-            and rd.revenue_date < eu.event_at::date
+            on
+                eu.account_id = rd.account_id
+                and rd.revenue_date < eu.event_at::date
         left join revenue_by_product_daily as rpd
-            on eu.account_id = rpd.account_id
-            and eu.event_primary_product_code = rpd.primary_product_code
-            and rpd.revenue_date < eu.event_at::date
+            on
+                eu.account_id = rpd.account_id
+                and eu.event_primary_product_code = rpd.primary_product_code
+                and rpd.revenue_date < eu.event_at::date
     group by all
 ),
 
@@ -142,13 +149,16 @@ events_scored as (
             when last_account_revenue_date_diff > 180 or last_account_revenue_date_diff is null
                 then 'new_logo'
             -- for general we can't know the product, so we can't know if it's a cross-sell or expansion
-            when last_account_revenue_date_diff <= 180
-                and event_primary_product_code = 'general'
+            when
+                last_account_revenue_date_diff <= 180
+                and ewrd.event_primary_product_code = 'general'
                 then 'existing_business_general'
-            when last_account_revenue_date_diff <= 180
+            when
+                last_account_revenue_date_diff <= 180
                 and (last_product_revenue_date_diff > 180 or last_product_revenue_date_diff is null)
                 then 'cross_sell'
-            when last_account_revenue_date_diff <= 180
+            when
+                last_account_revenue_date_diff <= 180
                 and last_product_revenue_date_diff <= 180
                 then 'expansion'
         end as event_lifecycle_status,
@@ -160,9 +170,10 @@ events_scored as (
         mql.marketing_qualified_reason_group
     from events_with_revenue_dates as ewrd
         left join scores as s
-            on ewrd.event_override_key = s.event_override_key
-            and ewrd.event_date >= s.start_date
-            and ewrd.event_date <= coalesce(s.end_date, current_date())
+            on
+                ewrd.event_override_key = s.event_override_key
+                and ewrd.event_date >= s.start_date
+                and ewrd.event_date <= coalesce(s.end_date, current_date())
         left join mql_reasons as mql
             on ewrd.event_category = mql.event_category
 ),
@@ -184,6 +195,8 @@ final as (
         event_action,
         event_label,
         event_engagement_level,
+        event_host,
+        event_asset,
         event_primary_product_code as products_of_interest,
         marketing_qualified_reason,
         marketing_qualified_reason_group,
@@ -194,7 +207,7 @@ final as (
 
         -- Timestamps
         event_at
-        
+
     from events_scored
     where event_score > 0
 )

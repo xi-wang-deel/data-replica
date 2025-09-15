@@ -15,7 +15,8 @@ with emails_opened as (
     from {{ ref('stg_braze__email_open') }}
     where campaign_id is not null
     -- Filter out events that are less than 30 minutes apart
-    qualify datediff('minutes',  previous_open_time, open_time) >= 30
+    qualify
+        datediff('minutes', previous_open_time, open_time) >= 30
         or previous_open_time is null
 ),
 
@@ -26,7 +27,8 @@ emails_clicked as (
     from {{ ref('stg_braze__email_click') }}
     where campaign_id is not null
     -- Filter out events that are less than 30 minutes apart
-    qualify datediff('minutes',  previous_click_time, click_time) >= 30
+    qualify
+        datediff('minutes', previous_click_time, click_time) >= 30
         or previous_click_time is null
 ),
 
@@ -37,13 +39,15 @@ banners_clicked as (
     from {{ ref('stg_braze__contentcard_click') }}
     where campaign_id is not null
     -- Filter out events that are less than 30 minutes apart
-    qualify datediff('minutes',  previous_click_time, click_time) >= 30
+    qualify
+        datediff('minutes', previous_click_time, click_time) >= 30
         or previous_click_time is null
 ),
 
 marketing_campaigns as (
     select * from {{ ref('int_tmp_marketing_campaigns') }}
-    where utm_source = 'braze'
+    where
+        utm_source = 'braze'
         and marketing_program = 'customer_braze_communications'
         and campaign_id is not null
 ),
@@ -57,7 +61,7 @@ email_events as (
         external_user_id,
         open_time::timestamp_ntz as event_at,
         'email_opened' as event_action,
-        campaign_id,
+        campaign_id
     from emails_opened
 
     union all
@@ -66,7 +70,7 @@ email_events as (
         external_user_id,
         click_time::timestamp_ntz as event_at,
         'email_clicked' as event_action,
-        campaign_id,
+        campaign_id
     from emails_clicked
 ),
 
@@ -80,10 +84,12 @@ email_events_mapped as (
         'newsletter' as event_category,
         mc.campaign_name as event_label,
         null as event_override_attribute,
+        null as event_host,
+        mc.campaign_name as event_asset,
         nullif(mc.primary_product_code, 'no_primary_product_attributed') as event_products_of_interest
     from email_events as eu
-    inner join marketing_campaigns as mc
-        on eu.campaign_id = mc.campaign_id
+        inner join marketing_campaigns as mc
+            on eu.campaign_id = mc.campaign_id
     where mc.campaign_name like '%newsletter%'
 
 ),
@@ -95,13 +101,15 @@ banner_events_mapped as (
         bc.click_time::timestamp_ntz as event_at,
         bc.click_time::date as event_date,
         'banner_clicked' as event_action,
-        null event_category,
+        null as event_category,
         mc.campaign_name as event_label,
         null as event_override_attribute,
+        null as event_host,
+        mc.campaign_name as event_asset,
         nullif(mc.primary_product_code, 'no_primary_product_attributed') as event_products_of_interest
     from banners_clicked as bc
-    inner join marketing_campaigns as mc
-        on bc.campaign_id = mc.campaign_id
+        inner join marketing_campaigns as mc
+            on bc.campaign_id = mc.campaign_id
 ),
 
 events_unioned as (

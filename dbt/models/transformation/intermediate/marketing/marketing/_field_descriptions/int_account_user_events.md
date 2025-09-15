@@ -37,3 +37,7 @@ A user is considered `existing` if their account generated revenue within the 6 
 {% docs int_account_user_events__event_products_of_interest %}
 List of primary products associated with the event.
 {% enddocs %}
+
+{% docs int_account_user_events__event_override_key %}
+Surrogate key of ['event_action', 'event_category', 'event_override_attribute'], for score overrides
+{% enddocs %}

@@ -10,7 +10,7 @@
 
 with events as (
     select * from {{ ref('stg_hubspot_deel__marketing_event_list_uploads') }}
-     -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
+    -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
     where event_at::date <= current_date
 ),
 
@@ -43,6 +43,8 @@ signups as (
         utm_source,
         utm_content,
         utm_term,
+        null as event_host,
+        null as event_asset,
         products_of_interest,
 
         -- Timestamps
@@ -78,6 +80,8 @@ attendances as (
         utm_source,
         utm_content,
         utm_term,
+        case when event_type like 'partner%' then 'partner' else 'deel' end as event_host,
+        event_name as event_asset,
         products_of_interest,
 
         -- Timestamps
@@ -102,7 +106,7 @@ downloads as (
 
         -- Strings
         'content_downloaded' as event_action,
-        'partner_contributed'  as event_category,
+        'partner_contributed' as event_category,
         null as event_engagement_level,
         event_name as event_label,
         null as event_override_attribute,
@@ -111,6 +115,8 @@ downloads as (
         utm_source,
         utm_content,
         utm_term,
+        'partner' as event_host,
+        event_name as event_asset,
         products_of_interest,
 
         -- Timestamps

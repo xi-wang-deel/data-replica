@@ -30,6 +30,10 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__list_memberships_added_at") }}
 
+      - name: event_date
+        description: |
+          {{ doc("stg_hubspot_deel__list_memberships_added_at") }}
+
       - name: event_label
         description: |
           {{ doc("stg_hubspot_deel__lists_list_name") }}
@@ -45,3 +49,7 @@ models:
       - name: event_override_attribute
         description: |
           {{ doc("int_hubspot_form_submission_events_event_override_attribute") }}
+
+      - name: event_asset
+        description: |
+          {{ doc("int_lead_scoring_events__event_asset") }}

@@ -33,10 +33,30 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__event_flow_started__event_step_name") }}
 
-      - name: event_products_of_interest
+      - name: products_of_interest
         description: |
-          {{ doc("stg_hubspot_deel__event_flow_started__event_products_of_interest") }}
+          {{ doc("stg_hubspot_deel__event_flow_started__products_of_interest") }}
 
       - name: event_at
         description: |
           {{ doc("stg_hubspot_deel__event_flow_started__event_at") }}
+
+      - name: event_date
+        description: |
+          {{ doc("stg_hubspot_deel__event_flow_started__event_date") }}
+
+      - name: event_override_attribute
+        description: |
+          {{ doc("stg_hubspot_deel__event_flow_started__event_override_attribute") }}
+
+      - name: event_category
+        description: |
+          {{ doc("stg_hubspot_deel__event_flow_started__event_category") }}
+
+      - name: event_asset
+        description: |
+          {{ doc("stg_hubspot_deel__event_flow_started__event_project_name") }}
+
+      - name: event_action
+        description: |
+          {{ doc("stg_hubspot_deel__event_flow_started__event_action") }}

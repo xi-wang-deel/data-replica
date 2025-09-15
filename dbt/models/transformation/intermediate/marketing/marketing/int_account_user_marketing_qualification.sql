@@ -13,7 +13,7 @@
 {% set demo_lookback_window = 30 %}
 {% set other_lookback_window = 90 %}
 {% set attributes =
-    ['marketing_qualified_reason', 'marketing_qualified_reason_group', 'event_lifecycle_status', 'event_category', 'event_engagement_level', 'products_of_interest', 'event_label', 'utm_campaign', 'utm_medium', 'utm_source', 'utm_content', 'utm_term']
+    ['marketing_qualified_reason', 'marketing_qualified_reason_group', 'event_lifecycle_status', 'event_category', 'event_engagement_level', 'event_host', 'event_asset', 'products_of_interest', 'event_label', 'utm_campaign', 'utm_medium', 'utm_source', 'utm_content', 'utm_term']
 %}
 
 
@@ -27,12 +27,15 @@ account_users as (
 ),
 
 -- Historical contacts and leads who were MQLed before we started Lead Scoring in Snowflake
+-- sqlfluff: disable=LT02
 marketing_qualified_historical as (
     select
         au.account_user_id,
         cb.sales_ready_at as marketing_qualified_at,
         cb.mql_reason as marketing_qualified_reason,
         cb.mql_reason_details as event_category,
+        null as event_host,
+        null as event_asset,
         cb.mql_product_category as products_of_interest,
         cb.utm_campaign,
         cb.utm_medium,
@@ -52,6 +55,8 @@ marketing_qualified_historical as (
         lb.sales_ready_at as marketing_qualified_at,
         lb.mql_reason as marketing_qualified_reason,
         lb.mql_reason_details as event_category,
+        null as event_host,
+        null as event_asset,
         lb.mql_product_category as products_of_interest,
         lb.utm_campaign,
         lb.utm_medium,
@@ -65,6 +70,7 @@ marketing_qualified_historical as (
         lb.sales_ready_date < '{{ start_date }}'
         and lb.contact_id is null
 ),
+-- sqlfluff: enable=LT02
 
 open_opportunities as (
     select * from {{ ref('stg_salesforce_deel__opportunities_daily') }}
@@ -101,6 +107,8 @@ with_previous_events as (
         current_event.event_category,
         current_event.event_engagement_level,
         current_event.event_label,
+        current_event.event_host,
+        current_event.event_asset,
         current_event.products_of_interest,
         current_event.event_lifecycle_status,
         current_event.event_score,

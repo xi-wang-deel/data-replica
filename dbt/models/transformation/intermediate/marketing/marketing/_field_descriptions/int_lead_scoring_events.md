@@ -11,3 +11,16 @@ The lifecycle status of the lead scoring event at the time of the event as:
 - Expansion: if the account has revenue in less than 180 days ago and the revenue product is the same as the product of event.
 - General: if the account has revenue in less than 180 days ago but the product of the event can't be determined.
 {% enddocs %}
+
+{% docs int_lead_scoring_events__event_host%}
+For physical events (tradeshows, hosted events, webinars), the host of the event (deel, partner)
+{% enddocs %}
+
+{% docs int_lead_scoring_events__event_asset%}
+Standardised free text field with content depending on reason:
+- Content Download → exact title (e.g. “payroll_compliance_guide_2025”)
+- Interactive Tool → product/tool name (e.g. “global_hiring_calculator”)
+- Event/Webinar/Tradeshow → official name (“unleash_americas_2025”)
+{% enddocs %}
+
+

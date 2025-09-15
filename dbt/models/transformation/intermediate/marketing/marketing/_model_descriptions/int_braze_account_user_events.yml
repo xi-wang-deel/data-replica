@@ -5,7 +5,7 @@ models:
     config:
       group: marketing
     description: |
-      
+
       This model stores Braze events that are used to score leads.
 
     columns:
@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("int_braze_account_user_events__event_at") }}
 
+      - name: event_date
+        description: |
+          {{ doc("int_braze_account_user_events__event_at") }}
+
       - name: event_label
         description: |
           {{ doc("int_braze_account_user_events__event_label") }}
@@ -47,3 +51,15 @@ models:
       - name: last_modified_at
         description: |
           {{ doc("int_hubspot_touchpoints__last_modified_at") }}
+
+      - name: event_host
+        description: |
+          {{ doc("int_lead_scoring_events__event_host") }}
+
+      - name: event_asset
+        description: |
+          {{ doc("int_lead_scoring_events__event_asset") }}
+
+      - name: account_user_id
+        description: |
+          {{ doc("int_account_users__account_user_id") }}

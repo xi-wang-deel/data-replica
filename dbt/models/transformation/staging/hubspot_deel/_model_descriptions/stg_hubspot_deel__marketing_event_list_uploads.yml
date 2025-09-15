@@ -7,7 +7,7 @@ models:
      group: marketing
    description: |
      Table storing Deel and Partner marketing event attendance and registration records.
-   
+
    columns:
      - name: list_upload_id
        description: |
@@ -24,10 +24,6 @@ models:
        description: |
          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_event_name") }}
 
-     - name: event_engagement_level
-       description: |
-         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_event_engagement_level") }}
-
      - name: event_at
        description: |
          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_event_at") }}
@@ -41,3 +37,43 @@ models:
          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_created_at") }}
        data_tests:
          - not_null
+
+     - name: utm_campaign
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_utm_campaign") }}
+
+     - name: utm_medium
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_utm_medium") }}
+
+     - name: utm_source
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_utm_source") }}
+
+     - name: event_type
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_event_type") }}
+
+     - name: event_host
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_event_host") }}
+
+     - name: event_asset
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_event_asset") }}
+
+     - name: engagement_level
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_engagement_level") }}
+
+     - name: products_of_interest
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_products_of_interest") }}
+
+     - name: utm_content
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_utm_content") }}
+
+     - name: utm_term
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_utm_term") }}

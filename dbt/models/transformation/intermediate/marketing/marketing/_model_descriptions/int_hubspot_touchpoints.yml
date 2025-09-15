@@ -29,6 +29,10 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}
 
+      - name: event_date
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}
+
       - name: event_category
         description: |
           {{ doc("int_hubspot_form_submission_events_event_category") }}
@@ -80,3 +84,23 @@ models:
       - name: last_modified_at
         description: |
           {{ doc("int_hubspot_touchpoints__last_modified_at") }}
+
+      - name: account_user_id
+        description: |
+          {{ doc("int_account_users__account_user_id") }}
+
+      - name: event_engagement_level
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_engagement_level") }}
+
+      - name: event_host
+        description: |
+          {{ doc("int_lead_scoring_events__event_host") }}
+
+      - name: event_asset
+        description: |
+          {{ doc("int_lead_scoring_events__event_asset") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_hubspot_webinar_events_created_at") }}
