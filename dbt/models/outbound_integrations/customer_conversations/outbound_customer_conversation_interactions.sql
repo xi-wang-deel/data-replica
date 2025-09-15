@@ -113,21 +113,27 @@ final as (
         ) as initiator,
         case
             when c.channel = 'deel_ai' then 'Deel'
+            -- If sender is from Deel and at least 1 worker or client is in the audience, do not include Deel in the audience
             when c.channel = 'gong' or senders.is_deel = true -- Handle Gong cases as sender is always null
                 then
                     case
                         when audience.has_worker_profile_category and audience.has_client_profile_category then 'Client and Worker'
                         when audience.has_worker_profile_category then 'Worker'
-                        when audience.has_client_profile_category then 'Client'
+                        -- If no profile categories of the audience are known, default to Client
+                        when audience.has_client_profile_category or array_size(coalesce(audience.audience_profile_categories, [])) = 0 then 'Client'
                         when c.channel != 'gong' and audience.has_deel_profile_category then 'Deel'
                     end
-            when senders.is_deel = false and senders.profile_category = 'client'
+            -- If the sender is a client, do not include client in the audience
+            when senders.is_deel = false
                 then
                     case
-                        when audience.has_deel_profile_category and audience.has_worker_profile_category then 'Deel and Worker'
-                        when audience.has_deel_profile_category then 'Deel'
+                        when
+                            senders.profile_category = 'client' and audience.has_deel_profile_category and audience.has_worker_profile_category
+                            then 'Deel and Worker'
+                        else 'Deel'
                     end
-            when senders.is_deel = false and senders.profile_category = 'worker' and audience.has_deel_profile_category then 'Deel'
+            -- If the sender is a worker OR unknown, but definitely not from Deel, then audience = Deel.
+            -- This is because we do not factor-in worker -> client interactions
             else 'TBD'
         end as audience_category,
         audience.audience_profile_categories,

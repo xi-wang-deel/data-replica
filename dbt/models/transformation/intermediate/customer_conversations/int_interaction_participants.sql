@@ -106,7 +106,7 @@ with interactions_flattened as (
         i.organization_id,
         f.value::string as participant_email,
         f.value::string ilike '%@deel.co%' as is_deel,
-        false as is_sender
+        f.value::string = i.sender_email as is_sender
     from {{ ref('int_gainsight_interactions') }} as i,
         lateral flatten(input => i.participants_array) as f
 

@@ -23,7 +23,8 @@ with tasks as (
         to_timestamp_ntz(b.created_at) as end_at,
         a.description::string as interaction,
         interaction || ' ' || coalesce(em.from_address, '') || ' ' || coalesce(em.to_address, '') || ' '
-        || coalesce(em.cc_address, '') || ' ' || coalesce(em.bcc_address, '') as string_for_email_extraction,
+        || coalesce(em.cc_address, '') || ' ' || coalesce(em.bcc_address, '')
+        || ' ' || coalesce(c.email, '') || ' ' || coalesce(d.account_user_email, '') as string_for_email_extraction,
         'https://deel.lightning.force.com/lightning/r/Task/' || a.activity_id::string || '/view' as url,
         b.activity_owner_role,
         c.email as activity_owner_email,
@@ -51,10 +52,12 @@ unique_emails as (
 
     select
         t.*,
-        regexp_substr(f.value::string, '[a-za-z0-9._%+-]+@[a-za-z0-9.-]+\.[a-za-z]{2,}') as email_address_extract
+        split(regexp_substr(f.value::string, '[a-za-z0-9._%+-]+@[a-za-z0-9.-]+\.[a-za-z]{2,}'), ' ')[0]::string as email_address_extract
     from tasks as t,
         lateral flatten(
-            input => array_distinct(regexp_substr_all(t.string_for_email_extraction, '<[^<>]*[a-za-z0-9._%+-]+@[a-za-z0-9.-]+\.[a-za-z]{2,}[^<>]*>'))
+            input => array_distinct(
+                regexp_substr_all(t.string_for_email_extraction, '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}([^A-Za-z0-9._%+-]|$)')
+            )
         ) as f
     where
         f.value is not null
