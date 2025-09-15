@@ -26,6 +26,7 @@ paid_search_platform_stats_and_conversions as (
         coalesce(ps.marketing_program, c.marketing_program) as marketing_program,
         coalesce(ps.traffic_source, c.traffic_source) as traffic_source,
         coalesce(c.utm_campaign, ps.campaign_join_key) as utm_campaign,
+        coalesce(c.utm_content, ps.ad_group_id) as utm_content,
         coalesce(c.utm_term, ps.keyword) as keyword,
         coalesce(ps.num_clicks, 0) as num_clicks,
         coalesce(ps.num_impressions, 0) as num_impressions,
@@ -56,12 +57,13 @@ paid_search_keywords_platform_stats_enriched as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['traffic_date', 'marketing_program', 'traffic_source','utm_campaign','keyword'
+        {{ dbt_utils.generate_surrogate_key(['traffic_date', 'marketing_program', 'traffic_source','utm_campaign','utm_content','keyword'
         , 'business_unit', 'primary_product_code']) }} as unique_key,
         traffic_date,
         marketing_program,
         traffic_source,
         utm_campaign,
+        utm_content,
         keyword,
         business_unit,
         primary_product_code,

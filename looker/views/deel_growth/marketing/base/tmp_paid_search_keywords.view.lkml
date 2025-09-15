@@ -55,6 +55,12 @@ view: tmp_paid_search_keywords {
     sql: ${TABLE}."UTM_CAMPAIGN" ;;
   }
 
+  dimension: utm_content {
+    group_label: "Keyword | UTM Params"
+    type: string
+    sql: ${TABLE}."UTM_CONTENT" ;;
+  }
+
   dimension: keyword {
     group_label: "Keyword | UTM Params"
     type: string

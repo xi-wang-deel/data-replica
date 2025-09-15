@@ -28,6 +28,7 @@ bing_paid_keyword_data as (
         bdp.traffic_date,
         'bing' as utm_source,
         bdp.campaign_id,
+        bdp.ad_group_id,
         {{ dbt_utils.generate_surrogate_key(['bdp.campaign_id', 'utm_source']) }} as marketing_campaign_unique_key,
         lower(bkh.keyword) as keyword,
         sum(bdp.cost) as cost,
@@ -46,6 +47,7 @@ google_paid_keyword_data as (
         traffic_date,
         'google' as utm_source,
         campaign_id,
+        ad_group_id,
         {{ dbt_utils.generate_surrogate_key(['campaign_id', 'utm_source']) }} as marketing_campaign_unique_key,
         lower(keyword) as keyword,
         sum(cost) as cost,
@@ -72,6 +74,7 @@ keyword_data_enriched as (
         kd.utm_source as traffic_source,
         kd.marketing_campaign_unique_key,
         kd.campaign_id,
+        kd.ad_group_id,
         campaign_join_key,
         kd.keyword::varchar as keyword,
         sum(kd.cost) as cost,
@@ -86,7 +89,7 @@ keyword_data_enriched as (
 final as (
     select
         cast({{ dbt_utils.generate_surrogate_key(['traffic_date', 'marketing_program', 'traffic_source'
-        , 'campaign_join_key', 'keyword']) }} as varchar) as unique_key,
+        , 'campaign_join_key', 'ad_group_id', 'keyword']) }} as varchar) as unique_key,
         *
     from keyword_data_enriched
 )

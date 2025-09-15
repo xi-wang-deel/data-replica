@@ -13,6 +13,7 @@ with final as (
         date as traffic_date,
         keyword_text as keyword,
         campaign_id,
+        cast(ad_group_id as varchar) as ad_group_id,
         clicks as num_clicks,
         impressions as num_impressions,
         cost_micros / 1000000 as cost

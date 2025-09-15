@@ -35,6 +35,7 @@ opportunity_metrics as (
         marketing_program,
         coalesce(utm_source, 'no_traffic_source_attributed') as traffic_source,
         coalesce(utm_campaign, 'no_campaign_attributed') as utm_campaign,
+        coalesce(utm_content, 'no_campaign_attributed') as utm_content,
         coalesce(utm_term, 'no_utm_term_attributed') as utm_term,
         -- ensure per-Opportunity-per-Product sums to 1; used in acquisition_marketing_performance_product_daily.
         sum(opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified,
@@ -52,6 +53,7 @@ prospect_metrics as (
         coalesce(utm_source, 'no_traffic_source_attributed') as traffic_source,
         coalesce(utm_term, 'no_utm_term_attributed') as utm_term,
         coalesce(utm_campaign, 'no_campaign_attributed') as utm_campaign,
+        coalesce(utm_content, 'no_campaign_attributed') as utm_content,
         count(distinct prospect_id) as prospects,
         count(distinct iff(sales_working_at is not null, prospect_id, null)) as prospects_sales_working,
         count(distinct iff(first_demo_occurred_date is not null, prospect_id, null)) as prospects_demo_occurred,
@@ -63,14 +65,14 @@ prospect_metrics as (
 opportunity_metrics_with_unique_key as (
     select
         *,
-        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'marketing_program', 'traffic_source','utm_campaign','utm_term']) }} as unique_key
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'marketing_program', 'traffic_source','utm_campaign','utm_content','utm_term']) }} as unique_key
     from opportunity_metrics
 ),
 
 prospect_metrics_with_unique_key as (
     select
         *,
-        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'marketing_program', 'traffic_source','utm_campaign','utm_term']) }} as unique_key
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'marketing_program', 'traffic_source','utm_campaign','utm_content','utm_term']) }} as unique_key
     from prospect_metrics
 ),
 
@@ -80,6 +82,7 @@ ranges_unioned as (
         marketing_program,
         traffic_source,
         utm_campaign,
+        utm_content,
         utm_term,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
@@ -90,6 +93,7 @@ ranges_unioned as (
         marketing_program,
         traffic_source,
         utm_campaign,
+        utm_content,
         utm_term,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
@@ -103,6 +107,7 @@ ranges as (
         marketing_program,
         traffic_source,
         utm_campaign,
+        utm_content,
         utm_term,
         min(start_date) as start_date,
         max(end_date) as end_date
@@ -112,11 +117,12 @@ ranges as (
 
 date_spine as (
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date', 'r.marketing_program', 'r.traffic_source', 'r.utm_campaign', 'r.utm_term']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'r.marketing_program', 'r.traffic_source', 'r.utm_campaign', 'r.utm_content', 'r.utm_term']) }} as unique_key,
         d.date,
         r.marketing_program,
         r.traffic_source,
         r.utm_campaign,
+        r.utm_content,
         r.utm_term
     from
         date_base as d
@@ -131,6 +137,7 @@ final as (
         ds.marketing_program,
         ds.traffic_source,
         cast(ds.utm_campaign as varchar) as utm_campaign,
+        cast(ds.utm_content as varchar) as utm_content,
         cast(ds.utm_term as varchar) as utm_term,
         pm.prospects,
         pm.prospects_sales_working,
