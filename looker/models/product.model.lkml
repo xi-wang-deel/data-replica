@@ -1797,6 +1797,13 @@ explore: fact_role_assignments {
     relationship: many_to_one
     sql_on: ${fact_role_assignments.profile_id} = ${dim_profile.profile_id} ;;
   }
+
+  join: dim_organization {
+    type: left_outer
+    view_label: "Dim Organization"
+    relationship: many_to_one
+    sql_on: ${fact_role_assignments.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 # VALUE FORMATS
