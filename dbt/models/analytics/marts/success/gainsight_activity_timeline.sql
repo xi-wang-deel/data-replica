@@ -18,6 +18,7 @@ final as (
     select
         -- IDs
         activity_timeline_id,
+        activity_id,
         gong_conversation_key,
         organization_id,
         sf_owner_id,

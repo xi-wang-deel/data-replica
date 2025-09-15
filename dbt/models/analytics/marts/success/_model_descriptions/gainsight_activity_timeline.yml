@@ -14,6 +14,10 @@ models:
         data_tests:
           - unique
           - not_null
+        
+      - name: activity_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__activity_id") }}
       
       - name: gong_conversation_key
         description: |
