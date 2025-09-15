@@ -228,9 +228,8 @@
             inner join saas_revenue_streams as srs
                 on fr.revenue_stream_id = srs.revenue_stream_id
         where
-            fr.revenue_date >= dateadd(month, -2, date_trunc(month, current_date))
-            and fr.revenue_date < current_date
-            and fr.revenue_in_usd > 0
+            fr.revenue_in_usd > 0
+            and fr.revenue_date = current_date  -- real-time alert
         group by 1
     ),
 
