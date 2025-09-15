@@ -301,64 +301,245 @@ view: fact_daily_workers {
     label: "Voluntary Terminations"
     group_label: "Headcount - Terminations"
     type: count_distinct
-    sql: CASE WHEN ${termination_type} = 'Voluntary' AND ${was_terminated_this_month} = 1 THEN ${worker_id} END ;;
-    description: "Count of voluntary terminations."
+    sql:
+    {% if calendar_date._is_selected %}
+      case when ${is_termination_day} = 1 then ${worker_id} end
+     {% elsif calendar_month._is_selected %}
+       case when ${was_terminated_this_month} = 1 then ${worker_id} end
+     {% elsif calendar_quarter._is_selected %}
+       case when ${was_terminated_this_quarter} = 1 then ${worker_id} end
+     {% elsif calendar_year._is_selected %}
+       case when ${was_terminated_this_year} = 1 then ${worker_id} end
+    {% else %}
+    case when ${is_termination_day} = 1 then ${worker_id} end
+    {% endif %};;
+    filters: [termination_type: "Voluntary"]
   }
 
   measure: count_involuntary_terminations {
     label: "Involuntary Terminations"
     group_label: "Headcount - Terminations"
     type: count_distinct
-    sql: CASE WHEN ${termination_type} = 'Involuntary' AND ${was_terminated_this_month} = 1 THEN ${worker_id} END ;;
-    description: "Count of involuntary terminations."
+    sql:
+    {% if calendar_date._is_selected %}
+      case when ${is_termination_day} = 1 then ${worker_id} end
+     {% elsif calendar_month._is_selected %}
+       case when ${was_terminated_this_month} = 1 then ${worker_id} end
+     {% elsif calendar_quarter._is_selected %}
+       case when ${was_terminated_this_quarter} = 1 then ${worker_id} end
+     {% elsif calendar_year._is_selected %}
+       case when ${was_terminated_this_year} = 1 then ${worker_id} end
+    {% else %}
+    case when ${is_termination_day} = 1 then ${worker_id} end
+    {% endif %};;
+    filters: [termination_type: "Involuntary"]
   }
 
   measure: count_regrettable_terminations {
     label: "Regrettable Terminations"
     group_label: "Headcount - Terminations"
     type: count_distinct
-    sql: CASE WHEN ${termination_impact} = 'Regrettable' AND ${was_terminated_this_month} = 1 THEN ${worker_id} END ;;
-    description: "Count of regrettable terminations."
+    sql:
+    {% if calendar_date._is_selected %}
+      case when ${is_termination_day} = 1 then ${worker_id} end
+     {% elsif calendar_month._is_selected %}
+       case when ${was_terminated_this_month} = 1 then ${worker_id} end
+     {% elsif calendar_quarter._is_selected %}
+       case when ${was_terminated_this_quarter} = 1 then ${worker_id} end
+     {% elsif calendar_year._is_selected %}
+       case when ${was_terminated_this_year} = 1 then ${worker_id} end
+    {% else %}
+    case when ${is_termination_day} = 1 then ${worker_id} end
+    {% endif %};;
+    filters: [termination_impact: "Regrettable"]
   }
 
   measure: count_non_regrettable_terminations {
     label: "Non-Regrettable Terminations"
     group_label: "Headcount - Terminations"
     type: count_distinct
-    sql: CASE WHEN ${termination_impact} = 'Non-regrettable' AND ${was_terminated_this_month} = 1 THEN ${worker_id} END ;;
-    description: "Count of non-regrettable terminations."
+    sql:
+    {% if calendar_date._is_selected %}
+      case when ${is_termination_day} = 1 then ${worker_id} end
+     {% elsif calendar_month._is_selected %}
+       case when ${was_terminated_this_month} = 1 then ${worker_id} end
+     {% elsif calendar_quarter._is_selected %}
+       case when ${was_terminated_this_quarter} = 1 then ${worker_id} end
+     {% elsif calendar_year._is_selected %}
+       case when ${was_terminated_this_year} = 1 then ${worker_id} end
+    {% else %}
+    case when ${is_termination_day} = 1 then ${worker_id} end
+    {% endif %};;
+    filters: [termination_impact: "Non-regrettable"]
   }
 
   measure: count_voluntary_regrettable_terminations {
-    label: "Voluntary Regrettable Terminations"
+    label: "Voluntary & Regrettable Terminations"
     group_label: "Headcount - Terminations"
     type: count_distinct
-    sql: CASE WHEN ${termination_type} = 'Voluntary' AND ${termination_impact} = 'Regrettable' AND ${was_terminated_this_month} = 1 THEN ${worker_id} END ;;
-    description: "Count of voluntary and regrettable terminations."
+    sql:
+    {% if calendar_date._is_selected %}
+      case when ${is_termination_day} = 1 then ${worker_id} end
+     {% elsif calendar_month._is_selected %}
+       case when ${was_terminated_this_month} = 1 then ${worker_id} end
+     {% elsif calendar_quarter._is_selected %}
+       case when ${was_terminated_this_quarter} = 1 then ${worker_id} end
+     {% elsif calendar_year._is_selected %}
+       case when ${was_terminated_this_year} = 1 then ${worker_id} end
+    {% else %}
+    case when ${is_termination_day} = 1 then ${worker_id} end
+    {% endif %};;
+    filters: [termination_impact: "Regrettable" , termination_type: "Voluntary"]
   }
 
-  measure: ytd_attrition_pct {
-    label: "YTD Attrition (%)"
+  # --- ALL TERMINATIONS ---
+  measure: ytd_attrition_pct_all {
+    label: "YTD Attrition (%) - All"
     group_label: "Headcount - Terminations"
     type: number
     sql: CASE 
             WHEN ${average_headcount_year} = 0 THEN NULL
-            ELSE ${count_year_terminations} * 1.0 / ${average_headcount_year}
+            ELSE ${count_all_terminations} * 1.0 / ${average_headcount_year}
         END ;;
     value_format_name: "percent_2"
-    description: "Year-to-date attrition rate, calculated as YTD terminations divided by average headcount."
+    description: "YTD attrition rate (all terminations ÷ average headcount)."
   }
 
-  measure: ytd_retention_pct {
-    label: "YTD Retention (%)"
+  measure: ytd_retention_pct_all {
+    label: "YTD Retention (%) - All"
     group_label: "Headcount - Terminations"
     type: number
     sql: CASE 
             WHEN ${average_headcount_year} = 0 THEN NULL
-            ELSE 1 - ${count_year_terminations} * 1.0 / ${average_headcount_year}
+            ELSE 1 - ${count_all_terminations} * 1.0 / ${average_headcount_year}
         END ;;
     value_format_name: "percent_2"
-    description: "Year-to-date retention rate, calculated as 1 - (YTD terminations divided by average headcount)."
+    description: "YTD retention rate (1 - all terminations ÷ average headcount)."
+  }
+
+  # --- VOLUNTARY ---
+  measure: ytd_attrition_pct_voluntary {
+    label: "YTD Attrition (%) - Voluntary"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE ${count_voluntary_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "YTD attrition rate (voluntary terminations ÷ average headcount)."
+  }
+
+  measure: ytd_retention_pct_voluntary {
+    label: "YTD Retention (%) - Voluntary"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE 1 - ${count_voluntary_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "YTD retention rate (1 - voluntary terminations ÷ average headcount)."
+  }
+
+  # --- INVOLUNTARY ---
+  measure: ytd_attrition_pct_involuntary {
+    label: "YTD Attrition (%) - Involuntary"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE ${count_involuntary_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "YTD attrition rate (involuntary terminations ÷ average headcount)."
+  }
+
+  measure: ytd_retention_pct_involuntary {
+    label: "YTD Retention (%) - Involuntary"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE 1 - ${count_involuntary_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "YTD retention rate (1 - involuntary terminations ÷ average headcount)."
+  }
+
+  # --- REGRETTABLE ---
+  measure: ytd_attrition_pct_regrettable {
+    label: "YTD Attrition (%) - Regrettable"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE ${count_regrettable_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "YTD attrition rate (regrettable terminations ÷ average headcount)."
+  }
+
+  measure: ytd_retention_pct_regrettable {
+    label: "YTD Retention (%) - Regrettable"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE 1 - ${count_regrettable_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "YTD retention rate (1 - regrettable terminations ÷ average headcount)."
+  }
+
+  # --- NON-REGRETTABLE ---
+  measure: ytd_attrition_pct_non_regrettable {
+    label: "YTD Attrition (%) - Non-Regrettable"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE ${count_non_regrettable_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "YTD attrition rate (non-regrettable terminations ÷ average headcount)."
+  }
+
+  measure: ytd_retention_pct_non_regrettable {
+    label: "YTD Retention (%) - Non-Regrettable"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE 1 - ${count_non_regrettable_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "YTD retention rate (1 - non-regrettable terminations ÷ average headcount)."
+  }
+
+  # --- VOLUNTARY & REGRETTABLE ---
+  measure: ytd_attrition_pct_voluntary_regrettable {
+    label: "YTD Attrition (%) - Voluntary & Regrettable"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE ${count_voluntary_regrettable_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "YTD attrition rate (voluntary & regrettable terminations ÷ average headcount)."
+  }
+
+  measure: ytd_retention_pct_voluntary_regrettable {
+    label: "YTD Retention (%) - Voluntary & Regrettable"
+    group_label: "Headcount - Terminations"
+    type: number
+    sql: CASE 
+            WHEN ${average_headcount_year} = 0 THEN NULL
+            ELSE 1 - ${count_voluntary_regrettable_terminations} * 1.0 / ${average_headcount_year}
+        END ;;
+    value_format_name: "percent_2"
+    description: "YTD retention rate (1 - voluntary & regrettable terminations ÷ average headcount)."
   }
 
 #}
