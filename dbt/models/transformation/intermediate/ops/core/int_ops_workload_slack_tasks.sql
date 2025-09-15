@@ -12,7 +12,7 @@
         'Payment Ops': 'Payment Operations',
         'GIX': 'Immigration & Mobility',
         'FinTech': 'FinTech Support',
-        'Support': 'Customer Support & Services'
+        'Support': 'Customer Experience'
 } %}
 
 with stg_slack_urgent_requests as (

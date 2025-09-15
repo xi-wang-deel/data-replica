@@ -67,7 +67,11 @@ with final as (
         -- Numerics
         sla_value_target,
         sla_value_unit,
-        nullif(sla_in_business_hours, '')::boolean as is_sla_in_business_hours,
+        iff(
+            sla_value_target is not null,
+            coalesce(nullif(sla_in_business_hours, '')::boolean, true),
+            null
+        ) as is_sla_in_business_hours,
         case
             when sla_value_unit = 'seconds' then sla_value_target
             when sla_value_unit = 'minutes' then sla_value_target * 60

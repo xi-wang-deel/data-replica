@@ -9,7 +9,7 @@
 -- TODO: move this mapping to ZD gsheet or some other central location
 {% set case_type_mapping = {
     'Mobility': 'Immigration & Mobility',
-    'L1 Support': 'Customer Support & Services',
+    'L1 Support': 'Customer Experience',
     'GSC': 'Global Service Center',
     'Payroll': 'Payroll Operations',
     'FinTech': 'FinTech Operations',

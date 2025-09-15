@@ -10,7 +10,7 @@
 
 {% set default_department_subteam =
     {
-     'Customer Support & Services': 'CX General',
+     'Customer Experience': 'CX General',
      'Immigration & Mobility': 'GIX Non-US',
      'HR Experience': 'HRX General',
      'Global Service Center': 'GSC General'

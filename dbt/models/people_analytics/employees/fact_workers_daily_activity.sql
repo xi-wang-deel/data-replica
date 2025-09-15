@@ -26,6 +26,8 @@ org_structure as (
     select
         *,
         case
+            when department_tier_3 = 'Customer Support & Services'
+                then 'Customer Experience'
             when department_tier_3 = 'FinTech Operations'
                 then coalesce(nullif(department_tier_4, ''), 'FinTech Other')
             when department_tier_2 in ('Customer Operations', 'Operations')
