@@ -57,7 +57,9 @@ gong_all_calls as (
         coalesce(c.owner_id, m.organizer_user_id) as owner_id,
         coalesce(c.title, m.title) as conversation_title,
         coalesce(c.call_start_date, m.start_date) as conversation_start_date,
-        coalesce(c.updated_at, m.updated_at) as updated_at
+        coalesce(c.updated_at, m.updated_at) as updated_at,
+        c.call_spotlight_brief,
+        c.call_spotlight_next_steps
     from gong_meetings_calls as m
         full join gong_calls_only as c
             on m.call_conversation_key = c.conversation_key
@@ -96,6 +98,8 @@ gong_conversations as (
         conversation_title,
         start_datetime::date as conversation_start_date,
         updated_at,
+        null as call_spotlight_brief,
+        null as call_spotlight_next_steps,
         true as is_meeting,
         false as is_call
     from gong_meetings_only
@@ -196,14 +200,29 @@ conversation_participants_agg as (
     group by 1
 ),
 
+distinct_accounts as (
+    select distinct
+        account_name,
+        account_id,
+        organization_id
+    from {{ ref('stg_salesforce_deel__accounts') }}
+),
+
 conversation_contexts as (
     select
-        conversation_key,
-        listagg(salesforce_account_name, ' | ') within group (order by object_id) as salesforce_account_name_list,
-        listagg(object_id, ' | ') within group (order by object_id) as salesforce_account_id_list
-    from {{ ref('stg_gong_data_cloud__conversation_contexts') }}
+        cc.conversation_key,
+        listagg(cc.salesforce_account_name, ' | ') within group (order by object_id) as salesforce_account_name_list,
+        listagg(cc.object_id, ' | ') within group (order by object_id) as salesforce_account_id_list,
+        listagg(coalesce(org_by_id.organization_id, org_by_name.organization_id), ' | ') within group (order by object_id) as organization_id_list
+    from {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cc
+        -- join by id first
+        left join distinct_accounts as org_by_id
+            on cc.object_id = org_by_id.account_id
+        -- fallback joins by name
+        left join distinct_accounts as org_by_name
+            on cc.salesforce_account_name = org_by_name.account_name
     where
-        object_type = 'account'
+        cc.object_type = 'account'
     group by 1
 ),
 
@@ -224,6 +243,7 @@ final as (
         cp.salesforce_user_id as owner_salesforce_user_id,
         cpa.salesforce_user_id_list,
         cc.salesforce_account_id_list,
+        cc.organization_id_list,
         gc.conversation_key,
         gc.conversation_id,
         gc.meeting_key,
@@ -247,6 +267,8 @@ final as (
         gc.is_meeting,
         gc.is_call,
         cs.has_scorecard,
+        gc.call_spotlight_brief,
+        gc.call_spotlight_next_steps,
 
         -- Dates
         gc.conversation_start_date,

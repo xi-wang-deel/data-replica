@@ -50,6 +50,9 @@ models:
       - name: salesforce_account_id_list
         description: |
           {{ doc("int_gong_conversations__salesforce_account_id_list") }}
+      - name: organization_id_list
+        description: |
+          {{ doc("int_gong_conversations__organization_id_list") }}
       - name: salesforce_account_name_list
         description: |
           {{ doc("int_gong_conversations__salesforce_account_name_list") }}
@@ -86,3 +89,9 @@ models:
       - name: has_scorecard
         description: |
           {{ doc("int_gong_conversations__has_scorecard") }}
+      - name: call_spotlight_brief
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__call_spotlight_brief") }}
+      - name: call_spotlight_next_steps
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__call_spotlight_next_steps") }}

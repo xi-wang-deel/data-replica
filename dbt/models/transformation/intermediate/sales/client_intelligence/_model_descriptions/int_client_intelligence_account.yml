@@ -302,4 +302,23 @@ models:
       - name: account_priority
         description: |
           {{ doc("int_client_intelligence_account__account_priority") }}
+      
+      - name: last_gong_call_link
+        description: |
+          {{ doc("int_client_intelligence_account__last_gong_call_link") }}
+      
+      - name: last_gong_call_start_date
+        description: |
+          {{ doc("int_gong_conversations__conversation_start_date") }}
 
+      - name: last_gong_call_participants
+        description: |
+          {{ doc("int_gong_conversations__participant_email_list") }}
+
+      - name: last_gong_call_spotlight_brief
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__call_spotlight_brief") }}
+
+      - name: last_gong_call_spotlight_next_steps
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__call_spotlight_next_steps") }}

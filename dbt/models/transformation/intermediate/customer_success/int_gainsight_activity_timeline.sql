@@ -79,40 +79,22 @@ with gs_activity_timeline as (
         and act.subject not like '%Gong%'
 ),
 
-distinct_accounts as (
-    select distinct
-        account_name,
-        account_id,
-        organization_id
-    from {{ ref('stg_salesforce_deel__accounts') }}
-),
-
 gong_activities as (
     select
-        gc.*,
-        split_part(gc.salesforce_account_id_list, ' | ', 1) as sf_account_id,
-        split_part(gc.salesforce_account_name_list, ' | ', 1) as sf_account_name,
-        coalesce(org_by_id.organization_id, org_by_name.organization_id) as organization_id,
+        *,
+        split_part(salesforce_account_id_list, ' | ', 1) as sf_account_id,
+        split_part(salesforce_account_name_list, ' | ', 1) as sf_account_name,
+        nullif(split_part(organization_id_list, ' | ', 1), '') as organization_id,
         case
             -- even if is_meeting is true, we'll consider it a call
-            when gc.is_call then 'Call'
+            when is_call then 'Call'
             -- the meeting was scheduled, but the call was not registered
-            when gc.is_meeting and not gc.is_call then 'Meeting'
+            when is_meeting then 'Meeting'
         end as type_name
-    from {{ ref('int_gong_conversations') }} as gc
-        -- join by id first
-        left join distinct_accounts as org_by_id
-            on sf_account_id = org_by_id.account_id
-        -- fallback joins by name
-        left join distinct_accounts as org_by_name
-            on sf_account_name = org_by_name.account_name
+    from {{ ref('int_gong_conversations') }}
     where
-        gc.only_deel_attendees = false
-        and gc.number_of_attendees > 1
-    qualify row_number() over (
-        partition by gc.unique_key order by
-            case when org_by_id.organization_id is not null then 1 else 2 end
-    ) = 1
+        only_deel_attendees = false
+        and number_of_attendees > 1
 ),
 
 gong_activities_exploded_sf_user as (

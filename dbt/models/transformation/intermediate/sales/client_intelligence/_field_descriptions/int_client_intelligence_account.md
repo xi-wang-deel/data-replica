@@ -212,3 +212,7 @@ Priority based on urgency to scrape the account:
 4 - The account is owned by a user in Sales (Sales Role is not null)
 5 - Everybody else - don't need to be scraped
 {% enddocs %}
+
+{% docs int_client_intelligence_account__last_gong_call_link %}
+Link to gong tool of the conversation.
+{% enddocs %}

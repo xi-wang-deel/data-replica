@@ -63,18 +63,9 @@ golden_deel as (
     from {{ ref('int_golden_deel') }}
 ),
 
-gong_conversation_contexts as (
-    select *
-    from {{ ref('stg_gong_data_cloud__conversation_contexts') }}
-),
-
 gong_calls as (
     select *
-    from {{ ref('stg_gong_data_cloud__calls') }}
-),
-
-gong_conversation_participants as (
-    select * from {{ ref('stg_gong_data_cloud__conversation_participants') }}
+    from {{ ref('int_gong_conversations') }}
 ),
 
 revenue as (
@@ -144,32 +135,19 @@ opps_renewals as ( -- TODO: Figure out how to define this to filter on Won / Und
     group by 1
 ),
 
-conversation_participants as (
-    select
-        conversation_key,
-        listagg(participant_name, ', ') as participants
-    from gong_conversation_participants
-    where participant_type = 'attendee'
-    group by 1
-),
-
 last_call_info as (
     select
-        cc.object_id as account_id,
-        concat('https://us-16794.app.gong.io/call?id=', call.conversation_id) as last_gong_call_link,
-        call.call_start_date as last_gong_call_start_date,
-        cp.participants as last_gong_call_participants,
-        call.call_spotlight_brief as last_gong_call_spotlight_brief,
-        call.call_spotlight_next_steps as last_gong_call_spotlight_next_steps
-    from gong_conversation_contexts as cc
-        left join gong_calls as call
-            on cc.conversation_key = call.conversation_key
-        left join conversation_participants as cp
-            on call.conversation_key = cp.conversation_key
+        split_part(salesforce_account_id_list, ' | ', 1) as account_id,
+        concat('https://us-16794.app.gong.io/call?id=', conversation_id) as last_gong_call_link,
+        conversation_start_date as last_gong_call_start_date,
+        participant_email_list as last_gong_call_participants,
+        call_spotlight_brief as last_gong_call_spotlight_brief,
+        call_spotlight_next_steps as last_gong_call_spotlight_next_steps
+    from gong_calls
     where
-        cc.object_type = 'account'
-        and call.status = 'COMPLETED'
-    qualify row_number() over (partition by cc.object_id order by call.call_start_date desc) = 1
+        only_deel_attendees = false
+        and number_of_attendees > 1
+    qualify row_number() over (partition by account_id order by conversation_start_date desc) = 1
 ),
 
 last_activities as (
