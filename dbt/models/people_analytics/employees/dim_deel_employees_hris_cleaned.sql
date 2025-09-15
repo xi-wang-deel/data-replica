@@ -405,6 +405,13 @@ final as (
         wi.job_title,
         coalesce(wi.custom_fields['Job Profile']::text, jp.job_profile, cs.job_profile_mapping) as job_profile,
         coalesce(cs.job_level, jp.job_level) as job_level,
+        case
+            when coalesce(cs.job_level, jp.job_level) like 'E%' then 'Executive'
+            when coalesce(cs.job_level, jp.job_level) like 'PM%' then 'People Manager'
+            when coalesce(cs.job_level, jp.job_level) like 'S%' then 'Support'
+            when coalesce(cs.job_level, jp.job_level) like 'TM%' then 'Technical People Manager'
+            when coalesce(cs.job_level, jp.job_level) like any ('P%', 'T%') then 'Individual Contributor'
+        end as job_level_group,
         cs.job_level_number,
         cs.job_level_description,
         wi.seniority_level,

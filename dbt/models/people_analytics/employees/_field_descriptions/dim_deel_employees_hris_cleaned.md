@@ -55,3 +55,7 @@ Description of the Team coming from the custom fields.
 {% docs dim_deel_employees_hris_cleaned__manager_route_inclusive %}
 The hierarchy structure of the managers, including the own worker as the first entry
 {% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__job_level_group %}
+The group based on the job level. E.g.: (Executive, People Manager, Support)
+{% enddocs %}

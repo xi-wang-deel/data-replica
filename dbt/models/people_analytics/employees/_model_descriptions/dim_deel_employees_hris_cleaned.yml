@@ -692,6 +692,10 @@ models:
         description: |
           {{ doc("dim_deel_employees_hris_cleaned__manager_route_inclusive") }}
 
+      - name: job_level_group
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__job_level_group") }}
+
       - name: eor_probation_period
         description: |
           {{ doc("stg_deel_public_eor__eor_sow__probation_period") }}

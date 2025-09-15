@@ -1248,6 +1248,13 @@ view: dim_deel_employees_hris_cleaned {
       when 'Sun' then 'Sunday' end;;
   }
 
+
+  dimension: job_level_group {
+    type: string
+    sql: ${TABLE}.job_level_group ;;
+    description: "The group based on the job level. E.g.: (Executive, People Manager, Support)"
+  }
+
 #}
 
 }

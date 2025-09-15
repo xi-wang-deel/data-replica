@@ -358,6 +358,10 @@ view: +dim_deel_employees_hris_cleaned {
     group_label: "Role and Job Information"
   }
 
+  dimension: job_level_group {
+    group_label: "Role and Job Information"
+  }
+
   dimension: seniority_level {
     group_label: "Role and Job Information"
   }
