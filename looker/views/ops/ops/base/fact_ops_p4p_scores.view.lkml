@@ -75,12 +75,6 @@ view: fact_ops_p4p_scores {
     sql: ${TABLE}.snapshot_date ;;
     description: "Date when the snapshot was taken."
   }
-  dimension: subteam {
-    type: string
-    group_label: "1. Employee Information"
-    sql: ${TABLE}.subteam ;;
-    description: "The subteam the employee belongs to."
-  }
 
   dimension: team {
     type: string

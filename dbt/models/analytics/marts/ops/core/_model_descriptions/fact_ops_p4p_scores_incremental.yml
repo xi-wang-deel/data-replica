@@ -33,10 +33,6 @@ models:
         description: |
           {{ doc("fact_ops_p4p_score_calculation__reporting_month") }}
 
-      - name: subteam
-        description: |
-          {{ doc("fact_ops_p4p_score_calculation__subteam") }}
-
       - name: team
         description: |
           {{ doc("fact_ops_p4p_score_calculation__team") }}

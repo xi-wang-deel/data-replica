@@ -126,8 +126,7 @@ metrics_config as (
         m.reporting_month,
         m.manager_name,
         m.manager_route,
-        k.team,
-        k.subteam,
+        iff(k.subteam is null, k.team, concat(k.team, ' - ', k.subteam)) as team, -- If subteam is defined, use "team - subteam"
         m.team_route,
         m.kpi_id,
         iff(k.kpi_category = 'Productivity', coalesce(m.kpi_value, 0), m.kpi_value) as kpi_value, -- For productivity KPIs, treat missing values as 0
@@ -214,7 +213,6 @@ score_calculation as (
         manager_name,
         manager_route,
         team,
-        subteam,
         team_route,
         kpi_id,
         kpi_value,
@@ -265,7 +263,6 @@ final as (
         manager_name,
         manager_route,
         team,
-        subteam,
         team_route,
         sum(kpi_score) as total_score,
         array_agg(object_construct(

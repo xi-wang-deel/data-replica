@@ -91,6 +91,15 @@ view: +fact_ops_p4p_scores {
     filters: [total_score: ">0"]
   }
 
+  measure: positive_score_rate {
+    label: "Positive Score Rate"
+    group_label: "Count Employees"
+    type: number
+    value_format_name: percent_2
+    sql: ${count_employees_with_positive_score}/${count_employees_with_score} ;;
+    description: "Percentage of employees whose scores are positive (greater than zero)."
+  }
+
   measure: avg_total_score {
     label: "Average Total Score"
     group_label: "Total Score"
