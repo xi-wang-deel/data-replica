@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_mobility_quote_stage_duration
     config:
-      group: ops
+      group: deelhr_engage_onboarding
     description: |
         
         Int table that contains data for how long a quotes stays in each status
