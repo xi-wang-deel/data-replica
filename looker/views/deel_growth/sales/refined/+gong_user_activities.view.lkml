@@ -97,6 +97,8 @@ view:  +gong_user_activities {
     fields: [
       dim_organization.organization_id,
       dim_organization.company_name,
+      gainsight_activity_timeline.gong_link,
+      activity__date,
       gainsight_activity_timeline.created_date,
       gainsight_activity_timeline.subject,
       gainsight_activity_timeline.duration_in_mins,

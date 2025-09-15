@@ -74,6 +74,7 @@ view:  +gainsight_activity_timeline {
       activity_timeline_id,
       dim_organization.organization_id,
       dim_organization.company_name,
+      gong_link,
       created_date,
       owner_name,
       subject,

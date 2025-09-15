@@ -31,6 +31,14 @@ view: gainsight_activity_timeline {
     description: "GS unique ID for the Activity Record"
   }
 
+  dimension: activity_id {
+    group_label: "Activity Timeline Dimensions"
+    hidden: yes
+    type: string
+    sql: ${TABLE}.activity_id ;;
+    description: "ID of the Activity Record"
+  }
+
   dimension: conversation_key {
     group_label: "Activity Timeline Dimensions"
     hidden: yes
@@ -195,6 +203,18 @@ view: gainsight_activity_timeline {
     type: number
     sql: ${TABLE}.avg_scorecard_score ;;
     description: "Average score from the scorecard."
+  }
+
+  dimension: gong_link {
+    group_label: "Activity Timeline Dimensions"
+    label: "Gong Link"
+    type: string
+    sql: ${activity_id} ;;
+    html: "<a href='https://us-16794.app.gong.io/call?id={{ value }}' target='_blank'>
+    <img src='https://seekvectorlogo.com/wp-content/uploads/2022/02/gong-io-vector-logo-2022.png'
+    alt='Gong' width='20' height='20'/>
+    </a>" ;;
+
   }
 
   dimension: has_scorecard {
