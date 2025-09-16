@@ -56,7 +56,59 @@ org_structure_base as (
     group by all
 ),
 
-final as ( -- Get Org Chart fields from HRIS for Deelers
+managers_base as ( -- Temporary manager source
+    select
+        hp.worker_id,
+        hp.preferred_name,
+        manager_information.preferred_first_name as manager_first_name,
+        manager_information.preferred_last_name as manager_last_name,
+        manager_information.preferred_name as manager_preferred_name,
+        manager_information.work_email as manager_work_email,
+        manager_information.worker_id as manager_worker_id
+
+    from {{ ref('stg_deel_public__hris_profiles') }} as hp
+        left join {{ ref('stg_deel_public__hris_profile_static') }} as hps
+            on hp.hris_profile_id = hps.hris_profile_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as manager_information
+            on hps.direct_manager_id = manager_information.hris_profile_id
+    where hp.organization_id = 3536
+),
+
+managers_multilayers as ( -- CTE to get information about the 1st manager all the way up to the CEO
+    select
+        m1.worker_id,
+        m1.preferred_name,
+        m1.manager_preferred_name,
+        {%- for i in range(2,11) %}
+            m{{ i }}.manager_preferred_name as manager_level_{{ i }},
+        {%- endfor %}
+        {%- for i in range(2,11) %}
+            m{{ i }}.manager_work_email as manager_level_{{ i }}_email,
+        {%- endfor %}
+
+        concat(
+            m1.manager_preferred_name
+            {%- for i in range(2,11) %}
+                , case when manager_level_{{ i }} is not null then concat(' / ', manager_level_{{ i }}) else '' end --noqa
+            {%- endfor %}
+        ) as manager_route,
+
+        concat(
+            m1.manager_work_email
+            {%- for i in range(2,11) %}
+                , case when manager_level_{{ i }}_email is not null then concat(' / ', manager_level_{{ i }}_email) else '' end --noqa
+            {%- endfor %}
+        ) as manager_email_route
+
+    from
+        managers_base as m1
+        {%- for i in range(2,11) %}
+            left join managers_base as m{{ i }}
+                on m{{ i-1 }}.manager_worker_id = m{{ i }}.worker_id
+        {%- endfor %}
+),
+
+final_structure as ( -- Get Org Chart fields from HRIS for Deelers
     select
         worker_id,
         preferred_name,
@@ -70,7 +122,53 @@ final as ( -- Get Org Chart fields from HRIS for Deelers
         trim(max(case when org_department is not null then department_top_level end)) as department_top_level
     from org_structure_base
     group by all
+),
+
+count_reports as (
+    select
+        worker_id,
+        coalesce(direct_reports_count, 0) as count_direct_reports
+    from
+        {{ source('ddd_people', 'dim_workers_source') }}
+    where organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+),
+
+indirect_reports as (
+    select
+        dm.manager_worker_id,
+        count(distinct dm.worker_id) as indirect_reports
+
+    from {{ ref('dim_deel_managers') }} as dm
+        inner join {{ source('ddd_people', 'dim_workers_source') }} as s
+            on dm.worker_id = s.worker_id
+    where
+        s.worker_status = 'active' and dm.manager_level > 1 -- excluding direct reports
+        and s.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+    group by all
+
+),
+
+
+final as (
+    select
+        fs.*,
+        ct.count_direct_reports as span_of_control,
+        coalesce(ir.indirect_reports, 0) as count_indirect_reports,
+        (span_of_control + count_indirect_reports) as total_reports,
+        concat(fs.preferred_name, ' / ', coalesce(mm.manager_route, '')) as manager_route_inclusive,
+        mm.manager_route,
+        mm.manager_email_route,
+        case
+            when fs.worker_id = 1 then 0 -- Alex do not have a manager route, and the distance of him to himself should be 0
+            else regexp_count(mm.manager_email_route, '@') -- the number of @ at this field shows how many managers we have up to Alex
+        end as organizational_depth
+    from final_structure as fs
+        left join managers_multilayers as mm
+            on fs.worker_id = mm.worker_id
+        left join count_reports as ct
+            on fs.worker_id = ct.worker_id
+        left join indirect_reports as ir
+            on fs.worker_id = ir.manager_worker_id
 )
 
-select *
-from final
+select * from final

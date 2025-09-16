@@ -61,3 +61,27 @@ models:
       - name: division
         description: |
           {{ doc("dim_deel_org_structure__division") }}
+
+      - name: count_indirect_reports
+        description: |
+          {{ doc("dim_deel_org_structure__count_indirect_reports") }}
+
+      - name: total_reports
+        description: |
+          {{ doc("dim_deel_org_structure__total_reports") }}
+
+      - name: organizational_depth
+        description: |
+          {{ doc("dim_deel_org_structure__organizational_depth") }}
+
+      - name: manager_route_inclusive
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__manager_route_inclusive") }}
+
+      - name: manager_route
+        description: |
+          {{ doc("dim_deel_employees_hris__manager_route") }}
+
+      - name: span_of_control
+        description: |
+          {{ doc('dim_workers_source__count_direct_reports') }}

@@ -36,3 +36,15 @@ The top level department in the department hierarchy. Some examples are: R&D, S&
 {% docs dim_deel_org_structure__division %}
 Org structure which will be used to map General Manager Business Units. This will be used to map workers who fall outside of direct orgs/reporting lines but support GM-led initiatives
 {% enddocs %}
+
+{% docs dim_deel_org_structure__count_indirect_reports %}
+The number of indirect reports a manager has. An indirect report is defined as someone who reports to any manager in the manager route who is not their direct manager.
+{% enddocs %}
+
+{% docs dim_deel_org_structure__organizational_depth %}
+The number of layers between the worker and the CEO. The distance from the CEO to themself is 0. The distance from the CEO to their direct reports is 1, and so forth.
+{% enddocs %}
+
+{% docs dim_deel_org_structure__total_reports %}
+The sum of the span of control (direct reports) and indirect reports.
+{% enddocs %}
