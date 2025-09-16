@@ -135,7 +135,8 @@ with final as (
         first_demo_occurred_c::date as first_demo_occurred_date,
         last_activity_date,
         nurture_date_c as nurtured_at,
-        sal_date_c as sales_accepted_date
+        sal_date_c as sales_accepted_date,
+        marketing_engaged_date_c as marketing_engaged_at
 
     from {{ source('salesforce', 'lead') }}
     where

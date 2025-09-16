@@ -5,7 +5,7 @@ Identifier for a contact in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__amplitude_session_id %}
-Actually not a unique identifier for a user session; it's just the timestamp when the session started as an int, 
+Actually not a unique identifier for a user session; it's just the timestamp when the session started as an int,
 strangely. Can be combined with device ID as a proxy for a website session
 {% enddocs %}
 
@@ -99,7 +99,7 @@ Third level details of lead source
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__organic_lead_source %}
-We use lead source information to detect specific sources that can be used to fill in null touchpoints coming from 
+We use lead source information to detect specific sources that can be used to fill in null touchpoints coming from
 Salesforce; direct, organic, self-signup, in-app
 {% enddocs %}
 
@@ -172,11 +172,11 @@ The last time the contact reached marketing_qualified status (overwritten if it 
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__mql_reason %}
-Reason for a contact being given its marketing_qualified status 
+Reason for a contact being given its marketing_qualified status
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__mql_reason_details %}
-Reason details for a contact being given its marketing_qualified status 
+Reason details for a contact being given its marketing_qualified status
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__utm_params %}
@@ -222,7 +222,7 @@ in case of multiples, but we use naming consistent with Salesforce definitions
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__first_demo_occurred_date %}
-The date of the first demo for a contact, can't be altered manually on Salesforce. Entries will be deleted and updated 
+The date of the first demo for a contact, can't be altered manually on Salesforce. Entries will be deleted and updated
 automatically if a demo is cancelled/rescheduled
 {% enddocs %}
 
@@ -247,8 +247,8 @@ True if the user has opted out of being contacted by email
 {% enddocs %}
 
 {% docs base_salesforce_deel_contacts__frontier_score %}
-The current Frontier score for the contact's account. Note: should ideally be set on Salesforce, but as Frontier score 
-is sometimes set after contact creation (and should then be carried over to all the account's contacts), we perform that 
+The current Frontier score for the contact's account. Note: should ideally be set on Salesforce, but as Frontier score
+is sometimes set after contact creation (and should then be carried over to all the account's contacts), we perform that
 transformation in a base table in dbt instead
 {% enddocs %}
 
@@ -277,64 +277,68 @@ Cognism Id of the lead
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__sales_accepted_date %}
-The date when the contact had its first activity with our sales team after being marketing qualified 
+The date when the contact had its first activity with our sales team after being marketing qualified
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__vendor_department %}
-Target field for enriched department on Salesforce. Used for checking whether current value in the enrichment engine differs 
-from current value on the object in Salesforce 
+Target field for enriched department on Salesforce. Used for checking whether current value in the enrichment engine differs
+from current value on the object in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__vendor_education %}
-Target field for enriched education on Salesforce. Used for checking whether current value in the enrichment engine differs 
-from current value on the object in Salesforce 
+Target field for enriched education on Salesforce. Used for checking whether current value in the enrichment engine differs
+from current value on the object in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__vendor_hire_date %}
-Target field for enriched start date (current role) on Salesforce. Used for checking whether current value in the enrichment engine differs 
-from current value on the object in Salesforce 
+Target field for enriched start date (current role) on Salesforce. Used for checking whether current value in the enrichment engine differs
+from current value on the object in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__vendor_job_title %}
-Target field for enriched job title on Salesforce. Used for checking whether current value in the enrichment engine differs 
-from current value on the object in Salesforce 
+Target field for enriched job title on Salesforce. Used for checking whether current value in the enrichment engine differs
+from current value on the object in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__vendor_linkedin_url %}
-Target field for enriched LinkedIn URL on Salesforce. Used for checking whether current value in the enrichment engine differs 
-from current value on the object in Salesforce 
+Target field for enriched LinkedIn URL on Salesforce. Used for checking whether current value in the enrichment engine differs
+from current value on the object in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__vendor_location %}
-Target field for enriched country on Salesforce. Used for checking whether current value in the enrichment engine differs 
-from current value on the object in Salesforce 
+Target field for enriched country on Salesforce. Used for checking whether current value in the enrichment engine differs
+from current value on the object in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__vendor_phone_number %}
-Target field for enriched phone number on Salesforce. Used for checking whether current value in the enrichment engine differs 
-from current value on the object in Salesforce 
+Target field for enriched phone number on Salesforce. Used for checking whether current value in the enrichment engine differs
+from current value on the object in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__vendor_previous_company %}
-Target field for enriched previous company on Salesforce. Used for checking whether current value in the enrichment engine differs 
-from current value on the object in Salesforce 
+Target field for enriched previous company on Salesforce. Used for checking whether current value in the enrichment engine differs
+from current value on the object in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__vendor_seniority %}
-Target field for enriched seniority on Salesforce. Used for checking whether current value in the enrichment engine differs 
-from current value on the object in Salesforce 
+Target field for enriched seniority on Salesforce. Used for checking whether current value in the enrichment engine differs
+from current value on the object in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__vendor_skills %}
-Target field for enriched list of skills on Salesforce. Used for checking whether current value in the enrichment engine differs 
-from current value on the object in Salesforce 
+Target field for enriched list of skills on Salesforce. Used for checking whether current value in the enrichment engine differs
+from current value on the object in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__vendor_city %}
-Target field for enriched city on Salesforce. Used for checking whether current value in the enrichment engine differs 
-from current value on the object in Salesforce 
+Target field for enriched city on Salesforce. Used for checking whether current value in the enrichment engine differs
+from current value on the object in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__mql_type %}
 The type MQL indicating the whether Expansion, Cross-sell or New Logo.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__marketing_engaged_at %}
+Timestamp of the last engagement prior to the prospect's last MQL date. Populated by the Snowflake Integration
 {% enddocs %}

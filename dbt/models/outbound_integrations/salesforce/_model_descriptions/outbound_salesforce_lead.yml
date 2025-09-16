@@ -15,6 +15,10 @@ models:
           - unique
           - not_null
 
+      - name: marketing_engaged_at
+        description: |
+          {{ doc("outbound_salesforce_lead__marketing_engaged_at") }}
+
       - name: job_title_enriched
         description: |
           {{ doc("int_account_user_enriched__job_title_enriched") }}

@@ -330,3 +330,7 @@ models:
       - name: is_converted
         description: |
           {{ doc("stg_salesforce_deel_leads__is_converted") }}
+
+      - name: marketing_engaged_at
+        description: |
+          {{ doc("stg_salesforce_deel_leads__marketing_engaged_at") }}

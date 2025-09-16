@@ -176,6 +176,7 @@ MODELS_CONFIG = {
             "management_level_enriched": "Seniority_Data_Vendor__c",
             "department_enriched": "Department_Data_Vendor__c",
             "city_enriched": "City_Data_Vendor__c",
+            "marketing_engaged_at_formatted": "Marketing_Engaged_Date__c",
         },
     },
     "contact_marketing_qualification": {
@@ -210,6 +211,7 @@ MODELS_CONFIG = {
             "management_level_enriched": "Seniority_Data_Vendor__c",
             "city_enriched": "City_Data_Vendor__c",
             "department_enriched": "Department_Data_Vendor__c",
+            "marketing_engaged_at_formatted": "Marketing_Engaged_Date__c",
         },
     },
     "lead_marketing_qualification": {

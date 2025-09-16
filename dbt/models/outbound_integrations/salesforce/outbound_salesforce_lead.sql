@@ -15,7 +15,7 @@ with salesforce_leads as (
         *,
         {{ dbt_utils.generate_surrogate_key(
             ['vendor_department', 'vendor_job_title', 'vendor_linkedin_url',
-            'vendor_location', 'vendor_phone_number', 'vendor_seniority']
+            'vendor_location', 'vendor_phone_number', 'vendor_seniority', 'marketing_engaged_at::date']
         ) }} as unique_key
     from {{ ref('stg_salesforce_deel__leads') }}
 ),
@@ -28,40 +28,78 @@ enrichment_leads as (
         and contact_id is null
 ),
 
-enrichment_base as (
+marketing_conversions as (
+    select
+        el.lead_id,
+        max(iauc.marketing_qualified_at) as marketing_qualified_at
+    from {{ ref('int_account_user_conversions') }} as iauc
+        inner join enrichment_leads as el
+            on iauc.account_user_id = el.account_user_id
+    group by 1
+),
+
+marketing_events as (
+    select *
+    from {{ ref('int_lead_scoring_events') }}
+),
+
+most_recent_event as (
+    select
+        el.lead_id,
+        max(me.event_at) as marketing_engaged_at
+    from marketing_events as me
+        inner join enrichment_leads as el
+            on me.account_user_id = el.account_user_id
+        left join
+            marketing_conversions as mc
+            on
+                el.lead_id = mc.lead_id
+    where
+        me.event_at < coalesce(mc.marketing_qualified_at, current_timestamp)
+    group by 1
+),
+
+all_properties as (
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(
-            ['department_enriched', 'job_title_enriched', 'linkedin_profile_url_enriched',
-            'country_enriched', 'direct_phone_number_enriched', 'management_level_enriched']
+            ['el.department_enriched', 'el.job_title_enriched', 'el.linkedin_profile_url_enriched',
+            'el.country_enriched', 'el.direct_phone_number_enriched', 'el.management_level_enriched', 'mre.marketing_engaged_at::date']
         ) }} as unique_key,
-        lead_id,
+        el.lead_id,
 
         -- Strings
-        department_enriched,
-        education_list_enriched,
-        hire_date_enriched,
-        job_title_enriched,
-        linkedin_profile_url_enriched,
-        country_enriched,
-        direct_phone_number_enriched,
-        previous_accounts_list_enriched,
-        management_level_enriched,
-        skills_list_enriched,
-        city_enriched
-    from enrichment_leads
+        el.department_enriched,
+        el.education_list_enriched,
+        el.hire_date_enriched,
+        el.job_title_enriched,
+        el.linkedin_profile_url_enriched,
+        el.country_enriched,
+        el.direct_phone_number_enriched,
+        el.previous_accounts_list_enriched,
+        el.management_level_enriched,
+        el.skills_list_enriched,
+        el.city_enriched,
+
+        -- Timestamps
+        to_varchar(mre.marketing_engaged_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as marketing_engaged_at_formatted
+    from enrichment_leads as el
+        left join
+            most_recent_event as mre
+            on
+                el.lead_id = mre.lead_id
 ),
 
 final as (
     select
-        eb.*,
+        ap.*,
         current_timestamp as updated_at
     from
-        enrichment_base as eb
+        all_properties as ap
     {% if is_incremental() %} --noqa
             left join salesforce_leads as sl
-                on eb.lead_id = sl.lead_id
-        where eb.unique_key != sl.unique_key
+                on ap.lead_id = sl.lead_id
+        where ap.unique_key != sl.unique_key
     {% endif %} --noqa
 )
 
