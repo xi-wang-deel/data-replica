@@ -350,32 +350,32 @@ fx_forecast_allocation as (
                     when cash_category_l1 = 'funding' and cash_category_l2 = 'invoice' and cash_category_l3 = 'invoice_ic' then 'ic_payin'
                     when cash_category_l1 = 'funding' and cash_category_l2 = 'invoice' and cash_category_l3 = 'invoice_eor' then 'eor_payin'
                     when cash_category_l1 = 'funding' and cash_category_l2 = 'invoice' and cash_category_l3 in ('invoice_gp', 'invoice_funding_gp') then 'gp_payin'
-                    when cash_category_l1 = 'funding' and cash_category_l2 = 'invoice' and cash_category_l3 = 'invoice_peo' then 'peo_payin'
-                    when cash_category_l1 = 'funding' and cash_category_l2 = 'invoice' and cash_category_l3 = 'invoice_mobility' then 'mobility'
-                    when cash_category_l1 = 'funding' and cash_category_l2 = 'deposit' and cash_category_l3 = 'deposit_eor' then 'deposit'
+                    when cash_category_l1 = 'funding' and cash_category_l2 = 'invoice' and cash_category_l3 = 'invoice_peo' then 'gp_payin'
+                    when cash_category_l1 = 'funding' and cash_category_l2 = 'invoice' and cash_category_l3 = 'invoice_mobility' then 'forecast_out_of_scope'
+                    when cash_category_l1 = 'funding' and cash_category_l2 = 'deposit' and cash_category_l3 = 'deposit_eor' then 'eor_payin'
                     when cash_category_l1 = 'funding' then 'funding_others'
 
                     -- Others
                     when cash_category_l1 = 'others' and cash_category_l2 = 'others' and cash_category_l3 = 'others_ic' then 'ic_payin'
                     when cash_category_l1 = 'others' and cash_category_l2 = 'others' and cash_category_l3 = 'others_eor' then 'eor_payin'
                     when cash_category_l1 = 'others' and cash_category_l2 = 'others' and cash_category_l3 = 'others_gp' then 'gp_payin'
-                    when cash_category_l1 = 'others' and cash_category_l2 = 'others' and cash_category_l3 = 'others_peo' then 'peo_payin'
+                    when cash_category_l1 = 'others' and cash_category_l2 = 'others' and cash_category_l3 = 'others_peo' then 'gp_payin'
                     when cash_category_l1 = 'others' and cash_category_l2 = 'payroll_software_service' and cash_category_l3 = 'payroll_software_service' then 'forecast_out_of_scope'
 
                     -- Financial
-                    when cash_category_l1 = 'financial' and cash_category_l2 = 'account_payable' and cash_category_l3 = 'account_payable' then 'account_payable'
+                    when cash_category_l1 = 'financial' and cash_category_l2 = 'account_payable' and cash_category_l3 = 'account_payable' then 'forecast_out_of_scope'
                     when cash_category_l1 = 'financial' then 'financial_others'
 
                     -- Refund
-                    when cash_category_l1 = 'refund' then 'refund'
-                    when cash_category_l1 = 'withdrawal' and cash_category_l2 = 'withdrawal' and cash_category_l3 = 'withdrawal' then 'refund'
-                    when cash_category_l1 = 'financial' and cash_category_l2 = 'account_payable' and cash_category_l3 = 'account_payable' then 'refund'
+                    when cash_category_l1 = 'refund' then 'forecast_out_of_scope'
+                    when cash_category_l1 = 'withdrawal' and cash_category_l2 = 'withdrawal' and cash_category_l3 = 'withdrawal' then 'forecast_out_of_scope'
+                    when cash_category_l1 = 'financial' and cash_category_l2 = 'account_payable' and cash_category_l3 = 'account_payable' then 'forecast_out_of_scope'
 
                     when cash_category_l1 = 'paygroup' then 'forecast_out_of_scope'
                     when cash_category_l1 = 'hofy' then 'forecast_out_of_scope'
                     when cash_category_l1 = 'subledger' then 'forecast_out_of_scope'
-                    when cash_category_l1 = 'not_reconciled' and cash_category_l2 = 'not_reconciled' and cash_category_l3 = 'not_reconciled' then 'not_reconciled'
-                    else 'unallocated'
+                    when cash_category_l1 = 'not_reconciled' and cash_category_l2 = 'not_reconciled' and cash_category_l3 = 'not_reconciled' then 'forecast_out_of_scope'
+                    else 'forecast_out_of_scope'
                 end
             when direction = 'OUTGOING' then
                 case
@@ -383,7 +383,7 @@ fx_forecast_allocation as (
                     when cash_category_l1 = 'withdrawal' and cash_category_l2 = 'withdrawal' and cash_category_l3 = 'withdrawal' then 'ic_payout'
                     when cash_category_l1 = 'withdrawal' and cash_category_l2 = 'payslip' and cash_category_l3 = 'payslip_eor' then 'eor_payout'
                     when cash_category_l1 = 'withdrawal' and cash_category_l2 = 'payslip' and cash_category_l3 = 'payslip_gp' then 'gp_payout'
-                    when cash_category_l1 = 'withdrawal' and cash_category_l2 = 'payslip' and cash_category_l3 = 'payslip' then 'peo_payout'
+                    when cash_category_l1 = 'withdrawal' and cash_category_l2 = 'payslip' and cash_category_l3 = 'payslip' then 'gp_payout'
                     when cash_category_l1 = 'withdrawal' and cash_category_l2 = 'withdrawal' and cash_category_l3 = 'withdrawal_deel_internal' then 'ic_payout'
 
                     -- Others
@@ -394,7 +394,7 @@ fx_forecast_allocation as (
 
                     -- Refund
                     when cash_category_l1 = 'refund' and cash_category_l2 = 'deposit_refund' and cash_category_l3 = 'deposit_refund' then 'deposit_refund'
-                    when cash_category_l1 = 'refund' then 'refund'
+                    when cash_category_l1 = 'refund' then 'forecast_out_of_scope'
 
                     -- Financial
                     when cash_category_l1 = 'financial' and cash_category_l2 = 'account_payable' and cash_category_l3 = 'account_payable' then 'account_payable'
@@ -404,8 +404,8 @@ fx_forecast_allocation as (
                     when cash_category_l1 = 'hofy' then 'forecast_out_of_scope'
                     when cash_category_l1 = 'subledger' then 'forecast_out_of_scope'
                     when cash_category_l1 = 'funding' then 'funding_others'
-                    when cash_category_l1 = 'not_reconciled' and cash_category_l2 = 'not_reconciled' and cash_category_l3 = 'not_reconciled' then 'not_reconciled'
-                    else 'unallocated'
+                    when cash_category_l1 = 'not_reconciled' and cash_category_l2 = 'not_reconciled' and cash_category_l3 = 'not_reconciled' then 'forecast_out_of_scope'
+                    else 'forecast_out_of_scope'
                 end
         end as fx_forecast_allocation
 

@@ -16,7 +16,7 @@ with load_payment_cycle as (
         date_trunc('day', due_at) as payment_due_date
 
     from {{ ref('stg_deel_public__payment_cycle') }}
-    where start_at >= dateadd(month, -18, current_date())
+    where start_at >= '2023-01-01'
 ),
 
 due_payment_with_synthetic_date as (
@@ -65,7 +65,7 @@ average_monthly_pay_in_financial_account as (
         avg(amount_usd)::number(10, 2) as avg_pay_in_financial_account_amount_usd
 
     from {{ ref('ic_forecast_model_input_payin_enriched') }}
-    where created_at >= dateadd(month, -18, current_date())
+    where created_at >= '2023-01-01'
     group by all
 ),
 
@@ -78,7 +78,7 @@ average_monthly_pay_in_payment_method_and_currency as (
         avg(amount_usd)::number(10, 2) as avg_pay_in_payment_method_and_currency_amount_usd
 
     from {{ ref('ic_forecast_model_input_payin_enriched') }}
-    where created_at >= dateadd(month, -18, current_date())
+    where created_at >= '2023-01-01'
     group by all
 ),
 
@@ -91,7 +91,7 @@ average_monthly_pay_in_payout_currency as (
         avg(amount_usd)::number(10, 2) as avg_pay_in_payout_currency_amount_usd
 
     from {{ ref('ic_forecast_model_input_payin_enriched') }}
-    where created_at >= dateadd(month, -18, current_date())
+    where created_at >= '2023-01-01'
     group by all
 ),
 
@@ -104,7 +104,7 @@ average_monthly_pay_in_payin_currency as (
         avg(amount_usd)::number(10, 2) as avg_pay_in_payin_currency_amount_usd
 
     from {{ ref('ic_forecast_model_input_payin_enriched') }}
-    where created_at >= dateadd(month, -18, current_date())
+    where created_at >= '2023-01-01'
     group by all
 ),
 
@@ -173,7 +173,7 @@ load_pay_in as (
                 and pi.payin_currency = ampipic.payin_currency
                 and pi.payment_cycle_scale = ampipic.payment_cycle_scale
                 and pi.contract_type_group = ampipic.contract_type_group
-    where pi.created_at >= dateadd(month, -18, current_date())
+    where pi.created_at >= '2023-01-01'
 ),
 
 due_payment_with_closest_pay_in as (

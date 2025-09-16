@@ -16,24 +16,28 @@ with ic_payment as (
     select *
 
     from {{ ref('fx_forecast_ic_payment') }}
+    where forecast_type not in ('ic_payout', 'ic_payin')
 ),
 
 eor_payroll as (
     select *
 
     from {{ ref('fx_forecast_eor') }}
+    where forecast_type not in ('eor_salary_payin', 'eor_liability_payin')
 ),
 
 gp_payroll as (
     select *
 
     from {{ ref('fx_forecast_gp') }}
+    where forecast_type not in ('gp_salary_payin', 'gp_liability_payin')
 ),
 
 peo_payroll as (
     select *
 
     from {{ ref('fx_forecast_peo') }}
+    where forecast_type not in ('peo_salary_payin')
 ),
 
 open_fx_orders as (

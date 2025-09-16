@@ -36,12 +36,12 @@ forecast_type_aggregated as (
         direction,
         currency,
         case
-            when forecast_type in ('eor_salary_payin', 'eor_liability_payin') then 'eor_payin'
+            when forecast_type in ('eor_salary_payin', 'eor_liability_payin', 'deposit') then 'eor_payin'
             when forecast_type in ('gp_salary_payin', 'gp_liability_payin') then 'gp_payin'
-            when forecast_type in ('peo_salary_payin', 'peo_liability_payin') then 'peo_payin'
+            when forecast_type in ('peo_salary_payin', 'peo_liability_payin') then 'gp_payin'
             when forecast_type in ('eor_salary_payout', 'eor_liability_payout') then 'eor_payout'
             when forecast_type in ('gp_salary_payout', 'gp_liability_payout') then 'gp_payout'
-            when forecast_type in ('peo_salary_payout', 'peo_liability_payout') then 'peo_payout'
+            when forecast_type in ('peo_salary_payout', 'peo_liability_payout') then 'gp_payout'
             else forecast_type
         end as forecast_type_aggregated,
         sum(forecast_amount_usd) as forecast_amount_usd,

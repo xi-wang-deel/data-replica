@@ -43,7 +43,7 @@ with contracts as (
 dim_date as (
     select date
     from {{ ref('dim_date') }}
-    where date >= '2023-09-01' and date < date_trunc('month', current_date()) + 180
+    where date >= '2023-01-01' and date < date_trunc('month', current_date()) + 180
 ),
 
 days_in_month as (
@@ -286,7 +286,13 @@ final_predict as (
         f.days_in_month,
         f.cnt_active_days,
         f.payroll_settings_id,
-        coalesce(pp.expected_pay_date, cal.pay_date, f.active_month) as expected_pay_date,
+        last_day(f.active_month) as last_day_of_active_month,
+        case
+            when dayofweek(last_day_of_active_month) = 6 then dateadd(day, -1, last_day_of_active_month)
+            when dayofweek(last_day_of_active_month) = 0 then dateadd(day, -2, last_day_of_active_month)
+            else last_day_of_active_month
+        end as last_business_day_of_active_month,
+        coalesce(pp.expected_pay_date, cal.pay_date, cal.cycle_end_date, last_business_day_of_active_month) as expected_pay_date,
         pp.cycle_start_date,
         pp.cycle_end_date,
         pp.payroll_event_id,

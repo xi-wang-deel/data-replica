@@ -13,7 +13,7 @@
 with date_spine as (
     select date
     from {{ ref('dim_date') }}
-    where date between '2024-01-01' and dateadd('month', 6, current_date)
+    where date between '2023-01-01' and dateadd('month', 6, current_date)
 ),
 
 currency_spine as (
@@ -67,7 +67,7 @@ load_fx as (
         fx_rate
 
     from {{ ref('int_forex') }}
-    where conversion_date >= '2024-01-01'
+    where conversion_date >= '2023-01-01'
 ),
 
 eor_base_forecast_with_usd as (

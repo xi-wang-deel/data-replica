@@ -27,6 +27,10 @@ models:
         data_tests:
           - not_null
 
+      - name: creator_user_id
+        description: |
+          {{ doc("fact_last_treasury_balance_per_day__creator_user_id") }}
+
       - name: creator_type
         description: |
           {{ doc("fact_last_treasury_balance_per_day__creator_type") }}

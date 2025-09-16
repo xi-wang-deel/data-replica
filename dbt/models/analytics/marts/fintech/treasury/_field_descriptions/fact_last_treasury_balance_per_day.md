@@ -12,6 +12,10 @@ Timestamp for balance creation
 Unique identifier of each TMS balance
 {% enddocs %}
 
+{% docs fact_last_treasury_balance_per_day__creator_user_id %}
+User id of the creator
+{% enddocs %}
+
 {% docs fact_last_treasury_balance_per_day__creator_type %}
 Describes if the balance was created by system or manually
 {% enddocs %}

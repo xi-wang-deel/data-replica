@@ -41,7 +41,7 @@ select
     -- Numerics
     balance,
     usd_balance,
-    iff(usd_balance = 0, null, balance / usd_balance)::number(38, 2) as fx_rate,
+    iff(usd_balance = 0, null, balance / usd_balance)::number(38, 6) as fx_rate,
 
     -- Booleans
 

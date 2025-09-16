@@ -32,7 +32,7 @@ load_forex as (
 -- we create a dictionary to create the future forecasts, where the two day forecast is the sum of current row + next one
 -- that's why the key value pairs all have a value of 1 less then the key, to use it in the wf + column name
 -- one day forecast in the loop will compute to the same as selecting the current row value, in the window function
-{% set forecast_dates = {'one': 0, 'two': 1, 'three': 2, 'four': 3, 'five': 4, 'six': 5, 'seven': 6} %}
+{% set forecast_dates = {'one': 0, 'two': 1, 'three': 2, 'four': 3, 'five': 4, 'six': 5, 'seven': 6, 'height': 7, 'nine': 8, 'ten': 9} %}
 
 compute_forecasts as (
     select

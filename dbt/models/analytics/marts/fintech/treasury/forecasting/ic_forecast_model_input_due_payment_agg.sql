@@ -36,7 +36,7 @@
 with date_range as (
     select date as generated_date
     from {{ ref('dim_date') }}
-    where date between dateadd('year', -1, current_date()) and dateadd('year', 1, current_date())
+    where date between dateadd('year', -3, current_date()) and dateadd('year', 1, current_date())
 ),
 
 load_due_payments as (
