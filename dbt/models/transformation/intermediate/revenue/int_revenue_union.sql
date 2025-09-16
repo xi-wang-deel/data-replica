@@ -1,5 +1,5 @@
 -- int_revenue_union.sql
--- depends_on: {{ ref('line_item_revenue_mapping') }}
+-- depends_on: {{ ref('line_item_revenue_mapping') }} 
 {{
   config(
     materialized = 'table',

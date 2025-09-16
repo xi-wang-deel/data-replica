@@ -22,7 +22,7 @@ with revenue as (
         invoice_entry_type as type,
         price_currency as currency,
         exchange_rate_from_local_currency_to_usd as fx_rate
-    from {{ ref('stg_hofy_s3__invoice_entries') }}
+    from {{ ref('int_deel_it_invoice_entries') }}
     where
         reporting_date > date('2024-07-23')  -- Hofy acquisition date
         and has_overlap_at_deel_invoices = false

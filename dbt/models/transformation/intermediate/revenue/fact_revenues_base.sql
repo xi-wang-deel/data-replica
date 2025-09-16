@@ -17,7 +17,7 @@ with account_owners as (
 
 first_account_owners as (
     -- We need a separate CTE that can be joined on organization_id only, for when revenue date comes before the org's
-    -- first partition_date
+    -- first partition_date 
     select
         sa.organization_id,
         fao.account_id,

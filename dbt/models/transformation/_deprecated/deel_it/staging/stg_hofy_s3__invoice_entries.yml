@@ -307,4 +307,3 @@ models:
       - name: date_service_end
         description: |
           {{ doc("stg_hofy_s3__invoice_entries__date_service_end") }}
-    

@@ -10,11 +10,12 @@ models:
       Slack Channel ID: C07GASGF128
 
       Hofy revenue data merged with Deel organization ids for merging with other revenue sources in `int_revenue_union`.
+      This model will be removed once the table reference switch is complete.
 
     columns:
       - name: unique_key
         description: |
-          {{ doc('stg_hofy_s3__unique_key') }}
+          {{ doc('common_fields__unique_key') }}
         data_tests:
           - not_null
           - unique
@@ -38,7 +39,7 @@ models:
 
       - name: revenue_date
         description: |
-          {{ doc('stg_hofy_s3__reporting_date') }}
+          {{ doc('int_deel_it_invoice_entries__revenue_date') }}
         data_tests:
           - not_null
 
@@ -47,3 +48,15 @@ models:
           {{ doc("int_contract_revenue_daily__revenue_usd") }}
         data_tests:
           - not_null
+
+      - name: type
+        description: |
+          {{ doc("int_deel_it_invoice_entries__invoice_entry_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_deel_it_invoice_entries__invoicing_subsidiary_currency") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("int_deel_it_invoice_entries__invoicing_subsidiary_exchange_rate") }}
