@@ -189,6 +189,7 @@ final as (
             when ed.hq_country_name_enriched = 'Åland Islands' then 'Aland Islands'
             when ed.hq_country_name_enriched = 'Curaçao' then 'Curacao'
             when ed.hq_country_name_enriched = 'Saint Barthélemy' then 'Saint Barthelemy'
+            else ed.hq_country_name_enriched
         end as hq_country_name_enriched,
         ed.sub_region_enriched,
         ed.region_enriched,

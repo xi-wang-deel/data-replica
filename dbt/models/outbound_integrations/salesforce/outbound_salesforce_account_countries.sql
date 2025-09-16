@@ -52,6 +52,7 @@ final as (
             when ac.country_name = 'Åland Islands' then 'Aland Islands'
             when ac.country_name = 'Curaçao' then 'Curacao'
             when ac.country_name = 'Saint Barthélemy' then 'Saint Barthelemy'
+            else ac.country_name
         end as country_name,
         ac.contract_product_list,
         ac.estimated_employee_count,
