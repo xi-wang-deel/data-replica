@@ -111,3 +111,7 @@ models:
       - name: cycle_start_date
         description: |
           {{ doc("rpt_payroll_pricing_and_billing_by_contract__cycle_start_date") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_payroll_events__payroll_legal_entity_id") }}

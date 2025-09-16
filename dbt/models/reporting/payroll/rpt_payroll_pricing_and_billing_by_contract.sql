@@ -103,7 +103,7 @@ agg_contracts as (
         pp.cycle_end_date,
         pp.cycle_state,
         count(distinct pp.contract_oid) as contracts_in_cycle
-    from {{ ref('fact_payroll_processing') }} as pp
+    from {{ ref('int_payroll_processing') }} as pp
         left join {{ ref('fact_admin_tags') }} as t
             on pp.payroll_organization_id = t.organization_id
     where
@@ -125,7 +125,7 @@ contracts_number as (
         payroll_legal_entity_id,
         contract_oid,
         row_number() over (partition by payroll_event_id order by cycle_start_date) as contract_number
-    from {{ ref('fact_payroll_processing') }}
+    from {{ ref('int_payroll_processing') }}
     where
         experience_type = 'GP'
         and net_pay is not null

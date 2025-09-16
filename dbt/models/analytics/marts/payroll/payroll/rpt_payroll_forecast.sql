@@ -205,7 +205,7 @@ payroll_processing as (
         case when pp.gross_pay = 0 then pp.base_salary else pp.gross_pay end as gross_pay,
         case when gross_pay = 0 then 0 else pp.gross_pay end - pp.base_salary as bonuses_gross_pay,
         pp.net_pay as net_pay
-    from {{ ref('fact_payroll_processing') }} as pp
+    from {{ ref('int_payroll_processing') }} as pp
         left join {{ ref('fact_payroll_cycles') }} as pc
             on pp.payroll_event_id = pc.payroll_event_id
         left join last_payment_currency as lp

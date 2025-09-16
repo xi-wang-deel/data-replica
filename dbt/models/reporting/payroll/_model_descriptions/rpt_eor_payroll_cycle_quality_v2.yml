@@ -32,10 +32,6 @@ models:
         description: |
           {{ doc("rpt_eor_payroll_cycle_quality__count_corrected_payslip_packages") }}
 
-      - name: count_g2n_version
-        description: |
-          {{ doc("rpt_eor_payroll_cycle_quality__count_g2n_version") }}
-
       - name: count_payment_completed_ontime
         description: |
           {{ doc("rpt_eor_payroll_cycle_quality__count_payment_completed_ontime") }}
@@ -175,3 +171,43 @@ models:
       - name: count_payment_created_late
         description: |
           {{ doc("rpt_eor_payroll_cycle_quality__count_payment_created_late") }}
+
+      - name: count_g2n_uploaded_after_cutoff
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_g2n_uploaded_after_cutoff") }}
+
+      - name: expected_payroll_submission_date
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__expected_payroll_submission_date") }}
+
+      - name: last_g2n_uploaded_at
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__last_g2n_uploaded_at") }}
+
+      - name: count_pending_flags
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_pending_flags") }}
+
+      - name: count_total_payout_packages
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_total_payout_packages") }}
+
+      - name: count_g2n_completed_version
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_g2n_completed_version") }}
+
+      - name: count_contracts_with_payslips
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_contracts_with_payslips") }}
+
+      - name: count_payout_packages_generated_ontime
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_payout_packages_generated_ontime") }}
+
+      - name: count_contracts_late_payslips
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_contracts_late_payslips") }}
+
+      - name: was_g2n_uploaded_ontime
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__was_g2n_uploaded_ontime") }}          

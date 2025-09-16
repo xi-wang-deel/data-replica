@@ -353,7 +353,7 @@ va_agg as (
         count(distinct case when va.variance_created_at > pc.first_payroll_approved_at then va.g2n_report_item_id end)
             as count_variances_post_approval
 
-    from {{ ref('fact_payroll_processing') }} as pp
+    from {{ ref('int_payroll_processing') }} as pp
         left join variances as va
             on
                 pp.payroll_event_id = va.payroll_event_id
@@ -607,7 +607,7 @@ quality_join as (
 
 
     from
-        {{ ref('fact_payroll_processing') }} as pp
+        {{ ref('int_payroll_processing') }} as pp
         left join
             {{ ref('fact_payroll_cycles') }} as pc
             on pp.payroll_event_id = pc.payroll_event_id

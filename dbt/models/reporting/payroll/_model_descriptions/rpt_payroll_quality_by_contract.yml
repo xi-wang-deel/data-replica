@@ -150,7 +150,7 @@ models:
 
       - name: has_cycle_g2n_blocking_errors
         description: |
-          {{ doc("fact_payroll_processing__has_cycle_g2n_blocking_errors") }}
+          {{ doc("int_payroll_processing__has_cycle_g2n_blocking_errors") }}
 
       - name: has_payslip_published_ontime
         description: |

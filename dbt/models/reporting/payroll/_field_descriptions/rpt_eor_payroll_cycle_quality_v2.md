@@ -1,4 +1,4 @@
-# rpt_eor_payroll_cycle_quality
+# rpt_eor_payroll_cycle_quality_v2
 
 {% docs rpt_eor_payroll_cycle_quality__payroll_event_id %}
 Identify the payroll event (cycle)
@@ -162,4 +162,44 @@ Count of contracts with payment request created at is null
 
 {% docs rpt_eor_payroll_cycle_quality__count_payment_created_late %}
 Count of contracts with payment request created after the expected pay date
+{% enddocs %}
+
+{% docs rpt_eor_payroll_cycle_quality__count_g2n_uploaded_after_cutoff %}
+TBD
+{% enddocs %}
+
+{% docs rpt_eor_payroll_cycle_quality__expected_payroll_submission_date %}
+TBD
+{% enddocs %}
+
+{% docs rpt_eor_payroll_cycle_quality__last_g2n_uploaded_at %}
+TBD
+{% enddocs %}
+
+{% docs rpt_eor_payroll_cycle_quality__count_pending_flags %}
+TBD
+{% enddocs %}
+
+{% docs rpt_eor_payroll_cycle_quality__count_total_payout_packages %}
+TBD
+{% enddocs %}
+
+{% docs rpt_eor_payroll_cycle_quality__count_g2n_completed_version %}
+TBD
+{% enddocs %}
+
+{% docs rpt_eor_payroll_cycle_quality__count_contracts_with_payslips %}
+TBD
+{% enddocs %}
+
+{% docs rpt_eor_payroll_cycle_quality__count_payout_packages_generated_ontime %}
+TBD
+{% enddocs %}
+
+{% docs rpt_eor_payroll_cycle_quality__count_contracts_late_payslips %}
+TBD
+{% enddocs %}
+
+{% docs rpt_eor_payroll_cycle_quality__was_g2n_uploaded_ontime %}
+TBD
 {% enddocs %}

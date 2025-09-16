@@ -64,7 +64,7 @@ payout_requests as (
         last_request_created_at,
         last_request_approved_at,
         last_request_payment_done_at
-    from {{ ref('fact_payroll_processing') }}
+    from {{ ref('int_payroll_processing') }}
 ),
 
 fact_pp as (

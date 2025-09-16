@@ -15,7 +15,7 @@ active_contracts as (
         experience_type,
         payroll_legal_entity_country_code,
         count(distinct contract_oid) as country_active_contracts
-    from {{ ref('fact_payroll_processing') }}
+    from {{ ref('int_payroll_processing') }}
     where experience_type in ('GP', 'EOR')
     group by all
 ),
@@ -158,8 +158,10 @@ gp_enriched as (
                 else 5 * 1440
             end
         ) as bm_end_minutes,
-        coalesce (date_part('dow', start_ntz) in (0, 6)
-        or date_part('dow', completed_ntz) in (0, 6), false) as boundary_is_weekend,
+        coalesce(
+            date_part('dow', start_ntz) in (0, 6)
+            or date_part('dow', completed_ntz) in (0, 6), false
+        ) as boundary_is_weekend,
         coalesce(due_ntz is not null and date_part('dow', due_ntz) in (0, 6), false) as due_is_weekend
     from prev_task
 ),
@@ -306,8 +308,10 @@ eor_enriched as (
                 else 5 * 1440
             end
         ) as bm_end_minutes,
-        coalesce (date_part('dow', start_ntz) in (0, 6)
-        or date_part('dow', completed_ntz) in (0, 6), false) as boundary_is_weekend,
+        coalesce(
+            date_part('dow', start_ntz) in (0, 6)
+            or date_part('dow', completed_ntz) in (0, 6), false
+        ) as boundary_is_weekend,
         coalesce(due_ntz is not null and date_part('dow', due_ntz) in (0, 6), false) as due_is_weekend
     from eor_prev_task
 ),
