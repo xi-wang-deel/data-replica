@@ -28,6 +28,12 @@ view: rpt_cs_ic_risk_smb_pooled {
     description: "Unique identifier for the organization."
   }
 
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}.contract_type ;;
+    description: "Type of contract: COR or IC."
+  }
+
   dimension: organization_name {
     type: string
     sql: ${TABLE}.organization_name ;;
@@ -46,10 +52,39 @@ view: rpt_cs_ic_risk_smb_pooled {
     description: "Salesforce account owner assigned to the organization."
   }
 
+  dimension: account_owner_region {
+    type: string
+    sql: ${TABLE}.account_owner_region ;;
+    description: "The region (region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
+  }
+
   dimension: csm {
     type: string
     sql: ${TABLE}.csm ;;
     description: "Customer Success Manager assigned to the organization."
+  }
+
+  dimension: poc_full_names_list {
+    type: string
+    sql: ${TABLE}.poc_full_names_list ;;
+    description: "List of full names of the official organization POCs."
+  }
+
+  dimension: sdr_owner {
+    type: string
+    sql: ${TABLE}."sdr_owner" ;;
+  }
+
+  dimension: total_arr_saas {
+    description: "Annual recurring revenue where the revenue stream has is_saas as true"
+    type: number
+    value_format_name: usd
+    sql:  ${TABLE}.total_arr_saas ;;
+  }
+
+  dimension: count_total_contracts_active {
+    type: number
+    sql: ${TABLE}.count_total_contracts_active ;;
   }
 
   dimension: poc_email {
@@ -67,25 +102,43 @@ view: rpt_cs_ic_risk_smb_pooled {
   dimension: date_max_active_contracts {
     type: date
     sql: ${TABLE}.date_max_active_contracts_ty ;;
-    description: "Date on which the maximum active IC contracts were observed year-to-date."
+    description: "Date on which the maximum active contracts were observed year-to-date."
   }
 
   dimension: current_active_ic_contracts {
     type: number
     sql: ${TABLE}.current_active_ic_contracts ;;
-    description: "Current number of active IC contracts for the organization."
+    description: "Current number of active contracts for the organization."
   }
 
   dimension: deactivated_contract_oids {
     type: string
     sql: ${TABLE}.deactivated_contract_oids ;;
+    description: "List of contract oids that were deactivated for the organization."
+  }
+
+  dimension: deactivated_contract_ids {
+    type: string
+    sql: ${TABLE}.deactivated_contract_ids ;;
     description: "List of contract IDs that were deactivated for the organization."
   }
 
-  dimension: count_contracts_deactivated_this_week {
+  dimension: termination_ids {
+    type: string
+    sql: ${TABLE}.termination_ids ;;
+    description: "List of termination IDs for the organization."
+  }
+
+  dimension: termination_created_at_dates {
+    type: string
+    sql: ${TABLE}.termination_created_at_dates ;;
+    description: "Array that aggregates all the termination created at dates."
+  }
+
+  dimension: deactivated_contracts_this_week {
     type: number
-    sql: ${TABLE}.count_contracts_deactivated_this_week ;;
-    description: "Number of IC contracts that were deactivated within the last 7 days."
+    sql: ${TABLE}.deactivated_contracts_this_week ;;
+    description: "Number of contracts that were deactivated within the last 7 days."
   }
 
 #}
