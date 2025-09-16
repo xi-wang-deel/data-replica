@@ -213,24 +213,13 @@
         qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
     ),
 
-    saas_revenue_streams as (
-        select revenue_stream_id
-        from {{ ref('dim_revenue_stream') }}
-        where is_saas
-    ),
-
     organization_churn_and_return as (
         select
-            fr.organization_id,
-            min(fr.revenue_date) as return_date,
-            sum(fr.revenue_in_usd) as return_amount
-        from {{ ref('fact_revenues') }} as fr
-            inner join saas_revenue_streams as srs
-                on fr.revenue_stream_id = srs.revenue_stream_id
-        where
-            fr.revenue_in_usd > 0
-            and fr.revenue_date = current_date  -- real-time alert
-        group by 1
+            organization_id,
+            organization_name,
+            return_date,
+            return_amount
+        from {{ ref('alert_cs_reactivated_churned_organizations') }}
     ),
 
     accounting_integration_pending as (
