@@ -13,30 +13,30 @@ models:
 
       - name: unique_key
         description: |
-          {{ doc('stg_hofy_s3__unique_key') }}
+          {{ doc('common_fields__unique_key') }}
         data_tests:
           - not_null
           - unique
 
       - name: date_month
         description: |
-          {{ doc('stg_hofy_s3__date_month') }}
+          {{ doc('fact_deel_it_acquisition_monthly__date_month') }}
         data_tests:
           - not_null
 
       - name: customer_acquisition_channel_l1
         description: |
-          {{ doc('stg_hofy_s3__customer_acquisition_channel_l1') }}
+          {{ doc('fact_deel_it_acquisition_monthly__customer_acquisition_channel_l1') }}
         data_tests:
           - not_null
 
       - name: metric_name
         description: |
-          {{ doc('stg_hofy_s3__metric_name') }}
+          {{ doc('fact_deel_it_acquisition_monthly__metric_name') }}
         data_tests:
           - not_null
 
       - name: metric_value
         description: |
-          {{ doc('stg_hofy_s3__metric_value') }}
+          {{ doc('fact_deel_it_acquisition_monthly__metric_value') }}
 

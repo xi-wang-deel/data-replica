@@ -372,6 +372,7 @@ final as (
         tcv,
         tcv_discount_usd,
         tcv_usd,
+        tcv_gbp,
 
         -- booleans
         is_deel,

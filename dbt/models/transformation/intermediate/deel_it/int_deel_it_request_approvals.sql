@@ -19,7 +19,7 @@ with requests as (
         and (
             temp_generated_field is null
             or temp_generated_field != true
-        )
+        ) /* Filter out system-generated test orders */
 
 ),
 
@@ -38,6 +38,7 @@ final as (
 
     select
         requests.id as order_id,
+        /* Fully approved: order status is approved AND all items are approved */
         requests.status = 'approved'
         and exists (
             select 1

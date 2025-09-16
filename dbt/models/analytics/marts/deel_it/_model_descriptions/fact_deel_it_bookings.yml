@@ -283,3 +283,7 @@ models:
       - name: tcv_usd
         description: |
           {{ doc('fact_deel_it_bookings__tcv_usd') }}
+
+      - name: tcv_gbp
+        description: |
+          {{ doc('fact_deel_it_bookings__tcv_gbp') }}
