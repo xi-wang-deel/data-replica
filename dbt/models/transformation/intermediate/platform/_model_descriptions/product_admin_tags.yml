@@ -2,8 +2,62 @@ version: 2
 
 models:
   - name: product_admin_tags
+    config:
+      group: data_platform
+    description:  |
+
+      DEV Owner: Platform Engineering      
+
+      Intermediate model to query admin tags for deel objects (organization, legal entity, contract and profile)  
+
     columns:
       - name: unique_key
+        description: |
+          {{ doc("product_admin_tags__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("product_admin_tags__contract_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("product_admin_tags__creator_id") }}
+
+      - name: id
+        description: |
+          {{ doc("product_admin_tags__id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("product_admin_tags__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("product_admin_tags__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("product_admin_tags__profile_id") }}
+
+      - name: tag_id
+        description: |
+          {{ doc("product_admin_tags__tag_id") }}
+
+      - name: tag_description
+        description: |
+          {{ doc("product_admin_tags__tag_description") }}
+
+      - name: tag_name
+        description: |
+          {{ doc("product_admin_tags__tag_name") }}
+
+      - name: tag_assigned_at
+        description: |
+          {{ doc("product_admin_tags__tag_assigned_at") }}
+
+      - name: tag_created_at
+        description: |
+          {{ doc("product_admin_tags__tag_created_at") }}

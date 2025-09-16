@@ -80,3 +80,19 @@ models:
       - name: estimated_employees
         description: |
           {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__estimated_employees") }}
+
+      - name: payroll_product
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__payroll_product") }}
+
+      - name: payroll_subproduct
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__payroll_subproduct") }}
+
+      - name: payroll_type
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__payroll_type") }}
+
+      - name: is_record_backfilled
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__is_record_backfilled") }}          

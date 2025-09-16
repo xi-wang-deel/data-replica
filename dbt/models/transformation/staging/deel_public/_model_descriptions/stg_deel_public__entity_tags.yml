@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__entity_tags
-    description: |
-      Data Owner: Elijah Evans, Platform Team
-
-      Slack Channel ID: C053J8H89K2
+    config:
+      group: data_platform
+    description:  |
 
       DEV Owner: Platform Engineering      
 
@@ -13,7 +12,52 @@ models:
 
     columns:
       - name: id
-        description: ""
+        description: |
+          {{ doc("stg_deel_public__entity_tags__id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__entity_tags__contract_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_deel_public__entity_tags__creator_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__entity_tags__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__entity_tags__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__entity_tags__profile_id") }}
+
+      - name: tag_id
+        description: |
+          {{ doc("stg_deel_public__entity_tags__tag_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__entity_tags__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__entity_tags__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__entity_tags__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__entity_tags___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__entity_tags___fivetran_synced") }}

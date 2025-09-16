@@ -228,6 +228,53 @@ peo_entities as (
     from {{ ref('stg_deel_peo__peo_clients') }} as peoe
 ),
 
+/* CTEs to identify SGP and PAYGROUP entities from admin tags */
+legal_entity_admin_tags as (
+    select
+        pat.organization_id,
+        le.legal_entity_id,
+        pat.tag_id
+    from {{ ref('product_admin_tags') }} as pat
+        inner join {{ ref('stg_deel_public__legal_entities') }} as le
+            on pat.organization_id = le.organization_id
+
+    union all
+
+    select
+        le.organization_id,
+        pat.legal_entity_id,
+        pat.tag_id
+    from {{ ref('product_admin_tags') }} as pat
+        inner join {{ ref('stg_deel_public__legal_entities') }} as le
+            on pat.legal_entity_id = le.legal_entity_id
+),
+
+sgp_entities as (
+    select distinct legal_entity_id
+    from legal_entity_admin_tags
+    where tag_id in ({{ sgp_tag_ids() }})
+),
+
+paygroup_entities as (
+    select distinct legal_entity_id
+    from legal_entity_admin_tags
+    where tag_id in ({{ paygroup_tag_ids() }})
+),
+
+-- specific SGP payroll product named Deel P360
+sgp_360_entities as (
+    select distinct legal_entity_id
+    from legal_entity_admin_tags
+    where tag_id = '3099' --tag name: sgp 360 migrated
+),
+
+-- specific SGP payroll product named Deel PEx
+sgp_express_entities as (
+    select distinct legal_entity_id
+    from legal_entity_admin_tags
+    where tag_id = '2734' --tag name: sgp pe migrated
+),
+
 final as (
     select
         -- IDs
@@ -329,6 +376,10 @@ final as (
         cpr.has_dhr,
         coalesce(em.first_activation_at is not null, false) as is_entity_management_enabled,
         le.is_fx_config_enabled,
+        sgp.legal_entity_id is not null as is_sgp_entity,
+        paygroup.legal_entity_id is not null as is_paygroup_entity,
+        sgp_360.legal_entity_id is not null as is_sgp_360,
+        sgp_ex.legal_entity_id is not null as is_sgp_express,
 
         -- Timestamps
         gi.gp_plugin_enabled_at,
@@ -403,6 +454,14 @@ final as (
             on le.legal_entity_id = em.legal_entity_id
         left join peo_entities as pe
             on le.legal_entity_id = pe.deel_entity_id
+        left join sgp_entities as sgp
+            on le.legal_entity_id = sgp.legal_entity_id
+        left join paygroup_entities as paygroup
+            on le.legal_entity_id = paygroup.legal_entity_id
+        left join sgp_360_entities as sgp_360
+            on le.legal_entity_id = sgp_360.legal_entity_id
+        left join sgp_express_entities as sgp_ex
+            on le.legal_entity_id = sgp_ex.legal_entity_id
 )
 
 select *

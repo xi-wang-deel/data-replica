@@ -33,15 +33,15 @@ Current status of the payroll cycle
 {% enddocs %}
 
 {% docs stg_google_sheets_deel__safeguard_payroll_cycles__payroll_cycle_start_date %}
-"Payroll cycle start date is based on calendar dates as per 
+Payroll cycle start date is based on calendar dates as per 
 -the Period (field in Cerebro) held in cerebro for all frequencies. 
--the Payroll Month (field in cerebro) and Payroll Year (field in Cerebro) held in cerebro for adhoc runs."
+-the Payroll Month (field in cerebro) and Payroll Year (field in Cerebro) held in cerebro for adhoc runs
 {% enddocs %}
 
 {% docs stg_google_sheets_deel__safeguard_payroll_cycles__payroll_cycle_end_date %}
-"Payroll cycle end date is based on calendar dates as per 
+Payroll cycle end date is based on calendar dates as per 
 -the Period (field in Cerebro) held in cerebro for all frequencies. 
--the Payroll Month (field in cerebro) and Payroll Year (field in Cerebro) held in cerebro for adhoc runs."
+-the Payroll Month (field in cerebro) and Payroll Year (field in Cerebro) held in cerebro for adhoc runs
 {% enddocs %}
 
 {% docs stg_google_sheets_deel__safeguard_payroll_cycles__contract_id %}
@@ -70,4 +70,22 @@ Number of payslips in the cycle
 
 {% docs stg_google_sheets_deel__safeguard_payroll_cycles__estimated_employees %}
 Number of employees, estimated per month
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__safeguard_payroll_cycles__payroll_product %}
+The Safeguard payroll product. The values could be:
+- Payroll 360: the full suite product with Enterprise customers. It will eventually migrate over to Deel;
+- Payroll Express: SMB payroll product, to be replaced by Deel GP;
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__safeguard_payroll_cycles__payroll_subproduct %}
+The Safeguard payroll sub product, variation of the products
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__safeguard_payroll_cycles__payroll_type %}
+The type of payroll. It could be REGULAR or OFFCYCLE
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__safeguard_payroll_cycles__is_record_backfilled %}
+TRUE for records backfilled in the Gsheets (records added for past dates)
 {% enddocs %}

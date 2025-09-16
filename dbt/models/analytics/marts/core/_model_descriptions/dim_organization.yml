@@ -1135,7 +1135,7 @@ models:
       - name: has_paygroup_tag
         description: |
           {{ doc("base_organization__has_paygroup_tag") }}
-      
+
       - name: enabled_integrations
         description: |
           {{ doc("base_organization__enabled_integrations") }}

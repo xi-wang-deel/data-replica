@@ -204,3 +204,19 @@ TBD
 {% docs int_legal_entity__has_eng %}
 TBD
 {% enddocs %}
+
+{% docs int_legal_entity__is_sgp_entity %}
+TRUE indicates it is an entity migrated from Safeguard (SGP) system 
+{% enddocs %}
+
+{% docs int_legal_entity__is_paygroup_entity %}
+TRUE indicates it is an entity migrated from Paygroup system
+{% enddocs %}
+
+{% docs int_legal_entity__is_sgp_360 %}
+TRUE indicates it is an entity migrated from Safeguard (SGP) system, entity type SGP 360
+{% enddocs %}
+
+{% docs int_legal_entity__is_sgp_express %}
+TRUE indicates it is an entity migrated from Safeguard (SGP) system, entity type SGP Express
+{% enddocs %}

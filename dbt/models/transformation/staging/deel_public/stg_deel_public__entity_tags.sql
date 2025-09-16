@@ -10,17 +10,29 @@
 
 with final as (
     select
+        -- IDs
         id,
-        updated_at,
+        tag_id,
         profile_id,
         contract_id,
         organization_id,
         creator_id,
-        tag_id,
-        created_at,
-        cast(null as timestamptz) as deleted_at,
+        legal_entity_id::string as legal_entity_id,
+
+        -- Strings
+        -- Numerics
+        -- Booleans
         _fivetran_deleted,
-        _fivetran_synced
+
+        -- Dates
+        -- Timestamps
+        updated_at,
+        created_at,
+        _fivetran_synced,
+        cast(null as timestamptz) as deleted_at
+
+        -- Semi-structured data
+
     from {{ source('deel_public', 'entity_tags') }}
     where _fivetran_deleted = false
 )

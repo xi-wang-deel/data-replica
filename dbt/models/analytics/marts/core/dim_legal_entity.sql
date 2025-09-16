@@ -98,6 +98,10 @@ with final as (
         has_usp,
         has_dhr,
         is_entity_management_enabled,
+        is_sgp_entity,
+        is_paygroup_entity,
+        is_sgp_360,
+        is_sgp_express,
 
         -- Timestamps
         gp_plugin_enabled_at,
