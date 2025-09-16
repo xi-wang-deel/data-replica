@@ -36,3 +36,39 @@ The sum of records categorized as 'summary' for the reporting month.
 {% docs fact_time_tracking_timesheet_reports__reporting_month %}
 The reporting month, derived by truncating the event timestamp to the month level.
 {% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_late_approval_contracts %}
+The count of distinct contracts categorized as 'late_approval' and processed during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_late_approval_failed_attempts %}
+The count of failed attempts for 'late_approval' records during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_on_call_contracts %}
+The count of distinct contracts categorized as 'on_call' and processed during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_on_call_failed_attempts %}
+The count of failed attempts for 'on_call' records during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_summary_admin_downloads %}
+The sum of 'summary' reports downloaded from the ADMIN portal during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_summary_contracts %}
+The count of distinct contracts categorized as 'summary' and processed during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_summary_failed_attempts %}
+The count of failed attempts for 'summary' records during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_summary_prm_downloads %}
+The sum of 'summary' reports downloaded from the PRM portal during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__entity_arr_in_usd %}
+The total ARR (Annual Recurring Revenue) in USD for the legal entity during the reporting month.
+{% enddocs %}

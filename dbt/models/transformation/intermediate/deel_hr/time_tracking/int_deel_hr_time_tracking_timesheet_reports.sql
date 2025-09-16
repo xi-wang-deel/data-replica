@@ -16,6 +16,8 @@ with timesheet_reports as (
         contract_id,
         payroll_cycle_id,
         interpretation_category,
+        event_type,
+        data_source,
         records_count,
         event_timestamp
     from {{ ref('stg_webhooks_stream__timesheet_report') }}
@@ -42,9 +44,12 @@ contracts as (
 
 joined as (
     select
-        tr.contract_id,
+        tr.contract_id as contract_oid,
+        c.contract_id,
         tr.payroll_cycle_id,
         tr.interpretation_category,
+        tr.event_type,
+        tr.data_source,
         tr.records_count,
         tr.event_timestamp,
         c.legal_entity_id,

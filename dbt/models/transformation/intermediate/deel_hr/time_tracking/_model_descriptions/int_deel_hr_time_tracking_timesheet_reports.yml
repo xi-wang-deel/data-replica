@@ -20,6 +20,10 @@ models:
         description: |
           {{ doc("int_deel_hr_time_tracking_timesheet_reports__contract_id") }}
 
+      - name: contract_oid
+        description: |
+          {{ doc("int_deel_hr_time_tracking_timesheet_reports__contract_oid") }}
+
       - name: legal_entity_id
         description: |
           {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
@@ -32,9 +36,17 @@ models:
         description: |
           {{ doc("int_deel_hr_time_tracking_timesheet_reports__payroll_cycle_id") }}
 
+      - name: data_source
+        description: |
+          {{ doc("int_deel_hr_time_tracking_timesheet_reports__data_source") }}
+
       - name: event_timestamp
         description: |
           {{ doc("int_deel_hr_time_tracking_timesheet_reports__event_timestamp") }}
+
+      - name: event_type
+        description: |
+          {{ doc("int_deel_hr_time_tracking_timesheet_reports__event_type") }}
 
       - name: interpretation_category
         description: |

@@ -4,6 +4,10 @@
 Numerical contract ID from Deel platform. Unique identifier of the contract and FK to other tables.
 {% enddocs %}
 
+{% docs int_deel_hr_time_tracking_timesheet_reports__contract_oid %}
+Hashed ID for the contract, used on Deel Platform.Unique identifier of the contract and FK to other tables.
+{% enddocs %}
+
 {% docs int_deel_hr_time_tracking_timesheet_reports__organization_id %}
 Related id to the organization table. Unique identifier of an organization.
 {% enddocs %}
@@ -14,6 +18,14 @@ The unique identifier for the payroll cycle related to the timesheet report.
 
 {% docs int_deel_hr_time_tracking_timesheet_reports__event_timestamp %}
 The timestamp when the webhook event occurred.
+{% enddocs %}
+
+{% docs int_deel_hr_time_tracking_timesheet_reports__data_source %}
+The source of the data used in the timesheet report.
+{% enddocs %}
+
+{% docs int_deel_hr_time_tracking_timesheet_reports__event_type %}
+The type of event that triggered the webhook.
 {% enddocs %}
 
 {% docs int_deel_hr_time_tracking_timesheet_reports__interpretation_category %}

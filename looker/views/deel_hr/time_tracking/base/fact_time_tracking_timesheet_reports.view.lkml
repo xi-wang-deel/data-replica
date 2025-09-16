@@ -59,16 +59,22 @@ Always shows the client LE entity that the contract is associated with for all c
     description: "The reporting month, derived by truncating the event timestamp to the month level."
   }
 
-  dimension: count_timesheet_contracts {
+  dimension: count_timesheet_summary_contracts {
     type: number
-    sql: ${TABLE}.count_timesheet_contracts ;;
-    description: "The count of distinct contracts associated with the timesheet records for the reporting month."
+    sql: ${TABLE}.count_timesheet_summary_contracts ;;
+    description: "The count of distinct contracts categorized as 'summary' and processed during the reporting month."
   }
 
-  dimension: count_timesheet_payroll_cycles {
+  dimension: count_timesheet_late_approval_contracts {
     type: number
-    sql: ${TABLE}.count_timesheet_payroll_cycles ;;
-    description: "The count of distinct payroll cycles associated with the timesheet records for the reporting month."
+    sql: ${TABLE}.count_timesheet_late_approval_contracts ;;
+    description: "The count of distinct contracts categorized as 'late_approval' and processed during the reporting month."
+  }
+
+  dimension: count_timesheet_on_call_contracts {
+    type: number
+    sql: ${TABLE}.count_timesheet_on_call_contracts ;;
+    description: "The count of distinct contracts categorized as 'on_call' and processed during the reporting month."
   }
 
   dimension: count_timesheet_summary_records {
@@ -89,7 +95,44 @@ Always shows the client LE entity that the contract is associated with for all c
     description: "The sum of records categorized as 'on-call' for the reporting month."
   }
 
+  dimension: count_timesheet_summary_prm_downloads {
+    type: number
+    sql: ${TABLE}.count_timesheet_summary_prm_downloads ;;
+    description: "The sum of 'summary' reports downloaded from the PRM portal during the reporting month."
+  }
+
+  dimension: count_timesheet_summary_admin_downloads {
+    type: number
+    sql: ${TABLE}.count_timesheet_summary_admin_downloads ;;
+    description: "The sum of 'summary' reports downloaded from the ADMIN portal during the reporting month."
+  }
+
+  dimension: count_timesheet_summary_failed_attempts {
+    type: number
+    sql: ${TABLE}.count_timesheet_summary_failed_attempts ;;
+    description: "The count of failed attempts for 'summary' records during the reporting month."
+  }
+
+  dimension: count_timesheet_late_approval_failed_attempts {
+    type: number
+    sql: ${TABLE}.count_timesheet_late_approval_failed_attempts ;;
+    description: "The count of failed attempts for 'late_approval' records during the reporting month."
+  }
+
+  dimension: count_timesheet_on_call_failed_attempts {
+    type: number
+    sql: ${TABLE}.count_timesheet_on_call_failed_attempts ;;
+    description: "The count of failed attempts for 'on_call' records during the reporting month."
+  }
+
+  dimension: entity_arr_in_usd {
+    type: string
+    sql: ${TABLE}.entity_arr_in_usd ;;
+    description: "The total ARR (Annual Recurring Revenue) in USD for the legal entity during the reporting month."
+  }
+
 #}
+
 
 ##################
 #---MEASURES---#
