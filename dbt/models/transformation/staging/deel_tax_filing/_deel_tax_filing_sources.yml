@@ -5,3 +5,5 @@ sources:
     database: raw
     tables:
       - name: tax_payment_files
+      - name: omitted_payroll_event_logs
+      - name: payroll_tax_report_jobs

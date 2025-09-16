@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_deel_employment_stream__payroll_tax_report_jobs
+    config:
+      group: payroll
+    description:  |
+
+      Staging table for payroll tax report jobs from employment source
+
+    columns:
+      - name: payroll_tax_report_job_id
+        description: |
+          {{ doc("stg_deel_employment_stream__payroll_tax_report_jobs__payroll_tax_report_job_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: payroll_tax_event_id
+        description: |
+          {{ doc("stg_deel_employment_stream__payroll_tax_report_jobs__payroll_tax_event_id") }}
+
+      - name: reported_by_profile_id
+        description: |
+          {{ doc("stg_deel_employment_stream__payroll_tax_report_jobs__reported_by_profile_id") }}
+
+      - name: period
+        description: |
+          {{ doc("stg_deel_employment_stream__payroll_tax_report_jobs__period") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_employment_stream__payroll_tax_report_jobs__status") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_employment_stream__payroll_tax_report_jobs__type") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_employment_stream__payroll_tax_report_jobs__vendor") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment_stream__payroll_tax_report_jobs__created_at") }}
+
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_employment_stream__payroll_tax_report_jobs__flow_published_at") }}
+
+      - name: reported_at
+        description: |
+          {{ doc("stg_deel_employment_stream__payroll_tax_report_jobs__reported_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment_stream__payroll_tax_report_jobs__updated_at") }}

@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_employment_stream
+    database: raw
+    tables:
+      - name: omitted_payroll_event_logs
+      - name: payroll_tax_report_jobs
