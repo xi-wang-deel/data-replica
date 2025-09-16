@@ -3342,3 +3342,22 @@ explore: fact_admin_tags {
     sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
   }
 }
+
+explore: fact_usp_omitted_payroll_cycles {
+  view_label: "» US Payroll Omitted Payroll Events"
+  label: "US Payroll Omitted Payroll Events"
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_usp_omitted_payroll_cycles.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id};;
+  }
+
+  join: dim_gp_entities {
+    view_label: "Dim GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
+  }
+}
