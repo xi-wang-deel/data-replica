@@ -1,3 +1,4 @@
+-- noqa
 {% snapshot export__gainsight_organizations_snapshot %}
 
 {{ config(
@@ -227,9 +228,7 @@
                         primary_product_code = '{{ field }}'
                         then max(contracts_active_monthly) over (partition by organization_id, primary_product_code)
                 end as max_contracts_active_{{ field }}_in_1m_over_lifetime
-                {%- if not loop.last -%}
-                    ,
-                {% endif %}
+                {%- if not loop.last -%},{% endif %}
             {% endfor %}
 
         from contracts_by_org_and_product_monthly
@@ -240,9 +239,7 @@
             try_to_numeric(organization_id) as organization_id,
             {% for field in product %}
                 max(max_contracts_active_{{ field }}_in_1m_over_lifetime) as max_contracts_active_{{ field }}_in_1m_over_lifetime
-                {%- if not loop.last -%}
-                    ,
-                {% endif %}
+                {%- if not loop.last -%},{% endif %}
             {% endfor %}
 
         from max_contracts_by_org_and_product
@@ -557,7 +554,7 @@
             ile.organization_id,
             min(ipcsm.expected_payroll_funding_date) as first_expected_payroll_funding_date,
             min(
-                case 
+                case
                     when ipcsm.expected_payroll_funding_date > current_date
                         then ipcsm.expected_payroll_funding_date
                 end
@@ -639,15 +636,16 @@
         select
             entity_tags.organization_id,
             max(
-                case when 
-                    tags.name = 'sgp migrated' or
-                    tags.name = 'sgp insource' or
-                    tags.name = 'sgp payment'
-                then 1 else 0 end
+                case when
+                    tags.name = 'sgp migrated'
+                    or tags.name = 'sgp insource'
+                    or tags.name = 'sgp payment'
+                    then 1
+                else 0 end
             ) as is_sgp
         from {{ ref('stg_deel_public__entity_tags') }} as entity_tags
-        left join {{ ref('stg_deel_public__tags') }} as tags
-            on tags.id = entity_tags.tag_id
+            left join {{ ref('stg_deel_public__tags') }} as tags
+                on entity_tags.tag_id = tags.id
         where tags.name in ('sgp migrated', 'sgp insource', 'sgp payment')
         group by 1
     ),
@@ -668,9 +666,10 @@
         select
             organization_id,
             max(case when products_churning_end_of_month = 1 then 1 else 0 end) as is_churned,
-            max(case when products_churning_end_of_month = 1 then reporting_month else null end) as latest_churn_month
+            max(case when products_churning_end_of_month = 1 then reporting_month end) as latest_churn_month
         from {{ ref('fact_organization_product_monthly') }}
-        where primary_product_code = 'it'
+        where
+            primary_product_code = 'it'
             and organization_id != 'no_organization_attributed'
         group by 1
     ),
@@ -679,12 +678,14 @@
         select
             organization_id,
             case when gsc_churn_reason = 'No Churn reason identified' then true end as is_undisclosed,
-            case when is_undisclosed then 'Disengaged Client'
+            case
+                when is_undisclosed then 'Disengaged Client'
                 else gsc_churn_reason
             end as gsc_churn_reason,
-            case when is_undisclosed then 'Undisclosed reason'
+            case
+                when is_undisclosed then 'Undisclosed reason'
                 else gsc_churn_sub_reason
-            end as gsc_churn_sub_reason,
+            end as gsc_churn_sub_reason
         from {{ ref('int_workbench_gainsight_tasks') }}
     ),
 
@@ -694,8 +695,8 @@
             count(case when p.is_app_experience_lightweight then p.hris_profile_id end) as count_active_pwac,
             count(case when not p.is_app_experience_lightweight then p.hris_profile_id end) as count_active_non_pwac
         from {{ ref('dim_hris_profiles') }} as p
-        left join organizations as org
-            on p.organization_id = org.organization_id
+            left join organizations as org
+                on p.organization_id = org.organization_id
         where
             org.is_deel_it_enabled = true
             and p.is_hris_profile_active = true
@@ -706,14 +707,14 @@
         select
             organization_id,
             min(end_date) as contract_end_date
-        from {{ ref('prepaid_billing_client_contracts') }}
+        from {{ ref('dim_contracts') }}
         group by 1
     ),
 
     admin_tags as (
         select
             organization_id,
-            1 as has_key_logo_admin_tag,
+            1 as has_key_logo_admin_tag
         from {{ ref('fact_admin_tags') }}
         where tag_name = 'key logo'
     ),
@@ -853,13 +854,13 @@
             business_unit_metrics.total_saas_arr_without_deel_it as total_arr_saas_without_deel_it,
             business_unit_metrics.total_contractor_saas_arr as contractor_arr_saas,
             /*
-             * These are temporary fields required by Customer Success as they assign CSMs based on an ARR SaaS revenue threshold,
-             * which has changed significantly since the Deel IT integration. They are still determining the best approach for handling
-             * this revenue and need to separate the Deel IT revenue from the rest of the SaaS revenue to do so.
-             *
-             * This fields, like total ARR revenue in the dim_organization, are only reflecting revenue values from the previous month.
-             * Please note: Deel IT revenue isn't loaded until the 5th of the month, as revenue journal entries are not fully processed until that time.
-             */
+                * These are temporary fields required by Customer Success as they assign CSMs based on an ARR SaaS revenue threshold,
+                * which has changed significantly since the Deel IT integration. They are still determining the best approach for handling
+                * this revenue and need to separate the Deel IT revenue from the rest of the SaaS revenue to do so.
+                *
+                * This fields, like total ARR revenue in the dim_organization, are only reflecting revenue values from the previous month.
+                * Please note: Deel IT revenue isn't loaded until the 5th of the month, as revenue journal entries are not fully processed until that time.
+                */
             round(ma.max_arr_in_usd_in_1m_over_lifetime, 2) as max_arr_in_usd_in_1m_over_lifetime,
             round(ma.max_saas_arr_in_usd_in_1m_over_lifetime, 2) as max_saas_arr_in_usd_in_1m_over_lifetime,
 
