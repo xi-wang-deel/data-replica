@@ -12,10 +12,19 @@
   schedule_interval: "0 */2 * * *"
   description: "Runs the Deel AI tagging project"
 
+# Daily projects at 2:00 UTC on business days
+- name: product_org_teams_processor
+  schedule_interval: "0 2 * * 1-5"
+  description: "Runs the product org teams processor project"
+
+# Slack threads indexer - run on business days at 3:00 UTC
+- name: slack_knowledge_indexer
+  schedule_interval: "0 3 * * 1-5"
+  description: "Runs the slack knowledge indexer project"
+
 - name: predefined_root_causes
   schedule_interval: "0 */2 * * *"
   description: "Runs the predefined root cause assignment project"
-
 
 # Daily projects at 3:00 UTC
 - name: ai_sat
