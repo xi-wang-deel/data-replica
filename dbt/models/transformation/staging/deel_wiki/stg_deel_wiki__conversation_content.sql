@@ -61,37 +61,48 @@ final as (
         agent_email,
         agent_name,
         case
-            -- Conversation-level override:
-            -- If the entire conversation has no AI answers AND no ai_type AND there are agent replies -> 'agent'
+            -- convo flagged as bypassed → force all rows to 'agent'
+            when
+                max(case when (coalesce(metadata_normalized['bypassAi']::boolean, false)) then 1 else 0 end)
+                    over (partition by conversation_id)
+                > 0
+                then 'agent'
+
+            -- fallback override: no ai answers + no ai_type + agent present → 'agent'
             when
                 coalesce(
                     max(case when answer_nullified is not null then 1 else 0 end)
-                        over (partition by conversation_id),
-                    0
+                        over (partition by conversation_id), 0
                 ) = 0
                 and coalesce(
                     max(case when ai_type is not null then 1 else 0 end)
-                        over (partition by conversation_id),
-                    0
+                        over (partition by conversation_id), 0
                 ) = 0
-
                 and coalesce(
                     max(case when (agent_email is not null or agent_name is not null) then 1 else 0 end)
-                        over (partition by conversation_id),
-                    0
-                ) = 1
+                        over (partition by conversation_id), 0
+                ) > 0
                 then 'agent'
 
-            -- Original rules:
-            -- 'ai' if answer exists; 'agent' if flagged by agent interaction, null answer, or agent details
+            -- per-row: ai if answer exists
             when answer_nullified is not null then 'ai'
-            when sum(case
-                when
-                    is_agent = true
-                    or (answer_nullified is null and (agent_email is not null or agent_name is not null))
-                    then 1
-                else 0
-            end) over (partition by conversation_id order by created_at) > 0 then 'agent'
+
+            -- per-row: once any agent seen in convo timeline → rest 'agent'
+            when
+                sum(case
+                    when
+                        is_agent = true
+                        or (answer_nullified is null and (agent_email is not null or agent_name is not null))
+                        then 1
+                    else 0
+                end) over (
+                    partition by conversation_id
+                    order by created_at, conversation_content_id
+                    rows between unbounded preceding and current row
+                ) > 0
+                then 'agent'
+
+            -- otherwise → 'ai'
             else 'ai'
         end as message_type,
 
@@ -123,6 +134,7 @@ final as (
         coalesce(metadata_normalized['is_urgent_escalation']::boolean, false) as is_urgent_escalation,
         coalesce(metadata_normalized['is_repetitive_escalation']::boolean, false) as is_repetitive_escalation,
         coalesce(answer_type_lowered in ('request_immigration', 'request_process'), false) as is_long_process_request,
+        coalesce(metadata_normalized['bypassAi']::boolean, false) as is_ai_bypassed,
         coalesce(array_size(metadata_normalized:"attachments") > 0, false) as has_attachment,
 
         -- Dates

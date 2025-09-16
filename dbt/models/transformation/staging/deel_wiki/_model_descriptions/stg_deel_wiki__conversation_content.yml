@@ -63,6 +63,10 @@ models:
         description: |
           {{ doc("stg_deel_wiki_conversation_content__message_type") }}
 
+      - name: is_ai_bypassed
+        description: |
+          {{ doc("stg_deel_wiki_conversation_content__is_ai_bypassed") }}
+
       - name: is_agent
         description: |
           {{ doc("deel_wiki_conversation_content__is_agent") }}

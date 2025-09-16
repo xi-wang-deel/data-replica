@@ -133,7 +133,11 @@ Deel Knowledge Base pages used when providing the answer.
 {% enddocs %}
 
 {% docs stg_deel_wiki_conversation_content__message_type %}
-Indicates if the message is driven by AI or an agent.
+Labels each message as 'ai' or 'agent', using a conversation-level bypass flag or fallback rules when no AI answer exists.
+{% enddocs %}
+
+{% docs stg_deel_wiki_conversation_content__is_ai_bypassed %}
+Flags if the conversation skipped AI entirely and went straight to an agent.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__is_agent %}
