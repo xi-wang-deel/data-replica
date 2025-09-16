@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fact_payroll_contracts_monthly_monthly
+  - name: fact_payroll_contracts_monthly
     config:
       group: people
     description: |

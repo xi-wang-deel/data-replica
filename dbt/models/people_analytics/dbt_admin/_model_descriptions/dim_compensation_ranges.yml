@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: dim_compensation_data
+  - name: dim_compensation_ranges
     config:
       group: people
     description: |
