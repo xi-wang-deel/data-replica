@@ -215,7 +215,6 @@ sources:
       - name: i9_representative_invitations
       - name: i9_documents
       - name: ba_contract_benefit_offerings
-      - name: advance_eligibility_intervals
       - name: prepaid_billing_client_contracts
       - name: prepaid_billing_order_cost
       - name: prepaid_billing_periods
@@ -314,9 +313,6 @@ sources:
       - name: organization_main_pocs
       - name: ready_reports_templates
       - name: hris_assignments
-      - name: approval_policies
-      - name: approval_requests
-      - name: approval_policy_approvers
       - name: pricing_ic_contract
       - name: ic_organization_settings
       - name: country_assignments
@@ -455,4 +451,8 @@ sources:
       - name: admin_tasks_assignments
       - name: admin_teams
       - name: admin_team_assignment_definitions
+      - name: advance_eligibility_intervals
+      - name: approval_policies
+      - name: approval_policy_approvers
+      - name: approval_requests
       - name: auto_publish_runs

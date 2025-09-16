@@ -5,7 +5,7 @@
     materialized = 'view',
     schema = 'deel_public',
     unique_key = 'approval_request_id',
-    tags = ['hourly', 'approvals']
+    tags = ['hourly', 'approvals','test-tag']
   )
 }}
 
@@ -36,16 +36,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        requested_at,
-        updated_at,
-        resolution_event_last_sent_at,
+        requested_at::timestamp_tz as requested_at,
+        updated_at::timestamp_tz as updated_at,
+        resolution_event_last_sent_at::timestamp_tz as resolution_event_last_sent_at,
 
         -- Semi-structured data
-        request_details
+        parse_json(request_details) as request_details
 
-    from {{ source('deel_public', 'approval_requests') }}
+    from {{ source('deel_public_stream', 'approval_requests') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

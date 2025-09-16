@@ -38,19 +38,19 @@ with final as (
         -- Dates
 
         -- Timestamps
-        last_check_details['checkCriteria']['contract']['criteria']['isNotPendingTermination']['currentValue']['endDate']::timestamp
+        last_check_details['checkCriteria']['contract']['criteria']['isNotPendingTermination']['currentValue']['endDate']::timestamp_tz
             as contract_end_at,
         created_at::timestamp as created_at,
         validity_start::timestamp as validity_start_at,
         validity_end::timestamp as validity_end_at,
         last_checked_at::timestamp as last_checked_at,
         updated_at::timestamp as updated_at,
-        _fivetran_synced::timestamp as _fivetran_synced,
+        flow_published_at::timestamp as _fivetran_synced,
 
         -- Semi-structured data
-        last_check_details::object as last_check_details
-    from {{ source('deel_public', 'advance_eligibility_intervals') }}
-    where _fivetran_deleted = false
+        try_parse_json(last_check_details)::object as last_check_details
+    from {{ source('deel_public_stream', 'advance_eligibility_intervals') }}
+    where "_meta/op" != 'd'
 )
 
 select *

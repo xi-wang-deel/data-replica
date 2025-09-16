@@ -35,15 +35,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        modified_at,
+        created_at::timestamp_tz as created_at,
+        modified_at::timestamp_tz as modified_at,
 
         -- Semi-structured data
-        notification_types
+        -- requires using macro first
+        {{ fivetran_estuary_variant_mapping('notification_types') }} as notification_types,
 
-    from {{ source('deel_public', 'approval_policies') }}
+    from {{ source('deel_public_stream', 'approval_policies') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *
