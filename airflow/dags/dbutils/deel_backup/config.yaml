@@ -14,14 +14,14 @@
   description: anonymization backup for deel allfull database
   cronjob_name: anonym-sf-cronjob-prod-deel-allfull-pg16
   type: anonym
-  poke_interval: 216000
+  poke_interval: 1800
   timeout: 432000
 
 - name: anonym_deel_all3m
   description: anonymization backup for deel all3m database
   cronjob_name: anonym-sf-cronjob-prod-deel-all3m-pg16
   type: anonym
-  poke_interval: 216000
+  poke_interval: 1800
   timeout: 432000
 
 - name: anonym_deel_empty
