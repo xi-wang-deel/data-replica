@@ -36,6 +36,7 @@ with final as (
 
     from
         {{ source('jira_stream','project_versions') }}
+    where "_meta/op" != 'd'
 )
 
 select *
