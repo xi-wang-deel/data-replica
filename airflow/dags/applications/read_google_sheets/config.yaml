@@ -533,3 +533,9 @@
   named_range: IngestionRange
   schedule: DAYS_01
   owner: payroll
+
+- table_name: country_tiers
+  sheet_url: https://docs.google.com/spreadsheets/d/1FcbMyGQkvmAQzJTfQHSsILU1HZfevTZdBmZd3YKbN8U/edit?gid=1687582305#gid=1687582305
+  named_range: country_tiers
+  schedule: DAYS_01
+  owner: people
