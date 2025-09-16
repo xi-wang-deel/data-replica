@@ -33,6 +33,22 @@ models:
         description: |
           {{ doc("rpt_cs_ic_risk_smb_pooled__poc_email") }}
       
+      - name: poc_full_names_list
+        description: |
+          {{ doc("base_organization__poc_full_names_list") }}
+      
+      - name: sdr_owner
+        description: |
+          {{ doc("int_organization_salesforce__sdr_owner") }}
+      
+      - name: total_arr_saas
+        description: |
+          {{ doc("dim_organization__total_arr_saas") }}
+      
+      - name: count_total_contracts_active
+        description: |
+          {{ doc("dim_organization__count_total_contracts_active") }}
+      
       - name: max_active_contracts_ty
         description: |
           {{ doc("rpt_cs_ic_risk_smb_pooled__max_active_contracts_ty") }}
@@ -41,14 +57,50 @@ models:
         description: |
           {{ doc("rpt_cs_ic_risk_smb_pooled__deactivated_contract_oids") }}
       
-      - name: count_contracts_deactivated_this_week
+      - name: deactivated_contract_ids
         description: |
-          {{ doc("rpt_cs_ic_risk_smb_pooled__count_contracts_deactivated_this_week") }}
+          {{ doc("rpt_cs_ic_risk_smb_pooled__deactivated_contract_ids") }}
       
-      - name: current_active_ic_contracts
+      - name: deactivated_contracts_this_week
         description: |
-          {{ doc("rpt_cs_ic_risk_smb_pooled__current_active_ic_contracts") }}
+          {{ doc("rpt_cs_ic_risk_smb_pooled__deactivated_contracts_this_week") }}
+      
+      - name: current_active_contracts
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__current_active_contracts") }}
       
       - name: date_max_active_contracts_ty
         description: |
           {{ doc("rpt_cs_ic_risk_smb_pooled__date_max_active_contracts_ty") }}
+      
+      - name: account_owner_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_region") }}
+      
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+      
+      - name: reporting_date
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__reporting_date") }}
+
+      - name: deactivation_window_start
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__deactivation_window_start") }}
+
+      - name: deactivation_window_end
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__deactivation_window_end") }}
+
+      - name: termination_ids
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__termination_ids") }}
+
+      - name: termination_created_at_dates
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__termination_created_at_dates") }}
+
+      - name: expected_end_dates
+        description: |
+          {{ doc("rpt_cs_ic_risk_smb_pooled__expected_end_dates") }}

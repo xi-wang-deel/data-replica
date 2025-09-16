@@ -261,6 +261,7 @@ models:
       - name: has_scorecard
         description: |
           {{ doc("int_gong_conversations__has_scorecard") }}
+
       
       - name: external_id
         description: |
