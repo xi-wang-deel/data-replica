@@ -17,6 +17,13 @@ view: +fact_ops_workbench_tasks {
 ##################
 
 #{
+
+  parameter: frt_threshold_minutes {
+    type: number
+    default_value: 60
+    description: "Threshold in minutes for first response time"
+  }
+
 #}
 
 ############
@@ -448,6 +455,70 @@ view: +fact_ops_workbench_tasks {
   COUNT(DISTINCT ${task_id})) ;;
     description: "Percentage of tasks concluded by users"
     value_format: "0.0%"
+  }
+
+  #########################################
+  #-- FRT THREASHOLDS COUNT --------------#
+  #########################################
+
+  # Parameterized (ad-hoc) threshold count
+  measure: count_tasks_over_selected_threshold {
+    group_label: "FRT Threasholds Count"
+    type: count_distinct
+    sql:
+      CASE
+        WHEN ${first_response_time_minutes} > @{frt_threshold_minutes}
+        THEN ${task_id}
+      END ;;
+    drill_fields: [drill_details_2*]
+    description: "Distinct tasks where FRT > selected threshold (minutes)"
+    value_format_name: decimal_0
+  }
+
+  # Fixed thresholds
+  measure: count_tasks_over_15min_frt {
+    group_label: "FRT Threasholds Count"
+    type: count_distinct
+    sql: CASE WHEN ${first_response_time_minutes} > 15 THEN ${task_id} END ;;
+    drill_fields: [drill_details_2*]
+    description: "Distinct tasks where FRT > 15 minutes"
+    value_format_name: decimal_0
+  }
+
+  measure: count_tasks_over_30min_frt {
+    group_label: "FRT Threasholds Count"
+    type: count_distinct
+    sql: CASE WHEN ${first_response_time_minutes} > 30 THEN ${task_id} END ;;
+    drill_fields: [drill_details_2*]
+    description: "Distinct tasks where FRT > 30 minutes"
+    value_format_name: decimal_0
+  }
+
+  measure: count_tasks_over_45min_frt {
+    group_label: "FRT Threasholds Count"
+    type: count_distinct
+    sql: CASE WHEN ${first_response_time_minutes} > 45 THEN ${task_id} END ;;
+    drill_fields: [drill_details_2*]
+    description: "Distinct tasks where FRT > 45 minutes"
+    value_format_name: decimal_0
+  }
+
+  measure: count_tasks_over_60min_frt {
+    group_label: "FRT Threasholds Count"
+    type: count_distinct
+    sql: CASE WHEN ${first_response_time_minutes} > 60 THEN ${task_id} END ;;
+    drill_fields: [drill_details_2*]
+    description: "Distinct tasks where FRT > 60 minutes"
+    value_format_name: decimal_0
+  }
+
+  measure: count_tasks_over_120min_frt {
+    group_label: "FRT Threasholds Count"
+    type: count_distinct
+    sql: CASE WHEN ${first_response_time_minutes} > 120 THEN ${task_id} END ;;
+    drill_fields: [drill_details_2*]
+    description: "Distinct tasks where FRT > 120 minutes"
+    value_format_name: decimal_0
   }
 
 #}
