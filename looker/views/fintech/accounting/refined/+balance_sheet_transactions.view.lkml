@@ -119,6 +119,7 @@ view: +balance_sheet_transactions {
     sql: ${usd_amount} * -1 ;;
     description: "amount_usd * -1 "
   }
+
 #}
 #################
 #--- MEASURES ---#
@@ -328,6 +329,14 @@ view: +balance_sheet_transactions {
     value_format_name: decimal_1
     sql: datediff(minute, ${TABLE}._fivetran_synced, CURRENT_TIMESTAMP()) / 60 ;;
   }
+  
+  measure: usd_to_subsidiary_ratio {
+    type: number
+    group_label: "FX Ratios"
+    sql: round(div0(${sum_usd_amount}, ${sum_subsidiary_currency_amount}), 6) ;;
+    description: "Ratio of USD amount to subsidiary currency amount"
+  }
+
 #}
 
 #########################################

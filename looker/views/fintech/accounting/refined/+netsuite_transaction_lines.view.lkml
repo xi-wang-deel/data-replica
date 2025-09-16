@@ -235,6 +235,14 @@ view: +netsuite_transaction_lines {
     group_label: "Subsidiary Currency Amounts"
   }
 
+  measure: usd_to_subsidiary_ratio_in_date_filters {
+    type: number
+    group_label: "FX Ratios"
+    label: "USD to Subsidiary Ratio (Date Filters)"
+    description: "Ratio of sum USD amount to sum subsidiary currency amount in date filters. Null if denominator is 0 or null."
+    sql: round(div0(${sum_amount_in_date_filters_usd}, ${sum_subsidiary_currency_amount_in_date_filters}), 6) ;;
+  }
+
 #}
 
 #########################################
