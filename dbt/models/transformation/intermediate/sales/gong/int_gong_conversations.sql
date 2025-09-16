@@ -6,9 +6,7 @@
     tags = ['bi_daily']
 ) }}
 
-with
-
-gong_meetings as (
+with gong_meetings as (
     select *
     from {{ ref('stg_gong_data_cloud__meetings') }}
     where
@@ -16,12 +14,9 @@ gong_meetings as (
         and is_canceled = false
 ),
 
--- 1. Get all calls
-
--- Remove duplicates (there may exist multiple meeting records per call)
 gong_meetings_calls as (
     select
-        conversation_key as meeting_key,
+        conversation_key,
         call_conversation_key,
         call_id,
         organizer_user_id,
@@ -29,6 +24,7 @@ gong_meetings_calls as (
         start_datetime::date as start_date,
         updated_at
     from gong_meetings
+    -- The conversation key of the call for the meeting. Null when there is no call associated with the meeting.
     where call_conversation_key is not null
     qualify
         row_number() over (
@@ -46,62 +42,49 @@ gong_calls_only as (
         -- We filter on a specific workspace id to make sure we exclude 
         -- all recruitment calls and only pick up the sales calls
         and workspace_id = 6675085528863208102
-
 ),
 
 gong_all_calls as (
     select
-        coalesce(c.conversation_key, m.call_conversation_key) as conversation_key,
+        coalesce(c.conversation_key, m.conversation_key) as conversation_key,
         coalesce(c.conversation_id, m.call_id) as conversation_id,
-        m.meeting_key,
         coalesce(c.owner_id, m.organizer_user_id) as owner_id,
         coalesce(c.title, m.title) as conversation_title,
         coalesce(c.call_start_date, m.start_date) as conversation_start_date,
         coalesce(c.updated_at, m.updated_at) as updated_at,
         c.call_spotlight_brief,
-        c.call_spotlight_next_steps
+        c.call_spotlight_next_steps,
+        true as is_call,
+        false as is_meeting
     from gong_meetings_calls as m
         full join gong_calls_only as c
             on m.call_conversation_key = c.conversation_key
 ),
 
 -- 2. Add the meetings only (no call attributed)
-
--- Remove meeting duplicates
 gong_meetings_only as (
     select
-        call_conversation_key as conversation_key, -- should be null
-        call_id as conversation_id, -- should be null
-        conversation_key as meeting_key,
+        conversation_key,
+        call_id as conversation_id,
         organizer_user_id as owner_id,
         title as conversation_title,
-        start_datetime,
-        updated_at
+        start_datetime::date as conversation_start_date,
+        updated_at,
+        null as call_spotlight_brief,
+        null as call_spotlight_next_steps,
+        false as is_call,
+        true as is_meeting
     from gong_meetings
     where call_conversation_key is null
 ),
 
 gong_conversations as (
-    select
-        *,
-        iff(meeting_key is null, false, true) as is_meeting,
-        true as is_call
+    select *
     from gong_all_calls
 
     union all
 
-    select
-        conversation_key,
-        conversation_id,
-        meeting_key,
-        owner_id,
-        conversation_title,
-        start_datetime::date as conversation_start_date,
-        updated_at,
-        null as call_spotlight_brief,
-        null as call_spotlight_next_steps,
-        true as is_meeting,
-        false as is_call
+    select *
     from gong_meetings_only
 ),
 
@@ -211,7 +194,7 @@ distinct_accounts as (
 conversation_contexts as (
     select
         cc.conversation_key,
-        listagg(cc.salesforce_account_name, ' | ') within group (order by cc.object_id) as salesforce_account_name_list,
+        listagg(coalesce(cc.salesforce_account_name, org_by_id.account_name), ' | ') within group (order by cc.object_id) as salesforce_account_name_list,
         listagg(cc.object_id, ' | ') within group (order by cc.object_id) as salesforce_account_id_list,
         listagg(coalesce(org_by_id.organization_id, org_by_name.organization_id), ' | ') within group (order by cc.object_id) as organization_id_list
     from {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cc
@@ -238,7 +221,7 @@ conversation_scorecard as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['gc.conversation_key', 'gc.meeting_key']) }} as unique_key,
+        gc.conversation_key as unique_key,
         gc.owner_id,
         cp.salesforce_user_id as owner_salesforce_user_id,
         cpa.salesforce_user_id_list,
@@ -246,7 +229,6 @@ final as (
         cc.organization_id_list,
         gc.conversation_key,
         gc.conversation_id,
-        gc.meeting_key,
 
         -- Strings
         gc.conversation_title,
@@ -277,10 +259,10 @@ final as (
         left join call_recordings as cr
             on gc.conversation_key = cr.conversation_key
         left join conversation_participants_agg as cpa
-            on coalesce(gc.conversation_key, gc.meeting_key) = cpa.conversation_key
+            on gc.conversation_key = cpa.conversation_key
         left join conversation_participants as cp
             on
-                coalesce(gc.conversation_key, gc.meeting_key) = cp.conversation_key
+                gc.conversation_key = cp.conversation_key
                 and gc.owner_id = cp.user_id
                 and cp.salesforce_user_id is not null
         left join conversation_contexts as cc

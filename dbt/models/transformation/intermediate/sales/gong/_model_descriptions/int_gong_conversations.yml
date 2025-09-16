@@ -23,9 +23,6 @@ models:
       - name: conversation_id
         description: |
           {{ doc("int_gong_conversations__conversation_id") }}
-      - name: meeting_key
-        description: |
-          {{ doc("int_gong_conversations__meeting_key") }}
       - name: conversation_title
         description: |
           {{ doc("stg_gong_data_cloud__calls__title") }}
