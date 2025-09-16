@@ -293,13 +293,19 @@ time_off_activity_base as (
         tod.contract_type_main,
         tod.organization_id,
         coalesce(owi.has_time_off_sync_last_90d, false) as has_time_off_sync_last_90d,
-        coalesce(count(distinct tod.contract_id), 0) as count_active_workers_contract_type,
-        coalesce(count(distinct case when tod.count_time_offs_received_on_date > 0 then tod.recipient_profile_id end), 0) as count_recipients_on_date,
-        coalesce(count(distinct case when tod.has_time_off_activity_last_180d then tod.recipient_profile_id end), 0)
+        coalesce(count(distinct c.hris_profile_id), 0) as count_active_workers_contract_type,
+        coalesce(count(distinct case when tod.count_time_offs_received_on_date > 0 then c.hris_profile_id end), 0) as count_recipients_on_date,
+        coalesce(count(distinct case when tod.has_time_off_activity_last_180d then c.hris_profile_id end), 0)
             as count_recipients_last_6_months
     from {{ ref('int_contract_time_off_daily') }} as tod
         left join orgs_with_integrations as owi
             on tod.organization_id = owi.organization_id
+        left join {{ ref('int_contracts') }} as c
+            on tod.contract_id = c.contract_id
+        inner join direct_employees as de
+            on
+                c.hris_profile_id = de.hris_profile_id
+                and not de.is_app_experience_lightweight
     group by
         tod.reporting_date,
         tod.contract_type_main,
