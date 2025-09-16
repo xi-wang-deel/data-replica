@@ -148,6 +148,18 @@ view: fact_mobility_cases {
     description: "Current status of the case"
   }
 
+  dimension: travel_purpose {
+    type: string
+    sql: ${TABLE}.travel_purpose ;;
+    description: "The purpose of the travel associated with the case, such as business, leisure, or relocation."
+  }
+
+  dimension: travel_purpose_details {
+    type: string
+    sql: ${TABLE}.travel_purpose_details ;;
+    description: "Additional details about the travel purpose, providing more context or specific information."
+  }
+
   dimension: case_type_name {
     type: string
     sql: ${TABLE}.case_type_name ;;

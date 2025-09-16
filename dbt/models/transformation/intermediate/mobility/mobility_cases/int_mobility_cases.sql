@@ -264,6 +264,8 @@ final as (
         lpn.message as last_external_note,
         iff(pai.petition_ai_id is not null, true, false) as used_petition_ai,
         iff(vp.vendor_case_id is not null, true, false) as is_vendor_portal_case,
+        cases.travel_purpose,
+        cases.travel_purpose_details,
 
         -- slas data
         cases.expected_completion_date,

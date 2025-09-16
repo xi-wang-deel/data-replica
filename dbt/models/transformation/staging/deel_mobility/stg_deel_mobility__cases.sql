@@ -42,6 +42,8 @@ with final as (
         applicant_type,
         salesforce_url,
         applicant_name,
+        travel_purpose,
+        travel_purpose_details,
 
         -- Numerics
 

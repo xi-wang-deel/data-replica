@@ -44,6 +44,14 @@ how was the case created
 status of the case
 {% enddocs %}
 
+{% docs stg_deel_mobility__cases__travel_purpose %}
+The purpose of the travel associated with the case, such as business, leisure, or relocation.
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__travel_purpose_details %}
+Additional details about the travel purpose, providing more context or specific information.
+{% enddocs %}
+
 {% docs stg_deel_mobility__cases__closed_at %}
 timestamp of case closure
 {% enddocs %}

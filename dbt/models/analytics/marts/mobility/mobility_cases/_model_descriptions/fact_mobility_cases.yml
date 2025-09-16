@@ -280,6 +280,14 @@ models:
         description: |
           {{ doc("int_mobility_cases__status") }}
 
+      - name: travel_purpose
+        description: |
+          {{ doc("stg_deel_mobility__cases__travel_purpose") }}
+
+      - name: travel_purpose_details
+        description: |
+          {{ doc("stg_deel_mobility__cases__travel_purpose_details") }}
+
       - name: sub_region
         description: |
           {{ doc("int_mobility_cases__sub_region") }}
