@@ -43,9 +43,9 @@ with final as (
 
         -- Numerics
         -- Booleans
-        coalesce(array_contains('COUNTRIES'::variant, mandatory_scopes), false) as is_required_for_country_assignments,
-        coalesce(array_contains('EOR_ENTITIES'::variant, mandatory_scopes), false) as is_required_for_eor_entity_assignments,
-        coalesce(array_contains('GP_ENTITIES'::variant, mandatory_scopes), false) as is_required_for_gp_entity_assignments,
+        coalesce(contains(mandatory_scopes, 'COUNTRIES'), false) as is_required_for_country_assignments,
+        coalesce(contains(mandatory_scopes, 'EOR_ENTITIES'), false) as is_required_for_eor_entity_assignments,
+        coalesce(contains(mandatory_scopes, 'GP_ENTITIES'), false) as is_required_for_gp_entity_assignments,
         -- Dates
         -- Timestamps
         created_at::timestamp_ntz as created_at,

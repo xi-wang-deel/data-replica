@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     schema = 'deel_public',
-    tags = ['daily']
+    tags = ['hourly']
   )
 }}
 
