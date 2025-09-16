@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'gong_deel',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 with final as (

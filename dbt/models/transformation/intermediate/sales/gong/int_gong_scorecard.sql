@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = ['bi_daily']
+    tags = ['hourly']
 ) }}
 
 with scorecard_answers as (
