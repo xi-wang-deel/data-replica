@@ -22,6 +22,11 @@ int_payment_statements as (
     from {{ ref('int_payment_statements') }}
 ),
 
+int_child_invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+),
+
 int_fintech_parent_invoices as (
     select *
     from {{ ref('int_fintech_parent_invoices') }}
@@ -43,17 +48,22 @@ load_client_balance_transactions_reconciliation as (
     select
         ct.*,
         ct.amount as amount_lc,
-        ftt.reconciliation_id
+        ftt.reconciliation_id,
+        ci.parent_invoice_id
 
     from {{ ref('int_client_balance_transactions_reconciliation') }} as ct
         left join {{ ref('int_treasury_transactions') }} as ftt
             on ct.financial_transaction_id = ftt.financial_transaction_id
+        left join int_child_invoices as ci
+            on
+                ct.adjusted_item_id = ci.invoice_id
+                and ct.adjusted_type in ('EOR_FUNDING_PAY_IN', 'ONE_OFF_FUNDING', 'EOR_FUNDING_TO_GB_TRANSFER')
     where
         ct.type not in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT')
         or ct.type is null
 ),
 
-/* the join with NS can happen using 3 different IDs: item_id, client_balance_transaction_id and tms_reconciliation_id */
+/* the join with NS can happen using 4 different IDs: item_id, client_balance_transaction_id, tms_reconciliation_id, parent_invoice_id */
 client_balance_transactions_reconciliation__item_id as (
     select
         item_id,
@@ -219,7 +229,6 @@ joined_netsuite_platform__item_id as (
         or (ns.ns_external_id_prefix is null and p.type = 'BALANCE_TRANSFER') --manual transactions
 ),
 
-
 list_joined_netsuite_platform__item_id as ( /* list all client_balance_transaction with a join with NS */
     select distinct f.value::string as client_balance_transaction_id
     from joined_netsuite_platform__item_id as u,
@@ -317,7 +326,6 @@ joined_netsuite_platform__tms_reconciliation_id as (
         ns.ns_posting_date_array,
         ns.ns_created_by_email_array
 
-
     from client_balance_transactions_reconciliation__reconciliation_id as p
         inner join netsuite_client_balance__reconciliation_id as ns
             on try_to_number(ns.reconciliation_id) = p.reconciliation_id
@@ -325,12 +333,131 @@ joined_netsuite_platform__tms_reconciliation_id as (
         ns.ns_external_id_prefix in ('CLIENT_BALANCE_APPLIED_ON_WITHDRAWAL')
 ),
 
-union_all_joined_netsuite_platform as ( /* union all cases with NS platform join */
+union_all_joined_netsuite_platform_v1 as (
     select * from joined_netsuite_platform__item_id
     union all
     select * from joined_netsuite_platform__client_balance_id
     union all
     select * from joined_netsuite_platform__tms_reconciliation_id
+),
+
+/*
+    for some ONE-OFF-FUNDING transactions the NS invoice_id is the parent_invoice_id
+    this part will try to join using the parent_invoice_id
+    excluding (NOT EXIST) all client_balance_transaction_id and ns_journal_entry_id that were already used in the reconciliation above
+*/
+list_union_all_joined_netsuite_platform_v1__client_balance_transaction_id as ( -- list all used client_balance_transaction_id
+    select distinct f.value::string as client_balance_transaction_id
+    from union_all_joined_netsuite_platform_v1 as u,
+        lateral flatten(input => u.client_balance_transaction_id_array) as f
+),
+
+list_union_all_joined_netsuite_platform_v1__ns_journal_entry_id as ( -- list all used ns_journal_entry_id
+    select distinct f.value::string as ns_journal_entry_id
+    from union_all_joined_netsuite_platform_v1 as u,
+        lateral flatten(input => u.ns_journal_entry_id_array) as f
+),
+
+client_balance_transactions_reconciliation__parent_invoice_id as ( -- aggregate per parent_invoice_id, excluding used client_balance_transaction_id
+    select
+        parent_invoice_id,
+        array_agg(distinct client_balance_transaction_id) as client_balance_transaction_id_array,
+        array_agg(distinct client_balance_transaction_id)[0]::string as client_balance_transaction_id,
+        array_agg(item_id)[0]::string as item_id,
+        max(is_amount_consistent_lc) as is_amount_lc_consistent,
+        sum(amount) as amount_lc,
+        sum(amount_usd) as amount_usd,
+        max(created_at) as created_at,
+        max(available_at) as available_at
+    from load_client_balance_transactions_reconciliation as ctr
+    where
+        type = 'ONE_OFF_FUNDING'
+        and not exists ( /* not allow double join of the same client_balance_transaction_id */
+            select 1
+            from list_union_all_joined_netsuite_platform_v1__client_balance_transaction_id as j
+            where
+                ctr.client_balance_transaction_id = j.client_balance_transaction_id
+        )
+    group by all
+),
+
+netsuite_client_balance__parent_invoice_id as ( -- aggregate per invoice, excluding used ns_journal_entry_id
+    select
+        invoice_id as ns_invoice_id,
+        array_agg(distinct external_id_prefix)[0]::string as ns_external_id_prefix,
+        array_agg(distinct journal_entry_id) as ns_journal_entry_id_array,
+        array_agg(distinct reconciliation_id) as ns_reconciliation_id_array,
+        array_agg(distinct transaction_id) as ns_transaction_id_array,
+        sum(usd_amount) as ns_amount_usd,
+        sum(lc_amount) as ns_amount_lc,
+        min(transaction_date) as ns_transaction_date,
+        min(posting_date) as ns_posting_date,
+        min(reversal_date) as ns_reversal_date,
+        array_agg(distinct posting_date::date) as ns_posting_date_array,
+        max(is_ns_automated_creation) as ns_is_ns_automated_creation,
+        array_agg(distinct created_by_email) as ns_created_by_email_array
+
+    from load_netsuite as ns
+    where
+        not exists ( /* not allow double join of the same client_balance_transaction_id */
+            select 1
+            from list_union_all_joined_netsuite_platform_v1__ns_journal_entry_id as j
+            where
+                ns.journal_entry_id = j.ns_journal_entry_id
+        )
+    group by all
+),
+
+joined_netsuite_platform__parent_invoice_id as ( -- join one-off-funding using the parent_invoice_id
+    select
+        -- IDs
+        round(p.parent_invoice_id, 0) as item_id,
+        round(ns.ns_invoice_id, 0) as ns_invoice_id,
+        p.client_balance_transaction_id as client_balance_transaction_id,
+        null as reconciliation_id,
+
+        -- Strings
+        'both' as source,
+        ns.ns_external_id_prefix,
+        'parent_invoice_id' as join_type,
+        -- Numerics
+        p.amount_usd,
+        p.amount_lc,
+        ns.ns_amount_usd,
+        ns.ns_amount_lc,
+        round(p.amount_lc - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(p.amount_usd - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
+
+        -- Booleans
+        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        p.is_amount_lc_consistent as platform_is_amount_lc_consistent,
+        ns.ns_is_ns_automated_creation,
+        -- Dates
+        ns.ns_transaction_date,
+        ns.ns_posting_date,
+        -- Timestamps
+        p.created_at,
+        p.available_at,
+
+        -- Semi-structured data
+        p.client_balance_transaction_id_array,
+        ns.ns_journal_entry_id_array,
+        ns.ns_reconciliation_id_array,
+        ns.ns_transaction_id_array,
+        ns.ns_posting_date_array,
+        ns.ns_created_by_email_array
+
+    from client_balance_transactions_reconciliation__parent_invoice_id as p
+        inner join netsuite_client_balance__parent_invoice_id as ns
+            on try_to_number(ns.ns_invoice_id) = p.parent_invoice_id
+    where
+        ns.ns_external_id_prefix in ('CLIENT_PAYMENT', 'CLIENT_PAYMENT_CASH')
+),
+
+union_all_joined_netsuite_platform as ( /* union all cases with NS platform join */
+    select * from union_all_joined_netsuite_platform_v1
+    union all
+    select * from joined_netsuite_platform__parent_invoice_id
 ),
 
 list_union_all_joined_netsuite_platform_with_pair as ( /* list all client_balance_transaction_id with a NS join */
@@ -384,8 +511,13 @@ platform_only as ( /* capture all client_balance_transaction_id that are platfor
     where
         not exists (
             select 1
-            from union_all_joined_netsuite_platform as np
-            where p.item_id = np.item_id
+            from union_all_joined_netsuite_platform as np1
+            where p.item_id = np1.item_id
+        )
+        and not exists (
+            select 1
+            from list_union_all_joined_netsuite_platform_with_pair as np2
+            where p.client_balance_transaction_id = np2.client_balance_transaction_id
         )
 ),
 
@@ -466,7 +598,8 @@ union_all_platform_netsuite_enriched as ( /* with the final union all, enrich th
         fps.invoice_id and fps.is_paired_tms_transaction as is_paid_and_paired_invoice,
         pfr.reconciliation_id is not null as is_tms_failed_or_returned,
         cb.is_paired as is_cb_is_paired,
-        npp.ns_journal_entry_id_array as ns_journal_entry_id_paired_array
+        npp.ns_journal_entry_id_array as ns_journal_entry_id_paired_array,
+        coalesce(pn.amount_lc, pn.ns_amount_lc) > 0 as is_incoming
     from union_all_platform_netsuite as pn
         left join load_client_balance_transactions_reconciliation as cb
             on pn.client_balance_transaction_id = cb.client_balance_transaction_id
@@ -505,23 +638,38 @@ final as (
             when source = 'platform_only'
                 then
                     case
-                        when is_cb_is_paired = false then '03.01 platform only | unpaired'
-                        when client_balance_type = 'MANUAL_ADJUSTMENT' then '03.02 platform only | manual adjustment'
-                        when abs(diff_usd) > 10000 then '03.03 platform only | big diff'
-                        else '03.00 platform only'
+                        when is_cb_is_paired = false and is_incoming then '03.01.a platform only | unpaired | in'
+                        when is_cb_is_paired = false then '03.01.b platform only | unpaired | out'
+                        when client_balance_type = 'MANUAL_ADJUSTMENT' and is_incoming then '03.02.a platform only | manual adjustment | in'
+                        when client_balance_type = 'MANUAL_ADJUSTMENT' then '03.02.b platform only | manual adjustment | out'
+                        when abs(diff_usd) > 10000 and is_incoming then '03.03.a platform only | big diff | in'
+                        when abs(diff_usd) > 10000 then '03.03.b platform only | big diff | out'
+                        when is_incoming then '03.00.a platform only | in'
+                        else '03.00.b platform only | out'
                     end
 
             /*04. NS only*/
             when source = 'netsuite_only'
                 then
                     case
-                        when is_ns_only_with_platform_pair = true then '04.03 ns only | client_balance_transaction_id already joined'
-                        when is_ps_cancelled = true then '04.04 ns only | cancelled invoice'
-                        when is_paid_and_paired_invoice = true then '04.05 ns only | paid and paired invoice, but not client balance'
-                        when is_tms_failed_or_returned = true then '04.06 ns only | tms failed or returned'
-                        when abs(ns_amount_usd) < 10 then '04.02 ns only | small amount'
-                        when ns_is_ns_automated_creation = false then '04.01.01 ns only | manual entry'
-                        else '04.00 netsuite only'
+                        when
+                            is_ns_only_with_platform_pair = true and is_incoming
+                            then '04.03.a ns only | client_balance_transaction_id already joined | in'
+                        when is_ns_only_with_platform_pair = true then '04.03.b ns only | client_balance_transaction_id already joined | out'
+                        when is_ps_cancelled = true and is_incoming then '04.04.a ns only | cancelled invoice | in'
+                        when is_ps_cancelled = true then '04.04.b ns only | cancelled invoice | out'
+                        when
+                            is_paid_and_paired_invoice = true and is_incoming
+                            then '04.05.a ns only | paid and paired invoice, but not client balance | in'
+                        when is_paid_and_paired_invoice = true then '04.05.b ns only | paid and paired invoice, but not client balance | out'
+                        when is_tms_failed_or_returned = true and is_incoming then '04.06.a ns only | tms failed or returned | in'
+                        when is_tms_failed_or_returned = true then '04.06.b ns only | tms failed or returned | out'
+                        when abs(ns_amount_usd) < 10 and is_incoming then '04.02.a ns only | small amount | in'
+                        when abs(ns_amount_usd) < 10 then '04.02.b ns only | small amount | out'
+                        when ns_is_ns_automated_creation = false and is_incoming then '04.01.a ns only | manual entry | in'
+                        when ns_is_ns_automated_creation = false then '04.01.b ns only | manual entry | out'
+                        when is_incoming then '04.00.a netsuite only | in'
+                        else '04.00.b netsuite only | out'
                     end
 
             when
