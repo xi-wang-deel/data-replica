@@ -1598,4 +1598,25 @@ view: peo_contracts {
     sql: ${TABLE}.work_location_created_at ;;
   }
 
+  dimension: peo_hrx_manager_user_id {
+    type: number
+    group_label: "Contract details"
+    sql: ${TABLE}.peo_hrx_manager_user_id ;;
+    description: "User ID of PEO HRX Manager. Scoped by Legal Entity"
+  }
+
+  dimension: peo_hrx_manager_email {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.peo_hrx_manager_email ;;
+    description: "Email Address of PEO HRX Manager. Scoped by Legal Entity"
+  }
+
+  dimension: peo_hrx_manager_full_name {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.peo_hrx_manager_full_name ;;
+    description: "Full Name of PEO HRX Manager. Scoped by Legal Entity"
+  }
+
 }
