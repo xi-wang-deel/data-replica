@@ -92,7 +92,7 @@ last_payment_currency as (
         last_execution_date as execution_date,
         currency
     from {{ ref('fact_payment_requests') }}
-    where status = 'COMPLETED'
+    where status = 'SUCCEEDED'
     qualify row_number() over (partition by contract_oid order by execution_date desc) = 1
 ),
 
