@@ -626,6 +626,14 @@ explore: immigration_charges {
     relationship: many_to_one
     sql_on: ${fact_invoices.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: cases_tags {
+    from: fact_mobility_case_tags
+    view_label: "Immigration Case Tags"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_mobility_cases.case_id} = ${cases_tags.case_id};;
+  }
 }
 
 explore: fact_all_product_feedback {}
