@@ -1,37 +1,45 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__issue_board
+- name: stg_jira_deel__issue_board
+  config:
+    group: ops
+  description: |
+
+    This model is for storing the active records for the JIRA's issue_board table from Deel's instance.
+    Bridge table between issue and board tables.
+  columns:
+    # IDs
+  - name: board_id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__issue_board__board_id") }}
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: issue_id
+    description: |
+      {{ doc("stg_jira_deel__issue_board__issue_id") }}
 
-      DEV Owner: N/A
+  - name: unique_key
+    description: |
+      {{ doc("stg_jira_deel__issue_board__unique_key") }}
+    data_tests:
+    - not_null
+    - unique
 
-      This model is for storing the active records for the JIRA's issue_board table from Deel's instance.
-      Bridge table between issue and board tables.
+    # Strings
 
-    columns:
-      - name: unique_key
-        description: |
-          {{ doc("jira_deel_issue_board__unique_key") }}
-        data_tests:
-          - not_null
-          - unique
+    # Numerics
 
-      - name: board_id
-        description: |
-          {{ doc("jira_deel_issue_board__board_id") }}
+    # Booleans
 
-      - name: issue_id
-        description: |
-          {{ doc("jira_deel_issue_board__issue_id") }}
+    # Dates
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_issue_board___fivetran_synced") }}
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__issue_board___fivetran_synced") }}
 
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("jira_deel_issue_board___fivetran_deleted") }}
+  - name: _fivetran_deleted
+    description: |
+      {{ doc("stg_jira_deel__issue_board___fivetran_deleted") }}
+
+    # Semi-structured data

@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: fact_jira_deel__events_history
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa
 
       Model Description: Table to track key fields historical changes validity in JIRA and the user that triggered the update. Usecase: monitor and optimize the handling time, response time for resolving JIRA issues within a team by analyzing historical events recorded in the JIRA system to identify patterns and bottlenecks in the workflow.
 
@@ -17,7 +18,7 @@ models:
 
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__request__issue_id") }}
 
       - name: event_category
         description: |
@@ -37,7 +38,7 @@ models:
 
       - name: event_starting_value_raw
         description: |
-          {{ doc("jira_deel_issue_field_history__value") }}
+          {{ doc("stg_jira_deel__issue_field_history__value") }}
 
       - name: event_starting_value_name
         description: |
@@ -61,7 +62,7 @@ models:
 
       - name: status_category
         description: |
-          {{ doc("jira_deel_status_category__name") }}
+          {{ doc("stg_jira_deel__status_category__name") }}
 
       - name: event_assignee
         description: |

@@ -1,25 +1,47 @@
 # stg_jira_deel__request
 
-{% docs jira_deel_request__issue_id %}
-The ID of the issue.
+## IDs
+
+{% docs stg_jira_deel__request__unique_key %}
+Unique key of model (issue_id, request_type_id) (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request__request_type_id %}
-The ID of the request type.
+{% docs stg_jira_deel__request__issue_id %}
+The ID of the issue. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request__service_desk_id %}
-The ID of the service desk linked to the request type.
+{% docs stg_jira_deel__request__request_type_id %}
+The ID of the request type. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request__link %}
-The issue link.
+{% docs stg_jira_deel__request__service_desk_id %}
+The ID of the service desk linked to the request type. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request__unique_key %}
-Unique key of model (issue_id, request_type_id)
+
+## Strings
+
+{% docs stg_jira_deel__request__link %}
+The issue link. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request__fivetran_synced %}
-Fivetran synced timestamp.
+
+## Numerics
+
+
+## Booleans
+
+
+## Dates
+
+
+## Timestamps
+
+{% docs stg_jira_deel__request___fivetran_synced %}
+Description for  Fivetran Synced (VARCHAR)
 {% enddocs %}
+
+
+## Semi-structured data
+
+

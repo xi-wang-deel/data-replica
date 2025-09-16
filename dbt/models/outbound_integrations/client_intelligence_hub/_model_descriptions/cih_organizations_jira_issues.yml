@@ -125,7 +125,7 @@ models:
       - name: issue_type
         data_type: string
         description: |
-                {{ doc("jira_deel_issue__issue_type") }}
+                {{ doc("stg_jira_deel__issue_type__issue_type") }}
 
       - name: last_comment_date
         data_type: timestamp_tz

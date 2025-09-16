@@ -1,52 +1,57 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__field
-    config:
-      group: ops
+- name: stg_jira_deel__field
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's field table from Deel's instance.
+    
+    The table contains system information about the Jira issue field such as ID, name (as it is displayed in Jira UI), whether it is custom, and whether it is an array field.
+  columns:
+    # IDs
+  - name: id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__field__id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+    # Strings
+  - name: field_name
+    description: |
+      {{ doc("stg_jira_deel__field__field_name") }}
 
-      DEV Owner: N/A
+    # Numerics
 
-      This model is for storing the active records for the JIRA's field table from Deel's instance.
+    # Booleans
+  - name: is_custom
+    description: |
+      {{ doc("stg_jira_deel__field__is_custom") }}
 
-      The table contains system information about the Jira issue field such as ID, name (as it is displayed in Jira UI), whether it is custom, and whether it is an array field.
+  - name: is_array
+    description: |
+      {{ doc("stg_jira_deel__field__is_array") }}
 
-    columns:
-      - name: id
-        description: |
-          {{ doc("jira_deel_field__id") }}
-        data_tests:
-          - unique
-          - not_null
+    # Dates
 
-      - name: field_name
-        description: |
-          {{ doc("jira_deel_field__field_name") }}
+    # Timestamps
 
-      - name: is_custom
-        description: |
-          {{ doc("jira_deel_field__is_custom") }}
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__field___fivetran_synced") }}
 
-      - name: is_array
-        description: |
-          {{ doc("jira_deel_field__is_array") }}
+  - name: _record_synced_at
+    description: |
+      {{ doc("stg_jira_deel__field___record_synced_at") }}
 
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("jira_deel_field___fivetran_deleted") }}
+  - name: _fivetran_deleted
+    description: |
+      {{ doc("stg_jira_deel__field___fivetran_deleted") }}
 
-      - name: _record_synced_at
-        description: |
-          {{ doc("jira_deel_field___record_synced_at") }}
+  - name: _record_deleted
+    description: |
+      {{ doc("stg_jira_deel__field___record_deleted") }}
 
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("jira_deel_field___fivetran_deleted") }}
-
-      - name: _record_deleted
-        description: |
-          {{ doc("jira_deel_field___record_deleted") }}
+    # Semi-structured data

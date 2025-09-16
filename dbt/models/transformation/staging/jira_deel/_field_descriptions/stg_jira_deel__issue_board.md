@@ -1,21 +1,43 @@
 # stg_jira_deel__issue_board
 
-{% docs jira_deel_issue_board__board_id %}
-Board unique identifier.
+## IDs
+
+{% docs stg_jira_deel__issue_board__board_id %}
+Board unique identifier. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_issue_board__issue_id %}
-Issue to Board mapping.
+{% docs stg_jira_deel__issue_board__issue_id %}
+Issue to Board mapping. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_issue_board__unique_key %}
-Unique key of the model (issue id, board id)
+{% docs stg_jira_deel__issue_board__unique_key %}
+Unique key of the model (issue id, board id) (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_issue_board___fivetran_synced %}
-Fivetran synced timestamp.
+
+## Strings
+
+
+## Numerics
+
+
+## Booleans
+
+
+## Dates
+
+
+## Timestamps
+
+{% docs stg_jira_deel__issue_board___fivetran_synced %}
+Fivetran synced timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_issue_board___fivetran_deleted %}
-Fivetran deleted timestamp.
+{% docs stg_jira_deel__issue_board___fivetran_deleted %}
+Fivetran deleted timestamp. (VARCHAR)
 {% enddocs %}
+
+
+## Semi-structured data
+
+

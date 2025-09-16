@@ -11,7 +11,7 @@ models:
     columns:
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__issue__issue_id") }}
         data_tests:
           - unique
           - not_null

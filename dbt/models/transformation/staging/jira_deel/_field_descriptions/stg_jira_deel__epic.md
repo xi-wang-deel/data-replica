@@ -1,29 +1,51 @@
 # stg_jira_deel__epic
 
-{% docs jira_deel_epic__id %}
-The ID of the issue that is used as epic.
+## IDs
+
+{% docs stg_jira_deel__epic__epic_issue_id %}
+Unique identifier for Epic Issue (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_epic__key %}
-The key of the issue that is used as epic.
+
+## Strings
+
+{% docs stg_jira_deel__epic__epic_key %}
+Description for Epic Key (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_epic__name %}
-The name of the epic defined in JIRA.
+{% docs stg_jira_deel__epic__name %}
+The name of the epic defined in JIRA. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_epic__summary %}
-The summary of the epic.
+{% docs stg_jira_deel__epic__epic_name %}
+Name of Epic (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_epic__done %}
-True if epic is marked as done.
+{% docs stg_jira_deel__epic__done %}
+True if epic is marked as done. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_epic___fivetran_synced %}
-Fivetran synced timestamp.
+
+## Numerics
+
+
+## Booleans
+
+
+## Dates
+
+
+## Timestamps
+
+{% docs stg_jira_deel__epic___fivetran_synced %}
+Fivetran synced timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_epic___record_deleted %}
-Record deleted timestamp.
+{% docs stg_jira_deel__epic___record_deleted %}
+Estuary synced timestamp. (VARCHAR)
 {% enddocs %}
+
+
+## Semi-structured data
+
+

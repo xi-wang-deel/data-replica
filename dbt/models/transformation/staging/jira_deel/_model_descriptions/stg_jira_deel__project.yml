@@ -1,66 +1,72 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__project
-    config:
-      group: ops
+- name: stg_jira_deel__project
+  config:
+    group: ops
+  description: |
+
+    This model is for storing the active records for the JIRA's project table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__project__id") }}
+    data_tests:
+    - not_null
+    - unique
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: project_category_id
+    description: |
+      {{ doc("stg_jira_deel__project__project_category_id") }}
 
-      DEV Owner: N/A
+  - name: lead_id
+    description: |
+      {{ doc("stg_jira_deel__project__lead_id") }}
 
-      This model is for storing the active records for the JIRA's project table from Deel's instance.
+    # Strings
+  - name: key
+    description: |
+      {{ doc("stg_jira_deel__project__key") }}
 
-    columns:
-      - name: id
-        description: |
-          {{ doc("jira_deel_project__id") }}
-        data_tests:
-          - not_null
-          - unique
+  - name: project_type_key
+    description: |
+      {{ doc("stg_jira_deel__project__project_type_key") }}
 
-      - name: key
-        description: |
-          {{ doc("jira_deel_project__key") }}
+  - name: name
+    description: |
+      {{ doc("stg_jira_deel__project__name") }}
 
-      - name: name
-        description: |
-          {{ doc("jira_deel_project__name") }}
+  - name: project_name
+    description: |
+      {{ doc("stg_jira_deel__project__project_name") }}
 
-      - name: project_type_key
-        description: |
-          {{ doc("jira_deel_project__project_type_key") }}
+  - name: description
+    description: |
+      {{ doc("stg_jira_deel__project__description") }}
 
-      - name: description
-        description: |
-          {{ doc("jira_deel_project__description") }}
+    # Numerics
 
-      - name: project_category_id
-        description: |
-          {{ doc("jira_deel_project__project_category_id") }}
+    # Booleans
 
-      - name: lead_id
-        description: |
-          {{ doc("jira_deel_project__lead_id") }}
+    # Dates
 
-      - name: project_name
-        description: |
-          {{ doc("jira_deel_project__project_name") }}
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__project___fivetran_synced") }}
 
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("jira_deel_project___fivetran_deleted") }}
+  - name: _record_synced_at
+    description: |
+      {{ doc("stg_jira_deel__project___record_synced_at") }}
 
-      - name: _record_synced_at
-        description: |
-          {{ doc("jira_deel_project___record_synced_at") }}
+  - name: _fivetran_deleted
+    description: |
+      {{ doc("stg_jira_deel__project___fivetran_deleted") }}
 
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("jira_deel_project___fivetran_deleted") }}
+  - name: _record_deleted
+    description: |
+      {{ doc("stg_jira_deel__project___record_deleted") }}
 
-      - name: _record_deleted
-        description: |
-          {{ doc("jira_deel_project___record_deleted") }}
+    # Semi-structured data

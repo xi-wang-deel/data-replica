@@ -1,35 +1,44 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__issue_link
+- name: stg_jira_deel__issue_link
+  config:
+    group: ops
+  description: |
+
+    This model is for storing the active records for the JIRA's issue_link table from Deel's instance.
+    This resource represents links between issues. Use it to get, create, and delete links between issues.
+  columns:
+    # IDs
+  - name: unique_key
+    data_tests:
+    - unique
+    - not_null
+
+  - name: issue_id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__issue_link__issue_id") }}
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: related_issue_id
+    description: |
+      {{ doc("stg_jira_deel__issue_link__related_issue_id") }}
 
-      DEV Owner: N/A
+    # Strings
+  - name: relationship
+    description: |
+      {{ doc("stg_jira_deel__issue_link__relationship") }}
 
-      This model is for storing the active records for the JIRA's issue_link table from Deel's instance.
-      This resource represents links between issues. Use it to get, create, and delete links between issues.
+    # Strings
 
-    columns:
-      - name: unique_key
-        data_tests:
-          - unique
-          - not_null
+    # Numerics
 
-      - name: issue_id
-        description: |
-          {{ doc("jira_deel_issue_link__issue_id") }}
+    # Booleans
 
-      - name: related_issue_id
-        description: |
-          {{ doc("jira_deel_issue_link__related_issue_id") }}
+    # Dates
 
-      - name: relationship
-        description: |
-          {{ doc("jira_deel_issue_link__relationship") }}
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__issue_link___fivetran_synced") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_issue_link___fivetran_synced") }}
+    # Semi-structured data

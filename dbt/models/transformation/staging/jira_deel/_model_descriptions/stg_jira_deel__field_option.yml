@@ -1,38 +1,43 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__field_option
-    config:
-      group: ops
+- name: stg_jira_deel__field_option
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's field_option table from Deel's instance.
+  columns:
+    # IDs
+  - name: id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__field_option__id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: parent_id
+    description: |
+      {{ doc("stg_jira_deel__field_option__parent_id") }}
 
-      DEV Owner: N/A
+    # Strings
+  - name: field_option_name
+    description: |
+      {{ doc("stg_jira_deel__field_option__field_option_name") }}
 
-      This model is for storing the active records for the JIRA's field_option table from Deel's instance.
+    # Numerics
 
-    columns:
-      - name: id
-        description: |
-          {{ doc("jira_deel_field_option__id") }}
-        data_tests:
-          - unique
-          - not_null
+    # Booleans
 
-      - name: parent_id
-        description: |
-          {{ doc("jira_deel_field_option__parent_id") }}
+    # Dates
 
-      - name: field_option_name
-        description: |
-          {{ doc("jira_deel_field_option__field_option_name") }}
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__field_option___fivetran_synced") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_field_option___fivetran_synced") }}
+  - name: _record_deleted
+    description: |
+      {{ doc("stg_jira_deel__field_option___record_deleted") }}
 
-      - name: _record_deleted
-        description: |
-          {{ doc("jira_deel_field_option___record_deleted") }}
+    # Semi-structured data

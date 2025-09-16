@@ -1,29 +1,51 @@
 # stg_jira_deel__board
 
-{% docs jira_deel_board__id %}
-Is the Database Unique Identifier for each JIRA Board.
+## IDs
+
+{% docs stg_jira_deel__board__board_id %}
+Unique identifier for Board (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_board__name %}
-Is the Display Name assigned to each JIRA Board by the Creator
+
+## Strings
+
+{% docs stg_jira_deel__board__board_name %}
+Name of Board (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_board__type %}
-Is the type or style of the board. Can be either scrum, simple or kanban.
+{% docs stg_jira_deel__board__board_type %}
+Description for Board Type (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_board___fivetran_synced %}
-Fivetran synced timestamp.
+
+## Numerics
+
+
+## Booleans
+
+
+## Dates
+
+
+## Timestamps
+
+{% docs stg_jira_deel__board___fivetran_synced %}
+Fivetran synced timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_board___fivetran_deleted %}
-Fivetran deleted timestamp.
+{% docs stg_jira_deel__board____record_synced_at %}
+Estuary synced timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_board___record_synced_at %}
-Timestamp of when the record was last synced into the warehouse.
+{% docs stg_jira_deel__board___fivetran_deleted %}
+Fivetran deleted timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_board___record_deleted %}
-Record deleted timestamp.
+{% docs stg_jira_deel__board____record_deleted %}
+Estuary deleted timestamp. (VARCHAR)
 {% enddocs %}
+
+
+## Semi-structured data
+
+

@@ -10,14 +10,14 @@ models:
     columns:
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__request__issue_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: issue_key
         description: |
-          {{ doc("jira_deel_issue__key") }}
+          {{ doc("stg_jira_deel__issue__key") }}
 
       - name: release_tier
         description: |
@@ -29,11 +29,11 @@ models:
 
       - name: status_name
         description: |
-          {{ doc("jira_deel_status__name") }}
+          {{ doc("stg_jira_deel__status__status_name") }}
 
       - name: issue_summary
         description: |
-          {{ doc("jira_deel_issue__summary") }}
+          {{ doc("stg_jira_deel__issue__summary") }}
 
       - name: gtm_who_is_impacted
         description: |

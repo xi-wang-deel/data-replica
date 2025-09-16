@@ -10,7 +10,11 @@
 
 with final as (
     select
+        -- IDs
         id,
+        "statusCategory/id" as status_category_id,
+
+        -- Strings
         description,
         name,
         case
@@ -18,9 +22,18 @@ with final as (
             when lower(name) in ('work in progress') then 'In Progress'
             else name
         end as status_name,
-        "statusCategory/id" as status_category_id,
+
+        -- Numerics
+        -- Booleans
+        -- Dates
+
+        -- Timestamps
         flow_published_at::timestamp_tz as _fivetran_synced,
         flow_published_at::timestamp_tz as _record_synced_at
+
+        -- Semi-structured data
+
+
     from
         {{ source('jira_stream', 'workflow_statuses') }}
     where

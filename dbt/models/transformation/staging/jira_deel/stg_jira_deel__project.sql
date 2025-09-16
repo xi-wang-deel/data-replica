@@ -10,10 +10,13 @@
 
 with final as (
     select
+        -- IDs
         id,
         "projectCategory/id" as project_category_id,
         "lead/accountId" as lead_id,
         --permission_scheme_id,
+
+        -- Strings
         key,
         projecttypekey as project_type_key,
         name,
@@ -23,10 +26,20 @@ with final as (
             else name
         end as project_name,
         description,
+
+        -- Numerics
+        -- Booleans
+        -- Dates
+
+        -- Timestamps
         flow_published_at::timestamp_tz as _fivetran_synced,
         flow_published_at::timestamp_tz as _record_synced_at,
         "_meta/op" = 'd' as _fivetran_deleted,
         "_meta/op" = 'd' as _record_deleted
+
+        -- Semi-structured data
+
+
     from
         {{ source('jira_stream', 'projects') }}
 )

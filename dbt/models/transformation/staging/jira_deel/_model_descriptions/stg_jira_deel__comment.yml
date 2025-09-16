@@ -1,59 +1,63 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__comment
-    config:
-      group: ops
+- name: stg_jira_deel__comment
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's comment table from Deel's instance.
+    These are comments on issues.
+  columns:
+    # IDs
+  - name: id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__comment__id") }}
+    data_tests:
+    - not_null
+    - unique
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: issue_id
+    description: |
+      {{ doc("stg_jira_deel__comment__issue_id") }}
 
-      DEV Owner: N/A
+  - name: author_id
+    description: |
+      {{ doc("stg_jira_deel__comment__author_id") }}
 
-      This model is for storing the active records for the JIRA's comment table from Deel's instance.
-      These are comments on issues.
+  - name: update_author_id
+    description: |
+      {{ doc("stg_jira_deel__comment__update_author_id") }}
 
-    columns:
-      - name: id
-        description: |
-          {{ doc("jira_deel_comment__id") }}
-        data_tests:
-          - not_null
-          - unique
+    # Strings
+  - name: body
+    description: |
+      {{ doc("stg_jira_deel__comment__body") }}
 
-      - name: issue_id
-        description: |
-          {{ doc("jira_deel_comment__issue_id") }}
+    # Numerics
 
-      - name: author_id
-        description: |
-          {{ doc("jira_deel_comment__author_id") }}
+    # Booleans
+  - name: is_public
+    description: |
+      {{ doc("stg_jira_deel__comment__is_public") }}
 
-      - name: update_author_id
-        description: |
-          {{ doc("jira_deel_comment__update_author_id") }}
+    # Dates
 
-      - name: body
-        description: |
-          {{ doc("jira_deel_comment__body") }}
+    # Timestamps
+  - name: created
+    description: |
+      {{ doc("stg_jira_deel__comment__created") }}
 
-      - name: created
-        description: |
-          {{ doc("jira_deel_comment__created") }}
+  - name: updated
+    description: |
+      {{ doc("stg_jira_deel__comment__updated") }}
 
-      - name: updated
-        description: |
-          {{ doc("jira_deel_comment__updated") }}
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__comment___fivetran_synced") }}
 
-      - name: is_public
-        description: |
-          {{ doc("jira_deel_comment__is_public") }}
+  - name: _record_synced_at
+    description: |
+      {{ doc("stg_jira_deel__comment___record_synced_at") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_comment___fivetran_synced") }}
-
-      - name: _record_synced_at
-        description: |
-          {{ doc("jira_deel_comment___record_synced_at") }}
+    # Semi-structured data

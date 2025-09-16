@@ -10,15 +10,30 @@
 
 with final as (
     select
+        -- IDs
         u.accountid as id,
+
+        -- Strings
         u.locale,
         u.timezone as time_zone,
         coalesce(u.emailaddress, g.email) as email,
         u.displayname as user_name,
         null as username,
+
+        -- Numerics
+        -- Booleans
         iff(u.active = false, true, false) as is_user_account_deactivated,
+
+        -- Dates
+
+        -- Timestamps
         u.flow_published_at::timestamp_tz as _fivetran_synced,
         u.flow_published_at::timestamp_tz as _record_synced_at
+
+        -- Semi-structured data
+
+
+
     from
         {{ source('jira_stream', 'users') }} as u
         left join {{ source('api', 'jira_users') }} as g -- TODO: what do we do for this one?

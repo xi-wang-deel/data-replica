@@ -1,49 +1,71 @@
 # stg_jira_deel__sprint
 
-{% docs jira_deel_sprint__sprint_id %}
-Sprint identifier.
+## IDs
+
+{% docs stg_jira_deel__sprint__sprint_id %}
+Sprint identifier. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_sprint__name %}
-Sprint display Name in JIRA.
+{% docs stg_jira_deel__sprint__board_id %}
+Sprint link to board ID. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_sprint__start_date %}
-Sprint start timestamp.
+
+## Strings
+
+{% docs stg_jira_deel__sprint__name %}
+Sprint display Name in JIRA. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_sprint__end_date %}
-Sprint end timestamp.
+{% docs stg_jira_deel__sprint__goal %}
+Sprint Goal Description. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_sprint__complete_date %}
-Sprint completed timestamp.
+{% docs stg_jira_deel__sprint__state %}
+Sprint state status: active, closed or future. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_sprint__board_id %}
-Sprint link to board ID.
+
+## Numerics
+
+
+## Booleans
+
+
+## Dates
+
+
+## Timestamps
+
+{% docs stg_jira_deel__sprint__start_date %}
+Sprint start timestamp. (DATE)
 {% enddocs %}
 
-{% docs jira_deel_sprint__goal %}
-Sprint Goal Description.
+{% docs stg_jira_deel__sprint__end_date %}
+Sprint end timestamp. (DATE)
 {% enddocs %}
 
-{% docs jira_deel_sprint__state %}
-Sprint state status: active, closed or future.
+{% docs stg_jira_deel__sprint__complete_date %}
+Sprint completed timestamp. (DATE)
 {% enddocs %}
 
-{% docs jira_deel_sprint___fivetran_synced %}
-Fivetran synced timestamp.
+{% docs stg_jira_deel__sprint___fivetran_synced %}
+Fivetran synced timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_sprint___fivetran_deleted %}
-Fivetran deleted timestamp.
+{% docs stg_jira_deel__sprint___record_synced_at %}
+Fivetran synced timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_sprint___record_synced_at %}
-Timestamp of when the record was last synced into the warehouse.
+{% docs stg_jira_deel__sprint___fivetran_deleted %}
+Fivetran deleted timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_sprint___record_deleted %}
-Record deleted timestamp.
+{% docs stg_jira_deel__sprint___record_deleted %}
+Fivetran deleted timestamp. (VARCHAR)
 {% enddocs %}
+
+
+## Semi-structured data
+
+

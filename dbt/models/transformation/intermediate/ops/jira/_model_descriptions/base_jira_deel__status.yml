@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: base_jira_deel__status
+    config:
+      group: ops
     description:  |
         
         This base model brings the status category onto the status model.
@@ -9,27 +11,27 @@ models:
     columns:
       - name: status_category_id
         description: |
-          {{ doc("jira_deel_status__status_category_id") }}
+          {{ doc("stg_jira_deel__status__status_category_id") }}
 
       - name: status_id
         description: |
-          {{ doc("jira_deel_status__id") }}
+          {{ doc("stg_jira_deel__status__id") }}
         data_tests:
           - unique
           - not_null
 
       - name: name
         description: |
-          {{ doc("jira_deel_status__name") }}
+          {{ doc("stg_jira_deel__status__name") }}
 
       - name: status_category_name
         description: |
-          {{ doc("jira_deel_status_category__name") }}
+          {{ doc("stg_jira_deel__status_category__name") }}
 
       - name: status_description
         description: |
-          {{ doc("jira_deel_status__description") }}
+          {{ doc("stg_jira_deel__status__description") }}
 
       - name: status_name
         description: |
-          {{ doc("jira_deel_status__status_name") }}
+          {{ doc("stg_jira_deel__status__status_name") }}

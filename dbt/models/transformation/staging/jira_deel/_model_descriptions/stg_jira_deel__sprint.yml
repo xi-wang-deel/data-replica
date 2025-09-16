@@ -1,66 +1,72 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__sprint
-    config:
-      group: ops
+- name: stg_jira_deel__sprint
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's sprint table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: sprint_id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__sprint__sprint_id") }}
+    data_tests:
+    - not_null
+    - unique
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: board_id
+    description: |
+      {{ doc("stg_jira_deel__sprint__board_id") }}
 
-      DEV Owner: N/A
+    # Strings
+  - name: name
+    description: |
+      {{ doc("stg_jira_deel__sprint__name") }}
 
-      This model is for storing the active records for the JIRA's sprint table from Deel's instance.
+  - name: goal
+    description: |
+      {{ doc("stg_jira_deel__sprint__goal") }}
 
-    columns:
-      - name: sprint_id
-        description: |
-          {{ doc("jira_deel_sprint__sprint_id") }}
-        data_tests:
-          - not_null
-          - unique
+  - name: state
+    description: |
+      {{ doc("stg_jira_deel__sprint__state") }}
 
-      - name: name
-        description: |
-          {{ doc("jira_deel_sprint__name") }}
+    # Numerics
 
-      - name: start_date
-        description: |
-          {{ doc("jira_deel_sprint__start_date") }}
+    # Booleans
 
-      - name: end_date
-        description: |
-          {{ doc("jira_deel_sprint__end_date") }}
+    # Dates
 
-      - name: complete_date
-        description: |
-          {{ doc("jira_deel_sprint__complete_date") }}
+    # Timestamps
+  - name: start_date
+    description: |
+      {{ doc("stg_jira_deel__sprint__start_date") }}
 
-      - name: board_id
-        description: |
-          {{ doc("jira_deel_sprint__board_id") }}
+  - name: end_date
+    description: |
+      {{ doc("stg_jira_deel__sprint__end_date") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_sprint___fivetran_synced") }}
+  - name: complete_date
+    description: |
+      {{ doc("stg_jira_deel__sprint__complete_date") }}
 
-      - name: goal
-        description: |
-          {{ doc("jira_deel_sprint__goal") }}
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__sprint___fivetran_synced") }}
 
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("jira_deel_sprint___fivetran_deleted") }}
+  - name: _record_synced_at
+    description: |
+      {{ doc("stg_jira_deel__sprint___record_synced_at") }}
 
-      - name: state
-        description: |
-          {{ doc("jira_deel_sprint__state") }}
+  - name: _fivetran_deleted
+    description: |
+      {{ doc("stg_jira_deel__sprint___fivetran_deleted") }}
 
-      - name: _record_synced_at
-        description: |
-          {{ doc("jira_deel_sprint___record_synced_at") }}
+  - name: _record_deleted
+    description: |
+      {{ doc("stg_jira_deel__sprint___record_deleted") }}
 
-      - name: _record_deleted
-        description: |
-          {{ doc("jira_deel_sprint___record_deleted") }}
+    # Semi-structured data

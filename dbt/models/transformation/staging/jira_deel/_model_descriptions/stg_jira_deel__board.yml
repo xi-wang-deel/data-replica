@@ -1,46 +1,51 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__board
-    config:
-      group: ops
+- name: stg_jira_deel__board
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's board table from Deel's instance.
+  columns:
+    # IDs
+  - name: board_id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__board__board_id") }}
+    data_tests:
+    - not_null
+    - unique
 
-      Slack Channel ID: C0514AZSN9Z
+    # Strings
+  - name: board_name
+    description: |
+      {{ doc("stg_jira_deel__board__board_name") }}
 
-      DEV Owner: N/A
+  - name: board_type
+    description: |
+      {{ doc("stg_jira_deel__board__board_type") }}
 
-      This model is for storing the active records for the JIRA's board table from Deel's instance.
+    # Numerics
 
-    columns:
-      - name: board_id
-        description: |
-          {{ doc("jira_deel_board__id") }}
-        data_tests:
-          - not_null
-          - unique
+    # Booleans
 
-      - name: board_name
-        description: |
-          {{ doc("jira_deel_board__name") }}
+    # Dates
 
-      - name: board_type
-        description: |
-          {{ doc("jira_deel_board__type") }}
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__board___fivetran_synced") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_board___fivetran_synced") }}
+  - name: _record_synced_at
+    description: |
+      {{ doc("stg_jira_deel__board____record_synced_at") }}
 
-      - name: _record_synced_at
-        description: |
-          {{ doc("jira_deel_board___record_synced_at") }}
+  - name: _fivetran_deleted
+    description: |
+      {{ doc("stg_jira_deel__board___fivetran_deleted") }}
 
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("jira_deel_board___fivetran_deleted") }}
+  - name: _record_deleted
+    description: |
+      {{ doc("stg_jira_deel__board____record_deleted") }}
 
-      - name: _record_deleted
-        description: |
-          {{ doc("jira_deel_board___record_deleted") }}
+    # Semi-structured data

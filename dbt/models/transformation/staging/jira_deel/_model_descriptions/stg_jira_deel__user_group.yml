@@ -1,32 +1,40 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__user_group
+- name: stg_jira_deel__user_group
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's user_group table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: unique_key
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__user_group__unique_key") }}
+    data_tests:
+    - not_null
+    - unique
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: user_id
+    description: |
+      {{ doc("stg_jira_deel__user_group__user_id") }}
 
-      DEV Owner: N/A
+    # Strings
+  - name: group_name
+    description: |
+      {{ doc("stg_jira_deel__user_group__group_name") }}
 
-      This model is for storing the active records for the JIRA's user_group table from Deel's instance.
+    # Numerics
 
-    columns:
-      - name: user_id
-        description: |
-          {{ doc("jira_deel_user_group__user_id") }}
+    # Booleans
 
-      - name: group_name
-        description: |
-          {{ doc("jira_deel_user_group__group_name") }}
+    # Dates
 
-      - name: unique_key
-        description: |
-          {{ doc("jira_deel_user_group__unique_key") }}
-        data_tests:
-          - not_null
-          - unique
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__user_group___fivetran_synced") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_user_group___fivetran_synced") }}
+    # Semi-structured data

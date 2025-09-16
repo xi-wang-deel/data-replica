@@ -60,5 +60,5 @@ models:
 
       - name: jira_issue_key
         description: |
-          {{ doc("jira_deel_issue__key") }}
+          {{ doc("stg_jira_deel__issue__key") }}
       

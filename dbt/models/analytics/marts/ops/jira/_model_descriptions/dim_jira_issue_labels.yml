@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: dim_jira_issue_labels
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa
 
@@ -14,7 +16,7 @@ models:
     columns:
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__issue__issue_id") }}
         data_tests:
           - not_null
 

@@ -10,9 +10,22 @@
 
 with final as (
     select
+        -- IDs
         id as service_desk_id,
+
+        -- Strings
         name,
+
+        -- Numerics
+        -- Booleans
+        -- Dates
+
+        -- Timestamps
         _fivetran_synced
+
+        -- Semi-structured data
+
+
     from
         {{ source('jira', 'service') }}
 )

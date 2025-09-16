@@ -1,17 +1,39 @@
 # stg_jira_deel__status_category
 
-{% docs jira_deel_status_category__id %}
-The ID of the status category.
+## IDs
+
+{% docs stg_jira_deel__status_category__id %}
+The ID of the status category. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_status_category__name %}
-The name of the status category. Categories are To Do, In Progress, Done.
+
+## Strings
+
+{% docs stg_jira_deel__status_category__name %}
+The name of the status category. Categories are To Do, In Progress, Done. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_status_category___fivetran_synced %}
-Fivetran synced timestamp.
+
+## Numerics
+
+
+## Booleans
+
+
+## Dates
+
+
+## Timestamps
+
+{% docs stg_jira_deel__status_category___fivetran_synced %}
+Fivetran synced timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_status_category___record_synced_at %}
-Timestamp of when the record was last synced into the warehouse.
+{% docs stg_jira_deel__status_category___record_synced_at %}
+Fivetran synced timestamp. (VARCHAR)
 {% enddocs %}
+
+
+## Semi-structured data
+
+

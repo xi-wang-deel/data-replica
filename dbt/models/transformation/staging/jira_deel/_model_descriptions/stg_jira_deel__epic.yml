@@ -1,46 +1,51 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__epic
-    config:
-      group: ops
+- name: stg_jira_deel__epic
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's epic table from Deel's instance.
+  columns:
+    # IDs
+  - name: epic_issue_id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__epic__epic_issue_id") }}
+    data_tests:
+    - not_null
+    - unique
 
-      Slack Channel ID: C0514AZSN9Z
+    # Strings
+  - name: epic_key
+    description: |
+      {{ doc("stg_jira_deel__epic__epic_key") }}
 
-      DEV Owner: N/A
+  - name: name
+    description: |
+      {{ doc("stg_jira_deel__epic__name") }}
 
-      This model is for storing the active records for the JIRA's epic table from Deel's instance.
+  - name: epic_name
+    description: |
+      {{ doc("stg_jira_deel__epic__epic_name") }}
 
-    columns:
-      - name: epic_issue_id
-        description: |
-          {{ doc("jira_deel_epic__id") }}
-        data_tests:
-          - not_null
-          - unique
+  - name: done
+    description: |
+      {{ doc("stg_jira_deel__epic__done") }}
 
-      - name: epic_key
-        description: |
-          {{ doc("jira_deel_epic__key") }}
+    # Numerics
 
-      - name: name
-        description: |
-          {{ doc("jira_deel_epic__name") }}
+    # Booleans
 
-      - name: epic_name
-        description: |
-          {{ doc("jira_deel_epic__summary") }}
+    # Dates
 
-      - name: done
-        description: |
-          {{ doc("jira_deel_epic__done") }}
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__epic___fivetran_synced") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_epic___fivetran_synced") }}
+  - name: _record_deleted
+    description: |
+      {{ doc("stg_jira_deel__epic___record_deleted") }}
 
-      - name: _record_deleted
-        description: |
-          {{ doc("jira_deel_epic___record_deleted") }}
+    # Semi-structured data

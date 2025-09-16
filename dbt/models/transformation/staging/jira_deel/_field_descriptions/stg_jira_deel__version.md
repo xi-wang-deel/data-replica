@@ -1,38 +1,59 @@
-
 # stg_jira_deel__version
 
-{% docs jira_deel_version__version_id %}
-Version PK
+## IDs
+
+{% docs stg_jira_deel__version__version_id %}
+Version PK (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_version__project_id %}
-Version Project id
+{% docs stg_jira_deel__version__project_id %}
+Version Project id (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_version__version_name %}
-Version Name
+
+## Strings
+
+{% docs stg_jira_deel__version__version_name %}
+Version Name (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_version__version_description %}
-Version Description
+{% docs stg_jira_deel__version__version_description %}
+Version Description (TEXT)
 {% enddocs %}
 
-{% docs jira_deel_version__is_archived %}
-True if version is archived
+
+## Numerics
+
+
+## Booleans
+
+{% docs stg_jira_deel__version__is_archived %}
+True if version is archived (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_version__is_released %}
-True if version is released
+{% docs stg_jira_deel__version__is_released %}
+True if version is released (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_version__is_overdue %}
-True if version is overdue
+{% docs stg_jira_deel__version__is_overdue %}
+True if version is overdue (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_version__start_date %}
-Version Start Date
+
+## Dates
+
+
+## Timestamps
+
+{% docs stg_jira_deel__version__start_date %}
+Version Start Date (DATE)
 {% enddocs %}
 
-{% docs jira_deel_version__release_date %}
-Version Release Date
+{% docs stg_jira_deel__version__release_date %}
+Version Release Date (DATE)
 {% enddocs %}
+
+
+## Semi-structured data
+
+

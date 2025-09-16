@@ -10,15 +10,28 @@
 
 with final as (
     select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['field_id', 'issue_id', 'time', 'value']) }} as unique_key,
         lower(field_id) as field_id, -- using lower alters value 'fixVersions'
         issue_id,
-        {{ dbt_utils.generate_surrogate_key(['field_id', 'issue_id', 'time', 'value']) }} as unique_key,
-        time,
-        _fivetran_id,
-        value,
-        is_active,
         author_id,
+        _fivetran_id,
+
+        -- Strings
+        value,
+
+        -- Numerics
+        -- Booleans
+        is_active,
+
+        -- Dates
+
+        -- Timestamps
+        time,
         _fivetran_synced
+
+        -- Semi-structured data
+
     from
         {{ source('jira', 'issue_multiselect_history') }}
 )

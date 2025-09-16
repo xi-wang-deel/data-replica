@@ -17,11 +17,11 @@ models:
 
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__issue__issue_id") }}
 
       - name: issue_key
         description: |
-          {{ doc("jira_deel_issue__key") }}
+          {{ doc("stg_jira_deel__issue__key") }}
 
       - name: all_countries_category
         description: |

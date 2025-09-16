@@ -1,28 +1,36 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__service
+- name: stg_jira_deel__service
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's service type table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: service_desk_id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__service__service_desk_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+    # Strings
+  - name: name
+    description: |
+      {{ doc("stg_jira_deel__service__name") }}
 
-      DEV Owner: N/A
+    # Numerics
 
-      This model is for storing the active records for the JIRA's service type table from Deel's instance.
+    # Booleans
 
-    columns:
-      - name: service_desk_id
-        description: |
-          {{ doc("jira_deel_service__service_desk_id") }}
-        data_tests:
-          - unique
-          - not_null
+    # Dates
 
-      - name: name
-        description: |
-          {{ doc("jira_deel_service__name") }}
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__service___fivetran_synced") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_service__fivetran_synced") }}
+    # Semi-structured data

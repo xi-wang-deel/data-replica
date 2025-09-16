@@ -1,46 +1,52 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__priority
-    config:
-      group: ops
+- name: stg_jira_deel__priority
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's priority table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__priority__id") }}
+    data_tests:
+    - not_null
+    - unique
 
-      Slack Channel ID: C0514AZSN9Z
+    # Strings
+  - name: name
+    description: |
+      {{ doc("stg_jira_deel__priority__name") }}
 
-      DEV Owner: N/A
+  - name: description
+    description: |
+      {{ doc("stg_jira_deel__priority__description") }}
 
-      This model is for storing the active records for the JIRA's priority table from Deel's instance.
+  - name: priority_order
+    description: |
+      {{ doc("stg_jira_deel__priority__priority_order") }}
 
-    columns:
-      - name: id
-        description: |
-          {{ doc("jira_deel_priority__id") }}
-        data_tests:
-          - not_null
-          - unique
+  - name: priority
+    description: |
+      {{ doc("stg_jira_deel__priority__priority") }}
 
-      - name: name
-        description: |
-          {{ doc("jira_deel_priority__name") }}
+    # Numerics
 
-      - name: priority_order
-        description: |
-          {{ doc("jira_deel_priority__priority_order") }}
+    # Booleans
 
-      - name: description
-        description: |
-          {{ doc("jira_deel_priority__description") }}
+    # Dates
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_priority___fivetran_synced") }}
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__priority___fivetran_synced") }}
 
-      - name: _record_synced_at
-        description: |
-          {{ doc("jira_deel_priority___record_synced_at") }}
+  - name: _record_synced_at
+    description: |
+      {{ doc("stg_jira_deel__priority___record_synced_at") }}
 
-      - name: priority
-        description: |
-          {{ doc("jira_deel_priority__priority") }}
+    # Semi-structured data

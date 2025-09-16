@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: fact_jira_sprints_history
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa
 
       Model Description: This model stores all Sprints History with the issues assigned to them with their respective statuses. Table built for Engineering to monitor team performance and burn rate by sprint.
 
@@ -17,7 +18,7 @@ models:
 
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__request__issue_id") }}
 
       - name: sprint_id
         description: |
@@ -61,31 +62,31 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("jira_deel_issue__created") }}
+          {{ doc("stg_jira_deel__issue__created_at") }}
 
       - name: resolved_at
         description: |
-          {{ doc("jira_deel_issue__resolved") }}
+          {{ doc("stg_jira_deel__issue__resolved") }}
 
       - name: issue_type
         description: |
-          {{ doc("jira_deel_issue__issue_type") }}
+          {{ doc("stg_jira_deel__issue__issue_type") }}
 
       - name: parent_id
         description: |
-          {{ doc("jira_deel_issue__parent_id") }}
+          {{ doc("stg_jira_deel__issue__parent_id") }}
 
       - name: priority
         description: |
-          {{ doc("jira_deel_issue__priority") }}
+          {{ doc("stg_jira_deel__issue__priority") }}
 
       - name: project_name
         description: |
-          {{ doc("jira_deel_project__name") }}
+          {{ doc("stg_jira_deel__project__name") }}
 
       - name: issue_key
         description: |
-          {{ doc("jira_deel_issue__key") }}
+          {{ doc("stg_jira_deel__issue__key") }}
 
       - name: issue_sprint_status_closed
         description: |

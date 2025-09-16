@@ -10,7 +10,10 @@
 
 with final as (
     select
+        -- IDs
         id,
+
+        -- Strings
         name,
         description,
         case
@@ -22,8 +25,18 @@ with final as (
             else '5) No priority'
         end as priority_order,
         coalesce(name, 'No priority') as priority,
+
+        -- Numerics
+        -- Booleans
+        -- Dates
+
+        -- Timestamps
         flow_published_at::timestamp_tz as _fivetran_synced,
-        flow_published_at::timestamp_tz as _record_synced_at,
+        flow_published_at::timestamp_tz as _record_synced_at
+
+        -- Semi-structured data
+
+
     from
         {{ source('jira_stream', 'issue_priorities') }}
 )

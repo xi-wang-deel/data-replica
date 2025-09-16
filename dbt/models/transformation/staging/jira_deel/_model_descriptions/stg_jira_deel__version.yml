@@ -1,54 +1,59 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__version
-    config:
-      group: ops
+- name: stg_jira_deel__version
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the version for the JIRA's table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: version_id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__version__version_id") }}
+    data_tests:
+    - unique
+    - not_null
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: project_id
+    description: |
+      {{ doc("stg_jira_deel__version__project_id") }}
 
-      DEV Owner: N/A
+    # Strings
+  - name: version_name
+    description: |
+      {{ doc("stg_jira_deel__version__version_name") }}
 
-      This model is for storing the version for the JIRA's table from Deel's instance.
+  - name: version_description
+    description: |
+      {{ doc("stg_jira_deel__version__version_description") }}
 
-    columns:
-      - name: version_id
-        description: |
-          {{ doc("jira_deel_version__version_id") }}
-        data_tests:
-          - unique
-          - not_null
+    # Numerics
 
-      - name: project_id
-        description: |
-          {{ doc("jira_deel_version__project_id") }}
+    # Booleans
+  - name: is_archived
+    description: |
+      {{ doc("stg_jira_deel__version__is_archived") }}
 
-      - name: version_name
-        description: |
-          {{ doc("jira_deel_version__version_name") }}
+  - name: is_released
+    description: |
+      {{ doc("stg_jira_deel__version__is_released") }}
 
-      - name: version_description
-        description: |
-          {{ doc("jira_deel_version__version_description") }}
+  - name: is_overdue
+    description: |
+      {{ doc("stg_jira_deel__version__is_overdue") }}
 
-      - name: is_archived
-        description: |
-          {{ doc("jira_deel_version__is_archived") }}
+    # Dates
 
-      - name: is_released
-        description: |
-          {{ doc("jira_deel_version__is_released") }}
+    # Timestamps
+  - name: start_date
+    description: |
+      {{ doc("stg_jira_deel__version__start_date") }}
 
-      - name: is_overdue
-        description: |
-          {{ doc("jira_deel_version__is_overdue") }}
+  - name: release_date
+    description: |
+      {{ doc("stg_jira_deel__version__release_date") }}
 
-      - name: start_date
-        description: |
-          {{ doc("jira_deel_version__start_date") }}
-
-      - name: release_date
-        description: |
-          {{ doc("jira_deel_version__release_date") }}
+    # Semi-structured data

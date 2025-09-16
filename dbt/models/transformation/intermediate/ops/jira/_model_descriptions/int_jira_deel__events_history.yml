@@ -18,7 +18,7 @@ models:
 
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__user__id") }}
 
       - name: event_category
         description: |
@@ -34,7 +34,7 @@ models:
 
       - name: event_starting_value_raw
         description: |
-          {{ doc("jira_deel_issue_field_history__value") }}
+          {{ doc("stg_jira_deel__issue_field_history__value") }}
 
       - name: event_starting_value_name
         description: |
@@ -58,7 +58,7 @@ models:
 
       - name: status_category
         description: |
-          {{ doc("jira_deel_status_category__name") }}
+          {{ doc("stg_jira_deel__status_category__name") }}
 
       - name: event_assignee
         description: |

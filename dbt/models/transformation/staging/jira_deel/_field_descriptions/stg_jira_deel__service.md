@@ -1,13 +1,35 @@
 # stg_jira_deel__service
 
-{% docs jira_deel_service__service_desk_id %}
-The ID of the Service type.
+## IDs
+
+{% docs stg_jira_deel__service__service_desk_id %}
+The ID of the Service type. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_service__name %}
-The name of the Service type.
+
+## Strings
+
+{% docs stg_jira_deel__service__name %}
+The name of the Service type. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_service__fivetran_synced %}
-Fivetran synced timestamp.
+
+## Numerics
+
+
+## Booleans
+
+
+## Dates
+
+
+## Timestamps
+
+{% docs stg_jira_deel__service___fivetran_synced %}
+Description for  Fivetran Synced (VARCHAR)
 {% enddocs %}
+
+
+## Semi-structured data
+
+

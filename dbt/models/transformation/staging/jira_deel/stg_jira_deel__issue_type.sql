@@ -10,7 +10,10 @@
 
 with final as (
     select
+        -- IDs
         id,
+
+        -- Strings
         name,
         case
             when lower(name) in ('sub-task', 'subtask') then 'Subtask'
@@ -50,12 +53,13 @@ with final as (
         end as ops_sd_subcategory,
         description,
         subtask,
+
+        -- Timestamps
         flow_published_at as _fivetran_synced,
         flow_published_at as _record_synced_at
-    from
-        {{ source('jira_stream', 'issue_types') }}
-    where
-        id is not null
+
+    from {{ source('jira_stream', 'issue_types') }}
+    where id is not null
 )
 
 select *

@@ -18,55 +18,55 @@ models:
 
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__issue__issue_id") }}
 
       - name: created_at
         description: |
-          {{ doc("jira_deel_issue__created") }}
+          {{ doc("stg_jira_deel__issue__created_at") }}
 
       - name: issue_key
         description: |
-          {{ doc("jira_deel_issue__key") }}
+          {{ doc("stg_jira_deel__issue__key") }}
 
       - name: issue_summary
         description: |
-          {{ doc("jira_deel_issue__summary") }}
+          {{ doc("stg_jira_deel__issue__summary") }}
 
       - name: issue_description
         description: |
-          {{ doc("jira_deel_issue__description") }}
+          {{ doc("stg_jira_deel__issue__description") }}
 
       - name: resolution
         description: |
-          {{ doc("jira_deel_issue__resolution") }}
+          {{ doc("stg_jira_deel__issue__resolution") }}
 
       - name: resolved_at
         description: |
-          {{ doc("jira_deel_issue__resolved") }}
+          {{ doc("stg_jira_deel__issue__resolved") }}
 
       - name: due_date
         description: |
-          {{ doc("jira_deel_issue__due_date") }}
+          {{ doc("stg_jira_deel__issue__due_date") }}
 
       - name: project_key
         description: |
-          {{ doc("jira_deel_project__key") }}
+          {{ doc("stg_jira_deel__project__key") }}
 
       - name: project_name
         description: |
-          {{ doc("jira_deel_project__name") }}
+          {{ doc("stg_jira_deel__project__name") }}
 
       - name: project_category
         description: |
-          {{ doc("jira_deel_project_category__name") }}
+          {{ doc("stg_jira_deel__project_category__name") }}
 
       - name: assignee_name
         description: |
-          {{ doc("jira_deel_user__username") }}
+          {{ doc("stg_jira_deel__user__username") }}
 
       - name: lead_name
         description: |
-          {{ doc("jira_deel_user__username") }}
+          {{ doc("stg_jira_deel__user__username") }}
 
       - name: is_user_group_dev
         description: |
@@ -74,11 +74,11 @@ models:
 
       - name: priority
         description: |
-          {{ doc("jira_deel_issue__priority") }}
+          {{ doc("stg_jira_deel__issue__priority") }}
 
       - name: status_category
         description: |
-          {{ doc("jira_deel_status__status_category_id") }}
+          {{ doc("stg_jira_deel__status__status_category_id") }}
 
       - name: label_tag
         description: |
@@ -86,11 +86,11 @@ models:
 
       - name: status_name
         description: |
-          {{ doc("jira_deel_status__name") }}
+          {{ doc("stg_jira_deel__status__name") }}
 
       - name: issue_type
         description: |
-          {{ doc("jira_deel_issue__issue_type") }}
+          {{ doc("stg_jira_deel__issue__issue_type") }}
 
       - name: created_date_category
         description: |
@@ -182,7 +182,7 @@ models:
 
       - name: epic_summary
         description: |
-          {{ doc("jira_deel_issue__summary") }}
+          {{ doc("stg_jira_deel__issue__summary") }}
 
       - name: epic_name_needed
         description: |
@@ -194,11 +194,11 @@ models:
 
       - name: epic_due_date
         description: |
-          {{ doc("jira_deel_issue__due_date") }}
+          {{ doc("stg_jira_deel__issue__due_date") }}
 
       - name: epic_project_name
         description: |
-          {{ doc("jira_deel_project__name") }}
+          {{ doc("stg_jira_deel__project__name") }}
 
       - name: epic_link
         description: |
@@ -206,11 +206,11 @@ models:
 
       - name: epic_priority
         description: |
-          {{ doc("jira_deel_issue__priority") }}
+          {{ doc("stg_jira_deel__issue__priority") }}
 
       - name: epic_status
         description: |
-          {{ doc("jira_deel_status__name") }}
+          {{ doc("stg_jira_deel__status__name") }}
 
       - name: epic_label_tag
         description: |

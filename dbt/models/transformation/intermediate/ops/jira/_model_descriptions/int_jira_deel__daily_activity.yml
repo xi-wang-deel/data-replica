@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: int_jira_deel__daily_activity
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa
-
-      Slack Channel ID: 
-
-      DEV Owner: N/A
 
       Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring - Project Falcon.
 
@@ -20,11 +17,11 @@ models:
 
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__issue__issue_id") }}
 
       - name: assignee_id
         description: |
-          {{ doc("jira_deel_user__id") }}
+          {{ doc("stg_jira_deel__user__id") }}
 
       - name: status
         description: |

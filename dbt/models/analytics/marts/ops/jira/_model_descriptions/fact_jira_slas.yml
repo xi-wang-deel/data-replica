@@ -2,19 +2,16 @@ version: 2
 
 models:
   - name: fact_jira_slas
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa
-
-      Slack Channel ID: 
-
-      DEV Owner: N/A
 
       Model Description: This model stores all SLAs(service level agreements) with their most important metrics (i.e: breached time, remaining time, goal, etc). Teams can track how well they're meeting the level of service expected by their customers. Project admins can create SLA goals that specify the types of requests you want to track and the time it should take to resolve them. Only Service Desk Project SLAs are displayed in this table, team projects SLAs are not synced into Looker..
 
     columns:
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__user__id") }}
         data_tests:
           - not_null
 

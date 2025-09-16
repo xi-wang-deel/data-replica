@@ -16,7 +16,7 @@ models:
     columns:
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__issue__issue_id") }}
         data_tests:
           - not_null
 
@@ -109,16 +109,16 @@ models:
 
       - name: elapsed_time_business_seconds_open
         description: |
-          {{ doc("jira_deel_sla__elapsed_time_business_seconds_open") }}
+          {{ doc("stg_jira_deel__sla__elapsed_time_business_seconds_open") }}
 
       - name: elapsed_time_calendar_seconds_open
         description: |
-          {{ doc("jira_deel_sla__elapsed_time_calendar_seconds_open") }}
+          {{ doc("stg_jira_deel__sla__elapsed_time_calendar_seconds_open") }}
 
       - name: sla_goal_duration_seconds
         description: |
-          {{ doc("jira_deel_sla__sla_goal_duration_seconds") }}
+          {{ doc("stg_jira_deel__sla__sla_goal_duration_seconds") }}
 
       - name: sla_remaining_time_seconds
         description: |
-          {{ doc("jira_deel_sla__sla_remaining_time_seconds") }}
+          {{ doc("stg_jira_deel__sla__sla_remaining_time_seconds") }}

@@ -1,50 +1,58 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__issue_type
-    config:
-      group: ops
+- name: stg_jira_deel__issue_type
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's issue_type table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: id
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__issue_type__id") }}
+    data_tests:
+    - not_null
+    - unique
 
-      Slack Channel ID: C0514AZSN9Z
+    # Strings
+  - name: name
+    description: |
+      {{ doc("stg_jira_deel__issue_type__name") }}
 
-      DEV Owner: N/A
+  - name: issue_type
+    description: |
+      {{ doc("stg_jira_deel__issue_type__issue_type") }}
 
-      This model is for storing the active records for the JIRA's issue_type table from Deel's instance.
+  - name: ops_sd_subcategory
+    description: |
+      {{ doc("stg_jira_deel__issue_type__ops_sd_subcategory") }}
 
-    columns:
-      - name: id
-        description: |
-          {{ doc("jira_deel_issue_type__id") }}
-        data_tests:
-          - not_null
-          - unique
+  - name: description
+    description: |
+      {{ doc("stg_jira_deel__issue_type__description") }}
 
-      - name: name
-        description: |
-          {{ doc("jira_deel_issue_type__name") }}
+  - name: subtask
+    description: |
+      {{ doc("stg_jira_deel__issue_type__subtask") }}
 
-      - name: description
-        description: |
-          {{ doc("jira_deel_issue_type__description") }}
+    # Strings
 
-      - name: subtask
-        description: |
-          {{ doc("jira_deel_issue_type__subtask") }}
+    # Numerics
 
-      - name: ops_sd_subcategory
-        description: |
-          {{ doc("jira_deel_issue_type__ops_sd_subcategory") }}
+    # Booleans
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_issue_type___fivetran_synced") }}
+    # Dates
 
-      - name: _record_synced_at
-        description: |
-          {{ doc("jira_deel_issue_type___record_synced_at") }}
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__issue_type___fivetran_synced") }}
 
-      - name: issue_type
-        description: |
-          {{ doc("jira_deel_issue_type__issue_type") }}
+  - name: _record_synced_at
+    description: |
+      {{ doc("stg_jira_deel__issue_type___record_synced_at") }}
+
+    # Semi-structured data

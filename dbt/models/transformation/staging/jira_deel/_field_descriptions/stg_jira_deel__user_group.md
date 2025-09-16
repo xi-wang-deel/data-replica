@@ -1,17 +1,39 @@
 # stg_jira_deel__user_group
 
-{% docs jira_deel_user_group__user_id %}
-User identifier.
+## IDs
+
+{% docs stg_jira_deel__user_group__unique_key %}
+Unique key of the model (user_id, group_name) (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_user_group__group_name %}
-All Groups the user Belongs To.
+{% docs stg_jira_deel__user_group__user_id %}
+User identifier. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_user_group___fivetran_synced %}
-Fivetran synced timestamp.
+
+## Strings
+
+{% docs stg_jira_deel__user_group__group_name %}
+All Groups the user Belongs To. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_user_group__unique_key %}
-Unique key of the model (user_id, group_name)
+
+## Numerics
+
+
+## Booleans
+
+
+## Dates
+
+
+## Timestamps
+
+{% docs stg_jira_deel__user_group___fivetran_synced %}
+Fivetran synced timestamp. (VARCHAR)
 {% enddocs %}
+
+
+## Semi-structured data
+
+

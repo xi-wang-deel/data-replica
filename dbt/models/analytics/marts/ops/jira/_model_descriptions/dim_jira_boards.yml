@@ -21,18 +21,18 @@ models:
 
       - name: board_id
         description: |
-          {{ doc("jira_deel_board__id") }}
+          {{ doc("stg_jira_deel__board__board_id") }}
         data_tests:
           - not_null
 
       - name: board_name
         description: |
-          {{ doc("jira_deel_board__name") }}
+          {{ doc("stg_jira_deel__board__board_name") }}
 
       - name: board_type
         description: |
-          {{ doc("jira_deel_board__type") }}
+          {{ doc("stg_jira_deel__board__board_type") }}
 
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__issue__issue_id") }}

@@ -1,53 +1,58 @@
 version: 2
 
 models:
-  - name: stg_jira_deel__issue_multiselect_history
+- name: stg_jira_deel__issue_multiselect_history
+  config:
+    group: ops
+  description: |
+
+    This model is for storing the active records for the JIRA's issue_multiselect_history table from Deel's instance.
+    this table contains array field values and their historical changes.
+  columns:
+    # IDs
+  - name: unique_key
     description: |
-      Data Owner: Data Team
+      {{ doc("stg_jira_deel__issue_multiselect_history__unique_key") }}
+    data_tests:
+    - not_null
+    - unique
 
-      Slack Channel ID: C0514AZSN9Z
+  - name: field_id
+    description: |
+      {{ doc("stg_jira_deel__issue_multiselect_history__field_id") }}
 
-      DEV Owner: N/A
+  - name: issue_id
+    description: |
+      {{ doc("stg_jira_deel__issue_multiselect_history__issue_id") }}
 
-      This model is for storing the active records for the JIRA's issue_multiselect_history table from Deel's instance.
-      this table contains array field values and their historical changes.
+  - name: author_id
+    description: |
+      {{ doc("stg_jira_deel__issue_multiselect_history__author_id") }}
 
-    columns:
-      - name: unique_key
-        description: |
-          {{ doc("jira_deel_issue_multiselect_history__unique_key") }}
-        data_tests:
-          - not_null
-          - unique
+  - name: _fivetran_id
+    description: |
+      {{ doc("stg_jira_deel__issue_multiselect_history___fivetran_id") }}
 
-      - name: field_id
-        description: |
-          {{ doc("jira_deel_issue_multiselect_history__field_id") }}
+    # Strings
+  - name: value
+    description: |
+      {{ doc("stg_jira_deel__issue_multiselect_history__value") }}
 
-      - name: issue_id
-        description: |
-          {{ doc("jira_deel_issue_multiselect_history__issue_id") }}
+    # Numerics
+  - name: time
+    description: |
+      {{ doc("stg_jira_deel__issue_multiselect_history__time") }}
 
-      - name: time
-        description: |
-          {{ doc("jira_deel_issue_multiselect_history__time") }}
+    # Booleans
+  - name: is_active
+    description: |
+      {{ doc("stg_jira_deel__issue_multiselect_history__is_active") }}
 
-      - name: _fivetran_id
-        description: |
-          {{ doc("jira_deel_issue_multiselect_history___fivetran_id") }}
+    # Dates
 
-      - name: value
-        description: |
-          {{ doc("jira_deel_issue_multiselect_history__value") }}
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__issue_multiselect_history___fivetran_synced") }}
 
-      - name: is_active
-        description: |
-          {{ doc("jira_deel_issue_multiselect_history__is_active") }}
-
-      - name: author_id
-        description: |
-          {{ doc("jira_deel_issue_multiselect_history__author_id") }}
-
-      - name: _fivetran_synced
-        description: |
-          {{ doc("jira_deel_issue_multiselect_history___fivetran_synced") }}
+    # Semi-structured data

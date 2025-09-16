@@ -33,8 +33,26 @@ issue_fields_that_matter as (
 
 final as (
     select
-        ifh.*,
-        {{ dbt_utils.generate_surrogate_key(['ifh.issue_id', 'ifh.field_id', 'ifh.field_updated_at']) }} as unique_key
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['ifh.issue_id', 'ifh.field_id', 'ifh.field_updated_at']) }} as unique_key,
+        ifh.field_id,
+        ifh.issue_id,
+        ifh.author_id,
+
+        -- Strings
+        ifh.value,
+
+        -- Numerics
+
+        -- Booleans
+        ifh.is_active,
+
+        -- Dates
+
+        -- Timestamps
+        ifh.field_updated_at,
+        ifh._fivetran_synced
+
     from
         issue_field_history as ifh
         inner join issue_fields_that_matter as ifm

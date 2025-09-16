@@ -1,33 +1,50 @@
 # stg_jira_deel__request_type
 
-{% docs jira_deel_request_type__request_id %}
-The ID of the request type.
+## IDs
+
+{% docs stg_jira_deel__request_type__request_id %}
+The ID of the request type. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request_type__service_desk_id %}
-The ID of the service desk linked to the request type.
+{% docs stg_jira_deel__request_type__service_desk_id %}
+The ID of the service desk linked to the request type. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request_type__name %}
-'Form Type' or 'Request Type' filled in when creating the Request.
+{% docs stg_jira_deel__request_type__issue_type_id %}
+The ID of the issue type. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request_type__description %}
-The description of the request type.
+
+## Strings
+
+{% docs stg_jira_deel__request_type__name %}
+'Form Type' or 'Request Type' filled in when creating the Request. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request_type__issue_type_id %}
-The ID of the issue type.
+{% docs stg_jira_deel__request_type__description %}
+The description of the request type. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request_type__project_id %}
-The ID of the project.
+
+## Numerics
+
+
+## Booleans
+
+
+## Dates
+
+
+## Timestamps
+
+{% docs stg_jira_deel__request_type___fivetran_synced %}
+Description for  Fivetran Synced (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request_type__fivetran_synced %}
-Fivetran synced timestamp.
+{% docs stg_jira_deel__request_type___record_synced_at %}
+Description for  Fivetran Synced (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_request_type___record_synced_at %}
-Timestamp of when the record was last synced into the warehouse.
-{% enddocs %}
+## Semi-structured data
+
+

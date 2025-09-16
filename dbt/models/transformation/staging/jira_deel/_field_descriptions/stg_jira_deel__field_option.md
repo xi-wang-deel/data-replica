@@ -1,25 +1,42 @@
 # stg_jira_deel__field_option
 
-{% docs jira_deel_field_option__id %}
-The ID of the custom field option.
+## IDs
+
+{% docs stg_jira_deel__field_option__id %}
+The ID of the custom field option. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_field_option__parent_id %}
-Fields' option parent id.
+{% docs stg_jira_deel__field_option__parent_id %}
+Fields' option parent id. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_field_option__field_option_name %}
-Display name for the field option.
+
+## Strings
+
+{% docs stg_jira_deel__field_option__field_option_name %}
+Name of Field Option (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_field_option__name %}
-Display name for the field option.
+
+## Numerics
+
+
+## Booleans
+
+
+## Dates
+
+
+## Timestamps
+
+{% docs stg_jira_deel__field_option___fivetran_synced %}
+Fivetran synced timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_field_option___fivetran_synced %}
-Fivetran synced timestamp.
+{% docs stg_jira_deel__field_option___record_deleted %}
+Estuary deleted timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs jira_deel_field_option___record_deleted %}
-Record deleted timestamp.
-{% enddocs %}
+## Semi-structured data
+
+

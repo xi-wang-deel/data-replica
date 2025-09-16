@@ -19,43 +19,43 @@ models:
 
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__issue_id") }}
+          {{ doc("stg_jira_deel__issue__issue_id") }}
 
       - name: field_id
         description: |
-          {{ doc("jira_deel_field__id") }}
+          {{ doc("stg_jira_deel__field__id") }}
 
       - name: field_name
         description: |
-          {{ doc("jira_deel_field__name") }}
+          {{ doc("stg_jira_deel__field__field_name") }}
 
       - name: field_updated_at
         description: |
-          {{ doc("jira_deel_issue_field_history__field_updated_at") }}
+          {{ doc("stg_jira_deel__issue_field_history__field_updated_at") }}
 
       - name: is_update_active
         description: |
-          {{ doc("jira_deel_issue_field_history__is_active") }}
+          {{ doc("stg_jira_deel__issue_field_history__is_active") }}
 
       - name: field_value_raw
         description: |
-          {{ doc("jira_deel_issue_field_history__value") }}
+          {{ doc("stg_jira_deel__issue_field_history__value") }}
 
       - name: field_value_name
         description: |
-          {{ doc("jira_deel_field_option__name") }}
+          {{ doc("stg_jira_deel__field_option__field_option_name") }}
 
       - name: status_category
         description: |
-          {{ doc("jira_deel_status_category__name") }}
+          {{ doc("stg_jira_deel__status_category__name") }}
 
       - name: author_id
         description: |
-          {{ doc("jira_deel_user__id") }}
+          {{ doc("stg_jira_deel__user__id") }}
 
       - name: author_name
         description: |
-          {{ doc("jira_deel_user__name") }}
+          {{ doc("stg_jira_deel__user__user_name") }}
 
       - name: build_source
         description: |

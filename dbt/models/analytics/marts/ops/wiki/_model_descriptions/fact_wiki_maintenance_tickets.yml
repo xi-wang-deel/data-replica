@@ -22,11 +22,11 @@ models:
 
       - name: assignee_name
         description: |
-          {{ doc("jira_deel_user__username") }}
+          {{ doc("stg_jira_deel__user__username") }}
 
       - name: assignee_email
         description: |
-          {{ doc("jira_deel_user__email") }}
+          {{ doc("stg_jira_deel__user__email") }}
 
       - name: maintenance_ticket_status
         description: |

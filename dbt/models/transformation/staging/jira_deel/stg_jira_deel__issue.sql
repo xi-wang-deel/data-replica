@@ -10,11 +10,13 @@
 
 with final as (
     select
+        -- IDs
         id as issue_id,
-        key,
         parent_id,
+
+        -- Strings
+        key,
         resolution,
-        last_viewed,
         _original_estimate,
         assignee,
         reporter,
@@ -26,20 +28,32 @@ with final as (
         description,
         summary,
         environment,
-        due_date,
         status_category_changed,
         priority,
         remaining_estimate,
         status,
+        security_level,
         _remaining_estimate,
         creator,
+
+        -- Numerics
         time_spent,
         _time_spent,
         work_ratio,
+
+        -- Dates
         created as created_at,
-        security_level,
+        due_date,
+        last_viewed,
+
+        -- Booleans
+
+        -- Timestamps
         _fivetran_deleted,
         _fivetran_synced
+
+        -- Semi-structured data
+
     from
         {{ source('jira', 'issue') }} -- noqa: PRS
 )

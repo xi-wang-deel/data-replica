@@ -10,11 +10,23 @@
 
 with final as (
     select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['board_id', 'issue_id']) }} as unique_key,
         board_id,
         issue_id,
-        {{ dbt_utils.generate_surrogate_key(['board_id', 'issue_id']) }} as unique_key,
+
+        -- Strings
+        -- Numerics
+        -- Booleans
+        -- Dates
+
+        -- Timestamps
         _fivetran_synced,
         _fivetran_deleted
+
+        -- Semi-structured data
+
+
     from
         {{ source('jira', 'issue_board') }}
 )
