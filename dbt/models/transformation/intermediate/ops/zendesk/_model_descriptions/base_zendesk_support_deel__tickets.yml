@@ -433,6 +433,10 @@ models:
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__mobility_case_link") }}
 
+      - name: link_to_slack_message
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__link_to_slack_message") }}
+
       - name: via_channel_raw
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__via_channel") }}

@@ -259,7 +259,15 @@ List of distinct groups that this ticket is escalated to.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__escalated_from_group %}
-Group that this ticket was escalated from
+Group Subcategory that this ticket was escalated from
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalated_from_group_name %}
+Group Name that this ticket was escalated from
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalated_by_agent %}
+Agent that escalated the original ticket
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__escalated_from_level %}

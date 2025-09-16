@@ -486,6 +486,10 @@ models:
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__mobility_case_link") }}
 
+      - name: link_to_slack_message
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__link_to_slack_message") }}
+
       # Numerics
       - name: zd_app_ai_sentiment_comment_count
         description: |

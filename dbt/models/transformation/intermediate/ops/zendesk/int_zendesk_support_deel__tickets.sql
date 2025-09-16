@@ -252,6 +252,7 @@ final as (
         t.fintech_escalation_type,
         t.success_scale_pooled_request_type,
         t.mobility_case_link,
+        t.link_to_slack_message,
         t.requester_country,
         requester.role as requester_role,
         coalesce(t.employee_country, t.employee_country_enterprise) as employee_country,

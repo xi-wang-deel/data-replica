@@ -401,6 +401,10 @@ models:
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__mobility_case_link") }}
 
+      - name: link_to_slack_message
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__link_to_slack_message") }}
+
       - name: requester_country
         description: |
           {{ doc("stg_zendesk_support_deel__tickets__requester_country") }}

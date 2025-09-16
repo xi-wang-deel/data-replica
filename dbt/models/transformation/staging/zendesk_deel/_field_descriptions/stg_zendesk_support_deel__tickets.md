@@ -495,6 +495,10 @@ Success scale pooled request type.
 Link to mobility case related to the ticket.
 {% enddocs %}
 
+{% docs stg_zendesk_support_deel__tickets__link_to_slack_message %} 
+Link to Slack conversation related to the ticket.
+{% enddocs %}
+
 
 ## Numerics
 {% docs stg_zendesk_support_deel__tickets__zd_app_ai_sentiment_comment_count %}

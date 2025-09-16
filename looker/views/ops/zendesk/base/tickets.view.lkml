@@ -509,6 +509,17 @@ view: tickets{
       }
     }
 
+    dimension: link_to_slack_message {
+      label: "Slack Message Link"
+      type: string
+      group_label: "Slack"
+      sql: ${TABLE}.link_to_slack_message ;;
+      description: "Link to the Slack ZD case in slack"
+      link: {
+        url: "{{ link_to_slack_message }}"
+      }
+    }
+
     ######## Spam filters ########
 
     dimension: is_spam_root_cause {
@@ -651,6 +662,22 @@ view: tickets{
       type: string
       sql: ${TABLE}.escalated_from_group ;;
       description: "The group that this ticket was escalated from."
+    }
+
+    dimension: escalated_from_group_name {
+      group_item_label: "Escalated from Group Name"
+      group_label: "Escalations to this ticket"
+      type: string
+      sql: ${TABLE}.escalated_from_group_name ;;
+      description: "Group Name that this ticket was escalated from."
+    }
+
+    dimension: escalated_by_agent {
+      group_item_label: "Escalated by Agent"
+      group_label: "Escalations to this ticket"
+      type: string
+      sql: ${TABLE}.escalated_by_agent ;;
+      description: "Agent that escalated the original ticket."
     }
 
     dimension: escalated_from_level {

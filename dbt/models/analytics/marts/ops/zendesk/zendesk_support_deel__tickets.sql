@@ -58,6 +58,8 @@ ticket_movements as ( -- CTE to get the movement events and rename them for read
         event_ending_value_name as moved_to_group,
         event_starting_name as moved_from_level,
         event_ending_name as moved_to_level,
+        event_assigned_group as moved_from,
+        event_assigned_agent_name as moved_by,
         movement_event_moved_to_tool as moved_to_tool,
         movement_event_moved_from_tool as moved_from_tool
     from
@@ -111,6 +113,8 @@ movements_to_linked as ( -- this captures all the tickets at the end of a moveme
         root_ticket_id as linked_root_ticket_id,
         min_by(moved_from_level, case when movement_type = 'escalation' then moved_at end) as escalated_from_level,
         min_by(moved_from_group, case when movement_type = 'escalation' then moved_at end) as escalated_from_group,
+        min_by(moved_from, case when movement_type = 'escalation' then moved_at end) as escalated_from_group_name,
+        min_by(moved_by, case when movement_type = 'escalation' then moved_at end) as escalated_by_agent,
         boolor_agg(movement_type = 'escalation') as is_this_an_escalated_ticket,
         count_if(movement_type = 'deescalation') as incorrect_escalations_from_this_ticket,
         count_if(movement_type = 'deescalation' and moved_from_tool = 'zendesk') as incorrect_zd_escalations_from_this_ticket,
@@ -398,6 +402,8 @@ select
     movements_from_orig.last_escalated_to_level,
     movements_from_orig.escalated_to_group_list,
     movements_to_linked.escalated_from_group,
+    movements_to_linked.escalated_from_group_name,
+    movements_to_linked.escalated_by_agent,
     movements_to_linked.escalated_from_level,
     coalesce(movements_to_linked.incorrect_escalations_from_this_ticket, 0) as incorrect_escalations_from_this_ticket,
     coalesce(movements_to_linked.incorrect_zd_escalations_from_this_ticket, 0) as incorrect_zd_escalations_from_this_ticket,
@@ -446,6 +452,7 @@ select
     coalesce(req.worker_type, 'Unknown') as worker_type,
     ine.intryc_reviewee_name,
     t.mobility_case_link,
+    t.link_to_slack_message,
 
     -- Numerics
     escalator.user_age as escalator_age,

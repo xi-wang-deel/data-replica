@@ -268,6 +268,7 @@ final as (
         tickets.fintech_escalation_type,
         tickets.success_scale_pooled_request_type,
         tickets.mobility_case_link,
+        tickets.link_to_slack_message,
         tickets.via_channel as via_channel_raw,
 
         channel.via_channel,

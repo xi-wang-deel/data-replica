@@ -704,6 +704,12 @@ models:
     - name: escalated_from_group
       description: |
         {{ doc("zendesk_support_deel__tickets__escalated_from_group") }}
+    - name: escalated_from_group_name
+      description: |
+        {{ doc("zendesk_support_deel__tickets__escalated_from_group_name") }}
+    - name: escalated_by_agent
+      description: |
+        {{ doc("zendesk_support_deel__tickets__escalated_by_agent") }}
     - name: escalated_from_level
       description: |
         {{ doc("zendesk_support_deel__tickets__escalated_from_level") }}
@@ -747,6 +753,9 @@ models:
     - name: mobility_case_link
       description: |
         {{ doc("stg_zendesk_support_deel__tickets__mobility_case_link") }}
+    - name: link_to_slack_message
+      description: |
+        {{ doc("stg_zendesk_support_deel__tickets__link_to_slack_message") }}
         
 
     ## Numerics
