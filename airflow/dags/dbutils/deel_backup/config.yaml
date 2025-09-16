@@ -225,3 +225,67 @@
   type: anonym
   poke_interval: 120
   timeout: 43200
+
+- name: daily_netsuite
+  schedule: "0 2 * * *"
+  description: Daily backup for netsuite database
+  cronjob_name: daily-backup-prod-netsuite-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_giger
+  schedule: "0 2 * * *"
+  description: Daily backup for giger database
+  cronjob_name: daily-backup-prod-giger-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_filedb
+  schedule: "0 2 * * *"
+  description: Daily backup for filedb database
+  cronjob_name: daily-backup-prod-filedb-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_deel_it_svix
+  schedule: "0 2 * * *"
+  description: Daily backup for deel IT svix database
+  cronjob_name: daily-backup-prod-deel-it-svix-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_deel_it_metabase
+  schedule: "0 2 * * *"
+  description: Daily backup for deel IT metabase database
+  cronjob_name: daily-backup-prod-deel-it-metabase-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_background_checks
+  schedule: "0 2 * * *"
+  description: Daily backup for background checks database
+  cronjob_name: daily-backup-prod-background-checks-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_audit
+  schedule: "0 2 * * *"
+  description: Daily backup for audit database
+  cronjob_name: daily-backup-prod-audit-pg15
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_anon_report
+  schedule: "0 2 * * *"
+  description: Daily backup for anonymous report database
+  cronjob_name: daily-backup-prod-anon-report-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200

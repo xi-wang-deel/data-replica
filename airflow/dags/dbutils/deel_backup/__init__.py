@@ -14,7 +14,7 @@ from airflow.utils.db import provide_session
 from airflow.operators.python import ShortCircuitOperator
 from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 
-START_DATE = datetime(2025, 9, 15)
+START_DATE = datetime(2025, 9, 16)
 default_args = {
     'owner': get_owner('dba'),
     'start_date': START_DATE,
@@ -50,7 +50,11 @@ with open(abs_config_path, "r") as file:
 
 def make_daily_backup_dag(dag_id, dag_schedule, description, cronjob_name,
                           job_type, task_k8s_config, anonym_backup_dag_names, poke_interval, timeout):
-    anonym_backup_dag_ids = [f"{DAG_PREFIX}_{name}" for name in anonym_backup_dag_names]
+    # Convert dependent DAG names to full DAG IDs (only if there are any)
+    if anonym_backup_dag_names:
+        anonym_backup_dag_ids = [f"{DAG_PREFIX}_{name}" for name in anonym_backup_dag_names]
+    else:
+        anonym_backup_dag_ids = []
 
     @dag(
         dag_id=dag_id,
@@ -62,6 +66,7 @@ def make_daily_backup_dag(dag_id, dag_schedule, description, cronjob_name,
         on_failure_callback=dag_failure_callback,
     )
     def daily_backup_dag():
+        # Main backup task
         backup_task = CustomKubernetesJobOperatorWithWait(
             task_id=f'{job_type}_backup_task',
             pod_name=f'trigger-{cronjob_name}',
@@ -84,47 +89,53 @@ def make_daily_backup_dag(dag_id, dag_schedule, description, cronjob_name,
             logging.info(f"Stored daily backup date for {dag_id}: {execution_date}")
             return execution_date
 
-        backup_date = store_backup_date()
-        backup_task >> backup_date
+        backup_date_task = store_backup_date()
+        backup_task >> backup_date_task
 
-        # For each dependent DAG, create a separate check and trigger
-        for dep_dag_id in anonym_backup_dag_ids:
-            def create_check_function(dag_id_to_check):
-                @provide_session
-                def check_dag_not_running(session=None, **context):
-                    running_dags = session.query(DagRun).filter(
-                        DagRun.dag_id == dag_id_to_check,
-                        DagRun.state.in_([State.RUNNING, State.QUEUED])
-                    ).count()
-                    if running_dags > 0:
-                        logging.info(f"DAG {dag_id_to_check} is running. Skipping trigger.")
-                        return False
-                    else:
-                        logging.info(f"DAG {dag_id_to_check} is not running. Proceeding with trigger.")
-                        return True
-                return check_dag_not_running
+        # Only create dependent DAG triggers if there are any dependents
+        if anonym_backup_dag_ids:
+            logging.info(f"DAG {dag_id} has {len(anonym_backup_dag_ids)} dependent DAGs: {anonym_backup_dag_ids}")
 
-            # Create check for this specific DAG
-            check_dag = ShortCircuitOperator(
-                task_id=f'check_{dep_dag_id}_not_running',
-                python_callable=create_check_function(dep_dag_id),
-                provide_context=True
-            )
+            # For each dependent DAG, create a separate check and trigger
+            for dep_dag_id in anonym_backup_dag_ids:
+                def create_check_function(dag_id_to_check):
+                    @provide_session
+                    def check_dag_not_running(session=None, **context):
+                        running_dags = session.query(DagRun).filter(
+                            DagRun.dag_id == dag_id_to_check,
+                            DagRun.state.in_([State.RUNNING, State.QUEUED])
+                        ).count()
+                        if running_dags > 0:
+                            logging.info(f"DAG {dag_id_to_check} is running. Skipping trigger.")
+                            return False
+                        else:
+                            logging.info(f"DAG {dag_id_to_check} is not running. Proceeding with trigger.")
+                            return True
+                    return check_dag_not_running
 
-            # Create trigger for this specific DAG
-            trigger_dag = TriggerDagRunOperator(
-                task_id=f'trigger_{dep_dag_id}',
-                trigger_dag_id=dep_dag_id,
-                conf={
-                    'parent_execution_date': '{{ ds }}',
-                    'parent_dag_id': dag_id
-                },
-                reset_dag_run=True,
-                wait_for_completion=False,
-            )
+                # Create check for this specific DAG
+                check_dag = ShortCircuitOperator(
+                    task_id=f'check_{dep_dag_id}_not_running',
+                    python_callable=create_check_function(dep_dag_id),
+                    provide_context=True
+                )
 
-            # Set up dependencies for this specific DAG
-            backup_date >> check_dag >> trigger_dag
+                # Create trigger for this specific DAG
+                trigger_dag = TriggerDagRunOperator(
+                    task_id=f'trigger_{dep_dag_id}',
+                    trigger_dag_id=dep_dag_id,
+                    conf={
+                        'parent_execution_date': '{{ ds }}',
+                        'parent_dag_id': dag_id
+                    },
+                    reset_dag_run=True,
+                    wait_for_completion=False,
+                )
+
+                # Set up dependencies for this specific DAG
+                backup_date_task >> check_dag >> trigger_dag
+        else:
+            logging.info(f"DAG {dag_id} has no dependent DAGs configured. Running as standalone daily backup.")
 
     return daily_backup_dag()
 
@@ -142,6 +153,7 @@ def make_anonym_backup_dag(dag_id, description, cronjob_name, job_type, task_k8s
     def anonym_backup_dag():
         @task
         def get_backup_date(**context):
+            # First check if triggered by parent DAG
             if context['dag_run'].conf and 'parent_execution_date' in context['dag_run'].conf:
                 backup_date = context['dag_run'].conf['parent_execution_date']
                 parent_dag_id = context['dag_run'].conf.get('parent_dag_id', None)
@@ -153,6 +165,7 @@ def make_anonym_backup_dag(dag_id, description, cronjob_name, job_type, task_k8s
 
                 return backup_date
 
+            # If not triggered by parent, try to find latest backup date
             try:
                 for config in db_backup_configs:
                     if config.get("type") == "daily":
@@ -163,18 +176,22 @@ def make_anonym_backup_dag(dag_id, description, cronjob_name, job_type, task_k8s
                             return backup_date
                         except (KeyError, ValueError) as e:
                             logging.debug(f"Variable latest_{daily_dag_id}_backup_date not found or invalid: {e}")
-                            pass
+                            continue
 
+                # Fallback to generic variable
                 backup_date = Variable.get("latest_daily_backup_date")
                 logging.info(f"Using date from generic Variable: {backup_date}")
                 return backup_date
             except KeyError:
                 backup_date = context['ds']
-                logging.info(f"Variable not found, using current execution date: {backup_date}")
+                logging.info(f"No backup date variable found, using current execution date: {backup_date}")
                 return backup_date
             except Exception as e:
                 backup_date = context['ds']
-                logging.info(f"Error retrieving variable: {str(e)}. Using current execution date: {backup_date}")
+                logging.info(
+                    f"Error retrieving backup date variable: {str(e)}. "
+                    f"Using current execution date: {backup_date}"
+                )
                 return backup_date
 
         @task
@@ -234,7 +251,7 @@ for backup_run in db_backup_configs:
     else:
         anonym_backup_dags.append((backup_run, dag_id))
 
-# Create dependent DAGs
+# Create dependent DAGs first
 for backup_run, dag_id in anonym_backup_dags:
     if current_dag_id is not None and current_dag_id not in (dag_id, "airflow_cleanup"):
         continue
@@ -248,7 +265,7 @@ for backup_run, dag_id in anonym_backup_dags:
         dag_id, description, cronjob_name, job_type, task_k8s_config, poke_interval, timeout
     )
 
-# Create daily backup DAGs that trigger dependent DAGs
+# Create daily backup DAGs (with or without dependent DAGs)
 for backup_run, dag_id in daily_dags:
     if current_dag_id is not None and current_dag_id not in (dag_id, "airflow_cleanup"):
         continue
@@ -260,6 +277,7 @@ for backup_run, dag_id in daily_dags:
     timeout = backup_run.get("timeout", 43200)
 
     # Get the list of dependent DAGs to trigger from the config
+    # This will be an empty list if no triggers are specified
     anonym_backup_dag_names = backup_run.get("triggers", [])
 
     task_k8s_config = k8s_config.copy()
