@@ -22,6 +22,7 @@ with final as (
         urgency,
         confusion,
         satisfaction,
+        total_sentiment_score,
 
         -- Booleans
         -- Dates

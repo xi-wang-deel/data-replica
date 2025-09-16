@@ -98,6 +98,18 @@ organizations_current_order_form_infos as (
     group by organization_id
 ),
 
+account_sentiment as (
+    select
+        organization_id,
+        avg(sentiment_score_frustration) as avg_sentiment_score_frustration,
+        avg(sentiment_score_gratitude) as avg_sentiment_score_gratitude,
+        avg(sentiment_score_urgency) as avg_sentiment_score_urgency,
+        avg(sentiment_score_confusion) as avg_sentiment_score_confusion,
+        avg(sentiment_score_satisfaction) as avg_sentiment_score_satisfaction,
+        avg(sentiment_score_total_sentiment_score) as avg_sentiment_score_total_sentiment_score
+    from {{ ref('fact_customer_conversation_interactions') }}
+    group by organization_id
+),
 
 final as (
     select
@@ -157,7 +169,13 @@ final as (
         cia.saas_revenue_last_6_months,
         cia.saas_revenue_6_months_ago,
         cia.latest_funding_date_enriched,
-        cia.organization_summary
+        cia.organization_summary,
+        sent.avg_sentiment_score_frustration,
+        sent.avg_sentiment_score_gratitude,
+        sent.avg_sentiment_score_urgency,
+        sent.avg_sentiment_score_confusion,
+        sent.avg_sentiment_score_satisfaction,
+        sent.avg_sentiment_score_total_sentiment_score
 
     from client_intelligence_account as cia
         left join organizations_last_month_revenue as olmr
@@ -166,6 +184,8 @@ final as (
             on cia.organization_id = aliei.organization_id
         left join organizations_current_order_form_infos as ocofi
             on cia.organization_id = ocofi.organization_id
+        left join account_sentiment as sent
+            on cast(cia.organization_id as string) = cast(sent.organization_id as string)
     where cia.organization_id is not null
 )
 

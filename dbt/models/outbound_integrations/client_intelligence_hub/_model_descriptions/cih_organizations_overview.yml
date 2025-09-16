@@ -277,3 +277,33 @@ models:
         data_type: variant
         description: |
           {{ doc("stg_data_science_deel__cih_organizations_summary__organization_summary") }}
+
+      - name: avg_sentiment_score_confusion
+        data_type: real
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__confusion") }}
+
+      - name: avg_sentiment_score_frustration
+        data_type: real
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__frustration") }}
+
+      - name: avg_sentiment_score_gratitude
+        data_type: real
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__gratitude") }}
+
+      - name: avg_sentiment_score_satisfaction
+        data_type: real
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__satisfaction") }}
+
+      - name: avg_sentiment_score_urgency
+        data_type: real
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__urgency") }}
+
+      - name: avg_sentiment_score_total_sentiment_score
+        data_type: real
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__total_sentiment_score") }}

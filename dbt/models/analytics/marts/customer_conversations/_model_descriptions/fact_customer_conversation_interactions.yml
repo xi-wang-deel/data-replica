@@ -172,3 +172,7 @@ models:
       - name: sentiment_score_urgency
         description: |
           {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__urgency") }}
+
+      - name: sentiment_score_total_sentiment_score
+        description: |
+          {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__total_sentiment_score") }}

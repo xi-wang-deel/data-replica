@@ -414,7 +414,8 @@ final as (
         sent.gratitude as sentiment_score_gratitude,
         sent.urgency as sentiment_score_urgency,
         sent.confusion as sentiment_score_confusion,
-        sent.satisfaction as sentiment_score_satisfaction
+        sent.satisfaction as sentiment_score_satisfaction,
+        sent.total_sentiment_score as sentiment_score_total_sentiment_score
     from main_union as mu
         left join {{ ref('base_organization') }} as bo
             on mu.organization_id::string = bo.organization_id::string
