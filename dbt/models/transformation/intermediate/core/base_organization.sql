@@ -589,10 +589,13 @@ credit_control_settings as (
 credit_contol_tags as (
     select
         entities.organization_id,
-        listagg(distinct tags.tag_label, ', ') within group (order by tags.tag_label) as credit_control_tags_list
+        listagg(distinct tags.tag_label, ', ') within group (order by tags.tag_label) as credit_control_tags_list,
+        min(coalesce(simplified_tags.simplified_status, 'Unknown')) as simplified_credit_control_tag,
     from {{ ref('stg_deel_credit_control__credit_control_tags') }} as tags
         left join {{ ref('stg_deel_credit_control__entity_credit_control_tags') }} as entities
             on tags.tag_id = entities.tag_id
+        left join {{ ref('stg_deel_credit_control__simplified_credit_control_tags') }} as simplified_tags
+            on simplified_tags.tag_label = tags.tag_label
     group by all
 ),
 
@@ -851,6 +854,7 @@ final as (
         salesforce_accounts.deel_it_solution_consultant,
         salesforce_accounts.deel_it_solution_consultant_email,
         cct.credit_control_tags_list,
+        cct.simplified_credit_control_tag,
         salesforce_accounts.linkedin_url,
         active_integrations.enabled_integrations,
         salesforce_accounts.deel_it_csm_owner,

@@ -1,0 +1,27 @@
+tag_rank,tag_label,simplified_status
+1,UNCOLLECTIBLE,a. Uncollectible
+2,is bankrupt,a. Uncollectible
+3,IS_WRITTEN_OFF,a. Uncollectible
+4,in insurance collection,b. In insurance collection
+5,in debt collection,c. In debt collection
+6,PAYMENTS_LITIGATION,d. In litigation
+7,LEGAL_DEBT_COLLECTION_REVIEW,d. In litigation
+8,TERMINATION_IN_PROGRESS,e. Terminating
+9,on payment plan,f. On payment plan
+10,IN_DISPUTE,g. In dispute
+11,RECONCILIATION_PENDING,h. Reconciliation pending
+12,EOR payouts whitelisted,i. Whitelisted
+13,PEO_PAYOUTS_WHITELISTED,i. Whitelisted
+14,EOR_COLLECTIONS_FLOW_DISABLED,i. Whitelisted
+15,GP_PAYOUTS_WHITELISTED,i. Whitelisted
+16,CLIENT_APP_RESTRICTED,j. In active collections
+17,CLIENT_APP_RESTRICTION_WARNING,j. In active collections
+18,CLIENT_WITHDRAWALS_FROM_BALANCE_BLOCKED,j. In active collections
+19,CONTRACTOR_PAYOUTS_BLOCKED,j. In active collections
+20,EOR_CONTRACT_ONBOARDING_BLOCKED,j. In active collections
+21,EOR_DEPOSIT_REFUNDS_BLOCKED,j. In active collections
+22,EOR_PAYOUTS_BLOCKED,j. In active collections
+23,GP_DEPOSIT_REFUNDS_BLOCKED,j. In active collections
+24,GP_PAYOUTS_BLOCKED,j. In active collections
+25,High risk collections enabled,j. In active collections
+26,INCREASING_EOR_SPENDING_BLOCKED,j. In active collections

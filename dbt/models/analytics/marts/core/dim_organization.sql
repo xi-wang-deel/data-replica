@@ -499,6 +499,7 @@ final as (
         base_organization.credit_score_probability,
         base_organization.credit_score,
         base_organization.credit_control_tags_list,
+        base_organization.simplified_credit_control_tag,
 
         -- Boolean
         coalesce(org_payable_metric.was_organization_payable_last_month, false) as was_organization_payable_last_month,

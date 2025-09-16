@@ -890,6 +890,13 @@ view: dim_organization {
     description: "A list of human readable tag labels"
   }
 
+  dimension: simplified_credit_control_tag {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."SIMPLIFIED_CREDIT_CONTROL_TAG" ;;
+    description: "Simplified credit control status based on tags"
+  }
+
   dimension: days_since_earliest_overdue_plugins_invoice_due_date {
     group_label: "1) Organization Dimensions"
     type: number

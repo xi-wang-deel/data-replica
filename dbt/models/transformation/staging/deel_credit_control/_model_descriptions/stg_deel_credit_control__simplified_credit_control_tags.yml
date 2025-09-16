@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_deel_credit_control__simplified_credit_control_tags
+    config:
+      group: payments
+    description: |
+
+      Staging model for the seed simplified_credit_control_tags. All tags were ranked manually by credit control team. Responsible: Toni Shinikov. 
+
+    columns:
+      - name: tag_rank
+        description: |
+          {{ doc("stg_deel_credit_control__simplified_credit_control_tags__tag_rank") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tag_label
+        description: |
+          {{ doc("stg_deel_credit_control__simplified_credit_control_tags__tag_label") }}
+
+      - name: simplified_status
+        description: |
+          {{ doc("stg_deel_credit_control__simplified_credit_control_tags__simplified_status") }}
