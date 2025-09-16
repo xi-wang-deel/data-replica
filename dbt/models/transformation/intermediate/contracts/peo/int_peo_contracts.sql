@@ -361,6 +361,21 @@ work_locations as (
 
 ),
 
+legal_entity_hrx as (
+
+    select
+        legal_entity_id,
+        assigned_user_id as peo_hrx_manager_user_id,
+        assigned_full_name as peo_hrx_manager_full_name,
+        assigned_email as peo_hrx_manager_email
+    from {{ ref('int_entity_assignments_activity') }}
+    where
+        is_current_state = true
+        and assigned_role = 'HRX PEO'
+        and entity_assignment_type = 'PEO'
+
+),
+
 final as (
     select
 
@@ -496,7 +511,11 @@ final as (
         scopes.content as scope,
 
         wl.work_location_name,
-        wl.work_location_created_at
+        wl.work_location_created_at,
+
+        hrx.peo_hrx_manager_user_id,
+        hrx.peo_hrx_manager_full_name,
+        hrx.peo_hrx_manager_email
 
     from
         base_contracts
@@ -550,6 +569,8 @@ final as (
             on sow.scope_id = scopes.scope_of_work_id
         left join {{ ref('stg_deel_peo__peo_employee_terminations') }} as peo_terminations
             on base_contracts.peo_contract_id = peo_terminations.peo_contract_id
+        left join legal_entity_hrx as hrx
+            on base_contracts.client_legal_entity_id = hrx.legal_entity_id
 
 )
 

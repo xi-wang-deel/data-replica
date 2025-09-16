@@ -385,3 +385,15 @@ Alternative PEO-scoped Job Title
 {% docs int_peo_contracts__scope %}
 PEO Job Scope
 {% enddocs %}
+
+{% docs int_peo_contracts__peo_hrx_manager_user_id %}
+User ID of PEO HRX Manager. Scoped by Legal Entity
+{% enddocs %}
+
+{% docs int_peo_contracts__peo_hrx_manager_full_name %}
+Full Name of PEO HRX Manager. Scoped by Legal Entity
+{% enddocs %}
+
+{% docs int_peo_contracts__peo_hrx_manager_email %}
+Email Address of PEO HRX Manager. Scoped by Legal Entity
+{% enddocs %}
