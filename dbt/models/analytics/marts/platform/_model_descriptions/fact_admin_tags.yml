@@ -31,6 +31,13 @@ models:
       - name: organization_id
         description: "The organization id on which the tag was used"
 
+      - name: organization_name
+        description: "The legal company name of the organization"
+
+      - name: organization_admin_link
+        description: |
+          {{ doc("fact_admin_tags__organization_admin_link") }}
+
       - name: creator_id
         description: "The id of the creator of the tag"
 
@@ -45,6 +52,10 @@ models:
 
       - name: tag_description
         description: "The corresponding distinct unique description of each tag"
+
+      - name: is_pay_group
+        description: |
+          {{ doc("fact_admin_tags__is_pay_group") }}
 
       - name: tag_created_at
         description: "The timestamp of the creation of the tag"

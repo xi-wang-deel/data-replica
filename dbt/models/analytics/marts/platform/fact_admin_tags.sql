@@ -10,18 +10,22 @@
 select
     pat.unique_key,
     pat.id,
+    pat.tag_id,
+    pat.creator_id,
     pat.profile_id,
     pat.contract_id,
     pat.organization_id,
+
     dor.legal_company_name_clean as organization_name,
-    pat.creator_id,
-    pat.tag_assigned_at,
-    pat.tag_id,
     pat.tag_name,
     pat.tag_description,
+    'https://admin.deel.network/organizations/' || pat.organization_id as organization_admin_link,
+
     --identify paygroup organizations
     pat.tag_id in ({{ paygroup_tag_ids() }}) as is_pay_group,
-    pat.tag_created_at
+
+    pat.tag_created_at,
+    pat.tag_assigned_at
 from {{ ref('product_admin_tags') }} as pat
 -- We are joining the dim_organization model as there is a tag for which we want get the company name,
 -- but in Looker the dim_organization view is filtered to contain only orgs with at least one contract,
