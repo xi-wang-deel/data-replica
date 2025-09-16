@@ -5,7 +5,7 @@
     materialized = 'view',
     schema = 'deel_public',
     unique_key = 'approval_request_id',
-    tags = ['hourly', 'approvals','test-tag']
+    tags = ['hourly', 'approvals']
   )
 }}
 

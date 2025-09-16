@@ -34,7 +34,7 @@ with final as (
         context['hasOnlyOneTeam']::boolean as has_only_one_team,
         context['isFirstAttemptOrLastAttemptSucceeded']::boolean as is_first_attempt_or_last_attempt_succeeded,
         context['isRootInvoice']::boolean as is_root_invoice,
-        _fivetran_deleted::boolean as _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
@@ -42,12 +42,12 @@ with final as (
         created_at::timestamp_tz as created_at,
         updated_at::timestamp_tz as updated_at,
         null as deleted_at, -- added as null to avoid downstream errors
-        _fivetran_synced::timestamp_tz as _fivetran_synced,
+        flow_published_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        context
-    from {{ source('deel_public', 'automation_approval_results') }}
-    where _fivetran_deleted = false
+        parse_json(context) as context
+    from {{ source('deel_public_stream', 'automation_approval_results') }}
+    where "_meta/op" != 'd'
 )
 
 select *

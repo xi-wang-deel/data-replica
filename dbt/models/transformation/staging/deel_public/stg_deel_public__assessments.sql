@@ -20,15 +20,15 @@ with final as (
         iseligible as is_eligible,
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        answers
+        parse_json(answers) as answers
 
-    from {{ source('deel_public', 'assessments') }}
+    from {{ source('deel_public_stream', 'assessments') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deletedat is null
 )
 

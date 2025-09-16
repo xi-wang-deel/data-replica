@@ -22,15 +22,15 @@ with final as (
         version,
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        questions
+        parse_json(questions) as questions
 
-    from {{ source('deel_public', 'assessmentquestionnaires') }}
+    from {{ source('deel_public_stream', 'assessmentquestionnaires') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deletedat is null
 )
 

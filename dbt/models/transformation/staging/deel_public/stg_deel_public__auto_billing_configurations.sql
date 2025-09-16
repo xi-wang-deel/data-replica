@@ -26,15 +26,14 @@ with final as (
         include_group_type::string as include_group_type,
 
         emails::array as emails,
-        include_contract_types::array as include_contract_types,
+        {{ fivetran_estuary_variant_mapping('include_contract_types') }}::array as include_contract_types,
         include_currencies::array as include_currencies,
         include_invoice_types::array as include_invoice_types,
 
         billing_schedule['frequency']::string as billing_schedule_frequency,
         billing_schedule['type']::string as billing_schedule_type,
         attachment_payment_statement_type::string as attachment_payment_statement_type,
-
-        product_types::array as product_types,
+        {{ fivetran_estuary_variant_mapping('product_types') }}::array as product_types,
 
 
         -- Numerics
@@ -48,6 +47,7 @@ with final as (
         should_initiate_payment::boolean as should_initiate_payment,
         include_fees::boolean as include_fees,
         use_client_balance::boolean as use_client_balance,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
@@ -57,17 +57,15 @@ with final as (
         deleted_at::timestamp_ntz as deleted_at,
         attach_payment_statement_to_email_consented_at::timestamp_ntz as attach_payment_statement_to_email_consented_at,
         disabled_at::timestamp_ntz as disabled_at,
-
-        _fivetran_synced::timestamp_ntz as _fivetran_synced,
-        _fivetran_deleted::boolean as _fivetran_deleted,
+        flow_published_at::timestamp_ntz as _fivetran_synced,
 
         -- Semi-structured data
-        billing_schedule,
-        custom_payment_instructions
-    from {{ source('deel_public', 'auto_billing_configurations') }}
+        parse_json(billing_schedule) as billing_schedule,
+        parse_json(custom_payment_instructions) as custom_payment_instructions
+    from {{ source('deel_public_stream', 'auto_billing_configurations') }}
     where
         true
-        and _fivetran_deleted = false
+        and "_meta/op" != 'd'
         and deleted_at is null
 )
 

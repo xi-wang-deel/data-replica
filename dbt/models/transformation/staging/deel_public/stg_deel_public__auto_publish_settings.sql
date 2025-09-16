@@ -25,19 +25,19 @@ with final as (
 
 
         --Timestamps
-        created_at,
-        updated_at,
-        timestamp_ntz_from_parts(date::date, time::time) as timezone_scheduled_publish,
-        published_at,
-        run_at,
-        notified_at,
-        publish_date_utc as expected_auto_published_date,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        timestamp_ntz_from_parts(date::date, replace(time::string, 'Z', '')::time) as timezone_scheduled_publish,
+        published_at::timestamp_tz as published_at,
+        run_at::timestamp_tz as run_at,
+        notified_at::timestamp_tz as notified_at,
+        publish_date_utc::timestamp_tz as expected_auto_published_date,
 
 
         --Booleans
         is_active
-    from {{ source('deel_public', 'auto_publish_settings') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'auto_publish_settings') }}
+    where "_meta/op" != 'd'
 )
 
 select *

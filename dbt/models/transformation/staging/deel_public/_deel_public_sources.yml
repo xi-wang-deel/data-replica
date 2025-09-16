@@ -5,9 +5,6 @@ sources:
     database: raw
     tables:
       - name: advances
-      - name: auto_billing_configurations
-      - name: automation_approval_results
-      - name: automationrules
       - name: benefit_providers
       - name: client_methods
       - name: client_balance_transactions
@@ -265,7 +262,6 @@ sources:
       - name: worker_misclassification_assessments
       - name: contract_overall_compliance_statuses
       - name: platform_fees
-      - name: auto_publish_settings
       - name: contract_requirement_product_types
       - name: prm_mappings
       - name: eor_contract_hiring_objectives
@@ -302,7 +298,6 @@ sources:
       - name: hris_employments
       - name: hris_compensations
       - name: g2n_report_items_variance_automated_explanations
-      - name: async_tasks
       - name: roles
       - name: legal_entity_document_unsolicited_submissions
       - name: sale_exception_requests
@@ -379,8 +374,6 @@ sources:
       - name: invoice_payroll_mappings
       - name: tax_data
       - name: hris_organization_users
-      - name: assessments
-      - name: assessmentquestionnaires
       - name: ytd_batches
       - name: ytd_templates
       - name: mobile_mfa_devices
@@ -455,4 +448,11 @@ sources:
       - name: approval_policies
       - name: approval_policy_approvers
       - name: approval_requests
+      - name: assessments
+      - name: assessmentquestionnaires
+      - name: async_tasks
+      - name: auto_billing_configurations
       - name: auto_publish_runs
+      - name: auto_publish_settings
+      - name: automation_approval_results
+      - name: automationrules

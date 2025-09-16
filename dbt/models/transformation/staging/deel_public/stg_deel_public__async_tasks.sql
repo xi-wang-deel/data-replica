@@ -54,10 +54,10 @@ with final as (
         -- Semi-structured data
 
     from
-        {{ source('deel_public', 'async_tasks') }}
+        {{ source('deel_public_stream', 'async_tasks') }}
 
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 
