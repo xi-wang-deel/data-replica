@@ -24,7 +24,8 @@ feature_specific_logic_cte as (
         events.created_at::date as login_date,
         profiles.last_organization_id as organization_id,
         users.user_id,
-        users.mfa_first_enabled_at
+        users.mfa_first_enabled_at,
+        users.mfa_last_disabled_at
     from {{ ref('stg_deel_public__profile_events') }} as events
         inner join {{ ref('int_profile') }} as profiles
             on events.profile_id = profiles.profile_id
@@ -43,6 +44,7 @@ joined as (
                 when
                     fs.mfa_first_enabled_at is not null
                     and fs.login_date >= fs.mfa_first_enabled_at::date
+                    and (fs.mfa_last_disabled_at is null or fs.login_date < fs.mfa_last_disabled_at::date)
                     then fs.user_id
             end
         ) as mfa_distinct_users_last_30d,

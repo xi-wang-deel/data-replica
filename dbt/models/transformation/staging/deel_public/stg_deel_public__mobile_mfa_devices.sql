@@ -24,14 +24,13 @@ with final as (
         -- Numerics
 
         -- Booleans
-        _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
         updated_at,
-        _fivetran_synced,
-        created_at
+        created_at,
+        opted_out_at
 
         -- Semi-structured data
 

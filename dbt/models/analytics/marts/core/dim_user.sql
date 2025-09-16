@@ -59,6 +59,7 @@ with final as (
         last_login_timestamp,
         backup_email_verified_at,
         mfa_first_enabled_at,
+        mfa_last_disabled_at,
 
         -- Note: These flags were for a survey in 2024 and can likely be removed.
         was_seed_user_used_in_survey,

@@ -158,7 +158,9 @@ number_profiles as (
 mfa as (
     select
         user_id,
-        min(created_at) as mfa_first_enabled_at
+        min(created_at) as mfa_first_enabled_at,
+        max(opted_out_at) as mfa_last_disabled_at,
+        count_if(opted_out_at is null) > 0 as is_mfa_active -- A user is active if they have at least one device that has NOT opted out
     from {{ ref('stg_deel_public__mobile_mfa_devices') }}
     group by all
 ),
@@ -201,7 +203,7 @@ final as (
 
         -- Booleans
         u.totp_secret is not null as has_2fa,
-        mfa.user_id is not null as has_mfa,
+        coalesce(mfa.is_mfa_active, false) as has_mfa,
         u.can_fallback_to_email_otp,
         u.is_blocked,
         ud.totp_used_and_then_disabled,
@@ -223,6 +225,7 @@ final as (
         uld.last_login_timestamp,
         u.backup_email_verified_at,
         mfa.mfa_first_enabled_at,
+        mfa.mfa_last_disabled_at,
         -- TODO: delete lines after new NavBar release EoQ2 2024
         ----
         iff(top_nav_users.user_id is null, false, true) as was_seed_user_used_in_survey,
