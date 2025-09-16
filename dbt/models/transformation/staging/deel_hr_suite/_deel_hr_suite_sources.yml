@@ -64,3 +64,5 @@ sources:
       - name: completion_scopes
       - name: competency_categories
       - name: competency_category_competencies
+      - name: folders
+      - name: folder_items

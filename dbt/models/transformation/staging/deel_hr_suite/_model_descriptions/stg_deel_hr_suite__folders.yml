@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__folders
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite_stream.folders source for downstream data modeling.
+    columns:
+      - name: folder_id
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__folder_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: marked_as_deleted_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__marked_as_deleted_by_hris_organization_user_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__created_by_hris_organization_user_id") }}
+      
+      - name: updated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__updated_by_hris_organization_user_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__organization_id") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__description") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__title") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__created_at") }}
+      
+      - name: marked_as_deleted_at
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__marked_as_deleted_at") }}
+
+      

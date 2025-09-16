@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: int_deel_engage_folders
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This table joins folder items with their corresponding folder details, providing a comprehensive view of items within each folder in Deel Engage.
+
+    columns:
+      - name: folder_item_id
+        description: |
+          {{ doc("stg_deel_hr_suite__folder_items__folder_item_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: folder_id
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__folder_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__organization_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_hr_suite__folder_items__item_id") }}
+
+      - name: item_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__folder_items__type_slug") }}
+
+      - name: item_created_by_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__folder_items__created_by_hris_organization_user_id") }}
+
+      - name: folder_title
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__title") }}
+
+      - name: folder_description
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__description") }}
+
+      - name: folder_created_by_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__created_by_hris_organization_user_id") }}
+
+      - name: item_created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__folder_items__created_at") }}
+
+      - name: folder_created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__folders__created_at") }}
