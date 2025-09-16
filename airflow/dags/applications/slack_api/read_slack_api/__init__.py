@@ -14,6 +14,9 @@ from applications.slack_api.read_slack_api.config import (
 
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 
+from deel_custom_packages.hooks.processing.ingestion.slack_ingestion_hook import LoadMethods
+from deel_custom_packages.hooks.processing.ingestion.slack_ingestion_hook import ExtractMethods
+
 
 @dag(
     dag_id=get_current_folder_name(),
@@ -71,19 +74,56 @@ def main():
         )
 
         return slack_hook.extract_conversations_history(
+            channel_list=channel_list,
+            extract_method=ExtractMethods.FULL  # Extract all channel messages
+        )
+
+    @task
+    def extract_slack_channel_replies(slack_credentials_secret: str, channel_list: list[dict]):
+        logging.info(f"Starting the ingestion of Slack channel message replies for {len(channel_list)} channels")
+
+        slack_hook = build_slack_data_ingestion_hook(
+            slack_credentials_secret=slack_credentials_secret
+        )
+
+        return slack_hook.extract_conversations_replies(
             channel_list=channel_list
         )
 
     @task
-    def load_slack_channel_messages(slack_credentials_secret: str, snowflake_copy_pattern: str):
+    def load_slack_channel_messages(
+        slack_credentials_secret: str,
+        snowflake_copy_pattern: str,
+        channel_list: list[str]
+    ):
         logging.info("Starting Slack Channel messages Snowflake data load.")
 
         slack_hook = build_slack_data_ingestion_hook(
             slack_credentials_secret=slack_credentials_secret
         )
 
-        return slack_hook.load_conversations_history(
-            staging_pattern_expression=snowflake_copy_pattern
+        return slack_hook.load_slack_data(
+            channel_list=channel_list,
+            s3_root_prefix="conversations_history",
+            snowflake_target_table="messages",
+            staging_pattern_expression=snowflake_copy_pattern,
+            load_method=LoadMethods.FULL  # Reload all slack channel messages
+        )
+
+    @task
+    def load_slack_message_replies(slack_credentials_secret: str, snowflake_copy_pattern: str, channel_list: list[str]):
+        logging.info("Starting Slack message replies Snowflake data load.")
+
+        slack_hook = build_slack_data_ingestion_hook(
+            slack_credentials_secret=slack_credentials_secret
+        )
+
+        return slack_hook.load_slack_data(
+            channel_list=channel_list,
+            s3_root_prefix="conversations_replies",
+            snowflake_target_table="threads",
+            staging_pattern_expression=snowflake_copy_pattern,
+            load_method=LoadMethods.APPEND  # Reload all slack channel messages
         )
 
     @task
@@ -113,14 +153,28 @@ def main():
                 channel_list=_get_slack_channel_list
             )
 
+            _extract_slack_channel_replies = extract_slack_channel_replies(
+                slack_credentials_secret=config.get('slack_credentials_secret', ''),
+                channel_list=_get_slack_channel_list
+            )
+
             _load_slack_channel_messages = load_slack_channel_messages(
                 slack_credentials_secret=config.get('slack_credentials_secret', ''),
-                snowflake_copy_pattern=_extract_slack_channel_messages
+                snowflake_copy_pattern=_extract_slack_channel_messages,
+                channel_list=_get_slack_channel_list
+            )
+
+            _load_slack_message_replies = load_slack_message_replies(
+                slack_credentials_secret=config.get('slack_credentials_secret', ''),
+                snowflake_copy_pattern=_extract_slack_channel_replies,
+                channel_list=_get_slack_channel_list
             )
 
             _start >> _get_slack_channel_list
-            [_extract_slack_channel_messages, _update_estuary_connector_config] >> _load_slack_channel_messages
-            _load_slack_channel_messages >> _end
+            _get_slack_channel_list >> _update_estuary_connector_config >> _end
+            _get_slack_channel_list >> _extract_slack_channel_messages >> _load_slack_channel_messages
+            _load_slack_channel_messages >> _extract_slack_channel_replies
+            _extract_slack_channel_replies >> _load_slack_message_replies
 
         _start >> ingestion_tasks() >> _end
 

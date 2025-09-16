@@ -281,10 +281,103 @@ class SlackSDKHook:
         except Exception as ex:
             raise RuntimeError(f"Failed to retrieve Slack conversations history. Details: {ex}")
 
+    def get_conversation_replies(
+        self,
+        channel_id: str,
+        original_message_timestamp: str,
+        start_timestamp: float = None,
+        end_timestamp: float = None,
+        limit: int = 999,
+        cursor: str = None,
+        accumulator: list[dict] = None,
+        current_iteration: int = 0
+    ):
+        """
+        This function calls the slack conversations.replies API
+        and fetches threads responses based on the provided original_message_tmestamp
+        and the channel id.
+
+        Args:
+            channel_id (str): The slack channel id from where the messages will be pulled.
+            original_message_timestamp (str): The unix timestamp of the original message to look for replies.
+            start_timestamp (float): The starting unix timestamp from when the thread messages will be ingested.
+            end_timestamp (float): The ending unix timestamp to when the thread messages will be ingested.
+            limit (int): The maximum number of thread messages to retrieve. Default is 1000.
+            cursor (str, optional): The cursor for pagination. Default is None.
+            accumulator (list[dict], optional): An accumulator for storing results across multiple calls.
+            current_iteration (int): A parameter the limits the maximum iterations for big history channels.
+        """
+
+        self.__logger.info(
+            f"Retrieving Slack Thread Messages from conversations.replies. "
+            f"Channel ID: {channel_id} Cursor: {cursor} Oldest: {start_timestamp} Latest: {end_timestamp} "
+            f"Original Message Timestamp: {original_message_timestamp}."
+        )
+
+        try:
+            slack_app = self.__get_slack_app()
+
+            response: SlackResponse = slack_app.client.conversations_replies(
+                channel=channel_id,
+                ts=original_message_timestamp,
+                cursor=cursor,
+                inclusive=False,  # Remove the timestamps that matches exactly to the lower bound timestamp
+                include_all_metadata=True,
+                oldest=start_timestamp,
+                latest=end_timestamp,
+                limit=limit
+            )
+
+            cursor_next_position: str = response.data.get('response_metadata', {}).get('next_cursor', None)
+
+            messages: list[dict] = response.data.get('messages', [])
+
+            messages = [
+                {
+                    **message,
+                    "channel_id": channel_id,
+                    "_filter_from": float(start_timestamp),
+                    "_filter_to": float(end_timestamp)
+                }
+                for message in messages
+            ]
+
+            if accumulator:
+                accumulator.extend(messages)
+            else:
+                accumulator = messages
+
+            if cursor_next_position and current_iteration < 100:
+                return self.get_conversation_replies(
+                    channel_id=channel_id,
+                    original_message_timestamp=original_message_timestamp,
+                    start_timestamp=start_timestamp,
+                    end_timestamp=end_timestamp,
+                    limit=limit,
+                    cursor=cursor_next_position,
+                    accumulator=accumulator,
+                    current_iteration=current_iteration+1
+                )
+
+            if current_iteration == 100:
+                self.__logger.info(
+                    "There are too much conversations replies to ingest, finishing ingestion"
+                    " round after 100 cursor iterations"
+                )
+
+            self.__logger.info(
+                f"There are {len(accumulator)} replies collected from channel {channel_id} "
+                f"and message {original_message_timestamp} starting at {start_timestamp}."
+            )
+
+            return accumulator, cursor_next_position
+        except Exception as ex:
+            raise RuntimeError(f"Failed to retrieve Slack conversations replies. Details: {ex}")
+
     def join_conversation(self, channel_id: str) -> bool:
         """
         This function calls the slack conversations.join API
-        and the proved user token joins to the provided channel.
+        and the provided user token joins to the provided channel.
 
         Args:
             channel_id: str: The target slack channel id to which the

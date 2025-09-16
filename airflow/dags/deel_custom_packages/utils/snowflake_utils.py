@@ -2125,7 +2125,8 @@ def execute_lazy_query(
     snowflake_query: str,
     fetch_size: int = 1000,
     snowflake_role: str = None,
-    snowflake_warehouse: str = None
+    snowflake_warehouse: str = None,
+    environment: str = "prod"
 ):
     """
     This function queries data from Snowflake and returns a cursor
@@ -2147,7 +2148,7 @@ def execute_lazy_query(
 
     try:
 
-        with snowflake_connection() as connection:
+        with snowflake_connection(snowflake_env=environment) as connection:
 
             snowflake_cursor = connection.cursor()
 

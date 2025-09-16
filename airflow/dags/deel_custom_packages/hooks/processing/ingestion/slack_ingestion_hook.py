@@ -3,6 +3,8 @@ import json
 
 import hashlib as hs
 
+from enum import Enum
+
 from io import StringIO
 from datetime import datetime
 
@@ -14,6 +16,17 @@ from deel_custom_packages.hooks.services.slack.slack_sdk_hook import (
 
 from deel_custom_packages.utils.aws_utils import S3Interface
 from deel_custom_packages.utils.snowflake_utils import Snowflake
+from deel_custom_packages.utils.snowflake_utils import execute_lazy_query
+
+
+class ExtractMethods(Enum):
+    FULL = 'full'
+    INCREMENTAL = 'incremental'
+
+
+class LoadMethods(Enum):
+    FULL = 'full'
+    APPEND = 'append'
 
 
 class SlackIngestionHook(BaseHook):
@@ -48,6 +61,7 @@ class SlackIngestionHook(BaseHook):
         self.snowflake_target_schema = snowflake_target_schema
         self.snowflake_role = snowflake_role
         self.snowflake_warehouse = snowflake_warehouse
+        self.snowflake_environment = snowflake_environment
 
         self.slack_app_token: str = slack_app_token
         self.slack_app_signing_secret: str = slack_app_signing_secret
@@ -137,6 +151,45 @@ class SlackIngestionHook(BaseHook):
                 f"Error when creating target Snowflake table. Details: {ex}."
             )
 
+    def __delete_slack_messages(self, snowflake_target_table: str, channel_list: list[str]) -> bool:
+        """
+        This function deletes all slack messages from the
+        the channels present in the provided channel list
+        this function can be used for messages and threads
+        data.
+
+        Args:
+            snowflake_target_table (str): Target Snowflake table from where
+                the messages will be deleted.
+            channel_list (list[str]): A list of slack channels to be wiped.
+
+        Returns:
+            bool: A boolean flag which is true when the operation is successfully
+                executed.
+        """
+        try:
+
+            channel_list_filter: list = map(
+                lambda channel: f"'{channel['channel_id']}'", channel_list
+            )
+
+            channel_deletion_statement: str = f"""
+                DELETE FROM {self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_target_table}
+                WHERE channel_id in ({','.join(channel_list_filter)})
+            """
+
+            self.snowflake_connection.execute_query(
+                query=channel_deletion_statement,
+                role=self.snowflake_role,
+                warehouse=self.snowflake_warehouse
+            )
+
+            return True
+        except Exception as ex:
+            raise RuntimeError(
+                f"Error when deleting slack messages from Snowflake table {snowflake_target_table}. Details: {ex}."
+            )
+
     def __add_missing_columns(self, snowflake_table: str, staging_columns: dict) -> bool:
         """
         This function adds new columns to the Snowflake target table if a new column is added
@@ -209,7 +262,8 @@ class SlackIngestionHook(BaseHook):
         self,
         snowflake_table: str,
         snowflake_stage: str,
-        staging_pattern_expression: str
+        staging_pattern_expression: str,
+        load_method: LoadMethods
     ) -> bool:
         """
         This function is responsible for copying the staged data into Snowflake.
@@ -218,19 +272,25 @@ class SlackIngestionHook(BaseHook):
             snowflake_table (str): The name of the target Snowflake table.
             snowflake_stage (str): The name of the target Snowflake stage.
             collection_name (str): The name of the slack collection.
+            load_method (LoadMethods): Load method used to push data to Snowflake.
 
         Returns:
             bool: A boolean value which is true when the operation was successfully executed.
         """
 
         try:
+            self.log.info(
+                "Copying data into Snowflake table "
+                f"{self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_table}"
+            )
 
             copy_into_statement = f"""
                 -- Airflow.SlackIngestionHook.__copy_data_into_snowflake_table
                 copy into {self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_table}
                 from @{self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_stage}
                 pattern = '{staging_pattern_expression}'
-                match_by_column_name = CASE_INSENSITIVE;
+                match_by_column_name = CASE_INSENSITIVE
+                force = {load_method == LoadMethods.FULL}
             """
 
             self.snowflake_connection.execute_query(
@@ -300,6 +360,7 @@ class SlackIngestionHook(BaseHook):
                     epoch_second from date_trunc('hour', current_timestamp() - INTERVAL '1 HOUR')::timestamp_tz
                 ) as latest_reference
             from {self.snowflake_target_database}.{self.snowflake_target_schema}.messages cm
+            where cm.channel_id in ({normalized_channel_list})
             group by cm.channel_id, latest_reference
         """
 
@@ -308,6 +369,67 @@ class SlackIngestionHook(BaseHook):
             role=self.snowflake_role,
             warehouse=self.snowflake_warehouse,
             returns_results=True
+        )
+
+    def __get_conversations_replies_reference_timestamps(self, channel_list: list[str]):
+        """
+        This function returns a lazy generator containing channel conversations
+        to look for replies including oldest and latest message references.
+
+        Args:
+            channel_list (list[str]): A list of string containing Slack channels.
+
+        Returns:
+            Generator: A generator containing query results.
+        """
+        self.log.info(f"Getting Slack Conversations Replies Reference Timestamps. Channel List: {channel_list}")
+
+        normalized_channel_list = map(lambda channel: f"'{channel['channel_id']}'", channel_list)
+        normalized_channel_list = ','.join(normalized_channel_list)
+
+        snowflake_query: str = f"""
+            with message_stats as (
+                select
+                    channel_id,
+                    ts as thread_ts,
+                    coalesce(reply_count, 0) as replies
+                from {self.snowflake_target_database}.{self.snowflake_target_schema}.messages cm
+            ),
+            thread_stats as (
+                select
+                    channel_id,
+                    thread_ts,
+                    max(ts) as oldest_reference,
+                    -- Subtract 1 to not consider the original message which is retrieved as well
+                    count(*) - 1 as replies
+                from {self.snowflake_target_database}.{self.snowflake_target_schema}.threads th
+                group by 1, 2
+            )
+
+            select
+                ms.channel_id,
+                ms.thread_ts,
+                ms.replies,
+                coalesce(
+                    ts.oldest_reference, '{self.slack_default_oldest_message_timestamp}'::float
+                ) as oldest_reference,
+                extract(
+                    epoch_second from date_trunc('hour', current_timestamp() - INTERVAL '1 HOUR')::timestamp_tz
+                ) as latest_reference,
+            from message_stats ms
+            left join thread_stats ts
+                on ms.channel_id = ts.channel_id
+                and ms.thread_ts = ts.thread_ts
+            where ms.channel_id in ({normalized_channel_list})
+            and coalesce(ms.replies, 0) > coalesce(ts.replies, 0)
+        """
+
+        yield from execute_lazy_query(
+            snowflake_query=snowflake_query,
+            snowflake_role=self.snowflake_role,
+            snowflake_warehouse=self.snowflake_warehouse,
+            environment=self.snowflake_environment,
+            fetch_size=100
         )
 
     def get_slack_app_channels(
@@ -452,7 +574,10 @@ class SlackIngestionHook(BaseHook):
 
         return new_channels
 
-    def extract_conversations_history(self, channel_list: list[dict]) -> str:
+    def extract_conversations_history(
+        self, channel_list: list[dict],
+        extract_method: ExtractMethods = ExtractMethods.FULL
+    ) -> str:
         """
         This function collects the slack messages from slack channels
         specified in the channel_list parameters. The slack App must be in
@@ -465,33 +590,38 @@ class SlackIngestionHook(BaseHook):
             str: Returns a string containing the Snowflake file filter expression for the currently ingested data.
         """
 
-        self.log.info(f"Starting the conversations history Ingestion process for {len(channel_list)} Slack channels.")
+        self.log.info(
+            f"Starting the conversations history Ingestion process for {len(channel_list)} Slack channels. "
+            f"Extract Method: {extract_method.value}."
+        )
 
+        is_incremental: bool = extract_method == ExtractMethods.INCREMENTAL
         stored_starting_intervals: set[str] = set()
 
         try:
 
-            conversations_reference_timestamps: list[dict] = (
-                self.__get_conversation_history_reference_timestamps(
-                    channel_list=channel_list
-                )
-            )
-
-            for channel in channel_list:
-
-                oldest_timestamp: float = self.slack_default_oldest_message_timestamp
-                latest_timestamp: float = self.slack_default_latest_message_timestamp
-
-                channel_reference_timestamps = list(
-                    filter(
-                        lambda record: record.get('CHANNEL_ID') == channel['channel_id'],
-                        conversations_reference_timestamps
+            if is_incremental:
+                conversations_reference_timestamps: list[dict] = (
+                    self.__get_conversation_history_reference_timestamps(
+                        channel_list=channel_list
                     )
                 )
 
-                if len(channel_reference_timestamps) > 0:
-                    latest_timestamp = channel_reference_timestamps[0]["LATEST_REFERENCE"]
-                    oldest_timestamp = channel_reference_timestamps[0]["OLDEST_REFERENCE"]
+            for channel in channel_list:
+                oldest_timestamp: float = self.slack_default_oldest_message_timestamp
+                latest_timestamp: float = self.slack_default_latest_message_timestamp
+
+                if is_incremental:
+                    channel_reference_timestamps = list(
+                        filter(
+                            lambda record: record.get('CHANNEL_ID') == channel['channel_id'],
+                            conversations_reference_timestamps
+                        )
+                    )
+
+                    if len(channel_reference_timestamps) > 0:
+                        latest_timestamp = channel_reference_timestamps[0]["LATEST_REFERENCE"]
+                        oldest_timestamp = channel_reference_timestamps[0]["OLDEST_REFERENCE"]
 
                 result, _ = self.slack_sdk_hook.get_conversations_history(
                     channel_id=channel['channel_id'],
@@ -511,7 +641,7 @@ class SlackIngestionHook(BaseHook):
 
                 stored_file: str = self.__send_data_to_S3(
                     data=result,
-                    s3_prefix=f"conversations_history/{channel['channel_id']}/from={formatted_oldest_timestamp}",
+                    s3_prefix=f"conversations_history/channel_id={channel['channel_id']}" + (f"/from={formatted_oldest_timestamp}" if is_incremental else ""),  # noqa: E501
                     file_name=f"slack_conversations_history_{hashed_channel_id}_data.json"
                 )
 
@@ -524,14 +654,98 @@ class SlackIngestionHook(BaseHook):
         except Exception as ex:
             raise ex
 
-        return f".*./conversations_history/.*./from=({'|'.join(stored_starting_intervals)})/.*.json.*."
+        return ".*./conversations_history/.*." + (f"/from=({'|'.join(stored_starting_intervals)})" if is_incremental else "") + "/.*.json.*."  # noqa: E501
 
-    def load_conversations_history(self, staging_pattern_expression: str) -> bool:
+    def extract_conversations_replies(self, channel_list: list[str]) -> str:
+        """
+        This function extracts the Slack conversations replies
+        based on the messages that were stored to Snowflake.
+
+        Args:
+            channel_list (list[str]): A list of strings containing the channels
+                to fetch the conversation replies.
+
+        Returns:
+            str: A list of S3 paths to be loaded into Snowflake
+        """
+
+        self.log.info(f"Starting the conversations replies Ingestion process for {len(channel_list)} Slack channels.")
+
+        stored_starting_intervals: set[str] = set()
+
+        try:
+
+            # Implemented to Save Node memory due to object intensive operations
+            replies_timestamp_references_gernerator = self.__get_conversations_replies_reference_timestamps(
+                channel_list=channel_list
+            )
+
+            for replies_timestamp_reference in replies_timestamp_references_gernerator:
+
+                for reply_timestamp_reference in replies_timestamp_reference:
+
+                    channel_id: str = reply_timestamp_reference["CHANNEL_ID"]
+                    thread_timestamp: str = reply_timestamp_reference["THREAD_TS"]
+                    latest_timestamp: str = reply_timestamp_reference["LATEST_REFERENCE"]
+                    oldest_timestamp: str = reply_timestamp_reference["OLDEST_REFERENCE"]
+
+                    self.log.info(
+                        f"Loading Conversation Replies from channel {channel_id}. "
+                        f"Thread Timestamp: {thread_timestamp}. Oldest: {oldest_timestamp} Latest: {latest_timestamp}."
+                    )
+
+                    result, _ = self.slack_sdk_hook.get_conversation_replies(
+                        channel_id=channel_id,
+                        original_message_timestamp=thread_timestamp,
+                        start_timestamp=oldest_timestamp,
+                        end_timestamp=latest_timestamp
+                    )
+
+                if len(result) == 0:
+                    self.log.info(
+                        f"There are no messages to stage for channel {channel_id}. Oldest: {oldest_timestamp}. "
+                        f"Latest: {latest_timestamp}."
+                    )
+                    continue
+
+                hashed_channel_id: str = hs.sha256(channel_id.encode("utf-8")).hexdigest()
+                hashed_thread_timestamp: str = hs.sha256(thread_timestamp.encode("utf-8")).hexdigest()
+
+                formatted_oldest_timestamp: str = str(oldest_timestamp).replace('.', '_')
+                formatted_thread_timestamp: str = str(thread_timestamp).replace('.', '_')
+
+                stored_file: str = self.__send_data_to_S3(
+                    data=result,
+                    s3_prefix=f"conversations_replies/channel_id={channel_id}/thread_timestamp={formatted_thread_timestamp}/from={formatted_oldest_timestamp}",  # noqa: E501
+                    file_name=f"slack_conversations_replies_{hashed_channel_id}_{hashed_thread_timestamp}_data.json"
+                )
+
+                stored_starting_intervals.add(formatted_oldest_timestamp)
+
+                self.log.info(f"The file {stored_file} was successfully stored to S3 staging area.")
+
+            self.log.info(f"Data successfully extracted from {len(channel_list)} channels.")
+
+        except Exception as ex:
+            raise ex
+
+        return f".*./conversations_replies/.*./.*./from=({'|'.join(stored_starting_intervals)})/.*.json.*."
+
+    def load_slack_data(
+        self,
+        s3_root_prefix: str,
+        snowflake_target_table: str,
+        channel_list: list[str],
+        staging_pattern_expression: str,
+        load_method: LoadMethods = LoadMethods.FULL
+    ) -> bool:
         """
         This function persists the Slack collected Data to Snowflake
         using the provided staging pattern expression.
 
         Args:
+            channel_list (list[str]): Snowflake Channel list referencing the channels that are being
+                processed in the current round.
             staging_pattern_expression (str): Source data staging pattern expression.
 
         Returns:
@@ -540,7 +754,7 @@ class SlackIngestionHook(BaseHook):
 
         try:
             staging_schema = self.__get_data_schema(
-                collection_name='conversations_history'
+                collection_name=s3_root_prefix
             )
 
             if len(staging_schema.keys()) == 0:
@@ -549,19 +763,27 @@ class SlackIngestionHook(BaseHook):
                 )
 
             self.__create_target_table_if_not_exists(
-                snowflake_table="messages",
+                snowflake_table=snowflake_target_table,
                 table_columns=staging_schema
             )
 
             self.__add_missing_columns(
-                snowflake_table="messages",
+                snowflake_table=snowflake_target_table,
                 staging_columns=staging_schema
             )
 
+            if load_method == LoadMethods.FULL:
+                self.log.info("Full data loading loading, removing channel messages before appending new data.")
+                self.__delete_slack_messages(
+                    snowflake_target_table=snowflake_target_table,
+                    channel_list=channel_list
+                )
+
             self.__copy_data_into_snowflake_table(
-                snowflake_table="messages",
+                snowflake_table=snowflake_target_table,
                 snowflake_stage="slack_api_stage",
-                staging_pattern_expression=staging_pattern_expression
+                staging_pattern_expression=staging_pattern_expression,
+                load_method=load_method
             )
 
         except Exception as ex:
