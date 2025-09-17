@@ -56,7 +56,7 @@ monthly_revenue as (
         -- gp looks at the largest fee payment per month
         max(
             case
-                when frb.revenue_stream_id in (36, 137, 138, 145) then frb.revenue_in_usd
+                when frb.revenue_stream_id in (36, 137, 138, 145, 115) then frb.revenue_in_usd
             end
         ) as max_monthly_revenue_in_usd,
         sum(frb.revenue_in_usd) as monthly_revenue_in_usd
@@ -64,7 +64,7 @@ monthly_revenue as (
         left join {{ ref('int_sales_crediting_arr_contracts') }} as c
             on frb.contract_id = c.contract_id
     where
-        frb.revenue_stream_id in (5, 63, 36, 137, 138, 145, 179, 173, 174)
+        frb.revenue_stream_id in (5, 63, 36, 137, 138, 145, 179, 173, 174, 115)
         and (c.contract_type_group is null or c.contract_type_group != 'fixed')
         and frb.crediting_sales_revenue_date is not null
 
@@ -85,7 +85,7 @@ multi_payments as (
         crediting_sales_revenue_date::date as payment_date,
         sum(revenue_in_usd) as fee_mrr
     from frb
-    where revenue_stream_id in (46, 73, 115)
+    where revenue_stream_id in (46, 73)
     group by all
 ),
 
