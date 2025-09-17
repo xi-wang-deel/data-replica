@@ -77,6 +77,7 @@ include: "/looker/views/data/*/*dbt_monitoring_alerts.view.lkml"
 include: "/looker/views/data/*/*dim_deel_org_chart_relationships.view.lkml"
 include: "/looker/views/data/*/*dim_looker_users.view.lkml"
 include: "/looker/views/data/*/*fact_dbt_model_executions.view.lkml"
+include: "/looker/views/data/*/*fact_cursor_daily_usage.view.lkml"
 include: "/looker/views/data/github/refined/+fact_github_pull_requests.view.lkml"
 include: "/looker/views/data/github/base/dim_github_user.view.lkml"
 include: "/looker/views/data/github/base/dim_github_repository.view.lkml"
@@ -3117,6 +3118,18 @@ explore: fact_github_pull_requests {
   }
 
 
+}
+
+explore: fact_cursor_daily_usage {
+  required_access_grants: [can_view_github_data]
+  view_label: "» Cursor Daily Usage"
+  label: "Cursor Usage"
+
+  join: dim_github_user {
+    view_label: "Git Users"
+    sql_on: ${fact_cursor_daily_usage.user_email} = ${dim_github_user.user_email} ;;
+    relationship: many_to_one
+  }
 }
 
 # VALUE FORMATS

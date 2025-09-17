@@ -1,0 +1,157 @@
+version: 2
+
+models:
+  - name: int_cursor_daily_usage
+    config:
+      group: ops
+    description:  |
+
+      Daily Cursor usage metrics aggregated by user and date. This fact table provides comprehensive analytics on AI-assisted development activity including usage patterns, acceptance rates, and adoption metrics.
+
+    columns:
+      - name: cursor_daily_usage_id
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__cursor_daily_usage_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: acceptance_rate
+        description: |
+          {{ doc("int_cursor_daily_usage__acceptance_rate") }}
+
+      - name: acceptance_rate_for_completion_suggestions
+        description: |
+          {{ doc("int_cursor_daily_usage__acceptance_rate_for_completion_suggestions") }}
+
+      - name: agent_requests
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__agent_requests") }}
+
+      - name: ai_lines_added_rate
+        description: |
+          {{ doc("int_cursor_daily_usage__ai_lines_added_rate") }}
+
+      - name: ai_lines_changed_rate
+        description: |
+          {{ doc("int_cursor_daily_usage__ai_lines_changed_rate") }}
+
+      - name: ai_lines_deleted_rate
+        description: |
+          {{ doc("int_cursor_daily_usage__ai_lines_deleted_rate") }}
+
+      - name: ai_usage_30day_percentile_rank
+        description: |
+          {{ doc("int_cursor_daily_usage__ai_usage_30day_percentile_rank") }}
+
+      - name: ai_usage_30day_rolling_sum
+        description: |
+          {{ doc("int_cursor_daily_usage__ai_usage_30day_rolling_sum") }}
+
+      - name: api_key_reqs
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__api_key_reqs") }}
+
+      - name: bugbot_usages
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__bugbot_usages") }}
+
+      - name: chat_requests
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__chat_requests") }}
+
+      - name: client_version
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__client_version") }}
+
+      - name: cmdk_usages
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__cmdk_usages") }}
+
+      - name: composer_requests
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__composer_requests") }}
+
+      - name: cumulative_users_ever_active
+        description: |
+          {{ doc("int_cursor_daily_usage__cumulative_users_ever_active") }}
+
+      - name: lines_added_with_ai
+        description: |
+          {{ doc("int_cursor_daily_usage__lines_added_with_ai") }}
+
+      - name: lines_changed_with_ai
+        description: |
+          {{ doc("int_cursor_daily_usage__lines_changed_with_ai") }}
+
+      - name: lines_deleted_with_ai
+        description: |
+          {{ doc("int_cursor_daily_usage__lines_deleted_with_ai") }}
+
+      - name: most_used_file_extension_for_applies
+        description: |
+          {{ doc("int_cursor_daily_usage__most_used_file_extension_for_applies") }}
+
+      - name: most_used_file_extension_for_tabs
+        description: |
+          {{ doc("int_cursor_daily_usage__most_used_file_extension_for_tabs") }}
+
+      - name: most_used_model
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__most_used_model") }}
+
+      - name: new_users_on_date
+        description: |
+          {{ doc("int_cursor_daily_usage__new_users_on_date") }}
+
+      - name: subscription_included_reqs
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__subscription_included_reqs") }}
+
+      - name: total_accepted_completion_suggestions
+        description: |
+          {{ doc("int_cursor_daily_usage__total_accepted_completion_suggestions") }}
+
+      - name: total_accepts
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_accepts") }}
+
+      - name: total_applies
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_applies") }}
+
+      - name: total_completion_suggestions
+        description: |
+          {{ doc("int_cursor_daily_usage__total_completion_suggestions") }}
+
+      - name: total_lines_added
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_lines_added") }}
+
+      - name: total_lines_changed
+        description: |
+          {{ doc("int_cursor_daily_usage__total_lines_changed") }}
+
+      - name: total_lines_deleted
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_lines_deleted") }}
+
+      - name: total_rejects
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_rejects") }}
+
+      - name: total_requests
+        description: |
+          {{ doc("int_cursor_daily_usage__total_requests") }}
+
+      - name: usage_based_reqs
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__usage_based_reqs") }}
+
+      - name: user_email
+        description: |
+          {{ doc("int_cursor_daily_usage__user_email") }}
+
+      - name: usage_date
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__usage_date") }}

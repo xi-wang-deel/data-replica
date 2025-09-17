@@ -51,6 +51,18 @@ users as (
     select * from {{ ref('dim_github_user') }}
 ),
 
+cursor_daily_usage as (
+    select * from {{ ref('int_cursor_daily_usage') }}
+),
+
+cursor_first_active_date as (
+    select
+        user_email,
+        min(usage_date) as first_active_on_cursor_date
+    from cursor_daily_usage
+    group by 1
+),
+
 -- Get changes made on each pull request using the summary from the final merge commit
 changes_by_pr as (
     select
@@ -136,7 +148,7 @@ pull_request_author as (
         left join commits_by_pr_author as a
             on p.pull_request_id = a.pull_request_id
     group by
-        p.pull_request_id
+        1
 ),
 
 final as (
@@ -177,8 +189,12 @@ final as (
         {% for extension in file_extension %}
             changes_by_pr.{{ extension }}_lines_added as {{ extension }}_lines_added,
         {% endfor %}
+        cursor_daily_usage.ai_usage_30day_percentile_rank as user_cursor_usage_30day_percentile_rank,
         -- Booleans
         iff(pr.merged_at is not null, true, false) as is_merged,
+        iff(cursor_daily_usage.cursor_daily_usage_id is not null, true, false) as is_active_on_cursor_on_pr_creation,
+        iff(cursor_activation.user_email is not null, true, false) as has_ever_been_active_in_cursor,
+
         -- Timestamps
         commit_pr.first_commit_at as first_commit_at,
         pr.created_at as created_at,
@@ -200,6 +216,14 @@ final as (
             on pr.head_repo_id = repo.repository_id
         left join users as u
             on pra.user_id = u.user_id
+        left join cursor_daily_usage as cursor_daily_usage
+            on
+                u.user_email = cursor_daily_usage.user_email
+                and pr.created_at::date = cursor_daily_usage.usage_date
+        left join cursor_first_active_date as cursor_activation
+            on
+                u.user_email = cursor_activation.user_email
+                and pr.created_at::date >= cursor_activation.first_active_on_cursor_date
 )
 
 

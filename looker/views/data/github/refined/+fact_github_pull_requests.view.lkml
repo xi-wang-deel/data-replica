@@ -6,6 +6,18 @@ view: +fact_github_pull_requests {
 ##################
 #---DIMENSIONS---#
 ##################
+  dimension: user_cursor_usage_30day_percentile_rank_category {
+    type: string
+    group_label: "PR Author"
+    sql: case
+          when ${user_cursor_usage_30day_percentile_rank} is null then '5. Not active on Cursor'
+          when ${user_cursor_usage_30day_percentile_rank} <= 0.25 then '4. Bottom 25%'
+          when ${user_cursor_usage_30day_percentile_rank} <= 0.5 then '3. Between 25-50%'
+          when ${user_cursor_usage_30day_percentile_rank} <= 0.75 then '2. Between 50-75%'
+          else '1. Top 25%'
+        end ;;
+    description: "Percentile rank of user's 30-day rolling AI usage compared to all users on the same date"
+  }
 
   dimension_group: time_to_merge {
     type: duration

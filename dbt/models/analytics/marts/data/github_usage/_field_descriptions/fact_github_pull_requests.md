@@ -24,6 +24,10 @@ number of yaml files changed in the pull request
 total css additions (lines added) in the pull request.
 {% enddocs %}
 
+{% docs fact_github_pull_requests__has_ever_been_active_in_cursor %}
+Yes/True if the user has been active on cursor before and up to the date of the PR creation.
+{% enddocs %}
+
 {% docs fact_github_pull_requests__head_ref %}
 Name of the head branch for the pull request.
 {% enddocs %}
@@ -34,6 +38,10 @@ number of yaml files changed in the pull request
 
 {% docs fact_github_pull_requests__html_lines_added %}
 total html additions (lines added) in the pull request.
+{% enddocs %}
+
+{% docs fact_github_pull_requests__is_active_on_cursor_on_pr_creation %}
+Yes/True if the user has been active on Cursor on the date the PR was created
 {% enddocs %}
 
 {% docs fact_github_pull_requests__is_dev %}
@@ -238,6 +246,10 @@ Timestamp when the issue was merged.
 
 {% docs fact_github_pull_requests__updated_at %}
 Timestamp of the last update to the pull request.
+{% enddocs %}
+
+{% docs fact_github_pull_requests__user_cursor_usage_30day_percentile_rank %}
+Percentile rank of the user in the past 30 rolling days based on AI Lines Added on Cursor
 {% enddocs %}
 
 {% docs fact_github_pull_requests__first_commit_at %}

@@ -35,6 +35,10 @@ models:
         description: |
           {{ doc("fact_github_pull_requests__css_lines_added") }}
 
+      - name: has_ever_been_active_in_cursor
+        description: |
+          {{ doc("fact_github_pull_requests__has_ever_been_active_in_cursor") }}
+
       - name: head_ref
         description: |
           {{ doc("fact_github_pull_requests__head_ref") }}
@@ -46,6 +50,10 @@ models:
       - name: html_lines_added
         description: |
           {{ doc("fact_github_pull_requests__html_lines_added") }}
+
+      - name: is_active_on_cursor_on_pr_creation
+        description: |
+          {{ doc("fact_github_pull_requests__is_active_on_cursor_on_pr_creation") }}
 
       - name: is_dev
         description: |
@@ -62,7 +70,7 @@ models:
       - name: issue_number
         description: |
           {{ doc("fact_github_pull_requests__issue_number") }}
-      
+
       - name: jira_issue_key
         description: |
           {{ doc("fact_github_pull_requests__jira_issue_key") }}
@@ -130,7 +138,7 @@ models:
       - name: md_lines_added
         description: |
           {{ doc("fact_github_pull_requests__md_lines_added") }}
-      
+
       - name: n_authors
         description: |
           {{ doc("fact_github_pull_requests__n_authors") }}
@@ -138,7 +146,7 @@ models:
       - name: n_commits
         description: |
           {{ doc("fact_github_pull_requests__n_commits") }}
-      
+
       - name: pr_author_id
         description: |
           {{ doc("fact_github_pull_requests__pr_author_id") }}
@@ -166,7 +174,7 @@ models:
       - name: pr_author_is_active
         description: |
           {{ doc("fact_github_pull_requests__pr_author_is_active") }}
-          
+
       - name: py_files_changed
         description: |
           {{ doc("fact_github_pull_requests__py_files_changed") }}
@@ -251,6 +259,10 @@ models:
         description: |
           {{ doc("fact_github_pull_requests__updated_at") }}
 
+      - name: user_cursor_usage_30day_percentile_rank
+        description: |
+          {{ doc("fact_github_pull_requests__user_cursor_usage_30day_percentile_rank") }}
+
       - name: first_commit_at
         description: |
           {{ doc("fact_github_pull_requests__first_commit_at") }}
@@ -292,5 +304,3 @@ models:
           - name: lines_deleted
             description: |
               {{ doc("fact_github_pull_requests__authors_contributions__lines_deleted") }}
-
-

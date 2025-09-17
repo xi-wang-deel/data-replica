@@ -69,6 +69,13 @@ view: fact_github_pull_requests {
     description: "The state of the issue (e.g., 'open', 'closed')."
   }
 
+  dimension: has_ever_been_active_in_cursor {
+    type: yesno
+    group_label: "PR Author"
+    sql: ${TABLE}.has_ever_been_active_in_cursor ;;
+    description: "Boolean indicating whether the pull request author has been active on Cursor before and up to the pull request creation date."
+  }
+
   dimension: head_ref {
     type: string
     sql: ${TABLE}.head_ref ;;
@@ -79,6 +86,13 @@ view: fact_github_pull_requests {
     type: string
     sql: ${TABLE}.base_ref ;;
     description: "Name of the base branch for the pull request."
+  }
+
+  dimension: is_active_on_cursor_on_pr_creation {
+    type: yesno
+    group_label: "PR Author"
+    sql: ${TABLE}.is_active_on_cursor_on_pr_creation ;;
+    description: "Boolean indicating whether the pull request is active on Cursor on the pull request creation date."
   }
 
   dimension: is_draft {
@@ -348,6 +362,14 @@ view: fact_github_pull_requests {
     description: "Boolean indicating whether the pull request is merged."
   }
 
+  dimension: user_cursor_usage_30day_percentile_rank {
+    type: number
+    hidden: yes
+    group_label: "PR Author"
+    sql: ${TABLE}.user_cursor_usage_30day_percentile_rank ;;
+    description: "Percentile rank of the user in the past 30 rolling days based on AI Lines Added on Cursor"
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
@@ -444,7 +466,7 @@ view: fact_github_pull_requests {
     sql: ${TABLE}.pr_author_id ;;
     description: "Github user ID corresponding to the author of the pull request."
   }
-  
+
   dimension: pr_author_name {
     type: string
     group_label: "PR Author"

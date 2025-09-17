@@ -91,6 +91,7 @@ sources:
       - name: floqast_checklists
       - name: floqast_reconciliations
       - name: mastertax_company_tax
+      - name: cursor_api_daily_usage
 
   - name: slack_api
     database: RAW
