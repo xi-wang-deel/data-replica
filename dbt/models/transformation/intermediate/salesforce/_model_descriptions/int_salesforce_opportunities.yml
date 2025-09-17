@@ -770,3 +770,31 @@ models:
       - name: order_form_end_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__order_form_end_date") }}
+
+      - name: gp_forecast
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__gp_forecast") }}
+
+      - name: gp_ae_comments
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__gp_ae_comments") }}
+
+      - name: deel_hr_forecast
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__deel_hr_forecast") }}
+
+      - name: hr_ae_next_steps
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__hr_ae_next_steps") }}
+
+      - name: aligned_page
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__aligned_page") }}
+
+      - name: r_r_gp_to_obm_deck
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__r_r_gp_to_obm_deck") }}
+
+      - name: map_cp
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__map_cp") }}

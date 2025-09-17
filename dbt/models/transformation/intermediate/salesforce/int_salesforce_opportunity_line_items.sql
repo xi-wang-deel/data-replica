@@ -112,6 +112,7 @@ final as (
         lifecycle_opportunity_types.lifecycle_opportunity_line_item_type,
         opportunity_types_gtm.opportunity_type_gtm,
         line_items.currency_code,
+        line_items.entity_type,
 
         -- Numerics
         line_items.line_item_quantity,

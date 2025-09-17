@@ -90,3 +90,7 @@ The last date for which the deal is active
 {% docs stg_salesforce_deel_opportunity_line_items__cross_sell_eligibility %}
 Stamp that defines if product is considered `Existing` or `Cross-Sell` to the Account, at the time of line item creation
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__entity_type %}
+Defines the type of GP entity linked to the product
+{% enddocs %}

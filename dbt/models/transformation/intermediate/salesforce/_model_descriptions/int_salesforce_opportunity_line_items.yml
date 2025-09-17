@@ -41,3 +41,7 @@ models:
       - name: qualifying_horseman
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}
+
+      - name: entity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__entity_type") }}

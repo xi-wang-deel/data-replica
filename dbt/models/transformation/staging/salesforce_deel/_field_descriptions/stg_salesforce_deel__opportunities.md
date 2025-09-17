@@ -516,3 +516,31 @@ Original order form opportunity IDs
 {% docs stg_salesforce_deel_opportunities__num_days_since_last_stage_change %}
 Number of days since the last stage change
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__gp_forecast %}
+GP's version of Forecast Category
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__gp_ae_comments %}
+GP AE's Comments/Next Steps
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__deel_hr_forecast %}
+Deel HR version Forecast Category
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__hr_ae_next_steps %}
+HR AE's Comments/Next Steps
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__aligned_page %}
+Link to Aligned page
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__r_r_gp_to_obm_deck %}
+Link to GP to OBM Roles & Responsibilities Deck
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__map_cp %}
+Link to MAP/CP
+{% enddocs %}

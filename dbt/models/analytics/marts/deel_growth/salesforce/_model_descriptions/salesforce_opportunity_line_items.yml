@@ -138,3 +138,7 @@ models:
       - name: ic_contract_type
         description: |
           {{ doc("stg_salesforce_deel_quote_line_items__ic_contract_type") }}
+
+      - name: entity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__entity_type") }}

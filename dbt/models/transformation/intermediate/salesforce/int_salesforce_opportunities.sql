@@ -452,6 +452,13 @@ final as (
         oq.currency_code,
         apbi.prepaid_billing_client_contract_ids,
         apbi.prepaid_billing_organization_ids,
+        oq.gp_forecast,
+        oq.gp_ae_comments,
+        oq.deel_hr_forecast,
+        oq.hr_ae_next_steps,
+        oq.aligned_page,
+        oq.r_r_gp_to_obm_deck,
+        oq.map_cp,
 
         -- Numeric
         olia.num_products,

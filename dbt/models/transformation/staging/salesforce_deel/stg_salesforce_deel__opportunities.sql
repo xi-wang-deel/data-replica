@@ -125,6 +125,13 @@ final as (
         aws_mppo_offer_status_c as aws_offer_status,
         gtm_opportunity_type_c as opportunity_type_gtm,
         currency_iso_code as currency_code,
+        gp_pipeline_c as gp_forecast,
+        gp_ae_comments_c as gp_ae_comments,
+        engage_forecast_c as deel_hr_forecast,
+        hrsc_next_steps_c as hr_ae_next_steps,
+        aligned_page_c as aligned_page,
+        r_r_gp_to_obm_deck_c as r_r_gp_to_obm_deck,
+        map_cp_c as map_cp,
 
         -- Booleans
         is_won,

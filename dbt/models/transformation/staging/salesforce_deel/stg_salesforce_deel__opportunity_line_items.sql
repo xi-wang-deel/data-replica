@@ -32,6 +32,7 @@ final as (
         year_c as order_form_year,
         cross_sell_eligibility_c as cross_sell_eligibility,
         currency_iso_code as currency_code,
+        entity_type_c as entity_type,
 
         -- Numerics
         dealhub_quantity_c as dealhub_quantity,

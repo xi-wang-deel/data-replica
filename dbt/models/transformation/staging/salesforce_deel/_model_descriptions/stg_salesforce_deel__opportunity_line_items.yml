@@ -110,3 +110,7 @@ models:
       - name: cross_sell_eligibility
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__cross_sell_eligibility") }}
+
+      - name: entity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__entity_type") }}
