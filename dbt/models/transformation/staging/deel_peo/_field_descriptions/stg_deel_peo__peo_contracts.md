@@ -184,3 +184,7 @@ Timestamp when address was updated to its current value
 {% docs deel_peo_contracts__prism_active_date %}
 Date when the employee was synced with prism
 {% enddocs %}
+
+{% docs deel_peo_contracts__is_rehire %}
+Flag (T/F) indicating if contract was created through the rehire flow
+{% enddocs %}

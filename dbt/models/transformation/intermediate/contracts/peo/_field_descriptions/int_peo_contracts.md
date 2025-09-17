@@ -12,10 +12,6 @@ Status of a contract on Deel Admin
 The status of the contract-related integration on Prism as displayed in Deel Admin.
 {% enddocs %}
 
-{% docs int_peo_contracts__admin_dash_link %}
-Link to Deel Admin
-{% enddocs %}
-
 {% docs int_peo_contracts__bank_details_status %}
 Status of an onboarding step - bank details submission
 {% enddocs %}
@@ -396,4 +392,22 @@ Full Name of PEO HRX Manager. Scoped by Legal Entity
 
 {% docs int_peo_contracts__peo_hrx_manager_email %}
 Email Address of PEO HRX Manager. Scoped by Legal Entity
+{% enddocs %}
+
+{% docs int_peo_contracts__peo_company_name %}
+Company name associated with the PEO client for this contract (prefers PEO client name; falls back to the base contract company name when unavailable).
+{% enddocs %}
+
+{% docs int_peo_contracts__peo_first_payment_at %}
+Timestamp of the first payroll issued for the contract in the PEO context (coalesced from payroll events where applicable).
+{% enddocs %}
+
+{% docs int_peo_contracts__compensation_scale_y_or_h %}
+Normalized compensation scale flag derived for PEO reporting:
+- **'Y'** = annual salary
+- **'H'** = hourly rate
+{% enddocs %}
+
+{% docs int_peo_contracts__has_immigration_revenue %}
+TBD
 {% enddocs %}

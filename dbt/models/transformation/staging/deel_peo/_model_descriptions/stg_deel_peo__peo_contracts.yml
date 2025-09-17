@@ -191,3 +191,7 @@ models:
       - name: prism_active_date
         description: |
           {{ doc("deel_peo_contracts__prism_active_date") }}
+
+      - name: is_rehire
+        description: |
+          {{ doc("deel_peo_contracts__is_rehire") }}

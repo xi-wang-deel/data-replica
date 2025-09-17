@@ -47,7 +47,8 @@ with final as (
         -- Numerics
 
         -- Booleans
-
+        is_rehire,
+        
         -- Dates
         birth_date,
         peo_start_date::date as peo_start_date,
