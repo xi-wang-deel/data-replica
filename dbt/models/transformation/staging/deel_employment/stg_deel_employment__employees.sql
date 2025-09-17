@@ -32,14 +32,14 @@ with final as (
         birth_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'employees') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'employees') }}
+    where "_meta/op" != 'd'
 )
 
 select *

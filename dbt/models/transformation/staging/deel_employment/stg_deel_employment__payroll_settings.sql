@@ -15,7 +15,7 @@ with final as (
         ps.icp_id,
         ps.payroll_legal_entity_id,
         ps.deactivated_by as deactivated_by_user_id,
-        payroll_package_policy_id,
+        ps.payroll_package_policy_id,
 
         -- Strings
         ps.name as payroll_settings_name,

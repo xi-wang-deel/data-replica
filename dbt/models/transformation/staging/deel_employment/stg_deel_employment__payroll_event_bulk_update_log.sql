@@ -16,7 +16,7 @@ with final as (
         uploaded_by::string as uploader_id,
 
         -- Strings
-        replace(uploaded_data['fileName'], '"', '') as file_name_uploaded,
+        replace(parse_json(uploaded_data)['fileName'], '"', '') as file_name_uploaded,
 
         -- Numerics
 
@@ -25,12 +25,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at
+        created_at::timestamp_ntz as created_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payroll_event_bulk_update_log') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'payroll_event_bulk_update_log') }}
+    where "_meta/op" != 'd'
 )
 
 select *

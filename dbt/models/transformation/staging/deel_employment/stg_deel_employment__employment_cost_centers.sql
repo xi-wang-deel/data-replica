@@ -17,20 +17,20 @@ with final as (
 
         -- Strings
         -- Numerics
-        allocation_percentage,
+        try_to_number(allocation_percentage::varchar) as allocation_percentage,
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'employment_cost_centers') }}
+    from {{ source('deel_employment_stream', 'employment_cost_centers') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 
 )
 

@@ -26,14 +26,14 @@ with final as (
         -- booleans
         -- dates
         -- timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'global_ledger_logs') }}
+    from {{ source('deel_employment_stream', 'global_ledger_logs') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_entity_id('payroll_legal_entity_id') }}
 )
 

@@ -29,8 +29,8 @@ with final as (
         /* keeping the deleted records to track historical payroll settings by employment */
         deactivated_at::timestamp_ntz as deactivated_at
 
-    from {{ source('deel_employment', 'employment_payroll_settings') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'employment_payroll_settings') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        Id as preference_id,
+        id as preference_id,
         payroll_legal_entity_id,
         payroll_settings_id,
 
@@ -25,15 +25,15 @@ with final as (
         allow_custom,
 
         -- Dates
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Timestamps
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payroll_report_preferences') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'payroll_report_preferences') }}
+    where "_meta/op" != 'd'
 )
 
 select *

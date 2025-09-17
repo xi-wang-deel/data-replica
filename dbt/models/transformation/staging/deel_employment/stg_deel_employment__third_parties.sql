@@ -12,7 +12,8 @@ with final as (
     select
         -- IDs
         id as third_party_id,
-        external_method_id,
+        -- removed from source
+        null::number as external_method_id,
 
         -- Strings
         name as third_party_name,
@@ -30,14 +31,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'third_parties') }}
+    from {{ source('deel_employment_stream', 'third_parties') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

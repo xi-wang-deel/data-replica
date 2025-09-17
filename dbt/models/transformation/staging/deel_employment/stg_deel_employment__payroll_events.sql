@@ -33,11 +33,11 @@ with final as (
 
         -- Dates
         "START" as cycle_start_date,
-        "END" as cycle_end_date,
+        end as cycle_end_date,
 
 
         -- Timestamps
-        "LOCK" as cycle_lock_at,
+        lock as cycle_lock_at,
         created_at,
         updated_at,
 

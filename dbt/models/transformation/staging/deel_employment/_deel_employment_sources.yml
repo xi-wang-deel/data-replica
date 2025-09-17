@@ -1,10 +1,14 @@
 version: 2
 
 sources:
-  - name: deel_employment
+  - name: deel_employment_stream
     database: raw
     tables:
-      - name: country_payroll_policies
+      - name: employments_live
+      - name: payroll_report_columns_live
+      - name: employment_payroll_events_live
+      - name: employment_terms_live
+      - name: payroll_settings_live
       - name: employments
       - name: employees
       - name: employee_recurring_items
@@ -50,3 +54,8 @@ sources:
       - name: global_ledger_log_details
       - name: global_ledger_log_cycles
       - name: employment_cost_centers
+
+  - name: deel_employment
+    database: raw
+    tables:
+      - name: country_payroll_policies

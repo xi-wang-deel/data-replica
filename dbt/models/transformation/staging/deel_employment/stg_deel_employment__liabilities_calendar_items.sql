@@ -21,19 +21,19 @@ with final as (
         -- Booleans
 
         -- Dates
-        due_date,
-        accrual_period_start_date,
-        accrual_period_end_date,
+        due_date::timestamp_tz as due_date,
+        accrual_period_start_date::timestamp_tz as accrual_period_start_date,
+        accrual_period_end_date::timestamp_tz as accrual_period_end_date,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'liabilities_calendar_items') }}
+    from {{ source('deel_employment_stream', 'liabilities_calendar_items') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

@@ -30,17 +30,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        data,
-        original_data
+        parse_json(data) as data,
+        parse_json(original_data) as original_data
 
-    from {{ source('deel_employment', 'payroll_tax_report_job_items') }}
+    from {{ source('deel_employment_stream', 'payroll_tax_report_job_items') }}
     where
-      _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *
-from  final
+from final

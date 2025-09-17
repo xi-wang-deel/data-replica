@@ -23,9 +23,9 @@ with final as (
         tax_ytd_amount,
         tax_qtd_amount,
         tax_rate,
-        gross_wages,
-        subject_wages_without_limit,
-        taxable_wages,
+        try_to_number(gross_wages::varchar) as gross_wages,
+        try_to_number(subject_wages_without_limit::varchar) as subject_wages_without_limit,
+        try_to_number(taxable_wages::varchar) as taxable_wages,
 
         -- Booleans
         is_resident,
@@ -33,14 +33,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payroll_taxes') }}
+    from {{ source('deel_employment_stream', 'payroll_taxes') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

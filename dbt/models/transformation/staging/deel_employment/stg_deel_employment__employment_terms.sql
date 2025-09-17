@@ -41,12 +41,13 @@ with final as (
         first_payroll_reference,
         last_payroll_reference,
         comments,
-        pay_schedule,
+        -- removed from source
+        null::varchar as pay_schedule,
 
         -- numerics
         rate,
         overtime_rate,
-        full_time_percentage,
+        try_to_number(full_time_percentage::varchar) as full_time_percentage,
         estimated_employer_cost,
 
         -- booleans
@@ -59,15 +60,15 @@ with final as (
         effective_date,
 
         -- timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced,
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        amended_items
+        parse_json(amended_items) as amended_items
 
-    from {{ source('deel_employment', 'employment_terms') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'employment_terms') }}
+    where "_meta/op" != 'd'
 )
 
 select *

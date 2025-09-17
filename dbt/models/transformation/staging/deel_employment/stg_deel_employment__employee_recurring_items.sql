@@ -19,7 +19,7 @@ with final as (
         frequency,
 
         -- Numerics
-        amount,
+        try_to_number(amount::varchar) as amount,
 
         -- Booleans
         is_active,
@@ -29,14 +29,14 @@ with final as (
         end_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'employee_recurring_items') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'employee_recurring_items') }}
+    where "_meta/op" != 'd'
 )
 
 select *

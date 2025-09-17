@@ -20,9 +20,9 @@ with final as (
         -- Numerics
         tax_amount,
         tax_rate,
-        gross_wages,
-        subject_wages_without_limit,
-        taxable_wages
+        try_to_number(gross_wages::varchar) as gross_wages,
+        try_to_number(subject_wages_without_limit::varchar) as subject_wages_without_limit,
+        try_to_number(taxable_wages::varchar) as taxable_wages
         -- Booleans
 
         -- Dates
@@ -30,9 +30,9 @@ with final as (
         -- Timestamps
 
         -- Semi-structured data
-    from {{ source('deel_employment', 'payroll_tax_adjustment_items') }}
+    from {{ source('deel_employment_stream', 'payroll_tax_adjustment_items') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

@@ -24,7 +24,7 @@ with final as (
         header_rows,
 
         -- Booleans
-        _fivetran_deleted as is_templated_deleted,
+        "_meta/op" = 'd' as is_templated_deleted,
 
         -- Dates
 
@@ -32,11 +32,11 @@ with final as (
         created_at as template_created_at,
         updated_at as template_updated_at,
 
-        iff(_fivetran_deleted, _fivetran_synced::timestamp_ntz, null) as template_deleted_at
+        iff("_meta/op" = 'd', _record_merged_at::timestamp_ntz, null) as template_deleted_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payroll_report_item_templates') }}
+    from {{ source('deel_employment_stream', 'payroll_report_item_templates') }}
     where name != 'Test'
 )
 

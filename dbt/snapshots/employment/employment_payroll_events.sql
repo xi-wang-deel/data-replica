@@ -17,12 +17,12 @@ select
     employment_id,	
     payroll_event_id,
     created_by,
-    created_at,
-    updated_at,
-    null as deleted_at,
-    _fivetran_deleted,
-    _fivetran_synced
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced,
+    created_at::timestamp_ntz as created_at,
+    updated_at::timestamp_ntz as updated_at
+    null as deleted_at
 from
-    {{ source('deel_employment', 'employment_payroll_events') }}
+    {{ source('deel_employment_stream', 'employment_payroll_events') }}
 
 {% endsnapshot %}

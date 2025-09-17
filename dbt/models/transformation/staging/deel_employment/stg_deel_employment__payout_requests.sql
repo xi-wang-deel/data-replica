@@ -26,7 +26,7 @@ with final as (
         informational_status,
 
         -- Numerics
-        amount,
+        try_to_number(amount::varchar) as amount,
 
         -- Booleans
 
@@ -42,8 +42,8 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payout_requests') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'payout_requests') }}
+    where "_meta/op" != 'd'
 )
 
 select *

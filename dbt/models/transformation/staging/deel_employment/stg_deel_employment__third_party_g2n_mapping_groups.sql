@@ -32,15 +32,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        reviewed_at,
-        created_at,
-        updated_at
+        reviewed_at::timestamp_tz as reviewed_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'third_party_g2n_mapping_groups') }}
+    from {{ source('deel_employment_stream', 'third_party_g2n_mapping_groups') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

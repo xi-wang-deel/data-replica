@@ -10,7 +10,7 @@
 
 with test_packages as (
     select id
-    from {{ source('deel_employment', 'payout_packages') }}
+    from {{ source('deel_employment_stream', 'payout_packages') }}
     where
         -- penny tests are real tests for PARALLEL payroll cycles and should be kept
         name not ilike '%penny%'
@@ -33,14 +33,14 @@ final as (
         pp.currency,
         pp.payout_type::text as payout_type,
         pp.status,
-        pp.creation_reasons::text as creation_reasons,
+        {{ fivetran_estuary_variant_mapping('creation_reasons') }}::text as creation_reasons,
         pp.creation_reasons_description,
         pp.payer_type::text as payer_type,
         pp.informational_status::text as informational_status,
 
         -- Numerics
         pp.number_of_payout_requests,
-        pp.amount,
+        try_to_number(pp.amount::varchar) as amount,
 
         -- Booleans
         pp.is_completed,
@@ -60,11 +60,11 @@ final as (
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payout_packages') }} as pp
+    from {{ source('deel_employment_stream', 'payout_packages') }} as pp
         left join test_packages as test
             on pp.id = test.id
     where
-        pp._fivetran_deleted = false
+        pp."_meta/op" != 'd'
         and {{ filter_out_test_entity_id('pp.legal_entity_id') }}
         and test.id is null
 )

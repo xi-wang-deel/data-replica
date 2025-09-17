@@ -31,17 +31,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
-        created_at,
-        updated_at,
-        due_date
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        due_date::timestamp_tz as due_date
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_employment', 'payroll_events_to_payment_packages') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'payroll_events_to_payment_packages') }}
+    where "_meta/op" != 'd'
 )
 
 select *

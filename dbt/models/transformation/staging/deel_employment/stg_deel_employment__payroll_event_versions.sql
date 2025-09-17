@@ -30,15 +30,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        submitted_at,
-        approved_at,
-        rejected_at,
-        published_at
+        submitted_at::timestamp_ntz as submitted_at,
+        approved_at::timestamp_ntz as approved_at,
+        rejected_at::timestamp_ntz as rejected_at,
+        published_at::timestamp_ntz as published_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payroll_event_versions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'payroll_event_versions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

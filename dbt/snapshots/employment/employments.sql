@@ -24,9 +24,9 @@ select
     created_at,
     updated_at,
     null as deleted_at,
-    _fivetran_deleted,
-    _fivetran_synced
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_employment', 'employments') }}
+    {{ source('deel_employment_stream', 'employments') }}
 
 {% endsnapshot %}

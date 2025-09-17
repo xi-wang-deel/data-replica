@@ -29,8 +29,8 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payroll_calendar_change_log') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'payroll_calendar_change_log') }}
+    where "_meta/op" != 'd'
 )
 
 select *

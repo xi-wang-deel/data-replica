@@ -22,13 +22,13 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        created_at as liability_report_created_at,
-        updated_at as liability_report_updated_at
+        created_at::timestamp_ntz as liability_report_created_at,
+        updated_at::timestamp_ntz as liability_report_updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'deel_liabilities_reports') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'deel_liabilities_reports') }}
+    where "_meta/op" != 'd'
 )
 
 select *

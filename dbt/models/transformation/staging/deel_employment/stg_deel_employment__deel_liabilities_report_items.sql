@@ -30,13 +30,13 @@ with final as (
         due_date::date as liability_item_due_date,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'deel_liabilities_report_items') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'deel_liabilities_report_items') }}
+    where "_meta/op" != 'd'
 )
 
 select *

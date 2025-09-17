@@ -22,8 +22,8 @@ with final as (
         -- Timestamps
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'global_ledger_report_payroll_events') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_employment_stream', 'global_ledger_report_payroll_events') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -15,9 +15,11 @@ with final as (
         payroll_legal_entity_id,
 
         -- Strings
-        category,
+        -- no longer in source
+        null::varchar as category,
         description,
-        sub_category,
+        -- removed from source
+        null::varchar as sub_category,
         client_payroll_report_label,
         employer_cost_type,
         label,
@@ -27,9 +29,9 @@ with final as (
         unit_of_measure,
 
         -- Numerics
-        category_order,
+        null::number as category_order,
         item_order,
-        sub_category_order,
+        null::number as sub_category_order,
 
         -- Booleans
         add_to_employer_cost,
@@ -41,21 +43,21 @@ with final as (
         is_adjustable,
         is_global,
         supported_in_payroll_report as is_supported_in_payroll_report,
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced,
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        countries
+        {{ fivetran_estuary_variant_mapping('countries') }} as countries
 
-    from {{ source('deel_employment', 'payroll_report_columns') }}
+    from {{ source('deel_employment_stream', 'payroll_report_columns') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_entity_id('payroll_legal_entity_id') }}
 )
 

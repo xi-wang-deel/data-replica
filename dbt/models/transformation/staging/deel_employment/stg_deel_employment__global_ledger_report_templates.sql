@@ -25,15 +25,15 @@ with final as (
         -- booleans
         -- dates
         -- timestamps
-        created_at,
-        updated_at,
-        deleted_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
+        deleted_at::timestamp_ntz as deleted_at
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'global_ledger_report_templates') }}
+    from {{ source('deel_employment_stream', 'global_ledger_report_templates') }}
     where
-        not _fivetran_deleted
+        "_meta/op" != 'd'
         and {{ filter_out_test_entity_id('payroll_legal_entity_id') }}
 )
 
