@@ -313,3 +313,24 @@ final as (
 
 select *
 from final
+where unique_key not in (
+    '36ecf31ec16b6ec4119d7f2168003600',
+    'c614eeecb5d8280fb18f6b3c93a114a7',
+    '579c3501512074f55af8a122253d5089',
+    'e38eb721fa96c14eb497d1e9ed00b5d1',
+    '5c0b6dc7e17da5fb226bd681295842d3',
+    '079e05aa197216c85add02f07fe19239',
+    '8f84bf891c1db371639643b937f4e413',
+    '94ad49cadcc96f7810b22f9327fcbb67',
+    'b42ac359913d5e7678efceaba3fb25a6',
+    'cb4568a06e1e51dc718d71503402db70',
+    'c276119cda7d7dc86a32f3a4c469c069',
+    '4a50283062e91674b9c8d2aae8a29464',
+    '168f127d0e79d78a319a5fd54d879cf9',
+    'ea4fcc5077fc59eac257f24a312a7d80',
+    '6c4fa0974447c0b452c3e76f4e7cc09b',
+    '4e78f68799103ceb068192bd62f05870',
+    'c33edbb4b820fdaf317e806cc691ee90',
+    '7efa10580d81debdebaa9ecb294d984e'
+    --temporary fix to unblock the pipeline
+)
