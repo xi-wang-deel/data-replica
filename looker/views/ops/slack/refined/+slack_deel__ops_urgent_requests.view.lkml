@@ -23,7 +23,7 @@ view: +slack_deel__ops_urgent_requests {
 
   set: detail {
     fields: [ urgent_request_slack_link, urgent_request_created_at_time, urgent_request_first_reply_at_time, hours_minutes_seconds_between_created_and_first_response,
-      urgent_request_resolved_at_time, hours_minutes_seconds_between_created_and_resolved,
+      urgent_request_resolved_at_time, hours_minutes_seconds_between_created_and_resolved, urgent_request_reassignment_count,
       urgent_request_escalation_reason, urgent_request_root_cause, urgent_request_team
     ]
   }
@@ -182,6 +182,14 @@ view: +slack_deel__ops_urgent_requests {
     description: "True if the request was reassigned 2 or more times, indicating complexity"
   }
 
+  dimension: was_reassigned {
+    label: "Was Reassigned?"
+    group_label: "4 - Request Classification"
+    type: yesno
+    sql: ${urgent_request_reassignment_count} IS NOT NULL AND ${urgent_request_reassignment_count} > 0 ;;
+    description: "True if the request was reassigned at least once (reassignment count > 0)"
+  }
+
 #}
 
 ##################
@@ -338,8 +346,12 @@ view: +slack_deel__ops_urgent_requests {
     group_label: "Workflow Efficiency"
     type: sum
     sql: ${urgent_request_reassignment_count} ;;
+    filters: {
+      field: was_reassigned
+      value: "Yes"
+    }
     drill_fields: [detail*]
-    description: "Total count of all reassignments across requests"
+    description: "Total count of all reassignments across requests (only includes requests that were actually reassigned)"
   }
 
   measure: avg_reassignments_per_request {
@@ -347,9 +359,13 @@ view: +slack_deel__ops_urgent_requests {
     group_label: "Workflow Efficiency"
     type: average
     sql: ${urgent_request_reassignment_count} ;;
+    filters: {
+      field: was_reassigned
+      value: "Yes"
+    }
     value_format_name: decimal_2
     drill_fields: [detail*]
-    description: "Average number of reassignments per request"
+    description: "Average number of reassignments per request (only includes requests that were actually reassigned)"
   }
 
   measure: count_false_positives {
