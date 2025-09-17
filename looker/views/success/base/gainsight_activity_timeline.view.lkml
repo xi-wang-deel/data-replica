@@ -209,12 +209,11 @@ view: gainsight_activity_timeline {
     group_label: "Activity Timeline Dimensions"
     label: "Gong Link"
     type: string
-    sql: ${activity_id} ;;
+    sql: CASE WHEN ${source} = 'Gong' THEN ${activity_id} ELSE NULL END ;;
     html: "<a href='https://us-16794.app.gong.io/call?id={{ value }}' target='_blank'>
-    <img src='https://seekvectorlogo.com/wp-content/uploads/2022/02/gong-io-vector-logo-2022.png'
-    alt='Gong' width='20' height='20'/>
-    </a>" ;;
-
+          <img src='https://seekvectorlogo.com/wp-content/uploads/2022/02/gong-io-vector-logo-2022.png'
+          alt='Gong' width='20' height='20'/>
+          </a>" ;;
   }
 
   dimension: has_scorecard {
