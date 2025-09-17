@@ -109,7 +109,7 @@ set: detail {
   dimension: has_inv_prefix_in_description {
     type: yesno
     group_label: "Manual review booleans"
-    sql: iff(${description} ilike '%INV-%', true, false) ;;
+    sql: iff(${description} ilike '%INV-%' or ${description} ilike '%INV%202%', true, false) ;;
     description: "Indicates if the description has INV- prefix inside"
   }
 
@@ -127,6 +127,20 @@ set: detail {
     description: "Indicates if the description has another deel ref in the description"
   }
 
+  dimension: is_paygroup_invoice {
+    type: yesno
+    group_label: "Manual review booleans"
+    sql: iff(${fact_payments_transaction_allocations.is_paygroup_invoice} = true, true, false) ;;
+    description: "Indicates if the invoice is part paygroup."
+  }
+
+  dimension: has_s_in_description {
+    type: yesno
+    group_label: "Manual review booleans"
+    sql: iff(${description} ilike '%S-%' or ${description} ilike '%S%202%', true, false) ;;
+    description: "Indicates if there is S- in the description"
+  }
+
   dimension: manual_review_mapping {
     type: string
     sql: case
@@ -137,7 +151,9 @@ set: detail {
             when ${has_inv_prefix_in_description} = true then '4. INV- prefix in description'
             when ${has_eft_credit_or_real_time_payment_in_description} = true then '5. EFT CREDIT or REAL TIME PAYMENT in description'
             when ${has_another_deel_ref_in_description} = true then '6. Different deel ref in description'
-            else '7. No reason mapped'
+            when ${is_paygroup_invoice} = true then '7. Paygroup invoice'
+            when ${has_s_in_description} = true then '8. S- prefix in description'
+            else '9. No reason mapped'
          end ;;
     description: "Manual review mapping"
   }

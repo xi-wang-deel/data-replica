@@ -136,6 +136,12 @@ view: fact_payments_transaction_allocations {
     description: "Supplementary notes for the allocation."
   }
 
+  dimension: is_paygroup_invoice {
+    type: yesno
+    sql: ${TABLE}.is_paygroup_invoice ;;
+    description: "Indicates if the invoice is part of paygroup."
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
