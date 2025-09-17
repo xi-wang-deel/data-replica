@@ -1242,6 +1242,18 @@ explore: fact_gp_employments_activity {
       customer_success_manager.manager_name
     ]
   }
+
+  join: rpt_prm_country_assignment_by_month {
+    view_label: "PRM Country Assignment by Month"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: DATE_TRUNC('month', ${fact_gp_employments_activity.activity_date_raw}) = ${rpt_prm_country_assignment_by_month.month_of};;
+    fields: [
+      rpt_prm_country_assignment_by_month.month_of,
+      rpt_prm_country_assignment_by_month.assigned_email,
+      rpt_prm_country_assignment_by_month.assigned_role
+    ]
+  }
 }
 
 explore: fact_gp_offcycle_payroll_requests {

@@ -32,7 +32,8 @@ view: rpt_prm_country_assignment_by_month {
 
   dimension: month_of {
     type: date
-    sql: ${TABLE}.month_of ;;
+    datatype: date
+    sql: CAST(${TABLE}.month_of AS DATE) ;;
     description: "The month of the assignment"
   }
 
