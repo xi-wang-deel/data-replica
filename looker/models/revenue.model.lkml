@@ -207,7 +207,7 @@ explore: revenues {
 
   join: contracts {
     from: dim_contracts
-    fields: [contracts.status, contracts.is_shielded, contracts.ic_is_premium_active, contracts.contract_type, contracts.admin_dash_link, contracts.worker_profile_id, contracts.job_title_group]
+    fields: [contracts.status, contracts.is_shielded, contracts.ic_is_premium_active, contracts.contract_type, contracts.admin_dash_link, contracts.worker_profile_id, contracts.job_title_group, contracts.has_immigration_revenue]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${contracts.contract_id} ;;

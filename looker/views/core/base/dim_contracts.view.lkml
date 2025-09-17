@@ -1031,6 +1031,13 @@ view: dim_contracts {
       description: "Indicates if a contract has a subscription in mobility.subscriptions"
     }
 
+    dimension: has_immigration_revenue {
+      group_label: "Contract Addons/Features"
+      type: yesno
+      sql: ${TABLE}.has_immigration_revenue ;;
+      description: "The has_immigration_revenue field is a boolean that indicates whether a contract has generated immigration-related revenue, based on its presence in the int_mobility_revenues model."
+    }
+
     dimension: has_nda_active {
       group_label: "Contract Addons/Features"
       type: yesno
