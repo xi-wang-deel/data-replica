@@ -442,7 +442,16 @@ view: +peo_contracts {
     drill_fields: [detail*]
     description: "Median days from contract creation to activation"
   }
-#}
+
+  measure: count_peo_rehired_contracts {
+    type: count_distinct
+    label: "Count Rehired PEO Contracts"
+    sql: ${deel_contract_id} ;;
+    filters: [is_rehire: "yes"]
+    drill_fields: [detail*]
+    description: "Count PEO contracts that were created through the rehire flow"
+  }
+  #}
 
 #########################################
 #---DUMMY MEASURES - FOR DRILL DOWN SETS---#

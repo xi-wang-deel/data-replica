@@ -1619,4 +1619,12 @@ view: peo_contracts {
     description: "Full Name of PEO HRX Manager. Scoped by Legal Entity"
   }
 
+  dimension: is_rehire {
+    type: yesno
+    group_label: "Contract details"
+    sql: ${TABLE}.is_rehire ;;
+    description: "Flag (T/F) indicating if contract was created through the rehire flow"
+  }
+
+
 }
