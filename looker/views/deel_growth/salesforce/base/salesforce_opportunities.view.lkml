@@ -70,6 +70,7 @@ For a co-term opportunity, this would be the opportunity that is being co-termed
 
   dimension: has_syncing_quote {
     view_label: "Quotes/Order Forms"
+    group_label: "Boolean Filters"
     type: yesno
     sql: ${TABLE}."HAS_SYNCING_QUOTE" ;;
   }
@@ -512,6 +513,34 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}."OPPORTUNITY_GO_LIVE_DATE" ;;
   }
 
+  dimension_group: first_prepaid_billing_client_contract_created {
+    view_label: "Quotes/Order Forms"
+    type: time
+    description: "First created date for a contract on the opportunity"
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_prepaid_billing_client_contract_created_date ;;
+  }
+
+  dimension_group: first_prepaid_billing_client_contract_payment {
+    view_label: "Quotes/Order Forms"
+    type: time
+    description: "First payment date for a contract on the opportunity"
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_prepaid_billing_client_contract_payment_date ;;
+  }
+
   dimension: forecasting_category {
     group_label: "Source / Category"
     type: string
@@ -887,6 +916,7 @@ This represents the latest date the client that the client can give Deel notice 
 
   dimension: is_credit_rollover_enabled {
     view_label: "Quotes/Order Forms"
+    group_label: "Boolean Filters"
     description: "True if the order form includes the year-over-year credit rollover term, which allows unused credits to be rolled over into next year"
     type: yesno
     sql: ${TABLE}.is_credit_rollover_enabled;;
@@ -1202,6 +1232,112 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}.billing_term ;;
   }
 
+  dimension: prepaid_billing_client_contract_ids {
+    view_label: "Quotes/Order Forms"
+    group_label: "IDs"
+    label: "Prepaid Billing Client Contract IDs"
+    description: "A string list of all contract ids and status on an order form"
+    type: string
+    sql: ${TABLE}.prepaid_billing_client_contract_ids ;;
+  }
+
+  dimension: prepaid_billing_organization_ids {
+    view_label: "Quotes/Order Forms"
+    group_label: "IDs"
+    label: "Prepaid Billing Organization IDs"
+    description: "A string list of all organization ids associated with the contract"
+    type: string
+    sql: ${TABLE}.prepaid_billing_organization_ids ;;
+  }
+
+  dimension: original_opportunity_id {
+    view_label: "Quotes/Order Forms"
+    group_label: "IDs"
+    description: "The opportunity id of the superseded order form or renewed opportunity"
+    type: string
+    sql: ${TABLE}.original_opportunity_id ;;
+  }
+
+  dimension: has_valid_prepaid_billing_client_contract {
+    view_label: "Quotes/Order Forms"
+    group_label: "Boolean Filters"
+    description: "True if there is an active contract on the opportunity"
+    type: yesno
+    sql: ${TABLE}.has_valid_prepaid_billing_client_contract ;;
+  }
+
+  dimension: has_prepaid_billing_client_contract {
+    view_label: "Quotes/Order Forms"
+    group_label: "Boolean Filters"
+    description: "True if there is a prepaid billing client contract on the opportunity"
+    type: yesno
+    sql: ${TABLE}.has_prepaid_billing_client_contract ;;
+  }
+
+  dimension: is_won_order_form {
+    view_label: "Quotes/Order Forms"
+    group_label: "Boolean Filters"
+    description: "True if the order form is won. Deal Type must be `Commmitted`, and at least one of the following must be true: (a) the deal room status is won or has a prepaid billing client contract created (b) a renewal opportunity referenced this opportunity as its renewed_opportunity_id, and is won or has a prepaid billing client contract created"
+    type: yesno
+    sql: ${TABLE}.is_won_order_form ;;
+  }
+
+  dimension: is_renewed_order_form {
+    view_label: "Quotes/Order Forms"
+    group_label: "Boolean Filters"
+    description: "True if a renewal opportunity was won, and this opportunity is the renewed_opportunity_id."
+    type: yesno
+    sql: ${TABLE}.is_renewed_order_form ;;
+  }
+
+  dimension: is_valid_order_form_today {
+    view_label: "Quotes/Order Forms"
+    group_label: "Boolean Filters"
+    description: "Order form is unsynced (meaning no contract in admin), or is synced with at least 1 valid contract"
+    type: yesno
+    sql: ${TABLE}.is_valid_order_form_today ;;
+  }
+
+  dimension: is_superseded_order_form {
+    view_label: "Quotes/Order Forms"
+    group_label: "Boolean Filters"
+    description: "True if the order form was superseded"
+    type: yesno
+    sql: ${TABLE}.is_superseded_order_form ;;
+  }
+
+  dimension: is_superseding_order_form {
+    view_label: "Quotes/Order Forms"
+    group_label: "Boolean Filters"
+    description: "True if this order form supersedes another order form"
+    type: yesno
+    sql: ${TABLE}.is_superseding_order_form ;;
+  }
+
+  dimension: is_active_order_form {
+    view_label: "Quotes/Order Forms"
+    group_label: "Boolean Filters"
+    description: "`is_valid_order_form_today` is true, and current_date is between the order form start and end date"
+    type: yesno
+    sql: ${TABLE}.is_active_order_form ;;
+  }
+
+  dimension: is_active_or_signed_order_form {
+    view_label: "Quotes/Order Forms"
+    group_label: "Boolean Filters"
+    description: "`is_valid_order_form_today` is true, and current_date is between the earlier date of signature date or start date and end date"
+    type: yesno
+    sql: ${TABLE}.is_active_or_signed_order_form ;;
+  }
+
+  dimension: renewed_opportunity_id {
+    view_label: "Quotes/Order Forms"
+    group_label: "IDs"
+    description: "If this opportunity is_renewal, then it is the related_associated_opportunity_id."
+    type: string
+    sql: ${TABLE}.renewed_opportunity_id ;;
+  }
+
    dimension: next_step {
     group_label: "MEDDICC"
     #view_label: "Salesforce Opportunities"
@@ -1356,6 +1492,8 @@ This represents the latest date the client that the client can give Deel notice 
     type: string
     sql: ${TABLE}.map_cp;;
   }
+
+  
 
   ##########################
   #---DYNAMIC DIMENSIONS---#
