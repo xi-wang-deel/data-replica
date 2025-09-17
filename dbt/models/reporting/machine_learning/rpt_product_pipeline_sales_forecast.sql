@@ -17,8 +17,8 @@ with buffer_raw_data as (
     from
         values
         ('Pre-Qualification', 120, 150, 180),
-        ('Sales Qualified', 90, 120, 150),
-        ('Evaluation', 90, 120, 150),
+        ('Sales Qualified (Discovery)', 90, 120, 150),
+        ('Evaluation (Demo)', 90, 120, 150),
         ('Proposal \\ Negotiation', 60, 90, 120),
         ('Mutual Agreement', 30, 90, 120),
         ('Onboarding', 0, 0, 0),
@@ -304,8 +304,8 @@ gld_estimation as (
                 then (
                     case
                         when lisa.stage_name = 'Pre-Qualification' then 210
-                        when lisa.stage_name = 'Sales Qualified' then 180
-                        when lisa.stage_name = 'Evaluation' then 150
+                        when lisa.stage_name = 'Sales Qualified (Discovery)' then 180
+                        when lisa.stage_name = 'Evaluation (Demo)' then 150
                         when lisa.stage_name = 'Proposal \\ Negotiation' then 120
                         when lisa.stage_name = 'Mutual Agreement' then 60
                         when lisa.stage_name = 'Onboarding' then 0
@@ -315,8 +315,8 @@ gld_estimation as (
             else (
                 case
                     when lisa.stage_name = 'Pre-Qualification' then 175
-                    when lisa.stage_name = 'Sales Qualified' then 150
-                    when lisa.stage_name = 'Evaluation' then 125
+                    when lisa.stage_name = 'Sales Qualified (Discovery)' then 150
+                    when lisa.stage_name = 'Evaluation (Demo)' then 125
                     when lisa.stage_name = 'Proposal \\ Negotiation' then 100
                     when lisa.stage_name = 'Mutual Agreement' then 40
                     when lisa.stage_name = 'Onboarding' then 0
@@ -370,16 +370,16 @@ gld_estimation as (
             when lisa.product_code_list like '%gp%'
                 then
                     case lisa.stage_name
-                        when 'Sales Qualified' then 0.0371
-                        when 'Evaluation' then 0.0811
+                        when 'Sales Qualified (Discovery)' then 0.0371
+                        when 'Evaluation (Demo)' then 0.0811
                         when 'Proposal \\ Negotiation' then 0.2116
                         when 'Mutual Agreement' then 0.61
                     end
             when lisa.product_code_list like '%eor%'
                 then
                     case lisa.stage_name
-                        when 'Sales Qualified' then 0.1642
-                        when 'Evaluation' then 0.2070
+                        when 'Sales Qualified (Discovery)' then 0.1642
+                        when 'Evaluation (Demo)' then 0.2070
                         when 'Proposal \\ Negotiation' then 0.3727
                         when 'Mutual Agreement' then 0.7667
                     end
@@ -400,8 +400,8 @@ gld_estimation as (
                 then (
                     case
                         when lisa.stage_name = 'Pre-Qualification' then 30
-                        when lisa.stage_name = 'Sales Qualified' then 30
-                        when lisa.stage_name = 'Evaluation' then 30
+                        when lisa.stage_name = 'Sales Qualified (Discovery)' then 30
+                        when lisa.stage_name = 'Evaluation (Demo)' then 30
                         when lisa.stage_name = 'Proposal \\ Negotiation' then 60
                         when lisa.stage_name = 'Mutual Agreement' then 60
                         when lisa.stage_name = 'Onboarding' then 60
@@ -411,8 +411,8 @@ gld_estimation as (
             else (
                 case
                     when lisa.stage_name = 'Pre-Qualification' then 25
-                    when lisa.stage_name = 'Sales Qualified' then 25
-                    when lisa.stage_name = 'Evaluation' then 25
+                    when lisa.stage_name = 'Sales Qualified (Discovery)' then 25
+                    when lisa.stage_name = 'Evaluation (Demo)' then 25
                     when lisa.stage_name = 'Proposal \\ Negotiation' then 50
                     when lisa.stage_name = 'Mutual Agreement' then 50
                     when lisa.stage_name = 'Onboarding' then 60
