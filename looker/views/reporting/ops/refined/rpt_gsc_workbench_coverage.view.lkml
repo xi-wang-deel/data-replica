@@ -91,6 +91,7 @@ view: +rpt_gsc_workbench_coverage {
 #{
 
   dimension: sla_time_hours {
+    label: "SLA Time Hours"
     type: number
     sql: ${sla_time_seconds} / 3600.0 ;;
     description: "SLA time in hours"
@@ -99,6 +100,7 @@ view: +rpt_gsc_workbench_coverage {
   }
 
   dimension: sla_time_days {
+    label: "SLA Time Days"
     type: number
     sql: ${sla_time_seconds} / 86400.0 ;;
     description: "SLA time in days"
@@ -107,6 +109,7 @@ view: +rpt_gsc_workbench_coverage {
   }
 
   dimension: sla_status {
+    label: "SLA Status"
     type: string
     sql: CASE 
            WHEN ${is_breached_sla} THEN 'Breached'
@@ -118,6 +121,7 @@ view: +rpt_gsc_workbench_coverage {
   }
 
   dimension: is_weekend_schedule {
+    label: "Is Weekend Schedule?"
     type: yesno
     sql: DAYOFWEEK(${schedule_start_timestamp_utc_date}) IN (1, 7) 
          OR DAYOFWEEK(${schedule_end_timestamp_utc_date}) IN (1, 7) ;;
@@ -138,6 +142,7 @@ view: +rpt_gsc_workbench_coverage {
   }
 
   dimension_group: schedule_window_duration {
+    label: "Schedule Window Duration"
     type: duration
     intervals: [hour]
     sql_start: ${schedule_start_timestamp_utc_raw} ;;
@@ -147,6 +152,7 @@ view: +rpt_gsc_workbench_coverage {
   }
 
   dimension_group: time_to_completion {
+    label: "Time to Completion"
     type: duration
     intervals: [hour, day]
     sql_start: ${task_created_at_raw} ;;
@@ -164,6 +170,7 @@ view: +rpt_gsc_workbench_coverage {
 #{
 
   measure: count_tasks {
+    label: "Tasks #"
     type: count
     description: "Total number of tasks"
     drill_fields: [task_details*]
@@ -171,6 +178,7 @@ view: +rpt_gsc_workbench_coverage {
   }
 
   measure: count_completed_tasks {
+    label: "Tasks Completed #"
     type: count
     filters: [task_status: "COMPLETED,CLOSED"]
     description: "Number of completed tasks"
@@ -179,6 +187,7 @@ view: +rpt_gsc_workbench_coverage {
   }
 
   measure: count_in_progress_tasks {
+    label: "Tasks In Progress #"
     type: count
     filters: [task_status: "IN_PROGRESS,ASSIGNED"]
     description: "Number of tasks currently in progress"
@@ -187,6 +196,7 @@ view: +rpt_gsc_workbench_coverage {
   }
 
   measure: count_not_started_tasks {
+    label: "Tasks Not Started #"
     type: count
     filters: [task_status: "TO_DO,OPEN"]
     description: "Number of tasks not yet started"
@@ -195,6 +205,7 @@ view: +rpt_gsc_workbench_coverage {
   }
 
   measure: count_breached_sla_tasks {
+    label: "Tasks Breached SLA #"
     type: count
     filters: [is_breached_sla: "yes"]
     description: "Number of tasks that breached SLA"
@@ -203,6 +214,7 @@ view: +rpt_gsc_workbench_coverage {
   }
 
   measure: sla_breach_rate {
+    label: "SLA Breach Rate %"
     type: number
     sql: ${count_breached_sla_tasks} / NULLIF(${count_tasks}, 0) ;;
     value_format_name: percent_2
@@ -211,6 +223,142 @@ view: +rpt_gsc_workbench_coverage {
     group_label: "Totals"
   }
 
+  # SCHEDULED TASKS MEASURES
+  measure: count_scheduled_tasks {
+    label: "Scheduled Tasks #"
+    type: count
+    filters: [has_schedule_config: "yes"]
+    description: "Total number of tasks with schedule configuration"
+    drill_fields: [task_details*]
+    group_label: "Scheduled Tasks"
+  }
+
+  measure: count_scheduled_completed_tasks {
+    label: "Scheduled Tasks Completed #"
+    type: count
+    filters: [
+      has_schedule_config: "yes",
+      task_status: "COMPLETED,CLOSED"
+    ]
+    description: "Number of scheduled tasks that were completed"
+    drill_fields: [task_details*]
+    group_label: "Scheduled Tasks"
+  }
+
+  measure: count_scheduled_in_progress_tasks {
+    label: "Scheduled Tasks In Progress #"
+    type: count
+    filters: [
+      has_schedule_config: "yes",
+      task_status: "IN_PROGRESS,ASSIGNED"
+    ]
+    description: "Number of scheduled tasks currently in progress"
+    drill_fields: [task_details*]
+    group_label: "Scheduled Tasks"
+  }
+
+  measure: count_scheduled_not_started_tasks {
+    label: "Scheduled Tasks Not Started #"
+    type: count
+    filters: [
+      has_schedule_config: "yes",
+      task_status: "TO_DO,OPEN"
+    ]
+    description: "Number of scheduled tasks not yet started"
+    drill_fields: [task_details*]
+    group_label: "Scheduled Tasks"
+  }
+
+  measure: count_scheduled_breached_sla_tasks {
+    label: "Scheduled Tasks Breached SLA #"
+    type: count
+    filters: [
+      has_schedule_config: "yes",
+      is_breached_sla: "yes"
+    ]
+    description: "Number of scheduled tasks that breached SLA"
+    drill_fields: [sla_details*]
+    group_label: "Scheduled Tasks"
+  }
+
+  measure: scheduled_sla_breach_rate {
+    label: "Scheduled SLA Breach Rate %"
+    type: number
+    sql: ${count_scheduled_breached_sla_tasks} / NULLIF(${count_scheduled_tasks}, 0) ;;
+    value_format_name: percent_2
+    description: "Percentage of scheduled tasks that breached SLA"
+    drill_fields: [sla_details*]
+    group_label: "Scheduled Tasks"
+  }
+
+  # NOT SCHEDULED TASKS MEASURES
+  measure: count_not_scheduled_tasks {
+    label: "Not Scheduled Tasks #"
+    type: count
+    filters: [has_schedule_config: "no"]
+    description: "Total number of tasks without schedule configuration (coverage gaps)"
+    drill_fields: [task_details*]
+    group_label: "Not Scheduled Tasks"
+  }
+
+  measure: count_not_scheduled_completed_tasks {
+    label: "Not Scheduled Tasks Completed #"
+    type: count
+    filters: [
+      has_schedule_config: "no",
+      task_status: "COMPLETED,CLOSED"
+    ]
+    description: "Number of unscheduled tasks that were completed"
+    drill_fields: [task_details*]
+    group_label: "Not Scheduled Tasks"
+  }
+
+  measure: count_not_scheduled_in_progress_tasks {
+    label: "Not Scheduled Tasks In Progress #"
+    type: count
+    filters: [
+      has_schedule_config: "no",
+      task_status: "IN_PROGRESS,ASSIGNED"
+    ]
+    description: "Number of unscheduled tasks currently in progress"
+    drill_fields: [task_details*]
+    group_label: "Not Scheduled Tasks"
+  }
+
+  measure: count_not_scheduled_not_started_tasks {
+    label: "Not Scheduled Tasks Not Started #"
+    type: count
+    filters: [
+      has_schedule_config: "no",
+      task_status: "TO_DO,OPEN"
+    ]
+    description: "Number of unscheduled tasks not yet started"
+    drill_fields: [task_details*]
+    group_label: "Not Scheduled Tasks"
+  }
+
+  measure: count_not_scheduled_breached_sla_tasks {
+    label: "Not Scheduled Tasks Breached SLA #"
+    type: count
+    filters: [
+      has_schedule_config: "no",
+      is_breached_sla: "yes"
+    ]
+    description: "Number of unscheduled tasks that breached SLA"
+    drill_fields: [sla_details*]
+    group_label: "Not Scheduled Tasks"
+  }
+
+  measure: not_scheduled_sla_breach_rate {
+    label: "Not Scheduled SLA Breach Rate %"
+    type: number
+    sql: ${count_not_scheduled_breached_sla_tasks} / NULLIF(${count_not_scheduled_tasks}, 0) ;;
+    value_format_name: percent_2
+    description: "Percentage of unscheduled tasks that breached SLA"
+    drill_fields: [sla_details*]
+    group_label: "Not Scheduled Tasks"
+  }
+  
 #}
 
 }

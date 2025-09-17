@@ -40,9 +40,13 @@ End timestamp (UTC) of the schedule window, created from schedule_end_date and s
 Friendly name for the schedule configuration (e.g., "GSC ONB Watchman").
 {% enddocs %}
 
-{% docs stg_google_sheets_deel_ops_gsc_workbench_schedules__workbench_source_types %}
-Semistructured list (JSON) of Workbench source types associated to this schedule window; used to match
-Workbench tasks to the expected watchman coverage.
+{% docs stg_google_sheets_deel_ops_gsc_workbench_schedules__all_source_types_raw %}
+Raw JSON configuration containing ALL source type mappings for ALL schedules with validity date ranges. 
+Used by downstream models to extract schedule-specific source types.
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_ops_gsc_workbench_schedules__workbench_source_types_legacy %}
+Legacy field containing source types for this specific schedule only. Maintained during transition to new centralized configuration.
 {% enddocs %}
 
 {% docs stg_google_sheets_deel_ops_gsc_workbench_schedules__data_ingested_at %}

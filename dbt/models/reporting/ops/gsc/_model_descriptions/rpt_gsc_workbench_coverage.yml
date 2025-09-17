@@ -8,6 +8,12 @@ models:
 
       Maps Workbench tasks to GSC workbench schedule windows and enriches them with employee context
       (manager, department, Slack). Designed for reporting on SLA breaches by agent shifts.
+      
+      **Key Filtering Logic:**
+      - Only includes tasks with source types that are configured in schedules
+      - Filters out historical tasks that occurred before any schedule was configured for that source type
+      - Identifies coverage gaps where tasks fall outside scheduled time windows but should have been covered
+      - Tasks outside time windows are marked as "Not Scheduled" for gap analysis
 
     columns:
       - name: schedule_task_key
@@ -144,9 +150,9 @@ models:
         description: |
           {{ doc("int_ops_workbench_tasks__is_reopened") }}
 
-      - name: is_task_config_archived
+      - name: has_schedule_config
         description: |
-          {{ doc("stg_deel_ops_workbench__task_configurations__is_task_config_archived") }}
+          {{ doc("rpt_gsc_workbench_coverage__has_schedule_config") }}
 
       - name: schedule_start_date
         description: |

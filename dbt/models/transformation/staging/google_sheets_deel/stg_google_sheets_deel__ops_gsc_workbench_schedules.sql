@@ -34,7 +34,12 @@ with final as (
         inserted_at as data_ingested_at,
 
         -- Semi-structured data
-        try_parse_json(workbench_source_type) as workbench_source_types
+        -- Extract schedule-specific source types from the centralized ALL_SOURCE_TYPES configuration
+        -- This field contains source type configs for ALL schedules, so we filter to only this schedule's types
+        try_parse_json(all_source_types) as all_source_types_raw,
+        
+        -- Legacy field (keeping for transition period)
+        try_parse_json(workbench_source_type) as workbench_source_types_legacy
 
         -- Other
 

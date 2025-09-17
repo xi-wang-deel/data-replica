@@ -66,9 +66,13 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__schedule_name") }}
 
-      - name: workbench_source_types
+      - name: all_source_types_raw
         description: |
-          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__workbench_source_types") }}
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__all_source_types_raw") }}
+
+      - name: workbench_source_types_legacy
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__workbench_source_types_legacy") }}
 
       - name: data_ingested_at
         description: |

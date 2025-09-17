@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_workbench_deel__gsc_workbench_schedule_source_types
+    config:
+      group: ops
+    description: |
+      Intermediate model that flattens GSC workbench schedule source type configurations with validity date ranges.
+      
+      This model creates one record per schedule + source type combination, extracting source types from the 
+      centralized ALL_SOURCE_TYPES configuration. Each source type can have its own valid date range,
+      allowing for granular control over when specific source types are covered by schedules.
+      
+      **Business Purpose:**
+      - Enable precise task-to-schedule matching based on source type and valid date ranges
+      - Support historical analysis of source type coverage changes
+      - Provide foundation for reporting models to handle complex source type validity logic
+
+    columns:
+      - name: schedule_source_type_key
+        description: |
+          {{ doc("int_workbench_deel_gsc_workbench_schedule_source_types__schedule_source_type_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: gsc_workbench_schedule_id
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__gsc_workbench_schedule_id") }}
+        data_tests:
+          - not_null
+
+      - name: schedule_name
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_gsc_workbench_schedules__schedule_name") }}
+
+      - name: workbench_source_type
+        description: |
+          {{ doc("int_workbench_deel_gsc_workbench_schedule_source_types__workbench_source_type") }}
+        data_tests:
+          - not_null
+
+      - name: source_type_valid_from
+        description: |
+          {{ doc("int_workbench_deel_gsc_workbench_schedule_source_types__source_type_valid_from") }}
+
+      - name: source_type_valid_to
+        description: |
+          {{ doc("int_workbench_deel_gsc_workbench_schedule_source_types__source_type_valid_to") }}

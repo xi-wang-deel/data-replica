@@ -24,6 +24,7 @@ view: rpt_gsc_workbench_coverage {
 #{
 
   dimension: schedule_task_key {
+    label: "Schedule Task Key"
     type: string
     primary_key: yes
     sql: ${TABLE}.schedule_task_key ;;
@@ -32,6 +33,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: gsc_workbench_schedule_id {
+    label: "Schedule ID"
     type: number
     sql: ${TABLE}.gsc_workbench_schedule_id ;;
     description: "Ingest row number, serving as the unique identifier for each GSC workbench schedule record"
@@ -39,6 +41,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: task_id {
+    label: "Task ID"
     type: string
     sql: ${TABLE}.task_id ;;
     description: "ID of the Ops Workbench task."
@@ -46,6 +49,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: task_configuration_id {
+    label: "Task Configuration ID"
     type: string
     sql: ${TABLE}.task_configuration_id ;;
     description: "Task configuration attached to this task. Reference to ops_workbench.task_configurations.id"
@@ -53,6 +57,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: assignee_user_id {
+    label: "Assignee User ID"
     type: number
     sql: ${TABLE}.assignee_user_id ;;
     description: "Foreign key to Users table from public schema (public.users.id)"
@@ -60,6 +65,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: process_step_id {
+    label: "Process Step ID"
     type: string
     sql: ${TABLE}.process_step_id ;;
     description: "The ID of the process step."
@@ -67,6 +73,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: process_id {
+    label: "Process ID"
     type: string
     sql: ${TABLE}.process_id ;;
     description: "Reference to the Process"
@@ -74,6 +81,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: deel_people_id {
+    label: "Deel People ID"
     type: string
     sql: ${TABLE}.deel_people_id ;;
     description: "HRIS Profile ID of the Worker"
@@ -81,6 +89,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: agent_slack_user_id {
+    label: "Agent Slack User ID"
     type: string
     sql: ${TABLE}.agent_slack_user_id ;;
     description: "User slack id"
@@ -88,6 +97,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: agent_name {
+    label: "Agent Name"
     type: string
     sql: ${TABLE}.agent_name ;;
     description: "Name of the GSC agent assigned to the schedule window"
@@ -95,6 +105,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: agent_email {
+    label: "Agent Email"
     type: string
     sql: ${TABLE}.agent_email ;;
     description: "Email of the GSC agent assigned to the schedule window"
@@ -102,6 +113,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: schedule_name {
+    label: "Schedule Name"
     type: string
     sql: ${TABLE}.schedule_name ;;
     description: "Friendly name for the schedule configuration (e.g., 'GSC ONB Watchman')."
@@ -109,6 +121,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: agent_manager_name {
+    label: "Agent Manager Name"
     type: string
     sql: ${TABLE}.agent_manager_name ;;
     description: "The preferred name of the worker's manager."
@@ -116,6 +129,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: agent_manager_email {
+    label: "Agent Manager Email"
     type: string
     sql: ${TABLE}.agent_manager_email ;;
     description: "The work email of the worker's manager."
@@ -123,6 +137,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: agent_department {
+    label: "Agent Department"
     type: string
     sql: ${TABLE}.agent_department ;;
     description: "The worker department"
@@ -130,6 +145,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: agent_department_top {
+    label: "Agent Department Top"
     type: string
     sql: ${TABLE}.agent_department_top ;;
     description: "The top level department in the department hierarchy. Some examples are: R&D, S&M, G&A"
@@ -137,6 +153,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: manager_hierarchy {
+    label: "Manager Hierarchy"
     type: string
     sql: ${TABLE}.manager_hierarchy ;;
     description: "The hierarchy structure of the managers. It brings the name of every manager beginning from the direct manager all the way up to the CEO."
@@ -144,6 +161,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: agent_group {
+    label: "Agent Group"
     type: string
     sql: ${TABLE}.agent_group ;;
     description: "Name of the group that the Worker's contract is in. Groups can be created by a client to organize workers by team, type, or other classification."
@@ -151,6 +169,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: source_type {
+    label: "Source Type"
     type: string
     sql: ${TABLE}.source_type ;;
     description: "Type of task"
@@ -158,6 +177,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: task_name {
+    label: "Task Name"
     type: string
     sql: ${TABLE}.task_name ;;
     description: "Task name"
@@ -165,6 +185,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: task_description {
+    label: "Task Description"
     type: string
     sql: ${TABLE}.task_description ;;
     description: "Task description, kind of the same as Jira ticket description"
@@ -172,6 +193,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: task_type_name {
+    label: "Task Type Name"
     type: string
     sql: ${TABLE}.task_type_name ;;
     description: "The name of task type."
@@ -179,6 +201,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: task_status {
+    label: "Task Status"
     type: string
     sql: ${TABLE}.task_status ;;
     description: "Task status"
@@ -186,6 +209,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: team_name {
+    label: "Team Name"
     type: string
     sql: ${TABLE}.team_name ;;
     description: "Team name"
@@ -193,6 +217,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: country {
+    label: "Country Code"
     type: string
     sql: ${TABLE}.country ;;
     description: "Country code"
@@ -200,6 +225,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: country_name {
+    label: "Country Name"
     type: string
     sql: ${TABLE}.country_name ;;
     description: "Country full name"
@@ -207,6 +233,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: admin_link {
+    label: "Admin Link"
     type: string
     sql: ${TABLE}.admin_link ;;
     description: "Concatenated link to access workbench task in admin directly"
@@ -215,6 +242,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: high_priority {
+    label: "High Priority"
     type: number
     sql: ${TABLE}.high_priority ;;
     description: "It is only informed when a task is marked as high priority, so that tasks appear at the top of the list to be completed faster. When the priority is removed, the value goes back to 0. It gives the order in which they appear in the list (higher value first)"
@@ -222,6 +250,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: sla_time_seconds {
+    label: "SLA Time Seconds"
     type: number
     sql: ${TABLE}.sla_time_seconds ;;
     description: "SLA time in seconds"
@@ -229,6 +258,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: sla_time_seconds_historic {
+    label: "SLA Time Seconds Historic"
     type: number
     sql: ${TABLE}.sla_time_seconds_historic ;;
     description: "SLA time in seconds at the moment of creating the task"
@@ -236,6 +266,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: is_breached_sla {
+    label: "Is Breached SLA?"
     type: yesno
     sql: ${TABLE}.is_breached_sla ;;
     description: "True if completed time or current time higher than due_at time"
@@ -243,6 +274,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: is_close_to_breach_sla {
+    label: "Is Close to Breach SLA?"
     type: yesno
     sql: ${TABLE}.is_close_to_breach_sla ;;
     description: "True if completed time or current time is closer than 2 days from the due_date."
@@ -250,20 +282,23 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: is_reopened {
+    label: "Is Reopened?"
     type: yesno
     sql: ${TABLE}.is_reopened ;;
     description: "Whether or not the task had status either closed or completed at some point and was transitioned to status escalated, in progress, on hold, or to do at some time after"
     group_label: "5 - SLA & Performance"
   }
 
-  dimension: is_task_config_archived {
+  dimension: has_schedule_config {
+    label: "Has Schedule Config?"
     type: yesno
-    sql: ${TABLE}.is_task_config_archived ;;
-    description: "Indicates whether the task configuration is archived."
-    group_label: "5 - SLA & Performance"
+    sql: ${TABLE}.has_schedule_config ;;
+    description: "Boolean flag indicating whether the task was matched to a schedule configuration."
+    group_label: "3 - Schedule Information"
   }
 
   dimension: schedule_start_date {
+    label: "Schedule Start Date"
     type: date
     sql: ${TABLE}.schedule_start_date ;;
     description: "Start date of the schedule assignment"
@@ -271,6 +306,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension: schedule_end_date {
+    label: "Schedule End Date"
     type: date
     sql: ${TABLE}.schedule_end_date ;;
     description: "End date of the schedule assignment"
@@ -278,6 +314,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: schedule_start_timestamp_utc {
+    label: "Schedule Start"
     type: time
     timeframes: [
       raw,
@@ -294,6 +331,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: schedule_end_timestamp_utc {
+    label: "Schedule End"
     type: time
     timeframes: [
       raw,
@@ -310,6 +348,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: task_created_at {
+    label: "Task Created"
     type: time
     timeframes: [
       raw,
@@ -326,6 +365,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: task_due_at {
+    label: "Task Due"
     type: time
     timeframes: [
       raw,
@@ -342,6 +382,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: task_completed_at {
+    label: "Task Completed"
     type: time
     timeframes: [
       raw,
@@ -358,6 +399,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: moved_in_progress_at {
+    label: "Moved In Progress"
     type: time
     timeframes: [
       raw,
@@ -374,6 +416,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: moved_to_do_at {
+    label: "Moved To Do"
     type: time
     timeframes: [
       raw,
@@ -390,6 +433,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: assigned_at {
+    label: "Assigned"
     type: time
     timeframes: [
       raw,
@@ -406,6 +450,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: escalated_at {
+    label: "Escalated"
     type: time
     timeframes: [
       raw,
@@ -422,6 +467,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: on_hold_at {
+    label: "On Hold"
     type: time
     timeframes: [
       raw,
@@ -438,6 +484,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: first_status_change_at {
+    label: "First Status Change"
     type: time
     timeframes: [
       raw,
@@ -454,6 +501,7 @@ view: rpt_gsc_workbench_coverage {
   }
 
   dimension_group: last_reopened_at {
+    label: "Last Reopened"
     type: time
     timeframes: [
       raw,

@@ -34,8 +34,11 @@ with final as (
         data_ingested_at,
 
         -- Semi-structured data
-
-        workbench_source_types
+        -- Keep the raw JSON object for downstream processing
+        all_source_types_raw,
+        
+        -- Legacy field (keeping for transition period)
+        workbench_source_types_legacy
 
         -- Other    
 
