@@ -627,6 +627,34 @@ view: dim_legal_entity {
     description: "The payroll type based on the payroll settings for entities. Values can be PAYROLL_CONNECT, US_PAYROLL, GP, EOR, PEO and NOT_AVAILABLE for entities without payroll settings created"
   }
 
+  dimension: is_sgp_entity {
+    type: yesno
+    group_label: "SGP and PAYGROUP Flags"
+    description: "TRUE indicates it is an entity migrated from Safeguard (SGP) system "
+    sql: ${TABLE}.is_sgp_entity ;;
+  }
+
+  dimension: is_paygroup_entity {
+    type: yesno
+    group_label: "SGP and PAYGROUP Flags"
+    description: "TRUE indicates it is an entity migrated from Paygroup system"
+    sql: ${TABLE}.is_paygroup_entity ;;
+  }
+
+  dimension: is_sgp_360 {
+    type: yesno
+    group_label: "SGP and PAYGROUP Flags"
+    description: "TRUE indicates it is an entity migrated from Safeguard (SGP) system, entity type SGP 360"
+    sql: ${TABLE}.is_sgp_360 ;;
+  }
+
+  dimension: is_sgp_express {
+    type: yesno
+    group_label: "SGP and PAYGROUP Flags"
+    description: "TRUE indicates it is an entity migrated from Safeguard (SGP) system, entity type SGP Express"
+    sql: ${TABLE}.is_sgp_express ;;
+  }
+
 ##################
 #----Contracts----#
 ##################

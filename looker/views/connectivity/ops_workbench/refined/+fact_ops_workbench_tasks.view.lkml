@@ -20,7 +20,7 @@ view: +fact_ops_workbench_tasks {
 
   parameter: frt_threshold_minutes {
     type: number
-    default_value: 60
+    default_value: "60"
     description: "Threshold in minutes for first response time"
   }
 
@@ -467,7 +467,7 @@ view: +fact_ops_workbench_tasks {
     type: count_distinct
     sql:
       CASE
-        WHEN ${first_response_time_minutes} > @{frt_threshold_minutes}
+        WHEN ${first_response_time_minutes} > ${frt_threshold_minutes}
         THEN ${task_id}
       END ;;
     drill_fields: [drill_details_2*]
