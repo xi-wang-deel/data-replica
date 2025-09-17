@@ -33,7 +33,7 @@ models:
         description: |
           {{ doc("rpt_false_positive_reconciliations__id_type") }}
 
-      - name: false_positive_tag
+      - name: false_positive_type
         description: |
           {{ doc("rpt_false_positive_reconciliations__false_positive_type") }}
 

@@ -53,11 +53,11 @@ with base_transactions as (
 
 base_intercompany as (
     select
-        intercompany_transaction_id,
+        unique_key,
         buyer_tms_transaction_id,
         buyer_created_at,
         buyer_amount_usd,
-        buyer_account,
+        buyer_financial_account_id as buyer_account,
         buyer_provider,
         receiver_tms_transaction_id is null as intercompany_null_receiver,
         abs(datediff(day, buyer_created_at, receiver_created_at)) > 5 as intercompany_diff_dates,
@@ -94,7 +94,7 @@ final as (
     union all
 
     select
-        intercompany_transaction_id as id,
+        unique_key as id,
         buyer_tms_transaction_id as financial_transaction_id,
         'buyer_tms_transaction_id' as id_type,
         buyer_account as financial_account_id,

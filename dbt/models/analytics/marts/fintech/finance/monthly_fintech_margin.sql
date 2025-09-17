@@ -9,12 +9,7 @@
 ) }}
 
 with base_invoices as (
-    {{ dbt_utils.union_relations([
-        ref('int_child_invoices'),
-        ref('int_credit_notes'),
-        ref('int_payment_statements'),
-        ref('int_refund_statements')
-    ]) }}
+    {{ dbt_utils.union_relations([ref('int_child_invoices'), ref('int_credit_notes'), ref('int_payment_statements'), ref('int_refund_statements')]) }} --noqa
 ),
 
 int_contractor_withdrawals_fintech_margin as (
@@ -447,8 +442,8 @@ intercompany as (
         round(sum(total_costs_usd), 2) as cost_usd,
         -round(sum(total_costs_usd), 2) as margin_usd,
         0 as payment_exchange_fixed_revenue_usd,
-        round(sum(iff(bool_is_currency_buyer_receiver_the_same = 1, 0, receiver_amount_usd)), 2) as fx_final_usd_amount,
-        count(distinct intercompany_transaction_id) as count_transactions,
+        round(sum(iff(is_currency_buyer_receiver_the_same = 1, 0, receiver_amount_usd)), 2) as fx_final_usd_amount,
+        count(distinct unique_key) as count_transactions,
         false as is_not_paid_revenue
 
     from fintech_intercompany_transactions
