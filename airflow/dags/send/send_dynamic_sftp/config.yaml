@@ -81,8 +81,8 @@
   encrypt_data: true
   data_filters:
     - dsp_country='australia'
-    - date_trunc('day', cycle_start_date::date) >= '2025-08-24'
-    - date_trunc('day', cycle_end_date::date) <= '2025-08-30'
+    - date_trunc('day', cycle_start_date::date) = dateadd(day, -11, current_date::date)
+    - date_trunc('day', cycle_end_date::date) = dateadd(day, -5, current_date::date)
   exclude_columns:
     - dsp_country
 
