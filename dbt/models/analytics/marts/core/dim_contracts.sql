@@ -358,6 +358,7 @@ with final as (
         contracts.avg_monthly_revenue,
         contracts.avg_monthly_saas_revenue_last_6_months,
         contracts.eor_has_mobility_management_fee_revenue,
+        contracts.has_immigration_revenue,
         contracts.total_revenue,
         contracts.first_revenue_date,
 

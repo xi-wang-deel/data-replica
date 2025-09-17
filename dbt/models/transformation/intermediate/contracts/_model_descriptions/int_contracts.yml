@@ -316,6 +316,10 @@ models:
         description: |
           {{ doc("int_contracts__has_mobility_management_fee_subscription") }}
 
+      - name: has_immigration_revenue
+        description: |
+          {{ doc("int_contracts__has_immigration_revenue") }}
+
       - name: has_benefits
         description: |
           {{ doc("int_contracts__has_benefits") }}

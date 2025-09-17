@@ -100,6 +100,10 @@ Boolean flag to identify if worker has work visa from contract object. Valid for
 Indicates if a contract has a subscription in mobility.subscriptions
 {% enddocs %}
 
+{% docs int_contracts__has_immigration_revenue %} 
+The has_immigration_revenue field is a boolean that indicates whether a contract has generated immigration-related revenue, based on its presence in the int_mobility_revenues model.
+{% enddocs %}
+
 {% docs int_contracts__has_work_submitted_payg %} 
 Indicates if a payg contract has work submitted during current month. Criteria:
 status not in ('new', 'not_payable', 'declined') and type not in ('deduction', 'time_off')

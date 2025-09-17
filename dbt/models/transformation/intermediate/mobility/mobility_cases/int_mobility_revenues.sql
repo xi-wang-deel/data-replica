@@ -15,19 +15,20 @@ with revenues as (
 ),
 
 cases as (
-    select distinct
+    select
         case_id,
-        contract_id
-    from {{ ref('int_mobility_cases') }}
+        contract_oid
+    from {{ ref('stg_deel_mobility__cases') }}
 ),
 
 contracts as (
-    select * from {{ ref('int_contracts') }}
+    select * from {{ ref('stg_deel_public__contract') }}
 ),
 
 final as (
     select
-        r.*,
+        r.* exclude contract_id,
+        coalesce(r.contract_id, c.contract_id) as contract_id,
         coalesce(c.contract_type, 'no-contract') as contract_type,
         coalesce(c.contract_type_main, 'no-contract') as contract_type_main,
         iff(c.contract_id is null, true, false) as is_revenue_without_contract,
@@ -40,7 +41,7 @@ final as (
         left join cases as ca -- required because revenue only contains contract_id for eor
             on r.case_id = ca.case_id
         left join contracts as c
-            on ca.contract_id = c.contract_id
+            on ca.contract_oid = c.contract_oid
 )
 
 select * from final

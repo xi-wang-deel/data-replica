@@ -369,6 +369,12 @@ mobility_flags as (
     group by 1
 ),
 
+immigration_revenue as (
+    select distinct
+        contract_id
+    from {{ ref('int_mobility_revenues') }}
+),
+
 int_contract_payment_aggregates as (
     select
         contract_id,
@@ -1049,6 +1055,7 @@ final as (
         cr.avg_monthly_saas_revenue_last_6_months,
         iff(contracts.contract_type_main = 'eor' and mobility_rev.eor_has_mobility_management_fee_revenue, true, null)
             as eor_has_mobility_management_fee_revenue,
+        iff(immigration_rev.contract_id is not null, true, null) as has_immigration_revenue,
         cr.total_revenue,
         cr.first_revenue_date,
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
@@ -1251,6 +1258,8 @@ final as (
             on ccm.client_legal_entity_id = embedded.payroll_legal_entity_id
         left join mobility_flags as mobility_rev
             on contracts.contract_id = mobility_rev.contract_id
+        left join immigration_revenue as immigration_rev
+            on contracts.contract_id = immigration_rev.contract_id
         left join contract_field_skip_reasons as sr
             on contracts.contract_id = sr.contract_id
         left join contracts_through_api as api
