@@ -42,7 +42,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('deel_ops_workbench_stream', 'task_configurations') }}
+    from {{ source('deel_ops_workbench_stream', 'task_configurations_live') }}
     where "_meta/op" != 'd'
 )
 

@@ -29,7 +29,7 @@ with final as (
 
         -- Semi-structured data
         parse_json(replacements::varchar) as replacements
-    from {{ source('deel_ops_workbench_stream', 'custom_field_values') }}
+    from {{ source('deel_ops_workbench_stream', 'custom_field_values_live') }}
     where "_meta/op" != 'd'
 )
 

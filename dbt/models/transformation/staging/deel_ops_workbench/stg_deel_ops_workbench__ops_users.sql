@@ -25,7 +25,7 @@ with final as (
         flow_published_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
-    from {{ source('deel_ops_workbench_stream', 'ops_users') }}
+    from {{ source('deel_ops_workbench_stream', 'ops_users_live') }}
     where "_meta/op" != 'd'
 )
 

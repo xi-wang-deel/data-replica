@@ -33,7 +33,7 @@ with final as (
 
         -- Semi-structured data
         parse_json(dropdown_values::varchar) as dropdown_values
-    from {{ source('deel_ops_workbench_stream', 'custom_field_configurations') }}
+    from {{ source('deel_ops_workbench_stream', 'custom_field_configurations_live') }}
     where "_meta/op" != 'd'
 )
 
