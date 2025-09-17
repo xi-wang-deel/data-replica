@@ -166,6 +166,7 @@ ic_payout_actual as (
         sum(total_cashout_usd) as total_actual_usd
 
     from {{ ref('int_contractor_withdrawals_fintech_margin') }}
+    where payment_method != 'alviere' -- we get rid of alviere transaction as cash is not managed by deel
     group by all
 ),
 
@@ -178,6 +179,7 @@ ic_payin_actual as (
 
     from {{ ref('int_contractor_balances') }}
     where transaction_type = 'pay_in'
+        and is_subledger_transaction = false -- we get rid of alviere transaction as cash is not managed by deel
     group by all
 ),
 

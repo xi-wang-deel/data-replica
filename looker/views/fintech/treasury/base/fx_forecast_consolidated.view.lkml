@@ -30,6 +30,12 @@ view: fx_forecast_consolidated {
     description: "PK. Surrogate of currency, direction, forecast_type & forecast_date."
   }
 
+  dimension: forecast_source {
+    type: string
+    sql: ${TABLE}.forecast_source ;;
+    description: "Source of the forecast: machine_learning or heuristic"
+  }
+
   dimension: forecast_type {
     type: string
     sql: ${TABLE}.forecast_type ;;

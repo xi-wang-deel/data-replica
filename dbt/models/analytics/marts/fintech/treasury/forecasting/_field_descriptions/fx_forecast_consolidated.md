@@ -28,6 +28,10 @@ Forecast amount in LC.
 Entity being forecasted.
 {% enddocs %}
 
+{% docs fx_forecast_consolidated__forecast_source %}
+Source of the forecast: heuristic or machine_learning
+{% enddocs %}
+
 {% docs fx_forecast_consolidated__signed_fact_amount_usd %}
 Fact amount in USD. If the direction is OUTGOING the value will be negative.
 {% enddocs %}
@@ -50,6 +54,10 @@ PK. Surrogate of currency, direction, forecast_type & forecast_date.
 
 {% docs fx_forecast_consolidated__forecast_date %}
 Date of the forecast
+{% enddocs %}
+
+{% docs fx_forecast_consolidated__partition_date %}
+Snapshot date from the history model
 {% enddocs %}
 
 {% docs fx_forecast_consolidated__rolling_forecast_amount_usd %}

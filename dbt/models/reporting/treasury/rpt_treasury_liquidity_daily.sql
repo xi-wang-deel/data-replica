@@ -199,7 +199,7 @@ ic_balance as (
 -- deposits
 daily_deposits as (
     select
-        accounting_transaction_at::date as date,
+        paid_at::date as date,
         sum(case when transaction_type = 'deposit' then amount_usd else 0 end) as deposit_in,
         sum(case when transaction_type = 'refund' then abs(amount_usd) else 0 end) as deposit_out,
         coalesce(sum(amount_usd), 0) as daily_change

@@ -61,7 +61,7 @@ manual_input as (
     from {{ ref('stg_deel_treasury__fx_forecast_manual_input') }}
 ),
 
-unioned as (
+unioned_heuristic as (
     select *
     from ic_payment
     union all
@@ -76,8 +76,24 @@ unioned as (
     union all
     select *
     from open_fx_orders
+),
+
+filter_ml_forecast as (
+    select
+        *
+    from unioned_heuristic
+    where forecast_type not in (select distinct forecast_type from manual_input)
+),
+
+unioned as (
+    select
+        'heuristic' as forecast_source,
+        *
+    from filter_ml_forecast
     union all
-    select *
+    select
+        'machine_learning' as forecast_source,
+        *
     from manual_input
 ),
 
@@ -125,6 +141,7 @@ final as (
 
         -- Strings
         forecast_type,
+        forecast_source,
         direction,
         currency,
         forecast_type_aggregated,

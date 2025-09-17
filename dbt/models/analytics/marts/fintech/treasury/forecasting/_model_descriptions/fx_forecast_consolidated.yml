@@ -44,6 +44,10 @@ models:
         description: |
           {{ doc("fx_forecast_consolidated__forecast_type") }}
 
+      - name: forecast_source
+        description: |
+          {{ doc("fx_forecast_consolidated__forecast_source") }}
+
       - name: signed_fact_amount_lc
         description: |
           {{ doc("fx_forecast_consolidated__signed_fact_amount_lc") }}

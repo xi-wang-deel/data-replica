@@ -19,6 +19,7 @@ with final as (
         unique_key,
         -- Strings
         forecast_type,
+        forecast_source,
         direction,
         currency,
         -- Numerics

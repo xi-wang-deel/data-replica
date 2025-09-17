@@ -21,6 +21,30 @@ models:
         description: |
           {{ doc("rpt_treasury_liquidity_daily_unpivot__is_month_last_day_or_now") }}
 
+      - name: report_type
+        description: |
+          {{ doc("rpt_treasury_liquidity__report_type") }}
+
+      - name: is_liquidity_equation
+        description: |
+          {{ doc("rpt_treasury_liquidity__is_liquidity_equation") }}
+
+      - name: is_liabilities
+        description: |
+          {{ doc("rpt_treasury_liquidity__is_liabilities") }}
+
+      - name: is_assets
+        description: |
+          {{ doc("rpt_treasury_liquidity__is_assets") }}
+
+      - name: surrogate_key
+        description: |
+          {{ doc("rpt_treasury_liquidity__surrogate_key") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("rpt_treasury_liquidity__saved_at") }}
+
       - name: entity_name
         description: |
           {{ doc("rpt_treasury_liquidity_daily_unpivot__entity_name") }}

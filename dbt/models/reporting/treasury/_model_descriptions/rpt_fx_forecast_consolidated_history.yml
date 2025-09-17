@@ -37,3 +37,7 @@ models:
       - name: forecast_date
         description: |
           {{ doc("fx_forecast_consolidated__forecast_date") }}
+
+      - name: partition_date
+        description: |
+          {{ doc("fx_forecast_consolidated__partition_date") }}
