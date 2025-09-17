@@ -565,7 +565,7 @@ quality_join as (
             coalesce(gcc.count_g2n_content_changed >= 2, false)
         ) as has_g2n_content_changed_2plus,
         iff(
-            pp.experience_type in ('GP', 'EOR') and pp.payroll_legal_entity_country_code = 'US',
+            pp.payroll_legal_entity_country_code = 'US',
             true,
             iff(
                 rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
