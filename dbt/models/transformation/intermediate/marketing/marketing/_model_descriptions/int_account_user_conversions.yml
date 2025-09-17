@@ -125,10 +125,6 @@ models:
         description: |
           {{ doc("int_marketing_campaigns__marketing_team") }}
 
-      - name: is_unrouted
-        description: |
-          {{ doc("int_account_user_conversions__is_unrouted") }}
-
       - name: has_correct_routing_sub_region
         description: |
           {{ doc("int_account_user_conversions__has_correct_routing_sub_region") }}
@@ -143,4 +139,12 @@ models:
 
       - name: has_correct_routing
         description: |
-          {{ doc("int_account_user_conversions__has_correct_routing") }}  
+          {{ doc("int_account_user_conversions__has_correct_routing") }}
+
+      - name: event_host
+        description: |
+          {{ doc("int_lead_scoring_events__event_host") }}
+
+      - name: event_asset
+        description: |
+          {{ doc("int_lead_scoring_events__event_asset") }}

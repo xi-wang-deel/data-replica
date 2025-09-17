@@ -285,6 +285,8 @@ final as (
         me.event_category as qualifying_event_category,
         me.event_engagement_level as qualifying_event_engagement_level,
         me.event_label as qualifying_event_label,
+        me.event_host as qualifying_event_host,
+        me.event_label as qualifying_event_asset,
         coalesce(me.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
         coalesce(me.marketing_program, 'no_marketing_program_attributed') as marketing_program,
         coalesce(me.marketing_team, 'no_marketing_team_attributed') as marketing_team,
