@@ -8,6 +8,7 @@ sources:
       - name: issue_comments
       - name: issue_custom_field_options
       - name: issue_fields
+      - name: issues
       - name: epics
       - name: issue_types
       - name: issue_priorities
