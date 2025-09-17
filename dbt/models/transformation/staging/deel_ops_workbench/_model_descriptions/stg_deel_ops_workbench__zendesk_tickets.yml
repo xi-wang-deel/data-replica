@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__zendesk_tickets
     config:
-      group: connectivity
+      group: ops
     description: |
       Stores Zendesk tickets associated with Ops Workbench tasks.
 

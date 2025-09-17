@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_ops_workbench_custom_fields
     config:
-      group: connectivity
+      group: ops
     description: |
 
       This model is for storing data about the custom field configurations and custom field values created by users related to ops workbench tasks.

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_public__my_sales_ops_workbench_extras
     config:
-      group: connectivity
+      group: ops
     description: |
       Staging model for MySales Workbench extras, mapping tasks to credit IDs with source and type info.
     columns:

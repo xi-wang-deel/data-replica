@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__process_steps
     config:
-      group: connectivity
+      group: ops
     description: |
       Stores the Process steps for ops workbench associated with tasks
 

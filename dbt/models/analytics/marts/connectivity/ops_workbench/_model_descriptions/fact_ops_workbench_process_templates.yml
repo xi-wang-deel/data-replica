@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_ops_workbench_process_templates
     config:
-      group: connectivity
+      group: ops
     description: |
       This model provides Workbench process templates and their usage, along with associated teams and process statuses, with one row per template and process.
 

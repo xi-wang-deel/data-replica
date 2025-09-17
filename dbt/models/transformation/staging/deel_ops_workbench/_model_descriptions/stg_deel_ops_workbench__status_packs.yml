@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__status_packs
     config:
-      group: connectivity
+      group: ops
     description: |
       This model stores group of custom task statuses.
 

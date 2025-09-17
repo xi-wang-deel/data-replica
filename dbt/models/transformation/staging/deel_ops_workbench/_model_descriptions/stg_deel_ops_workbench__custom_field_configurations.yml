@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__custom_field_configurations
     config:
-      group: connectivity
+      group: ops
     description: |
 
       This model is for storing data about the custom field configurations created by users related to task configuration.

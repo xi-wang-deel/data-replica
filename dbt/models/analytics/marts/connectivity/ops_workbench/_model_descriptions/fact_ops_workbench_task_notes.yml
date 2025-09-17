@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_ops_workbench_task_notes
     config:
-      group: connectivity
+      group: ops
     description: |
       This model provides user-created notes for Ops Workbench tasks.
 

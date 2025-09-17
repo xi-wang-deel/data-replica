@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_ops_workbench_daily_user_status
     config:
-      group: connectivity
+      group: ops
     description: |
 
       This model is for tracking daily user status (i.e. online/offline) durations.

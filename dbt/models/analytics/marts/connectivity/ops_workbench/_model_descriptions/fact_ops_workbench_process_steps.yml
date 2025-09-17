@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_ops_workbench_process_steps
     config:
-      group: connectivity
+      group: ops
     description: |
       This model provides details of Workbench processes and their steps, including task status, assignee, and SLA.  
       Each process consists of multiple steps, with individual tasks assigned to internal teams or external users, such as clients or workers.

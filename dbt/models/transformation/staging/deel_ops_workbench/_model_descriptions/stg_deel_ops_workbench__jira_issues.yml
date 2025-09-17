@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__jira_issues
     config:
-      group: connectivity
+      group: ops
     description: |
       Stores Jira issues associated with Ops Workbench tasks.
 

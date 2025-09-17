@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__task_configurations
     config:
-      group: connectivity
+      group: ops
     description: |
       This model stores Ops Workbench task configurations, with one row per configuration.
 

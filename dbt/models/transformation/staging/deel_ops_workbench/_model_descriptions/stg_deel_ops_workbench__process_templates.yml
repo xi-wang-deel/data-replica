@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__process_templates
     config:
-      group: connectivity
+      group: ops
     description: |
       Stores process templates of Ops Workbench.
       A template is a preset workflow for frequently used processes, chosen when starting a new process.

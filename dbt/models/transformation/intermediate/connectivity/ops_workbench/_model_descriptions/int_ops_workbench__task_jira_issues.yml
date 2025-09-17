@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_ops_workbench__task_jira_issues
     config:
-      group: connectivity
+      group: ops
     description: |
       Links Workbench tasks to their associated JIRA issues.
 

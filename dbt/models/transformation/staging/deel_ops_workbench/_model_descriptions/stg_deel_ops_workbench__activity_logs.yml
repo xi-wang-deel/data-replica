@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__activity_logs
     config:
-      group: connectivity
+      group: ops
     description: |
 
       This model is for storing data about ops workbench users from the ops_workbench.activity_logs source.

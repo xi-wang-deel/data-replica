@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_ops_workbench_tasks
     config:
-      group: connectivity
+      group: ops
     description: |
 
       This model is for storing data about ops workbench tasks.

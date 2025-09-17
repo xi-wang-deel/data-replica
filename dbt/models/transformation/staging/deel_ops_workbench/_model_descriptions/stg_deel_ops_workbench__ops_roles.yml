@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__ops_roles
     config:
-      group: connectivity
+      group: ops
     description: |
       
       Links roles for team users and ops roles permissions together

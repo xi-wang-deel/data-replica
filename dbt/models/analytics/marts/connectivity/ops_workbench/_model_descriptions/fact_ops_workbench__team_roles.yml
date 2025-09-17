@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_ops_workbench__team_roles
     config:
-      group: connectivity
+      group: ops
     description: |
       
       Serving as the team and role table for workbench data which connects to workbench user_ids across all workbench tables. This model introduces team names and roles to each of the user_ids 

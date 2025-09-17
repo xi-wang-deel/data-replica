@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__ops_teams
     config:
-      group: connectivity
+      group: ops
     description: |
       
       Ops teams data can be linked across workbench data  

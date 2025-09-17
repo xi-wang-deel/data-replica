@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__ops_team_users
     config:
-      group: connectivity
+      group: ops
     description: |
       
       Links team users with ops roles and ops teams

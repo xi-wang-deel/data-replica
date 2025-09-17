@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__processes
     config:
-      group: connectivity
+      group: ops
     description: |
       Stores the processes in Ops Workbench.
       A process organizes multiple tasks into a workflow, enabling teams to assign, track, and collaborate with internal or external users.

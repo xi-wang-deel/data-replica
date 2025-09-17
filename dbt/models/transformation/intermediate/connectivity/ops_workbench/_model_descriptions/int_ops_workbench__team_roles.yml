@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_ops_workbench__team_roles
     config:
-      group: connectivity
+      group: ops
     description: |
       
       Team and role information for workbench
