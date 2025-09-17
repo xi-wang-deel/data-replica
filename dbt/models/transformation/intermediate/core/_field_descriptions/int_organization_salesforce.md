@@ -33,3 +33,15 @@ Company size data coming from Salesforce, based on the following criteria:
 * otherwise `No SF Data`
 
 {% enddocs %}
+
+{% docs int_organization_salesforce__account_access_email_chain %}
+Email chain for account access management
+{% enddocs %}
+
+{% docs int_organization_salesforce__csm_management_email_chain %}
+Email chain for CSM management
+{% enddocs %}
+
+{% docs int_organization_salesforce__account_owner_management_email_chain %}
+Email chain for account owner management
+{% enddocs %}

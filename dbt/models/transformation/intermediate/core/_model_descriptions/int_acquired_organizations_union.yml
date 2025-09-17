@@ -28,21 +28,21 @@ models:
         description: |
           {{ doc("deel_public_organization__name") }}
 
-      - name: extracted_legal_company_name
+      - name: legal_company_name
         description: |
           {{ doc("deel_public_organization__extractedlegalcompanyname") }}
 
-      - name: extracted_domain
+      - name: legal_company_name_clean
+        description: |
+          {{ doc("deel_public_organization__legal_company_name_clean") }}
+
+      - name: domain
         description: |
           {{ doc("deel_public_organization__extracteddomain") }}
 
       - name: type
         description: |
           {{ doc("deel_public_organization__type") }}
-
-      - name: extracted_name
-        description: |
-          {{ doc("deel_public_organization__extractedname") }}
 
       - name: financial_poc_full_name
         description: |
@@ -51,10 +51,6 @@ models:
       - name: financial_poc_email
         description: |
           {{ doc("deel_public_organization__financial_poc_email") }}
-
-      - name: eor_deposit_months
-        description: |
-          {{ doc("deel_public_organization__eor_deposit_months") }}
 
       - name: count_eor_overdue_invoices
         description: |
@@ -68,10 +64,6 @@ models:
         description: |
           {{ doc("deel_public_organization__eor_early_invoice_currency") }}
 
-      - name: can_skip_deposit
-        description: |
-          {{ doc("deel_public_organization__canskipdeposit") }}
-
       - name: has_early_invoice_processing
         description: |
           {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
@@ -83,6 +75,10 @@ models:
       - name: ea_review_default_value
         description: |
           {{ doc("deel_public_organization__ea_review_default") }}
+
+      - name: is_eor_amendments_v2_enabled
+        description: |
+          {{ doc("base_organization__is_eor_amendments_v2_enabled") }}
 
       - name: is_ea_redlining_allowed
         description: |
@@ -108,9 +104,13 @@ models:
         description: |
           {{ doc("deel_public_organization__has_insights_enabled") }}
 
-      - name: is_early_invoice_in_contract_currency
+      - name: has_api_enabled
         description: |
-          {{ doc("deel_public_organization__is_early_invoice_in_contract_currency") }}
+          {{ doc("base_organization__has_api_enabled") }}
+
+      - name: engage_billing_status
+        description: |
+          {{ doc("base_organization__engage_billing_status") }}
 
       - name: is_eor_early_invoice_enabled
         description: |
@@ -175,10 +175,6 @@ models:
       - name: created_at
         description: |
           {{ doc("deel_public_organization__createdat") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("deel_public_organization__updatedat") }}
 
       - name: is_contractor_payout_blocked
         description: |

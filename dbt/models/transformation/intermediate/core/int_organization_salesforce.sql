@@ -166,7 +166,7 @@ hofy_accounts as (
         sub_region,
         account_company_segment,
         account_company_size_segment
-    from {{ ref('base_hofy_organizations') }}
+    from {{ ref('int_deel_it_hofy_deel_org_mappings') }}
     where match_type = 'unmatched'
 
 ),

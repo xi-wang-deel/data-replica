@@ -19,6 +19,62 @@ models:
         data_tests:
           - unique
 
+      - name: owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: csm_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__csm_id") }}
+
+      - name: sdr_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__sdr_owner_id") }}
+
+      - name: deel_it_sdr_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__deel_it_sdr_account_owner_id") }}
+
+      - name: deel_it_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__deel_it_solutions_consultant_id") }}
+
+      - name: sf_onboarding_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_onboarding_manager_id") }}
+
+      - name: sf_main_poc_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_main_poc_contact_id") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: account_type
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_type") }}
+
+      - name: website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_website") }}
+
+      - name: billing_country_code
+        description: |
+          {{ doc("base_salesforce_deel_accounts__billing_country_code") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_source") }}
+
+      - name: company_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
       - name: account_owner_region
         description: |
           {{ doc("int_organization_salesforce__account_owner_region") }}            
@@ -51,9 +107,129 @@ models:
               config:
                 severity: warn
 
+      - name: account_csm_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
+
+      - name: total_workforce
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce") }}
+
+      - name: total_workforce_nam
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
+      - name: total_workforce_latam
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
+      - name: total_workforce_emea
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
+      - name: total_workforce_apac
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
+      - name: alliance_manager
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: credit_control_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cs_customer_tier") }}
+
+      - name: sf_onboarding_status
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__bda_account_status") }}
+
+      - name: sf_stage
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__bda_account_status") }}
+
+      - name: partner_ref_code
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_ref_code") }}
+
+      - name: account_initial_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_initial_mrr") }}
+
+      - name: crediting_window_exception_days
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_exception_days") }}
+
       - name: is_opted_out_of_reference_participation
         description: |
           {{ doc("stg_salesforce_deel_accounts__is_opted_out_of_reference_participation") }} 
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__linkedin_url") }}
+
+      - name: account_access_email_chain
+        description: |
+          {{ doc("int_organization_salesforce__account_access_email_chain") }}
+
+      - name: csm_management_email_chain
+        description: |
+          {{ doc("int_organization_salesforce__csm_management_email_chain") }}
+
+      - name: account_owner_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: sdr_owner_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: mobility_sdr_account_owner
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: mobility_sdr_account_owner_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: sf_onboarding_manager_name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: target_first_payment_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: alliance_account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: csm
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: sdr_owner
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: account_owner_manager_name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: account_owner_management_email_chain
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_management_email_chain") }}
+
+      - name: account_owner
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
 
       - name: deel_it_sdr_owner
         description: |

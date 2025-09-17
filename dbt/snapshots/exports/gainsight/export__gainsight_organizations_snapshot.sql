@@ -618,7 +618,7 @@
             case when sum(diot.paid_seats) > 1 then true end as has_deel_it_policies_outside_default,
             count(case when inv.status = 'overdue' then inv.id end) as count_deel_it_overdue_invoices
         from {{ ref('fact_deel_it_organizations') }} as dio
-            left join {{ ref('base_hofy_organizations') }} as bho
+            left join {{ ref('int_deel_it_hofy_deel_org_mappings') }} as bho
                 on dio.deel_organization_uuid = deel_it_organization_id
             left join {{ ref('dim_deel_it_organizations_tiers') }} as diot
                 on bho.hofy_organization_id = diot.organization_id

@@ -14,7 +14,7 @@ with hofy_orgs as (
         name,
         extracted_domain,
         created_at
-    from {{ ref('base_hofy_organizations') }}
+    from {{ ref('int_deel_it_hofy_deel_org_mappings') }}
     where match_type = 'unmatched'
 
 ),
@@ -23,7 +23,7 @@ with hofy_orgs as (
 deel_hofy_orgs as (
 
     select distinct organization_id
-    from {{ ref('base_hofy_organizations') }}
+    from {{ ref('int_deel_it_hofy_deel_org_mappings') }}
     where match_type in ('exact', 'partial')
 
 ),

@@ -148,7 +148,7 @@ hofy_orgs as (
         organization_id,
         hofy_organization_id,
         min(match_type) as match_type -- remove orgs with multiple match type. Min to prioritize "Exact" over "Manual"
-    from {{ ref('base_hofy_organizations') }}
+    from {{ ref('int_deel_it_hofy_deel_org_mappings') }}
     group by all
 ),
 

@@ -38,7 +38,7 @@ hofy_organizations as (
     select
         organization_id,
         hofy_organization_id
-    from {{ ref('base_hofy_organizations') }}
+    from {{ ref('int_deel_it_hofy_deel_org_mappings') }}
 
 ),
 
