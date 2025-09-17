@@ -33,6 +33,7 @@ select
     account_currency,
     transaction_type,
     refund_source,
+    client_balance_currency,
     -- Numerics
     tms_fx_rate,
     settlement_amount,

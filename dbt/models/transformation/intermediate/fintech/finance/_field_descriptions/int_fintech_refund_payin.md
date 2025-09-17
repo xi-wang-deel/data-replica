@@ -186,3 +186,7 @@ Timestamp of when the record was synced via Fivetran, from base_invoices
 {% docs int_fintech_refund_payin__is_deel_internal %}
 boolean to check if invoice organization_id is from deel (organization_id in (5230, 72564, 3536))
 {% enddocs %}
+
+{% docs int_fintech_refund_payin__client_balance_currency %}
+The currency code of the client's balance associated with the refund pay-in transaction.
+{% enddocs %}

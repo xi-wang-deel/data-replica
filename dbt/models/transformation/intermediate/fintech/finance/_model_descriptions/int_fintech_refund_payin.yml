@@ -104,6 +104,10 @@ models:
         description: |
           {{ doc("int_fintech_refund_payin__refund_source") }}
 
+      - name: client_balance_currency
+        description: |
+          {{ doc("int_fintech_refund_payin__client_balance_currency") }}
+
       - name: tms_fx_rate
         description: |
           {{ doc("int_fintech_refund_payin__tms_fx_rate") }}

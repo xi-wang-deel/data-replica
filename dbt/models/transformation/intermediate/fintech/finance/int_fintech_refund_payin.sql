@@ -99,7 +99,8 @@ tms_base as (
 base_client_balance_transactions as (
     select
         adjusted_item_id as invoice_id,
-        currency as refund_client_balance_currency,
+        array_agg(distinct currency) as client_balance_currency_array,
+        client_balance_currency_array[0]::string as client_balance_currency,
         sum(iff(type = 'DEPOSIT_REFUND', amount_usd, 0)) as invoice_deposit_refund_from_client_balance_usd,
         sum(iff(type = 'DEPOSIT_REFUND', amount, 0)) as invoice_deposit_refund_from_client_balance,
         sum(iff(type = 'REFUND', amount_usd, 0)) as invoice_refund_from_client_balance_usd,
@@ -144,11 +145,12 @@ base_invoices_refunds as (
         coalesce(bc.invoice_refund_from_client_balance, 0) as refund_from_client_balance,
         coalesce(bc.invoice_adjustment_from_client_balance_usd, 0) as adjustment_from_client_balance_usd,
         coalesce(bc.invoice_adjustment_from_client_balance, 0) as adjustment_from_client_balance,
+        bc.client_balance_currency_array,
+        bc.client_balance_currency,
         i.payment_amount
         + (deposit_refund_from_client_balance + refund_from_client_balance + adjustment_from_client_balance) as net_payment_amount,
         net_payment_amount * invoice_fx_ratio as net_payment_amount_usd,
-        bc.invoice_id is not null as is_client_balance_transaction,
-        bc.refund_client_balance_currency
+        bc.invoice_id is not null as is_client_balance_transaction
     from base_invoices as i
         left join base_client_balance_transactions as bc
             on i.invoice_id::text = bc.invoice_id::text
@@ -175,10 +177,12 @@ base_invoices_refunds_joined as (
         coalesce(tms_withdrawal.name, tms_client_refund.name) as name,
         coalesce(tms_withdrawal.provider, tms_client_refund.provider) as provider,
         i.currency,
+        i.client_balance_currency,
+        i.client_balance_currency_array,
         i.payment_currency,
         coalesce(tms_withdrawal.currency_code, tms_client_refund.currency_code) as tms_currency,
         case
-            when i.payment_method = 'client_balance' or i.is_client_balance_transaction then i.refund_client_balance_currency
+            when i.payment_method = 'client_balance' or i.is_client_balance_transaction then i.client_balance_currency
             else tms_currency
         end as account_currency,
         rf.transaction_type,
@@ -243,7 +247,10 @@ base_invoices_refunds_joined as (
             as is_paired_tms_transaction,
         coalesce(i.is_client_balance_transaction, false) as is_paired_client_balance,
         is_paired_tms_transaction or is_paired_client_balance as is_paired,
-        coalesce(account_currency = i.payment_currency and tms_currency = i.payment_currency, false) as is_currency_consistent,
+        case
+            when i.is_client_balance_transaction then i.client_balance_currency = i.payment_currency
+            else coalesce(account_currency = i.payment_currency and tms_currency = i.payment_currency, false)
+        end as is_currency_consistent,
         coalesce(tms_withdrawal.has_incoming_transaction or tms_client_refund.has_incoming_transaction, false) as has_incoming_transaction,
         coalesce((i.refund_from_client_balance + i.deposit_refund_from_client_balance) > 0 and net_tms_cashout < 0, false) as is_possible_double_refund, /*if the invoice was both (i) refunded through TMS and (ii) sent to the client balance - it's a sceneraio where deel could have double paid the same refund statement*/
 
@@ -301,6 +308,7 @@ final as (
         account_currency,
         transaction_type,
         refund_source,
+        client_balance_currency,
         -- Numerics
         tms_fx_rate,
         settlement_amount,
