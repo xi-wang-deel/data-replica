@@ -6,6 +6,7 @@
     database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
     schema = 'information_mart',
     tags = ['people'],
+    enabled = false
     )
 }}
 

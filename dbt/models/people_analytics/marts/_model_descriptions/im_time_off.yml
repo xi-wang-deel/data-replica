@@ -36,62 +36,44 @@ models:
       - name: requested_at
         description: |
           {{ doc("dim_time_off_requests_source__requested_at") }}
-
-      - name: last_approved_at
-        description: |
-          {{ doc("dim_time_off_requests_source__last_approved_at") }}
-          
-      - name: entitlement_unit
-        description: |
-            {{ doc("dim_time_off_requests_source__entitlement_unit") }}
-          
-      - name: balance_tracking_type
-        description: |
-            {{ doc("dim_time_off_requests_source__balance_tracking_type") }}
-          
-      - name: tracking_cadence
-        description: |
-            {{ doc("dim_time_off_requests_source__tracking_cadence") }}
-
-      - name: requestor_worker_id
-        description: |
-            {{ doc("deel_time_off_requests__requestor_worker_id") }}
           
       - name: recipient_worker_id
         description: |
-            {{ doc("deel_time_off_requests__recipient_worker_id") }}
+            {{ doc("ddd_int_employment_terms__worker_id") }}
+        data_tests:
+          - dbt_utils.not_null_proportion:
+              at_least: 0.99
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
           
       - name: has_future_pto
         description: |
-            {{ doc("deel_time_off_requests__has_future_pto") }}
+            {{ doc("im_time_off__has_future_pto") }}
           
       - name: days_since_last_pto
         description: |
-            {{ doc("deel_time_off_requests__days_since_last_pto") }}
+            {{ doc("im_time_off__days_since_last_pto") }}
           
       - name: is_on_pto
         description: |
-            {{ doc("deel_time_off_requests__is_on_pto") }}
+            {{ doc("im_time_off__is_on_pto") }}
           
       - name: is_pto_request_this_week
         description: |
-            {{ doc("deel_time_off_requests__is_pto_request_this_week") }}
+            {{ doc("im_time_off__is_pto_request_this_week") }}
           
       - name: is_pto_request_this_month
         description: |
-            {{ doc("deel_time_off_requests__is_pto_request_this_month") }}
+            {{ doc("im_time_off__is_pto_request_this_month") }}
           
       - name: is_pto_request_this_year
         description: |
-            {{ doc("deel_time_off_requests__is_pto_request_this_year") }}
+            {{ doc("im_time_off__is_pto_request_this_year") }}
           
       - name: is_pto_request_this_quarter
         description: |
-            {{ doc("deel_time_off_requests__is_pto_request_this_quarter") }}
-          
-      - name: is_self_requested
-        description: |
-            {{ doc("deel_time_off_requests__is_self_requested") }}
+            {{ doc("im_time_off__is_pto_request_this_quarter") }}
 
       - name: preferred_name
         description: |
@@ -137,17 +119,13 @@ models:
         description: |
           {{ doc("deel_time_off_approvals__status") }}
 
-      - name: created_at
-        description: |
-          {{ doc("deel_time_off_approvals__created_at") }}
-
       - name: updated_at
         description: |
           {{ doc("deel_time_off_approvals__updated_at") }}
 
       - name: reviewer_worker_id
         description: |
-            {{ doc("deel_time_off_requests__requestor_worker_id") }}
+            {{ doc("ddd_int_employment_terms__worker_id") }}
 
       - name: reviewer_preferred_name
         description: |
@@ -155,11 +133,7 @@ models:
 
       - name: is_reviewer_manager
         description: |
-          {{ doc('deel_fact_time_off_approvals__is_reviewer_manager') }}
-
-      - name: is_recipient_reviewer
-        description: |
-          {{ doc('im_time_off__is_recipient_reviewer') }}
+          {{ doc('im_time_off__is_reviewer_manager') }}
 
       - name: contract_type_main
         description: |
@@ -168,3 +142,11 @@ models:
       - name: time_off_category
         description: |
           {{ doc('im_time_off__time_off_category') }}
+
+      - name: last_updated_at
+        description: |
+          {{ doc('im_time_off__last_updated_at') }}
+
+      - name: is_last_approval
+        description: |
+          {{ doc('im_time_off__is_last_approval') }}
