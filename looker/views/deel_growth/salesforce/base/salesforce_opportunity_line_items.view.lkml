@@ -341,6 +341,20 @@ view: salesforce_opportunity_line_items {
         else 'OTHER' end ;;
   }
 
+  dimension: line_item_list_price_dimension {
+    label: "$ List Price Dimension"
+    sql: ${TABLE}.line_item_list_price ;;
+    description: "Price the product is listed at (list_price_cpq_c in Salesforce)"
+    value_format_name: usd
+  }
+
+
+   dimension: entity_type {
+    description: "entity type on the opportunity product - (New - EOR/IC Transfer, New - New Employees, Existing Entity - Running Payroll )"
+    type: string
+    sql: ${TABLE}.entity_type;;
+  }
+
   measure: num_line_items {
     label: "# Line Items"
     type: count

@@ -1306,6 +1306,55 @@ This represents the latest date the client that the client can give Deel notice 
     description: "Boolean to track if an opportunity requires RFP."
     type: yesno
     sql: ${TABLE}.is_rfp_required;;
+ }
+
+  dimension: gp_forecast {
+    group_label: "Overlay"
+    description: "GP's version of Forecast Category"
+    type: string
+    sql: ${TABLE}.gp_forecast;;
+  }
+
+    dimension: gp_ae_comments {
+    group_label: "Overlay"
+    description: "GP AE's Comments/Next Steps"
+    type: string
+    sql: ${TABLE}.gp_ae_comments;;
+  }
+
+    dimension: deel_hr_forecast {
+    group_label: "Overlay"
+    description: "HR's version of Forecast Category"
+    type: string
+    sql: ${TABLE}.deel_hr_forecast;;
+  }
+
+    dimension: hr_ae_next_steps {
+    group_label: "Overlay"
+    description: "HR AE's Comments/Next Steps"
+    type: string
+    sql: ${TABLE}.hr_ae_next_steps;;
+  }
+
+    dimension: aligned_page {
+    group_label: "Overlay"
+    description: "Link to Aligned page"
+    type: string
+    sql: ${TABLE}.aligned_page;;
+  }
+
+    dimension: r_r_gp_to_obm_deck {
+    group_label: "Overlay"
+    description: "Link to GP to OBM Roles & Responsibilities Deck"
+    type: string
+    sql: ${TABLE}.r_r_gp_to_obm_deck;;
+  }
+
+    dimension: map_cp {
+    group_label: "Overlay"
+    description: "Link to MAP/CP"
+    type: string
+    sql: ${TABLE}.map_cp;;
   }
 
   ##########################
@@ -2055,7 +2104,14 @@ This represents the latest date the client that the client can give Deel notice 
       d_opportunity_close_date,
       period_component,
       is_aws_marketplace,
-      next_step
+      next_step,
+      gp_forecast,
+      gp_ae_comments,
+      deel_hr_forecast,
+      hr_ae_next_steps,
+      aligned_page,
+      r_r_gp_to_obm_deck,
+      map_cp
     ]
   }
 
@@ -2147,7 +2203,14 @@ This represents the latest date the client that the client can give Deel notice 
       closed_won_reason,
       closed_won_details,
       is_aws_marketplace,
-      next_step
+      next_step,
+      gp_forecast,
+      gp_ae_comments,
+      deel_hr_forecast,
+      hr_ae_next_steps,
+      aligned_page,
+      r_r_gp_to_obm_deck,
+      map_cp
       ]
   }
 
