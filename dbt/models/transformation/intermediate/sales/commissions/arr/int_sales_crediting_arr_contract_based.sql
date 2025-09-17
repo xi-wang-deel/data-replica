@@ -135,7 +135,7 @@ deel_it_contracts as (
             when product_category in ('laptop', 'desktop') and contract_type = 'rental' then 'deel_it_laptop_rental'
             when product_category in ('laptop', 'desktop') and contract_type = 'purchase' then 'deel_it_laptop_purchase'
         end as crediting_value_rule
-    from {{ ref('stg_hofy_s3__contracts') }}
+    from {{ ref('int_deel_it_contracts') }}
     where
         contract_type in ('rental', 'purchase')
         and product_category in ('laptop', 'desktop', 'mobile_device', 'tablet')

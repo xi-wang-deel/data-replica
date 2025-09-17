@@ -83,26 +83,12 @@ rental_contracts as (
 
 ),
 
-_rental_contract_statuses as (
+contract_statuses as (
 
     select
         contract_id,
-        status,
-        row_number() over (
-            partition by contract_id
-            order by created_at
-        ) as idx_contract_rentals_reversed
-    from {{ ref('stg_deel_it_public__rental_contracts') }}
-
-),
-
-rental_contract_statuses as (
-
-    select
-        contract_id,
-        status
-    from _rental_contract_statuses
-    where idx_contract_rentals_reversed = 1
+        contract_status
+    from {{ ref('int_deel_it_contract_statuses') }}
 
 ),
 
@@ -177,10 +163,7 @@ final as (
     select
         raw_contracts.id,
         raw_contracts.public_id,
-        coalesce(
-            rental_contract_statuses.status,
-            purchase_contracts.status
-        ) as contract_status,
+        contract_statuses.contract_status,
         raw_contracts.organization_id,
         coalesce(
             rental_contracts.billing_entity_id,
@@ -242,6 +225,8 @@ final as (
         variants.variant_price_rrp_usd,
         variants.variant_price_rrp_eur
     from raw_contracts
+        left join contract_statuses
+            on raw_contracts.id = contract_statuses.contract_id
         left join initial_rental_terms
             on raw_contracts.id = initial_rental_terms.contract_id
         left join term_and_conditions
@@ -250,8 +235,6 @@ final as (
             on raw_contracts.id = rental_length.contract_id
         left join rental_contracts
             on raw_contracts.id = rental_contracts.contract_id
-        left join rental_contract_statuses
-            on raw_contracts.id = rental_contract_statuses.contract_id
         left join purchase_contracts
             on raw_contracts.id = purchase_contracts.contract_id
         left join acquisition_channels
