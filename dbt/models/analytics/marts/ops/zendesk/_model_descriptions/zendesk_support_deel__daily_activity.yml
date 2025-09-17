@@ -45,6 +45,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_category") }}
 
+      - name: group_assigned_subcategory
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_subcategory") }}
+
       - name: assigned_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_assigned_agent_name") }}
@@ -179,5 +183,4 @@ models:
       - name: d_date
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__d_date") }}
-
 

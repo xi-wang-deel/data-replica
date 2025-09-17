@@ -43,6 +43,10 @@ The name of the group the ticket was assigned to at the end of the day.
 The category of the group the ticket was assigned to at the end of the day.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_subcategory %}
+The subcategory of the group the ticket was assigned to at the end of the day.
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__agent_activity_types %}
 A comma-separated list of activity types the agent performed on the ticket for that day (e.g., 'assigned', 'solved', 'comment').
 {% enddocs %}

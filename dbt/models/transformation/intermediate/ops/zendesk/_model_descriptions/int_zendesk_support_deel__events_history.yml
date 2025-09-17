@@ -92,6 +92,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel_events_history__event_assigned_group_category") }}
 
+      - name: event_assigned_group_subcategory
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_assigned_group_subcategory") }}
+
       - name: event_status
         description: |
           {{ doc("int_zendesk_support_deel_events_history__event_status") }}

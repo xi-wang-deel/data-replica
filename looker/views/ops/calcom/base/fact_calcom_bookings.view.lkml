@@ -42,7 +42,7 @@ view: fact_calcom_bookings {
   dimension: event_type_id {
     group_label: "1 - Booking Details"
     type: number
-    sql: ${TABLE}.event_type_id ;;
+    sql: ${TABLE}.event_id ;;
     description: "Identifier for the type of event associated with the booking."
   }
 

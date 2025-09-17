@@ -109,6 +109,14 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
     description: "Group category that was assigned to the ticket at the end of the day."
   }
 
+  dimension: eod_group_subcategory {
+    label: "Group Subcategory"
+    group_label: "Group"
+    type: string
+    sql: ${TABLE}.eod_group_subcategory ;;
+    description: "Group subcategory that was assigned to the ticket at the end of the day."
+  }
+
   dimension: business_unit {
     type: string
     sql: ${TABLE}.business_unit ;;

@@ -58,6 +58,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_category") }}
 
+      - name: eod_group_subcategory
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_subcategory") }}
+
       - name: business_unit
         description: |
           {{ doc("business_unit_zendesk_mapping__business_unit") }}
@@ -347,5 +351,4 @@ models:
       - name: is_agent_assigned
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__is_agent_assigned") }}
-
 

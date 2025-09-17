@@ -41,6 +41,7 @@ final as (
         a.eod_assigned_agent_name,
         a.eod_group_name,
         a.eod_group_category,
+        a.eod_group_subcategory,
         a.business_unit,
         a.primary_product_code,
         a.custom_product_team,

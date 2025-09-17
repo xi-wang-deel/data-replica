@@ -59,6 +59,10 @@ Name of the group assigned to the ticket at the time the event started
 Category of the group assigned to the ticket at the time the event started
 {% enddocs %}
 
+{% docs int_zendesk_support_deel_events_history__event_assigned_group_subcategory %} 
+Subategory of the group assigned to the ticket at the time the event started
+{% enddocs %}
+
 {% docs int_zendesk_support_deel_events_history__event_status %} 
 Status of the ticket at the time the event started
 {% enddocs %}

@@ -90,6 +90,12 @@ view: zendesk_support_deel__daily_activity {
       description: "Category (L1,L2, etc) of Group Assigned to the ticket at EOD"
     }
 
+    dimension: group_assigned_subcategory {
+      type: string
+      sql: ${TABLE}.group_assigned_subcategory ;;
+      description: "Subcategory of the group assigned to the ticket at EOD"
+    }
+
     dimension: assigned_agent {
       group_label: "Agent"
       type: string

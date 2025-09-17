@@ -285,6 +285,7 @@ last_daily_updates as ( -- gets the state of the ticket at the end of the day in
         event_assigned_group_id as assigned_group_id,
         event_assigned_group as assigned_group_name,
         event_assigned_group_category as assigned_group_category,
+        event_assigned_group_subcategory as assigned_group_subcategory,
         event_assigned_agent_name as assigned_user_name,
         event_assigned_agent_id as assigned_user_id
 
@@ -398,6 +399,7 @@ final as (
         daily_update.assigned_user_name as eod_assigned_agent_name,
         daily_update.assigned_group_name as eod_group_name,
         daily_update.assigned_group_category as eod_group_category,
+        daily_update.assigned_group_subcategory as eod_group_subcategory,
         t.business_unit,
         t.primary_product_code,
         t.custom_product_team,

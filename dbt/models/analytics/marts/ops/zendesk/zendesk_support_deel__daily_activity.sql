@@ -47,6 +47,7 @@ ticket_daily_metrics as ( -- retrieves all ticket day level metrics
         eod_group_name,
         eod_group_id,
         eod_group_category,
+        eod_group_subcategory,
         eod_assigned_agent_name,
         max(business_days_since_frt_first_breached_and_still_unreplied) as business_days_since_frt_first_breached_and_still_unreplied,
         max(business_days_since_nrt_first_breached_and_still_unreplied) as business_days_since_nrt_first_breached_and_still_unreplied,
@@ -94,6 +95,7 @@ final as (
         eod_status as status,
         eod_group_name as group_assigned,
         eod_group_category as group_assigned_category,
+        eod_group_subcategory as group_assigned_subcategory,
         eod_assigned_agent_name as assigned_agent,
 
         -- Numerics
