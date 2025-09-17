@@ -31,6 +31,7 @@ with final as (
 
         -- Booleans
         is_automatically_reconciled,
+        is_paygroup_invoice,
 
         -- Dates
 

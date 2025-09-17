@@ -66,6 +66,14 @@ automatically_reconciled as ( /* to obtain amounts that are automatically reconc
         and actor_type is null
 ),
 
+paygroup_child_invoice as (
+    select
+        distinct
+        parent_invoice_id
+    from {{ ref('int_child_invoices') }}
+    where type = 'PAYGROUP'
+),
+
 final as (
     select
         -- IDs
@@ -90,6 +98,7 @@ final as (
 
         -- Booleans
         ar.invoice_id is not null as is_automatically_reconciled,
+        iff(pc.parent_invoice_id is not null, true, false) as is_paygroup_invoice,
 
         -- Dates
 
@@ -108,6 +117,8 @@ final as (
             on
                 pta.invoice_id = ar.invoice_id
                 and pta.payments_transaction_id = ar.payment_transaction_id
+        left join paygroup_child_invoice as pc
+            on pc.parent_invoice_id = pta.invoice_id
 )
 
 select * from final

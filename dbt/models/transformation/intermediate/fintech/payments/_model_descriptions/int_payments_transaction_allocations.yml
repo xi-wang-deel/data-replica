@@ -83,3 +83,7 @@ models:
       - name: invoice_ref
         description: |
           {{ doc("int_invoice_payments_allocation__invoice_ref") }}
+
+      - name: is_paygroup_invoice
+        description: |
+          {{ doc("int_invoice_payments_allocation__is_paygroup_invoice") }}

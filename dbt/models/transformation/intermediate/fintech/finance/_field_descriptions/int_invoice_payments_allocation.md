@@ -179,3 +179,7 @@ Note from the allocation
 {% docs int_invoice_payments_allocation__invoice_ref %}
 Ref from the invoice
 {% enddocs %}
+
+{% docs int_invoice_payments_allocation__is_paygroup_invoice %}
+Indicates if it's a paygroup invoice
+{% enddocs %}
