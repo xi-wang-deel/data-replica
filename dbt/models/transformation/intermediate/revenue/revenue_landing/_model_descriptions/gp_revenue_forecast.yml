@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: gp_revenue_forecast
+    config:
+      group: revenue
+    description: | 
+      On this model, we have the int layer we store daily revenue forecast for regular fee (at single worker contract level) and for minimum fee (at entity level)
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: month_to_forecast
+        description: |
+          {{ doc("gp_revenue_forecast__month_to_forecast") }}
+
+      - name: forecast_day
+        description: |
+          {{ doc("gp_revenue_forecast__forecast_day") }}
+
+      - name: fee_type
+        description: |
+          {{ doc("gp_revenue_forecast__fee_type") }}
+
+      - name: unit_id
+        description: |
+          {{ doc("gp_revenue_forecast__unit_id") }}
+
+      - name: landing_forecast_amount_usd
+        description: |
+          {{ doc("gp_revenue_forecast__landing_forecast_amount_usd") }}

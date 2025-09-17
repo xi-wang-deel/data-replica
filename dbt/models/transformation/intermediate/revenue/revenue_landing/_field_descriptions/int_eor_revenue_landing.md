@@ -1,6 +1,6 @@
 # int_eor_revenue_landing
 
-{% docs # int_eor_revenue_landing__unique_key %}
+{% docs int_eor_revenue_landing__unique_key %}
 PK based on reporting date and contract id
 {% enddocs %}
 

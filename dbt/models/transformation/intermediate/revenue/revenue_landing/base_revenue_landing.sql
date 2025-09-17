@@ -26,6 +26,16 @@ with final as (
     {% if is_incremental() %}
         where current_date > (select max(partition_date) from {{ this }}) + 1
     {% endif %}
+
+    union all
+
+    select
+        *,
+        current_date - 1 as partition_date
+    from {{ ref('int_gp_revenue_landing') }}
+    {% if is_incremental() %}
+        where current_date > (select max(partition_date) from {{ this }}) + 1
+    {% endif %}
 )
 
 select *

@@ -21,24 +21,24 @@ models:
 
       - name: landing_forecast_month
         description: |
-          {{ doc("int_ic_revenue_landing__landing_forecast_month") }}
+          {{ doc("base_revenue_landing__landing_forecast_month") }}
 
       - name: contract_id
         description: |
-          {{ doc("int_ic_revenue_landing__contract_id") }}
+          {{ doc("base_revenue_landing__contract_id") }}
 
       - name: new_revenue_stream
         description: |
-          {{ doc("int_ic_revenue_landing__new_revenue_stream") }}
-
-      - name: landing_forecasted_at
-        description: |
-          {{ doc("int_ic_revenue_landing__landing_forecasted_at") }}
+          {{ doc("base_revenue_landing__new_revenue_stream") }}
 
       - name: landing_forecast_amount_usd
         description: |
-          {{ doc("int_ic_revenue_landing__landing_forecast_amount_usd") }}
+          {{ doc("base_revenue_landing__landing_forecast_amount_usd") }}
 
       - name: realized_revenue_usd
         description: |
-          {{ doc("int_ic_revenue_landing__realized_revenue_usd") }}
+          {{ doc("base_revenue_landing__realized_revenue_usd") }}
+
+      - name: partition_date
+        description: |
+          {{ doc("base_revenue_landing__partition_date") }}
