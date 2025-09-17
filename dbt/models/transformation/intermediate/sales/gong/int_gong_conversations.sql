@@ -12,20 +12,7 @@ with gong_meetings as (
     where
         start_datetime::date >= '2023-01-01'
         and is_canceled = false
-),
-
-gong_meetings_calls as (
-    select
-        conversation_key,
-        call_conversation_key,
-        call_id,
-        organizer_user_id,
-        title,
-        start_datetime::date as start_date,
-        updated_at
-    from gong_meetings
-    -- The conversation key of the call for the meeting. Null when there is no call associated with the meeting.
-    where call_conversation_key is not null
+    -- Remove duplicates (there may exist multiple meeting records per call)
     qualify
         row_number() over (
             partition by call_conversation_key
@@ -33,7 +20,7 @@ gong_meetings_calls as (
         ) = 1
 ),
 
-gong_calls_only as (
+gong_calls as (
     select *
     from {{ ref('stg_gong_data_cloud__calls') }}
     where
@@ -44,25 +31,27 @@ gong_calls_only as (
         and workspace_id = 6675085528863208102
 ),
 
-gong_all_calls as (
+calls_only as (
+    -- A call exists in calls but is not referenced by any meeting.
     select
-        coalesce(c.conversation_key, m.conversation_key) as conversation_key,
-        coalesce(c.conversation_id, m.call_id) as conversation_id,
-        coalesce(c.owner_id, m.organizer_user_id) as owner_id,
-        coalesce(c.title, m.title) as conversation_title,
-        coalesce(c.call_start_date, m.start_date) as conversation_start_date,
-        coalesce(c.updated_at, m.updated_at) as updated_at,
+        c.conversation_key,
+        c.conversation_id,
+        c.owner_id,
+        c.title as conversation_title,
+        c.call_start_date as conversation_start_date,
+        c.updated_at,
         c.call_spotlight_brief,
         c.call_spotlight_next_steps,
         true as is_call,
         false as is_meeting
-    from gong_meetings_calls as m
-        full join gong_calls_only as c
-            on m.call_conversation_key = c.conversation_key
+    from gong_calls as c
+        left join gong_meetings as m
+            on c.conversation_key = m.call_conversation_key
+    where m.call_conversation_key is null
 ),
 
--- 2. Add the meetings only (no call attributed)
-gong_meetings_only as (
+meetings_only as (
+    -- A meeting that has no call link.
     select
         conversation_key,
         call_id as conversation_id,
@@ -78,17 +67,33 @@ gong_meetings_only as (
     where call_conversation_key is null
 ),
 
-gong_conversations as (
-    select *
-    from gong_all_calls
-
-    union all
-
-    select *
-    from gong_meetings_only
+calls_and_meetings as (
+    select
+        c.conversation_key,
+        c.conversation_id,
+        coalesce(c.owner_id, m.organizer_user_id) as owner_id,
+        coalesce(c.title, m.title) as conversation_title,
+        coalesce(c.call_start_date, m.start_datetime::date) as conversation_start_date,
+        coalesce(c.updated_at, m.updated_at) as updated_at,
+        c.call_spotlight_brief,
+        c.call_spotlight_next_steps,
+        true as is_call,
+        true as is_meeting
+    from gong_calls as c
+    -- the status field in calls is the SoT for meetings
+        inner join gong_meetings as m
+            on c.conversation_key = m.call_conversation_key
 ),
 
--- 3. Enhance with details (call recording, attendees, and Salesforce account_id)
+gong_conversations as (
+    -- union all three buckets
+    select * from calls_only
+    union all
+    select * from meetings_only
+    union all
+    select * from calls_and_meetings
+),
+
 call_recordings as (
     select
         conversation_key,
@@ -194,7 +199,9 @@ distinct_accounts as (
 conversation_contexts as (
     select
         cc.conversation_key,
-        listagg(coalesce(cc.salesforce_account_name, org_by_id.account_name), ' | ') within group (order by cc.object_id) as salesforce_account_name_list,
+        listagg(
+            coalesce(cc.salesforce_account_name, org_by_id.account_name), ' | '
+        ) within group (order by cc.object_id) as salesforce_account_name_list,
         listagg(cc.object_id, ' | ') within group (order by cc.object_id) as salesforce_account_id_list,
         listagg(coalesce(org_by_id.organization_id, org_by_name.organization_id), ' | ') within group (order by cc.object_id) as organization_id_list
     from {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cc
