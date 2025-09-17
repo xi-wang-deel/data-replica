@@ -9,6 +9,7 @@ models:
       Model Description: This model stores the relationship between different JIRA ISSUES. Issues can be linked through several type of relationships (i.e; blocks , relates to, is cloned by, split from, must be completed after, clones, is implemented by, must be completed with, implements, reviews). Linked Issues can belong to different Projects or Boards.
 
     columns:
+      # IDs
       - name: unique_key
         data_tests:
           - unique
@@ -22,6 +23,7 @@ models:
         description: |
           {{ doc("stg_jira_deel__issue_link__related_issue_id") }}
 
+      # Strings
       - name: relationship
         description: |
           {{ doc("stg_jira_deel__issue_link__relationship") }}
@@ -37,3 +39,14 @@ models:
       - name: related_issue_project_key
         description: |
           {{ doc("fact_jira_issue_links__related_issue_project_key") }}
+
+      # Numerics
+
+      # Booleans
+
+      # Dates
+
+      # Timestamps
+
+      # Semi-structured data
+

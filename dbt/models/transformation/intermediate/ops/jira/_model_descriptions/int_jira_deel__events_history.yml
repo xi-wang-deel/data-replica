@@ -6,9 +6,11 @@ models:
       group: ops
     description: |
 
-      Model Description: Intermediate Table to track key fields historical changes validity in JIRA and the user that triggered the update. Usecase: monitor and optimize the handling time, response time for resolving JIRA issues within a team by analyzing historical events recorded in the JIRA system to identify patterns and bottlenecks in the workflow.
+      Model Description: Intermediate Table to track key fields historical changes validity in JIRA and the user that triggered the update. 
+      Usecase: monitor and optimize the handling time, response time for resolving JIRA issues within a team by analyzing historical events recorded in the JIRA system to identify patterns and bottlenecks in the workflow.
 
     columns:
+      ## IDs
       - name: unique_pk_id
         description: |
           {{ doc("base_jira_deel_field_history__unique_pk_id") }}
@@ -18,60 +20,74 @@ models:
 
       - name: issue_id
         description: |
-          {{ doc("stg_jira_deel__user__id") }}
+          Unique ID of the JIRA issue.
 
+      - name: event_assigned_user_id
+        description: |
+          Unique ID of the user assigned to the issue for this event.
+
+      - name: issue_key
+        description: |
+          Key of the JIRA issue (human-readable identifier).
+
+      ## Strings
       - name: event_category
         description: |
-          {{ doc("int_jira_deel_events_history__event_category") }}
+          Category of the event.
 
       - name: author_name
         description: |
-          {{ doc("int_jira_deel_events_history__author_name") }}
+          Name of the user who triggered the event.
 
       - name: event_starting_name
         description: |
-          {{ doc("int_jira_deel_events_history__event_starting_name") }}
+          Name of the starting event.
 
       - name: event_starting_value_raw
         description: |
-          {{ doc("stg_jira_deel__issue_field_history__value") }}
+          Raw value associated with the starting event.
 
       - name: event_starting_value_name
         description: |
-          {{ doc("int_jira_deel_events_history__event_starting_value_name") }}
+          Human-readable value name for the starting event.
 
       - name: event_ending_name
         description: |
-          {{ doc("int_jira_deel_events_history__event_ending_name") }}
+          Name of the ending event.
 
       - name: event_ending_value_raw
         description: |
-          {{ doc("int_jira_deel_events_history__event_ending_value_raw") }}
+          Raw value associated with the ending event.
 
       - name: event_ending_value_name
         description: |
-          {{ doc("int_jira_deel_events_history__event_ending_value_name") }}
+          Human-readable value name for the ending event.
 
       - name: event_status
         description: |
-          {{ doc("int_jira_deel_events_history__event_status") }}
-
-      - name: status_category
-        description: |
-          {{ doc("stg_jira_deel__status_category__name") }}
+          Status of the issue at the time of the event.
 
       - name: event_assignee
         description: |
-          {{ doc("int_jira_deel_events_history__event_assignee") }}
+          Name of the user assigned at the time of the event.
 
-      - name: event_category_activity_sequence_order_asc
+      - name: event_status_category
         description: |
-          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_asc") }}
+          Category of the status at the time of the event.
 
-      - name: event_category_activity_sequence_order_desc
+      - name: event_assigned_team
         description: |
-          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_desc") }}
+          Team assigned to the issue at the time of the event.
 
+      - name: event_issue_type
+        description: |
+          Type of the issue (e.g., Bug, Task, Story).
+
+      - name: event_ops_sd_subcategory
+        description: |
+          Ops Service Desk subcategory for the event.
+
+      ## Booleans
       - name: is_event_category_first_activity
         description: |
           {{ doc("int_jira_deel_events_history__is_event_category_first_activity") }}
@@ -80,22 +96,38 @@ models:
         description: |
           {{ doc("int_jira_deel_events_history__is_event_category_last_activity") }}
 
-      - name: event_started_at
+      ## Numerics
+      - name: event_category_activity_sequence_order_asc
         description: |
-          {{ doc("int_jira_deel_events_history__event_started_at") }}
+          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_asc") }}
 
-      - name: event_ended_at
+      - name: event_category_activity_sequence_order_desc
         description: |
-          {{ doc("int_jira_deel_events_history__event_ended_at") }}
-
-      - name: response_time_at
-        description: |
-          {{ doc("int_jira_deel_events_history__response_time_at") }}
+          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_desc") }}
+      
 
       - name: event_duration_in_seconds
         description: |
-          {{ doc("int_jira_deel_events_history__event_duration_in_seconds") }}
+          Duration of the event in seconds (difference between event_started_at and event_ended_at).
 
       - name: response_time_in_seconds
         description: |
-          {{ doc("int_jira_deel_events_history__response_time_in_seconds") }}
+          Time in seconds between the event start and the first response (minimum 0).
+
+      ## Dates
+
+      ## Timestamps
+      - name: event_started_at
+        description: |
+          Timestamp when the event started.
+
+      - name: event_ended_at
+        description: |
+          Timestamp when the event ended. Defaults to resolved_at or current_timestamp if null.
+
+      - name: response_time_at
+        description: |
+          Timestamp of the first response related to this event.
+
+
+      ## Semi-structured data

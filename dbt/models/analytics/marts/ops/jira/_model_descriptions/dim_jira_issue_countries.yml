@@ -9,16 +9,19 @@ models:
       Model Description: The "Dim Jira Issues Countries" table is like a neat list that keeps track of multiselect countries assigned to different tasks or issues in Jira. Each row represents a specific country attached to a Jira issue. This helps you see, at a glance, how many times a particular Country has been used across all your tasks.
 
     columns:
+      ## PK
       - name: pk
         description: 'Primary Key'
         data_tests:
           - unique
           - not_null
 
+      ## IDs
       - name: issue_id
         description: |
           {{ doc("stg_jira_deel__issue__issue_id") }}
 
+      ## Strings
       - name: issue_key
         description: |
           {{ doc("stg_jira_deel__issue__key") }}
@@ -34,3 +37,13 @@ models:
       - name: country_code_alpha_2
         description: |
           {{ doc("int_country__alpha_2") }}
+
+      ## Numerics
+
+      ## Booleans
+
+      ## Dates
+
+      ## Timestamps
+
+      ## Semi-structured data

@@ -9,8 +9,17 @@
 
 with labels as (
     select
+        -- IDs
         i.issue_id,
+
+        -- Strings
         i.value as label_value
+
+        -- Numerics
+        -- Booleans
+        -- Dates
+        -- Timestamps
+        -- Semi-structured data
     from
         {{ ref('stg_jira_deel__issue_multiselect_history') }} as i
     where

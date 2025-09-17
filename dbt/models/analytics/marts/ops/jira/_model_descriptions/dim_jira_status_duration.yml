@@ -6,11 +6,10 @@ models:
       group: ops
     description: |
 
-      DEV Owner: N/A
-
       Model Description: The "Dim Jira Status Duration " table calculates the hours & number of times a ticket spent in each status. Its primary function is to facilitate the easy display of durations for a JIRA issue in a specific status. This includes providing insights into the average or median time an issue remained in a particular status.
 
     columns:
+      ## IDs
       - name: issue_id
         description: |
           {{ doc("stg_jira_deel__issue__issue_id") }}
@@ -18,6 +17,8 @@ models:
           - unique
           - not_null
 
+      ## Numerics
+      # Duration in hours (including weekends)
       - name: total_hours_as_new
         description: |
           {{ doc("int_jira_deel_status_duration__total_hours_as_new") }}
@@ -190,6 +191,10 @@ models:
         description: |
           {{ doc("int_jira_deel_status_duration__total_hours_as_pending_entity_setup") }}
 
+      - name: total_hours_as_pending_future_pricing_update
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_hours_as_pending_future_pricing_update") }}
+
       - name: total_hours_as_rfp_team_to_execute
         description: |
           {{ doc("int_jira_deel_status_duration__total_hours_as_rfp_team_to_execute") }}
@@ -198,6 +203,7 @@ models:
         description: |
           {{ doc("int_jira_deel_status_duration__total_hours_as_any_pending_status") }}
 
+      # Duration in business hours (excluding weekends)
       - name: total_business_hours_as_new
         description: |
           {{ doc("int_jira_deel_status_duration__total_business_hours_as_new") }}
@@ -318,10 +324,6 @@ models:
         description: |
           {{ doc("int_jira_deel_status_duration__total_business_hours_as_not_started") }}
 
-      - name: total_business_hours_as_not_started
-        description: |
-          {{ doc("int_jira_deel_status_duration__total_business_hours_as_not_started") }}
-
       - name: total_business_hours_as_in_discovery
         description: |
           {{ doc("int_jira_deel_status_duration__total_business_hours_as_in_discovery") }}
@@ -374,6 +376,10 @@ models:
         description: |
           {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending_entity_setup") }}
 
+      - name: total_business_hours_as_pending_future_pricing_update
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending_future_pricing_update") }}
+
       - name: total_business_hours_as_rfp_team_to_execute
         description: |
           {{ doc("int_jira_deel_status_duration__total_business_hours_as_rfp_team_to_execute") }}
@@ -382,6 +388,7 @@ models:
         description: |
           {{ doc("int_jira_deel_status_duration__total_business_hours_as_any_pending_status") }}
 
+      # Duration in hours (after added to sprint)
       - name: total_hours_as_new_in_sprint
         description: |
           {{ doc("int_jira_deel_status_duration__total_hours_as_new_in_sprint") }}
@@ -398,6 +405,32 @@ models:
         description: |
           {{ doc("int_jira_deel_status_duration__total_hours_as_in_progress_in_sprint") }}
 
+      # Duration in seconds (for GSC)
+      - name: total_seconds_as_pending_requestor
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_pending_requestor") }}
+
+      - name: total_seconds_as_pending_customer
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_pending_customer") }}
+
+      - name: total_seconds_as_pending_another_team
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_pending_another_team") }}
+
+      - name: total_seconds_as_legal_review
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_legal_review") }}
+
+      - name: total_seconds_as_pending_entity_setup
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_pending_entity_setup") }}
+
+      - name: total_seconds_as_pending_future_pricing_update
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_pending_future_pricing_update") }}
+
+      # Total Times in a specific status
       - name: total_times_as_new
         description: |
           {{ doc("int_jira_deel_status_duration__total_times_as_new") }}

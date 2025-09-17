@@ -6,31 +6,22 @@ models:
       group: ops
     description: |
 
-      Model Description: This model stores all SLAs(service level agreements) with their most important metrics (i.e: breached time, remaining time, goal, etc). Teams can track how well they're meeting the level of service expected by their customers. Project admins can create SLA goals that specify the types of requests you want to track and the time it should take to resolve them. Only Service Desk Project SLAs are displayed in this table, team projects SLAs are not synced into Looker..
+      Model Description: This model stores all SLAs(service level agreements) with their most important metrics (i.e: breached time, remaining time, goal, etc). Teams can track how well they're meeting the level of service expected by their customers. Project admins can create SLA goals that specify the types of requests you want to track and the time it should take to resolve them. Only Service Desk Project SLAs are displayed in this table, team projects SLAs are not synced into Looker.
 
     columns:
+      # IDs
       - name: issue_id
         description: |
           {{ doc("stg_jira_deel__user__id") }}
         data_tests:
           - not_null
 
+      # Strings
       - name: sla_name
         description: |
           {{ doc("base_jira_deel_slas__sla_name") }}
 
-      - name: sla_start_time
-        description: |
-          {{ doc("base_jira_deel_slas__sla_start_time") }}
-
-      - name: sla_stop_time
-        description: |
-          {{ doc("base_jira_deel_slas__sla_stop_time") }}
-
-      - name: is_sla_breached
-        description: |
-          {{ doc("base_jira_deel_slas__is_sla_breached") }}
-
+      # Numerics
       - name: sla_goal_duration_hs
         description: |
           {{ doc("base_jira_deel_slas__sla_goal_duration_hs") }}
@@ -47,9 +38,41 @@ models:
         description: |
           {{ doc("base_jira_deel_slas__elapsed_time_calendar_hs_open") }}
 
+      - name: sla_occurrence_order_asc
+        description: |
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_asc") }}
+
+      - name: sla_occurrence_order_desc
+        description: |
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_desc") }}
+
+      # Booleans
+      - name: is_sla_breached
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_breached") }}
+
       - name: is_sla_paused
         description: |
           {{ doc("base_jira_deel_slas__is_sla_paused") }}
+
+      - name: is_sla_first_occurrence
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_first_occurrence") }}
+
+      - name: is_sla_last_occurrence
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_last_occurrence") }}
+
+      # Dates
+
+      # Timestamps
+      - name: sla_start_time
+        description: |
+          {{ doc("base_jira_deel_slas__sla_start_time") }}
+
+      - name: sla_stop_time
+        description: |
+          {{ doc("base_jira_deel_slas__sla_stop_time") }}
 
       - name: sla_breached_at
         description: |
@@ -63,22 +86,5 @@ models:
         description: |
           {{ doc("base_jira_deel_slas__first_comment_after_breach_at") }}
 
-      - name: sla_occurrence_order_asc
-        description: |
-          {{ doc("base_jira_deel_slas__sla_occurrence_order_asc") }}
+      # Semi-structured data
 
-      - name: sla_occurrence_order_desc
-        description: |
-          {{ doc("base_jira_deel_slas__sla_occurrence_order_desc") }}
-
-      - name: is_sla_first_occurrence
-        description: |
-          {{ doc("base_jira_deel_slas__is_sla_first_occurrence") }}
-
-      - name: is_sla_last_occurrence
-        description: |
-          {{ doc("base_jira_deel_slas__is_sla_last_occurrence") }}
-
-      - name: is_sla_to_be_filtered
-        description: |
-          {{ doc("base_jira_deel_slas__is_sla_to_be_filtered") }}

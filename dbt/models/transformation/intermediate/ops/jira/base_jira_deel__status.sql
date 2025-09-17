@@ -20,12 +20,22 @@ status_category as (
 
 final as (
     select
+        -- IDs
         status.id as status_id,
+        status.status_category_id,
+
+        -- Strings
         status.description as status_description,
         status.name,
         status.status_name,
-        status.status_category_id,
         status_category.name as status_category_name
+
+        -- Numerics
+        -- Booleans
+        -- Dates
+        -- Timestamps
+        -- Semi-structured data
+
 
     from
         status

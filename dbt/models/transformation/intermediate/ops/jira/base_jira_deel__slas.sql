@@ -155,10 +155,31 @@ first_status_update__and_comment_after_breach as (
 
 final as (
     select
+        -- IDs
         _slas.unique_key,
         _slas.issue_id,
+        breach_assignee.field_value_raw::string as sla_breach_assignee_id,
+
+        -- Strings
         _slas.sla_name,
         _slas.sla_category,
+        breach_assignee.field_value_name as sla_breach_assignee_name,
+
+        -- Numerics
+        rank() over (partition by _slas.issue_id, _slas.sla_name order by _slas.sla_start_time asc) as sla_occurrence_order_asc,
+        rank() over (partition by _slas.issue_id, _slas.sla_name order by _slas.sla_start_time desc) as sla_occurrence_order_desc,
+
+        -- Booleans
+        _slas.is_sla_paused,
+        _slas.sla_breached_at,
+        iff(sla_occurrence_order_asc = 1, true, false) as is_sla_first_occurrence,
+        iff(sla_occurrence_order_desc = 1, true, false) as is_sla_last_occurrence,
+        --filter_to_exclude_product_team_not_1st_interaction
+        iff(_slas.sla_name = 'Initial product review' and sla_occurrence_order_desc != 1, true, false) as is_sla_to_be_filtered,
+
+        -- Dates
+
+        -- Timestamps
         _slas.sla_start_time,
         _slas.sla_stop_time,
         _slas.is_sla_breached,
@@ -169,18 +190,8 @@ final as (
         _slas.elapsed_time_calendar_hs_open,
         _slas.elapsed_time_business_seconds_open,
         _slas.elapsed_time_calendar_seconds_open,
-        _slas.is_sla_paused,
-        _slas.sla_breached_at,
         after_breach.first_status_update_after_breach_at,
-        after_breach.first_comment_after_breach_at,
-        breach_assignee.field_value_raw::string as sla_breach_assignee_id,
-        breach_assignee.field_value_name as sla_breach_assignee_name,
-        rank() over (partition by _slas.issue_id, _slas.sla_name order by _slas.sla_start_time asc) as sla_occurrence_order_asc,
-        rank() over (partition by _slas.issue_id, _slas.sla_name order by _slas.sla_start_time desc) as sla_occurrence_order_desc,
-        iff(sla_occurrence_order_asc = 1, true, false) as is_sla_first_occurrence,
-        iff(sla_occurrence_order_desc = 1, true, false) as is_sla_last_occurrence,
-        --filter_to_exclude_product_team_not_1st_interaction
-        iff(_slas.sla_name = 'Initial product review' and sla_occurrence_order_desc != 1, true, false) as is_sla_to_be_filtered
+        after_breach.first_comment_after_breach_at
 
     from
         slas as _slas

@@ -5,21 +5,11 @@ models:
     config:
       group: ops
     description: |
-      Data Owner: Javier Gamboa
-
-      Slack Channel ID: 
-
-      DEV Owner: N/A
 
       This model stores all SLAs with their metrics.
 
     columns:
-      - name: issue_id
-        description: |
-          {{ doc("stg_jira_deel__issue__issue_id") }}
-        data_tests:
-          - not_null
-
+      ## IDs
       - name: unique_key
         description: |
           {{ doc("base_jira_deel_slas__unique_key") }}
@@ -27,22 +17,60 @@ models:
           - not_null
           - unique
 
+      - name: issue_id
+        description: |
+          {{ doc("stg_jira_deel__issue__issue_id") }}
+        data_tests:
+          - not_null
+
       - name: sla_breach_assignee_id
         description: |
           {{ doc("base_jira_deel_slas__sla_breach_assignee_id") }}
 
+      ## Strings
       - name: sla_name
         description: |
           {{ doc("base_jira_deel_slas__sla_name") }}
+
+      - name: sla_category
+        description: |
+          {{ doc("base_jira_deel_slas__sla_category") }}
 
       - name: sla_breach_assignee_name
         description: |
           {{ doc("base_jira_deel_slas__sla_breach_assignee_name") }}
 
-      - name: sla_breach_assignee_name
+      ## Numerics
+      - name: sla_occurrence_order_asc
         description: |
-          {{ doc("base_jira_deel_slas__sla_category") }}
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_asc") }}
 
+      - name: sla_occurrence_order_desc
+        description: |
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_desc") }}
+
+      ## Booleans
+      - name: is_sla_paused
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_paused") }}
+
+      - name: sla_breached_at
+        description: |
+          {{ doc("base_jira_deel_slas__sla_breached_at") }}
+
+      - name: is_sla_first_occurrence
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_first_occurrence") }}
+
+      - name: is_sla_last_occurrence
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_last_occurrence") }}
+
+      - name: is_sla_to_be_filtered
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_to_be_filtered") }}
+
+      ## Dates / Timestamps
       - name: sla_start_time
         description: |
           {{ doc("base_jira_deel_slas__sla_start_time") }}
@@ -59,6 +87,10 @@ models:
         description: |
           {{ doc("base_jira_deel_slas__sla_goal_duration_hs") }}
 
+      - name: sla_goal_duration_seconds
+        description: |
+          {{ doc("stg_jira_deel__sla__sla_goal_duration_seconds") }}
+
       - name: sla_remaining_time_hs
         description: |
           {{ doc("base_jira_deel_slas__sla_remaining_time_hs") }}
@@ -71,13 +103,13 @@ models:
         description: |
           {{ doc("base_jira_deel_slas__elapsed_time_calendar_hs_open") }}
 
-      - name: is_sla_paused
+      - name: elapsed_time_business_seconds_open
         description: |
-          {{ doc("base_jira_deel_slas__is_sla_paused") }}
+          {{ doc("stg_jira_deel__sla__elapsed_time_business_seconds_open") }}
 
-      - name: sla_breached_at
+      - name: elapsed_time_calendar_seconds_open
         description: |
-          {{ doc("base_jira_deel_slas__sla_breached_at") }}
+          {{ doc("stg_jira_deel__sla__elapsed_time_calendar_seconds_open") }}
 
       - name: first_status_update_after_breach_at
         description: |
@@ -87,38 +119,3 @@ models:
         description: |
           {{ doc("base_jira_deel_slas__first_comment_after_breach_at") }}
 
-      - name: sla_occurrence_order_asc
-        description: |
-          {{ doc("base_jira_deel_slas__sla_occurrence_order_asc") }}
-
-      - name: sla_occurrence_order_desc
-        description: |
-          {{ doc("base_jira_deel_slas__sla_occurrence_order_desc") }}
-
-      - name: is_sla_first_occurrence
-        description: |
-          {{ doc("base_jira_deel_slas__is_sla_first_occurrence") }}
-
-      - name: is_sla_last_occurrence
-        description: |
-          {{ doc("base_jira_deel_slas__is_sla_last_occurrence") }}
-
-      - name: is_sla_to_be_filtered
-        description: |
-          {{ doc("base_jira_deel_slas__is_sla_to_be_filtered") }}
-
-      - name: elapsed_time_business_seconds_open
-        description: |
-          {{ doc("stg_jira_deel__sla__elapsed_time_business_seconds_open") }}
-
-      - name: elapsed_time_calendar_seconds_open
-        description: |
-          {{ doc("stg_jira_deel__sla__elapsed_time_calendar_seconds_open") }}
-
-      - name: sla_goal_duration_seconds
-        description: |
-          {{ doc("stg_jira_deel__sla__sla_goal_duration_seconds") }}
-
-      - name: sla_remaining_time_seconds
-        description: |
-          {{ doc("stg_jira_deel__sla__sla_remaining_time_seconds") }}

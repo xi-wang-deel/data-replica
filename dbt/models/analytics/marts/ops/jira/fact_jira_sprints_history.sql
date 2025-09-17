@@ -23,23 +23,37 @@ with status_snapshot as (
 
 final as (
     select distinct
+        -- IDs
         spr_h.sprint_history_pk_id,
         spr_h.issue_id,
         spr_h.sprint_id,
-        spr_h.sprint_start_date,
-        spr_h.sprint_end_date,
-        spr_h.sprint_complete_date,
+
+        -- Strings
         spr_h.sprint_name,
         spr_h.sprint_name_or_current,
         spr_h.sprint_goal,
-        spr_h.is_last_sprint,
         spr_h.issue_sprint_status_closed,
         spr_h.issue_sprint_status_open,
         spr_h.issue_sprint_status_created,
-        spr_h.diff_to_newest_sprint,
-        spr_h.issue_added_during_sprint,
         status_b.status_update as status_beginning_sprint,
-        status_e.status_update as status_end_sprint
+        status_e.status_update as status_end_sprint,
+
+        -- Booleans
+        spr_h.is_last_sprint,
+        spr_h.issue_added_during_sprint,
+
+        -- Numerics
+        spr_h.diff_to_newest_sprint,
+
+        --Dates
+
+        -- Timestamps
+        spr_h.sprint_start_date,
+        spr_h.sprint_end_date,
+        spr_h.sprint_complete_date
+
+        -- Semi-structured data
+
     from
         {{ ref('int_jira_deel__sprints_history') }} as spr_h
         left join status_snapshot as status_b

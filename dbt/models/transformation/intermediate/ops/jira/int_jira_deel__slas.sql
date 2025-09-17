@@ -33,6 +33,7 @@ final as (
         slas.elapsed_time_calendar_seconds_open,
         slas.sla_occurrence_order_asc,
         slas.sla_occurrence_order_desc,
+
         -- Booleans
         slas.is_sla_breached,
         slas.is_sla_paused,

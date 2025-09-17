@@ -9,8 +9,10 @@
 
 with status_duration as (
     select
+        -- IDs
         issue_id,
 
+        -- Numerics
         -- Duration in hours (including weekends)
         total_hours_as_new,
         total_hours_as_backlog,

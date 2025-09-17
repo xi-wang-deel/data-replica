@@ -106,14 +106,18 @@ user_group_array as (
 
 final as (
     select
+
+        --IDs
         issues.issue_id,
-        issues.created_at,
-        issues.due_date as due_date,
+        issues.parent_id,
+        issues.creator as creator_id,
+        issues.assignee as assignee_id,
+        reporter.id as reporter_id,
+
+        -- Strings
         issues.key as issue_key,
         iff(project.key in ('IPO', 'HCP'), '#### - protected content', issues.summary) as issue_summary, -- People Analytics sensitive data, dont expose in mart/Looker
         issues.description as issue_description,
-        iff(status_category.name = 'Done', coalesce(issues.resolved, issues.status_category_changed), issues.resolved) as resolved_at,
-        issues.parent_id,
         resolution.name as resolution,
         project.key as project_key,
         project.project_name,
@@ -125,23 +129,33 @@ final as (
         issue_type.issue_type,
         replace(split(issue_type.issue_type, ' - ')[0]::text, ' ', '_') as custom_issue_type,
         request_type.name as form_name,
-        issues.creator as creator_id,
         creator.user_name as creator_name,
         creator.email as creator_email,
-        issues.assignee as assignee_id,
         assignee.user_name as assignee_name,
         assignee.email as assignee_email,
-        assignee.is_user_account_deactivated as is_assignee_account_deactivated,
         lead.user_name as lead_name,
-        reporter.id as reporter_id,
         reporter.user_name as reporter_name,
         reporter.email as reporter_email,
+
+        -- Numerics
+
+        -- Booleans
+        assignee.is_user_account_deactivated as is_assignee_account_deactivated,
         reporter.is_user_account_deactivated as is_reporter_account_deactivated,
         reporter_groups.user_groups as reporter_groups,
         iff(assignee_user_group.group_name in ('dev'), true, false) as is_user_group_dev,
         iff(reporter_user_group.group_name in ('Employee Experience', 'HR Experience'), true, false) as is_reporter_employee_experience,
-        multiselect_events.labels_array,
-        multiselect_events.first_sprint_added_time
+
+        -- Dates
+
+        -- Timestamps
+        issues.created_at,
+        issues.due_date as due_date,
+        iff(status_category.name = 'Done', coalesce(issues.resolved, issues.status_category_changed), issues.resolved) as resolved_at,
+        multiselect_events.first_sprint_added_time,
+
+        -- Semi-structured data
+        multiselect_events.labels_array
 
     from -- noqa: PRS
         issue as issues

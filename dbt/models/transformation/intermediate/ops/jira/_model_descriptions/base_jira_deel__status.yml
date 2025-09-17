@@ -9,10 +9,7 @@ models:
         This base model brings the status category onto the status model.
 
     columns:
-      - name: status_category_id
-        description: |
-          {{ doc("stg_jira_deel__status__status_category_id") }}
-
+      ## IDs
       - name: status_id
         description: |
           {{ doc("stg_jira_deel__status__id") }}
@@ -20,18 +17,30 @@ models:
           - unique
           - not_null
 
+      - name: status_category_id
+        description: |
+          {{ doc("stg_jira_deel__status__status_category_id") }}
+
+      ## Strings
+      - name: status_description
+        description: |
+          {{ doc("stg_jira_deel__status__description") }}
+
       - name: name
         description: |
           {{ doc("stg_jira_deel__status__name") }}
+
+      - name: status_name
+        description: |
+          {{ doc("stg_jira_deel__status__status_name") }}
 
       - name: status_category_name
         description: |
           {{ doc("stg_jira_deel__status_category__name") }}
 
-      - name: status_description
-        description: |
-          {{ doc("stg_jira_deel__status__description") }}
+      ## Numerics
+      ## Booleans
+      ## Dates
+      ## Timestamps
+      ## Semi-structured data
 
-      - name: status_name
-        description: |
-          {{ doc("stg_jira_deel__status__status_name") }}

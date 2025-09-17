@@ -9,6 +9,7 @@ models:
       Model Description: Base Issues table with basic joins to use key datapoints in intermediate tables & downstream models.
 
     columns:
+      ## IDs
       - name: issue_id
         description: |
           {{ doc("stg_jira_deel__issue__issue_id") }}
@@ -16,10 +17,23 @@ models:
           - unique
           - not_null
 
-      - name: created_at
+      - name: parent_id
         description: |
-          {{ doc("stg_jira_deel__issue__created_at") }}
+          {{ doc("stg_jira_deel__issue__parent_id") }}
 
+      - name: creator_id
+        description: |
+          {{ doc("stg_jira_deel__user__id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("base_jira_deel_issues__assignee_id") }}
+
+      - name: reporter_id
+        description: |
+          {{ doc("stg_jira_deel__user__id") }}
+
+      ## Strings
       - name: issue_key
         description: |
           {{ doc("stg_jira_deel__issue__key") }}
@@ -36,14 +50,6 @@ models:
         description: |
           {{ doc("stg_jira_deel__issue__resolution") }}
 
-      - name: resolved_at
-        description: |
-          {{ doc("stg_jira_deel__issue__resolved") }}
-
-      - name: due_date
-        description: |
-          {{ doc("stg_jira_deel__issue__due_date") }}
-
       - name: project_key
         description: |
           {{ doc("stg_jira_deel__project__key") }}
@@ -55,50 +61,6 @@ models:
       - name: project_category
         description: |
           {{ doc("stg_jira_deel__project_category__name") }}
-
-      - name: creator_name
-        description: |
-          {{ doc("stg_jira_deel__user__username") }}
-
-      - name: creator_email
-        description: |
-          {{ doc("stg_jira_deel__user__email") }}
-
-      - name: assignee_name
-        description: |
-          {{ doc("stg_jira_deel__user__username") }}
-
-      - name: assignee_email
-        description: |
-          {{ doc("stg_jira_deel__user__email") }}
-
-      - name: is_assignee_account_deactivated
-        description: |
-          {{ doc("stg_jira_deel__user__is_user_account_deactivated") }}
-
-      - name: lead_name
-        description: |
-          {{ doc("stg_jira_deel__user__username") }}
-
-      - name: reporter_id
-        description: |
-          {{ doc("stg_jira_deel__user__id") }}
-
-      - name: reporter_name
-        description: |
-          {{ doc("stg_jira_deel__user__username") }}
-
-      - name: reporter_email
-        description: |
-          {{ doc("stg_jira_deel__user__email") }}
-
-      - name: is_reporter_account_deactivated
-        description: |
-          {{ doc("stg_jira_deel__user__is_user_account_deactivated") }}
-
-      - name: is_user_group_dev
-        description: |
-          {{ doc("base_jira_deel_issues__is_user_group_dev") }}
 
       - name: priority
         description: |
@@ -124,30 +86,81 @@ models:
         description: |
           {{ doc("stg_jira_deel__issue__issue_type") }}
 
-      - name: parent_id
+      - name: form_name
         description: |
-          {{ doc("stg_jira_deel__issue__parent_id") }}
+          {{ doc("stg_jira_deel__request_type__name") }}
+
+      - name: creator_name
+        description: |
+          {{ doc("stg_jira_deel__user__username") }}
+
+      - name: creator_email
+        description: |
+          {{ doc("stg_jira_deel__user__email") }}
+
+      - name: assignee_name
+        description: |
+          {{ doc("stg_jira_deel__user__username") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("stg_jira_deel__user__email") }}
+
+      - name: lead_name
+        description: |
+          {{ doc("stg_jira_deel__user__username") }}
+
+      - name: reporter_name
+        description: |
+          {{ doc("stg_jira_deel__user__username") }}
+
+      - name: reporter_email
+        description: |
+          {{ doc("stg_jira_deel__user__email") }}
+
+      ## Numerics
+      ## (none listed in SQL)
+
+      ## Booleans
+      - name: is_assignee_account_deactivated
+        description: |
+          {{ doc("stg_jira_deel__user__is_user_account_deactivated") }}
+
+      - name: is_reporter_account_deactivated
+        description: |
+          {{ doc("stg_jira_deel__user__is_user_account_deactivated") }}
 
       - name: reporter_groups
         description: |
           {{ doc("stg_jira_deel__user_group__group_name") }}
 
-      - name: form_name
+      - name: is_user_group_dev
         description: |
-          {{ doc("stg_jira_deel__request_type__name") }}
+          {{ doc("base_jira_deel_issues__is_user_group_dev") }}
 
       - name: is_reporter_employee_experience
         description: |
           {{ doc("base_jira_deel_issues__is_reporter_employee_experience") }}
 
-      - name: labels_array
+      ## Dates / Timestamps
+      - name: created_at
         description: |
-          {{ doc("base_jira_deel_issues__labels_array") }}
+          {{ doc("stg_jira_deel__issue__created_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_jira_deel__issue__due_date") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("stg_jira_deel__issue__resolved") }}
 
       - name: first_sprint_added_time
         description: |
           {{ doc("base_jira_deel_issues__first_sprint_added_time") }}
 
-      - name: assignee_id
+      ## Semi-structured data
+      - name: labels_array
         description: |
-          {{ doc("base_jira_deel_issues__assignee_id") }}
+          {{ doc("base_jira_deel_issues__labels_array") }}
+

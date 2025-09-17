@@ -9,6 +9,7 @@ models:
       Model Description: Table to track key fields historical changes validity in JIRA and the user that triggered the update. Usecase: monitor and optimize the handling time, response time for resolving JIRA issues within a team by analyzing historical events recorded in the JIRA system to identify patterns and bottlenecks in the workflow.
 
     columns:
+      # IDs
       - name: unique_pk_id
         description: |
           {{ doc("base_jira_deel_field_history__unique_pk_id") }}
@@ -20,6 +21,7 @@ models:
         description: |
           {{ doc("stg_jira_deel__request__issue_id") }}
 
+      # Strings
       - name: event_category
         description: |
           {{ doc("int_jira_deel_events_history__event_category") }}
@@ -60,14 +62,11 @@ models:
         description: |
           {{ doc("int_jira_deel_events_history__event_status") }}
 
-      - name: status_category
-        description: |
-          {{ doc("stg_jira_deel__status_category__name") }}
-
       - name: event_assignee
         description: |
           {{ doc("int_jira_deel_events_history__event_assignee") }}
 
+      # Numerics
       - name: event_category_activity_sequence_order_asc
         description: |
           {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_asc") }}
@@ -76,6 +75,15 @@ models:
         description: |
           {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_desc") }}
 
+      - name: event_duration_in_seconds
+        description: |
+          {{ doc("int_jira_deel_events_history__event_duration_in_seconds") }}
+
+      - name: response_time_in_seconds
+        description: |
+          {{ doc("int_jira_deel_events_history__response_time_in_seconds") }}
+
+      # Booleans
       - name: is_event_category_first_activity
         description: |
           {{ doc("int_jira_deel_events_history__is_event_category_first_activity") }}
@@ -84,6 +92,7 @@ models:
         description: |
           {{ doc("int_jira_deel_events_history__is_event_category_last_activity") }}
 
+      # Timestamps
       - name: event_started_at
         description: |
           {{ doc("int_jira_deel_events_history__event_started_at") }}
@@ -96,10 +105,3 @@ models:
         description: |
           {{ doc("int_jira_deel_events_history__response_time_at") }}
 
-      - name: event_duration_in_seconds
-        description: |
-          {{ doc("int_jira_deel_events_history__event_duration_in_seconds") }}
-
-      - name: response_time_in_seconds
-        description: |
-          {{ doc("int_jira_deel_events_history__response_time_in_seconds") }}

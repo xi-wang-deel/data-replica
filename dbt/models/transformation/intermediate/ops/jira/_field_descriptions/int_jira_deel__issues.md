@@ -3394,7 +3394,7 @@ Source: JIRA  -customfield_10736-
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_deel_issues__hat_type_of_access_is_required_author_name %}
+{% docs int_jira_deel_issues__what_type_of_access_is_required_author_name %}
 Service Desk: User that Completed the field What Type of Access is Required. -
 label: What Type of Access is Required Author Name - 
 Source: JIRA  -customfield_10736- 

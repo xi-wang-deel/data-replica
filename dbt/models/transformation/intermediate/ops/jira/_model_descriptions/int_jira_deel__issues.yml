@@ -2356,7 +2356,7 @@ models:
 
       - name: what_type_of_access_is_required_author_name
         description: |
-          {{ doc("int_jira_deel_issues__hat_type_of_access_is_required_author_name") }}
+          {{ doc("int_jira_deel_issues__what_type_of_access_is_required_author_name") }}
 
       - name: reasons_for_handover
         description: |

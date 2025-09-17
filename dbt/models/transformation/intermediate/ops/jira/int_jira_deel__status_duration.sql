@@ -51,6 +51,12 @@
     'Sent to Vensure'
 ] %}
 
+{% set sprint_statuses = [
+    'New',
+    'Backlog',
+    'Blocked'
+] %}
+
 {% set gsc_statuses = [
 'Pending Requestor',
 'Pending Customer',
@@ -102,18 +108,24 @@ date_diff_calculation as (
 
 status_duration as (
     select
+
+        -- IDs
         issue_id,
 
+        -- Numerics
         -- Duration in hours (including weekends), business hours (excluding weekends), (including weekends) only after the issue is added to a sprint & counts
         {% for status in statuses %}
             sum(case when status = '{{ status }}' then date_diff_hours else 0 end)
                 as total_hours_as_{{ status|lower|replace(" ", "_")|replace("-", "_") }},
             sum(case when status = '{{ status }}' then date_diff_business_hours else 0 end)
                 as total_business_hours_as_{{ status|lower|replace(" ", "_")|replace("-", "_") }},
-            sum(case when status = '{{ status }}' then date_diff_hours_after_sprint_add else 0 end)
-                as total_hours_as_{{ status|lower|replace(" ", "_")|replace("-", "_") }}_in_sprint,
             count(case when status = '{{ status }}' then date_diff_hours else 0 end)
                 as total_times_as_{{ status|lower|replace(" ", "_")|replace("-", "_") }},
+        {% endfor %}
+
+        {% for status in sprint_statuses %}
+            sum(case when status = '{{ status }}' then date_diff_hours_after_sprint_add else 0 end)
+                as total_hours_as_{{ status|lower|replace(" ", "_")|replace("-", "_") }}_in_sprint,
         {% endfor %}
 
 

@@ -124,8 +124,6 @@ final as (
         m.event_issue_type,
         m.event_ops_sd_subcategory,
 
-        -- Numerics
-
         -- Booleans
 
         -- Dates
@@ -135,6 +133,8 @@ final as (
         coalesce(m.event_ended_at, ji.resolved_at, current_timestamp) as event_ended_at,
 
         min(co.created) as response_time_at,
+
+        -- Numerics
         timestampdiff('seconds', m.event_started_at, coalesce(m.event_ended_at, ji.resolved_at, current_timestamp)) as event_duration_in_seconds,
         iff(
             timestampdiff('seconds', m.event_started_at, response_time_at) < 0, 0,

@@ -9,12 +9,14 @@ models:
       Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring - Project Falcon.
 
     columns:
+      ## Primary key
       - name: key
         data_tests:
           - unique:
               where: "d_date >= current_date() - interval '30 days'"
           - not_null
 
+      ## IDs
       - name: issue_id
         description: |
           {{ doc("stg_jira_deel__issue__issue_id") }}
@@ -23,6 +25,7 @@ models:
         description: |
           {{ doc("stg_jira_deel__user__id") }}
 
+      ## Strings
       - name: status
         description: |
           {{ doc("int_jira_daily_activity__status") }}
@@ -47,6 +50,7 @@ models:
         description: |
           {{ doc("int_jira_daily_activity__assignee_email") }}
 
+      ## Numerics
       - name: d_day_number
         description: "Month Day number"
 
@@ -54,6 +58,7 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__days_open") }}
 
+      ## Booleans
       - name: is_tpt_sla_breached
         description: |
           {{ doc("int_jira_daily_activity__is_tpt_sla_breached") }}
@@ -74,5 +79,13 @@ models:
         description: |
           {{ doc("int_jira_daily_activity__is_solved") }}
 
+      - name: resolved_on_this_date
+        description: "True if the issue was resolved on this date"
+
+      ## Dates
       - name: d_date
         description: "Calendar Date"
+
+      ## Timestamps
+      ## Semi-structured data
+

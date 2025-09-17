@@ -9,6 +9,7 @@ models:
       Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring - Project Falcon.
 
     columns:
+      # Primary Key
       - name: key
         description: |
           {{ doc("int_jira_deel__agent_issues_daily_activity__unique_key") }}
@@ -16,6 +17,7 @@ models:
           - unique
           - not_null
 
+      # IDs
       - name: issue_id
         description: |
           {{ doc("stg_jira_deel__request__issue_id") }}
@@ -24,6 +26,7 @@ models:
         description: |
           {{ doc("stg_jira_deel__user__id") }}
 
+      # Strings
       - name: status
         description: |
           {{ doc("int_jira_daily_activity__status") }}
@@ -44,14 +47,15 @@ models:
         description: |
           {{ doc("int_jira_deel__agent_issues_daily_activity__eod_assigned_agent_name") }}
 
-      - name: assignee_id
-        description: |
-          {{ doc("int_jira_deel__agent_issues_daily_activity__eod_assigned_agent_id" ) }}
-
       - name: assignee_email
         description: |
           {{ doc("int_jira_daily_activity__assignee_email") }}
 
+      - name: linked_oshd_what_is_lacking_escalation_reasons
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__linked_oshd_what_is_lacking_escalation_reasons") }}
+
+      # Numerics
       - name: d_day_number
         description: "Month Day number"
 
@@ -59,9 +63,18 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__days_open") }}
 
+      # Booleans
       - name: is_tpt_sla_breached
         description: |
           {{ doc("int_jira_daily_activity__is_tpt_sla_breached") }}
+
+      - name: is_frt_breached
+        description: |
+          {{ doc("fact_jira__daily_activity__is_frt_breached") }}
+
+      - name: is_reply_time_breached
+        description: |
+          {{ doc("fact_jira__daily_activity__is_reply_time_breached") }}
 
       - name: is_created
         description: |
@@ -78,22 +91,18 @@ models:
       - name: is_solved
         description: |
           {{ doc("int_jira_daily_activity__is_solved") }}
-      
-      - name: is_reply_time_breached
-        description: |
-          {{ doc("fact_jira__daily_activity__is_reply_time_breached") }}
 
-      - name: is_frt_breached
-        description: |
-          {{ doc("fact_jira__daily_activity__is_frt_breached") }}
-          
       - name: was_escalated
         description: |
           {{ doc("fact_jira__daily_activity__was_escalated") }}
-          
+
+      # Dates
       - name: d_date
         description: "Calendar Date"
-      
-      - name: linked_oshd_what_is_lacking_escalation_reasons
-        description: |
-          {{ doc("int_jira_deel__agent_issues_daily_activity__linked_oshd_what_is_lacking_escalation_reasons") }}
+
+      # Timestamps
+      # (none)
+
+      # Semi-structured data
+      # (none)
+

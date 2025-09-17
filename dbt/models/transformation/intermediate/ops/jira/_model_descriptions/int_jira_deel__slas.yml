@@ -9,31 +9,39 @@ models:
       This model stores all SLAs with their metrics.
 
     columns:
+
+      # -- IDs
       - name: issue_id
         description: |
           {{ doc("stg_jira_deel__request__issue_id") }}
         data_tests:
           - not_null
 
+      - name: sla_breach_assignee_id
+        description: |
+          {{ doc("base_jira_deel_slas__sla_breach_assignee_id") }}
+
+      # -- Strings
       - name: sla_name
         description: |
           {{ doc("base_jira_deel_slas__sla_name") }}
 
-      - name: sla_start_time
+      - name: sla_category
         description: |
-          {{ doc("base_jira_deel_slas__sla_start_time") }}
+          {{ doc("base_jira_deel_slas__sla_category") }}
 
-      - name: sla_stop_time
+      - name: sla_breach_assignee_name
         description: |
-          {{ doc("base_jira_deel_slas__sla_stop_time") }}
+          {{ doc("base_jira_deel_slas__sla_breach_assignee_name") }}
 
-      - name: is_sla_breached
-        description: |
-          {{ doc("base_jira_deel_slas__is_sla_breached") }}
-
+      # -- Numerics
       - name: sla_goal_duration_hs
         description: |
           {{ doc("base_jira_deel_slas__sla_goal_duration_hs") }}
+
+      - name: sla_goal_duration_seconds
+        description: |
+          {{ doc("stg_jira_deel__sla__sla_goal_duration_seconds") }}
 
       - name: sla_remaining_time_hs
         description: |
@@ -47,21 +55,13 @@ models:
         description: |
           {{ doc("base_jira_deel_slas__elapsed_time_calendar_hs_open") }}
 
-      - name: is_sla_paused
+      - name: elapsed_time_business_seconds_open
         description: |
-          {{ doc("base_jira_deel_slas__is_sla_paused") }}
+          {{ doc("stg_jira_deel__sla__elapsed_time_business_seconds_open") }}
 
-      - name: sla_breached_at
+      - name: elapsed_time_calendar_seconds_open
         description: |
-          {{ doc("base_jira_deel_slas__sla_breached_at") }}
-
-      - name: first_status_update_after_breach_at
-        description: |
-          {{ doc("base_jira_deel_slas__first_status_update_after_breach_at") }}
-
-      - name: first_comment_after_breach_at
-        description: |
-          {{ doc("base_jira_deel_slas__first_comment_after_breach_at") }}
+          {{ doc("stg_jira_deel__sla__elapsed_time_calendar_seconds_open") }}
 
       - name: sla_occurrence_order_asc
         description: |
@@ -70,6 +70,15 @@ models:
       - name: sla_occurrence_order_desc
         description: |
           {{ doc("base_jira_deel_slas__sla_occurrence_order_desc") }}
+
+      # -- Booleans
+      - name: is_sla_breached
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_breached") }}
+
+      - name: is_sla_paused
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_paused") }}
 
       - name: is_sla_first_occurrence
         description: |
@@ -83,19 +92,29 @@ models:
         description: |
           {{ doc("base_jira_deel_slas__is_sla_to_be_filtered") }}
 
-      - name: elapsed_time_business_seconds_open
-        description: |
-          {{ doc("stg_jira_deel__sla__elapsed_time_business_seconds_open") }}
+      # -- Dates
 
-      - name: elapsed_time_calendar_seconds_open
+      # -- Timestamps
+      - name: sla_start_time
         description: |
-          {{ doc("stg_jira_deel__sla__elapsed_time_calendar_seconds_open") }}
+          {{ doc("base_jira_deel_slas__sla_start_time") }}
 
-      - name: sla_goal_duration_seconds
+      - name: sla_stop_time
         description: |
-          {{ doc("stg_jira_deel__sla__sla_goal_duration_seconds") }}
+          {{ doc("base_jira_deel_slas__sla_stop_time") }}
 
-      - name: sla_remaining_time_seconds
+      - name: sla_breached_at
         description: |
-          {{ doc("stg_jira_deel__sla__sla_remaining_time_seconds") }}
+          {{ doc("base_jira_deel_slas__sla_breached_at") }}
+
+      - name: first_status_update_after_breach_at
+        description: |
+          {{ doc("base_jira_deel_slas__first_status_update_after_breach_at") }}
+
+      - name: first_comment_after_breach_at
+        description: |
+          {{ doc("base_jira_deel_slas__first_comment_after_breach_at") }}
+
+      # -- Semi-structured data
+
 

@@ -296,6 +296,9 @@ final as (
             true, false
         ) as is_first_escalated_by_agent
 
+        -- Semi-structured data
+
+
     from
         date_spine
         -- ensures that issue ids are only joined on the days between the start and end date

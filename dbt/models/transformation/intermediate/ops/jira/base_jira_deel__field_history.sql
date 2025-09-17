@@ -140,6 +140,8 @@ joins as (
 
 final as (
     select
+
+        --IDs
         joins.unique_key as unique_pk_id,
         joins.issue_id,
         joins.author_id,
