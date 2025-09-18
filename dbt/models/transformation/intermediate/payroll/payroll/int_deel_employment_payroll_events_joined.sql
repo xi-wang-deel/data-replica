@@ -1,4 +1,4 @@
--- int_deel_employment_payroll_events_joined.sql
+-- int_deel_employment_payroll_events_joined
 
 {{
   config(
@@ -41,7 +41,7 @@ with final as (
         payroll_events.cycle_closed_at,
         payroll_events.payroll_event_created_at
 
-    from {{ ref('stg_deel_employment__epe') }} as epe
+    from {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
         inner join {{ ref('int_payroll_events') }} as payroll_events
             on epe.payroll_event_id = payroll_events.payroll_event_id
         left join {{ ref('stg_deel_employment__employments') }} as employment
@@ -51,4 +51,4 @@ with final as (
 select *
 from final
 --temp fix, discussion https://letsdeel.slack.com/archives/C06BXR86VJ7/p1758153429152429?thread_ts=1758152479.610579&cid=C06BXR86VJ7
-qualify row_number() over (partition by employment_payroll_event_id, employment_id order by 1 desc) = 1
+qualify row_number() over (partition by employment_id, payroll_event_id order by 1 desc) = 1
