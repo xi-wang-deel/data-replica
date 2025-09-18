@@ -11,9 +11,9 @@ with credits as (
         cau.* exclude (crediting_date),
         cau.crediting_date::timestamp_tz as t_crediting_date, --this is needed as the daily snapshot cannot have a data type change
         coalesce(rs.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        case 
+        case
             when cau.revenue_stream_id = '-1' then 'HRIS'
-            else rs.new_revenue_stream 
+            else rs.new_revenue_stream
         end as revenue_stream_name
     from {{ ref('int_sales_crediting_arr_union') }} as cau
         left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
@@ -54,16 +54,17 @@ valid_order_forms as (
         left join crediting_windows as cw
             on order_forms.account_id = cw.account_id
         left join {{ ref('int_salesforce_opportunities_daily') }} as opp
-            on order_forms.opportunity_id = opp.opportunity_id
+            on
+                order_forms.opportunity_id = opp.opportunity_id
                 and order_forms.won_date::date = opp.partition_date
     -- We consider as valid, all order forms signed before the CW end date
-    where 
+    where
         order_forms.won_date <= cw.crediting_window_end
         and order_forms.won_date is not null
         and order_forms.won_date::date >= '2025-07-01'
         -- Policy valid only for MM and SMB2 segments
         and (
-            cw.account_owner_segment = 'MM' 
+            cw.account_owner_segment = 'MM'
             or
             (cw.account_owner_segment = 'SMB' and cw.account_owner_sub_segment = 'SMB2')
         )
@@ -83,15 +84,16 @@ base as (
             rows between unbounded preceding and 1 preceding
         ) as prior_credits,
         vof.total_committed_revenue_usd
-            - coalesce(prior_credits, 0) as remaining_commitment,
+        - coalesce(prior_credits, 0) as remaining_commitment,
         least(
             crediting_arr,
             greatest(vof.total_committed_revenue_usd - coalesce(prior_credits, 0), 0)
         ) as adjusted_crediting_arr
     from credits as c
-    join valid_order_forms as vof
-        on c.organization_id = vof.organization_id
-            and c.primary_product_code = vof.primary_product_code
+        inner join valid_order_forms as vof
+            on
+                c.organization_id = vof.organization_id
+                and c.primary_product_code = vof.primary_product_code
                 and c.t_crediting_date::date >= vof.won_date
 ),
 
@@ -104,14 +106,15 @@ base_normalized as (
         base.revenue_stream_id,
         base.revenue_stream_name,
         base.crediting_value_rule,
-        base.adjusted_crediting_arr/12 as crediting_mrr,
+        base.adjusted_crediting_arr / 12 as crediting_mrr,
         base.t_crediting_date,
         base.primary_product_code,
         base.opportunity_owner_id
     from base
         left join {{ ref('stg_salesforce_deel__users') }} as users
             on base.opportunity_owner_id = users.user_id
-    where users.sales_role = 'AE' -- only AEs
+    where
+        users.sales_role = 'AE' -- only AEs
         and base.adjusted_crediting_arr > 0 -- only additional credits with value   
 ),
 
@@ -135,10 +138,26 @@ spec_year_filter as (
     having first_order_form_signed_date >= '2025-01-01'
 ),
 
+-- HRIS credits are only eligible if there is a Closed Won Opp and an HR Solutions Consultant is assigned
+hris_crediting_filter as (
+    select distinct bo.organization_id
+    from {{ ref('int_salesforce_opportunities') }} as opp
+        left join {{ ref('base_organization') }} as bo
+            on opp.account_id = bo.account_id
+    where
+        opp.stage_name in ('Closed Won', 'Onboarding')
+        and opp.opportunity_hr_solutions_consultant_id is not null
+        and bo.organization_id is not null
+),
+
 credits_validation as (
     select
         cr.*,
-        iff(syf.primary_product_code is not null, true, false) as is_valid_deal
+        case
+            when cr.crediting_value_rule != 'hris' and syf.primary_product_code is not null then true
+            when cr.crediting_value_rule = 'hris' and hcf.organization_id is not null then true
+            else false
+        end as is_valid_deal
     from credits as cr
         left join spec_year_filter as syf
             on
@@ -147,6 +166,8 @@ credits_validation as (
                     when cr.contract_category = 'gp' then 'gp'
                     when cr.crediting_value_rule = 'engage' then 'eng'
                 end) = syf.primary_product_code
+        left join hris_crediting_filter as hcf
+            on cr.organization_id = hcf.organization_id
 ),
 
 -- This stacks all Core cases with the filtered Spec cases
@@ -166,7 +187,7 @@ credits_core_sc as (
         primary_product_code,
         null as opportunity_owner_id,
         null as core_credit_id
-    from credits_validation    
+    from credits_validation
     -- Core AEs are skipped in HRIS SPIFF
     where
         crediting_value_rule != 'hris'
@@ -260,6 +281,7 @@ credits_core_sc as (
     where
         crediting_value_rule = 'hris'
         and t_crediting_date >= '2025-08-01' -- Policy only started on August 2025
+        and is_valid_deal = true
 
 ),
 
@@ -332,13 +354,13 @@ final as (
 
     -- dedup to deal with Core AE duplicates
     qualify row_number() over (
-        partition by 
-            coalesce(core_credit_id, uid), -- original Core record has core_credit_id, and the additonal stores the original uid as core_credit_id
-            crediting_owner_type,
+        partition by
+            coalesce(c.core_credit_id, c.uid), -- original Core record has core_credit_id, and the additonal stores the original uid as core_credit_id
+            c.crediting_owner_type,
             crediting_owner_user_id -- original Core and additional AE credit that have the same crediting_owner_user_id are duplicates that should be removed
-        order by 
-            (crediting_owner_subtype is not null),  -- prioritize original Core credit: crediting_owner_subtype null comes first
-            crediting_owner_subtype
+        order by
+            (c.crediting_owner_subtype is not null),  -- prioritize original Core credit: crediting_owner_subtype null comes first
+            c.crediting_owner_subtype
     ) = 1
 )
 
