@@ -1075,6 +1075,7 @@
     _Need help? Check out <https://wiki.deel.network/i/35349|"this article"> for the SOP and support contact details_
   model: alert_entities_to_adopt_parsing_engine
   slack_users_column: pim_slack_user_id
+  slack_users_column_type: array
 
 - name: alert_fintech_revenue_stream_anomaly
   owner: finance
