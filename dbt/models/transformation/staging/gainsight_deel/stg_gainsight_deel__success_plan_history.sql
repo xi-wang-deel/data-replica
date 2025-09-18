@@ -33,7 +33,9 @@ with final as (
   */
 )
 
-select *
+select
+    final.* exclude (monday_item_id_gc),
+    try_to_number(final.monday_item_id_gc) as monday_item_id_gc
 from final
 {% if is_incremental() %}
     where partition_date > (select max(partition_date) from {{ this }}) -- add this condition to avoid duplicates on consecutive runs for the daily DAG
