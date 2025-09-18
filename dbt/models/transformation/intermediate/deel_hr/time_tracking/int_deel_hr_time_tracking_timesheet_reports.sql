@@ -36,9 +36,8 @@ contracts as (
     select
         contract_id,
         contract_oid,
-        client_legal_entity_id as legal_entity_id,
-        organization_id,
-        org_country_full_name
+        payroll_legal_entity_id as legal_entity_id,
+        organization_id
     from {{ ref('int_contracts') }}
 ),
 
@@ -53,8 +52,7 @@ joined as (
         tr.records_count,
         tr.event_timestamp,
         c.legal_entity_id,
-        c.organization_id,
-        c.org_country_full_name
+        c.organization_id
     from timesheet_reports as tr
         inner join contracts as c on tr.contract_id = c.contract_oid
 ),

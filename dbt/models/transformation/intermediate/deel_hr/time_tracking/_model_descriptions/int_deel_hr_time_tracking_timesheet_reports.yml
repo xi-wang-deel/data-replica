@@ -26,7 +26,7 @@ models:
 
       - name: legal_entity_id
         description: |
-          {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
+          {{ doc("int_contracts__payroll_legal_entity_id") }}
 
       - name: organization_id
         description: |
@@ -51,10 +51,6 @@ models:
       - name: interpretation_category
         description: |
           {{ doc("int_deel_hr_time_tracking_timesheet_reports__interpretation_category") }}
-
-      - name: org_country_full_name
-        description: |
-          {{ doc("int_deel_hr_time_tracking_timesheet_reports__org_country_full_name") }}
 
       - name: records_count
         description: |

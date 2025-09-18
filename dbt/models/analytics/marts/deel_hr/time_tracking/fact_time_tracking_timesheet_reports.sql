@@ -47,11 +47,15 @@ aggregated as (
         sum(iff(interpretation_category = 'summary' and event_type = 'report_downloaded' and data_source = 'ADMIN', records_count, null))
             as count_timesheet_summary_admin_downloads,
 
-        -- product quality, failed_attempts
+        -- product quality
         sum(iff(interpretation_category = 'summary' and event_type = 'failed_attempts', 1, null)) as count_timesheet_summary_failed_attempts,
+        sum(iff(interpretation_category = 'summary' and event_type = 'generation_attempt', 1, null)) as count_timesheet_summary_generation_attempts,
         sum(iff(interpretation_category = 'late_approval' and event_type = 'failed_attempts', 1, null))
             as count_timesheet_late_approval_failed_attempts,
-        sum(iff(interpretation_category = 'on_call' and event_type = 'failed_attempts', 1, null)) as count_timesheet_on_call_failed_attempts
+        sum(iff(interpretation_category = 'late_approval' and event_type = 'generation_attempt', 1, null))
+            as count_timesheet_late_approval_generation_attempts,
+        sum(iff(interpretation_category = 'on_call' and event_type = 'failed_attempts', 1, null)) as count_timesheet_on_call_failed_attempts,
+        sum(iff(interpretation_category = 'on_call' and event_type = 'generation_attempt', 1, null)) as count_timesheet_on_call_generation_attempts
 
 
     from timesheet_reports

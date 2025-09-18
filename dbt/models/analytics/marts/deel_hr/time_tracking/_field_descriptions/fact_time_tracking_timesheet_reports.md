@@ -45,12 +45,20 @@ The count of distinct contracts categorized as 'late_approval' and processed dur
 The count of failed attempts for 'late_approval' records during the reporting month.
 {% enddocs %}
 
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_late_approval_generation_attempts %}
+The count of generation attempts for 'late_approval' records during the reporting month.
+{% enddocs %}
+
 {% docs fact_time_tracking_timesheet_reports__count_timesheet_on_call_contracts %}
 The count of distinct contracts categorized as 'on_call' and processed during the reporting month.
 {% enddocs %}
 
 {% docs fact_time_tracking_timesheet_reports__count_timesheet_on_call_failed_attempts %}
 The count of failed attempts for 'on_call' records during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_on_call_generation_attempts %}
+The count of generation attempts for 'on_call' records during the reporting month.
 {% enddocs %}
 
 {% docs fact_time_tracking_timesheet_reports__count_timesheet_summary_admin_downloads %}
@@ -63,6 +71,10 @@ The count of distinct contracts categorized as 'summary' and processed during th
 
 {% docs fact_time_tracking_timesheet_reports__count_timesheet_summary_failed_attempts %}
 The count of failed attempts for 'summary' records during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_summary_generation_attempts %}
+The count of generation attempts for 'summary' records during the reporting month.
 {% enddocs %}
 
 {% docs fact_time_tracking_timesheet_reports__count_timesheet_summary_prm_downloads %}

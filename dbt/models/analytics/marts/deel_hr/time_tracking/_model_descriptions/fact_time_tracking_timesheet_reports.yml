@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_late_approval_failed_attempts") }}
 
+      - name: count_timesheet_late_approval_generation_attempts
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_late_approval_generation_attempts") }}
+
       - name: count_timesheet_late_approval_records
         description: |
           {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_late_approval_records") }}
@@ -43,6 +47,10 @@ models:
       - name: count_timesheet_on_call_failed_attempts
         description: |
           {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_on_call_failed_attempts") }}
+
+      - name: count_timesheet_on_call_generation_attempts
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_on_call_generation_attempts") }}
 
       - name: count_timesheet_on_call_records
         description: |
@@ -59,6 +67,10 @@ models:
       - name: count_timesheet_summary_failed_attempts
         description: |
           {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_summary_failed_attempts") }}
+
+      - name: count_timesheet_summary_generation_attempts
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_summary_generation_attempts") }}
 
       - name: count_timesheet_summary_prm_downloads
         description: |
