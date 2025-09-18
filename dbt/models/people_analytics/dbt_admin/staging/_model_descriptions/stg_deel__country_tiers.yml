@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_deel__country_tiers
+    config:
+      group: people
+    description: |
+      This staging file is linked with a google sheet containing a list of countries and their tiers.
+    columns:
+      - name: country
+        description: |
+          {{ doc("stg_deel__country_tiers__country") }}
+
+      - name: tier
+        description: |
+          {{ doc("stg_deel__country_tiers__tier") }}

@@ -8,12 +8,11 @@ seeds:
     columns:
       - name: country
         description: |
-          {{ doc('country_tiers__country') }}
+          {{ doc('stg_deel__country_tiers__country') }}
         data_tests:
           - unique
           - not_null
 
       - name: tier
         description: |
-          {{ doc('country_tiers__tier') }}
-     
+          {{ doc('stg_deel__country_tiers__tier') }}

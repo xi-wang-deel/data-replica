@@ -11,7 +11,7 @@
 
 with final as (
     select *
-    from {{ ref('country_tiers') }}
+    from {{ ref('stg_deel__country_tiers') }}
 )
 
 select * from final
