@@ -319,6 +319,7 @@ class GitHubIngestionHook(BaseHook):
                     on b.repository:id::varchar = r.id
                 left join {self.snowflake_target_database}.{self.snowflake_target_schema}.commits c
                     on b.name = c.ref
+                where r.name not in ('Production_SFDC')
                 group by 1,2,3
                 having last_branch_commit > reference_timestamp
                 order by repository_name asc
