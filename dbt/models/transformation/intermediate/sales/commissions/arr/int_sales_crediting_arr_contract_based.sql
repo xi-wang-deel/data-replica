@@ -115,7 +115,7 @@ deel_it_first_fully_paid_invoice_by_contract as ( -- deel_it credits on contract
         min(i.paid_on::date) as invoice_paid_date
     from {{ ref('int_deel_it_invoice_entries') }} as e
 
-        left join {{ ref('stg_hofy_s3__invoices') }} as i
+        left join {{ ref('int_deel_it_invoices') }} as i
             on e.invoice_id = i.id
 
     where
