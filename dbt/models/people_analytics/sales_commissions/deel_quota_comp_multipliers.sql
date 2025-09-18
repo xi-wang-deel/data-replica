@@ -74,7 +74,7 @@ dim_date as (
 combined_users as (
     select *
     from daily_users
-    union
+    union all
     select
         d.date as partition_date,
         to_char(d.month_date, 'YYYY-MM') as month_date,
@@ -93,7 +93,7 @@ combined_users as (
         c.is_manager
     from dim_date as d
         cross join users_current as c
-    where d.date > (select max(partition_date) from daily_users) --only get the data from users_current after the last day in the daily_users
+    where d.date > (select max(du.partition_date) from daily_users as du) --only get the data from users_current after the last day in the daily_users
 ),
 
 /*================================================
@@ -101,11 +101,16 @@ combined_users as (
 ================================================*/
 bookings_attainment as (
     select
-        bm.crediting_date,
+        (
+            case
+                when date_trunc(month, bm.crediting_date) != bm.crediting_month or bm.crediting_date is null then bm.crediting_month else
+                    bm.crediting_date
+            end
+        )::date as crediting_date,
         uc.user_id as crediting_owner_id, --not all bookings have owner id, so we use email to map it
         'Bookings' as credit_type,
         case
-            when uc.sales_role = 'AE' and bm.product_credit_type = 'cross_sell' then'new_logo'
+            when uc.sales_role = 'AE' and bm.product_credit_type = 'cross_sell' then 'new_logo'
             else bm.product_credit_type
         end as credit_status,
         sum(bm.modified_credit) as attainment
@@ -121,13 +126,18 @@ bookings_attainment as (
 ================================================*/
 crediting_attainment as (
     select
-        credit_at as crediting_date,
-        crediting_owner_id,
+        (
+            case
+                when date_trunc(month, a.crediting_date) != a.crediting_month or a.crediting_date is null then a.crediting_month else a.crediting_date
+            end
+        )::date
+            as crediting_date,
+        a.credited_owner_id as crediting_owner_id,
         'ARR' as credit_type,
-        case when lower(credit_status) = 'new' then 'new_logo' else lower(credit_status) end as crediting_status,
-        sum(credited_arr) as attainment
-    from {{ ref('stg_deel_public__my_sales_arrs') }}
-    where is_credited
+        case when lower(a.credit_status) = 'new' then 'new_logo' else lower(a.credit_status) end as crediting_status,
+        sum(a.credited_arr) as attainment
+    from {{ ref('int_sales_my_sales_arrs') }} as a
+    where a.is_credited
     group by all
 ),
 
