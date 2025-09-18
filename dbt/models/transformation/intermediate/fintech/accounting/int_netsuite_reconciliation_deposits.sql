@@ -365,8 +365,8 @@ base_refunds as (
         l.is_same_quarter_deposit_refund,
 
         /* need to double check if we should use the amount of the credit note, or always use the deposits table as SoT*/
-        sum(rs.amount) as lc_amount,
-        sum(rs.amount_usd) as usd_amount,
+        sum(l.amount) as lc_amount,
+        sum(l.amount_usd) as usd_amount,
 
         l.invoice_id_array
 
@@ -604,6 +604,7 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
         end as rn_order_by,
         cb.contract_deposit_balance_lc,
         rf.is_paired as is_refund_tms_paired,
+        rf.is_credit_note_amount_lc_consistent as is_refund_statament_credit_note_amount_lc_consistent,
         iff(i.status = 'credited', true, ud.is_credited_deposit) as is_credited_deposit_fixed, /*shield cases where the invoice_id was replaced by the shield_invoice_id*/
         i.contract_id in (-218) and i.amount > 0 as is_refund_statement_with_positive_amount,
         cnr.invoice_id is not null as is_credit_note_without_refund_statement,
@@ -753,6 +754,9 @@ final as ( /* add categorical fields and booleans descriptions */
                             when
                                 is_lc_amount_approximate_match = false and is_ns_automated_creation = false
                                 then '02.02 match with issues: amount not matching | manual JE'
+                            when
+                                is_refund_statament_credit_note_amount_lc_consistent = false
+                                then '02.06 match with issues: refund <> credit note amount not consistent'
                             when invoice_status = 'open' then '02.05 match with issues: refund statement status = open'
                             when abs(ns_usd_amount) < 1 then '02.04 match with issues: abs(ns_usd_amount) < 1'
                             when
