@@ -102,30 +102,45 @@ explore: cs_csat {
 
 explore: cs_engagement {
   label: "CS Engagement"
-  view_label: "CS Engagement"
+  view_label: ">> 1.0. CS Engagement"
   always_filter:  {
     filters:  [reporting_timeframe: "month"]
   }
   sql_always_where: ${is_active_timeframe} ;;
   join: dim_organization {
-    view_label: "Organization"
+    view_label: "1.1. Organization"
     type: left_outer
     relationship: many_to_one
     sql_on: ${cs_engagement.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: csm {
-    view_label: "CSM"
+    view_label: "1.2. CSM"
     from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${cs_engagement.assigned_csm_owner_id} = ${csm.user_id} ;;
   }
   join: csm_manager {
-    view_label: "CSM Manager"
+    view_label: "1.3. CSM Manager"
     from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${csm.manager_id} = ${csm_manager.user_id} ;;
+  }
+  join: cs_workforce_management {
+    view_label: "1.4. CS Workforce Management"
+    type: left_outer
+    relationship: many_to_one
+    fields: [
+      cs_workforce_management.reporting_date,
+      cs_workforce_management.csm_id,
+      cs_workforce_management.is_csm_ramping_up,
+      cs_workforce_management.is_last_available_reporting_date
+    ]
+    sql_on:
+      ${cs_engagement.reporting_date} = ${cs_workforce_management.reporting_date}
+      and ${cs_engagement.account_csm_id} = ${cs_workforce_management.csm_id}
+    ;;
   }
 }
 
@@ -384,6 +399,23 @@ explore: fact_success_organization_monthly {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_success_organization_monthly.organization_id} = ${dim_organization.organization_id} ;;
+  }
+  join: cs_workforce_management {
+    view_label: "1.2. CS Workforce Management"
+    type: left_outer
+    relationship: many_to_one
+    fields: [
+      cs_workforce_management.reporting_date,
+      cs_workforce_management.reporting_month,
+      cs_workforce_management.csm_id,
+      cs_workforce_management.is_csm_ramping_up,
+      cs_workforce_management.is_last_available_reporting_date,
+      cs_workforce_management.is_last_available_reporting_date_of_month
+    ]
+    sql_on:
+      ${fact_success_organization_monthly.reporting_month_date} = dateadd('month', -1, date_trunc('month', to_date(${cs_workforce_management.reporting_date})))
+      and ${fact_success_organization_monthly.csm_id} = ${cs_workforce_management.csm_id}
+    ;;
   }
 }
 

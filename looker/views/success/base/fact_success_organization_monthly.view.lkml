@@ -76,6 +76,12 @@ view: fact_success_organization_monthly {
     description: "Salesforce user ID of the Account Onwer assigned to the organization on the current date."
   }
 
+  dimension: reporting_month_date {
+    type: date
+    sql: ${TABLE}.reporting_month ;;
+    hidden: yes
+  }
+
   dimension_group: reporting {
     type: time
     timeframes: [

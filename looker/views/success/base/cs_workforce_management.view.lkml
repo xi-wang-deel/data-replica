@@ -643,6 +643,14 @@ view: cs_workforce_management {
     description: "Flag indicating whether or not the Reporting Date is the last available (to be used as a filter in dashboards)."
   }
 
+  dimension: is_last_available_reporting_date_of_month {
+    group_label: "Booleans"
+    label: "Is Last Available Reporting Date (Of Month)"
+    type: yesno
+    sql: ${TABLE}.is_last_available_reporting_date_of_month ;;
+    description: "Flag indicating whether or not or not the Reporting Date is the latest available in the model for that month - should correspond to the last day of the month for past months and to the day before for the current month."
+  }
+
   dimension: is_long_term_pto {
     group_label: "Booleans"
     label: "Is Long-Term PTO"
