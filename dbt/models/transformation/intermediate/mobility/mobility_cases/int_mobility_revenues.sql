@@ -33,7 +33,7 @@ final as (
         coalesce(c.contract_type_main, 'no-contract') as contract_type_main,
         iff(c.contract_id is null, true, false) as is_revenue_without_contract,
         case
-            when contains(r.case_type_name, 'eor') or c.contract_type_main = 'eor' then 'eor'
+            when r.revenue_stream_id = 38 or contains(r.case_type_name, 'eor') or c.contract_type_main = 'eor' then 'eor'
             else 'standalone'
         end as standalone_eor_revenue
 
