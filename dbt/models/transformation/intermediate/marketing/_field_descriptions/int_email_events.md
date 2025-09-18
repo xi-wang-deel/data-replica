@@ -1,3 +1,5 @@
+# int_email_events
+
 {% docs int_email_events__source %}
 Source of email data, one of 'hubspot' / sendgrid
 {% enddocs %}
