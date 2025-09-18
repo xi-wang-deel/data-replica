@@ -13,7 +13,7 @@ snapshots:
         data_tests:
           - unique
           - not_null
-      
+
       - name: revenue_month
         description: |
           {{ doc("revenue_forecast_snapshot__revenue_month") }}
