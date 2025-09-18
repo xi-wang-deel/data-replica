@@ -85,7 +85,7 @@ organization_enriched as (
         isad.partition_date as reporting_date,
         isad.account_id,
         isad.account_date_id,
-        bo.organization_id,
+        isad.organization_id,
         lower(bo.name) as organization_name,
         lower(bo.account_owner_region) as organization_region,
         lower(bo.account_owner_sub_region) as organization_sub_region,
@@ -113,13 +113,8 @@ organization_enriched as (
         o.domestic_payroll_opportunities
 
     from {{ ref('int_salesforce_accounts_daily') }} as isad
-        inner join {{ ref('base_organization') }} as bo
-            on
-                isad.account_id = bo.account_id
-                and bo.account_id is not null
-        -- Joining frb to ensure we only look at the right orgs
-        inner join fact_revenues_base_orgs_filter as frb
-            on bo.organization_id = frb.organization_id
+        left join {{ ref('base_organization') }} as bo
+            on isad.organization_id = bo.organization_id
         left join salesforce_users as su1
             on bo.csm_id = su1.user_id
         left join salesforce_users as su2
@@ -136,6 +131,8 @@ organization_enriched as (
                 and isad.account_id = o.account_id
         left join {{ ref('dim_organization') }} as dorg
             on isad.account_id = dorg.account_id
+
+    where isad.organization_id is not null
 )
 
 select *
