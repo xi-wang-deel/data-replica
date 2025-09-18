@@ -532,9 +532,9 @@ explore: rpt_cs_headcount_planning {
 }
 
 explore: rpt_cs_ic_risk_smb_pooled {
-  label: "CS Risk IC SMB Pooled"
-  description: "This report is used to identify organizations at risk based on IC contract activity, historical max contracts, current active contracts and recent deactivation."
-  view_label: "CS Risk IC SMB Pooled"
+  label: "CS Risk SMB Pooled"
+  description: "This report is used to identify organizations at risk based on IC/EOR contract activity, historical max contracts, current active contracts and recent deactivation."
+  view_label: "CS Risk SMB Pooled"
 }
 
 explore: rpt_cs_onboarding_readiness {
