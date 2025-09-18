@@ -274,6 +274,42 @@ probation_periods as (
     from {{ ref('dim_eor_contracts') }}
 ),
 
+prp_cases as (
+    select
+        worker_id,
+        (case_type = 'Policy Violation' or case_type = 'Workplace Conflict') and case_status = 'Open' as has_open_investigation,
+        case_type = 'Performance > PIP' and case_status = 'Open' as is_currently_on_pip,
+        coalesce(case_type = 'Performance > PIP' and datediff(month, prp_closed_date, current_date) <= 6, false) as had_pip_in_last_6_months
+    from {{ ref('fact_prp_case_logs') }}
+    qualify row_number() over (partition by worker_id order by decode(case_status, 'Open', 1, 'Closed', 2, 'On Hold', 3) asc) = 1
+),
+
+last_2_pmc_scores as (
+    select distinct
+        pmc.worker_id,
+        iff(min(pmc.calibrated_score) over (partition by pmc.worker_id) <= 2, true, false) as has_received_1_or_2
+    from {{ ref('stg_employees__pmc_calibration_scores') }} as pmc
+    where pmc.cycle in (
+        select distinct s.cycle
+        from {{ ref('stg_employees__pmc_calibration_scores') }} as s
+        order by concat(regexp_substr(s.cycle, '\\b\\d{4}'), regexp_substr(s.cycle, 'Q(\\d)', 1, 1, 'e', 1))::number desc -- will get the reviews in the XY format, where X is the year and Y is the quarter number
+        limit 2 -- returns just the last 2 pmc cycles
+    )
+),
+
+workers_terminations as (
+    select
+        worker_id,
+        work_email,
+        team_member_full_name,
+        termination_date,
+        status,
+        iff(status in ('Open', 'HRBP'), true, false) as has_open_termination
+    from {{ ref('fact_workers_terminations') }}
+    where team_member_full_name != 'Noor Hayati binti Jimadi' --hotfix for duplicated Jira ticket. Will be removed after the ticket is fixed
+    qualify row_number() over (partition by team_member_full_name, worker_id, work_email order by termination_date desc) = 1 -- only gets the last entry
+),
+
 custom_fields_expanded as (
     select
         s.worker_id,
@@ -380,6 +416,9 @@ final as (
         t.termination_type,
         t.is_eligible_for_rehire,
         (coalesce(wi.contract_start_date, wi.worker_start_date) > current_date) as is_future_contract,
+        wt.has_open_termination,
+        wt.termination_date as requested_termination_end_date,
+        wt.status as tr_status,
 
         -- ## legal entity and company information ##
         wi.legal_entity_id,
@@ -620,6 +659,18 @@ final as (
             when passport_number is not null and ci.contract_type_main != 'ic' then passport_number
         end as tax_doc_number,
         ai.ssn,
+        coalesce(pc.has_open_investigation, false) as has_open_investigation,
+        coalesce(pc.is_currently_on_pip, false) as is_currently_on_pip,
+        coalesce(pc.had_pip_in_last_6_months, false) as had_pip_in_last_6_months,
+        coalesce(ps.has_received_1_or_2, false) as has_received_1_or_2,
+        not (
+            coalesce(pc.has_open_investigation, false)
+            or coalesce(pc.is_currently_on_pip, false)
+            or coalesce(pc.had_pip_in_last_6_months, false)
+            or coalesce(ps.has_received_1_or_2, false)
+            or last_date_of_work is not null
+        ) and months_in_current_role >= iff(wi.is_manager, 18, 12) as is_eligible_mobility,
+
         current_timestamp as loaded_at
 
     from workers_info as wi
@@ -667,6 +718,19 @@ final as (
             on wi.contract_id = pp.contract_oid
         left join final_custom_fields as fcf
             on wi.worker_id = fcf.worker_id
+        left join prp_cases as pc
+            on wi.worker_id = pc.worker_id
+        left join last_2_pmc_scores as ps
+            on wi.worker_id = ps.worker_id
+        left join workers_terminations as wt
+            on
+                case
+                    when wt.work_email is not null then trim(lower(wi.work_email)) = trim(lower(wt.work_email))
+                    when wt.worker_id is not null then wi.worker_id = wt.worker_id
+                    else trim(lower(wi.preferred_name)) = trim(lower(wt.team_member_full_name))
+                end
+
+                and wi.contract_start_date < wt.termination_date -- exclude the terminations when the worker was rehired
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(termination_end_date > wi.contract_start_date, true)

@@ -784,3 +784,24 @@ models:
       - name: eor_probation_period
         description: |
           {{ doc("stg_deel_public_eor__eor_sow__probation_period") }}
+
+      - name: has_open_investigation
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__has_open_investigation") }}
+
+      - name: is_currently_on_pip
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__is_currently_on_pip") }}
+
+      - name: had_pip_in_last_6_months
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__had_pip_in_last_6_months") }}
+
+      - name: has_received_1_or_2
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__has_received_1_or_2") }}
+
+      - name: is_eligible_mobility
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__is_eligible_mobility") }}
+

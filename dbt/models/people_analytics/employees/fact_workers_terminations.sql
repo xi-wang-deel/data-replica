@@ -16,6 +16,7 @@ with final as (
         team_member_full_name,
         work_email,
         termination_date,
+        status,
         case
             when summary ilike 'termination%' or summary ilike '%invol%' then 'Involuntary'
             when summary ilike 'resignation%' or summary ilike '%vol%' then 'Voluntary'
@@ -26,8 +27,7 @@ with final as (
         end as type
 
     from {{ ref('stg_deel__tr_tickets') }}
-
-    where status = 'Done (Access)'
+    where status != 'Cancel'
     qualify row_number() over (partition by team_member_full_name, worker_id, termination_date order by worker_id) = 1
 )
 

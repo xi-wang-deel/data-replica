@@ -1249,6 +1249,36 @@ view: dim_deel_employees_hris_cleaned {
     description: "The group based on the job level. E.g.: (Executive, People Manager, Support)"
   }
 
+  dimension: has_open_investigation {
+    type: yesno
+    sql: ${TABLE}.has_open_investigation ;;
+    description: "Indicates if the worker has an open investigation regarding Policy Violation or Workplace conflict"
+  }
+
+  dimension: is_currently_on_pip {
+    type: yesno
+    sql: ${TABLE}.is_currently_on_pip ;;
+    description: "Indicates if the worker is currently on PIP (Performance Improvement Plan)"
+  }
+
+  dimension: had_pip_in_last_6_months {
+    type: yesno
+    sql: ${TABLE}.had_pip_in_last_6_months ;;
+    description: "Indicates if the worker was on PIP in the last 6 months"
+  }
+
+  dimension: has_received_1_or_2 {
+    type: yesno
+    sql: ${TABLE}.has_received_1_or_2 ;;
+    description: "Indicates if the worker has received scores 1 or 2 in the last 2 PMCs"
+  }
+
+  dimension: is_eligible_mobility {
+    type: yesno
+    sql: ${TABLE}.is_eligible_mobility ;;
+    description: "Indicates if the worker is eligible for mobility"
+  }
+
 #}
 
 }

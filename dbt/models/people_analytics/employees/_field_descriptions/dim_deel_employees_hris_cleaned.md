@@ -59,3 +59,23 @@ The hierarchy structure of the managers, including the own worker as the first e
 {% docs dim_deel_employees_hris_cleaned__job_level_group %}
 The group based on the job level. E.g.: (Executive, People Manager, Support)
 {% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__has_open_investigation %}
+Indicates if the worker has an open investigation regarding Policy Violation or Workplace conflict
+{% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__is_currently_on_pip %}
+Indicates if the worker is currently on PIP (Performance Improvement Plan)
+{% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__had_pip_in_last_6_months %}
+Indicates if the worker was on PIP in the last 6 months
+{% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__has_received_1_or_2 %}
+Indicates if the worker has received scores 1 or 2 in the last 2 PMCs
+{% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__is_eligible_mobility %}
+Indicates if the worker is eligible for mobility
+{% enddocs %}

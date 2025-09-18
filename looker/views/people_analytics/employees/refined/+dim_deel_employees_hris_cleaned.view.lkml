@@ -738,6 +738,26 @@ view: +dim_deel_employees_hris_cleaned {
     group_label: "Miscellaneous / Other"
   }
 
+  dimension: has_open_investigation {
+    group_label: "Miscellaneous / Other"
+  }
+
+  dimension: is_currently_on_pip {
+    group_label: "Miscellaneous / Other"
+  }
+
+  dimension: had_pip_in_last_6_months {
+    group_label: "Miscellaneous / Other"
+  }
+
+  dimension: has_received_1_or_2 {
+    group_label: "Miscellaneous / Other"
+  }
+
+  dimension: is_eligible_mobility {
+    group_label: "Miscellaneous / Other"
+  }
+
   dimension_group: loaded_at {
     group_label: "Miscellaneous / Other"
   }
