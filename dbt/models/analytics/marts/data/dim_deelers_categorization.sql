@@ -35,14 +35,17 @@ with final as (
         department_route,
         case
             when department_top_level != 'COGS' then null -- ops department only relevant for COGS
-            when department_tier_3 = 'FinTech Operations'
-                then coalesce(nullif(department_tier_4, ''), 'FinTech Other')
+            when department_tier_3 = 'Customer Support & Services' or department_tier_2 = 'Customer Support & Services' -- CSS got renamed to CE but we want to backfill this on the ops side
+                then 'Customer Experience'
+            when department_tier_3 in ('FinTech Operations', 'FinTech')
+                then 'FinTech' -- this used to be split into Payment Ops/FinTech Support but have been combined into one
             when department_tier_2 in ('Customer Operations', 'Operations')
                 then nullif(department_tier_3, '')
             when department_tier_2 in ('Safeguard Global', 'Safeguard Pay')
                 then 'Payroll Operations'
             else nullif(department_tier_2, '')
         end as ops_department, -- replicated logic from fact_workers_daily_activity, we should move this upstream if possible
+
         team_name,
         manager_preferred_name,
         manager_work_email,

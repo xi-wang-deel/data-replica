@@ -173,7 +173,7 @@ payment_ops_events as (
     select
         profile_event_id::string as task_id,
         'profile_event_id' as task_id_type,
-        'Payment Operations' as team,
+        'FinTech' as team,
         team as operational_unit,
         type as task_type,
         null as task_subtype,

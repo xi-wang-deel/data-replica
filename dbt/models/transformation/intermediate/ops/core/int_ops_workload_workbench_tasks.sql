@@ -32,7 +32,13 @@ with int_workbench_tasks as (
         tasks.*,
         tasks.due_at as sla_target_at,
         (tasks.assignee_id is not null) as has_assignee_id,
-        iff(tasks.team_name = 'PaymentOps', 'Payment Operations', trim(tasks.team_name)) as team_name_cleaned,
+        case
+            when tasks.team_name = 'PaymentOps'
+                then 'FinTech'
+            when tasks.team_name like 'FinTech Support%'
+                then 'FinTech'
+            else trim(tasks.team_name)
+        end as team_name_cleaned,
         lower(replace(tasks.task_type_name, ' ', '_')) as task_type_name_cleaned,
         iff(tasks.is_task_completed, coalesce(tasks.sla_paused_at, tasks.completed_at), null) as resolution_time_end_at,
         coalesce(tasks.sla_started_at, least(tasks.moved_to_do_at, tasks.moved_in_progress_at), tasks.created_at) as resolution_time_start_at,

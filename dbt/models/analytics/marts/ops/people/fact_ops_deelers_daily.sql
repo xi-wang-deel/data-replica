@@ -13,8 +13,7 @@
     {
      'Customer Experience': ('Customer Support Specialist', 'Customer Support Country Specialist', 'Customer Support Client Specialist'),
      'FinCrime': ('Fincrime Operations Specialist',),
-     'FinTech Support': ('Fintech Support Specialist',),
-     'Payment Operations': ('Payment Operations Specialist',)
+     'FinTech': ('Fintech Support Specialist', 'Payment Operations Specialist')
     }
 %}
 

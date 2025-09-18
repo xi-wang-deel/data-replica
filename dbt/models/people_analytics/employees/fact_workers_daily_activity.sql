@@ -26,10 +26,10 @@ org_structure as (
     select
         *,
         case
-            when department_tier_3 = 'Customer Support & Services'
+            when department_tier_3 = 'Customer Support & Services' or department_tier_2 = 'Customer Support & Services' -- CSS got renamed to CE but we want to backfill this on the ops side
                 then 'Customer Experience'
-            when department_tier_3 = 'FinTech Operations'
-                then coalesce(nullif(department_tier_4, ''), 'FinTech Other')
+            when department_tier_3 in ('FinTech Operations', 'FinTech')
+                then 'FinTech' -- this used to be split into Payment Ops/FinTech Support but have been combined into one
             when department_tier_2 in ('Customer Operations', 'Operations')
                 then nullif(department_tier_3, '')
             when department_tier_2 in ('Safeguard Global', 'Safeguard Pay')

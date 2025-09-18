@@ -9,10 +9,10 @@
 {% set team_mapping = {
         'HRX': 'HR Experience',
         'Payroll': 'Payroll Operations',
-        'Payment Ops': 'Payment Operations',
+        'Payment Ops': 'FinTech',
         'GIX': 'Immigration & Mobility',
-        'FinTech': 'FinTech Support',
-        'Support': 'Customer Experience'
+        'Support': 'Customer Experience',
+        'FinTech Ops': 'FinTech'
 } %}
 
 with stg_slack_urgent_requests as (

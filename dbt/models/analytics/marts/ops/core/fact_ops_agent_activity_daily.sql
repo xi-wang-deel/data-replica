@@ -22,15 +22,7 @@ with final as (
         a.agent_department,
         a.agent_team,
         a.agent_job_title,
-        case -- this logic is replicated in fact_ops_headcount_support_rate, ideally we move it upstream to feed into both
-            when d.department_tier_3 = 'FinTech Operations'
-                then coalesce(nullif(d.department_tier_4, ''), 'FinTech Other')
-            when d.department_tier_2 in ('Customer Operations', 'Operations')
-                then nullif(d.department_tier_3, '')
-            when d.department_tier_2 in ('Safeguard Global', 'Safeguard Pay')
-                then 'Payroll Operations'
-            else nullif(d.department_tier_2, '')
-        end as ops_formatted_department,
+        d.ops_department as ops_formatted_department,
 
         -- Numerics
         a.zd_tickets_assigned,

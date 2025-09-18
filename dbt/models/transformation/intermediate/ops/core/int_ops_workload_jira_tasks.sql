@@ -118,8 +118,8 @@ fintech_operations_cases as (
     select
         issue_key::string as issue_id,
         case
-            when sop_team = 'Fintech Support' then 'FinTech Support'
-            when sop_team = 'Payments Operations' then 'Payment Operations'
+            when sop_team = 'Fintech Support' then 'FinTech'
+            when sop_team = 'Payments Operations' then 'FinTech'
         end as team, --reformatting the team name to match the standard (eventually this will be transitioned into a doc
         team as operational_unit,
         lower(replace(

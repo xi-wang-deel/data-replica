@@ -9,15 +9,6 @@
   )
 }}
 
-{% set active_support_roles =
-    {
-     'Customer Experience': ('Customer Support Specialist', 'Customer Support Country Specialist', 'Customer Support Client Specialist'),
-     'FinCrime': ('Fincrime Operations Specialist',),
-     'FinTech Support': ('Fintech Support Specialist',),
-     'Payment Operations': ('Payment Operations Specialist',)
-    }
-%}
-
 with fact_ops_deeler_headcount as (
     select
         *,
