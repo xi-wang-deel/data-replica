@@ -1,3 +1,5 @@
+--int_amplitude_cohere_deel__csat_events
+
 {{ config(
     materialized = 'table',
     schema = 'ops',

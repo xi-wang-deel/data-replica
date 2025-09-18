@@ -1,4 +1,4 @@
---int_zendesk_support_deel__satisfaction_rating.sql
+--int_zendesk_support_deel__satisfaction_rating
 
 {{ config(
     materialized = 'table',
@@ -12,11 +12,11 @@ zd_users as (
     from {{ ref('stg_zendesk_support_deel__users') }}
 ),
 
-amplitude_csat_events as (
+{#amplitude_csat_events as (
     select *
     from {{ ref('int_amplitude_cohere_deel__csat_events') }}
     where csat_score is not null
-),
+),#}
 
 legacy_csat_scores as (
     select *
@@ -37,7 +37,7 @@ joined as (
         csat_inserted_at
     from legacy_csat_scores
 
-    union all
+{#    union all
 
     select
         zendesk_ticket_id::string as ticket_id,
@@ -51,7 +51,7 @@ joined as (
         csat_score,
         created_at as csat_inserted_at
     from
-        amplitude_csat_events
+        amplitude_csat_events#}
 ),
 
 final as (

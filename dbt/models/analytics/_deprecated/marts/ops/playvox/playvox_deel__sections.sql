@@ -1,8 +1,10 @@
+--playvox_deel__sections.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "ops",
-    tags = ["playvox"],,
+    tags = ["playvox"],
     enabled = false
 ) }}
 
