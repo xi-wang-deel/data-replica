@@ -16,7 +16,7 @@ def get_github_ingestion_hook(github_credentials_secret: str) -> GitHubIngestion
         GitHubIngestionHook: An instance of GitHubIngestionHook
     """
 
-    github_credentials: str = Secrets.get_secret(github_credentials_secret)
+    github_credentials: dict = eval(Secrets.get_secret(github_credentials_secret))
 
     if not github_credentials:
         raise ValueError(f"GitHub credentials for '{github_credentials_secret}' not found.")
@@ -28,5 +28,7 @@ def get_github_ingestion_hook(github_credentials_secret: str) -> GitHubIngestion
         snowflake_target_database="RAW" if is_prod() else "DEV_RAW",
         snowflake_target_schema="GITHUB_STREAM",
         organization="letsdeel",
-        token=github_credentials
+        app_client_id=github_credentials.get("client_id"),
+        app_private_key=github_credentials.get("private_key"),
+        app_installation_id=github_credentials.get("installation_id")
     )

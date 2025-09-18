@@ -34,7 +34,7 @@ def main():
     @task
     def extract_github_repositories():
         github_hook: GitHubIngestionHook = get_github_ingestion_hook(
-            github_credentials_secret="GITHUB_INGESTION_AUTH_TOKEN"
+            github_credentials_secret="GITHUB_INGESTION_APP_CREDENTIALS"
         )
 
         return github_hook.extract_github_repositories()
@@ -42,7 +42,7 @@ def main():
     @task
     def extract_github_branches():
         github_hook: GitHubIngestionHook = get_github_ingestion_hook(
-            github_credentials_secret="GITHUB_INGESTION_AUTH_TOKEN"
+            github_credentials_secret="GITHUB_INGESTION_APP_CREDENTIALS"
         )
 
         return github_hook.extract_github_branches()
@@ -50,7 +50,7 @@ def main():
     @task
     def extract_github_commits():
         github_hook: GitHubIngestionHook = get_github_ingestion_hook(
-            github_credentials_secret="GITHUB_INGESTION_AUTH_TOKEN"
+            github_credentials_secret="GITHUB_INGESTION_APP_CREDENTIALS"
         )
 
         return github_hook.extract_github_commits()
@@ -58,7 +58,7 @@ def main():
     @task
     def load_github_repositories(snowflake_copy_pattern: str):
         github_hook: GitHubIngestionHook = get_github_ingestion_hook(
-            github_credentials_secret="GITHUB_INGESTION_AUTH_TOKEN"
+            github_credentials_secret="GITHUB_INGESTION_APP_CREDENTIALS"
         )
 
         return github_hook.load_snowflake_data(
@@ -71,7 +71,7 @@ def main():
     @task
     def load_github_branches(snowflake_copy_pattern: str):
         github_hook: GitHubIngestionHook = get_github_ingestion_hook(
-            github_credentials_secret="GITHUB_INGESTION_AUTH_TOKEN"
+            github_credentials_secret="GITHUB_INGESTION_APP_CREDENTIALS"
         )
 
         return github_hook.load_snowflake_data(
@@ -84,7 +84,7 @@ def main():
     @task
     def load_github_commits(snowflake_copy_pattern: str):
         github_hook: GitHubIngestionHook = get_github_ingestion_hook(
-            github_credentials_secret="GITHUB_INGESTION_AUTH_TOKEN"
+            github_credentials_secret="GITHUB_INGESTION_APP_CREDENTIALS"
         )
 
         return github_hook.load_snowflake_data(

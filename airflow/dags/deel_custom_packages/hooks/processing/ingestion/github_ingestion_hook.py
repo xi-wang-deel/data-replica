@@ -25,6 +25,11 @@ class GitHubIngestionHook(BaseHook):
     Args:
         organization (str): GitHub organization from where data will be fetched.
         token (str): GitHub Authentication Token.
+        app_client_id (str): The GitHub App Client ID in case the authentication is made
+            via GitHub App.
+        app_private_key (str): The GitHub App Private key in case the authentication is made
+            via GitHub App.
+        app_installation_id (str): The GitHub App installation id.
         snowflake_warehouse (str): Snowflake target warehouse.
         snowflake_role (str): Snowflake target role.
         snowflake_target_database (str): Snowflake target database.
@@ -39,11 +44,14 @@ class GitHubIngestionHook(BaseHook):
     def __init__(
         self,
         organization: str,
-        token: str,
         snowflake_warehouse: str,
         snowflake_role: str,
         snowflake_target_database: str,
         snowflake_target_schema: str,
+        token: str = None,
+        app_client_id: str = None,
+        app_private_key: str = None,
+        app_installation_id: str = None,
         snowflake_environment: str = "dev",
         ingestion_start_date: str = '2025-01-01 00:00:00+00:00'
     ):
@@ -64,7 +72,10 @@ class GitHubIngestionHook(BaseHook):
 
         self.github_graphql_hook = GitHubGraphQLApiHook(
             organization=self.organization,
-            api_token=token
+            api_token=token,
+            app_client_id=app_client_id,
+            app_private_key=app_private_key,
+            app_installation_id=app_installation_id
         )
 
     def __get_data_schema(self, snowflake_target_table: str, snowflake_target_stage: str) -> dict:

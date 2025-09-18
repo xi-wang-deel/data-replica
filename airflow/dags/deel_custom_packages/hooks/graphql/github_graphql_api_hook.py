@@ -1,3 +1,6 @@
+import jwt
+import time
+
 from datetime import datetime
 
 from deel_custom_packages.hooks.api_hook import BaseApiHook
@@ -11,12 +14,26 @@ class GitHubGraphQLApiHook(BaseApiHook):
     Args:
         organization (str): The GitHub organization from where the data will be fetched.
         api_token (str): The GitHub App or Personal Access Token.
+        app_client_id (str): The GitHub App Client ID in case the authentication is made
+            via GitHub App.
+        app_installation_id (str): The GitHub App Installation ID in case the authentication is made
+            via GitHub App.
+        app_private_key (str): The GitHub App Private key in case the authentication is made
+            via GitHub App.
 
     Returns:
         GitHubApiHook: An instance of GitHubApiHook.
     """
 
-    def __init__(self, organization: str, api_token: str, **kwargs):
+    def __init__(
+        self,
+        organization: str,
+        api_token: str = None,
+        app_client_id: str = None,
+        app_private_key: str = None,
+        app_installation_id: str = None,
+        **kwargs
+    ):
 
         super().__init__(
             host="https://api.github.com/graphql",
@@ -30,10 +47,72 @@ class GitHubGraphQLApiHook(BaseApiHook):
         self.organization = organization
 
         self.headers = self.__get_authorization_headers(
-            api_token=api_token
+            api_token=api_token,
+            app_client_id=app_client_id,
+            app_private_key=app_private_key,
+            app_installation_id=app_installation_id
         )
 
-    def __get_authorization_headers(self, api_token: str) -> dict:
+    def __generate_jwt(
+        self,
+        app_client_id: str,
+        app_private_key: str,
+        app_installation_id: str,
+        token_duration: int = 300
+    ) -> str:
+        """
+        This function generates GitHub Authentication JWT
+        for APP Credentials.
+
+        Args:
+            app_client_id (str): The GitHub App Client ID in case the authentication is made
+                via GitHub App.
+            app_installation_id (str): The GitHub App Installation ID in case the authentication is made
+                via GitHub App.
+            app_private_key (str): The GitHub App Private key in case the authentication is made
+                via GitHub App.
+        Returns:
+            str: A string containing the GitHub authentication token.
+        """
+
+        try:
+            token_issue_time: int = int(time.time())
+
+            jwt_payload: dict = {
+                'iat': token_issue_time,
+                'exp': token_issue_time + token_duration,
+                'iss': app_client_id
+            }
+
+            jwt_content: str = jwt.encode(
+                payload=jwt_payload,
+                key=app_private_key,
+                algorithm='RS256'
+            )
+
+            self.headers = {
+                "Authorization": f"Bearer {jwt_content}"
+            }
+
+            api_token: dict = self.post(
+                endpoint=f"https://api.github.com/app/installations/{app_installation_id}/access_tokens",
+                is_full_url=True
+            )
+
+            return api_token.get("token")
+        except Exception as ex:
+            raise RuntimeError(
+                f"It was not possible to generate the APP JWT Token, the issue was caused by {ex}"
+            )
+
+    def __get_authorization_headers(
+        self,
+        app_client_id: str = None,
+        app_private_key: str = None,
+        app_installation_id: str = None,
+        api_token: str = None,
+        token_duration: int = 300
+    ) -> dict:
         """
         A private function responsible for returning the Authorization headers
         used to call the GitHub GraphQL API.
@@ -44,6 +123,21 @@ class GitHubGraphQLApiHook(BaseApiHook):
         Returns:
             dict: A dictionary containing the Authorization Headers.
         """
+
+        if app_client_id and app_private_key and app_installation_id:
+            api_token = self.__generate_jwt(
+                app_client_id=app_client_id,
+                app_private_key=app_private_key,
+                app_installation_id=app_installation_id,
+                token_duration=token_duration,
+            )
+        elif api_token:
+            api_token = api_token
+        else:
+            raise RuntimeError(
+                "No valid credentials were provided, please provide at least an API "
+                "Token or the App Credentials."
+            )
 
         return {
             "Authorization": f"Bearer {api_token}"
