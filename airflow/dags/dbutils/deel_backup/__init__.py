@@ -26,7 +26,7 @@ KUBERNETES_NAMESPACE = "backups"
 CLUSTER_NAME = "deel-prod"
 k8s_config = {
     'namespace': KUBERNETES_NAMESPACE,
-    'image': 'bitnami/kubectl:latest',
+    'image': 'rancher/kubectl:v1.28.0',
     'get_logs': True,
     'cluster_name': CLUSTER_NAME,
     'in_cluster': False,
@@ -34,6 +34,7 @@ k8s_config = {
     'node_selector': {"karpenter.sh/nodepool": "airflow-mwaa-fleet"},
     'image_pull_policy': "Always",
     'on_finish_action': "delete_pod",
+    'startup_timeout_seconds': 600,
     'tolerations': [
         k8s.V1Toleration(key="airflow-mwaa-fleet", operator="Equal", value="true", effect="NoSchedule")
     ],
