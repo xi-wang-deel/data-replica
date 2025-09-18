@@ -6,7 +6,15 @@
     tags = ['hourly']
 ) }}
 
-with final as (
+with source as (
+    select
+        * exclude (details),
+        parse_json(details) as details
+    from {{ source('deel_mobility_stream', 'visa_wait_list_requests') }}
+    where "_meta/op" != 'd'
+),
+
+final as (
     select
         --ids
         id as visa_wait_list_request_id,
@@ -25,15 +33,15 @@ with final as (
         start_date,
 
         --timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         --semi-structured
         details
 
-    from {{ source('deel_mobility', 'visa_wait_list_requests') }}
-    where _fivetran_deleted = false
+    from source
+
 )
 
 select *

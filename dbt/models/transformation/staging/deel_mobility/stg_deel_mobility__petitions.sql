@@ -29,14 +29,14 @@ with final as (
         --dates
 
         --timestamps
-        created_at,
-        updated_at,
-        deleted_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at
 
         --semi-structured
 
-    from {{ source('deel_mobility', 'petitions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_mobility_stream', 'petitions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

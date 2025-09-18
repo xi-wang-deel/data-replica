@@ -22,13 +22,13 @@ with final as (
         is_internal,
 
         --timestamps
-        last_assigned_at,
-        inactive_expiration_date,
-        created_at,
-        updated_at,
-        _fivetran_synced
-    from {{ source('deel_mobility', 'agents') }}
-    where _fivetran_deleted = false
+        last_assigned_at::timestamp_ntz as last_assigned_at,
+        inactive_expiration_date::timestamp_ntz as inactive_expiration_date,
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_mobility_stream', 'agents') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -25,15 +25,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_mobility', 'country_requirement_processes') }}
+    from {{ source('deel_mobility_stream', 'country_requirement_processes') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

@@ -1,33 +1,18 @@
 version: 2
 
 sources:
-  - name: deel_mobility
+  - name: deel_mobility_stream
     database: raw
     tables:
       - name: activity_events
       - name: agents
-      - name: companies
-      - name: contracts
-      - name: notification_events
       - name: profiles
-      - name: quotes
       - name: quote_items
       - name: quote_item_types
       - name: quote_categories
       - name: quote_item_type_categories
       - name: subscriptions
-      - name: support_requests
-      - name: visas
-      - name: visa_applicants
-      - name: visa_applicant_documents
-      - name: visa_applications
-      - name: visa_immigration_assessments
-      - name: visa_immigration_assessment_questions
-      - name: visa_quotes
-      - name: visa_types
-      - name: work_authorization_verifications
       - name: visa_wait_list_requests
-      - name: visa_requirements
       - name: applications
       - name: cases
       - name: case_types
@@ -70,3 +55,22 @@ sources:
       - name: petition_section_ai_items
       - name: petition_section_section_item_ai_joins
       - name: petition_section_item_ai_groups
+
+  - name: deel_mobility
+    database: raw
+    tables:
+      - name: companies
+      - name: contracts
+      - name: notification_events
+      - name: quotes
+      - name: support_requests
+      - name: visa_applicant_documents
+      - name: visa_applicants
+      - name: visa_applications
+      - name: visa_immigration_assessment_questions
+      - name: visa_immigration_assessments
+      - name: visa_quotes
+      - name: visa_requirements
+      - name: visa_types
+      - name: visas
+      - name: work_authorization_verifications

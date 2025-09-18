@@ -13,9 +13,12 @@
 with source as (
     select
         *
-        rename (id as document_type_id)
-    from {{ source('deel_mobility', 'document_types') }}
-    where _fivetran_deleted = false
+        exclude (support_type, requirements, uscis_filing_addresses) rename (id as document_type_id),
+        {{ fivetran_estuary_variant_mapping('uscis_filing_addresses') }} as uscis_filing_addresses,
+        {{ fivetran_estuary_variant_mapping('support_type') }} as support_type,
+        {{ fivetran_estuary_variant_mapping('requirements') }} as requirements
+    from {{ source('deel_mobility_stream', 'document_types') }}
+    where "_meta/op" != 'd'
 ),
 
 country_support as (
@@ -77,9 +80,9 @@ final as (
         array_contains('SELF_SPONSORED'::variant, source.support_type) as visa_supports_self_sponsored,
 
         -- Timestamps
-        source.created_at,
-        source.updated_at,
-        source._fivetran_synced,
+        source.created_at::timestamp_tz as created_at,
+        source.updated_at::timestamp_tz as updated_at,
+        source._record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
         requirements.fees_json

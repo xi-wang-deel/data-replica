@@ -6,7 +6,16 @@
     tags = ['hourly']
 ) }}
 
-with final as (
+with source as (
+    select
+        * exclude (management_fee, management_fee_local_currency),
+        parse_json(management_fee) as management_fee,
+        parse_json(management_fee_local_currency) as management_fee_local_currency
+    from {{ source('deel_mobility_stream', 'subscriptions') }}
+    where "_meta/op" != 'd'
+),
+
+final as (
     select
         --ids
         id as subscription_id,
@@ -23,11 +32,10 @@ with final as (
         management_fee_local_currency['currency']::varchar as management_fee_local_currency,
 
         --timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
-    from {{ source('deel_mobility', 'subscriptions') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from source
 )
 
 select *

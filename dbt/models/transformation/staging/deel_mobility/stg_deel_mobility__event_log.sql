@@ -12,21 +12,21 @@ with final as (
         --ids
         id as event_id,
         process_id,
-        profile_id,
+        null::varchar as profile_id,
 
         --strings
-        type,
+        null::varchar as type,
 
         --timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced,
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- semi-structured
-        details
+        parse_json(details) as details
 
-    from {{ source('deel_mobility', 'activity_events') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_mobility_stream', 'activity_events') }}
+    where "_meta/op" != 'd'
 )
 
 select *

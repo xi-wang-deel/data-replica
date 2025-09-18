@@ -17,13 +17,13 @@ with final as (
         case_type_id,
         contract_oid,
         applicant_id,
-        organization_id,
+        organization_id::text as organization_id,
         updated_by as updated_by_id,
         new_case_id,
-        draft_contract_oid,
+        null::varchar as draft_contract_oid,
         created_by as created_by_id,
         visa_type_id,
-        team_id,
+        null::varchar as team_id,
         old_process_id,
         current_process_id,
         paralegal_agent_id,
@@ -58,18 +58,18 @@ with final as (
         expected_completion_date::date as expected_completion_date,
         -- Timestamps
 
-        created_at,
-        updated_at,
-        closed_at,
-        hidden_at,
-        deleted_at,
-        salesforce_url_updated_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        closed_at::timestamp_tz as closed_at,
+        hidden_at::timestamp_tz as hidden_at,
+        deleted_at::timestamp_tz as deleted_at,
+        salesforce_url_updated_at::timestamp_tz as salesforce_url_updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
 
-    from {{ source('deel_mobility', 'cases') }}
+    from {{ source('deel_mobility_stream', 'cases') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

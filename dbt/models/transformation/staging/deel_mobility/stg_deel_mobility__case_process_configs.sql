@@ -18,7 +18,7 @@ with final as (
         process_type_id,
 
         -- Strings
-        "ORDER" as config_order,
+        "order" as config_order,
 
         -- Numerics
 
@@ -28,14 +28,14 @@ with final as (
 
         -- Timestamps
 
-        created_at,
-        updated_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
 
-    from {{ source('deel_mobility', 'case_process_configs') }}
+    from {{ source('deel_mobility_stream', 'case_process_configs') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

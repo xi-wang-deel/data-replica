@@ -24,16 +24,16 @@ with final as (
         is_optional,
 
         --timestamps
-        created_at,
-        updated_at,
-        due_date,
-        _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        due_date::timestamp_tz as due_date,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         --semi-structured
-        meta_data
+        parse_json(meta_data) as meta_data
 
-    from {{ source('deel_mobility', 'actions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_mobility_stream', 'actions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

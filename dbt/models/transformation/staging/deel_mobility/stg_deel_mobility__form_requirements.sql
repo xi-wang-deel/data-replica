@@ -27,18 +27,18 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        deleted_at,
-        archived_at,
-        _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        archived_at::timestamp_tz as archived_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        visa_types,
-        case_type_ids
+        parse_json(visa_types) as visa_types,
+        parse_json(case_type_ids) as case_type_ids
 
-    from {{ source('deel_mobility', 'form_requirements') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_mobility_stream', 'form_requirements') }}
+    where "_meta/op" != 'd'
 )
 
 select *

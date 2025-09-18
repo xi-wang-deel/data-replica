@@ -23,14 +23,14 @@ with final as (
         --dates
 
         --timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         --semi-structured
-        fee
+        parse_json(fee) as fee
 
-    from {{ source('deel_mobility', 'quote_items') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_mobility_stream', 'quote_items') }}
+    where "_meta/op" != 'd'
 )
 
 select *

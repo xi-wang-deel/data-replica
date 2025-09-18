@@ -19,11 +19,11 @@ with final as (
         --boolean
 
         --timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_mobility', 'petition_ai_reviews') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_mobility_stream', 'petition_ai_reviews') }}
+    where "_meta/op" != 'd'
 )
 
 select *

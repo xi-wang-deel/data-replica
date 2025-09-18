@@ -22,7 +22,7 @@ with final as (
         description as process_status_description,
 
         -- Numerics
-        "ORDER" as process_status_order,
+        "order" as process_status_order,
 
         -- Booleans
 
@@ -30,14 +30,14 @@ with final as (
 
         -- Timestamps
 
-        created_at,
-        updated_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
 
-    from {{ source('deel_mobility', 'process_statuses') }}
+    from {{ source('deel_mobility_stream', 'process_statuses') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

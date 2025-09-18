@@ -8,7 +8,15 @@
   )
 }}
 
-with final as (
+with source as (
+    select
+        * exclude (details),
+        parse_json(details) as details
+    from {{ source('deel_mobility_stream', 'activity_events') }}
+    where "_meta/op" != 'd'
+),
+
+final as (
     select
         -- Primary Key
         id as activity_event_id,
@@ -16,10 +24,10 @@ with final as (
         -- IDs
         process_id,
         external_profile_id,
-        profile_id,
+        null::varchar as profile_id,
 
         -- Strings
-        type,
+        null::varchar as type,
         resource,
         action,
         details:message::varchar as message,
@@ -33,22 +41,21 @@ with final as (
         -- Numerics
 
         -- Booleans
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
-        updated_at,
-        created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        updated_at::timestamp_ntz as updated_at,
+        created_at::timestamp_ntz as created_at,
 
         -- Semi-structured data
-        details
+        parse_json(details) as details
 
         -- Other
 
-    from {{ source('deel_mobility', 'activity_events') }}
-    where _fivetran_deleted = false
+    from source
 )
 
 select *

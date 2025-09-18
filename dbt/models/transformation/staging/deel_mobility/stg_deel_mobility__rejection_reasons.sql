@@ -26,13 +26,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_mobility', 'rejection_reasons') }}
+    from {{ source('deel_mobility_stream', 'rejection_reasons') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

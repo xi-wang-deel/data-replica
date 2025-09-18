@@ -25,22 +25,22 @@ with final as (
         ranking,
 
         -- Booleans
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
-        updated_at,
-        created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
-        details
+        parse_json(details) as details
 
         -- Other
 
-    from {{ source('deel_mobility', 'petition_section_item_ai_groups') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_mobility_stream', 'petition_section_item_ai_groups') }}
+    where "_meta/op" != 'd'
 )
 
 select *

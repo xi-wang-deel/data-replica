@@ -21,11 +21,11 @@ with final as (
         --boolean
 
         --timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
 
-    from {{ source('deel_mobility', 'notes') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_mobility_stream', 'notes') }}
+    where "_meta/op" != 'd'
 )
 
 select *

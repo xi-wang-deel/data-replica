@@ -17,7 +17,7 @@ with final as (
         document_type_id,
         case_id,
         document_id,
-        organization_id,
+        null::varchar as organization_id,
 
 
 
@@ -35,15 +35,15 @@ with final as (
         expiry_date::date as expiry_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_mobility', 'immigration_wallet_versions') }}
+    from {{ source('deel_mobility_stream', 'immigration_wallet_versions') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *
