@@ -3,9 +3,9 @@ version: 2
 models:
   - name: rpt_product_pipeline_stage_analysis
     config:
-      group: data_science
+      group: customer_success
     description: |
-      Owner: Daniel Ko
+      Owner: Alessandro Foa
 
       Table that takes 6 months of Salesforce opportunities to analyse stage flow.
       Analysis is at opportunity_type/opportunity_owner_region/product_code/stage_name grain.

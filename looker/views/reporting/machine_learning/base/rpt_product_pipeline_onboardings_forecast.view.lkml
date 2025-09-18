@@ -10,9 +10,9 @@ view: rpt_product_pipeline_onboardings_forecast {
 
 #{
 
-## Owner:'DANIEL_KO' ;;
+## Owner:'ALESSANDRO_FOA' ;;
 ## Created date:11/11/24;;
-## Updated date:04/03/25;;
+## Updated date:09/09/25;;
 ## Description:'';;
 
 #}

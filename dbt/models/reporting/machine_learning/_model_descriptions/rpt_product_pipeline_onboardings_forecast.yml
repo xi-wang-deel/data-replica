@@ -3,9 +3,9 @@ version: 2
 models:
   - name: rpt_product_pipeline_onboardings_forecast
     config:
-      group: data_science
+      group: customer_success
     description: |
-      Owner: Daniel Ko
+      Owner: Alessandro Foa
 
       Table uses data from Gainsight to forecast number of onboarding contracts.
     columns:

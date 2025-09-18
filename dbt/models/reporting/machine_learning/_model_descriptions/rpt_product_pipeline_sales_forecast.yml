@@ -3,9 +3,9 @@ version: 2
 models:
   - name: rpt_product_pipeline_sales_forecast
     config:
-      group: data_science
+      group: customer_success
     description: |
-      Owner: Daniel Ko
+      Owner: Alessandro Foa
 
       Table uses data from Salesforce to forecast number of onboarding contracts. Dynamic columns are calculated using weekly updated statistics.
     columns:
