@@ -559,7 +559,7 @@ class GitHubIngestionHook(BaseHook):
                 f"There was an erro during GitHub branches extraction. Deails: {ex}."
             )
 
-    def extract_github_commits(self, page_size: int = 50):
+    def extract_github_commits(self, page_size: int = 20):
         """
         This function extracts GitHub commits data and store it
         to the S3 staging area.
