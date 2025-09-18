@@ -14,7 +14,7 @@ from airflow.utils.db import provide_session
 from airflow.operators.python import ShortCircuitOperator
 from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 
-START_DATE = datetime(2025, 9, 16)
+START_DATE = datetime(2025, 9, 18)
 default_args = {
     'owner': get_owner('dba'),
     'start_date': START_DATE,
@@ -26,7 +26,7 @@ KUBERNETES_NAMESPACE = "backups"
 CLUSTER_NAME = "deel-prod"
 k8s_config = {
     'namespace': KUBERNETES_NAMESPACE,
-    'image': 'rancher/kubectl:v1.28.0',
+    'image': 'public.ecr.aws/deel/aws-cli-kubectl-helm:latest',
     'get_logs': True,
     'cluster_name': CLUSTER_NAME,
     'in_cluster': False,
