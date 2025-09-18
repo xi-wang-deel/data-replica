@@ -17,6 +17,7 @@ sources:
       - name: event_types
       - name: webhooks
       - name: mdm_configurations
+      - name: integration_versions
 
 #Stream sources --> coming from Esturary 
   - name: deel_integrations_stream

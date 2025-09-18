@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_integrations__integration_versions
+    config:
+      group: connectivity
+    description: |
+      This table returns one row for each version of an integration schema.
+
+    columns:
+      - name: version_id
+        description: |
+          {{ doc("stg_deel_integrations__integration_versions__version_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: integration_schema_id
+        description: |
+          {{ doc("stg_deel_integrations__integration_versions__integration_schema_id") }}
+
+      - name: created_by_user_id
+        description: |
+          {{ doc("stg_deel_integrations__integration_versions__created_by_user_id") }}
+
+      - name: version
+        description: |
+          {{ doc("stg_deel_integrations__integration_versions__version") }}
+
+      - name: version_status
+        description: |
+          {{ doc("stg_deel_integrations__integration_versions__version_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

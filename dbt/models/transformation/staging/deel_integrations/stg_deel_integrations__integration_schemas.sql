@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_integrations',
-    tags = ['hourly']
+    tags = ['bi_daily']
   )
 }}
 
@@ -18,7 +18,13 @@ with final as (
 
         -- Strings
         lower(name) as integration_name,
+        lower(slug) as integration_slug,
         lower(type) as integration_type,
+        case
+            when integration_slug in ('outlook-calendar', 'google-calendar') then 'deel'
+            when integration_type in ('api_oauth2', 'api_token') then 'partner'
+            else 'deel'
+        end as built_by,
 
         -- Numerics
         active_integrations as daily_num_active_integrations,

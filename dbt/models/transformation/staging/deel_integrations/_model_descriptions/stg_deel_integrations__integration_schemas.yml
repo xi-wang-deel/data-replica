@@ -35,6 +35,14 @@ models:
         description: |
           {{ doc("stg_deel_integrations__integration_schemas__integration_type") }}
 
+      - name: integration_slug
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__integration_slug") }}
+
+      - name: built_by
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__built_by") }}
+
       - name: is_fivetran_deleted
         description: |
           {{ doc("common_fields__is_fivetran_deleted") }}
