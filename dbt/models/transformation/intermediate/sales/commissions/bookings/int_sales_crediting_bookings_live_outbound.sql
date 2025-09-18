@@ -63,7 +63,7 @@ outbound_bookings as ( -- This CTE selects the required columns and only the lat
         crediting_owner_id,
         crediting_owner_name,
         crediting_owner_email,
-        dbt_valid_from as updated_at,
+        coalesce(dbt_valid_to, dbt_valid_from) as updated_at,
         iff(dbt_valid_to is not null, true, false) as is_deleted_uid
     from {{ ref('export_deel_snowflake__sales_crediting_bookings_live') }}
     qualify (row_number() over (partition by uid order by dbt_valid_from desc) = 1) -- this is used to pull in the updated and deleted uids

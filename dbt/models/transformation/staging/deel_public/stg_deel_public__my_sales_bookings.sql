@@ -54,7 +54,7 @@ with final as (
         try_cast(snowflake_raw:"YEAR_5"::text as float) as original_year_5
 
     from {{ source('deel_public', 'my_sales_bookings') }}
-    where _fivetran_deleted = false
+    where _fivetran_deleted = false and deleted_at is null
 )
 
 select *

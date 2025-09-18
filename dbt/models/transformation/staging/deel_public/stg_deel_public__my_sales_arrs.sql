@@ -39,7 +39,7 @@ with final as (
         updated_at
 
     from {{ source('deel_public', 'my_sales_arrs') }}
-    where _fivetran_deleted = false
+    where _fivetran_deleted = false and deleted_at is null
 )
 
 select *
