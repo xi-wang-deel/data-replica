@@ -147,7 +147,7 @@ class GitHubIngestionHook(BaseHook):
 
             return f"""
                 -- Airflow.GitHubIngestionHook.__get_create_table_statement
-                create or replace {'temporary' if is_temporary else ''} table {'' if overwrite else 'if not exists'} {self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_target_table} (
+                create {' or replace' if overwrite or is_temporary else ''} {'temporary' if is_temporary else ''} table {'' if overwrite else 'if not exists'} {self.snowflake_target_database}.{self.snowflake_target_schema}.{snowflake_target_table} (
                     \n{table_columns_statement}
                 );
             """  # noqa: E501
@@ -313,7 +313,7 @@ class GitHubIngestionHook(BaseHook):
                     b.name as branch_name,
                     r.name as repository_name,
                     b.target:committedDate::timestamp_tz as last_branch_commit,
-                    max(coalesce(c.committeddate, '{self.ingestion_start_date}'::timestamp_tz)) as reference_timestamp
+                    max(coalesce(c.committeddate, '2025-07-01 00:00:00'::timestamp_tz)) as reference_timestamp
                 from {self.snowflake_target_database}.{self.snowflake_target_schema}.branches b
                 inner join {self.snowflake_target_database}.{self.snowflake_target_schema}.repositories r
                     on b.repository:id::varchar = r.id
@@ -386,10 +386,19 @@ class GitHubIngestionHook(BaseHook):
         """
 
         try:
+            snowflake_copy_pattern: str = f'.*./github/repositories/owner={self.organization}/.*.json.*.'
+
             response: dict = self.github_graphql_hook.get_github_repositories(
                 page_size=page_size,
                 cursor=cursor
             )
+
+            if not response:
+                self.log.warning(
+                    "Empty response got from API caller. When querying repositories"
+                    f". Cursor: {cursor}"
+                )
+                return snowflake_copy_pattern
 
             has_more_pages: bool = (
                 response.get("data", {})
@@ -437,7 +446,7 @@ class GitHubIngestionHook(BaseHook):
                     s3_files=s3_files
                 )
 
-            return f'.*./github/repositories/owner={self.organization}/.*.json.*.'
+            return snowflake_copy_pattern
         except Exception as ex:
             raise ex
 
@@ -457,6 +466,7 @@ class GitHubIngestionHook(BaseHook):
         try:
             reference_timestamps: list[str] = []
             branch_ingestion_parameters = self.__get_branches_ingestion_parameters()
+            snowflake_copy_pattern: str = f'.*./github/branches/owner={self.organization}/.*./.*./.*.json.*.'  # noqa: E501
 
             for repositoties in branch_ingestion_parameters:
 
@@ -480,6 +490,13 @@ class GitHubIngestionHook(BaseHook):
                             page_size=page_size,
                             cursor=cursor
                         )
+
+                        if not response:
+                            self.log.warning(
+                                "Empty response got from API caller. When querying branches for repository "
+                                f"{repository_name} from {reference_start_date}. Cursor: {cursor}"
+                            )
+                            return snowflake_copy_pattern
 
                         has_more_pages = (
                             response.get("data", {})
@@ -535,7 +552,7 @@ class GitHubIngestionHook(BaseHook):
                             )
                             has_more_pages = False
 
-            return f'.*./github/branches/owner={self.organization}/.*./.*./.*.json.*.'  # noqa: E501
+            return snowflake_copy_pattern
 
         except Exception as ex:
             raise RuntimeError(
