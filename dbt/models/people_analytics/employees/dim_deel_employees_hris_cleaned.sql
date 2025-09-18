@@ -274,6 +274,67 @@ probation_periods as (
     from {{ ref('dim_eor_contracts') }}
 ),
 
+custom_fields_expanded as (
+    select
+        s.worker_id,
+        f.key,
+        replace(f.value, '"', '') as cleaned_value
+    from
+        {{ source('ddd_people', 'dim_workers_source') }} as s,
+        lateral flatten(input => (s.custom_fields)) as f
+
+    where s.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+),
+
+custom_fields as (
+    select
+        cfe.worker_id,
+        cfe.key,
+        cfe.cleaned_value,
+        cf.name as field_name
+
+    from custom_fields_expanded as cfe
+        inner join {{ ref('stg_deel_public__custom_fields') }} as cf
+            on cfe.key = cf.custom_field_id
+),
+
+pivoted_custom_field as (
+    select *
+    from custom_fields
+        pivot (max(cleaned_value) for field_name in (any order by field_name))
+),
+
+final_custom_fields as (
+    select
+        worker_id,
+        max("'Acquired Org'") as acquired_org,
+        max("'Dietary restrictions'") as dietary_restrictions,
+        max("'T-shirt size (unisex)'") as tshirt_size,
+        max("'Language(s)'") as language,
+        max("'Visa Type'") as visa_type,
+        max("'Visa Expiration'") as visa_expiration_date,
+        max("'Traveler Information: Passport Number'") as passport_number,
+        max("'Traveler Information: Passport Issuing Country'") as passport_issuing_country,
+        max("'Accredited Investor?'") as is_accredited_investor,
+        max("'Region'") as region,
+        max("'Original Start Date'") as original_start_date,
+        max("'Job Profile'") as job_profile,
+        max("'Team'") as team,
+        max("'Sales Product Line'") as sales_product_line,
+        max("'Sales Region'") as sales_region,
+        max("'Sales Segment'") as sales_segment,
+        max("'Sales SubRegion'") as sales_subregion,
+        max("'ATS request number'") as ats_request_number,
+        max("'Referred by'") as referred_by,
+        max("'Rehire?'") as is_rehire,
+        max("'Source ATS'") as source_ats,
+        max("'On Visa'") as is_on_visa,
+        max("'Sponsored By Deel'")::boolean as is_sponsored_by_deel,
+        max("'Hybrid?'")::boolean as is_hybrid
+    from pivoted_custom_field
+    group by all
+),
+
 final as (
     select
         -- ## employment and identification ##
@@ -327,7 +388,7 @@ final as (
         wi.group_name,
         ai.company_tax_id,
         ai.company_vat_id,
-        wi.custom_fields['Acquired Org']::text as acquired_org,
+        fcf.acquired_org::text as acquired_org,
         ddl.control_mapping as business_control,
 
         -- ## personal information ##
@@ -350,15 +411,15 @@ final as (
         coalesce(wi.gender, ai.gender) as gender,
         wi.nationality,
         wi.ethnicity,
-        wi.custom_fields['Dietary restrictions']::text as dietary_restrictions,
-        wi.custom_fields['T-shirt size (unisex)']::text as tshirt_size,
-        wi.custom_fields['Language(s)']::text as language,
-        wi.custom_fields['On Visa']::boolean as is_on_visa,
-        wi.custom_fields['Visa Type']::text as visa_type,
-        wi.custom_fields['Visa Expiration']::text as visa_expiration_date,
-        wi.custom_fields['Traveler Information: Passport Number']::text as passport_number,
-        wi.custom_fields['Traveler Information: Passport Issuing Country']::text as passport_issuing_country,
-        coalesce(wi.custom_fields['Accredited Investor?']::text = 'Yes', false) as is_accredited_investor,
+        fcf.dietary_restrictions::text as dietary_restrictions,
+        fcf.tshirt_size::text as tshirt_size,
+        fcf.language::text as language,
+        fcf.is_on_visa::boolean as is_on_visa,
+        fcf.visa_type::text as visa_type,
+        fcf.visa_expiration_date::text as visa_expiration_date,
+        fcf.passport_number::text as passport_number,
+        fcf.passport_issuing_country::text as passport_issuing_country,
+        coalesce(fcf.is_accredited_investor, false) as is_accredited_investor,
 
         -- ## contact information ##
         wi.work_email,
@@ -377,7 +438,7 @@ final as (
         co.country_name as residence_country,
         co.deel_region as residence_deel_region,
         co.sub_region as residence_deel_sub_region,
-        wi.custom_fields['Region']::text as region,
+        fcf.region::text as region,
         wi.contract_country_code,
         coc.country_name as contract_country,
         coc.deel_region as contract_deel_region,
@@ -386,7 +447,7 @@ final as (
         coc.region_tier as region_tier,
 
         -- ## employment dates and tenure ##
-        wi.custom_fields['Original Start Date']::text as original_start_date,
+        fcf.original_start_date::text as original_start_date,
         wi.worker_start_date,
         wi.contract_start_date,
         wi.contract_created_at,
@@ -403,7 +464,7 @@ final as (
 
         -- ## role and job information ##
         wi.job_title,
-        coalesce(wi.custom_fields['Job Profile']::text, jp.job_profile, cs.job_profile_mapping) as job_profile,
+        coalesce(fcf.job_profile::text, jp.job_profile, cs.job_profile_mapping) as job_profile,
         coalesce(cs.job_level, jp.job_level) as job_level,
         case
             when coalesce(cs.job_level, jp.job_level) like 'E%' then 'Executive'
@@ -479,7 +540,7 @@ final as (
         ddl.dept_head as department_head,
         ddl.finance_department_mapping as sot_finance_department,
         equal_null(lower(ddl.finance_department_mapping), lower(org.finance_department)) as is_correct_finance_department,
-        wi.custom_fields['Team']::text as team,
+        fcf.team::text as team,
 
         -- ## compensation and benefits ##
         ci.compensation_currency as base_pay_currency,
@@ -536,20 +597,20 @@ final as (
         sf.user_sales_segment,
 
         -- ## sales related (general) ##
-        wi.custom_fields['Sales Product Line']::text as sales_product_line,
-        wi.custom_fields['Sales Region']::text as sales_region,
-        wi.custom_fields['Sales Segment']::text as sales_segment,
-        wi.custom_fields['Sales SubRegion']::text as sales_subregion,
-        wi.custom_fields['Sales Team']::text as sales_team,
+        fcf.sales_product_line::text as sales_product_line,
+        fcf.sales_region::text as sales_region,
+        fcf.sales_segment::text as sales_segment,
+        fcf.sales_subregion::text as sales_subregion,
+        -- fcf.sales_team::text as sales_team,
 
         -- ## miscellaneous / other ##
         wi.timezone,
-        wi.custom_fields['ATS request number']::text as ats_request_number,
-        wi.custom_fields['Referred by']::text as referred_by,
-        coalesce(wi.custom_fields['Rehire?']::text = 'Yes', false) as is_rehire,
-        wi.custom_fields['Source ATS']::text as source_ats,
-        wi.custom_fields['Sponsored By Deel']::boolean as is_sponsored_by_deel,
-        wi.custom_fields['Hybrid?']::boolean as is_hybrid,
+        fcf.ats_request_number::text as ats_request_number,
+        fcf.referred_by::text as referred_by,
+        coalesce(fcf.is_rehire::text = 'Yes', false) as is_rehire,
+        fcf.source_ats::text as source_ats,
+        coalesce(fcf.is_sponsored_by_deel::boolean, false) as is_sponsored_by_deel,
+        coalesce(fcf.is_hybrid::boolean, false) as is_hybrid,
         case
             when ti.tax_doc_name is not null then ti.tax_doc_name
             when passport_number is not null and ci.contract_type_main != 'ic' then 'Passport Number'
@@ -604,6 +665,8 @@ final as (
             on wi.legal_entity_id = le.public_id
         left join probation_periods as pp
             on wi.contract_id = pp.contract_oid
+        left join final_custom_fields as fcf
+            on wi.worker_id = fcf.worker_id
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(termination_end_date > wi.contract_start_date, true)

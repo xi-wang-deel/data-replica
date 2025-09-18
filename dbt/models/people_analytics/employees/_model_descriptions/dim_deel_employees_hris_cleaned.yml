@@ -299,6 +299,11 @@ models:
       - name: original_start_date
         description: |
           {{ doc('dim_deel_employees_hris__original_start_date') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: type
         description: |
@@ -355,18 +360,38 @@ models:
       - name: tshirt_size
         description: |
           {{ doc('dim_deel_employees_hris__tshirt_size') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: ats_request_number
         description: |
           {{ doc('dim_deel_employees_hris__ats_request_number') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: is_rehire
         description: |
           {{ doc('dim_deel_employees_hris__is_rehire') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: is_hybrid
         description: |
           {{ doc('dim_deel_employees_hris__is_hybrid') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: termination_reason
         description: |
@@ -424,18 +449,38 @@ models:
       - name: sales_region
         description: |
           {{ doc('dim_deel_employees_hris__sales_region') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: sales_subregion
         description: |
           {{ doc('dim_deel_employees_hris__sales_subregion') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
             
       - name: sales_segment
         description: |
           {{ doc('dim_deel_employees_hris__sales_segment') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
           
       - name: sales_product_line
         description: |
           {{ doc('dim_deel_employees_hris__sales_product_line') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
           
       - name: sales_team
         description: |
@@ -448,26 +493,56 @@ models:
       - name: acquired_org
         description: |
           {{ doc('dim_deel_employees_hris__acquired_org') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
                 
       - name: region
         description: |
           {{ doc('dim_deel_employees_hris__region') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: source_ats
         description: |
           {{ doc('dim_deel_employees_hris__source_ats') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: referred_by
         description: |
           {{ doc('dim_deel_employees_hris__referred_by') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: dietary_restrictions
         description: |
           {{ doc('dim_deel_employees_hris__dietary_restrictions') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: language
         description: |
           {{ doc('dim_deel_employees_hris__language') }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: is_future_contract
         description: |
@@ -556,6 +631,11 @@ models:
       - name: job_profile
         description: |
           {{ doc('dim_deel_employees_hris_cleaned__job_profile')}}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: country_tier
         description: |
@@ -687,6 +767,11 @@ models:
       - name: team
         description: |
           {{ doc("dim_deel_employees_hris_cleaned__team") }}
+        data_tests:    
+          - dbt_utils.at_least_one:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: manager_route_inclusive
         description: |

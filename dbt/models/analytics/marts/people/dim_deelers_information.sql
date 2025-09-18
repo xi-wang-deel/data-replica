@@ -114,7 +114,7 @@ with final as (
         sales_region,
         sales_segment,
         sales_subregion,
-        sales_team,
+        -- sales_team,
 
         -- DEMOGRAPHICS / OTHER
         generation_bucket
