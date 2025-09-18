@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__org_history_churn
+    description: |
+      Owner: Moris Moysis
+      Table storing input features for the org churn predictive model, based on several sources of available
+      information about their activity and its evolution.
+    config:
+      group: data_science
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_data_science_deel__org_history_churn__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_data_science_deel__org_history_churn__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: analysed_month
+        description: |
+          {{ doc("stg_data_science_deel__org_history_churn__analysed_month") }}
+        data_tests:
+          - not_null
+
+      - name: churned_long
+        description: |
+          {{ doc("stg_data_science_deel__org_history_churn__churned_long") }}
