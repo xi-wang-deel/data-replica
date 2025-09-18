@@ -654,6 +654,12 @@ class GitHubIngestionHook(BaseHook):
             if len(response_data) > 0:
                 self.log.info(f"Found {len(response_data)} commits for this query round. Cursor: {cursor}")
 
+                response_data = list(
+                    map(
+                        lambda record: {"ref": branch_name, **record}, response_data
+                    )
+                )
+
                 normalized_reference_timestamp: str = (
                     str(reference_start_date.timestamp()).replace(".", "_")
                 )
