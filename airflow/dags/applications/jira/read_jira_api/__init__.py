@@ -21,14 +21,17 @@ default_args = {
     "owner": get_owner("data_platform"),
     "retries": 2,
     "retry_delay": timedelta(minutes=5),
+    "params": {
+        "start_at": 0,
+        "end_at": None,
+    },
 }
 table_config = config()
-library_file_key = "DtsfadHWxtkdJIiGkih7U0"
 
 
 @dag(
     dag_id=get_current_folder_name(),  # read_jira_api
-    schedule="23 5 * * *",
+    schedule="23 1 * * *",
     start_date=datetime(2025, 7, 28),
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,
@@ -62,6 +65,8 @@ def main():
             get_data = JiraApiOperator(
                 task_id="get_data",
                 dataset=table_name,
+                start_at=kwargs["params"]["start_at"],
+                end_at=kwargs["params"]["end_at"],
             )
             return get_data.execute(kwargs)
 

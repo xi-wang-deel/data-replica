@@ -1,9 +1,10 @@
 
 from airflow.exceptions import AirflowSkipException
+from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timedelta, timezone
 from deel_custom_packages.hooks.jira import JiraHook, JiraAdminHook
-from deel_custom_packages.utils.airflow_utils import write_dict_csv, log
+from deel_custom_packages.utils.airflow_utils import write_dict_csv, log, run_in_parallel
 from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.snowflake_utils import sf_prod_conn
 
@@ -22,6 +23,8 @@ class JiraApiOperator(BaseOperator):
             backfill: bool = False,
             cursor: str = None,
             is_paginated : bool = True,
+            start_at: int = 0,
+            end_at: int = None,
             *args,
             **kwargs,
             ):
@@ -30,6 +33,8 @@ class JiraApiOperator(BaseOperator):
         self.backfill = backfill
         self.cursor = cursor
         self.is_paginated = is_paginated
+        self.start_at = int(start_at) if start_at else 0
+        self.end_at = int(end_at) if end_at else None
 
     def execute(self, context):
         self.hook = JiraHook(**context)
@@ -53,7 +58,7 @@ class JiraApiOperator(BaseOperator):
             copy_query = self._get_issue_boards()
 
         elif self.table_name == "jira_service_desk_requests":
-            copy_query = self._get_service_desk_requests()
+            copy_query = self._get_service_desk_requests(start_at=self.start_at, end_at=self.end_at)
 
         elif self.table_name == "jira_group_members":
             copy_query = self._get_group_members()
@@ -167,33 +172,75 @@ class JiraApiOperator(BaseOperator):
 
         return self._process_data(data=merged_data)
 
-    def _get_service_desk_requests(self):
+    def _get_service_desk_requests(self, start_at: int = 0, end_at: int = None):
         """
-        Get the data from the API and store it as a CSV in S3.
-        Uses pagination to get the data.
+        Get data from the Jira service desk API and store it as a CSV in S3.
+        Uses pagination to get the data with parallel processing.
+        If start_at is provided, it will start from that value, otherwise it will start from the last known value.
+        If end_at is provided, it will stop at that value, otherwise it will run until the end of the data.
+        The data is processed in batches of 100 pages, 10,000 rows at a time.
         """
+        page_size = 100
+        max_workers = 10
+        batch_size = max_workers
+        batch_number = 1
+        start_at_var = int(Variable.get("jira_service_desk_requests_start_at", default_var=0))
+        start_at = start_at if start_at > 0 else start_at_var
         merged_data = []
-        has_more = True
+        while True:
+            batch_start_at_values = [start_at + (i * page_size) for i in range(batch_size)]
+
+            log.info(f"Processing batch {batch_number}: pages {start_at//page_size + 1} to {start_at//page_size + batch_size}")  # noqa: E501
+
+            batch_results = run_in_parallel(
+                func=self._get_service_desk_requests_single_page,
+                args=batch_start_at_values,
+                max_workers=max_workers,
+                task_name=f"Get service requests batch {batch_number}"
+            )
+
+            batch_total_results = 0
+            for page_results in batch_results:
+                if page_results:
+                    batch_total_results += len(page_results)
+                    merged_data.extend(page_results)
+
+            log.info(f"Batch {batch_number} returned {batch_total_results} results")
+
+            expected_results = batch_size * page_size
+            if (batch_total_results < expected_results) or (end_at and start_at >= end_at):
+                log.info(
+                    f"""
+                    Reached end of data due to the following conditions:
+                    Got {batch_total_results} results, expected {expected_results}
+                    We reached the desired end_at value: {end_at}
+                    """
+                )
+                Variable.set("jira_service_desk_requests_start_at", max(start_at - 2000, 0))
+                break
+
+            start_at += batch_size * page_size
+            batch_number += 1
+
+        log.info(f"Total records fetched: {len(merged_data)}")
+        return self._process_data(data=merged_data)
+
+    def _get_service_desk_requests_single_page(self, start_at):
+        """
+        Fetch a single page of service desk requests.
+        """
         endpoint = "/rest/servicedeskapi/request"
         page_size = 100
         params = {
-            "startAt": 0,
+            "startAt": start_at,
             "limit": page_size,
         }
-        while has_more:
-            results = self.hook.get(endpoint=endpoint, params=params, data_keypath="values")
-            if results:
-                results_with_ingested_at = [
-                    {**r, "ingested_at": datetime.now(timezone.utc)} for r in results
-                    ]
-                merged_data += results_with_ingested_at
-                params["startAt"] += page_size
-                if len(results) < page_size:
-                    has_more = False
-            else:
-                has_more = False
 
-        return self._process_data(data=merged_data)
+        results = self.hook.get(endpoint=endpoint, params=params, data_keypath="values")
+        if results:
+            return [
+                {**r, "ingested_at": datetime.now(timezone.utc)} for r in results
+            ]
 
     def _get_issue_boards(self):
         """

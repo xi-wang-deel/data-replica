@@ -8,20 +8,20 @@ def config():
         "ingested_at": "timestamp_tz",
     }
 
-    # service_desk_requests_delta_cols = {
-    #     "_expands": "varchar",
-    #     "issueid": "varchar",
-    #     "issuekey": "varchar",
-    #     "summary": "varchar",
-    #     "requesttypeid": "varchar",
-    #     "servicedeskid": "varchar",
-    #     "createddate": "varchar",
-    #     "reporter": "varchar",
-    #     "requestFieldValues": "varchar",
-    #     "currentStatus": "varchar",
-    #     "_links": "varchar",
-    #     "ingested_at": "timestamp_tz",
-    # }
+    service_desk_requests_delta_cols = {
+        "_expands": "varchar",
+        "issueid": "varchar",
+        "issuekey": "varchar",
+        "summary": "varchar",
+        "requesttypeid": "varchar",
+        "servicedeskid": "varchar",
+        "createddate": "varchar",
+        "reporter": "varchar",
+        "requestFieldValues": "varchar",
+        "currentStatus": "varchar",
+        "_links": "varchar",
+        "ingested_at": "timestamp_tz",
+    }
 
     group_members_delta_cols = {
         "self": "varchar",
@@ -50,14 +50,14 @@ def config():
             "delta_merge_strategy": "insert",
             "update_ts_col": "ingested_at",
         },
-        # {
-        #     "table_name": "jira_service_desk_requests",
-        #     "unique_keys": ["issueid"],
-        #     "delta_table_cols": service_desk_requests_delta_cols,
-        #     "main_table_cols": {**service_desk_requests_delta_cols, **airflow_audit_cols},
-        #     "delta_merge_strategy": "insert",
-        #     "update_ts_col": "ingested_at",
-        # },
+        {
+            "table_name": "jira_service_desk_requests",
+            "unique_keys": ["issueid"],
+            "delta_table_cols": service_desk_requests_delta_cols,
+            "main_table_cols": {**service_desk_requests_delta_cols, **airflow_audit_cols},
+            "delta_merge_strategy": "insert",
+            "update_ts_col": "ingested_at",
+        },
         {
             "table_name": "jira_group_members",
             "unique_keys": ["accountid", "group_id"],

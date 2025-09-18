@@ -70,6 +70,7 @@ class BaseApiHook(BaseHook):
         backoff = 1
         while retries < self.max_retries:
             try:
+                log.info(f"Attempt {retries + 1}/{self.max_retries} Making {method.upper()} request to {url} with params {kwargs.get('params')}")  # noqa: E501
                 request_started_at = datetime.now()
                 request_params = inspect.signature(self.session.request).parameters
                 request_kwargs = {k: v for k, v in kwargs.items() if k in request_params}
@@ -126,7 +127,7 @@ class BaseApiHook(BaseHook):
                     raise
                 else:
                     log.warning(
-                        f"Attempt {retries} failed: {e}. Retrying in {backoff} seconds..."
+                        f"Attempt {retries} failed: {e}. Retrying in {self.wait_time} seconds..."
                     )
                     if self.wait_time:
                         time.sleep(self.wait_time)
@@ -152,7 +153,6 @@ class BaseApiHook(BaseHook):
         if http_method not in ["get", "post", "put", "delete", "patch"]:
             raise AttributeError(f"Unsupported HTTP method '{http_method}'")
 
-        log.info(f"Making {http_method.upper()} request to {url} with params {kwargs.get('params')}")
         return self._request_with_retries(
             method=http_method, url=url, data_keypath=data_keypath, output_type=output_type, **kwargs
         )

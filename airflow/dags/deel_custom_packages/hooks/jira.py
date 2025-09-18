@@ -22,8 +22,17 @@ class JiraHook(BaseApiHook):
         headers = {"Accept": "application/json"}
         auth = (credentials["user"], credentials["api_token"])
         wait_time = 60 * 5
+        max_retries = 5
 
-        super().__init__(host=host, headers=headers, auth=auth, wait_time=wait_time, *args, **kwargs)
+        super().__init__(
+            host=host,
+            headers=headers,
+            auth=auth,
+            wait_time=wait_time,
+            max_retries=max_retries,
+            *args,
+            **kwargs,
+        )
 
 
 class JiraAdminHook(BaseApiHook):
