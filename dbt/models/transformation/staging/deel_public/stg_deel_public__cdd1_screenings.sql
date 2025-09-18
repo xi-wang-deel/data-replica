@@ -25,14 +25,14 @@ with final as (
         comment,
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
-        rejected_at,
-        _fivetran_synced,
-        _fivetran_deleted
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        rejected_at::timestamp_tz as rejected_at,
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        "_meta/op" = 'd' as _fivetran_deleted
 
-    from {{ source('deel_public', 'cdd1screenings') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'cdd1screenings') }}
+    where "_meta/op" != 'd'
 )
 
 select *

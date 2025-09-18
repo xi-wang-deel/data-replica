@@ -5,9 +5,8 @@ sources:
     database: raw
     tables:
       - name: advances
-      - name: benefit_providers
-      - name: client_methods
-      - name: client_balance_transactions
+      - name: compliance_email_notification_preferences
+      - name: compliance_digest_newsletter_subscriptions
       - name: contract
       - name: contractevents
       - name: contractfiles
@@ -20,8 +19,6 @@ sources:
       - name: custom_fields_countries
       - name: compliance_deel_fillable_documents
       - name: compliance_deel_fillable_templates
-      - name: compliance_documents_rejection_logs
-      - name: compliance_docs_validation_logs
       - name: customer_deliverables
       - name: customer_deliverable_document_types
       - name: customer_deliverable_legal_entities
@@ -140,8 +137,6 @@ sources:
       - name: withdrawal
       - name: withdraw_method
       - name: workstatements
-      - name: cdd1screenings
-      - name: cdd2screenings
       - name: referral_invitations
       - name: paymentmethods
       - name: productreviews
@@ -248,7 +243,6 @@ sources:
       - name: legal_entity_document_submission_files
       - name: worker_document_submissions
       - name: worker_document_signatures
-      - name: client_payroll_input_file
       - name: organization_settings
       - name: organization_products_of_interests
       - name: equity_types
@@ -412,9 +406,6 @@ sources:
       - name: cycle_task_assignments
       - name: worker_terminations
       - name: worker_termination_contracts
-      - name: compliance_digest_newsletter_subscriptions
-      - name: compliance_digest_newsletter_users
-      - name: compliance_email_notification_preferences
       - name: contract_upgrades
       - name: prepaid_billing_period_allocations
       - name: custom_widgets
@@ -456,3 +447,12 @@ sources:
       - name: auto_publish_settings
       - name: automation_approval_results
       - name: automationrules
+      - name: benefit_providers
+      - name: cdd1screenings
+      - name: cdd2screenings
+      - name: client_balance_transactions
+      - name: client_methods
+      - name: client_payroll_input_file
+      - name: compliance_digest_newsletter_users
+      - name: compliance_docs_validation_logs
+      - name: compliance_documents_rejection_logs

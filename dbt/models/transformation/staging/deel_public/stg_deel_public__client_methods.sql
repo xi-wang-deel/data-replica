@@ -28,21 +28,21 @@ with final as (
 
         -- Booleans
         is_default,
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        deleted_at,
-        _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        flow_published_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        payload
-    from {{ source('deel_public', 'client_methods') }}
+        parse_json(payload) as payload
+    from {{ source('deel_public_stream', 'client_methods') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

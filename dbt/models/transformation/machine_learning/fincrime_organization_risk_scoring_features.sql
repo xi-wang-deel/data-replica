@@ -109,7 +109,7 @@ cdd2_info as (
         case when status = 'rejected' then comment end as cdd2_reject_reason,
         row_number() over (partition by organization_id order by createdat desc) as row_num
     from
-        {{ source('deel_public', 'cdd2screenings') }}
+        {{ source('deel_public_stream', 'cdd2screenings') }}
     qualify row_num = 1
 ),
 

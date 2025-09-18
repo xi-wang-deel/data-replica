@@ -20,17 +20,17 @@ select
     websiteurl as website_url,
     operationtype as operation_type,
     comment,
-    createdat as created_at,
-    updatedat as updated_at,
+    createdat::timestamp_tz as created_at,
+    updatedat::timestamp_tz as updated_at,
     -- certificateofgoodstandingfileid as certificate_of_good_standing_file_id,
     -- tinoreinfileid as tinorein_file_id,
     -- additionalfileid as additional_file_id,
     -- bankaccountfileid as bank_account_file_id,
     -- incorporationdocumentfileid as incorporation_document_file_id,
     -- governmentidfileid as governmentid_file_id,
-    _fivetran_deleted,
-    _fivetran_synced
+    "_meta/op" = 'd' as _fivetran_deleted,
+    flow_published_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'cdd2screenings') }}
+    {{ source('deel_public_stream', 'cdd2screenings') }}
 
 {% endsnapshot %}

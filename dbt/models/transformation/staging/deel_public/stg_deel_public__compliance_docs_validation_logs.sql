@@ -35,18 +35,18 @@ with final as (
         verification_response['details_validation']['nationality']::boolean as has_valid_nationality,
 
         -- Timestamps
-        expires_at as validation_expires_at,
-        request_start_time as request_started_at,
-        request_end_time as request_ended_at,
-        updated_at as validation_updated_at,
-        created_at as validation_created_at,
+        expires_at::timestamp_tz as validation_expires_at,
+        request_start_time::timestamp_tz as request_started_at,
+        request_end_time::timestamp_tz as request_ended_at,
+        updated_at::timestamp_tz as validation_updated_at,
+        created_at::timestamp_tz as validation_created_at,
 
         -- Semi structured data types
-        rejection_reasons,
-        verification_response
+        parse_json(rejection_reasons) as rejection_reasons,
+        parse_json(verification_response) as verification_response
 
-    from {{ source('deel_public', 'compliance_docs_validation_logs') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'compliance_docs_validation_logs') }}
+    where "_meta/op" != 'd'
 )
 
 select *

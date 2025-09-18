@@ -31,13 +31,13 @@ with final as (
         -- Timestamps
         created_at::timestamp_tz as created_at,
         cancelled_at::timestamp_tz as cancelled_at,
-        available_at
+        available_at::timestamp_tz as available_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'client_balance_transactions') }}
+    from {{ source('deel_public_stream', 'client_balance_transactions') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

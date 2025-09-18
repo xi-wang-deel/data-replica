@@ -27,15 +27,17 @@ with final as (
         operationtype as operation_type,
         comment,
 
-        -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
-        rejected_at,
-        _fivetran_synced,
-        _fivetran_deleted
+        -- Booleans
+        "_meta/op" = 'd' as _fivetran_deleted,
 
-    from {{ source('deel_public', 'cdd2screenings') }}
-    where _fivetran_deleted = false
+        -- Timestamps
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        rejected_at::timestamp_tz as rejected_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
+
+    from {{ source('deel_public_stream', 'cdd2screenings') }}
+    where "_meta/op" != 'd'
 )
 
 select *

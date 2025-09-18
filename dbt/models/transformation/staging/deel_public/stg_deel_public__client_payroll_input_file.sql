@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['hourly'],
+    tags = ['hourly']
   )
 }}
 
@@ -30,15 +30,15 @@ with final as (
         -- booleans
         -- dates
         -- timestamps
-        created_at,
-        updated_at,
-        deleted_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'client_payroll_input_file') }}
+    from {{ source('deel_public_stream', 'client_payroll_input_file') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_entity_id('legal_entity_id') }}
         and file_name not ilike '%test%'
 )

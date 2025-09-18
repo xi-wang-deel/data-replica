@@ -12,7 +12,7 @@ with final as (
     select
         id as benefit_provider_id,
         eor_id,
-        benefit_id,
+        benefit_id_old as benefit_id,
 
         home_page_url,
         contribution_settings,
@@ -30,11 +30,11 @@ with final as (
         currency,
         onboarding_banner_for_employee,
 
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
     from
-        {{ source('deel_public', 'benefit_providers') }}
-    where _fivetran_deleted = false
+        {{ source('deel_public_stream', 'benefit_providers') }}
+    where "_meta/op" != 'd'
 )
 
 select *

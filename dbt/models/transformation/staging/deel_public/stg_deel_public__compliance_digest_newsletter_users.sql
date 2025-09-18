@@ -22,12 +22,12 @@ with final as (
         verified_at is not null as is_email_verified,
 
         verified_at as email_verified_at,
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'compliance_digest_newsletter_users') }}
+    from {{ source('deel_public_stream', 'compliance_digest_newsletter_users') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
         and {{ exclude_internal_emails('user_email') }}
 
