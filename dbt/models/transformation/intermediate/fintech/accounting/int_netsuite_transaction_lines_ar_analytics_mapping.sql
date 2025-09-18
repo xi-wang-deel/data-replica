@@ -94,6 +94,9 @@ final as (
         ns.manual_transaction_pair_id,
         ns.reconciliation_id,
         ns.external_id,
+        r.deel_platform_id,
+        r.sender_id,
+        r.receiver_id,
 
         -- Strings
         case
@@ -145,6 +148,9 @@ final as (
             else 'l. other'
         end as analytics_ns_mapping,
         ns.memo,
+        ns.created_by_email,
+        r.deel_platform_type,
+        ns.transaction_subsidiary_name,
 
         -- Numerics
         ns.lc_amount as amount_lc,

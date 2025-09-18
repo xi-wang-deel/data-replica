@@ -45,6 +45,18 @@ models:
           {{ doc("stg_netsuite_deel__transactions__external_id") }}
         data_type: string
       
+      - name: deel_platform_id
+        description: |
+          {{ doc("int_treasury_reconciliations__deel_platform_id") }}
+
+      - name: sender_id
+        description: |
+          {{ doc("int_treasury_reconciliations__sender_id") }}
+      
+      - name: receiver_id
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__receiver_id") }}
+      
       - name: manual_transaction_pair_id
         description: |
           {{ doc("stg_netsuite_deel__transactions__manual_transaction_pair_id") }}
@@ -69,6 +81,19 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
         data_type: string
+      
+      - name: transaction_subsidiary_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__transaction_subsidiary_name") }}
+
+      - name: created_by_email
+        description: |
+          {{ doc("stg_netsuite_deel__employee__email") }}
+        data_type: varchar
+      
+      - name: deel_platform_type
+        description: |
+          {{ doc("int_treasury_reconciliations__deel_platform_type") }}
       
       - name: is_manual_transaction_matching
         description: |

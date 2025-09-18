@@ -20,10 +20,16 @@ with final as (
         reconciliation_id,
         manual_transaction_pair_id,
         external_id,
+        deel_platform_id,
+        sender_id,
+        receiver_id,
 
         --Strings
         analytics_ns_mapping,
         memo,
+        created_by_email,
+        deel_platform_type,
+        transaction_subsidiary_name,
 
         --Numerics
         amount_lc,
