@@ -750,7 +750,8 @@ class GitHubIngestionHook(BaseHook):
             create_snowflake_table_statement : str = self.__get_create_table_statement(
                 snowflake_target_table=snowflake_target_table,
                 table_schema=staging_schema,
-                is_temporary=False
+                is_temporary=False,
+                overwrite=False
             )
 
             temporary_table_copy_into_statement: str = self.__get_copy_into_statement(
