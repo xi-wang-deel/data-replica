@@ -50,6 +50,11 @@ commit_parent as (
     group by 1
 ),
 
+-- Commit stream is used to get the changes made on each commit
+commit_stream as (
+    select * from {{ ref('int_github_stream__commits') }}
+),
+
 commit_file_aggregated as (
     select
         cf.commit_sha,
@@ -102,10 +107,10 @@ final as (
         commit.author_date as author_date,
         commit_files.root_folder_list as root_folder_list,
         commit_files.edited_file_extension_list as edited_file_extension_list,
-        coalesce(commit_files.lines_added, 0) as lines_added,
-        coalesce(commit_files.lines_deleted, 0) as lines_deleted,
-        coalesce(commit_files.lines_changed, 0) as lines_changed,
-        coalesce(commit_files.files_changed, 0) as files_changed,
+        coalesce(commit_stream.lines_added, commit_files.lines_added, 0) as lines_added, -- Use commit_stream.lines_added if it exists, otherwise use commit_files.lines_added
+        coalesce(commit_stream.lines_deleted, commit_files.lines_deleted, 0) as lines_deleted,
+        coalesce(commit_stream.lines_changed, commit_files.lines_changed, 0) as lines_changed,
+        coalesce(commit_stream.files_changed, commit_files.files_changed, 0) as files_changed,
         coalesce(commit_files.tsx_files_changed, 0) as tsx_files_changed,
         coalesce(commit_files.js_files_changed, 0) as js_files_changed,
         coalesce(commit_files.ts_files_changed, 0) as ts_files_changed,
@@ -155,10 +160,11 @@ final as (
         and commit_pull_request.pull_request_id = merge_pull_request.pull_request_id
     left join commit_parent as commit_parent
         on commit.commit_sha = commit_parent.commit_sha
+    left join commit_stream as commit_stream
+        on commit.commit_sha = commit_stream.commit_sha
     left join commit_file_aggregated as commit_files
         on commit.commit_sha = commit_files.commit_sha
 )
 
 select *
 from final
-

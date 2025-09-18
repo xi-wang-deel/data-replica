@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: int_github_stream__commits
+    config:
+      group: ops
+    description:  |
+
+      This table contains one row per commit, with additional information about the commit, author, and repository, as well as changed files/lines.
+
+    columns:
+      - name: repository_id
+        description: |
+          {{ doc("int_github_stream__commits__repository_id") }}
+
+      - name: author_email
+        description: |
+          {{ doc("int_github_stream__commits__author_email") }}
+
+      - name: author_name
+        description: |
+          {{ doc("int_github_stream__commits__author_name") }}
+
+      - name: files_changed
+        description: |
+          {{ doc("int_github_stream__commits__files_changed") }}
+
+      - name: commit_ref
+        description: |
+          {{ doc("int_github_stream__commits__commit_ref") }}
+
+      - name: commit_sha
+        description: |
+          {{ doc("int_github_stream__commits__commit_sha") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: commit_url
+        description: |
+          {{ doc("int_github_stream__commits__commit_url") }}
+
+      - name: committer_email
+        description: |
+          {{ doc("int_github_stream__commits__committer_email") }}
+
+      - name: committer_name
+        description: |
+          {{ doc("int_github_stream__commits__committer_name") }}
+
+      - name: lines_added
+        description: |
+          {{ doc("int_github_stream__commits__lines_added") }}
+
+      - name: lines_changed
+        description: |
+          {{ doc("int_github_stream__commits__lines_changed") }}
+
+      - name: lines_deleted
+        description: |
+          {{ doc("int_github_stream__commits__lines_deleted") }}
+
+      - name: message_body
+        description: |
+          {{ doc("int_github_stream__commits__message_body") }}
+
+      - name: message_headline
+        description: |
+          {{ doc("int_github_stream__commits__message_headline") }}
+
+      - name: n_parent_commits
+        description: |
+          {{ doc("int_github_stream__commits__n_parent_commits") }}
+
+      - name: repository_name
+        description: |
+          {{ doc("int_github_stream__commits__repository_name") }}
+
+      - name: resource_path
+        description: |
+          {{ doc("int_github_stream__commits__resource_path") }}
+
+      - name: authored_at
+        description: |
+          {{ doc("int_github_stream__commits__authored_at") }}
+
+      - name: committed_at
+        description: |
+          {{ doc("int_github_stream__commits__committed_at") }}
+
+      - name: pushed_date
+        description: |
+          {{ doc("int_github_stream__commits__pushed_date") }}

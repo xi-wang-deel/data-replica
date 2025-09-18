@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: stg_github_stream__commits
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.github_stream.commits source for downstream data modeling.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_github_stream__commits__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: oid
+        description: |
+          {{ doc("stg_github_stream__commits__oid") }}
+        data_tests:
+          - not_null
+
+      - name: id
+        description: |
+          {{ doc("stg_github_stream__commits__id") }}
+
+      - name: url
+        description: |
+          {{ doc("stg_github_stream__commits__url") }}
+
+      - name: resourcepath
+        description: |
+          {{ doc("stg_github_stream__commits__resourcepath") }}
+
+      - name: messageheadline
+        description: |
+          {{ doc("stg_github_stream__commits__messageheadline") }}
+
+      - name: pusheddate
+        description: |
+          {{ doc("stg_github_stream__commits__pusheddate") }}
+
+      - name: ref
+        description: |
+          {{ doc("stg_github_stream__commits__ref") }}
+
+      - name: messagebody
+        description: |
+          {{ doc("stg_github_stream__commits__messagebody") }}
+
+      - name: deletions
+        description: |
+          {{ doc("stg_github_stream__commits__deletions") }}
+
+      - name: additions
+        description: |
+          {{ doc("stg_github_stream__commits__additions") }}
+
+      - name: changedfiles
+        description: |
+          {{ doc("stg_github_stream__commits__changedfiles") }}
+
+      - name: committeddate
+        description: |
+          {{ doc("stg_github_stream__commits__committeddate") }}
+
+      - name: committer
+        description: |
+          {{ doc("stg_github_stream__commits__committer") }}
+
+      - name: parents
+        description: |
+          {{ doc("stg_github_stream__commits__parents") }}
+
+      - name: repository
+        description: |
+          {{ doc("stg_github_stream__commits__repository") }}
+
+      - name: author
+        description: |
+          {{ doc("stg_github_stream__commits__author") }}

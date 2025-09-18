@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_github_stream__repositories
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.github_stream.repositories source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_github_stream__repositories__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: description
+        description: |
+          {{ doc("stg_github_stream__repositories__description") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_github_stream__repositories__name") }}
+
+      - name: url
+        description: |
+          {{ doc("stg_github_stream__repositories__url") }}
+
+      - name: forkcount
+        description: |
+          {{ doc("stg_github_stream__repositories__forkcount") }}
+
+      - name: stargazercount
+        description: |
+          {{ doc("stg_github_stream__repositories__stargazercount") }}
+
+      - name: isprivate
+        description: |
+          {{ doc("stg_github_stream__repositories__isprivate") }}
+
+      - name: createdat
+        description: |
+          {{ doc("stg_github_stream__repositories__createdat") }}
+
+      - name: updatedat
+        description: |
+          {{ doc("stg_github_stream__repositories__updatedat") }}
+
+      - name: defaultbranchref
+        description: |
+          {{ doc("stg_github_stream__repositories__defaultbranchref") }}
+
+      - name: primarylanguage
+        description: |
+          {{ doc("stg_github_stream__repositories__primarylanguage") }}
