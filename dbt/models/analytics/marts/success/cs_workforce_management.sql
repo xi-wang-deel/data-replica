@@ -103,6 +103,7 @@ csm_daily_enriched as (
         icwmwp.is_peo_csm,
         icwmwp.is_csm_segment_overridden,
         icwmwp.is_last_available_reporting_date,
+        icwmwp.is_last_available_reporting_date_of_month,
         icwmwp.is_long_term_pto,
 
         act.total_minutes_called,
@@ -311,6 +312,7 @@ final as (
         is_peo_csm,
         is_csm_segment_overridden,
         is_last_available_reporting_date,
+        is_last_available_reporting_date_of_month,
         is_long_term_pto,
 
         -- Dates / Timestamps --

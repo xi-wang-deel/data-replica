@@ -129,6 +129,10 @@ models:
       - name: account_owner_sub_region
         description: |
           {{ doc("int_cs_base__account_owner_sub_region") }}
+
+      - name: days_since_csm_start_date
+        description: |
+          {{ doc("int_cs_base__days_since_csm_start_date") }}
       
       - name: open_opportunities
         description: |
@@ -169,3 +173,7 @@ models:
       - name: is_csm_currently_active
         description: |
           {{ doc("int_cs_base__is_csm_currently_active") }}
+
+      - name: is_csm_ramping_up
+        description: |
+          {{ doc("int_cs_base__is_csm_ramping_up") }}

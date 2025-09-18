@@ -81,6 +81,10 @@ Flag indicating whether or not the CSM is acting as a team lead (and should ther
 Flag indicating whether or not the Reporting Date is the last available (to be used as a filter in dashboards).
 {% enddocs %}
 
+{% docs int_cs_workforce_management__is_last_available_reporting_date_of_month %}
+Flag indicating whether or not or not the Reporting Date is the latest available in the model for that month - should correspond to the last day of the month for past months and to the day before for the current month.
+{% enddocs %}
+
 {% docs int_cs_workforce_management__reporting_date %}
 Date for which the information is extracted.
 {% enddocs %}

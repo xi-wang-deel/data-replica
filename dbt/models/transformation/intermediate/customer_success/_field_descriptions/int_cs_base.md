@@ -60,6 +60,10 @@ Region of the organization's Account Owner.
 Sub-Region of the organization's Account Owner.
 {% enddocs %}
 
+{% docs int_cs_base__days_since_csm_start_date %}
+Number of days between CSM Start Date and Reporting Date.
+{% enddocs %}
+
 {% docs int_cs_base__open_opportunities %}
 Number of open opportunities for the organization as of the Reporting Date.
 {% enddocs %}
@@ -90,4 +94,8 @@ Boolean flag that defines if a CSM assigned to the organization at reporting dat
 
 {% docs int_cs_base__is_csm_currently_active %}
 Boolean flag that defines if a CSM assigned to the organization at reporting date is currently employed at Deel.
+{% enddocs %}
+
+{% docs int_cs_base__is_csm_ramping_up %}
+Boolean flag that defines if a CSM is considered 'ramping' in the Reporting Date (CSM Start Date within the previous 60 days).
 {% enddocs %}

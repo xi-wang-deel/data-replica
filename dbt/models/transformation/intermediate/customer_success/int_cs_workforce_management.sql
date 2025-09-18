@@ -45,12 +45,7 @@ int_cs_base_enhanced as (
             when icb.cs_role = 'csm' then 'l2'
             when icb.cs_role = 'associate_csm' then 'l3'
         end as csm_job_title_client_revenue_segment,
-        datediff(
-            day,
-            -- If the CSM's start date is not available, we assume they aren't ramping up
-            coalesce(icb.csm_start_date, '1900-01-01'),
-            icb.reporting_date
-        ) <= 45 as is_csm_ramping_up,
+        icb.is_csm_ramping_up,
         iff(
             (
                 lower(icb.account_csm_region) in ('ams')
@@ -180,6 +175,18 @@ aux_last_available_reporting_date as (
     from icbe_most_demanding_product
 ),
 
+int_date as (
+    select
+        date
+    
+    from {{ ref('int_date') }}
+
+    where
+        -- Retrieve the last day of each month
+        date < current_date
+        and is_month_last_day_or_now
+),
+
 organization_enhanced as (
     select
         icbemdp.reporting_date,
@@ -211,7 +218,13 @@ organization_enhanced as (
             icbemdp.csm_job_title_client_revenue_segment
         ) as csm_segment_final_,
         coalesce(acbpoc.org_count, 0) >= 10 as is_peo_csm_,
-        alard.max_reporting_date is not null as is_last_available_reporting_date
+        alard.max_reporting_date is not null as is_last_available_reporting_date,
+        (
+            -- Last available reporting date in the current month
+            alard.max_reporting_date is not null
+            -- Last available reporting date in past months
+            or id.date is not null
+        ) as is_last_available_reporting_date_of_month
 
     from
         icbe_most_demanding_product as icbemdp
@@ -230,6 +243,9 @@ organization_enhanced as (
         left join aux_last_available_reporting_date as alard
             on
                 icbemdp.reporting_date = alard.max_reporting_date
+        left join int_date as id
+            on
+                icbemdp.reporting_date = id.date
 ),
 
 oe_segment_override as (
@@ -310,6 +326,7 @@ final as (
         oeso.is_csm_segment_overridden,
         oeso.is_csm_team_lead,
         oeso.is_last_available_reporting_date,
+        oeso.is_last_available_reporting_date_of_month,
 
         -- Dates / Timestamps --
         oeso.reporting_date,

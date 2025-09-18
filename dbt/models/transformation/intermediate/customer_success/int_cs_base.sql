@@ -151,6 +151,7 @@ final as (
         account_owner.region as account_owner_region,
         account_owner.sub_region as account_owner_sub_region,
         -- numeric
+        datediff(day, ad.partition_date, csm_et.start_date) as days_since_csm_start_date,
         o.open_opportunities,
         o.hris_opportunities,
         o.contractor_eor_opportunities,
@@ -161,7 +162,8 @@ final as (
         gsd.has_slack_channel,
         rm.is_active_end_of_month as is_active_in_month,
         account_csm_name = 'csm urgent assist' as is_csm_scaled_pooled,
-        csm.is_currently_active as is_csm_currently_active
+        csm.is_currently_active as is_csm_currently_active,
+        coalesce(days_since_csm_start_date <= 60, false) as is_csm_ramping_up
     from account_daily as ad
         left join gs_daily as gsd
             on

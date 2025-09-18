@@ -286,6 +286,10 @@ models:
         description: |
           {{ doc("int_cs_workforce_management__is_last_available_reporting_date") }}
 
+      - name: is_last_available_reporting_date_of_month
+        description: |
+          {{ doc("int_cs_workforce_management__is_last_available_reporting_date_of_month") }}
+
       - name: is_long_term_pto
         description: |
           {{ doc("cs_workforce_management__is_long_term_pto") }}
