@@ -71,7 +71,7 @@ int_fee_balance_transactions as (
         amount
     from {{ ref('int_fee_balance_transactions') }}
     where
-        type = 'PREPAID_BILLING_EXPIRED_CREDIT'
+        type in ('PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT')
 ),
 
 int_client_balance_transactions_cumulative as ( /*calculate cumulative sum and flags (is_current_balance and is_eod_balance) */
@@ -116,7 +116,9 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cb.type,
         case
             when cb.adjusted_type in ('EOR_FUNDING_PAY_OUT') and cs.invoice_id is not null then 'EOR_FUNDING_PAY_OUT_REFUND'
-            when cb.adjusted_type in ('MANUAL_ADJUSTMENT') and cb.currency = 'USD' and fbt.fee_balance_transaction_id is not null
+            when cb.type = 'MANUAL_ADJUSTMENT' and cb.item_id = -101 then 'REFUND_OFF_PLATFORM_DEPOSIT'
+            when cb.type = 'MANUAL_ADJUSTMENT' and cb.item_id = -102 then 'REFUND_OFF_PLATFORM_TAX_CN'
+            when cb.adjusted_type = 'MANUAL_ADJUSTMENT' and cb.currency = 'USD' and fbt.fee_balance_transaction_id is not null
                 then 'DBC_FUNDING_TO_GB_TRANSFER'
             when
                 (cb.adjusted_type in ('REFUND') and cb.client_balance_transaction_id = cb.item_id + 1)
@@ -231,9 +233,11 @@ client_balance_transactions_final as (
         or is_child_invoice
         or is_credit_note
         or is_netting_payment
-        or is_fee_balance_transaction as is_paired_outside,
+        or is_fee_balance_transaction
+        or adjusted_type in ('REFUND_OFF_PLATFORM_DEPOSIT', 'REFUND_OFF_PLATFORM_TAX_CN') as is_paired_outside,
         case
-            when adjusted_type in ('DBC_FUNDING_TO_GB_TRANSFER') then 'dbc_balance'
+            when adjusted_type = 'DBC_FUNDING_TO_GB_TRANSFER' then 'dbc_balance'
+            when adjusted_type in ('REFUND_OFF_PLATFORM_DEPOSIT', 'REFUND_OFF_PLATFORM_TAX_CN') then 'not_applicable'
             when adjusted_type in ('EORB_TO_GB_TRANSFER') and is_paired_outside = false then 'client_balance_transactions_reconciliation'
             when adjusted_type in ('BALANCE_TRANSFER') then 'payments_transaction_allocations'
             when adjusted_type in ('EOR_FUNDING_PAY_OUT_REFUND') then 'dim_credit_notes'
@@ -248,7 +252,10 @@ client_balance_transactions_final as (
         or is_paired_with_refund as is_paired,
         case
         /* only calculate the amount_diff for TMS; the other models already have a formula to calculate the amount diff */
-            when is_paired and join_type in ('payments_transaction_allocations', 'fintech__margin_payin', 'fintech_margin_refund_payin') then 0
+            when
+                is_paired
+                and join_type in ('payments_transaction_allocations', 'fintech__margin_payin', 'fintech_margin_refund_payin', 'not_applicable')
+                then 0
             when join_type = 'fintech_child_invoices' then abs(amount) - abs(child_invoice_amount)
             when join_type = 'tms_withdrawls' then tms_withdrawal_amount_diff
             when join_type = 'dim_credit_notes' then abs(amount) - abs(credit_statement_amount)
