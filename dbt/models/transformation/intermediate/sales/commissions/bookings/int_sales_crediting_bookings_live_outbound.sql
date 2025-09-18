@@ -71,18 +71,21 @@ outbound_bookings as ( -- This CTE selects the required columns and only the lat
 
 -- Only available during incremental runs
 -- This is needed to filter out past records that have changed to the current month
+-- Except for records that have been changed is_credited from true to false (clawback)
 old as (
     {% if is_incremental() %}
         select
             uid,
             crediting_month as old_crediting_month,
-            is_included_in_outbound as old_is_included_in_outbound
+            is_included_in_outbound as old_is_included_in_outbound,
+            is_credited as old_is_credited
         from {{ this }}
     {% else %}
         select
             null::varchar as uid,
             null::date as old_crediting_month,
-            true as old_is_included_in_outbound
+            true as old_is_included_in_outbound,
+            null::boolean as old_is_credited
         where false
     {% endif %}
 ),
@@ -97,6 +100,14 @@ final as ( -- CTE that defines which records should be sent out to the outbound 
                 (old.old_crediting_month < bks.crediting_month and current_date > tbd.third_business_day)
                 or old.old_is_included_in_outbound = false
                 then false
+            -- Include records when is_credited changed from true to false (first detection)
+            when old.old_is_credited = true and bks.is_credited = false
+                then true
+            -- Keep records included for 7 days after the change in is_credited was first detected
+            when old.old_is_included_in_outbound = true 
+                and bks.is_credited = false
+                and current_timestamp <= bks.updated_at + interval '7 days'
+                then true
             when bks.crediting_month = date_trunc('month', current_date) - interval '1 month' and current_date <= tbd.third_business_day
                 then true
             when bks.crediting_month = date_trunc('month', current_date)

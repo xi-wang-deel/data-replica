@@ -115,3 +115,55 @@ models:
       - name: is_mass_change
         description: |
           {{ doc("mnt_sales_crediting_bookings_change_rate__is_mass_change") }}
+
+      - name: year_2
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__year_2") }}
+
+      - name: year_3
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__year_3") }}
+
+      - name: year_4
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__year_4") }}
+
+      - name: year_5
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__year_5") }}
+
+      - name: prepaid_contract_ids
+        description: |
+          {{ doc("int_order_forms__prepaid_contract_ids") }}
+
+      - name: quote_number
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_number") }}
+
+      - name: has_valid_contract
+        description: |
+          {{ doc("int_order_forms__has_valid_contract") }}
+
+      - name: product_name_sfdc
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_sales_crediting_bookings_live_outbound__updated_at") }}
+
+      - name: quote_payment_frequency
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_payment_frequency") }}
+
+      - name: company_name
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__company_name") }}
+
+      - name: first_payment_date
+        description: |
+          {{ doc("int_order_forms__first_payment_date") }}
+
+      - name: is_included_in_outbound
+        description: |
+          {{ doc("int_sales_crediting_bookings_live_outbound__is_included_in_outbound") }}
