@@ -30,11 +30,11 @@ aggregated as (
         date_trunc('month', event_timestamp) as reporting_month,
 
         -- product usage, entries processed
-        count(distinct interpretation_category = 'summary' and event_type = 'entries_processed', contract_id, null)
+        count(distinct iff(interpretation_category = 'summary' and event_type = 'entries_processed', contract_id, null))
             as count_timesheet_summary_contracts,
-        count(distinct interpretation_category = 'late_approval' and event_type = 'entries_processed', contract_id, null)
+        count(distinct iff(interpretation_category = 'late_approval' and event_type = 'entries_processed', contract_id, null))
             as count_timesheet_late_approval_contracts,
-        count(distinct interpretation_category = 'on_call' and event_type = 'entries_processed', contract_id, null)
+        count(distinct iff(interpretation_category = 'on_call' and event_type = 'entries_processed', contract_id, null))
             as count_timesheet_on_call_contracts,
         sum(iff(interpretation_category = 'summary' and event_type = 'entries_processed', records_count, null)) as count_timesheet_summary_records,
         sum(iff(interpretation_category = 'late_approval' and event_type = 'entries_processed', records_count, null))
@@ -46,6 +46,14 @@ aggregated as (
             as count_timesheet_summary_prm_downloads,
         sum(iff(interpretation_category = 'summary' and event_type = 'report_downloaded' and data_source = 'ADMIN', records_count, null))
             as count_timesheet_summary_admin_downloads,
+        sum(iff(interpretation_category = 'late_approval' and event_type = 'report_downloaded' and data_source = 'PRM_PORTAL', records_count, null))
+            as count_timesheet_late_approval_prm_downloads,
+        sum(iff(interpretation_category = 'late_approval' and event_type = 'report_downloaded' and data_source = 'ADMIN', records_count, null))
+            as count_timesheet_late_approval_admin_downloads,
+        sum(iff(interpretation_category = 'on_call' and event_type = 'report_downloaded' and data_source = 'PRM_PORTAL', records_count, null))
+            as count_timesheet_on_call_prm_downloads,
+        sum(iff(interpretation_category = 'on_call' and event_type = 'report_downloaded' and data_source = 'ADMIN', records_count, null))
+            as count_timesheet_on_call_admin_downloads,
 
         -- product quality
         sum(iff(interpretation_category = 'summary' and event_type = 'failed_attempts', 1, null)) as count_timesheet_summary_failed_attempts,

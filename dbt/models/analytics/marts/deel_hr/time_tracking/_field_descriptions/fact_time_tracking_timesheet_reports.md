@@ -84,3 +84,19 @@ The sum of 'summary' reports downloaded from the PRM portal during the reporting
 {% docs fact_time_tracking_timesheet_reports__entity_arr_in_usd %}
 The total ARR (Annual Recurring Revenue) in USD for the legal entity during the reporting month.
 {% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_late_approval_prm_downloads %}
+The sum of 'late_approval' reports downloaded from the PRM portal during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_late_approval_admin_downloads %}
+The sum of 'late_approval' reports downloaded from the ADMIN portal during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_on_call_prm_downloads %}
+The sum of 'on_call' reports downloaded from the PRM portal during the reporting month.
+{% enddocs %}
+
+{% docs fact_time_tracking_timesheet_reports__count_timesheet_on_call_admin_downloads %}
+The sum of 'on_call' reports downloaded from the ADMIN portal during the reporting month.
+{% enddocs %}

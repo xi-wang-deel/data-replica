@@ -87,3 +87,20 @@ models:
       - name: reporting_month
         description: |
           {{ doc("fact_time_tracking_timesheet_reports__reporting_month") }}
+
+
+      - name: count_timesheet_late_approval_prm_downloads
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_late_approval_prm_downloads") }}  
+
+      - name: count_timesheet_late_approval_admin_downloads
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_late_approval_admin_downloads") }}
+
+      - name: count_timesheet_on_call_prm_downloads
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_on_call_prm_downloads") }}  
+
+      - name: count_timesheet_on_call_admin_downloads
+        description: |
+          {{ doc("fact_time_tracking_timesheet_reports__count_timesheet_on_call_admin_downloads") }}       
