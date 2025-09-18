@@ -23,3 +23,7 @@ Indicates if the record is an asset
 {% docs rpt_treasury_liquidity__saved_at %}
 Timestamp at which the record was saved in the snapshot
 {% enddocs %}
+
+{% docs rpt_treasury_liquidity___dbt_source_relation %}
+Source relation from dbt
+{% enddocs %}

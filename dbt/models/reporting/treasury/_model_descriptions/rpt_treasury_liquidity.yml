@@ -13,6 +13,10 @@ models:
         description: |
           {{ doc("rpt_treasury_liquidity_daily_unpivot__unique_key") }}
 
+      - name: _dbt_source_relation
+        description: |
+          {{ doc("rpt_treasury_liquidity___dbt_source_relation") }}
+
       - name: date
         description: |
           {{ doc("rpt_treasury_liquidity_daily_unpivot__date") }}
