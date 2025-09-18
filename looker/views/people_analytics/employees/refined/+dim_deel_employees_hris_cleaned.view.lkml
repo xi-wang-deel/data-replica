@@ -698,10 +698,6 @@ view: +dim_deel_employees_hris_cleaned {
     group_label: "Sales Related (General)"
   }
 
-  dimension: sales_team {
-    group_label: "Sales Related (General)"
-  }
-
   dimension: timezone {
     group_label: "Miscellaneous / Other"
   }

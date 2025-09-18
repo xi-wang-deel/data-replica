@@ -1155,12 +1155,6 @@ view: dim_deel_employees_hris_cleaned {
     description: "Segment the user is supporting, mapped to SMB / MM / ENT. In case of multiple segments specified no_business_unit_attributed will be used"
   }
 
-  dimension: sales_team {
-    type: string
-    sql: ${TABLE}.sales_team ;;
-    description: "The worker sales team"
-  }
-
   dimension: timezone {
     type: string
     sql: ${TABLE}.timezone ;;
