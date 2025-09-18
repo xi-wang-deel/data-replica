@@ -19,3 +19,7 @@ The total number of employees associated with the account.
 {% docs int_linkedin_account_country__employee_location %}
 The location of employees within the account, typically in country or region format.
 {% enddocs %}
+
+{% docs int_linkedin_account_country__linkedin_url %}
+Linkedin URL of the company
+{% enddocs %}

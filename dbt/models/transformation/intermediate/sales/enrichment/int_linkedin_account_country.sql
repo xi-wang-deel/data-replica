@@ -10,6 +10,7 @@ with linkedin_account as (
 
     select *
     from {{ ref('stg_linkedin_scraper_account') }}
+
 ),
 
 linkedin_headcount as (
@@ -24,6 +25,7 @@ linkedin_headcount as (
         inner join linkedin_account as a
             on ap.profile_id = a.profile_id
     where ap.linkedin_page_name = 'headcount'
+    qualify 1 = row_number() over (partition by ap.profile_id, ap.linkedin_page_name order by ap.created_at desc) --only get the latest information
 ),
 
 final as (

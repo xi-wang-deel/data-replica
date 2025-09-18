@@ -23,3 +23,6 @@ models:
       - name: employee_location
         description: |
           {{ doc("int_linkedin_account_country__employee_location") }}
+      - name: linkedin_url
+        description: |
+          {{ doc("int_linkedin_account_country__linkedin_url") }}

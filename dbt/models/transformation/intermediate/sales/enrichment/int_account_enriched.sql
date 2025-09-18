@@ -89,11 +89,12 @@ final as (
         e.segment_enriched,
         e.sub_segment_enriched,
         case
-            when sub_segment_enriched = 'SMB1' then '1. Lower SMB: 1-20'
-            when sub_segment_enriched = 'SMB2' then '2. Upper SMB: 21-200'
-            when sub_segment_enriched = 'MM' then '3. MM: 201-2000'
-            when sub_segment_enriched in ('2000+', 'ENT') then '4. Ent: 2000+'
-        else 'No SF Data' end as company_size_segment,
+            when e.sub_segment_enriched = 'SMB1' then '1. Lower SMB: 1-20'
+            when e.sub_segment_enriched = 'SMB2' then '2. Upper SMB: 21-200'
+            when e.sub_segment_enriched = 'MM' then '3. MM: 201-2000'
+            when e.sub_segment_enriched in ('2000+', 'ENT') then '4. Ent: 2000+'
+            else 'No SF Data'
+        end as company_size_segment,
         e.num_employees_enriched_source,
         e.num_employees_sources_list,
         c.hq_country_iso_2_enriched,
@@ -129,8 +130,31 @@ final as (
         a.account_created_at,
         f.latest_funding_date_enriched,
         f.latest_funding_round_enriched,
-        f.last_enrichment_date
+        f.last_enrichment_date,
+        --remove data for when the enrichment happened before account creation
+        --this is mainly linked to duplicate accounts
+        a.account_created_at <= f.first_enrichment_date as enriched_after_creation,
+        case when enriched_after_creation then f.first_enrichment_date end as first_enrichment_date,
+        case when enriched_after_creation then f.first_enrichment_country_date end as first_enrichment_country_date,
+        case when enriched_after_creation then f.first_enrichment_employee_date end as first_enrichment_employee_date,
 
+        --enrichment dates per tool
+        --linkedin
+        f.linkedin_last_enrichment_date,
+        case when enriched_after_creation then f.linkedin_first_enrichment_date end as linkedin_first_enrichment_date,
+        case when enriched_after_creation then f.linkedin_first_enrichment_hq_date end as linkedin_first_enrichment_hq_date,
+        case when enriched_after_creation then f.linkedin_first_enrichment_employee_date end as linkedin_first_enrichment_employee_date,
+
+        --zoominfo
+        f.zoominfo_last_enrichment_date,
+        case when enriched_after_creation then f.zoominfo_first_enrichment_date end as zoominfo_first_enrichment_date,
+        case when enriched_after_creation then f.zoominfo_first_enrichment_country_date end as zoominfo_first_enrichment_country_date,
+        case when enriched_after_creation then f.zoominfo_first_enrichment_employees_date end as zoominfo_first_enrichment_employees_date,
+
+        --cognism (no enrichment for HQ)
+        f.cognism_last_enrichment_date,
+        case when enriched_after_creation then f.cognism_first_enrichment_date end as cognism_first_enrichment_date,
+        case when enriched_after_creation then f.cognism_first_enrichment_employee_date end as cognism_first_enrichment_employee_date
     from accounts as a
 
         left join accounts_admin as aa

@@ -25,9 +25,6 @@ models:
       - name: job_openings_count
         description: |
           {{ doc("stg_linkedin_scraper_accounts_properties__job_openings_count") }}
-      - name: total_headcount
-        description: |
-          {{ doc("stg_linkedin_scraper_accounts_properties__total_headcount") }}
       - name: associated_members
         description: |
           {{ doc("stg_linkedin_scraper_accounts_properties__associated_members") }}

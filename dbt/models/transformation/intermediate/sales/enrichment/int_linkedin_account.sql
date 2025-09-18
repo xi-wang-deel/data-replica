@@ -11,6 +11,12 @@ with linkedin_account as (
     from {{ ref('stg_linkedin_scraper_account') }}
 ),
 
+linkedin_properties as (
+    select *
+    from {{ ref('stg_linkedin_scraper_accounts_properties') }}
+    qualify 1 = row_number() over (partition by profile_id, linkedin_page_name order by created_at desc) --only get the latest information
+),
+
 final as (
     select
         a.salesforce_object_id as account_id,
@@ -27,7 +33,7 @@ final as (
         max(ap.industry) as industry,
         max(ap.year_founded) as year_founded,
         max(ap.job_openings_count) as job_openings_count
-    from {{ ref('stg_linkedin_scraper_accounts_properties') }} as ap
+    from linkedin_properties as ap
         inner join linkedin_account as a
             on ap.profile_id = a.profile_id
     where ap.linkedin_page_name in ('isHiring', 'about', 'totalHeadcount') --not list outputs

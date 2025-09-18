@@ -79,3 +79,59 @@ Estimated annual budget allocated to HR.
 {% docs int_account_enriched_firmographics__last_enrichment_date %}
 Date of the last enrichment for the account
 {% enddocs %}
+
+{% docs int_account_enriched_firmographics__first_enrichment_date %}
+The earliest enrichment date from any data provider (ZoomInfo, Cognism, or LinkedIn).
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__first_enrichment_country_date %}
+The earliest enrichment date for the company's country of origin from any provider.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__first_enrichment_employee_date %}
+The earliest enrichment date for the company's employee count from any provider.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__linkedin_last_enrichment_date %}
+The most recent enrichment date from LinkedIn.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__linkedin_first_enrichment_date %}
+The earliest enrichment date from LinkedIn.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__linkedin_first_enrichment_hq_date %}
+The earliest enrichment date for the company's headquarters location from LinkedIn.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__linkedin_first_enrichment_employee_date %}
+The earliest enrichment date for the company's employee count from LinkedIn.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__zoominfo_last_enrichment_date %}
+The most recent enrichment date from ZoomInfo.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__zoominfo_first_enrichment_date %}
+The earliest enrichment date from ZoomInfo.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__zoominfo_first_enrichment_country_date %}
+The earliest enrichment date for the company's country of origin from ZoomInfo.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__zoominfo_first_enrichment_employees_date %}
+The earliest enrichment date for the company's employee count from ZoomInfo.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__cognism_last_enrichment_date %}
+The most recent enrichment date from Cognism.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__cognism_first_enrichment_date %}
+The earliest enrichment date from Cognism.
+{% enddocs %}
+
+{% docs int_account_enriched_firmographics__cognism_first_enrichment_employee_date %}
+The earliest enrichment date for the company's employee count from Cognism.
+{% enddocs %}

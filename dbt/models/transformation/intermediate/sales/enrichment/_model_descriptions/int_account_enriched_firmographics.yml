@@ -86,3 +86,59 @@ models:
       - name: last_enrichment_date
         description: |
           {{ doc("int_account_enriched_firmographics__last_enrichment_date") }}
+
+      - name: first_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__first_enrichment_date") }}
+
+      - name: first_enrichment_country_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__first_enrichment_country_date") }}
+
+      - name: first_enrichment_employee_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__first_enrichment_employee_date") }}
+
+      - name: linkedin_last_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__linkedin_last_enrichment_date") }}
+
+      - name: linkedin_first_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__linkedin_first_enrichment_date") }}
+
+      - name: linkedin_first_enrichment_hq_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__linkedin_first_enrichment_hq_date") }}
+
+      - name: linkedin_first_enrichment_employee_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__linkedin_first_enrichment_employee_date") }}
+
+      - name: zoominfo_last_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__zoominfo_last_enrichment_date") }}
+
+      - name: zoominfo_first_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__zoominfo_first_enrichment_date") }}
+
+      - name: zoominfo_first_enrichment_country_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__zoominfo_first_enrichment_country_date") }}
+
+      - name: zoominfo_first_enrichment_employees_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__zoominfo_first_enrichment_employees_date") }}
+
+      - name: cognism_last_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__cognism_last_enrichment_date") }}
+
+      - name: cognism_first_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__cognism_first_enrichment_date") }}
+
+      - name: cognism_first_enrichment_employee_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__cognism_first_enrichment_employee_date") }}

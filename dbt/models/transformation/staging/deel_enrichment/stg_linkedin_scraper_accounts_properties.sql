@@ -35,7 +35,6 @@ with final as (
         created_at::timestamp_tz as created_at,
         updated_at::timestamp_tz as updated_at
     from {{ source('deel_enrichment_stream','enrichment_profile_properties') }}
-    qualify 1 = row_number() over (partition by profile_id, linkedin_page_name order by created_at desc) --only get the latest information
 )
 
 select *
