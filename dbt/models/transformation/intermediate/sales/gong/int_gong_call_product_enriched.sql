@@ -30,8 +30,8 @@ salesforce_opp_line_items as ( -- need to add a cte to grab the minimum stage fo
         case
             when os.stage_name = 'Interest' then '0 - Interest'
             when os.stage_name = 'Pre-Qualification' then '1 - Pre-Qualification'
-            when os.stage_name = 'Sales Qualified' then '2 - Sales Qualified'
-            when os.stage_name = 'Evaluation' then '3 - Evaluation'
+            when os.stage_name like 'Sales Qualified%' then '2 - Sales Qualified'
+            when os.stage_name like 'Evaluation%' then '3 - Evaluation'
             when os.stage_name like '%Proposal%' then '4 - Proposal \ Negotiation'
             when os.stage_name = 'Mutual Agreement' then '5 - Mutual Agreement'
             when os.stage_name = 'Onboarding' then '6 - Onboarding'

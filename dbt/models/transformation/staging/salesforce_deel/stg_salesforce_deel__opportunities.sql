@@ -51,8 +51,8 @@ final as (
         case
             when stage_name = 'Interest' then '0 - Interest'
             when stage_name = 'Pre-Qualification' then '1 - Pre-Qualification'
-            when stage_name = 'Sales Qualified' then '2 - Sales Qualified'
-            when stage_name = 'Evaluation' then '3 - Evaluation'
+            when stage_name like 'Sales Qualified%' then '2 - Sales Qualified'
+            when stage_name like 'Evaluation%' then '3 - Evaluation'
             when stage_name like '%Proposal%' then '4 - Proposal \ Negotiation'
             when stage_name = 'Mutual Agreement' then '5 - Mutual Agreement'
             when stage_name = 'Onboarding' then '6 - Onboarding'

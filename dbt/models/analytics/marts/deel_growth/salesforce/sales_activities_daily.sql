@@ -10,7 +10,7 @@
 {% set product_codes = ['eor', 'ic', 'shd', 'gp', 'usp', 'dhr', 'eng', 'peo', 'mob'] %}
 
 {% set stages = [('Interest', 'interest'), ('Pre-Qualification', 'pre_qualification'),
-    ('Sales Qualified', 'sales_qualified'), ('Evaluation', 'evaluation'),
+    ('Sales Qualified (Discovery)', 'sales_qualified'), ('Evaluation (Demo)', 'evaluation'),
     ('Proposal \\\ Negotiation', 'proposal_negotiation'), ('Mutual Agreement', 'mutual_agreement'),
     ('Onboarding', 'onboarding')] %}
 
