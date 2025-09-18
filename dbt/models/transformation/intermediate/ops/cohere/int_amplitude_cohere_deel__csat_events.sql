@@ -3,8 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'ops',
-    tags = ['daily'],
-    enabled = false
+    tags = ['daily']
 ) }}
 
 with events_base_table as (
@@ -111,6 +110,8 @@ final as (
 
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['ac._session_id', 'ac.survey_zendesk_ticket_id', 'ac.session_zendesk_ticket_id_for_missing_cases']) }}
+            as unique_key,
         ac._session_id,
         coalesce(ac.survey_zendesk_ticket_id, ac.session_zendesk_ticket_id_for_missing_cases) as zendesk_ticket_id,
 
