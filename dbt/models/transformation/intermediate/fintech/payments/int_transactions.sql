@@ -34,7 +34,8 @@ with transactions as (
         deleted_at,
         _fivetran_synced
     from {{ ref('stg_deel_public__transactions') }}
-    where deleted_at is null
+    where
+        deleted_at is null
     {% if is_incremental() %}
         and _fivetran_synced >= (select max(_fivetran_synced)::date from {{ this }})
     {% endif %}
@@ -106,6 +107,14 @@ withdraw_method as (
         and status = 'APPROVED'
 ),
 
+repayments as (
+    select
+        repayment_id,
+        currency_rates,
+        exchange_fees
+    from {{ ref('stg_deel_public__repayments') }}
+),
+
 joined_cte as (
     select
         t.transaction_id,
@@ -125,7 +134,11 @@ joined_cte as (
         t.transaction_type,
         t.currency,
         t.amount,
-        iff(t.currency in ('USD', 'USDC'), 1, coalesce(i.currency_rates['rates'][t.currency], wi.rates['rates'][t.currency], fx.fx_rate)::numeric(38, 8)) as currency_fx_rate, -- apply conversion directly here
+        iff(t.repayment_id is not null, get_path(
+            r.currency_rates, 'rates.' || t.currency)::float, iff(
+            t.currency in ('USD', 'USDC'), 1,
+            coalesce(i.currency_rates['rates'][t.currency], wi.rates['rates'][t.currency], fx.fx_rate)::float
+        )) as currency_fx_rate,
         abs(t.amount) / currency_fx_rate as amount_usd,
         t.pending,
         t.completed_at,
@@ -157,7 +170,8 @@ joined_cte as (
             on t.profile_id = p.profile_id
         left join team as bt
             on coalesce(i.team_id, c.team_id, c2.team_id) = bt.team_id
-
+        left join repayments as r
+            on t.repayment_id = r.repayment_id
 ),
 
 final as (
