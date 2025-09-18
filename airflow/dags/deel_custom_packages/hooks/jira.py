@@ -1,5 +1,6 @@
 from deel_custom_packages.hooks.api_hook import BaseApiHook
 from deel_custom_packages.utils.aws_utils import Secrets
+import json
 
 
 class JiraHook(BaseApiHook):
@@ -15,12 +16,14 @@ class JiraHook(BaseApiHook):
 
     def __init__(self, *args, **kwargs):
         host = "https://letsdeel.atlassian.net/"
-        email = Secrets.get_secret("JIRA_AUTH_EMAIL")
-        token = Secrets.get_secret("JIRA_AUTH_TOKEN")
+        credentials = json.loads(
+            Secrets.get_secret(secret_id="JIRA_FIVETRAN_SERVICE_ACCOUNT", secret_name="deel-data-platform-api")
+        )
         headers = {"Accept": "application/json"}
-        auth = (email, token)
+        auth = (credentials["user"], credentials["api_token"])
+        wait_time = 60 * 5
 
-        super().__init__(host=host, headers=headers, auth=auth, *args, **kwargs)
+        super().__init__(host=host, headers=headers, auth=auth, wait_time=wait_time, *args, **kwargs)
 
 
 class JiraAdminHook(BaseApiHook):

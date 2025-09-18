@@ -1,10 +1,11 @@
 
 from airflow.exceptions import AirflowSkipException
 from airflow.models.baseoperator import BaseOperator
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from deel_custom_packages.hooks.jira import JiraHook, JiraAdminHook
 from deel_custom_packages.utils.airflow_utils import write_dict_csv, log
 from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
+from deel_custom_packages.utils.snowflake_utils import sf_prod_conn
 
 
 class JiraApiOperator(BaseOperator):
@@ -39,7 +40,6 @@ class JiraApiOperator(BaseOperator):
                 backfill=self.backfill,
                 context=context,
             )
-            return copy_query
 
         elif self.table_name == "jira_custom_field_values":
             copy_query = self._get_data(
@@ -48,7 +48,17 @@ class JiraApiOperator(BaseOperator):
                 backfill=self.backfill,
                 context=context,
             )
-            return copy_query
+
+        elif self.table_name == "jira_issue_boards":
+            copy_query = self._get_issue_boards()
+
+        elif self.table_name == "jira_service_desk_requests":
+            copy_query = self._get_service_desk_requests()
+
+        elif self.table_name == "jira_group_members":
+            copy_query = self._get_group_members()
+
+        return copy_query
 
     def _get_data(self, endpoint: str, is_paginated: bool, backfill: bool, context: dict):
         """
@@ -115,6 +125,121 @@ class JiraApiOperator(BaseOperator):
             write_dict_csv(
                 f"{self.table_name}_delta.csv",
                 {"headers": csv_headers, "rows": merged_data}
+                )
+            ]
+        log.info(csv_files)
+        s3 = S3Interface()
+        sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
+        return sql_copy
+
+    def _get_group_members(self):
+        """
+        Get the data from the API and store it as a CSV in S3.
+        Uses pagination to get the data.
+        """
+        merged_data = []
+        endpoint = "/rest/api/3/group/member"
+        groups = sf_prod_conn.execute_query(
+            query="select groupid as id from raw.jira_stream.groups where groupid is not null",
+            returns_results=True
+        )
+        groups_list = [group["ID"] for group in groups]
+        page_size = 50
+        for group_id in groups_list:
+            params = {
+                "startAt": 0,
+                "maxResults": page_size,
+            }
+            has_more = True
+            params["groupId"] = group_id
+            while has_more:
+                results = self.hook.get(endpoint=endpoint, params=params, data_keypath="values")
+                if results:
+                    results_with_group_id = [
+                        {**r, "group_id": group_id, "ingested_at": datetime.now(timezone.utc)} for r in results
+                        ]
+                    merged_data += results_with_group_id
+                    params["startAt"] += page_size
+                    if len(results) < page_size:
+                        has_more = False
+                else:
+                    has_more = False
+
+        return self._process_data(data=merged_data)
+
+    def _get_service_desk_requests(self):
+        """
+        Get the data from the API and store it as a CSV in S3.
+        Uses pagination to get the data.
+        """
+        merged_data = []
+        has_more = True
+        endpoint = "/rest/servicedeskapi/request"
+        page_size = 100
+        params = {
+            "startAt": 0,
+            "limit": page_size,
+        }
+        while has_more:
+            results = self.hook.get(endpoint=endpoint, params=params, data_keypath="values")
+            if results:
+                results_with_ingested_at = [
+                    {**r, "ingested_at": datetime.now(timezone.utc)} for r in results
+                    ]
+                merged_data += results_with_ingested_at
+                params["startAt"] += page_size
+                if len(results) < page_size:
+                    has_more = False
+            else:
+                has_more = False
+
+        return self._process_data(data=merged_data)
+
+    def _get_issue_boards(self):
+        """
+        Get the data from the API and store it as a CSV in S3.
+        Uses pagination to get the data.
+        """
+        merged_data = []
+        boards = sf_prod_conn.execute_query(
+            query="select id from raw.jira_stream.boards where id is not null and not isprivate",
+            returns_results=True
+        )
+        boards_list = [board["ID"] for board in boards]
+        page_size = 1000
+        for board_id in boards_list:
+            params = {
+                "startAt": 0,
+                "maxResults": page_size,
+                "fields": "keys",
+            }
+            endpoint = f"/rest/agile/1.0/board/{board_id}/issue"
+            has_more = True
+            while has_more:
+                results = self.hook.get(endpoint=endpoint, params=params, data_keypath="issues")
+                if results:
+                    results_with_board_id = [
+                        {**r, "board_id": board_id, "ingested_at": datetime.now(timezone.utc)} for r in results
+                        ]
+                    merged_data += results_with_board_id
+                    params["startAt"] += page_size
+                else:
+                    log.info(f"No data to process for board {board_id}, skipping")
+
+                if len(results) < page_size:
+                    has_more = False
+
+        return self._process_data(data=merged_data)
+
+    def _process_data(self, data: list):
+        """
+        Process the data from the API and store it as a CSV in S3.
+        """
+        csv_headers = list({key for dat in data for key in dat.keys()})
+        csv_files = [
+            write_dict_csv(
+                f"{self.table_name}_delta.csv",
+                {"headers": csv_headers, "rows": data}
                 )
             ]
         log.info(csv_files)
