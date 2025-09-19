@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS analytics.deel_it.revenue_forecast_snapshot;
