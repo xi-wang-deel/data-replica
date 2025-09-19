@@ -9,6 +9,7 @@ view: +fact_github_pull_requests {
   dimension: user_cursor_usage_30day_percentile_rank_category {
     type: string
     group_label: "PR Author"
+    label: "PR Author Cursor Usage 30-day Percentile Rank Category"
     sql: case
           when ${user_cursor_usage_30day_percentile_rank} is null then '5. Not active on Cursor'
           when ${user_cursor_usage_30day_percentile_rank} <= 0.25 then '4. Bottom 25%'
@@ -33,6 +34,17 @@ view: +fact_github_pull_requests {
       label: "View Pull Request"
       url: "https://github.com/letsdeel/{{ repository_name }}/pull/{{ issue_number }}"
     }
+  }
+
+  dimension: target_branch_grouped {
+    type: string
+    label: "Target Branch Grouped"
+    sql: case when ${base_ref} = 'dev' then 'Dev'
+              when ${base_ref} = 'release-dev' then 'Release Dev'
+              when ${base_ref} = 'master' then 'Master'
+              else 'Other'
+            end ;;
+    description: "Target branch of the pull request"
   }
 
 ##################

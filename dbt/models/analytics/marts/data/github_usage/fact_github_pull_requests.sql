@@ -192,8 +192,8 @@ final as (
         cursor_daily_usage.ai_usage_30day_percentile_rank as user_cursor_usage_30day_percentile_rank,
         -- Booleans
         iff(pr.merged_at is not null, true, false) as is_merged,
-        iff(cursor_daily_usage.cursor_daily_usage_id is not null, true, false) as is_active_on_cursor_on_pr_creation,
-        iff(cursor_activation.user_email is not null, true, false) as has_ever_been_active_in_cursor,
+        coalesce(iff(cursor_daily_usage.cursor_daily_usage_id is not null, true, false), false) as is_active_on_cursor_on_pr_creation,
+        coalesce(iff(cursor_activation.user_email is not null, true, false), false) as has_ever_been_active_in_cursor,
 
         -- Timestamps
         commit_pr.first_commit_at as first_commit_at,

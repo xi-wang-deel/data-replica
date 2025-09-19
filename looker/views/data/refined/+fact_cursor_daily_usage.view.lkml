@@ -174,43 +174,48 @@ view: +fact_cursor_daily_usage {
     description: "Total lines changed (added + deleted)"
   }
 
-  measure: avg_acceptance_rate {
-    type: average
+  measure: acceptance_rate_measure {
+    type: number
+    label: "Acceptance Rate"
     group_label: "AI Suggestions"
     value_format_name: percent_2
-    sql: ${acceptance_rate} ;;
+    sql: ${sum_total_accepts} / nullif(${sum_total_applies}, 0) ;;
     description: "Average acceptance rate (accepted suggestions / total applies)"
   }
 
-  measure: avg_acceptance_rate_for_completion_suggestions {
-    type: average
+  measure: acceptance_rate_for_completion_suggestions_measure {
+    type: number
+    label: "Acceptance Rate for Completion Suggestions"
     group_label: "AI Suggestions"
     value_format_name: percent_2
-    sql: ${acceptance_rate_for_completion_suggestions} ;;
+    sql: ${sum_total_accepted_completion_suggestions} / nullif(${sum_total_completion_suggestions}, 0) ;;
     description: "Average acceptance rate for completion suggestions"
   }
 
-  measure: avg_ai_lines_changed_rate {
-    type: average
+  measure: ai_lines_changed_rate_measure {
+    type: number
+    label: "AI Lines Changed Rate"
     group_label: "Lines Changed"
     value_format_name: percent_2
-    sql: ${ai_lines_changed_rate} ;;
+    sql: ${sum_total_lines_changed_with_ai} / nullif(${sum_total_lines_changed}, 0) ;;
     description: "Average ratio of AI-accepted lines changed to total lines changed"
   }
 
-  measure: avg_ai_lines_added_rate {
-    type: average
+  measure: ai_lines_added_rate_measure {
+    type: number
+    label: "AI Lines Added Rate"
     group_label: "Lines Changed"
     value_format_name: percent_2
-    sql: ${ai_lines_added_rate} ;;
+    sql: ${sum_total_lines_added_with_ai} / nullif(${sum_total_lines_added}, 0) ;;
     description: "Average ratio of AI-accepted lines added to total lines added"
   }
 
-  measure: avg_ai_lines_deleted_rate {
-    type: average
+  measure: ai_lines_deleted_rate_measure {
+    type: number
+    label: "AI Lines Deleted Rate"
     group_label: "Lines Changed"
     value_format_name: percent_2
-    sql: ${ai_lines_deleted_rate} ;;
+    sql: ${sum_total_lines_deleted_with_ai} / nullif(${sum_total_lines_deleted}, 0) ;;
     description: "Average ratio of AI-accepted lines deleted to total lines deleted"
   }
 

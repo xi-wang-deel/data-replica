@@ -105,7 +105,7 @@ final as (
         ) as ai_usage_30day_percentile_rank,
 
         cumulative_users.cumulative_users_ever_active,
-        cumulative_users.new_users_on_date,
+        coalesce(cumulative_users.new_users_on_date, 0) as new_users_on_date,
 
         -- Dates
         c.usage_date
@@ -117,6 +117,7 @@ final as (
                 and c.usage_date = d.usage_date
         left join cumulative_users as cumulative_users
             on c.usage_date = cumulative_users.first_usage_date
+
 )
 
 select *
