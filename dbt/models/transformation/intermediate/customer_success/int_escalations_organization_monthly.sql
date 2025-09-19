@@ -13,7 +13,7 @@ with monthly_escalations as (
         date(date_trunc('month', ijdi.created_at)) as issue_creation_month,
         coalesce(to_varchar(ic.organization_id), to_varchar(ijdi.ea_redlining_organization_id), to_varchar(ijdi.opsf_org_id)) as organization_id,
         count(distinct ijdi.issue_id) as total_escalations,
-        count(distinct case when lower(ijdi.status_category) = 'to do' then ijdi.issue_id end) as open_escalations,
+        count(distinct case when lower(ijdi.status_category) in ('to do', 'in progress') then ijdi.issue_id end) as open_escalations,
         count(distinct case when lower(ijdi.status_category) = 'done' then ijdi.issue_id end) as closed_escalations,
         sum(case when lower(ijdi.status_category) = 'done' then datediff('day', ijdi.sla_starting_timer, ijdi.resolved_at) end)
             as total_days_to_close,
