@@ -3373,3 +3373,32 @@ explore: fact_usp_omitted_payroll_cycles {
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
   }
 }
+
+  explore: fact_payroll_data_sync_hub {
+    view_label: "» Payroll Data Sync Hub"
+    label: "Payroll Data Sync Hub"
+
+    join: dim_contracts {
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${fact_payroll_data_sync_hub.contract_oid} = ${dim_contracts.contract_oid};;
+    }
+
+    join: contract_owning_legal_entities {
+      from: dim_legal_entity
+      view_label: "Contract Owning Legal Entity Info"
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${dim_contracts.contract_owning_legal_entity_id} = ${contract_owning_legal_entities.legal_entity_id};;
+      fields: [contract_owning_legal_entities.legal_entity_id, contract_owning_legal_entities.legal_entity_name]
+    }
+
+    join: client_legal_entities {
+      from: dim_legal_entity
+      view_label: "Client Legal Entity Info"
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${dim_contracts.client_legal_entity_id} = ${client_legal_entities.legal_entity_id};;
+      fields: [client_legal_entities.legal_entity_id, client_legal_entities.legal_entity_name]
+    }
+}
