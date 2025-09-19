@@ -77,3 +77,6 @@ Timestamp of when the record was synced via Fivetran
 NetSuite posting period id
 {% enddocs %}
 
+{% docs stg_netsuite_deel__transactions__original_credited_invoice_id %}
+NS origina credit notes invoice id
+{% enddocs %}

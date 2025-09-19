@@ -61,6 +61,7 @@ final as (
             when cu.details_external_id is null then regexp_substr(et.external_id, '[0-9]+')
             else regexp_substr(cu.details_external_id, '[0-9]+')
         end as internal_org_id,
+        t.original_credited_invoice_id,
 
 
         -- Strings

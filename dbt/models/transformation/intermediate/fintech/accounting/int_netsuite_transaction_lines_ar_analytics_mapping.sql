@@ -97,6 +97,7 @@ final as (
         r.deel_platform_id,
         r.sender_id,
         r.receiver_id,
+        ns.original_credited_invoice_id,
 
         -- Strings
         case

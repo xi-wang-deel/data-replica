@@ -23,6 +23,8 @@ with final as (
         entity as entity_id,
         reversal as reversal_transaction_id,
         approvalstatus as approval_status_id,
+        custbody_original_credited_invoice_id as original_credited_invoice_id,
+
         -- Strings
         custbody_deel_link_to_inv as link_to_inv,
         custbodymanual_transaction_pair as manual_transaction_pair_id,

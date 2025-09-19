@@ -23,6 +23,7 @@ with final as (
         deel_platform_id,
         sender_id,
         receiver_id,
+        original_credited_invoice_id,
 
         --Strings
         analytics_ns_mapping,
