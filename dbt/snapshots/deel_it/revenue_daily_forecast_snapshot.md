@@ -1,3 +1,5 @@
+#revenue_daily_forecast_snapshot
+
 {% docs revenue_forecast_snapshot__revenue_month %}
 Month the revenue is supposed to be recognised on. 
 {% enddocs %}

@@ -9,12 +9,12 @@
 }}
 
 
-/* 
-Combines previous months' deferrals, with revenue that has yet-to-be-invoiced. Revenues that has yet-to-be-invoiced within a current month are: 
-(1) current month purchases based on contracts 
-(2) current month rentals (1st month — i.e. yet to be invoiced) based on contracts 
-(3) forecasted invoices for Deel IT Platform Subscription, and partial amounts of MDM and IT Service Desk invoiced on Hofy based on the subscription record. This means when we get the Hofy invoices, we need to exclude mdm and it_service_desk revenues for the current month and use the subscriptions forecast. 
-(4) and invoices that have already been issued, and are recognised as deferred revenue in the month. We use a partial exclusion logic to prevent overlaps with (1) - (3) above. 
+/*
+Combines previous months' deferrals, with revenue that has yet-to-be-invoiced. Revenues that has yet-to-be-invoiced within a current month are:
+(1) current month purchases based on contracts
+(2) current month rentals (1st month — i.e. yet to be invoiced) based on contracts
+(3) forecasted invoices for Deel IT Platform Subscription, and partial amounts of MDM and IT Service Desk invoiced on Hofy based on the subscription record. This means when we get the Hofy invoices, we need to exclude mdm and it_service_desk revenues for the current month and use the subscriptions forecast.
+(4) and invoices that have already been issued, and are recognised as deferred revenue in the month. We use a partial exclusion logic to prevent overlaps with (1) - (3) above.
  */
 
 -- revenue from invoice entries (Hofy source)
@@ -223,17 +223,29 @@ revenue_unioned as (
         revenue_in_usd
     from
         subscriptions_forecast
-    order by
-        revenue_month desc,
-        revenue_stream desc
-)
+),
 
-select
+aggregate_on_revenue_stream as (
+    select
+        revenue_month,
+        revenue_date,
+        revenue_stream,
+        sum(revenue_in_usd) as revenue_in_usd
+    from revenue_unioned
+    group by 1, 2, 3
+    order by 1 desc, 2 desc
+),
+
+final as (
+    select
     {{ dbt_utils.generate_surrogate_key([
       'revenue_month',
       'revenue_date',
       'revenue_stream',
       'revenue_in_usd'
     ]) }} as unique_key,
-    *
-from revenue_unioned
+        *
+    from aggregate_on_revenue_stream
+)
+
+select * from final

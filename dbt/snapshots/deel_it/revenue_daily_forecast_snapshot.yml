@@ -1,7 +1,7 @@
 version: 2
 
 snapshots:
-  - name: revenue_forecast_snapshot
+  - name: revenue_daily_forecast_snapshot
     config:
       group: deel_it
     description: |
