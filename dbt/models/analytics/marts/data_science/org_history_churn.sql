@@ -1,12 +1,11 @@
--- stg_data_science_deel__org_history_churn.sql
+-- org_history_churn.sql
 
-{{
-  config(
-    materialized = 'view',
-    schema = 'data_science_deel',
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'data_science',
     tags = ['ds_monthly']
-  )
-}}
+) }}
 
 with org_monthly_analysis as (
     select
