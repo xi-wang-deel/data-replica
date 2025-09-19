@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_data_sync_hub__sync_errors
+    config:
+      group: payroll
+    description:  |
+
+      Staging model that contains the sync errors from PRM payroll software
+
+    columns:
+      - name: sync_error_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_errors__sync_error_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sync_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_errors__sync_entity_id") }}
+
+      - name: error_message
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_errors__error_message") }}
+
+      - name: error_type
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_errors__error_type") }}
+
+      - name: is_error_resolved
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_errors__is_error_resolved") }}
+
+      - name: issue_resolved_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_errors__issue_resolved_at") }}

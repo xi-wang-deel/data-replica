@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: fact_payroll_data_sync_hub
+    config:
+      group: payroll
+    description:  |
+
+      Fact model that contains the data synced from PRM portal Payroll Software, specifically for entities synced and errors
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__contract_oid") }}
+
+      - name: sync_entity_id
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__sync_entity_id") }}
+
+      - name: sync_error_id
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__sync_error_id") }}
+
+      - name: sync_run_id
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__sync_run_id") }}
+
+      - name: entity_sync_status
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__entity_sync_status") }}
+
+      - name: error_message
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__error_message") }}
+
+      - name: error_type
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__error_type") }}
+
+      - name: is_error_resolved
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__is_error_resolved") }}
+
+      - name: entity_sync_created_at
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__entity_sync_created_at") }}
+
+      - name: issue_resolved_at
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__issue_resolved_at") }}
+
+      - name: entity_sync_updated_at
+        description: |
+          {{ doc("fact_payroll_data_sync_hub__entity_sync_updated_at") }}
