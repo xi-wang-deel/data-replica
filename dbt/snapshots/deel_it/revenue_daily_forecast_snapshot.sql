@@ -6,7 +6,7 @@
     target_schema = 'deel_it',
     unique_key = ['revenue_date', 'revenue_stream'],
     strategy = 'check',
-    check_cols = ['revenue_in_usd']
+    check_cols = ['unique_key']
 ) }}
 
     select *
