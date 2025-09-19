@@ -28,6 +28,10 @@ TBD
 Name of the country that corresponds to country_prefix
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__gf_currency %}
+Currency for googlefinance conversion rate
+{% enddocs %}
+
 {% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__number_of_dependents_on_plan %}
 Number of dependents (adults and children) linked to employee's plan
 {% enddocs %}
@@ -52,10 +56,18 @@ Allianz reported healthcare coverage cost (including dependants), USD
 Allianz reported healthcare coverage cost for records unmatched with ThanksBen
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__gf_fx_rate_to_usd %}
+Conversion rate from gf_currency to USD
+{% enddocs %}
+
 {% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__reported_month %}
 ""
 {% enddocs %}
 
 {% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_only_reported_month %}
 ""
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__monthly_employee_benefits_healthcare__gf_fx_date %}
+Date of googlefinance historical conversion rate
 {% enddocs %}

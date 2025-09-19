@@ -43,6 +43,9 @@ with final as (
         invoice_health_allowance_plan_cost_usd,
         invoice_health_allowance_markup_usd,
         invoice_net_amount_usd,
+        private_medical_insurance,
+        health__wellness_allowance,
+        health__wellness_allowance_allowance,
 
         -- Booleans
         is_valid_contract_oid,

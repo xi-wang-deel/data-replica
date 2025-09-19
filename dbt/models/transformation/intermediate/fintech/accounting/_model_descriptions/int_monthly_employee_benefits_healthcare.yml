@@ -130,6 +130,18 @@ models:
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__invoice_net_amount_usd") }}
 
+      - name: private_medical_insurance
+        description: |
+          {{ doc("int_g2n_report_items_flattened__private_medical_insurance") }}
+
+      - name: health__wellness_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___health__wellness_allowance") }}
+
+      - name: health__wellness_allowance_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___health__wellness_allowance_allowance") }}
+
       - name: is_valid_contract_oid
         description: |
           {{ doc("int_monthly_employee_benefits_healthcare__is_valid_contract_oid") }}

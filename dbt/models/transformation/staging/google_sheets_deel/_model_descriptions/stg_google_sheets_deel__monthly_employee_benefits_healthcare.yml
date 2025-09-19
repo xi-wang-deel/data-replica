@@ -44,6 +44,10 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__country") }}
 
+      - name: gf_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__gf_currency") }}
+
       - name: number_of_dependents_on_plan
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__number_of_dependents_on_plan") }}
@@ -68,6 +72,10 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_only_total") }}
 
+      - name: gf_fx_rate_to_usd
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__gf_fx_rate_to_usd") }}
+
       - name: reported_month
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__reported_month") }}
@@ -75,6 +83,10 @@ models:
       - name: allianz_only_reported_month
         description: |
           {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_only_reported_month") }}
+
+      - name: gf_fx_date
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__gf_fx_date") }}
 
       - name: fivetran_synced_at
         description: |

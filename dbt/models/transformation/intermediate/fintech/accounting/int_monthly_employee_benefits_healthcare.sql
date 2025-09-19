@@ -64,11 +64,38 @@ with stg_monthly_employee_benefits_healthcare as ( /*date spine, all accounts fo
     having sum(coalesce(allianz_only_total, 0)) <> 0
 ),
 
+gf_fx_rates as (
+    select
+        date_trunc(month, gf_fx_date) as month,
+        gf_currency as currency,
+        gf_fx_rate_to_usd
+    from {{ ref('stg_google_sheets_deel__monthly_employee_benefits_healthcare') }}
+    where gf_fx_rate_to_usd is not null
+),
+
 int_finance_contracts as (
     select distinct
         contract_id,
         contract_oid
     from {{ ref('int_finance_contracts') }}
+),
+
+g2n_item_source as (
+    select *
+    from {{ ref('int_g2n_report_items_flattened') }}
+),
+
+grouping_g2n_item as (
+    select
+        contract_oid,
+        sum(private_medical_insurance) as private_medical_insurance,
+        sum(health__wellness_allowance) as health__wellness_allowance,
+        sum(health__wellness_allowance_allowance) as health__wellness_allowance_allowance,
+        --sum(ee___private_health_insurance) as ee___private_health_insurance,
+        --sum(ee___supplemental_health_insurance) as ee___supplemental_health_insurance,
+        date_trunc(month, created_at) as created_month
+    from g2n_item_source
+    group by all
 ),
 
 deel_invoice as (
@@ -77,11 +104,15 @@ deel_invoice as (
         date_trunc(month, c.issued_at) as month,
         sum(f.total) as invoice_health_allowance_plan_cost,
         sum(f.total * 0.05) as invoice_health_allowance_markup,
-        sum(f.total_usd) as invoice_health_allowance_plan_cost_usd,
-        sum(f.total_usd * 0.05) as invoice_health_allowance_markup_usd
+        sum(case when gf_fx_rate_to_usd > 0 then f.total / gf_fx_rate_to_usd else f.total_usd end) as invoice_health_allowance_plan_cost_usd
     from {{ ref('int_hourly_report') }} as f
         left join {{ ref('int_child_invoices') }} as c
             on f.invoice_id = c.invoice_id
+        left join gf_fx_rates as gf
+            on
+                coalesce(f.currency, c.currency) = gf.currency
+                and date_trunc(month, c.issued_at) = gf.month
+
     where
         f.type in ('health_allowance_plan_cost', 'health_allowance')
         and c.status in ('paid', 'processing')
@@ -140,9 +171,15 @@ pre_final as (
         di.invoice_health_allowance_markup,
         di.invoice_health_allowance_plan_cost - di.invoice_health_allowance_markup as invoice_net_amount,
         di.invoice_health_allowance_plan_cost_usd,
-        di.invoice_health_allowance_markup_usd,
-        di.invoice_health_allowance_plan_cost_usd - di.invoice_health_allowance_markup_usd as invoice_net_amount_usd,
-
+        di.invoice_health_allowance_plan_cost_usd * 0.05 as invoice_health_allowance_markup_usd,
+        di.invoice_health_allowance_plan_cost_usd - invoice_health_allowance_markup_usd as invoice_net_amount_usd,
+        case when coalesce(di.invoice_health_allowance_plan_cost, 0) <> 0
+            then di.invoice_health_allowance_plan_cost_usd / di.invoice_health_allowance_plan_cost
+        end as fx_rate,
+        g2n.private_medical_insurance * fx_rate as private_medical_insurance,
+        g2n.health__wellness_allowance * fx_rate as health__wellness_allowance,
+        g2n.health__wellness_allowance_allowance * fx_rate as health__wellness_allowance_allowance,
+        -- also add flag to check f=if there was a match with g2n
         not coalesce(regexp_like(b.contract_oid, '^[0-9]+$') or b.contract_oid = '', false) as is_valid_contract_oid,
 
         coalesce(abs(full_contract_coverage_cost_usd - allianz_net_amount_usd) < 6, false) as is_allianz_contract_reconciled,
@@ -199,6 +236,10 @@ pre_final as (
                 and b.reported_month = di.month
         left join entities as e
             on b.contract_oid = e.contract_oid
+        left join grouping_g2n_item as g2n
+            on
+                b.contract_oid = g2n.contract_oid
+                and b.reported_month = g2n.created_month
 ),
 
 final as (
@@ -241,6 +282,9 @@ final as (
         invoice_health_allowance_plan_cost_usd,
         invoice_health_allowance_markup_usd,
         invoice_net_amount_usd,
+        private_medical_insurance,
+        health__wellness_allowance,
+        health__wellness_allowance_allowance,
 
         -- Booleans
         is_valid_contract_oid,
