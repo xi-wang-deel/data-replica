@@ -15,7 +15,8 @@
         operational_unit,
         is_workbench_assignee_required,
         effective_from,
-        effective_to
+        effective_to,
+        team
      from {{ ref('stg_google_sheets_deel__ops_process_changelog') }}
      where tool = 'workbench'
 {% endset %}
@@ -90,7 +91,7 @@ tasks_from_google_sheet as (
     select
         t.task_id::string as task_id,
         'workbench_task_id' as task_id_type,
-        'Global Service Center' as team,
+        process.team as team,
         process.operational_unit as operational_unit,
         case
             {% for row in task_mapping %}

@@ -64,7 +64,7 @@ mobility_tasks as (
         country as country_code,
         null as sla_target_at,
         used_petition_ai as was_ai_involved,
-        false as was_fully_ai_handled,
+        false as was_fully_ai_handled
     from {{ ref('int_mobility_cases') }}
     where
         organization_id != '34305' -- not Deel QA
@@ -89,7 +89,7 @@ hrx_onboarding_tasks as (
         contract_country as country_code,
         raw_start_date as sla_target_at,
         false as was_ai_involved,
-        false as was_fully_ai_handled,
+        false as was_fully_ai_handled
     from int_eor_contracts
     where additional_docs_submitted_date is not null
 ),
@@ -112,10 +112,10 @@ hrx_verification_letters as (
         e.contract_country as country_code,
         null as sla_target_at,
         true as was_ai_involved,
-        true as was_fully_ai_handled,
+        true as was_fully_ai_handled
     from {{ ref('int_eor_employment_verification_letter_requests') }} as letters
-    inner join int_eor_contracts as e
-        on letters.eor_contract_id = e.eor_contract_id
+        inner join int_eor_contracts as e
+            on letters.eor_contract_id = e.eor_contract_id
     where letters.is_downloaded = true
 ),
 
@@ -137,7 +137,7 @@ hrx_offboarding_tasks as (
         e.contract_country as country_code,
         null as sla_target_at,
         t.is_automated_resignation_flow_enabled_on_country as was_ai_involved,
-        t.is_automated_resignation_flow_enabled_on_country as was_fully_ai_handled,
+        t.is_automated_resignation_flow_enabled_on_country as was_fully_ai_handled
     from int_eor_contracts as e
         inner join int_eor_termination_flows as t -- inner join to filter out fake quotes and duplicates
             on e.eor_contract_id = t.eor_contract_id
@@ -163,7 +163,7 @@ hrx_amendment_tasks as (
         e.contract_country as country_code,
         null as sla_target_at,
         a.amendment_type in ('AUTOMATED', 'INSTANT') as was_ai_involved,
-        a.amendment_type in ('AUTOMATED', 'INSTANT') as was_fully_ai_handled,
+        a.amendment_type in ('AUTOMATED', 'INSTANT') as was_fully_ai_handled
     from {{ ref('int_eor_amendment_flows') }} as a
         inner join int_eor_contracts as e -- inner join to filter out fake quotes and duplicates
             on a.eor_contract_id = e.eor_contract_id
@@ -187,7 +187,7 @@ payment_ops_events as (
         null as country_code,
         null as sla_target_at,
         false as was_ai_involved,
-        false as was_fully_ai_handled,
+        false as was_fully_ai_handled
     from {{ ref('stg_deel_public__profile_events') }}
     where
         type in (
@@ -264,7 +264,6 @@ gsc_tax_documents as (
         left join {{ ref('int_profile') }} as last_approver
             on doc.last_approval_user_id = last_approver.user_id
     where
---         doc.first_approval_user_id not in (-123) -- only count manual approvals
         (coalesce(first_approver.email, '') ilike '%deel.com' or coalesce(first_approver.email, '') = 'bot@letsdeel') -- is bot or Deel
         and (coalesce(last_approver.email, '') ilike '%deel.com' or coalesce(last_approver.email, '') = 'bot@letsdeel')
     group by all
@@ -293,8 +292,6 @@ gsc_ai_on_demand_payroll as (
         {{ ref('int_on_demand_payroll') }} as odp
         left join {{ ref('int_g2n_reports') }} as g2n
             on odp.payroll_event_id = g2n.payroll_event_external_id
---         left join {{ ref('int_profile') }} as last_approver
---             on doc.last_approval_user_id = last_approver.user_id
     where
         g2n.updater_id in (-54322)
     group by all
@@ -354,7 +351,11 @@ gsc_mobility_cases as (
     select
         process.case_id::string as task_id,
         'case_id' as task_id_type,
-        'Global Service Center' as team,
+        iff(
+            process_timestamp.new_started_at > '2025-07-31',
+            'Immigration & Mobility',
+            'Global Service Center'
+        ) as team, -- from August onwards, the GSC GIX team moved under the main GIX team, so the tasks need to be transitioned
         'Immigration & Mobility' as operational_unit,
         'us_application' as task_type,
         doc.document_type_name as task_subtype,
