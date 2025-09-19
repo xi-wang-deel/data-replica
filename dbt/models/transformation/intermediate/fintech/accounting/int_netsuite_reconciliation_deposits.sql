@@ -603,6 +603,7 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
             when ud.transaction_type = 'deposit' and ud.ns_lc_amount < 0 then 2
         end as rn_order_by,
         cb.contract_deposit_balance_lc,
+        rf.amount as refund_statement_amount_lc,
         rf.is_paired as is_refund_tms_paired,
         rf.is_credit_note_amount_lc_consistent as is_refund_statament_credit_note_amount_lc_consistent,
         iff(i.status = 'credited', true, ud.is_credited_deposit) as is_credited_deposit_fixed, /*shield cases where the invoice_id was replaced by the shield_invoice_id*/
@@ -756,6 +757,7 @@ final as ( /* add categorical fields and booleans descriptions */
                                 then '02.02 match with issues: amount not matching | manual JE'
                             when
                                 is_refund_statament_credit_note_amount_lc_consistent = false
+                                and abs(abs(ns_lc_amount) - abs(refund_statement_amount_lc)) < 1
                                 then '02.06 match with issues: refund <> credit note amount not consistent'
                             when invoice_status = 'open' then '02.05 match with issues: refund statement status = open'
                             when abs(ns_usd_amount) < 1 then '02.04 match with issues: abs(ns_usd_amount) < 1'
