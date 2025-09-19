@@ -120,6 +120,12 @@ view: account_user_marketing_qualification {
     description: "Describes the engagement level associated with the event, providing contextual information about user interaction e.g., demo, hot lead. This data is available exclusively for a defined subset of user actions."
   }
 
+  dimension: account_user_email_domain {
+    type: string
+    sql: ${TABLE}.account_user_email_domain ;;
+    description: "Email domain of account user"
+  }
+
   dimension: is_unrouted {
     label: "Is Unrouted"
     group_label: "Routing"
@@ -349,7 +355,7 @@ view: account_user_marketing_qualification {
 
 
   set: drill_set {
-    fields: [account_user_id, dim_account_user_enriched.contact_id, dim_account_user_enriched.lead_id, lifecycle_status, marketing_qualified_reason, qualifying_event_category, qualifying_event_label, qualifying_event_engagement_level,  marketing_qualified_date, num_marketing_qualified, num_sales_accepted, num_demos_booked, num_demos_occurred, num_sales_qualified]
+    fields: [account_user_id, dim_account_user_enriched.contact_id, dim_account_user_enriched.lead_id, lifecycle_status, marketing_qualified_reason, qualifying_event_category, qualifying_event_label, qualifying_event_engagement_level, account_user_email_domain, marketing_qualified_date, num_marketing_qualified, num_sales_accepted, num_demos_booked, num_demos_occurred, num_sales_qualified]
   }
 
   measure: num_account_users {

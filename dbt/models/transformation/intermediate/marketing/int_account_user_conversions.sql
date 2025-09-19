@@ -110,6 +110,7 @@ account_users_mql_enriched as (
         mq.* exclude (account_user_id, unique_key),
         au.contact_id,
         au.owner_id,
+        au.account_user_email_domain,
         au.sub_region_enriched,
         sud.name in ('Frank Owner', 'SFDC Admin') or au.owner_id is null
         or sud.name like '%Integration%' as is_unrouted
@@ -294,6 +295,7 @@ final as (
         me.utm_source,
         me.utm_content,
         me.utm_term,
+        me.account_user_email_domain,
 
         -- Booleans
         me.is_unrouted,

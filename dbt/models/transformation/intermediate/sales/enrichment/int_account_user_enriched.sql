@@ -133,6 +133,7 @@ final as (
             as direct_phone_number_enriched,
         coalesce(zc.zoominfo_mobile_phone_number, cc.cognism_prospect_mobile_phone_number) as mobile_phone_number_enriched,
         coalesce(op.department_enriched, zc.zoominfo_department, cc.cognism_department_enriched, dm.department_enriched) as department_enriched,
+        au.account_user_email_domain,
 
         --prevent mismatch in address
         case when zc.zoominfo_country is not null then zc.zoominfo_street end as street_enriched,
