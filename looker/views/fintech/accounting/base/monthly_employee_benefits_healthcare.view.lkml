@@ -236,6 +236,30 @@ view: monthly_employee_benefits_healthcare {
     description: "Invoice amount in usd without the markup (5%)"
   }
 
+  dimension: g2n_private_medical_insurance_usd {
+    type: number
+    group_label: "Amounts"
+    sql: ${TABLE}.private_medical_insurance ;;
+    value_format_name: decimal_2
+    description: "Component of the health allowance. Private Medical Insurance is categorized in the payroll report as a Net Deduction and the matching allowance is normally allocated to Other Salary Accruals category with other allowances. To differentiate the health allowance component from the other allowances, the Private Medical Insurance deduction is used downstream"
+  }
+
+  dimension: g2n_health_wellness_allowance_usd {
+    type: number
+    group_label: "Amounts"
+    sql: ${TABLE}.health__wellness_allowance ;;
+    value_format_name: decimal_2
+    description: "One of the health allowance components existent in G2N"
+  }
+
+  dimension: g2n_health_wellness_allowance_allowance_usd {
+    type: number
+    group_label: "Amounts"
+    sql: ${TABLE}.health__wellness_allowance_allowance ;;
+    value_format_name: decimal_2
+    description: "Health and Wellness Allowance component"
+  }
+
   dimension: number_of_duplicate_records {
     type: number
     sql: ${TABLE}.number_of_duplicate_records ;;
