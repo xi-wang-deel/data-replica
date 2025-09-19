@@ -155,3 +155,4 @@ deel_engage_survey_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding"
 deel_it,deel_it,product,"Deel IT",TRUE,TRUE,TRUE,csm,not enabled: 0; enabled: 1,"Deel IT is a product that allows clients to manage their employees' IT equipment and services."
 deel_hr_de_contract_edits,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,,"enabled: >= 1 count"
 deel_hr_plugins,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,"enabled: >= 1 plugin active/enabled"
+eor_offboarding_assistant_adoption,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,,

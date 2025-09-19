@@ -84,6 +84,7 @@
 'eor_mobility_contracts',
 'eor_offboarding_cost_calculator',
 'eor_offboarding_tools_adoption',
+'eor_offboarding_assistant_adoption',
 'eor_onboarding_ai_passport_validation',
 'eor_onboarding_job_templates',
 'eor_onboarding_quote_automation',
