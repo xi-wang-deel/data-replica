@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: int_netsuite_reconciliation_g2n_payroll
+    config:
+      group: finance
+    description: |
+
+      This table serves as data source for G2N vs Netsuite reconciliation dashboards
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("int_g2n_report_items_flattened__g2n_report_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__client_legal_entity_id") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__legal_entity_name") }}
+
+      - name: transaction_subsidiary_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__account_subsidiary_name") }}
+
+      - name: country_code
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__country_name") }}
+
+      - name: gross_pay
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__gross_pay") }}
+
+      - name: er_contribution
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__er_contribution") }}
+
+      - name: ee_contribution
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__ee_contribution") }}
+
+      - name: sc_amount_net_payroll_liability
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_amount_net_payroll_liability") }}
+
+      - name: sc_amount_payroll_contributions_liability
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_amount_payroll_contributions_liability") }}
+
+      - name: sc_amount_er_contributions_pl
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_amount_er_contributions_pl") }}
+
+      - name: sc_amount_gross_salary_pl
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_amount_gross_salary_pl") }}
+
+      - name: sc_amount_other
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_amount_other") }}
+
+      - name: report_month
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__report_month") }}
