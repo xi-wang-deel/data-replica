@@ -156,7 +156,6 @@ view: salesforce_opportunity_line_items {
 
   dimension: quantity {
     description: "Dimension for Line Item Quantity"
-    hidden: yes
     type: number
     sql: ${TABLE}."LINE_ITEM_QUANTITY" ;;
   }
