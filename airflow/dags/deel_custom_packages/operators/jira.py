@@ -200,19 +200,21 @@ class JiraApiOperator(BaseOperator):
             )
 
             batch_total_results = 0
+            is_last_page = False
             for page_results in batch_results:
-                if page_results:
-                    batch_total_results += len(page_results)
-                    merged_data.extend(page_results)
+                if page_results["values"]:
+                    batch_total_results += len(page_results["values"])
+                    merged_data.extend(page_results["values"])
+                if page_results["is_last_page"]:
+                    is_last_page = True
 
             log.info(f"Batch {batch_number} returned {batch_total_results} results")
 
-            expected_results = batch_size * page_size
-            if (batch_total_results < expected_results) or (end_at and start_at >= end_at):
+            if is_last_page or (end_at and start_at >= end_at):
                 log.info(
                     f"""
                     Reached end of data due to the following conditions:
-                    Got {batch_total_results} results, expected {expected_results}
+                    We reached the last page: {is_last_page}
                     We reached the desired end_at value: {end_at}
                     """
                 )
@@ -236,11 +238,14 @@ class JiraApiOperator(BaseOperator):
             "limit": page_size,
         }
 
-        results = self.hook.get(endpoint=endpoint, params=params, data_keypath="values")
+        results = self.hook.get(endpoint=endpoint, params=params)
         if results:
-            return [
-                {**r, "ingested_at": datetime.now(timezone.utc)} for r in results
-            ]
+            final_results = {
+                "values": [{**r, "ingested_at": datetime.now(timezone.utc)} for r in results["values"]],
+                "is_last_page": results["isLastPage"]
+                }
+            return final_results
+        return None
 
     def _get_issue_boards(self):
         """
