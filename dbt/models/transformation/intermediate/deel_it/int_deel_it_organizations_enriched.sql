@@ -152,9 +152,10 @@ addresses as (
 
     select
         id,
-        country
+        country,
+        address,
+        post_code
     from {{ ref('stg_deel_it_public__addresses') }}
-
 ),
 
 org_to_country as (
@@ -245,6 +246,8 @@ final as (
         billing_entities.default_subsidiary_name,
         billing_entities.default_subsidiary_registered_company_number,
         addresses.country as default_subsidiary_country,
+        addresses.address as default_subsidiary_address,
+        addresses.post_code as default_subsidiary_post_code,
         org_to_country.country_code as default_subsidiary_country_code,
 
         -- duplicate account flag

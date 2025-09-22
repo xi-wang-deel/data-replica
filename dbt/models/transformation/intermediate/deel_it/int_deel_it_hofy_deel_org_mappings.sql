@@ -338,6 +338,8 @@ final as (
         ho.default_subsidiary_id,
         ho.default_subsidiary_name,
         ho.default_subsidiary_country,
+        ho.default_subsidiary_address,
+        ho.default_subsidiary_post_code,
 
         -- Salesforce account details
         ho.has_salesforce_account,

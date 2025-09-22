@@ -513,3 +513,11 @@ models:
       - name: hofy_organization_int_id
         description: |
           {{ doc("int_deel_it_organizations_enriched__hofy_organization_int_id") }}
+
+      - name: default_subsidiary_address
+        description: |
+          {{ doc("stg_deel_it_public__address") }}
+
+      - name: default_subsidiary_post_code
+        description: |
+          {{ doc("stg_deel_it_public__post_code") }}

@@ -13,7 +13,9 @@ with final as (
     select
         id,
         state,
-        country
+        country,
+        post_code,
+        line_1 || ' ' || line_2 as address
     from {{ source('deelit_public_stream', 'addresses') }}
     --Remove deleted rows
     where "_meta/op" != 'd'

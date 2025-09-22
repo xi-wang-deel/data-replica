@@ -441,3 +441,11 @@ models:
 
       - name: default_payment_type
         description: "{{ doc('int_deel_it_organizations__default_payment_type') }}"
+
+      - name: default_subsidiary_address
+        description: |
+          {{ doc("stg_deel_it_public__address") }}
+
+      - name: default_subsidiary_post_code
+        description: |
+          {{ doc("stg_deel_it_public__post_code") }}

@@ -187,7 +187,9 @@ final as (
         mapped.service_desk_enabled,
         mapped.first_order_date,
         mapped.handover_date,
-        mapped.default_payment_type
+        mapped.default_payment_type,
+        mapped.default_subsidiary_address,
+        mapped.default_subsidiary_post_code
 
     from organizations_mapped as mapped
         left join mdm_configurations as mdm

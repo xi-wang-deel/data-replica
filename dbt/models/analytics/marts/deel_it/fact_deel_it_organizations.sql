@@ -329,6 +329,8 @@ final as (
         orgs_per_seat_pricing.num_users_on_paid_policy,
         orgs_core.organization_id, --this is the deel organization id
         orgs_core.match_type,
+        orgs_core.default_subsidiary_address,
+        orgs_core.default_subsidiary_post_code,
 
         -- MDM Feature Statuses
         orgs_core.is_mdm_enabled,

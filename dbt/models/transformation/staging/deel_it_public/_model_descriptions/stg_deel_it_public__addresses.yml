@@ -22,3 +22,11 @@ models:
       - name: state
         description: |
           {{ doc("stg_deel_it_public__addresses__state") }}
+
+      - name: address
+        description: |
+          {{ doc("stg_deel_it_public__address") }}
+
+      - name: post_code
+        description: |
+          {{ doc("stg_deel_it_public__post_code") }}
