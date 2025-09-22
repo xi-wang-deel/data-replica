@@ -15,8 +15,10 @@
 with spine as (
     select *
     from {{ ref('stg_amplitude__events') }}
+    where
+        date_trunc(day, event_at) between '2025-01-01' and current_date
     {% if is_incremental() %} --noqa
-        where date_trunc(day, event_at) >= (select coalesce(max(reporting_date), '2025-01-01') from {{ this }}) --noqa
+        and date_trunc(day, event_at) >= (select coalesce(max(reporting_date), '2025-01-01') from {{ this }}) --noqa
     {% endif %} --noqa
 ),
 
@@ -54,7 +56,8 @@ events as (
                 seed.start_event_property_name is null
                 or array_contains(
                     s.event_properties[seed.start_event_property_name]::string::variant,
-                    split(seed.start_event_property_values, ',')
+                    -- Changed split() to parse_json() to handle the new format
+                    parse_json(seed.start_event_property_values)
                 )
             ))
             or
@@ -63,7 +66,8 @@ events as (
                 seed.end_event_property_name is null
                 or array_contains(
                     s.event_properties[seed.end_event_property_name]::string::variant,
-                    split(seed.end_event_property_values, ',')
+                    -- Changed split() to parse_json() to handle the new format
+                    parse_json(seed.end_event_property_values)
                 )
             ))
         )
@@ -129,7 +133,7 @@ matched_sessions as (
                 and e.event_role = 'end'
                 and s.job_name = e.job_name
                 and e.event_timestamp between s.start_time and dateadd(minute, s.time_limit_minutes, s.start_time)
-    where e.event_timestamp is not null or datediff(minute, start_time, current_timestamp) > s.time_limit_minutes
+    where e.event_timestamp is not null or datediff(minute, s.start_time, current_timestamp) > s.time_limit_minutes
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9
 ),
 
