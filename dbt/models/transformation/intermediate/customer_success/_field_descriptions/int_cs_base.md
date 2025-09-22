@@ -4,6 +4,10 @@
 Identifier for the organization's CSM.
 {% enddocs %}
 
+{% docs int_cs_base__date_org_id %}
+Surrogate key created from partition date and organization id.
+{% enddocs %}
+
 {% docs int_cs_base__account_owner_id %}
 Identifier for the organization's Account Owner.
 {% enddocs %}

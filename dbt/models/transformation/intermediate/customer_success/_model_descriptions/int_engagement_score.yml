@@ -217,6 +217,14 @@ models:
         description: |
           {{ doc("int_cs_base__account_csm_job_title") }}
       
+      - name: churned_reason
+        description: |
+          {{ doc("int_gs_company_history__churned_reason") }}
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("int_gs_company_history__churned_sub_reason") }}
+
       - name: days_since_last_exec_activity
         description: |
           {{ doc("int_engagement_score__days_since_last_exec_activity") }}

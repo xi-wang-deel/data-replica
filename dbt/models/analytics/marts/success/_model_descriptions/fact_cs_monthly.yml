@@ -1,0 +1,376 @@
+version: 2
+
+models:
+  - name: fact_cs_monthly
+    config:
+      group: customer_success
+    description: |
+      This table contains a montly aggregation of CS scores : engagement & tech stack + enrichment data.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_engagement_score__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__organization_id") }}
+      
+      - name: account_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_id") }}
+
+      - name: account_csm_id
+        description: |
+          {{ doc("int_cs_base__account_csm_id") }}
+
+      - name: csm_journey
+        description: |
+          {{ doc("stg_gainsight_deel__company__csm_journey") }}
+      
+      - name: csm_segment
+        description: |
+          {{ doc("int_gs_company_history__csm_segment") }}
+
+      - name: client_engagement_status
+        description: |
+          {{ doc("int_engagement_score__client_engagement_status") }}
+
+      - name: account_csm_email
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__email") }}
+      
+      - name: account_csm_job_title
+        description: |
+          {{ doc("int_cs_base__account_csm_job_title") }}
+      
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}
+
+      - name: saas_primary_product_codes_m0
+        description: |
+          {{ doc("int_engagement_score__saas_primary_product_codes_m0") }}
+
+      - name: csm_engagement_framework_status
+        description: |
+          {{ doc("int_engagement_score__csm_engagement_framework_status") }}
+      
+      - name: saas_revenue_activity_type
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_activity_type") }}
+
+      - name: engagement_window_length
+        description: |
+          {{ doc("int_engagement_score__engagement_window_length") }}
+
+      - name: days_since_last_activity
+        description: |
+          {{ doc("int_engagement_score__days_since_last_activity") }}
+
+      - name: days_since_last_non_email_activity
+        description: |
+          {{ doc("int_engagement_score__days_since_last_non_email_activity") }}
+
+      - name: csm_engagement_framework_score
+        description: |
+          {{ doc("int_engagement_score__csm_engagement_framework_score") }}
+
+      - name: total_golden_points
+        description: |
+          {{ doc("int_golden_deel__total_points") }}
+
+      - name: total_points_to_golden
+        description: |
+          {{ doc("int_engagement_score__total_points_to_golden") }}
+
+      - name: tech_stack_completion
+        description: |
+          {{ doc("int_tech_stack_score__tech_stack_completion") }}
+
+      - name: data_score
+        description: |
+          {{ doc("int_tech_stack_score__data_score") }}
+
+      - name: risk_score
+        description: |
+          {{ doc("int_tech_stack_score__risk_score") }}
+
+      - name: consolidation_score
+        description: |
+          {{ doc("int_tech_stack_score__consolidation_score") }}
+      
+      - name: tech_stack_score
+        description: |
+          {{ doc("int_tech_stack_score__tech_stack_score") }}
+      
+      - name: revenue_usd
+        description: |
+          {{ doc("deel_revenue__revenue_in_usd") }}
+
+      - name: revenue_usd_0m
+        description: |
+          {{ doc("int_retention_organization_monthly__revenue_usd_0m") }}
+      
+      - name: revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__revenue_usd_12m") }}
+      
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
+
+      - name: saas_revenue_usd_0m
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_0m") }}
+
+      - name: saas_revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_12m") }}
+      
+      - name: mrr_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_mom") }}
+
+      - name: mrr_at_risk_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_at_risk_mom") }}
+
+      - name: mrr_churned_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_churned_mom") }}
+
+      - name: mrr_contracted_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_contracted_mom") }}
+
+      - name: mrr_expanded_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_expanded_mom") }}
+
+      - name: mrr_new_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_new_mom") }}
+
+      - name: mrr_returned_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_returned_mom") }}
+
+      - name: mrr_won_back_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_won_back_mom") }}
+
+      - name: mrr_expanded_yoy
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_expanded_yoy") }}
+
+      - name: mrr_churned_yoy
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_churned_yoy") }}
+
+      - name: mrr_contracted_yoy
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_contracted_yoy") }}
+
+      - name: mrr_cross_sell_yoy
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_cross_sell_yoy") }}
+      
+      - name: total_escalations
+        description: |
+          {{ doc("int_escalations_organization_monthly__total_escalations") }}
+
+      - name: open_escalations
+        description: |
+          {{ doc("int_escalations_organization_monthly__open_escalations") }}
+
+      - name: closed_escalations
+        description: |
+          {{ doc("int_escalations_organization_monthly__closed_escalations") }}
+
+      - name: total_days_to_close
+        description: |
+          {{ doc("int_escalations_organization_monthly__total_days_to_close") }}
+
+      - name: avg_days_to_close
+        description: |
+          {{ doc("int_escalations_organization_monthly__avg_days_to_close") }}
+
+      - name: workers_active_start_of_month
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_active_start_of_month") }}
+
+      - name: workers_at_risk_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_at_risk_mom") }}
+
+      - name: workers_churn_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_churn_mom") }}
+
+      - name: workers_flat_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_flat_mom") }}
+
+      - name: workers_upgrade_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_upgrade_mom") }}
+          
+      - name: workers_downgrade_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_downgrade_mom") }}
+
+      - name: workers_new_business_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_new_business_mom") }}
+
+      - name: workers_return_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_return_mom") }}
+
+      - name: workers_win_back_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_win_back_mom") }}
+
+      - name: mrr_at_risk_workers_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_at_risk_mom") }}
+
+      - name: mrr_churned_workers_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_churned_mom") }}
+
+      - name: mrr_contracted_workers_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_contracted_mom") }}
+
+      - name: mrr_expanded_workers_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_expanded_mom") }}
+
+      - name: mrr_new_workers_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_new_mom") }}
+
+      - name: mrr_returned_workers_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_returned_mom") }}
+
+      - name: mrr_won_back_workers_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_won_back_mom") }}
+      
+      - name: is_golden_organization
+        description: |
+          {{ doc("int_engagement_score__is_golden_organization") }}
+
+      - name: has_slack_channel
+        description: |
+          {{ doc("int_gs_company_history__has_slack_channel") }}
+
+      - name: has_order_form
+        description: |
+          {{ doc("int_engagement_score__has_order_form") }}
+
+      - name: has_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__has_high_risk_competitor") }}
+      
+      - name: is_at_risk
+        description: |
+          {{ doc("fct_cs_monthly__is_at_risk") }}
+
+      - name: is_churn
+        description: |
+          {{ doc("fct_cs_monthly__is_churn") }}
+
+      - name: is_flat
+        description: |
+          {{ doc("fct_cs_monthly__is_flat") }}
+
+      - name: is_price_down
+        description: |
+          {{ doc("fct_cs_monthly__is_price_down") }}
+
+      - name: is_price_up
+        description: |
+          {{ doc("fct_cs_monthly__is_price_up") }}
+
+      - name: is_new_business
+        description: |
+          {{ doc("fct_cs_monthly__is_new_business") }}
+
+      - name: is_return
+        description: |
+          {{ doc("fct_cs_monthly__is_return") }}
+
+      - name: is_win_back
+        description: |
+          {{ doc("fct_cs_monthly__is_win_back") }}
+      
+      - name: is_high_growth_client_3m_based_on_initial_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_3m_based_on_initial_segment") }}
+
+      - name: is_high_growth_client_3m_based_on_final_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_3m_based_on_final_segment") }}
+
+      - name: is_high_growth_client_6m_based_on_initial_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_6m_based_on_initial_segment") }}
+
+      - name: is_high_growth_client_6m_based_on_final_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_6m_based_on_final_segment") }}
+
+      - name: is_high_growth_client_12m_based_on_initial_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_12m_based_on_initial_segment") }}
+
+      - name: is_high_growth_client_12m_based_on_final_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_12m_based_on_final_segment") }}
+
+      - name: is_under_500_usd
+        description: |
+          {{ doc("int_retention_organization_monthly__is_org_under_500_usd") }}
+
+      - name: is_active_start_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_active_start_of_month") }}
+
+      - name: is_active_end_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_active_end_of_month") }}
+
+      - name: is_churning_end_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_churning_end_of_month") }}
+
+      - name: is_churned_end_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_churned_end_of_month") }}
+      
+      - name: reporting_month
+        description: |
+          {{ doc("int_partition_date") }}
+      
+      - name: overdue_invoices_count
+        description: |
+          {{ doc("fct_cs_monthly__overdue_invoices_count") }}
+
+      - name: overdue_invoices_amount
+        description: |
+          {{ doc("fct_cs_monthly__overdue_invoices_amount") }}
+      
+      - name: monthly_avg_csat
+        description: |
+          {{ doc("fct_cs_monthly__monthly_avg_csat") }}
+
+      - name: rolling_12m_avg_csat
+        description: |
+          {{ doc("fct_cs_monthly__rolling_12m_avg_csat") }}

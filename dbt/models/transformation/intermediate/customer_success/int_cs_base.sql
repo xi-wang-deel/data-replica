@@ -65,7 +65,9 @@ gs_daily as (
         domestic_payroll_provider_other,
         applicant_tracking_provider,
         is_escalations_only,
-        has_slack_channel
+        has_slack_channel,
+        churned_reason,
+        churned_sub_reason
     from {{ ref('int_gs_company_history') }}
 ),
 
@@ -107,6 +109,7 @@ final as (
         -- pk
         ad.account_date_id,
         -- id's
+        {{ dbt_utils.generate_surrogate_key(['ad.partition_date', 'ad.organization_id']) }} as date_org_id,
         ad.account_id,
         ad.organization_id,
         ad.account_csm_id,
@@ -131,6 +134,8 @@ final as (
         gsd.domestic_payroll_provider_main,
         gsd.domestic_payroll_provider_other,
         gsd.applicant_tracking_provider,
+        gsd.churned_reason,
+        gsd.churned_sub_reason,
         csm.email as account_csm_email,
         csm.name as account_csm_name,
         csm.title as account_csm_job_title,

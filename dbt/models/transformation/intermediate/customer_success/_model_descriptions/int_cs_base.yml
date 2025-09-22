@@ -22,6 +22,10 @@ models:
         description: |
           {{ doc("int_salesforce_accounts_daily__organization_id") }}
       
+      - name: date_org_id
+        description: |
+          {{ doc("int_cs_base__date_org_id") }}
+      
       - name: account_csm_id
         description: |
           {{ doc("int_cs_base__account_csm_id") }}
@@ -173,6 +177,22 @@ models:
       - name: is_csm_currently_active
         description: |
           {{ doc("int_cs_base__is_csm_currently_active") }}
+
+      - name: account_csm_job_title
+        description: |
+          {{ doc("int_cs_base__account_csm_job_title") }}
+      
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}
+
+      - name: churned_reason
+        description: |
+          {{ doc("int_gs_company_history__churned_reason") }}
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("int_gs_company_history__churned_sub_reason") }}
 
       - name: is_csm_ramping_up
         description: |

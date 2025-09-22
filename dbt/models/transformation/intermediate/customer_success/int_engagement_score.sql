@@ -255,6 +255,8 @@ final as (
         -- Strings
         de.csm_journey,
         de.csm_segment,
+        de.churned_reason,
+        de.churned_sub_reason,
         de.client_engagement_status,
         de.account_csm_email,
         de.account_csm_job_title,
