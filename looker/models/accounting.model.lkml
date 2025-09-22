@@ -164,6 +164,12 @@ explore: monthly_employee_benefits_healthcare {
   view_label: "» Employee Health Benefits"
 }
 
+explore: reconciliation_g2n_payroll {
+  description: "This table allows to compare aggregate G2N and Netsuite payroll amounts on a minthly basis"
+  label: "Accounting | G2N payroll reconciliation"
+  view_label: "» G2N payroll reconciliation"
+}
+
 explore: reconciliation_revenue {
   from: reconciliation_revenue
   view_label: "» Revenue Reconciliation"

@@ -79,6 +79,12 @@ view: reconciliation_g2n_payroll {
     description: "Name of the country, to be used for reporting"
   }
 
+  dimension: data_source {
+    type: string
+    sql: ${TABLE}.data_source ;;
+    description: "Union source: Netsuite or G2N"
+  }
+
   dimension: gross_pay {
     type: number
     group_label: "G2N amounts"
@@ -144,6 +150,38 @@ view: reconciliation_g2n_payroll {
     sql: ${TABLE}.sc_amount_other ;;
     value_format_name: decimal_2
     description: "Subsidiary_currency_amount for accounts that don't belong to the 4 payroll groups"
+  }
+
+  dimension: sc_running_total_net_payroll_liability {
+    type: number
+    group_label: "Netsuite amounts"
+    sql: ${TABLE}.sc_running_total_net_payroll_liability ;;
+    value_format_name: decimal_2
+    description: ""
+  }
+
+  dimension: sc_running_total_payroll_contributions_liability {
+    type: number
+    group_label: "Netsuite amounts"
+    sql: ${TABLE}.sc_running_total_payroll_contributions_liability ;;
+    value_format_name: decimal_2
+    description: ""
+  }
+
+  dimension: sc_running_total_er_contributions_pl {
+    type: number
+    group_label: "Netsuite amounts"
+    sql: ${TABLE}.sc_running_total_er_contributions_pl ;;
+    value_format_name: decimal_2
+    description: ""
+  }
+
+  dimension: sc_running_total_gross_salary_pl {
+    type: number
+    group_label: "Netsuite amounts"
+    sql: ${TABLE}.sc_running_total_gross_salary_pl ;;
+    value_format_name: decimal_2
+    description: ""
   }
 
   dimension_group: report {
