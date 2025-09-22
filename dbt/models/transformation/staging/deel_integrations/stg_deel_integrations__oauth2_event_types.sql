@@ -27,11 +27,11 @@ with final as (
         -- Timestamps
         created_at::timestamp as created_at,
         updated_at::timestamp as updated_at,
-        _fivetran_synced::timestamp as fivetran_synced_at
+        _record_merged_at::timestamp as fivetran_synced_at
 
         -- Semi-structured data
-    from {{ source('deel_integrations', 'event_types') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_integrations_stream', 'event_types') }}
+    where "_meta/op" != 'd'
 
 )
 

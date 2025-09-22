@@ -20,19 +20,19 @@ with final as (
         -- Strings
         -- Numerics
         -- Booleans
-        _fivetran_deleted as is_deleted,
+        "_meta/op" = 'd' as is_deleted,
         -- Dates
 
         -- Timestamps
         created_at::timestamp as event_created_at,
         updated_at::timestamp as event_updated_at,
-        _fivetran_synced::timestamp as fivetran_synced_at,
+        _record_merged_at::timestamp as fivetran_synced_at,
 
         -- Semi-structured data
-        data as data_json,
-        payload as payload_json
+        parse_json(data) as data_json,
+        parse_json(payload) as payload_json
 
-    from {{ source('deel_integrations', 'raw_events') }}
+    from {{ source('deel_integrations_stream', 'raw_events') }}
 
 )
 

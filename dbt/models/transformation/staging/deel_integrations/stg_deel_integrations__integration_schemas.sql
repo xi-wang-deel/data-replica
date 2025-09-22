@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_integrations',
-    tags = ['bi_daily']
+    tags = ['hourly']
   )
 }}
 
@@ -30,15 +30,15 @@ with final as (
         active_integrations as daily_num_active_integrations,
 
         -- Booleans
-        _fivetran_deleted as is_fivetran_deleted,
+        "_meta/op" = 'd' as is_fivetran_deleted,
 
         -- Timestamps
-        created_at as integration_schema_created_at,
-        updated_at as integration_schema_updated_at,
-        _fivetran_synced as fivetran_synced_at
+        created_at::timestamp_tz as integration_schema_created_at,
+        updated_at::timestamp_tz as integration_schema_updated_at,
+        _record_merged_at::timestamp_tz as fivetran_synced_at
 
-    from {{ source('deel_integrations', 'integration_schemas') }}
-    where is_fivetran_deleted = false
+    from {{ source('deel_integrations_stream', 'integration_schemas') }}
+    where "_meta/op" != 'd'
 
 )
 

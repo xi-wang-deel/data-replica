@@ -24,8 +24,8 @@ with final as (
         created_at,
         updated_at
 
-    from {{ source('deel_integrations', 'integration_versions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_integrations_stream', 'integration_versions') }}
+    where "_meta/op" != 'd'
 
 )
 
