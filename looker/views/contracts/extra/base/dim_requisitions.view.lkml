@@ -213,6 +213,13 @@ view: dim_requisitions {
     description: "Returns true if this requisition has one or more candidates associated with it."
   }
 
+  dimension: has_sales_touchpoint {
+    group_label: "Requisition data"
+    type: yesno
+    sql: ${TABLE}.has_sales_touchpoint ;;
+    description: "True if an organization has a SF opportunity with Deel Talent as a product line item."
+  }
+
   dimension: yoe_min {
     group_label: "Requisition data"
     type: number

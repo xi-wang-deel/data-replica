@@ -177,3 +177,7 @@ models:
       - name: service_status
         description: |
           {{ doc("stg_deel_vms__requisitions__service_status") }}
+
+      - name: has_sales_touchpoint
+        description: |
+          {{ doc("int_requisitions__has_sales_touchpoint") }}

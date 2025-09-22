@@ -31,3 +31,7 @@ True if the given requistion has at least 1 automatching request that returned a
 {% docs int_requisitions__count_of_accepted_automatching_suggestions %}
 Number of accepted auto matching vendors for the given requisition
 {% enddocs %}
+
+{% docs int_requisitions__has_sales_touchpoint %}
+True if an organization has a SF opportunity with Deel Talent as a product line item.
+{% enddocs %}

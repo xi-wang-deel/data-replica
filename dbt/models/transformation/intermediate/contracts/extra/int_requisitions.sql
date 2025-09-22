@@ -7,7 +7,17 @@
     tags = ['hourly']
 ) }}
 
-with final as (
+with sales_touchpoint as (
+    select
+        sf_accounts.organization_id,
+        max(iff(sf_opportunities.product_code_list like '%talent%', true, false)) as has_sales_touchpoint
+    from {{ ref('stg_salesforce_deel__accounts') }} as sf_accounts
+        left join {{ ref('int_salesforce_opportunities') }} as sf_opportunities
+            on sf_accounts.account_id = sf_opportunities.account_id
+    group by sf_accounts.organization_id
+),
+
+final as (
     select
         -- IDs
         r.requisition_id,
@@ -39,6 +49,7 @@ with final as (
         max(iff(c.candidate_id is not null, true, false)) as has_any_candidate,
         max(iff(mrequests.vendor_requisition_matching_request_id is not null, true, false)) as has_automatching_request,
         max(iff(mresults.vendor_requisition_matching_result_id is not null, true, false)) as has_automatching_result,
+        coalesce(sales_touchpoint.has_sales_touchpoint, false) as has_sales_touchpoint,
 
         -- Numerics
         count(c.candidate_id) as count_of_candidates,
@@ -71,6 +82,10 @@ with final as (
             on r.requisition_id = mrequests.requisition_id
         left join {{ ref('stg_deel_vms__vendor_requisition_matching_results') }} as mresults
             on mrequests.vendor_requisition_matching_request_id = mresults.matching_request_id
+        left join {{ ref('stg_salesforce_deel__accounts') }} as sf_accounts
+            on r.organization_id = sf_accounts.organization_id
+        left join sales_touchpoint
+            on r.organization_id = sales_touchpoint.organization_id
     group by all
 )
 

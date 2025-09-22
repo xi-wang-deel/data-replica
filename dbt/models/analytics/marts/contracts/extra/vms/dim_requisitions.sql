@@ -39,6 +39,7 @@ with final as (
         has_any_candidate,
         has_automatching_request,
         has_automatching_result,
+        has_sales_touchpoint,
 
         -- Numerics
         count_of_candidates,
