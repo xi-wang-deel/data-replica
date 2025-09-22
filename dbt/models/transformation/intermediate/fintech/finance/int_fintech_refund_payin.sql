@@ -121,9 +121,18 @@ base_invoices_refunds as (
         i.invoice_oid,
         i.client_profile_id,
         i.organization_id,
+        coalesce(tms_withdrawal.financial_account_id, tms_client_refund.financial_account_id) as financial_account_id,
+        coalesce(tms_withdrawal.financial_transaction_id, tms_client_refund.financial_transaction_id) as financial_transaction_id,
+        coalesce(tms_withdrawal.netsuite_journal_entry_id, tms_client_refund.netsuite_journal_entry_id) as netsuite_journal_entry_id,
+        coalesce(tms_withdrawal.reconciliation_id, tms_client_refund.reconciliation_id) as reconciliation_id,
+        rf.withdrawal_id,
+        rf.transaction_id,
+        coalesce(tms_withdrawal.deel_platform_type, tms_client_refund.deel_platform_type) as deel_platform_type,
         i.payment_method,
         i.status,
         i.type,
+        coalesce(tms_withdrawal.name, tms_client_refund.name) as name,
+        coalesce(tms_withdrawal.provider, tms_client_refund.provider) as provider,
         i.currency,
         i.payment_currency,
         i.amount,
@@ -147,13 +156,60 @@ base_invoices_refunds as (
         coalesce(bc.invoice_adjustment_from_client_balance, 0) as adjustment_from_client_balance,
         bc.client_balance_currency_array,
         bc.client_balance_currency,
+        coalesce(tms_withdrawal.currency_code, tms_client_refund.currency_code) as tms_currency,
         i.payment_amount
         + (deposit_refund_from_client_balance + refund_from_client_balance + adjustment_from_client_balance) as net_payment_amount,
         net_payment_amount * invoice_fx_ratio as net_payment_amount_usd,
-        bc.invoice_id is not null as is_client_balance_transaction
+        coalesce(tms_withdrawal.base_total_fees, tms_client_refund.base_total_fees) as total_fees,
+        coalesce(tms_withdrawal.base_tms_cashin, tms_client_refund.base_tms_cashin) as tms_cashin,
+        coalesce(tms_withdrawal.base_tms_cashin_usd, tms_client_refund.base_tms_cashin_usd) as tms_cashin_usd,
+        coalesce(tms_withdrawal.base_tms_cashout, tms_client_refund.base_tms_cashout) as tms_cashout,
+        coalesce(tms_withdrawal.base_tms_cashout_usd, tms_client_refund.base_tms_cashout_usd) as tms_cashout_usd,
+        coalesce(tms_withdrawal.base_net_tms_cashout, tms_client_refund.base_net_tms_cashout) as net_tms_cashout,
+        coalesce(tms_withdrawal.base_net_tms_cashout_usd, tms_client_refund.base_net_tms_cashout_usd) as net_tms_cashout_usd,
+        bc.invoice_id is not null as is_client_balance_transaction,
+        case
+            when i.payment_method = 'client_balance' or is_client_balance_transaction then bc.client_balance_currency
+            else tms_currency
+        end as account_currency,
+        rf.transaction_type,
+        case
+            when is_client_balance_transaction then 'client_balance'
+            when tms_withdrawal.deel_platform_type = 'Withdrawal' then 'direct_refund'
+            when tms_client_refund.deel_platform_type = 'ClientRefund' then 'direct_refund_no_withdrawal'
+        end as refund_source,
+        coalesce(
+            tms_withdrawal.base_net_tms_cashout_usd / nullif(tms_withdrawal.base_net_tms_cashout, 0),
+            tms_client_refund.base_net_tms_cashout_usd / nullif(tms_client_refund.base_net_tms_cashout, 0),
+            i.payment_amount_usd / i.payment_amount
+        ) as tms_fx_rate,
+        coalesce(tms_withdrawal.base_total_fees, tms_client_refund.base_total_fees) * coalesce(tms_fx_rate, 0) as total_fees_usd,
+        rf.settlement_amount,
+        rf.settlement_amount_usd,
+        case
+            when is_client_balance_transaction then bc.client_balance_currency = i.payment_currency
+            else coalesce(account_currency = i.payment_currency and tms_currency = i.payment_currency, false)
+        end as is_currency_consistent,
+        coalesce(tms_withdrawal.has_incoming_transaction or tms_client_refund.has_incoming_transaction, false) as has_incoming_transaction,
+        iff(tms_withdrawal.financial_account_id is not null or tms_client_refund.financial_account_id is not null, true, false)
+            as is_paired_tms_transaction
+
     from base_invoices as i
         left join base_client_balance_transactions as bc
             on i.invoice_id::text = bc.invoice_id::text
+        left join base_refund as rf
+            on
+                rf.invoice_id::text = i.invoice_id::text
+                and rf.transaction_type = 'pay_out'
+        left join tms_base as tms_withdrawal
+            on
+                rf.withdrawal_id = tms_withdrawal.deel_platform_id
+                and tms_withdrawal.deel_platform_type = 'Withdrawal'
+        left join tms_base as tms_client_refund
+            on
+                i.invoice_id = tms_client_refund.deel_platform_id
+                and tms_client_refund.deel_platform_type = 'ClientRefund'
+
 ),
 
 base_invoices_refunds_joined as (
@@ -163,42 +219,31 @@ base_invoices_refunds_joined as (
         i.invoice_oid,
         i.client_profile_id,
         i.organization_id,
-        coalesce(tms_withdrawal.financial_account_id, tms_client_refund.financial_account_id) as financial_account_id,
-        coalesce(tms_withdrawal.financial_transaction_id, tms_client_refund.financial_transaction_id) as financial_transaction_id,
-        coalesce(tms_withdrawal.netsuite_journal_entry_id, tms_client_refund.netsuite_journal_entry_id) as netsuite_journal_entry_id,
-        coalesce(tms_withdrawal.reconciliation_id, tms_client_refund.reconciliation_id) as reconciliation_id,
-        rf.withdrawal_id,
-        rf.transaction_id,
+        i.financial_account_id,
+        i.financial_transaction_id,
+        i.netsuite_journal_entry_id,
+        i.reconciliation_id,
+        i.withdrawal_id,
+        i.transaction_id,
         -- Strings
-        coalesce(tms_withdrawal.deel_platform_type, tms_client_refund.deel_platform_type) as deel_platform_type,
+        i.deel_platform_type,
         i.payment_method,
         i.status,
         i.type,
-        coalesce(tms_withdrawal.name, tms_client_refund.name) as name,
-        coalesce(tms_withdrawal.provider, tms_client_refund.provider) as provider,
+        i.name,
+        i.provider,
         i.currency,
         i.client_balance_currency,
         i.client_balance_currency_array,
         i.payment_currency,
-        coalesce(tms_withdrawal.currency_code, tms_client_refund.currency_code) as tms_currency,
-        case
-            when i.payment_method = 'client_balance' or i.is_client_balance_transaction then i.client_balance_currency
-            else tms_currency
-        end as account_currency,
-        rf.transaction_type,
-        case
-            when i.is_client_balance_transaction then 'client_balance'
-            when tms_withdrawal.deel_platform_type = 'Withdrawal' then 'direct_refund'
-            when tms_client_refund.deel_platform_type = 'ClientRefund' then 'direct_refund_no_withdrawal'
-        end as refund_source,
+        i.tms_currency,
+        i.account_currency,
+        i.transaction_type,
+        i.refund_source,
         -- Numerics
-        coalesce(
-            tms_withdrawal.base_net_tms_cashout_usd / nullif(tms_withdrawal.base_net_tms_cashout, 0),
-            tms_client_refund.base_net_tms_cashout_usd / nullif(tms_client_refund.base_net_tms_cashout, 0),
-            i.payment_amount_usd / i.payment_amount
-        ) as tms_fx_rate,
-        rf.settlement_amount,
-        rf.settlement_amount_usd,
+        i.tms_fx_rate,
+        i.settlement_amount,
+        i.settlement_amount_usd,
         i.amount,
         i.amount_usd,
         i.payment_amount,
@@ -220,39 +265,39 @@ base_invoices_refunds_joined as (
         i.adjustment_from_client_balance,
         i.net_payment_amount,
         i.net_payment_amount_usd,
-        coalesce(tms_withdrawal.base_total_fees, tms_client_refund.base_total_fees) as total_fees,
-        coalesce(tms_withdrawal.base_total_fees, tms_client_refund.base_total_fees) * coalesce(tms_fx_rate, 0) as total_fees_usd,
-        coalesce(tms_withdrawal.base_tms_cashin, tms_client_refund.base_tms_cashin) as tms_cashin,
-        coalesce(tms_withdrawal.base_tms_cashin_usd, tms_client_refund.base_tms_cashin_usd) as tms_cashin_usd,
-        coalesce(tms_withdrawal.base_tms_cashout, tms_client_refund.base_tms_cashout) as tms_cashout,
-        coalesce(tms_withdrawal.base_tms_cashout_usd, tms_client_refund.base_tms_cashout_usd) as tms_cashout_usd,
-        coalesce(tms_withdrawal.base_net_tms_cashout, tms_client_refund.base_net_tms_cashout) as net_tms_cashout,
-        coalesce(tms_withdrawal.base_net_tms_cashout_usd, tms_client_refund.base_net_tms_cashout_usd) as net_tms_cashout_usd,
-        coalesce(r.fintech_revenue, 0) - coalesce(total_fees, 0) as fintech_margin,
+        i.total_fees,
+        i.total_fees_usd,
+        i.tms_cashin,
+        i.tms_cashin_usd,
+        i.tms_cashout,
+        i.tms_cashout_usd,
+        i.net_tms_cashout,
+        i.net_tms_cashout_usd,
+
+        coalesce(r.fintech_revenue, 0) - coalesce(i.total_fees, 0) as fintech_margin,
         coalesce(r.fintech_revenue_usd, 0)
-        - coalesce(total_fees, 0) * tms_fx_rate as fintech_margin_usd,
+        - coalesce(i.total_fees, 0) * i.tms_fx_rate as fintech_margin_usd,
         round(
             i.payment_amount
             - coalesce(cn.amount, 0)
             - coalesce(i.fee, 0), 2
         ) as credit_note_amount_diff_lc,
-        round(
-            i.payment_amount_usd
-            - coalesce(cn.amount_usd, 0)
-            - coalesce(i.fee_usd, 0), 2
-        ) as credit_note_amount_diff_usd,
+        case
+            when i.is_currency_consistent then credit_note_amount_diff_lc * i.tms_fx_rate
+            else round(
+                i.payment_amount_usd
+                - coalesce(cn.amount_usd, 0)
+                - coalesce(i.fee_usd, 0), 2
+            )
+        end as credit_note_amount_diff_usd,
 
         -- Booleans
-        iff(tms_withdrawal.financial_account_id is not null or tms_client_refund.financial_account_id is not null, true, false)
-            as is_paired_tms_transaction,
+        i.is_paired_tms_transaction,
         coalesce(i.is_client_balance_transaction, false) as is_paired_client_balance,
-        is_paired_tms_transaction or is_paired_client_balance as is_paired,
-        case
-            when i.is_client_balance_transaction then i.client_balance_currency = i.payment_currency
-            else coalesce(account_currency = i.payment_currency and tms_currency = i.payment_currency, false)
-        end as is_currency_consistent,
-        coalesce(tms_withdrawal.has_incoming_transaction or tms_client_refund.has_incoming_transaction, false) as has_incoming_transaction,
-        coalesce((i.refund_from_client_balance + i.deposit_refund_from_client_balance) > 0 and net_tms_cashout < 0, false) as is_possible_double_refund, /*if the invoice was both (i) refunded through TMS and (ii) sent to the client balance - it's a sceneraio where deel could have double paid the same refund statement*/
+        i.is_paired_tms_transaction or is_paired_client_balance as is_paired,
+        i.is_currency_consistent,
+        i.has_incoming_transaction,
+        coalesce((i.refund_from_client_balance + i.deposit_refund_from_client_balance) > 0 and i.net_tms_cashout < 0, false) as is_possible_double_refund, /*if the invoice was both (i) refunded through TMS and (ii) sent to the client balance - it's a sceneraio where deel could have double paid the same refund statement*/
 
         -- Dates
         i.issued_at,
@@ -262,18 +307,6 @@ base_invoices_refunds_joined as (
         i._fivetran_synced
         -- Semi-structured data
     from base_invoices_refunds as i
-        left join base_refund as rf
-            on
-                rf.invoice_id::text = i.invoice_id::text
-                and rf.transaction_type = 'pay_out'
-        left join tms_base as tms_withdrawal
-            on
-                rf.withdrawal_id = tms_withdrawal.deel_platform_id
-                and tms_withdrawal.deel_platform_type = 'Withdrawal'
-        left join tms_base as tms_client_refund
-            on
-                i.invoice_id = tms_client_refund.deel_platform_id
-                and tms_client_refund.deel_platform_type = 'ClientRefund'
         left join payin_revenues as r
             on i.invoice_id = r.parent_invoice_id
         left join credit_notes as cn
