@@ -3071,7 +3071,14 @@ access_grant: can_view_github_data {
     "aaron.goldsmid@deel.com",
     "ben.cohen@deel.com",
     "javier.gamboa@deel.com",
-    "simon.chami@deel.com"
+    "simon.chami@deel.com",
+    "albert.didi@deel.com",
+    "eli.eyal@deel.com",
+    "kyle@deel.com",
+    "mor.lerh@deel.com",
+    "yohai.uzan@deel.com",
+    "xi.wang@deel.com",
+    "juan.domingos@deel.com"
   ]
 }
 
