@@ -68,7 +68,7 @@ seeds:
           - not_null
           - accepted_values:
               values: ["connectivity", "contract_type", "contracts", "deel_engage", "eor", "equity", "fintech",
-                               "hr", "onboarding", "peo", "platform", "customer_success", "sales_deel_payroll", "sales_deel_services", "sales_deel_hr", "deel_it"]
+                               "hr", "onboarding", "peo", "platform", "customer_success", "sales_deel_payroll", "sales_deel_services", "sales_deel_hr", "deel_it", "sales_deel_it"]
 
       - name: product_definition
         description: |

@@ -148,7 +148,11 @@
 'sales_deel_engage',
 'sales_deel_compensation',
 'sales_deel_workforce_planning',
-'sales_deel_ats'
+'sales_deel_ats',
+'sales_global_device_lifecycle_mgmt',
+'sales_endpoint_protection',
+'sales_mobile_device_management',
+'sales_access_identity_management'
 ] %}
 
 with max_reporting_dates as (
