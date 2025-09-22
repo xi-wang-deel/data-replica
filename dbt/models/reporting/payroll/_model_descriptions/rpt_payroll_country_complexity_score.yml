@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: rpt_payroll_country_complexity_score
+    config:
+      group: payroll
+    description:  |
+
+      This model provides a complexity score for each country based on the number of active entities and the tenure of payroll operations in that country.
+
+    columns:
+      - name: country_code
+        description: |
+          {{ doc("rpt_payroll_country_complexity_score__country_code") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: country_scale_complexity
+        description: |
+          {{ doc("rpt_payroll_country_complexity_score__country_scale_complexity") }}
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 5
+
+      - name: country_tenure
+        description: |
+          {{ doc("rpt_payroll_country_complexity_score__country_tenure") }}
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 5
+
+      - name: n_entities_ranking
+        description: |
+          {{ doc("rpt_payroll_country_complexity_score__n_entities_ranking") }}
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 1
+
+      - name: number_of_entities
+        description: |
+          {{ doc("rpt_payroll_country_complexity_score__number_of_entities") }}
+
+      - name: tenure_in_month
+        description: |
+          {{ doc("rpt_payroll_country_complexity_score__tenure_in_month") }}
+
+      - name: tenure_month_ranking
+        description: |
+          {{ doc("rpt_payroll_country_complexity_score__tenure_month_ranking") }}
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 1
