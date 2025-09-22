@@ -91,6 +91,13 @@ view: gainsight_task {
     description: "Name of the CTA Task in gainsight"
   }
 
+  dimension: csm_pulse {
+    group_label: "CS Task Dimensions"
+    type: string
+    sql: ${TABLE}.csm_pulse ;;
+    description: "CSM pulse field in gainsight"
+  }
+
   dimension: entity_type {
     group_label: "CS Task Dimensions"
     type: string
