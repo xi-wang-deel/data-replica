@@ -102,3 +102,4 @@ final as ( /* product per contract */
 
 select *
 from final
+where contract_id not in (33924, 28025) --temp hotfix to unlock pipeline
