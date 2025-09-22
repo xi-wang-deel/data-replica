@@ -12,7 +12,7 @@
 
 with final as (
     select
-        *,
+        {{ dbt_utils.star(from=source('salesforce', 'account')) }},
         current_date - 1 as partition_date
     from {{ source('salesforce', 'account') }}
     where

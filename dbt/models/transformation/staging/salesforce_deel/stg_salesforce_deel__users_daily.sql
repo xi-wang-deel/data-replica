@@ -12,7 +12,7 @@
 
 with final as (
     select
-        *,
+        {{ dbt_utils.star(from=source('salesforce', 'user')) }},
         current_date - 1 as partition_date
     from {{ source('salesforce', 'user') }}
     where current_date > (select max(a.partition_date) from {{ this }} as a) + 1

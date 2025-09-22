@@ -20,11 +20,17 @@ with opportunities as (
 
 final as (
     select
+        -- IDs
         {{ dbt_utils.generate_surrogate_key(['id', 'partition_date']) }} as opportunity_date_id,
         id as opportunity_id,
         owner_id as opportunity_owner_id,
         contact_id as opportunity_main_contact_id,
         sdr_owner_user_c as opportunity_sdr_owner_id,
+        main_poc_c as main_poc_contact_id,
+        account_csm_manager_c as account_csm_manager_id,
+        sdr_owner_user_c as sdr_owner_id,
+
+        -- Strings
         stage_name,
         upper(deal_room_status_c) as deal_room_status,
         coalesce(
@@ -49,9 +55,16 @@ final as (
                 then 'CS'
             else 'no_qualifying_horseman_attributed'
         end as horseman,
-        main_poc_c as main_poc_contact_id,
-        account_csm_manager_c as account_csm_manager_id,
-        sdr_owner_user_c as sdr_owner_id,
+        deal_type_c as deal_type,
+        partner_lead_source_c as partner_lead_source,
+
+        -- Numeric
+        loyalty_credits_c as loyalty_credits,
+
+        -- Booleans
+        order_form_c as has_order_form,
+
+        -- Dates
         sales_qualified_date_c as sales_qualified_date,
         partition_date
     from opportunities
