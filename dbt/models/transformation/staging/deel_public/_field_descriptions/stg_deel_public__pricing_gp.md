@@ -131,3 +131,7 @@ Flat fee charged per client per country. It is part of the new gp pricing strate
 {% docs stg_deel_public__pricing_gp__treasury_fee %}
 Semi structured data with all type of treasury fees to be treated downstream
 {% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__country_code %}
+country code of the pricing plan
+{% enddocs %}

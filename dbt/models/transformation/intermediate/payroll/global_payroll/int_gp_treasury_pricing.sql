@@ -13,6 +13,7 @@ with treasury_pricing as (
     select
         -- IDs
         pricing_id,
+        country_code,
         treasury_fee,
         replace(treasury_fee['key'], '"')::string as treasury_fee_key,
         replace(treasury_fee['type'], '"')::string as treasury_fee_type,
@@ -45,13 +46,18 @@ breakpoint_pricing as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['tp.pricing_id', 'tp.treasury_fee_type', 'bp.breakpoint_lower_bound']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key([
+                                                'tp.pricing_id',
+                                                'tp.treasury_fee_type',
+                                                'bp.breakpoint_lower_bound',
+                                                'tp.country_code'
+        ]) }} as unique_key,
         tp.pricing_id,
 
         -- Strings
         tp.treasury_fee_key,
         tp.treasury_fee_type,
-
+        tp.country_code,
 
         -- Numerics
         bp.breakpoint_lower_bound,

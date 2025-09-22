@@ -39,3 +39,7 @@ models:
       - name: treasury_fee_price
         description: |
           {{ doc("int_gp_treasury_pricing__treasury_fee_price") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__country_code") }}          

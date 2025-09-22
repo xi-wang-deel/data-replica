@@ -142,5 +142,9 @@ models:
 
       - name: treasury_fee
         description: |
-          {{ doc("stg_deel_public__pricing_gp__treasury_fee") }}          
+          {{ doc("stg_deel_public__pricing_gp__treasury_fee") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__country_code") }}          
           

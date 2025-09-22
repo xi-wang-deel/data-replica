@@ -16,6 +16,7 @@ with final as (
 
         -- Strings
         currency,
+        country_code,
 
         -- Numerics
         minimum_monthly_fee,
