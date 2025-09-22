@@ -16,16 +16,16 @@ with final as (
         organization_id,
 
         -- Booleans
-        eor_ea_library_enabled as is_eor_ea_library_enabled,
+        null::boolean as is_eor_ea_library_enabled,
         amendment_approval_invitation_enabled as is_eor_amendment_approval_invitation_enabled,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
     from
-        {{ source('deel_eor_experience', 'organization_settings') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'organization_settings') }}
+    where "_meta/op" != 'd'
 
 )
 

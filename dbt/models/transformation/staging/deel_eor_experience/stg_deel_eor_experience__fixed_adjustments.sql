@@ -20,21 +20,21 @@ with final as (
         status,
         value,
         description,
-        
+
         -- Numerics
         -- Booleans
         is_recurring,
         is_amended,
         -- Dates
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_eor_experience', 'fixed_adjustments') }}
+    from {{ source('deel_eor_experience_stream', 'fixed_adjustments') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

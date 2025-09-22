@@ -27,9 +27,10 @@ select
 
     -- Dates
     -- Timestamps
-    createdat as created_at,
-    deletedat as deleted_at,
-    updatedat as updated_at
+    createdat::timestamp_ntz as created_at,
+    -- removed from source
+    null::timestamp_ntz as deleted_at,
+    updatedat::timestamp_ntz as updated_at
 
-from {{ source('deel_eor_experience', 'taxreductionrule') }}
-where _fivetran_deleted = false
+from {{ source('deel_eor_experience_stream', 'taxreductionrule') }}
+where "_meta/op" != 'd'

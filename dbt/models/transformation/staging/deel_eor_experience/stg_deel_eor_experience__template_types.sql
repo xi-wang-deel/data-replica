@@ -29,8 +29,8 @@ with final as (
         -- instance_comment_access_groups
 
     from
-        {{ source('deel_eor_experience', 'template_types') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'template_types') }}
+    where "_meta/op" != 'd'
 
 )
 

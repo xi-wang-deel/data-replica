@@ -23,11 +23,11 @@ with final as (
         backdating_allowed,
 
         --timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_eor_experience', 'amendment_settings') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'amendment_settings') }}
+    where "_meta/op" != 'd'
 )
 
 select *

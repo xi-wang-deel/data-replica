@@ -22,20 +22,21 @@ with final as (
         secondary_language_locale_id,
 
         -- Strings
-        country_code,
+        -- removed from source
+        null::varchar as country_code,
         prefix,
         name,
         suffix,
         region_code,
         status,
-        contract_type,
+        {{ fivetran_estuary_variant_mapping('contract_type') }} as contract_type,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
     from
-        {{ source('deel_eor_experience', 'templates') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'templates') }}
+    where "_meta/op" != 'd'
 
 )
 

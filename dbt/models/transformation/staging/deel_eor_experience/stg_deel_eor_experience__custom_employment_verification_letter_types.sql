@@ -20,11 +20,11 @@ with final as (
         country,
 
         -- Timestamps
-        created_at
+        created_at::timestamp_tz as created_at
 
     from
-        {{ source('deel_eor_experience', 'custom_employment_verification_letter_types') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'custom_employment_verification_letter_types') }}
+    where "_meta/op" != 'd'
 
 )
 

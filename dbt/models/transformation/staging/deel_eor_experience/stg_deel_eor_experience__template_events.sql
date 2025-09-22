@@ -22,14 +22,14 @@ with final as (
         type,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
         -- Semi-structured data (details field is not useful for now)
     --         details
 
     from
-        {{ source('deel_eor_experience', 'template_events') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'template_events') }}
+    where "_meta/op" != 'd'
 
 )
 

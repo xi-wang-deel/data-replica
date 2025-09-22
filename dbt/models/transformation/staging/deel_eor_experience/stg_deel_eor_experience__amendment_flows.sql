@@ -40,8 +40,8 @@ with final as (
         --numerics
         holidays,
         probation_period,
-        salary,
-        work_hours_per_week,
+        try_to_number(salary::varchar) as salary,
+        try_to_number(work_hours_per_week::varchar) as work_hours_per_week,
         sick_leave_days,
 
         --booleans
@@ -49,22 +49,22 @@ with final as (
         is_admin,
 
         --dates
-        effective_date,
-        start_date,
-        end_date,
-        void_deadline,
+        effective_date::timestamp_tz as effective_date,
+        start_date::timestamp_tz as start_date,
+        end_date::timestamp_tz as end_date,
+        void_deadline::timestamp_tz as void_deadline,
 
         --timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         --semi structured data
-        machine_instance,
-        legal_context,
-        rejection_context
+        parse_json(machine_instance) as machine_instance,
+        parse_json(legal_context) as legal_context,
+        parse_json(rejection_context) as rejection_context
 
-    from {{ source('deel_eor_experience', 'amendment_flows') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'amendment_flows') }}
+    where "_meta/op" != 'd'
 )
 
 select *

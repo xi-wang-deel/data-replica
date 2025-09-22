@@ -35,18 +35,18 @@ with final as (
         -- Dates
 
         -- Timestamps
-        email_sent_at,
-        approved_at,
-        approval_requested_at,
-        signed_at,
-        created_at,
-        updated_at
+        email_sent_at::timestamp_ntz as email_sent_at,
+        approved_at::timestamp_tz as approved_at,
+        approval_requested_at::timestamp_tz as approval_requested_at,
+        signed_at::timestamp_tz as signed_at,
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_eor_experience', 'employee_documents') }}
+    from {{ source('deel_eor_experience_stream', 'employee_documents') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

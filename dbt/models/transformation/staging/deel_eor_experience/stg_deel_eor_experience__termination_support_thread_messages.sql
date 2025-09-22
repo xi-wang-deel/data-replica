@@ -31,15 +31,15 @@ with final as (
         is_synced_to_zendesk,
 
         -- Timestamps
-        seen_at,
-        sent_at,
-        sent_to_integration_at,
-        created_at,
-        deleted_at,
-        updated_at
+        seen_at::timestamp_tz as seen_at,
+        sent_at::timestamp_tz as sent_at,
+        sent_to_integration_at::timestamp_tz as sent_to_integration_at,
+        created_at::timestamp_tz as created_at,
+        deleted_at::timestamp_tz as deleted_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_eor_experience', 'termination_support_thread_messages') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'termination_support_thread_messages') }}
+    where "_meta/op" != 'd'
 )
 
 select *

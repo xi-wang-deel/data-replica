@@ -30,14 +30,14 @@ with final as (
         is_pre_confirmed,
 
         --timestamps
-        signed_at,
-        eor_signed_at,
-        created_at,
-        updated_at,
-        deleted_at
+        signed_at::timestamp_tz as signed_at,
+        eor_signed_at::timestamp_tz as eor_signed_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at
 
-    from {{ source('deel_eor_experience', 'amendment_documents') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'amendment_documents') }}
+    where "_meta/op" != 'd'
 )
 
 select *

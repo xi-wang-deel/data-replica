@@ -25,15 +25,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_eor_experience', 'adjustment_histories') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'adjustment_histories') }}
+    where "_meta/op" != 'd'
 )
 
 select *

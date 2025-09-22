@@ -17,16 +17,16 @@ with final as (
         amendment_flow_id,
 
         --numerics
-        amount,
-        multiplier,
-        original_deposit_amount,
+        try_to_number(amount::varchar) as amount,
+        try_to_number(multiplier::varchar) as multiplier,
+        try_to_number(original_deposit_amount::varchar) as original_deposit_amount,
 
         --timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_eor_experience', 'amendment_deposits') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'amendment_deposits') }}
+    where "_meta/op" != 'd'
 )
 
 select *

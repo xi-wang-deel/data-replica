@@ -17,8 +17,8 @@ with final as (
         --ids
         termination_flow_id
 
-    from {{ source('deel_eor_experience', 'termination_flow_status') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'termination_flow_status') }}
+    where "_meta/op" != 'd'
 )
 
 select *

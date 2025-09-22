@@ -24,14 +24,14 @@ with final as (
         is_creator,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
     from
-        {{ source('deel_eor_experience', 'template_redline_request_participants') }}
+        {{ source('deel_eor_experience_stream', 'template_redline_request_participants') }}
 
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

@@ -32,17 +32,18 @@ with final as (
         should_pause_em,
 
         -- Timestamps
-        resolution_date as resolution_at,
-        confirmed_completed_date as confirmed_completed_at,
-        cancellation_date as cancellation_at,
-        created_at,
-        updated_at
+        resolution_date::timestamp_tz as resolution_at,
+        -- removed from source
+        null::timestamp_tz as confirmed_completed_at,
+        cancellation_date::timestamp_tz as cancellation_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
     from
-        {{ source('deel_eor_experience', 'template_redline_requests') }}
+        {{ source('deel_eor_experience_stream', 'template_redline_requests') }}
 
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

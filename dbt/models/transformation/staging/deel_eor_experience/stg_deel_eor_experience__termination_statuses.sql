@@ -18,8 +18,8 @@ with final as (
         name,
         friendly_name
 
-    from {{ source('deel_eor_experience', 'termination_statuses') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'termination_statuses') }}
+    where "_meta/op" != 'd'
 )
 
 select *

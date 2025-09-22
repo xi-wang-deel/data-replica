@@ -27,8 +27,8 @@ with final as (
         --booleans
         is_admin_update
 
-    from {{ source('deel_eor_experience', 'amendment_flow_items') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'amendment_flow_items') }}
+    where "_meta/op" != 'd'
 )
 
 select *

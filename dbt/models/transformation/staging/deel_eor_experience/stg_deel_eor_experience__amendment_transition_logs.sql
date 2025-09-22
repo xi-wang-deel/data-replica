@@ -23,10 +23,10 @@ with final as (
         transition,
 
         --timestamps
-        created_at
+        created_at::timestamp_tz as created_at
 
-    from {{ source('deel_eor_experience', 'amendment_transition_logs') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'amendment_transition_logs') }}
+    where "_meta/op" != 'd'
 )
 
 select *

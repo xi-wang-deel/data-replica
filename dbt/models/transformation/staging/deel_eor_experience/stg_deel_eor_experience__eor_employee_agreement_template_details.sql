@@ -19,13 +19,13 @@ with final as (
         auto_send_out as is_auto_send_out_enabled,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
 
     from
-        {{ source('deel_eor_experience', 'eor_employee_agreement_template_details') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'eor_employee_agreement_template_details') }}
+    where "_meta/op" != 'd'
 
 )
 

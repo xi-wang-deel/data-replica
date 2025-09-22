@@ -27,8 +27,8 @@ with final as (
         show_admin_filter,
         is_actionable_queue
 
-    from {{ source('deel_eor_experience', 'amendment_statuses') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'amendment_statuses') }}
+    where "_meta/op" != 'd'
 )
 
 select *

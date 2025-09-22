@@ -20,23 +20,23 @@ with final as (
         termination_type,
 
         -- Numerics
-        unused_days_to_be_paid,
-        total_amount,
-        total_amount_usd,
+        try_to_number(unused_days_to_be_paid::varchar) as unused_days_to_be_paid,
+        try_to_number(total_amount::varchar) as total_amount,
+        try_to_number(total_amount_usd::varchar) as total_amount_usd,
 
         -- Booleans
         -- Dates
         end_date,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
     from
-        {{ source('deel_eor_experience', 'offboarding_costs_calculations_contract') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'offboarding_costs_calculations_contract') }}
+    where "_meta/op" != 'd'
 
 )
 

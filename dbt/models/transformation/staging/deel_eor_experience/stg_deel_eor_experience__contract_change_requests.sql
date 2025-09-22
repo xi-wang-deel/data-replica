@@ -14,7 +14,7 @@ with final as (
     select
         -- IDs
         id as contract_change_request_id,
-        amendment_flow_id,
+        null::varchar as amendment_flow_id,
         eor_contract_id,
         redline_request_id,
         confirmed_by as confirmed_by_client_profile_id,
@@ -27,16 +27,16 @@ with final as (
         note_to_employee,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        amendment_approval_invited_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        amendment_approval_invited_at::timestamp_tz as amendment_approval_invited_at,
 
         -- Semi-structured data
-        change_reasons
+        parse_json(change_reasons) as change_reasons
 
     from
-        {{ source('deel_eor_experience', 'contract_change_requests') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'contract_change_requests') }}
+    where "_meta/op" != 'd'
 
 )
 

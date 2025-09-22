@@ -28,15 +28,15 @@ with final as (
         include_qr_code,
 
         -- Timestamps
-        created_at,
+        created_at::timestamp_tz as created_at,
 
         -- Semi-Structured Data
-        requested_fields,
-        supporting_files
+        parse_json(requested_fields) as requested_fields,
+        parse_json(supporting_files) as supporting_files
 
     from
-        {{ source('deel_eor_experience', 'employment_verification_letter_requests') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'employment_verification_letter_requests') }}
+    where "_meta/op" != 'd'
 
 )
 

@@ -16,8 +16,9 @@ with final as (
         adjustment_request_id,
 
         -- Strings
-        escalation_description,
-        escalation_reason,
+        -- removed from source
+        null::varchar as escalation_description,
+        null::varchar as escalation_reason,
         zendesk_ticket_link,
         reason,
         description,
@@ -29,12 +30,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        reviewed_at as verified_at
+        reviewed_at::timestamp_ntz as verified_at
 
         -- Semi-structured data
 
-    from {{ source('deel_eor_experience', 'payroll_verification_details') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'payroll_verification_details') }}
+    where "_meta/op" != 'd'
 )
 
 select *

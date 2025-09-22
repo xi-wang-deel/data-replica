@@ -27,21 +27,21 @@ with final as (
         incentive_plan_details,
 
         --numerics
-        amount,
+        try_to_number(amount::varchar) as amount,
 
         --booleans
         has_incentive_plan,
 
         --dates
-        effective_date,
+        effective_date::timestamp_ntz as effective_date,
 
         --timestamps
-        created_at,
-        incentive_plan_employee_signed_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        incentive_plan_employee_signed_at::timestamp_ntz as incentive_plan_employee_signed_at,
+        updated_at::timestamp_ntz as updated_at
 
-    from {{ source('deel_eor_experience', 'variable_compensations') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'variable_compensations') }}
+    where "_meta/op" != 'd'
 )
 
 select *

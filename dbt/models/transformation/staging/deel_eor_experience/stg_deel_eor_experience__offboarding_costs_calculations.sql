@@ -21,14 +21,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
     from
-        {{ source('deel_eor_experience', 'offboarding_costs_calculations') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'offboarding_costs_calculations') }}
+    where "_meta/op" != 'd'
 
 )
 

@@ -27,15 +27,16 @@ select
     employeeconfirmed as has_employee_confirmed,
     -- Dates
     -- Timestamps
-    slacksentat as slack_sent_at,
-    emailsentat as email_sent_at,
-    employeeconfirmedat as employee_confirmed_at,
-    createdat as created_at,
-    deletedat as deleted_at,
-    applicationstatusupdatedat as application_status_updated_at,
-    clientconfirmedat as client_confirmed_at,
-    updatedat as updated_at,
-    slack_in_progress_sent_at,
+    slacksentat::timestamp_ntz as slack_sent_at,
+    emailsentat::timestamp_ntz as email_sent_at,
+    employeeconfirmedat::timestamp_ntz as employee_confirmed_at,
+    createdat::timestamp_ntz as created_at,
+    -- removed from source
+    null::timestamp_ntz as deleted_at,
+    applicationstatusupdatedat::timestamp_ntz as application_status_updated_at,
+    clientconfirmedat::timestamp_ntz as client_confirmed_at,
+    updatedat::timestamp_ntz as updated_at,
+    slack_in_progress_sent_at::timestamp_ntz as slack_in_progress_sent_at,
 
     -- Custom
     case
@@ -50,5 +51,5 @@ select
     end as employee_status
 
 
-from {{ source('deel_eor_experience', 'taxreduction') }}
-where _fivetran_deleted = false
+from {{ source('deel_eor_experience_stream', 'taxreduction') }}
+where "_meta/op" != 'd'

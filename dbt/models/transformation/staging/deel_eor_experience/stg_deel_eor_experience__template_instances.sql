@@ -24,12 +24,12 @@ with final as (
         region_code,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
     from
-        {{ source('deel_eor_experience', 'template_instances') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'template_instances') }}
+    where "_meta/op" != 'd'
 
 )
 

@@ -29,7 +29,7 @@ with final as (
         employee_personal_email,
 
         -- numerics
-        reward_amount,
+        try_to_number(reward_amount::varchar) as reward_amount,
 
         -- Booleans
         employee_shared_contact as has_employee_shared_contact,
@@ -37,12 +37,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced as updated_at
+        _record_merged_at::timestamp_tz as updated_at
         -- Semi-structured data
 
     from
-        {{ source('deel_eor_experience', 'termination_next_employer_trackers') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'termination_next_employer_trackers') }}
+    where "_meta/op" != 'd'
 
 )
 

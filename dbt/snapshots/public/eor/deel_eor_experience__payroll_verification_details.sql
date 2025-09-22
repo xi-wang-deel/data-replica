@@ -10,8 +10,10 @@
 }}
 
 select
-    {{ dbt_utils.star(source('deel_eor_experience', 'payroll_verification_details')) }}
+    {{ dbt_utils.star(source('deel_eor_experience_stream', 'payroll_verification_details')) }},
+    _record_merged_at::timestamp_tz as _fivetran_synced,
+    "_meta/op" = 'd' as _fivetran_deleted
 from
-    {{ source('deel_eor_experience', 'payroll_verification_details') }}
+    {{ source('deel_eor_experience_stream', 'payroll_verification_details') }}
 
 {% endsnapshot %}

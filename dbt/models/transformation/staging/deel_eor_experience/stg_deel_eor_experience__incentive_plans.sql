@@ -36,22 +36,22 @@ with final as (
         -- Booleans
 
         -- Dates
-        effective_date,
+        effective_date::timestamp_tz as effective_date,
 
         -- Timestamps
-        agreement_sent_at,
-        deel_signed_at,
-        employee_signed_at,
-        rejected_at,
-        created_at,
-        updated_at,
+        agreement_sent_at::timestamp_tz as agreement_sent_at,
+        deel_signed_at::timestamp_tz as deel_signed_at,
+        employee_signed_at::timestamp_tz as employee_signed_at,
+        rejected_at::timestamp_tz as rejected_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        sales_quota_details
+        parse_json(sales_quota_details) as sales_quota_details
 
     from
-        {{ source('deel_eor_experience', 'incentive_plans') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'incentive_plans') }}
+    where "_meta/op" != 'd'
 
 )
 

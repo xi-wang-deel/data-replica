@@ -27,14 +27,14 @@ with final as (
         description,
 
         --timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
 
         --semi structured data
         context
 
-    from {{ source('deel_eor_experience', 'custom_amendment_items') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'custom_amendment_items') }}
+    where "_meta/op" != 'd'
 )
 
 select *

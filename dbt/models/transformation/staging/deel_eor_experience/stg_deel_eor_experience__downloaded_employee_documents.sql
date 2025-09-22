@@ -23,13 +23,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        downloaded_at
+        downloaded_at::timestamp_tz as downloaded_at
 
         -- Semi-structured data
 
     from
-        {{ source('deel_eor_experience', 'downloaded_employee_documents') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'downloaded_employee_documents') }}
+    where "_meta/op" != 'd'
 
 )
 

@@ -23,11 +23,11 @@ with final as (
         transition_step as termination_transition_step,
 
         --timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
 
-    from {{ source('deel_eor_experience', 'termination_transition_logs') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'termination_transition_logs') }}
+    where "_meta/op" != 'd'
 )
 
 select *

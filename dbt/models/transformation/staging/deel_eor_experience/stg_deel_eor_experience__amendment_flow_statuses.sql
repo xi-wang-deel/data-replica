@@ -18,11 +18,11 @@ with final as (
         amendment_status_id,
 
         --timestamps
-        created_at
+        created_at::timestamp_tz as created_at
 
 
-    from {{ source('deel_eor_experience', 'amendment_flow_statuses') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'amendment_flow_statuses') }}
+    where "_meta/op" != 'd'
 )
 
 select *

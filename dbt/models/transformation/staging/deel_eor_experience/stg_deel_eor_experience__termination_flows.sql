@@ -8,7 +8,36 @@
   )
 }}
 
-with final as (
+with source as (
+    select
+        {{ dbt_utils.star(source('deel_eor_experience_stream', 'termination_flows'),
+        except=['FEE_AND_ADJUSTMENTS_DATA', 'OFFBOARDING_PAYMENTS_DATA', 'UNENROLLMENT_DATA',
+        'DEPOSIT_REFUND_DATA', 'OFF_CYCLE_DATA', 'CSM_REVIEW_DATA', 'MACHINE_INSTANCE',
+        'RESIGNATION_DATA', 'END_DETAILS_DATA', 'LEGAL_REVIEW_DATA', 'EX_REVIEW_DATA',
+        'DOCUMENTS_DATA', 'REQUEST_DATA', 'EMPLOYEE_SIGN_OFF_DATA', 'CLIENT_SIGN_OFF_DATA',
+        'TERMINATION_NOTES']) }},
+        parse_json(fee_and_adjustments_data) as fee_and_adjustments_data,
+        parse_json(offboarding_payments_data) as offboarding_payments_data,
+        parse_json(unenrollment_data) as unenrollment_data,
+        parse_json(deposit_refund_data) as deposit_refund_data,
+        parse_json(off_cycle_data) as off_cycle_data,
+        parse_json(csm_review_data) as csm_review_data,
+        parse_json(machine_instance) as machine_instance,
+        parse_json(resignation_data) as resignation_data,
+        parse_json(end_details_data) as end_details_data,
+        parse_json(legal_review_data) as legal_review_data,
+        parse_json(ex_review_data) as ex_review_data,
+        parse_json(documents_data) as documents_data,
+        parse_json(request_data) as request_data,
+        parse_json(employee_sign_off_data) as employee_sign_off_data,
+        parse_json(client_sign_off_data) as client_sign_off_data,
+        parse_json(termination_notes) as termination_notes
+    from
+        {{ source('deel_eor_experience_stream', 'termination_flows') }}
+    where "_meta/op" != 'd'
+),
+
+final as (
     select
 
         --primary key
@@ -25,7 +54,7 @@ with final as (
         trim(request_data['customTerminationReasonId'])::numeric as custom_termination_reason_id,
 
         --strings
-        prm_status,
+        null::varchar as prm_status,
         severance_state,
         final_invoice_type,
         pto_state,
@@ -71,13 +100,13 @@ with final as (
         strip_null_value(client_sign_off_data['documentSharingMethodOnCountry'])::string as client_document_sharing_method_on_country,
 
         --numerics
-        severance_amount,
-        pto_amount,
-        legal_fee_amount,
+        try_to_number(severance_amount::varchar) as severance_amount,
+        try_to_number(pto_amount::varchar) as pto_amount,
+        try_to_number(legal_fee_amount::varchar) as legal_fee_amount,
         request_data['timeOffUsedInDays']::string as time_off_used_in_days,
-        request_data[
+        try_to_number(request_data[
             'severanceAmount'
-        ]::number as request_step__severance_amount,
+        ]::varchar) as request_step__severance_amount,
 
         --booleans
         is_sensitive,
@@ -139,13 +168,13 @@ with final as (
             as is_automated_resignation_flow_enabled_on_country,
 
         --dates
-        desired_end_date,
-        end_date,
+        desired_end_date::timestamp_ntz as desired_end_date,
+        end_date::timestamp_ntz as end_date,
 
         --timestamps
-        cancelled_at,
-        created_at,
-        updated_at,
+        cancelled_at::timestamp_ntz as cancelled_at,
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
         null::timestamp as request_step__confirmed_at,
         ex_review_data[
             'confirmedAt'
@@ -220,8 +249,7 @@ with final as (
             'timeOffUsedDaysByYear'
         ]::string as request_step__time_off_used_in_days_by_year
 
-    from {{ source('deel_eor_experience', 'termination_flows') }}
-    where _fivetran_deleted = false
+    from source
 )
 
 select *

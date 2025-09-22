@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_eor_experience
+  - name: deel_eor_experience_stream
     database: raw
     tables:
       - name: adjustment_categories
@@ -55,3 +55,9 @@ sources:
       - name: termination_support_thread_messages
       - name: termination_transition_logs
       - name: variable_compensations
+
+  - name: deel_eor_experience
+    database: raw
+    tables:
+      - name: one_off_payments
+      - name: adjustmentrequest

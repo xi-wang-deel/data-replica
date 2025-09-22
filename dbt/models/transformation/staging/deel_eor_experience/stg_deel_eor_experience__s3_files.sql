@@ -25,14 +25,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at
+        createdat::timestamp_ntz as created_at,
+        updatedat::timestamp_ntz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_eor_experience', 's3file') }}
+    from {{ source('deel_eor_experience_stream', 's3file') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

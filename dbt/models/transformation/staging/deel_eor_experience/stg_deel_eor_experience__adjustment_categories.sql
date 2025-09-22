@@ -30,8 +30,8 @@ with final as (
         -- Semi-structured data
 
     from
-        {{ source('deel_eor_experience', 'adjustment_categories') }}
-    where _fivetran_deleted = false
+        {{ source('deel_eor_experience_stream', 'adjustment_categories') }}
+    where "_meta/op" != 'd'
 
 )
 

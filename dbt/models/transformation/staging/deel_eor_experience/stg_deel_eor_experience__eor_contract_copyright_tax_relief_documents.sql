@@ -30,18 +30,18 @@ with final as (
         -- Dates
 
         -- Timestamps
-        submitted_at,
-        updated_at,
-        submission_deadline_date,
-        reviewed_at,
-        created_at
+        submitted_at::timestamp_tz as submitted_at,
+        updated_at::timestamp_tz as updated_at,
+        submission_deadline_date::timestamp_tz as submission_deadline_date,
+        reviewed_at::timestamp_tz as reviewed_at,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_eor_experience', 'eor_contract_copyright_tax_relief_documents') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_eor_experience_stream', 'eor_contract_copyright_tax_relief_documents') }}
+    where "_meta/op" != 'd'
 )
 
 select *
