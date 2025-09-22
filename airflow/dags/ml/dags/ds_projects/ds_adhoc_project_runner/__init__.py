@@ -70,10 +70,10 @@ def main():
         image_pull_policy="Always",
         tolerations=[k8s.V1Toleration(key="airflow-mwaa-fleet", operator="Equal", value="true", effect="NoSchedule")],
         cmds=get_cmds(),
-        resources={
-            'requests': {'memory': '16Gi', 'cpu': '2'},
-            'limits': {'memory': '20Gi', 'cpu': '4'}
-        },
+        container_resources=k8s.V1ResourceRequirements(
+            requests={'memory': '16Gi', 'cpu': '2'},
+            limits={'memory': '20Gi', 'cpu': '4'}
+        ),
     )
 
     @task
