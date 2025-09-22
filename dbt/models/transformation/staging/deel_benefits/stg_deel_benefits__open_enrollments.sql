@@ -23,12 +23,12 @@ with final as (
         -- Timestamps
         starts_at,
         ends_at,
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
         -- Semi-structured data
 
-    from {{ source('deel_benefits', 'open_enrollments') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_benefits_stream', 'open_enrollments') }}
+    where "_meta/op" != 'd'
 )
 
 select *

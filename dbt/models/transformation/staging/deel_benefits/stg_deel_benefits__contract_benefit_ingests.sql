@@ -37,11 +37,11 @@ with final as (
         number_of_dependents,
 
         -- Timestamps
-        created_at
+        created_at::timestamp_tz as created_at
 
     from
-        {{ source('deel_benefits', 'contract_benefit_ingests') }}
-    where _fivetran_deleted = false
+        {{ source('deel_benefits_stream', 'contract_benefit_ingests') }}
+    where "_meta/op" != 'd'
 )
 
 select *

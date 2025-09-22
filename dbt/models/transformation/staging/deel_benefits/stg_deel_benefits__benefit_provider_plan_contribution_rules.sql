@@ -18,11 +18,11 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
         -- Semi-structured data
-    from {{ source('deel_benefits', 'benefit_provider_plan_contribution_rules') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_benefits_stream', 'benefit_provider_plan_contribution_rules') }}
+    where "_meta/op" != 'd'
 )
 
 select *

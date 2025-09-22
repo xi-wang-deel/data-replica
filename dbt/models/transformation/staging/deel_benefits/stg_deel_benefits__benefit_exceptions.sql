@@ -21,20 +21,17 @@ with final as (
         participation,
 
         -- Numerics
-        from_work_hours_per_week,
-        to_work_hours_per_week,
+        try_to_number(from_work_hours_per_week::varchar) as from_work_hours_per_week,
+        try_to_number(to_work_hours_per_week::varchar) as to_work_hours_per_week,
 
         -- Booleans
         skip_discrimination as is_skip_discrimination_enabled
 
     from
-        {{ source('deel_benefits', 'benefit_exceptions') }}
-    where _fivetran_deleted = false
+        {{ source('deel_benefits_stream', 'benefit_exceptions') }}
+    where "_meta/op" != 'd'
 
 )
 
 select *
 from final
-
-
-

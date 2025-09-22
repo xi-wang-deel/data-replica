@@ -28,24 +28,24 @@ with final as (
         type,
 
         -- Numerics
-        final_client_contribution,
-        final_employee_contribution,
+        try_to_number(final_client_contribution::varchar) as final_client_contribution,
+        try_to_number(final_employee_contribution::varchar) as final_employee_contribution,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        updated_at,
-        created_at
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_benefits', 'off_cycle_ingests') }}
+    from {{ source('deel_benefits_stream', 'off_cycle_ingests') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

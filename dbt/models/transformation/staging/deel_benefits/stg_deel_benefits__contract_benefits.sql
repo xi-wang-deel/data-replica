@@ -36,18 +36,18 @@ with final as (
         contribution_period,
         client_contribution_type,
         -- Numerics
-        client_contribution_value,
-        client_min_contribution,
-        client_max_contribution,
-        employee_period_contribution,
-        client_period_contribution,
-        employee_coverage_cost,
-        dependents_coverage_cost,
-        employee_total_contribution,
-        employee_contribution_value,
-        employee_max_contribution,
-        employee_min_contribution,
-        client_total_contribution,
+        try_to_number(client_contribution_value::varchar) as client_contribution_value,
+        try_to_number(client_min_contribution::varchar) as client_min_contribution,
+        try_to_number(client_max_contribution::varchar) as client_max_contribution,
+        try_to_number(employee_period_contribution::varchar) as employee_period_contribution,
+        try_to_number(client_period_contribution::varchar) as client_period_contribution,
+        try_to_number(employee_coverage_cost::varchar) as employee_coverage_cost,
+        try_to_number(dependents_coverage_cost::varchar) as dependents_coverage_cost,
+        try_to_number(employee_total_contribution::varchar) as employee_total_contribution,
+        try_to_number(employee_contribution_value::varchar) as employee_contribution_value,
+        try_to_number(employee_max_contribution::varchar) as employee_max_contribution,
+        try_to_number(employee_min_contribution::varchar) as employee_min_contribution,
+        try_to_number(client_total_contribution::varchar) as client_total_contribution,
         employee_age,
         number_of_dependents,
         -- Booleans
@@ -57,22 +57,22 @@ with final as (
         cover_all,
         -- Dates
         -- Timestamps
-        ended_at,
-        created_at,
-        updated_at,
-        enrolled_at,
-        deleted_at,
-        benefit_enrollment_window_starts_at,
-        benefit_enrollment_window_ends_at,
-        first_billing_date as first_billing_at,
-        coverage_start_date as coverage_start_at,
-        billing_ended_at,
-        effective_from,
-        effective_to
+        ended_at::timestamp_tz as ended_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        enrolled_at::timestamp_tz as enrolled_at,
+        deleted_at::timestamp_tz as deleted_at,
+        benefit_enrollment_window_starts_at::timestamp_tz as benefit_enrollment_window_starts_at,
+        benefit_enrollment_window_ends_at::timestamp_tz as benefit_enrollment_window_ends_at,
+        first_billing_date::timestamp_tz as first_billing_at,
+        coverage_start_date::timestamp_tz as coverage_start_at,
+        billing_ended_at::timestamp_tz as billing_ended_at,
+        effective_from::timestamp_tz as effective_from,
+        effective_to::timestamp_tz as effective_to
     -- Semi-structured data
-    from {{ source('deel_benefits', 'contract_benefits') }}
+    from {{ source('deel_benefits_stream', 'contract_benefits') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and effective_from <= current_timestamp
         and asserted_from <= current_timestamp
         and (asserted_to > current_timestamp or asserted_to is null)

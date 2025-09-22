@@ -16,19 +16,19 @@ with final as (
         contract_benefit_id as ba_contract_benefit_id,
         -- Strings
         -- Numerics
-        assigned_value as dependent_benefit_amount,
+        try_to_number(assigned_value::varchar) as dependent_benefit_amount,
         -- Booleans
         -- Dates
         coverage_start_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        enrolled_date
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        enrolled_date::timestamp_tz as enrolled_date
     -- Semi-structured data
     from
-        {{ source('deel_benefits', 'contract_benefit_dependents') }}
-    where _fivetran_deleted = false
+        {{ source('deel_benefits_stream', 'contract_benefit_dependents') }}
+    where "_meta/op" != 'd'
 )
 
 select *

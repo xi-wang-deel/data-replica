@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: deel_benefits
+  - name: deel_benefits_stream
     database: raw
     tables:
       - name: benefits
@@ -19,3 +19,10 @@ sources:
       - name: open_enrollments
       - name: qualifying_life_events
       - name: off_cycle_ingests
+      - name: contract_benefits_snapshots_history
+  
+  - name: deel_benefits
+    database: raw
+    tables:
+      - name: discrimination_benefits
+      - name: benefit_settings

@@ -17,8 +17,8 @@ with final as (
         provider_id,
         plan_id,
         ended_at,
-        deleted_at,
-        offered_at
+        deleted_at::timestamp_tz as deleted_at,
+        offered_at::timestamp_tz as offered_at
         -- Strings
         -- Numerics
         -- Booleans
@@ -26,8 +26,8 @@ with final as (
         -- Timestamps
         -- Semi-structured data
     from
-        {{ source('deel_benefits', 'contract_benefit_offerings') }}
-    where _fivetran_deleted = false
+        {{ source('deel_benefits_stream', 'contract_benefit_offerings') }}
+    where "_meta/op" != 'd'
 
 )
 

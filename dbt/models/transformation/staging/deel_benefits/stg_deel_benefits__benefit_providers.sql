@@ -48,9 +48,9 @@ with final as (
         billing_period_rule,
         eligibility_rule,
         eligibility_value,
-        contribution_increase_percentage,
-        benefit_contribution_flat_limit,
-        franchise_amount,
+        try_to_number(contribution_increase_percentage::varchar) as contribution_increase_percentage,
+        try_to_number(benefit_contribution_flat_limit::varchar) as benefit_contribution_flat_limit,
+        try_to_number(franchise_amount::varchar) as franchise_amount,
         billing_termination_value,
         coverage_termination_value,
         billing_period_value,
@@ -76,17 +76,17 @@ with final as (
         renewal_date,
 
         -- Timestamps
-        created_at,
-        deleted_at,
-        updated_at,
-        administered_by_deel_starting_at,
-        coverage_start_date,
-        coverage_end_date,
-        payroll_mapping_updated_at
+        created_at::timestamp_tz as created_at,
+        deleted_at::timestamp_tz as deleted_at,
+        updated_at::timestamp_tz as updated_at,
+        administered_by_deel_starting_at::timestamp_tz as administered_by_deel_starting_at,
+        coverage_start_date::timestamp_tz as coverage_start_date,
+        coverage_end_date::timestamp_tz as coverage_end_date,
+        payroll_mapping_updated_at::timestamp_tz as payroll_mapping_updated_at
 
         -- Semi-structured data
-    from {{ source('deel_benefits', 'benefit_providers') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_benefits_stream', 'benefit_providers') }}
+    where "_meta/op" != 'd'
 )
 
 select *

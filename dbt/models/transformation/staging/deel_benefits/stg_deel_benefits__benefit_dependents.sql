@@ -31,7 +31,7 @@ with final as (
         state,
         country,
         -- Numerics
-        benefit_precedence,
+        try_to_number(benefit_precedence::varchar) as benefit_precedence,
         benefit_percent,
         -- Booleans
         is_full_time_student,
@@ -44,8 +44,8 @@ with final as (
         updated_at
     -- Semi-structured data
     from
-        {{ source('deel_benefits', 'benefit_dependents') }}
-    where _fivetran_deleted = false
+        {{ source('deel_benefits_stream', 'benefit_dependents') }}
+    where "_meta/op" != 'd'
 )
 
 select *

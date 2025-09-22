@@ -18,12 +18,12 @@ with final as (
         policy_number,
         description,
         -- Numerics
-        employee_contribution_value,
-        employee_max_contribution,
-        employee_min_contribution,
-        client_contribution_value,
-        client_min_contribution,
-        client_max_contribution,
+        try_to_number(employee_contribution_value::varchar) as employee_contribution_value,
+        try_to_number(employee_max_contribution::varchar) as employee_max_contribution,
+        try_to_number(employee_min_contribution::varchar) as employee_min_contribution,
+        try_to_number(client_contribution_value::varchar) as client_contribution_value,
+        try_to_number(client_min_contribution::varchar) as client_min_contribution,
+        try_to_number(client_max_contribution::varchar) as client_max_contribution,
         employee_contribution_type,
         client_contribution_type,
         -- Booleans
@@ -31,12 +31,12 @@ with final as (
         is_hsa_compatible,
         -- Dates
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
         -- Semi-structured data
-        provider_information
-    from {{ source('deel_benefits', 'benefit_provider_plans') }}
-    where _fivetran_deleted = false
+        {{ fivetran_estuary_variant_mapping('provider_information') }} as provider_information
+    from {{ source('deel_benefits_stream', 'benefit_provider_plans') }}
+    where "_meta/op" != 'd'
 )
 
 select *

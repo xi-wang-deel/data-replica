@@ -13,10 +13,10 @@ with final as (
         id as benefit_id,
         name,
         description,
-        created_at,
-        updated_at
-    from {{ source('deel_benefits', 'benefits') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
+    from {{ source('deel_benefits_stream', 'benefits') }}
+    where "_meta/op" != 'd'
 )
 
 select *

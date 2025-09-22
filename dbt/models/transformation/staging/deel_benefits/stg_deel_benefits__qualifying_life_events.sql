@@ -24,11 +24,11 @@ with final as (
         event_date,
         reviewed_at as reviewed_date,
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
     -- Semi-structured data
-    from {{ source('deel_benefits', 'qualifying_life_events') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_benefits_stream', 'qualifying_life_events') }}
+    where "_meta/op" != 'd'
 )
 
 select *
