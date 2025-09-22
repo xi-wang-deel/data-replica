@@ -185,7 +185,7 @@ dimension_group: cohort_since_today {
   }
 
   measure: count_tickets_solved_by_agent {
-    label: "Distinct # Tickets Solved"
+    label: "Distinct # Tickets Solved and Not Reopened"
     group_label: "ZD Actions"
     type: count_distinct
     sql: ${ticket_id} ;;

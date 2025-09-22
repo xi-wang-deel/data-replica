@@ -13,7 +13,7 @@ models:
     columns:
       - name: event_history_unique_id
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_history_unique_id") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_history_unique_id") }}
         data_tests:
           - not_null
           - unique
@@ -32,35 +32,35 @@ models:
 
       - name: event_category
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_category") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_category") }}
 
       - name: event_category_type
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_category_type") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_category_type") }}
 
       - name: event_ending_name
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_ending_name") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_ending_name") }}
 
       - name: event_ending_value_name
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_ending_value_name") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_ending_value_name") }}
 
       - name: event_ending_value_raw
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_ending_value_raw") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_ending_value_raw") }}
 
       - name: event_starting_name
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_starting_name") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_starting_name") }}
 
       - name: event_starting_value_name
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_starting_value_name") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_starting_value_name") }}
 
       - name: event_starting_value_raw
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_starting_value_raw") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_starting_value_raw") }}
 
       - name: is_duplication
         description: |
@@ -68,7 +68,7 @@ models:
 
       - name: is_movement_event_category
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__is_movement_event_category") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__is_movement_event_category") }}
 
       - name: is_support_case_event
         description: |
@@ -80,11 +80,11 @@ models:
 
       - name: event_ended_at
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_ended_at") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_ended_at") }}
 
       - name: event_started_at
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_started_at") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_started_at") }}
 
       - name: linked_solved_at
         description: |

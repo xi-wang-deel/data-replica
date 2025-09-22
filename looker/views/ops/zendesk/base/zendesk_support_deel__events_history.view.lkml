@@ -50,7 +50,6 @@ view: zendesk_support_deel__events_history {
       event_subcategory,
       event_duration_in_seconds,
       response_time_in_seconds,
-      is_agent_ooo,
       is_automation_author,
       is_cx_volume,
       is_cx_productivity,
@@ -84,7 +83,6 @@ view: zendesk_support_deel__events_history {
       event_subcategory,
       event_duration_in_seconds,
       response_time_in_seconds,
-      is_agent_ooo,
       is_automation_author,
       event_started_at_raw,
       event_started_at_date,
@@ -314,12 +312,6 @@ view: zendesk_support_deel__events_history {
     type: yesno
     sql: ${TABLE}.is_event_category_last_activity ;;
     description: "Boolean to indicate whether this is the last activity in this event category on the ticket."
-  }
-
-  dimension: is_agent_ooo {
-    type: yesno
-    sql: ${TABLE}.is_agent_ooo ;;
-    description: "Boolean to indicate whether the 'agent ooo' tag was added to the ticket at the time of the event"
   }
 
   dimension: is_automation_author {

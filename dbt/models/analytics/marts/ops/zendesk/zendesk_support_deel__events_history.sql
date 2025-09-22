@@ -65,7 +65,6 @@ with final as (
         is_cx_volume,
         is_cx_productivity,
         cx_volume_type,
-        is_agent_ooo,
         is_automation_author,
 
         -- Dates

@@ -20,7 +20,7 @@ models:
       # IDs
       - name: event_history_unique_id
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_history_unique_id") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_history_unique_id") }}
         data_tests:
           - not_null
           - unique
@@ -41,40 +41,44 @@ models:
 
       - name: event_assigned_agent_id
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_assigned_agent_id") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_assigned_agent_id") }}
 
       - name: event_assigned_group_id
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_assigned_group_id") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_assigned_group_id") }}
+
+      - name: tickets_field_history_unique_id
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__tickets_field_history_unique_id") }}
 
       # Strings
       - name: event_category
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_category") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_category") }}
 
       - name: event_starting_name
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_starting_name") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_starting_name") }}
 
       - name: event_ending_name
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_ending_name") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_ending_name") }}
 
       - name: event_starting_value_name
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_starting_value_name") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_starting_value_name") }}
 
       - name: event_ending_value_name
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_ending_value_name") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_ending_value_name") }}
 
       - name: event_starting_value_raw
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_starting_value_raw") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_starting_value_raw") }}
 
       - name: event_ending_value_raw
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_ending_value_raw") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_ending_value_raw") }}
 
       - name: author_name
         description: |
@@ -86,40 +90,64 @@ models:
 
       - name: event_assigned_group
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_assigned_group") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_assigned_group") }}
 
       - name: event_assigned_group_category
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_assigned_group_category") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_assigned_group_category") }}
 
       - name: event_assigned_group_subcategory
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_assigned_group_subcategory") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_assigned_group_subcategory") }}
 
       - name: event_status
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_status") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_status") }}
 
       - name: cx_volume_type
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__cx_volume_type") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__cx_volume_type") }}
 
       - name: cx_productivity_type
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__cx_productivity_type") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__cx_productivity_type") }}
 
       - name: event_category_type
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_category_type") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_category_type") }}
+
+      - name: movement_event_subcategory
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__movement_reason") }}
+
+      - name: movement_event_moved_from_tool
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_tool") }}
+
+      - name: movement_event_moved_to_tool
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_tool") }}
+
+      - name: event_assigned_agent_name
+        description: |
+          {{ doc("int_zendesk_support_deel_events_unioned__event_assigned_agent_name") }}
+
+      - name: previous_field_value
+        description: |
+          {{ doc("int_zendesk_support_deel_events_unioned__previous_field_value") }}
+
+      - name: build_source
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__build_source") }}
 
       # Numerics
       - name: event_category_activity_rank_asc
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_category_activity_rank_asc") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_category_activity_rank_asc_base") }}
 
       - name: event_category_activity_rank_desc
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_category_activity_rank_desc") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_category_activity_rank_desc_base") }}
 
       - name: event_starting_value_activity_rank_asc
         description: |
@@ -135,15 +163,23 @@ models:
 
       - name: event_duration_in_seconds
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_duration_in_seconds") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_duration_in_seconds") }}
 
       - name: event_duration_in_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_duration_in_business_seconds") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_duration_in_business_seconds") }}
 
       - name: agent_response_time_in_seconds
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__agent_response_time_in_seconds") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__agent_response_time_in_seconds") }}
+
+      - name: event_duration_sequence_order_asc
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_duration_sequence_order_asc") }}
+
+      - name: event_duration_sequence_order_desc
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_duration_sequence_order_desc") }}
 
       # Booleans
       - name: is_event_category_first_activity
@@ -154,60 +190,63 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel_events_history__is_event_category_last_activity") }}
 
-      - name: is_agent_ooo
-        description: |
-          {{ doc("int_zendesk_support_deel_events_history__is_agent_ooo") }}
-
       - name: is_automation_author
         description: |
           {{ doc("base_zendesk_support_deel_tickets_field_history__is_updated_by_automation_user") }}
 
       - name: is_escalation_declined
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__is_escalation_declined") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__is_escalation_declined") }}
 
       - name: is_duplicate_movement
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__is_duplicate_movement") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__is_duplicate_movement") }}
 
       - name: movement_duplication_group
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__movement_duplication_group") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__movement_duplication_group") }}
 
       - name: is_movement_event_category
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__is_movement_event_category") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__is_movement_event_category") }}
 
       - name: is_cx_volume
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__is_cx_volume") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__is_cx_volume") }}
 
       - name: is_cx_productivity
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__is_cx_productivity") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__is_cx_productivity") }}
+
+      - name: is_surfaced_to_marts
+        description: |
+          {{ doc("int_zendesk_support_deel_events_unioned__is_surfaced_to_marts") }}
 
       # Timestamps
       - name: event_started_at
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_started_at") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_started_at") }}
 
       - name: event_ended_at
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_ended_at") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_ended_at") }}
 
       - name: agent_response_at
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__agent_response_at") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__agent_response_at") }}
 
       - name: end_user_response_at
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__end_user_response_at") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__end_user_response_at") }}
 
-      ## Others
-      - name: event_duration_sequence_order_asc
+      - name: movement_event_solved_at
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_duration_sequence_order_asc") }}
+          {{ doc("int_zendesk_support_deel__ticket_movements__linked_movement_solved_at") }}
 
-      - name: event_duration_sequence_order_desc
+      - name: event_duration_ended_at
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_duration_sequence_order_desc") }}
+          {{ doc("int_zendesk_support_deel_events_unioned__event_duration_ended_at") }}
+
+      - name: row_last_updated_at
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__row_last_updated_at") }}
