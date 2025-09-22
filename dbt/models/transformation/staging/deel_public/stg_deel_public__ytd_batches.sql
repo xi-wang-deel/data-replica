@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['hourly']
+    tags = ['testing_tag','hourly']
   )
 }}
 
@@ -36,9 +36,9 @@ with final as (
         -- Semi-structured data
         final_data
 
-    from {{ source('deel_public', 'ytd_batches') }}
+    from {{ source('deel_public_stream', 'ytd_batches') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *
