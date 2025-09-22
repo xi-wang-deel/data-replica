@@ -259,6 +259,20 @@ view: fact_deel_it_organizations {
     description: "A catch all field to store the local region government identifer for each organization. In the UK this would be the Companys House registration number for example, but we store IDs from different registration regimes all in the same field."
   }
 
+  dimension: default_subsidiary_address {
+    type: string
+    group_label: "Organization"
+    sql: ${TABLE}.default_subsidiary_address ;;
+    description: "Address of this organizations default subsidiary"
+  }
+
+  dimension: default_subsidiary_post_code {
+    type: string
+    group_label: "Organization"
+    sql: ${TABLE}.default_subsidiary_post_code ;;
+    description: "Post code of this organizations default subsidiary"
+  }
+
   dimension: device_acquisition_type {
     type: string
     group_label: "Contracts"
