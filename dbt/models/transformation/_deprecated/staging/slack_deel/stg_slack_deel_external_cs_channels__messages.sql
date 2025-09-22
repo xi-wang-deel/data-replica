@@ -4,12 +4,13 @@
   config(
     materialized = 'view',
     schema = 'slack_deel',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = False
   )
 }}
 
 with final as (
-    select
+    select distinct -- adding distinct here as we are getting duplicates at the moment. Jira: https://letsdeel.atlassian.net/browse/DR-28345, Slack: https://letsdeel.slack.com/archives/C06BXR86VJ7/p1758205040689119
         -- PK
         {{ dbt_utils.generate_surrogate_key(['channel_id', 'client_msg_id', 'user', 'ts']) }} as unique_key,
 
