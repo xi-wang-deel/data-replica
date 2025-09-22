@@ -23,6 +23,10 @@ models:
         description: |
           {{ doc("int_sales_standalone_mobility_crediting_arr__crediting_owner_id") }}
 
+      - name: case_name
+        description: |
+          {{ doc("int_sales_standalone_mobility_crediting_arr__case_name") }}
+
       - name: crediting_owner_name
         description: |
           {{ doc("int_sales_standalone_mobility_crediting_arr__crediting_owner_name") }}

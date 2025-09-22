@@ -5,15 +5,19 @@ Unique key created from contract id, process id, crediting owner id and creditin
 {% enddocs %}
 
 {% docs int_sales_standalone_mobility_crediting_arr__crediting_owner_id %}
-Salesforce user id of the credit owner (gm agent) 
+Salesforce user id of the credit owner (quote's created by) 
+{% enddocs %}
+
+{% docs int_sales_standalone_mobility_crediting_arr__case_name %}
+Name of applicant on the mobility case
 {% enddocs %}
 
 {% docs int_sales_standalone_mobility_crediting_arr__crediting_owner_name %}
-Salesforce name of the credit owner (gm agent) 
+Profile name of the credit owner (quote's created by) 
 {% enddocs %}
 
 {% docs int_sales_standalone_mobility_crediting_arr__crediting_owner_email %}
-Salesforce email of the credit owner (gm agent) 
+Profile email of the credit owner (quote's created by) 
 {% enddocs %}
 
 {% docs int_sales_standalone_mobility_crediting_arr__crediting_date %}
@@ -25,7 +29,7 @@ Date trunced month of the crediting date
 {% enddocs %}
 
 {% docs int_sales_standalone_mobility_crediting_arr__crediting_value_rule %}
-eor_mobility_standalone for all here
+`eor_mobility_standalone` for all here
 {% enddocs %}
 
 {% docs int_sales_standalone_mobility_crediting_arr__crediting_arr %}

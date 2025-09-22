@@ -295,11 +295,13 @@ explore: sales_user_comp_daily {
     relationship: many_to_one
     sql_on: ${sales_user_comp_daily.organization_id} = ${organization.organization_id} ;;
   }
-
-
 }
 
-
+explore: standalone_mobility_sales_crediting_arr {
+  label: "Standalone Mobility Sales Crediting ARR"
+  view_name: standalone_mobility_sales_crediting_arr
+  view_label: "» Standalone Mobility Sales Crediting ARR"
+}
 
 
 ###############################
