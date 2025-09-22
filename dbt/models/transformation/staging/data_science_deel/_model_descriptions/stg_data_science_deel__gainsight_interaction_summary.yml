@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__gainsight_interaction_summary
+    config:
+      group: data_science
+    description: |
+      Contains summary of Gainsight conversations.
+
+    columns:
+      - name: interaction_key
+        description: |
+          {{ doc("stg_data_science_deel__gainsight_interaction_summary__interaction_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: issue_summary
+        description: |
+          {{ doc("stg_data_science_deel__gainsight_interaction_summary__issue_summary") }}
+
+      - name: issue_itemised
+        description: |
+          {{ doc("stg_data_science_deel__gainsight_interaction_summary__issue_itemised") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("common_fields__created_at") }}

@@ -39,4 +39,5 @@ sources:
       - name: customer_conversation_interaction_sentiments
       - name: salesforce_interaction_summary
       - name: cih_organizations_summary
+      - name: gainsight_interaction_summary
 

@@ -157,7 +157,7 @@ final as (
         conv_tags.ai_root_cause_subcategory,
         conv_tags.ai_root_cause_summary,
         conv_tags.ai_root_cause_top_issues,
-        conv_tags.ai_root_cause_subcategory_probability
+        conv_tags.ai_root_cause_subcategory_probability as ai_confidence_score
     from pre_final as pf
         left join {{ ref('int_account_users') }} as a
             on pf.sender_email = a.account_user_email

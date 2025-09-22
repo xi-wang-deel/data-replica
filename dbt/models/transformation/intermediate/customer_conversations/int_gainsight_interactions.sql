@@ -9,7 +9,7 @@
 with tasks as (
 
     select
-        a.activity_id::string as interaction_key,
+        {{ dbt_utils.generate_surrogate_key(['a.activity_id::string', "'gainsight'"]) }} as interaction_key,
         'WIP' as conversation_key,
         'gainsight' as channel,
         a.subject,
@@ -70,7 +70,7 @@ participants_query as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['t.interaction_key', "'gainsight'"]) }} as interaction_key,
+        t.interaction_key,
         t.conversation_key,
         t.channel,
         t.subject,
@@ -84,10 +84,13 @@ final as (
         t.interaction,
         t.url,
         t.type_name,
-        t.source
+        t.source,
+        summaries.issue_summary as ai_issues_summary
     from tasks as t
         left join participants_query as pq
             on t.interaction_key = pq.interaction_key
+        left join {{ ref('stg_data_science_deel__gainsight_interaction_summary') }} as summaries
+            on t.interaction_key = summaries.interaction_key
 
 )
 
