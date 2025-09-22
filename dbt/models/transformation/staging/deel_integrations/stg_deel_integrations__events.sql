@@ -161,7 +161,8 @@ final as (
                 '%invalid_key_or_ref%',
                 '%account period closed%',
                 '%business validation%',
-                'validation passed'
+                'validation passed',
+                'dismissed due to empty lines'
             )
         )
 
