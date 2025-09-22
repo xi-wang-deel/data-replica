@@ -94,7 +94,7 @@ Lead source of partner, based on partner_account_id
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__partner_ref_code %}
-Reference code set up for a partner account. Meant to be unique for each account, but set up manually and some have 
+Reference code set up for a partner account. Meant to be unique for each account, but set up manually and some have
 been reused a lot
 {% enddocs %}
 
@@ -153,7 +153,7 @@ Time when the account was created
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__bda_account_status %}
-BDA Status defining if the account is qualified or disqualified 
+BDA Status defining if the account is qualified or disqualified
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__bda_account_status_date %}
@@ -463,4 +463,8 @@ Accelerator_c in Salesforce.Account
 
 {% docs stg_salesforce_deel_accounts__hris_solutions_consultant_id %}
 Salesforce Id of the HRIS Solutions consultant
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__am_ae_handoff_date %}
+Date when the account was handed over to an AE, "Handoff Date" in Salesforce
 {% enddocs %}

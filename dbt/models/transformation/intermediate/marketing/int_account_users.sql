@@ -76,10 +76,12 @@ contact_users as (  -- One row for each lead + contact combination. Note that th
         contacts.utm_term,
         contacts.utm_place,
         contacts.linkedin_url,
+        contacts.never_bounce_status,
 
         -- Timestamps
         leads.lead_created_at,
-        contacts.contact_created_at
+        contacts.contact_created_at,
+        contacts.never_bounce_verified_at
 
     from
         contacts
@@ -124,10 +126,12 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
         utm_term,
         utm_place,
         linkedin_url,
+        never_bounce_status,
 
         -- Timestamps
         lead_created_at,
-        null as contact_created_at
+        null as contact_created_at,
+        never_bounce_verified_at
 
     from leads
     where

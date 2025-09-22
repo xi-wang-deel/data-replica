@@ -176,10 +176,12 @@ final as (
         cc.salesforce_prospect_id is not null as is_cognism_enriched,
         ac.profile_id is not null as is_amplitude_enriched,
         op.profile_id is not null as is_org_profile_enriched,
+        au.never_bounce_status,
 
         au.account_user_created_at,
         au.lead_created_at,
-        au.contact_created_at
+        au.contact_created_at,
+        au.never_bounce_verified_at
     from
         account_users as au
         left join zoominfo_contacts_accounts as zc

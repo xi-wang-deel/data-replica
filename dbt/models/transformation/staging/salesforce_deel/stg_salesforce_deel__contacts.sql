@@ -106,6 +106,7 @@ with final as (
         seniority_data_vendor_c as vendor_seniority,
         skills_data_vendor_c as vendor_skills,
         city_data_vendor_c as vendor_city,
+        never_bounce_status_c as never_bounce_status,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,
@@ -117,19 +118,22 @@ with final as (
         has_opted_out_of_email,
         email_valid_c as is_email_valid,
 
-        -- Timestamps
-        created_date as contact_created_at,
+        -- Dates
         last_marketing_engagement_date_c as marketing_engaged_date,
-        mql_date_c as marketing_qualified_at,
         sales_ready_lead_date_c::date as sales_ready_date,
-        sales_ready_lead_date_c as sales_ready_at,
-        sales_working_date_c as sales_working_at,
         first_demo_date_c as first_demo_date,
         first_demo_occurred_c::date as first_demo_occurred_date,
         last_activity_date,
-        nurture_date_c as nurtured_at,
         sal_date_c as sales_accepted_date,
-        marketing_engaged_date_c as marketing_engaged_at
+
+        -- Timestamps
+        created_date as contact_created_at,
+        mql_date_c as marketing_qualified_at,
+        sales_ready_lead_date_c as sales_ready_at,
+        sales_working_date_c as sales_working_at,
+        nurture_date_c as nurtured_at,
+        marketing_engaged_date_c as marketing_engaged_at,
+        never_bounce_verified_date_c as never_bounce_verified_at
 
     from {{ source('salesforce', 'contact') }}
     where

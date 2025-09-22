@@ -343,4 +343,15 @@ True if the lead has been converted and not available in Salesforce app anymore.
 Timestamp of the last engagement prior to the prospect's last MQL date. Populated by the Snowflake Integration
 {% enddocs %}
 
+{% docs stg_salesforce_deel_leads__never_bounce_status %}
+Status assigned by the NeverBounce tool for email validation:
+- invalid
+- unknown
+- disposable
+- valid
+- catchall
+{% enddocs %}
 
+{% docs stg_salesforce_deel_leads__never_bounce_verified_at %}
+Timestamp when the prospect was verified with the Neverbounce email validation tool
+{% enddocs %}

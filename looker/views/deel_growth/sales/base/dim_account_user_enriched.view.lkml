@@ -45,6 +45,13 @@ view: dim_account_user_enriched {
     }
   }
 
+  dimension_group: never_bounce_verified {
+    type: time
+    timeframes: [time, raw, hour, date, week, month, quarter, year]
+    sql: ${TABLE}.never_bounce_verified_at ;;
+    description: "Region where the account user is based."
+  }
+
   dimension: region_enriched {
     group_label: "Location"
     type: string
@@ -121,6 +128,13 @@ view: dim_account_user_enriched {
     type: string
     sql: ${TABLE}.partner_lead_source ;;
     description: "Partner lead source the account user is attributed to based on a workflow on Hubspot."
+  }
+
+  dimension: never_bounce_status {
+    group_label: "Contact Status"
+    type: string
+    sql: ${TABLE}.never_bounce_status ;;
+    description: "Outcome of NeverBounce email verification for the lead/contact"
   }
 
   dimension: is_phone_number_enriched {

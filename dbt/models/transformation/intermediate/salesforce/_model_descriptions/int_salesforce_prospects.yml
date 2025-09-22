@@ -7,7 +7,7 @@ models:
     description: |
       Data Owner: Petter Premberg
 
-      This model holds customer lifecycle data for Deel prospects (leads/contacts). Each field will be taken from the 
+      This model holds customer lifecycle data for Deel prospects (leads/contacts). Each field will be taken from the
       contact object if there is one, from lead if not. Some additional info:
 
       https://docs.google.com/presentation/d/1O7gRghLeyB3IkRf9eRIeOMD2b5QP85S7K1RdYboHiAw/
@@ -288,3 +288,11 @@ models:
       - name: has_excluded_email_domain
         description: |
           {{ doc("int_account_users__has_excluded_email_domain") }}
+
+      - name: never_bounce_status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__never_bounce_status") }}
+
+      - name: never_bounce_verified_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__never_bounce_verified_at") }}

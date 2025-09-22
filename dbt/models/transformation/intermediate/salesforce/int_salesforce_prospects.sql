@@ -130,6 +130,7 @@ lead_contact as (
         lower(coalesce(contacts.utm_place, leads.utm_place)) as utm_place,
         lower(coalesce(contacts.meeting_type_booked, leads.meeting_type_booked)) as meeting_type_booked,
         lower(coalesce(contacts.demo_booking_status, leads.demo_booking_status)) as demo_booking_status,
+        lower(coalesce(contacts.never_bounce_status, leads.never_bounce_status)) as never_bounce_status,
 
         -- Numerics
         coalesce(contacts.num_scheduled_demos, leads.num_scheduled_demos) as num_scheduled_demos,
@@ -163,7 +164,8 @@ lead_contact as (
         coalesce(contacts.marketing_qualified_at, leads.marketing_qualified_at) as marketing_qualified_at,
         coalesce(contacts.sales_working_at, leads.sales_working_at) as sales_working_at,
         coalesce(contacts.nurtured_at, leads.nurtured_at) as nurtured_at,
-        contact_opportunity.opportunity_created_at
+        contact_opportunity.opportunity_created_at,
+        coalesce(contacts.never_bounce_verified_at, leads.never_bounce_verified_at) as never_bounce_verified_at
 
     from contacts
 

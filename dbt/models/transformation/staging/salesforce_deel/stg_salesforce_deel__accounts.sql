@@ -131,14 +131,16 @@ with final as (
         last_saa_s_revenue_date_c as last_saas_revenue_date,
         active_reference_date_c as active_reference_date,
         inactive_reference_date_c as inactive_reference_date,
-
+        am_ae_handoff_date_c as am_ae_handoff_date,
 
         -- Timestamps
         created_date as account_created_at,
+
         -- Demandbase Fields
         engagio_status_c as demandbase_journey_stage_status,
         engagio_pipeline_predict_score_c as demandbase_pipeline_prediction_score,
         engagio_qualification_score_c as demandbase_qualification_score,
+
         --Enrichment Fields from Third Party tools
         --IDs
         try_to_numeric(enriched_account_id_c) as zoominfo_id,

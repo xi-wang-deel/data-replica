@@ -334,3 +334,11 @@ models:
       - name: marketing_engaged_at
         description: |
           {{ doc("stg_salesforce_deel_leads__marketing_engaged_at") }}
+
+      - name: never_bounce_status
+        description: |
+          {{ doc("stg_salesforce_deel_leads__never_bounce_status") }}
+
+      - name: never_bounce_verified_at
+        description: |
+          {{ doc("stg_salesforce_deel_leads__never_bounce_verified_at") }}

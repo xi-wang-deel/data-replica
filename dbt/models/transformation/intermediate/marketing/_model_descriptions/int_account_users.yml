@@ -10,8 +10,8 @@ models:
       a surrogate key of contact_id and lead_id on Salesforce, joined together based on converted_contact_id on the Lead
       object matching ID on the Contact. If a user has both lead and contact populated, information will be based on its
       Contact.
-      
-      Note that in some cases multiple leads can be converted to a single contact. This model will contain all leads in 
+
+      Note that in some cases multiple leads can be converted to a single contact. This model will contain all leads in
       such cases, so that we can tie different activities and touchpoints to the converted contact downstream.
 
     columns:
@@ -159,3 +159,11 @@ models:
       - name: account_user_status
         description: |
           {{ doc("int_account_users__account_user_status") }}
+
+      - name: never_bounce_status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__never_bounce_status") }}
+
+      - name: never_bounce_verified_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__never_bounce_verified_at") }}

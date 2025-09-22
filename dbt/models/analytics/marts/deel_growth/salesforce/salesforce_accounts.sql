@@ -150,6 +150,7 @@ final as (
         accounts.bda_account_status_date,
         accounts.crunchbase_latest_round_date,
         account_opportunities.first_new_biz_opp_created_at,
+        accounts.am_ae_handoff_date,
         last_activity_by_role.last_activity_date,
         last_activity_by_role.last_activity_date_gwc_sdr,
         last_activity_by_role.last_activity_date_ae,

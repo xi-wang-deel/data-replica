@@ -287,6 +287,16 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_contacts__vendor_city") }}
 
-      - name: mql_type
+      - name: marketing_engaged_at
         description: |
-          {{ doc("stg_salesforce_deel_contacts__mql_type") }}
+          {{ doc("stg_salesforce_deel_contacts__marketing_engaged_at") }}
+
+      - name: never_bounce_status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__never_bounce_status") }}
+
+      - name: never_bounce_verified_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__never_bounce_verified_at") }}
+
+

@@ -5,7 +5,7 @@ models:
     config:
       group: sales
     description: |
-      
+
       Intermediate for enrichment info on contact (account user) level, from third party provider ZoomInfo
 
     columns:
@@ -177,3 +177,11 @@ models:
           {{ doc("int_account_users__account_user_created_at") }}
         data_tests:
           - not_null
+
+      - name: never_bounce_status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__never_bounce_status") }}
+
+      - name: never_bounce_verified_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__never_bounce_verified_at") }}

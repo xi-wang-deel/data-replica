@@ -342,3 +342,16 @@ The type MQL indicating the whether Expansion, Cross-sell or New Logo.
 {% docs stg_salesforce_deel_contacts__marketing_engaged_at %}
 Timestamp of the last engagement prior to the prospect's last MQL date. Populated by the Snowflake Integration
 {% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__never_bounce_status %}
+Status assigned by the NeverBounce tool for email validation:
+- invalid
+- unknown
+- disposable
+- valid
+- catchall
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__never_bounce_verified_at %}
+Timestamp when the prospect was verified with the Neverbounce email validation tool
+{% enddocs %}

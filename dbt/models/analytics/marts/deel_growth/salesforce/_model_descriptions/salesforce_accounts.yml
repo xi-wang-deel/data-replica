@@ -192,3 +192,7 @@ models:
       - name: hris_solutions_consultant_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__hris_solutions_consultant_id") }}
+
+      - name: am_ae_handoff_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__am_ae_handoff_date") }}

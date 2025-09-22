@@ -65,6 +65,13 @@ view: salesforce_accounts {
     sql: ${TABLE}."BDA_ACCOUNT_STATUS_DATE" ;;
   }
 
+  dimension_group: am_ae_handoff {
+    label: "AM > AE Handoff"
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    sql: ${TABLE}.am_ae_handoff_date ;;
+  }
+
   dimension: pre_qualification_completion_score {
     group_label: "Numerics"
     type: string
