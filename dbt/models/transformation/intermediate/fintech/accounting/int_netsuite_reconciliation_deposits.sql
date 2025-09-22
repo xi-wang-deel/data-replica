@@ -204,6 +204,7 @@ base_ns as (
             on tl.invoice_id = rs.invoice_id
     where
         ns_account_number in ('210442', '210221', '210440', '210222') /* eor, shield and gp accounts */
+        and tl.reversal_date is null
     group by all
 ),
 
