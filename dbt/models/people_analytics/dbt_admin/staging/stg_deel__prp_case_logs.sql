@@ -37,7 +37,7 @@ with final as (
         exit_interview as exit_interview_status,
 
         -- Numerics
-        _row::number as _row,
+        max(_row::number) as _row,
         try_to_decimal(regexp_replace(severence, '[^0-9.]', ''), 10, 2) as severance,
         nullif(tenure_months, '')::number as tenure_months,
 
@@ -59,6 +59,7 @@ with final as (
         -- Other
 
     from {{ source('google_sheets_inhouse_ingestion', 'prp_case_logs') }}
+    group by all
 )
 
 select
