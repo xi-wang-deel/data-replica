@@ -33,6 +33,7 @@ final as (
         over_due_type,
         source,
         close_source,
+        csm_pulse,
 
         -- Numbers
         days_past_due_date,

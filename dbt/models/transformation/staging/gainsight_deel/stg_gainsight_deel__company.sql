@@ -32,6 +32,7 @@ with final as (
         contractor_eor_provider_gc as contractor_eor_provider,
         global_payroll_gc as global_payroll,
         domestic_payroll_gc as domestic_payroll,
+        csm_pulse_gc as csm_pulse,
 
         -- Dates
         created_date::date as created_date,

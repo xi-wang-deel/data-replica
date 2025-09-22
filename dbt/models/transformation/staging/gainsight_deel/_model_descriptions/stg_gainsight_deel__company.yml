@@ -104,3 +104,7 @@ models:
       - name: domestic_payroll
         description: |
           {{ doc("stg_gainsight_deel__company___domestic_payroll") }}
+      
+      - name: csm_pulse
+        description: |
+          {{ doc("stg_gainsight_deel__company___csm_pulse") }}

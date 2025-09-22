@@ -94,3 +94,7 @@ Global payroll used by the client.
 {% docs stg_gainsight_deel__company___domestic_payroll %}
 Domestic payroll used by the client.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__company___csm_pulse %}
+CSM pulse.
+{% enddocs %}

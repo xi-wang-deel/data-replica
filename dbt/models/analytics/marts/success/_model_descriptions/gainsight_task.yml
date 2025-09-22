@@ -9,3 +9,11 @@ models:
 
     columns:
       - name: task_id
+        description: ""
+        data_tests:
+          - unique
+          - not_null
+
+      - name: csm_pulse
+        description: |
+          {{ doc("stg_gainsight_deel__company___csm_pulse") }}

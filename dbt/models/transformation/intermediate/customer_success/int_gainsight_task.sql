@@ -23,7 +23,8 @@ gs_company as (
     select
         gs_company_id,
         sf_account_id,
-        organization_id
+        organization_id,
+        csm_pulse
     from {{ ref('stg_gainsight_deel__company') }}
 ),
 
@@ -42,6 +43,7 @@ final as (
         task.playbook_id,
         gs_company.sf_account_id,
         gs_company.organization_id,
+        gs_company.csm_pulse,
 
         -- Strings
         task.source,
