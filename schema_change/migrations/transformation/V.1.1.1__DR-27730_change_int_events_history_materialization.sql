@@ -1,3 +1,0 @@
-create or replace table transformation.ops.int_zendesk_support_deel__events_history copy grants as
-select *
-from transformation.ops.int_zendesk_support_deel__events_history;
