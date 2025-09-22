@@ -21,6 +21,8 @@ runs:
             - '**'
           pdh:
             - dbt/models/transformation/intermediate/core/product_data_hub/features/**
+          schema_change:
+            - schema_change/migrations/**
         include_all_old_new_renamed_files: true
 
     - name: Set Changed Files Outputs
@@ -34,6 +36,7 @@ runs:
         RENAMED_FILES: ${{ steps.changed-files.outputs.all_old_new_renamed_files }}
         CHANGED_FILES: ${{ steps.changed-files.outputs.every_all_changed_files }}
         DBT_PDH_ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.pdh_all_changed_files }}
+        SCHEMA_CHANGE_ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.schema_change_all_changed_files }}
       shell: bash
       run: |
         echo "dbt changed files:\n $DBT_ALL_CHANGED_FILES"
@@ -42,7 +45,7 @@ runs:
         echo "AIRFLOW changed files:\n $AIRFLOW_ALL_CHANGED_FILES"
         echo "CHANGED FILES:\n $CHANGED_FILES"
         echo "PDH changed files:\n $DBT_PDH_ALL_CHANGED_FILES"
-
+        echo "SCHEMA CHANGE changed files:\n $SCHEMA_CHANGE_ALL_CHANGED_FILES"
         # Handle renamed files
         IFS=' ' read -r -a renamed_files_array <<< "$RENAMED_FILES"
         old_file_names=()
@@ -69,7 +72,7 @@ runs:
         echo "changed_airflow_files=$AIRFLOW_ALL_CHANGED_FILES" >> "$GITHUB_ENV"
         echo "deleted_files=${all_deleted_files[@]}" >> "$GITHUB_ENV"
         echo "changed_pdh_files=$DBT_PDH_ALL_CHANGED_FILES" >> "$GITHUB_ENV"
-
+        echo "changed_schema_change_files=$SCHEMA_CHANGE_ALL_CHANGED_FILES" >> "$GITHUB_ENV"
         # Set branching checkers
         if [ "${PYTHON_ALL_CHANGED_FILES[*]}" != "" ]; then
           echo "run_py_checks=true" >> "$GITHUB_ENV"
@@ -99,4 +102,10 @@ runs:
           echo "run_pdh_checks=true" >> "$GITHUB_ENV"
         else
           echo "run_pdh_checks=false" >> "$GITHUB_ENV"
+        fi
+
+        if [ "${SCHEMA_CHANGE_ALL_CHANGED_FILES[*]}" != "" ]; then
+          echo "run_schema_change_checks=true" >> "$GITHUB_ENV"
+        else
+          echo "run_schema_change_checks=false" >> "$GITHUB_ENV"
         fi

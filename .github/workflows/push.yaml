@@ -152,6 +152,7 @@ jobs:
           python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
 
       - name: run schema changes
+        if: ${{ env.run_schema_change_checks == 'true' }}
         env:
           SF_DATABASE: RAW
         run: |
