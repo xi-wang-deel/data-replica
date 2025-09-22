@@ -75,7 +75,9 @@ linkedin_historical as (
 ),
 
 industry_mapping as (
-    select *
+    select
+        enrichment_industry,
+        replace(third_party_industry, ';', ',') as third_party_industry
     from {{ ref('enrichment_industry_mapping') }}
 ),
 
@@ -177,7 +179,7 @@ final as (
         left join cognism_under_management as cog
             on a.account_id = cog.salesforce_account_id
         left join industry_mapping as im
-            on im.third_party_industry = industry_enriched_unmapped
+            on lower(im.third_party_industry) = lower(industry_enriched_unmapped)
         left join zoominfo_historical as zh
             on a.zoominfo_id = zh.zoominfo_company_id
         left join cognism_historical as ch
