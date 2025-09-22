@@ -27,6 +27,7 @@ with tasks as (
     where
         a.type_name in ('Email', 'Call', 'Meeting', 'Slack/WhatsApp')
         and sf.message_identifier is null
+        and a.gong_conversation_key is null -- Remove Gong Conversations
     -- TO-DO: Decide whether to include the following type_name's: 'Client Business Review', 'Success Plan & Meeting', 'Client Visit'
     qualify row_number() over (partition by a.activity_id order by start_at) = 1
 ),

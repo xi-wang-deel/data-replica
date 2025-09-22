@@ -37,7 +37,6 @@ with base as (
     where
         c.call_start_date::date > '2023-01-01'::date
         and cc.object_type in ('opportunity', 'account')
-        and lower(do.type) = 'customer'
         and do.organization_id is not null
 
 ),
