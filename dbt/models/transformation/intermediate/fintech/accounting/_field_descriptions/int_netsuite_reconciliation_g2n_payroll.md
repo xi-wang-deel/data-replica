@@ -20,6 +20,10 @@ The name of the legal entity
 Name of the country, to be used for reporting
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_g2n_payroll__data_source %}
+Union source: Netsuite or G2N
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_g2n_payroll__gross_pay %}
 G2N data: total amount of money earned by an employee before any deductions
 {% enddocs %}
@@ -50,6 +54,22 @@ Netsuite data: sum of subsidiary_currency_amount for accounts in Gross Salary PL
 
 {% docs int_netsuite_reconciliation_g2n_payroll__sc_amount_other %}
 Netsuite data: sum of subsidiary_currency_amount for accounts that don't belong to the 4 payroll groups
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_g2n_payroll__sc_running_total_net_payroll_liability %}
+Netsuite data: running sum of subsidiary_currency_amount for accounts in Net Payroll Liability group
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_g2n_payroll__sc_running_total_payroll_contributions_liability %}
+Netsuite data: running sum of subsidiary_currency_amount for accounts in Payroll Contributions liability group
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_g2n_payroll__sc_running_total_er_contributions_pl %}
+Netsuite data: running sum of subsidiary_currency_amount for accounts in ER Contributions PL group
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_g2n_payroll__sc_running_total_gross_salary_pl %}
+Netsuite data: running sum of subsidiary_currency_amount for accounts in Gross Salary PL group
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_g2n_payroll__report_month %}

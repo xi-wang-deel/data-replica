@@ -169,7 +169,8 @@ ns_g2n_union as (
         sc_amount_payroll_contributions_liability,
         sc_amount_er_contributions_pl,
         sc_amount_gross_salary_pl,
-        sc_amount_other
+        sc_amount_other,
+        'Netsuite' as data_source
     from netsuite_final
 
     union all
@@ -189,7 +190,8 @@ ns_g2n_union as (
         null as sc_amount_payroll_contributions_liability,
         null as sc_amount_er_contributions_pl,
         null as sc_amount_gross_salary_pl,
-        null as sc_amount_other
+        null as sc_amount_other,
+        'G2N'
     from g2n_final
 ),
 
@@ -202,6 +204,7 @@ ns_g2n_grouped as (
         legal_entity_name,
         country_code,
         country_name,
+        data_source,
         sum(gross_pay) as gross_pay,
         sum(er_contribution) as er_contribution,
         sum(ee_contribution) as ee_contribution,
@@ -225,6 +228,7 @@ final as (
         transaction_subsidiary_name,
         country_code,
         country_name,
+        data_source,
         -- Numerics
         gross_pay,
         er_contribution,
@@ -234,6 +238,14 @@ final as (
         sc_amount_er_contributions_pl,
         sc_amount_gross_salary_pl,
         sc_amount_other,
+        sum(sc_amount_net_payroll_liability) over (partition by transaction_subsidiary_name order by report_month)
+            as sc_running_total_net_payroll_liability,
+        sum(sc_amount_payroll_contributions_liability) over (partition by transaction_subsidiary_name order by report_month)
+            as sc_running_total_payroll_contributions_liability,
+        sum(sc_amount_er_contributions_pl) over (partition by transaction_subsidiary_name order by report_month)
+            as sc_running_total_er_contributions_pl,
+        sum(sc_amount_gross_salary_pl) over (partition by transaction_subsidiary_name order by report_month)
+            as sc_running_total_gross_salary_pl,
         -- Booleans
         -- Dates
         report_month

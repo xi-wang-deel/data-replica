@@ -30,7 +30,7 @@ models:
 
       - name: transaction_subsidiary_name
         description: |
-          {{ doc("int_netsuite_transaction_lines__account_subsidiary_name") }}
+          {{ doc("int_netsuite_transaction_lines__transaction_subsidiary_name") }}
 
       - name: country_code
         description: |
@@ -39,6 +39,10 @@ models:
       - name: country_name
         description: |
           {{ doc("int_netsuite_reconciliation_g2n_payroll__country_name") }}
+
+      - name: data_source
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__data_source") }}
 
       - name: gross_pay
         description: |
@@ -71,6 +75,22 @@ models:
       - name: sc_amount_other
         description: |
           {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_amount_other") }}
+
+      - name: sc_running_total_net_payroll_liability
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_running_total_net_payroll_liability") }}
+
+      - name: sc_running_total_payroll_contributions_liability
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_running_total_payroll_contributions_liability") }}
+
+      - name: sc_running_total_er_contributions_pl
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_running_total_er_contributions_pl") }}
+
+      - name: sc_running_total_gross_salary_pl
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_running_total_gross_salary_pl") }}
 
       - name: report_month
         description: |

@@ -18,6 +18,7 @@ with final as (
         transaction_subsidiary_name,
         country_code,
         country_name,
+        data_source,
         -- Numerics
         gross_pay,
         er_contribution,
@@ -27,6 +28,10 @@ with final as (
         sc_amount_er_contributions_pl,
         sc_amount_gross_salary_pl,
         sc_amount_other,
+        sc_running_total_net_payroll_liability,
+        sc_running_total_payroll_contributions_liability,
+        sc_running_total_er_contributions_pl,
+        sc_running_total_gross_salary_pl,
         -- Booleans
         -- Dates
         report_month
