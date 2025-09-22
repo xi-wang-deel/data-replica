@@ -78,6 +78,12 @@ view: dim_organization {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: gs_company_id {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."GS_COMPANY_ID" ;;
+  }
+
   dimension: owner_id {
     group_label: "1) Organization Dimensions"
     type: string
