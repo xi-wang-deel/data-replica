@@ -107,6 +107,7 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
         ) as total_6m_deffered_revenue_lc,
         sum(iff(li.type = 'EOR_TAX_VAT', li.total, 0)) as eor_vat_amount_lc,
         sum(iff(li.type = 'GP_VAT_TAX', li.total, 0)) as gp_vat_tax_lc,
+        sum(iff(li.type = 'DEEL_IT_VAT', li.total, 0)) as deel_it_vat_lc,
         sum(iff(li.type in ('SHIELD_MANAGEMENT_FEE', 'EOR_ANYTIME_PAYROLL_FEE', 'EOR_MANAGEMENT_FEE', 'EOR_LOCAL_COLLECTION_FEE'), li.total, 0))
             as line_refunded_revenue_lc,
         sum(iff(li.type = 'LOCAL_TAX_REIMBURSEMENT_FEE', li.total, 0)) as local_tax_reimbursement_fee_lc,
@@ -121,7 +122,28 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
                 when li.type = 'PEO_PAYROLL_COST' then li.total
                 else 0
             end
-        ) as peo_payroll_cost_lc
+        ) as peo_payroll_cost_lc,
+        sum(
+            iff(
+                li.type in (
+                    'DEEL_IT_IT_SEAT',
+                    'DEEL_IT_MDM',
+                    'DEEL_IT_SAAS',
+                    'DEEL_IT_SERVICE_BUNDLE',
+                    'DEEL_IT_RENTAL',
+                    'DEEL_IT_EXTENDED_WARRANTY',
+                    'DEEL_IT_IT_SERVICE_DESK'
+                )
+                and ci.status != 'refunded',
+                coalesce(
+                    greatest(datediff(month, current_date(), li.date_service_end) - 1, 0)
+                    *
+                    (li.total / nullif(datediff(month, li.date_service_start, li.date_service_end), 0)),
+                    0
+                ),
+                0
+            )
+        ) as deel_it_deferred_revenue_lc
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
         left join int_child_invoices as ci
             on li.invoice_id = ci.invoice_id
@@ -298,7 +320,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             ihr.type in ('mobility_expense_government_fees', 'mobility_government_statutory_legal_fee', 'mobility_uscis_premium_processing'), false
         ) as is_pass_through_expense,
         coalesce(ihr.type in ('local_tax_reimbursement_fee'), false) as is_expense,
-        coalesce(ihr.type in ('gp_add_on_fee') and ihr.total < 0, false) as is_credit_at_child_level,
+        coalesce(ihr.type in ('gp_add_on_fee') and ihr.total < 0 and extract(year from ci.issued_at) <= 2024, false) as is_credit_at_child_level,
         case
             when ci.type = 'MOBILITY_OFFCYCLE' and ihr.type in ('mobility_uscis_premium_processing', 'mobility_immigration_consultation') then true
             when
@@ -631,6 +653,8 @@ child_invoices as ( /* select child invoices */
         li.local_tax_reimbursement_fee_lc / i.conversion_rate as local_tax_reimbursement_fee_usd,
         coalesce(li.peo_payroll_cost_lc, sr.peo_payroll_cost_lc) as peo_payroll_cost_lc,
         coalesce(li.peo_payroll_cost_lc, sr.peo_payroll_cost_lc) / i.conversion_rate as peo_payroll_cost_usd,
+        li.deel_it_deferred_revenue_lc,
+        li.deel_it_deferred_revenue_lc / i.conversion_rate as deel_it_deferred_revenue_usd,
 
         /*shield*/
         sd.shield_issued_at as shield_issued_at,
@@ -649,6 +673,7 @@ child_invoices as ( /* select child invoices */
         case
             when i.type in ('EOR_MANAGEMENT_FEE') then li.eor_vat_amount_lc
             when i.type in ('GLOBAL_PAYROLL_FEES') then li.gp_vat_tax_lc
+            when i.type in ('DEEL_IT_SERVICE') then li.deel_it_vat_lc
             else 0
         end as adjustment_vat_child_lc,
         adjustment_vat_child_lc / i.conversion_rate as adjustment_vat_child_usd,
@@ -817,6 +842,8 @@ final as (
         coalesce(i.to_contractor_balance_lc, 0) as to_contractor_balance_lc,
         coalesce(i.peo_payroll_cost_lc, 0) as peo_payroll_cost_lc,
         coalesce(i.peo_payroll_cost_usd, 0) as peo_payroll_cost_usd,
+        coalesce(i.deel_it_deferred_revenue_lc, 0) as deel_it_deferred_revenue_lc,
+        coalesce(i.deel_it_deferred_revenue_usd, 0) as deel_it_deferred_revenue_usd,
         coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_lc,
         coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_usd,
         coalesce(i.pass_through_expense_amount_lc, 0) as pass_through_expense_amount_lc,
@@ -934,6 +961,7 @@ final as (
             -- invoice
             + coalesce(i.adjustment_vat_parent_lc, 0)
             + coalesce(i.peo_payroll_cost_lc, 0)
+            + coalesce(i.deel_it_deferred_revenue_lc, 0)
             + coalesce(i.prepaid_funding_amount_lc, 0)
             + coalesce(i.adjustment_vat_child_lc, 0)
             + coalesce(refunded_revenue_lc, 0)
@@ -1000,6 +1028,7 @@ final as (
             -- invoice
             + coalesce(i.adjustment_vat_parent_usd, 0)
             + coalesce(i.peo_payroll_cost_usd, 0)
+            + coalesce(i.deel_it_deferred_revenue_usd, 0)
             + coalesce(i.prepaid_funding_amount_usd, 0)
             + coalesce(i.adjustment_vat_child_usd, 0)
             + coalesce(refunded_revenue_usd, 0)

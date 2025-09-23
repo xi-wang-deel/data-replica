@@ -520,3 +520,11 @@ Revenue from Deel IT services in local currency
 {% docs int_fintech_child_invoices__deel_it_revenue_usd %}
 Revenue from Deel IT services in USD
 {% enddocs %}
+
+{% docs deel_it_deferred_revenue_lc %}
+Deferred Revenues from Deel IT is LC
+{% enddocs %}
+
+{% docs deel_it_deferred_revenue_usd %}
+Deferred Revenues from Deel USD is LC
+{% enddocs %}

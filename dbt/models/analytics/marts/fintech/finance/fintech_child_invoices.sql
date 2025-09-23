@@ -65,6 +65,8 @@ with final as (
         others_usd,
         peo_payroll_cost_lc,
         peo_payroll_cost_usd,
+        deel_it_deferred_revenue_lc,
+        deel_it_deferred_revenue_usd,
         prepaid_funding_amount_lc,
         prepaid_funding_amount_usd,
         pass_through_expense_amount_lc,

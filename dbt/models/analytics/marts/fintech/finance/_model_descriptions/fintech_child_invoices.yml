@@ -627,3 +627,11 @@ models:
       - name: other_revenue_usd
         description: |
           { doc("int_fintech_child_invoices__other_revenue_usd") }
+      
+      - name: deel_it_deferred_revenue_lc
+        description: |
+          { doc("int_fintech_child_invoices__deel_it_deferred_revenue_lc") }
+      
+      - name: deel_it_deferred_revenue_usd
+        description: |
+          { doc("int_fintech_child_invoices__deel_it_deferred_revenue_usd") }
