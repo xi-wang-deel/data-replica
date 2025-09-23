@@ -28,7 +28,12 @@ with revenues as ( -- get all revenues records -- todo: move the definitions and
          */
         organization_id::text as organization_id,
         coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        iff(new_revenue_type = 'SaaS Subscription', revenue_in_usd, null) as saas_revenue_usd,
+        iff(
+            new_revenue_type = 'SaaS Subscription'
+            and new_revenue_stream != 'Health and Safety Training Fee',
+            revenue_in_usd,
+            null
+        ) as saas_revenue_usd,
         revenue_in_usd
     from {{ ref('fact_revenues_base') }}
     where

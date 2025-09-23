@@ -17,9 +17,14 @@ with date_base as ( -- import month values for date spine
 revenues as ( -- get all revenues records
     select
         date_trunc(month, revenue_date) as date,
-        round(organization_id,0)::text as organization_id,
+        round(organization_id, 0)::text as organization_id,
         new_revenue_type,
-        iff(new_revenue_type = 'SaaS Subscription', revenue_in_usd, null) as saas_revenue_usd,
+        iff(
+            new_revenue_type = 'SaaS Subscription'
+            and new_revenue_stream != 'Health and Safety Training Fee',
+            revenue_in_usd,
+            null
+        ) as saas_revenue_usd,
         revenue_in_usd,
         primary_product_code
     from {{ ref('fact_revenues_base') }}
@@ -35,8 +40,14 @@ revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at org 
         date,
         sum(saas_revenue_usd) as saas_revenue_usd,
         sum(revenue_in_usd) as revenue_usd,
-        sum(case when primary_product_code not in ('no_primary_product_attributed', 'lp', 'pyg') then saas_revenue_usd end) as saas_revenue_core_products_usd,
-        count(distinct case when primary_product_code not in ('no_primary_product_attributed', 'lp', 'pyg') then primary_product_code end) as num_saas_core_primary_products
+        sum(case
+            when primary_product_code not in ('no_primary_product_attributed', 'lp', 'pyg')
+                then saas_revenue_usd
+        end) as saas_revenue_core_products_usd,
+        count(distinct case
+            when primary_product_code not in ('no_primary_product_attributed', 'lp', 'pyg')
+                then primary_product_code
+        end) as num_saas_core_primary_products
     from revenues
     group by all
 ),
@@ -85,17 +96,19 @@ revenue_base as ( -- combine date spine and key revenue metrics at organization 
 activity_base_with_lag as ( -- create support fields for revenue activity
     select
         *,
-        sum(saas_revenue_usd)
-            over (
-                partition by organization_id order by date asc rows between unbounded preceding and 1 preceding
-            )
-        is not null as had_saas_revenue_usd, -- indicating whether the org had saas revenue prior to the analyzed month
-        lag(saas_revenue_usd, 1)
-            over (partition by organization_id order by date asc)
-            as prev_saas_revenue_usd_1mth, -- the amount of saas revenue per org 1 month ago
-        lag(saas_revenue_usd, 2)
-            over (partition by organization_id order by date asc)
-            as prev_saas_revenue_usd_2mth, -- the amount of saas revenue per org 2 months ago
+        sum(saas_revenue_usd) over (
+            partition by organization_id
+            order by date asc
+            rows between unbounded preceding and 1 preceding
+        ) is not null as had_saas_revenue_usd, -- indicating whether the org had saas revenue prior to the analyzed month
+        lag(saas_revenue_usd, 1) over (
+            partition by organization_id
+            order by date asc
+        ) as prev_saas_revenue_usd_1mth, -- the amount of saas revenue per org 1 month ago
+        lag(saas_revenue_usd, 2) over (
+            partition by organization_id
+            order by date asc
+        ) as prev_saas_revenue_usd_2mth, -- the amount of saas revenue per org 2 months ago
         coalesce(date = date_trunc('month', current_date), false) as is_current_month,
         (saas_revenue_usd is not null) as has_saas_revenue_usd, -- the org has saas revenue in the analyzed month
         (prev_saas_revenue_usd_1mth is not null) as has_prev_saas_revenue_usd_1mth, -- the org has saas revenue 1 month ago
@@ -132,7 +145,7 @@ revenue_activity_status as ( -- create the revenue activity per product and reve
                 and not has_prev_saas_revenue_usd_2mth
                 then 'churned'
             -- do not mark as churn yet until the month is not over
-            when 
+            when
                 had_saas_revenue_usd
                 and not has_saas_revenue_usd
                 and not has_prev_saas_revenue_usd_1mth
@@ -140,7 +153,7 @@ revenue_activity_status as ( -- create the revenue activity per product and reve
                 and is_current_month
                 then 'at_risk'
             -- second month without revenue for this org
-            when 
+            when
                 had_saas_revenue_usd
                 and not has_saas_revenue_usd
                 and not has_prev_saas_revenue_usd_1mth
@@ -148,7 +161,7 @@ revenue_activity_status as ( -- create the revenue activity per product and reve
                 and not is_current_month
                 then 'churn'
             -- first month without revenue for this org
-            when 
+            when
                 had_saas_revenue_usd
                 and not has_saas_revenue_usd
                 and has_prev_saas_revenue_usd_1mth
@@ -158,7 +171,7 @@ revenue_activity_status as ( -- create the revenue activity per product and reve
                 had_saas_revenue_usd
                 and has_saas_revenue_usd
                 and not has_prev_saas_revenue_usd_1mth
-                and not has_prev_saas_revenue_usd_2mth 
+                and not has_prev_saas_revenue_usd_2mth
                 then 'win_back'
             -- the organization returns from 'at risk'
             when
@@ -176,7 +189,7 @@ revenue_activity_status as ( -- create the revenue activity per product and reve
                     has_prev_saas_revenue_usd_2mth
                     or not has_prev_saas_revenue_usd_2mth
                 )
-                and saas_revenue_usd = prev_saas_revenue_usd_1mth 
+                and saas_revenue_usd = prev_saas_revenue_usd_1mth
                 then 'flat'
             -- higher revenue than prev month for this org
             when
@@ -187,7 +200,7 @@ revenue_activity_status as ( -- create the revenue activity per product and reve
                     has_prev_saas_revenue_usd_2mth
                     or not has_prev_saas_revenue_usd_2mth
                 )
-                and saas_revenue_usd > prev_saas_revenue_usd_1mth 
+                and saas_revenue_usd > prev_saas_revenue_usd_1mth
                 then 'price_up'
             -- lower revenue than prev month for this org
             when
@@ -223,25 +236,57 @@ enriched_revenue_org as ( -- create lags for nrr and churn
         npr.yoy_new_products_saas_revenue_usd_0m,
         npr.new_products_revenue_usd_0m,
 
-        lag(ras.saas_revenue_usd, 12, null) over (partition by ras.organization_id order by ras.date asc) as saas_revenue_usd_12m,
+        lag(ras.saas_revenue_usd, 12, null) over (
+            partition by ras.organization_id
+            order by ras.date asc
+        ) as saas_revenue_usd_12m,
         coalesce(ras.saas_revenue_usd, 0) as saas_revenue_usd_0m,
-        lag(ras.revenue_usd, 12, null) over (partition by ras.organization_id order by ras.date asc) as revenue_usd_12m,
+        lag(ras.revenue_usd, 12, null) over (
+            partition by ras.organization_id
+            order by ras.date asc
+        ) as revenue_usd_12m,
         coalesce(ras.revenue_usd, 0) as revenue_usd_0m,
-        lag(ras.saas_revenue_activity_type, 12) over (partition by ras.organization_id order by ras.date asc) as prev_saas_revenue_activity_type_12m,
-        lag(saas_revenue_core_products_usd, 12, null) over (partition by ras.organization_id order by ras.date asc) as saas_revenue_core_products_usd_12m,
+        lag(ras.saas_revenue_activity_type, 12) over (
+            partition by ras.organization_id
+            order by ras.date asc
+        ) as prev_saas_revenue_activity_type_12m,
+        lag(ras.saas_revenue_core_products_usd, 12, null) over (
+            partition by ras.organization_id
+            order by ras.date asc
+        ) as saas_revenue_core_products_usd_12m,
         coalesce(ras.saas_revenue_core_products_usd, 0) as saas_revenue_core_products_usd_0m,
-        lag(ras.num_saas_core_primary_products, 12, null) over (partition by ras.organization_id order by ras.date asc) as num_saas_core_primary_products_12m,
+        lag(ras.num_saas_core_primary_products, 12, null) over (
+            partition by ras.organization_id
+            order by ras.date asc
+        ) as num_saas_core_primary_products_12m,
         coalesce(ras.num_saas_core_primary_products, 0) as num_saas_core_primary_products_0m,
 
-        abs(coalesce(ras.saas_revenue_usd, 0) - coalesce(ras.prev_saas_revenue_usd_1mth, iff(is_current_month, ras.prev_saas_revenue_usd_2mth, 0), 0)) as saas_rev_diff,
+        abs(
+            coalesce(ras.saas_revenue_usd, 0)
+            - coalesce(
+                ras.prev_saas_revenue_usd_1mth,
+                iff(ras.is_current_month, ras.prev_saas_revenue_usd_2mth, 0),
+                0
+            )
+        ) as saas_rev_diff,
 
         ras.saas_revenue_activity_type = 'churn' as is_churning_end_of_month, -- churning at the end of the analyzed month
         ras.saas_revenue_activity_type in ('churn', 'churned') as is_churned_end_of_month, -- churned at the end of the month
         ras.saas_revenue_activity_type not in ('pre_saas', 'churned', 'win_back') as is_active_start_of_month,  -- active at the start of the month
         ras.saas_revenue_activity_type not in ('pre_saas', 'churned', 'churn') as is_active_end_of_month,  -- active at the end of the month
         coalesce(prev_saas_revenue_activity_type_12m not in ('pre_saas', 'churned'), false) as was_active_12m, -- active 12 months ago
-        count_if(ras.saas_revenue_activity_type != 'churned') over (partition by ras.organization_id order by ras.date asc rows between 1 following and 12 following) = 0 as is_definitive_churn, -- remained churned for the next 12 months
-        count_if(ras.saas_revenue_activity_type = 'win_back') over (partition by ras.organization_id order by ras.date asc rows between 1 following and 12 following) > 0 as is_won_back_within_next_12m -- won back in the next 12 months after churn
+        -- remained churned for the next 12 months
+        count_if(ras.saas_revenue_activity_type != 'churned') over (
+            partition by ras.organization_id
+            order by ras.date asc
+            rows between 1 following and 12 following
+        ) = 0 as is_definitive_churn,
+        -- won back in the next 12 months after churn
+        count_if(ras.saas_revenue_activity_type = 'win_back') over (
+            partition by ras.organization_id
+            order by ras.date asc
+            rows between 1 following and 12 following
+        ) > 0 as is_won_back_within_next_12m
 
     from revenue_activity_status as ras
         left join new_product_revenues as npr
