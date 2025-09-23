@@ -89,6 +89,20 @@ view: +dim_invoice_attributes {
     description: "% of paid parent invoices that paid on-time"
   }
 
+  measure: count_received_before_estimation {
+    description: "Count of invoices where days_received_before_estimated > 0"
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [days_received_before_estimated_group: "1) before estimation"]
+  }
+
+  measure: count_received_on_estimation {
+    description: "Count of invoices where days_received_before_estimated = 0"
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [days_received_before_estimated_group: "2) on estimation"]
+  }
+
   measure: count_received_after_estimation {
     description: "Count of invoices where days_received_before_estimated < 0 or not received yet and estimated settlement date is due"
     type: count_distinct
