@@ -24,6 +24,7 @@ with spine as (
 order_forms as (
     select
         organization_id::int as organization_id,
+        max(order_form_end_date) as order_form_end_date,
         min(first_payment_date) as purchase_date
     from {{ ref('int_order_form_line_items') }}
     where
@@ -49,13 +50,14 @@ joined as (
         'purchase' as metric_category,
         'is_deel_workforce_planning_purchased' as metric_name,
         case
-            when order_forms.purchase_date is not null then 1
-            else 0
-        end as metric_value,
-        case
-            when order_forms.purchase_date is not null then 'purchased_of'
+            when order_forms.purchase_date is null and order_forms.order_form_end_date >= spine.reporting_date then 'purchased_of_signed'
+            when order_forms.purchase_date is not null and order_forms.order_form_end_date >= spine.reporting_date then 'purchased_of_paid'
             else 'not_purchased'
         end as feature_metric_status,
+        case
+            when feature_metric_status in ('purchased_of_signed', 'purchased_of_paid', 'purchased_2m', 'purchased_6m') then 1
+            else 0
+        end as metric_value,
         feature_metric_status = 'purchased_of' as is_observed
     from spine
         left join order_forms as order_forms

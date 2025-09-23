@@ -24,6 +24,7 @@ with spine as (
 order_forms as (
     select
         organization_id::int as organization_id,
+        max(order_form_end_date) as order_form_end_date,
         min(first_payment_date) as purchase_date
     from {{ ref('int_order_form_line_items') }}
     where
@@ -42,12 +43,12 @@ revenue as (
         left join {{ ref('fact_revenues_base') }} as revenue
             on
                 revenue.organization_id::int = spine.organization_id::int
-                and revenue.revenue_stream_id = '123'
+                and revenue.revenue_stream_id = '125'
                 and revenue.status = 'paid'
                 and revenue.revenue_in_usd > 0
                 and revenue.revenue_date between date_trunc('month', spine.reporting_date)
                 - interval '6 month' and spine.reporting_date
-                and line_item_type = 'DEEL_IT_ENDPOINT_PROTECTION_FEES'
+                and revenue.line_item_type = 'DEEL_IT_ENDPOINT_PROTECTION_FEES'
     group by all
 ),
 -- CTE with organization product eligibility, we check whether the product is available for the given organization
@@ -64,12 +65,8 @@ joined as (
         'purchase' as metric_category,
         'is_sales_endpoint_protection_purchased' as metric_name,
         case
-            when order_forms.purchase_date is not null then 1
-            when revenue.organization_id is not null then 1
-            else 0
-        end as metric_value,
-        case
-            when order_forms.purchase_date is not null then 'purchased_of'
+            when order_forms.purchase_date is null and order_forms.order_form_end_date >= spine.reporting_date then 'purchased_of_signed'
+            when order_forms.purchase_date is not null and order_forms.order_form_end_date >= spine.reporting_date then 'purchased_of_paid'
             when
                 revenue.last_revenue_date between date_trunc('month', spine.reporting_date) - interval '2 month' and spine.reporting_date
                 then 'purchased_2m'
@@ -78,7 +75,11 @@ joined as (
                 then 'purchased_6m'
             else 'not_purchased'
         end as feature_metric_status,
-        feature_metric_status in ('purchased_of', 'purchased_2m', 'purchased_6m') as is_observed
+        case
+            when feature_metric_status in ('purchased_of_signed', 'purchased_of_paid', 'purchased_2m', 'purchased_6m') then 1
+            else 0
+        end as metric_value,
+        feature_metric_status in ('purchased_of_signed', 'purchased_of_paid', 'purchased_2m', 'purchased_6m') as is_observed
     from spine
         left join order_forms as order_forms
             on
