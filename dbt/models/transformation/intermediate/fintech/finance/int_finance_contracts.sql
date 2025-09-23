@@ -54,6 +54,12 @@ with int_contracts as ( /* union deleted contracts to capture contract_type*/
             on dc.team_id = bt.team_id
         left join {{ ref('int_eor_contract_org_referential') }} as eo
             on dc.contract_id = eo.employee_contract_id
+    where
+        not exists ( /*Remove contract_ids present in int_contracts*/
+            select 1
+            from {{ ref('int_contracts') }} as ic
+            where dc.contract_id = ic.contract_id
+        )
 ),
 
 final as ( /* product per contract */
@@ -102,4 +108,3 @@ final as ( /* product per contract */
 
 select *
 from final
-where contract_id not in (33924, 28025) --temp hotfix to unlock pipeline
