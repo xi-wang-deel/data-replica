@@ -26,14 +26,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        dismissed_at
+        dismissed_at::timestamp_tz as dismissed_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_public', 'task_assignees') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'task_assignees') }}
+    where "_meta/op" != 'd'
 )
 
 select *

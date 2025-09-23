@@ -32,14 +32,14 @@ with final as (
         data['smsfAccountNumber']::int as smsf_account_number,
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi Structured Data
         data
 
-    from {{ source('deel_public', 'tax_data') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'tax_data') }}
+    where "_meta/op" != 'd'
 )
 
 select *

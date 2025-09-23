@@ -39,8 +39,8 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'termination_reasons') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'termination_reasons') }}
+    where "_meta/op" != 'd'
 )
 
 select *

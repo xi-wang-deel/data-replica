@@ -30,15 +30,15 @@ select
     t.amount,
     t.currency,
     t.pending,
-    t.completed_at,
-    
-    t.created_at,
-    t.updated_at,
-    t.deleted_at,
-    t._fivetran_deleted,
-    t._fivetran_synced
+    t.completed_at::timestamp_tz as completed_at,
+
+    t.created_at::timestamp_ntz as created_at,
+    t.updated_at::timestamp_tz as updated_at,
+    t.deleted_at::timestamp_tz as deleted_at,
+    t."_meta/op" = 'd' as _fivetran_deleted,
+    t._record_merged_at::timestamp_tz as _fivetran_synced
 from 
-    {{ source('deel_public', 'transaction') }} t
+    {{ source('deel_public_stream', 'transaction') }} t
     left join {{ source('deel_public', 'invoice') }} i
         on try_to_number(t.item_id) = i.id
     left join {{ source('deel_public', 'contract') }} c

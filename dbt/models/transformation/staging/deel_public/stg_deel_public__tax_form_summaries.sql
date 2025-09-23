@@ -22,22 +22,22 @@ with final as (
 
         -- Numerics
         year,
-        yearly_tax_amount_usd,
-        extra_amount_usd,
+        try_to_number(yearly_tax_amount_usd::varchar) as yearly_tax_amount_usd,
+        try_to_number(extra_amount_usd::varchar) as extra_amount_usd,
 
         -- Booleans
         is_1099_required,
         is_shielded,
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
         contracts
 
-    from {{ source('deel_public', 'tax_form_summaries') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'tax_form_summaries') }}
+    where "_meta/op" != 'd'
 )
 
 select *

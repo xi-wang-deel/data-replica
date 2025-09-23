@@ -20,18 +20,18 @@ select
     company,
     country,
     picurl as pic_url,
-    deelfeepercent as deel_fee_percent,
+    try_to_number(deelfeepercent::varchar) as deel_fee_percent,
     invoicereviewdays as invoicereviewdays,
     isautopayenabled as is_auto_pay_enabled,
     iff(name ilike '%shield%' or id in {{ shield_ids }}, true, isdeelshield) as is_deel_shield,
     massapprove as mass_approve,
     approvesrequired as approves_required,
-    massapprovelockedat as mass_approve_locked_at,
-    createdat as created_at,
-    updatedat as updated_at,
-    _fivetran_deleted,
-    _fivetran_synced
+    massapprovelockedat::timestamp_tz as mass_approve_locked_at,
+    createdat::timestamp_tz as created_at,
+    updatedat::timestamp_tz as updated_at,
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'teams') }}
+    {{ source('deel_public_stream', 'teams') }}
 
 {% endsnapshot %}

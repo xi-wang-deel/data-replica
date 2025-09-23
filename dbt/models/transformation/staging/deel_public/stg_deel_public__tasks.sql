@@ -17,7 +17,7 @@ with final as (
         organization_id,
         creation_context_entity_id,
         task_type_id,
-        assignment_id as hris_assignment_id,
+        null::number as hris_assignment_id,
 
         -- Strings
         description as task_description,
@@ -37,20 +37,20 @@ with final as (
         -- Dates
 
         -- Timestamps
-        remind_at,
-        created_at,
-        resolved_at,
-        updated_at,
-        due_date,
-        expired_at,
+        remind_at::timestamp_tz as remind_at,
+        created_at::timestamp_tz as created_at,
+        resolved_at::timestamp_tz as resolved_at,
+        updated_at::timestamp_tz as updated_at,
+        due_date::timestamp_tz as due_date,
+        expired_at::timestamp_tz as expired_at,
 
         -- Semi-structured data
         data as additional_data
 
         -- Other
 
-    from {{ source('deel_public', 'tasks') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'tasks') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -12,14 +12,14 @@ with final as (
     select
         -- IDs
         id as tax_form_id,
-        clientid as client_id,
+        null::number as client_id,
         legalentityid as legal_entity_id,
         contractorid as contractor_id,
-        teamid as team_id,
-        contractid as contract_id,
+        null::number as team_id,
+        null::number as contract_id,
 
         -- Strings
-        extra as tax_form_extra,
+        null::number as tax_form_extra,
         type as tax_form_type,
 
 
@@ -28,16 +28,16 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
-        submittedat as submitted_at,
-        deletedat as deleted_at,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        submittedat::timestamp_tz as submitted_at,
+        deletedat::timestamp_tz as deleted_at,
 
         -- Semi Structured Data
         data
 
-    from {{ source('deel_public', 'taxforms') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'taxforms') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -22,9 +22,9 @@ select
     t.createdat as created_at,
     t.submittedat as submitted_at,
     t.deletedat as deleted_at,
-    t._fivetran_deleted,
-    t._fivetran_synced
+    t."_meta/op" = 'd' as _fivetran_deleted,
+    t._record_merged_at::timestamp_tz as _fivetran_synced
 from 
-    {{ source('deel_public', 'taxform1099s') }} t
+    {{ source('deel_public_stream', 'taxform1099s') }} t
 
 {% endsnapshot %}

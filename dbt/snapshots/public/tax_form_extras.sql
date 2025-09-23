@@ -20,10 +20,10 @@ select
     t.extra as tax_form_extra,
     t.createdat as created_at,
     t.updatedat as updated_at,
-    t._fivetran_deleted,
-    t._fivetran_synced
+    t."_meta/op" = 'd' as _fivetran_deleted,
+    t._record_merged_at::timestamp_tz as _fivetran_synced
 from 
-    {{ source('deel_public', 'taxformextras') }} t
+    {{ source('deel_public_stream', 'taxformextras') }} t
 
 {% endsnapshot %}
 

@@ -34,8 +34,8 @@ with final as (
 
         -- Other
 
-    from {{ source('deel_public', 'task_call_to_actions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'task_call_to_actions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

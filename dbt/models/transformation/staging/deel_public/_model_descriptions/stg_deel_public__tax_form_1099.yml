@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__tax_form_1099
+    config:
+      group: data_platform
     description: |
       Data Owner: Elijah Evans, Platform and Deel HR Team
       Slack Channel ID: C05B5SLE8CX

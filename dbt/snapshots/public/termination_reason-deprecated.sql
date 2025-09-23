@@ -18,10 +18,10 @@ select
     type,
     frequency,
     cast(null as timestamptz) as deleted_at,
-    _fivetran_deleted,
-    _fivetran_synced
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'termination_reasons') }}
+    {{ source('deel_public_stream', 'termination_reasons') }}
 
 
 {% endsnapshot %}

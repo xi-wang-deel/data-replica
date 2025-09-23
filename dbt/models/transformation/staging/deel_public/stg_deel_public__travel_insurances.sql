@@ -28,15 +28,15 @@ with final as (
         next_invoicing_date,
 
         -- Timestamps
-        activated_at,
-        created_at,
-        cancelled_at
+        activated_at::timestamp_tz as activated_at,
+        created_at::timestamp_tz as created_at,
+        cancelled_at::timestamp_tz as cancelled_at
 
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'travel_insurances') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'travel_insurances') }}
+    where "_meta/op" != 'd'
 )
 
 select *

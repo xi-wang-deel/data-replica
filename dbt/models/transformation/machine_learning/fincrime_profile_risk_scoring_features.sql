@@ -50,9 +50,9 @@ balances as (
         t.currency,
         p.id as profile_id,
         date_trunc('day', t.created_at) as day,
-        sum(t.amount) as daily_amount
+        sum(try_to_number(t.amount::varchar)) as daily_amount
     from
-        {{ source('deel_public', 'transaction') }} as t
+        {{ source('deel_public_stream', 'transaction') }} as t
         inner join
             {{ source('deel_public', 'profile') }} as p
             on t.user_id = p.id

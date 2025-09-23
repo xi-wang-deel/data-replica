@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__timeoffs
+    config:
+      group: data_platform
     description: |
       Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
 

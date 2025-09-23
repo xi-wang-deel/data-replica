@@ -23,17 +23,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        "FROM" as start_at,
-        "TO" as end_at,
-        updatedat as updated_at,
-        createdat as created_at,
-        _fivetran_synced
+        "from"::timestamp_tz as start_at,
+        "to"::timestamp_tz as end_at,
+        updatedat::timestamp_tz as updated_at,
+        createdat::timestamp_tz as created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'timeoffs') }}
+    from {{ source('deel_public_stream', 'timeoffs') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deletedat is null
 )
 

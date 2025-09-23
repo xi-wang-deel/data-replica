@@ -25,15 +25,15 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
         hiring_types
 
 
-    from {{ source('deel_public', 'termination_impacts') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'termination_impacts') }}
+    where "_meta/op" != 'd'
 )
 
 select *

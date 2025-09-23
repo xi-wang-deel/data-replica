@@ -14,11 +14,11 @@ with final as (
         legalentityid as legal_entity_id,
         contractorid as contractor_id,
         taxyear as tax_year,
-        extra as tax_form_extra,
-        createdat as created_at,
-        updatedat as updated_at
-    from {{ source('deel_public', 'taxformextras') }}
-    where _fivetran_deleted = false
+        try_to_number(extra::varchar) as tax_form_extra,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at
+    from {{ source('deel_public_stream', 'taxformextras') }}
+    where "_meta/op" != 'd'
 )
 
 select *

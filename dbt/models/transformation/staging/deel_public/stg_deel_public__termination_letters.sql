@@ -31,9 +31,9 @@ with final as (
 
 
     from
-        {{ source('deel_public', 'termination_letters') }}
+        {{ source('deel_public_stream', 'termination_letters') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

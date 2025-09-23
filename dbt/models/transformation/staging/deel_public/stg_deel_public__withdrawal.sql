@@ -13,8 +13,8 @@ with transactions as (
     select
         id as transaction_id,
         user_id as profile_id
-    from {{ source('deel_public', 'transaction') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'transaction') }}
+    where "_meta/op" != 'd'
 ),
 
 final as (
@@ -101,7 +101,7 @@ final as (
         w.paid_at,
         w.created_at,
         w.updated_at,
-        w._fivetran_synced,
+        w._fivetran_synced as _fivetran_synced,
         -- Semi-structured data
         w.payload,
         w.rates

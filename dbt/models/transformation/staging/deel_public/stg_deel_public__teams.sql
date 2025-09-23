@@ -29,7 +29,7 @@ with final as (
         picurl as pic_url,
 
         -- Numerics
-        deelfeepercent as deel_fee_percent,
+        try_to_number(deelfeepercent::varchar) as deel_fee_percent,
         invoicereviewdays,
         approvesrequired as approvers_required,
 
@@ -41,15 +41,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
-        _fivetran_synced,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
         company
 
-    from {{ source('deel_public', 'teams') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'teams') }}
+    where "_meta/op" != 'd'
 )
 
 select *

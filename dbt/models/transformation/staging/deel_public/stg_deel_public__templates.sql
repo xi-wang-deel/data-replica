@@ -36,12 +36,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at
 
 
-    from {{ source('deel_public', 'templates') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'templates') }}
+    where "_meta/op" != 'd'
 
 )
 

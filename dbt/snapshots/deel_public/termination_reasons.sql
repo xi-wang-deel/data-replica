@@ -14,9 +14,11 @@
 -- disabling this snapshot. Never used
 
 select
-    {{ dbt_utils.star(source('deel_public', 'termination_reasons')) }},
-    cast(null as timestamptz) as deleted_at
+    {{ dbt_utils.star(source('deel_public_stream', 'termination_reasons')) }},
+    cast(null as timestamptz) as deleted_at,
+    _record_merged_at::timestamp_tz as _fivetran_synced,
+    "_meta/op" = 'd' as _fivetran_deleted
 from
-    {{ source('deel_public', 'termination_reasons') }}
+    {{ source('deel_public_stream', 'termination_reasons') }}
 
 {% endsnapshot %}

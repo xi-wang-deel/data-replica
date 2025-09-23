@@ -1,3 +1,4 @@
+-- stg_test_teams
 {{ config(
     materialized = 'table',
     schema = 'core',
@@ -9,11 +10,11 @@ with main as (
         tt.id as test_team_id,
         tt.name as test_team_name,
         'Team owned by test profile ID' as source,
-        tt._fivetran_synced as updated_at
+        tt._record_merged_at::timestamp_tz as updated_at
     from
-        {{ ref('stg_test_profiles') }} pr
-        join {{ source('deel_public', 'teams') }} tt
-            on tt.ownerid = pr.test_profile_id
+        {{ ref('stg_test_profiles') }} as pr
+        inner join {{ source('deel_public_stream', 'teams') }} as tt
+            on pr.test_profile_id = tt.ownerid
 
     union all
 
@@ -21,11 +22,11 @@ with main as (
         tt.id as test_team_id,
         tt.name as test_team_name,
         'Team linked to test organization' as source,
-        tt._fivetran_synced as updated_at
+        tt._record_merged_at::timestamp_tz as updated_at
     from
-        {{ ref('stg_test_organizations') }} org
-        join {{ source('deel_public', 'teams') }} tt
-            on tt.organizationid = org.test_org_id
+        {{ ref('stg_test_organizations') }} as org
+        inner join {{ source('deel_public_stream', 'teams') }} as tt
+            on org.test_org_id = tt.organizationid
 )
 
 select

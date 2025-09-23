@@ -15,14 +15,14 @@ with final as (
         teamid as team_id,
         role_id,
         role,
-        approver,
-        itemapprover as has_item_approver,
-        itemadjuster as has_item_adjuster,
-        _fivetran_deleted,
-        _fivetran_synced
-    from {{ source('deel_public', 'teamprofiles') }}
+        null::boolean as approver,
+        null::boolean as has_item_approver,
+        null::boolean as has_item_adjuster,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_public_stream', 'teamprofiles') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_profile_id('profileid') }}
 )
 
