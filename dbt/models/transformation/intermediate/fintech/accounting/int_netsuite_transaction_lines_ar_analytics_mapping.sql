@@ -65,6 +65,11 @@ netsuite_transaction_lines as (
     where account_number = '131001' -- Account receivable to track
 ),
 
+credit_notes as (
+    select *
+    from {{ ref('int_credit_notes') }}
+),
+
 /*
 This CTE serve to identify JEs with 0 net impact, 0 LC net impact or 0 USD net impact
 */
@@ -118,15 +123,18 @@ final as (
             when pbis.invoice_id is not null then 'f1. not_analytics_client_payment'
             when (ns.usd_amount > 0 and cbis.invoice_id is not null and cbis.is_written_off = true) then 'f2.1 writting_off_child_invoice'
             when
+                (ns.usd_amount > 0 and cn.invoice_id is not null and cn.status in ('processed') and cn.parent_invoice_id is null)
+                then 'f2.2 parentless_credit_notes'
+            when
                 (ns.usd_amount > 0 and cbis.invoice_id is not null and cbis.status = 'credited' and cbis.parent_invoice_id is null)
-                then 'f2.2 crediting_parentless_child_invoice'
+                then 'f2.3 crediting_parentless_child_invoice'
             when
                 (ns.usd_amount > 0 and cbis.invoice_id is not null and cbis.status in ('failed', 'cancelled') and cbis.parent_invoice_id is not null)
-                then 'f2.3 reversing_failed_cancelled_child'
+                then 'f2.4 reversing_failed_cancelled_child'
             when
                 (ns.usd_amount > 0 and cbis.invoice_id is not null and cbis.status in ('failed', 'cancelled') and cbis.parent_invoice_id is null)
-                then 'f2.4 reversing_failed_cancelled_parentless_child'
-            when (ns.usd_amount > 0 and cbis.invoice_id is not null) then 'f2.5 payment_with_child_id'
+                then 'f2.5 reversing_failed_cancelled_parentless_child'
+            when (ns.usd_amount > 0 and cbis.invoice_id is not null) then 'f2.6 payment_with_child_id'
             when
                 (ns.usd_amount > 0 and ns.reconciliation_id is not null and r.deel_platform_type is not null)
                 then 'f3. payment_tms_invoice_id_ok'
@@ -186,6 +194,8 @@ final as (
             on ns.invoice_id = csh.invoice_id
         left join child_invoices as cbis
             on ns.invoice_id = cbis.invoice_id
+        left join credit_notes as cn
+            on ns.invoice_id = cn.invoice_id
     where ns.account_number = '131001' -- Account receivable to track
 )
 
