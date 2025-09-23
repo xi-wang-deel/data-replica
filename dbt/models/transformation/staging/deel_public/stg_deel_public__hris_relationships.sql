@@ -17,10 +17,10 @@ with final as (
         child_hris_profile_id,
 
         -- Timestamps
-        created_at,
-        updated_at
-    from {{ source('deel_public', 'hris_relationships') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
+    from {{ source('deel_public_stream', 'hris_relationships') }}
+    where "_meta/op" != 'd'
 )
 
 select *

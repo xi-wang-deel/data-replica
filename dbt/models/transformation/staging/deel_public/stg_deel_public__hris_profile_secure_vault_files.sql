@@ -29,12 +29,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        last_downloaded_at,
-        deleted_at,
-        created_at
+        last_downloaded_at::timestamp_tz as last_downloaded_at,
+        deleted_at::timestamp_tz as deleted_at,
+        created_at::timestamp_tz as created_at
 
-    from {{ source('deel_public', 'hris_profile_secure_vault_files') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_profile_secure_vault_files') }}
+    where "_meta/op" != 'd'
 )
 
 select *

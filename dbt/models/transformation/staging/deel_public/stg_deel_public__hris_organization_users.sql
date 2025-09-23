@@ -31,17 +31,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        created_at,
-        deactivated_at,
-        _fivetran_synced
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
+        deactivated_at::timestamp_tz as deactivated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_public', 'hris_organization_users') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_organization_users') }}
+    where "_meta/op" != 'd'
 )
 
 select *

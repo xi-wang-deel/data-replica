@@ -24,13 +24,13 @@ with final as (
         parameter_schema,
 
         -- Timestamps
-        _fivetran_synced,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        schema
+        null::variant as schema
 
-    from {{ source('deel_public', 'hris_trigger_types') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_trigger_types') }}
+    where "_meta/op" != 'd'
 )
 
 select *

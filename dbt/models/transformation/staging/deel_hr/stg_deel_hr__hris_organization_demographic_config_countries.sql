@@ -17,12 +17,12 @@ with final as (
         country_code,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'hris_organization_demographic_config_countries') }}
+    from {{ source('deel_public_stream', 'hris_organization_demographic_config_countries') }}
 
-    where _fivetran_deleted = false
+    where "_meta/op" != 'd'
 )
 
 select *

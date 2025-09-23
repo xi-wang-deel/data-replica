@@ -30,16 +30,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        last_triggered_at,
-        next_trigger_at,
-        modified_at,
-        created_at,
-        archived_at
+        last_triggered_at::timestamp_tz as last_triggered_at,
+        next_trigger_at::timestamp_tz as next_trigger_at,
+        modified_at::timestamp_tz as modified_at,
+        created_at::timestamp_tz as created_at,
+        archived_at::timestamp_tz as archived_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'hris_workflows') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_workflows') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -34,8 +34,8 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'hris_compensations') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_compensations') }}
+    where "_meta/op" != 'd'
 )
 
 select *

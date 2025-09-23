@@ -32,17 +32,17 @@ with final as (
         end as condition_mapping,
 
         -- numerics
-        repeat_interval,
+        null::number as repeat_interval,
         date_offset,
 
         -- booleans
         is_fully_defined,
 
         -- timestamps
-        _fivetran_synced
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
-    from {{ source('deel_public', 'hris_triggers') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_triggers') }}
+    where "_meta/op" != 'd'
 )
 
 select * from final

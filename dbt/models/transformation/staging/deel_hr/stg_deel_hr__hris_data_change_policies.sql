@@ -21,15 +21,15 @@ with final as (
         is_enabled_worldwide,
         is_default as is_default_data_change_policy,
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
         -- Semi-structured data
         enabled_countries,
         disabled_countries,
         fields as data_change_policy_fields
 
-    from {{ source('deel_public', 'hris_data_change_policies') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_data_change_policies') }}
+    where "_meta/op" != 'd'
 )
 
 select *

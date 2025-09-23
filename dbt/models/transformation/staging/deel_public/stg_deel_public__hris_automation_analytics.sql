@@ -15,7 +15,7 @@ select
     value_type,
     entity_ref,
     entity_type,
-    created_at,
-    updated_at
-from {{ source('deel_public','hris_automation_analytics') }}
-where _fivetran_deleted = false
+    created_at::timestamp_tz as created_at,
+    updated_at::timestamp_tz as updated_at
+from {{ source('deel_public_stream', 'hris_automation_analytics') }}
+where "_meta/op" != 'd'

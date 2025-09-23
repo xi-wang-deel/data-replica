@@ -27,13 +27,13 @@ with final as (
         has_contract_on_probation,
         worker_termination_last_date_of_work::date as worker_termination_last_date_of_work,
 
-        created_at,
-        updated_at,
-        oldest_contract_start_date,
-        completion_date,
-        _fivetran_synced
-    from {{ source('deel_public', 'hris_profile_static') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        oldest_contract_start_date::timestamp_tz as oldest_contract_start_date,
+        completion_date::timestamp_tz as completion_date,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_public_stream', 'hris_profile_static') }}
+    where "_meta/op" != 'd'
 )
 
 select *

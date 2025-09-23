@@ -20,12 +20,12 @@ with final as (
         -- Booleans
         -- Dates
         -- Timestamps
-        created_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
 
-    from {{ source('deel_public', 'hris_profile_addresses') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_profile_addresses') }}
+    where "_meta/op" != 'd'
 )
 
 select *

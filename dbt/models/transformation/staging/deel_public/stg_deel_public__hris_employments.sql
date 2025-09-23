@@ -36,14 +36,14 @@ with final as (
         to_timestamp_ntz(completion_date)::date as completion_date,
 
         -- Timestamps
-        invitation_send_at,
+        invitation_send_at::timestamp_tz as invitation_send_at,
         to_timestamp_ntz(created_at) as created_at,
         to_timestamp_ntz(updated_at) as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'hris_employments') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_employments') }}
+    where "_meta/op" != 'd'
 )
 
 select *

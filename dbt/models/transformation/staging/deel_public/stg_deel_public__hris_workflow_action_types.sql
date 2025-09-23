@@ -18,14 +18,14 @@ with final as (
         display_name,
 
         -- Timestamps
-        _fivetran_synced,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
         input_schema,
         output_schema
 
-    from {{ source('deel_public', 'hris_workflow_action_types') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_workflow_action_types') }}
+    where "_meta/op" != 'd'
 )
 
 select *

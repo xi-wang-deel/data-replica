@@ -24,10 +24,10 @@ with final as (
         is_mandatory,
 
         -- Timestamps
-        created_at,
-        updated_at
-    from {{ source('deel_public', 'hris_relationship_types') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
+    from {{ source('deel_public_stream', 'hris_relationship_types') }}
+    where "_meta/op" != 'd'
 )
 
 select *

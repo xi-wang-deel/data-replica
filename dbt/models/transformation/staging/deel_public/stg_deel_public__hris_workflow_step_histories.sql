@@ -22,15 +22,15 @@ with final as (
         status,
 
         -- Timestamps
-        _fivetran_synced,
-        execution_date,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        execution_date::timestamp_tz as execution_date,
 
         -- Semi-structured data
         additional_info
 
-    from {{ source('deel_public', 'hris_workflow_step_histories') }}
+    from {{ source('deel_public_stream', 'hris_workflow_step_histories') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

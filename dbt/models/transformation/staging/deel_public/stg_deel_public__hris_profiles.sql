@@ -16,7 +16,7 @@ with final as (
         user_id,
         slack_user_id,
         worker_id,
-        zavvy_company_user_id,
+        null::number as zavvy_company_user_id,
         external_id,
         address_id,
         first_name,
@@ -32,13 +32,13 @@ with final as (
         nationality,
         app_experience,
         date_of_birth,
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
         start_date,
-        _fivetran_deleted,
-        _fivetran_synced
-    from {{ source('deel_public', 'hris_profiles') }}
-    where _fivetran_deleted = false
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_public_stream', 'hris_profiles') }}
+    where "_meta/op" != 'd'
 )
 
 select *

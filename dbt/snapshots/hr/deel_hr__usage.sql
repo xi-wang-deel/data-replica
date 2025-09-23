@@ -12,7 +12,9 @@
 
 -- deactivating this snapshot, it is not used. The source data is a snapshot
 
-select {{ dbt_utils.star(source('deel_public', 'hris_usage_snapshots')) }}
-from {{ source('deel_public', 'hris_usage_snapshots') }}
+select {{ dbt_utils.star(source('deel_public_stream', 'hris_usage_snapshots')) }},
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+from {{ source('deel_public_stream', 'hris_usage_snapshots') }}
 
 {% endsnapshot %}

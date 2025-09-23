@@ -13,10 +13,10 @@ with final as (
         id as hris_profile_nationality_id,
         hris_profile_id,
         code,
-        created_at,
-        _fivetran_synced
-    from {{ source('deel_public', 'hris_profile_nationalities') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_public_stream', 'hris_profile_nationalities') }}
+    where "_meta/op" != 'd'
 )
 
 select *

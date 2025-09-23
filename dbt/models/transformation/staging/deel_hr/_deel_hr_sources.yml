@@ -7,11 +7,9 @@ sources:
       - name: integrations
       - name: employeemappings
       - name: resources
-  - name: deel_public
+  - name: deel_public_stream
     database: raw
     tables:
-      - name: modification_reasons
-      - name: dynamic_groups
       - name: hris_job_profiles
       - name: hris_job_positions
       - name: hris_job_requests
@@ -19,3 +17,8 @@ sources:
     database: raw
     tables:
       - name: dql_queries
+  - name: deel_public
+    database: raw
+    tables:
+      - name: modification_reasons
+      - name: dynamic_groups

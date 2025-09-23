@@ -21,13 +21,13 @@ with final as (
         is_fully_defined,
 
         -- Timestamps
-        _fivetran_synced,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
         payload
 
-    from {{ source('deel_public', 'hris_workflow_steps') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_workflow_steps') }}
+    where "_meta/op" != 'd'
 )
 
 select *
