@@ -34,10 +34,27 @@ fact_success_organization_monthly_enriched as (
         lag(is_active_start_of_month, 6, 0) 
             over (partition by organization_id order by reporting_month asc) as was_active_6_months_before,
         count_csqls_generated,
-        sum(count_csqls_generated) over (partition by organization_id, locking_month) as count_csqls_generated_in_quarter
+        sum(count_csqls_generated) over (partition by organization_id, locking_month) as count_csqls_generated_in_quarter,
+        count_emails_sent,
+        sum(count_emails_sent) over (
+            partition by organization_id, locking_month
+            order by reporting_month asc
+            rows between unbounded preceding and current row
+        ) as count_emails_sent_in_quarter_rolling,
+        count_emails_opened,
+        sum(count_emails_opened) over (
+            partition by organization_id, locking_month
+            order by reporting_month asc
+            rows between unbounded preceding and current row
+        ) as count_emails_opened_in_quarter_rolling,
+        count_emails_clicked,
+        sum(count_emails_clicked) over (
+            partition by organization_id, locking_month
+            order by reporting_month asc
+            rows between unbounded preceding and current row
+        ) as count_emails_clicked_in_quarter_rolling
 
-    from
-        {{ ref('fact_success_organization_monthly') }}
+    from {{ ref('fact_success_organization_monthly') }}
 ),
 
 scale_pooled_metrics as (
@@ -169,7 +186,18 @@ scale_pooled_metrics as (
         iff(is_churned, fsome.churn_main_reason_current_, '') as churn_main_reason_current,
         churn_main_reason_current <> '' as has_churn_main_reason,
         fsome.count_csqls_generated,
-        fsome.count_csqls_generated_in_quarter
+        fsome.count_csqls_generated_in_quarter,
+        fsome.count_emails_sent,
+        fsome.count_emails_sent_in_quarter_rolling,
+        fsome.count_emails_opened,
+        fsome.count_emails_opened_in_quarter_rolling,
+        fsome.count_emails_clicked,
+        fsome.count_emails_clicked_in_quarter_rolling,
+        coalesce(
+            fsome.count_emails_opened_in_quarter_rolling > 0
+            or fsome.count_emails_clicked_in_quarter_rolling > 0,
+            false
+        ) as has_digital_engagement_in_quarter_rolling
 
     from
         fact_success_organization_monthly_enriched as fsome
@@ -213,6 +241,12 @@ final as (
         arr_usd,
         count_csqls_generated,
         count_csqls_generated_in_quarter,
+        count_emails_sent,
+        count_emails_sent_in_quarter_rolling,
+        count_emails_opened,
+        count_emails_opened_in_quarter_rolling,
+        count_emails_clicked,
+        count_emails_clicked_in_quarter_rolling,
 
         -- Booleans
         was_scale_pooled_eolq,
@@ -225,6 +259,7 @@ final as (
         has_graduated,
         is_new_client_in_scale,
         has_churn_main_reason,
+        has_digital_engagement_in_quarter_rolling,
 
         -- Dates
         locking_date,

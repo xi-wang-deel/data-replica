@@ -573,3 +573,15 @@ models:
       - name: count_csqls_generated
         description: |
           {{ doc("fact_success_organization_monthly__count_csqls_generated") }}
+
+      - name: count_emails_sent
+        description: |
+          {{ doc("fact_success_organization_monthly__count_emails_sent") }}
+
+      - name: count_emails_opened
+        description: |
+          {{ doc("fact_success_organization_monthly__count_emails_opened") }}
+
+      - name: count_emails_clicked
+        description: |
+          {{ doc("fact_success_organization_monthly__count_emails_clicked") }}

@@ -275,3 +275,15 @@ Total count of escalations created 3 months prior to the Reporting Month.
 {% docs fact_success_organization_monthly__count_csqls_generated %}
 Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Month.
 {% enddocs %}
+
+{% docs fact_success_organization_monthly__count_emails_sent %}
+Volume of emails sent to the organization in the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__count_emails_opened %}
+Volume of emails opened by the organization in the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__count_emails_clicked %}
+Volume of emails clicked by the organization in the Reporting Month.
+{% enddocs %}

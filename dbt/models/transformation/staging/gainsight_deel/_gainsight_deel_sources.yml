@@ -10,6 +10,7 @@ sources:
       - name: activity_timeline
       - name: cs_task
       - name: company
+      - name: email_log_v_2
       - name: user
       - name: da_picklist
       - name: csat_survey_response

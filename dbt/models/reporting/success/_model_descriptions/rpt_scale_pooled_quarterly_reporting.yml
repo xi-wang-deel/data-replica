@@ -70,11 +70,35 @@ models:
 
       - name: count_csqls_generated
         description: |
-          {{ doc("rpt_scale_pooled_quarterly_reporting__count_csqls_generated") }}
+          {{ doc("fact_success_organization_monthly__count_csqls_generated") }}
 
       - name: count_csqls_generated_in_quarter
         description: |
           {{ doc("rpt_scale_pooled_quarterly_reporting__count_csqls_generated_in_quarter") }}
+
+      - name: count_emails_sent
+        description: |
+          {{ doc("fact_success_organization_monthly__count_emails_sent") }}
+
+      - name: count_emails_sent_in_quarter_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__count_emails_sent_in_quarter_rolling") }}
+
+      - name: count_emails_opened
+        description: |
+          {{ doc("fact_success_organization_monthly__count_emails_opened") }}
+
+      - name: count_emails_opened_in_quarter_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__count_emails_opened_in_quarter_rolling") }}
+
+      - name: count_emails_clicked
+        description: |
+          {{ doc("fact_success_organization_monthly__count_emails_clicked") }}
+
+      - name: count_emails_clicked_in_quarter_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__count_emails_clicked_in_quarter_rolling") }}
 
       - name: was_scale_pooled_eolq
         description: |
@@ -115,6 +139,10 @@ models:
       - name: has_churn_main_reason
         description: |
           {{ doc("rpt_scale_pooled_quarterly_reporting__has_churn_main_reason") }}
+
+      - name: has_digital_engagement_in_quarter_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__has_digital_engagement_in_quarter_rolling") }}
 
       - name: locking_date
         description: |

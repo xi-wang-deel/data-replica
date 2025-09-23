@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: int_gainsight_email_log
+    config:
+      group: customer_success
+    description: |
+      This table is for enriching our email_log data with gainsight objects.
+    columns:
+      - name: email_log_id
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__email_log_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: gs_company_id
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__gs_company_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__sf_account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_id") }}
+
+      - name: sender_email_address
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__sender_email_address") }}
+
+      - name: sender_name
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__sender_name") }}
+
+      - name: recipient_email_address
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__recipient_email_address") }}
+
+      - name: recipient_name
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__recipient_name") }}
+
+      - name: email_template_name
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__email_template_name") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__source") }}
+
+      - name: source_name
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__source_name") }}
+
+      - name: is_sent
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__is_sent") }}
+
+      - name: has_bounced
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__has_bounced") }}
+
+      - name: is_opened
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__is_opened") }}
+
+      - name: is_link_clicked
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__is_link_clicked") }}
+
+      - name: is_automated
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__is_automated") }}
+
+      - name: send_date
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__send_date") }}
+
+      - name: bounce_date
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__bounce_date") }}
+
+      - name: first_open_date
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__first_open_date") }}
+
+      - name: last_open_date
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__last_open_date") }}
+
+      - name: last_link_click_date
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__last_link_click_date") }}
+
+      - name: send_timestamp
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__send_timestamp") }}
+
+      - name: bounce_timestamp
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__bounce_timestamp") }}
+
+      - name: first_open_timestamp
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__first_open_timestamp") }}
+
+      - name: last_open_timestamp
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__last_open_timestamp") }}
+
+      - name: last_link_click_timestamp
+        description: |
+          {{ doc("stg_gainsight_deel__email_log__last_link_click_timestamp") }}

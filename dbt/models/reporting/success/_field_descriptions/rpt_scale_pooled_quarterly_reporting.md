@@ -42,12 +42,20 @@ Organization's ARR at Locking Month.
 Organization's ARR at Reporting Month.
 {% enddocs %}
 
-{% docs rpt_scale_pooled_quarterly_reporting__count_csqls_generated %}
-Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Month.
-{% enddocs %}
-
 {% docs rpt_scale_pooled_quarterly_reporting__count_csqls_generated_in_quarter %}
 Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Quarter.
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__count_emails_sent_in_quarter_rolling %}
+Rolling volume of emails sent to the organization since the beginning of the Reporting Quarter until (and including) the Reporting Month.
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__count_emails_opened_in_quarter_rolling %}
+Rolling volume of emails opened by the organization since the beginning of the Reporting Quarter until (and including) the Reporting Month.
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__count_emails_clicked_in_quarter_rolling %}
+Rolling volume of emails clicked by the organization since the beginning of the Reporting Quarter until (and including) the Reporting Month.
 {% enddocs %}
 
 {% docs rpt_scale_pooled_quarterly_reporting__was_scale_pooled_eolq %}
@@ -88,6 +96,10 @@ Flag indicating if the organization is new (Organization ID was null or hadn't r
 
 {% docs rpt_scale_pooled_quarterly_reporting__has_churn_main_reason %}
 Flag indicating if the organization has a churn main reason (only possible if Has Churned).
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__has_digital_engagement_in_quarter_rolling %}
+Flag indicating if the organization has had digital engagement since the beginning of the Reporting Quarter until (and including) the Reporting Month.
 {% enddocs %}
 
 {% docs rpt_scale_pooled_quarterly_reporting__locking_date %}

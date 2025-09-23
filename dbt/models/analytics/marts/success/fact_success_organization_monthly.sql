@@ -311,6 +311,39 @@ csql_generation as (
     group by all
 ),
 
+emails_sent as (
+    select
+        date_trunc(month, send_date) as reporting_month,
+        organization_id,
+        count(distinct email_log_id) as count_emails_sent
+
+    from {{ ref('int_gainsight_email_log') }}
+
+    group by all
+),
+
+emails_opened as (
+    select
+        date_trunc(month, last_open_date) as reporting_month,
+        organization_id,
+        count(distinct email_log_id) as count_emails_opened
+
+    from {{ ref('int_gainsight_email_log') }}
+
+    group by all
+),
+
+emails_clicked as (
+    select
+        date_trunc(month, last_link_click_date) as reporting_month,
+        organization_id,
+        count(distinct email_log_id) as count_emails_clicked
+
+    from {{ ref('int_gainsight_email_log') }}
+
+    group by all
+),
+
 /**********************************************************************
 **                         CALCULATION CTEs                          **
 **********************************************************************/
@@ -382,7 +415,6 @@ irom_enriched as (
             on
                 irom.organization_id = igsm.organization_id
                 and irom.reporting_month = igsm.reporting_month
-        -- Preparing to avoid conflict with DR-23359
         left join int_salesforce_accounts_daily as isad
             on
                 irom.organization_id = isad.organization_id
@@ -630,7 +662,10 @@ final as (
         irwm.mrr_new_workers_mom,
         irwm.mrr_returned_workers_mom,
         irwm.mrr_won_back_workers_mom,
-        cg.count_csqls_generated
+        cg.count_csqls_generated,
+        es.count_emails_sent,
+        eo.count_emails_opened,
+        ec.count_emails_clicked
 
     from irome_lagged as iromel
         left join order_forms as ofs
@@ -654,6 +689,18 @@ final as (
             on
                 iromel.account_id = cg.account_id
                 and iromel.reporting_month = cg.csql_generation_month
+        left join emails_sent as es
+            on
+                iromel.organization_id = es.organization_id
+                and iromel.reporting_month = es.reporting_month
+        left join emails_opened as eo
+            on
+                iromel.organization_id = eo.organization_id
+                and iromel.reporting_month = eo.reporting_month
+        left join emails_clicked as ec
+            on
+                iromel.organization_id = ec.organization_id
+                and iromel.reporting_month = ec.reporting_month
 )
 
 select *
