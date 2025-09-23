@@ -17,6 +17,7 @@ with final as (
         provider,
         provider_reference,
         parse_json(provider_beneficiary::varchar) as provider_beneficiary,
+        wallet_id,
 
 
         -- Strings

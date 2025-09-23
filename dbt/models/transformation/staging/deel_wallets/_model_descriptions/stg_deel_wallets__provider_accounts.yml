@@ -49,4 +49,8 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_deel_wallets__provider_accounts__created_at") }}
+
+      - name: wallet_id
+        description: |
+          {{ doc("stg_deel_wallets__provider_accounts__wallet_id") }}
       

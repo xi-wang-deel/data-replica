@@ -41,4 +41,21 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_wallets__wallets___fivetran_synced") }}
+
+      - name: total_balance
+        description: |
+          {{ doc("stg_deel_wallets__wallets__total_balance") }}
+
+      - name: balance_enabled
+        description: |
+          {{ doc("stg_deel_wallets__wallets__balance_enabled") }}
+
+      - name: available_balance
+        description: |
+          {{ doc("stg_deel_wallets__wallets__available_balance") }}
+
+      - name: provider_account_id_old
+        description: |
+          {{ doc("stg_deel_wallets__wallets__provider_account_id_old") }}
+
       

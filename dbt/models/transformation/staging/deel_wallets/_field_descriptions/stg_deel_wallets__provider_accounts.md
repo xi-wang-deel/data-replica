@@ -39,3 +39,8 @@ The UTC timestamp when Fivetran last successfully synced the row.
 {% docs stg_deel_wallets__provider_accounts__created_at %}
 Time when this provider account was created
 {% enddocs %}
+
+{% docs stg_deel_wallets__provider_accounts__wallet_id %}
+	
+Wallet exposing this provider account
+{% enddocs %}

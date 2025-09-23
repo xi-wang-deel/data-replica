@@ -18,15 +18,17 @@ with final as (
         wallet_id,
         account_id,
         provider_account_id,
+        provider_account_id_old,
 
         -- Strings
         purpose,
         currency,
 
         -- Numerics
-
+        total_balance,
+        available_balance,
         -- Booleans
-
+        balance_enabled,
         -- Dates
 
         -- Timestamps

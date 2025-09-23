@@ -19,7 +19,7 @@ with final as (
         provider,
         provider_reference,
         provider_beneficiary,
-
+        wallet_id,
 
         -- Strings
         currency,
