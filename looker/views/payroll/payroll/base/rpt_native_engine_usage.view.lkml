@@ -66,6 +66,10 @@ view: rpt_native_engine_usage {
     type: yesno
     sql: ${TABLE}."HAS_EMPLOYEE_SYNC_INTEGRATION_AUTOMATION" ;;
   }
+  dimension: is_cycle_active{
+    type: yesno
+    sql: ${TABLE}.is_cycle_active ;;
+  }
   dimension: payroll_event_id {
     type: string
     sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
