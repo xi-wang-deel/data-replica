@@ -1,7 +1,7 @@
 -- stg_deel_payroll_control_center__payroll_tracking_cycles.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_payroll_control_center',
     tags = ['hourly']
 ) }}
@@ -32,6 +32,7 @@ with final as (
         is_new,
         null as is_done,
         is_live_for_event,
+        is_active,
 
         -- Dates
         cycle_start::timestamp_tz as cycle_start,
@@ -50,6 +51,7 @@ with final as (
     where
         "_meta/op" != 'd'
         and {{ filter_out_test_entity_id('legal_entity_id') }}
+    qualify row_number() over (partition by cycle_id order by updated_at desc) = 1
 )
 
 select *

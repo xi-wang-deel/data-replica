@@ -20,7 +20,8 @@ with fact_payroll_cycle as (
         cycle_start_date,
         cycle_end_date,
         vendor,
-        has_rtp_enabled
+        has_rtp_enabled,
+        is_cycle_active
     from {{ ref('fact_payroll_cycles') }}
     where
         has_embedded_payroll_enabled = false -- no USP
@@ -242,6 +243,7 @@ final as (
             false
         ) as has_employee_sync_integration_automation,
         coalesce(pr.has_payslip_retrieval_dl, false) as has_payslip_retrieval_dl_automation,
+        pc.is_cycle_active,
 
         -- Dates
         pc.cycle_start_date,

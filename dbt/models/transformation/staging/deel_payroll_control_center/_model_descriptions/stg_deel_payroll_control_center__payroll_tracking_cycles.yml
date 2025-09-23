@@ -4,13 +4,111 @@ models:
   - name: stg_deel_payroll_control_center__payroll_tracking_cycles
     config:
       group: payroll
-    description: |
+    description:  |
 
       This model is for storing the source records for the deel_payroll_control_center.payroll_tracking_cycles table.
 
     columns:
       - name: pcc_payroll_tracking_cycles_id
-        description: "Unique key"
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__pcc_payroll_tracking_cycles_id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: cycle_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__cycle_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__icp_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__legal_entity_id") }}
+
+      - name: payroll_calendar_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__payroll_calendar_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__payroll_settings_id") }}
+
+      - name: cycle_category
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__cycle_category") }}
+
+      - name: cycle_current_version
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__cycle_current_version") }}
+
+      - name: cycle_end
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__cycle_end") }}
+
+      - name: cycle_start
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__cycle_start") }}
+
+      - name: cycle_state
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__cycle_state") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__cycle_type") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__experience_type") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__is_active") }}
+
+      - name: is_done
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__is_done") }}
+
+      - name: is_live_for_event
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__is_live_for_event") }}
+
+      - name: is_new
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__is_new") }}
+
+      - name: legal_entity_country
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__legal_entity_country") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__legal_entity_name") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__payment_method") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__created_at") }}
+
+      - name: pay_date
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__pay_date") }}
+
+      - name: started_at
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__started_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__updated_at") }}
+

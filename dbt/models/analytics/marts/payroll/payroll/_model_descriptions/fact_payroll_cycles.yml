@@ -729,3 +729,7 @@ models:
       - name: has_active_autopublish_setting
         description: |
           {{ doc("fact_payroll_cycles__has_active_autopublish_setting") }}
+
+      - name: is_cycle_active
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__is_active") }}

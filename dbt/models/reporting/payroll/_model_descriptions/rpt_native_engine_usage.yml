@@ -111,3 +111,7 @@ models:
       - name: cnt_dl_payslips
         description: |
           {{ doc("rpt_native_engine_usage__cnt_dl_payslips") }}
+
+      - name: is_cycle_active
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_cycles__is_active") }}

@@ -289,6 +289,13 @@ last_cycle_activity as (
     qualify row_number() over (partition by ca.tracking_cycle_id order by ca.action_at desc nulls last) = 1
 ),
 
+pcc_cycle_dimensions as (
+    select
+        cycle_id,
+        is_active as is_cycle_active
+    from {{ ref('stg_deel_payroll_control_center__payroll_tracking_cycles') }}
+),
+
 funding as (
     select * from {{ ref('stg_deel_public__payroll_funding') }}
     /* one cycle with 2 non deleted funding records. Qualify to get the record with most recent update_at */
@@ -753,6 +760,7 @@ final as (
         pe.is_entity_country_deel_enabled,
         pe.has_deel_local_enabled,
         ac.payroll_event_id is not null as is_offcycle_automated,
+        coalesce(dim_pcc.is_cycle_active, true) as is_cycle_active, --feature implemented in PCC; some cycles don't have a record since PRM should tag the cycle
 
         -- Dates
         pe.cycle_start_date,
@@ -873,6 +881,8 @@ final as (
             on pe.payroll_event_id = ac.payroll_event_id
         left join pms_cycle_actual_states as pmsc
             on pe.payroll_event_id = pmsc.cycle_id
+        left join pcc_cycle_dimensions as dim_pcc
+            on pe.payroll_event_id = dim_pcc.cycle_id
 )
 
 select *
