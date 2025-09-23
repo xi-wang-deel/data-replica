@@ -162,3 +162,4 @@ final as (
 )
 
 select * from final
+qualify row_number() over (partition by unique_key order by marketing_qualified_at desc, event_label desc) = 1
