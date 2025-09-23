@@ -84,9 +84,9 @@
 /CODEOWNERS @letsdeel/data-engineering-team
 
 # Data Science
-/dbt/models/transformation/machine_learning @letsdeel/data-science
-/dbt/models/transformation/intermediate/data_science @letsdeel/data-science
-/dbt/models/analytics/marts/data_science @letsdeel/data-science
+/dbt/models/transformation/machine_learning @letsdeel/ai-team-leads
+/dbt/models/transformation/intermediate/data_science @letsdeel/ai-team-leads
+/dbt/models/analytics/marts/data_science @letsdeel/ai-team-leads
 
 # Fintech
 /dbt/models/transformation/intermediate/fintech @letsdeel/fintech-analytics-data-team @letsdeel/ops-analytics-data-team
