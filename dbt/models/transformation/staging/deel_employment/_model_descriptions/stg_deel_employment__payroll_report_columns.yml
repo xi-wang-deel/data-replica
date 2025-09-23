@@ -4,13 +4,131 @@ models:
   - name: stg_deel_employment__payroll_report_columns
     config:
       group: payroll
-    description: |
-      
+    description:  |
+
       Staging model with G2N items for payroll report. It includes global, country specific and entity specific columns
       The model reflects the following admin link: https://admin.deel.network/payroll/settings/entity_g2n_items
 
     columns:
       - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__payroll_report_column_id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__payroll_legal_entity_id") }}
+
+      - name: payroll_report_sub_category_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__payroll_report_sub_category_id") }}
+
+      - name: add_to_employer_cost
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__add_to_employer_cost") }}
+
+      - name: appears_on_g2n
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__appears_on_g2n") }}
+
+      - name: can_be_recurring
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__can_be_recurring") }}
+
+      - name: category
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__category") }}
+
+      - name: category_order
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__category_order") }}
+
+      - name: client_payroll_report_label
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__client_payroll_report_label") }}
+
+      - name: countries
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__countries") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__description") }}
+
+      - name: employer_cost_type
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__employer_cost_type") }}
+
+      - name: is_adjustable
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__is_adjustable") }}
+
+      - name: is_client_enabled
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__is_client_enabled") }}
+
+      - name: is_deel_enabled
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__is_deel_enabled") }}
+
+      - name: is_global
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__is_global") }}
+
+      - name: is_included_in_g2n_report
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__is_included_in_g2n_report") }}
+
+      - name: is_supported_in_payroll_report
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__is_supported_in_payroll_report") }}
+
+      - name: item_order
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__item_order") }}
+
+      - name: label
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__label") }}
+
+      - name: sub_category
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__sub_category") }}
+
+      - name: sub_category_order
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__sub_category_order") }}
+
+      - name: system_name
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__system_name") }}
+
+      - name: tooltip
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__tooltip") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__type") }}
+
+      - name: unit_of_measure
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__unit_of_measure") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_columns___fivetran_synced") }}

@@ -54,6 +54,8 @@ sources:
       - name: global_ledger_log_details
       - name: global_ledger_log_cycles
       - name: employment_cost_centers
+      - name: payroll_report_sub_categories
+      - name: payroll_report_categories
 
   - name: deel_employment
     database: raw

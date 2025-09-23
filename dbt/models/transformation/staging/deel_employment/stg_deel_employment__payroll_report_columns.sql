@@ -13,6 +13,7 @@ with final as (
         -- IDs
         id as payroll_report_column_id,
         payroll_legal_entity_id,
+        payroll_report_sub_category_id,
 
         -- Strings
         -- no longer in source
