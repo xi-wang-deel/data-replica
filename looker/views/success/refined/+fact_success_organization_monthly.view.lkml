@@ -235,9 +235,9 @@ view: +fact_success_organization_monthly {
     type: string
     sql:
       case
-        when ${data_score} <= 1 then '1. 0 - 1 points'
-        when ${data_score} <= 3 then '2. 1 - 3 points'
-        when ${data_score} <= 5 then '3. 3 - 5 points'
+        when ${data_score_} <= 1 then '1. 0 - 1 points'
+        when ${data_score_} <= 3 then '2. 1 - 3 points'
+        when ${data_score_} <= 5 then '3. 3 - 5 points'
       end
     ;;
   }
@@ -248,9 +248,9 @@ view: +fact_success_organization_monthly {
     type: string
     sql:
       case
-        when ${data_score_2m} <= 1 then '1. 0 - 1 points'
-        when ${data_score_2m} <= 3 then '2. 1 - 3 points'
-        when ${data_score_2m} <= 5 then '3. 3 - 5 points'
+        when ${data_score_2m_} <= 1 then '1. 0 - 1 points'
+        when ${data_score_2m_} <= 3 then '2. 1 - 3 points'
+        when ${data_score_2m_} <= 5 then '3. 3 - 5 points'
       end
     ;;
   }
@@ -261,9 +261,9 @@ view: +fact_success_organization_monthly {
     type: string
     sql:
       case
-        when ${risk_score} < 2 then '1. 0 - 2 points'
-        when ${risk_score} < 3 then '2. 2 - 3 points'
-        when ${risk_score} <= 4 then '3. 3 - 4 points'
+        when ${risk_score_} < 2 then '1. 0 - 2 points'
+        when ${risk_score_} < 3 then '2. 2 - 3 points'
+        when ${risk_score_} <= 4 then '3. 3 - 4 points'
       end
     ;;
   }
@@ -274,9 +274,9 @@ view: +fact_success_organization_monthly {
     type: string
     sql:
       case
-        when ${risk_score_2m} < 2 then '1. 0 - 2 points'
-        when ${risk_score_2m} < 3 then '2. 2 - 3 points'
-        when ${risk_score_2m} <= 4 then '3. 3 - 4 points'
+        when ${risk_score_2m_} < 2 then '1. 0 - 2 points'
+        when ${risk_score_2m_} < 3 then '2. 2 - 3 points'
+        when ${risk_score_2m_} <= 4 then '3. 3 - 4 points'
       end
     ;;
   }
@@ -287,9 +287,9 @@ view: +fact_success_organization_monthly {
     type: string
     sql:
       case
-        when ${tech_stack_score} < 3 then '1. 0 - 3 points'
-        when ${tech_stack_score} < 6 then '2. 3 - 6 points'
-        when ${tech_stack_score} <= 9 then '3. 6 - 9 points'
+        when ${tech_stack_score_} < 3 then '1. 0 - 3 points'
+        when ${tech_stack_score_} < 6 then '2. 3 - 6 points'
+        when ${tech_stack_score_} <= 9 then '3. 6 - 9 points'
       end
     ;;
   }
@@ -300,9 +300,9 @@ view: +fact_success_organization_monthly {
     type: string
     sql:
       case
-        when ${tech_stack_score_2m} < 3 then '1. 0 - 3 points'
-        when ${tech_stack_score_2m} < 6 then '2. 3 - 6 points'
-        when ${tech_stack_score_2m} <= 9 then '3. 6 - 9 points'
+        when ${tech_stack_score_2m_} < 3 then '1. 0 - 3 points'
+        when ${tech_stack_score_2m_} < 6 then '2. 3 - 6 points'
+        when ${tech_stack_score_2m_} <= 9 then '3. 6 - 9 points'
       end
     ;;
   }
@@ -331,11 +331,11 @@ view: +fact_success_organization_monthly {
       case
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'data_score' then ${data_score_group}
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'risk_score' then ${risk_score_group}
-        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'consolidation_score' then ${consolidation_score}
+        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'consolidation_score' then ${consolidation_score_}
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'tech_stack_score' then ${tech_stack_score_group}
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'data_score_2m' then ${data_score_2m_group}
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'risk_score_2m' then ${risk_score_2m_group}
-        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'consolidation_score_2m' then ${consolidation_score_2m}
+        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'consolidation_score_2m' then ${consolidation_score_2m_}
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'tech_stack_score_2m' then ${tech_stack_score_2m_group}
       end
     ;;
@@ -428,7 +428,7 @@ view: +fact_success_organization_monthly {
     group_label: "General Metrics"
     label: "Count Workers Active Start Of Month"
     description: "Number of active workers at the start of the Reporting Month."
-    sql: ${workers_active_start_of_month};;
+    sql: ${workers_active_start_of_month_};;
     type: sum
     value_format_name: decimal_0
   }
@@ -600,7 +600,7 @@ view: +fact_success_organization_monthly {
     group_label: "Churn Metrics"
     label: "Count Workers Churning"
     description: "Number of churning workers on the Reporting Month."
-    sql: ${workers_churn_mom};;
+    sql: ${workers_churn_mom_};;
     type: sum
     value_format_name: decimal_0
   }
@@ -919,7 +919,7 @@ view: +fact_success_organization_monthly {
     group_label: "CS Metrics"
     label: "Count Overdue Invoices"
     description: "Number of overdue invoices due on the Reporting Month."
-    sql: ${overdue_invoices_count};;
+    sql: ${overdue_invoices_count_};;
     type: sum
     value_format_name: decimal_0
   }
@@ -928,7 +928,7 @@ view: +fact_success_organization_monthly {
     group_label: "CS Metrics"
     label: "Amount Overdue Invoices"
     description: "Amount of overdue invoices due on the Reporting Month."
-    sql: ${overdue_invoices_amount};;
+    sql: ${overdue_invoices_amount_};;
     type: sum
     value_format_name: usd_0
   }
@@ -937,7 +937,7 @@ view: +fact_success_organization_monthly {
     group_label: "CS Metrics"
     label: "Count Total Escalations"
     description: "Number of total escalations created on the Reporting Month."
-    sql: ${total_escalations};;
+    sql: ${total_escalations_};;
     type: sum
     value_format_name: decimal_0
   }
@@ -946,7 +946,7 @@ view: +fact_success_organization_monthly {
     group_label: "CS Metrics"
     label: "Count Open Escalations"
     description: "Number of open escalations created on the Reporting Month."
-    sql: ${open_escalations};;
+    sql: ${open_escalations_};;
     type: sum
     value_format_name: decimal_0
   }
@@ -955,7 +955,7 @@ view: +fact_success_organization_monthly {
     group_label: "CS Metrics"
     label: "Count Closed Escalations"
     description: "Number of closed escalations created on the Reporting Month."
-    sql: ${closed_escalations};;
+    sql: ${closed_escalations_};;
     type: sum
     value_format_name: decimal_0
   }
@@ -964,7 +964,7 @@ view: +fact_success_organization_monthly {
     group_label: "CS Metrics"
     label: "Total Time To Close Escalations"
     description: "Total amount of time spent (in days) to close the escalations created on the Reporting Month."
-    sql: ${total_days_to_close};;
+    sql: ${total_days_to_close_};;
     type: sum
     value_format_name: decimal_0
     hidden: yes
@@ -983,7 +983,7 @@ view: +fact_success_organization_monthly {
     group_label: "CS Metrics"
     label: "AVG Engagement Score"
     description: "Average Engagement Score."
-    sql: ${csm_engagement_framework_score} ;;
+    sql: ${csm_engagement_framework_score_} ;;
     type: average
     value_format_name: decimal_2
   }
@@ -992,7 +992,7 @@ view: +fact_success_organization_monthly {
     group_label: "CS Metrics"
     label: "AVG Data Score"
     description: "Average Data Score."
-    sql: ${data_score} ;;
+    sql: ${data_score_} ;;
     type: average
     value_format_name: decimal_1
   }
@@ -1001,7 +1001,7 @@ view: +fact_success_organization_monthly {
     group_label: "CS Metrics"
     label: "AVG Risk Score"
     description: "Average Risk Score."
-    sql: ${risk_score} ;;
+    sql: ${risk_score_} ;;
     type: average
     value_format_name: decimal_1
   }
@@ -1010,7 +1010,7 @@ view: +fact_success_organization_monthly {
     group_label: "CS Metrics"
     label: "AVG Consolidation Score"
     description: "Average Consolidation Score."
-    sql: ${consolidation_score} ;;
+    sql: ${consolidation_score_} ;;
     type: average
     value_format_name: decimal_1
   }
@@ -1019,7 +1019,7 @@ view: +fact_success_organization_monthly {
     group_label: "CS Metrics"
     label: "AVG Tech Stack Score"
     description: "Average Tech Stack Score."
-    sql: ${tech_stack_score} ;;
+    sql: ${tech_stack_score_} ;;
     type: average
     value_format_name: decimal_1
   }

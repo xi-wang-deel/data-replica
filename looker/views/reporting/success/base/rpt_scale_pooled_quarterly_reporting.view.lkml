@@ -121,6 +121,54 @@ view: rpt_scale_pooled_quarterly_reporting {
     value_format_name: decimal_0
   }
 
+  dimension: count_emails_sent_ {
+    label: "Count Emails Sent"
+    type: number
+    sql: ${TABLE}.count_emails_sent ;;
+    description: "Volume of emails sent to the organization in the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_emails_sent_in_quarter_rolling_ {
+    label: "Count Emails Sent in Quarter (Rolling)"
+    type: number
+    sql: ${TABLE}.count_emails_sent_in_quarter_rolling ;;
+    description: "Rolling volume of emails sent to the organization since the beginning of the Reporting Quarter until (and including) the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_emails_opened_ {
+    label: "Count Emails Opened"
+    type: number
+    sql: ${TABLE}.count_emails_opened ;;
+    description: "Volume of emails opened by the organization in the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_emails_opened_in_quarter_rolling_ {
+    label: "Count Emails Opened in Quarter (Rolling)"
+    type: number
+    sql: ${TABLE}.count_emails_opened_in_quarter_rolling ;;
+    description: "Rolling volume of emails opened by the organization since the beginning of the Reporting Quarter until (and including) the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_emails_clicked_ {
+    label: "Count Emails Clicked"
+    type: number
+    sql: ${TABLE}.count_emails_clicked ;;
+    description: "Volume of emails clicked by the organization in the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_emails_clicked_in_quarter_rolling_ {
+    label: "Count Emails Clicked in Quarter (Rolling)"
+    type: number
+    sql: ${TABLE}.count_emails_clicked_in_quarter_rolling ;;
+    description: "Rolling volume of emails clicked by the organization since the beginning of the Reporting Quarter until (and including) the Reporting Month."
+    value_format_name: decimal_0
+  }
+
   dimension: was_scale_pooled_eolq {
     label: "Was Scale Pooled EOLQ"
     type: yesno
@@ -189,6 +237,13 @@ view: rpt_scale_pooled_quarterly_reporting {
     type: yesno
     sql: ${TABLE}.has_churn_main_reason ;;
     description: "Flag indicating if the organization has a churn main reason (only possible if Has Churned)."
+  }
+
+  dimension: has_digital_engagement_in_quarter_rolling {
+    label: "Has Digital Engagement In Quarter (Rolling)"
+    type: yesno
+    sql: ${TABLE}.has_digital_engagement_in_quarter_rolling ;;
+    description: "Flag indicating if the organization has had digital engagement since the beginning of the Reporting Quarter until (and including) the Reporting Month."
   }
 
   dimension_group: locking {

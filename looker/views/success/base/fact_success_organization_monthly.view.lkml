@@ -872,7 +872,7 @@ view: fact_success_organization_monthly {
     description: "Number of days which an Organization needs to have without any activity in Gainsight to be considered as disengaged. It's based on the assigned CSM segment and last month SaaS revenue."
   }
 
-  dimension: csm_engagement_framework_score {
+  dimension: csm_engagement_framework_score_ {
     group_label: "CS Dimensions"
     label: "CSM Engagement Framework Score"
     type: number
@@ -880,7 +880,7 @@ view: fact_success_organization_monthly {
     description: "Classifies the Client's engagement level into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration."
   }
 
-  dimension: csm_engagement_framework_score_2m {
+  dimension: csm_engagement_framework_score_2m_ {
     group_label: "CS Dimensions"
     label: "CSM Engagement Framework Score 2M"
     type: number
@@ -904,7 +904,7 @@ view: fact_success_organization_monthly {
     description: "Number of days between the the engagement qualifying activity recorded in Gainsight that is not of type 'Email', before the reporting date."
   }
 
-  dimension: data_score {
+  dimension: data_score_ {
     group_label: "CS Dimensions"
     label: "Data Score"
     type: number
@@ -913,7 +913,7 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: data_score_2m {
+  dimension: data_score_2m_ {
     group_label: "CS Dimensions"
     label: "Data Score 2M"
     type: number
@@ -922,7 +922,7 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: risk_score {
+  dimension: risk_score_ {
     group_label: "CS Dimensions"
     label: "Risk Score"
     type: number
@@ -931,7 +931,7 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: risk_score_2m {
+  dimension: risk_score_2m_ {
     group_label: "CS Dimensions"
     label: "Risk Score 2M"
     type: number
@@ -940,7 +940,7 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: consolidation_score {
+  dimension: consolidation_score_ {
     group_label: "CS Dimensions"
     label: "Consolidation Score"
     type: number
@@ -949,7 +949,7 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: consolidation_score_2m {
+  dimension: consolidation_score_2m_ {
     group_label: "CS Dimensions"
     label: "Consolidation Score 2M"
     type: number
@@ -958,7 +958,7 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: tech_stack_score {
+  dimension: tech_stack_score_ {
     group_label: "CS Dimensions"
     label: "Tech Stack Score"
     type: number
@@ -967,7 +967,7 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: tech_stack_score_2m {
+  dimension: tech_stack_score_2m_ {
     group_label: "CS Dimensions"
     label: "Tech Stack Score 2M"
     type: number
@@ -992,34 +992,7 @@ view: fact_success_organization_monthly {
     description: "Number of points required to reach golden status."
   }
 
-  dimension: num_saas_generating_primary_products {
-    group_label: "Organization Dimensions"
-    label: "Num SaaS Generating Primary Products"
-    type: number
-    sql: ${TABLE}.num_saas_generating_primary_products ;;
-    description: "Number of SaaS revenue generating primary products increased when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months."
-  }
-
-  dimension: overdue_invoices_count {
-    group_label: "CS Dimensions"
-    label: "Count Overdue Invoices"
-    type: number
-    sql: ${TABLE}.overdue_invoices_count ;;
-    description: "Count of overdue invoices (due date in the reporting month)."
-    hidden: yes
-  }
-
-  dimension: overdue_invoices_amount {
-    group_label: "CS Dimensions"
-    label: "Amount Overdue Invoices"
-    type: number
-    sql: ${TABLE}.overdue_invoices_amount ;;
-    description: "Amount in USD of overdue invoices (due date in the reporting month)."
-    value_format_name: usd_0
-    hidden: yes
-  }
-
-  dimension: total_escalations {
+  dimension: total_escalations_ {
     group_label: "CS Dimensions"
     label: "Total Escalations"
     type: number
@@ -1027,7 +1000,7 @@ view: fact_success_organization_monthly {
     description: "Total count of escalations."
   }
 
-  dimension: total_escalations_1m {
+  dimension: total_escalations_1m_ {
     group_label: "CS Dimensions"
     label: "Total Escalations 1M"
     type: number
@@ -1035,7 +1008,7 @@ view: fact_success_organization_monthly {
     description: "Total count of escalations created in the previous Reporting Month."
   }
 
-  dimension: total_escalations_2m {
+  dimension: total_escalations_2m_ {
     group_label: "CS Dimensions"
     label: "Total Escalations 2M"
     type: number
@@ -1043,7 +1016,7 @@ view: fact_success_organization_monthly {
     description: "Total count of escalations created 2 months prior to the Reporting Month."
   }
 
-  dimension: total_escalations_3m {
+  dimension: total_escalations_3m_ {
     group_label: "CS Dimensions"
     label: "Total Escalations 3M"
     type: number
@@ -1051,7 +1024,7 @@ view: fact_success_organization_monthly {
     description: "Total count of escalations created 3 months prior to the Reporting Month."
   }
 
-  dimension: open_escalations {
+  dimension: open_escalations_ {
     group_label: "CS Dimensions"
     label: "Open Escalations"
     type: number
@@ -1060,7 +1033,7 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: closed_escalations {
+  dimension: closed_escalations_ {
     group_label: "CS Dimensions"
     label: "Closed Escalations"
     type: number
@@ -1069,7 +1042,7 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: total_days_to_close {
+  dimension: total_days_to_close_ {
     group_label: "CS Dimensions"
     label: "Total Days to Close"
     type: number
@@ -1078,148 +1051,13 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: avg_days_to_close {
+  dimension: avg_days_to_close_ {
     group_label: "CS Dimensions"
     label: "AVG Days to Close"
     type: number
     sql: ${TABLE}.avg_days_to_close ;;
     description: "Average number of days that it takes to close an escalation (average difference between sla_starting_timer and resolved_at)."
     hidden: yes
-  }
-
-  dimension: workers_active_start_of_month {
-    group_label: "Organization Dimensions"
-    label: "Workers Active Start of Month"
-    type: number
-    sql: ${TABLE}.workers_active_start_of_month ;;
-    description: "The number of workers which are active at the start of the reporting month."
-  }
-
-  dimension: workers_at_risk_mom {
-    group_label: "Organization Dimensions"
-    label: "Workers At Risk MoM"
-    type: number
-    sql: ${TABLE}.workers_at_risk_mom ;;
-    description: "Number of workers marked as at risk this month, based on stopping SaaS revenue generation for the first month. Compared to the previous month."
-  }
-
-  dimension: workers_churn_mom {
-    group_label: "Organization Dimensions"
-    label: "Workers Churn MoM"
-    type: number
-    sql: ${TABLE}.workers_churn_mom ;;
-    description: "Number of workers who churned this month, defined as two consecutive months without SaaS revenue. Compared to the previous month."
-  }
-
-  dimension: workers_flat_mom {
-    group_label: "Organization Dimensions"
-    label: "Workers Flat MoM"
-    type: number
-    sql: ${TABLE}.workers_flat_mom ;;
-    description: "Number of workers with the same product compared to the previous month."
-  }
-
-  dimension: workers_upgrade_mom {
-    group_label: "Organization Dimensions"
-    label: "Workers Upgrade MoM"
-    type: number
-    sql: ${TABLE}.workers_upgrade_mom ;;
-    description: "Number of workers who upgraded to a product with higher weight (e.g., IC to EOR) this month. Compared to the previous month."
-  }
-
-  dimension: workers_downgrade_mom {
-    group_label: "Organization Dimensions"
-    label: "Workers Downgrade MoM"
-    type: number
-    sql: ${TABLE}.workers_downgrade_mom ;;
-    description: "Number of workers who downgraded to a product with lower weight (e.g., EOR to IC) this month. Compared to the previous month."
-  }
-
-  dimension: workers_new_business_mom {
-    group_label: "Organization Dimensions"
-    label: "Workers New Business MoM"
-    type: number
-    sql: ${TABLE}.workers_new_business_mom ;;
-    description: "Number of workers categorized as new business this month, based on generating their first SaaS revenue. Compared to the previous month."
-  }
-
-  dimension: workers_return_mom {
-    group_label: "Organization Dimensions"
-    label: "Workers Return MoM"
-    type: number
-    sql: ${TABLE}.workers_return_mom ;;
-    description: "Number of workers whose product activity resumed this month after previously being at risk. Compared to the previous month."
-  }
-
-  dimension: workers_win_back_mom {
-    group_label: "Organization Dimensions"
-    label: "Workers Win Back MoM"
-    type: number
-    sql: ${TABLE}.workers_win_back_mom ;;
-    description: "Number of workers whose product activity resumed this month after previously being marked as churned. Compared to the previous month."
-  }
-
-  dimension: mrr_at_risk_workers_mom {
-    group_label: "Organization Dimensions"
-    label: "MRR At Risk Workers MoM"
-    type: number
-    sql: ${TABLE}.mrr_at_risk_workers_mom ;;
-    description: "MRR flagged as at risk, reflecting revenue from workers at risk of churn compared to the previous month."
-    value_format_name: usd_0
-  }
-
-  dimension: mrr_churned_workers_mom {
-    group_label: "Organization Dimensions"
-    label: "MRR Churned Workers MoM"
-    type: number
-    sql: ${TABLE}.mrr_churned_workers_mom ;;
-    description: "MRR lost due to workers who churned."
-    value_format_name: usd_0
-  }
-
-  dimension: mrr_contracted_workers_mom {
-    group_label: "Organization Dimensions"
-    label: "MRR Contracted Workers MoM"
-    type: number
-    sql: ${TABLE}.mrr_contracted_workers_mom ;;
-    description: "MRR reduction from current workers, indicating a decrease in revenue compared to the previous month."
-    value_format_name: usd_0
-  }
-
-  dimension: mrr_expanded_workers_mom {
-    group_label: "Organization Dimensions"
-    label: "MRR Expanded Workers MoM"
-    type: number
-    sql: ${TABLE}.mrr_expanded_workers_mom ;;
-    description: "MRR expansion among existing workers, reflecting growth in revenue compared to the previous month."
-    value_format_name: usd_0
-  }
-
-  dimension: mrr_new_workers_mom {
-    group_label: "Organization Dimensions"
-    label: "MRR New Workers MoM"
-    type: number
-    sql: ${TABLE}.mrr_new_workers_mom ;;
-    description: "MRR gained from new business, reflecting revenue from new workers compared to the previous month."
-    value_format_name: usd_0
-  }
-
-  dimension: mrr_returned_workers_mom {
-    group_label: "Organization Dimensions"
-    label: "MRR Returned Workers MoM"
-    type: number
-    sql: ${TABLE}.mrr_returned_workers_mom ;;
-    description: "MRR returned, reflecting revenue from workers who returned to active status this month after previously being at risk."
-    value_format_name: usd_0
-  }
-
-  dimension: mrr_won_back_workers_mom {
-    group_label: "Organization Dimensions"
-    label: "MRR Won Back Workers MoM"
-    type: number
-    sql: ${TABLE}.mrr_won_back_workers_mom ;;
-    description: "MRR regained from workers who were won back."
-    value_format_name: usd_0
   }
 
   dimension: avg_csat_score_ {
@@ -1237,6 +1075,204 @@ view: fact_success_organization_monthly {
     type: number
     sql: ${TABLE}.avg_csat_score_2m ;;
     description: "Rolling average (6 months) CSAT score (1 - 5) for the organization, based on all survey answers submitted up to 2 months prior to the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: num_saas_generating_primary_products_ {
+    group_label: "Organization Dimensions"
+    label: "Num SaaS Generating Primary Products"
+    type: number
+    sql: ${TABLE}.num_saas_generating_primary_products ;;
+    description: "Number of SaaS revenue generating primary products increased when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months."
+  }
+
+  dimension: overdue_invoices_count_ {
+    group_label: "CS Dimensions"
+    label: "Count Overdue Invoices"
+    type: number
+    sql: ${TABLE}.overdue_invoices_count ;;
+    description: "Count of overdue invoices (due date in the reporting month)."
+    hidden: yes
+  }
+
+  dimension: overdue_invoices_amount_ {
+    group_label: "CS Dimensions"
+    label: "Amount Overdue Invoices"
+    type: number
+    sql: ${TABLE}.overdue_invoices_amount ;;
+    description: "Amount in USD of overdue invoices (due date in the reporting month)."
+    value_format_name: usd_0
+    hidden: yes
+  }
+
+  dimension: workers_active_start_of_month_ {
+    group_label: "Organization Dimensions"
+    label: "Workers Active Start of Month"
+    type: number
+    sql: ${TABLE}.workers_active_start_of_month ;;
+    description: "The number of workers which are active at the start of the reporting month."
+  }
+
+  dimension: workers_at_risk_mom_ {
+    group_label: "Organization Dimensions"
+    label: "Workers At Risk MoM"
+    type: number
+    sql: ${TABLE}.workers_at_risk_mom ;;
+    description: "Number of workers marked as at risk this month, based on stopping SaaS revenue generation for the first month. Compared to the previous month."
+  }
+
+  dimension: workers_churn_mom_ {
+    group_label: "Organization Dimensions"
+    label: "Workers Churn MoM"
+    type: number
+    sql: ${TABLE}.workers_churn_mom ;;
+    description: "Number of workers who churned this month, defined as two consecutive months without SaaS revenue. Compared to the previous month."
+  }
+
+  dimension: workers_flat_mom_ {
+    group_label: "Organization Dimensions"
+    label: "Workers Flat MoM"
+    type: number
+    sql: ${TABLE}.workers_flat_mom ;;
+    description: "Number of workers with the same product compared to the previous month."
+  }
+
+  dimension: workers_upgrade_mom_ {
+    group_label: "Organization Dimensions"
+    label: "Workers Upgrade MoM"
+    type: number
+    sql: ${TABLE}.workers_upgrade_mom ;;
+    description: "Number of workers who upgraded to a product with higher weight (e.g., IC to EOR) this month. Compared to the previous month."
+  }
+
+  dimension: workers_downgrade_mom_ {
+    group_label: "Organization Dimensions"
+    label: "Workers Downgrade MoM"
+    type: number
+    sql: ${TABLE}.workers_downgrade_mom ;;
+    description: "Number of workers who downgraded to a product with lower weight (e.g., EOR to IC) this month. Compared to the previous month."
+  }
+
+  dimension: workers_new_business_mom_ {
+    group_label: "Organization Dimensions"
+    label: "Workers New Business MoM"
+    type: number
+    sql: ${TABLE}.workers_new_business_mom ;;
+    description: "Number of workers categorized as new business this month, based on generating their first SaaS revenue. Compared to the previous month."
+  }
+
+  dimension: workers_return_mom_ {
+    group_label: "Organization Dimensions"
+    label: "Workers Return MoM"
+    type: number
+    sql: ${TABLE}.workers_return_mom ;;
+    description: "Number of workers whose product activity resumed this month after previously being at risk. Compared to the previous month."
+  }
+
+  dimension: workers_win_back_mom_ {
+    group_label: "Organization Dimensions"
+    label: "Workers Win Back MoM"
+    type: number
+    sql: ${TABLE}.workers_win_back_mom ;;
+    description: "Number of workers whose product activity resumed this month after previously being marked as churned. Compared to the previous month."
+  }
+
+  dimension: mrr_at_risk_workers_mom_ {
+    group_label: "Organization Dimensions"
+    label: "MRR At Risk Workers MoM"
+    type: number
+    sql: ${TABLE}.mrr_at_risk_workers_mom ;;
+    description: "MRR flagged as at risk, reflecting revenue from workers at risk of churn compared to the previous month."
+    value_format_name: usd_0
+  }
+
+  dimension: mrr_churned_workers_mom_ {
+    group_label: "Organization Dimensions"
+    label: "MRR Churned Workers MoM"
+    type: number
+    sql: ${TABLE}.mrr_churned_workers_mom ;;
+    description: "MRR lost due to workers who churned."
+    value_format_name: usd_0
+  }
+
+  dimension: mrr_contracted_workers_mom_ {
+    group_label: "Organization Dimensions"
+    label: "MRR Contracted Workers MoM"
+    type: number
+    sql: ${TABLE}.mrr_contracted_workers_mom ;;
+    description: "MRR reduction from current workers, indicating a decrease in revenue compared to the previous month."
+    value_format_name: usd_0
+  }
+
+  dimension: mrr_expanded_workers_mom_ {
+    group_label: "Organization Dimensions"
+    label: "MRR Expanded Workers MoM"
+    type: number
+    sql: ${TABLE}.mrr_expanded_workers_mom ;;
+    description: "MRR expansion among existing workers, reflecting growth in revenue compared to the previous month."
+    value_format_name: usd_0
+  }
+
+  dimension: mrr_new_workers_mom_ {
+    group_label: "Organization Dimensions"
+    label: "MRR New Workers MoM"
+    type: number
+    sql: ${TABLE}.mrr_new_workers_mom ;;
+    description: "MRR gained from new business, reflecting revenue from new workers compared to the previous month."
+    value_format_name: usd_0
+  }
+
+  dimension: mrr_returned_workers_mom_ {
+    group_label: "Organization Dimensions"
+    label: "MRR Returned Workers MoM"
+    type: number
+    sql: ${TABLE}.mrr_returned_workers_mom ;;
+    description: "MRR returned, reflecting revenue from workers who returned to active status this month after previously being at risk."
+    value_format_name: usd_0
+  }
+
+  dimension: mrr_won_back_workers_mom_ {
+    group_label: "Organization Dimensions"
+    label: "MRR Won Back Workers MoM"
+    type: number
+    sql: ${TABLE}.mrr_won_back_workers_mom ;;
+    description: "MRR regained from workers who were won back."
+    value_format_name: usd_0
+  }
+
+  dimension: count_csqls_generated_ {
+    group_label: "CS Dimensions"
+    label: "Count CSQLs Generated"
+    type: number
+    sql: ${TABLE}.count_csqls_generated ;;
+    description: "Volume of Customer Success Qualified Leads (CSQLs) generated for the organization in the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_emails_sent_ {
+    group_label: "CS Dimensions"
+    label: "Count Emails Sent"
+    type: number
+    sql: ${TABLE}.count_emails_sent ;;
+    description: "Volume of emails sent to the organization in the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_emails_opened_ {
+    group_label: "CS Dimensions"
+    label: "Count Emails Opened"
+    type: number
+    sql: ${TABLE}.count_emails_opened ;;
+    description: "Volume of emails opened by the organization in the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_emails_clicked_ {
+    group_label: "CS Dimensions"
+    label: "Count Emails Clicked"
+    type: number
+    sql: ${TABLE}.count_emails_clicked ;;
+    description: "Volume of emails clicked by the organization in the Reporting Month."
     value_format_name: decimal_0
   }
 
