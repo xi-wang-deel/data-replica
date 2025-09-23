@@ -8,12 +8,7 @@
     tags = ['hourly']
 ) }}
 
-with third_parties as (
-    select *
-    from {{ ref('int_third_parties') }}
-),
-
-final as (
+with final as (
     select
         -- IDs
         unique_key,
@@ -46,6 +41,8 @@ final as (
         -- Numerics
 
         -- Booleans
+        is_archived,
+        is_mandatory_for_all_entities,
 
         -- Dates
 
@@ -53,7 +50,7 @@ final as (
         created_at,
         updated_at
 
-    from third_parties
+    from {{ ref('int_third_parties') }}
 )
 
 select *

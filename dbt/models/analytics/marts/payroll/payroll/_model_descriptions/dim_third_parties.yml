@@ -115,3 +115,11 @@ models:
       - name: province_state
         description: |
           {{ doc("dim_third_parties__province_state") }}
+
+      - name: is_archived
+        description: |
+          {{ doc("int_third_parties__is_archived") }}
+
+      - name: is_mandatory_for_all_entities
+        description: |
+          {{ doc("int_third_parties__is_mandatory_for_all_entities") }}          
