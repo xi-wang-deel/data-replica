@@ -1,7 +1,11 @@
 -- base_jira_deel__field_history.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
+    unique_key = 'unique_pk_id',
+    on_schema_change = 'sync_all_columns',
+    transient = false,
+    strategy = 'delete+insert',
     schema = 'ops',
     tags = ['jira']
 ) }}
@@ -10,6 +14,16 @@ with issue_field_history as ( -- noqa: PRS
     select *
     from {{ ref('stg_jira_deel__issue_field_history') }} -- noqa: PRS
 ),
+
+-- Incremental logic to only get issues that have had a change since last run
+{% if is_incremental() %}
+    issue_latest_change as (
+        select issue_id
+        from issue_field_history
+        group by issue_id
+        having max(field_updated_at) > (select max(t.field_updated_at) from {{ this }} as t)
+    ),
+{% endif %}
 
 issue as (
     select *
@@ -115,7 +129,14 @@ joins as (
             ) as field_name_sequence_order_desc
 
     from
-        issue_field_history as field_history
+        -- Incremental logic to only get issues that have had a change since last run
+        {% if is_incremental() %}
+            issue_latest_change as latest_change
+            inner join issue_field_history as field_history
+                on latest_change.issue_id = field_history.issue_id
+        {% else %}
+            issue_field_history as field_history
+        {% endif %}
         inner join issue as issues -- filter out fivetran deleted issues
             on field_history.issue_id = issues.issue_id
         left join field as field
