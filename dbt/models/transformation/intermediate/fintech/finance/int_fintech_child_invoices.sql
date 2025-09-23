@@ -540,7 +540,9 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
                     'NETX_FEE',
                     'GENERIC_ONE_OFF',
                     'MANAGED_HR',
-                    'GP_FEE'
+                    'GP_FEE',
+                    'DEEL_IT_SERVICE',
+                    'DEEL_ATS'
                 )
             )
             or (ci.type in ('PEO')) /* This is not 100% fees*/
