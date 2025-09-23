@@ -55,6 +55,7 @@ movements as (
             on e.event_ending_value_raw::string = linked.ticket_id::string
     where
         e.is_movement_event_category
+    qualify (row_number() over (partition by linked_ticket_id order by movement_ended_at desc)) = 1
 ),
 
 flag_events_after_escalation as (
@@ -147,7 +148,6 @@ final as (
         events.is_movement_event_category,
         events.is_support_case_event,
         events.is_duplication
-
 
     from flag_events_after_escalation as events
 
