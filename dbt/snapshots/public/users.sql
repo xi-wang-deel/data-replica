@@ -12,8 +12,10 @@
 }}
 
 select
-    {{ dbt_utils.star(source('deel_public', 'users')) }}
+    {{ dbt_utils.star(source('deel_public_stream', 'users')) }},
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'users') }}
+    {{ source('deel_public_stream', 'users') }}
 
 {% endsnapshot %}

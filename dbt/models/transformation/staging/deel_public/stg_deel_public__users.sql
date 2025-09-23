@@ -45,16 +45,16 @@ with final as (
         attempts,
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
-        verifiedat as verified_at,
-        loggedoutat as logged_out_at,
-        resettedat as resetted_at,
-        password_changed_at,
-        backup_email_verified_at
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        verifiedat::timestamp_tz as verified_at,
+        loggedoutat::timestamp_tz as logged_out_at,
+        resettedat::timestamp_tz as resetted_at,
+        password_changed_at::timestamp_tz as password_changed_at,
+        backup_email_verified_at::timestamp_tz as backup_email_verified_at
 
-    from {{ source('deel_public', 'users') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'users') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -133,7 +133,6 @@ sources:
       - name: termination_reasons
       - name: termination_impacts
       - name: transaction
-      - name: users
       - name: withdrawal
       - name: withdraw_method
       - name: workstatements
@@ -170,7 +169,6 @@ sources:
       - name: worker_document_files
       - name: files
       - name: worker_document_requirements
-      - name: user_devices
       - name: benefits
       - name: contract_action_events
       - name: eor_employee_onboarding_state_logs
@@ -191,7 +189,6 @@ sources:
       - name: dpaagreements
       - name: wav_review_requests
       - name: contract_variable_compensations
-      - name: variable_compensations_work_statements
       - name: templates
       - name: worker_document_acknowledgements
       - name: worker_document_views
@@ -354,7 +351,6 @@ sources:
       - name: scope_generations
       - name: organization_workforce_sizes
       - name: organization_workforce_size_updates
-      - name: variable_compensations_contracts
       - name: cor_provider_signature_events
       - name: my_sales_arrs
       - name: my_sales_bookings
@@ -370,7 +366,6 @@ sources:
       - name: hris_organization_users
       - name: mobile_mfa_devices
       - name: mobile_mfa_login_sessions
-      - name: verification_letter_organization_settings
       - name: contract_copies
       - name: paymentadjustment
       - name: tasks

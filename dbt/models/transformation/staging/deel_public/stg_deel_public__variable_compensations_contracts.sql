@@ -22,19 +22,19 @@ with final as (
         -- Numerics
 
         -- Booleans
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        _fivetran_synced
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_public', 'variable_compensations_contracts') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'variable_compensations_contracts') }}
+    where "_meta/op" != 'd'
 )
 
 select *

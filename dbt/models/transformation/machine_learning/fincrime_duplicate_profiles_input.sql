@@ -1,3 +1,4 @@
+-- fincrime_duplicate_profiles_input
 {{ config(
     materialized = 'table',
     unique_key = 'profile_id',
@@ -17,7 +18,7 @@ with attackers_ids as (
 attackers_ids_20230903 as (
     select id as user_id
     from
-        {{ source('deel_public', 'users') }}
+        {{ source('deel_public_stream', 'users') }}
     where
         blocked_comment = 'blocked by Mor 20230903 spamming'
 ),
@@ -77,7 +78,7 @@ contract_info as (
     where worker_profile_id > 0
     group by worker_profile_id
 
-    union
+    union all
 
     select
         client_profile_id as profile_id,

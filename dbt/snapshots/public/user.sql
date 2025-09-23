@@ -15,9 +15,9 @@ select
     email,
     password_digest,
     salt,
-    verifiedat as verified_at,
-    loggedoutat as logged_out_at,
-    resettedat as resetted_at,
+    verifiedat::timestamp_tz as verified_at,
+    loggedoutat::timestamp_tz as logged_out_at,
+    resettedat::timestamp_tz as resetted_at,
     firebase,
     normalizedemail as normalized_email,
     blocked as is_blocked,
@@ -28,21 +28,21 @@ select
     fingerprint as finger_print,
     totpsecret as totp_secret,
     affiliate,
-    reasonblocked as reason_blocked,
+    null::varchar as reason_blocked,
     attempts,
-    createdat as created_at,
-    updatedat as updated_at,
+    createdat::timestamp_tz as created_at,
+    updatedat::timestamp_tz as updated_at,
     totpretry as totp_retry,
     can_fallback_to_email_otp,
-    password_changed_at,
+    password_changed_at::timestamp_tz as password_changed_at,
     lastlogindata,
     backup_email,
     is_backup_email_verified,
-    backup_email_verified_at,
+    backup_email_verified_at::timestamp_tz as backup_email_verified_at,
     is_backup_email_enabled,
-    _fivetran_deleted,
-    _fivetran_synced
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'users') }}
+    {{ source('deel_public_stream', 'users') }}
 
 {% endsnapshot %}
