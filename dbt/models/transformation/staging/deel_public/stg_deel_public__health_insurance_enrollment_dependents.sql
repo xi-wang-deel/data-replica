@@ -24,19 +24,19 @@ with final as (
         relationship,
 
         -- Numerics
-        price_when_subscribed,
+        try_to_number(price_when_subscribed::varchar) as price_when_subscribed,
 
         -- Dates
         next_invoicing_date,
         birthdate,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'health_insurance_enrollment_dependents') }}
+    from {{ source('deel_public_stream', 'health_insurance_enrollment_dependents') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

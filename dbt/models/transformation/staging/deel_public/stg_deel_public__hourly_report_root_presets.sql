@@ -23,13 +23,13 @@ with final as (
         attachment_filename,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        attachment_updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        attachment_updated_at::timestamp_tz as attachment_updated_at
 
-    from {{ source('deel_public', 'hourly_report_root_presets') }}
+    from {{ source('deel_public_stream', 'hourly_report_root_presets') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

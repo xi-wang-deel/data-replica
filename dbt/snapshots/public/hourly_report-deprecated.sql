@@ -52,6 +52,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from
-    {{ source('deel_public', 'hourly_report') }}
+    {{ source('deel_public_stream', 'hourly_report') }}
 
 {% endsnapshot %}

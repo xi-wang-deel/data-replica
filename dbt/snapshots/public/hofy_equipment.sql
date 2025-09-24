@@ -28,10 +28,10 @@ select
     collection_requested_at,
     delivered_at,
     cast(null as timestamptz) as deleted_at,
-    _fivetran_deleted,
+    "_meta/op" = 'd' as _fivetran_deleted,
     _fivetran_synced
 from
-    {{ source('deel_public', 'hofy_equipments') }}
+    {{ source('deel_public_stream', 'hofy_equipments') }}
 
 
 {% endsnapshot %}

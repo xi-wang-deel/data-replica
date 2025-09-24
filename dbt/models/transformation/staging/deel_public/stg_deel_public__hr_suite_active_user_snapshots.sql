@@ -27,17 +27,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        recorded_at,
-        calculation_requested_at,
-        created_at,
-        updated_at,
-        _fivetran_synced
+        recorded_at::timestamp_tz as recorded_at,
+        calculation_requested_at::timestamp_tz as calculation_requested_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'hr_suite_active_user_snapshots') }}
+    from {{ source('deel_public_stream', 'hr_suite_active_user_snapshots') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__hr_suite_organization_configurations
+    config:
+      group: deelhr_engage_onboarding
     description:  |
         Data Owner: Orest Tokovenko, Platform & HR
         Slack Channel ID: C05B5SLE8CX

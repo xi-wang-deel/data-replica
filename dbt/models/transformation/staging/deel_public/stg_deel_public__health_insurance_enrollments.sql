@@ -25,23 +25,23 @@ with final as (
         plan_type,
 
         -- Numerics
-        price_when_subscribed,
+        try_to_number(price_when_subscribed::varchar) as price_when_subscribed,
 
         -- Booelans
         is_worldwide,
 
         -- Dates
         next_invoicing_date,
-        start_date,
+        start_date::timestamp_tz as start_date,
 
         -- Timestamps
-        cancelled_at,
-        created_at,
-        updated_at
+        cancelled_at::timestamp_tz as cancelled_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'health_insurance_enrollments') }}
+    from {{ source('deel_public_stream', 'health_insurance_enrollments') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

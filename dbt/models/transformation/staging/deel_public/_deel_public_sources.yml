@@ -60,10 +60,9 @@ sources:
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers
-      - name: hourly_report
-      - name: hofy_equipments
       - name: new_hris_profile_demographics
       - name: ic_contract_hiring_objectives
+      - name: hris_assignments
       - name: invoice
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions
@@ -243,8 +242,6 @@ sources:
       - name: fee_balance_transactions
       - name: g2n_report_items_variances
       - name: g2n_report_items_variance_explanations
-      - name: hourly_report_presets
-      - name: hourly_report_root_presets
       - name: engage_billings
       - name: g2n_report_items_variance_automated_explanations
       - name: roles
@@ -253,7 +250,6 @@ sources:
       - name: organization_audit_events
       - name: organization_main_pocs
       - name: ready_reports_templates
-      - name: hris_assignments
       - name: pricing_ic_contract
       - name: ic_organization_settings
       - name: country_assignments
@@ -262,7 +258,6 @@ sources:
       - name: legal_entity_profiles
       - name: contract_premium_event
       - name: employees_files
-      - name: hr_suite_organization_configurations
       - name: organization_slack_settings
       - name: gp_invoice_inputs
       - name: my_sales_snowflake_audits
@@ -273,14 +268,12 @@ sources:
       - name: etl_jobs
       - name: wallet_transactions
       - name: wallets
-      - name: hr_suite_active_user_snapshots
       - name: profile_tasks
       - name: payroll_funding
       - name: pricing_peo
       - name: legal_entity_key_events
       - name: organization_christmas_early_payout
       - name: shield_questionnaire_assessments
-      - name: health_insurance_enrollments
       - name: equity_grants
       - name: equity_grant_profiles
       - name: cor_mutual_termination_agreements
@@ -292,7 +285,6 @@ sources:
       - name: skill_options
       - name: implementation_monday_boards
       - name: implementation_monday_tasks
-      - name: hiring_salary_insight_reports
       - name: implementation_tasks
       - name: implementation_steps
       - name: shield_taxes
@@ -321,7 +313,6 @@ sources:
       - name: contract_work_location_addresses
       - name: mass_upload_history_items
       - name: equity_onboarding_trackers
-      - name: health_insurance_enrollment_dependents
       - name: white_label_custom_domain_requests
       - name: my_sales_ops_workbench_extras
       - name: mass_upload_histories

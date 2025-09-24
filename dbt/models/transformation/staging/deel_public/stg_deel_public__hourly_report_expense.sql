@@ -35,27 +35,27 @@ with final as (
         delete_reason,
 
         -- Numerics
-        bonus as bonus_amount,
-        amount,
-        total,
-        revenue,
-        deel_commission,
+        try_to_number(bonus::varchar) as bonus_amount,
+        amount as amount,
+        try_to_number(total::varchar) as total,
+        try_to_number(revenue::varchar) as revenue,
+        try_to_number(deel_commission::varchar) as deel_commission,
 
         -- Booleans
         confirmed as is_confirmed,
 
         -- Dates
         -- Timestamps
-        "WHEN" as reported_at,
-        reviewed_at,
-        created_at,
-        deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced,
+        "when"::timestamp_ntz as reported_at,
+        reviewed_at::timestamp_tz as reviewed_at,
+        created_at::timestamp_tz as created_at,
+        deleted_at::timestamp_tz as deleted_at,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        accounting_integrations_data
-    from {{ source('deel_public', 'hourly_report') }}
+        null::variant as accounting_integrations_data
+    from {{ source('deel_public_stream', 'hourly_report') }}
     where lower(type) = 'expense'
 )
 

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__hourly_report_expense
+    config:
+      group: payments
     description: |
       Data Owner: Yujun Liu, Embedded Payroll & Global Payroll
 

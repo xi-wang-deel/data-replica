@@ -26,32 +26,32 @@ with final as (
         invoice_report_category_id,
         service_report_id,
 
-        "WHEN",
+        "when" as "WHEN",
         confirmed,
         description,
         status,
 
-        bonus,
+        try_to_number(bonus::varchar) as bonus,
         amount,
-        total,
-        revenue,
+        try_to_number(total::varchar) as total,
+        try_to_number(revenue::varchar) as revenue,
         currency,
 
         filename,
         deel_commission,
         title,
         review_reason,
-        reviewed_at,
+        reviewed_at::timestamp_tz as reviewed_at,
         type,
-        accounting_integrations_data,
+        null::variant as accounting_integrations_data,
 
-        created_at,
+        created_at::timestamp_ntz as created_at,
         delete_reason,
-        deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        deleted_at::timestamp_ntz as deleted_at,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
     from
-        {{ source('deel_public', 'hourly_report') }}
+        {{ source('deel_public_stream', 'hourly_report') }}
 )
 
 select *

@@ -28,18 +28,18 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        monthly_invoicing_start_date,
-        created_at,
-        updated_at,
-        collection_requested_at,
-        delivered_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        monthly_invoicing_start_date::timestamp_tz as monthly_invoicing_start_date,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        collection_requested_at::timestamp_tz as collection_requested_at,
+        delivered_at::timestamp_tz as delivered_at,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'hofy_equipments') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hofy_equipments') }}
+    where "_meta/op" != 'd'
 )
 
 select *
