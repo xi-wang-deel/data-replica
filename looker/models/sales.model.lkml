@@ -15,6 +15,7 @@ include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
 include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
 include: "/looker/views/core/*/*fact_saas_fees.view.lkml"
@@ -133,17 +134,23 @@ explore: outreach_calls {
 
 explore: enrichment_data {
   label: "Enrichment Data"
-  view_label: ">> 1.0.Salesforce Accounts"
-  from: salesforce_accounts
+  view_label: ">> 1.0.Client Intelligence Accounts"
+  from: client_intelligence_account
+ join: salesforce_accounts {
+    view_label: "1.1. Salesforce Account"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${salesforce_accounts.account_id} = ${enrichment_data.account_id} ;;
+  }
 
   join: dim_account_enriched {
-    view_label: "1.1. Account Enrichment"
+    view_label: "1.2. Account Enrichment"
     type: left_outer
     relationship: one_to_one
     sql_on: ${dim_account_enriched.account_id} = ${enrichment_data.account_id} ;;
   }
   join: dim_account_country_enriched {
-    view_label: "1.2. Account Country Enrichment"
+    view_label: "1.3. Account Country Enrichment"
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_account_enriched.account_id} = ${dim_account_country_enriched.account_id} ;;
@@ -152,8 +159,13 @@ explore: enrichment_data {
     view_label: "2.1. Contact Enrichment"
     type: full_outer
     relationship: one_to_many
-    sql_on: ${dim_account_enriched.account_id} = ${dim_account_user_enriched.account_id}
-    and ${dim_account_country_enriched.country_name} = ${dim_account_user_enriched.country_enriched} ;;
+    sql_on: ${dim_account_enriched.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+  join: salesforce_users {
+    view_label: "3.0. Account Owner"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${salesforce_users.user_id} = ${salesforce_accounts.account_owner_id_current} ;;
   }
   }
 

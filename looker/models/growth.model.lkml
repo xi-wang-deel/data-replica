@@ -20,7 +20,6 @@ include: "/looker/views/connectivity/growth/*/*fact_referral_invitations.view.lk
 include: "/looker/views/connectivity/growth/*/*fact_growth_leads.view.lkml"
 include: "/looker/views/connectivity/growth/*/*fact_compliance_newsletter_subscriptions.view.lkml"
 
-
 ################
 #---EXPLORES---#
 ################
