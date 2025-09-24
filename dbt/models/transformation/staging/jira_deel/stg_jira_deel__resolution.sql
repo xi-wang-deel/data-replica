@@ -30,6 +30,7 @@ with final as (
 
     from
         {{ source('jira_stream', 'issue_resolutions') }}
+    where id is not null --temp fix
 )
 
 select *
