@@ -33,8 +33,4 @@ sources:
       - name: calcom_organizations
       - name: scheduled_interviews
       - name: activities
-
-  - name: deel_ats
-    database: raw
-    tables:
-      - name: sent_candidate_emails
+      
