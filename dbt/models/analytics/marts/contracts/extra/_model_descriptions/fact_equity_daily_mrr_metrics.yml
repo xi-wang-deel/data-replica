@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fact_equity_daily_mrr_metrics
+    config:
+      group: contractors
+    description: |
+
+      Final model thats stores daily MRR metrics for equity
+
+    columns:
+      - name: equity_daily_mrr_metrics_id
+        description: |
+          {{ doc("stg_deel_public_stream__equity_daily_mrr_metrics__equity_daily_mrr_metrics_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__equity_daily_mrr_metrics__organization_id") }}
+
+      - name: total_mrr_amount
+        description: |
+          {{ doc("stg_deel_public_stream__equity_daily_mrr_metrics__total_mrr_amount") }}
+
+      - name: active_profiles_count
+        description: |
+          {{ doc("stg_deel_public_stream__equity_daily_mrr_metrics__active_profiles_count") }}
+
+      - name: mrr_calculation_date
+        description: |
+          {{ doc("stg_deel_public_stream__equity_daily_mrr_metrics__mrr_calculation_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__equity_daily_mrr_metrics__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__equity_daily_mrr_metrics__updated_at") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_public_stream__equity_daily_mrr_metrics__metadata") }}
