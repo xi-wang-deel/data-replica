@@ -50,6 +50,8 @@ final as (
         max(iff(mrequests.vendor_requisition_matching_request_id is not null, true, false)) as has_automatching_request,
         max(iff(mresults.vendor_requisition_matching_result_id is not null, true, false)) as has_automatching_result,
         coalesce(sales_touchpoint.has_sales_touchpoint, false) as has_sales_touchpoint,
+        count(comments.comment_id) > 0 as has_comments,
+        count(distinct case when comments.sender_type in ('HIRER', 'VENDOR') then comments.sender_type end) > 1 as has_comments_both_parties,
 
         -- Numerics
         count(c.candidate_id) as count_of_candidates,
@@ -86,6 +88,8 @@ final as (
             on r.organization_id = sf_accounts.organization_id
         left join sales_touchpoint
             on r.organization_id = sales_touchpoint.organization_id
+        left join {{ ref('stg_deel_vms__comments') }} as comments
+            on coalesce(vr.vendor_requisition_id, c.candidate_id) = coalesce(comments.vendor_requisition_id, comments.candidate_id)
     group by all
 )
 

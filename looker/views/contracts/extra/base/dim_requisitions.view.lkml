@@ -220,6 +220,20 @@ view: dim_requisitions {
     description: "True if an organization has a SF opportunity with Deel Talent as a product line item."
   }
 
+  dimension: has_comments {
+    group_label: "Comment data"
+    type: yesno
+    sql: ${TABLE}.has_comments ;;
+    description: "True if the requisition has any comments"
+  }
+
+    dimension: has_comments_both_parties {
+    group_label: "Comment data"
+    type: yesno
+    sql: ${TABLE}.has_comments_both_parties ;;
+    description: "True if the requisition has comments from both the client and the talent partner."
+  }
+
   dimension: yoe_min {
     group_label: "Requisition data"
     type: number

@@ -181,3 +181,11 @@ models:
       - name: has_sales_touchpoint
         description: |
           {{ doc("int_requisitions__has_sales_touchpoint") }}
+
+      - name: has_comments
+        description: |
+          {{ doc("stg_deel_vms__requisitions__has_comments") }}
+
+      - name: has_comments_both_parties
+        description: |
+          {{ doc("int_requisitions__has_comments_both_parties") }}

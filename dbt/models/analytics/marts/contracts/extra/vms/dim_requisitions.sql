@@ -40,6 +40,8 @@ with final as (
         has_automatching_request,
         has_automatching_result,
         has_sales_touchpoint,
+        has_comments,
+        has_comments_both_parties,
 
         -- Numerics
         count_of_candidates,

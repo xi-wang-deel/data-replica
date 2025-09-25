@@ -35,3 +35,11 @@ Number of accepted auto matching vendors for the given requisition
 {% docs int_requisitions__has_sales_touchpoint %}
 True if an organization has a SF opportunity with Deel Talent as a product line item.
 {% enddocs %}
+
+{% docs stg_deel_vms__requisitions__has_comments %}
+True if the requisition has any comments
+{% enddocs %}
+
+{% docs int_requisitions__has_comments_both_parties %}
+True if the requisition has comments from both the client and the talent partner.
+{% enddocs %}
