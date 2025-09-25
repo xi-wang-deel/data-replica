@@ -163,6 +163,7 @@ routing as (
 routing_aggregated as (
     select
         unique_key,
+        max(is_sdr_routed) as is_sdr_routed,
         max(has_correct_routing_sub_region) as has_correct_routing_sub_region,
         max(has_correct_routing_product) as has_correct_routing_product,
         max(has_correct_routing_role) as has_correct_routing_role,
@@ -299,6 +300,7 @@ final as (
 
         -- Booleans
         me.is_unrouted,
+        r.is_sdr_routed,
         r.has_correct_routing_sub_region,
         r.has_correct_routing_product,
         r.has_correct_routing_role,
