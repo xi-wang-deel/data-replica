@@ -1263,3 +1263,16 @@
     
     cc: <@U044KT6KV9R> <@U055JM3494J>
   model: alert_unmapped_revenue_line_item_types
+
+- name: eor_mass_terminations
+  owner: eor
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: U05LV7MKGKT
+  message: |
+    The following organizations have >= 3 active terminations, with at least one termination requested in the past day.
+    
+    cc: <@U03TXCL6325>
+  slack_users_column: slack_user_ids
+  slack_users_column_type: array
+  model: alert_eor_mass_terminations
