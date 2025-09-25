@@ -24,7 +24,7 @@ employment_terms as (
     select
         hp.work_email,
         min(iet.start_date) as start_date,
-        max(ifnull(iet.actual_end_date, '9999-12-31')) as actual_end_date
+        max(coalesce(iet.actual_end_date, '9999-12-31')) as actual_end_date
 
     from
         {{ ref('int_employment_terms') }} as iet
@@ -156,7 +156,7 @@ final as (
         account_owner.region as account_owner_region,
         account_owner.sub_region as account_owner_sub_region,
         -- numeric
-        datediff(day, ad.partition_date, csm_et.start_date) as days_since_csm_start_date,
+        datediff(day, csm_et.start_date, ad.partition_date) as days_since_csm_start_date,
         o.open_opportunities,
         o.hris_opportunities,
         o.contractor_eor_opportunities,
