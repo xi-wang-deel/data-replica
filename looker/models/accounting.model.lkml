@@ -61,6 +61,12 @@ explore: netsuite_transaction_lines {
   }
 }
 
+explore: netsuite_transaction_lines_ar_analytics_mapping {
+  description: "Netsuite transaction lines AR analytics mapping"
+  label: "NetSuite | Transaction Lines AR Analytics Mapping"
+  view_label: "» Transaction Lines AR Analytics Mapping"
+}
+
 explore: rpt_accounting_invoice_events {
   description: "This will be used to track progress of the netsuite project in looker. This reporting model captures details around the migration of invoice events"
   label: "NetSuite | Accounting Invoice Events"
