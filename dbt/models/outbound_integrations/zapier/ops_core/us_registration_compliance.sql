@@ -32,6 +32,7 @@ final as (
         reg.legal_entity_id,
         reg.middesk_registration_id,
         reg.middesk_registration_oid,
+        le.legal_entity_uuid,
 
         -- Strings
         le.legal_entity_name,

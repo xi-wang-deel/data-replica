@@ -43,6 +43,7 @@ final as (
         tasks.country,
         tasks.country_name,
         tasks.status,
+        tasks.custom_status,
         tasks.assignee_email,
         tasks.admin_link,
         tasks.description,

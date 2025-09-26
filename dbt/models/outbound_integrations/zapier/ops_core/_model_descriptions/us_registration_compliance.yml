@@ -25,6 +25,9 @@ models:
       - name: middesk_registration_oid
         description: "{{ doc('stg_deel_managed_hr__middesk_registrations__middesk_registration_oid') }}"
 
+      - name: legal_entity_uuid
+        description: "{{ doc('stg_deel_public__legal_entities__legal_entity_uuid') }}"
+
       - name: legal_entity_name
         description: "The name of the legal entity"
 

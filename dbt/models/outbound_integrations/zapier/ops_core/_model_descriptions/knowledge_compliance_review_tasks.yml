@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: knowledge_compliance_review_tasks
+    config:
+      group: ops
+    description: |
+      Knowledge team compliance review tasks from the ops workbench system. Provides task details including assignment information, SLA breach status, and custom field details for Knowledge - Compliance Review task types.
+    columns:
+      - name: knowledge_compliance_review_tasks_id
+        description: |
+          {{ doc("knowledge_compliance_review_tasks__knowledge_compliance_review_tasks_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: source_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__source_id") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("int_ops_workbench_tasks__assignee_email") }}
+
+      - name: admin_link
+        description: |
+          {{ doc("int_ops_workbench_tasks__admin_link") }}
+
+      - name: is_breached_sla
+        description: |
+          {{ doc("int_ops_workbench_tasks__is_breached_sla") }}
+
+      - name: assigned_at
+        description: |
+          {{ doc("int_ops_workbench_tasks__assigned_at") }}
+
+      - name: custom_fields_details
+        description: |
+          {{ doc("int_ops_workbench_tasks__custom_fields_details") }}
