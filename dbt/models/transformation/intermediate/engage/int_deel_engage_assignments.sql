@@ -13,16 +13,7 @@ with organization_users as (
         hris_profile_id,
         organization_id
     from {{ ref('stg_deel_public__hris_organization_users') }}
-),
 
-product_activations as (
-    select distinct pa.organization_id
-    from {{ ref('int_product_activations') }} as pa
-    where
-        pa.is_deel_engage_career_enabled
-        or pa.is_deel_engage_learning_enabled
-        or pa.is_deel_engage_performance_enabled
-        or pa.is_deel_engage_surveys_enabled
 ),
 
 goals as (
@@ -272,7 +263,6 @@ final as (
                 and names.hris_organization_user_id = certs.received_by_hris_organization_user_id
     where
         {{ filter_out_test_org_id('names.organization_id ') }}
-        and names.organization_id in (select pa.organization_id from product_activations as pa)
 )
 
 select * from final
