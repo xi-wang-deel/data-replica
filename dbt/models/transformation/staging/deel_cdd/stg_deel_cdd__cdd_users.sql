@@ -38,7 +38,7 @@ with final as (
         updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        parse_json(responsibilities::varchar) as responsibilities
+        try_parse_json(responsibilities::varchar) as responsibilities
 
         -- Other
 
