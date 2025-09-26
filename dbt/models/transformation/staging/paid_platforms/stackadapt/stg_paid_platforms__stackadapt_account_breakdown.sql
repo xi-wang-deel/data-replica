@@ -30,6 +30,7 @@ final as (
         ) }} as unique_key,
         *
     from stackadapt_raw
+    where account_name is not null
 )
 
 select * from final
