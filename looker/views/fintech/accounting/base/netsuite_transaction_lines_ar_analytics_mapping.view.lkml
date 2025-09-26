@@ -122,9 +122,9 @@ It's created on analytics, it does not exist in the raw data"
     description: "Name of the organization"
   }
 
-  dimension: explanation {
+  dimension: tms_explanation {
     type: string
-    sql: ${TABLE}.explanation ;;
+    sql: ${TABLE}.tms_explanation ;;
     description: "Reconciliation explanation"
   }
 
@@ -158,9 +158,9 @@ It's created on analytics, it does not exist in the raw data"
     description: "NS employee email"
   }
 
-  dimension: deel_platform_type {
+  dimension: tms_platform_type {
     type: string
-    sql: ${TABLE}.deel_platform_type ;;
+    sql: ${TABLE}.tms_platform_type ;;
     description: "Describes the admin event type"
   }
 
