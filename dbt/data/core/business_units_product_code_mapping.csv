@@ -111,7 +111,7 @@ ZAF-O-C-Monthly Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
 AUS-O-C-Payment-of-payg-taxes,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
 NLD-O-C-Pension monthly deduction employee,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
 JPN-O-C-Payment of monthly witholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
-DHR-P,eng,hris,FALSE,FALSE,,FALSE,FALSE,115
+DHR-P,eng,hris,FALSE,FALSE,DHR,FALSE,TRUE,115
 SWE-O-C-Reports to pension providers,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
 NLD-O-C-Employee enrollment and registration,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
 AUS-O-C-ATO PAYG Lodgement via STP,gp,payroll,FALSE,FALSE,,FALSE,FALSE,78
@@ -442,7 +442,7 @@ PEO_Global_rerun,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE,
 Deel_Talent_EOR,talent,hris,FALSE,FALSE,,FALSE,FALSE,181
 IC-Deel_Talent,talent,hris,FALSE,FALSE,,FALSE,FALSE,181
 Deel_Talent,talent,hris,TRUE,FALSE,,FALSE,FALSE,181
-DHR,,,TRUE,FALSE,,FALSE,FALSE,115
+DHR,,,TRUE,FALSE,DHR,FALSE,TRUE,115
 Immigration_Retainer,mob,mobility,FALSE,FALSE,,FALSE,FALSE,144
 BGC_Softchecks,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
 EPI_USE Workday Integration,,others,TRUE,FALSE,,FALSE,FALSE,131
