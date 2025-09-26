@@ -29,6 +29,7 @@ with final as (
 
         -- Booleans
         try_to_boolean(non_urgent) as urgent_request_is_non_urgent,
+        iff(upper(jirazendesk_ticket) = 'YES', true, false) as has_jira_zendesk_ticket,
 
 
         -- Dates

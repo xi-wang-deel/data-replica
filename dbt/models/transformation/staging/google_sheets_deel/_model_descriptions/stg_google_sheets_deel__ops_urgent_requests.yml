@@ -55,6 +55,10 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_is_non_urgent") }}
 
+      - name: has_jira_zendesk_ticket
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__has_jira_zendesk_ticket") }}
+
       - name: urgent_request_country
         description: |
           {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_country") }}

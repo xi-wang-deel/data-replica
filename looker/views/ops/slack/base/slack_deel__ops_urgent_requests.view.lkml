@@ -107,6 +107,14 @@ view: slack_deel__ops_urgent_requests {
     description: "Boolean flag indicating whether this request was incorrectly categorized as urgent. This helps identify false positives in the urgent request workflow and can be used to improve triage processes."
   }
 
+  dimension: has_jira_zendesk_ticket {
+    label: "Has Jira/Zendesk Ticket"
+    group_label: "1 - Requests Details"
+    type: yesno
+    sql: ${TABLE}.has_jira_zendesk_ticket ;;
+    description: "Boolean flag indicating whether a Jira or Zendesk ticket has been created for this urgent request. This helps track which requests have formal tickets for resolution tracking and escalation purposes."
+  }
+
   dimension_group: urgent_request_created_at {
     label: "Created"
     group_label: "2 - Created At Timeframes"

@@ -38,6 +38,7 @@ with final as (
 
         -- Booleans
         urgent_request_is_non_urgent,
+        has_jira_zendesk_ticket,
         hrx_is_closed,
 
         -- Dates

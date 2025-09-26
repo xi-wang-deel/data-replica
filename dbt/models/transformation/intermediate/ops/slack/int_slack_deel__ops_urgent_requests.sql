@@ -23,9 +23,10 @@ hrx_tracking_data as (
 slack_manager_lookup as (
     select *
     from {{ ref('stg_slack_deel__users') }}
-    where is_deactivated = false
+    where
+        is_deactivated = false
         and is_bot = false
--- Remove all duplicates based on profile_display_name to prevent wrong assignments
+    -- Remove all duplicates based on profile_display_name to prevent wrong assignments
     qualify count(*) over (partition by lower(profile_display_name)) = 1
 ),
 
@@ -58,6 +59,7 @@ final as (
 
         -- Booleans
         ur.urgent_request_is_non_urgent,
+        ur.has_jira_zendesk_ticket,
         hrx.hrx_is_closed,
 
         -- Dates

@@ -40,6 +40,10 @@ The number of times this urgent request was reassigned between team members or d
 Boolean flag indicating whether this request was incorrectly categorized as urgent. This helps identify false positives in the urgent request workflow and can be used to improve triage processes.
 {% enddocs %}
 
+{% docs stg_google_sheets_deel_ops_urgent_requests__has_jira_zendesk_ticket %}
+Boolean flag indicating whether a Jira or Zendesk ticket has been created for this urgent request. This helps track which requests have formal tickets for resolution tracking and escalation purposes. Returns true when the source field contains 'Yes', false otherwise.
+{% enddocs %}
+
 {% docs stg_google_sheets_deel_ops_urgent_requests__urgent_request_priority %}
 The priority level assigned to the urgent request, helping categorize urgency and prioritize resolution efforts.
 {% enddocs %}
