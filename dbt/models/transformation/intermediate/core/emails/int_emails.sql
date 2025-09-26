@@ -45,21 +45,22 @@ email_events as (
 
 email_templates as (
     select
+        template_id,
         template_name,
-        sendgrid_template_id,
-        subject,
-        description as email_template_description,
-        audience as email_template_audience,
+        email_subject as subject,
+        template_description as email_template_description,
+        audiences as email_template_audience,
         owner_team as email_template_owner_team,
         category,
         criticality,
         event_name,
-        delete_reason as email_template_delete_reason,
-        is_template_disabled,
+        null as email_template_delete_reason,  -- no longer exists
+        null as is_template_disabled,  -- no longer exists
         is_actionable,
         is_mandatory,
         has_sensitive_information
-    from {{ ref('int_email_templates') }}
+    from {{ ref('int_notification_templates') }}
+    where channels like '%email%'
 ),
 
 profiles as ( -- latest profile per email with combined profile types (e.g. client, contractor)
