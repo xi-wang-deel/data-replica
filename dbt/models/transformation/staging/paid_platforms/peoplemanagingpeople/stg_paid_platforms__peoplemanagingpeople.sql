@@ -21,7 +21,7 @@ with final as (
         media_cost_original_ as cost
     from
         {{ source('email', 'peoplemanagingpeople') }}
-    where _file != 'Deel Daily Report-B126637R953947J276704485-20250219-20250219.csv'
+    qualify row_number() over (partition by day, listicle_name order by _fivetran_synced desc) = 1
 )
 
 select * from final
