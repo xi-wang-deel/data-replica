@@ -2,6 +2,7 @@ version: 2
 
 sources:
   - name: deel_public_stream
+
     database: raw
     tables:
       - name: contract_live
@@ -509,4 +510,9 @@ sources:
       - name: plugin_seat_usages
       - name: icp_countries
       - name: equity_daily_mrr_metrics
-      
+
+  - name: deel_public_stream_demo
+    database: demo_raw
+    schema: deel_public_stream
+    tables:
+      - name: fake_account_details

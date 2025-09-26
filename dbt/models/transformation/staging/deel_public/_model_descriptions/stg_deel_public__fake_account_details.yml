@@ -1,0 +1,179 @@
+version: 2
+
+models:
+  - name: stg_deel_public__fake_account_details
+    config:
+      group: connectivity
+    description: |
+      This model stores demo account details, containing information about demo accounts and their configurations.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__organization_id") }}
+
+      - name: fake_profile_id
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__fake_profile_id") }}
+
+      - name: started_by_user_id
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__started_by_user_id") }}
+
+      - name: acquired_by_user_id
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__acquired_by_user_id") }}
+
+      - name: salesforce_opportunity_id
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__salesforce_opportunity_id") }}
+
+      - name: account_status
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__account_status") }}
+        data_tests:
+          - accepted_values:
+              values: ['acquired', 'ready', 'not_ready', 'failed', 'started', 'queued', 'abandoned-due-to-aging']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: started_by
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__started_by") }}
+        data_tests:
+          - accepted_values:
+              values: ['user', 'cron']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: demo_email
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__demo_email") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__organization_name") }}
+
+      - name: account_type
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__account_type") }}
+
+      - name: usage_type
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__usage_type") }}
+
+      - name: account_creation_duration_in_minutes
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__account_creation_duration_in_minutes") }}
+
+      - name: is_account_generated
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_account_generated") }}
+
+      - name: is_error
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_error") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_global_payroll_enabled") }}
+
+      - name: is_hris_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_hris_enabled") }}
+
+      - name: is_peo_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_peo_enabled") }}
+
+      - name: is_workflow_automation_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_workflow_automation_enabled") }}
+
+      - name: is_mobility_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_mobility_enabled") }}
+
+      - name: is_analytics_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_analytics_enabled") }}
+
+      - name: is_compensation_management_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_compensation_management_enabled") }}
+
+      - name: is_deel_engage_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_deel_engage_enabled") }}
+
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_deel_it_enabled") }}
+
+      - name: is_plugins_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_plugins_enabled") }}
+
+      - name: is_vms_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_vms_enabled") }}
+
+      - name: is_payroll_connect_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_payroll_connect_enabled") }}
+
+      - name: is_prevent_account_deletion_enabled
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_prevent_account_deletion_enabled") }}
+
+      - name: is_global_payroll_customized
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_global_payroll_customized") }}
+
+      - name: is_contractor_settings_customized
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_contractor_settings_customized") }}
+
+      - name: is_eor_settings_customized
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__is_eor_settings_customized") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: started_at
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__started_at") }}
+
+      - name: finished_at
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__finished_at") }}
+
+      - name: acquired_at
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__acquired_at") }}
+
+      - name: gp_countries
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__gp_countries") }}
+
+      - name: gp_pay_through_deel_countries
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__gp_pay_through_deel_countries") }}
+
+      - name: options_object
+        description: |
+          {{ doc("stg_deel_public__fake_account_details__options_object") }}
