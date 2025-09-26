@@ -68,10 +68,16 @@ missing_dates as (
 ),
 
 -- Union current data with replicated records
-final as (
+spine as (
     select * from current_data
     union all
     select * from missing_dates
+),
+
+final as (
+    select *
+    from spine
+    qualify row_number() over (partition by crediting_owner_email, partition_date order by user_date_id desc) = 1
 )
 
 select * from final
