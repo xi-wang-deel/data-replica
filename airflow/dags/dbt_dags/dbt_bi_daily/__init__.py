@@ -28,6 +28,7 @@ fivetran_connectors = {
     dag_id=get_current_folder_name(),  # dbt_bi_daily
     schedule="0 */12 * * *",
     start_date=datetime(2025, 5, 29),
+    dagrun_timeout=timedelta(minutes=60 * 12),  # 12 hours
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,
     catchup=False,
