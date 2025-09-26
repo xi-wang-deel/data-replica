@@ -187,7 +187,15 @@ base_invoices_refunds as (
         rf.settlement_amount,
         rf.settlement_amount_usd,
         case
-            when is_client_balance_transaction then bc.client_balance_currency = i.payment_currency
+            when is_client_balance_transaction
+                then
+                    bc.client_balance_currency = i.payment_currency
+                    or (
+                        i.payment_currency = 'USDC'
+                        and bc.client_balance_currency = 'USD'
+                        and i.payment_method = 'client_balance'
+                        and abs(i.payment_amount - i.payment_amount_usd) < 1
+                    )
             else coalesce(account_currency = i.payment_currency and tms_currency = i.payment_currency, false)
         end as is_currency_consistent,
         coalesce(tms_withdrawal.has_incoming_transaction or tms_client_refund.has_incoming_transaction, false) as has_incoming_transaction,
