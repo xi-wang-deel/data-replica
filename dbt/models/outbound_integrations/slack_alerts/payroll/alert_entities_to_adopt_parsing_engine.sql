@@ -76,14 +76,13 @@ join_entity_pim_and_slack_user as (
 
 slack_alert as (
     select
-        array_agg(distinct pim_slack_user_id) within group (order by pim_slack_user_id) as pim_slack_user_id,
+        pim_slack_user_id,
         entity_name,
         entity_id,
         country,
         entity_gp_enabled_date,
         expected_go_live_date
     from join_entity_pim_and_slack_user
-    group by all
 )
 
 select *
