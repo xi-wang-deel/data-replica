@@ -14,7 +14,7 @@ from airflow.utils.db import provide_session
 from airflow.operators.python import ShortCircuitOperator
 from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 
-START_DATE = datetime(2025, 9, 18)
+START_DATE = datetime(2025, 9, 29)
 default_args = {
     'owner': get_owner('dba'),
     'start_date': START_DATE,

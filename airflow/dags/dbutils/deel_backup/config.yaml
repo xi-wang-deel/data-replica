@@ -7,28 +7,28 @@
     - anonym_deel_allfull
     - anonym_deel_all3m
     - anonym_deel_empty
-  poke_interval: 1800
+  poke_interval: 180
   timeout: 86400
 
 - name: anonym_deel_allfull
   description: anonymization backup for deel allfull database
   cronjob_name: anonym-sf-cronjob-prod-deel-allfull-pg16
   type: anonym
-  poke_interval: 1800
+  poke_interval: 180
   timeout: 432000
 
 - name: anonym_deel_all3m
   description: anonymization backup for deel all3m database
   cronjob_name: anonym-sf-cronjob-prod-deel-all3m-pg16
   type: anonym
-  poke_interval: 1800
+  poke_interval: 180
   timeout: 432000
 
 - name: anonym_deel_empty
   description: anonymization backup for deel empty database
   cronjob_name: anonym-sf-cronjob-prod-deel-empty-pg16
   type: anonym
-  poke_interval: 1800
+  poke_interval: 180
   timeout: 172800
 
 - name: daily_sorted
@@ -287,5 +287,22 @@
   description: Daily backup for anonymous report database
   cronjob_name: daily-backup-prod-anon-report-pg16
   type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_deel_ai
+  schedule: "0 2 * * *"
+  description: Daily backup for deel_ai database
+  cronjob_name: daily-backup-prod-deel-ai-pg16
+  type: daily
+  triggers:
+    - anonym_deel_ai_allfull
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_deel_ai_allfull
+  description: Anonymization backup for deel_ai database
+  cronjob_name: anonym-sf-cronjob-prod-deel-ai-allfull-pg16
+  type: anonym
   poke_interval: 120
   timeout: 43200
