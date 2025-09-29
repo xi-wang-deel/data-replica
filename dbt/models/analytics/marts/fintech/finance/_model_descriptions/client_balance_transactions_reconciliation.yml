@@ -49,10 +49,6 @@ models:
         description: |
           {{ doc("stg_deel_public__withdrawal__settlement_currency") }}
 
-      - name: withdrawal_settlement_amount
-        description: |
-          {{ doc("stg_deel_public__withdrawal__settlement_amount") }}
-
       - name: amount
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__amount") }}
@@ -60,6 +56,10 @@ models:
       - name: amount_diff_lc
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__amount_diff_lc") }}
+
+      - name: amount_diff_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__amount_diff_usd") }}
 
       - name: amount_usd
         description: |
@@ -121,13 +121,17 @@ models:
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__is_eod_balance") }}
 
-      - name: is_amount_consistent_lc
+      - name: is_amount_consistent_usd
         description: |
-          {{ doc("int_client_balance_transactions_reconciliation__is_amount_consistent_lc") }}
+          {{ doc("int_client_balance_transactions_reconciliation__is_amount_consistent_usd") }}
 
       - name: is_paired
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__is_paired") }}
+
+      - name: is_currency_consistent
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_currency_consistent") }}
 
       - name: is_possible_duplicated_movement
         description: |

@@ -70,7 +70,7 @@ client_balance_transactions_reconciliation__item_id as (
         array_agg(distinct client_balance_transaction_id) as client_balance_transaction_id_array,
         array_agg(distinct client_balance_transaction_id)[0]::string as client_balance_transaction_id,
         array_agg(distinct type)[0]::string as type,
-        max(is_amount_consistent_lc) as is_amount_lc_consistent,
+        max(is_amount_consistent_usd) as is_amount_usd_consistent,
         sum(amount) as amount_lc,
         sum(amount_usd) as amount_usd,
         max(created_at) as created_at,
@@ -95,7 +95,7 @@ client_balance_transactions_reconciliation__id as (
     select
         client_balance_transaction_id,
         array_agg(item_id)[0]::string as item_id,
-        max(is_amount_consistent_lc) as is_amount_lc_consistent,
+        max(is_amount_consistent_usd) as is_amount_usd_consistent,
         sum(amount) as amount_lc,
         sum(amount_usd) as amount_usd,
         max(created_at) as created_at,
@@ -110,7 +110,7 @@ client_balance_transactions_reconciliation__reconciliation_id as (
         array_agg(distinct client_balance_transaction_id) as client_balance_transaction_id_array,
         array_agg(distinct client_balance_transaction_id)[0]::string as client_balance_transaction_id,
         array_agg(item_id)[0]::string as item_id,
-        max(is_amount_consistent_lc) as is_amount_lc_consistent,
+        max(is_amount_consistent_usd) as is_amount_usd_consistent,
         sum(amount) as amount_lc,
         sum(amount_usd) as amount_usd,
         max(created_at) as created_at,
@@ -204,7 +204,7 @@ joined_netsuite_platform__item_id as (
 
         -- Booleans
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        p.is_amount_lc_consistent as platform_is_amount_lc_consistent,
+        p.is_amount_usd_consistent as platform_is_amount_usd_consistent,
         ns.ns_is_ns_automated_creation,
         -- Dates
         ns.ns_transaction_date,
@@ -257,7 +257,7 @@ joined_netsuite_platform__client_balance_id as (
 
         -- Booleans
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        p.is_amount_lc_consistent as platform_is_amount_lc_consistent,
+        p.is_amount_usd_consistent as platform_is_amount_usd_consistent,
         ns.ns_is_ns_automated_creation,
         -- Dates
         ns.ns_transaction_date,
@@ -309,7 +309,7 @@ joined_netsuite_platform__tms_reconciliation_id as (
 
         -- Booleans
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        p.is_amount_lc_consistent as platform_is_amount_lc_consistent,
+        p.is_amount_usd_consistent as platform_is_amount_usd_consistent,
         ns.ns_is_ns_automated_creation,
         -- Dates
         ns.ns_transaction_date,
@@ -364,7 +364,7 @@ client_balance_transactions_reconciliation__parent_invoice_id as ( -- aggregate 
         array_agg(distinct client_balance_transaction_id) as client_balance_transaction_id_array,
         array_agg(distinct client_balance_transaction_id)[0]::string as client_balance_transaction_id,
         array_agg(item_id)[0]::string as item_id,
-        max(is_amount_consistent_lc) as is_amount_lc_consistent,
+        max(is_amount_consistent_usd) as is_amount_usd_consistent,
         sum(amount) as amount_lc,
         sum(amount_usd) as amount_usd,
         max(created_at) as created_at,
@@ -430,7 +430,7 @@ joined_netsuite_platform__parent_invoice_id as ( -- join one-off-funding using t
 
         -- Booleans
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        p.is_amount_lc_consistent as platform_is_amount_lc_consistent,
+        p.is_amount_usd_consistent as platform_is_amount_usd_consistent,
         ns.ns_is_ns_automated_creation,
         -- Dates
         ns.ns_transaction_date,
@@ -491,7 +491,7 @@ platform_only as ( /* capture all client_balance_transaction_id that are platfor
 
         -- Booleans
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        p.is_amount_consistent_lc as platform_is_amount_lc_consistent,
+        p.is_amount_consistent_usd as platform_is_amount_usd_consistent,
         null as ns_is_ns_automated_creation,
         -- Dates
         null as ns_transaction_date,
@@ -550,7 +550,7 @@ netsuite_only as (
 
         -- Booleans
         null as is_amount_consistent,
-        null as platform_is_amount_lc_consistent,
+        null as platform_is_amount_usd_consistent,
         is_ns_automated_creation as ns_is_ns_automated_creation,
         -- Dates
         ns.transaction_date as ns_transaction_date,
@@ -679,7 +679,7 @@ final as (
             when abs(diff_usd) <= 1 and abs(diff_lc) <= 1 then '01.01 match without issues: lc and usd amount matching'
             when abs(diff_lc) <= 1 then '01.02 match without issues: lc amount matching'
             when abs(diff_usd) <= 1 then '01.03 match without issues: usd amount matching'
-            when source = 'both' and platform_is_amount_lc_consistent = false then '02.02 match with issues: not reconciled transaction or has erros'
+            when source = 'both' and platform_is_amount_usd_consistent = false then '02.02 match with issues: not reconciled transaction or has erros'
 
             /* 02. match with issues*/
             when abs(diff_usd) > 1 and abs(diff_lc) > 1

@@ -42,11 +42,13 @@ with final as (
         eor_early_invoicing_funds_local_currency,
         eor_early_invoicing_funds_usd,
         amount_diff_lc,
+        amount_diff_usd,
         -- Booleans
         is_current_balance,
         is_eod_balance,
         is_paired,
-        is_amount_consistent_lc,
+        is_currency_consistent,
+        is_amount_consistent_usd,
         is_possible_duplicated_movement,
         -- Dates
 

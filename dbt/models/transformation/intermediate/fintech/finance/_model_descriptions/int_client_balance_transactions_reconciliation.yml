@@ -57,6 +57,10 @@ models:
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__amount_diff_lc") }}
 
+      - name: amount_diff_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__amount_diff_usd") }}
+
       - name: amount_usd
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__amount_usd") }}
@@ -117,13 +121,17 @@ models:
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__is_eod_balance") }}
 
-      - name: is_amount_consistent_lc
+      - name: is_amount_consistent_usd
         description: |
-          {{ doc("int_client_balance_transactions_reconciliation__is_amount_consistent_lc") }}
+          {{ doc("int_client_balance_transactions_reconciliation__is_amount_consistent_usd") }}
 
       - name: is_paired
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__is_paired") }}
+
+      - name: is_currency_consistent
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_currency_consistent") }}
 
       - name: is_possible_duplicated_movement
         description: |

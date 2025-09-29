@@ -38,6 +38,10 @@ subTotal + totalTax: sum of the hourly and service report amounts and correspond
 Calculate diff between client_balance_transaction_amount and join_type amount
 {% enddocs %}
 
+{% docs int_client_balance_transactions_reconciliation__amount_diff_usd %}
+Calculate diff between client_balance_transaction_amount and join_type amount in USD
+{% enddocs %}
+
 {% docs int_client_balance_transactions_reconciliation__amount_usd %}
 Invoice amount in USD
 {% enddocs %}
@@ -102,12 +106,16 @@ Boolean flag, true if latest transaction for organization | currency
 Boolean flag, true if balance is the end of day balance
 {% enddocs %}
 
-{% docs int_client_balance_transactions_reconciliation__is_amount_consistent_lc %}
-Compares if client_balance_transaction matches with amount from join_type
+{% docs int_client_balance_transactions_reconciliation__is_amount_consistent_usd %}
+Compares if client_balance_transaction matches with usd amount from join_type
 {% enddocs %}
 
 {% docs int_client_balance_transactions_reconciliation__is_paired %}
 boolean, true if paired using join_type
+{% enddocs %}
+
+{% docs int_client_balance_transactions_reconciliation__is_currency_consistent %}
+boolean, true if paired currency matches cb transaction currency
 {% enddocs %}
 
 {% docs int_client_balance_transactions_reconciliation__join_type %}
