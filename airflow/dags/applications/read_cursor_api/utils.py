@@ -195,7 +195,8 @@ def transform_data(records: list) -> pd.DataFrame:
 
     df = active_users.copy()
     df['date'] = pd.to_datetime(df['date'], unit='ms')
-    df.columns = df.columns.str.replace('([a-z])([A-Z])', r'\1_\2', regex=True).str.lower()
+    df = df.drop(columns='day')
+    df.columns = df.columns.str.replace('([a-z])([A-Z])', r'\1_\2', regex=True).str.upper()
     df = df.reset_index(drop=True)
     log.info(f"Transformed columns: {df.columns.tolist()}")
     log.info(f"Final DataFrame shape: {df.shape}")
