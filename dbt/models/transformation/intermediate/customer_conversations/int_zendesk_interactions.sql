@@ -39,7 +39,6 @@ with zendesk_chats_base as (
         and c.type = 'chat'
         and organization_id is not null
     group by all
-
 ),
 
 zendesk_chats as (
@@ -116,6 +115,8 @@ zendesk_comments as (
         c.is_public
         and c.type != 'chat'
         and organization_id is not null
+        and t.all_tags_aggregated not like '%slack_2way_enabled%'
+        and t.all_tags_aggregated not like '%client_node_slack_ticket%'
     group by all
 
 ),

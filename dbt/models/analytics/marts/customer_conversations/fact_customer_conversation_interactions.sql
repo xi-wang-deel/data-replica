@@ -103,7 +103,11 @@ salesforce_interactions as (
         interaction_key,
         conversation_key,
         channel,
-        subject,
+        trim(regexp_replace(
+            subject,
+            '^(\\[Outreach\\] \\[Email\\] \\[Out\\] |\\[Outreach\\] \\[Email\\] \\[In\\] |Email: )',
+            ''
+        )) as subject,
         organization_id,
         participants,
         participants_array,
