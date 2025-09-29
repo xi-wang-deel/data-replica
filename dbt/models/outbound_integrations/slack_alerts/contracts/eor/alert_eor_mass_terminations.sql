@@ -67,8 +67,9 @@ final as (
     group by all
     having
         active_terminations >= 3
-        and most_recent_termination_requested_at >= current_date - 1
+        and most_recent_termination_requested_at >= current_date - 7
 )
 
 select *
 from final
+limit 5
