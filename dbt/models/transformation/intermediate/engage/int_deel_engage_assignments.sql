@@ -262,7 +262,7 @@ final as (
                 names.assignment_id = certs.assignment_id
                 and names.hris_organization_user_id = certs.received_by_hris_organization_user_id
     where
-        {{ filter_out_test_org_id('names.organization_id ') }}
+        {{ filter_out_test_org_id('names.organization_id ') }} or names.organization_id = 166431 -- include global assignments
 )
 
 select * from final
