@@ -649,6 +649,30 @@ view: +ic_forecast_model_output_daily_payout {
     sql: datediff(minute, ${TABLE}.saved_at, CURRENT_TIMESTAMP()) / 60 ;;
   }
 
+  dimension: ape_three_day {
+    type: number
+    group_label: "Errors"
+    description: "APE Three Days"
+    value_format_name: decimal_1
+    sql: div0(abs((${three_day_forecast_usd} - ${three_day_actual_usd})), ${three_day_actual_usd}) ;;
+  }
+
+  dimension: ape_three_day_volume {
+    type: number
+    group_label: "Errors"
+    description: "APE Three Days time volume"
+    value_format_name: decimal_1
+    sql: ${ape_three_day} * ${three_day_actual_usd} ;;
+  }
+
+  measure: weighted_mape_three_day {
+    type: number
+    group_label: "Errors"
+    description: "Weigthed MAPE on actual amount."
+    value_format_name: percent_2
+    sql: div0(sum(${ape_three_day_volume}), sum(${three_day_actual_usd})) ;;
+  }
+
 #}
 
 #########################################
