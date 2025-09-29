@@ -71,7 +71,7 @@ int_fee_balance_transactions as (
         amount
     from {{ ref('int_fee_balance_transactions') }}
     where
-        type in ('PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT')
+        type in ('PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT', 'DEEL_CREDIT_SPENDING')
 ),
 
 int_client_balance_transactions_cumulative as ( /*calculate cumulative sum and flags (is_current_balance and is_eod_balance) */
