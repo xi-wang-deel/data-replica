@@ -13,7 +13,9 @@ with latest_contract_activation as (
         hris_profile_id,
         max(activated_at) as latest_activated_at
     from {{ ref('int_contracts') }}
-    where is_active_now
+    where
+        is_active_now
+        and contract_id not in ('1966540', '2003414')
     group by 1
 ),
 
