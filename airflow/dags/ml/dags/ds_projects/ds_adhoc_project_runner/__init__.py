@@ -74,6 +74,7 @@ def main():
             requests={'memory': '16Gi', 'cpu': '2'},
             limits={'memory': '20Gi', 'cpu': '4'}
         ),
+        startup_timeout_seconds=600,
     )
 
     @task
