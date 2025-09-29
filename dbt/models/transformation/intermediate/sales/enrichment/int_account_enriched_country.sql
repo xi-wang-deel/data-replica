@@ -127,6 +127,7 @@ region_selector as (
     select
         cc.account_id,
         case
+            when cc.override_country_iso_2 is not null then cc.override_country_iso_2
             {% for region, sources in region_source_order.items() %}
                 {% for source in sources %}
                     when {{ source }}_region = '{{ region }}' then {{ source }}_country_iso_2
