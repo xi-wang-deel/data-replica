@@ -24,13 +24,19 @@ with final as (
         sender_id,
         receiver_id,
         original_credited_invoice_id,
+        organization_id,
 
         --Strings
         analytics_ns_mapping,
         memo,
         created_by_email,
-        deel_platform_type,
         transaction_subsidiary_name,
+        tms_platform_type,
+        tms_explanation,
+        organization_name,
+        credit_note_status,
+        credit_note_type,
+
 
         --Numerics
         amount_lc,

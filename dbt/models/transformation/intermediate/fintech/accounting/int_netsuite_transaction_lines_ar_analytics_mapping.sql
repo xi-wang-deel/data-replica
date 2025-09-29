@@ -70,6 +70,12 @@ credit_notes as (
     from {{ ref('int_credit_notes') }}
 ),
 
+org as (
+    select *
+    from {{ ref('base_organization') }}
+),
+
+
 /*
 This CTE serve to identify JEs with 0 net impact, 0 LC net impact or 0 USD net impact
 */
@@ -99,6 +105,7 @@ final as (
         ns.manual_transaction_pair_id,
         ns.reconciliation_id,
         ns.external_id,
+        ns.organization_id,
         r.deel_platform_id,
         r.sender_id,
         r.receiver_id,
@@ -158,8 +165,12 @@ final as (
         end as analytics_ns_mapping,
         ns.memo,
         ns.created_by_email,
-        r.deel_platform_type,
         ns.transaction_subsidiary_name,
+        r.deel_platform_type as tms_platform_type,
+        r.explanation as tms_explanation,
+        o.name as organization_name,
+        cn.status as credit_note_status,
+        cn.type as credit_note_type,
 
         -- Numerics
         ns.lc_amount as amount_lc,
@@ -196,6 +207,8 @@ final as (
             on ns.invoice_id = cbis.invoice_id
         left join credit_notes as cn
             on ns.invoice_id = cn.invoice_id
+        left join org as o
+            on ns.organization_id = o.organization_id
     where ns.account_number = '131001' -- Account receivable to track
 )
 

@@ -90,7 +90,7 @@ models:
           {{ doc("stg_netsuite_deel__employee__email") }}
         data_type: varchar
       
-      - name: deel_platform_type
+      - name: tms_platform_type
         description: |
           {{ doc("int_treasury_reconciliations__deel_platform_type") }}
       
@@ -113,3 +113,23 @@ models:
       - name: original_credited_invoice_id
         description: |
           {{ doc("stg_netsuite_deel__transactions__original_credited_invoice_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__organization_id") }}
+      
+      - name: organization_name
+        description: |
+          {{ doc("base_organization__name") }}
+      
+      - name: tms_explanation
+        description: |
+          {{ doc("int_treasury_reconciliations__explanation") }}
+
+      - name: credit_note_status
+        description: |
+          {{ doc("int_credit_notes__status") }}
+      
+      - name: credit_note_type
+        description: |
+          {{ doc("int_credit_notes__type") }}
