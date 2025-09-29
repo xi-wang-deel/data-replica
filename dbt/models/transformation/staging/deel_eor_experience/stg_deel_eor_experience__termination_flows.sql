@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_eor_experience',
     tags = ['hourly']
   )
@@ -250,6 +250,7 @@ final as (
         ]::string as request_step__time_off_used_in_days_by_year
 
     from source
+    qualify row_number() over (partition by iff(status = 'CANCELLED', termination_id, eor_contract_id) order by created_at desc) = 1
 )
 
 select *
