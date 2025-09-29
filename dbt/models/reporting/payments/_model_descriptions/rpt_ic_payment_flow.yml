@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: int_ic_payment_flow
+    config:
+      group: payments
+    description: |
+
+      This table provides a comprehensive view of the payment flow for Contractors (IC) invoices, integrating data from multiple sources to track the lifecycle of payments associated with IC payment events.
+      It combines information from child invoices, transactions, auto-withdrawals and contracts to offer insights into the status and details of each payment transaction.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_ic_payment_flow__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("rpt_ic_payment_flow__invoice_id") }}
+
+      - name: payin_transaction_id
+        description: |
+          {{ doc("rpt_ic_payment_flow__payin_transaction_id") }}
+
+      - name: payout_transaction_id
+        description: |
+          {{ doc("rpt_ic_payment_flow__payout_transaction_id") }}
+
+      - name: auto_withdrawal_id
+        description: |
+          {{ doc("rpt_ic_payment_flow__auto_withdrawal_id") }}
+
+      - name: payout_advance_id
+        description: |
+          {{ doc("rpt_ic_payment_flow__payout_advance_id") }}
+
+      - name: payout_card_id
+        description: |
+          {{ doc("rpt_ic_payment_flow__payout_card_id") }}
