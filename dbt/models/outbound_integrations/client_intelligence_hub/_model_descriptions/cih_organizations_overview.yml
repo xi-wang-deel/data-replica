@@ -307,3 +307,74 @@ models:
         data_type: real
         description: |
           {{ doc("stg_data_science_deel__customer_conversation_interaction_sentiments__total_sentiment_score") }}
+
+      - name: account_id
+        data_type: string
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}  
+
+      - name: account_type
+        data_type: string
+        description: |
+          {{ doc("int_client_intelligence_account__account_type") }}
+
+      - name: overdue_invoices
+        data_type: number
+        description: |
+          {{ doc("int_client_intelligence_account__overdue_invoices") }}
+
+      - name: count_total_contracts_active
+        data_type: number
+        description: |
+          {{ doc("int_client_intelligence_account__count_total_contracts_active") }}
+
+      - name: count_ic_contracts_active
+        data_type: number
+        description: |
+          {{ doc("int_client_intelligence_account__count_ic_contracts_active") }}
+
+      - name: count_cor_contracts_active
+        data_type: number
+        description: |
+          {{ doc("int_client_intelligence_account__count_cor_contracts_active") }}
+
+      - name: count_peo_contracts_active
+        data_type: number
+        description: |
+          {{ doc("int_client_intelligence_account__count_peo_contracts_active") }}
+
+      - name: count_eor_contracts_active
+        data_type: number
+        description: |
+          {{ doc("int_client_intelligence_account__count_eor_contracts_active") }}
+
+      - name: count_gp_contracts_active
+        data_type: number
+        description: |
+          {{ doc("int_client_intelligence_account__count_gp_contracts_active") }}
+
+      - name: count_usp_contracts_active
+        data_type: number
+        description: |
+          {{ doc("int_client_intelligence_account__count_usp_contracts_active") }}
+
+      - name: interaction_total
+        data_type: number
+        description: |
+          {{ doc("cih_organizations_overview__interaction_total") }}
+
+      - name: first_saas_revenue_date
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__first_saas_revenue_date") }}
+
+      - name: last_activity_at
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__last_activity_at") }}
+
+      - name: summarized_date
+        data_type: date
+        description: |
+          {{ doc("stg_data_science_deel__cih_organizations_summary__summarized_date") }}
+

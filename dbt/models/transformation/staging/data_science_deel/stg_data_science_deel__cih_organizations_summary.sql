@@ -17,7 +17,7 @@ with final as (
         itemized_summary as organization_summary,
 
         --Dates
-        summarized_at,
+        to_date(summarized_at, 'MM-DD-YYYY') as summarized_date,
         saved_at
     from {{ source('data_science', 'cih_organizations_summary') }}
     --order by summarized to get the latest summary and then by saved_at to deduplicate

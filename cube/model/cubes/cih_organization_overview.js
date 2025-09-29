@@ -3,7 +3,7 @@ cube('CihBookOfBusiness', {
 
   dimensions: {
     id: {
-      sql: '"ID"',
+      sql: '"ACCOUNT_ID"',
       type: 'string',
       title: 'SFDC URL'
     },
@@ -11,100 +11,119 @@ cube('CihBookOfBusiness', {
     accountType: {
       sql: '"ACCOUNT_TYPE"',
       type: 'string',
+      description: 'Type of account classification',
     },
 
     organizationId: {
       sql: '"ORGANIZATION_ID"',
       type: 'string',
+      description: 'Unique identifier for the organization',
     },
 
     accountName: {
-      sql: '"ACCOUNT_NAME"',
-      type: 'string'
+      sql: '"ORGANIZATION_NAME"',
+      type: 'string',
+      description: 'Name of the account/organization'
     },
-
+/*
     aeTerritoryDesignationC: {
       sql: '"AE_TERRITORY_DESIGNATION_C"',
       type: 'string',
+      description: 'Account Executive territory designation',
     },
 
     revOpsTerritoryNameC: {
       sql: '"REV_OPS_TERRITORY_NAME_C"',
       type: 'string',
+      description: 'Revenue Operations territory name',
     },
-
+*/
     ownerName: {
-      sql: '"OWNER_NAME"',
+      sql: '"ACCOUNT_OWNER"',
       type: 'string',
+      description: 'Name of the account owner',
     },
 
     countryIso2Enriched: {
-      sql: '"COUNTRY_ISO_2_ENRICHED"',
+      sql: '"HQ_COUNTRY_ISO_2_ENRICHED"',
       type: 'string',
+      description: 'Two-letter ISO country code for the organization',
     },
 
     regionEnriched: {
       sql: '"REGION_ENRICHED"',
       type: 'string',
+      description: 'Geographic region of the organization',
     },
 
     subRegionEnriched: {
       sql: '"SUB_REGION_ENRICHED"',
       type: 'string',
+      description: 'Sub-region classification of the organization',
     },
 
     segmentEnriched: {
       sql: '"SEGMENT_ENRICHED"',
       type: 'string',
+      description: 'Business segment classification (SMB, MM, ENT)',
     },
 
     numEmployeesEnriched: {
       sql: '"NUM_EMPLOYEES_ENRICHED"',
       type: 'number',
+      description: 'Number of employees in the organization',
     },
 
     urlCih: {
       sql: `case when ${organizationId} is not null then 'CIH link' else null end`,
       type: 'string',
       title: 'Client Intelligence Hub',
-
+      description: 'Link to Client Intelligence Hub for the organization',
     },
 
     last6MonthsRevenue: {
-      sql: '"LAST_6_MONTHS_REVENUE"',
+      sql: '"SAAS_REVENUE_LAST_6_MONTHS"',
       type: 'number',
+      description: 'Total revenue generated in the last 6 months',
     },
 
     lastMonthRevenue: {
-      sql: '"LAST_MONTH_REVENUE"',
+      sql: '"SAAS_REVENUE_LAST_MONTH"',
       type: 'number',
+      description: 'Revenue generated in the last month',
     },
 
+/*
     firstPaymentDate: {
       sql: '"FIRST_PAYMENT_DATE"',
       type: 'time',
+      description: 'Date of the first payment received from the organization',
     },
-
+*/
     renewalMonth: {
       sql: '"RENEWAL_MONTH"',
       type: 'time',
+      description: 'Month when the contract is up for renewal',
     },
 
     daysSinceLastActivity: {
-      sql: '"DAYS_SINCE_LAST_ACTIVITY"',
+      sql: 'datediff(day,"LAST_ACTIVITY_AT",current_date)',
       type: 'number',
+      description: 'Number of days since the last recorded activity',
     },
 
     productList: {
-      sql: '"PRODUCT_LIST"',
+      sql: '"ACTIVE_PRODUCT_LIST"',
       type: 'string',
       description: 'List of products with revenue last month',
     },
-
+/*
     revenueFirstMonth: {
-      sql: '"REVENUE_FIRST_MONTH"',
+      sql: '"FIRST_SAAS_REVENUE_DATE"',
       type: 'number',
+      description: 'Revenue generated in the first month of the relationship',
     },
+*/
 /*
     currentUser: {
       sql: `{{omni_attributes.omni_user_name}}`,
@@ -115,46 +134,61 @@ cube('CihBookOfBusiness', {
     hqCountryIso2Enriched: {
       sql: '"HQ_COUNTRY_ISO_2_ENRICHED"',
       type: 'string',
+      description: 'Two-letter ISO country code for the organization s headquarters',
     },
 
     linkedinUrl: {
       sql: '"LINKEDIN_URL"',
       type: 'string',
+      description: 'LinkedIn URL of the organization',
     },
 
     openOpps: {
-      sql: '"OPEN_OPPS"',
+      sql: '"OPEN_OPPORTUNITIES"',
       type: 'number',
+      description: 'Number of open opportunities for the organization',
     },
-
+/*
     saasRevenueActivityType: {
       sql: '"SAAS_REVENUE_ACTIVITY_TYPE"',
       type: 'string',
+      description: 'Type of SaaS revenue activity (e.g., at_risk, growing)',
     },
-
+*/
+/*
     clientEngagementStatus: {
       sql: '"CLIENT_ENGAGEMENT_STATUS"',
       type: 'string',
+      description: 'Current engagement status of the client',
     },
-
+*/
     isGoldenOrganization: {
       sql: '"IS_GOLDEN_ORGANIZATION"',
       type: 'boolean',
+      description: 'Whether the organization is classified as a golden organization',
     },
-
+/*
     numSaasGeneratingPrimaryProducts: {
       sql: '"NUM_SAAS_GENERATING_PRIMARY_PRODUCTS"',
       type: 'number',
+      description: 'Number of primary SaaS products generating revenue',
     },
-
+*/
     overdueInvoicesCount: {
-      sql: '"OVERDUE_INVOICES_COUNT"',
+      sql: '"OVERDUE_INVOICES"',
       type: 'number',
+      description: 'Number of overdue invoices for the organization',
     },
 
     openEscalations: {
       sql: '"OPEN_ESCALATIONS"',
       type: 'number',
+      description: 'Number of open escalations for the organization',
+    },
+/*
+    CurrentUser: {
+      sql: `${CUBE.context().currentUserEmail}`,
+      type: 'string'
     },
 /*
     rowLvlSecurityCheck: {
@@ -166,139 +200,167 @@ cube('CihBookOfBusiness', {
       title: 'row_lvl_security_check',
     },
 */
+/*
     logo: {
       sql: '"LOGO"',
       type: 'string',
+      description: 'URL or reference to the organization\'s logo',
     },
-
+*/
     csm: {
       sql: '"CSM"',
       type: 'string',
+      description: 'Customer Success Manager assigned to the organization',
     },
-
+/*
     accountNotes: {
       sql: '"ACCOUNT_NOTES"',
       type: 'string',
+      description: 'Notes and comments about the account',
     },
-
+*/
     numberOfLocations: {
-      sql: '"NUMBER_OF_LOCATIONS"',
+      sql: '"NUMBER_OF_LOCATIONS_ENRICHED"',
       type: 'number',
+      description: 'Number of physical locations for the organization',
     },
 
     employeeGrowth1Year: {
-      sql: '"EMPLOYEE_GROWTH_1_YEAR"',
+      sql: '"EMPLOYEE_GROWTH_1_YEAR_ENRICHED"',
       type: 'number',
+      description: 'Employee growth percentage over the last year',
     },
 
     industry: {
-      sql: '"INDUSTRY"',
+      sql: '"ACCOUNT_INDUSTRY"',
       type: 'string',
+      description: 'Industry classification of the organization',
     },
 
     lastFundingDate: {
-      sql: '"LAST_FUNDING_DATE"',
+      sql: '"LATEST_FUNDING_DATE_ENRICHED"',
       type: 'time',
+      description: 'Date of the most recent funding round',
     },
 
     lastFunding: {
-      sql: '"LAST_FUNDING"',
+      sql: '"LATEST_FUNDING_AMOUNT_ENRICHED"',
       type: 'number',
+      description: 'Amount of the most recent funding round',
     },
 
     annualRevenue: {
-      sql: '"ANNUAL_REVENUE"',
+      sql: '"ANNUAL_REVENUE_ENRICHED"',
       type: 'number',
+      description: 'Annual revenue of the organization',
     },
 
     revChangeLast6Months: {
-      sql: '"REV_CHANGE_LAST_6_MONTHS"',
+      sql: ' "SAAS_REVENUE_LAST_MONTH" - "SAAS_REVENUE_6_MONTHS_AGO"',
       type: 'number',
+      description: 'Revenue change percentage over the last 6 months',
     },
 
     monthsAsCustomer: {
-      sql: '"MONTHS_AS_CUSTOMER"',
+      sql: 'datediff(month,"FIRST_SAAS_REVENUE_DATE",current_date)',
       type: 'number',
+      description: 'Number of months the organization has been a customer',
     },
 
     monthsToRenew: {
-      sql: '"MONTHS_TO_RENEW"',
+      sql: 'datediff(month,current_date,"RENEWAL_MONTH")',
       type: 'number',
+      description: 'Number of months until contract renewal',
     },
-
+/*
     activitiesLast90Days: {
       sql: '"ACTIVITIES_LAST_90_DAYS"',
       type: 'number',
+      description: 'Number of activities recorded in the last 90 days',
     },
-
+*/
     cwOppsLast90Days: {
-      sql: '"CW_OPPS_LAST_90_DAYS"',
+      sql: '"WON_OPPORTUNITIES_LAST_90_DAYS"',
       type: 'number',
+      description: 'Number of Closed Won opportunities in the last 90 days',
     },
 
     productList6Months: {
-      sql: '"PRODUCT_LIST_6_MONTHS"',
+      sql: '"ACTIVE_PRODUCT_LIST_6_MONTHS_AGO"',
       type: 'string',
+      description: 'List of products with revenue in the last 6 months',
     },
 
     productIncrease6Months: {
-      sql: '"PRODUCT_INCREASE_6_MONTHS"',
+      sql: 'ARRAY_SIZE(ACTIVE_PRODUCT_LIST) - ARRAY_SIZE(ACTIVE_PRODUCT_LIST_6_MONTHS_AGO)',
       type: 'number',
+      description: 'Number of products added in the last 6 months',
     },
 
     churnSubReasonCurrent: {
-      sql: '"CHURN_SUB_REASON_CURRENT"',
+      sql: '"CHURNED_SUB_REASON"',
       type: 'string',
+      description: 'Current detailed reason for churn risk',
     },
-
+/*
     recordedMeetings: {
       sql: '"RECORDED_MEETINGS"',
       type: 'number',
+      description: 'Number of recorded meetings with the organization',
     },
 
     recordedCalls: {
       sql: '"RECORDED_CALLS"',
       type: 'number',
+      description: 'Number of recorded calls with the organization',
     },
 
     totalEmailsDelivered: {
       sql: '"TOTAL_EMAILS_DELIVERED"',
       type: 'number',
+      description: 'Total number of emails delivered to the organization',
     },
-
+*/
     accountAccessEmailChain: {
       sql: '"ACCOUNT_ACCESS_EMAIL_CHAIN"',
       type: 'string',
+      description: 'Email chain of users with access to the account',
     },
 
     countFixedContractsActive: {
       sql: '"COUNT_FIXED_CONTRACTS_ACTIVE"',
       type: 'number',
+      description: 'Number of active fixed contracts',
     },
 
     countEorContractsActive: {
       sql: '"COUNT_EOR_CONTRACTS_ACTIVE"',
       type: 'number',
+      description: 'Number of active EOR (Employer of Record) contracts',
     },
 
     countCorContractsActive: {
       sql: '"COUNT_COR_CONTRACTS_ACTIVE"',
       type: 'number',
+      description: 'Number of active COR (Contractor) contracts',
     },
 
     countGpContractsActive: {
       sql: '"COUNT_GP_CONTRACTS_ACTIVE"',
       type: 'number',
+      description: 'Number of active GP (Global Payroll) contracts',
     },
 
     countUspContractsActive: {
       sql: '"COUNT_USP_CONTRACTS_ACTIVE"',
       type: 'number',
+      description: 'Number of active USP (US Payroll) contracts',
     },
 
     countPeoContractsActive: {
       sql: '"COUNT_PEO_CONTRACTS_ACTIVE"',
       type: 'number',
+      description: 'Number of active PEO (Professional Employer Organization) contracts',
     },
 
     escalationsScore: {
@@ -362,7 +424,7 @@ cube('CihBookOfBusiness', {
       meta: { groupLabel: 'Score' },
     },
 
-    revenueIncreaseScoreCopy: {
+    AccountScore: {
       sql: `
         ${revenueIncreaseScore} * 0.2
         + ${escalationsScore} * 0.05
@@ -383,7 +445,7 @@ cube('CihBookOfBusiness', {
     },
 
     activeProductCount: {
-      sql: '"ACTIVE_PRODUCT_COUNT"',
+      sql: 'ARRAY_SIZE("ACTIVE_PRODUCT_LIST")',
       type: 'number',
       description: 'Total active products with revenue in the last two months',
     },
@@ -391,17 +453,21 @@ cube('CihBookOfBusiness', {
     totalEscalations: {
       sql: '"TOTAL_ESCALATIONS"',
       type: 'number',
+      description: 'Total number of escalations for the organization',
     },
-
+/*
     sugerAwsScore: {
       sql: '"SUGER_AWS_SCORE"',
       type: 'number',
+      description: 'SUGER AWS score for the organization',
     },
 
     sugerAwsSpendScore: {
       sql: '"SUGER_AWS_SPEND_SCORE"',
       type: 'number',
+      description: 'SUGER AWS spend score for the organization',
     },
+  */
   },
 
   measures: {
@@ -431,8 +497,8 @@ cube('CihBookOfBusiness', {
         sql: `${isGoldenOrganization} = true`,
       }],
     },
-
-    organizationIdCountDistinctCopy: {
+/*
+    atRiskOrgs: {
       sql: `${organizationId}`,
       type: 'count_distinct',
       title: '# Orgs At Risk',
@@ -440,8 +506,8 @@ cube('CihBookOfBusiness', {
         sql: `${saasRevenueActivityType} = 'at_risk'`,
       }],
     },
-
-    organizationIdCountDistinctCopyCopy: {
+*/
+    orgs_with_open_escalations: {
       sql: `${organizationId}`,
       type: 'count_distinct',
       title: '# Orgs with Open Escalations',
@@ -451,7 +517,7 @@ cube('CihBookOfBusiness', {
       }],
     },
 
-    organizationIdCountDistinctCopyCopy1: {
+    opps_with_overdue_invoices: {
       sql: `${organizationId}`,
       type: 'count_distinct',
       title: '# Orgs with Overdue Invoices',
@@ -466,7 +532,7 @@ cube('CihBookOfBusiness', {
       type: 'sum',
     },
 
-    organizationIdCountDistinctCopyCopy2: {
+    orgs_with_opps_won: {
       sql: `${organizationId}`,
       type: 'count_distinct',
       title: '# Orgs with CW Opps in 90 Days',
@@ -475,8 +541,8 @@ cube('CihBookOfBusiness', {
         sql: `${cwOppsLast90Days} > 0`,
       }],
     },
-
-    organizationIdCountDistinctCopyCopy2Copy: {
+/*
+    orgs_with_calls_email: {
       sql: `${organizationId}`,
       type: 'count_distinct',
       title: '# Orgs with Call/Email in 90 Days',
@@ -485,7 +551,7 @@ cube('CihBookOfBusiness', {
         sql: `${activitiesLast90Days} > 0`,
       }],
     },
-
+*/
     organizationIdCountDistinct1: {
       sql: `${organizationId}`,
       type: 'count_distinct',
@@ -493,7 +559,7 @@ cube('CihBookOfBusiness', {
       
     },
 
-    organizationIdCountDistinct1Copy: {
+    orgs_with_open_opps: {
       sql: `${organizationId}`,
       type: 'count_distinct',
       title: '# Orgs with Open Opps',
@@ -502,13 +568,13 @@ cube('CihBookOfBusiness', {
         sql: `${openOpps} > 0`,
       }],
     },
-
+/*
     recordedCallsSum: {
       sql: `${recordedCalls}`,
       type: 'sum',
     },
 
-    organizationIdCountDistinctCopyCopy3: {
+    orgsWith_Calls: {
       sql: `${organizationId}`,
       type: 'count_distinct',
       title: '# Orgs with Calls in last 90d',
@@ -518,17 +584,17 @@ cube('CihBookOfBusiness', {
       }],
     },
 
-    organizationIdCountDistinctCopyCopy3Copy: {
+    orgsWith_Meetings: {
       sql: `${organizationId}`,
       type: 'count_distinct',
-      title: '# Orgs with Meetings in last 90d Copy',
+      title: '# Orgs with Meetings in last 90d',
       
       filters: [{
         sql: `${recordedMeetings} > 0`,
       }],
     },
 
-    organizationIdCountDistinctCopyCopy3Copy1: {
+    orgsWith_Emails: {
       sql: `${organizationId}`,
       type: 'count_distinct',
       title: '# Orgs with Emails in last 90d',
@@ -537,5 +603,6 @@ cube('CihBookOfBusiness', {
         sql: `${totalEmailsDelivered} > 0`,
       }],
     },
+    */
   },
 });

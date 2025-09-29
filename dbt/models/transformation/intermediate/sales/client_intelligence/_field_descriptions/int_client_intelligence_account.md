@@ -216,3 +216,39 @@ Priority based on urgency to scrape the account:
 {% docs int_client_intelligence_account__last_gong_call_link %}
 Link to gong tool of the conversation.
 {% enddocs %}
+
+{% docs int_client_intelligence_account__overdue_invoices %}
+Total number of overdue invoices
+{% enddocs %}
+
+{% docs int_client_intelligence_account__count_total_contracts_active %}
+Total count of active contracts today
+{% enddocs %}
+
+{% docs int_client_intelligence_account__count_ic_contracts_active %}
+Total IC count of active contracts today
+{% enddocs %}
+
+{% docs int_client_intelligence_account__count_cor_contracts_active %}
+Total COR count of active contracts today
+{% enddocs %}
+
+{% docs int_client_intelligence_account__count_peo_contracts_active %}
+Total PEO count of active contracts today
+{% enddocs %}
+
+{% docs int_client_intelligence_account__count_eor_contracts_active %}
+Total EOR count of active contracts today
+{% enddocs %}
+
+{% docs int_client_intelligence_account__count_gp_contracts_active %}
+Total GP count of active contracts today
+{% enddocs %}
+
+{% docs int_client_intelligence_account__count_usp_contracts_active %}
+Total USP count of active contracts today
+{% enddocs %}
+
+{% docs int_client_intelligence_account__last_activity_at %}
+Date of the last activity for the account.
+{% enddocs %}

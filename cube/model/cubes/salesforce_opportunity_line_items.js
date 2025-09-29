@@ -33,6 +33,7 @@ cube('SalesforceOpportunityLineItems', {
       sql: '"ACCOUNT_ID"',
       type: 'string',
       title: 'Account ID',
+      description: 'The Salesforce account associated with the opportunity',
       meta: {
         format: 'id',
       },
@@ -42,36 +43,42 @@ cube('SalesforceOpportunityLineItems', {
       sql: '"OPPORTUNITY_OWNER_REGION"',
       type: 'string',
       title: 'Opportunity Owner Region',
+      description: 'Geographic region of the opportunity owner',
     },
 
     opportunityOwnerSubRegion: {
       sql: '"OPPORTUNITY_OWNER_SUB_REGION"',
       type: 'string',
       title: 'Opportunity Owner Sub-Region',
+      description: 'Sub-region of the opportunity owner',
     },
 
     opportunityOwnerSegment: {
       sql: '"OPPORTUNITY_OWNER_SEGMENT"',
       type: 'string',
       title: 'Opportunity Owner Segment',
+      description: 'Business segment of the opportunity owner',
     },
 
     opportunityOwnerSubSegment: {
       sql: '"OPPORTUNITY_OWNER_SUB_SEGMENT"',
       type: 'string',
       title: 'Opportunity Owner Sub-Segment',
+      description: 'Sub-segment of the opportunity owner',
     },
 
     qualifyingSourceCategory: {
       sql: '"QUALIFYING_SOURCE_CATEGORY"',
       type: 'string',
       title: 'Qualifying Source Category',
+      description: 'Category of the qualifying source',
     },
 
     qualifyingHorseman: {
       sql: '"QUALIFYING_HORSEMAN"',
       type: 'string',
       title: 'Qualifying Horseman',
+      description: 'The qualifying horseman (AE, SDR, etc.)',
     },
 
     productCode: {
@@ -92,6 +99,7 @@ cube('SalesforceOpportunityLineItems', {
       sql: '"PRODUCT_NAME"',
       type: 'string',
       title: 'Product Name',
+      description: 'Name of the product',
     },
 
     lineItemCountryName: {
@@ -147,6 +155,7 @@ cube('SalesforceOpportunityLineItems', {
       sql: '"LINE_ITEM_QUANTITY_FIRST_PAY_CYCLE"',
       type: 'number',
       title: 'Line Item Quantity First Pay Cycle',
+      description: 'Quantity for the first pay cycle',
     },
 
     lineItemUnitPrice: {
@@ -181,6 +190,7 @@ cube('SalesforceOpportunityLineItems', {
       sql: '"DISCOUNT"',
       type: 'number',
       title: 'Discount',
+      description: 'Discount percentage applied to the line item',
     },
 
     orderFormMinimumPayment: {
@@ -257,12 +267,14 @@ cube('SalesforceOpportunityLineItems', {
       sql: '"ORDER_FORM_END_DATE"',
       type: 'time',
       title: 'Order Form End Date',
+      description: 'End date of the order form',
     },
 
     salesQualifiedDate: {
       sql: '"SALES_QUALIFIED_DATE"',
       type: 'time',
       title: 'Sales Qualified Date',
+      description: 'Date when the opportunity was sales qualified',
     },
 
     lineItemCreatedAt: {

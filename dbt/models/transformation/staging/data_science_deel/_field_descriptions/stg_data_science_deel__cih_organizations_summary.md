@@ -12,6 +12,6 @@ Summary of the last 90d from the customer conversations for each org
 Date that the row was saved
 {% enddocs %}
 
-{% docs stg_data_science_deel__cih_organizations_summary__summarized_at %}
+{% docs stg_data_science_deel__cih_organizations_summary__summarized_date %}
 Date of the summary
 {% enddocs %}

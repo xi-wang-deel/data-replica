@@ -322,3 +322,39 @@ models:
       - name: last_gong_call_spotlight_next_steps
         description: |
           {{ doc("stg_gong_data_cloud__calls__call_spotlight_next_steps") }}
+
+      - name: last_activity_at
+        description: |
+          {{ doc("int_client_intelligence_account__last_activity_at") }}
+
+      - name: count_total_contracts_active
+        description: |
+          {{ doc("int_client_intelligence_account__count_total_contracts_active") }}
+
+      - name: count_ic_contracts_active
+        description: |
+          {{ doc("int_client_intelligence_account__count_ic_contracts_active") }}
+
+      - name: count_cor_contracts_active
+        description: |
+          {{ doc("int_client_intelligence_account__count_cor_contracts_active") }}
+
+      - name: count_peo_contracts_active
+        description: |
+          {{ doc("int_client_intelligence_account__count_peo_contracts_active") }}
+
+      - name: count_eor_contracts_active
+        description: |
+          {{ doc("int_client_intelligence_account__count_eor_contracts_active") }}
+
+      - name: count_gp_contracts_active
+        description: |
+          {{ doc("int_client_intelligence_account__count_gp_contracts_active") }}
+
+      - name: count_usp_contracts_active
+        description: |
+          {{ doc("int_client_intelligence_account__count_usp_contracts_active") }}
+
+      - name: summarized_date
+        description: |
+          {{ doc("stg_data_science_deel__cih_organizations_summary__summarized_date") }}

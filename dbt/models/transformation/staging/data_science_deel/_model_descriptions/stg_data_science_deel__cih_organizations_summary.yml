@@ -22,6 +22,6 @@ models:
         description: |
           {{ doc("stg_data_science_deel__cih_organizations_summary__saved_at") }}
 
-      - name: summarized_at
+      - name: summarized_date
         description: |
-          {{ doc("stg_data_science_deel__cih_organizations_summary__summarized_at") }}
+          {{ doc("stg_data_science_deel__cih_organizations_summary__summarized_date") }}

@@ -6,6 +6,7 @@ cube('SalesforceUsersDaily', {
       sql: '"USER_DATE_ID"',
       type: 'string',
       primaryKey: true,
+      description: 'Unique identifier for the user-date combination',
       meta: {
         format: 'id',
       },
@@ -167,6 +168,7 @@ cube('SalesforceUsersDaily', {
     isActive: {
       sql: '"IS_ACTIVE"',
       type: 'boolean',
+      description: 'Whether the user is currently active',
     },
 
     isCurrentlyActive: {
@@ -187,6 +189,7 @@ cube('SalesforceUsersDaily', {
     maxPartitionDate: {
       sql: '"MAX_PARTITION_DATE"',
       type: 'time',
+      description: 'Maximum partition date for the user',
     },
 
     userCreatedAt: {
@@ -224,6 +227,7 @@ cube('SalesforceUsersDaily', {
     roleGroup: {
       sql: '"ROLE_GROUP"',
       type: 'string',
+      description: 'Group classification of the users role',
     },
   },
 

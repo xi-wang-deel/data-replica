@@ -5,6 +5,7 @@ cube('SalesforceUsers', {
   dimensions: {
     userId: {
       sql: '"USER_ID"',
+      primary_key: true,
       type: 'string',
       title: 'User ID',
       description: 'Identifier of an internal user on Salesforce',
@@ -194,6 +195,7 @@ cube('SalesforceUsers', {
       sql: '"IS_INTEGRATION"',
       type: 'boolean',
       title: 'Is Integration',
+      description: 'Whether the user is an integration user',
     },
 
     userCreatedAt: {
@@ -452,12 +454,14 @@ cube('SalesforceUsers', {
       sql: '"ROLE_GROUP"',
       type: 'string',
       title: 'Role Group',
+      description: 'Group classification of the user s role',
     },
 
     hrisProfileId: {
       sql: '"HRIS_PROFILE_ID"',
       type: 'string',
       title: 'HRIS Profile ID',
+      description: 'Human Resources Information System profile ID',
       meta: {
         format: 'id',
       },
@@ -474,6 +478,7 @@ cube('SalesforceUsers', {
       sql: '"ACCESS_EMAIL_ROUTE"',
       type: 'string',
       title: 'Access Email Route',
+      description: 'Email route for access permissions',
     },
   },
 
@@ -531,6 +536,11 @@ cube('SalesforceUsers', {
     multiProductTargetValue: {
       sql: `${multiProductTarget}`,
       type: 'avg',
+    },
+
+    closeRatePercentRank_grouped: {
+      sql: `PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY ${SalesforceOpportunities.winRatio} desc)`,
+      type: `number`
     },
   },
 });

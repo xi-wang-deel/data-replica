@@ -122,7 +122,9 @@ opps_renewals as ( -- TODO: Figure out how to define this to filter on Won / Und
             else 0
         end) as won_renewals,
         sum(case
-            when opportunity_type in ('Sales Led Renewal', 'Auto-Renewal') and stage_name not in ('Closed Won', 'Closed Lost', 'Unqualified', 'Pre-Qualification')
+            when
+                opportunity_type in ('Sales Led Renewal', 'Auto-Renewal')
+                and stage_name not in ('Closed Won', 'Closed Lost', 'Unqualified', 'Pre-Qualification')
                 then 1
             else 0
         end) as open_renewals,
@@ -153,7 +155,7 @@ last_call_info as (
 last_activities as (
     select
         a.account_id,
-        max(a.activity_id) as last_activity_at,
+        max(a.activity_date) as last_activity_at,
         max_by(case when u.sales_role = 'GWC SDR' then a.activity_id end, a.activity_date) as last_activity_id_gwc_sdr,
         max_by(case when u.sales_role = 'AE' then a.activity_id end, a.activity_date) as last_activity_id_ae,
         max_by(case when u.sales_role = 'GWC' then a.activity_id end, a.activity_date) as last_activity_id_gwc,
@@ -303,7 +305,7 @@ active_contracts as (
         count(distinct case when fc.contract_type_main = 'peo' then fc.contract_oid end) as count_peo_contracts_active,
         count(distinct case when fc.contract_type_main = 'eor' then fc.contract_oid end) as count_eor_contracts_active,
         count(distinct case when fc.contract_type_main = 'gp' then fc.contract_oid end) as count_gp_contracts_active,
-        count(distinct iff(fc.is_usp_embedded_contract = true, fc.contract_oid, null)) as count_usp_contracts_active,
+        count(distinct iff(fc.is_usp_embedded_contract = true, fc.contract_oid, null)) as count_usp_contracts_active
     from {{ ref('int_contracts') }} as fc
     where fc.is_active_now
     group by 1
@@ -390,17 +392,17 @@ account_priority as (
             when u.sales_role is not null then 1
             else 0
         end as account_priority
-    from accounts_enriched ae
+    from accounts_enriched as ae
         left join account_user_conversions_aggregated as auc
-            on auc.account_id = ae.account_id
+            on ae.account_id = auc.account_id
         left join opps_renewals as o
-            on o.account_id = ae.account_id
+            on ae.account_id = o.account_id
         left join account_revenue as ar
-            on ar.account_id = ae.account_id
+            on ae.account_id = ar.account_id
         left join users as u
-            on u.user_id = ae.account_owner_id
+            on ae.account_owner_id = u.user_id
     group by all
-    ),
+),
 
 
 final as (
@@ -497,6 +499,8 @@ final as (
         om.last_low_engagement_cs_activity_date,
         om.last_high_engagement_cs_activity_date,
         om.last_cs_high_exec_activity_date,
+        la.last_activity_at,
+        os.summarized_date,
 
         -- Structured Objects
         wa.activities_json,
@@ -522,11 +526,11 @@ final as (
         left join cs_churn_reason as ccr
             on ae.account_id = ccr.account_id
         left join active_contracts as contracts
-            on contracts.organization_id = ae.organization_id
-        left join conversation_summary os
-            on os.organization_id = ae.organization_id
+            on ae.organization_id = contracts.organization_id
+        left join conversation_summary as os
+            on ae.organization_id = os.organization_id
         left join account_priority as priority
-            on priority.account_id = ae.account_id
+            on ae.account_id = priority.account_id
 )
 
 select * from final

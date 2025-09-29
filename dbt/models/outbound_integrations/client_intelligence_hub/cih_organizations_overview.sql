@@ -106,14 +106,18 @@ account_sentiment as (
         avg(sentiment_score_urgency) as avg_sentiment_score_urgency,
         avg(sentiment_score_confusion) as avg_sentiment_score_confusion,
         avg(sentiment_score_satisfaction) as avg_sentiment_score_satisfaction,
-        avg(sentiment_score_total_sentiment_score) as avg_sentiment_score_total_sentiment_score
+        avg(sentiment_score_total_sentiment_score) as avg_sentiment_score_total_sentiment_score,
+        count(interaction_key) as interaction_total
     from {{ ref('fact_customer_conversation_interactions') }}
+    where start_at >= current_date() - 90 --only last 90d
     group by organization_id
 ),
 
 final as (
     select
         cia.organization_id,
+        cia.account_id,
+        cia.account_type,
         cia.account_name as organization_name,
         concat('https://logclearbit.com/', replace(cia.website, 'https://', '')) as organization_logo,
         cia.account_owner_name as account_owner,
@@ -168,14 +172,26 @@ final as (
         cia.saas_revenue_last_month,
         cia.saas_revenue_last_6_months,
         cia.saas_revenue_6_months_ago,
+        cia.first_saas_revenue_date,
         cia.latest_funding_date_enriched,
         cia.organization_summary,
+        cia.summarized_date,
+        cia.overdue_invoices,
+        cia.last_activity_at,
+        cia.count_total_contracts_active,
+        cia.count_ic_contracts_active,
+        cia.count_cor_contracts_active,
+        cia.count_peo_contracts_active,
+        cia.count_eor_contracts_active,
+        cia.count_gp_contracts_active,
+        cia.count_usp_contracts_active,
         sent.avg_sentiment_score_frustration,
         sent.avg_sentiment_score_gratitude,
         sent.avg_sentiment_score_urgency,
         sent.avg_sentiment_score_confusion,
         sent.avg_sentiment_score_satisfaction,
-        sent.avg_sentiment_score_total_sentiment_score
+        sent.avg_sentiment_score_total_sentiment_score,
+        sent.interaction_total
 
     from client_intelligence_account as cia
         left join organizations_last_month_revenue as olmr

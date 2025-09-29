@@ -108,3 +108,7 @@ Current open escalations
 {% docs cih_organizations_overview__closed_escalations %}
 Closed Escalations
 {% enddocs %}
+
+{% docs cih_organizations_overview__interaction_total %}
+Total interactions in the last 90 d
+{% enddocs %}
