@@ -51,6 +51,7 @@ with final as (
         {{ source('deel_vms_stream', 'candidates') }}
     where
         "_meta/op" != 'd'
+        and candidate_id != '25766'
 )
 
 select *
