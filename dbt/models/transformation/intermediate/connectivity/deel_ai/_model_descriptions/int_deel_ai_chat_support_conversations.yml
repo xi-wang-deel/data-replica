@@ -92,6 +92,14 @@ models:
         description: |
           {{ doc("int_deel_ai_chat_support_conversation_statuses__last_message_at") }}
 
+      - name: last_ai_message_at
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__last_ai_message_at") }}
+
+      - name: last_agent_message_at
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__last_agent_message_at") }}
+
       - name: zd_mapped_root_cause
         description: |
           {{ doc("stg_data_science_deel__deel_ai_root_cause__root_cause") }}
@@ -132,6 +140,14 @@ models:
         description: |
           {{ doc("int_deel_ai_chat_support_conversations__messages") }}
 
+      - name: ai_messages
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__ai_messages") }}
+
+      - name: agent_messages
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__agent_messages") }}
+
       - name: first_message
         description: |
           {{ doc("int_deel_ai_chat_support_conversations__first_message") }}
@@ -139,3 +155,15 @@ models:
       - name: length_first_message
         description: |
           {{ doc("int_deel_ai_chat_support_conversations__length_first_message") }}
+
+      - name: domain_label
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__domain_label") }}
+
+      - name: chat_length_calendar_seconds
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__chat_length_calendar_seconds") }}
+
+      - name: user_email
+        description: |
+          {{ doc("deel_wiki_conversations__user_email") }}

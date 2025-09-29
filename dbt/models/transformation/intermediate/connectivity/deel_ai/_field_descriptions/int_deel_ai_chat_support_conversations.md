@@ -55,3 +55,23 @@ First message sent by the user in the conversation
 {% docs int_deel_ai_chat_support_conversations__length_first_message %}
 Length in characters of the first message sent by the user in the conversation
 {% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__chat_length_calendar_seconds %}
+Length of the chat from when the conversation was initiated until the last message
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__ai_messages %}
+Count of messages sent by AI in this conversation
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__agent_messages %}
+Count of messages sent by agent in this conversation
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__last_ai_message_at %}
+Timestamp of the last AI message sent in the conversation
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__last_agent_message_at %}
+Timestamp of the last agent message sent in the conversation
+{% enddocs %}

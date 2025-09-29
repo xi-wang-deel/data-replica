@@ -321,3 +321,8 @@ models:
       - name: requester_contact_number_rolling_30d
         description: |
           {{ doc("fact_ops_support_cases__requester_contact_number_rolling_30d") }}
+
+      - name: is_linked_in_deel_inbox
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__is_linked_in_deel_inbox") }}
+

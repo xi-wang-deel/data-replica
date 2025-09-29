@@ -123,9 +123,9 @@ models:
     description: |
       {{ doc("int_zendesk_support_deel__users__profile_type") }}
 
-  - name: last_created_profile_type
+  - name: profile_type
     description: |
-      {{ doc("int_zendesk_support_deel__users__last_created_profile_type") }}
+      {{ doc("int_zendesk_support_deel__users__profile_type") }}
 
   - name: worker_type
     description: |
@@ -159,4 +159,9 @@ models:
   - name: updated_at
     description: |
       {{ doc("stg_zendesk_support_deel__users__updated_at") }}
+
+    # Numerics
+  - name: count_profile_types
+    description: |
+      {{ doc("int_zendesk_support_deel__users__count_profile_types") }}
 

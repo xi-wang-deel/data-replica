@@ -800,6 +800,45 @@ view: fact_ops_support_cases {
     description: "Rolling 30-day count of unique contact numbers associated with the requester."
   }
 
+  dimension: is_linked_in_deel_inbox {
+    group_label: "Case Handled By"
+    type: yesno
+    sql: ${TABLE}.is_linked_in_deel_inbox ;;
+    description: "Boolean to indicate if this support case has a corresponding Deel Inbox conversation, linked by the Deel AI Conversation ID"
+  }
+
+  dimension: is_likely_duplicate_case_from_requester {
+    group_label: "Requester"
+    type: yesno
+    sql: ${TABLE}.is_likely_duplicate_case_from_requester ;;
+    description: "Boolean to indicate if the requester on this support case has submitted another support case less than a minute ago. This aims to flag duplicates to indicate bugs in the product."
+  }
+
+  dimension_group: requester_previous_support_case_created_at {
+    group_label: "Requester"
+    type: time
+    timeframes: [
+      raw,
+      time,
+    ]
+    sql: ${TABLE}.requester_previous_support_case_created_at ;;
+    description: "Timestamp when the requester on this support case last created a ticket. This can be used to flag issues in the product."
+  }
+
+  dimension_group: requester_profile_type_source {
+    group_label: "Requester"
+    type: string
+    sql: ${TABLE}.requester_profile_type_source ;;
+    description: "Either deel_inbox or zendesk. This indicates where the logic for the requester profile type came from"
+  }
+
+  dimension_group: requester_profile_type_count {
+    group_label: "Requester"
+    type: number
+    sql: ${TABLE}.requester_profile_type_count ;;
+    description: "Number of profile types the requester has on Deel."
+  }
+
 #}
 
 }

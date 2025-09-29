@@ -185,7 +185,11 @@ final as (
                 then nullif(substring(t.external_id, position('ticket:', t.external_id) + 7), '')
         end as internal_request_original_ticket_id,
         tg.is_tagged_escalation_declined_user_id as escalation_declined_user_id,
-        coalesce(t.deel_ai_conversation_id, try_cast(tg.tagged_deel_conversation_id as integer)) as deel_ai_conversation_id,
+        coalesce(
+            t.deel_ai_conversation_id, -- straight from ticket
+            try_cast(tg.tagged_deel_conversation_id as integer), -- from tags
+            field_history.first_deel_ai_conversation_id::numeric --sometimes the value on the ticket is accidentally removed, this catches that by taking the first not null value
+        ) as deel_ai_conversation_id,
         field_history.feedback_agent_id,
         field_history.agent_assigned_atm_incident_raised_user_id,
         csat.csat_group_id,

@@ -179,6 +179,7 @@ other_ticket_metrics as (
     select
         zd_events.root_ticket_id,
         min(zd_events.event_started_at) as created_at,
+        boolor_agg(zd_events.event_category = 'ai_chat') as has_ai_chat,
         count(distinct case when zd_events.event_category = 'assign' then zd_events.event_starting_value_raw end) as distinct_zd_agents,
         count(
             distinct case
@@ -232,9 +233,9 @@ final as (
         root_ticket.zd_rc_0_product_vertical as product_vertical,
         root_ticket.zd_rc_0_business_unit as business_unit,
         root_ticket.zd_rc_0_primary_product_code as primary_product_code,
-        requester.last_created_profile_type as profile_type,
-        requester.worker_type,
-        requester.email as requester_email,
+        coalesce(deel_ai.profile_type, requester.profile_type) as profile_type,
+        coalesce(deel_ai.worker_type, requester.worker_type) as worker_type,
+        coalesce(deel_ai.user_email, requester.email) as requester_email,
         last_ticket.status as last_ticket_status,
         last_issue.status_category as last_issue_status,
         case
@@ -261,6 +262,20 @@ final as (
         root_ticket.ds_zd_rc_summary_1 as ai_ticket_issue_summary, -- zendesk ticket summary
         root_ticket.ds_zd_rc_itemised_1 as ai_ticket_issue_itemised, -- zendesk ticket itemised
         root_ticket.first_ticket_comment,
+        coalesce(
+            iff(contains(root_ticket.all_tags_aggregated, 'immigration_experience__case_management'), 'immigration_experience_case_management', null),
+            root_ticket.entry_point
+        ) as entry_point,
+        case
+            when deel_ai.profile_type is not null
+                then 'deel_inbox' -- if the profile type comes from Deel AI then it is more reliable and we know which account it comes from
+            else 'zendesk'
+        end as requester_profile_source,
+        case
+            when requester_profile_source = 'deel_inbox'
+                then 'deel_inbox'
+            else requester.profile_type_logic
+        end as requester_profile_type_logic,
 
         -- Numerics
         tm.movements,
@@ -323,12 +338,15 @@ final as (
 
         root_ticket.length_first_ticket_comment,
 
+        case
+            when requester_profile_source = 'deel_inbox'
+                then 1
+            else requester.count_profile_types
+        end as requester_profile_type_count,
+
         -- Booleans
-        (root_ticket.deel_ai_conversation_id is not null) as was_started_in_deel_inbox,
-        (
-            root_ticket.deel_ai_conversation_id is not null
-            and not contains(root_ticket.all_tags_aggregated, 'inhouse_email_flow_without_deel_ai')
-        ) as was_started_in_ai,
+        (root_ticket.deel_ai_conversation_id is not null or om.has_ai_chat) as is_linked_in_deel_inbox, -- including this OR here as there are tickets where the deel conversation ID is unlinked from the ticket. In these cases we should fall back on the AI flag as these should alll be in inbox
+        om.has_ai_chat as was_started_in_ai, -- worth noting that we can't include 'deel conversation id is not null' logic due to weird casees where conversation ID is removed eg  https://letsdeel.zendesk.com/agent/tickets/5353629/events
         coalesce(
             root_ticket.first_group_category_ever = 'L1 Support'
             and tm.last_group_category = 'L1 Support',
@@ -341,9 +359,9 @@ final as (
         om.created_at,
         iff(tm.are_all_movements_solved, tm.max_solved_at, null) as solved_at,
         tm.solved_excl_pf_issues_at,
-        iff(was_started_in_ai, tm.zd_ticket_first_created_at, null) as escalated_to_zd_at,
-        iff(was_started_in_ai, tm.zd_ticket_first_created_at, om.created_at) as agent_support_started_at,
-        iff(was_started_in_ai, om.created_at, null) as ai_support_started_at,
+        iff(om.has_ai_chat, tm.zd_ticket_first_created_at, null) as escalated_to_zd_at,
+        iff(om.has_ai_chat, tm.zd_ticket_first_created_at, om.created_at) as agent_support_started_at,
+        iff(om.has_ai_chat, om.created_at, null) as ai_support_started_at,
         escalated_to_zd_at as ai_support_closed_at,
 
         -- Semi structured data

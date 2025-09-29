@@ -66,6 +66,10 @@ Number of transfers within the support case
 Number of follow ups within the support case
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__support_cases__ih_requests %}
+Number of Internal help requests submitted on this support case
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__support_cases__follow_ups_by_end_user %}
 Number of follow ups initiated by the end user within the support case
 {% enddocs %}
@@ -241,6 +245,18 @@ Number of WB tasks in the support case that are not closed
 Number of Gainsight CTAs in the support case that are not closed
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__support_cases__was_started_in_deel_inbox %}
+{% docs int_zendesk_support_deel__support_cases__is_linked_in_deel_inbox %}
 Boolean to indicate if the support case started in deel inbox,  ie has a Deel conversation ID. This includes Deel AI and raise an issue
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__are_all_movements_solved %}
+Boolean to indicate if all linked tickets, WB issues, Jira issues etc are solved
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__requester_profile_type_count %}
+Count of distinct profile types linked to this requester. Some of these may be rejected.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__requester_profile_type_source %}
+deel_inbox or zendesk. This is the source of the logic for requester profile type. Ideally most should come through deel_inbox.
 {% enddocs %}

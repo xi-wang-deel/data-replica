@@ -109,7 +109,11 @@ joined as (
         zd.jira_number_of_agent_internal_comments,
         deel_ai.messages as ai_number_of_requestor_public_comments,
         zd.first_ticket_comment as first_requester_public_comment,
-        zd.length_first_ticket_comment as length_first_requester_public_comment
+        zd.length_first_ticket_comment as length_first_requester_public_comment,
+        zd.is_linked_in_deel_inbox,
+        zd.requester_profile_type_count,
+        zd.requester_profile_type_logic,
+        zd.requester_profile_source
     from
         int_zendesk_support_cases as zd
 
@@ -210,7 +214,11 @@ joined as (
         null as jira_number_of_agent_internal_comments,
         messages as ai_number_of_requestor_public_comments,
         first_message as first_requester_public_comment,
-        length_first_message as length_first_requester_public_comment
+        length_first_message as length_first_requester_public_comment,
+        true as is_linked_in_deel_inbox,
+        1 as requester_profile_type_count,
+        'deel_inbox' as requester_profile_type_logic,
+        'deel_inbox' as requester_profile_source
     from
         int_deel_ai_conversations
 
@@ -257,6 +265,7 @@ final as (
         joined.ai_ticket_issue_itemised,
         joined.ai_root_cause_category,
         joined.ai_root_cause_subcategory,
+        joined.requester_profile_source,
 
         -- Numerics
         joined.movements,
@@ -317,6 +326,7 @@ final as (
         joined.first_requester_public_comment,
         joined.length_first_requester_public_comment,
         count(*) over (partition by joined.requester_email order by cast(joined.created_at as timestamp_ntz) range between interval '30 days' preceding and current row) as requester_contact_number_rolling_30d,
+        joined.requester_profile_type_count,
 
         -- Timestamps
         joined.created_at,
@@ -326,9 +336,12 @@ final as (
         joined.ai_support_started_at,
         joined.ai_support_closed_at,
         joined.escalated_to_zd_at as escalated_to_agent_at,
+        lag(joined.created_at) over (partition by joined.requester_email order by joined.created_at) as requester_previous_support_case_created_at,
 
         -- Booleans
         joined.is_outbound,
+        joined.is_linked_in_deel_inbox,
+        coalesce(datediff(minute, requester_previous_support_case_created_at, joined.created_at) < 1, false) as is_likely_duplicate_case_from_requester,
 
         -- Semi-structured data
         joined.ticket_ids,

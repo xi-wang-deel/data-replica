@@ -113,6 +113,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__transfers") }}
 
+      - name: ih_requests
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ih_requests") }}
+
       - name: follow_ups
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__follow_ups") }}
@@ -376,3 +380,23 @@ models:
       - name: first_ticket_comment
         description: |
           {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_ticket_comment") }}
+
+      - name: is_linked_in_deel_inbox
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__is_linked_in_deel_inbox") }}
+
+      - name: are_all_movements_solved
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__are_all_movements_solved") }}
+
+      - name: entry_point
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__entry_point") }}
+
+      - name: requester_profile_type_count
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__requester_profile_type_count") }}
+
+      - name: requester_profile_type_source
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__requester_profile_type_source") }}

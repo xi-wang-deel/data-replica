@@ -34,6 +34,7 @@
     '8448928283921' -- Payroll Escalated ticket, used in zendesk_support_deel__tickets
     '24521908733969' -- Assignee when FRT breached, used in SLA breaches
     '27086991233553' -- Falcon reported
+    '27494697816849' -- Deel AI Conversation ID
  */
 -- below is the set of fields that we use downstream, if more fields are needed we should add
 -- to this list and update the 'documentation' above
@@ -66,7 +67,8 @@
   '36827001842449',
   '36827000208145',
   '28305186218641',
-  '28305161767953'
+  '28305161767953',
+  '27494697816849'
 ) %}
 
 

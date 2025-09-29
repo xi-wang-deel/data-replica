@@ -56,7 +56,9 @@ ticket_movements as (
 deel_ai_chats as ( -- bringing DEEL AI chats in so that we can see which tickets were initiated from AI support
     select *
     from {{ ref('int_deel_ai_chat_support_conversations') }}
-    where first_ticket_id is not null -- get chats that were successfully escalated to ZD
+    where
+        first_ticket_id is not null -- get chats that were successfully escalated to ZD
+        and ai_messages > 0 -- exclude conversations that are purely deel inbox
 ),
 
 base_tickets as ( -- get the created date of the ticket

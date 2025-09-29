@@ -1,4 +1,4 @@
--- int_zendesk_support_deel__events_history
+-- int_zendesk_support_deel__events_history.sql
 
 {{ config(
     materialized = 'incremental',
@@ -22,10 +22,10 @@ with tickets_with_changes as ( -- CTE to get all tickets that have updated event
 int_events_unioned as (
     select events.*
     from {{ ref('int_zendesk_support_deel__events_unioned') }} as events
-    {% if is_incremental() %}
-        inner join tickets_with_changes as changes
-            on events.ticket_id = changes.ticket_id
-    {% endif %}
+        {% if is_incremental() %} --noqa
+            inner join tickets_with_changes as changes --noqa
+                on events.ticket_id = changes.ticket_id --noqa
+        {% endif %} --noqa
 ),
 
 ranked_activity as (
@@ -111,6 +111,7 @@ final as (
         is_movement_event_category,
         is_surfaced_to_marts,
         is_cx_volume,
+        is_event_closed,
         is_cx_productivity, -- https://letsdeel.slack.com/archives/C08PS35ES2E/p1748597469141769?thread_ts=1747218518.767789&cid=C08PS35ES2E
 
         -- Timestamps

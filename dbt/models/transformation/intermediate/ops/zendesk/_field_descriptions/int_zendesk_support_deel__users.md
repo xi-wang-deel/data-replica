@@ -9,11 +9,16 @@ Unique ID of the organization on the profile linked to the ZD user email
 ## Strings
 
 {% docs int_zendesk_support_deel__users__profile_type %}
-Profile type of the user
+Profile type of the user.
+Follows the following conditions:
+- if there's only one profile attached (rejected or not) -> show this profile
+- if there's more than one profile attached -> remove rejected ones (filtering for login is too complicated atm because they might have been active at the time of the ticket)
+- if one of the remaining profile type is client -> show 'client'
+- otherwise -> show the most recently created profile type
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__users__last_created_profile_type %}
-Description for Last Created Profile Type (VARCHAR)
+{% docs int_zendesk_support_deel__users__profile_type_list %}
+List of all the Deel profile types that are associated to this user
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__users__worker_type %}
@@ -52,6 +57,10 @@ Manager's name of the ZD user (Deel employee)
 
 {% docs int_zendesk_support_deel__users__user_age %}
 Description for User Age (VARCHAR)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__users__count_profile_types %}
+number of distinct Deel profile types linked to this users email
 {% enddocs %}
 
 ## Booleans

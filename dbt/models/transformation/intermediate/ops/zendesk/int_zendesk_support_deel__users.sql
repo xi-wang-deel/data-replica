@@ -46,14 +46,17 @@ group_members as (
 zd_email_admin_data as (
     select
         u.user_id,
-        listagg(distinct p.profile_type_base, ', ') within group (order by p.profile_type_base) as profile_type,
+        listagg(distinct p.profile_type_base, ', ') within group (order by p.profile_type_base) as profile_type_list,
         max(iff(coalesce(profile_pt.tag_name, contract_pt.tag_name) = 'vip eor', true, false)) as is_profile_tagged_in_admin_as_vip_eor,
         max(iff(coalesce(profile_pt.tag_name, contract_pt.tag_name) = 'expedite', true, false)) as is_profile_tagged_in_admin_as_expedite,
         max(org.organization_id) as profile_organization_id,
         listagg(distinct org.name, ', ') within group (order by org.name) as organization_name,
         min(hris.start_date) as employee_start_date,
         min(iff(hris.hris_profile_id is not null, true, false)) as is_employee,
-        max_by(p.profile_type_base, p.created_at) as last_created_profile_type
+        max_by(p.profile_type_base, p.created_at) as last_created_profile_type,
+        max_by(p.profile_type_base, case when p.kyc != 'rejected' then p.created_at end) as last_created_profile_type_excl_rejected,
+        count(distinct p.profile_type_base) as count_profile_types
+
     from
         zd_users as u
         left join profiles as p
@@ -70,7 +73,7 @@ zd_email_admin_data as (
             on lower(p.email) = lower(hris.work_email)
     where
         p.profile_type not in ('icp')
-    group by 1
+    group by all
 ),
 
 final as (
@@ -105,16 +108,31 @@ final as (
         u.url,
         u.support_team_lead,
         u.pod_affiliation,
-        ad.profile_type,
-        ad.last_created_profile_type,
+        ad.profile_type_list,
         case
-            when ad.last_created_profile_type in ('client', 'client_temporary') then 'client'
-            when ad.last_created_profile_type = 'deel' then 'deel_internal'
-            when ad.last_created_profile_type = 'direct_employee' then 'gp'
-            when ad.last_created_profile_type = 'hris_direct_employee' then 'hris_direct_employee'
-            when ad.last_created_profile_type = 'eor_employee' then 'eor'
-            when ad.last_created_profile_type = 'peo_employee' then 'peo_employee'
-            when ad.last_created_profile_type = 'contractor' then 'ic'
+            when ad.count_profile_types < 2
+                then ad.last_created_profile_type
+            when contains(ad.profile_type_list, 'client')
+                then 'client'
+            else ad.last_created_profile_type_excl_rejected
+        end as profile_type,
+        case
+            when ad.count_profile_types is null or ad.count_profile_types < 1
+                then 'no_profiles'
+            when ad.count_profile_types < 2
+                then '1_profile_type'
+            when contains(ad.profile_type_list, 'client')
+                then 'contains_client'
+            else 'most_recent_non_rejected'
+        end as profile_type_logic,
+        case
+            when profile_type in ('client', 'client_temporary') then 'client'
+            when profile_type = 'deel' then 'deel_internal'
+            when profile_type = 'direct_employee' then 'gp'
+            when profile_type = 'hris_direct_employee' then 'hris_direct_employee'
+            when profile_type = 'eor_employee' then 'eor'
+            when profile_type = 'peo_employee' then 'peo_employee'
+            when profile_type = 'contractor' then 'ic'
         end as worker_type,
         ad.is_profile_tagged_in_admin_as_vip_eor,
         ad.is_profile_tagged_in_admin_as_expedite,
@@ -130,6 +148,7 @@ final as (
         -- Numerics
         u.user_age,
         su.utc_offset_hours as slack_user_utc_offset_hours,
+        ad.count_profile_types,
 
         -- Booleans
         u.is_active,

@@ -13,39 +13,14 @@ with chat_support_conversations_statuses as (
     from {{ ref('int_deel_ai_chat_support_conversation_statuses') }}
 ),
 
-root_cause_mapping as (
+int_root_cause_mapping as (
     select *
-    from {{ ref('stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy') }}
+    from {{ ref('int_zendesk_support_deel__root_cause_mapping') }}
 ),
 
 stg_deel_ai_aisats as (
     select *
     from {{ ref('stg_data_science_deel__ai_sat_score_deel_ai') }}
-),
-
-field_option as ( -- TODO: remove this mapping from here and create an int model instead
-    select fo.*
-    from {{ ref('stg_zendesk_support_deel__tickets_field_option') }} as fo
-    where
-        fo.value like '%_product_team'
-        or fo.value like '%_domain'
-),
-
-domain_product_team_matching as (
-    select
-        rc.root_cause_raw_name,
-        rc.root_cause_display_name,
-        domain.name as domain_label,
-        product_team.name as product_team_label,
-        rc.product_vertical_label
-
-    from
-        root_cause_mapping as rc
-        left join field_option as domain
-            on rc.formatted_domain = lower(domain.name)
-        left join field_option as product_team
-            on rc.formatted_product_team = lower(product_team.name)
-    group by all
 ),
 
 aggregates as (
@@ -77,12 +52,16 @@ aggregates as (
         first_ticket_created_at,
         conversation_initiated_at,
         max(message_created_at) as last_message_at,
+        max(case when message_type = 'agent' then message_created_at end) as last_agent_message_at,
+        max(case when message_type = 'ai' then message_created_at end) as last_ai_message_at,
         sum(cost_per_query) as conversation_ai_cost_usd,
         count(distinct conversation_pk_id) as messages,
         ticket_ids,
         datediff('second', conversation_initiated_at, last_message_at) as chat_length_calendar_seconds,
         min_by(question, message_created_at) as first_message,
-        length(min_by(question, message_created_at)) as length_first_message
+        length(min_by(question, message_created_at)) as length_first_message,
+        count_if(message_type = 'ai') as ai_messages,
+        count_if(message_type = 'agent') as agent_messages
 
     from chat_support_conversations_statuses
 
@@ -125,6 +104,8 @@ final as (
         aisat.final_sat_score as aisat_score,
         a.first_message,
         a.length_first_message,
+        a.ai_messages,
+        a.agent_messages,
 
         -- Booleans
         a.is_escalated_without_ticket,
@@ -136,6 +117,8 @@ final as (
         a.first_ticket_created_at,
         a.conversation_initiated_at,
         a.last_message_at,
+        a.last_agent_message_at,
+        a.last_ai_message_at,
         aisat.sat_score_created_at as aisat_created_at,
 
         -- Semi structured
@@ -143,7 +126,7 @@ final as (
 
     from aggregates as a
 
-        left join domain_product_team_matching as rc
+        left join int_root_cause_mapping as rc
             on a.zd_mapped_root_cause = rc.root_cause_raw_name
 
         left join stg_deel_ai_aisats as aisat

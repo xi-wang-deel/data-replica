@@ -195,13 +195,13 @@ status_and_assignee_history as (
         min(
             case
                 when tfh.field_name = 'status' and tfh.field_value_raw = 'closed' --and field_updated_at > tc.created
-                    then field_updated_at
+                    then tfh.field_updated_at
             end
         ) as first_closed_at,
         min(
             case
                 when tfh.field_name = 'status' and tfh.field_value_raw = 'open' --and field_updated_at > tc.created
-                    then field_updated_at
+                    then tfh.field_updated_at
             end
         ) as first_open_at,
         min(case when tfh.field_name = 'assignee_id' then tfh.field_updated_at end) as first_assigned_at,
@@ -238,6 +238,15 @@ status_and_assignee_history as (
     group by 1
 ),
 
+first_deel_ai_conversation_value as (
+    select
+        ticket_id,
+        min_by(field_value_raw, field_updated_at) as first_deel_ai_conversation_id
+    from tickets_field_history
+    where field_name = 'Deel AI Conversation ID' and field_value_raw != ''
+    group by all
+),
+
 tickets as (
     select distinct ticket_id
     from tickets_field_history
@@ -259,6 +268,7 @@ final as (
         still_active.csat_owner_agent_id,
         status_assignee.top_agent_by_assigned_time_id,
         status_assignee.top_agent_by_open_time_id,
+        try_to_number(deel_ai.first_deel_ai_conversation_id) as first_deel_ai_conversation_id,
 
         -- Strings
         status_assignee.first_solver_name,
@@ -291,7 +301,6 @@ final as (
         still_active.falcon_reported,
         still_active.csat_score,
 
-
         -- Timestamps
         still_active.csat_created_at,
         status_assignee.first_updated_status_at,
@@ -317,6 +326,9 @@ final as (
 
         left join ticket_features_still_active as still_active
             on t.ticket_id = still_active.ticket_id
+
+        left join first_deel_ai_conversation_value as deel_ai
+            on t.ticket_id = deel_ai.ticket_id
 )
 
 select *

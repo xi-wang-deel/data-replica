@@ -8,38 +8,7 @@
   )
 }}
 
-with chat_support_conversations as (
-
-    select
-        conversation_pk_id,
-        conversation_content_id,
-        conversation_id,
-        organization_id,
-        sunshine_conversation_id,
-        user_category,
-        user_email,
-        channel,
-        reason_for_chat,
-        question,
-        answer,
-        message_type,
-        answer_type,
-        profile_type,
-        worker_type,
-        feedback_score,
-        feedback_group,
-        is_negative_feedback,
-        conversation_content_rank,
-        cost_per_query,
-        message_created_at,
-        conversation_initiated_at
-    from {{ ref('int_deel_ai_conversation_messages') }}
-    where
-        user_type in ('SUPPORT_USER', 'DEEL_EVERYWHERE')
-        or sunshine_conversation_id is not null
-
-),
-
+with
 zendesk_tickets as (  /* Zendesk tickets per conversation */
 
     select
@@ -54,6 +23,40 @@ zendesk_tickets as (  /* Zendesk tickets per conversation */
         and created_at >= '2024-08-23'  /* minumum available date */
     group by 1
 
+),
+
+chat_support_conversations as (
+
+    select
+        c.conversation_pk_id,
+        c.conversation_content_id,
+        c.conversation_id,
+        c.organization_id,
+        c.sunshine_conversation_id,
+        c.user_category,
+        c.user_email,
+        c.channel,
+        c.reason_for_chat,
+        c.question,
+        c.answer,
+        c.message_type,
+        c.answer_type,
+        c.profile_type,
+        c.worker_type,
+        c.feedback_score,
+        c.feedback_group,
+        c.is_negative_feedback,
+        c.conversation_content_rank,
+        c.cost_per_query,
+        c.message_created_at,
+        c.conversation_initiated_at
+    from {{ ref('int_deel_ai_conversation_messages') }} as c
+        left join zendesk_tickets as t
+            on c.conversation_id = t.deel_ai_conversation_id
+    where
+        c.user_type in ('SUPPORT_USER', 'DEEL_EVERYWHERE')
+        or c.sunshine_conversation_id is not null
+        or t.count_of_zendesk_tickets > 0 -- occasionaly the sunshine_conversation_id is not populated. In these cases we check if there are any ZD tickets linked to this conversation
 ),
 
 deel_ai_root_causes as (
@@ -78,7 +81,7 @@ ai_conversation_summary as (
     select
         conversation_id,
         issue_summary,
-        issue_itemised,
+        issue_itemised
     from {{ ref('stg_data_science_deel__deel_ai_conversation_summary') }}
 
 ),
