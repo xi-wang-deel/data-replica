@@ -165,6 +165,8 @@ view: account_user_marketing_qualification {
       raw,
       time,
       date,
+      day_of_week,
+      day_of_month,
       week,
       month,
       quarter,

@@ -235,6 +235,7 @@ For a co-term opportunity, this would be the opportunity that is being co-termed
     timeframes: [
       date,
       day_of_month,
+      day_of_week,
       week,
       month,
       quarter,
@@ -1493,7 +1494,7 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}.map_cp;;
   }
 
-  
+
 
   ##########################
   #---DYNAMIC DIMENSIONS---#
