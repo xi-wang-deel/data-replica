@@ -112,10 +112,17 @@ models:
       - name: count_users_created_goals
         description: |
           {{ doc("int_organization_engage_daily__count_users_created_goals") }}
-
-      - name: count_users_linked_urls_added_goals
+      - name: count_users_updated_goal_linked_urls
         description: |
-          {{ doc("int_organization_engage_daily__count_users_linked_urls_added_goals") }}
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_linked_urls") }}
+
+      - name: count_performance_goal_comments
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_comments") }}
+
+      - name: count_performance_goal_cycles
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_cycles") }}
 
       - name: count_users_comment_added_goals
         description: |
@@ -320,6 +327,98 @@ models:
       - name: count_performance_goals
         description: |
           {{ doc("int_organization_engage_daily__count_performance_goals") }}
+
+      - name: count_performance_goals_updated
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goals_updated") }}
+
+      - name: count_performance_goal_progress_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_progress_updates") }}
+
+      - name: count_performance_goal_owners_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_owners_updates") }}
+
+      - name: count_performance_goal_cycles_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_cycles_updates") }}
+
+      - name: count_performance_goal_status_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_status_updates") }}
+
+      - name: count_performance_goal_approval_status_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_approval_status_updates") }}
+
+      - name: count_performance_goal_due_date_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_due_date_updates") }}
+
+      - name: count_performance_goal_visibility_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_visibility_updates") }}
+
+      - name: count_performance_goal_tags_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_tags_updates") }}
+
+      - name: count_performance_goal_start_date_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_start_date_updates") }}
+
+      - name: count_performance_goal_type_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_type_updates") }}
+
+      - name: count_users_updated_performance_goals
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_performance_goals") }}
+
+      - name: count_users_updated_goal_progress
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_progress") }}
+
+      - name: count_users_updated_goal_owners
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_owners") }}
+
+      - name: count_users_updated_goal_cycles
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_cycles") }}
+
+      - name: count_users_updated_goal_status
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_status") }}
+
+      - name: count_users_updated_goal_approval_status
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_approval_status") }}
+
+      - name: count_users_updated_goal_due_date
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_due_date") }}
+
+      - name: count_users_updated_goal_visibility
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_visibility") }}
+
+      - name: count_users_updated_goal_tags
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_tags") }}
+
+      - name: count_users_updated_goal_start_date
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_start_date") }}
+
+      - name: count_users_updated_goal_type
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_type") }}
+
+      - name: count_performance_goal_linked_urls_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_linked_urls_updates") }}
 
       - name: count_users_completed_review_assignments
         description: |

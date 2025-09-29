@@ -393,9 +393,26 @@ user_activity_daily as (
         count(distinct case when action = 'performance_feedback_cycle_published' then hris_organization_user_id end)
             as count_users_published_performance_feedback_cycles,
         count(distinct case when action = 'performance_goal_created' then hris_organization_user_id end) as count_users_created_goals,
-        count(distinct case when action = 'performance_goal_updated' then hris_organization_user_id end) as count_users_updated_performance_goals,
-        count(distinct case when action = 'performance_goal_linked_urls_added' then hris_organization_user_id end)
-            as count_users_linked_urls_added_goals,
+        count(distinct case when action like 'performance_goal_%_updated' then hris_organization_user_id end)
+            as count_users_updated_performance_goals,
+        count(distinct case when action = 'performance_goal_progress_updated' then hris_organization_user_id end)
+            as count_users_updated_goal_progress,
+        count(distinct case when action = 'performance_goal_owners_updated' then hris_organization_user_id end) as count_users_updated_goal_owners,
+        count(distinct case when action = 'performance_goal_goal_cycles_updated' then hris_organization_user_id end)
+            as count_users_updated_goal_cycles,
+        count(distinct case when action = 'performance_goal_status_updated' then hris_organization_user_id end) as count_users_updated_goal_status,
+        count(distinct case when action = 'performance_goal_approval_status_updated' then hris_organization_user_id end)
+            as count_users_updated_goal_approval_status,
+        count(distinct case when action = 'performance_goal_due_date_updated' then hris_organization_user_id end)
+            as count_users_updated_goal_due_date,
+        count(distinct case when action = 'performance_goal_visibility_updated' then hris_organization_user_id end)
+            as count_users_updated_goal_visibility,
+        count(distinct case when action = 'performance_goal_tags_updated' then hris_organization_user_id end) as count_users_updated_goal_tags,
+        count(distinct case when action = 'performance_goal_start_date_updated' then hris_organization_user_id end)
+            as count_users_updated_goal_start_date,
+        count(distinct case when action = 'performance_goal_type_updated' then hris_organization_user_id end) as count_users_updated_goal_type,
+        count(distinct case when action = 'performance_goal_linked_urls_updated' then hris_organization_user_id end)
+            as count_users_updated_goal_linked_urls,
         count(distinct case when action = 'performance_goal_commented' then hris_organization_user_id end) as count_users_comment_added_goals,
         count(distinct case when action = 'performance_goal_cycle_created' then hris_organization_user_id end) as count_users_created_goal_cycles,
 
@@ -456,8 +473,22 @@ user_activity_daily as (
 
         sum(case when action = 'performance_feedback_cycle_published' then count_number_actions else 0 end) as count_performance_feedback_cycles,
         sum(case when action = 'performance_goal_created' then count_number_actions else 0 end) as count_performance_goals,
-        sum(case when action = 'performance_goal_updated' then count_number_actions else 0 end) as count_performance_goals_updated,
-        sum(case when action = 'performance_goal_linked_urls_added' then count_number_actions else 0 end) as count_performance_goal_linked_urls,
+        sum(case when action like 'performance_goal_%_updated' then count_number_actions else 0 end) as count_performance_goals_updated,
+        sum(case when action = 'performance_goal_progress_updated' then count_number_actions else 0 end) as count_performance_goal_progress_updates,
+        sum(case when action = 'performance_goal_owners_updated' then count_number_actions else 0 end) as count_performance_goal_owners_updates,
+        sum(case when action = 'performance_goal_goal_cycles_updated' then count_number_actions else 0 end) as count_performance_goal_cycles_updates,
+        sum(case when action = 'performance_goal_status_updated' then count_number_actions else 0 end) as count_performance_goal_status_updates,
+        sum(case when action = 'performance_goal_approval_status_updated' then count_number_actions else 0 end)
+            as count_performance_goal_approval_status_updates,
+        sum(case when action = 'performance_goal_due_date_updated' then count_number_actions else 0 end) as count_performance_goal_due_date_updates,
+        sum(case when action = 'performance_goal_visibility_updated' then count_number_actions else 0 end)
+            as count_performance_goal_visibility_updates,
+        sum(case when action = 'performance_goal_tags_updated' then count_number_actions else 0 end) as count_performance_goal_tags_updates,
+        sum(case when action = 'performance_goal_start_date_updated' then count_number_actions else 0 end)
+            as count_performance_goal_start_date_updates,
+        sum(case when action = 'performance_goal_type_updated' then count_number_actions else 0 end) as count_performance_goal_type_updates,
+        sum(case when action = 'performance_goal_linked_urls_updated' then count_number_actions else 0 end)
+            as count_performance_goal_linked_urls_updates,
         sum(case when action = 'performance_goal_commented' then count_number_actions else 0 end) as count_performance_goal_comments,
         sum(case when action = 'performance_goal_cycle_created' then count_number_actions else 0 end) as count_performance_goal_cycles,
 
@@ -507,7 +538,6 @@ user_activity_daily as (
         count(distinct case when action in (
             'performance_feedback_cycle_published',
             'performance_goal_created',
-            'performance_goal_updated',
             'performance_goal_linked_urls_added',
             'performance_goal_commented',
             'performance_goal_cycle_created',
@@ -521,7 +551,7 @@ user_activity_daily as (
             'assignment_completed_goal',
             'assignment_created_review',
             'assignment_completed_review'
-        ) then hris_organization_user_id end) as count_active_users_performance,
+        ) or action like 'performance_goal_%_updated' then hris_organization_user_id end) as count_active_users_performance,
 
         count(distinct case when action in (
             'survey_created',
@@ -602,8 +632,33 @@ final as (
         -- performance
         coalesce(uad.count_performance_feedback_cycles, 0) as count_performance_feedback_cycles,
         coalesce(uad.count_performance_goals, 0) as count_performance_goals,
+        coalesce(uad.count_performance_goals_updated, 0) as count_performance_goals_updated,
+        coalesce(uad.count_performance_goal_progress_updates, 0) as count_performance_goal_progress_updates,
+        coalesce(uad.count_performance_goal_owners_updates, 0) as count_performance_goal_owners_updates,
+        coalesce(uad.count_performance_goal_cycles_updates, 0) as count_performance_goal_cycles_updates,
+        coalesce(uad.count_performance_goal_status_updates, 0) as count_performance_goal_status_updates,
+        coalesce(uad.count_performance_goal_approval_status_updates, 0) as count_performance_goal_approval_status_updates,
+        coalesce(uad.count_performance_goal_due_date_updates, 0) as count_performance_goal_due_date_updates,
+        coalesce(uad.count_performance_goal_visibility_updates, 0) as count_performance_goal_visibility_updates,
+        coalesce(uad.count_performance_goal_tags_updates, 0) as count_performance_goal_tags_updates,
+        coalesce(uad.count_performance_goal_start_date_updates, 0) as count_performance_goal_start_date_updates,
+        coalesce(uad.count_performance_goal_type_updates, 0) as count_performance_goal_type_updates,
+        coalesce(uad.count_performance_goal_linked_urls_updates, 0) as count_performance_goal_linked_urls_updates,
+        coalesce(uad.count_performance_goal_comments, 0) as count_performance_goal_comments,
+        coalesce(uad.count_performance_goal_cycles, 0) as count_performance_goal_cycles,
         coalesce(uad.count_users_created_goals, 0) as count_users_created_goals,
-        coalesce(uad.count_users_linked_urls_added_goals, 0) as count_users_linked_urls_added_goals,
+        coalesce(uad.count_users_updated_performance_goals, 0) as count_users_updated_performance_goals,
+        coalesce(uad.count_users_updated_goal_progress, 0) as count_users_updated_goal_progress,
+        coalesce(uad.count_users_updated_goal_owners, 0) as count_users_updated_goal_owners,
+        coalesce(uad.count_users_updated_goal_cycles, 0) as count_users_updated_goal_cycles,
+        coalesce(uad.count_users_updated_goal_status, 0) as count_users_updated_goal_status,
+        coalesce(uad.count_users_updated_goal_approval_status, 0) as count_users_updated_goal_approval_status,
+        coalesce(uad.count_users_updated_goal_due_date, 0) as count_users_updated_goal_due_date,
+        coalesce(uad.count_users_updated_goal_visibility, 0) as count_users_updated_goal_visibility,
+        coalesce(uad.count_users_updated_goal_tags, 0) as count_users_updated_goal_tags,
+        coalesce(uad.count_users_updated_goal_start_date, 0) as count_users_updated_goal_start_date,
+        coalesce(uad.count_users_updated_goal_type, 0) as count_users_updated_goal_type,
+        coalesce(uad.count_users_updated_goal_linked_urls, 0) as count_users_updated_goal_linked_urls,
         coalesce(uad.count_users_comment_added_goals, 0) as count_users_comment_added_goals,
         coalesce(uad.count_users_created_goal_cycles, 0) as count_users_created_goal_cycles,
 

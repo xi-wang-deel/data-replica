@@ -272,31 +272,17 @@ deel_engage_performance_goal_activities as (
         al.created_at::date as reporting_date,
         al.created_by_hris_organization_user_id::varchar as hris_organization_user_id,
         case
-            when al.activity_type_slug = 'goal_linked_urls_update' then 'performance_goal_linked_urls_added'
             when al.activity_type_slug like 'goal_comment_%' then 'performance_goal_commented'
-            else 'performance_goal_updated'
+            else 'performance_' || replace(al.activity_type_slug, '_update', '_updated')
         end as action,
         count(distinct al.activity_logs_id) as count_number_actions
     from {{ ref('stg_deel_hr_suite__activity_logs') }} as al
     where
         al.subject_type_slug = 'goal'
         and al.created_by_hris_organization_user_id is not null
-        -- This WHERE clause is now the single source of truth for the logic
         and (
             al.activity_type_slug like 'goal_comment_%'
-            or al.activity_type_slug = 'goal_linked_urls_update'
-            or al.activity_type_slug in (
-                'goal_progress_update',
-                'goal_owners_update',
-                'goal_goal_cycles_update',
-                'goal_status_update',
-                'goal_approval_status_update',
-                'goal_due_date_update',
-                'goal_visibility_update',
-                'goal_tags_update',
-                'goal_start_date_update',
-                'goal_type_update'
-            )
+            or al.activity_type_slug like 'goal_%_update'
         )
     group by all
 ),

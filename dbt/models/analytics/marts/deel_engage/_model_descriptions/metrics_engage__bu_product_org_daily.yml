@@ -43,9 +43,17 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__engage_learning_status") }}
 
+      - name: engage_survey_status
+        description: |
+          {{ doc("int_organization_engage_daily__engage_survey_status") }}
+
       - name: is_deel_engage_enabled
         description: |
           {{ doc("int_organization_engage_daily__is_deel_engage_enabled") }}
+
+      - name: had_deel_engage_temporary_activation
+        description: |
+          {{ doc("int_organization_engage_daily__had_deel_engage_temporary_activation") }}
 
       - name: count_career_paths
         description: |
@@ -63,6 +71,10 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_career_competencies") }}
 
+      - name: count_career_development_plans
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_development_plans") }}
+
       - name: total_seats
         description: |
           {{ doc("int_organization_engage_daily__total_seats") }}
@@ -74,6 +86,10 @@ models:
       - name: pricing_plan_fee
         description: |
           {{ doc("int_organization_engage_daily__pricing_plan_fee") }}
+
+      - name: minimum_seats
+        description: |
+          {{ doc("stg_deel_public__pricing__minimum_seats") }}
 
       - name: count_surveys
         description: |
@@ -146,6 +162,18 @@ models:
       - name: count_users_created_career_competencies
         description: |
           {{ doc("int_organization_engage_daily__count_users_created_career_competencies") }}
+          
+      - name: count_users_assigned_career_development_plans
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_assigned_career_development_plans") }}
+
+      - name: count_learning_journeys
+        description: |
+          {{ doc("int_organization_engage_daily__count_learning_journeys") }}
+
+      - name: count_learning_journeys_ai_generated
+        description: |
+          {{ doc("int_organization_engage_daily__count_learning_journeys_ai_generated") }}
 
       - name: count_users_created_learning_journeys
         description: |
@@ -155,13 +183,117 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_users_requested_ai_created_learning_journeys") }}
 
+      - name: count_performance_goals
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goals") }}
+
+      - name: count_performance_goals_updated
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goals_updated") }}
+
+      - name: count_performance_goal_progress_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_progress_updates") }}
+
+      - name: count_performance_goal_owners_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_owners_updates") }}
+
+      - name: count_performance_goal_cycles_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_cycles_updates") }}
+
+      - name: count_performance_goal_status_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_status_updates") }}
+
+      - name: count_performance_goal_approval_status_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_approval_status_updates") }}
+
+      - name: count_performance_goal_due_date_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_due_date_updates") }}
+
+      - name: count_performance_goal_visibility_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_visibility_updates") }}
+
+      - name: count_performance_goal_tags_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_tags_updates") }}
+
+      - name: count_performance_goal_start_date_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_start_date_updates") }}
+
+      - name: count_performance_goal_type_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_type_updates") }}
+
+      - name: count_performance_goal_linked_urls_updates
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_linked_urls_updates") }}
+
+      - name: count_performance_goal_comments
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_comments") }}
+
+      - name: count_performance_goal_cycles
+        description: |
+          {{ doc("int_organization_engage_daily__count_performance_goal_cycles") }}
+
       - name: count_users_created_goals
         description: |
           {{ doc("int_organization_engage_daily__count_users_created_goals") }}
-
-      - name: count_users_linked_urls_added_goals
+          
+      - name: count_users_updated_performance_goals
         description: |
-          {{ doc("int_organization_engage_daily__count_users_linked_urls_added_goals") }}
+          {{ doc("int_organization_engage_daily__count_users_updated_performance_goals") }}
+
+      - name: count_users_updated_goal_progress
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_progress") }}
+          
+      - name: count_users_updated_goal_owners
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_owners") }}
+          
+      - name: count_users_updated_goal_cycles
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_cycles") }}
+          
+      - name: count_users_updated_goal_status
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_status") }}
+          
+      - name: count_users_updated_goal_approval_status
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_approval_status") }}
+          
+      - name: count_users_updated_goal_due_date
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_due_date") }}
+          
+      - name: count_users_updated_goal_visibility
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_visibility") }}
+          
+      - name: count_users_updated_goal_tags
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_tags") }}
+          
+      - name: count_users_updated_goal_start_date
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_start_date") }}
+          
+      - name: count_users_updated_goal_type
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_type") }}
+          
+      - name: count_users_updated_goal_linked_urls
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_updated_goal_linked_urls") }}
 
       - name: count_users_comment_added_goals
         description: |
@@ -219,14 +351,6 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_users_created_review_assignments") }}
 
-      - name: count_career_development_plans
-        description: |
-          {{ doc("int_organization_engage_daily__count_career_development_plans") }}
-
-      - name: count_users_assigned_career_development_plans
-        description: |
-          {{ doc("int_organization_engage_daily__count_users_assigned_career_development_plans") }}
-
       - name: count_assignees_assignments
         description: |
           {{ doc("int_organization_engage_daily__count_assignees_assignments") }}
@@ -263,17 +387,9 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_active_users_learning") }}
 
-      - name: minimum_seats
-        description: |
-          {{ doc("stg_deel_public__pricing__minimum_seats") }}
-
       - name: count_assignees_learning_program_assignments
         description: |
           {{ doc("int_organization_engage_daily__count_assignees_learning_program_assignments") }}
-
-      - name: count_learning_journeys_ai_generated
-        description: |
-          {{ doc("int_organization_engage_daily__count_learning_journeys_ai_generated") }}
 
       - name: count_assignees_career_assignments
         description: |
@@ -282,10 +398,6 @@ models:
       - name: count_career_career_level_resources
         description: |
           {{ doc("int_organization_engage_daily__count_career_career_level_resources") }}
-
-      - name: count_learning_journeys
-        description: |
-          {{ doc("int_organization_engage_daily__count_learning_journeys") }}
 
       - name: count_active_users_performance
         description: |
@@ -299,10 +411,6 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_active_users_engage") }}
 
-      - name: engage_survey_status
-        description: |
-          {{ doc("int_organization_engage_daily__engage_survey_status") }}
-
       - name: count_active_users_career
         description: |
           {{ doc("int_organization_engage_daily__count_active_users_career") }}
@@ -315,10 +423,50 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_assignees_goal_assignments") }}
 
-      - name: count_performance_goals
+      - name: count_users_completed_review_assignments
         description: |
-          {{ doc("int_organization_engage_daily__count_performance_goals") }}
+          {{ doc("int_organization_engage_daily__count_users_completed_review_assignments") }}
 
-      - name: had_deel_engage_temporary_activation
+      - name: count_goal_completions
         description: |
-          {{ doc("int_organization_engage_daily__had_deel_engage_temporary_activation") }}
+          {{ doc("int_organization_engage_daily__count_goal_completions") }}
+
+      - name: count_users_completed_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_completed_assignments") }}
+
+      - name: count_review_completions
+        description: |
+          {{ doc("int_organization_engage_daily__count_review_completions") }}
+
+      - name: count_assignments_completed
+        description: |
+          {{ doc("int_organization_engage_daily__count_assignments_completed") }}
+
+      - name: count_users_completed_learning_program_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_completed_learning_program_assignments") }}
+
+      - name: count_users_completed_survey_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_completed_survey_assignments") }}
+
+      - name: count_journey_completions
+        description: |
+          {{ doc("int_organization_engage_daily__count_journey_completions") }}
+
+      - name: count_learning_program_completions
+        description: |
+          {{ doc("int_organization_engage_daily__count_learning_program_completions") }}
+
+      - name: count_users_completed_journey_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_completed_journey_assignments") }}
+
+      - name: count_users_completed_goal_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_completed_goal_assignments") }}
+
+      - name: count_survey_completions
+        description: |
+          {{ doc("int_organization_engage_daily__count_survey_completions") }}

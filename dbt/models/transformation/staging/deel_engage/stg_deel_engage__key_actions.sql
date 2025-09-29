@@ -1,4 +1,4 @@
--- stg_deel_engage__key_actions.sql
+-- stg_deel_engage__key_actions
 
 {{
   config(

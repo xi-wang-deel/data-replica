@@ -108,8 +108,16 @@ The number of users who requested AI-created journeys for the organization
 The number of users who created goals for the organization
 {% enddocs %}
 
-{% docs int_organization_engage_daily__count_users_linked_urls_added_goals %}
-The number of users who linked URLs to goals for the organization
+{% docs int_organization_engage_daily__count_users_updated_goal_linked_urls %}
+The number of unique users who updated the linked URLs on a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_comments %}
+The total number of comments added to performance goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_cycles %}
+The total number of performance goal cycles created on the reporting date.
 {% enddocs %}
 
 {% docs int_organization_engage_daily__count_users_comment_added_goals %}
@@ -358,4 +366,97 @@ The number of unique users who completed their assigned performance reviews on t
 
 {% docs int_organization_engage_daily__count_users_completed_survey_assignments %}
 The number of unique users who completed their assigned surveys on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goals_updated %}
+The total number of updates of any type made to performance goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_updated_performance_goals %}
+The number of unique users who performed any type of update on a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_updated_goal_progress %}
+The number of unique users who updated the progress of a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_updated_goal_owners %}
+The number of unique users who updated the owners of a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_updated_goal_cycles %}
+The number of unique users who updated the cycles associated with a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_updated_goal_status %}
+The number of unique users who updated the status of a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_updated_goal_approval_status %}
+The number of unique users who updated the approval status of a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_updated_goal_due_date %}
+The number of unique users who updated the due date of a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_updated_goal_visibility %}
+The number of unique users who updated the visibility of a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_updated_goal_tags %}
+The number of unique users who updated the tags on a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_updated_goal_start_date %}
+The number of unique users who updated the start date of a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_updated_goal_type %}
+The number of unique users who updated the type of a performance goal on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_progress_updates %}
+The total number of progress updates made to performance goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_owners_updates %}
+The total number of owner updates made to performance goals on the reporting date.
+
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_cycles_updates %}
+The total number of cycle updates made to performance goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_status_updates %}
+The total number of status updates made to performance goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_approval_status_updates %}
+The total number of approval status updates made to performance goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_due_date_updates %}
+The total number of due date updates made to performance goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_visibility_updates %}
+The total number of visibility updates made to performance goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_tags_updates %}
+The total number of tag updates made to performance goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_start_date_updates %}
+The total number of start date updates made to performance goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_type_updates %}
+The total number of type updates made to performance goals on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_performance_goal_linked_urls_updates %}
+The total number of linked URL updates made to performance goals on the reporting date.
 {% enddocs %}
