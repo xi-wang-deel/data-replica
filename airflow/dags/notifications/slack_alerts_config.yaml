@@ -1265,7 +1265,7 @@
 
 - name: eor_mass_terminations
   owner: eor
-  type: send_query_results
+  type: send_query_results_loop
   schedule_interval: '@daily'
   channel: U05LV7MKGKT
   message: |
