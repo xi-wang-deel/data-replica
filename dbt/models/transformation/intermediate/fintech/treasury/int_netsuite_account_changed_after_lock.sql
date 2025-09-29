@@ -39,7 +39,9 @@ final as (
         ttn.month,
         date_trunc('month', ntl.posting_date)::date as posting_month,
         ntl.journal_entry_id,
+        ntl.unique_key as transaction_line_unique_key,
         ntl.transaction_id,
+        ntl.transaction_line_id,
         ttn.tms_lock_date,
         ntl.transaction_created_at,
         iff(ntl.transaction_created_at::date = ttn.tms_lock_date::date, 'same_day', 'later_day') as netsuite_transaction_created_on

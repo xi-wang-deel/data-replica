@@ -18,7 +18,9 @@ with final as (
         month,
         posting_month,
         journal_entry_id,
+        transaction_line_unique_key,
         transaction_id,
+        transaction_line_id,
         tms_lock_date,
         transaction_created_at,
         netsuite_transaction_created_on

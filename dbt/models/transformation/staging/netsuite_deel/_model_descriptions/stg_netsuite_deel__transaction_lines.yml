@@ -21,6 +21,10 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__transaction_id") }}
 
+      - name: transaction_line_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__transaction_line_id") }}
+
       - name: entity_id
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__entity_id") }}          

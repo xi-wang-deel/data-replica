@@ -36,6 +36,7 @@ final as (
         t.invoice_id,
         t.journal_entry_id,
         t.transaction_id,
+        tl.transaction_line_id,
         t.manual_transaction_pair_id,
         tl.entity_id,
         tl.transaction_line_invoice_id,

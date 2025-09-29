@@ -8,6 +8,10 @@ NetSuite account_id
 NetSuite transaction_id
 {% enddocs %}
 
+{% docs stg_netsuite_deel__transaction_lines__transaction_line_id %}
+Id of the line in the transaction, in Netsuite
+{% enddocs %}
+
 {% docs stg_netsuite_deel__transaction_lines__invoice_id %}
 Transaction line invoice id
 {% enddocs %}

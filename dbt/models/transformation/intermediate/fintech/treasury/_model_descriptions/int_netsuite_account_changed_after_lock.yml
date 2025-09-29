@@ -9,12 +9,20 @@ models:
       This model flags all financial accounts that have been locked on TMS and have received transactions in netsuite after this.
 
     columns:
-      - name: transaction_id
+      - name: transaction_line_unique_key
         description: |
-          {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
+          {{ doc("common_fields__unique_key") }}
         data_tests:
           - not_null
           - unique
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
+
+      - name: transaction_line_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__transaction_line_id") }}
 
       - name: financial_account_id
         description: |
