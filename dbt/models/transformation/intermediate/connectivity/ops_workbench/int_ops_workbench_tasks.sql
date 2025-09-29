@@ -7,11 +7,24 @@
     tags = ['workbench_live']
 ) }}
 
-with ops_workbench_task_logs as (
+with
+tasks as (
+    select * from {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }}
+),
+
+statuses as (
+    select * from {{ ref('stg_deel_ops_workbench__custom_task_statuses') }}
+),
+
+packs as (
+    select * from {{ ref('stg_deel_ops_workbench__status_packs') }}
+),
+
+ops_workbench_task_logs as (
     select
         task_id,
-        previous_value,
-        current_value,
+        trim(previous_value) as previous_value,
+        trim(current_value) as current_value,
         log_type,
         actor_type,
         created_at,
@@ -73,34 +86,24 @@ reopened_tasks as (
     group by all
 ),
 
-custom_status_mapping as (  -- Map custom task statuses to status packs
-    select
-        statuses.custom_task_status_id,
-        statuses.status_pack_id,
-        packs.status_pack_name,
-        statuses.custom_status,
-        statuses.default_status
-    from {{ ref('stg_deel_ops_workbench__custom_task_statuses') }} as statuses
-        inner join {{ ref('stg_deel_ops_workbench__status_packs') }} as packs
-            on statuses.status_pack_id = packs.status_pack_id
-),
-
-custom_status_packs as (  -- Map tasks to status packs
+custom_status_mapping as (
     select
         tasks.task_id,
-        custom_status_mapping.status_pack_id,
-        custom_status_mapping.status_pack_name
-    from {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }} as tasks
-        left join custom_status_mapping
-            on tasks.custom_task_status_id = custom_status_mapping.custom_task_status_id
+        logs.current_value,
+        statuses.status_pack_id
+    from tasks
+        left join ops_workbench_task_logs as logs
+            on tasks.task_id = logs.task_id
+        left join statuses
+            on tasks.custom_task_status_id = statuses.custom_task_status_id
 ),
 
 logs_with_mapped_statuses as ( -- Enrich logs with mapped default statuses
     select
-        logs.task_id,
+        csm.task_id,
         logs.created_at,
         logs.log_type,
-        custom_status_packs.status_pack_name,
+        packs.status_pack_name,
 
         -- Raw status values from logs
         logs.previous_value as previous_status,
@@ -117,21 +120,23 @@ logs_with_mapped_statuses as ( -- Enrich logs with mapped default statuses
         ) as latest_status,
         row_number() over (partition by logs.task_id order by logs.created_at desc) as row_rank
 
-    from ops_workbench_task_logs as logs
+    from custom_status_mapping as csm
+        left join ops_workbench_task_logs as logs
+            on csm.task_id = logs.task_id
+        left join packs
+            on csm.status_pack_id = packs.status_pack_id
 
-        left join custom_status_packs
-            on logs.task_id = custom_status_packs.task_id
-
-        -- Map previous and current values to default statuses using status_pack_id
-        left join custom_status_mapping as prev_statuses
+        -- Map previous values to default statuses using both name and status_pack_id
+        left join statuses as prev_statuses
             on
                 logs.previous_value = prev_statuses.custom_status
-                and custom_status_packs.status_pack_id = prev_statuses.status_pack_id
+                and csm.status_pack_id = prev_statuses.status_pack_id
 
-        left join custom_status_mapping as current_statuses
+        -- Map current values to default statuses using both name and status_pack_id
+        left join statuses as current_statuses
             on
                 logs.current_value = current_statuses.custom_status
-                and custom_status_packs.status_pack_id = current_statuses.status_pack_id
+                and csm.status_pack_id = current_statuses.status_pack_id
 
     where logs.log_type = 'STATUS_CHANGED'
 ),
@@ -147,7 +152,7 @@ time_in_status_raw as (  -- Compute time spent in each key status per log span
         -- Escalation duration: status changes from ESCALATED or if still ESCALATED on the last row
         case
             when logs.combined_previous_status = 'ESCALATED' and logs.combined_current_status != 'ESCALATED'
-                    then datediff('second', logs.previous_created_at, logs.created_at)
+                then datediff('second', logs.previous_created_at, logs.created_at)
             when logs.combined_current_status = 'ESCALATED' and logs.latest_status = 'ESCALATED' and logs.row_rank = 1
                 then datediff('second', logs.created_at, current_timestamp)
         end as time_in_escalated_seconds,
@@ -178,27 +183,33 @@ time_in_status_raw as (  -- Compute time spent in each key status per log span
 
         -- On-hold duration (only after moved_in_progress_at)
         case
-            when logs.combined_previous_status = 'ON_HOLD' and logs.combined_current_status != 'ON_HOLD'
+            when
+                logs.combined_previous_status = 'ON_HOLD' and logs.combined_current_status != 'ON_HOLD'
                 and logs.previous_created_at >= milestones.moved_in_progress_at
-                    then datediff('second',
-                           greatest(logs.previous_created_at, milestones.moved_in_progress_at),
-                           logs.created_at)
-            when combined_current_status = 'ON_HOLD' and latest_status = 'ON_HOLD' and row_rank = 1
-                 and logs.created_at >= milestones.moved_in_progress_at
-              then datediff('second', greatest(logs.created_at, milestones.moved_in_progress_at), current_timestamp)
+                then datediff(
+                    'second',
+                    greatest(logs.previous_created_at, milestones.moved_in_progress_at),
+                    logs.created_at
+                )
+            when
+                logs.combined_current_status = 'ON_HOLD' and logs.latest_status = 'ON_HOLD' and logs.row_rank = 1
+                and logs.created_at >= milestones.moved_in_progress_at
+                then datediff('second', greatest(logs.created_at, milestones.moved_in_progress_at), current_timestamp)
         end as time_on_hold_after_in_progress_seconds,
 
         -- Escalated duration (only after moved_in_progress_at)
         case
-            when logs.combined_previous_status = 'ESCALATED' and logs.combined_current_status != 'ESCALATED'
+            when
+                logs.combined_previous_status = 'ESCALATED' and logs.combined_current_status != 'ESCALATED'
                 and logs.previous_created_at >= milestones.moved_in_progress_at
                 then datediff('second', greatest(logs.previous_created_at, milestones.moved_in_progress_at), logs.created_at)
-                when logs.combined_current_status = 'ESCALATED'
-                    and logs.latest_status = 'ESCALATED'
-                    and logs.row_rank = 1
-                    and logs.created_at >= milestones.moved_in_progress_at
+            when
+                logs.combined_current_status = 'ESCALATED'
+                and logs.latest_status = 'ESCALATED'
+                and logs.row_rank = 1
+                and logs.created_at >= milestones.moved_in_progress_at
                 then datediff('second', greatest(logs.created_at, milestones.moved_in_progress_at), current_timestamp)
-            end as time_in_escalated_after_in_progress_seconds
+        end as time_in_escalated_after_in_progress_seconds
 
     from logs_with_mapped_statuses as logs
         left join task_milestones as milestones
@@ -251,9 +262,10 @@ task_credits as (  -- mysales credits per task
         tasks.task_id,
         count(distinct mysales.credit_id) as number_of_credits
     from {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }} as tasks
-    inner join {{ ref('stg_deel_public_stream__my_sales_ops_workbench_extras') }} as mysales
-        on tasks.source_id = mysales.source_id
-        and mysales.credit_id is not null
+        inner join {{ ref('stg_deel_public_stream__my_sales_ops_workbench_extras') }} as mysales
+            on
+                tasks.source_id = mysales.source_id
+                and mysales.credit_id is not null
     group by 1
 ),
 
@@ -303,13 +315,15 @@ final as (
 
         -- Numerics
         coalesce(status_time.time_in_escalated_seconds, 0) + coalesce(status_time.time_on_hold_seconds, 0) as time_paused_seconds,
-        coalesce(status_time.time_in_escalated_business_seconds, 0) + coalesce(status_time.time_on_hold_business_seconds, 0) as time_paused_business_seconds,
-        floor(status_time.time_in_escalated_seconds/60) as time_in_escalated_minutes,
-        floor(status_time.time_on_hold_seconds/60) as time_on_hold_minutes,
-        floor(coalesce(status_time.time_on_hold_after_in_progress_seconds, 0)/60) as time_on_hold_after_in_progress_minutes,
-        floor(coalesce(status_time.time_in_escalated_after_in_progress_seconds, 0)/60) as time_in_escalated_after_in_progress_minutes,
-        floor(coalesce(status_time.time_on_hold_after_in_progress_seconds, 0) + coalesce(status_time.time_in_escalated_after_in_progress_seconds, 0))/60 as time_paused_after_in_progress_minutes,
-        
+        coalesce(status_time.time_in_escalated_business_seconds, 0)
+        + coalesce(status_time.time_on_hold_business_seconds, 0) as time_paused_business_seconds,
+        floor(status_time.time_in_escalated_seconds / 60) as time_in_escalated_minutes,
+        floor(status_time.time_on_hold_seconds / 60) as time_on_hold_minutes,
+        floor(coalesce(status_time.time_on_hold_after_in_progress_seconds, 0) / 60) as time_on_hold_after_in_progress_minutes,
+        floor(coalesce(status_time.time_in_escalated_after_in_progress_seconds, 0) / 60) as time_in_escalated_after_in_progress_minutes,
+        floor(coalesce(status_time.time_on_hold_after_in_progress_seconds, 0) + coalesce(status_time.time_in_escalated_after_in_progress_seconds, 0))
+        / 60 as time_paused_after_in_progress_minutes,
+
         task_configs.sla_time_seconds,
         tasks.sla_time_seconds_historic,
         tasks.high_priority,
@@ -336,7 +350,7 @@ final as (
         -- Semi-structured data
         custom_fields_aggregated.custom_fields_details
     from
-        {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }} as tasks
+        tasks
         left join task_milestones as milestones
             on tasks.task_id = milestones.task_id
         left join reopened_tasks as reopened
