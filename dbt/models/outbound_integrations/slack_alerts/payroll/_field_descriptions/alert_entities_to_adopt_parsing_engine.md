@@ -23,3 +23,7 @@ Date when GP was enabled for the entity
 {% docs alert_entities_to_adopt_parsing_engine__expected_go_live_date %}
 First regular payroll cycle generated date
 {% enddocs %}
+
+{% docs alert_entities_to_adopt_parsing_engine__pim %}
+PIM assigned to the entity
+{% enddocs %}

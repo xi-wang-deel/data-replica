@@ -32,3 +32,7 @@ models:
       - name: expected_go_live_date
         description: |
           {{ doc("alert_entities_to_adopt_parsing_engine__expected_go_live_date") }}
+
+      - name: pim
+        description: |
+          {{ doc("alert_entities_to_adopt_parsing_engine__pim") }}

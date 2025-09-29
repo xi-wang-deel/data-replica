@@ -54,7 +54,8 @@ join_entity_pim_and_slack_user as (
         gpe.country_code as country,
         gpe.gp_enabled_at::date as entity_gp_enabled_date,
         gpe.first_parallel_payroll_cycle_generated_at::date,
-        gpe.first_regular_payroll_cycle_generated_at::date as expected_go_live_date
+        gpe.first_regular_payroll_cycle_generated_at::date as expected_go_live_date,
+        pe.pim_email
     from {{ ref('dim_gp_entities') }} as gpe
         left join {{ ref('fact_entity_implementation_tasks') }} as pit
             on gpe.payroll_legal_entity_id = pit.legal_entity_id
@@ -81,7 +82,8 @@ slack_alert as (
         entity_id,
         country,
         entity_gp_enabled_date,
-        expected_go_live_date
+        expected_go_live_date,
+        pim_email as pim
     from join_entity_pim_and_slack_user
 )
 
