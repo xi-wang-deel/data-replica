@@ -25,14 +25,14 @@ with final as (
         categoryid as category_type,
 
         -- Timestamps
-        createdat as created_at,
-        deletedat as deleted_at,
-        updatedat as updated_at,
-        _fivetran_synced
+        createdat::timestamp_tz as created_at,
+        deletedat::timestamp_tz as deleted_at,
+        updatedat::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
 
-    from {{ source('deel_public', 'feedbacks') }}
+    from {{ source('deel_public_stream', 'feedbacks') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

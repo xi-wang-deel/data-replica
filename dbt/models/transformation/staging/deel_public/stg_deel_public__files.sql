@@ -28,11 +28,11 @@ with final as (
         -- Dates
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'files') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'files') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -32,14 +32,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        finalcyclestart as final_cycle_start,
-        finalcycleend as final_cycle_end,
-        createdat as created_at,
-        updatedat as updated_at
+        finalcyclestart::timestamp_tz as final_cycle_start,
+        finalcycleend::timestamp_tz as final_cycle_end,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'finalpayments') }}
+    from {{ source('deel_public_stream', 'finalpayments') }}
 
 )
 

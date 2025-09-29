@@ -27,13 +27,13 @@ with final as (
         amount,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        canceled_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        canceled_at::timestamp_tz as canceled_at
 
         -- Semi-structured data
-    from {{ source('deel_public', 'fee_balance_transactions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'fee_balance_transactions') }}
+    where "_meta/op" != 'd'
 )
 
 select *
