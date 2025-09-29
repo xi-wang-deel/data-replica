@@ -32,7 +32,7 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('stg_deel_engage__key_actions')
+              to: ref('stg_deel_hr_suite__key_actions')
               field: action
 
       - name: count_number_actions
@@ -41,4 +41,4 @@ models:
 
       - name: module  
         description: |
-          {{ doc("stg_deel_engage__key_actions__module") }}
+          {{ doc("stg_deel_hr_suite__key_actions__module") }}

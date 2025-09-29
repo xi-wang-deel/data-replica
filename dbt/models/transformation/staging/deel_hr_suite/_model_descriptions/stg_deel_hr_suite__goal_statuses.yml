@@ -23,13 +23,13 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__goal_statuses__organization_id") }}
       
-      - name: slug
+      - name: goal_status_slug
         description: |
-          {{ doc("stg_deel_hr_suite__goal_statuses__slug") }}
+          {{ doc("stg_deel_hr_suite__goal_statuses__goal_status_slug") }}
       
-      - name: label
+      - name: goal_status_label
         description: |
-          {{ doc("stg_deel_hr_suite__goal_statuses__label") }}
+          {{ doc("stg_deel_hr_suite__goal_statuses__goal_status_label") }}
       
       - name: position
         description: |

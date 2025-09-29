@@ -131,10 +131,6 @@ models:
       - name: count_users_created_goal_cycles
         description: |
           {{ doc("int_organization_engage_daily__count_users_created_goal_cycles") }}
-
-      - name: count_automations  
-        description: |
-          {{ doc("int_organization_engage_daily__count_automations") }}
         
       - name: count_surveys
         description: |

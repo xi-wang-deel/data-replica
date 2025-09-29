@@ -100,7 +100,7 @@ models:
 
       - name: latest_goal_status
         description: |
-          {{ doc("stg_deel_engage__goal_statuses__goal_status_slug") }}
+          {{ doc("stg_deel_hr_suite__goal_statuses__goal_status_slug") }}
 
       - name: goal_cycle_title
         description: |

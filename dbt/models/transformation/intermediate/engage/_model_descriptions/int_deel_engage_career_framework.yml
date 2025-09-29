@@ -15,7 +15,7 @@ models:
     columns:
       - name: role_card_id
         description: |
-          {{ doc("stg_deel_engage__role_cards__role_card_id") }}
+          {{ doc("stg_deel_hr_suite__role_cards__role_card_id") }}
         data_tests:
           - unique
           - not_null

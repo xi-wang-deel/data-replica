@@ -415,10 +415,6 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_active_users_career") }}
 
-      - name: count_automations
-        description: |
-          {{ doc("int_organization_engage_daily__count_automations") }}
-
       - name: count_assignees_goal_assignments
         description: |
           {{ doc("int_organization_engage_daily__count_assignees_goal_assignments") }}

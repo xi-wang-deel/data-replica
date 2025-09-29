@@ -84,10 +84,6 @@ The total number of active workers within Deel Engage
 The pricing for Deel Engage in dollars
 {% enddocs %}
 
-{% docs int_organization_engage_daily__count_automations %}
-The number of automations created
-{% enddocs %}
-
 {% docs int_organization_engage_daily__count_learning_journeys_ai_generated %}
 The number of AI-created journeys for the organization
 {% enddocs %}

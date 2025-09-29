@@ -144,9 +144,7 @@ with final as (
         invoice_month,
         total_seats,
         minimum_seats,
-        pricing_plan_fee,
-        count_automations
-
+        pricing_plan_fee
     from {{ ref('int_organization_engage_daily') }}
 )
 

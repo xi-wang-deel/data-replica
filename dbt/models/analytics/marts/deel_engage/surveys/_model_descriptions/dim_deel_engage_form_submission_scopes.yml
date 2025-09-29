@@ -11,18 +11,18 @@ models:
     columns:
       - name: form_submission_scope_id
         description: |
-          {{ doc("stg_deel_engage__form_submission_scopes__form_submission_scope_id") }}
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__form_submission_scope_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: form_submission_id
         description: |
-          {{ doc("stg_deel_engage__form_submission_scopes__form_submission_id") }}
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__form_submission_id") }}
 
       - name: scopeable_id
         description: |
-          {{ doc("stg_deel_engage__form_submission_scopes__scopeable_id") }}
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__scopeable_id") }}
 
       - name: scopeable_type
         description: |
@@ -30,12 +30,12 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("stg_deel_engage__form_submission_scopes__form_submission_scope_id") }}
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__form_submission_scope_id") }}
 
       - name: updated_at
         description: |
-          {{ doc("stg_deel_engage__form_submission_scopes__form_submission_scope_id") }}
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__form_submission_scope_id") }}
 
       - name: _fivetran_synced
         description: |
-          {{ doc("stg_deel_engage__form_submission_scopes___fivetran_synced") }}
+          {{ doc("stg_deel_hr_suite__form_submission_scopes___fivetran_synced") }}

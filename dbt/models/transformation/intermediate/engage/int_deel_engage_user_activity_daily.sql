@@ -64,23 +64,6 @@ deel_engage_career_competencies as (
     group by all
 ),
 
-deel_engage_career_career_level_resources as (
-    select
-        co.deel_organization_id as organization_id,
-        lr.created_at::date as reporting_date,
-        lr.created_by_company_user_id::varchar as hris_organization_user_id,
-        'career_level_resource_linked' as action,
-        count(distinct lr.linkable_id) as count_number_actions
-    from {{ ref('stg_deel_engage__linked_resources') }} as lr
-        inner join {{ ref('stg_deel_engage__role_card_levels') }} as rcl
-            on
-                lr.linkable_id = rcl.role_card_level_id
-                and lr.linkable_type = 'role_card_level'
-        inner join {{ ref('stg_deel_engage__companies') }} as co
-            on lr.company_id = co.company_id
-    group by all
-),
-
 deel_engage_career_ai_generated_career_development_plan as (
     select
         acr.organization_id,
@@ -146,8 +129,6 @@ career_actions_union as (
     select * from deel_engage_career_frameworks
     union all
     select * from deel_engage_career_competencies
-    union all
-    select * from deel_engage_career_career_level_resources
     union all
     select * from deel_engage_career_ai_generated_career_development_plan
     union all
@@ -606,7 +587,7 @@ final as (
         f.*,
         map.module
     from actions_union as f
-        left join {{ ref('stg_deel_engage__key_actions') }} as map
+        left join {{ ref('stg_deel_hr_suite__key_actions') }} as map
             on f.action = map.action
     where
         f.organization_id not in (select distinct test_org_id from {{ ref('stg_test_organizations') }})

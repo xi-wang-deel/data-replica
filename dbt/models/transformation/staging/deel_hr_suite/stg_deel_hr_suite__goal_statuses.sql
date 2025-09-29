@@ -18,8 +18,8 @@ with final as (
         organization_id,
 
         -- Strings
-        slug,
-        label,
+        label as goal_status_label,
+        slug as goal_status_slug,
 
         -- Numerics
         position,

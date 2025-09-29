@@ -26,19 +26,6 @@ with date_spine as ( -- import date values for date spine
     where date <= current_date()
 ),
 
-deel_engage_automations as ( -- count of automations
-    select
-        companies.deel_organization_id as organization_id,
-        automations.created_at::date as created_date,
-        count(automations.assignment_automation_id) as count_automations
-    from {{ ref('stg_deel_engage__assignment_automations') }} as automations
-        inner join {{ ref('stg_deel_engage__company_users') }} as company_users
-            on automations.created_by_company_user_id = company_users.user_id
-        inner join {{ ref('stg_deel_engage__companies') }} as companies
-            on company_users.company_id = companies.company_id
-    group by 1, 2
-),
-
 engage_invoices as (
 
     select
@@ -739,8 +726,7 @@ final as (
             when ei.invoiced_users >= coalesce(pricing_history.minimum_seats, current_pricing.minimum_seats)
                 then ei.invoiced_users
             else coalesce(pricing_history.minimum_seats, current_pricing.minimum_seats)
-        end as invoiced_users,
-        coalesce(deel_engage_automations.count_automations, 0) as count_automations
+        end as invoiced_users
     from joined_data_spine
         left join engage_performance_locf
             on
@@ -777,10 +763,6 @@ final as (
                 and joined_data_spine.reporting_date < pricing_history.valid_to
         left join current_pricing
             on joined_data_spine.organization_id = current_pricing.organization_id
-        left join deel_engage_automations
-            on
-                joined_data_spine.reporting_date = deel_engage_automations.created_date
-                and joined_data_spine.organization_id = deel_engage_automations.organization_id
         left join engage_invoices as ei
             on
                 joined_data_spine.reporting_date = ei.created_date

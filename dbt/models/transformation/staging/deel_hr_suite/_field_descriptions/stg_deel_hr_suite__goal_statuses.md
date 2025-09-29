@@ -12,11 +12,11 @@
 Organization ID of goal statuses
 {% enddocs %}
 
-{% docs stg_deel_hr_suite__goal_statuses__slug %}
+{% docs stg_deel_hr_suite__goal_statuses__goal_status_slug %}
 
 {% enddocs %}
 
-{% docs stg_deel_hr_suite__goal_statuses__label %}
+{% docs stg_deel_hr_suite__goal_statuses__goal_status_label %}
 Label of goal statuses
 {% enddocs %}
 
