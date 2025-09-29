@@ -14,15 +14,15 @@ select
     requirementid as requirement_id,
     filename,
     createdat as created_at,
-    rejectionreason as rejection_reason,
+    null as rejection_reason,
     approvedat as approved_at,
     status,
     documenttype as document_type,
     id as file_id,
-    _fivetran_deleted,
-    _fivetran_synced
+    "_meta/op" = 'd' as _fivetran_deleted,
+    flow_published_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'contractorfiles') }}
-where _fivetran_deleted = false
+    {{ source('deel_public_stream', 'contractorfiles') }}
+where "_meta/op" != 'd'
 
 {% endsnapshot %}

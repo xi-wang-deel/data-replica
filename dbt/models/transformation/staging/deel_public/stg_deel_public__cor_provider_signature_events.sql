@@ -24,12 +24,12 @@ with final as (
         is_amendment,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'cor_provider_signature_events') }}
+    from {{ source('deel_public_stream', 'cor_provider_signature_events') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

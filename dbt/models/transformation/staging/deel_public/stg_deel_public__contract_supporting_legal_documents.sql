@@ -17,10 +17,10 @@ with final as (
         supporting_legal_document_id,
 
         -- Timestamps
-        _fivetran_synced as updated_at
+        flow_published_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'contract_supporting_legal_documents') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'contract_supporting_legal_documents') }}
+    where "_meta/op" != 'd'
 )
 
 select *

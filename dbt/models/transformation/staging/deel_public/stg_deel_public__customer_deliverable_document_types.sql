@@ -20,11 +20,11 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp as created_at,
+        updated_at::timestamp as updated_at
 
-    from {{ source('deel_public', 'customer_deliverable_document_types') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'customer_deliverable_document_types') }}
+    where "_meta/op" != 'd'
 )
 
 select *

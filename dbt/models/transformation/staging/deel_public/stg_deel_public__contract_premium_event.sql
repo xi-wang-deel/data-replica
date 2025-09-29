@@ -20,13 +20,13 @@ with final as (
         event_type,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        effective_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        effective_at::timestamp_tz as effective_at
 
-    from {{ source('deel_public', 'contract_premium_event') }}
+    from {{ source('deel_public_stream', 'contract_premium_event') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

@@ -25,16 +25,16 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        created_at,
-        updated_at,
-        cancelled_at,
-        activated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        cancelled_at::timestamp_tz as cancelled_at,
+        activated_at::timestamp_tz as activated_at,
         cancellation_scheduled_at,
-        _fivetran_synced
+        flow_published_at::timestamp_tz as _fivetran_synced
 
-    from {{ source('deel_public', 'coworking_accesses') }}
+    from {{ source('deel_public_stream', 'coworking_accesses') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

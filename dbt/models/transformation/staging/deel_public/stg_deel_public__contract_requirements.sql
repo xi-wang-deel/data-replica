@@ -17,31 +17,32 @@ with final as (
         -- Strings
         title,
         country,
-        legalstatus as legal_status,
+        null as legal_status,
         description,
         long_description,
-        type,
+        null as type,
         template,
         state,
-        pages,
+        null as pages,
         category,
 
         -- Booleans
-        optional as is_optional,
+        null as is_optional,
         coalesce(deel_fillable, false) as deel_fillable,
         coalesce(deel_fillable_test_mode_enabled, false) as deel_fillable_test_mode_enabled,
-        requiredforpayroll as is_required_for_payroll,
-        requiredin30days as is_required_in_30_days,
+        null as is_required_for_payroll,
+        null as is_required_in_30_days,
         is_obsolete,
-        exclude_for_global_payroll,
+        null as exclude_for_global_payroll,
 
         -- Timestamps
-        deletedat as deleted_at,
-        created_at,
-        updated_at
+        deletedat::timestamp_tz as deleted_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'contractrequirements') }}
-    where _fivetran_deleted = false and deletedat is null
+    from {{ source('deel_public_stream', 'contractrequirements') }}
+    where "_meta/op" != 'd' 
+      and deletedat is null
 )
 
 select *

@@ -32,16 +32,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        created_at,
-        deleted_at
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
+        deleted_at::timestamp_tz as deleted_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_public', 'custom_widgets') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'custom_widgets') }}
+    where "_meta/op" != 'd'
 )
 
 select *

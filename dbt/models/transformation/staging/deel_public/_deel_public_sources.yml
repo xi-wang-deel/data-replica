@@ -5,23 +5,13 @@ sources:
     database: raw
     tables:
       - name: advances
+      - name: contract
       - name: compliance_email_notification_preferences
       - name: compliance_digest_newsletter_subscriptions
-      - name: contract
-      - name: contractevents
-      - name: contractfiles
-      - name: contractorfiles
-      - name: contractrequirements
-      - name: contract_supporting_legal_documents
-      - name: contract_terminations
-      - name: customdatareports
-      - name: customfields
-      - name: custom_fields_countries
-      - name: compliance_deel_fillable_documents
-      - name: compliance_deel_fillable_templates
-      - name: customer_deliverables
-      - name: customer_deliverable_document_types
-      - name: customer_deliverable_legal_entities
+      - name: country_assignments
+      - name: countryemployerchecks
+      - name: compliance_documents_rejection_logs
+      - name: compliance_docs_validation_logs
       - name: deposits
       - name: depositaccruals
       - name: document_signatures
@@ -113,7 +103,6 @@ sources:
       - name: productreviews
       - name: eor_country_data
       - name: countryemployerworkitems
-      - name: countryemployerchecks
       - name: entity_tags
       - name: eor_employee_onboarding_flows
       - name: eor_employee_onboarding_flow_notes
@@ -135,12 +124,11 @@ sources:
       - name: integration_survey_answer_items
       - name: eor_final_payments
       - name: icps
-      - name: contractcustomfields
+      - name: hris_profiles
       - name: worker_document_files
       - name: files
       - name: worker_document_requirements
       - name: benefits
-      - name: contract_action_events
       - name: eor_employee_onboarding_state_logs
       - name: invites
       - name: payroll_report_rows
@@ -156,7 +144,8 @@ sources:
       - name: equipmentcontracts
       - name: dpaagreements
       - name: wav_review_requests
-      - name: contract_variable_compensations
+      - name: variable_compensations_work_statements
+      - name: templates
       - name: worker_document_acknowledgements
       - name: worker_document_views
       - name: ba_contract_benefits
@@ -175,7 +164,6 @@ sources:
       - name: prepaid_billing_periods
       - name: invoice_sanity_checks
       - name: ba_qualifying_life_events
-      - name: contract_addresses
       - name: ba_open_enrollments
       - name: sequencingbooks
       - name: profile_favorite_data_reports
@@ -186,7 +174,6 @@ sources:
       - name: shareholders
       - name: admin_role_requests
       - name: suggested_termination_reasons
-      - name: custom_termination_reasons
       - name: payroll_support_requests
       - name: payroll_support_request_messages
       - name: organization_secure_vault_files
@@ -212,9 +199,7 @@ sources:
       - name: gp_one_off_invoices
       - name: misclassification_signals
       - name: worker_misclassification_assessments
-      - name: contract_overall_compliance_statuses
       - name: platform_fees
-      - name: contract_requirement_product_types
       - name: prm_mappings
       - name: eor_contract_hiring_objectives
       - name: equipment_events
@@ -238,7 +223,6 @@ sources:
       - name: equity_organization_agreements_hris_profiles
       - name: daily_digest_email_settings
       - name: g2n_report_items_variance_reasons
-      - name: cost_centers
       - name: fee_balance_transactions
       - name: g2n_report_items_variances
       - name: g2n_report_items_variance_explanations
@@ -252,18 +236,14 @@ sources:
       - name: ready_reports_templates
       - name: pricing_ic_contract
       - name: ic_organization_settings
-      - name: country_assignments
       - name: admin_profile_entities
       - name: invoice_line_item
       - name: legal_entity_profiles
-      - name: contract_premium_event
       - name: employees_files
       - name: organization_slack_settings
       - name: gp_invoice_inputs
       - name: my_sales_snowflake_audits
-      - name: coworking_accesses
       - name: organization_role_settings
-      - name: contract_hourly_report_preset_events
       - name: etl_data_rows
       - name: etl_jobs
       - name: wallet_transactions
@@ -276,7 +256,6 @@ sources:
       - name: shield_questionnaire_assessments
       - name: equity_grants
       - name: equity_grant_profiles
-      - name: cor_mutual_termination_agreements
       - name: white_label_settings
       - name: white_label_features
       - name: white_label_feature_names
@@ -292,7 +271,7 @@ sources:
       - name: scope_generations
       - name: organization_workforce_sizes
       - name: organization_workforce_size_updates
-      - name: cor_provider_signature_events
+      - name: variable_compensations_contracts
       - name: my_sales_arrs
       - name: my_sales_bookings
       - name: my_sales_booking_modifiers
@@ -302,7 +281,7 @@ sources:
       - name: invoice_payroll_mappings
       - name: mobile_mfa_devices
       - name: mobile_mfa_login_sessions
-      - name: contract_copies
+      - name: verification_letter_organization_settings
       - name: paymentadjustment
       - name: partner_portal_organizations
       - name: g2n_report_mapping_snapshots
@@ -310,7 +289,8 @@ sources:
       - name: worker_document_requirement_locations
       - name: document_tags
       - name: document_templates_locations
-      - name: contract_work_location_addresses
+      - name: hris_workforce_planning_activations
+      - name: hris_job_position_integrations
       - name: mass_upload_history_items
       - name: equity_onboarding_trackers
       - name: white_label_custom_domain_requests
@@ -326,12 +306,8 @@ sources:
       - name: cycle_task_assignments
       - name: worker_terminations
       - name: worker_termination_contracts
-      - name: contract_upgrades
       - name: prepaid_billing_period_allocations
-      - name: custom_widgets
       - name: profile_widgets
-      - name: custom_widget_entities
-      - name: custom_widget_links
       - name: parent_child_organizations
       - name: products
       - name: product_subscriptions

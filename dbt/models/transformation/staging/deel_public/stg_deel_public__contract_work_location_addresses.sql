@@ -32,15 +32,15 @@ with final as (
         effective_date,
 
         -- Timestamps
-        updated_at,
-        created_at
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_public', 'contract_work_location_addresses') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'contract_work_location_addresses') }}
+    where "_meta/op" != 'd'
 )
 
 select *

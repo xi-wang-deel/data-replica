@@ -32,11 +32,11 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at
+        created_at::timestamp_tz as created_at,
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'contract_action_events') }}
+    from {{ source('deel_public_stream', 'contract_action_events') }}
 )
 
 select *

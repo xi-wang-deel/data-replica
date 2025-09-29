@@ -20,12 +20,12 @@ with final as (
         event_name,
 
         -- Timestamps
-        created_at as event_created_at
+        created_at::timestamp_tz as event_created_at
 
 
-    from {{ source('deel_public', 'contract_hourly_report_preset_events') }}
+    from {{ source('deel_public_stream', 'contract_hourly_report_preset_events') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and contract_hourly_report_preset_events_id not in ('6787', '14733') --product bugs causing duplicates
 )
 

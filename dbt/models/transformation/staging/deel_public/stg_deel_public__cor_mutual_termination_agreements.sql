@@ -36,12 +36,12 @@ with final as (
         honoring_notice_period_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        applied_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        applied_at::timestamp_tz as applied_at
 
-    from {{ source('deel_public', 'cor_mutual_termination_agreements') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'cor_mutual_termination_agreements') }}
+    where "_meta/op" != 'd'
     -- adding qualify to dedup as hotfix
     --https://letsdeel.slack.com/archives/C06BXR86VJ7/p1740177219954589?thread_ts=1740174289.139089&cid=C06BXR86VJ7
     qualify row_number() over (partition by contract_id order by created_at desc) = 1

@@ -21,8 +21,8 @@ with final as (
         -- Timestamps
         -- Semi-structured data
 
-    from {{ source('deel_public', 'contract_addresses') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'contract_addresses') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -15,11 +15,11 @@ with final as (
        original_contract_id,
        upgraded_contract_id,
        -- Timestamps
-       updated_at,
-       created_at
-       
-    from {{ source('deel_public', 'contract_upgrades') }}
-    where _fivetran_deleted = false
+       updated_at::timestamp_tz as updated_at,
+       created_at::timestamp_tz as created_at
+
+    from {{ source('deel_public_stream', 'contract_upgrades') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -23,14 +23,14 @@ with final as (
         payload['to'] as email_address,
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
 
         -- Semi-structured data
-        payload
+        parse_json(payload) as payload,
 
-    from {{ source('deel_public', 'contractevents') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'contractevents') }}
+    where "_meta/op" != 'd'
 )
 
 select *

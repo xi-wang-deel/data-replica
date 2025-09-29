@@ -14,15 +14,15 @@ with final as (
         customfieldid as custom_field_id,
         value,
         oldcustomfieldid as old_custom_field_id,
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at,
-        _fivetran_id,
-        _fivetran_deleted,
-        _fivetran_synced
-    from {{ source('deel_public', 'contractcustomfields') }}
-    where _fivetran_deleted = false
-)
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        deletedat::timestamp_tz as deleted_at,
+        null as _fivetran_id,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        flow_published_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_public_stream', 'contractcustomfields') }}
+      where "_meta/op" != 'd'
+  )
 
 select *
 from final

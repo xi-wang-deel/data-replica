@@ -20,12 +20,12 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'customer_deliverable_legal_entities') }}
+    from {{ source('deel_public_stream', 'customer_deliverable_legal_entities') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_entity_id('legal_entity_id') }}
 )
 

@@ -24,12 +24,12 @@ with final as (
         target_contract_shielded_status,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'contract_copies') }}
+    from {{ source('deel_public_stream', 'contract_copies') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

@@ -11,8 +11,8 @@
 }}
 
     select
-        {{ dbt_utils.star(source('deel_public', 'contract_terminations')) }}
+        {{ dbt_utils.star(source('deel_public_stream', 'contract_terminations')) }}
     from
-        {{ source('deel_public', 'contract_terminations') }}
+        {{ source('deel_public_stream', 'contract_terminations') }}
 
 {% endsnapshot %}

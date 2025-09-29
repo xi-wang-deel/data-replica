@@ -19,7 +19,7 @@ with final as (
         -- Strings
         field_placement,
         description,
-        "VALUES" as possible_values,
+        "values" as possible_values,
         defaultvalue as default_value,
         provided_by as provided_by_client_or_worker,
         name,
@@ -36,15 +36,15 @@ with final as (
         enable_associations as are_associations_enabled,
 
         -- Array
-        only_for_worker_types,
+        {{ fivetran_estuary_variant_mapping('only_for_worker_types') }} as only_for_worker_types,
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        deletedat::timestamp_tz as deleted_at
 
-    from {{ source('deel_public', 'customfields') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'customfields') }}
+    where "_meta/op" != 'd'
 )
 
 select *

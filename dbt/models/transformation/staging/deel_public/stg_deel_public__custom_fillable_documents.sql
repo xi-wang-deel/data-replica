@@ -24,11 +24,11 @@ with final as (
         submitted as is_submitted,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
-    from {{ source('deel_public', 'compliance_deel_fillable_documents') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'compliance_deel_fillable_documents') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -22,7 +22,7 @@ with final as (
 
         -- Strings
         initiated_by_side,
-        description,
+        null as description,
         eligible_for_rehire_reason,
         eligible_for_rehire_type as eligible_for_rehire_raw,
         application_type,
@@ -36,18 +36,18 @@ with final as (
         coalesce(eligible_for_rehire_type = 'YES', false) as is_eligible_for_rehire,
 
         -- Dates
-        completion_date,
+        completion_date::timestamp_tz as completion_date,
         completion_plain_date,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'contract_terminations') }}
+    from {{ source('deel_public_stream', 'contract_terminations') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and id not in (390515, 511425) --TODO: this should be fixed by talking to engineering to see which record is correct
 )
 

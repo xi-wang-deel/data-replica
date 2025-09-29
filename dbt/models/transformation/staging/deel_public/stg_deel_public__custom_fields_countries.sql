@@ -18,10 +18,10 @@ with final as (
         country_code,
 
         -- Timestamps
-        created_at,
-        updated_at
-    from {{ source('deel_public', 'custom_fields_countries') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
+    from {{ source('deel_public_stream', 'custom_fields_countries') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -24,14 +24,14 @@ select
     -- Booleans
 
     -- Timestamps
-    c_termi.created_at,
-    c_termi.updated_at,
-    c_termi.cancelled_at,
+    c_termi.created_at::timestamp_tz as created_at,
+    c_termi.updated_at::timestamp_tz as updated_at,
+    c_termi.cancelled_at::timestamp_tz as cancelled_at,
 
     -- Semi-structured data
-    c_termi.hiring_types
+    {{ fivetran_estuary_variant_mapping('hiring_types') }} as hiring_types,   
 
-from {{ source('deel_public', 'custom_termination_reasons') }} as c_termi
+from {{ source('deel_public_stream', 'custom_termination_reasons') }} as c_termi
     left join {{ source('deel_public', 'suggested_termination_reasons') }} as s_termi
         on c_termi.suggested_termination_reason_id = s_termi.id
-where c_termi._fivetran_deleted = 'false'
+where c_termi."_meta/op" != 'd'
