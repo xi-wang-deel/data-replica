@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__deposits
+    config:
+      group: eor
     description: |
       Data Owner: Charles Verrell, EOR Team
 

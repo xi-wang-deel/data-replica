@@ -24,16 +24,16 @@ with final as (
         contract_type,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-Structured Data
         -- data -- Not useful for now, but keeping the field on standby
 
 
-    from {{ source('deel_public', 'draft_quotes') }}
+    from {{ source('deel_public_stream', 'draft_quotes') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

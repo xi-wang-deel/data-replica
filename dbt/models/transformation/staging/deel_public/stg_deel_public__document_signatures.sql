@@ -23,14 +23,14 @@ with final as (
         contractor_job_title,
 
         -- Timestamps
-        client_signed_at,
-        contractor_signed_at,
-        signed_at,
-        created_at,
-        updated_at
+        client_signed_at::timestamp_tz as client_signed_at,
+        contractor_signed_at::timestamp_tz as contractor_signed_at,
+        signed_at::timestamp_tz as signed_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'document_signatures') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'document_signatures') }}
+    where "_meta/op" != 'd'
 )
 
 select *

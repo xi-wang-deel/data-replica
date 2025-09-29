@@ -26,16 +26,16 @@ with final as (
         due as due_date,
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at,
-        _fivetran_synced
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        deletedat::timestamp_tz as deleted_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'deposits') }}
+    from {{ source('deel_public_stream', 'deposits') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

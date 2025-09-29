@@ -26,15 +26,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced,
+        flow_published_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        provinces
+        parse_json(provinces) as provinces
 
         -- Other
 
-    from {{ source('deel_public', 'document_templates_locations') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'document_templates_locations') }}
+    where "_meta/op" != 'd'
 )
 
 select *

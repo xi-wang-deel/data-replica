@@ -30,12 +30,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        created_at,
-        disabled_at
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
+        disabled_at::timestamp_tz as disabled_at
 
-    from {{ source('deel_public', 'document_templates') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'document_templates') }}
+    where "_meta/op" != 'd'
 )
 
 select *

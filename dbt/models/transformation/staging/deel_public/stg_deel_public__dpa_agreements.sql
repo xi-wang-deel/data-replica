@@ -1,4 +1,4 @@
--- stg_deel_public__dpa_agreement.sql
+-- stg_deel_public__dpa_agreements.sql
 
 {{
   config(
@@ -32,13 +32,13 @@ select
     -- Booleans
 
     -- Timestamps
-    lastremindedtosignat as last_reminded_to_sign_at,
-    clientsignedat as client_signed_at,
-    contractorsignedat as contractor_signed_at,
-    rejectedat as rejected_at,
-    createdat as created_at,
-    updatedat as updated_at,
-    deletedat as deleted_at
+    lastremindedtosignat::timestamp_tz as last_reminded_to_sign_at,
+    clientsignedat::timestamp_tz as client_signed_at,
+    contractorsignedat::timestamp_tz as contractor_signed_at,
+    rejectedat::timestamp_tz as rejected_at,
+    createdat::timestamp_tz as created_at,
+    updatedat::timestamp_tz as updated_at,
+    deletedat::timestamp_tz as deleted_at
 
 
 
@@ -49,5 +49,5 @@ select
     --datacategories as data_categories,
     --datameasures as data_measures,
 
-from {{ source('deel_public', 'dpaagreements') }}
-where _fivetran_deleted = 'false' and deletedat is null
+from {{ source('deel_public_stream', 'dpaagreements') }}
+where "_meta/op" != 'd' and deletedat is null
