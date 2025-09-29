@@ -7,7 +7,7 @@
 
 with final as (
     select
-        -- IDs
+        --- IDs
         revenue_stream_id,
         -- Strings
         revenue_stream,
