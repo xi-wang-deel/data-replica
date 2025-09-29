@@ -438,7 +438,9 @@ final as (
             on
                 contracts.contract_id = cor_approvals.contract_id
                 and d.date = cor_approvals.created_at
-    where d.date <= current_date
+    where
+        d.date <= current_date
+        and c.contract_id != '2167459' -- Remove duplicate creating eor contract
 )
 
 select *
