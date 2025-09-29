@@ -5,6 +5,7 @@
     materialized = 'table',
     unique_key = 'transition_log_id',
     schema = 'contracts',
+    enabled = false,
     tags = ['hourly']
   )
 }}
