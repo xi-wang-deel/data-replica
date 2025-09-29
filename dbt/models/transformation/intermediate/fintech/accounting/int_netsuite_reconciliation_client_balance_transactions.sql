@@ -452,6 +452,7 @@ joined_netsuite_platform__parent_invoice_id as ( -- join one-off-funding using t
             on try_to_number(ns.ns_invoice_id) = p.parent_invoice_id
     where
         ns.ns_external_id_prefix in ('CLIENT_PAYMENT', 'CLIENT_PAYMENT_CASH')
+        or ns.ns_external_id_prefix is null
 ),
 
 union_all_joined_netsuite_platform as ( /* union all cases with NS platform join */
