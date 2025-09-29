@@ -192,7 +192,8 @@ distinct_accounts as (
     select distinct
         account_name,
         account_id,
-        organization_id
+        organization_id,
+        account_website
     from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
@@ -203,7 +204,11 @@ conversation_contexts as (
             coalesce(cc.salesforce_account_name, org_by_id.account_name), ' | '
         ) within group (order by cc.object_id) as salesforce_account_name_list,
         listagg(cc.object_id, ' | ') within group (order by cc.object_id) as salesforce_account_id_list,
-        listagg(coalesce(org_by_id.organization_id, org_by_name.organization_id), ' | ') within group (order by cc.object_id) as organization_id_list
+        listagg(coalesce(
+            org_by_id.organization_id,
+            org_by_name.organization_id,
+            org_by_website.organization_id
+        ), ' | ') within group (order by cc.object_id) as organization_id_list
     from {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cc
         -- join by id first
         left join distinct_accounts as org_by_id
@@ -211,6 +216,9 @@ conversation_contexts as (
         -- fallback joins by name
         left join distinct_accounts as org_by_name
             on cc.salesforce_account_name = org_by_name.account_name
+        -- fallback joins by website
+        left join distinct_accounts as org_by_website
+            on org_by_name.account_website = org_by_website.account_website
     where
         cc.object_type = 'account'
     group by 1
