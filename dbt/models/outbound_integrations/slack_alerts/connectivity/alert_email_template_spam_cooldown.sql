@@ -27,7 +27,6 @@ fact_emails as ( -- Base email data filtered for non-test, enabled templates
             on emails.email_template_name = exclusions.template_name
     where
         emails.is_test_email = false
-        and emails.is_template_disabled = false
         and emails.has_sent = true
         and emails.email_source = 'aws'
         and {{ exclude_internal_emails('emails.email_address') }}
