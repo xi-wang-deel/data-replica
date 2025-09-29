@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: rpt_payroll_entities_complexity_score
+    config:
+      group: payroll
+    description:  |
+
+      This model provides a complexity score for each entity based on the number of employee per entity and the cycle_type.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__legal_entity_id") }}
+        tests:
+          - not_null
+
+      - name: average_of_total_employees
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__average_of_total_employees") }}
+
+      - name: country_code
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__country_code") }}
+        tests:
+          - not_null
+
+      - name: cycle_type
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__cycle_type") }}
+        tests:
+          - accepted_values:
+              values: ["MONTHLY", "WEEKLY", "BIWEEKLY", "BIMONTHLY"]
+      
+      - name: experience_type
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__experience_type") }}
+
+      - name: entity_complexity_score
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__entity_complexity_score") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__entity_name") }}
+        tests:
+          - not_null
+
+      - name: frequency_factor
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__frequency_factor") }}
+
+      - name: frequency_size
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__frequency_size") }}
+        tests:
+          - not_null
