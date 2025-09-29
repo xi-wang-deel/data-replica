@@ -268,6 +268,34 @@ explore: cs_tech_stack {
     relationship: many_to_one
     sql_on: ${cs_tech_stack.organization_id} = ${dim_organization.organization_id} ;;
   }
+  join: fact_success_organization_monthly {
+    view_label: "1.2. Fact Success Organization Monthly"
+    type: left_outer
+    relationship: many_to_one
+    fields: [
+      fact_success_organization_monthly.reporting_month,
+      fact_success_organization_monthly.organization_id,
+      fact_success_organization_monthly.is_active_start_of_month,
+      fact_success_organization_monthly.is_churning_end_of_month,
+      fact_success_organization_monthly.saas_revenue_usd_,
+      fact_success_organization_monthly.saas_revenue_usd_0m_,
+      fact_success_organization_monthly.saas_revenue_usd_12m_,
+      fact_success_organization_monthly.saas_revenue_usd,
+      fact_success_organization_monthly.saas_revenue_usd_0m,
+      fact_success_organization_monthly.saas_revenue_usd_12m,
+      fact_success_organization_monthly.count_organizations,
+      fact_success_organization_monthly.count_organizations_active_start_of_month,
+      fact_success_organization_monthly.count_organizations_churning,
+      fact_success_organization_monthly.mrr,
+      fact_success_organization_monthly.perc_organizations_churning,
+      fact_success_organization_monthly.arr,
+      fact_success_organization_monthly.saas_nrr
+    ]
+    sql_on:
+    dateadd('month', -1, date_trunc('month', to_date(${cs_tech_stack.reporting_date}))) = ${fact_success_organization_monthly.reporting_month_date}
+    and ${cs_tech_stack.organization_id} = ${fact_success_organization_monthly.organization_id}
+    ;;
+  }
 }
 
 explore: cs_workforce_management {

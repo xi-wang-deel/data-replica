@@ -145,18 +145,18 @@ view: cs_tech_stack {
     description: "Date of the last change to the Applicant Tracking tech stack field."
   }
 
-  dimension: is_last_available_reporting_date {
-    group_label: "Report Flags"
-    type: yesno
-    sql: ${TABLE}.is_last_available_reporting_date ;;
-    description: "Defines if the Reporting Date corresponds to the last available (to be used as a filter in Looker in order to see the latest data)."
-  }
-
   dimension: is_active_in_month {
     group_label: "Organization Flags"
     type: yesno
     sql: ${TABLE}.is_active_in_month ;;
     description: "Defines if organization is classified as Active by CS standpoint. Has already generated SaaS revenue and is not churned or churning in the month of the reporting date."
+  }
+
+  dimension: has_order_form {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.has_order_form ;;
+    description: "Defines if organization had an active Order Form in admin on the Reporting Date."
   }
 
   dimension: is_escalations_only {
@@ -438,6 +438,20 @@ view: cs_tech_stack {
     description: "Flag to determine whether or not the organization is protected (no / low risk of churning), based on the Risk score (existence of high / medium risk competitors in the tech stack) and Engagement score."
   }
 
+  dimension: has_rippling {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.has_rippling ;;
+    description: "Flag determining whether or not the client has Rippling among their tech stack."
+  }
+
+  dimension: is_last_available_reporting_date {
+    group_label: "Report Flags"
+    type: yesno
+    sql: ${TABLE}.is_last_available_reporting_date ;;
+    description: "Defines if the Reporting Date corresponds to the last available (to be used as a filter in Looker in order to see the latest data)."
+  }
+
   dimension: organization_name {
     group_label: "Organization Dimensions"
     type: string
@@ -705,6 +719,13 @@ view: cs_tech_stack {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.domestic_payroll_provider_final ;;
+    description: "Concatenation of domestic_provider_main and domestic_provider_other, defaulting either of them to null if there is no information."
+  }
+
+  dimension: domestic_payroll_provider_final_clean {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.domestic_payroll_provider_final_clean ;;
     html:
     {% if domestic_payroll_provider_risk_level._value == 'high risk' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
@@ -716,13 +737,6 @@ view: cs_tech_stack {
     <p style="color: black; background-color: #ebfff2;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Concatenation of domestic_provider_main and domestic_provider_other, defaulting either of them to null if there is no information."
-  }
-
-  dimension: domestic_payroll_provider_final_clean {
-    group_label: "Tech Stack Dimensions"
-    type: string
-    sql: ${TABLE}.domestic_payroll_provider_final_clean ;;
     description: "Normalisation of DP provider input."
   }
 
@@ -806,6 +820,17 @@ view: cs_tech_stack {
     sql: ${TABLE}.risk_level_final ;;
     description: "Level of risk associated with the organization as a whole, corresponding to the highest risk level across the organization's tech stack."
     hidden: yes
+  }
+
+  dimension: high_risk_competitor_segmentation {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.high_risk_competitor_segmentation ;;
+    description: "Segmentation used to assess churn risk associated with clients that have high-risk competitors among their tech stack:
+    * Red: Client only has active EOR contracts; Client has 20 or less active EOR contracts
+    * Orange: Client only has active EOR contracts; Client more tha 20 active EOR contracts
+    * Yellow: Client only has active EOR and GP contracts
+    * Green: All other scenarios"
   }
 
   dimension: churned_reason {

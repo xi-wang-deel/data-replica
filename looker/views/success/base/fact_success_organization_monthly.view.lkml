@@ -721,7 +721,6 @@ view: fact_success_organization_monthly {
     sql: ${TABLE}.saas_revenue_usd_0m ;;
     description: "SaaS revenue at the Reporting Month, only for organizations that had revenue 12 months before the Reporting Month."
     value_format_name: usd_0
-    hidden: yes
   }
 
   dimension: saas_revenue_usd_1m_ {
@@ -741,7 +740,6 @@ view: fact_success_organization_monthly {
     sql: ${TABLE}.saas_revenue_usd_12m ;;
     description: "Organization's SaaS revenue (USD) in the 12th prior month."
     value_format_name: usd_0
-    hidden: yes
   }
 
   dimension: mrr_mom_ {

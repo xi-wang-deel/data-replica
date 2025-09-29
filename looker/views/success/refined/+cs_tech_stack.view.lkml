@@ -117,6 +117,25 @@ view: +cs_tech_stack {
     value_format_name: decimal_0
   }
 
+  measure: total_clients_with_order_form {
+    label: "# Clients w/ Order Form"
+    description: "Number of CS Active clients that have an active order form in admin on the Reporting Timeframe."
+    sql: ${organization_id};;
+    filters: [is_active_in_month: "yes", has_order_form: "Yes"]
+    type: count_distinct
+    drill_fields: [detail_clients*]
+    value_format_name: decimal_0
+  }
+
+  measure: perc_clients_with_order_form {
+    label: "% Clients w/ Order Form"
+    description: "Percentage of CS Active clients that have an active order form in admin on the Reporting Timeframe."
+    sql: ${total_clients_with_order_form} / nullif(${total_active_clients}, 0) ;;
+    type: number
+    drill_fields: [detail_clients*]
+    value_format_name: percent_0
+  }
+
   measure: total_clients_with_high_risk_competitor {
     label: "# Clients w/ Major Competitor"
     description: "Number of clients that have at least 1 tech stack field with a high risk competitor"
