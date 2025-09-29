@@ -47,3 +47,15 @@ Number of total GP opportunities for the organization as of the Reporting Date.
 {% docs int_cs_tech_stack_daily__domestic_payroll_opportunities %}
 Number of total DP opportunities for the organization as of the Reporting Date.
 {% enddocs %}
+
+{% docs int_cs_tech_stack_daily__is_eor_only %}
+Flag indicating if the organization only has active EOR contracts on the Reporting Date.
+{% enddocs %}
+
+{% docs int_cs_tech_stack_daily__is_eor_and_gp_only %}
+Flag indicating if the organization only has active EOR and GP contracts on the Reporting Date.
+{% enddocs %}
+
+{% docs int_cs_tech_stack_daily__active_eor_contracts %}
+Number of active EOR contracts on the Reporting Date.
+{% enddocs %}

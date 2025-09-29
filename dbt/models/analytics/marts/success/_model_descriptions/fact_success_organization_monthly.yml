@@ -242,6 +242,10 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__engagement_strength_2m") }}
 
+      - name: high_risk_competitor_segmentation
+        description: |
+          {{ doc("cs_tech_stack__high_risk_competitor_segmentation") }}
+
       - name: csm_client_segment
         description: |
           {{ doc("fact_success_organization_monthly__csm_client_segment") }}

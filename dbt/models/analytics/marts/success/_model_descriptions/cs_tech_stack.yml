@@ -55,6 +55,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__last_applicant_tracking_provider_update") }}
 
+      - name: has_rippling
+        description: |
+          {{ doc("cs_tech_stack__has_rippling") }}
+
       - name: is_last_available_reporting_date
         description: |
           {{ doc("cs_tech_stack__is_last_available_reporting_date") }}
@@ -62,6 +66,10 @@ models:
       - name: is_active_in_month
         description: |
           {{ doc("int_organization_engagement_daily__is_active_in_month") }}
+
+      - name: has_order_form
+        description: |
+          {{ doc("int_organization_engagement_daily__has_order_form") }}
 
       - name: is_escalations_only
         description: |
@@ -174,6 +182,10 @@ models:
       - name: is_protected_client
         description: |
           {{ doc("cs_tech_stack__is_protected_client") }}
+
+      - name: is_last_available_reporting_date
+        description: |
+          {{ doc("cs_tech_stack__is_last_available_reporting_date") }}
 
       - name: organization_name
         description: |
@@ -355,6 +367,22 @@ models:
         description: |
           {{ doc("cs_tech_stack__risk_level_final") }}
 
+      - name: churned_reason
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__churned_reason") }}
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__churned_sub_reason") }}
+      
+      - name: churned_addressable
+        description: |
+          {{ doc("int_gs_company_history__churned_addressable") }}
+
+      - name: high_risk_competitor_segmentation
+        description: |
+          {{ doc("cs_tech_stack__high_risk_competitor_segmentation") }}
+
       - name: engagement_framework_score
         description: |
           {{ doc("int_organization_engagement_daily__csm_engagement_framework_score") }}
@@ -422,19 +450,3 @@ models:
       - name: tech_stack_score
         description: |
           {{ doc("cs_tech_stack__tech_stack_score") }}
-      
-      - name: is_last_available_reporting_date
-        description: |
-          {{ doc("cs_tech_stack__is_last_available_reporting_date") }}
-      
-      - name: churned_reason
-        description: |
-          {{ doc("stg_gainsight_deel__company_history__churned_reason") }}
-
-      - name: churned_sub_reason
-        description: |
-          {{ doc("stg_gainsight_deel__company_history__churned_sub_reason") }}
-      
-      - name: churned_addressable
-        description: |
-          {{ doc("int_gs_company_history__churned_addressable") }}

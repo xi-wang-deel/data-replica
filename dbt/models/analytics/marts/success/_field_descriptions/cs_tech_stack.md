@@ -16,10 +16,6 @@ Date of the last change to the Contractor / EOR tech stack field.
 Date of the last change to the GP tech stack fields.
 {% enddocs %}
 
-{% docs cs_tech_stack__is_last_available_reporting_date %}
-Defines if the Reporting Date corresponds to the last available (to be used as a filter in Looker in order to see the latest data).
-{% enddocs %}
-
 {% docs cs_tech_stack__last_domestic_payroll_provider_update %}
 Date of the last change to the DP tech stack fields.
 {% enddocs %}
@@ -134,6 +130,14 @@ Flag to determine whether or not the organization has had all tech stack fields 
 
 {% docs cs_tech_stack__is_protected_client %}
 Flag to determine whether or not the organization is protected (no / low risk of churning), based on the Risk score (existence of high / medium risk competitors in the tech stack) and Engagement score.
+{% enddocs %}
+
+{% docs cs_tech_stack__has_rippling %}
+Flag determining whether or not the client has Rippling among their tech stack.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_last_available_reporting_date %}
+Defines if the Reporting Date corresponds to the last available (to be used as a filter in Looker in order to see the latest data).
 {% enddocs %}
 
 {% docs cs_tech_stack__csm_manager_name %}
@@ -278,6 +282,14 @@ Level of risk associated with the organization's Applicant Tracking provider.
 
 {% docs cs_tech_stack__risk_level_final %}
 Level of risk associated with the organization as a whole, corresponding to the highest risk level across the organization's tech stack.
+{% enddocs %}
+
+{% docs cs_tech_stack__high_risk_competitor_segmentation %}
+Segmentation used to assess churn risk associated with clients that have Rippling among their tech stack:
+* Red: Client only has active EOR contracts; Client has 20 or less active EOR contracts
+* Orange: Client only has active EOR contracts; Client more tha 20 active EOR contracts
+* Yellow: Client only has active EOR and GP contracts
+* Green: All other scenarios
 {% enddocs %}
 
 {% docs cs_tech_stack__days_since_last_hris_provider_update %}

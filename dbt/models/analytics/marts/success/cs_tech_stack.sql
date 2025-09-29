@@ -166,13 +166,17 @@
     'applicant_tracking_provider'
 ] %}
 
-with organization_enriched as (
+with
+
+organization_enriched as (
     select *
+
     from {{ ref('int_cs_tech_stack_daily') }}
 ),
 
 aux as (
     select max(reporting_date) as max_reporting_date
+
     from organization_enriched
 ),
 
@@ -195,6 +199,7 @@ company_history as (
         churned_reason,
         churned_sub_reason,
         churned_addressable
+
     from {{ ref('int_gs_company_history') }}
 ),
 
@@ -254,7 +259,9 @@ tech_stack_base as (
             {% endif %}
             {% if not loop.last %},{% endif %}
         {% endfor %}
-    from organization_enriched as oe
+
+    from
+        organization_enriched as oe
         left join company_history as ch
             on
                 oe.organization_id = ch.organization_id
@@ -269,6 +276,7 @@ tech_stack_base_with_key as (
     select
         *,
         {{ dbt_utils.generate_surrogate_key(final_columns) }} as provider_surrogate_key
+
     from tech_stack_base
 ),
 
@@ -282,8 +290,10 @@ tech_stack_lagged as (
             prev_day.{{ column }}_final as {{ column }}_final_day_before
         {% if not loop.last %},{% endif %}
         {% endfor %}
-    from tech_stack_base_with_key as current_day
-    -- Perform a left join to get the previous day's data for comparison
+
+    from
+        tech_stack_base_with_key as current_day
+        -- Perform a left join to get the previous day's data for comparison
         left join tech_stack_base_with_key as prev_day
             on
                 current_day.organization_id = prev_day.organization_id
@@ -292,7 +302,9 @@ tech_stack_lagged as (
 
 filtered_tech_stack as (
     select *
+
     from tech_stack_lagged
+
     where
         -- Keep only rows where at least one provider column has changed compared to the previous day
         {% for column in provider_columns %}
@@ -312,17 +324,21 @@ tech_stack_updates as (
             end) as last_{{ column }}_update
         {% if not loop.last %},{% endif %}
         {% endfor %}
+
     from filtered_tech_stack -- Use filtered dataset to track actual changes
+
     group by 1
 ),
 
 input_mapping as (
     select *
+
     from {{ ref('cs_tech_stack__input_mapping') }}
 ),
 
 competitor_mapping as (
     select *
+
     from {{ ref('cs_tech_stack__competitor_mapping') }}
 ),
 
@@ -412,10 +428,13 @@ tech_stack_enriched as (
             true,
             false
         ) as has_deel
-    from tech_stack_base as tsb
+
+    from
+        tech_stack_base as tsb
+        -- Checks all dates on/before the current reporting date
         left join tech_stack_updates as tsu
-            -- checks all dates on/before the current reporting date
-            on tsb.organization_id = tsu.organization_id
+            on
+                tsb.organization_id = tsu.organization_id
         left join input_mapping as im1
             on
                 tsb.hris_provider_final = im1.input
@@ -614,6 +633,7 @@ final as (
 
         -- Booleans --
         c.is_active_in_month,
+        c.has_order_form,
         c.is_escalations_only,
         c.is_month_last_day_or_yesterday,
         c.is_included_in_portfolio,
@@ -642,6 +662,14 @@ final as (
         c.has_any_field_more_than_6_months_old_or_missing,
         c.has_all_fields_less_than_6_months_old,
         c.is_protected_client,
+        coalesce(
+            c.hris_provider_final_clean = 'rippling'
+            or c.contractor_eor_provider_final_clean = 'rippling'
+            or c.global_payroll_provider_final_clean = 'rippling'
+            or c.domestic_payroll_provider_final_clean = 'rippling'
+            or c.applicant_tracking_provider_final_clean = 'rippling',
+            false
+        ) as has_rippling,
         aux.max_reporting_date is not null as is_last_available_reporting_date,
 
         -- Strings --
@@ -693,6 +721,27 @@ final as (
         c.churned_reason,
         c.churned_sub_reason,
         c.churned_addressable,
+        -- When we extend this to other competitors (besides from Rippling)
+        --, we can perhaps start leveraging the has_high_risk_competitor flag that we already built!
+        case
+            when 
+                has_rippling then
+                case
+                    when
+                        c.is_eor_only
+                        and c.active_eor_contracts <= 20
+                        then '1. Red'
+                    when
+                        c.is_eor_only
+                        and c.active_eor_contracts > 20
+                        then '2. Orange'
+                    when
+                        c.is_eor_and_gp_only
+                        then '3. Yellow'
+                    else '4. Green'
+                end
+            else '0. No High-Risk Competitor'
+        end as high_risk_competitor_segmentation,
 
         -- Numeric --
         c.engagement_framework_score,
@@ -708,10 +757,13 @@ final as (
         c.risk_score,
         c.consolidation_score,
         c.tech_stack_score
-    from calculation as c
+
+    from
+        calculation as c
         left join aux
             on c.reporting_date = aux.max_reporting_date
 )
 
 select *
+
 from final
