@@ -1,330 +1,325 @@
 department_route_final_layer,hc_planning_group
-Accounting,G&A - Finance
-Accounting Operations,G&A - Finance
-Accounts Payable,G&A - Finance
-Accounts Receivable,G&A - Finance
-AI & Knowledge,R&D - Product
-AMER Sales,S&M - AMER Sales
-AMER Sales - GWC,S&M - AMER Sales
-APAC Communications,S&M - Communication
-APAC Legal,G&A - Legal Counsel
-APAC Sales,S&M - APAC Sales
-APAC Sales - ANZ,S&M - APAC Sales
-APAC Sales - ASEAN,S&M - APAC Sales
-APAC Sales - GWC,S&M - APAC Sales
-APAC Sales - India,S&M - APAC Sales
-APAC Sales - MM,S&M - APAC Sales
-APAC Sales - SMB,S&M - APAC Sales
-APAC Sales Development,S&M - APAC Sales Development
-Astute,COGS - Payroll Operations
-Automation,R&D - Engineering
-Benefits,G&A - People
-Benefits Engineering,R&D - Engineering
-Benefits Expansion,COGS - Expansion Operations
-Benefits Product,R&D - Product
-Brand Communications,S&M - Communication
-Brazil Sales Development,S&M - Brazil Sales
-Business Analytics,S&M - Revenue Operations
-Business Control,G&A - Business Analysis and Control
-Business Operations,COGS - Expansion Operations
-Client Pod,COGS - Customer Support & Services
-Cloud,R&D - Engineering
-CloudOps,R&D - Engineering
-COGS,COGS - Payroll Operations
-Communications,S&M - Communication
-Compliance,G&A - Legal Counsel
-Content Management,S&M - Growth
-Content Marketing,S&M - Growth
-Content Operations,S&M - Growth
-Contractor Product,R&D - Product
-Contracts & ICs,R&D - Engineering
-Core Pod,COGS - Customer Support & Services
-Corporate Accounting,G&A - Finance
-Corporate Communications,S&M - Communication
-Corporate Development,G&A - Corporate Development
-Corporate Development & Strategic Partnership,G&A - Corporate Development
-Country & Compliance Knowledge,G&A - Knowledge
-Country Finance Management,G&A - Finance
-Country Pod,COGS - Customer Support & Services
-Creative,S&M - Marketing
-Credit Control,R&D - Engineering
-CS Operations,COGS - Expansion Operations
-Customer Enablement,COGS - Customer Support & Services
-Customer Marketing & Insights,S&M - Marketing
-Customer Onboarding,COGS - Customer Onboarding
-"Customer Onboarding, AMER",COGS - Customer Onboarding
-"Customer Onboarding, AMER ENT",COGS - Customer Onboarding
-"Customer Onboarding, AMER MM",COGS - Customer Onboarding
-"Customer Onboarding, AMER SMB",COGS - Customer Onboarding
-"Customer Onboarding, APAC",COGS - Customer Onboarding
-"Customer Onboarding, Deel IT",COGS - Customer Onboarding
-"Customer Onboarding, EMEA",COGS - Customer Onboarding
+Compliance Hires,
+Customer Experience,COGS - Customer Experience
+Customer Experience Operations,COGS - Customer Experience
+Integrations,COGS - Customer Onboarding
 "Customer Onboarding, EMEA ENT",COGS - Customer Onboarding
-"Customer Onboarding, EMEA MM",COGS - Customer Onboarding
+"Customer Onboarding, APAC",COGS - Customer Onboarding
+"Customer Onboarding, AMER",COGS - Customer Onboarding
 "Customer Onboarding, EMEA SMB",COGS - Customer Onboarding
-Customer Operations,COGS - Payroll Operations
-Customer Success,COGS - Customer Success
+"Customer Onboarding, EMEA MM",COGS - Customer Onboarding
+"Customer Onboarding, AMER ENT",COGS - Customer Onboarding
+"Customer Onboarding, AMER SMB",COGS - Customer Onboarding
+"Customer Onboarding, APAC ENT",COGS - Customer Onboarding
+"Customer Onboarding, AMER MM",COGS - Customer Onboarding
+"Customer Onboarding, Deel HR",COGS - Customer Onboarding
+"Customer Onboarding, EMEA",COGS - Customer Onboarding
+"Customer Onboarding, APAC MM",COGS - Customer Onboarding
+Customer Onboarding,COGS - Customer Onboarding
+"Customer Success, AMER SMB",COGS - Customer Success
+"Customer Success, EMEA SMB",COGS - Customer Success
+"Customer Success, EMEA",COGS - Customer Success
+"Customer Success, AMER MM",COGS - Customer Success
+"Customer Success, APAC",COGS - Customer Success
+"Customer Success, Scale",COGS - Customer Success
 "Customer Success, AMER",COGS - Customer Success
 "Customer Success, AMER ENT",COGS - Customer Success
-"Customer Success, AMER MM",COGS - Customer Success
-"Customer Success, AMER SMB",COGS - Customer Success
-"Customer Success, APAC",COGS - Customer Success
-"Customer Success, Deel IT",COGS - Customer Success
-"Customer Success, EMEA",COGS - Customer Success
-Customer Support,COGS - Customer Support & Services
-Customer Support & Services,COGS - Customer Support & Services
-Customer Support Training,COGS - Customer Support & Services
-Data,R&D - Data
-Data Platform,R&D - Data
-Data Privacy,G&A - Legal Operations
-Data Science,R&D - Data
-Database,R&D - Engineering
-Deel Card,R&D - Engineering
-Deel HR Product,R&D - Product
-Deel IT Business Operations,
-Deel IT Fulfilment,
-"Deel IT Order Operations, Owned Warehouses",
-Deel IT Product,
-Deel IT Sales Development,S&M - NAM Sales Development
-Deel IT Support,COGS - Payroll Operations
-Demand Generation,S&M - Growth
-DevOps,R&D - Engineering
-EMEA Communications,S&M - Communication
-EMEA Enterprise Sales,S&M - EMEA Enterprise Sales
-EMEA GWC Sales,S&M - EMEA Sales
-EMEA Legal,G&A - Legal Counsel
-EMEA Sales,S&M - EMEA Sales
-EMEA Sales - MM,S&M - EMEA Sales
-EMEA Sales - SMB,S&M - EMEA Sales
-EMEA Sales Development,S&M - EMEA Sales Development
-Engineering,R&D - Engineering
-Enterprise Sales,S&M - AMER Sales
-EOR Engineering,R&D - Engineering
-EOR Product,R&D - Product
-Events Marketing,S&M - Marketing
+"Customer Success, EMEA MM",COGS - Customer Success
+"Customer Success, EMEA ENT",COGS - Customer Success
+"Customer Success, APAC ENT",COGS - Customer Success
+Customer Success,COGS - Customer Success
+Deel Benefits,COGS - Deel Benefits
+"Customer Onboarding, Deel IT",COGS - Deel IT Customer Onboarding
+"Customer Success, Deel IT",COGS - Deel IT Customer Success
+GTM Enablement,COGS - Enablement
+Customer Enablement,COGS - Enablement
+Enablement,COGS - Enablement
 Expansion Operations,COGS - Expansion Operations
-Finance,G&A - Finance
-Finance & Accounting Product,R&D - Product
-Finance & Payments,R&D - Engineering
-Finance Operations,G&A - Finance
-Financial Analytics,
-FinCrime,COGS - FinTech Operations
-Fintech Compliance & Licensing,G&A - Fintech Compliance & Licensing
-FinTech Operations,COGS - FinTech Operations
-Fintech Platform,R&D - Product
-FinTech Product,R&D - Product
-FinTech Support,COGS - FinTech Operations
-G&A,Leadership
-Global Compensation,G&A - People
-Global Corporate Services,G&A - Global Corporate Services
-Global Deal Desk,
-Global Mobility Sales,S&M - Product Line: Global Mobility Sales
-Global Mobility Sales Development,S&M - Product Line: Global Mobility Sales
-Global Payroll Engineering,R&D - Engineering
-Global Payroll Sales,S&M - Product Line: Global Payroll Sales
+Payment Operations,COGS - FinTech
+FinTech,COGS - FinTech
+FinCrime,COGS - FinTech
 Global Service Center,COGS - Global Service Center
-Growth,S&M - Growth
-Growth Product,R&D - Product
-GTM Enablement,COGS - Expansion Operations
-GTM Processes & Systems,R&D - Product
-GTM Strategy and Operations,COGS - Expansion Operations
-Hofy Customer Success,Hofy
-Hofy Finance,Hofy
-Hofy Legal,Hofy
-Hofy People,Hofy
-Hofy Procurement,Hofy
-HR Business Partners,
+Global Deal Desk and Pricing,COGS - Go to Market Operations
+Sales Operations,COGS - Go to Market Operations
+Implementation Operations,COGS - Go to Market Operations
+Customer Success Operations,COGS - Go to Market Operations
+GTM Compensation,COGS - Go to Market Operations
+GTM Strategy and Operations,COGS - Go to Market Operations
+Go to Market Operations,COGS - Go to Market Operations
 HR Experience,COGS - HR Experience
-HR Managers,G&A - People
-HRIS Core,R&D - Engineering
-HRIS Engineering,R&D - Engineering
-HRIS Sales,S&M - Product Line: HRIS Sales
-HRIS Suite,R&D - Engineering
-IAM,R&D - Engineering
 Immigration & Mobility,COGS - Immigration & Mobility
-InfoSec,R&D - Engineering
-Infra Core,R&D - Engineering
-Infrastructure,R&D - Engineering
-Infrastructure & Performance,COGS - Operational Excellence
-Internal Tools Engineering,R&D - Engineering
-Internal Tools Product,R&D - Product
-Invoices,R&D - Engineering
-IT,R&D - Engineering
-Knowledge,G&A - Knowledge
-Knowledge & Growth,R&D - Engineering
-Knowledge Operations,G&A - Knowledge
-LATAM Communications,S&M - Communication
-LATAM Legal,G&A - Legal Counsel
-LATAM Sales,S&M - AMER Sales
-LATAM Sales Development,S&M - LATAM Sales Development
-Legal,G&A - Legal Counsel
-Legal Counsel,G&A - Legal Counsel
-Legal Operations,G&A - Legal Operations
-Lifecycle Marketing,S&M - Marketing
-Lifecycle Marketing & Ops,S&M - Marketing
-Marketing,S&M - Marketing
-Marketing Operations,S&M - Marketing
-Mobile App,R&D - Engineering
-Mobility Engineering,R&D - Engineering
-Mobility Expansion,
-NAM Enterprise Sales,S&M - NAM Enterprise Sales
-NAM Legal,G&A - Legal Counsel
-NAM Sales - MM,S&M - AMER Sales
-NAM Sales - SMB,S&M - AMER Sales
-NAM Sales Development,S&M - NAM Sales Development
-New Market Expansion,COGS - Expansion Operations
-Notifications,R&D - Engineering
-Onboarding,R&D - Engineering
-Onboarding Operations,COGS - Expansion Operations
+Quality Assurance,COGS - Operational Excellence
 Operational Excellence,COGS - Operational Excellence
-Ops Workbench,R&D - Engineering
-Paid Advertising,S&M - Growth
-Partner Management,S&M - Partnerships
-Partner Programs & Operations,S&M - Partnerships
-Partnership Development,S&M - Partnerships
-Partnerships,S&M - Partnerships
-Paygroup Bookkeeping,COGS - Payroll Operations
-Paygroup Customer Support,COGS - Payroll Operations
-Paygroup Engineering,R&D - Engineering
-Paygroup HR Services,COGS - Payroll Operations
-Paygroup Payroll Services Delivery,COGS - Payroll Operations
-Paygroup Sales - ANZ,Paygroup S&M Payroll
-Paygroup Sales - India,Paygroup S&M Payroll
-Paygroup Sales - Partnerships,Paygroup S&M Payroll
-Paygroup Sales Development,Paygroup S&M Payroll
-Payment Operations,COGS - FinTech Operations
-Payments,R&D - Engineering
-Payments and Payroll,G&A - People
-Payroll Core Engineering,R&D - Engineering
-Payroll Engineering,R&D - Engineering
+Operations Core,COGS - Operations Core
+TalentOz,COGS - Paygroup Payroll
+Payroll Implementation - PayAsia,COGS - Paygroup Payroll
+Astute,COGS - Paygroup Payroll
+Paygroup Payroll Services Delivery,COGS - Paygroup Payroll
+Payroll Implementation - PayHQ,COGS - Paygroup Payroll
 Payroll Implementation,COGS - Payroll Implementation
 Payroll Implementation - Deel,COGS - Payroll Implementation
-Payroll Implementation - IWS,COGS - Payroll Implementation
-Payroll Implementation - PayAsia,COGS - Payroll Implementation
-Payroll Implementation - PayHQ,COGS - Payroll Implementation
-Payroll Implementation - Payspace Outsourced,COGS - Payroll Implementation
-Payroll Integrations,R&D - Engineering
-Payroll Lifecycle,R&D - Product
-Payroll Management,COGS - Payroll Operations
-"Payroll Management - Deel, Africa",COGS - Payroll Operations
-"Payroll Management - Deel, AMER",COGS - Payroll Operations
-"Payroll Management - Deel, APAC",COGS - Payroll Operations
-"Payroll Management - Deel, Europe",COGS - Payroll Operations
-"Payroll Management - Deel, US",COGS - Payroll Operations
-Payroll Management - IWS,COGS - Payroll Operations
-Payroll Management - PayAsia,COGS - Payroll Operations
-Payroll Management - PayHQ,COGS - Payroll Operations
-Payroll Management - Payspace Outsourced,COGS - Payroll Operations
 Payroll Operations,COGS - Payroll Operations
-Payroll Processing,R&D - Product
-Payroll Services,COGS - Payroll Operations
-Payroll Strategy & Success,COGS - Payroll Operations
-Payspace,Payspace
-Payspace Brazil,Payspace
-Payspace Brazil Development,Payspace
-Payspace Brazil Implementations and Support,Payspace
-Payspace Business Development,Payspace
-Payspace Compliance,Payspace
-Payspace Development,Payspace
-Payspace Development Acceleration,Payspace
-Payspace Engineering,R&D - Engineering
-Payspace Finance,Payspace
-Payspace Global Expansion,Payspace
-Payspace HR,Payspace
-Payspace Internal Operations,Payspace
-Payspace Learning and Education,Payspace
-Payspace Legal,Payspace
-Payspace Marketing,Payspace
-Payspace Outsourcing,Payspace
-Payspace Product,Payspace
-Payspace Product Acceleration,Payspace
-Payspace Professional Services,Payspace
-Payspace Support,Payspace
-Payspace Support to Business,Payspace
-Payspace UK,Payspace
-Payspace UK Sales,Payspace
-PEO Engineering,R&D - Engineering
-PEO Product,R&D - Product
-PEO Sales,S&M - Product Line: PEO Sales
-People,G&A - People
-People Analytics,G&A - People
-People Compliance,
-People Operations,G&A - People
-"People Operations, Payroll & Benefits",G&A - People
-People Relations,G&A - People
-People Strategy & Programs,G&A - People
+Payroll Implementation - Deel Local Payroll Managed Services,COGS - PaySpace
+Enterprise Global Payroll Delivery Management,COGS - Safeguard Enterprise Global Payroll
+Enterprise Global Payroll Implementation,COGS - Safeguard Enterprise Global Payroll
+Deel Workday Practice,COGS - Safeguard Enterprise Global Payroll
+Enterprise Global Payroll,COGS - Safeguard Enterprise Global Payroll
+Enterprise Global Payroll Solutions Consulting,COGS - Safeguard Enterprise Global Payroll
+Enterprise Global Payroll Europe Operations,COGS - Safeguard Enterprise Global Payroll
+Enterprise Global Payroll AMER APAC MEA Operations,COGS - Safeguard Enterprise Global Payroll
+Enterprise Global Payroll Operations,COGS - Safeguard Enterprise Global Payroll
+TechOps,COGS - TechOps
+US Payroll & PEO,COGS - US Payroll & PEO
+Enterprise Global Payroll Alliances,G&A - Safeguard
+Enterprise Global Payroll Compliance,G&A - Safeguard
+Enterprise Global Payroll Finance,G&A - Safeguard
+Enterprise Global Payroll Marketing,G&A - Safeguard
+Enterprise Global Payroll Product & Technology,G&A - Safeguard
+Country Finance Management,G&A - Accounting
+Accounting,G&A - Accounting
+Accounting Operations,G&A - Accounting
+Accounts Payable,G&A - Accounting
+Corporate Accounting,G&A - Accounting
+Reconciliations,G&A - Accounting
+Accounts Receivable,G&A - Accounting
+SEC,G&A - Accounting
+Business Control,G&A - Business Control
+Social Media,G&A - Communications
+Brand Communications,G&A - Communications
+APAC Communications,G&A - Communications
+EMEA Communications,G&A - Communications
+LATAM Communications,G&A - Communications
+Communications,G&A - Communications
+Corporate Communications,G&A - Communications
+Compliance,G&A - Compliance
+Corporate Development,G&A - Corporate Development
+FinTech Strategy & Licensing,G&A - Corporate Development
+Corporate Development & Strategic Partnership,G&A - Corporate Development
+Strategic Partnerships,G&A - Corporate Development
+Deel Talent,G&A - Deel Talent
+Treasury,G&A - Finance
+Finance Operations,G&A - Finance
+Finance,G&A - Finance
+Financial Analytics,G&A - Finance
+Tax,G&A - Finance
+Financial Compliance,G&A - Finance
+Equity Operations,G&A - Finance
+Global Corporate Services,G&A - Global Corporate Services
+Knowledge,G&A - Knowledge
+Country & Compliance Knowledge,G&A - Knowledge
+Technical Knowledge,G&A - Knowledge
+Knowledge Operations,G&A - Knowledge
+EMEA Legal,G&A - Legal Counsel
+NAM Legal,G&A - Legal Counsel
+APAC Legal,G&A - Legal Counsel
+Mobility Legal,G&A - Legal Counsel
+LATAM Legal,G&A - Legal Counsel
+Legal Counsel,G&A - Legal Counsel
+Legal Operations,G&A - Legal Operations
+Data Privacy,G&A - Legal Operations
+Talent Acquisition,G&A - People
+HR Managers,G&A - People
 People Success,G&A - People
+People Operations,G&A - People
+HR Business Partners,G&A - People
+Payments and Payroll,G&A - People
+People Analytics,G&A - People
 People Technology,G&A - People
+Talent Acquisition Operations,G&A - People
+Global Compensation,G&A - People
+Benefits,G&A - People
+People,G&A - People
+People Relations,G&A - People
+People Program Management,G&A - People
 People Technology & Analytics,G&A - People
-Performance Review,R&D - Engineering
-Pipeline Operations,S&M - Revenue Operations
-Platform,R&D - Engineering
-Platform Integrations,R&D - Engineering
-Platform Product,R&D - Product
-Plugins,R&D - Engineering
+Total Rewards,G&A - People
 Policy,G&A - Policy
-Pricing,S&M - Revenue Operations
-Procurement,G&A - Procurement Management
-Procurement Management,G&A - Procurement Management
-Product,R&D - Product
+Procurement Management,G&A - Procurement
+Procurement,G&A - Procurement
+Credit Risk,G&A - Risk
+Risk,G&A - Risk
+Employ Africa Group,G&A - Employ Africa Group
+Local Payroll,Payspace
+Local Payroll Business Development,Payspace -  Business Development
+Local Payroll Compliance,Payspace -  Compliance
+Local Payroll Customer Support,Payspace -  Customer Support
+Local Payroll Development,Payspace -  Development
+Local Payroll Finance,Payspace -  Finance
+Local Payroll Global Expansion,Payspace -  Global Expansion
+Local Payroll Learning and Education,Payspace -  Learning and Education
+Local Payroll Operations,Payspace -  Operations
+Local Payroll Product,Payspace -  Product
+Local Payroll Professional Services,Payspace -  Professional Services
 Product Analytics,R&D - Data
+Revenue Growth & Ops Analytics,R&D - Data
+Data Science,R&D - Data
+Data Platform,R&D - Data
+Data,R&D - Data
+Deel IT,R&D - Deel IT
+Deel IT Business Operations,R&D - Deel IT: Business Operations
+Deel IT Engineering,R&D - Deel IT: Engineering
+Deel IT Fulfilment,R&D - Deel IT: Fulfilment
+Deel IT Product,R&D - Deel IT: Product
+Engineering,R&D - Engineering
+Global Payroll Engineering,R&D - Engineering
+EOR Engineering,R&D - Engineering
+Contracts & ICs,R&D - Engineering
+US Payroll Engineering,R&D - Engineering
+Payroll Engineering,R&D - Engineering
+HRIS Core,R&D - Engineering
+Payments,R&D - Engineering
+Time & Attendance,R&D - Engineering
+Finance & Payments,R&D - Engineering
+Knowledge & Growth,R&D - Engineering
+Payroll Core Engineering,R&D - Engineering
+Onboarding,R&D - Engineering
+HRIS Suite,R&D - Engineering
+Platform Integrations,R&D - Engineering
+Benefits Engineering,R&D - Engineering
+PEO Engineering,R&D - Engineering
+Infra Core,R&D - Engineering
+Platform,R&D - Engineering
+Mobility Engineering,R&D - Engineering
+UI,R&D - Engineering
+DevOps,R&D - Engineering
+Credit Control Engineering,R&D - Engineering
+Tech Excellence,R&D - Engineering
+Database,R&D - Engineering
+InfoSec,R&D - Engineering
+CloudOps,R&D - Engineering
+Deel Card,R&D - Engineering
+Internal Tools Engineering,R&D - Engineering
+Shield,R&D - Engineering
+HRIS Engineering,R&D - Engineering
+Performance Review,R&D - Engineering
+Salary Insights,R&D - Engineering
+Payroll Integrations,R&D - Engineering
+Invoices,R&D - Engineering
+Notifications,R&D - Engineering
+White Label,R&D - Engineering
+Plugins,R&D - Engineering
+Ops Workbench,R&D - Engineering
+Workforce Planning,R&D - Engineering
+Expenses,R&D - Engineering
+Infrastructure,R&D - Engineering
+IT,R&D - IT
+Cloud,R&D - IT
+IAM,R&D - IT
+Service Desk,R&D - IT
+Security,R&D - IT
+Automation,R&D - IT
+"Product, Paygroup",R&D - Paygroup: Product
+Paygroup Engineering,R&D - Paygroup: Engineering
+Enterprise Systems & Platform,R&D - Product
+"Product, EOR & Payroll",R&D - Product
 Product Design,R&D - Product
+"Product, Payroll Compliance",R&D - Product
 "Product Design, Contractor, Platform & Fintech",R&D - Product
 "Product Design, Employee & Deel HR",R&D - Product
-Product Integrations,R&D - Product
-Product Marketing,S&M - Marketing
-Product Marketing & Enablement,S&M - Marketing
-Product Partnerships,R&D - Product
-Product Sales,S&M - AMER Sales
-"Product, Engage",R&D - Product
-"Product, EOR & Payroll",R&D - Product
+Product,R&D - Product
 "Product, Fintech & Integrations",R&D - Product
-"Product, Paygroup",R&D - Product
-"Product, Payroll Compliance",R&D - Product
+Deel HR Product,R&D - Product
 "Product, Platform, Contractor & Deel HR",R&D - Product
-Quality Assurance,COGS - Operational Excellence
-R&D - Engineering,R&D - Engineering
-R&D - IT,R&D - Engineering
-R&D - Product,R&D - Product
-Reconciliations,G&A - Finance
-Regional Marketing,S&M - Growth
-Revenue Growth & Ops Analytics,R&D - Data
-Revenue Operations,S&M - Revenue Operations
-S&M,Leadership
-S&M - Marketing,S&M - Marketing
-S&M - Partnerships,S&M - Partnerships
-S&M - Revenue Operations,S&M - Revenue Operations
-S&M - Sales,S&M - AMER Sales
-Salary Insights,R&D - Engineering
-Sales,
-Sales - Global,S&M - AMER Sales
-Sales - Strategic Accounts,S&M - AMER Sales
-Sales Compensation,S&M - Revenue Operations
-Sales Development,S&M - NAM Sales Development
-Sales Ops - Americas,S&M - Revenue Operations
-Sales Ops - International,S&M - Revenue Operations
-SEC,G&A - Finance
-Security,R&D - Engineering
-Self serve Payroll,R&D - Product
-Service Desk,R&D - Engineering
-Shield,R&D - Engineering
-Social Media,S&M - Communication
-Special Projects,COGS - Operational Excellence
-Talent Acquisition,G&A - People
-Talent Acquisition Operations,G&A - People
-TalentOz,COGS - Payroll Implementation
-Tax,G&A - Finance
-Tech Excellence,R&D - Engineering
-Technical Knowledge,G&A - Knowledge
-TechOps,COGS - FinTech Operations
-Time & Attendance,R&D - Engineering
-Treasury,G&A - Finance
-UI,R&D - Engineering
-US Payroll & PEO,COGS - Payroll Operations
-US Payroll Engineering,R&D - Engineering
+Payroll Processing,R&D - Product
+FinTech Product,R&D - Product
+Product Integrations,R&D - Product
+Contractor Product,R&D - Product
+Platform Product,R&D - Product
+EOR Product,R&D - Product
+"Product, Engage",R&D - Product
+PEO Product,R&D - Product
 US Payroll Product,R&D - Product
-Web Experience,S&M - Marketing
-White Label,R&D - Engineering
+Payroll Lifecycle,R&D - Product
 Worker Payments Product,R&D - Product
-Workforce Management,COGS - Customer Support & Services
-Workforce Planning,R&D - Engineering
+Product Partnerships,R&D - Product
+Benefits Product,R&D - Product
+Self serve Payroll,R&D - Product
+Internal Tools Product,R&D - Product
+AI & Knowledge,R&D - Product
+Fintech Platform,R&D - Product
+AMER Sales - GWC,S&M - AMER Sales
+AMER Sales,S&M - AMER Sales
+APAC Sales - ASEAN,S&M - APAC Sales
+APAC Sales,S&M - APAC Sales
+APAC Sales - ANZ,S&M - APAC Sales
+APAC Sales - GWC,S&M - APAC Sales
+APAC Sales - India,S&M - APAC Sales
+Deel IT Sales Development,S&M - Deel IT Sales
+EMEA GWC Sales,S&M - EMEA Sales
+EMEA Sales,S&M - EMEA Sales
+Enterprise Sales,S&M - Enterprise Sales
+Paid Advertising,S&M - Growth
+Content Management,S&M - Growth
+Content Marketing,S&M - Growth
+Demand Generation,S&M - Growth
+Content Operations,S&M - Growth
+Growth,S&M - Growth
+LATAM Sales,S&M - LATAM Sales
+Creative,S&M - Marketing
+Product Marketing,S&M - Marketing
+Events Marketing,S&M - Marketing
+Product Marketing & Enablement,S&M - Marketing
+Marketing,S&M - Marketing
+Web Experience,S&M - Marketing
+Regional Marketing,S&M - Marketing
+Lifecycle Marketing & Ops,S&M - Marketing
+Lifecycle Marketing,S&M - Marketing
+Customer Marketing & Insights,S&M - Marketing
+Partner Management,S&M - Partnerships
+Partnerships,S&M - Partnerships
+Partnership Development,S&M - Partnerships
+Partner Programs & Operations,S&M - Partnerships
+Partner Acquisition,S&M - Partnerships
+Paygroup Sales - India,S&M - Paygroup Sales
+Paygroup Sales - ANZ,S&M - Paygroup Sales
+Paygroup Sales,S&M - Paygroup Sales
+Paygroup Sales Development,S&M - Paygroup Sales
+Global Payroll Sales,S&M - Product Line: Global Payroll Sales
+HRIS Sales,S&M - Product Line: HRIS Sales
+Global Mobility Sales,S&M - Product Line: Mobility Sales
+PEO Sales,S&M - Product Line: PEO Sales
+Product Sales,S&M - Product Sales
+Sales - Strategic Accounts,S&M - Sales - Strategic Accounts
+Global Mobility Sales Development,S&M - Sales Development
+Brazil Sales Development,S&M - Sales Development
+Sales Development,S&M - Sales Development
+APAC Sales Development,S&M - Sales Development: APAC
+EMEA Sales Development,S&M - Sales Development: EMEA
+LATAM Sales Development,S&M - Sales Development: LATAM 
+NAM Sales Development,S&M - Sales Development: NAM
+APAC Enterprise Sales,S&M - Sales: APAC ENT
+APAC Sales - MM,S&M - Sales: APAC MM
+APAC Sales - SMB,S&M - Sales: APAC SMB
+EMEA Enterprise Sales,S&M - Sales: EMEA ENT
+EMEA Sales - MM,S&M - Sales: EMEA MM
+EMEA Sales - SMB,S&M - Sales: EMEA SMB
+NAM Enterprise Sales,S&M - Sales: NAM ENT
+NAM Sales - MM,S&M - Sales: NAM MM
+NAM Sales - SMB,S&M - Sales: NAM SMB
+Payroll Operations - EME,COGS - Global Payroll
+Payroll Operations - APAC,COGS - Global Payroll
+Payroll Operations - PayAsia,COGS - Global Payroll
+Payroll Operations - LATAM,COGS - Global Payroll
+Payroll Operations - Africa,COGS - Global Payroll
+Payroll Transformation,COGS - Global Payroll
+Payroll Implementation - Europe,COGS - Payroll Implementation
+IWS,COGS - Global Payroll
+Payroll Operations - US,COGS - Global Payroll
+Payroll Operations - CA,COGS - Global Payroll
+Payroll Operations - Deel Local Payroll Managed Services,COGS - Global Payroll
+Payroll Operations - PayHQ,COGS - Global Payroll
+Payroll Implementation - NAM,COGS - Payroll Implementation
+Payroll Implementation - APAC,COGS - Payroll Implementation
+Payroll Implementation - LATAM,COGS - Payroll Implementation
+Payroll Success,COGS - Global Payroll
+Payroll Solutions Core,COGS - Global Payroll
+Payroll Implementation - Africa,COGS - Payroll Implementation
+Payroll Solutions,COGS - Global Payroll
+Local Payroll Engineering,R&D - Engineering
+Hofy Sales,S&M - Deel IT Sales
+COGS,COGS - Payroll Operations
+Sales - Global,S&M - AMER Sales
+G&A,Leadership
+Legal,G&A - Legal Counsel
+Operations,
+R&D,R&D - Product
