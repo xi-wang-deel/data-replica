@@ -28,7 +28,7 @@ Array of unique identifiers (IDs) for IC contracts deactivated in the last 7 day
 Number of IC contracts deactivated in the last 7 days for the organization
 {% enddocs %}
 
-{% docs rpt_cs_ic_risk_smb_pooled__current_active_contracts %}
+{% docs rpt_cs_ic_risk_smb_pooled__active_contracts %}
 Number of currently active IC contracts for the organization as of today
 {% enddocs %}
 
@@ -36,8 +36,8 @@ Number of currently active IC contracts for the organization as of today
 Date on which the organization had the maximum number of active IC contracts
 {% enddocs %}
 
-{% docs rpt_cs_ic_risk_smb_pooled__reporting_date %}
-Date of the report
+{% docs rpt_cs_ic_risk_smb_pooled__termination_created_week %}
+Date of the termination created week
 {% enddocs %}
 
 {% docs rpt_cs_ic_risk_smb_pooled__deactivation_window_start %}
@@ -58,4 +58,8 @@ Array that aggregates all the termination created at dates.
 
 {% docs rpt_cs_ic_risk_smb_pooled__expected_end_dates %}
 Array that aggregates all the expected end dates.
+{% enddocs %}
+
+{% docs rpt_cs_ic_risk_smb_pooled__is_high_risk %}
+Boolean flag as true if the number of deactivated contracts is less than 50% the maximum number of activated contracts for this year.
 {% enddocs %}
