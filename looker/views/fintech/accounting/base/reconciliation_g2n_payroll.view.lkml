@@ -12,7 +12,7 @@ view: reconciliation_g2n_payroll {
 
 ## Owner: Mariia Khafizova ;;
 ## Created date: 2025-09-18 ;;
-## Updated date: 2025-09-19 ;;
+## Updated date: 2025-09-30 ;;
 ## Description: G2N payroll reconciliation with netsuite. ;;
 
 #}
@@ -152,12 +152,28 @@ view: reconciliation_g2n_payroll {
     description: "Subsidiary_currency_amount for accounts that don't belong to the 4 payroll groups"
   }
 
+  dimension: to_deduct_balancing_figure_net_payroll {
+    type: number
+    group_label: "Netsuite amounts"
+    sql: ${TABLE}.to_deduct_balancing_figure_net_payroll ;;
+    value_format_name: decimal_2
+    description: "Netsuite data: sum of subsidiary_currency_amount payments for Net Payroll"
+  }
+
+  dimension: to_deduct_balancing_figure_payroll_contributions {
+    type: number
+    group_label: "Netsuite amounts"
+    sql: ${TABLE}.to_deduct_balancing_figure_payroll_contributions ;;
+    value_format_name: decimal_2
+    description: "Netsuite data: sum of subsidiary_currency_amount payments for Payroll Contributions"
+  }
+
   dimension: sc_running_total_net_payroll_liability {
     type: number
     group_label: "Netsuite amounts"
     sql: ${TABLE}.sc_running_total_net_payroll_liability ;;
     value_format_name: decimal_2
-    description: ""
+    description: "Running sum of subsidiary_currency_amount for accounts in Net Payroll Liability group"
   }
 
   dimension: sc_running_total_payroll_contributions_liability {
@@ -165,23 +181,23 @@ view: reconciliation_g2n_payroll {
     group_label: "Netsuite amounts"
     sql: ${TABLE}.sc_running_total_payroll_contributions_liability ;;
     value_format_name: decimal_2
-    description: ""
+    description: "Running sum of subsidiary_currency_amount for accounts in Payroll Contributions liability group"
   }
 
-  dimension: sc_running_total_er_contributions_pl {
+  dimension: lag_sc_running_total_net_payroll_liability {
     type: number
     group_label: "Netsuite amounts"
-    sql: ${TABLE}.sc_running_total_er_contributions_pl ;;
+    sql: ${TABLE}.lag_sc_running_total_net_payroll_liability ;;
     value_format_name: decimal_2
-    description: ""
+    description: "Running sum of subsidiary_currency_amount for accounts in Net Payroll Liability group at the end of previous month"
   }
 
-  dimension: sc_running_total_gross_salary_pl {
+  dimension: lag_sc_running_total_payroll_contributions_liability {
     type: number
     group_label: "Netsuite amounts"
-    sql: ${TABLE}.sc_running_total_gross_salary_pl ;;
+    sql: ${TABLE}.lag_sc_running_total_payroll_contributions_liability ;;
     value_format_name: decimal_2
-    description: ""
+    description: "Running sum of subsidiary_currency_amount for accounts in Payroll Contributions liability group at the end of previous month"
   }
 
   dimension_group: report {
