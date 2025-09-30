@@ -6,6 +6,14 @@ models:
       group: connectivity
     description: |
       This model stores demo account details, containing information about demo accounts and their configurations.
+    data_tests:
+      - dbt_utils.recency:
+          datepart: day
+          field: created_at
+          interval: 2
+          severity: warn
+          meta: {'slack_channel_id': 'C089V7M657X'}
+
     columns:
       - name: unique_key
         description: |
