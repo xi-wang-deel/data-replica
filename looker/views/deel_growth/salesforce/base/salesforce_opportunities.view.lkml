@@ -52,7 +52,6 @@ For a co-term opportunity, this would be the opportunity that is being co-termed
     group_label: "Source / Category"
     type: string
     sql: ${TABLE}.method_of_booking ;;
-
   }
 
   dimension: has_dhr {
@@ -557,6 +556,13 @@ This represents the latest date the client that the client can give Deel notice 
       label: "View Opportunity in Salesforce"
       url: "https://deel.lightning.force.com/lightning/r/Opportunity/{{ value }}/view"
     }
+  }
+
+  dimension: superseded_opportunity_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.superseded_opportunity_id ;;
+    description: "ID of the superseded opportunity, if any"
   }
 
   dimension: opportunity_name {

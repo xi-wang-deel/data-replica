@@ -348,7 +348,7 @@ view: rpt_payroll_forecast {
 
   dimension: abs_forecast_error_usd {
     type: number
-    value_format: decimal_2
+    value_format_name: decimal_2
     label: "Forecasting Error for salary in USD"
     group_label: "Errors"
     sql: abs(${TABLE}.net_pay_predict_usd - ${TABLE}.net_pay_fact_usd) ;;

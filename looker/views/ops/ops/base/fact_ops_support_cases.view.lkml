@@ -825,14 +825,14 @@ view: fact_ops_support_cases {
     description: "Timestamp when the requester on this support case last created a ticket. This can be used to flag issues in the product."
   }
 
-  dimension_group: requester_profile_type_source {
+  dimension: requester_profile_type_source {
     group_label: "Requester"
     type: string
     sql: ${TABLE}.requester_profile_type_source ;;
     description: "Either deel_inbox or zendesk. This indicates where the logic for the requester profile type came from"
   }
 
-  dimension_group: requester_profile_type_count {
+  dimension: requester_profile_type_count {
     group_label: "Requester"
     type: number
     sql: ${TABLE}.requester_profile_type_count ;;
