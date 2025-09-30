@@ -69,26 +69,26 @@ explore: zendesk_support_deel__daily_activity {
   }
 
   join: users {
-    view_label: ""
+    view_label: "1- Zendesk Daily Activity"
     from: users
     type: left_outer
     sql_on: ${users.id} = ${zendesk_support_deel__daily_activity.assigned_agent_id} ;;
     relationship: many_to_one
-    fields: [users.email]
+    fields: [users.email, users.agent_department, users.agent_direct_manager_email]
   }
 
-  join: dim_deel_org_chart_relationships {
-    view_label: "1- Zendesk Daily Activity"
-    from: dim_deel_org_chart_relationships
-    type: left_outer
-    sql_on: ${users.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
-    relationship: many_to_one
-    fields: [dim_deel_org_chart_relationships.view_pure_set*]
-  }
+ #join: dim_deel_org_chart_relationships {
+ #  view_label: "1- Zendesk Daily Activity"
+ #  from: dim_deel_org_chart_relationships
+ #  type: left_outer
+ #  sql_on: ${users.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+ #  relationship: many_to_one
+ #  fields: [dim_deel_org_chart_relationships.view_pure_set*]
+ #}
 
   join: dim_legal_entity {
     from: dim_legal_entity
-    view_label: "4- Dim Legal Entity"
+    view_label: "3- Dim Legal Entity"
     type: left_outer
     sql_on: ${tickets.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
     relationship: one_to_one
