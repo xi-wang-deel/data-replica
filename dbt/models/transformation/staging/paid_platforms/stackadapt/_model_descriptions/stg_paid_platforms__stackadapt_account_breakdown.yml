@@ -54,3 +54,7 @@ models:
       - name: cost
         description: |
           {{ doc("stg_paid_platforms__cost") }}
+
+      - name: fivetran_synced
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_account_breakdown__fivetran_synced") }}

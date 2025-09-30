@@ -23,3 +23,7 @@ Number of video start events reported by StackAdapt.
 {% docs stg_paid_platforms__stackadapt_account_breakdown__num_video_completed %}
 Number of video completion events reported by StackAdapt.
 {% enddocs %}
+
+{% docs stg_paid_platforms__stackadapt_account_breakdown__fivetran_synced %}
+Timestamp of the sync of the record.
+{% enddocs %}

@@ -1,7 +1,7 @@
 -- stg_paid_platforms__stackadapt_account_breakdown
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'paid_platforms_deel',
     tags = ['daily']
   )
@@ -19,7 +19,8 @@ with stackadapt_raw as (
         impressions as num_impressions,
         video_started as num_video_started,
         video_completed as num_video_completed,
-        replace(media_cost, '$', '')::float as cost
+        replace(media_cost, '$', '')::float as cost,
+        _fivetran_synced as fivetran_synced
     from {{ source('email', 'stackadapt_abm') }}
 ),
 
@@ -31,6 +32,7 @@ final as (
         *
     from stackadapt_raw
     where account_name is not null
+    qualify row_number() over (partition by unique_key order by fivetran_synced desc) = 1
 )
 
 select * from final
