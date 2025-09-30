@@ -24,6 +24,14 @@ In-app message of the template.
 In-app CTA link of the template.
 {% enddocs %}
 
-{% docs stg_deel_notifications__template_versions__is_enabled %}
-Indicates if the template version is enabled.
+{% docs stg_deel_notifications__template_versions__version_number %}
+Sequential version number of the template version.
+{% enddocs %}
+
+{% docs stg_deel_notifications__template_versions__is_current_version %}
+Indicates if this is the current version of the template.
+{% enddocs %}
+
+{% docs stg_deel_notifications__template_versions__version_status %}
+Status of the template version.
 {% enddocs %}

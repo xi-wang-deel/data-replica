@@ -5,7 +5,7 @@ models:
     config:
       group: connectivity
     description: |
-      This model returns all notification templates across email, in-app, and push channels.
+      This model returns all notification templates across different channels.
 
     columns:
       - name: template_id
@@ -15,6 +15,10 @@ models:
           - unique
           - not_null
 
+      - name: template_version_id
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__template_version_id") }}
+
       - name: notification_group_id
         description: |
           {{ doc("stg_deel_public__notification_preferences__notification_group_id") }}
@@ -22,6 +26,10 @@ models:
       - name: owner_id
         description: |
           {{ doc("stg_deel_notifications__templates__owner_id") }}
+
+      - name: owner_slack_group_id
+        description: |
+          {{ doc("stg_deel_notifications__owners__owner_slack_group_id") }}
 
       - name: template_name
         description: |
@@ -43,7 +51,7 @@ models:
         description: |
           {{ doc("stg_deel_notifications__templates__template_status") }}
 
-      - name: category
+      - name: template_category
         description: |
           {{ doc("stg_deel_public__notification_groups__notification_group_title") }}
 
@@ -57,7 +65,7 @@ models:
     
       - name: owner_team
         description: |
-          {{ doc("int_notification_templates__owner_team") }}
+          {{ doc("int_notification_template_versions__owner_team") }}
 
       - name: owner_slack_group_id
         description: |
@@ -97,7 +105,7 @@ models:
 
       - name: is_multi_channel
         description: |
-          {{ doc("int_notification_templates__is_multi_channel") }}
+          {{ doc("int_notification_template_versions__is_multi_channel") }}
 
       - name: is_digestible
         description: |
@@ -111,10 +119,14 @@ models:
         description: |
           {{ doc("stg_deel_notifications__templates__has_sensitive_information") }}
 
-      - name: created_at
+      - name: version_created_at
         description: |
           {{ doc("common_fields__created_at") }}
       
-      - name: updated_at
+      - name: version_updated_at
         description: |
           {{ doc("common_fields__updated_at") }}
+
+      - name: template_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}

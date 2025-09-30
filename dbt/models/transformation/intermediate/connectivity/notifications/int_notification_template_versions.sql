@@ -1,4 +1,4 @@
--- int_notification_templates
+-- int_notification_template_versions
 
 {{ config(
     materialized = 'table',
@@ -6,51 +6,29 @@
     tags = ['bi_daily']
 ) }}
 
-with templates as (  -- push and in-app templates
+with templates as (
 
     select *
     from {{ ref('stg_deel_notifications__templates') }}
 
 ),
 
-template_versions as (
+versions as (
 
     select
         template_id,
+        template_version_id,
         channels,
         template_title,
         email_subject,
         in_app_cta_link,
-        in_app_message
+        in_app_message,
+        version_status,
+        is_current_version,
+        version_number,
+        version_created_at,
+        version_updated_at
     from {{ ref('stg_deel_notifications__template_versions') }}
-    where is_enabled = true
-
-),
-
-templates_base as (
-
-    select
-        templates.*,
-        versions.channels,
-        versions.template_title,
-        versions.email_subject,
-        versions.in_app_cta_link,
-        versions.in_app_message
-    from templates
-        left join template_versions as versions
-            on templates.template_id = versions.template_id
-
-),
-
-merged_channels_per_template as (
-
-    select
-        template_name,
-        channels,
-        array_size(split(channels, ',')) > 1 as is_multi_channel
-    from templates_base
-    where channels is not null
-    group by 1, 2
 
 ),
 
@@ -58,7 +36,7 @@ notification_groups as (
 
     select
         notification_group_id,
-        notification_group_title as category
+        notification_group_title as template_category
     from {{ ref('stg_deel_public__notification_groups') }}
 
 ),
@@ -77,16 +55,18 @@ owners as (
 final as (
 
     select
-        templates.template_id,
+        versions.template_id,
+        versions.template_version_id,
         templates.notification_group_id,
         templates.owner_id,
+
         templates.template_name,
-        templates.template_description,
-        templates.template_title,
-        templates.email_subject,
         templates.template_status,
-        notification_groups.category,
-        merged_channels.channels,
+        templates.template_description,
+        versions.template_title,
+        versions.email_subject,
+        notification_groups.template_category,
+        versions.channels,
         templates.audiences,
         owners.owner_team,
         owners.owner_slack_group_id,
@@ -95,18 +75,25 @@ final as (
         templates.delivery_type,
         templates.trigger_type,
         templates.event_name,
-        templates.in_app_cta_link,
-        templates.in_app_message,
+        versions.in_app_cta_link,
+        versions.in_app_message,
+        versions.version_status,
+
+        versions.version_number,
+
+        versions.is_current_version,
         templates.is_actionable,
         templates.is_digestible,
-        merged_channels.is_multi_channel,
+        (array_size(split(versions.channels, ',')) > 1) as is_multi_channel,
         templates.is_mandatory,
         templates.has_sensitive_information,
-        templates.created_at,
-        templates.updated_at
-    from templates_base as templates
-        left join merged_channels_per_template as merged_channels
-            on templates.template_name = merged_channels.template_name
+
+        versions.version_created_at,
+        versions.version_updated_at,
+        templates.template_created_at
+    from versions
+        inner join templates
+            on versions.template_id = templates.template_id
         left join notification_groups
             on templates.notification_group_id = notification_groups.notification_group_id
         left join owners

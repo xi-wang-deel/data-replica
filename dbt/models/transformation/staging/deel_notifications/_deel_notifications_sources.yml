@@ -7,3 +7,6 @@ sources:
       - name: templates
       - name: template_versions
       - name: owners
+      - name: notifications
+      - name: notification_events
+        identifier: tracking_events

@@ -19,7 +19,6 @@ models:
         description: |
           {{ doc("stg_deel_notifications__templates__template_id") }}
         data_tests:
-          - unique
           - not_null
 
       - name: template_title
@@ -30,13 +29,9 @@ models:
         description: |
           {{ doc("stg_deel_notifications__template_versions__email_subject") }}
 
-      - name: template_status
+      - name: version_status
         description: |
-          {{ doc("stg_deel_notifications__templates__template_status") }}
-
-      - name: delivery_type
-        description: |
-          {{ doc("stg_deel_notifications__templates__delivery_type") }}
+          {{ doc("stg_deel_notifications__template_versions__version_status") }}
 
       - name: channels
         description: |
@@ -50,14 +45,18 @@ models:
         description: |
           {{ doc("stg_deel_notifications__template_versions__in_app_cta_link") }}
 
-      - name: is_enabled
+      - name: version_number
         description: |
-          {{ doc("stg_deel_notifications__template_versions__is_enabled") }}
+          {{ doc("stg_deel_notifications__template_versions__version_number") }}
 
-      - name: created_at
+      - name: is_current_version
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__is_current_version") }}
+
+      - name: version_created_at
         description: |
           {{ doc("common_fields__created_at") }}
 
-      - name: updated_at
+      - name: version_updated_at
         description: |
           {{ doc("common_fields__updated_at") }}

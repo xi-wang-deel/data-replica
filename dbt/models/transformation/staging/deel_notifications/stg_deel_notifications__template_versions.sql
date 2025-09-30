@@ -11,21 +11,20 @@
 with versions as (
 
     select
-        {{ fivetran_estuary_variant_mapping('channels') }} as channels,
+        {{ fivetran_estuary_variant_mapping('channels') }} as channels_cleaned,
         * exclude (channels)
     from {{ source('deel_notifications_stream', 'template_versions') }}
-    where
-        "_meta/op" != 'd'
-        and is_enabled = true
+    where "_meta/op" != 'd'
 
 ),
 
-channels_extracted as (
+channels_per_version as (  -- one row per version with normalized channel list
 
     select
-        v.template_id,
+        v.id as template_version_id,
         array_to_string(
             array_agg(
+                distinct
                 case f.value::string
                     when 'IN_APP_NOTIFICATION' then 'in-app'
                     when 'PUSH_NOTIFICATION' then 'mobile push'
@@ -34,20 +33,20 @@ channels_extracted as (
                     else lower(f.value::string)
                 end
             ) within group (
-                order by case f.value::string
-                    when 'IN_APP_NOTIFICATION' then 'in-app'
-                    when 'PUSH_NOTIFICATION' then 'mobile push'
-                    when 'INSTANT_EMAIL_NOTIFICATION' then 'email'
-                    when 'SLACK_NOTIFICATION' then 'slack'
-                    else lower(f.value::string)
-                end
+                order by
+                    case f.value::string
+                        when 'IN_APP_NOTIFICATION' then 'in-app'
+                        when 'PUSH_NOTIFICATION' then 'mobile push'
+                        when 'INSTANT_EMAIL_NOTIFICATION' then 'email'
+                        when 'SLACK_NOTIFICATION' then 'slack'
+                        else lower(f.value::string)
+                    end
             ),
             ', '
         ) as channels
     from versions as v,
-        lateral flatten(input => v.channels) as f
+        lateral flatten(input => v.channels_cleaned, outer => true) as f   -- keep versions even if channels is NULL
     group by 1
-
 ),
 
 final as (
@@ -58,19 +57,23 @@ final as (
 
         versions.title as template_title,
         versions.email_subject,
-        lower(versions.status) as template_status,
-        -- removed from source
-        null::varchar as delivery_type,
-        channel.channels,
+        lower(versions.status) as version_status,
+        channels.channels,
         versions.in_app_message,
         versions.in_app_cta_link,
 
-        versions.is_enabled,
+        row_number() over (
+            partition by versions.template_id
+            order by versions.created_at
+        ) as version_number,
 
-        versions.created_at::timestamp_tz as created_at,
-        versions.updated_at::timestamp_tz as updated_at
+        versions.is_enabled as is_current_version,
+
+        versions.created_at::timestamp_tz as version_created_at,
+        versions.updated_at::timestamp_tz as version_updated_at
     from versions
-        left join channels_extracted as channel on versions.template_id = channel.template_id
+        left join channels_per_version as channels
+            on versions.id = channels.template_version_id
 
 )
 

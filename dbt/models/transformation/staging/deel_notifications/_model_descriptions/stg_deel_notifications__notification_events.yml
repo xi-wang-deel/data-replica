@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_deel_notifications__notification_events
+    config:
+      group: connectivity
+    description: |
+      This model returns events for notifications such as send, open, and click events.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: notification_id
+        description: |
+          {{ doc("stg_deel_notifications__notification_events__notification_id") }}
+
+      - name: event_name
+        description: |
+          {{ doc("stg_deel_notifications__notification_events__event_name") }}
+
+      - name: event_at
+        description: |
+          {{ doc("stg_deel_notifications__notification_events__event_at") }}

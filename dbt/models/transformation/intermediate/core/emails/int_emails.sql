@@ -51,7 +51,7 @@ email_templates as (
         template_description as email_template_description,
         audiences as email_template_audience,
         owner_team as email_template_owner_team,
-        category,
+        template_category as category,
         criticality,
         event_name,
         null as email_template_delete_reason,  -- no longer exists
@@ -59,8 +59,14 @@ email_templates as (
         is_actionable,
         is_mandatory,
         has_sensitive_information
-    from {{ ref('int_notification_templates') }}
-    where channels like '%email%'
+    from {{ ref('int_notification_template_versions') }}
+    where
+        channels like '%email%'
+        and is_current_version = true
+    qualify row_number() over (  -- additional guard against multiple trues
+        partition by template_id
+        order by version_created_at desc
+    ) = 1
 ),
 
 profiles as ( -- latest profile per email with combined profile types (e.g. client, contractor)

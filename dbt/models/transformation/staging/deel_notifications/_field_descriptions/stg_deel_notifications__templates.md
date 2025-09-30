@@ -72,3 +72,11 @@ The target audience of the template, multiple audiences can be included.
 {% docs stg_deel_notifications__templates__audience_details %}
 Detailed audience description for the notification.
 {% enddocs %}
+
+{% docs stg_deel_notifications__templates__is_deel_specific %}
+Indicates if the template contains Deel-specific content that should not be sent to white-label organizations.
+{% enddocs %}
+
+{% docs stg_deel_notifications__templates__trigger_details %}
+Detailed trigger description.
+{% enddocs %}

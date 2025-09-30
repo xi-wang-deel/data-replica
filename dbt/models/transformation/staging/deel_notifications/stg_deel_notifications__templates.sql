@@ -43,18 +43,20 @@ final as (
         lower(templates.criticality) as criticality,
         lower(templates.notification_type) as delivery_type,
         lower(templates.trigger_type) as trigger_type,
+        nullif(trim(lower(templates.trigger_details)), '') as trigger_details,
         nullif(nullif(trim(templates.event_name), ''), 'Not Available') as event_name_cleaned,
         audience.audiences,
-        nullif(templates.audience_details, '') as audience_details,
+        nullif(trim(templates.audience_details), '') as audience_details,
 
         templates.is_enabled,
         nullif(trim(templates.event_name), '') is not null as is_actionable,
         templates.is_mandatory,
         templates.is_digestible,
+        templates.is_deel_specific,
         templates.has_sensitive_information,
 
-        templates.created_at::timestamp_tz as created_at,
-        templates.updated_at::timestamp_tz as updated_at
+        templates.created_at::timestamp_tz as template_created_at,
+        templates.updated_at::timestamp_tz as template_updated_at
     from templates
         left join audience_extracted as audience on templates.id = audience.template_id
 

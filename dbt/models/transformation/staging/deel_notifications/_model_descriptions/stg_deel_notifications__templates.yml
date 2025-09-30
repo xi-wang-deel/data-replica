@@ -5,7 +5,7 @@ models:
     config:
       group: connectivity
     description: |
-      This model returns templates used for in-app and push notifications.
+      This model returns notification templates.
 
     columns:
       - name: template_id
@@ -57,6 +57,10 @@ models:
         description: |
           {{ doc("stg_deel_notifications__templates__trigger_type") }}
 
+      - name: trigger_details
+        description: |
+          {{ doc("stg_deel_notifications__templates__trigger_details") }}
+
       - name: event_name
         description: |
           {{ doc("stg_deel_notifications__templates__event_name") }}
@@ -85,14 +89,18 @@ models:
         description: |
           {{ doc("stg_deel_notifications__templates__is_digestible") }}
 
+      - name: is_deel_specific
+        description: |
+          {{ doc("stg_deel_notifications__templates__is_deel_specific") }}
+
       - name: has_sensitive_information
         description: |
           {{ doc("stg_deel_notifications__templates__has_sensitive_information") }}
 
-      - name: created_at
+      - name: template_created_at
         description: |
           {{ doc("common_fields__created_at") }}
       
-      - name: updated_at
+      - name: template_updated_at
         description: |
           {{ doc("common_fields__updated_at") }}
