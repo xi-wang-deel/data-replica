@@ -105,6 +105,7 @@ base as (
             or r.organization_id is null
         ) --it's temporary due to the whitelabel revolut testing.
         --this org was created specially for the revolut whitelabel so don't affect revolut as client
+        and r.is_refund = false
 ),
 
 previous_account_owner_input as (

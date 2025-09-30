@@ -26,7 +26,7 @@ child_invoices as (
     select * from {{ ref('int_child_invoices') }}
     where
         type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
-        and status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+        and status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited', 'refunded')
 ),
 
 base as (

@@ -16,9 +16,17 @@ with refunded_line_items as (
 ),
 
 revenue_base as (
-    select *
+    select
+        line_item_id,
+        invoice_id,
+        contract_id,
+        revenue_stream_id,
+        organization_id,
+        invoice_status,
+        sum(revenue_in_usd) as revenue_in_usd --summing revenues once we have line items refunds 
     from {{ ref('int_invoice_line_item_revenues_base') }}
     where revenue_stream_id not in (147, 148)
+    group by all
 ),
 
 --requiring specific logic due to deferrals with same line item ID over time
@@ -37,6 +45,7 @@ revenue_benefits_allocations as (
     select
         rli.line_item_id,
         rli.invoice_id,
+        ci.refund_for,
         ci.contract_id,
         147 as revenue_stream_id,
         ci.organization_id,
@@ -61,6 +70,7 @@ revenue_benefits_allocations as (
     select
         rli.line_item_id,
         rli.invoice_id,
+        ci.refund_for,
         ci.contract_id,
         148 as revenue_stream_id,
         ci.organization_id,
@@ -84,6 +94,7 @@ normal_refunds as (
     select
         rli.line_item_id,
         rli.invoice_id,
+        ci.refund_for,
         rb.contract_id,
         rb.revenue_stream_id,
         rb.organization_id,
@@ -94,7 +105,7 @@ normal_refunds as (
         div0null(rli.total, ci.conversion_rate) as revenue_in_usd,
         rli.total as amount_in_local_currency,
         ci.conversion_rate as fx_rate,
-        invoice_status as status
+        rb.invoice_status as status
     from refunded_line_items as rli
         inner join revenue_base as rb
             on rli.refunded_line_item_id = rb.line_item_id

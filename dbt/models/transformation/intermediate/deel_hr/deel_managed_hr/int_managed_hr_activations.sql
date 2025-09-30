@@ -21,7 +21,7 @@ first_mhr_invoice as (
         revenues.organization_id,
         min(revenues.revenue_date) as first_organization_managed_hr_revenue_date
     from {{ ref('stg_deel_revenue__revenue_streams') }} as revenue_stream
-        inner join {{ ref('int_revenue_union') }} as revenues
+        inner join {{ ref('fact_revenues_base') }} as revenues
             on
                 revenue_stream.revenue_stream_id = revenues.revenue_stream_id
     where

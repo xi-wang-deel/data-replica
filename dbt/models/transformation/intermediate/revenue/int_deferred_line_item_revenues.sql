@@ -83,7 +83,7 @@ final as (
 
         --Booleans
         --Determining the different recognition types separating them by blocks
-        coalesce (lic.status in ('open', 'pending', 'processing', 'paid'), false) as is_revenue_recognizable,
+        coalesce(lic.status in ('open', 'pending', 'processing', 'paid', 'credited', 'refunded'), false) as is_revenue_recognizable,
 
         --Numbers
         lic.conversion_rate,

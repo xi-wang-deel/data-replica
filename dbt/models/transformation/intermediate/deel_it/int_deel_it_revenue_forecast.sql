@@ -141,7 +141,7 @@ deferred_from_union as (
         i.new_revenue_stream as revenue_stream,
         sum(u.revenue_in_usd) as revenue_in_usd
     from
-        {{ ref('int_revenue_union') }} as u
+        {{ ref('fact_revenues_base') }} as u
         left join
             {{ ref('stg_deel_revenue__revenue_streams') }} as i
             on u.revenue_stream_id = i.revenue_stream_id

@@ -24,7 +24,8 @@ line_item_revenue_mapping as (
 ),
 
 child_invoices as (
-    select * from {{ ref('int_child_invoices') }} where status in ('open', 'pending', 'processing', 'paid')
+    select * from {{ ref('int_child_invoices') }} 
+    where status in ('open', 'pending', 'processing', 'paid', 'credited', 'refunded')
 ),
 
 dates as (

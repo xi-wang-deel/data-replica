@@ -102,7 +102,7 @@ final as (
             when
                 mp.revenue_stream_code not in {{ payment_recognition }}
                 and mp.revenue_stream_code not in {{ standard_recognition_without_open_invoices }}
-                and ci.status in ('open', 'pending', 'processing', 'paid') then true
+                and ci.status in ('open', 'pending', 'processing', 'paid', 'credited', 'refunded') then true
             else false
         end as is_revenue_recognizable,
 

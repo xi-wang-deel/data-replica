@@ -26,6 +26,7 @@ saas_rev_prod as (--bring saas revenues by product, org and month
     where
         rs.is_saas = true
         and r.revenue_in_usd > 0
+        and r.is_refund = false
     group by all
 ),
 

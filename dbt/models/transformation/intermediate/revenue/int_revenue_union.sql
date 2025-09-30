@@ -1,5 +1,5 @@
 -- int_revenue_union.sql
--- depends_on: {{ ref('line_item_revenue_mapping') }} 
+-- depends_on: {{ ref('line_item_revenue_mapping') }}
 {{
   config(
     materialized = 'table',
@@ -21,6 +21,7 @@ with revenue_union as (
         null as report_id,
         null as transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -38,12 +39,44 @@ with revenue_union as (
         amount_in_local_currency,
         conversion_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        iff(invoice_status in ('credited', 'refunded'), true, false) as is_refund
     from {{ ref('int_invoice_line_item_revenues_base') }}
     where
         is_ready_to_switch = true
         and revenue_date >= '2025-01-01'
         and revenue_in_usd != 0
+
+    union all
+
+    select
+        unique_key,
+        line_item_id,
+        type as line_item_type,
+        null as report_id,
+        null as transaction_id,
+        invoice_id,
+        refund_for,
+        null as invoice_oid,
+        contract_id,
+        revenue_stream_id,
+        null as payment_method,
+        null as profile_id,
+        null as team_id,
+        organization_id,
+        false as is_card_transaction,
+        revenue_date,
+        null as revenue_date_ts,
+        sales_revenue_date,
+        'refunds/credit-notes' as type,
+        currency,
+        revenue_in_usd,
+        amount_in_local_currency,
+        fx_rate,
+        status,
+        'refunds/credit-notes' as modification_category,
+        true as is_refund
+    from {{ ref('int_invoice_line_item_refund_revenues') }}
 
     union all
 
@@ -54,6 +87,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -71,7 +105,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_advance_fee') }}
     where {{ switch_to_line_items_revenue() }}
 
@@ -84,6 +119,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         null as invoice_id,
+        null as refund_for,
         null as invoice_oid,
         null as contract_id,
         case type
@@ -104,7 +140,8 @@ with revenue_union as (
         amount_usd as amount_in_local_currency,
         1 as fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_deel_cards_fee') }}
 
     union all
@@ -116,6 +153,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         null as invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -133,7 +171,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_deel_cards_interchange') }}
 
     union all
@@ -145,6 +184,7 @@ with revenue_union as (
         null as report_id,
         null as transaction_id,
         null as invoice_id,
+        null as refund_for,
         null as invoice_oid,
         null as contract_id,
         revenue_stream_id,
@@ -162,7 +202,8 @@ with revenue_union as (
         amount_local as amount_in_local_currency,
         fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_payspace') }}
 
     union all
@@ -174,6 +215,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -191,7 +233,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_safeguard') }}
     where revenue_date >= '2025-03-01'
     --SG was acquired in March 2025, so the reporting on revenues starts here
@@ -205,6 +248,7 @@ with revenue_union as (
         null as report_id,
         null as transaction_id,
         null as invoice_id,
+        null as refund_for,
         null as invoice_oid,
         null as contract_id,
         revenue_stream_id,
@@ -222,7 +266,8 @@ with revenue_union as (
         monthly_amount_local as amount_in_local_currency,
         fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_payspace_deferred') }}
 
     union all
@@ -234,6 +279,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         null as contract_id,
         6 as revenue_stream_id,
@@ -251,7 +297,8 @@ with revenue_union as (
         rev_amount as amount_in_local_currency,
         fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_dlocal') }}
 
     union all
@@ -263,6 +310,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -280,7 +328,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_contractual_rev') }}
 
     union all
@@ -292,6 +341,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -309,7 +359,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_early_pay_out') }}
 
     union all
@@ -321,6 +372,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         9 as revenue_stream_id,
@@ -338,7 +390,8 @@ with revenue_union as (
         amount as amount_in_local_currency,
         fx_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues') }}
     where
         (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
@@ -354,6 +407,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         case
@@ -374,7 +428,8 @@ with revenue_union as (
         amount as amount_in_local_currency,
         fx_rate as fx_rate,
         status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_deel_engage') }}
     where
         amount > 0
@@ -389,6 +444,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         56 as revenue_stream_id,
@@ -406,7 +462,8 @@ with revenue_union as (
         local_collection_fee as amount_in_local_currency,
         fx_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues') }}
     where
         local_collection_fee_usd > 0
@@ -421,6 +478,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         172 as revenue_stream_id,
@@ -438,7 +496,8 @@ with revenue_union as (
         eor_single_termination_fee as amount_in_local_currency,
         fx_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues') }}
     where
         eor_single_termination_fee_usd > 0
@@ -453,6 +512,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         149 as revenue_stream_id,
@@ -470,7 +530,8 @@ with revenue_union as (
         tax_ruling_fee as amount_in_local_currency,
         fx_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues') }}
     where
         tax_ruling_fee_usd > 0
@@ -485,6 +546,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         57 as revenue_stream_id,
@@ -502,7 +564,8 @@ with revenue_union as (
         off_boarding_fee as amount_in_local_currency,
         fx_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues') }}
     where
         off_boarding_fee > 0
@@ -517,6 +580,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         58 as revenue_stream_id,
@@ -534,7 +598,8 @@ with revenue_union as (
         anytime_payroll_fee as amount_in_local_currency,
         fx_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues') }}
     where
         anytime_payroll_fee > 0
@@ -549,6 +614,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         59 as revenue_stream_id,
@@ -566,7 +632,8 @@ with revenue_union as (
         setup_fee as amount_in_local_currency,
         fx_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues') }}
     where
         setup_fee > 0
@@ -581,6 +648,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         60 as revenue_stream_id,
@@ -598,7 +666,8 @@ with revenue_union as (
         wet_ink_fee as amount_in_local_currency,
         fx_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues') }}
     where
         wet_ink_fee > 0
@@ -613,6 +682,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         62 as revenue_stream_id,
@@ -630,7 +700,8 @@ with revenue_union as (
         foreign_currency_contract_fee as amount_in_local_currency,
         fx_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues') }}
     where
         foreign_currency_contract_fee > 0
@@ -645,6 +716,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         10 as revenue_stream_id,
@@ -662,7 +734,8 @@ with revenue_union as (
         pension_fee as amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_benefit_hourly_reports') }}
     where
         pension_fee_usd > 0
@@ -677,6 +750,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         176 as revenue_stream_id,
@@ -694,7 +768,8 @@ with revenue_union as (
         health_fee as amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_benefit_hourly_reports') }}
     where
         health_fee_usd > 0
@@ -709,6 +784,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         177 as revenue_stream_id,
@@ -726,7 +802,8 @@ with revenue_union as (
         life_insurance_fee as amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_benefit_hourly_reports') }}
     where
         life_insurance_fee_usd > 0
@@ -742,6 +819,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         9 as revenue_stream_id,
@@ -759,7 +837,8 @@ with revenue_union as (
         amount_lc as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues_service_report') }}
     where
         (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
@@ -776,6 +855,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -793,7 +873,8 @@ with revenue_union as (
         revenue_in_local_currency as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_mobility') }}
     where
         revenue_in_usd > 0
@@ -809,6 +890,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         56 as revenue_stream_id,
@@ -826,7 +908,8 @@ with revenue_union as (
         local_collection_fee as amount_in_local_currency,
         fx_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues_service_report') }}
     where
         local_collection_fee_usd > 0
@@ -842,6 +925,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         57 as revenue_stream_id,
@@ -859,7 +943,8 @@ with revenue_union as (
         off_boarding_fee as amount_in_local_currency,
         forex_fx_rate as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues_service_report') }}
     where
         off_boarding_fee_usd > 0
@@ -875,6 +960,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         58 as revenue_stream_id,
@@ -892,7 +978,8 @@ with revenue_union as (
         anytime_payroll_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues_service_report') }}
     where
         anytime_payroll_fee_usd > 0
@@ -909,6 +996,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         59 as revenue_stream_id,
@@ -926,7 +1014,8 @@ with revenue_union as (
         setup_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues_service_report') }}
     where
         setup_fee_usd > 0
@@ -942,6 +1031,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         60 as revenue_stream_id,
@@ -959,7 +1049,8 @@ with revenue_union as (
         wet_ink_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues_service_report') }}
     where
         wet_ink_fee_usd > 0
@@ -975,6 +1066,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         62 as revenue_stream_id,
@@ -992,7 +1084,8 @@ with revenue_union as (
         foreign_currency_contract_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues_service_report') }}
     where
         foreign_currency_contract_fee_usd > 0
@@ -1008,6 +1101,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         132 as revenue_stream_id,
@@ -1025,7 +1119,8 @@ with revenue_union as (
         eor_meal_voucher_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues_service_report') }}
     where
         eor_meal_voucher_fee_usd > 0
@@ -1041,6 +1136,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         140 as revenue_stream_id,
@@ -1058,7 +1154,8 @@ with revenue_union as (
         mental_health_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues_service_report') }}
     where
         mental_health_fee_usd > 0
@@ -1074,6 +1171,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         141 as revenue_stream_id,
@@ -1091,7 +1189,8 @@ with revenue_union as (
         fertility_fee as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues_service_report') }}
     where
         fertility_fee_usd > 0
@@ -1107,6 +1206,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         73 as revenue_stream_id,
@@ -1124,7 +1224,8 @@ with revenue_union as (
         peo_fee as amount_in_local_currency,
         1 as fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_peo') }}
     where
         peo_fee_usd > 0
@@ -1140,6 +1241,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         10 as revenue_stream_id,
@@ -1157,7 +1259,8 @@ with revenue_union as (
         pension_fee_amount as amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_benefit_service_reports') }}
     where
         pension_fee_usd > 0
@@ -1173,6 +1276,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         176 as revenue_stream_id,
@@ -1190,7 +1294,8 @@ with revenue_union as (
         health_fee as amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_benefit_service_reports') }}
     where
         health_fee_usd > 0
@@ -1206,6 +1311,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         177 as revenue_stream_id,
@@ -1223,7 +1329,8 @@ with revenue_union as (
         life_insurance_fee_amount as amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_benefit_service_reports') }}
     where
         life_insurance_fee_usd > 0
@@ -1239,6 +1346,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         68 as revenue_stream_id,
@@ -1256,7 +1364,8 @@ with revenue_union as (
         custom_fee as amount_in_local_currency,
         1 as fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_custom_domain') }}
     where custom_fee > 0
 
@@ -1269,6 +1378,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -1286,7 +1396,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_fx_advance_fee') }}
 
     union all
@@ -1298,6 +1409,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -1315,7 +1427,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_benefits_contributions') }}
     where
         revenue_in_usd > 0
@@ -1331,6 +1444,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         null as invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -1348,7 +1462,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_fx_deel_card') }}
 
     union all
@@ -1360,6 +1475,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         null as contract_id,
         15 as revenue_stream_id,
@@ -1377,7 +1493,8 @@ with revenue_union as (
         rev_amount as amount_in_local_currency,
         fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_fx_deel_crypto') }}
 
     union all
@@ -1389,6 +1506,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -1406,7 +1524,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_payins') }}
 
     union all
@@ -1418,6 +1537,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -1435,7 +1555,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_fx_pay_out') }}
 
     union all
@@ -1447,6 +1568,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         null as contract_id,
         20 as revenue_stream_id,
@@ -1464,7 +1586,8 @@ with revenue_union as (
         amount as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_payment_fees') }}
 
     union all
@@ -1476,6 +1599,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         null as contract_id,
         case payment_method
@@ -1497,7 +1621,8 @@ with revenue_union as (
         rev_amount as amount_in_local_currency,
         fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_third_party_transactions') }}
 
     union all
@@ -1509,6 +1634,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -1526,7 +1652,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_saas_fees_and_premium') }}
     where
         {{ switch_to_line_items_revenue() }}
@@ -1540,6 +1667,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         iff(is_deel_shield = true, 5, 29) as revenue_stream_id,
@@ -1557,7 +1685,8 @@ with revenue_union as (
         deel_fee as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_service_fees') }}
 
     union all
@@ -1569,6 +1698,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -1586,7 +1716,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_shield_new_model') }}
     where
         {{ switch_to_line_items_revenue() }}
@@ -1600,6 +1731,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         null as contract_id,
         30 as revenue_stream_id,
@@ -1617,7 +1749,8 @@ with revenue_union as (
         rev_amount as amount_in_local_currency,
         fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_transferwise_fee') }}
 
     union all
@@ -1629,6 +1762,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         null as contract_id,
         31 as revenue_stream_id,
@@ -1646,7 +1780,8 @@ with revenue_union as (
         amount_usd as amount_in_local_currency,
         1 as fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_transferwise_revenue') }}
 
     union all
@@ -1658,6 +1793,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         40 as revenue_stream_id,
@@ -1675,7 +1811,8 @@ with revenue_union as (
         hofy_monthly_fee as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_hofy_equipment_hourly_report') }}
     where
         hofy_monthly_fee_usd > 0
@@ -1691,6 +1828,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         40 as revenue_stream_id,
@@ -1708,7 +1846,8 @@ with revenue_union as (
         hofy_monthly_fee as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_hofy_equipment_service_report') }}
     where
         hofy_monthly_fee_usd > 0
@@ -1724,6 +1863,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         69 as revenue_stream_id,
@@ -1741,7 +1881,8 @@ with revenue_union as (
         hofy_termination_fee as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_hofy_equipment_hourly_report') }}
     where
         hofy_termination_fee_usd > 0
@@ -1757,6 +1898,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         69 as revenue_stream_id,
@@ -1774,7 +1916,8 @@ with revenue_union as (
         hofy_termination_fee as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_hofy_equipment_service_report') }}
     where
         hofy_termination_fee_usd > 0
@@ -1790,6 +1933,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         70 as revenue_stream_id,
@@ -1807,7 +1951,8 @@ with revenue_union as (
         hofy_upfront_monthly_fee_usd as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_hofy_upfront_subs_service_report') }}
     where
         hofy_upfront_monthly_fee > 0
@@ -1823,6 +1968,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         70 as revenue_stream_id,
@@ -1840,7 +1986,8 @@ with revenue_union as (
         hofy_upfront_monthly_fee as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_hofy_upfront_subs_hourly_report') }}
     where
         hofy_upfront_monthly_fee_usd > 0
@@ -1856,6 +2003,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         43 as revenue_stream_id,
@@ -1873,7 +2021,8 @@ with revenue_union as (
         rev_amount as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_wework_passes') }}
     where
         {{ switch_to_line_items_revenue() }}
@@ -1887,6 +2036,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         43 as revenue_stream_id,
@@ -1904,7 +2054,8 @@ with revenue_union as (
         rev_amount as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_wework_passes_non_eor') }}
     where
         {{ switch_to_line_items_revenue() }}
@@ -1918,6 +2069,7 @@ with revenue_union as (
         null as report_id,
         null as transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         null as contract_id,
         revenue_stream_id,
@@ -1935,7 +2087,8 @@ with revenue_union as (
         amount_in_local_currency,
         1 as fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('stg_google_sheets_deel__revenues_manual_input') }}
     --remove payspace revenues for every month but February. Other months are automated now
     where
@@ -1957,6 +2110,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         63 as revenue_stream_id,
@@ -1974,7 +2128,8 @@ with revenue_union as (
         us_payroll_platform_fee as amount_in_local_currency,
         c_fx_rate as fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_us_payroll') }}
     where
         us_payroll_platform_fee > 0
@@ -1990,6 +2145,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         64 as revenue_stream_id,
@@ -2007,7 +2163,8 @@ with revenue_union as (
         us_payroll_payroll_registration_setup_fee as amount_in_local_currency,
         c_fx_rate as fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_us_payroll') }}
     where
         us_payroll_payroll_registration_setup_fee > 0
@@ -2023,6 +2180,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         65 as revenue_stream_id,
@@ -2040,7 +2198,8 @@ with revenue_union as (
         us_payroll_franchise_registration_setup_fee as amount_in_local_currency,
         c_fx_rate as fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_us_payroll') }}
     where
         us_payroll_franchise_registration_setup_fee > 0
@@ -2056,6 +2215,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         67 as revenue_stream_id,
@@ -2073,7 +2233,8 @@ with revenue_union as (
         travel_insurance_monthly_fee as amount_in_local_currency,
         _fx_rate as fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_travel_insurance_hourly_report') }}
     where
         travel_insurance_monthly_fee_usd > 0
@@ -2089,6 +2250,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         67 as revenue_stream_id,
@@ -2106,7 +2268,8 @@ with revenue_union as (
         travel_insurance_monthly_fee as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_travel_insurance_service_report') }}
     where
         travel_insurance_monthly_fee > 0
@@ -2122,6 +2285,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         71 as revenue_stream_id,
@@ -2139,7 +2303,8 @@ with revenue_union as (
         travel_insurance_upfront_monthly_fee as amount_in_local_currency,
         _fx_rate as fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_travel_insurance_upfront_subs_hourly_report') }}
     where
         travel_insurance_upfront_monthly_fee_usd > 0
@@ -2155,6 +2320,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         71 as revenue_stream_id,
@@ -2172,7 +2338,8 @@ with revenue_union as (
         travel_insurance_upfront_monthly_fee as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_travel_insurance_upfront_subs_service_report') }}
     where
         travel_insurance_upfront_monthly_fee_usd > 0
@@ -2188,6 +2355,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         75 as revenue_stream_id,
@@ -2205,7 +2373,8 @@ with revenue_union as (
         eor_mass_termination_fee as amount_in_local_currency,
         fx_rate,
         invoice_status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_eor_revenues_service_report') }}
     where
         eor_mass_termination_fee_usd > 0
@@ -2221,6 +2390,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         76 as revenue_stream_id,
@@ -2238,7 +2408,8 @@ with revenue_union as (
         late_payment_fee as amount_in_local_currency,
         fx_rate,
         status as invoice_status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_late_payment_fees') }}
     where
         late_payment_fee_usd > 0
@@ -2254,6 +2425,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -2271,7 +2443,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_background_checks') }}
     where
         {{ switch_to_line_items_revenue() }}
@@ -2285,6 +2458,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -2302,7 +2476,8 @@ with revenue_union as (
         gp_fee as amount_in_local_currency,
         c_fx_rate as fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_gp') }}
     --revenue gp automated starts in December 2023. Previously the source was manually revenue streams coming from finance
     where
@@ -2319,6 +2494,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         case
@@ -2341,7 +2517,8 @@ with revenue_union as (
         equity_monthly_fee_usd as amount_in_local_currency,
         conversion_rate as fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_equity') }}
     --revenue equity automated starts in Feb 2024. Previously the source was manually revenue streams coming from finance
     where
@@ -2359,6 +2536,7 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         null as invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -2376,7 +2554,8 @@ with revenue_union as (
         amount_in_local_currency,
         fx_rate,
         invoice_status as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_global_hr') }}
     --revenue global hr automated starts in Feb 2024. Previously the source was manually revenue streams coming from finance
     where
@@ -2394,6 +2573,7 @@ with revenue_union as (
         report_id,
         transaction_id,
         invoice_id,
+        null as refund_for,
         invoice_oid,
         contract_id,
         revenue_stream_id,
@@ -2411,7 +2591,8 @@ with revenue_union as (
         miscellaneous_fee as amount_in_local_currency,
         fx_rate,
         status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_miscellaneous_fees') }}
     where
         miscellaneous_fee_usd > 0
@@ -2427,6 +2608,7 @@ with revenue_union as (
         null as report_id,
         null as transaction_id,
         null as invoice_id,
+        null as refund_for,
         null as invoice_oid,
         null as contract_id,
         revenue_stream_id,
@@ -2444,7 +2626,8 @@ with revenue_union as (
         revenue_in_usd as amount_in_local_currency,
         fx_rate,
         null as status,
-        'Regular revenue' as modification_category
+        'Regular revenue' as modification_category,
+        false as is_refund
     from {{ ref('rev_deel_it_s3') }}
 ),
 
@@ -2493,6 +2676,8 @@ final as (
         revenue_union.fx_rate,
         revenue_union.status,
         revenue_union.modification_category,
+        revenue_union.is_refund,
+        revenue_union.refund_for,
         coalesce(
             manual_shift.invoice_id = revenue_union.invoice_id
             and manual_shift.revenue_stream_id = revenue_union.revenue_stream_id, false
