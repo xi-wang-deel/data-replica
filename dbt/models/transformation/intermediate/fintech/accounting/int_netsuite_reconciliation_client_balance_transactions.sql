@@ -627,7 +627,6 @@ final as (
         -- Strings
         transaction_type,
         join_type,
-        source,
         client_balance_type,
         ns_external_id_prefix,
         case
@@ -701,6 +700,10 @@ final as (
             when left(match_case_subtype, 2) = '03' then '03. platform only'
             when left(match_case_subtype, 2) = '04' then '04. netsuite only'
         end as match_case_type,
+        case
+            when match_case_type in ('01. match without issues', '02. match with issues') then 'both'
+            else source
+        end as source,
 
         -- Numerics
         amount_usd,
