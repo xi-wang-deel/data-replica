@@ -144,6 +144,13 @@ view: dim_payroll_settings {
     description: "Payroll settings deactivation additional details"
   }
 
+  dimension: pay_day {
+    type: string
+    group_label: "Payroll Setting Data"
+    sql: ${TABLE}.pay_day ;;
+    description: "The payment days for cycles. Cycles with frequency higher than monthly has two or more payment days"
+  }
+
   dimension: has_embedded_payroll_enabled {
     type: yesno
     group_label: "Flags"

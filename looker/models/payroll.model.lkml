@@ -2250,6 +2250,13 @@ explore: dim_payroll_settings {
   view_label: "» Payroll Settings"
   description: "Explore with payroll settings also know as pay group"
 
+  join: dim_legal_entity {
+    view_label: "Dim Entities"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${dim_payroll_settings.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
   join: dim_organization  {
     view_label: "Organization"
     type: left_outer
@@ -2269,6 +2276,20 @@ explore: dim_payroll_settings {
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_organization.organization_id} = ${fact_admin_tags.organization_id} ;;
+  }
+
+  join: dim_third_parties {
+    view_label: "Dim Third Parties"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_payroll_settings.payroll_legal_entity_id} = ${dim_third_parties.legal_entity_id} ;;
+  }
+
+  join: dim_payroll_entities_v2 {
+    view_label: "Payroll Entities Fields"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_payroll_settings.payroll_legal_entity_id} = ${dim_payroll_entities_v2.payroll_legal_entity_id} ;;
   }
 
 }
@@ -3416,4 +3437,5 @@ explore: fact_usp_omitted_payroll_cycles {
       sql_on: ${dim_contracts.client_legal_entity_id} = ${client_legal_entities.legal_entity_id};;
       fields: [client_legal_entities.legal_entity_id, client_legal_entities.legal_entity_name]
     }
+
 }

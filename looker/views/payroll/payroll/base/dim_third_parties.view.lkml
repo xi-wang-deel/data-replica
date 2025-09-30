@@ -121,6 +121,20 @@ view: dim_third_parties {
     description: "Description of remittance cadence when user choose the Other option"
   }
 
+  dimension: is_archived {
+    type: yesno
+    group_label: "Third Party Information"
+    sql: ${TABLE}.is_archived ;;
+    description: "TRUE if the third party is archived"
+  }
+
+  dimension: is_mandatory_for_all_entities {
+    type: yesno
+    group_label: "Third Party Information"
+    sql: ${TABLE}.is_mandatory_for_all_entities ;;
+    description: "TRUE if the third party is mandatory for all entities"
+  }
+
   dimension: bank_name {
     type: string
     group_label: "Bank Information"
