@@ -87,9 +87,14 @@ legacy_root_cause_mapping as (
     from {{ ref('int_zendesk_support_deel__legacy_ticket_root_causes') }}
 ),
 
-root_causes_custom_mappings as ( -- Owner: @steven.underwood | Source: Zendesk object that stores the RC–Domain–Vertical mapping spreadsheet maintained by the Apps & Automations team.
+root_causes_custom_mappings_old_taxonomy as ( -- Owner: @steven.underwood | Source: Zendesk object that stores the RC–Domain–Vertical mapping spreadsheet maintained by the Apps & Automations team.
     select *
     from {{ ref('int_zendesk_support_deel__root_cause_mapping') }}
+),
+
+root_causes_custom_mappings_new_taxonomy as ( -- Owner: @steven.underwood | Source: Zendesk object that stores the RC–Domain–Vertical mapping spreadsheet maintained by the Apps & Automations team.
+    select *
+    from {{ ref('stg_zendesk_support_deel__root_causes_custom_object_mapping') }}
 ),
 
 zd_tickets as (
@@ -108,9 +113,9 @@ zd_tickets as (
 
         --0 Zendesk RC - New App Selector temp for comparison between original RC field & Root Cause Selector app
         t.zd_rc_from_new_app_0,
-        dptm1.domain_label as zd_rc_from_new_app_0_domain,
-        dptm1.product_team_label as zd_rc_from_new_app_0_product_team,
-        dptm1.product_vertical_label as zd_rc_from_new_app_0_product_vertical,
+        dptm1.rc_domain as zd_rc_from_new_app_0_domain,
+        dptm1.rc_product_team as zd_rc_from_new_app_0_product_team,
+        null as zd_rc_from_new_app_0_product_vertical,
 
         --3 Zendesk RC - DS Assigned RC (3)
         zd_rc_3.ds_zd_rc_3,
@@ -134,13 +139,13 @@ zd_tickets as (
     from stg_zd_tickets_0 as t
         left join legacy_root_cause_mapping as legacy_rc -- relevant only for ticket before 29th Oct 2024
             on t.ticket_id = legacy_rc.ticket_id
-        left join root_causes_custom_mappings as dptm
+        left join root_causes_custom_mappings_old_taxonomy as dptm
             on t.zd_rc_0 = dptm.root_cause_raw_name
-        left join root_causes_custom_mappings as dptm1
+        left join root_causes_custom_mappings_new_taxonomy as dptm1
             on t.zd_rc_from_new_app_0 = dptm1.root_cause_raw_name
         left join stg_ds_zd_rc_3 as zd_rc_3
             on t.ticket_id = zd_rc_3.ticket_id
-        left join root_causes_custom_mappings as dptm2
+        left join root_causes_custom_mappings_old_taxonomy as dptm2
             on zd_rc_3.ds_zd_rc_3 = dptm2.root_cause_raw_name
         left join stg_ds_zd_summary_1 as zd_summary_1
             on t.ticket_id = zd_summary_1.ticket_id

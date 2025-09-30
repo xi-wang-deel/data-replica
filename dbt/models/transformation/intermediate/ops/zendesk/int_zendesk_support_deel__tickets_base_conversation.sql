@@ -118,6 +118,7 @@ final as (
         ) }} as unique_key,
         conversation.ticket_id,
         conversation.user_id,
+        users.slack_user_id,
         conversation.message_id,
         conversation.chat_id,
 

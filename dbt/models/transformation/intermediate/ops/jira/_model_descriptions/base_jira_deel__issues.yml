@@ -46,6 +46,14 @@ models:
         description: |
           {{ doc("stg_jira_deel__issue__description") }}
 
+      - name: risk_issue_summary
+        description: |
+          {{ doc("base_jira_deel_issues__risk_issue_summary") }}
+
+      - name: risk_issue_description
+        description: |
+          {{ doc("base_jira_deel_issues__risk_issue_description") }}
+
       - name: resolution
         description: |
           {{ doc("stg_jira_deel__issue__resolution") }}

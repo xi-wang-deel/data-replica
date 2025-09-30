@@ -754,6 +754,22 @@ view: tickets{
     description: "Classifies Request Types only related to Success Scale Pooled tickets."
   }
 
+  dimension: first_comment_public_or_internal {
+    group_item_label: "First Comment was Public or Internal?"
+    group_label: "Comments - All(Public/Internal)"
+    type: string
+    sql: ${TABLE}.first_comment_public_or_internal ;;
+    description: "First comment made was public or internal note."
+  }
+
+  dimension: last_comment_from_agent_or_requester {
+    group_item_label: "Last Comment was from Agent or Enduser?"
+    group_label: "Comments - All(Public/Internal)"
+    type: string
+    sql: ${TABLE}.last_comment_from_agent_or_requester ;;
+    description: "Last comment made on the ticket was done by the agent or requester."
+  }
+
     dimension: is_l1_customer_support_ticket {
       group_item_label: "Is L1 Support Ticket?"
       group_label: "» Tickets"
@@ -2129,6 +2145,34 @@ view: tickets{
       ]
       sql: ${TABLE}.last_requester_public_comment_created_at ;;
       description: "Timestamp for the last public comment made by the requester on the ticket. This metric captures the creation time of the most recent comment from the ticket requester."
+    }
+
+    dimension_group: first_public_comment_created_at {
+      group_label: "Comments - Public"
+      label: "All UserTypes - First Public Comment At"
+      type: time
+      datatype: timestamp
+      timeframes: [
+        raw,
+        date,
+        time
+      ]
+      sql: ${TABLE}.first_public_comment_created_at ;;
+      description: "Timestamp for the first public comment made by any user type on the ticket. This metric captures the creation time of the first recent public comment from the ticket."
+    }
+
+    dimension_group: first_internal_comment_created_at {
+      group_label: "Comments - Internal"
+      label: "All UserTypes - First Internal Comment At"
+      type: time
+      datatype: timestamp
+      timeframes: [
+        raw,
+        date,
+        time
+      ]
+      sql: ${TABLE}.first_internal_comment_created_at ;;
+      description: "Timestamp for the First Internal comment made by any user type on the ticket. This metric captures the creation time of the most recent internal comment from the ticket."
     }
 
     dimension_group: last_public_comment_created_at {

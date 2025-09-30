@@ -10,6 +10,14 @@
 First comment made on the ticket
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__first_comment_public_or_internal %}
+First comment made was public or internal note
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__last_comment_from_agent_or_requester %}
+Last comment made on the ticket was done by the agent or requester
+{% enddocs %}
+
 ---
 
 ## Numerics
@@ -64,6 +72,10 @@ Length in characters of the comment made on the ticket
 
 {% docs int_zendesk_support_deel__ticket_comments_aggregated__first_public_comment_created_at %}
 Timestamp of when the first public comment was created.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__first_internal_comment_created_at %}
+Timestamp of when the first internal comment was created.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__ticket_comments_aggregated__first_agent_public_comment_created_at %}

@@ -6,6 +6,14 @@ Unique ID of the jira user currently assigned to the issue
 {% enddocs %}
 
 ## Strings / Custom
+{% docs base_jira_deel_issues__risk_issue_summary %}
+Risk project Summary - restricted field
+{% enddocs %}
+
+{% docs base_jira_deel_issues__risk_issue_description %}
+Risk project Description - restricted field
+{% enddocs %}
+
 {% docs jira_deel_issue__custom_issue_type %}
 A normalized version of the issue type name, used for grouping issues by teams at a higher level.
 

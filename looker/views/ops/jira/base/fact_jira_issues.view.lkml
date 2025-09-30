@@ -100,13 +100,32 @@ view: fact_jira_issues {
   dimension: issue_summary {
     type: string
     sql: ${TABLE}.issue_summary;;
-    description: "Issue Summary description."
+    description: "Issue Summary description. Restricted for some sensitive projects"
   }
 
   dimension: issue_description {
     type: string
     sql: ${TABLE}.issue_description;;
-    description: "Issue summary describing the problem."
+    description: "Issue description describing the problem. Restricted for some sensitive projects"
+  }
+
+  dimension: risk_issue_summary {
+    label: "Risk Summary - Restricted"
+    group_label: "Risk Reporting"
+    group
+    type: string
+    sql: ${TABLE}.risk_issue_summary;;
+    description: "Risk project Summary - Restricted field for Risk Team only
+                 Business Owner: matthew.simko@deel.com"
+  }
+
+  dimension: risk_issue_description {
+    label: "Risk Description - Restricted"
+    group_label: "Risk Reporting"
+    type: string
+    sql: ${TABLE}.risk_issue_description;;
+    description: "Risk project Description - Restricted field for Risk Team only
+                  Business Owner: matthew.simko@deel.com"
   }
 
   dimension: resolution {
@@ -4825,6 +4844,272 @@ dimension: number_of_distinct_escalated_to {
     description: "RR Project: Risk Due Date  -
                   Source: JIRA customfield_10767 -
                   Business Owner: Jaafar Al Tell"
+  }
+
+    dimension: customfield_13563_rr_proposed_due_date {
+    type: date
+    label: "Proposed Due Date"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_13563_rr_proposed_due_date ;;
+    description: "RR Project: Proposed Due Date  -
+                  Source: JIRA customfield_13563 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+  dimension: customfield_24006_event_taxonomy_l1 {
+    type: string
+    label: "Event Taxonomy (L1)"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24006_event_taxonomy_l1 ;;
+    description: "RR Project: Event Taxonomy (L1) -
+                label: Event Taxonomy (L1) -
+                Source: JIRA  -custcustomfield_24007 -
+                Business Owner: matthew.simko@deel.com.`"
+  }
+
+  dimension: customfield_24007_event_taxonomy_l2 {
+    type: string
+    label: "Event Taxonomy (L2)"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24007_event_taxonomy_l2 ;;
+    description: "RR Project: Event Taxonomy (L2) -
+                label: Event Taxonomy (L2) -
+                Source: JIRA  -custcustomfield_24007 -
+                Business Owner: matthew.simko@deel.com.`"
+  }
+
+  dimension: customfield_24008_cause_taxonomy_l1 {
+    type: string
+    label: "Cause Taxonomy (L1)"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24008_cause_taxonomy_l1 ;;
+    description: "RR Project: Cause Taxonomy (L1) -
+                `label: Cause Taxonomy (L1) -
+                Source: JIRA  -customfield_24009 -
+                Business Owner: matthew.simko@deel.com.`"
+  }
+
+  dimension: customfield_24009_cause_taxonomy_l2 {
+    type: string
+    label: "Cause Taxonomy (L2)"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24009_cause_taxonomy_l2 ;;
+    description: "RR Project: Cause Taxonomy (L2) -
+                `label: Cause Taxonomy (L2) -
+                Source: JIRA  -customfield_24009 -
+                Business Owner: matthew.simko@deel.com.`"
+  }
+
+  dimension: customfield_24010_impact_taxonomy_l1 {
+    type: string
+    label: "Impact Taxonomy (L1)"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24010_impact_taxonomy_l1 ;;
+    description: "RR Project: Impact Taxonomy (L1) -
+                label: Impact Taxonomy (L1) -
+                Source: JIRA  -customfield_24010 -
+                Business Owner: matthew.simko@deel.com."
+  }
+
+  dimension: customfield_24011_impact_taxonony_l2 {
+    type: string
+    label: "Impact Taxonomy (L2)"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24011_impact_taxonony_l2 ;;
+    description: "RR Project: Impact Taxonomy (L2) -
+                label: Impact Taxonomy (L2) -
+                Source: JIRA  -customfield_24011 -
+                Business Owner: matthew.simko@deel.com."
+  }
+
+  dimension: customfield_24336_which_events_best_represent_this_risk {
+    type: string
+    label: "Which of these events best represent this risk?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24336_which_events_best_represent_this_risk ;;
+    description: "RR Project: Which of these events best represent this risk? -
+                  Source: JIRA customfield_24336 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24337_how_many_workers_affected_payroll {
+    type: string
+    label: "How many workers are affected (Payroll)?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24337_how_many_workers_affected_payroll ;;
+    description: "RR Project: How many workers are affected (Payroll)? -
+                  Source: JIRA customfield_24337 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24338_how_this_risk_impact_operations {
+    type: string
+    label: "How does this risk impact operations, product?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24338_how_this_risk_impact_operations ;;
+    description: "RR Project: How does this risk impact operations, product? -
+                  Source: JIRA customfield_24338 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24339_potential_impact_of_this_risk {
+    type: string
+    label: "What is the potential impact of this risk, considering direct costs (e.g., financial fines) and indirect costs (e.g. client dissatisfaction, reputational damage)?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24339_potential_impact_of_this_risk ;;
+    description: "RR Project: Potential impact of this risk -
+                  Source: JIRA customfield_24339 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24340_could_legal_audit_lead_to_penalties {
+    type: string
+    label: "Could this legal audit risk lead to financial penalties or regulatory fines?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24340_could_legal_audit_lead_to_penalties ;;
+    description: "RR Project: Legal audit penalties -
+                  Source: JIRA customfield_24340 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24341_legal_audit_affect_our_brand {
+    type: string
+    label: "How could this legal audit risk affect our brand externally (incl. client perception)?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24341_legal_audit_affect_our_brand ;;
+    description: "RR Project: Legal audit brand impact -
+                  Source: JIRA customfield_24341 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24342_scope_of_legal_audit {
+    type: string
+    label: "What is the scope of this legal audit in terms of size and coverage?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24342_scope_of_legal_audit ;;
+    description: "RR Project: Scope of legal audit -
+                  Source: JIRA customfield_24342 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24343_identify_impact {
+    type: string
+    label: "Identify the Operational / Product Impact"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24343_identify_impact ;;
+    description: "RR Project: Identify impact -
+                  Source: JIRA customfield_24343 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24344_how_many_workers_affected_data {
+    type: string
+    label: "How many workers are affected (Data Breach)?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24344_how_many_workers_affected_data ;;
+    description: "RR Project: How many workers are affected (Data Breach)? -
+                  Source: JIRA customfield_24344 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24345_what_data_was_exposed {
+    type: string
+    label: "What type of data has been exposed or accessed?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24345_what_data_was_exposed ;;
+    description: "RR Project: Data exposed -
+                  Source: JIRA customfield_24345 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24346_how_affect_brand_externally {
+    type: string
+    label: "How could this affect our brand externally?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24346_how_affect_brand_externally ;;
+    description: "RR Project: External brand effect -
+                  Source: JIRA customfield_24346 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24347_data_breach_consequences {
+    type: string
+    label: "Could this data breach lead to legal or regulatory consequences?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24347_data_breach_consequences ;;
+    description: "RR Project: Data breach consequences -
+                  Source: JIRA customfield_24347 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24348_how_many_users_impacted {
+    type: string
+    label: "How many users, workers, or clients are impacted?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24348_how_many_users_impacted ;;
+    description: "RR Project: Users impacted -
+                  Source: JIRA customfield_24348 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24349_nature_of_the_activity {
+    type: string
+    label: "Nature of the activity?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24349_nature_of_the_activity ;;
+    description: "RR Project: Nature of activity -
+                  Source: JIRA customfield_24349 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24350_financial_impact {
+    type: string
+    label: "Business / Financial Impact?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24350_financial_impact ;;
+    description: "RR Project: Financial impact -
+                  Source: JIRA customfield_24350 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24351_how_many_workers_impacted {
+    type: string
+    label: "How many workers are impacted by this risk?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24351_how_many_workers_impacted ;;
+    description: "RR Project: Workers impacted -
+                  Source: JIRA customfield_24351 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24352_financial_losses {
+    type: string
+    label: "Could this risk result in financial losses, extra costs, or legal/compliance issues?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24352_financial_losses ;;
+    description: "RR Project: Financial losses -
+                  Source: JIRA customfield_24352 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24353_disrupt_operations {
+    type: string
+    label: "Could this risk disrupt operations or product/service delivery?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24353_disrupt_operations ;;
+    description: "RR Project: Disrupt operations -
+                  Source: JIRA customfield_24353 -
+                  Business Owner: matthew.simko@deel.com"
+  }
+
+dimension: customfield_24354_damage_reputation {
+    type: string
+    label: "Could this risk affect clients, customer satisfaction, or damage reputation/public perception?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_24354_damage_reputation ;;
+    description: "RR Project: Damage reputation -
+                  Source: JIRA customfield_24354 -
+                  Business Owner: matthew.simko@deel.com"
   }
 
   dimension: rr_number_of_due_date_extensions {

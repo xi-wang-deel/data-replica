@@ -54,6 +54,18 @@ models:
     description: |
       {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__rc_product_team") }}
 
+  - name: ai_examples_root_cause
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__ai_examples_root_cause") }}
+
+  - name: ai_edge_cases_root_cause
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__ai_edge_cases_root_cause") }}
+
+  - name: ai_description_root_cause
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__ai_description_root_cause") }}
+
   - name: url
     description: |
       {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping__url") }}

@@ -40,6 +40,7 @@ public_comments_aggregated as (
 internal_comments_aggregated as (
     select
         ticket_id,
+        min(created) as first_internal_comment_created_at,
         count(*) as number_of_internal_comments,
         count(case when role = 'agent' then ticket_id end) as number_of_agent_internal_comments,
         count(case when role = 'end-user' then ticket_id end) as number_of_requester_internal_comments
@@ -61,6 +62,8 @@ all_comments_aggregated as (
         max(created) as last_comment_created_at,
         max(case when role = 'agent' then created end) as last_agent_comment_created_at,
         max(case when role = 'end-user' then created end) as last_requester_comment_created_at,
+        min_by(case when is_public then 'public' else 'internal' end, created) as first_comment_public_or_internal,
+        max_by(role, created) as last_comment_from_agent_or_requester,
         listagg(iff(role = 'agent', body, null), ' | ') within group (order by created) as agent_comments_list,
         listagg(iff(role = 'agent' and is_public = true, body, null), ' | ') within group (order by created) as agent_public_comments_list,
         listagg(iff(role = 'agent' and is_public = false, body, null), ' | ') within group (order by created) as agent_internal_comments_list,
@@ -78,6 +81,9 @@ final as (
 
         -- Strings
         a.first_ticket_comment,
+        a.first_comment_public_or_internal,
+        a.last_comment_from_agent_or_requester,
+
         -- Booleans
 
         -- Numerics
@@ -95,6 +101,7 @@ final as (
 
         -- Timestamps
         p.first_public_comment_created_at,
+        i.first_internal_comment_created_at,
         p.first_agent_public_comment_created_at,
         p.first_requester_public_comment_created_at,
         p.last_public_comment_created_at,

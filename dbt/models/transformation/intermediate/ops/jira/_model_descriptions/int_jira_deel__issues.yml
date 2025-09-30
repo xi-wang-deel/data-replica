@@ -37,6 +37,14 @@ models:
         description: |
           {{ doc("stg_jira_deel__issue__description") }}
 
+      - name: risk_issue_summary
+        description: |
+          {{ doc("base_jira_deel_issues__risk_issue_summary") }}
+
+      - name: risk_issue_description
+        description: |
+          {{ doc("base_jira_deel_issues__risk_issue_description") }}
+
       - name: resolution
         description: |
           {{ doc("stg_jira_deel__issue__resolution") }}
@@ -64,6 +72,10 @@ models:
       - name: project_category
         description: |
           {{ doc("stg_jira_deel__project_category__name") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_jira_deel__user__id") }}
 
       - name: creator_name
         description: |
@@ -129,6 +141,10 @@ models:
         description: |
           {{ doc("stg_jira_deel__issue__issue_type") }}
 
+      - name: custom_issue_type
+        description: |
+          {{ doc("stg_jira_deel__issue__issue_type") }}
+
       - name: parent_id
         description: |
           {{ doc("stg_jira_deel__issue__parent_id") }}
@@ -153,6 +169,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__days_open") }}
 
+      - name: seconds_to_resolution
+        description: |
+          {{ doc("int_jira_deel_issues__seconds_to_resolution") }}
+
       - name: hours_to_resolution
         description: |
           {{ doc("int_jira_deel_issues__hours_to_resolution") }}
@@ -160,6 +180,18 @@ models:
       - name: days_to_resolution
         description: |
           {{ doc("int_jira_deel_issues__hours_to_resolution") }}
+
+      - name: assignee_department
+        description: |
+          {{ doc("int_deel_hr_deel_org_chart__department") }}
+
+      - name: assignee_direct_manager_name
+        description: |
+          {{ doc("int_deel_hr_deel_org_chart__name") }}
+
+      - name: assignee_direct_manager_email
+        description: |
+          {{ doc("int_deel_hr_deel_org_chart__deel_work_email") }}
 
       - name: oshd_level
         description: |
@@ -780,6 +812,110 @@ models:
       - name: rr_due_date
         description: |
           {{ doc("int_jira_deel_issues__rr_due_date") }}
+
+      - name: customfield_13563_rr_proposed_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_13563_rr_proposed_due_date") }}
+
+      - name: customfield_24006_event_taxonomy_l1
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24006_event_taxonomy_l1") }}
+
+      - name: customfield_24007_event_taxonomy_l2
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24007_event_taxonomy_l2") }}
+
+      - name: customfield_24008_cause_taxonomy_l1
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24008_cause_taxonomy_l1") }}
+
+      - name: customfield_24009_cause_taxonomy_l2
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24009_cause_taxonomy_l2") }}
+
+      - name: customfield_24010_impact_taxonomy_l1
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24010_impact_taxonomy_l1") }}
+
+      - name: customfield_24011_impact_taxonony_l2
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24011_impact_taxonony_l2") }}
+
+      - name: customfield_24336_which_events_best_represent_this_risk
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24336_which_events_best_represent_this_risk") }}
+
+      - name: customfield_24337_how_many_workers_affected_payroll
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24337_how_many_workers_affected_payroll") }}
+
+      - name: customfield_24338_how_this_risk_impact_operations
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24338_how_this_risk_impact_operations") }}
+
+      - name: customfield_24339_potential_impact_of_this_risk
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24339_potential_impact_of_this_risk") }}
+
+      - name: customfield_24340_could_legal_audit_lead_to_penalties
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24340_could_legal_audit_lead_to_penalties") }}
+
+      - name: customfield_24341_legal_audit_affect_our_brand
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24341_legal_audit_affect_our_brand") }}
+
+      - name: customfield_24342_scope_of_legal_audit
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24342_scope_of_legal_audit") }}
+
+      - name: customfield_24343_identify_impact
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24343_identify_impact") }}
+
+      - name: customfield_24344_how_many_workers_affected_data
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24344_how_many_workers_affected_data") }}
+
+      - name: customfield_24345_what_data_was_exposed
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24345_what_data_was_exposed") }}
+
+      - name: customfield_24346_how_affect_brand_externally
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24346_how_affect_brand_externally") }}
+
+      - name: customfield_24347_data_breach_consequences
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24347_data_breach_consequences") }}
+
+      - name: customfield_24348_how_many_users_impacted
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24348_how_many_users_impacted") }}
+
+      - name: customfield_24349_nature_of_the_activity
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24349_nature_of_the_activity") }}
+
+      - name: customfield_24350_financial_impact
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24350_financial_impact") }}
+
+      - name: customfield_24351_how_many_workers_impacted
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24351_how_many_workers_impacted") }}
+
+      - name: customfield_24352_financial_losses
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24352_financial_losses") }}
+
+      - name: customfield_24353_disrupt_operations
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24353_disrupt_operations") }}
+
+      - name: customfield_24354_damage_reputation
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_24354_damage_reputation") }}
 
       - name: rr_number_of_due_date_extensions
         description: |
@@ -1553,11 +1689,11 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__payroll_product_area") }}
 
-      - name: payroll_customfield_16649_deel_payroll_product_area
+      - name: customfield_16649_deel_payroll_product_area
         description: |
           {{ doc("int_jira_deel_issues__customfield_16649_deel_payroll_product_area") }}
 
-      - name: payroll_customfield_16672_deel_payroll_product_line
+      - name: customfield_16672_deel_payroll_product_line
         description: |
           {{ doc("int_jira_deel_issues__customfield_16672_deel_payroll_product_line") }}
 
@@ -1776,6 +1912,10 @@ models:
       - name: customfield_10357_start_date
         description: |
           {{ doc("int_jira_deel_issues__customfield_10357_start_date") }}
+
+      - name: bug_discovered_on
+        description: |
+          {{ doc("int_jira_deel_issues__bug_discovered_on") }}
 
       - name: gsc_peo_preferred_go_live_date
         description: |
@@ -2638,6 +2778,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__custom_fincrime_ops_case_category") }}
 
+      - name: custom_gsc_ops_case_category
+        description: |
+          {{ doc("int_jira_deel_issues_custom_gsc_ops_case_category") }}
+
+      - name: custom_hrx_ops_case_category
+        description: |
+          {{ doc("int_jira_deel_issues_custom_hrx_ops_case_category") }}
+
       - name: caused_by_issue_financial_implications
         description: |
           {{ doc("int_jira_deel_issues__caused_by_issue_financial_implications") }}
@@ -2753,14 +2901,6 @@ models:
       - name: manual_long_process_category
         description: |
           {{ doc("int_jira_deel_issues__manual_long_process_category") }}
-
-      - name: long_process_category
-        description: |
-          {{ doc("int_jira_deel_issues__long_process_category") }}
-
-      - name: long_process_team
-        description: |
-          {{ doc("int_jira_deel_issues__long_process_team") }}
 
       - name: data_action_taken
         description: |

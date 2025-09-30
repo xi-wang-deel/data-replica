@@ -1061,6 +1061,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_public_comment_created_at") }}
 
+      - name: first_internal_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_internal_comment_created_at") }}
+
       - name: first_agent_public_comment_created_at
         description: |
           {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_agent_public_comment_created_at") }}
@@ -1156,6 +1160,14 @@ models:
       - name: length_first_ticket_comment
         description: |
           {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__length_first_ticket_comment") }}
+
+      - name: first_comment_public_or_internal
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_comment_public_or_internal") }}
+
+      - name: last_comment_from_agent_or_requester
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__last_comment_from_agent_or_requester") }}
 
       ## Numerics
 

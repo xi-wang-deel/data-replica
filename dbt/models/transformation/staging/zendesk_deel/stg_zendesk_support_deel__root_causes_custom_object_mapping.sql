@@ -18,7 +18,10 @@ Below are the list of attributes for Root Causes New App Object.
     'level_2_root_cause',
     'root_cause_domain',
     'root_cause_issue_question',
-    'product_team'
+    'product_teams',
+    'ai_examples_root_cause',
+    'ai_edge_cases_root_cause',
+    'ai_description_root_cause'
     )
 %}
 
@@ -83,9 +86,12 @@ final as (
         rcm.option_value as root_cause_raw_name,
         rcm.root_cause_description as rc_description,
         rcm.level_2_root_cause as rc_level_2,
-        rcm.root_cause_domain as rc_domain,
+        rtrim(rcm.root_cause_domain, '_rc') as rc_domain,
         rcm.root_cause_issue_question as rc_issue_question,
-        rcm.product_team as rc_product_team,
+        replace(replace(replace(replace(rcm.product_teams, '[', ''), ']', ''), '"', ''), '_product_team', '') as rc_product_team,
+        rcm.ai_examples_root_cause as ai_examples_root_cause,
+        rcm.ai_edge_cases_root_cause as ai_edge_cases_root_cause,
+        rcm.ai_description_root_cause as ai_description_root_cause,
         rcm.url,
 
         -- Visible types aggregated and deduplicated

@@ -305,6 +305,8 @@ select
     t.escalation_macro_type,
     t.fintech_escalation_type,
     t.success_scale_pooled_request_type,
+    t.first_comment_public_or_internal,
+    t.last_comment_from_agent_or_requester,
 
     feedback_agent.name as agent_filling_ticket_name,
     feedback_agent.support_team_lead as agent_filling_ticket_team,
@@ -639,6 +641,7 @@ select
     rpt.requester_previous_ticket_created_at,
     movements_from_orig.first_escalated_at,
     t.first_public_comment_created_at,
+    t.first_internal_comment_created_at,
     t.last_public_comment_created_at,
     t.first_agent_public_comment_created_at,
     t.last_agent_public_comment_created_at,

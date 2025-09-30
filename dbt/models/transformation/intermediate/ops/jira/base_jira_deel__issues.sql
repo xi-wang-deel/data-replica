@@ -116,8 +116,10 @@ final as (
 
         -- Strings
         issues.key as issue_key,
-        iff(project.key in ('IPO', 'HCP'), '#### - protected content', issues.summary) as issue_summary, -- People Analytics sensitive data, dont expose in mart/Looker
-        issues.description as issue_description,
+        iff(project.key in ('IPO', 'HCP', 'RR'), '#### - protected content', issues.summary) as issue_summary, -- People Analytics sensitive data, dont expose in mart/Looker
+        iff(project.key in ('RR'), '#### - protected content', issues.description) as issue_description,
+        iff(project.key in ('RR'), issues.summary, null) as risk_issue_summary,
+        iff(project.key in ('RR'), issues.description, null) as risk_issue_description,
         resolution.name as resolution,
         project.key as project_key,
         project.project_name,

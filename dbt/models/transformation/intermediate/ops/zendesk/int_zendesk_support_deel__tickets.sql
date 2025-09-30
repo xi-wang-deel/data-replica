@@ -578,6 +578,7 @@ final as (
         comments.number_of_agent_internal_comments,
         comments.number_of_requester_internal_comments,
         comments.first_public_comment_created_at,
+        comments.first_internal_comment_created_at,
         comments.first_agent_public_comment_created_at,
         comments.first_requester_public_comment_created_at,
         comments.last_public_comment_created_at,
@@ -602,6 +603,8 @@ final as (
         comments.number_of_requester_attachments,
         comments.first_ticket_comment,
         comments.length_first_ticket_comment,
+        comments.first_comment_public_or_internal,
+        comments.last_comment_from_agent_or_requester,
 
         -- Numerics
         {{ datediff_hours_excluding_weekends('t.created_at', current_timestamp()) }} as time_from_created_to_now_business_hours,

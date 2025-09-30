@@ -40,6 +40,18 @@ Zendesk issue question associated with the root cause, from `root_cause_issue_qu
 Product team responsible for the root cause, as defined in `product_team`.
 {% enddocs %}
 
+{% docs stg_zendesk_support_deel__root_causes_custom_object_mapping__ai_examples_root_cause %}
+Provides representative examples of tickets or data patterns that the AI model associates with this specific root cause. Useful for understanding the typical scenarios and validating the AI's classification.
+{% enddocs %}
+
+{% docs stg_zendesk_support_deel__root_causes_custom_object_mapping__ai_edge_cases_root_cause %}
+Lists the unusual or complex scenarios (edge cases) that the AI model still classifies under this root cause. Critical for defining the boundaries of the AI's classification and model refinement.
+{% enddocs %}
+
+{% docs stg_zendesk_support_deel__root_causes_custom_object_mapping__ai_description_root_cause %}
+A standardized, AI-driven description summarizing the core issue or theme of the root cause category. Helps in interpreting the AI's output and understanding the model's definition.
+{% enddocs %}
+
 {% docs stg_zendesk_support_deel__root_causes_custom_object_mapping__url %}
 Direct URL link to the root cause record in Zendesk.
 {% enddocs %}

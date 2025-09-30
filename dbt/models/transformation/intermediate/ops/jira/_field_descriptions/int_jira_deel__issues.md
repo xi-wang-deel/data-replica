@@ -12,6 +12,10 @@ Calculated resolved date of the issue. This is the last time that the issue was 
 Custom calculation for unresolved issues: days between creation until now.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__seconds_to_resolution %}
+Custom calculation for resolved issues: seconds between creation until resolved.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__hours_to_resolution %}
 Custom calculation for resolved issues: hours between creation until resolved.
 {% enddocs %}
@@ -945,6 +949,189 @@ label: Risk Due Date -
 Source: JIRA  -customfield_10767 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_13563_rr_proposed_due_date %}
+RR Project: Risk Reporting Project Risk Proposed Due Date -
+label: Proposed Due Date - 
+Source: JIRA  -customfield_13563 - 
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24006_event_taxonomy_l1 %}
+RR Project: Event Taxonomy (L1) -
+label: Event Taxonomy (L1) -
+Source: JIRA  -custcustomfield_24006 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24007_event_taxonomy_l2 %}
+RR Project: Event Taxonomy (L2) -
+label: Event Taxonomy (L2) -
+Source: JIRA  -custcustomfield_24007 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24008_cause_taxonomy_l1 %}
+RR Project: Cause Taxonomy (L1) -
+label: Cause Taxonomy (L1) -
+Source: JIRA  -customfield_24008 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24009_cause_taxonomy_l2 %}
+RR Project: Cause Taxonomy (L2) -
+label: Cause Taxonomy (L2) -
+Source: JIRA  -customfield_24009 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24010_impact_taxonomy_l1 %}
+RR Project: Impact Taxonomy (L1) -
+label: Impact Taxonomy (L1) -
+Source: JIRA  -customfield_24010 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24011_impact_taxonony_l2 %}
+RR Project: Impact Taxonomy (L2) -
+label: Impact Taxonomy (L2) -
+Source: JIRA  -customfield_24011 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24336_which_events_best_represent_this_risk %}
+RR Project: Risk Reporting Project Which events best represent this risk -
+label: Which of these events best represent this risk? -
+Source: JIRA  -customfield_24336 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24337_how_many_workers_affected_payroll %}
+RR Project: Risk Reporting Project How many workers affected (Payroll) -
+label: How many workers are affected (Payroll)? -
+Source: JIRA  -customfield_24337 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24338_how_this_risk_impact_operations %}
+RR Project: Risk Reporting Project How does this risk impact operations -
+label: How does this risk impact operations, product? -
+Source: JIRA  -customfield_24338 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24339_potential_impact_of_this_risk %}
+RR Project: Risk Reporting Project Potential impact of this risk -
+label: What is the potential impact of this risk, considering direct costs (e.g., financial fines) and indirect costs (e.g. client dissatisfaction, reputational damage)? -
+Source: JIRA  -customfield_24339 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24340_could_legal_audit_lead_to_penalties %}
+RR Project: Risk Reporting Project Legal audit penalties -
+label: Could this legal audit risk lead to financial penalties or regulatory fines? -
+Source: JIRA  -customfield_24340 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24341_legal_audit_affect_our_brand %}
+RR Project: Risk Reporting Project Legal audit brand impact -
+label: How could this legal audit risk affect our brand externally (incl. client perception)? -
+Source: JIRA  -customfield_24341 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24342_scope_of_legal_audit %}
+RR Project: Risk Reporting Project Scope of legal audit -
+label: What is the scope of this legal audit in terms of size and coverage? -
+Source: JIRA  -customfield_24342 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24343_identify_impact %}
+RR Project: Risk Reporting Project Identify impact -
+label: Identify the Operational / Product Impact -
+Source: JIRA  -customfield_24343 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24344_how_many_workers_affected_data %}
+RR Project: Risk Reporting Project How many workers affected (Data Breach) -
+label: How many workers are affected (Data Breach)? -
+Source: JIRA  -customfield_24344 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24345_what_data_was_exposed %}
+RR Project: Risk Reporting Project Data exposed -
+label: What type of data has been exposed or accessed? -
+Source: JIRA  -customfield_24345 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24346_how_affect_brand_externally %}
+RR Project: Risk Reporting Project External brand effect -
+label: How could this affect our brand externally? -
+Source: JIRA  -customfield_24346 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24347_data_breach_consequences %}
+RR Project: Risk Reporting Project Data breach consequences -
+label: Could this data breach lead to legal or regulatory consequences? -
+Source: JIRA  -customfield_24347 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24348_how_many_users_impacted %}
+RR Project: Risk Reporting Project Users impacted -
+label: How many users, workers, or clients are impacted? -
+Source: JIRA  -customfield_24348 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24349_nature_of_the_activity %}
+RR Project: Risk Reporting Project Nature of activity -
+label: Nature of the activity? -
+Source: JIRA  -customfield_24349 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24350_financial_impact %}
+RR Project: Risk Reporting Project Financial impact -
+label: Business / Financial Impact? -
+Source: JIRA  -customfield_24350 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24351_how_many_workers_impacted %}
+RR Project: Risk Reporting Project Workers impacted -
+label: How many workers are impacted by this risk? -
+Source: JIRA  -customfield_24351 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24352_financial_losses %}
+RR Project: Risk Reporting Project Financial losses -
+label: Could this risk result in financial losses, extra costs, or legal/compliance issues? -
+Source: JIRA  -customfield_24352 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24353_disrupt_operations %}
+RR Project: Risk Reporting Project Disrupt operations -
+label: Could this risk disrupt operations or product/service delivery? -
+Source: JIRA  -customfield_24353 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_24354_damage_reputation %}
+RR Project: Risk Reporting Project Damage reputation -
+label: Could this risk affect clients, customer satisfaction, or damage reputation/public perception? -
+Source: JIRA  -customfield_24354 -
+Business Owner: matthew.simko@deel.com.
+{% enddocs %}
+
 
 {% docs int_jira_deel_issues__rr_number_of_due_date_extensions %}
 RR Project: Risk Reporting Project Number of Due Date Extensions -
@@ -4299,6 +4486,14 @@ This dimension categorizes FinCrime-related Jira issues into specific operationa
 - **Vendor Approval Request**: Vendor Approval or Due Diligence issues under project `'FNCRM'`
 - **Other**: All other issues that do not match the above conditions
 
+{% enddocs %}
+
+{% docs int_jira_deel_issues_custom_gsc_ops_case_category %}
+This dimension categorizes GSC-related Jira issues into specific operational case types, based on issue type, labels, and project key. It is used to simplify reporting and analytics on the nature of GSC Ops tasks.
+{% enddocs %}
+
+{% docs int_jira_deel_issues_custom_hrx_ops_case_category %}
+This dimension categorizes HRX-related Jira issues into specific operational case types, based on issue type, labels, and project key. It is used to simplify reporting and analytics on the nature of HRX Ops tasks.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__caused_by_issue_financial_implications %}

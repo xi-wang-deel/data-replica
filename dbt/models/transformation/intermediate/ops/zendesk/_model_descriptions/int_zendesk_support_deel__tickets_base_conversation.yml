@@ -26,6 +26,10 @@ models:
     description: |
       {{ doc("stg_zendesk_support_deel__users__user_id") }}
 
+  - name: slack_user_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__users__slack_user_id") }}
+
   - name: message_id
     description: |
       {{ doc("int_zendesk_support_deel__tickets_base_conversation__message_id") }}
