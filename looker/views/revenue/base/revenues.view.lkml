@@ -145,7 +145,7 @@ view: revenues {
       year
     ]
     description: "Timestamp from revenue date. This is the date that revenue is recognized"
-    sql: ${TABLE}."revenue_date_ts" ;;
+    sql: ${TABLE}."REVENUE_DATE_TS" ;;
   }
 
   dimension_group: sales_revenue {
