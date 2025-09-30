@@ -22,9 +22,10 @@ with final as (
         product_type,
 
         -- Numerics
+        amount::number(10, 2) as amount,
 
         -- Booleans
-        amount,
+
 
         -- Timestamps
         created_at::timestamp_tz as created_at,
