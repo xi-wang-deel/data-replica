@@ -50,9 +50,9 @@ include: "/looker/views/ops/people/*/*fact_ops_deelers_daily.view.lkml"
 
 explore: zendesk_support_deel__daily_activity {
   label: "Daily Activity"
-  view_label: "» Zendesk Daily Activity"
+  view_label: "1- Zendesk Daily Activity"
   join: tickets {
-    view_label: "Tickets Details"
+    view_label: "2- Tickets Details"
     from: tickets
     type: left_outer
     sql_on: ${zendesk_support_deel__daily_activity.ticket_id} = ${tickets.id} ;;
@@ -61,7 +61,7 @@ explore: zendesk_support_deel__daily_activity {
 }
 
   join: employee_country {
-    view_label: "Dim OPS SD Country"
+    view_label: "3- Dim OPS SD Country"
     from: dim_country
     type: left_outer
     sql_on: ${tickets.standardised_custom_employee_country} = ${employee_country.country} ;;
@@ -78,12 +78,21 @@ explore: zendesk_support_deel__daily_activity {
   }
 
   join: dim_deel_org_chart_relationships {
-    view_label: "» Zendesk Daily Activity"
+    view_label: "1- Zendesk Daily Activity"
     from: dim_deel_org_chart_relationships
     type: left_outer
     sql_on: ${users.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
     relationship: many_to_one
     fields: [dim_deel_org_chart_relationships.view_pure_set*]
+  }
+
+  join: dim_legal_entity {
+    from: dim_legal_entity
+    view_label: "4- Dim Legal Entity"
+    type: left_outer
+    sql_on: ${tickets.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    relationship: one_to_one
+    fields: [dim_legal_entity.has_embedded_managed_experience_enabled ]
   }
 
 }
