@@ -2682,6 +2682,7 @@ explore: dim_payroll_entities {
     relationship: many_to_one
     sql_on: ${fact_organization_christmas_early_payout.profile_id} = ${dim_profile.profile_id} ;;
   }
+
 }
 
 explore: dim_organization {
@@ -3359,6 +3360,14 @@ explore: fact_admin_tags {
     relationship: one_to_many
     sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
   }
+
+  join: dim_third_parties {
+    view_label: "Third Party Liabilities and Salaries"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_third_parties.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
 }
 
 explore: fact_usp_omitted_payroll_cycles {
