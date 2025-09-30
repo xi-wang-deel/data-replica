@@ -110,3 +110,7 @@ models:
       - name: active_eor_contracts
         description: |
           {{ doc("int_cs_tech_stack_daily__active_eor_contracts") }}
+
+      - name: last_csm_assignment_date
+        description: |
+          {{ doc("int_gs_company_history__last_csm_assignment_date") }}

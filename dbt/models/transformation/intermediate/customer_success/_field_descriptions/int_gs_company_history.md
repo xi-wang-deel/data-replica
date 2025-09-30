@@ -16,6 +16,10 @@ Date the snapshot was taken from Gainsight.
 The most recent month when the organization experienced churn, if any.
 {% enddocs %}
 
+{% docs int_gs_company_history__last_csm_assignment_date %}
+The most recent date when a new CSM was assigned to the organization.
+{% enddocs %}
+
 {% docs int_gs_company_history__status %}
 Current status of the account as reported in Gainsight.
 {% enddocs %}

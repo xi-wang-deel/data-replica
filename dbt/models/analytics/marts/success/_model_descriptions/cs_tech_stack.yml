@@ -35,6 +35,10 @@ models:
         description: |
           {{ doc("int_partition_date") }}
 
+      - name: last_csm_assignment_date
+        description: |
+          {{ doc("int_gs_company_history__last_csm_assignment_date") }}
+
       - name: last_hris_provider_update
         description: |
           {{ doc("cs_tech_stack__last_hris_provider_update") }}

@@ -286,9 +286,9 @@ Level of risk associated with the organization as a whole, corresponding to the 
 
 {% docs cs_tech_stack__high_risk_competitor_segmentation %}
 Segmentation used to assess churn risk associated with clients that have Rippling among their tech stack:
-* Red: Client only has active EOR contracts; Client has 20 or less active EOR contracts
-* Orange: Client only has active EOR contracts; Client more tha 20 active EOR contracts
-* Yellow: Client only has active EOR and GP contracts
+* Red: Client only has active EOR contracts; Client has less than 10 active EOR contracts
+* Orange: Client only has active EOR contracts; Client has 10 - 20 active EOR contracts
+* Yellow: Client only has active EOR and GP contracts; Client uses Rippling for USP / HRIS
 * Green: All other scenarios
 {% enddocs %}
 

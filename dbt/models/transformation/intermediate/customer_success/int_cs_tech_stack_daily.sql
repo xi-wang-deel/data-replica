@@ -8,6 +8,17 @@
 
 with
 
+int_salesforce_accounts_daily as (
+    select
+        partition_date as reporting_date,
+        account_id,
+        account_date_id,
+        organization_id,
+        account_csm_id as csm_id
+
+    from {{ ref('int_salesforce_accounts_daily') }}
+),
+
 salesforce_users as (
     select
         name,
@@ -94,9 +105,19 @@ organization_contracts_daily as (
     group by all
 ),
 
+last_csm_assignment as (
+    select
+        organization_id,
+        max(last_csm_assignment_date) as last_csm_assignment_date
+
+    from {{ ref('int_gs_company_history') }}
+
+    group by 1
+),
+
 organization_enriched as (
     select
-        isad.partition_date as reporting_date,
+        isad.reporting_date,
         isad.account_id,
         isad.account_date_id,
         isad.organization_id,
@@ -106,8 +127,8 @@ organization_enriched as (
         bo.csm_id as csm_id_current,
         su1.name as csm_name_current,
         su1.manager_name as csm_manager_name_current,
-        lower(dorg.account_csm_segment) as csm_segment_current,
-        isad.account_csm_id as csm_id,
+        lower(bo.account_csm_segment) as csm_segment_current,
+        isad.csm_id,
         su2.name as csm_name,
         su2.manager_name as csm_manager_name,
         ed.is_active_in_month,
@@ -115,7 +136,7 @@ organization_enriched as (
         ed.engagement_framework_status,
         ed.engagement_framework_score,
         (
-            datediff(day, isad.partition_date, current_date) = 1
+            datediff(day, isad.reporting_date, current_date) = 1
             or (
                 id.is_month_last_day_or_now = 1
                 and id.date < current_date
@@ -139,37 +160,38 @@ organization_enriched as (
             and ocd.active_eor_contracts + ocd.active_gp_contracts = ocd.active_contracts,
             false
         ) as is_eor_and_gp_only,
-        ocd.active_eor_contracts
+        ocd.active_eor_contracts,
+        lca.last_csm_assignment_date
 
     from
-        {{ ref('int_salesforce_accounts_daily') }} as isad
+        int_salesforce_accounts_daily as isad
         left join {{ ref('base_organization') }} as bo
             on
                 isad.organization_id = bo.organization_id
         left join salesforce_users as su1
             on
                 bo.csm_id = su1.user_id
-        left join {{ ref('dim_organization') }} as dorg
-            on
-                isad.account_id = dorg.account_id
         left join salesforce_users as su2
             on
-                isad.account_csm_id = su2.user_id
+                isad.csm_id = su2.user_id
         left join engagement_daily as ed
             on
-                isad.partition_date = ed.reporting_date
+                isad.reporting_date = ed.reporting_date
                 and bo.organization_id = ed.organization_id
         left join {{ ref('int_date') }} as id
             on
-                isad.partition_date = id.date
+                isad.reporting_date = id.date
         left join opportunities as o
             on
-                isad.partition_date = o.reporting_date
+                isad.reporting_date = o.reporting_date
                 and isad.account_id = o.account_id
         left join organization_contracts_daily as ocd
             on
-                isad.partition_date = ocd.reporting_date
+                isad.reporting_date = ocd.reporting_date
                 and isad.organization_id = ocd.organization_id
+        left join last_csm_assignment as lca
+            on
+                isad.organization_id = lca.organization_id
 
     where isad.organization_id is not null
 )

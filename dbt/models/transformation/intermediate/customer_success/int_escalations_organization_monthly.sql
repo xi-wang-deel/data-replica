@@ -8,7 +8,9 @@
   )
 }}
 
-with monthly_escalations as (
+with
+
+monthly_escalations as (
     select
         date(date_trunc('month', ijdi.created_at)) as issue_creation_month,
         coalesce(to_varchar(ic.organization_id), to_varchar(ijdi.ea_redlining_organization_id), to_varchar(ijdi.opsf_org_id)) as organization_id,
@@ -31,6 +33,18 @@ with monthly_escalations as (
     group by all
 ),
 
+rolling_escalations as (
+    select
+        *,
+        sum(total_escalations) over (
+            partition by organization_id
+            order by issue_creation_month asc
+            rows between 6 preceding and current row
+        ) as cumulative_total_escalations_6m_rolling
+
+    from monthly_escalations
+),
+
 final as (
     select
         -- IDs --
@@ -39,6 +53,7 @@ final as (
 
         -- Numeric --
         total_escalations,
+        cumulative_total_escalations_6m_rolling,
         open_escalations,
         closed_escalations,
         total_days_to_close,
@@ -47,8 +62,7 @@ final as (
         -- Dates / Timestamps --
         issue_creation_month
 
-    from
-        monthly_escalations
+    from rolling_escalations
 )
 
 select *

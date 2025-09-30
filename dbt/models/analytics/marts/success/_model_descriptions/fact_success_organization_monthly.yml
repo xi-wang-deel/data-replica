@@ -494,6 +494,10 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__total_escalations_3m") }}
 
+      - name: cumulative_total_escalations_6m_rolling
+        description: |
+          {{ doc("int_escalations_organization_monthly__cumulative_total_escalations_6m_rolling") }}
+
       - name: open_escalations
         description: |
           {{ doc("int_escalations_organization_monthly__open_escalations") }}

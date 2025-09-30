@@ -9,7 +9,11 @@ Unique organization identifier (internal).
 {% enddocs %}
 
 {% docs int_escalations_organization_monthly__total_escalations %}
-Total count of escalations created.
+Total count of escalations created on the Reporting Month.
+{% enddocs %}
+
+{% docs int_escalations_organization_monthly__cumulative_total_escalations_6m_rolling %}
+Total count of escalations created within 6 months (and including) of the Reporting Month.
 {% enddocs %}
 
 {% docs int_escalations_organization_monthly__open_escalations %}

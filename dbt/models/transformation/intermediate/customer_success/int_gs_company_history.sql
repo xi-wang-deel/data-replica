@@ -46,6 +46,7 @@ daily_spine_gs as (
         -- timestamps
         ds.partition_date,
         ch.max_churn_month_gc as last_churn_month,
+        ch.last_csm_assignment_date_gc as last_csm_assignment_date,
         onboarding_dates.onboarding_completed_at,
         -- strings
         lower(ch.status) as status,
@@ -86,6 +87,7 @@ final as (
         -- timestamps
         partition_date,
         last_churn_month,
+        last_csm_assignment_date,
         onboarding_completed_at,
         -- strings
         status,

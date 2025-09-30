@@ -34,6 +34,10 @@ models:
         description: |
           {{ doc("int_gs_company_history__last_churn_month") }}
 
+      - name: last_csm_assignment_date
+        description: |
+          {{ doc("int_gs_company_history__last_csm_assignment_date") }}
+
       - name: onboarding_completed_at
         description: |
           {{ doc("int_gs_company_history__onboarding_completed_at") }}

@@ -17,7 +17,9 @@
 ----- Temporary comments
 
 -- Use int_retention_organization_monthly as the spine
-with int_retention_organization_monthly as (
+with
+
+int_retention_organization_monthly as (
     select
         unique_key,
         reporting_month,
@@ -55,15 +57,13 @@ with int_retention_organization_monthly as (
         coalesce(orgs_return_mom = 1, false) as is_return,
         coalesce(orgs_win_back_mom = 1, false) as is_win_back
 
-    from
-        {{ ref('int_retention_organization_monthly') }}
+    from {{ ref('int_retention_organization_monthly') }}
 ),
 
 dim_date as (
     select *
 
-    from
-        {{ ref('dim_date') }}
+    from {{ ref('dim_date') }}
 
     where
         (
@@ -107,8 +107,7 @@ salesforce_users as (
         manager_name,
         sales_role
 
-    from
-        {{ ref('salesforce_users') }}
+    from {{ ref('salesforce_users') }}
 ),
 
 order_forms as (
@@ -117,11 +116,14 @@ order_forms as (
         oo.organization_id,
         max(oo.order_form_end_date) as latest_order_form_end_date,
         true as has_order_form
-    from {{ ref('int_order_forms') }} as oo
+
+    from
+        {{ ref('int_order_forms') }} as oo
         left join {{ ref('int_date') }} as dd
             on
                 oo.order_form_start_date <= dd.date
                 and oo.order_form_end_date >= dd.date
+
     group by 1, 2
 ),
 
@@ -134,8 +136,7 @@ golden_deel as (
         golden_deel_points as total_golden_points,
         golden_threshold
 
-    from
-        {{ ref('int_organization_golden_deel_monthly') }}
+    from {{ ref('int_organization_golden_deel_monthly') }}
 ),
 
 -- Retrieve SaaS revenue generating primary products
@@ -155,8 +156,7 @@ monthly_products as (
             ' | '
         ) within group (order by 1) as saas_generating_primary_product_codes
 
-    from
-        {{ ref('int_organization_revenue_monthly') }}
+    from {{ ref('int_organization_revenue_monthly') }}
 
     group by all
 ),
@@ -186,8 +186,7 @@ int_gainsight_snapshots_monthly as (
             rows between unbounded preceding and unbounded following
         ) as churn_sub_reason_current
 
-    from
-        {{ ref('int_gainsight_snapshots_monthly') }}
+    from {{ ref('int_gainsight_snapshots_monthly') }}
 ),
 
 -- Retrieve a monthly snapshot of the accounts
@@ -225,8 +224,7 @@ int_cached_overdue_invoices as (
         count(distinct invoice_id) as overdue_invoices_count,
         sum(amount_usd) as overdue_invoices_amount
 
-    from
-        {{ ref('int_cached_overdue_invoices') }}
+    from {{ ref('int_cached_overdue_invoices') }}
 
     where
         money_received_at is null
@@ -239,16 +237,14 @@ int_cached_overdue_invoices as (
 int_escalations_organization_monthly as (
     select *
 
-    from
-        {{ ref('int_escalations_organization_monthly') }}
+    from {{ ref('int_escalations_organization_monthly') }}
 ),
 
 -- Retrieve high-growth flags
 int_high_growth_monthly_activity as (
     select *
 
-    from
-        {{ ref('int_high_growth_monthly_activity') }}
+    from {{ ref('int_high_growth_monthly_activity') }}
 ),
 
 
@@ -274,8 +270,7 @@ int_retention_worker_monthly as (
         sum(mrr_returned_mom) as mrr_returned_workers_mom,
         sum(mrr_won_back_mom) as mrr_won_back_workers_mom
 
-    from
-        {{ ref('int_retention_worker_monthly') }}
+    from {{ ref('int_retention_worker_monthly') }}
 
     group by all
 ),
@@ -286,6 +281,7 @@ cs_csat as (
         ct.organization_id,
         date_trunc(month, dd.date) as reporting_month,
         avg(ct.csat_score) as avg_csat_score
+
     from
         dim_date as dd
         left join {{ ref('cs_csat') }} as ct
@@ -293,8 +289,8 @@ cs_csat as (
                 ct.submitted_at::date between
                 dateadd(month, -12, date_trunc(month, reporting_month))
                 and date_trunc(month, reporting_month)
-    group by
-        1, 2
+
+    group by all
 ),
 
 -- Retrieve CSQL generation
@@ -394,6 +390,7 @@ irom_enriched as (
         gd.total_golden_points,
         gd.golden_threshold,
         ieom.total_escalations,
+        ieom.cumulative_total_escalations_6m_rolling,
         ieom.open_escalations,
         ieom.closed_escalations,
         ieom.total_days_to_close,
@@ -487,8 +484,7 @@ irome_lagged as (
             over (partition by organization_id order by reporting_month asc)
             as saas_generating_primary_product_codes_12m
 
-    from
-        irom_enriched
+    from irom_enriched
 ),
 
 -- TODO: Add high growth client tracking dimensions
@@ -639,6 +635,7 @@ final as (
         iromel.total_escalations_1m,
         iromel.total_escalations_2m,
         iromel.total_escalations_3m,
+        iromel.cumulative_total_escalations_6m_rolling,
         iromel.open_escalations,
         iromel.closed_escalations,
         iromel.total_days_to_close,
@@ -669,7 +666,8 @@ final as (
         eo.count_emails_opened,
         ec.count_emails_clicked
 
-    from irome_lagged as iromel
+    from
+        irome_lagged as iromel
         left join order_forms as ofs
             on
                 iromel.organization_id = ofs.organization_id

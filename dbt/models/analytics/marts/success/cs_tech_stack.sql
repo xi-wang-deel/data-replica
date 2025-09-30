@@ -625,6 +625,7 @@ final as (
 
         -- Dates / Timestamps --
         c.reporting_date,
+        c.last_csm_assignment_date,
         c.last_hris_provider_update,
         c.last_contractor_eor_provider_update,
         c.last_global_payroll_provider_update,
@@ -729,14 +730,18 @@ final as (
                 case
                     when
                         c.is_eor_only
-                        and c.active_eor_contracts <= 20
+                        and c.active_eor_contracts < 10
                         then '1. Red'
                     when
                         c.is_eor_only
-                        and c.active_eor_contracts > 20
+                        and c.active_eor_contracts between 10 and 20
                         then '2. Orange'
                     when
                         c.is_eor_and_gp_only
+                        and (
+                            c.domestic_payroll_provider_final_clean = 'Rippling'
+                            or c.hris_provider_final_clean = 'Rippling'
+                        )
                         then '3. Yellow'
                     else '4. Green'
                 end
