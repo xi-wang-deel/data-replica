@@ -76,6 +76,15 @@ view: +ba_benefit_enrollment_history {
     drill_fields: [detail*]
   }
 
+  measure: count_contracts_enrolled {
+    label: "Count enrolled contracts"
+    type: count_distinct
+    sql: ${contract_id} ;;
+    filters: [status: "ENROLLED"]
+    description: "Count contracts with at least 1 benefit enrolled"
+    drill_fields: [detail*]
+  }
+
   measure: sum_revenue_share_amount_usd {
     label: "Sum expected revenue share USD"
     type: sum

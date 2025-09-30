@@ -2827,6 +2827,7 @@ explore: ba_benefit_enrollment_history {
     sql_on: ${dim_contracts.contract_id} = ${dim_eor_contracts.contract_id} ;;
     relationship: many_to_one
   }
+  fields: [ALL_FIELDS*, -dim_contracts.all_measures*, -dim_eor_contracts.all_measures*]
 }
 
 explore: contract_requirements {

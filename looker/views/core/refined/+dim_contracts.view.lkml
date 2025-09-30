@@ -159,6 +159,67 @@ view: +dim_contracts {
     ]
   }
 
+  set: all_measures {
+    fields: [
+      count,
+      count_active_contracts,
+      count_distinct_organizations,
+      count_contracts_w_visa,
+      count_salary_match,
+      sum_avg_realized_mrr_last_6_months,
+      count_i9_section_2_approved,
+      count_i9_section_2_not_approved,
+      count_i9_section_2_not_approved_deadline_missed,
+      count_i9_section_2_not_approved_deadline_in_3_days,
+      avg_time_countersign,
+      avg_time_contract_create_to_client_signed,
+      median_time_contract_create_to_client_signed,
+      avg_time_contractor_signed_to_client_signed,
+      median_time_invited_client_at_to_client_signed,
+      avg_time_invited_client_at_to_client_signed,
+      median_time_contractor_signed_to_client_signed,
+      avg_time_contract_create_to_contractor_signed,
+      median_time_contract_create_to_contractor_signed,
+      avg_time_client_signed_to_contractor_signed,
+      median_time_client_signed_to_contractor_signed,
+      average_time_invited_contractor_at_to_contractor_signed,
+      median_time_invited_contractor_at_to_contractor_signed,
+      ic_avg_onboaring_duration_days,
+      sum_equity_tax_events_by_client,
+      sum_equity_tax_events_by_deel_admin,
+      count_healthcare_benefit_offered,
+      count_pension_benefit_offered,
+      count_life_benefit_offered,
+      count_meal_voucher_benefit_offered,
+      count_fertility_benefit_offered,
+      count_mental_health_benefit_offered,
+      count_healthcare_benefit_enrolled,
+      count_pension_benefit_enrolled,
+      count_life_benefit_enrolled,
+      count_meal_voucher_benefit_enrolled,
+      count_fertility_benefit_enrolled,
+      count_mental_health_benefit_enrolled,
+      count_healthcare_benefit_not_enrolled,
+      count_pension_benefit_not_enrolled,
+      count_life_benefit_not_enrolled,
+      count_meal_voucher_benefit_not_enrolled,
+      count_fertility_benefit_not_enrolled,
+      count_mental_health_benefit_not_enrolled,
+      pct_healthcare_benefit_offered,
+      pct_pension_benefit_offered,
+      pct_life_benefit_offered,
+      pct_meal_voucher_benefit_offered,
+      pct_fertility_benefit_offered,
+      pct_mental_health_benefit_offered,
+      pct_healthcare_benefit_enrolled,
+      pct_pension_benefit_enrolled,
+      pct_life_benefit_enrolled,
+      pct_meal_voucher_benefit_enrolled,
+      pct_fertility_benefit_enrolled,
+      pct_mental_health_benefit_enrolled
+    ]
+  }
+
 #}
 
 #########################
