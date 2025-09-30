@@ -2901,12 +2901,18 @@ explore: derived_payroll_payslips_per_prm {
     fields: [is_pay_group, fact_admin_tags.is_tlc_client, fact_admin_tags.tag_name, fact_admin_tags.tag_id, fact_admin_tags.admin_org_link]
   }
 
-  join: rpt_payroll_complexity_by_entity {
+  join: rpt_payroll_entities_complexity_score {
     view_label: "Payroll Complexity by Entity"
     type: left_outer
     relationship: many_to_one
-    sql_on:  ${derived_payroll_payslips_per_prm.payroll_legal_entity_id} = ${rpt_payroll_complexity_by_entity.legal_entity_id}
-    and  ${derived_payroll_payslips_per_prm.cycle_start_month} = ${rpt_payroll_complexity_by_entity.activity_month};;
+    sql_on:  ${derived_payroll_payslips_per_prm.payroll_legal_entity_id} = ${rpt_payroll_entities_complexity_score.legal_entity_id};;
+  }
+
+  join: rpt_payroll_country_complexity_score {
+    view_label: "Payroll Complexity by Country"
+    type: left_outer
+    relationship: one_to_one
+    sql_on:  ${rpt_payroll_entities_complexity_score.country_code} = ${rpt_payroll_country_complexity_score.country_code};;
   }
 }
 
