@@ -62,6 +62,14 @@ live_entities_count as (
     group by all
 ),
 
+payroll_schedules as (
+    select
+        payroll_settings_id,
+        listagg(pay_day_in_month, ' - ') within group (order by pay_day_in_month asc) as pay_day
+    from {{ ref('stg_deel_employment__payroll_schedules') }}
+    group by payroll_settings_id
+),
+
 final as (
     select
         -- IDs
@@ -89,6 +97,7 @@ final as (
         coalesce(prp.is_active, true) as is_submission_documents_enabled,
 
         -- Dates
+        schedule.pay_day,
 
         -- Numeric
         live_entities_count.live_entities_at_deactivation,
@@ -109,6 +118,8 @@ final as (
             on
                 ps.payroll_legal_entity_id = prp.payroll_legal_entity_id
                 and (prp.payroll_settings_id is null or ps.payroll_settings_id = prp.payroll_settings_id)
+        left join payroll_schedules as schedule
+            on ps.payroll_settings_id = schedule.payroll_settings_id
 )
 
 select *

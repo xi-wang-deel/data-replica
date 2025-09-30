@@ -19,3 +19,7 @@ Timestamp when submission documents feature has been created
 {% docs dim_payroll_settings__submission_documents_feature_updated_at %}
 Timestamp when submission documents feature has been updated
 {% enddocs %}
+
+{% docs dim_payroll_settings__pay_day %}
+The payment days for cycles. Cycles with frequency higher than monthly has two or more payment days
+{% enddocs %}

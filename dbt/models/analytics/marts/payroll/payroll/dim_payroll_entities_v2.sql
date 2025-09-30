@@ -162,6 +162,53 @@ expenses_component_mapping_adj as (
             on ecm.expenses_categories_last_updated_by_id = p.profile_id
 ),
 
+/* CTE to calculate the ops fields in PAM - https://admin.deel.network/ticket-assignment-manager/gp-entities?includeDeelEntities=false&term=95482 -  */
+{% set ops_prm_roles = {
+    'eor prm': 'eor_prm',
+    'gp prm': 'gp_prm',
+    'prm': 'prm',
+    'prm backup': 'prm_backup',
+    'sgp prm': 'sgp_prm'
+    }
+%}
+
+{% set ops_csm_roles = {
+    'customer success manager (csm)': 'csm',
+    'peo csm': 'peo_csm'
+    }
+%}
+
+ops_assigned_people as (
+    select
+        legal_entity_id,
+
+        {% for key, alias in ops_prm_roles.items() %}
+            nullif(listagg(
+                case when lower(assigned_role) = '{{ key }}' then assigned_email end, ' - '
+            ) within group (order by assigned_email asc), '') as list_{{ alias }}_email,
+        {% endfor %}
+
+        {% for key, alias in ops_csm_roles.items() %}
+            nullif(listagg(
+                case when lower(assigned_role) = '{{ key }}' then assigned_email end, ' - '
+            ) within group (order by assigned_email asc), '') as list_{{ alias }}_email
+            {%- if not loop.last %},{% endif %}
+        {% endfor %}
+
+    from {{ ref('int_entity_assignments_activity') }}
+    where is_current_state = true
+    group by 1
+),
+/* END of CTE to calculate PAM fields */
+
+product_admin_entity_tags as (
+    select
+        legal_entity_id,
+        nullif(listagg(tag_name, ' - ') within group (order by tag_name asc), '') as list_tag_name
+    from {{ ref('product_admin_tags') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -195,6 +242,16 @@ final as (
                     else 'PIM'
                 end
         end as gp__pam_entity_ownership,
+
+        {% for key, alias in ops_prm_roles.items() %}
+            ops.list_{{ alias }}_email,
+        {% endfor %}
+
+        {% for key, alias in ops_csm_roles.items() %}
+            ops.list_{{ alias }}_email,
+        {% endfor %}
+
+        paet.list_tag_name,
 
         -- Numerics
         le.count_gp_contracts_active,
@@ -246,7 +303,10 @@ final as (
             on pe.payroll_legal_entity_id = g2n.client_legal_entity_id
         left join expenses_component_mapping_adj as ecm
             on pe.payroll_legal_entity_id = ecm.legal_entity_id
-
+        left join ops_assigned_people as ops
+            on pe.payroll_legal_entity_id = ops.legal_entity_id
+        left join product_admin_entity_tags as paet
+            on pe.payroll_legal_entity_id = paet.legal_entity_id
 )
 
 select *

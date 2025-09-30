@@ -109,3 +109,7 @@ models:
       - name: submission_documents_feature_updated_at
         description: |
           {{ doc("dim_payroll_settings__submission_documents_feature_updated_at") }}
+
+      - name: pay_day
+        description: |
+          {{ doc("dim_payroll_settings__pay_day") }}

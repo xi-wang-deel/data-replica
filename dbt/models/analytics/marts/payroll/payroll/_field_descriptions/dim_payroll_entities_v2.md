@@ -131,3 +131,35 @@ Number of categories mapped for the payroll components
 {% docs dim_payroll_entities_v2__expenses_categories_last_updated_at %}
 Timestamp when expenses component mapping has been updated for the last time
 {% enddocs %}
+
+{% docs dim_payroll_entities_v2__list_tag_name %}
+The list of entity admin tags
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__list_eor_prm_email %}
+The list of emails for EOR PRM values in PAM
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__list_gp_prm_email %}
+The list of emails for GP PRM values in PAM
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__list_prm_email %}
+The list of emails for PRM values in PAM
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__list_prm_backup_email %}
+The list of emails for PRM Backup values in PAM
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__list_sgp_prm_email %}
+The list of emails for SGP PRM values in PAM
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__list_csm_email %}
+The list of emails for CSM values in PAM
+{% enddocs %}
+
+{% docs dim_payroll_entities_v2__list_peo_csm_email %}
+The list of emails for PEO CSM values in PAM
+{% enddocs %}

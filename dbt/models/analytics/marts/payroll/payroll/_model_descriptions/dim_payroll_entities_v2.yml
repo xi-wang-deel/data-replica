@@ -157,5 +157,36 @@ models:
 
       - name: count_eor_contracts_active
         description: |
-          {{ doc("int_legal_entity__count_eor_contracts_active") }}          
-          
+          {{ doc("int_legal_entity__count_eor_contracts_active") }}
+
+      - name: list_tag_name
+        description: |
+          {{ doc("dim_payroll_entities_v2__list_tag_name") }}
+
+      - name: list_eor_prm_email
+        description: |
+          {{ doc("dim_payroll_entities_v2__list_eor_prm_email") }}
+
+      - name: list_gp_prm_email
+        description: |
+          {{ doc("dim_payroll_entities_v2__list_gp_prm_email") }}
+
+      - name: list_prm_email
+        description: |
+          {{ doc("dim_payroll_entities_v2__list_prm_email") }}
+
+      - name: list_prm_backup_email
+        description: |
+          {{ doc("dim_payroll_entities_v2__list_prm_backup_email") }}
+
+      - name: list_sgp_prm_email
+        description: |
+          {{ doc("dim_payroll_entities_v2__list_sgp_prm_email") }}
+
+      - name: list_csm_email
+        description: |
+          {{ doc("dim_payroll_entities_v2__list_csm_email") }}
+
+      - name: list_peo_csm_email
+        description: |
+          {{ doc("dim_payroll_entities_v2__list_peo_csm_email") }}
