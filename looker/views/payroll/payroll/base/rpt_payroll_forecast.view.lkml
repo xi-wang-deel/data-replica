@@ -346,6 +346,22 @@ view: rpt_payroll_forecast {
     sql: ${TABLE}.liabilities_predict_with_g2n_usd ;;
   }
 
+  dimension: abs_forecast_error_usd {
+    type: number
+    value_format: decimal_2
+    label: "Forecasting Error for salary in USD"
+    group_label: "Errors"
+    sql: abs(${TABLE}.net_pay_predict_usd - ${TABLE}.net_pay_fact_usd) ;;
+  }
+
+  measure: weigthed_mape {
+    type: number
+    group_label: "Errors"
+    description: "Weigthed MAPE on actual amount."
+    value_format_name: percent_2
+    sql: div0(sum(${abs_forecast_error_usd}), sum(${TABLE}.net_pay_fact_usd)) ;;
+  }
+
 #}
 
 }
